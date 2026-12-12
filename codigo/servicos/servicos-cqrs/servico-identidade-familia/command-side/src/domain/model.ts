@@ -1,0 +1,100 @@
+import { DomainError } from '@mfp/service-kit/errors';
+
+// Write model of servico-identidade-familia (03-arquitetura/01-sistema/04-dados, RN-IDF-MEMBRO-001).
+// The family is the aggregate root: members and invites only change together with it, under its version.
+
+export type MemberKind = 'adult' | 'dependent';
+export type MemberRole = 'admin' | 'member';
+/** `removed` exists in the contracts; removed members are deleted from the write model. */
+export type MemberStatus = 'pending' | 'active';
+/** Dependent's Google account (RN-IDF-MEMBRO-001): none, link invite open, or linked. Adults: `linked` once active. */
+export type AccountLink = 'none' | 'pending' | 'linked';
+export type InviteType = 'join' | 'link';
+export type InviteStatus = 'open' | 'accepted' | 'revoked' | 'expired' | 'replaced';
+
+export interface Member {
+  readonly memberId: string;
+  readonly displayName: string;
+  readonly kind: MemberKind;
+  /** Empty (`null`) when `kind=dependent`. */
+  readonly role: MemberRole | null;
+  readonly status: MemberStatus;
+  readonly accountLink: AccountLink;
+  readonly userId?: string | undefined;
+  readonly createdAt: string;
+  readonly joinedAt?: string | undefined;
+}
+
+export interface Invite {
+  readonly inviteId: string;
+  readonly type: InviteType;
+  readonly targetMemberId: string;
+  readonly invitedName: string;
+  /** SHA-256 of the token; the token itself is never stored (catálogo, regras de domínio). */
+  readonly tokenHash: string;
+  /**
+   * The token encrypted with the service's KMS key (ADR-0041), bound to `familyId` + `tokenHash`: lets the admin
+   * share the same link again (RF-IDF-CONVITE-006). Absent on invites created before it existed.
+   */
+  readonly tokenCiphertext?: string | undefined;
+  readonly createdByMemberId: string;
+  readonly createdAt: string;
+  readonly expiresAt: string;
+  readonly status: InviteStatus;
+  readonly acceptedByUserId?: string | undefined;
+  readonly replacesInviteId?: string | undefined;
+}
+
+export interface Family {
+  readonly familyId: string;
+  readonly name: string;
+  readonly createdBy: string;
+  readonly createdAt: string;
+  /** Aggregate version: optimistic concurrency of every command and ordering of the projections. */
+  readonly version: number;
+  readonly members: ReadonlyArray<Member>;
+  readonly invites: ReadonlyArray<Invite>;
+}
+
+export interface UserAccount {
+  readonly userId: string;
+  readonly email: string;
+  readonly displayName: string;
+  readonly pictureUrl?: string | undefined;
+  readonly termsAcceptedVersion: string;
+  readonly termsAcceptedAt: string;
+  readonly createdAt: string;
+  /** Current family (RN-IDF-FAMILIA-003: at most one at a time) and the member that represents the account. */
+  readonly familyId?: string | undefined;
+  readonly memberId?: string | undefined;
+  readonly version: number;
+}
+
+/** Validity of an invite (RN-IDF-CONVITE-007, PQ-020). */
+export const INVITE_VALIDITY_DAYS = 7;
+export const NAME_MAX_LENGTH = 60;
+
+/** Names of families and members: 1 to 60 characters after trimming (RN-IDF-FAMILIA-004, RN-IDF-MEMBRO-010). */
+export const normalizeName = (raw: string, code = 'invalid-name'): string => {
+  const name = raw.trim().replace(/\s+/g, ' ');
+  if (name.length === 0 || name.length > NAME_MAX_LENGTH) {
+    throw new DomainError(code, `O nome deve ter de 1 a ${NAME_MAX_LENGTH} caracteres.`);
+  }
+  return name;
+};
+
+/** First name shown to the invited person (RN-IDF-CONVITE-015). */
+export const firstName = (displayName: string): string => displayName.trim().split(/\s+/)[0] ?? displayName;
+
+export const isActiveAdult = (member: Member): boolean => member.kind === 'adult' && member.status === 'active';
+export const isAdmin = (member: Member): boolean => isActiveAdult(member) && member.role === 'admin';
+export const activeAdults = (family: Family): Member[] => family.members.filter(isActiveAdult);
+export const admins = (family: Family): Member[] => family.members.filter(isAdmin);
+
+/** An invite can still be accepted: open and not past its validity. */
+export const isInviteValid = (invite: Invite, now: Date): boolean =>
+  invite.status === 'open' && new Date(invite.expiresAt).getTime() > now.getTime();
+
+/** Latest invite of a member (pending adult or dependent with a link invite). */
+export const latestInviteOf = (family: Family, memberId: string): Invite | undefined =>
+  family.invites.filter((invite) => invite.targetMemberId === memberId).at(-1);

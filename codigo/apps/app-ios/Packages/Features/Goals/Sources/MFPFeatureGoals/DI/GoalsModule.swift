@@ -6,7 +6,7 @@ public struct GoalsModule: Sendable {
     public init(repository: any GoalsRepository = FakeGoalsRepository()) { self.repository = repository }
 
     @MainActor public func makeRootView() -> some View {
-        GoalsPlaceholderView(title: "Objetivos")
+        GoalsPlaceholderView(title: T.goalsTitle)
     }
 
     public func makeLoadOverview() -> LoadGoalsOverview { LoadGoalsOverview(repository: repository) }

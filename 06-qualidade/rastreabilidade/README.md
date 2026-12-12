@@ -48,9 +48,9 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-APP-NAV-003 | Trocar de destino sem perder o lugar | apps | — | RNF-USAB-010 | ADR-0028 | n/p | NI |
 | RF-APP-NAV-004 | Destino atual visível e anunciado | apps | — | RNF-USAB-001, RNF-USAB-004, RNF-USAB-005, RNF-USAB-006, RNF-USAB-009 | ADR-0028 | TabBar, NavigationRail (estados) | NI |
 | RF-APP-NAV-005 | Onde a navegação aparece e onde some | apps | — | RNF-USAB-007 | ADR-0028 | 1 Login, 2 CriarFamilia, 4 Convite, 7 PerfilAdulto, 8 Dependente | NI |
-| RF-APP-NAV-006 | Selo de atenção num destino | apps | — | RNF-USAB-006, RNF-USAB-008 | — | TabBar (variante com selo) | NI |
+| RF-APP-NAV-006 | Selo de atenção num destino | apps | — | RNF-USAB-006, RNF-USAB-008 | ADR-0028, ADR-0026 | TabBar (variante com selo) | NI |
 | RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | apps | — | RNF-USAB-010 | ADR-0028 | Saúde: TreinosPlano, Objetivos, Progresso (módulo 03) | NI |
-| RF-APP-NAV-008 | Mesma navegação para o dependente | apps | — | — | — | 13 InicioDependente `familia` | NI |
+| RF-APP-NAV-008 | Mesma navegação para o dependente | apps | — | — | ADR-0028, ADR-0015 | 13 InicioDependente `familia` | NI |
 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | and, web | — | RNF-I18N-010, RNF-MANUT-015 | ADR-0032 | n/p | NI |
 | RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
 | RF-APP-DADOS-001 | Abrir com dados guardados e atualizar sozinho | apps | — | RNF-DISP-007 | ADR-0042 | Telas com dados dos módulos 01, 03 e 07 | NI |
@@ -65,65 +65,65 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IDF-AUTH-001 | Splash padrão do SO | and, ios | — | RNF-DESEMP-005, RNF-ANDROID-DESEMP-001, RNF-IOS-DESEMP-001 | ADR-0022 | Não desenhada (padrão do sistema) | NI |
-| RF-IDF-AUTH-002 | Tela de introdução | and, ios | — | RNF-USAB-001, RNF-USAB-003 | ADR-0022, ADR-0026 | 1 Login | NI |
-| RF-IDF-AUTH-003 | Entrar com conta Google | and, ios, id-fam | CMD-RegisterUserAccount, QRY-GetMyContext | RNF-SEG-009, RNF-ANDROID-SEG-001, RNF-IOS-SEG-001 | ADR-0015 | 1 Login (`mfp-button--google`) | NI |
-| RF-IDF-AUTH-004 | Criação da conta no primeiro acesso | id-fam | CMD-RegisterUserAccount, EVT-UserAccountRegistered | RNF-PRIV-004, RNF-CQRS-DISP-001 | ADR-0015, ADR-0019 | 1 → 2 (nenhum formulário de cadastro) | NI |
-| RF-IDF-AUTH-005 | Destino após o login | and, ios, web, id-fam | QRY-GetMyContext | RNF-DESEMP-001 | ADR-0015 | 1 `primeiro` → 2; `comFamilia` → Início; 11 `valido` → Início | NI |
-| RF-IDF-AUTH-006 | Sessão mantida entre aberturas | and, ios | — (refresh do Cognito) | RNF-SEG-009 | ADR-0015 | 1 `sessao` | NI |
-| RF-IDF-AUTH-007 | Login cancelado ou com falha | and, ios | — | RNF-USAB-011 | ADR-0015 | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 1 `bloqueada` | NI |
-| RF-IDF-AUTH-008 | Sair da conta | and, ios, web | — | RNF-SEG-009 | ADR-0015 | 7 `confirmarSairConta`; 2 `sairConta` | NI |
-| RF-IDF-AUTH-009 | Login no web-app | web | QRY-GetMyContext | RNF-SEG-009, RNF-WEB-SEG-001 | ADR-0015, ADR-0032 | Mesma tela 1, sem splash | NI |
-| RF-IDF-AUTH-010 | Excluir conta | and, ios, web, id-fam | CMD-DeleteUserAccount, EVT-MemberLeft, EVT-FamilyDeleted, EVT-UserAccountDeleted | RNF-PRIV-006, RNF-SEG-009 | ADR-0015 | 7 `confirmarExcluirConta`, `confirmarExcluirContaUnico` | NI |
-| RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | and, ios, web, id-fam | CMD-RegisterUserAccount, QRY-GetMyContext | RNF-PRIV-011, RNF-PRIV-002 | ADR-0015 | 12 Termos `primeiroAcesso`, `novaVersao`, `recusou` | NI |
+| RF-IDF-AUTH-001 | Splash padrão do SO | and, ios | — | RNF-DESEMP-005, RNF-ANDROID-DESEMP-001, RNF-IOS-DESEMP-001 | ADR-0022 | Não desenhada (padrão do sistema) | AUT 6/6 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-001.md)) |
+| RF-IDF-AUTH-002 | Tela de introdução | and, ios | — | RNF-USAB-001, RNF-USAB-003 | ADR-0022, ADR-0026 | 1 Login | AUT 4/4 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-002.md)) |
+| RF-IDF-AUTH-003 | Entrar com conta Google | and, ios, id-fam | CMD-RegisterUserAccount, QRY-GetMyContext | RNF-SEG-009, RNF-ANDROID-SEG-001, RNF-IOS-SEG-001 | ADR-0015 | 1 Login (`mfp-button--google`) | AUT 6/6 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-003.md)) |
+| RF-IDF-AUTH-004 | Criação da conta no primeiro acesso | id-fam | CMD-RegisterUserAccount, EVT-UserAccountRegistered | RNF-PRIV-004, RNF-CQRS-DISP-001 | ADR-0015, ADR-0019 | 1 → 2 (nenhum formulário de cadastro) | AUT 1/1 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-004.md)) |
+| RF-IDF-AUTH-005 | Destino após o login | and, ios, web, id-fam | QRY-GetMyContext | RNF-DESEMP-001 | ADR-0015 | 1 `primeiro` → 2; `comFamilia` → Início; 11 `valido` → Início | AUT 12/12 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-005.md)) |
+| RF-IDF-AUTH-006 | Sessão mantida entre aberturas | and, ios | — (refresh do Cognito) | RNF-SEG-009 | ADR-0015 | 1 `sessao` | AUT 4/4 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-006.md)) |
+| RF-IDF-AUTH-007 | Login cancelado ou com falha | and, ios | — | RNF-USAB-011 | ADR-0015 | 1 `carregando`, `erro`; FL-IDF-AUTH-01 E3 em 1 `bloqueada` | AUT 4/4 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-007.md)) |
+| RF-IDF-AUTH-008 | Sair da conta | and, ios, web | — | RNF-SEG-009 | ADR-0015 | 7 `confirmarSairConta`; 2 `sairConta` | AUT 6/6 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-008.md)) |
+| RF-IDF-AUTH-009 | Login no web-app | web | QRY-GetMyContext | RNF-SEG-009, RNF-WEB-SEG-001 | ADR-0015, ADR-0032 | Mesma tela 1, sem splash | AUT 3/3 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-009.md)) |
+| RF-IDF-AUTH-010 | Excluir conta | and, ios, web, id-fam | CMD-DeleteUserAccount, EVT-MemberLeft, EVT-FamilyDeleted, EVT-UserAccountDeleted | RNF-PRIV-006, RNF-SEG-009 | ADR-0015 | 7 `confirmarExcluirConta`, `confirmarExcluirContaUnico` | AUT 18/18 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-010.md)) |
+| RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | and, ios, web, id-fam | CMD-RegisterUserAccount, QRY-GetMyContext | RNF-PRIV-011, RNF-PRIV-002 | ADR-0015 | 12 Termos `primeiroAcesso`, `novaVersao`, `recusou` | AUT 15/15 ([registro](../validacoes/01-identidade-e-familia/autenticacao-google/RF-IDF-AUTH-011.md)) |
 
 #### Gestão de família (`gestao-de-familia`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IDF-FAMILIA-001 | Criar a primeira família | and, ios, web, id-fam | CMD-CreateFamily, EVT-FamilyCreated, EVT-MemberJoined | RNF-CQRS-DISP-001 | ADR-0015, ADR-0019 | 2 | NI |
-| RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | and, ios, web, id-fam | QRY-GetFamily, QRY-ListFamilyMembers, QRY-ListPendingInvites | RNF-DESEMP-001, RNF-CQRS-CONS-001 | ADR-0020 | 3 `admin`, `membro`; 9 | NI |
-| RF-IDF-FAMILIA-003 | Nome da família | and, ios, web, id-fam | CMD-RenameFamily, EVT-FamilyRenamed | RNF-CQRS-SEG-001 | ADR-0018 | 3 `renomear`; campo em 2; sobrelinha da TopBar em 3 e 9 | NI |
-| RF-IDF-FAMILIA-004 | Promover membro a administrador | and, ios, web, id-fam | CMD-ChangeMemberRole, EVT-MemberRoleChanged | RNF-CQRS-SEG-001, RNF-SEG-008 | ADR-0015 | 7 `adminVeMembro`, `confirmarPromover` | NI |
-| RF-IDF-FAMILIA-005 | Deixar de ser administrador | and, ios, web, id-fam | CMD-ChangeMemberRole, EVT-MemberRoleChanged | RNF-CQRS-SEG-001 | ADR-0015 | 7 `adminVeAdmin`, `proprioAdmin`, `confirmarRebaixar`, `proprioUltimoAdmin` | NI |
-| RF-IDF-FAMILIA-006 | Remover membro adulto | and, ios, web, id-fam | CMD-RemoveMember, EVT-MemberRemoved | RNF-PRIV-006, RNF-CQRS-PRIV-001 | ADR-0019 | 7 `confirmarRemover` | NI |
-| RF-IDF-FAMILIA-007 | Remover perfil de dependente | and, ios, web, id-fam | CMD-RemoveMember, EVT-MemberRemoved | RNF-PRIV-003, RNF-PRIV-006 | ADR-0019 | 8 `confirmarRemover` | NI |
-| RF-IDF-FAMILIA-008 | Sair da família | and, ios, web, id-fam | CMD-LeaveFamily, EVT-MemberLeft | RNF-PRIV-006, RNF-CQRS-PRIV-001 | ADR-0019 | 7 `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`; 2 `removido` | NI |
+| RF-IDF-FAMILIA-001 | Criar a primeira família | and, ios, web, id-fam | CMD-CreateFamily, EVT-FamilyCreated, EVT-MemberJoined | RNF-CQRS-DISP-001 | ADR-0015, ADR-0019 | 2 | AUT 12/12 ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-001.md)) |
+| RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | and, ios, web, id-fam | QRY-GetFamily, QRY-ListFamilyMembers, QRY-ListPendingInvites | RNF-DESEMP-001, RNF-CQRS-CONS-001 | ADR-0020 | 3 `admin`, `membro`; 9 | AUT 12/12 ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-002.md)) |
+| RF-IDF-FAMILIA-003 | Nome da família | and, ios, web, id-fam | CMD-RenameFamily, EVT-FamilyRenamed | RNF-CQRS-SEG-001 | ADR-0018 | 3 `renomear`; campo em 2; sobrelinha da TopBar em 3 e 9 | AUT 8/8 ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-003.md)) |
+| RF-IDF-FAMILIA-004 | Promover membro a administrador | and, ios, web, id-fam | CMD-ChangeMemberRole, EVT-MemberRoleChanged | RNF-CQRS-SEG-001, RNF-SEG-008 | ADR-0015 | 7 `adminVeMembro`, `confirmarPromover` | AUT 8/8 ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-004.md)) |
+| RF-IDF-FAMILIA-005 | Deixar de ser administrador | and, ios, web, id-fam | CMD-ChangeMemberRole, EVT-MemberRoleChanged | RNF-CQRS-SEG-001 | ADR-0015 | 7 `adminVeAdmin`, `proprioAdmin`, `confirmarRebaixar`, `proprioUltimoAdmin` | AUT 8/8 ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-005.md)) |
+| RF-IDF-FAMILIA-006 | Remover membro adulto | and, ios, web, id-fam | CMD-RemoveMember, EVT-MemberRemoved | RNF-PRIV-006, RNF-CQRS-PRIV-001 | ADR-0019 | 7 `confirmarRemover` | AUT 16/16 ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-006.md)) |
+| RF-IDF-FAMILIA-007 | Remover perfil de dependente | and, ios, web, id-fam | CMD-RemoveMember, EVT-MemberRemoved | RNF-PRIV-003, RNF-PRIV-006 | ADR-0019 | 8 `confirmarRemover` | AUT 4/4 ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-007.md)) |
+| RF-IDF-FAMILIA-008 | Sair da família | and, ios, web, id-fam | CMD-LeaveFamily, EVT-MemberLeft | RNF-PRIV-006, RNF-CQRS-PRIV-001 | ADR-0019 | 7 `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`; 2 `removido` | AUT 16/16 ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-008.md)) |
 
 #### Cadastro de membros (`cadastro-de-membros`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IDF-MEMBRO-001 | Adicionar dependente | and, ios, web, id-fam | CMD-AddDependent, EVT-DependentAdded, EVT-MemberJoined | RNF-PRIV-003, RNF-PRIV-004 | ADR-0020 | 4 `dependente` → 8 `criado` | NI |
-| RF-IDF-MEMBRO-002 | Perfil do dependente | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-003 | ADR-0020 | 8 | NI |
-| RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | id-fam, agente | CMD-UpdateMemberProfile (autorização `guardian`) | RNF-CQRS-SEG-001, RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 8 (atalhos para as telas do protótipo 0) | NI |
-| RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | and, ios, id-fam | CMD-CreateAccountLinkInvite, EVT-AccountLinkedToMember | RNF-PRIV-003 | ADR-0015, ADR-0023 | 8 `semConta`, `vinculoPendente`, `vinculada` | NI |
-| RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | and, ios, id-fam, agente | autorização `dependent` em todos os contratos | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 13 InicioDependente `inicio`, `familia`, `editarMeta`, `semPermissao` | NI |
-| RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | and, ios, web, id-fam | CMD-UnlinkAccountFromMember, EVT-AccountUnlinkedFromMember | RNF-PRIV-003 | ADR-0015 | 8 `confirmarDesvincular` | NI |
-| RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | and, ios, web, id-fam | CMD-ConvertDependentToAdult, EVT-DependentConvertedToAdult | RNF-PRIV-003 | — | 8 `vinculada`, `confirmarConverter`; aviso em `semConta` | NI |
-| RF-IDF-MEMBRO-008 | Perfil de membro adulto | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-004 | ADR-0020 | 7 | NI |
-| RF-IDF-MEMBRO-009 | Editar nome de exibição | and, ios, web, id-fam | CMD-UpdateMemberProfile, EVT-MemberProfileUpdated | RNF-CQRS-SEG-001 | ADR-0018 | 7 `editarNome`; 8 `editarNome`; 6 `corrigirNome` | NI |
-| RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | id-fam, agente, apps | autorização em todos os CMD/QRY | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-004 | ADR-0017 | 3 `membro` (sem Adicionar, sem pendentes); 7 `membroVeOutro` (sem ações) | NI |
+| RF-IDF-MEMBRO-001 | Adicionar dependente | and, ios, web, id-fam | CMD-AddDependent, EVT-DependentAdded, EVT-MemberJoined | RNF-PRIV-003, RNF-PRIV-004 | ADR-0020 | 4 `dependente` → 8 `criado` | AUT 12/12 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-001.md)) |
+| RF-IDF-MEMBRO-002 | Perfil do dependente | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-003 | ADR-0020 | 8 | AUT 4/4 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-002.md)) |
+| RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | id-fam, agente | CMD-UpdateMemberProfile (autorização `guardian`) | RNF-CQRS-SEG-001, RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 8 (atalhos para as telas do protótipo 0) | AUT 3/3 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-003.md)) |
+| RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | and, ios, id-fam | CMD-CreateAccountLinkInvite, EVT-AccountLinkedToMember | RNF-PRIV-003 | ADR-0015, ADR-0023 | 8 `semConta`, `vinculoPendente`, `vinculada` | AUT 9/9 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-004.md)) |
+| RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | and, ios, id-fam, agente | autorização `dependent` em todos os contratos | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | 13 InicioDependente `inicio`, `familia`, `editarMeta`, `semPermissao` | AUT 12/12 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-005.md)) |
+| RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | and, ios, web, id-fam | CMD-UnlinkAccountFromMember, EVT-AccountUnlinkedFromMember | RNF-PRIV-003 | ADR-0015 | 8 `confirmarDesvincular` | AUT 4/4 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-006.md)) |
+| RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | and, ios, web, id-fam | CMD-ConvertDependentToAdult, EVT-DependentConvertedToAdult | RNF-PRIV-003 | ADR-0018, ADR-0015 | 8 `vinculada`, `confirmarConverter`; aviso em `semConta` | AUT 12/12 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-007.md)) |
+| RF-IDF-MEMBRO-008 | Perfil de membro adulto | and, ios, web, id-fam | QRY-GetMemberProfile | RNF-PRIV-004 | ADR-0020 | 7 | AUT 8/8 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-008.md)) |
+| RF-IDF-MEMBRO-009 | Editar nome de exibição | and, ios, web, id-fam | CMD-UpdateMemberProfile, EVT-MemberProfileUpdated | RNF-CQRS-SEG-001 | ADR-0018 | 7 `editarNome`; 8 `editarNome`; 6 `corrigirNome` | AUT 12/12 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-009.md)) |
+| RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | id-fam, agente, apps | autorização em todos os CMD/QRY | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-004 | ADR-0017 | 3 `membro` (sem Adicionar, sem pendentes); 7 `membroVeOutro` (sem ações) | AUT 12/12 ([registro](../validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-010.md)) |
 
 #### Convites (`convites`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" | and, ios, web | CMD-CreateInvite ou CMD-AddDependent | RNF-USAB-001 | ADR-0023 | 4 | NI |
-| RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | and, ios, id-fam | CMD-CreateInvite, EVT-InviteCreated | RNF-SEG-014 | ADR-0023 | 5 `nativo` | NI |
-| RF-IDF-CONVITE-003 | Membro pendente após compartilhar | and, ios, web, id-fam | QRY-ListFamilyMembers (`pending`), QRY-ListPendingInvites | RNF-CQRS-CONS-002 | ADR-0020 | 3 `admin`, `aposCompartilhar` | NI |
-| RF-IDF-CONVITE-004 | Abertura do link (app instalado, sem app, fallback web) | and, ios, land, id-fam | QRY-GetInvitePreview | RNF-ANDROID-COMPAT-002, RNF-IOS-COMPAT-002, RNF-LANDING-COMPAT-001, RNF-SEG-014 | ADR-0003, ADR-0023 | 10; 11 | NI |
-| RF-IDF-CONVITE-005 | Validade e uso único | id-fam | CMD-ExpireInvite, EVT-InviteExpired | RNF-SEG-014 | ADR-0023 | 5 ("vale por 7 dias"); 3 e 6 `expirado`; 11 `indisponivel` | NI |
-| RF-IDF-CONVITE-006 | Compartilhar de novo convite pendente | and, ios, web | QRY-GetInviteShareLink (`share_invite_again` + share no dispositivo) | RNF-SEG-014 | ADR-0023 | 6 `valido` | NI |
-| RF-IDF-CONVITE-007 | Cancelar convite pendente | and, ios, web, id-fam | CMD-RevokeInvite, EVT-InviteRevoked | RNF-SEG-014 | ADR-0023 | 6 `cancelar` | NI |
-| RF-IDF-CONVITE-008 | Gerar novo convite após expirar | and, ios, web, id-fam | CMD-RenewInvite, EVT-InviteCreated | RNF-SEG-014 | ADR-0023 | 6 `expirado` | NI |
-| RF-IDF-CONVITE-009 | Tela de aceite: convite válido | and, ios, web, land | QRY-GetInvitePreview | RNF-SEG-014, RNF-PRIV-004 | ADR-0023 | 11 `valido`, `validoConectado` | NI |
-| RF-IDF-CONVITE-010 | Aceitar convite | and, ios, web, id-fam | CMD-AcceptInvite, EVT-InviteAccepted, EVT-MemberJoined | RNF-CQRS-DISP-001, RNF-SEG-014 | ADR-0015, ADR-0019 | 11 `valido` → Início | NI |
-| RF-IDF-CONVITE-011 | Convite indisponível | and, ios, web, land | QRY-GetInvitePreview | RNF-SEG-014 | ADR-0023 | 11 `indisponivel`; 10 `indisponivel` | NI |
-| RF-IDF-CONVITE-012 | Convidado já é membro desta família | id-fam, apps | CMD-AcceptInvite (idempotente) | RNF-CQRS-DISP-001 | ADR-0018 | 11 `jaMembro` | NI |
-| RF-IDF-CONVITE-013 | Convidado já é membro de outra família | and, ios, web, id-fam | CMD-LeaveFamily, CMD-AcceptInvite | RNF-PRIV-006 | ADR-0015 | 11 `outraFamilia`, `trocarConfirmar`, `trocarUnicoAdulto`, `saidaBloqueada` | NI |
-| RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | and, ios, id-fam | CMD-CreateAccountLinkInvite, CMD-AcceptInvite, EVT-AccountLinkedToMember | RNF-PRIV-003, RNF-SEG-014 | ADR-0023 | 8 `semConta` → 5; 8 `vinculoPendente`; 11 `vinculo`, `vinculoContaEmFamilia` | NI |
-| RF-IDF-CONVITE-015 | Compartilhar convite no web-app | web | CMD-CreateInvite | RNF-WEB-USAB-001 | ADR-0032, ADR-0023 | 5 `web`, `webCopiado` | NI |
+| RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" | and, ios, web | CMD-CreateInvite ou CMD-AddDependent | RNF-USAB-001 | ADR-0023 | 4 | AUT 18/18 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-001.md)) |
+| RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | and, ios, id-fam | CMD-CreateInvite, EVT-InviteCreated | RNF-SEG-014 | ADR-0023 | 5 `nativo` | AUT 9/9 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-002.md)) |
+| RF-IDF-CONVITE-003 | Membro pendente após compartilhar | and, ios, web, id-fam | QRY-ListFamilyMembers (`pending`), QRY-ListPendingInvites | RNF-CQRS-CONS-002 | ADR-0020 | 3 `admin`, `aposCompartilhar` | AUT 8/8 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-003.md)) |
+| RF-IDF-CONVITE-004 | Abertura do link (app instalado, sem app, fallback web) | and, ios, land, id-fam | QRY-GetInvitePreview | RNF-ANDROID-COMPAT-002, RNF-IOS-COMPAT-002, RNF-LANDING-COMPAT-001, RNF-SEG-014 | ADR-0003, ADR-0023 | 10; 11 | AUT 24/24 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-004.md)) |
+| RF-IDF-CONVITE-005 | Validade e uso único | id-fam | CMD-ExpireInvite, EVT-InviteExpired | RNF-SEG-014 | ADR-0023 | 5 ("vale por 7 dias"); 3 e 6 `expirado`; 11 `indisponivel` | AUT 3/3 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-005.md)) |
+| RF-IDF-CONVITE-006 | Compartilhar de novo convite pendente | and, ios, web | QRY-GetInviteShareLink (`share_invite_again` + share no dispositivo) | RNF-SEG-014 | ADR-0023 | 6 `valido` | AUT 5/5 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-006.md)) |
+| RF-IDF-CONVITE-007 | Cancelar convite pendente | and, ios, web, id-fam | CMD-RevokeInvite, EVT-InviteRevoked | RNF-SEG-014 | ADR-0023 | 6 `cancelar` | AUT 8/8 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-007.md)) |
+| RF-IDF-CONVITE-008 | Gerar novo convite após expirar | and, ios, web, id-fam | CMD-RenewInvite, EVT-InviteCreated | RNF-SEG-014 | ADR-0023 | 6 `expirado` | AUT 4/4 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-008.md)) |
+| RF-IDF-CONVITE-009 | Tela de aceite: convite válido | and, ios, web, land | QRY-GetInvitePreview | RNF-SEG-014, RNF-PRIV-004 | ADR-0023 | 11 `valido`, `validoConectado` | AUT 8/8 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-009.md)) |
+| RF-IDF-CONVITE-010 | Aceitar convite | and, ios, web, id-fam | CMD-AcceptInvite, EVT-InviteAccepted, EVT-MemberJoined | RNF-CQRS-DISP-001, RNF-SEG-014 | ADR-0015, ADR-0019 | 11 `valido` → Início | AUT 12/12 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-010.md)) |
+| RF-IDF-CONVITE-011 | Convite indisponível | and, ios, web, land | QRY-GetInvitePreview | RNF-SEG-014 | ADR-0023 | 11 `indisponivel`; 10 `indisponivel` | AUT 8/8 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-011.md)) |
+| RF-IDF-CONVITE-012 | Convidado já é membro desta família | id-fam, apps | CMD-AcceptInvite (idempotente) | RNF-CQRS-DISP-001 | ADR-0018 | 11 `jaMembro` | AUT 4/4 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-012.md)) |
+| RF-IDF-CONVITE-013 | Convidado já é membro de outra família | and, ios, web, id-fam | CMD-LeaveFamily, CMD-AcceptInvite | RNF-PRIV-006 | ADR-0015 | 11 `outraFamilia`, `trocarConfirmar`, `trocarUnicoAdulto`, `saidaBloqueada` | AUT 12/12 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-013.md)) |
+| RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | and, ios, id-fam | CMD-CreateAccountLinkInvite, CMD-AcceptInvite, EVT-AccountLinkedToMember | RNF-PRIV-003, RNF-SEG-014 | ADR-0023 | 8 `semConta` → 5; 8 `vinculoPendente`; 11 `vinculo`, `vinculoContaEmFamilia` | AUT 9/9 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-014.md)) |
+| RF-IDF-CONVITE-015 | Compartilhar convite no web-app | web | CMD-CreateInvite | RNF-WEB-USAB-001 | ADR-0032, ADR-0023 | 5 `web`, `webCopiado` | AUT 4/4 ([registro](../validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-015.md)) |
 
 ### 1.2 Assistente (`RF-IA-*`)
 
@@ -227,7 +227,7 @@ Contratos: `servico-alimentacao` ainda **não tem catálogo** em `03-arquitetura
 | RF-ALI-CARDAPIO-006 | Gerar de novo, substituindo o cardápio existente | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` | RNF-DESEMP-008, RNF-AGENTE-SEG-002 | ADR-0017 | n/p | NI |
 | RF-ALI-CARDAPIO-007 | Gerar com preferências pontuais | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` (opções) | RNF-DESEMP-008 | ADR-0017 | P0 Assistente | NI |
 | RF-ALI-CARDAPIO-008 | Navegar entre semanas e consultar semanas passadas | and, ios, web, ali, agente | pendente (cat. ali); `get_weekly_menu` | RNF-CQRS-DESEMP-001 | ADR-0020 | n/p | NI |
-| RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` | RNF-USAB-011 | — | n/p | NI |
+| RF-ALI-CARDAPIO-009 | Avisos quando não é possível atender as metas | and, ios, web, ali, agente | pendente (cat. ali); `generate_weekly_menu` | RNF-USAB-011 | ADR-0018, ADR-0017 | n/p | NI |
 | RF-ALI-CARDAPIO-010 | Marcar uma refeição como sobra de outra [sugestão ALI-P-01] | and, ios, web, ali, agente | pendente (cat. ali); `update_menu_meal` | RNF-CQRS-SEG-001 | ADR-0018 | n/p | NI |
 | RF-ALI-CARDAPIO-011 | Consultar o cardápio de hoje | and, ios, web, ali, agente | pendente (cat. ali); `get_weekly_menu(day)` | RNF-CQRS-DESEMP-001, RNF-DISP-007 | ADR-0020 | n/p | NI |
 
@@ -286,8 +286,8 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | and, ios, web, sau, agente | CMD-StartWorkoutSession, QRY-GetActiveWorkoutSession, EVT-WorkoutSessionStarted | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | NI |
 | RF-SAU-EXECUCAO-002 | Registrar série | and, ios, web, sau, agente | CMD-LogWorkoutSet | RNF-USAB-010, RNF-DISP-007 | ADR-0018 | R1 ExecucaoTreino | NI |
 | RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | and, ios, web, sau, agente | CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft | RNF-USAB-010 | ADR-0018 | R1 ExecucaoTreino | NI |
-| RF-SAU-EXECUCAO-004 | Timer de descanso | and, ios, web, sau, agente | sem contrato (timer no aparelho, ADR-0039) | RNF-USAB-010 | n/a | R1 ExecucaoTreino | NI |
-| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | and, ios, web, sau, agente | CMD-UpdateWorkoutSessionDraft | RNF-USAB-010 | n/a | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-004 | Timer de descanso | and, ios, web, sau, agente | sem contrato (timer no aparelho, ADR-0039) | RNF-USAB-010 | ADR-0039, ADR-0040 | R1 ExecucaoTreino | NI |
+| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | and, ios, web, sau, agente | CMD-UpdateWorkoutSessionDraft | RNF-USAB-010 | ADR-0018, ADR-0038 | R1 ExecucaoTreino | NI |
 | RF-SAU-EXECUCAO-006 | Anotações da sessão | and, ios, web, sau, agente | CMD-FinishWorkoutSession, CMD-UpdateWorkoutSessionDraft | RNF-CQRS-SEG-001 | ADR-0018 | R1 ExecucaoTreino | NI |
 | RF-SAU-EXECUCAO-007 | Resumo do treino concluído | and, ios, web, sau, agente | CMD-FinishWorkoutSession, QRY-GetWorkoutSessionSummary, QRY-ListPersonalRecords, EVT-WorkoutSessionCompleted | RNF-CQRS-CONS-001 | ADR-0020 | R1 ResumoTreino | NI |
 | RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | and, ios, web, sau, agente | CMD-DiscardWorkoutSession, CMD-FinishWorkoutSession, CMD-UpdateWorkout, EVT-WorkoutSessionCompleted, EVT-WorkoutSessionDiscarded | RNF-CQRS-DISP-001, RNF-AGENTE-SEG-007 | ADR-0017, ADR-0018 | R1 ResumoTreino | NI |
@@ -302,10 +302,10 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | and, ios, web, sau, agente | QRY-GetProgressHistory | RNF-CQRS-DESEMP-001, RNF-USAB-008 | ADR-0020 | R1 Progresso | NI |
 | RF-SAU-PROGRESSO-003 | Editar registro | and, ios, web, sau, agente | CMD-UpdateProgressEntry, EVT-ProgressEntryUpdated | RNF-CQRS-SEG-001 | ADR-0018 | R1 Progresso | NI |
 | RF-SAU-PROGRESSO-004 | Excluir registro | and, ios, web, sau, agente | CMD-DeleteProgressEntry, EVT-ProgressEntryDeleted | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | R1 Progresso | NI |
-| RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | and, ios, web, sau, agente | CMD-RecordProgress, EVT-ProgressRecorded | RNF-PRIV-004 | — | R1 Progresso | NI |
+| RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | and, ios, web, sau, agente | CMD-RecordProgress, EVT-ProgressRecorded | RNF-PRIV-004 | ADR-0018, ADR-0019 | R1 Progresso | NI |
 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | and, ios, web, sau, agente | CMD-RecordProgress | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 Progresso | NI |
 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (3 ou 7 dobras, circunferências) | and, ios, web, sau, agente | CMD-DeleteBodyAssessment, CMD-RecordBodyAssessment, EVT-BodyAssessmentDeleted, EVT-BodyAssessmentRecorded, EVT-ProgressEntryDeleted, EVT-ProgressRecorded | RNF-PRIV-004, RNF-USAB-010 | ADR-0018 | R1 AvaliacaoCorporal | NI |
-| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | and, ios, web, sau, agente | CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded | RNF-PRIV-004 | — | R1 AvaliacaoCorporal | NI |
+| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | and, ios, web, sau, agente | CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded | RNF-PRIV-004 | ADR-0018, ADR-0019 | R1 AvaliacaoCorporal | NI |
 
 ### 1.5 Backoffice (`RF-BKO-*`)
 
@@ -354,78 +354,78 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | land, web | — | RNF-LANDING-USAB-001, RNF-LANDING-I18N-001 | ADR-0003 | LandingInicio (cabeçalho em todas) | NI |
-| RF-LND-INICIO-002 | Proposta de valor e chamada principal (hero) | land | — | RNF-LANDING-DESEMP-001, RNF-LANDING-DESEMP-002 | ADR-0004, ADR-0027 | LandingInicio | NI |
-| RF-LND-INICIO-003 | Obter o app conforme o dispositivo | land, web | — | RNF-LANDING-USAB-001 | ADR-0003 | LandingInicio | NI |
-| RF-LND-INICIO-004 | Como funciona em 3 passos | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | NI |
-| RF-LND-INICIO-005 | Módulos do produto | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | NI |
-| RF-LND-INICIO-006 | Destaque do assistente AI Native | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingInicio | NI |
-| RF-LND-INICIO-007 | Privacidade e dependentes | land | — | RNF-PRIV-011, RNF-PRIV-016 | — | LandingInicio | NI |
-| RF-LND-INICIO-008 | Em breve: módulos futuros | land | — | RNF-LANDING-SEO-001 | — | LandingInicio | NI |
-| RF-LND-INICIO-009 | Perguntas frequentes | land | — | RNF-LANDING-DESEMP-002, RNF-LANDING-USAB-001 | — | LandingInicio | NI |
-| RF-LND-INICIO-010 | Chamada final | land | — | RNF-LANDING-USAB-001 | — | LandingInicio | NI |
-| RF-LND-INICIO-011 | Rodapé | land | — | RNF-PRIV-011, RNF-PRIV-014 | — | LandingInicio (rodapé em todas) | NI |
+| RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | land, web | — | RNF-LANDING-USAB-001, RNF-LANDING-I18N-001 | ADR-0003 | LandingInicio (cabeçalho em todas) | AUT 12/12 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-001.md)) |
+| RF-LND-INICIO-002 | Proposta de valor e chamada principal (hero) | land | — | RNF-LANDING-DESEMP-001, RNF-LANDING-DESEMP-002 | ADR-0004, ADR-0027 | LandingInicio | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-002.md)) |
+| RF-LND-INICIO-003 | Obter o app conforme o dispositivo | land, web | — | RNF-LANDING-USAB-001 | ADR-0003 | LandingInicio | AUT 14/14 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-003.md)) |
+| RF-LND-INICIO-004 | Como funciona em 3 passos | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-004.md)) |
+| RF-LND-INICIO-005 | Módulos do produto | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 4/4 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-005.md)) |
+| RF-LND-INICIO-006 | Destaque do assistente AI Native | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingInicio | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-006.md)) |
+| RF-LND-INICIO-007 | Privacidade e dependentes | land | — | RNF-PRIV-011, RNF-PRIV-016 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 2/2 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-007.md)) |
+| RF-LND-INICIO-008 | Em breve: módulos futuros | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 3/3 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-008.md)) |
+| RF-LND-INICIO-009 | Perguntas frequentes | land | — | RNF-LANDING-DESEMP-002, RNF-LANDING-USAB-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 3/3 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-009.md)) |
+| RF-LND-INICIO-010 | Chamada final | land | — | RNF-LANDING-USAB-001 | ADR-0013 | LandingInicio | EA 2/2 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-010.md)) |
+| RF-LND-INICIO-011 | Rodapé | land | — | RNF-PRIV-011, RNF-PRIV-014 | ADR-0012, ADR-0003 | LandingInicio (rodapé em todas) | EA 3/3 ⚠ revalidar (4) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-011.md)) |
 
 #### Recursos (`recursos`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-RECURSOS-001 | Página de recursos com seções por módulo | land | — | RNF-LANDING-SEO-001, RNF-LANDING-DESEMP-001 | ADR-0032 | LandingRecursos | NI |
-| RF-LND-RECURSOS-002 | Seção Família e convites | land | — | RNF-LANDING-SEO-001 | — | LandingRecursos | NI |
-| RF-LND-RECURSOS-003 | Seção Alimentação | land | — | RNF-LANDING-SEO-001 | — | LandingRecursos | NI |
-| RF-LND-RECURSOS-004 | Seção Saúde e exercícios | land | — | RNF-LANDING-SEO-001 | — | LandingRecursos | NI |
-| RF-LND-RECURSOS-005 | Seção Assistente | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingRecursos | NI |
-| RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | land, web | — | RNF-LANDING-USAB-001 | — | LandingRecursos | NI |
+| RF-LND-RECURSOS-001 | Página de recursos com seções por módulo | land | — | RNF-LANDING-SEO-001, RNF-LANDING-DESEMP-001 | ADR-0032 | LandingRecursos | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-001.md)) |
+| RF-LND-RECURSOS-002 | Seção Família e convites | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingRecursos | EA 1/1 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-002.md)) |
+| RF-LND-RECURSOS-003 | Seção Alimentação | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingRecursos | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-003.md)) |
+| RF-LND-RECURSOS-004 | Seção Saúde e exercícios | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingRecursos | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-004.md)) |
+| RF-LND-RECURSOS-005 | Seção Assistente | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingRecursos | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-005.md)) |
+| RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | land, web | — | RNF-LANDING-USAB-001 | ADR-0013 | LandingRecursos | AUT 4/4 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-006.md)) |
 
 #### Conteúdo legal (`conteudo-legal`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-LEGAL-001 | Política de privacidade pública | land, and, ios, web | — | RNF-PRIV-011, RNF-PRIV-015, RNF-LANDING-SEO-001 | — | LandingPrivacidade | NI |
-| RF-LND-LEGAL-002 | Termos de uso públicos | land, and, ios, web | — | RNF-PRIV-011 | — | LandingPrivacidade (modelo) | NI |
-| RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | land, id-fam | — | RNF-PRIV-011, RNF-I18N-003 | — | LandingPrivacidade | NI |
-| RF-LND-LEGAL-004 | Página pública de exclusão de conta | land, web | — (exclusão por CMD-DeleteUserAccount no web-app, RF-IDF-AUTH-010) | RNF-PRIV-006, RNF-PRIV-012 | ADR-0015 | LandingExcluirConta | NI |
-| RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | land, and, ios, web | — | RNF-PRIV-011, RNF-LANDING-COMPAT-001, RNF-I18N-010 | ADR-0003 | n/p | NI |
+| RF-LND-LEGAL-001 | Política de privacidade pública | land, and, ios, web | — | RNF-PRIV-011, RNF-PRIV-015, RNF-LANDING-SEO-001 | ADR-0021, ADR-0003 | LandingPrivacidade | AUT 20/20 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-001.md)) |
+| RF-LND-LEGAL-002 | Termos de uso públicos | land, and, ios, web | — | RNF-PRIV-011 | ADR-0021, ADR-0003 | LandingPrivacidade (modelo) | AUT 9/9 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-002.md)) |
+| RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | land, id-fam | — | RNF-PRIV-011, RNF-I18N-003 | ADR-0021, ADR-0018 | LandingPrivacidade | EA 6/6 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-003.md)) |
+| RF-LND-LEGAL-004 | Página pública de exclusão de conta | land, web | — (exclusão por CMD-DeleteUserAccount no web-app, RF-IDF-AUTH-010) | RNF-PRIV-006, RNF-PRIV-012 | ADR-0015 | LandingExcluirConta | AUT 10/10 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-004.md)) |
+| RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | land, and, ios, web | — | RNF-PRIV-011, RNF-LANDING-COMPAT-001, RNF-I18N-010 | ADR-0003 | n/p | AUT 12/12 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-005.md)) |
 
 #### Consentimento de cookies (`consentimento-de-cookies`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-COOKIES-001 | Aviso de cookies na primeira visita | land | — | RNF-PRIV-014, RNF-LANDING-PRIV-001 | ADR-0012 | LandingInicio (estado aviso) | NI |
-| RF-LND-COOKIES-002 | Aceitar ou recusar com o mesmo esforço | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado aviso) | NI |
-| RF-LND-COOKIES-003 | Medição só depois do consentimento | land | — | RNF-OBS-009, RNF-PRIV-008, RNF-LANDING-PRIV-001, RNF-LANDING-MANUT-001 | ADR-0012, ADR-0014, ADR-0023 | LandingInicio (estado recusado) | NI |
-| RF-LND-COOKIES-004 | Rever a escolha pelo rodapé | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (painel de preferências) | NI |
-| RF-LND-COOKIES-005 | Escolha lembrada e renovada | land, web | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado preferencias) | NI |
-| RF-LND-COOKIES-006 | Landing completa sem consentimento | land | — | RNF-PRIV-014, RNF-LANDING-ESCAL-001 | — | LandingInicio (estado recusado) | NI |
+| RF-LND-COOKIES-001 | Aviso de cookies na primeira visita | land | — | RNF-PRIV-014, RNF-LANDING-PRIV-001 | ADR-0012 | LandingInicio (estado aviso) | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-001.md)) |
+| RF-LND-COOKIES-002 | Aceitar ou recusar com o mesmo esforço | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado aviso) | EA 4/4 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-002.md)) |
+| RF-LND-COOKIES-003 | Medição só depois do consentimento | land | — | RNF-OBS-009, RNF-PRIV-008, RNF-LANDING-PRIV-001, RNF-LANDING-MANUT-001 | ADR-0012, ADR-0014, ADR-0023 | LandingInicio (estado recusado) | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-003.md)) |
+| RF-LND-COOKIES-004 | Rever a escolha pelo rodapé | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (painel de preferências) | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-004.md)) |
+| RF-LND-COOKIES-005 | Escolha lembrada e renovada | land, web | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado preferencias) | AUT 6/6 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-005.md)) |
+| RF-LND-COOKIES-006 | Landing completa sem consentimento | land | — | RNF-PRIV-014, RNF-LANDING-ESCAL-001 | ADR-0012, ADR-0021 | LandingInicio (estado recusado) | EA 1/1 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-006.md)) |
 
 #### Idioma e região (`idioma-e-regiao`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-IDIOMA-001 | Todo o conteúdo em en-US e pt-BR | land | — | RNF-I18N-001, RNF-LANDING-I18N-001 | — | todas | NI |
-| RF-LND-IDIOMA-002 | Idioma da primeira visita | land | — | RNF-LANDING-I18N-001 | — | LandingInicio (estado sugestao-idioma) | NI |
-| RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | land | — | RNF-LANDING-I18N-001 | — | todas (cabeçalho e rodapé) | NI |
-| RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores | land | — | RNF-LANDING-I18N-001, RNF-LANDING-SEO-001, RNF-I18N-010 | ADR-0003 | LandingInicio | NI |
-| RF-LND-IDIOMA-005 | Idioma levado ao app | land, web | — | RNF-I18N-001 | — | LandingInicio | NI |
-| RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | land | — | RNF-I18N-003 | — | LandingInicio, LandingPrivacidade | NI |
+| RF-LND-IDIOMA-001 | Todo o conteúdo em en-US e pt-BR | land | — | RNF-I18N-001, RNF-LANDING-I18N-001 | ADR-0021, ADR-0003 | todas | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-001.md)) |
+| RF-LND-IDIOMA-002 | Idioma da primeira visita | land | — | RNF-LANDING-I18N-001 | ADR-0003 | LandingInicio (estado sugestao-idioma) | EA 5/5 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-002.md)) |
+| RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | land | — | RNF-LANDING-I18N-001 | ADR-0003 | todas (cabeçalho e rodapé) | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-003.md)) |
+| RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores | land | — | RNF-LANDING-I18N-001, RNF-LANDING-SEO-001, RNF-I18N-010 | ADR-0003 | LandingInicio | EA 4/4 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-004.md)) |
+| RF-LND-IDIOMA-005 | Idioma levado ao app | land, web | — | RNF-I18N-001 | ADR-0003, ADR-0032 | LandingInicio | AUT 2/2 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-005.md)) |
+| RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | land | — | RNF-I18N-003 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio, LandingPrivacidade | EA 2/2 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-006.md)) |
 
 #### Lista de espera (`lista-de-espera`, hipótese)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-ESPERA-001 | Modo lista de espera no lugar dos selos das lojas | land | — | RNF-LANDING-ESCAL-001 | ADR-0013 | LandingInicio (estado lista de espera) | NI |
-| RF-LND-ESPERA-002 | Inscrever o e-mail | land, espera | CMD-JoinWaitlist, EVT-WaitlistSignupRequested (catálogo `servico-lista-de-espera`) | RNF-PRIV-004, RNF-LANDING-PRIV-001 | ADR-0037 | LandingInicio (estado lista de espera) | NI |
-| RF-LND-ESPERA-003 | Informar o uso do e-mail e registrar o consentimento | land, espera | CMD-JoinWaitlist, CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupConfirmed | RNF-PRIV-001, RNF-PRIV-004, RNF-PRIV-016 | ADR-0037 | LandingInicio (estado lista de espera) | NI |
-| RF-LND-ESPERA-004 | Confirmar o e-mail | land, espera | CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupRequested, EVT-WaitlistSignupConfirmed | RNF-PRIV-004 | ADR-0037 | LandingListaDeEspera | NI |
-| RF-LND-ESPERA-005 | Sair da lista | land, espera | CMD-LeaveWaitlist, EVT-WaitlistEntryRemoved | RNF-PRIV-006 | ADR-0037 | LandingListaDeEspera | NI |
-| RF-LND-ESPERA-006 | Fim do modo lista de espera e retenção da inscrição | land, espera | nenhum (aviso de lançamento e contratos `*LaunchNotice*` reservados para requisito futuro, PQ-238) | RNF-PRIV-007 | ADR-0037 | n/p | NI |
+| RF-LND-ESPERA-001 | Modo lista de espera no lugar dos selos das lojas | land | — | RNF-LANDING-ESCAL-001 | ADR-0013 | LandingInicio (estado lista de espera) | EA 3/3 ⚠ revalidar (4) ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-001.md)) |
+| RF-LND-ESPERA-002 | Inscrever o e-mail | land, espera | CMD-JoinWaitlist, EVT-WaitlistSignupRequested (catálogo `servico-lista-de-espera`) | RNF-PRIV-004, RNF-LANDING-PRIV-001 | ADR-0037 | LandingInicio (estado lista de espera) | EA 5/5 ⚠ revalidar (5) ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-002.md)) |
+| RF-LND-ESPERA-003 | Informar o uso do e-mail e registrar o consentimento | land, espera | CMD-JoinWaitlist, CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupConfirmed | RNF-PRIV-001, RNF-PRIV-004, RNF-PRIV-016 | ADR-0037 | LandingInicio (estado lista de espera) | EA 3/3 ⚠ revalidar (5) ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-003.md)) |
+| RF-LND-ESPERA-004 | Confirmar o e-mail | land, espera | CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupRequested, EVT-WaitlistSignupConfirmed | RNF-PRIV-004 | ADR-0037 | LandingListaDeEspera | EA 3/3 ⚠ revalidar (4) ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-004.md)) |
+| RF-LND-ESPERA-005 | Sair da lista | land, espera | CMD-LeaveWaitlist, EVT-WaitlistEntryRemoved | RNF-PRIV-006 | ADR-0037 | LandingListaDeEspera | EA 2/2 ⚠ revalidar (4) ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-005.md)) |
+| RF-LND-ESPERA-006 | Fim do modo lista de espera e retenção da inscrição | land, espera | nenhum (aviso de lançamento e contratos `*LaunchNotice*` reservados para requisito futuro, PQ-238) | RNF-PRIV-007 | ADR-0037 | n/p | EA 4/4 ⚠ revalidar (4) ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-006.md)) |
 
 #### Página não encontrada (`pagina-nao-encontrada`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-INEXISTENTE-001 | Página 404 própria com caminhos de volta | land | — | RNF-LANDING-COMPAT-001, RNF-LANDING-SEO-001 | ADR-0003 | Landing404 | NI |
-| RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | land, web | QRY-GetInvitePreview (na página de convite, RF-IDF-CONVITE-004) | RNF-LANDING-COMPAT-001 | ADR-0003, ADR-0023 | Landing404 | NI |
+| RF-LND-INEXISTENTE-001 | Página 404 própria com caminhos de volta | land | — | RNF-LANDING-COMPAT-001, RNF-LANDING-SEO-001 | ADR-0003 | Landing404 | EA 3/3 ⚠ revalidar (1) ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-001.md)) |
+| RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | land, web | QRY-GetInvitePreview (na página de convite, RF-IDF-CONVITE-004) | RNF-LANDING-COMPAT-001 | ADR-0003, ADR-0023 | Landing404 | EA 3/4 ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-002.md)) |
 
 ### 1.7 Início (`RF-INI-*`)
 
@@ -435,20 +435,20 @@ O Início não tem contrato próprio: cada cartão usa as consultas do módulo d
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | — | n/p | NI |
-| RF-INI-PASSOS-002 | Passo feito some da lista | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | — | n/p | NI |
-| RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | — | RNF-USAB-010 | — | n/p | NI |
+| RF-INI-PASSOS-001 | Sugerir os primeiros passos | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | ADR-0042 | n/p | NI |
+| RF-INI-PASSOS-002 | Passo feito some da lista | apps | — (consultas dos módulos 01, 02 e 04) | RNF-USAB-010 | ADR-0042 | n/p | NI |
+| RF-INI-PASSOS-003 | Dispensar os primeiros passos | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
 
 #### Resumo do dia (`resumo-do-dia`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | — | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | apps | pendente (cat. ali) | RNF-USAB-011 | — | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-003 | Próxima refeição da família | apps | pendente (cat. ali) | RNF-DESEMP-001 | — | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | pendente (cat. sau) | RNF-DESEMP-001 | — | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | — | P0 Main.dc.html | NI |
-| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | — | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-001 | Saudação com o nome e a data | apps | QRY-GetMyContext | RNF-I18N-010 | ADR-0042, ADR-0015 | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-002 | Pilha de avisos que pedem ação | apps | pendente (cat. ali) | RNF-USAB-011 | ADR-0042 | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-003 | Próxima refeição da família | apps | pendente (cat. ali) | RNF-DESEMP-001 | ADR-0042 | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-004 | Próximo treino de quem está usando | apps | pendente (cat. sau) | RNF-DESEMP-001 | ADR-0042 | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-005 | Atalho para o assistente | apps | — | RNF-USAB-012 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | P0 Main.dc.html | NI |
+| RF-INI-RESUMO-006 | Sem módulos "em breve" no app | apps | — | — | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | P0 Main.dc.html | NI |
 | RF-INI-RESUMO-007 | Carregamento, erro e sem conexão | apps | — | RNF-USAB-011, RNF-DISP-007 | ADR-0042 | n/p | NI |
 | RF-INI-RESUMO-008 | Layout por tamanho de tela | apps | — | RNF-USAB-007, RNF-COMPAT-004 | ADR-0028 | n/p | NI |
 
@@ -456,9 +456,9 @@ O Início não tem contrato próprio: cada cartão usa as consultas do módulo d
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-INI-ATALHO-001 | Atalhos no Início | apps | — | RNF-USAB-010 | — | n/p | NI |
+| RF-INI-ATALHO-001 | Atalhos no Início | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
 | RF-INI-ATALHO-002 | Escolher os atalhos junto com a navegação | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
-| RF-INI-ATALHO-003 | Atalhos padrão | apps | — | RNF-USAB-010 | — | n/p | NI |
+| RF-INI-ATALHO-003 | Atalhos padrão | apps | — | RNF-USAB-010 | ADR-0042 | n/p | NI |
 
 ## 2. RNF de sistema → forma de verificação → ferramenta/pipeline
 

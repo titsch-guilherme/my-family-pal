@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-CONVITE-003-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-003
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: 09648c2544767e5c
-atualizado: 2026-12-08
+base: 2db5dea43e4f5ebc
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-003 · web-app — Membro pendente após compartilhar
@@ -73,6 +73,33 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TabBar | [TabBar/web-app.md](../../../00-design-system/TabBar/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
 
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Familia | `mfp-action-dock` | `with-tabbar` | `ActionDock` | ✓ |
+| Familia | `mfp-avatar` | `tone-` | `Avatar` | ✓ |
+| Familia | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
+| Familia | `mfp-button` | `lg`, `primary`, `text` | `Button` | ✓ |
+| Familia | `mfp-dialog` | — | `Dialog` | ✓ |
+| Familia | `mfp-field` | — | `Field` | ✓ |
+| Familia | `mfp-icon-button` | — | `IconButton` | ✓ |
+| Familia | `mfp-list-item` | — | `ListItem` | ✓ |
+| Familia | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| Familia | `mfp-progress` | `indeterminate` | `ProgressBar` | ✓ |
+| Familia | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| Familia | `mfp-tab-bar` | — | `TabBar` | ✓ |
+| Familia | `mfp-top-bar` | `large` | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `familia-admin` | Familia `admin` | compact, medium, expanded, large | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
+| `pendente-valido` | MembroPendente `valido` | compact | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
+
 **Fluxos:** [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md).
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -101,7 +128,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-003.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-CONVITE-003 --componentes id-fam,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-IDF-CONVITE-003.md](../../../../06-qualidade/validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-003.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-CONVITE-003 --componentes id-fam,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -116,12 +143,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-004` | `81931f5f10babfea` |
 | Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` |
 | Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `89ce610bb419de8f` |
-| Tela | `identidade-e-familia/Familia` | `10c217d27ca396e3` |
+| Tela | `identidade-e-familia/Familia` | `15eae8104de9b7f2` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -144,3 +171,8 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-09 | status a fazer → em implementação |  |
+| 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Familia` (10c217d2→15eae810) |
+| 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | status em implementação → implementada |  |

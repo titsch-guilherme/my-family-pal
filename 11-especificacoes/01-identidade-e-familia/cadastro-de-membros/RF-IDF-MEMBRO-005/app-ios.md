@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-MEMBRO-005-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 513813300ef272b4
-atualizado: 2026-12-08
+base: faad271c5ab9e376
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-MEMBRO-005 · app-ios — Uso do app pelo dependente com conta vinculada
@@ -68,6 +68,41 @@ Sem contrato próprio. Matriz: autorização `dependent` em todos os contratos.
 | TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
 | TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
 
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| InicioDependente | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| InicioDependente | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `MfpAvatar` | ✓ |
+| InicioDependente | `mfp-badge` | `info` | `MfpBadge` | ✓ |
+| InicioDependente | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| InicioDependente | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `MfpButton` | ✓ |
+| InicioDependente | `mfp-card` | — | `MfpCard` | ✓ |
+| InicioDependente | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| InicioDependente | `mfp-field` | `unit` | `MfpField` | ✓ |
+| InicioDependente | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| InicioDependente | `mfp-list-item` | `compact` | `MfpListItem` | ✓ |
+| InicioDependente | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| InicioDependente | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| InicioDependente | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| InicioDependente | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- InicioDependente: `.ini-grid`: gap 16px
+- InicioDependente: `.ini-macros`: gap 8px · margin-top 12px
+- InicioDependente: `.ini-macro`: border 1px solid var(--mfp-border-default) · border-radius 12px · padding 10px
+- InicioDependente: `.ini-macro strong`: font 600 18px/1.2 "DM Sans"
+- InicioDependente: `.ini-macro span`: font 400 12px/1.3 "DM Sans"
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-020** (2026-12-12): A tela InicioDependente fica para o módulo 07-inicio e será construída e capturada na implementação do Início. No módulo 01, o RF-IDF-MEMBRO-005 sai na auditoria como "adiado (DEC-020)": não bloqueia o gate e não conta como completo nem como parcial. Specs, registro e testes do RF continuam valendo. Retomar no iníci…
+
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
 ## 5. Regras de negócio
@@ -97,7 +132,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-005.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-MEMBRO-005 --componentes id-fam,and,ios`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-IDF-MEMBRO-005.md](../../../../06-qualidade/validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-005.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-MEMBRO-005 --componentes id-fam,and,ios`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -121,7 +156,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -141,3 +176,8 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-09 | status a fazer → em implementação |  |
+| 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1) |
+| 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | status em implementação → implementada |  |

@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+name: abrir a aba Família
+---
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 20000
+- tapOn: "Família"
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 15000

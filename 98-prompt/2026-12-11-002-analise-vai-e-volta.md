@@ -21,3 +21,13 @@ Em seguida:
 Depois de ler a análise, o responsável escreveu (implementação, iteração 29):
 
 > pode seguir com as melhorias propostas
+
+Depois, sobre os itens que dependiam da branch de integração do módulo 01 (iteração 30):
+
+> pode fazer uma branch temporaria juntando as 2 changes para garantir o funcionamento ?
+
+> da pra implementar o (BKL-007 a 014 e 016) nessas branch?
+
+E, à proposta de fazer só os itens que não mexem em telas aprovadas, num PR contra a integração:
+
+> sim

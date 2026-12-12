@@ -10,7 +10,7 @@ public struct FoodsPlaceholderView: View {
         MfpCard {
             VStack(alignment: .leading, spacing: MfpSpace.s2) {
                 Text(title).font(MfpFont.h2).foregroundStyle(MfpColor.textPrimary)
-                Text("Catálogo de alimentos e macros por membro.").font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
+                Text(T.foodsPlaceholderBody).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
             }
         }
         .padding(MfpSpace.s4)

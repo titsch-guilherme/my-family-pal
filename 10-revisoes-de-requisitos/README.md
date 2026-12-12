@@ -28,6 +28,8 @@ python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registra
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir   <modulo> [--propagar --confirmado-por "…"]   # aprovados alterados depois
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py rebasear  <modulo> [--rev HEAD] [--aplicar]   # migra hashes registrados após mudar a normalização do hash (simula sem --aplicar)
 python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py coletar   <modulo>   # inventário + auditoria em JSON
+python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py consolidar <modulo> [--saida <arquivo.html>]   # todos os itens + histórico de decisões, só leitura
+python3 -I 10-revisoes-de-requisitos/_ferramentas/empacotar_standalone.py <relatorio.html> <saida.html>   # um só HTML, abre sem servidor e sem internet
 ```
 
 `<modulo>` aceita `01-identidade-e-familia`, `identidade-e-familia`, `01` ou a sigla (`IDF`).
@@ -71,7 +73,7 @@ Sem nenhuma verificação em **falta** (os avisos não bloqueiam). Critérios do
 | | Componentes aprovados | Componente de alguma tela fora de `3-aprovado/` |
 | | Layouts por tamanho de tela | Alguma tela do RF não declara, na linha "Tamanhos de tela" do README, os quatro tamanhos de referência (`compact` celular, `medium` foldable, `expanded` tablet, `large` web; [`adaptatividade.md` §3.6](../05-design/design-system/adaptatividade.md)) |
 
-Avisos: RF sem regra de negócio, não citado no uso via assistente, RNF não encontrado, fluxo ausente ou não aprovado.
+Avisos: RF sem regra de negócio, não citado no uso via assistente, RNF não encontrado, fluxo ausente ou não aprovado, RF sem ADR na matriz. Quando ficou decidido que nenhum ADR se aplica ao RF, a coluna ADR da matriz traz `n/a (decidido em AAAA-MM-DD, <rodada>)` e a verificação fica como "não se aplica", sem aviso (rodadas de ligação RF → ADR em [`_ligacoes-adr/`](_ligacoes-adr/), geradas por `_ligacoes-adr/_ferramentas/gerar.py`).
 
 ## Ciclo de uma rodada de revisão
 
@@ -98,6 +100,15 @@ A página de revisão só pede decisão do que ainda não tem. Um item **não pe
 | Pergunta em aberto | Marcada como decidida no README do módulo (`decidido em …`), sugestão aprovada numa rodada, ou rejeitada com a resposta no feedback (a decisão está tomada; falta registrá-la no módulo e ajustar os RFs) |
 
 Esses itens aparecem, em cada seção, numa lista recolhida **"Já aprovados ou decididos"**, com o status e onde foram decididos (rodada e módulo), sem os botões de decisão; não entram no progresso nem no `decisoes.json`. Um item volta a pedir decisão se o conteúdo mudar depois da aprovação (aprovação invalidada, abaixo) ou se foi rejeitado e ainda não foi refeito. Na auditoria, a pergunta decidida no feedback continua bloqueando os RFs que ainda trazem `[sugestão XXX-P-NN]`, com a situação "decidida na rodada …; falta registrar no módulo".
+
+## Requisito mais novo que a tela aprovada
+
+A tela (ou fluxo) aprovada não muda quando muda um RF que ela cita, mas fica **a atualizar**: a auditoria lista o par tela × RF na seção "Telas a atualizar" e na saída do `auditar`. Isso acontece quando:
+
+- **o RF mudou depois da aprovação da tela:** ao registrar uma tela ou um fluxo aprovado, `registrar` grava em `estado.json` (`rfs_hash`) o hash de cada RF citado, como estava na página da rodada;
+- **o RF foi aprovado numa rodada posterior à da tela** (aprovações antigas, sem `rfs_hash`).
+
+A regra do responsável é que **o protótipo muda** (DEC-003 em [`decisoes-de-implementacao.md`](../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md)): a skill `/sincronizar-prototipo` atualiza a tela uma vez, para as três plataformas, e a leva à próxima rodada junto com o RF. Origem: atrito A1 da [análise de 2026-12-11](../08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md), BKL-007.
 
 ## Item aprovado que muda: a aprovação é invalidada
 

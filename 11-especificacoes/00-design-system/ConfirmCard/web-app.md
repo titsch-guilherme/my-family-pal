@@ -29,6 +29,15 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-confirm-card`: width 100% · max-width 88% · gap 12px · padding 16px · border 1.5px solid var(--mfp-border-control) · border-radius 16px
+- `.mfp-confirm-card__header`: gap 8px · font 700 12px/1.3 "DM Sans" · margin 0
+- `.mfp-confirm-card__title`: font 700 17px/1.3 "DM Sans" · margin 0
+- `.mfp-confirm-card__details`: gap 4px 12px · margin 0 · font 400 14px/1.45 "DM Sans"
+- `.mfp-confirm-card__actor`: gap 8px · padding 8px 10px · border-radius 12px · font 400 13px/1.4 "DM Sans"
+- `.mfp-confirm-card__actions`: gap 8px
+
 ## 3. Quem depende
 
 - **Telas:** LandingInicio.

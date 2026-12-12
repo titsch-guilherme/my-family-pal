@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-11-r07",
+  "gerado_em": "2026-12-11T18:00:02",
+  "exportado_em": "2026-12-11T23:02:54.819Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "TELA:identidade-e-familia/PerfilAdulto": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "232bcbdb262361a0",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/PerfilAdulto",
+      "titulo": "7. Perfil de adulto (de outro e o próprio)"
+    }
+  }
+}

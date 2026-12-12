@@ -17,10 +17,10 @@ Requisito: [RF-LND-LEGAL-001](../../../../01-requisitos-funcionais/06-landing-pa
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
-| `landing-page` | [landing-page.md](landing-page.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
+| `landing-page` | [landing-page.md](landing-page.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

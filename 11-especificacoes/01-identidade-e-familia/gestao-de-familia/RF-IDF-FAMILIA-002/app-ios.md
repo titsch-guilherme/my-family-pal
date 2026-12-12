@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-FAMILIA-002-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-FAMILIA-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 7864f55b36604e94
-atualizado: 2026-12-08
+base: 233bf42405b131e1
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-FAMILIA-002 · app-ios — Tela Família (gerenciar membros)
@@ -55,7 +55,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [Familia](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/README.md) | `admin`, `membro`, `carregando`, `aposCompartilhar`, `renomear` | compact, medium, expanded, large | [Familia.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html) | 3-aprovado |
-| [FamiliaAdaptativa](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md) | `nenhum`, `guilherme`, `marina`, `pedro`, `ana`, `lia` | compact, medium, expanded, large | [FamiliaAdaptativa.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html) | 3-aprovado |
+| [FamiliaAdaptativa](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md) | `nenhum`, `guilherme`, `marina`, `pedro`, `ana`, `lia`, `renomear` | compact, medium, expanded, large | [FamiliaAdaptativa.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -78,7 +78,69 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
 | TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
 
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Familia | `mfp-action-dock` | `with-tabbar` | `MfpActionDock` | ✓ |
+| Familia | `mfp-avatar` | `tone-` | `MfpAvatar` | ✓ |
+| Familia | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
+| Familia | `mfp-button` | `lg`, `primary`, `text` | `MfpButton` | ✓ |
+| Familia | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| Familia | `mfp-field` | — | `MfpField` | ✓ |
+| Familia | `mfp-icon-button` | — | `MfpIconButton` | ✓ |
+| Familia | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| Familia | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Familia | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
+| Familia | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Familia | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| Familia | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| FamiliaAdaptativa | `mfp-action-dock` | `with-tabbar` | `MfpActionDock` | ✓ |
+| FamiliaAdaptativa | `mfp-avatar` | `sm`, `tone-`, `tone-1` | `MfpAvatar` | ✓ |
+| FamiliaAdaptativa | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
+| FamiliaAdaptativa | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
+| FamiliaAdaptativa | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| FamiliaAdaptativa | `mfp-card` | — | `MfpCard` | ✓ |
+| FamiliaAdaptativa | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| FamiliaAdaptativa | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| FamiliaAdaptativa | `mfp-field` | — | `MfpField` | ✓ |
+| FamiliaAdaptativa | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| FamiliaAdaptativa | `mfp-list-detail` | — | `NavigationSplitView (SwiftUI)` | falta |
+| FamiliaAdaptativa | `mfp-list-item` | `compact` | `MfpListItem` | ✓ |
+| FamiliaAdaptativa | `mfp-nav-rail` | — | `MfpNavRail` | ✓ |
+| FamiliaAdaptativa | `mfp-segmented` | — | `MfpSegmented` | falta |
+| FamiliaAdaptativa | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| FamiliaAdaptativa | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- FamiliaAdaptativa: `.ad-root`: width 100% · height 100vh
+- FamiliaAdaptativa: `.ad-shell`: height 100vh
+- FamiliaAdaptativa: `.ad-root .proto-dock--floating`: width min(360px, calc(100% - 32px))
+- FamiliaAdaptativa: `.ad-main`: min-width 0 · min-height 0
+- FamiliaAdaptativa: `.ad-panes`: min-height 0 · padding 8px 16px 24px
+- FamiliaAdaptativa: `.ad-detail`: gap 16px · max-width 1040px
+- FamiliaAdaptativa: `.ad-panes` (min-width: 600px): padding-inline 24px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `familia-admin` | Familia `admin` | compact | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
+
 **Fluxos:** [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-002** (2026-12-11): Família e perfis de membro em `expanded` e `large` (tablet e web) seguem o **FamiliaAdaptativa** (lista à esquerda, perfil à direita, gaveta da navegação no `large`), e a auditoria compara esses tamanhos com ele. As telas avulsas (PerfilAdulto, MembroPendente, Dependente) valem para `compact` e `medium`
+- **DEC-006** (2026-12-11): (a) A captura da folha nativa de compartilhar é só evidência (`so_evidencia`), sem nota; (b) na lista-detalhe, o app segue o FamiliaAdaptativa e usa "Sem conta", que é o texto do catálogo; (c) as margens de 36/32 pt das telas de entrada contam a partir da borda da tela, sem somar a área segura; (d) o PerfilAdulto ga… _(vigente; (c) substituída por DEC-014)_
+- **DEC-007** (2026-12-11): Renomear a família também no tablet: um lápis na TopBar do FamiliaAdaptativa abre o diálogo "Nome da família" (reaprovação pendente). iOS e Android seguem corrigindo até 95%
+- **DEC-012** (2026-12-11): Entre adultos da família, as informações (inclusive medidas) são sempre visíveis e editáveis: o texto de privacidade do FamiliaAdaptativa segue o PerfilAdulto e o catálogo
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-015** (2026-12-11): Nos protótipos: a seta de "Personalizar navegação" fica na mesma linha (PerfilAdulto e FamiliaAdaptativa), o PerfilAdulto ganha o estado `confirmarSairContaUltimoAdmin` e os e-mails de exemplo usam `example.test`, como no seed dos apps
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -107,7 +169,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-FAMILIA-002 --componentes id-fam,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-IDF-FAMILIA-002.md](../../../../06-qualidade/validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-FAMILIA-002 --componentes id-fam,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -124,8 +186,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/family/queries/GetFamily.v1.json` | `0cb02caa6deee1dc` |
 | Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` |
 | Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `89ce610bb419de8f` |
-| Tela | `identidade-e-familia/Familia` | `10c217d27ca396e3` |
-| Tela | `identidade-e-familia/FamiliaAdaptativa` | `0606af764058dbcd` |
+| Tela | `identidade-e-familia/Familia` | `15eae8104de9b7f2` |
+| Tela | `identidade-e-familia/FamiliaAdaptativa` | `bfade68c94e1a078` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -133,7 +195,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -156,3 +218,9 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-09 | status a fazer → implementada |  |
+| 2026-12-09 | status implementada → implementada |  |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Familia` (10c217d2→15eae810); Tela `identidade-e-familia/FamiliaAdaptativa` (0606af76→95474cac) |
+| 2026-12-10 | status a atualizar → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/FamiliaAdaptativa` (95474cac→bfade68c) |
+| 2026-12-11 | status a atualizar → implementada |  |

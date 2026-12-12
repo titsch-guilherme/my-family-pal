@@ -1,24 +1,39 @@
-import { Button, Card } from '@mfp/ui';
+import { Avatar, Banner, BrandLogo, Button, EmptyState, ProgressBar, StoreBadge, avatarToneFor } from '@mfp/ui';
+import { legalHref, localizePath, type SiteLocale } from '@mfp/web-navigation';
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import type { InvitePreviewResult } from '../../../application/get-invite-preview.ts';
-import { parseInviteToken } from '../../../domain/invite-token.ts';
-import { useGetInvitePreview } from '../../../di/invite-context.tsx';
-import { canonicalInviteUrl, IOS_APP_STORE_URL, playStoreUrl, webAcceptPath } from './store-links.ts';
+import { detectInvitePlatform, planInvite, type InvitePlatform } from '../../../domain/invite-plan.ts';
+import { parseInviteToken, type InviteToken } from '../../../domain/invite-token.ts';
+import { useInviteFallback } from '../../../di/invite-context.tsx';
+import { webAcceptPath } from './store-links.ts';
+import { INVITE_TEXTS, type InviteTexts } from './texts.ts';
 
 type ViewState = { readonly state: 'loading' } | InvitePreviewResult;
 
 /**
- * Fallback do convite (ADR-0023). O HTML pré-renderizado é o estado `loading`; o token só é lido no cliente,
- * depois da hidratação (o shell é o mesmo para qualquer token). O token nunca vai para telemetria.
+ * `my-family-pal.com/invite/{token}` opened without the app (ADR-0023, screen ConviteWeb, RF-IDF-CONVITE-004).
+ * The pre-rendered HTML is the loading state; the token, the device and the language are read on the client after
+ * hydration (the shell is the same for any token). The token never goes to telemetry.
  */
 export function InvitePage() {
   const { token: rawToken } = useParams();
-  const getPreview = useGetInvitePreview();
+  const { getPreview, storeListings, resolveLocale } = useInviteFallback();
   const telemetry = useTelemetry();
   const [view, setView] = useState<ViewState>({ state: 'loading' });
+  const [attempt, setAttempt] = useState(0);
+  const [locale, setLocale] = useState<SiteLocale>('en-US');
+  const [platform, setPlatform] = useState<InvitePlatform>('other');
   const token = parseInviteToken(rawToken);
+  const t = INVITE_TEXTS[locale];
+
+  useEffect(() => {
+    const chosen = resolveLocale();
+    setLocale(chosen);
+    setPlatform(detectInvitePlatform(globalThis.navigator?.userAgent));
+    document.documentElement.lang = chosen;
+  }, [resolveLocale]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -30,58 +45,112 @@ export function InvitePage() {
       })
       .catch(() => undefined);
     return () => controller.abort();
-  }, [rawToken, getPreview, telemetry]);
+  }, [rawToken, getPreview, telemetry, attempt]);
 
   return (
-    <section className="lp-section lp-narrow" aria-labelledby="invite-title" aria-live="polite" aria-busy={view.state === 'loading'}>
-      <h1 id="invite-title" className="mfp-text-display">
-        {view.state === 'valid' ? 'Você foi convidado' : 'Convite para o My Family Pal'}
-      </h1>
-      {view.state === 'loading' ? <p className="mfp-text-body mfp-text-secondary">Verificando o convite…</p> : null}
-      {view.state === 'valid' ? <ValidInvite preview={view} token={token} /> : null}
-      {view.state === 'unavailable' ? (
-        <Card variant="outlined" title="Este convite não está disponível">
-          <p className="mfp-text-body">
-            O convite pode ter expirado, já ter sido usado ou ter sido cancelado. Peça a quem convidou que envie um novo link.
-          </p>
-        </Card>
+    <section className="lp-invite" aria-live="polite" aria-busy={view.state === 'loading'}>
+      <div className="lp-invite__brand">
+        <BrandLogo />
+      </div>
+      {view.state === 'loading' ? (
+        <>
+          <h1 className="mfp-text-h1">{t.pageTitle}</h1>
+          <ProgressBar label={t.loading} caption={`${t.loading}…`} />
+        </>
+      ) : null}
+      {view.state === 'valid' && token ? <ValidInvite preview={view} token={token} t={t} platform={platform} storeListings={storeListings} /> : null}
+      {view.state === 'unavailable' || (view.state === 'valid' && !token) ? (
+        <EmptyState
+          tone="danger"
+          illustration={<BrokenLinkIcon />}
+          title={t.unavailableTitle}
+          body={t.unavailableBody}
+          actions={
+            <a className="mfp-button mfp-button--outline mfp-button--block" href={localizePath('/', locale)}>
+              {t.discover}
+            </a>
+          }
+        />
       ) : null}
       {view.state === 'error' ? (
-        <Card variant="outlined" title="Não foi possível verificar o convite agora">
-          <p className="mfp-text-body">Confira sua conexão e tente novamente.</p>
-          <Button variant="outline" onClick={() => window.location.reload()}>
-            Tentar de novo
-          </Button>
-        </Card>
+        <EmptyState
+          tone="danger"
+          illustration={<OfflineIcon />}
+          title={t.errorTitle}
+          body={t.errorBody}
+          actions={
+            <Button variant="outline" block onClick={() => setAttempt((n) => n + 1)}>
+              {t.retry}
+            </Button>
+          }
+        />
       ) : null}
+      <p className="mfp-text-caption mfp-text-secondary lp-invite__legal">
+        <a className="mfp-link" href={legalHref('terms', locale)}>
+          {t.terms}
+        </a>
+        {' · '}
+        <a className="mfp-link" href={legalHref('privacy', locale)}>
+          {t.privacy}
+        </a>
+      </p>
     </section>
   );
 }
 
-function ValidInvite({ preview, token }: { readonly preview: Extract<InvitePreviewResult, { state: 'valid' }>; readonly token: ReturnType<typeof parseInviteToken> }) {
-  if (!token) return null;
-  const greeting = preview.invitedName ? `${preview.invitedName}, ` : '';
+interface ValidInviteProps {
+  readonly preview: Extract<InvitePreviewResult, { state: 'valid' }>;
+  readonly token: InviteToken;
+  readonly t: InviteTexts;
+  readonly platform: InvitePlatform;
+  readonly storeListings: Parameters<typeof planInvite>[1];
+}
+
+function ValidInvite({ preview, token, t, platform, storeListings }: ValidInviteProps) {
+  const plan = planInvite(platform, storeListings, token);
+  const lead = preview.invitedName ? t.leadNamed(preview.invitedName) : null;
   return (
-    <div className="mfp-stack">
-      <p className="mfp-text-body">
-        {greeting}
-        {preview.inviterFirstName} convidou você para a família <strong>{preview.familyName}</strong> no My Family Pal.
-      </p>
-      <p className="mfp-text-body mfp-text-secondary">Escolha como continuar:</p>
+    <>
+      <div className="lp-invite__hero">
+        <span className="mfp-avatar-stack" aria-hidden="true">
+          <Avatar name={preview.inviterFirstName} size="xl" tone={avatarToneFor(preview.inviterFirstName)} />
+          <Avatar name="?" size="xl" placeholder />
+        </span>
+        <div>
+          <p className="mfp-text-label mfp-text-secondary">{t.overline(preview.inviterFirstName)}</p>
+          <h1 className="mfp-text-h1">{t.title(preview.inviterFirstName)}</h1>
+          <p className="mfp-text-body mfp-text-secondary">
+            {lead ? (
+              <>
+                {lead[0]}
+                <strong className="lp-strong">{lead[1]}</strong>
+                {lead[2]}
+              </>
+            ) : (
+              t.lead
+            )}
+          </p>
+        </div>
+      </div>
       <div className="mfp-stack">
-        <a className="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" href={playStoreUrl(token)} rel="noreferrer noopener">
-          Instalar no Android
-        </a>
-        <a className="mfp-button mfp-button--primary mfp-button--lg mfp-button--block" href={IOS_APP_STORE_URL} rel="noreferrer noopener">
-          Instalar no iPhone
-        </a>
-        <a className="mfp-button mfp-button--outline mfp-button--lg mfp-button--block" href={canonicalInviteUrl(window.location.origin, token)}>
-          Já instalei, abrir convite no app
-        </a>
-        <a className="mfp-button mfp-button--text mfp-button--block" href={webAcceptPath(token)}>
-          Aceitar pela web
+        {plan.store ? <StoreBadge store={plan.store.id} href={plan.store.href} small={t.store[plan.store.id].small} ariaLabel={t.store[plan.store.id].ariaLabel} /> : null}
+        <a className={`mfp-button mfp-button--${plan.webIsPrimary ? 'primary' : 'outline'} mfp-button--lg mfp-button--block`} href={webAcceptPath(token)}>
+          {t.web}
         </a>
       </div>
-    </div>
+      <Banner tone="info">{plan.openOnPhoneHint ? t.openOnPhone : t.installedHint}</Banner>
+    </>
   );
 }
+
+const BrokenLinkIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1M4 4l16 16" />
+  </svg>
+);
+
+const OfflineIcon = () => (
+  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+    <path d="M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 10.7 5M5 12.5a10 10 0 0 1 3-1.9M19 12.5a10 10 0 0 0-2.6-1.7M8.5 16.1a5 5 0 0 1 7 0M12 20h.01M3 3l18 18" />
+  </svg>
+);

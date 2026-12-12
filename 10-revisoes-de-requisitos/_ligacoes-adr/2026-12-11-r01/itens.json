@@ -1,0 +1,430 @@
+{
+  "modulo": "_ligacoes-adr",
+  "rodada": "2026-12-11-r01",
+  "gerado_em": "2026-12-11T11:16:22",
+  "itens": {
+    "LIG:RF-APP-NAV-006": {
+      "tipo": "LIG",
+      "id": "RF-APP-NAV-006",
+      "titulo": "Selo de atenção num destino",
+      "hash": "ed2ede14b431429b",
+      "modulo": "00-compartilhado",
+      "adrs": [
+        "ADR-0028",
+        "ADR-0026"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-APP-NAV-008": {
+      "tipo": "LIG",
+      "id": "RF-APP-NAV-008",
+      "titulo": "Mesma navegação para o dependente",
+      "hash": "62983424ea3c1120",
+      "modulo": "00-compartilhado",
+      "adrs": [
+        "ADR-0028",
+        "ADR-0015"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-IDF-MEMBRO-007": {
+      "tipo": "LIG",
+      "id": "RF-IDF-MEMBRO-007",
+      "titulo": "Converter perfil de dependente em adulto",
+      "hash": "db36e05910148fbb",
+      "modulo": "01-identidade-e-familia",
+      "adrs": [
+        "ADR-0018",
+        "ADR-0015"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-ALI-CARDAPIO-009": {
+      "tipo": "LIG",
+      "id": "RF-ALI-CARDAPIO-009",
+      "titulo": "Avisos quando não é possível atender as metas",
+      "hash": "960ee9a2411b0c66",
+      "modulo": "02-alimentacao",
+      "adrs": [
+        "ADR-0018",
+        "ADR-0017"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-SAU-EXECUCAO-004": {
+      "tipo": "LIG",
+      "id": "RF-SAU-EXECUCAO-004",
+      "titulo": "Timer de descanso",
+      "hash": "ba38f55053136f82",
+      "modulo": "03-saude-e-exercicios",
+      "adrs": [
+        "ADR-0039",
+        "ADR-0040"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-SAU-EXECUCAO-005": {
+      "tipo": "LIG",
+      "id": "RF-SAU-EXECUCAO-005",
+      "titulo": "Navegar, trocar, adicionar e pular exercícios durante a sessão",
+      "hash": "7bb66cc380913e72",
+      "modulo": "03-saude-e-exercicios",
+      "adrs": [
+        "ADR-0018",
+        "ADR-0038"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-SAU-PROGRESSO-005": {
+      "tipo": "LIG",
+      "id": "RF-SAU-PROGRESSO-005",
+      "titulo": "Registrar medida sem objetivo",
+      "hash": "40bfbaa618d38e9f",
+      "modulo": "03-saude-e-exercicios",
+      "adrs": [
+        "ADR-0018",
+        "ADR-0019"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-SAU-PROGRESSO-008": {
+      "tipo": "LIG",
+      "id": "RF-SAU-PROGRESSO-008",
+      "titulo": "Gordura corporal estimada pelas dobras",
+      "hash": "fe3019d3f5f9799b",
+      "modulo": "03-saude-e-exercicios",
+      "adrs": [
+        "ADR-0018",
+        "ADR-0019"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-LND-COOKIES-006": {
+      "tipo": "LIG",
+      "id": "RF-LND-COOKIES-006",
+      "titulo": "Landing completa sem consentimento",
+      "hash": "20d29ef16ddd1f54",
+      "modulo": "06-landing-page",
+      "adrs": [
+        "ADR-0012",
+        "ADR-0021"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-LND-LEGAL-001": {
+      "tipo": "LIG",
+      "id": "RF-LND-LEGAL-001",
+      "titulo": "Política de privacidade pública",
+      "hash": "949a4076f47e3e16",
+      "modulo": "06-landing-page",
+      "adrs": [
+        "ADR-0021",
+        "ADR-0003"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-LND-LEGAL-002": {
+      "tipo": "LIG",
+      "id": "RF-LND-LEGAL-002",
+      "titulo": "Termos de uso públicos",
+      "hash": "477ce034d08b56b7",
+      "modulo": "06-landing-page",
+      "adrs": [
+        "ADR-0021",
+        "ADR-0003"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-LND-LEGAL-003": {
+      "tipo": "LIG",
+      "id": "RF-LND-LEGAL-003",
+      "titulo": "Versão e data de vigência dos textos legais",
+      "hash": "50730f2c89001436",
+      "modulo": "06-landing-page",
+      "adrs": [
+        "ADR-0021",
+        "ADR-0018"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-LND-IDIOMA-001": {
+      "tipo": "LIG",
+      "id": "RF-LND-IDIOMA-001",
+      "titulo": "Todo o conteúdo em en-US e pt-BR",
+      "hash": "e729c62d09979cc5",
+      "modulo": "06-landing-page",
+      "adrs": [
+        "ADR-0021",
+        "ADR-0003"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-LND-IDIOMA-002": {
+      "tipo": "LIG",
+      "id": "RF-LND-IDIOMA-002",
+      "titulo": "Idioma da primeira visita",
+      "hash": "5ff2789c81009abe",
+      "modulo": "06-landing-page",
+      "adrs": [
+        "ADR-0003"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-LND-IDIOMA-003": {
+      "tipo": "LIG",
+      "id": "RF-LND-IDIOMA-003",
+      "titulo": "Trocar o idioma na mesma página",
+      "hash": "a3e966a8e67fb75e",
+      "modulo": "06-landing-page",
+      "adrs": [
+        "ADR-0003"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-LND-IDIOMA-005": {
+      "tipo": "LIG",
+      "id": "RF-LND-IDIOMA-005",
+      "titulo": "Idioma levado ao app",
+      "hash": "4b5b9bdbb6472bee",
+      "modulo": "06-landing-page",
+      "adrs": [
+        "ADR-0003",
+        "ADR-0032"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-LND-IDIOMA-006": {
+      "tipo": "LIG",
+      "id": "RF-LND-IDIOMA-006",
+      "titulo": "Selos das lojas e formatos por idioma",
+      "hash": "40181cfc4329da09",
+      "modulo": "06-landing-page",
+      "adrs": [],
+      "nenhum": "Regra de conteúdo e de marca das lojas (selos e formato de datas por idioma); nenhuma decisão de arquitetura está envolvida."
+    },
+    "LIG:RF-LND-INICIO-004": {
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-004",
+      "titulo": "Como funciona em 3 passos",
+      "hash": "85d6197dee3491ca",
+      "modulo": "06-landing-page",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial da página inicial; a arquitetura da página já está nos RF-LND-INICIO-001 a 003."
+    },
+    "LIG:RF-LND-INICIO-005": {
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-005",
+      "titulo": "Módulos do produto",
+      "hash": "22d15812b1d748d7",
+      "modulo": "06-landing-page",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial (módulos do produto)."
+    },
+    "LIG:RF-LND-INICIO-007": {
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-007",
+      "titulo": "Privacidade e dependentes",
+      "hash": "4a957536f5c51634",
+      "modulo": "06-landing-page",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo sobre privacidade; as obrigações vêm dos RNF de privacidade, não de um ADR."
+    },
+    "LIG:RF-LND-INICIO-008": {
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-008",
+      "titulo": "Em breve: módulos futuros",
+      "hash": "8e729de606a4212b",
+      "modulo": "06-landing-page",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial (módulos futuros)."
+    },
+    "LIG:RF-LND-INICIO-009": {
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-009",
+      "titulo": "Perguntas frequentes",
+      "hash": "c0bc0ec1ec66a0dd",
+      "modulo": "06-landing-page",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial (perguntas frequentes)."
+    },
+    "LIG:RF-LND-INICIO-010": {
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-010",
+      "titulo": "Chamada final",
+      "hash": "12cebd3753e1cda4",
+      "modulo": "06-landing-page",
+      "adrs": [
+        "ADR-0013"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-LND-INICIO-011": {
+      "tipo": "LIG",
+      "id": "RF-LND-INICIO-011",
+      "titulo": "Rodapé",
+      "hash": "08f0c3169224e1ee",
+      "modulo": "06-landing-page",
+      "adrs": [
+        "ADR-0012",
+        "ADR-0003"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-LND-RECURSOS-002": {
+      "tipo": "LIG",
+      "id": "RF-LND-RECURSOS-002",
+      "titulo": "Seção Família e convites",
+      "hash": "2df468aa30bc747a",
+      "modulo": "06-landing-page",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial (família e convites)."
+    },
+    "LIG:RF-LND-RECURSOS-003": {
+      "tipo": "LIG",
+      "id": "RF-LND-RECURSOS-003",
+      "titulo": "Seção Alimentação",
+      "hash": "c5d9051912dc945e",
+      "modulo": "06-landing-page",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial (alimentação)."
+    },
+    "LIG:RF-LND-RECURSOS-004": {
+      "tipo": "LIG",
+      "id": "RF-LND-RECURSOS-004",
+      "titulo": "Seção Saúde e exercícios",
+      "hash": "40751b0b4818c022",
+      "modulo": "06-landing-page",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial (saúde e exercícios)."
+    },
+    "LIG:RF-LND-RECURSOS-006": {
+      "tipo": "LIG",
+      "id": "RF-LND-RECURSOS-006",
+      "titulo": "Chamada para obter o app no fim da página",
+      "hash": "ab0d0c09866a44d3",
+      "modulo": "06-landing-page",
+      "adrs": [
+        "ADR-0013"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-INI-ATALHO-001": {
+      "tipo": "LIG",
+      "id": "RF-INI-ATALHO-001",
+      "titulo": "Atalhos no Início",
+      "hash": "31f7a4d7d660af81",
+      "modulo": "07-inicio",
+      "adrs": [
+        "ADR-0042"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-INI-ATALHO-003": {
+      "tipo": "LIG",
+      "id": "RF-INI-ATALHO-003",
+      "titulo": "Atalhos padrão",
+      "hash": "acfc1609ec834464",
+      "modulo": "07-inicio",
+      "adrs": [
+        "ADR-0042"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-INI-PASSOS-001": {
+      "tipo": "LIG",
+      "id": "RF-INI-PASSOS-001",
+      "titulo": "Sugerir os primeiros passos",
+      "hash": "f604d93d63c37fdf",
+      "modulo": "07-inicio",
+      "adrs": [
+        "ADR-0042"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-INI-PASSOS-002": {
+      "tipo": "LIG",
+      "id": "RF-INI-PASSOS-002",
+      "titulo": "Passo feito some da lista",
+      "hash": "ac78b0c0fe101ef6",
+      "modulo": "07-inicio",
+      "adrs": [
+        "ADR-0042"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-INI-PASSOS-003": {
+      "tipo": "LIG",
+      "id": "RF-INI-PASSOS-003",
+      "titulo": "Dispensar os primeiros passos",
+      "hash": "2330dd288f461776",
+      "modulo": "07-inicio",
+      "adrs": [
+        "ADR-0042"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-INI-RESUMO-001": {
+      "tipo": "LIG",
+      "id": "RF-INI-RESUMO-001",
+      "titulo": "Saudação com o nome e a data",
+      "hash": "67e92450284fa93d",
+      "modulo": "07-inicio",
+      "adrs": [
+        "ADR-0042",
+        "ADR-0015"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-INI-RESUMO-002": {
+      "tipo": "LIG",
+      "id": "RF-INI-RESUMO-002",
+      "titulo": "Pilha de avisos que pedem ação",
+      "hash": "571c058a24e03d9c",
+      "modulo": "07-inicio",
+      "adrs": [
+        "ADR-0042"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-INI-RESUMO-003": {
+      "tipo": "LIG",
+      "id": "RF-INI-RESUMO-003",
+      "titulo": "Próxima refeição da família",
+      "hash": "ad38895d9512fdf6",
+      "modulo": "07-inicio",
+      "adrs": [
+        "ADR-0042"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-INI-RESUMO-004": {
+      "tipo": "LIG",
+      "id": "RF-INI-RESUMO-004",
+      "titulo": "Próximo treino de quem está usando",
+      "hash": "3aa90b6ee41fac07",
+      "modulo": "07-inicio",
+      "adrs": [
+        "ADR-0042"
+      ],
+      "nenhum": ""
+    },
+    "LIG:RF-INI-RESUMO-005": {
+      "tipo": "LIG",
+      "id": "RF-INI-RESUMO-005",
+      "titulo": "Atalho para o assistente",
+      "hash": "7019ee2cb9c61404",
+      "modulo": "07-inicio",
+      "adrs": [],
+      "nenhum": "Só abre o Composer do assistente; a arquitetura do assistente é dos RFs do módulo 04."
+    },
+    "LIG:RF-INI-RESUMO-006": {
+      "tipo": "LIG",
+      "id": "RF-INI-RESUMO-006",
+      "titulo": "Sem módulos \"em breve\" no app",
+      "hash": "6f7f13d317580f70",
+      "modulo": "07-inicio",
+      "adrs": [],
+      "nenhum": "Regra de produto (não mostrar módulos que não existem); nenhuma decisão de arquitetura."
+    }
+  }
+}

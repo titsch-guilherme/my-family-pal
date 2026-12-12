@@ -9,11 +9,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.app.di.DevLaunch
 import com.myfamilypal.app.ui.MfpApp
+import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.MfpDeepLinks
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
+import com.myfamilypal.core.navigation.NavigationOrderStore
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -23,20 +27,31 @@ class MainActivity : ComponentActivity() {
     /** Telas de todos os módulos feature, coletadas por multibinding Hilt. */
     @Inject lateinit var entryInstallers: Set<@JvmSuppressWildcards NavEntryInstaller>
 
+    @Inject lateinit var sessionProvider: SessionProvider
+
+    @Inject lateinit var navigationOrderStore: NavigationOrderStore
+
     private var pendingDeepLink by mutableStateOf<MfpRoute?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
+        // Antes do super.onCreate (injeção do Hilt): a persona simulada dos testes E2E escolhe a semente dos fakes.
+        if (BuildConfig.DEBUG) intent?.getStringExtra("mfp.persona")?.let { DevLaunch.persona = it }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         pendingDeepLink = parseDeepLink(intent)
 
         setContent {
+            val session by sessionProvider.session.collectAsStateWithLifecycle()
             MfpTheme {
                 MfpApp(
                     entryInstallers = entryInstallers,
+                    signedIn = session != null,
                     deepLink = pendingDeepLink,
                     onDeepLinkConsumed = { pendingDeepLink = null },
+                    navigationOrderStore = navigationOrderStore,
+                    // Voltar no Início fecha o app (RN-APP-NAV-011).
+                    onExit = { finish() },
                 )
             }
         }
@@ -45,7 +60,8 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        pendingDeepLink = parseDeepLink(intent)
+        // A volta do login (AuthRedirectActivity) reabre o app sem deep link: não apaga o convite pendente.
+        parseDeepLink(intent)?.let { pendingDeepLink = it }
     }
 
     private fun parseDeepLink(intent: Intent?): MfpRoute? =

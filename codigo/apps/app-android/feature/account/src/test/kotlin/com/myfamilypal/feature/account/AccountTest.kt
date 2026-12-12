@@ -1,0 +1,238 @@
+package com.myfamilypal.feature.account
+
+import com.myfamilypal.core.testing.EN_US
+import com.myfamilypal.core.testing.PT_BR
+import com.myfamilypal.core.testing.withLocale
+import com.myfamilypal.core.config.AppConfig
+import com.myfamilypal.core.config.Environment
+import com.myfamilypal.core.config.LegalPage
+import com.myfamilypal.core.auth.SignInOutcome
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.core.testing.MainDispatcherRule
+import com.myfamilypal.feature.account.adapters.inbound.AccountBaseViewModel
+import com.myfamilypal.feature.account.adapters.inbound.AccountNav
+import com.myfamilypal.feature.account.adapters.inbound.AccountStartViewModel
+import com.myfamilypal.feature.account.adapters.inbound.IntroViewModel
+import com.myfamilypal.feature.account.adapters.inbound.ProfileViewModel
+import com.myfamilypal.feature.account.adapters.inbound.TermsViewModel
+import com.myfamilypal.feature.account.adapters.outbound.FakeAccountGateway
+import com.myfamilypal.feature.account.application.AccountUseCases
+import com.myfamilypal.feature.account.domain.AccountContext
+import com.myfamilypal.feature.account.domain.CURRENT_TERMS_VERSION
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class AccountTest {
+    private val config = AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true)
+
+    @Test
+    fun `(RF-LND-LEGAL-002) C02 os links do aceite abrem as páginas públicas do mesmo ambiente`() {
+        val vm = withLocale(PT_BR) { TermsViewModel(AccountUseCases(FakeAccountGateway()), FakeSessionProvider(), config) }
+        assertEquals("https://dev.my-family-pal.com/pt-br/terms/", vm.termsUrl)
+        assertEquals("https://dev.my-family-pal.com/pt-br/privacy/", vm.policyUrl)
+        assertEquals("https://dev.my-family-pal.com/pt-br/privacy/#dependents", config.legalUrl(LegalPage.Privacy, "dependents", PT_BR))
+        // en-US is the primary language: no prefix (RNF-LANDING-I18N-001).
+        val en = withLocale(EN_US) { TermsViewModel(AccountUseCases(FakeAccountGateway()), FakeSessionProvider(), config) }
+        assertEquals("https://dev.my-family-pal.com/terms/", en.termsUrl)
+        assertEquals("https://dev.my-family-pal.com/privacy/#dependents", config.legalUrl(LegalPage.Privacy, "dependents", EN_US))
+    }
+
+    @get:Rule val main = MainDispatcherRule()
+
+    private val noFamily = AccountContext("u-1", "Casey Lima", null)
+
+    private fun TestScope.navs(vm: AccountBaseViewModel): List<AccountNav> {
+        val list = mutableListOf<AccountNav>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.navigation.collect { list += it } }
+        return list
+    }
+
+    private fun TestScope.startWith(context: AccountContext?): AccountNav {
+        val vm = AccountStartViewModel(AccountUseCases(FakeAccountGateway(context)))
+        val navs = navs(vm)
+        advanceUntilIdle()
+        return navs.single()
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-003) C01 entrar com Google segue para o destino da conta`() = runTest(main.dispatcher) {
+        val vm = IntroViewModel(FakeSessionProvider(session = null), introConfig)
+        val navs = navs(vm)
+        vm.signIn()
+        advanceUntilIdle()
+        assertEquals(AccountNav(MfpRoute.AccountStart, reset = true), navs.single())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-007) C01 cancelar o login volta sem erro`() = runTest(main.dispatcher) {
+        val session = FakeSessionProvider(session = null).apply { nextSignIn = SignInOutcome.Cancelled }
+        val vm = IntroViewModel(session, introConfig)
+        val navs = navs(vm)
+        vm.signIn()
+        advanceUntilIdle()
+        assertTrue(navs.isEmpty())
+        assertNull(vm.outcome.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-009) C01 conta não convidada no ambiente dev vê o aviso`() = runTest(main.dispatcher) {
+        val session = FakeSessionProvider(session = null).apply { nextSignIn = SignInOutcome.Restricted }
+        val vm = IntroViewModel(session, introConfig)
+        vm.signIn()
+        advanceUntilIdle()
+        assertEquals(SignInOutcome.Restricted, vm.outcome.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-005) C01 primeiro acesso vai para os termos`() = runTest(main.dispatcher) {
+        assertEquals(AccountNav(MfpRoute.AccountTerms, reset = true), startWith(null))
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-005) C02 conta sem família vai para "Criar sua família"`() = runTest(main.dispatcher) {
+        assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), startWith(noFamily))
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-005) C03 conta com família vai para o início`() = runTest(main.dispatcher) {
+        assertEquals(AccountNav(MfpRoute.Home, reset = true), startWith(FakeAccountGateway().context))
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 aceitar cria a conta com a versão aceita`() = runTest(main.dispatcher) {
+        val gateway = FakeAccountGateway(null)
+        val vm = TermsViewModel(AccountUseCases(gateway), FakeSessionProvider(), config)
+        val navs = navs(vm)
+        vm.accept()
+        advanceUntilIdle()
+        assertEquals(CURRENT_TERMS_VERSION, gateway.acceptedVersion)
+        assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), navs.single())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C02 recusar sai da conta e não cria nada`() = runTest(main.dispatcher) {
+        val gateway = FakeAccountGateway(null)
+        val session = FakeSessionProvider()
+        val vm = TermsViewModel(AccountUseCases(gateway), session, config)
+        val navs = navs(vm)
+        vm.refuse()
+        assertTrue(vm.refused.value)
+        vm.backToStart()
+        advanceUntilIdle()
+        assertNull(gateway.context)
+        assertEquals(1, session.signOuts)
+        assertEquals(AccountNav(MfpRoute.Intro, reset = true), navs.single())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-008) com família, o perfil é o do membro`() = runTest(main.dispatcher) {
+        val vm = ProfileViewModel(AccountUseCases(FakeAccountGateway()), FakeSessionProvider())
+        val navs = navs(vm)
+        advanceUntilIdle()
+        assertEquals(AccountNav(MfpRoute.FamilyMember("m-guilherme")), navs.single())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-008) C01 sair encerra a sessão e volta à introdução`() = runTest(main.dispatcher) {
+        val session = FakeSessionProvider()
+        val vm = ProfileViewModel(AccountUseCases(FakeAccountGateway(noFamily)), session)
+        val navs = navs(vm)
+        advanceUntilIdle()
+        assertIs<ProfileViewModel.State.Ready>(vm.state.value)
+        vm.signOut()
+        advanceUntilIdle()
+        assertEquals(1, session.signOuts)
+        assertEquals(AccountNav(MfpRoute.Intro, reset = true), navs.single())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C01 exclui a conta e sai`() = runTest(main.dispatcher) {
+        val gateway = FakeAccountGateway(noFamily)
+        val session = FakeSessionProvider()
+        val vm = ProfileViewModel(AccountUseCases(gateway), session)
+        advanceUntilIdle()
+        vm.deleteAccount()
+        advanceUntilIdle()
+        assertNull(gateway.context)
+        assertEquals(1, session.signOuts)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C04 login antigo pede para entrar de novo`() = runTest(main.dispatcher) {
+        val gateway = FakeAccountGateway(noFamily, recentSignIn = false)
+        val vm = ProfileViewModel(AccountUseCases(gateway), FakeSessionProvider())
+        advanceUntilIdle()
+        vm.deleteAccount()
+        advanceUntilIdle()
+        assertTrue(vm.needsReauth.value)
+        assertEquals(noFamily, gateway.context)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-007) C02 falha de rede ou do provedor mostra o aviso, permite tentar de novo e não cria conta`() = runTest(main.dispatcher) {
+        val gateway = FakeAccountGateway(null)
+        val session = FakeSessionProvider(session = null).apply { nextSignIn = SignInOutcome.Failed }
+        val vm = IntroViewModel(session, introConfig)
+        val navs = navs(vm)
+        vm.signIn()
+        advanceUntilIdle()
+        assertEquals(SignInOutcome.Failed, vm.outcome.value)
+        assertTrue(navs.isEmpty())
+        assertNull(session.session.value)
+        // Nenhuma conta parcial: nada foi registrado no serviço.
+        assertNull(gateway.context)
+        assertNull(gateway.acceptedVersion)
+        // Tentar de novo.
+        session.nextSignIn = SignInOutcome.Success
+        vm.signIn()
+        advanceUntilIdle()
+        assertNull(vm.outcome.value)
+        assertEquals(AccountNav(MfpRoute.AccountStart, reset = true), navs.single())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C03 com uma versão nova dos termos, o usuário aceita de novo para continuar`() = runTest(main.dispatcher) {
+        val gateway = FakeAccountGateway(AccountContext("u-guilherme", "Guilherme Silva", "Família de Guilherme", "m-guilherme", termsAcceptedVersion = "terms-0.0+privacy-0.0"))
+        val start = AccountStartViewModel(AccountUseCases(gateway))
+        val startNavs = navs(start)
+        advanceUntilIdle()
+        assertEquals(AccountNav(MfpRoute.AccountTerms, reset = true), startNavs.single())
+        val terms = TermsViewModel(AccountUseCases(gateway), FakeSessionProvider(), config)
+        val termsNavs = navs(terms)
+        terms.accept()
+        advanceUntilIdle()
+        assertEquals(CURRENT_TERMS_VERSION, gateway.acceptedVersion)
+        assertEquals(CURRENT_TERMS_VERSION, gateway.context?.termsAcceptedVersion)
+        assertEquals("Família de Guilherme", gateway.context?.familyName)
+        assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), termsNavs.single())
+        // Com a versão atual aceita, a próxima abertura segue direto para o início.
+        assertEquals(AccountNav(MfpRoute.Home, reset = true), startWith(gateway.context))
+    }
+
+    @Test
+    fun `falha de rede ao abrir a conta permite tentar de novo`() = runTest(main.dispatcher) {
+        val gateway = FakeAccountGateway(noFamily).apply { failNext = MfpError.Network() }
+        val vm = AccountStartViewModel(AccountUseCases(gateway))
+        val navs = navs(vm)
+        advanceUntilIdle()
+        assertTrue(vm.failed.value)
+        vm.retry()
+        advanceUntilIdle()
+        assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), navs.single())
+    }
+}
+
+private val introConfig = AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true)

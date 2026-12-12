@@ -1,0 +1,224 @@
+import { createHash } from 'node:crypto';
+import type { Actor } from '@mfp/service-kit';
+import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
+import {
+  inviteState,
+  isAdmin,
+  isGuardianOf,
+  type FamilyView,
+  type MemberRole,
+  type MemberView,
+} from '../domain/views.ts';
+import type { InviteTokenOpener, ReadModelRepository } from '../ports/read-model.ts';
+import { decodePageToken, encodePageToken } from './page-token.ts';
+
+export const DEFAULT_PAGE_SIZE = 50;
+export const MAX_PAGE_SIZE = 100;
+
+export interface Clock {
+  now(): Date;
+}
+
+/** SHA-256 (hex) of an invite token, the same function the command side stores. */
+export const hashInviteToken = (token: string): string => createHash('sha256').update(token, 'utf8').digest('hex');
+
+interface Viewing {
+  readonly family: FamilyView;
+  readonly viewer: MemberView;
+}
+
+/**
+ * The viewer's active member in the family, from the read model (the authority for reads; the token claims are only
+ * hints). Removed members are refused on the next request (RN-IDF-FAMILIA-007).
+ */
+const viewing = async (views: ReadModelRepository, actor: Actor, familyId: string): Promise<Viewing> => {
+  const family = await views.getFamily(familyId);
+  const viewer = family?.members.find((m) => m.userId === actor.userId && m.status === 'active');
+  if (!family || !viewer) throw new ForbiddenError('O usuário não pertence a esta família.', 'not-a-family-member');
+  return { family, viewer };
+};
+
+/** Who sees whom (RN-IDF-FAMILIA-010, RN-IDF-MEMBRO-007/-012): pending only for admins; a dependent sees adults and dependents, not pending. */
+const visibleTo = (viewer: MemberView, member: MemberView): boolean => member.status === 'active' || isAdmin(viewer);
+
+const roleOf = (member: MemberView): MemberRole | null => (member.kind === 'adult' ? member.role : null);
+
+export interface MyContext {
+  readonly userId: string;
+  readonly displayName: string;
+  readonly family: {
+    readonly familyId: string;
+    readonly name: string;
+    readonly memberId: string;
+    readonly kind: 'adult' | 'dependent';
+    readonly role: MemberRole | null;
+  } | null;
+  readonly guardianOf: ReadonlyArray<string>;
+  readonly termsAcceptedVersion: string | null;
+}
+
+export interface MemberItem {
+  readonly memberId: string;
+  readonly displayName: string;
+  readonly kind: 'adult' | 'dependent';
+  readonly role: MemberRole | null;
+  readonly status: 'pending' | 'active';
+  readonly hasLinkedAccount: boolean;
+  readonly isGuardianOf: boolean;
+}
+
+const item = (viewer: MemberView, member: MemberView): MemberItem => ({
+  memberId: member.memberId,
+  displayName: member.displayName,
+  kind: member.kind,
+  role: roleOf(member),
+  status: member.status,
+  hasLinkedAccount: member.accountLink === 'linked' && !!member.userId,
+  isGuardianOf: isGuardianOf(viewer, member),
+});
+
+/** Where `GetInviteShareLink` rebuilds the link: the environment's own origin (RN-IDF-CONVITE-006) and the opener. */
+export interface ShareLinks {
+  readonly inviteBaseUrl: string;
+  readonly opener: InviteTokenOpener;
+}
+
+export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, links: ShareLinks) => ({
+  /**
+   * QRY-GetMyContext (RF-IDF-AUTH-005): account, family, role and the dependents under the user's care. The client
+   * routes from it: family -> Início; none -> "Criar sua família"; 404 -> first access (terms, RF-IDF-AUTH-011).
+   */
+  getMyContext: async (actor: Actor): Promise<MyContext> => {
+    const user = await views.getUser(actor.userId);
+    if (!user) throw new NotFoundError('A conta ainda não foi criada.', 'account-not-registered');
+    const family = user.familyId ? await views.getFamily(user.familyId) : undefined;
+    const member = family?.members.find((m) => m.memberId === user.memberId && m.status === 'active');
+    return {
+      userId: user.userId,
+      displayName: member?.displayName ?? user.displayName,
+      family:
+        family && member
+          ? { familyId: family.familyId, name: family.name, memberId: member.memberId, kind: member.kind, role: roleOf(member) }
+          : null,
+      guardianOf:
+        family && member && isAdmin(member)
+          ? family.members.filter((m) => m.kind === 'dependent' && m.status === 'active').map((m) => m.memberId)
+          : [],
+      termsAcceptedVersion: user.termsAcceptedVersion,
+    };
+  },
+
+  /** QRY-GetFamily (RF-IDF-FAMILIA-002). */
+  getFamily: async (actor: Actor, params: { familyId: string }) => {
+    const { family } = await viewing(views, actor, params.familyId);
+    return {
+      familyId: family.familyId,
+      name: family.name,
+      adminMemberIds: family.members.filter(isAdmin).map((m) => m.memberId),
+      activeMemberCount: family.members.filter((m) => m.status === 'active').length,
+    };
+  },
+
+  /**
+   * QRY-ListFamilyMembers (RF-IDF-FAMILIA-002, RF-IDF-CONVITE-003): the viewer first ("(você)"), then in order of
+   * arrival; pending members only for admins. Opaque cursor bound to the family.
+   */
+  listFamilyMembers: async (actor: Actor, params: { familyId: string; limit?: number | undefined; nextToken?: string | undefined }) => {
+    const { family, viewer } = await viewing(views, actor, params.familyId);
+    const ordered = [viewer, ...family.members.filter((m) => m.memberId !== viewer.memberId && visibleTo(viewer, m))];
+    let offset = 0;
+    if (params.nextToken) {
+      const token = decodePageToken(params.nextToken);
+      if (!token || token.f !== family.familyId || typeof token.o !== 'number' || token.o < 0) {
+        throw new ValidationError('nextToken inválido.');
+      }
+      offset = token.o;
+    }
+    const limit = Math.min(params.limit ?? DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE);
+    const page = ordered.slice(offset, offset + limit).map((m) => item(viewer, m));
+    const next = offset + limit < ordered.length ? encodePageToken({ f: family.familyId, o: offset + limit }) : null;
+    return { items: page, nextToken: next };
+  },
+
+  /**
+   * QRY-GetMemberProfile (RF-IDF-MEMBRO-002/-004/-008, RN-IDF-MEMBRO-012): no health data. The e-mail is shown to the
+   * account owner and to the guardian of a linked dependent; a dependent sees only his own profile.
+   */
+  getMemberProfile: async (actor: Actor, params: { familyId: string; memberId: string }) => {
+    const { family, viewer } = await viewing(views, actor, params.familyId);
+    const target = family.members.find((m) => m.memberId === params.memberId);
+    const allowed =
+      !!target && visibleTo(viewer, target) && (viewer.kind === 'adult' || target.memberId === viewer.memberId);
+    if (!target || !allowed) throw new NotFoundError('Membro não encontrado.', 'member-not-found');
+    const self = target.memberId === viewer.memberId;
+    const guardian = isGuardianOf(viewer, target);
+    const account = target.userId && (self || guardian) ? await views.getUser(target.userId) : undefined;
+    return {
+      ...item(viewer, target),
+      ...(account ? { email: account.email } : {}),
+      ...(target.joinedAt ? { joinedAt: target.joinedAt } : {}),
+      ...(target.kind === 'dependent' ? { guardians: family.members.filter(isAdmin).map((m) => m.memberId) } : {}),
+    };
+  },
+
+  /** QRY-ListPendingInvites (RF-IDF-CONVITE-003/-005): admins; open and expired invites, never the token. */
+  listPendingInvites: async (actor: Actor, params: { familyId: string }) => {
+    const { family, viewer } = await viewing(views, actor, params.familyId);
+    if (!isAdmin(viewer)) throw new ForbiddenError('Operação restrita a administradores da família.', 'admin-required');
+    const now = clock.now();
+    const items = family.invites.flatMap((invite) => {
+      const state = inviteState(invite, now);
+      const target = family.members.find((m) => m.memberId === invite.targetMemberId);
+      const pending = invite.type === 'join' ? target?.status === 'pending' : target?.accountLink === 'pending';
+      if (state === 'closed' || !pending) return [];
+      return [
+        {
+          inviteId: invite.inviteId,
+          type: invite.type,
+          targetMemberId: invite.targetMemberId,
+          invitedName: invite.invitedName,
+          state,
+          expiresAt: invite.expiresAt,
+        },
+      ];
+    });
+    return { items };
+  },
+
+  /**
+   * QRY-GetInviteShareLink (RF-IDF-CONVITE-006): the SAME link of a valid invite, so the admin (join) or the guardian
+   * (link) can share it again without changing its validity (RN-IDF-CONVITE-010). The token is decrypted only here
+   * (ADR-0041), checked against its hash and never logged.
+   */
+  getInviteShareLink: async (actor: Actor, params: { familyId: string; inviteId: string }) => {
+    const { family, viewer } = await viewing(views, actor, params.familyId);
+    const invite = family.invites.find((i) => i.inviteId === params.inviteId);
+    if (!invite) throw new NotFoundError('Convite não encontrado.', 'invite-not-found');
+    const target = family.members.find((m) => m.memberId === invite.targetMemberId);
+    const allowed = invite.type === 'join' ? isAdmin(viewer) : !!target && isGuardianOf(viewer, target);
+    if (!allowed) throw new ForbiddenError('Operação restrita a administradores da família.', 'admin-required');
+    if (inviteState(invite, clock.now()) !== 'open') throw new ConflictError('O convite não está mais válido.', 'invite-not-open');
+    if (!invite.tokenCiphertext) throw new ConflictError('Este convite não pode ser compartilhado de novo; gere um novo.', 'invite-link-unavailable');
+    const token = await links.opener.open(invite.tokenCiphertext, { familyId: family.familyId, tokenHash: invite.tokenHash });
+    if (hashInviteToken(token) !== invite.tokenHash) throw new ConflictError('Este convite não pode ser compartilhado de novo; gere um novo.', 'invite-link-unavailable');
+    return { inviteId: invite.inviteId, url: `${links.inviteBaseUrl.replace(/\/$/, '')}/invite/${token}`, expiresAt: invite.expiresAt };
+  },
+
+  /**
+   * QRY-GetInvitePreview (RF-IDF-CONVITE-004/-009/-011): the only query without login. Expired, used, cancelled and
+   * unknown tokens get the SAME answer, with no name (RN-IDF-CONVITE-015).
+   */
+  getInvitePreview: async (params: { inviteToken: string }) => {
+    const preview = await views.getPreview(hashInviteToken(params.inviteToken));
+    if (!preview || new Date(preview.expiresAt).getTime() <= clock.now().getTime()) return { state: 'unavailable' as const };
+    return {
+      state: 'valid' as const,
+      type: preview.type,
+      familyName: preview.familyName,
+      inviterFirstName: preview.inviterFirstName,
+      invitedName: preview.invitedName,
+    };
+  },
+});
+
+export type QueryHandlers = ReturnType<typeof createQueryHandlers>;

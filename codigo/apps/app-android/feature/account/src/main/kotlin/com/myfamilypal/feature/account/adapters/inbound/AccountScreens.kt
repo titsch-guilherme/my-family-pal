@@ -1,0 +1,314 @@
+package com.myfamilypal.feature.account.adapters.inbound
+
+import com.myfamilypal.core.designsystem.theme.cssLineBox
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import com.myfamilypal.core.designsystem.components.MfpBrandLogo
+import com.myfamilypal.core.designsystem.components.MfpBrandTile
+import com.myfamilypal.core.designsystem.components.MfpBrandWordmark
+import com.myfamilypal.core.designsystem.components.MfpDividedList
+import com.myfamilypal.core.designsystem.components.MfpEntryNote
+import com.myfamilypal.core.designsystem.components.MfpEntryScreen
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
+import com.myfamilypal.core.designsystem.components.MfpIcons
+import com.myfamilypal.core.designsystem.components.MfpLinkedCaption
+import com.myfamilypal.core.designsystem.components.MfpListItemIcon
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.auth.SignInOutcome
+import com.myfamilypal.core.designsystem.components.MfpAvatar
+import com.myfamilypal.core.designsystem.components.MfpAvatarSize
+import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpCard
+import com.myfamilypal.core.designsystem.components.MfpDialog
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpProgressBar
+import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.MfpTopBar
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.account.R
+import com.myfamilypal.feature.account.domain.AccountRules
+import kotlinx.coroutines.flow.Flow
+
+@Composable
+private fun CollectNavigation(flow: Flow<AccountNav>) {
+    val navigator = LocalMfpNavigator.current
+    LaunchedEffect(flow) {
+        flow.collect { if (it.reset) navigator.reset(it.route) else navigator.replace(it.route) }
+    }
+}
+
+/** proto-facts: chave (`text-secondary`) e valor em duas colunas, 14/1,45, 6 entre linhas e 16 entre colunas. */
+@Composable
+private fun ProfileFacts(rows: List<Pair<String, String>>, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        rows.forEach { (key, value) ->
+            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(key, style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
+                Text(value, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+/** Coluna de entrada (largura de formulário, centralizada). */
+@Composable
+private fun EntryColumn(center: Boolean = true, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = if (center) Arrangement.Center else Arrangement.Top,
+    ) {
+        Column(Modifier.widthIn(max = 480.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp), content = content)
+    }
+}
+
+@Composable
+private fun Secondary(text: String) = Text(text, style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
+
+/** Introdução e login Google (TELA-IDF-LOGIN): ilustração, logotipo e nome em cima; aviso, botão e notas embaixo. */
+@Composable
+fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
+    val busy by viewModel.busy.collectAsStateWithLifecycle()
+    val outcome by viewModel.outcome.collectAsStateWithLifecycle()
+    CollectNavigation(viewModel.navigation)
+    MfpEntryScreen(
+        inlineArt = true,
+        top = {
+            // login-lockup: 12 apart and 44 sp; from expanded (840 dp), 16 apart and 56 sp.
+            val wide = LocalConfiguration.current.screenWidthDp >= 840
+            Column(verticalArrangement = Arrangement.spacedBy(if (wide) 16.dp else 12.dp)) {
+                MfpBrandTile()
+                MfpBrandWordmark(stringResource(R.string.brand), Modifier.semantics { heading() }, large = wide)
+            }
+        },
+        bottom = {
+            when (outcome) {
+                SignInOutcome.Failed -> MfpBanner(stringResource(R.string.intro_failed), tone = MfpTone.Danger)
+                SignInOutcome.Restricted -> MfpBanner(stringResource(R.string.intro_restricted_body), tone = MfpTone.Warning, title = stringResource(R.string.intro_restricted_title), icon = MfpGlyphs.Lock)
+                else -> Unit
+            }
+            MfpButton(
+                stringResource(if (busy) R.string.intro_signing_in else R.string.intro_continue),
+                viewModel::signIn,
+                Modifier.fillMaxWidth(),
+                MfpButtonStyle.Google,
+                busy = busy,
+                large = true,
+            )
+            Text(
+                stringResource(R.string.intro_invite_hint),
+                Modifier.fillMaxWidth(),
+                style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
+                color = MfpTheme.colors.textSecondary,
+            )
+            val uriHandler = LocalUriHandler.current
+            MfpLinkedCaption(
+                stringResource(R.string.intro_legal),
+                listOf(
+                    stringResource(R.string.terms_terms) to { uriHandler.openUri(viewModel.termsUrl) },
+                    stringResource(R.string.terms_policy) to { uriHandler.openUri(viewModel.policyUrl) },
+                ),
+            )
+        },
+    )
+}
+
+/** Sem tela própria: decide o destino depois do login (RF-IDF-AUTH-005). */
+@Composable
+fun AccountStartRoute(viewModel: AccountStartViewModel = hiltViewModel()) {
+    val failed by viewModel.failed.collectAsStateWithLifecycle()
+    CollectNavigation(viewModel.navigation)
+    EntryColumn {
+        if (failed) {
+            MfpEmptyState(stringResource(R.string.start_error), tone = MfpTone.Danger) {
+                MfpButton(stringResource(R.string.common_retry), viewModel::retry, Modifier.fillMaxWidth())
+            }
+        } else {
+            MfpProgressBar(stringResource(R.string.start_loading))
+        }
+    }
+}
+
+/** Termos no primeiro acesso (TELA-IDF-TERMOS, RF-IDF-AUTH-011): logotipo, texto e documentos em cima; ações embaixo. */
+@Composable
+fun TermsRoute(viewModel: TermsViewModel = hiltViewModel()) {
+    val busy by viewModel.busy.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
+    val refused by viewModel.refused.collectAsStateWithLifecycle()
+    CollectNavigation(viewModel.navigation)
+    val full = Modifier.fillMaxWidth()
+    if (refused) {
+        MfpEntryScreen(
+            top = {
+                MfpBrandLogo(name = stringResource(R.string.brand))
+                MfpBanner(stringResource(R.string.terms_refused_body), tone = MfpTone.Warning, title = stringResource(R.string.terms_refused_title))
+            },
+            bottom = { MfpButton(stringResource(R.string.terms_back_to_start), viewModel::backToStart, full, large = true) },
+        )
+        return
+    }
+    val uriHandler = LocalUriHandler.current
+    MfpEntryScreen(
+        top = {
+            MfpBrandLogo(name = stringResource(R.string.brand))
+            EntryHeading(
+                overline = viewModel.firstName.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.terms_hello, it) },
+                title = stringResource(R.string.terms_title),
+                lead = stringResource(R.string.terms_lead),
+            )
+            MfpDividedList(
+                items = listOf(
+                    { MfpListItem(stringResource(R.string.terms_terms), meta = stringResource(R.string.terms_version), leading = { MfpListItemIcon(MfpIcons.Document) }, chevron = true, divided = true, onClick = { uriHandler.openUri(viewModel.termsUrl) }) },
+                    { MfpListItem(stringResource(R.string.terms_policy), meta = stringResource(R.string.terms_version), leading = { MfpListItemIcon(MfpIcons.Document) }, chevron = true, divided = true, onClick = { uriHandler.openUri(viewModel.policyUrl) }) },
+                ),
+            )
+            // The note is a <p> in the prototype: its 14 dp margins add to the 16 dp gap above and the gap below.
+            MfpEntryNote(stringResource(R.string.terms_pending), Modifier.padding(vertical = 14.dp))
+        },
+        bottom = {
+            if (error) MfpBanner(stringResource(R.string.terms_error), tone = MfpTone.Danger)
+            MfpButton(stringResource(if (busy) R.string.terms_accepting else R.string.terms_accept), viewModel::accept, full, busy = busy, large = true)
+            MfpButton(stringResource(R.string.terms_refuse), viewModel::refuse, full, MfpButtonStyle.Text, enabled = !busy)
+        },
+    )
+}
+
+/** Sobrelinha (label 13/700 secundária), título h1 (Fraunces 28, 6 abaixo) e texto de abertura (16/1,5, 10 abaixo). */
+@Composable
+internal fun EntryHeading(overline: String?, title: String, lead: String) {
+    Column {
+        if (overline != null) Text(overline, style = MaterialTheme.typography.labelLarge, color = MfpTheme.colors.textSecondary)
+        Text(title, Modifier.padding(top = if (overline != null) 6.dp else 0.dp).semantics { heading() }.cssLineBox(MaterialTheme.typography.headlineLarge.lineHeight), style = MaterialTheme.typography.headlineLarge)
+        Text(lead, Modifier.padding(top = 10.dp), style = MaterialTheme.typography.bodyLarge, color = MfpTheme.colors.textSecondary)
+    }
+}
+
+/**
+ * Perfil da conta sem família (PerfilAdulto, estado semFamilia): TopBar "Seu perfil" com voltar, cartão com avatar, nome,
+ * "Conta Google" e os dados (e-mail, família: nenhuma ainda), e as ações Sair da conta (contorno) e Excluir conta
+ * (perigo). Com família, o perfil é o de membro.
+ */
+@Composable
+fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val busy by viewModel.busy.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
+    val reauth by viewModel.needsReauth.collectAsStateWithLifecycle()
+    val navigator = LocalMfpNavigator.current
+    var dialog by remember { mutableStateOf<String?>(null) }
+    CollectNavigation(viewModel.navigation)
+    val c = MfpTheme.colors
+    Column(Modifier.fillMaxSize().background(c.bgApp)) {
+        MfpTopBar(title = stringResource(R.string.profile_title), onBack = navigator::back)
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val margin = if (mfpCompactWindow()) 16.dp else 24.dp
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Column(Modifier.widthIn(max = 720.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    when (val s = state) {
+                        ProfileViewModel.State.Loading -> MfpProgressBar(stringResource(R.string.start_loading))
+                        ProfileViewModel.State.Failed -> MfpEmptyState(stringResource(R.string.start_error), tone = MfpTone.Danger, icon = MfpGlyphs.WifiOff) {
+                            MfpButton(stringResource(R.string.common_retry), viewModel::refresh, Modifier.fillMaxWidth())
+                        }
+                        is ProfileViewModel.State.Ready -> {
+                            val name = s.context.displayName
+                            MfpCard(Modifier.fillMaxWidth()) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    MfpAvatar(AccountRules.firstName(name), size = MfpAvatarSize.Large)
+                                    Column(Modifier.weight(1f)) {
+                                        Text(stringResource(R.string.common_you, name), style = MaterialTheme.typography.titleMedium)
+                                        Text(stringResource(R.string.profile_google_account), style = MaterialTheme.typography.bodyMedium, color = c.textSecondary)
+                                    }
+                                }
+                                ProfileFacts(
+                                    buildList {
+                                        viewModel.email?.let { add(stringResource(R.string.profile_email) to it) }
+                                        add(stringResource(R.string.profile_family) to stringResource(R.string.profile_family_none))
+                                    },
+                                    // 16 above the facts (the card already stacks its children 4 apart).
+                                    Modifier.padding(top = 12.dp),
+                                )
+                            }
+                            if (error) MfpBanner(stringResource(R.string.profile_error), tone = MfpTone.Danger)
+                            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                val full = Modifier.fillMaxWidth()
+                                MfpButton(stringResource(R.string.profile_sign_out), { dialog = "signOut" }, full, MfpButtonStyle.Outline)
+                                MfpButton(stringResource(R.string.profile_delete), { dialog = "delete" }, full, MfpButtonStyle.Danger, busy = busy)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    when (dialog) {
+        "signOut" -> MfpDialog(
+            title = stringResource(R.string.profile_sign_out_title),
+            body = stringResource(R.string.profile_sign_out_body),
+            confirm = stringResource(R.string.profile_sign_out),
+            dismiss = stringResource(R.string.common_cancel),
+            onConfirm = {
+                dialog = null
+                viewModel.signOut()
+            },
+            onDismiss = { dialog = null },
+        )
+        "delete" -> MfpDialog(
+            title = stringResource(R.string.profile_delete_title),
+            items = listOf(stringResource(R.string.profile_delete_item1), stringResource(R.string.profile_delete_item2), stringResource(R.string.profile_delete_item3)),
+            confirm = stringResource(R.string.profile_delete_confirm),
+            dismiss = stringResource(R.string.common_cancel),
+            danger = true,
+            onConfirm = {
+                dialog = null
+                viewModel.deleteAccount()
+            },
+            onDismiss = { dialog = null },
+        )
+    }
+    if (reauth) {
+        MfpDialog(
+            title = stringResource(R.string.profile_reauth_title),
+            body = stringResource(R.string.profile_reauth_body),
+            confirm = stringResource(R.string.profile_reauth_confirm),
+            onConfirm = viewModel::reauthenticate,
+            onDismiss = viewModel::dismissReauth,
+        )
+    }
+}

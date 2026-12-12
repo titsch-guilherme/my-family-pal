@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-TabBar-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: TabBar
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/TabBar]
 afeta: [web-app]
 base: b264746da9e1ecd3
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # TabBar · web-app
@@ -28,6 +28,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `TabBar` exportado por `@mfp/ui` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/TabBar/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/TabBar/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-tab-bar`: padding 6px 4px max(6px, env(safe-area-inset-bottom))
+- `.mfp-tab-bar__item`: gap 3px · min-height 52px · padding 4px 2px · border 0 · font 500 12px/1.2 "DM Sans" · border-radius 12px
+- `.mfp-tab-bar__icon`: width 56px · height 30px · border-radius 999px
+- `.mfp-tab-bar__badge`: min-width 16px · height 16px · padding 0 4px · border-radius 999px · font 700 10px/16px "DM Sans"
 
 ## 3. Quem depende
 
@@ -50,7 +57,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`TabBar` em `navigation.tsx` sobre `.mfp-tab-bar`: pílula do módulo por `data-module`, rótulos visíveis, selo com texto para leitor de tela, link do roteador por `renderLink`.
+Falta: ícones Lucide (ADR-0029) e teste visual no PR.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +66,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

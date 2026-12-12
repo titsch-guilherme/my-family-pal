@@ -1,0 +1,46 @@
+---
+id: CODIGO-SERVICOS-SERVICOS-CQRS-SERVICO-IDENTIDADE-FAMILIA-QUERY-SIDE
+status: proposto
+deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, ADR-0006, ADR-0018, ADR-0019, ADR-0020, ADR-0033]
+afeta: [servico-identidade-familia]
+atualizado: 2026-12-08
+---
+
+# query-side (`@mfp/servico-identidade-familia-query`)
+
+Lado de leitura do serviço: as queries de [`codigo/contratos/family/queries`](../../../../contratos/family/README.md) e o projetor. Duas funções Lambda com roles IAM próprias: `query-api` (`main/lambda.ts`, HTTP API; só a tabela `-read`) e `projector` (`main/projector-lambda.ts`, SQS; escreve na `-read` e **lê** a `-write`).
+
+```
+src/
+├── domain/                  views.ts: FamilyView, UserView, InvitePreviewView; quem é responsável; estado do convite
+├── application/             queries.ts (GetMyContext, GetFamily, ListFamilyMembers, GetMemberProfile,
+│                            ListPendingInvites, GetInvitePreview), projector.ts, page-token.ts
+├── ports/                   read-model.ts: ReadModelRepository (-read) e WriteModelSource (-write, só leitura)
+├── adapters/
+│   ├── inbound/http/        routes.ts (schemas dos contratos; GetInvitePreview é a única rota pública)
+│   ├── inbound/sqs/         projector-handler.ts: SQS -> CloudEvent -> projetor; ReportBatchItemFailures
+│   └── outbound/            dynamodb/ (dynamo-read-model.ts, dynamo-write-model-source.ts), memory/
+└── main/                    config.ts, container.ts, app.ts, lambda.ts, projector-lambda.ts, server.ts
+```
+
+## Projeção
+
+Os eventos são magros (ids e enums, sem nomes). Para cada evento `mfp.family.*`, o projetor relê da tabela `-write` o estado que o evento anuncia (a família e as contas tocadas) e avança a projeção até ele, só se a versão for maior (`03-cqrs-e-eventos` §7: projeções podem ser refeitas da tabela de escrita). Reentrega, ordem trocada e replay convergem para o mesmo documento; outros tipos são ignorados.
+
+| `PK` | `SK` | Documento |
+|---|---|---|
+| `FAMILY#<familyId>` | `VIEW` | família com membros, convites (sem token) e `version` |
+| `USER#<userId>` | `VIEW` | conta e família atual |
+| `PREVIEW#<hash do token>` | `VIEW` | prévia pública do convite, só enquanto aberto |
+
+## Regras
+
+- A autorização usa a projeção (o membro ativo do usuário na família pedida); as claims são só dicas. Pendentes só para administradores; o dependente vê só o próprio perfil; o e-mail aparece para o dono da conta e para o responsável pelo dependente vinculado.
+- `GetMyContext` responde `404 account-not-registered` antes do primeiro aceite dos termos; o cliente escolhe o destino do login (`RF-IDF-AUTH-005`) a partir dele.
+- `GetInvitePreview` não exige login e responde **igual** para token expirado, usado, cancelado ou inexistente (`RN-IDF-CONVITE-015`); `cache-control: no-store`. O limite de taxa é do WAF.
+- `ListFamilyMembers`: o próprio usuário primeiro, cursor opaco ligado à família.
+- `GetInviteShareLink` decifra o token guardado pelo lado command (ADR-0041): `TOKEN_CIPHER=local` (AES-GCM, só local/test) ou `kms` com `INVITE_TOKEN_KMS_KEY_ID` (AWS; o papel do query side precisa de `kms:Decrypt` na chave).
+
+## Configuração e testes
+
+Mesmas variáveis do command-side; `TABLE_NAME` aponta para a `-read` e `WRITE_TABLE_NAME` para a `-write` (padrão: o nome da `-read` com `-write`). Os testes (`pnpm test`) rodam o command-side real em memória e entregam o outbox ao projetor (`tests/helpers.ts`): um arquivo por RF (`rf-idf-*.test.ts`), mais `projector.test.ts` e `http.test.ts`.

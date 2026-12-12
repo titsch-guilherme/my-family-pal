@@ -1,0 +1,87 @@
+package com.myfamilypal.core.navigation
+
+import androidx.navigation3.runtime.NavKey
+
+/**
+ * Destinos da navegação principal (01-requisitos-funcionais/00-compartilhado, navegacao-principal, RF-APP-NAV-*).
+ * Mesmas regras do `web-app` (`@mfp/web-navigation`, destinations.ts): ordem padrão e do membro, barra com "Mais",
+ * destino dono de uma rota e seções.
+ */
+enum class MfpDestination {
+    Home,
+    Nutrition,
+    Health,
+    Assistant,
+    Family,
+    ;
+
+    /** Seções, na ordem do seletor (vazio: o destino é uma tela só). APP-P-03 para Alimentação. */
+    val sections: List<MfpRoute>
+        get() = when (this) {
+            Nutrition -> listOf(MfpRoute.Menu, MfpRoute.Recipes, MfpRoute.Foods)
+            Health -> listOf(MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.Measurements)
+            else -> emptyList()
+        }
+
+    /** Tela raiz: a primeira seção, quando há seções (RN-APP-NAV-010). */
+    val root: MfpRoute
+        get() = when (this) {
+            Home -> MfpRoute.Home
+            Nutrition -> MfpRoute.Menu
+            Health -> MfpRoute.Workouts
+            Assistant -> MfpRoute.Assistant
+            Family -> MfpRoute.Family
+        }
+
+    companion object {
+        /** Ordem padrão (RN-APP-NAV-001); módulo novo entra no fim, na ordem de lançamento. */
+        val defaultOrder: List<MfpDestination> = entries.toList()
+
+        /** O Início fica fixo na primeira posição (APP-P-07). */
+        val fixedFirst = Home
+
+        /** A barra mostra no máximo cinco itens (RN-APP-NAV-002). */
+        const val MAX_BAR_ITEMS = 5
+
+        /** Destino dono de uma rota; `null` nos fluxos de entrada e no convite. Perfil, conta e preferências ficam em Família (APP-P-06). */
+        fun of(route: NavKey?): MfpDestination? = when (route) {
+            MfpRoute.Home -> Home
+            MfpRoute.Menu, MfpRoute.Recipes, MfpRoute.Foods -> Nutrition
+            MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.Measurements -> Health
+            MfpRoute.Assistant -> Assistant
+            MfpRoute.Family, MfpRoute.FamilyAdd, is MfpRoute.FamilyMember, MfpRoute.Account, MfpRoute.NavigationSettings -> Family
+            else -> null
+        }
+
+        /** Tela raiz de um destino ou de uma das suas seções (a barra aparece; o voltar segue RN-APP-NAV-011). */
+        fun isRoot(route: NavKey?): Boolean = entries.any { it.root == route || route in it.sections }
+
+        /**
+         * Ordem do membro, válida contra os destinos lançados: tira nomes desconhecidos ou repetidos, põe o Início em
+         * primeiro e acrescenta no fim, na ordem padrão, os destinos que a ordem salva não conhecia.
+         */
+        fun normalize(saved: List<String>?, available: List<MfpDestination> = defaultOrder): List<MfpDestination> {
+            val seen = LinkedHashSet<MfpDestination>()
+            saved.orEmpty().forEach { name ->
+                val d = available.firstOrNull { it.name == name }
+                if (d != null && d != fixedFirst) seen += d
+            }
+            available.forEach { if (it != fixedFirst) seen += it }
+            return if (fixedFirst in available) listOf(fixedFirst) + seen else seen.toList()
+        }
+
+        /** Move uma posição (alternativa ao arrastar); o Início não sai do primeiro lugar. */
+        fun move(order: List<MfpDestination>, d: MfpDestination, delta: Int): List<MfpDestination> {
+            val from = order.indexOf(d)
+            val to = from + delta
+            if (from < 0 || d == fixedFirst || to !in order.indices || order[to] == fixedFirst) return order
+            return order.toMutableList().apply { removeAt(from); add(to, d) }
+        }
+
+        /** RN-APP-NAV-002: até cinco itens mostram todos; com mais, os quatro primeiros e "Mais". A gaveta lista todos. */
+        fun <T> arrange(ordered: List<T>, max: Int = MAX_BAR_ITEMS): Arranged<T> =
+            if (ordered.size <= max) Arranged(ordered, emptyList(), ordered) else Arranged(ordered.take(max - 1), ordered.drop(max - 1), ordered)
+    }
+}
+
+data class Arranged<T>(val bar: List<T>, val more: List<T>, val drawer: List<T>)

@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: "[RF-IDF-MEMBRO-001][RF-IDF-CONVITE-001] adicionar-dependente"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Adicionar membro com É dependente marcado (aviso e botão de adicionar dependente)
+# Tela Convite · estado dependente · como chegar: Família → Adicionar membro → nome + marcar É dependente
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Adicionar membro"
+- tapOn: "Como a família vai ver"
+- inputText: "Lia"   # o nome do protótipo (o fluxo não envia; a Lia da semente não entra nas asserções)
+- hideKeyboard
+- tapOn: "É dependente.*"   # no iOS o rótulo acessível do toggle inclui a descrição
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-adicionar-dependente-compact

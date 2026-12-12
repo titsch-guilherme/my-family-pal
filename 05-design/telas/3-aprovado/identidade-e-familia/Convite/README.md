@@ -5,8 +5,8 @@ modulo: identidade-e-familia
 componentes: [Button, IconButton, Field, Checkbox, ProgressBar, TopBar, Banner, ActionDock, ListItem, Avatar, Badge, TabBar, NavigationRail]
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-08
-aprovado_em: 2026-12-08
+atualizado: 2026-12-11
+aprovado_em: 2026-12-11
 ---
 
 # 4. Adicionar membro (Nome + "É dependente")
@@ -15,7 +15,7 @@ Protótipo: [`Convite.dc.html`](Convite.dc.html) (abrir por um servidor local, v
 
 | | |
 |---|---|
-| Estados (`?state=`) | `vazio`, `adulto`, `dependente` (com **aviso de dados de dependentes**), `enviando`, `erroAdulto`, `erroMenor` |
+| Estados (`?state=`) | `vazio`, `vazioWeb` (web: copiar o link), `adulto`, `dependente` (com **aviso de dados de dependentes**), `enviando`, `erroAdulto`, `erroMenor` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): celular com TabBar oculta e ActionDock; foldable com NavigationRail; tablet e web em lista-detalhe (lista da família à esquerda, formulário no detalhe, coluna de até 560 px), com rail expandido no web |
 | Requisitos | RF-IDF-CONVITE-001, -002; RF-IDF-MEMBRO-001; PQ-051 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md) |

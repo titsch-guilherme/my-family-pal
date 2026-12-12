@@ -1,19 +1,22 @@
+import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import { Card, EmptyState } from '@mfp/ui';
 import { useFoods } from './use-foods.ts';
+import { t } from './texts.ts';
 
 /** Página placeholder do módulo foods. */
 export function FoodsPage() {
   const { data, isPending, isError } = useFoods();
-  if (isPending) return <p role="status">Carregando…</p>;
-  if (isError) return <EmptyState role="alert" tone="danger" title="Não foi possível carregar" />;
+  if (isPending) return <p role="status">{t.common.loading}</p>;
+  if (isError) return <EmptyState role="alert" tone="danger" title={t.common.loadError} />;
   return (
-    <section aria-labelledby="foods-title" className="mfp-stack">
+    <section aria-labelledby="foods-title" className="mfp-screen__body">
       <h1 id="foods-title" className="mfp-text-h1">
-        Alimentos
+        {t.nav.foods}
       </h1>
-      <p className="mfp-text-body-sm mfp-text-secondary">Catálogo de alimentos e macros por membro. (esqueleto)</p>
+      <DestinationSectionNav />
+      <p className="mfp-text-body-sm mfp-text-secondary">{t.foods.skeletonBody}</p>
       {data.length === 0 ? (
-        <EmptyState title="Nenhum alimento cadastrado" tone="alimentacao" />
+        <EmptyState title={t.foods.empty} tone="alimentacao" />
       ) : (
         data.map((item) => <Card key={item.id} as="article" title={item.title} />)
       )}

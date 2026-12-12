@@ -13,6 +13,6 @@ fun ProblemDetails.toMfpError(): MfpError = when (status) {
     403 -> MfpError.Forbidden(code)
     404 -> MfpError.NotFound(code)
     409 -> MfpError.Conflict(code)
-    400, 422 -> MfpError.Validation(errors.map { FieldError(it.pointer, it.detail) })
+    400, 422 -> MfpError.Validation(errors.map { FieldError(it.pointer, it.detail) }, code)
     else -> MfpError.Server(status, code, correlationId)
 }

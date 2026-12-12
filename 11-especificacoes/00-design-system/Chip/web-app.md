@@ -29,6 +29,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-chip`: gap 6px · min-height 40px · padding 0 16px · border 1.5px solid var(--mfp-border-strong) · border-radius 999px · font 500 14px/1.2 "DM Sans"
+- `.mfp-chip__icon`: width 18px · height 18px
+- `.mfp-chip__check`: width 16px · height 16px
+
 ## 3. Quem depende
 
 - **Telas:** LandingInicio, LandingRecursos.

@@ -22,13 +22,15 @@ Página comercial do produto (novo componente, iteração 4), em React. Também 
 ```
 codigo/apps/landing-page/
 ├── src/app/                  rotas e SEO por página (pages.tsx), layout, composição (Providers) e runtime
-├── src/modules/marketing/    domain (conteúdo) + adapters/inbound/ui: home, features, privacy, terms, 404
+├── src/modules/marketing/    domain (conteúdo en-US/pt-BR) + adapters/inbound/ui: home, features, privacy, terms, delete-account, 404
+├── src/modules/consent/      aviso e preferências de cookies (@mfp/web-consent; GA4 só depois do aceite)
+├── src/modules/waitlist/     domain → application (Join/Confirm/Leave + porta WaitlistGateway) → adapters → di
 ├── src/modules/invite-fallback/  domain → application (porta InvitePreviewGateway + caso de uso) → adapters → di
 ├── scripts/                  prerender, SEO (head/sitemap/robots) e checagem de arquitetura
 └── well-known-examples/      formato de assetlinks/AASA com placeholders (não servidos; os reais vêm do IaC)
 ```
 
-Módulos e camadas seguem o catálogo canônico em [`09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md) (a landing só tem `marketing` e `invite-fallback`) e a decisão em [ADR-0032](../../01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md). Dependências entre camadas e módulos são verificadas por `pnpm --filter @mfp/landing-page lint` (regras L1 a L8). Pacotes técnicos reutilizados: `@mfp/ui`, `@mfp/web-navigation`, `@mfp/web-networking`, `@mfp/web-config`, `@mfp/web-telemetry`; sem `@mfp/web-auth` (não há sessão). Detalhes e comandos: [`codigo/apps/landing-page/README.md`](../../../codigo/apps/landing-page/README.md).
+Módulos e camadas seguem o catálogo canônico em [`09-modulos-e-camadas`](../../01-sistema/09-modulos-e-camadas/README.md) (a landing tem `marketing`, `consent`, `waitlist` e `invite-fallback`) e a decisão em [ADR-0032](../../01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md). Dependências entre camadas e módulos são verificadas por `pnpm --filter @mfp/landing-page lint` (regras L1 a L8). Pacotes técnicos reutilizados: `@mfp/ui`, `@mfp/web-navigation`, `@mfp/web-networking`, `@mfp/web-config`, `@mfp/web-consent`, `@mfp/web-telemetry`; sem `@mfp/web-auth` (não há sessão). Detalhes e comandos: [`codigo/apps/landing-page/README.md`](../../../codigo/apps/landing-page/README.md).
 
 ## Regras
 
@@ -48,7 +50,7 @@ Nenhuma. Links "Entrar" levam a `/app/`.
 
 ## Observabilidade
 
-CloudWatch RUM com amostragem e sem PII (ADR-0012, ADR-0014) para desempenho e erros técnicos. **Google Analytics 4** (decisão do responsável, 2026-12-07; ADR-0012) para produto, marketing e funil (visita → instalação/entrada no app), sem dados pessoais nem de saúde e sem o token de convite nas URLs enviadas (rota normalizada `/invite/:token`). Regra: nenhum script de terceiros antes do consentimento; o GA4 (gtag) só é carregado depois do consentimento de cookies (Consent Mode v2), e nenhum outro script de terceiros; a CSP libera só `https://www.googletagmanager.com` e `https://*.google-analytics.com` (`script-src`/`connect-src`/`img-src`) para o GA4; detalhe em [`07-infraestrutura/frontends-s3-cloudfront.md`](../../01-sistema/07-infraestrutura/frontends-s3-cloudfront.md). A checagem de arquitetura de `codigo/apps/landing-page` ainda proíbe scripts de terceiros e terá de acompanhar essa regra na implementação. Ver [`08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md).
+CloudWatch RUM com amostragem e sem PII (ADR-0012, ADR-0014) para desempenho e erros técnicos. **Google Analytics 4** (decisão do responsável, 2026-12-07; ADR-0012) para produto, marketing e funil (visita → instalação/entrada no app), sem dados pessoais nem de saúde e sem o token de convite nas URLs enviadas (rota normalizada `/invite/:token`). Regra: nenhum script de terceiros antes do consentimento; o GA4 (gtag) só é carregado depois do consentimento de cookies (Consent Mode v2), e nenhum outro script de terceiros; a CSP libera só `https://www.googletagmanager.com` e `https://*.google-analytics.com` (`script-src`/`connect-src`/`img-src`) para o GA4; detalhe em [`07-infraestrutura/frontends-s3-cloudfront.md`](../../01-sistema/07-infraestrutura/frontends-s3-cloudfront.md). A checagem de arquitetura de `codigo/apps/landing-page` aceita o GA4 só por `@mfp/web-consent` (injetado depois do aceite). Ver [`08-observabilidade-e-feature-toggles`](../../01-sistema/08-observabilidade-e-feature-toggles/README.md).
 
 ## CI e testes
 

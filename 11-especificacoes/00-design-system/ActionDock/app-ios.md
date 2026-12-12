@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-ActionDock-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: ActionDock
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/ActionDock]
 afeta: [app-ios]
 base: 8a2ad10a8c81aa7f
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # ActionDock · app-ios
@@ -28,6 +28,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `MfpActionDock` no target `MFPDesignSystem` (`Packages/Core`) ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/ActionDock/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/ActionDock/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-action-dock`: gap 12px · padding 12px 16px calc(12px + env(safe-area-inset-bottom, 0px))
+- `.mfp-action-dock--with-tabbar`: padding-bottom 12px
+- `.mfp-action-dock` (min-width: 600px): padding-inline 24px
+- `.mfp-action-dock` (max-width: 599px): padding-inline 16px
 
 ## 3. Quem depende
 
@@ -50,7 +57,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpActionDock` em `Components.swift`, para uso com `.safeAreaInset(edge: .bottom)`: degradê `bg-app` → transparente, 16/12 pt, largura total no compacto e largura do conteúdo (220–360 pt) alinhada ao fim no regular. Prévia "Buttons and cards".
+Falta: adotar nas telas de formulário (hoje os botões ficam no fim do `MfpScreen`) e teste de UI.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +66,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

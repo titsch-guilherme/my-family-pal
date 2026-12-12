@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-ProgressBar-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: ProgressBar
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/ProgressBar]
 afeta: [web-app]
 base: c3ae9fdec35eee39
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # ProgressBar · web-app
@@ -28,6 +28,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `ProgressBar` exportado por `@mfp/ui` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/ProgressBar/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/ProgressBar/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-progress`: height 8px · border-radius 999px
+- `.mfp-progress__fill`: height 100% · width 0% · border-radius inherit
+- `.mfp-progress--lg`: height 12px
 
 ## 3. Quem depende
 
@@ -50,7 +56,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`ProgressBar` (determinada/indeterminada, `lg`, tons de módulo, `aria-valuetext`, texto visível abaixo com `caption`/`captionEnd`), `MacroBar` (segmentos proporcionais, legenda, um nome acessível) e `Spinner` em `display.tsx`.
+Falta: teste visual no PR.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +65,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

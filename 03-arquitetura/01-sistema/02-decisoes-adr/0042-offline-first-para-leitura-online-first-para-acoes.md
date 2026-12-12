@@ -1,9 +1,10 @@
 ---
 id: ADR-0042
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/07-inicio/README.md (INI-P-05, revisão r01 de 2026-12-10), revisão r02 de 2026-12-10 (pull-to-refresh), 01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao, RNF-DISP-007, ADR-0022, ADR-0031, ADR-0032, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade]
 afeta: [app-android, app-ios, web-app, 01-requisitos-funcionais/07-inicio, 01-requisitos-funcionais/00-compartilhado, 03-arquitetura/01-sistema/09-modulos-e-camadas]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
+aprovado_em: 2026-12-11   # revisão holística (00-compartilhado)
 ---
 
 # ADR-0042 — Offline first para exibir, online first para agir

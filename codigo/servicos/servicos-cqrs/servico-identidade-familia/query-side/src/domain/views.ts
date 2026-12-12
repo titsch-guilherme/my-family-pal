@@ -1,0 +1,79 @@
+// Read model of servico-identidade-familia (table `-read`, ADR-0020). Built by the projector from the events and the
+// state they announce; never written by commands. One document per family (families are small), one per account and
+// one per open invite token (public preview, RN-IDF-CONVITE-015).
+
+export type MemberKind = 'adult' | 'dependent';
+export type MemberRole = 'admin' | 'member';
+
+export interface MemberView {
+  readonly memberId: string;
+  readonly displayName: string;
+  readonly kind: MemberKind;
+  readonly role: MemberRole | null;
+  readonly status: 'pending' | 'active';
+  readonly accountLink: 'none' | 'pending' | 'linked';
+  readonly userId?: string | undefined;
+  readonly createdAt: string;
+  readonly joinedAt?: string | undefined;
+}
+
+export interface InviteView {
+  readonly inviteId: string;
+  readonly type: 'join' | 'link';
+  readonly targetMemberId: string;
+  readonly invitedName: string;
+  readonly tokenHash: string;
+  /** The token encrypted with the service's KMS key (ADR-0041); only `GetInviteShareLink` decrypts it. */
+  readonly tokenCiphertext?: string | undefined;
+  readonly createdByMemberId: string;
+  readonly createdAt: string;
+  readonly expiresAt: string;
+  readonly status: 'open' | 'accepted' | 'revoked' | 'expired' | 'replaced';
+}
+
+export interface FamilyView {
+  readonly familyId: string;
+  readonly name: string;
+  /** Version of the family aggregate already reflected (ordering, idempotency, `asOfVersion`). */
+  readonly version: number;
+  readonly members: ReadonlyArray<MemberView>;
+  readonly invites: ReadonlyArray<InviteView>;
+}
+
+export interface UserView {
+  readonly userId: string;
+  readonly email: string;
+  readonly displayName: string;
+  readonly pictureUrl?: string | undefined;
+  readonly termsAcceptedVersion: string;
+  readonly familyId?: string | undefined;
+  readonly memberId?: string | undefined;
+  readonly version: number;
+}
+
+/** What the public acceptance page may show before login (RN-IDF-CONVITE-015), keyed by the token hash. */
+export interface InvitePreviewView {
+  readonly tokenHash: string;
+  readonly familyId: string;
+  readonly inviteId: string;
+  readonly type: 'join' | 'link';
+  readonly familyName: string;
+  readonly inviterFirstName: string;
+  readonly invitedName: string;
+  readonly expiresAt: string;
+}
+
+export const isAdmin = (member: MemberView): boolean =>
+  member.kind === 'adult' && member.status === 'active' && member.role === 'admin';
+
+/** Every admin is guardian of every dependent (RN-IDF-MEMBRO-004, PQ-025). */
+export const isGuardianOf = (viewer: MemberView, target: MemberView): boolean => isAdmin(viewer) && target.kind === 'dependent';
+
+export const firstName = (displayName: string): string => displayName.trim().split(/\s+/)[0] ?? displayName;
+
+/** Open and within its validity (7 days, RN-IDF-CONVITE-007). */
+export const inviteState = (invite: { status: string; expiresAt: string }, now: Date): 'open' | 'expired' | 'closed' => {
+  if (invite.status === 'expired') return 'expired';
+  if (invite.status !== 'open') return 'closed';
+  return new Date(invite.expiresAt).getTime() > now.getTime() ? 'open' : 'expired';
+};

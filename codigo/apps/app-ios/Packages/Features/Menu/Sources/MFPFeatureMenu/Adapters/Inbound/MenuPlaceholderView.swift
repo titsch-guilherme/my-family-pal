@@ -10,7 +10,7 @@ public struct MenuPlaceholderView: View {
         MfpCard {
             VStack(alignment: .leading, spacing: MfpSpace.s2) {
                 Text(title).font(MfpFont.h2).foregroundStyle(MfpColor.textPrimary)
-                Text("Cardápio semanal.").font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
+                Text(T.menuPlaceholderBody).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
             }
         }
         .padding(MfpSpace.s4)

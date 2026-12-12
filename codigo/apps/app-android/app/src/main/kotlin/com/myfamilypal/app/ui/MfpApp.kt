@@ -1,96 +1,183 @@
 package com.myfamilypal.app.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.ui.Modifier
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import androidx.compose.runtime.CompositionLocalProvider
+import com.myfamilypal.app.R
+import com.myfamilypal.core.designsystem.components.MfpNavDestination
+import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
+import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
+import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
+import com.myfamilypal.core.navigation.DestinationSections
+import com.myfamilypal.core.navigation.LocalDestinationReselections
+import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.LocalNavigationOrderStore
+import com.myfamilypal.core.navigation.MfpDestination
+import com.myfamilypal.core.navigation.MfpDestinationBadges
+import com.myfamilypal.core.navigation.MfpNavState
 import com.myfamilypal.core.navigation.MfpNavigator
+import com.myfamilypal.core.navigation.MfpLaunch
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
-import com.myfamilypal.core.navigation.mfpSavedStateConfiguration
+import com.myfamilypal.core.navigation.NavigationOrderStore
+import kotlinx.coroutines.flow.MutableStateFlow
+
+private val moreIcon = mfpStrokeIcon("More", MfpNavGlyphs.MORE, 1.8f)
+private val moreIconOn = mfpStrokeIcon("More-on", MfpNavGlyphs.MORE, 2.4f)
 
 /**
- * Shell do app: navegação adaptativa (barra no celular, rail em janelas médias/largas, ADR-0028) +
- * `NavDisplay` (Navigation 3) alimentado pelas telas que cada módulo feature registrou.
+ * Shell do app: navegação principal adaptativa (00-compartilhado, navegacao-principal, RF-APP-NAV-*): barra no celular,
+ * rail em janelas médias, gaveta em janelas largas (ADR-0028), na ordem do membro com "Mais"; uma pilha por destino
+ * ([MfpNavState]) mostrada pelo `NavDisplay` (Navigation 3) com as telas que cada módulo feature registrou.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MfpApp(
     entryInstallers: Set<NavEntryInstaller>,
+    signedIn: Boolean,
     deepLink: MfpRoute?,
     onDeepLinkConsumed: () -> Unit,
+    navigationOrderStore: NavigationOrderStore? = null,
+    onExit: () -> Unit = {},
 ) {
-    val backStack = rememberNavBackStack(mfpSavedStateConfiguration, MfpRoute.Home)
+    // Introdução, "AccountStart" ou a tela do convite (MfpLaunch; RF-IDF-AUTH-001/-005/-006, RF-IDF-CONVITE-009).
+    val start = MfpLaunch.start(signedIn, deepLink)
+    val nav = rememberSaveable(saver = MfpNavState.Saver) { MfpNavState(start) }
 
-    val navigator = remember(backStack) {
+    val navigator = remember(nav) {
         object : MfpNavigator {
-            override fun navigate(route: MfpRoute) {
-                backStack.add(route)
-            }
-
+            override fun navigate(route: MfpRoute) = nav.navigate(route)
             override fun back() {
-                if (backStack.size > 1) backStack.removeAt(backStack.lastIndex)
+                nav.back()
             }
+            override fun replace(route: MfpRoute) = nav.replace(route)
+            override fun reset(route: MfpRoute) = nav.reset(route)
         }
+    }
+
+    // Sessão encerrada (sair, excluir conta, token inválido): volta à introdução, exceto na tela de convite.
+    LaunchedEffect(signedIn) {
+        MfpLaunch.afterSessionChange(signedIn, nav.top)?.let(nav::reset)
     }
 
     // Deep link (ex.: /invite/{token}) entra por cima da pilha atual.
     LaunchedEffect(deepLink) {
         if (deepLink != null) {
-            backStack.add(deepLink)
+            if (nav.top != deepLink) nav.navigate(deepLink)
             onDeepLinkConsumed()
         }
     }
 
-    val current: NavKey? = backStack.lastOrNull()
-    val provider = entryProvider<NavKey> { entryInstallers.forEach { it.install(this) } }
+    val defaultOrder = remember { MutableStateFlow<List<String>?>(null) }
+    val savedOrder by (navigationOrderStore?.order ?: defaultOrder).collectAsStateWithLifecycle()
+    val order = MfpDestination.normalize(savedOrder)
+    val arranged = MfpDestination.arrange(order)
+    val badges by MfpDestinationBadges.badges.collectAsStateWithLifecycle()
+    var moreOpen by remember { mutableStateOf(false) }
 
-    NavigationSuiteScaffold(
-        navigationSuiteItems = {
-            TopLevelDestination.entries.forEach { destination ->
-                item(
-                    selected = current == destination.route,
-                    onClick = {
-                        // Trocar de aba reinicia a pilha na raiz da aba.
-                        backStack.clear()
-                        backStack.add(destination.route)
-                    },
-                    icon = { Icon(destination.icon, contentDescription = null) },
-                    label = { Text(stringResource(destination.label)) },
-                )
-            }
+    @Composable
+    fun item(d: MfpDestination): MfpNavDestination {
+        val look = TopLevelDestination.of(d)
+        val badge = badges[d]
+        return MfpNavDestination(key = d, label = stringResource(look.label), icon = look.icon, module = look.module, selectedIcon = look.selectedIcon, badge = badge?.count, badgeLabel = badge?.label)
+    }
+
+    val moreBadge = arranged.more.sumOf { badges[it]?.count ?: 0 }
+    val barItems = arranged.bar.map { item(it) } + if (arranged.more.isEmpty()) emptyList() else listOf(
+        MfpNavDestination(
+            key = MoreKey,
+            label = stringResource(R.string.nav_more),
+            icon = moreIcon,
+            selectedIcon = moreIconOn,
+            badge = moreBadge.takeIf { it > 0 },
+            badgeLabel = arranged.more.mapNotNull { badges[it]?.label }.joinToString(", ").ifEmpty { null },
+        ),
+    )
+    val drawerItems = arranged.drawer.map { item(it) }
+
+    val top: NavKey? = nav.top
+    val current = nav.current
+    val sections = current.sections.takeIf { it.size > 1 }?.let { routes ->
+        val selectedSection = nav.stackOf(current).lastOrNull { it in routes }
+        DestinationSections(
+            label = stringResource(if (current == MfpDestination.Health) R.string.navigation_health_sections else R.string.navigation_nutrition_sections),
+            items = routes.map { DestinationSections.Item(stringResource(TopLevelDestination.sectionLabel(it)), it, it == selectedSection) },
+        )
+    }
+
+    val provider = entryProvider<NavKey> {
+        entryInstallers.forEach { it.install(this) }
+        entry<MfpRoute.NavigationSettings> { CustomizeNavigationScreen(navigationOrderStore, onBack = navigator::back) }
+    }
+
+    // RN-APP-NAV-006: fluxos de entrada sem navegação; barra só nas telas raiz e escondida com o teclado aberto.
+    MfpNavigationSuite(
+        destinations = barItems,
+        selected = if (current in arranged.more) MoreKey else current,
+        onSelect = { destination ->
+            if (destination.key == MoreKey) moreOpen = true else nav.select(destination.key as MfpDestination)
         },
+        visible = !nav.inEntryFlow,
+        showTabBar = MfpDestination.isRoot(top) && !WindowInsets.isImeVisible,
+        drawerDestinations = drawerItems,
+        drawerSelected = current,
     ) {
-        CompositionLocalProvider(LocalMfpNavigator provides navigator) {
+        CompositionLocalProvider(
+            LocalMfpNavigator provides navigator,
+            LocalDestinationSections provides sections,
+            LocalDestinationReselections provides nav.reselections,
+            LocalNavigationOrderStore provides navigationOrderStore,
+        ) {
             // Edge-to-edge: o conteúdo respeita a status bar e o recorte de câmera.
             Box(Modifier.windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout))) {
-            NavDisplay(
-                backStack = backStack,
-                onBack = navigator::back,
-                entryDecorators = listOf(
-                    rememberSaveableStateHolderNavEntryDecorator(),
-                    rememberViewModelStoreNavEntryDecorator(),
-                ),
-                entryProvider = provider,
-            )
+                NavDisplay(
+                    backStack = nav.backStack,
+                    onBack = { if (!nav.back()) onExit() },
+                    entryDecorators = listOf(
+                        rememberSaveableStateHolderNavEntryDecorator(),
+                        rememberViewModelStoreNavEntryDecorator(),
+                    ),
+                    entryProvider = provider,
+                )
             }
         }
+    }
+
+    if (moreOpen) {
+        MoreSheet(
+            destinations = arranged.more.map { item(it) },
+            current = current,
+            onSelect = { d ->
+                moreOpen = false
+                nav.select(d)
+            },
+            onCustomize = {
+                moreOpen = false
+                nav.navigate(MfpRoute.NavigationSettings)
+            },
+            onDismiss = { moreOpen = false },
+        )
     }
 }

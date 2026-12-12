@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "[RF-IDF-AUTH-010] excluir-conta"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Confirmação de excluir conta
+# Tela PerfilAdulto · estado confirmarExcluirConta · como chegar: Seu perfil → Excluir conta
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Guilherme \\(você\\)"
+- scrollUntilVisible:
+    element: "Excluir conta"
+- tapOn: "Excluir conta"
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-excluir-conta-compact

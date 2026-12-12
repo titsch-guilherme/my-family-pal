@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-TopBar-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: TopBar
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/TopBar]
 afeta: [app-ios]
 base: 0ffe56982cbd2166
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # TopBar · app-ios
@@ -28,6 +28,16 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `MfpTopBar` no target `MFPDesignSystem` (`Packages/Core`) ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/TopBar/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/TopBar/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-top-bar`: gap 8px · min-height 64px · padding 8px 16px · padding-top max(8px, env(safe-area-inset-top))
+- `.mfp-top-bar__titles`: min-width 0
+- `.mfp-top-bar__overline`: font 500 13px/1.3 "DM Sans" · margin 0
+- `.mfp-top-bar__title`: font 600 22px/1.2 "Fraunces", Georgia, "Times New Roman", serif · margin 0
+- `.mfp-top-bar__subtitle`: font 400 13px/1.35 "DM Sans" · margin 2px 0 0
+- `.mfp-top-bar__actions`: gap 4px
+- `.mfp-top-bar` (min-width: 600px): padding-inline 24px
 
 ## 3. Quem depende
 
@@ -50,7 +60,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+Sistema: `NavigationStack` + `.navigationTitle` + `.toolbar`, como pede o README (voltar do sistema; rolagem automática).
+Falta: revisar o modo de título (`.inline`/`.large`) por tela quando os módulos ganharem telas próprias.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +69,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

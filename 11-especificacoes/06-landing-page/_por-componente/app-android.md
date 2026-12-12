@@ -17,20 +17,20 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| Accordion | [Accordion/app-android.md](../../00-design-system/Accordion/app-android.md) | a fazer | pronta |
-| ActionDock | [ActionDock/app-android.md](../../00-design-system/ActionDock/app-android.md) | a fazer | pronta |
-| Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | a fazer | pronta |
-| Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | a fazer | pronta |
-| Card | [Card/app-android.md](../../00-design-system/Card/app-android.md) | a fazer | pronta |
-| Checkbox | [Checkbox/app-android.md](../../00-design-system/Checkbox/app-android.md) | a fazer | pronta |
-| ConsentBanner | [ConsentBanner/app-android.md](../../00-design-system/ConsentBanner/app-android.md) | a fazer | pronta |
-| SiteFooter | [SiteFooter/app-android.md](../../00-design-system/SiteFooter/app-android.md) | a fazer | pronta |
-| SiteHeader | [SiteHeader/app-android.md](../../00-design-system/SiteHeader/app-android.md) | a fazer | pronta |
+| Accordion | [Accordion/app-android.md](../../00-design-system/Accordion/app-android.md) | obsoleta | pronta |
+| ActionDock | [ActionDock/app-android.md](../../00-design-system/ActionDock/app-android.md) | em implementação | pronta |
+| Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | em implementação | pronta |
+| Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | em implementação | pronta |
+| Card | [Card/app-android.md](../../00-design-system/Card/app-android.md) | em implementação | pronta |
+| Checkbox | [Checkbox/app-android.md](../../00-design-system/Checkbox/app-android.md) | em implementação | pronta |
+| ConsentBanner | [ConsentBanner/app-android.md](../../00-design-system/ConsentBanner/app-android.md) | obsoleta | pronta |
+| SiteFooter | [SiteFooter/app-android.md](../../00-design-system/SiteFooter/app-android.md) | obsoleta | pronta |
+| SiteHeader | [SiteHeader/app-android.md](../../00-design-system/SiteHeader/app-android.md) | obsoleta | pronta |
 
 ## Requisitos
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-LND-LEGAL-001 | Política de privacidade pública | [spec](../conteudo-legal/RF-LND-LEGAL-001/app-android.md) | a fazer | pronta |  |
-| 2 | RF-LND-LEGAL-002 | Termos de uso públicos | [spec](../conteudo-legal/RF-LND-LEGAL-002/app-android.md) | a fazer | pronta |  |
-| 3 | RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | [spec](../conteudo-legal/RF-LND-LEGAL-005/app-android.md) | a fazer | pronta |  |
+| 1 | RF-LND-LEGAL-001 | Política de privacidade pública | [spec](../conteudo-legal/RF-LND-LEGAL-001/app-android.md) | a atualizar | pronta |  |
+| 2 | RF-LND-LEGAL-002 | Termos de uso públicos | [spec](../conteudo-legal/RF-LND-LEGAL-002/app-android.md) | a atualizar | pronta |  |
+| 3 | RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | [spec](../conteudo-legal/RF-LND-LEGAL-005/app-android.md) | a atualizar | pronta |  |

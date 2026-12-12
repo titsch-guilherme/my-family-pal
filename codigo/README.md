@@ -29,6 +29,7 @@ codigo/
 │   └── api-agente/         ainda sem código
 ├── infra/                  AWS CDK (ainda sem código; fora do workspace por enquanto)
 ├── ambiente-local/         ambiente local completo (só documentação por enquanto; ADR-0035)
+├── e2e-mobile/             fluxos Maestro ponta a ponta dos apps Android e iOS (ADR-0044)
 └── _template-componente/   modelo com src/ e tests/
 ```
 
@@ -40,6 +41,7 @@ codigo/
 | `servicos/` | `servicos-cqrs` (um serviço por domínio, gerado do template) e `api-agente` | [`servicos/README.md`](servicos/README.md) |
 | `infra/` | Infraestrutura como código (região primária `us-east-1`) | [`infra/README.md`](infra/README.md) |
 | `ambiente-local/` | Como subir todo o sistema localmente para mudanças transversais sem depender do `dev` ([ADR-0035](../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)) | [`ambiente-local/README.md`](ambiente-local/README.md) |
+| `e2e-mobile/` | Fluxos [Maestro](https://docs.maestro.dev/) que percorrem os apps de verdade (variante `dev`, adaptadores simulados) e geram capturas e vídeos da auditoria de desenvolvimento ([ADR-0044](../03-arquitetura/01-sistema/02-decisoes-adr/0044-gate-de-auditoria-e-evidencias-moveis-automatizadas.md)) | [`e2e-mobile/README.md`](e2e-mobile/README.md) |
 | `_template-componente/` | Modelo de pasta de componente com `src/` e `tests/` | — |
 
 **Design system por plataforma:** web em `pacotes/ui-web` (`@mfp/ui`, importa `tokens.css` de `05-design`); Android em `apps/app-android/core/designsystem` (`:core:designsystem`); iOS no target `MFPDesignSystem` de `apps/app-ios/Packages/Core`. O gerador de tokens (Style Dictionary, ADR-0025) ainda não existe: ver [`05-design/design-system/plataformas.md`](../05-design/design-system/plataformas.md#0-consumo-dos-tokens-no-código-estado-atual).
@@ -53,7 +55,7 @@ codigo/
 | Android | `codigo/apps/app-android` | `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` |
 | iOS | `codigo/apps/app-ios` | `scripts/verify.sh` · `scripts/generate-project.sh` · `xcodebuild ... -scheme MyFamilyPal-Dev` |
 
-**CI e PRs:** os workflows (`ci-<componente>.yml`, `deploy-dev.yml`, `deploy-prod.yml`) e os templates de PR por aplicação ficam em [`.github/`](../.github/) na raiz do repositório ([ADR-0036](../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)). A CI roda só o que não depende de Mac nem de emulador/simulador; testes de dispositivo rodam localmente e a evidência vai no PR. **Ambiente local completo:** [`ambiente-local/`](ambiente-local/README.md).
+**CI e PRs:** os workflows (`ci-<componente>.yml`, `deploy-dev.yml`, `deploy-prod.yml`) e os templates de PR por aplicação ficam em [`.github/`](../.github/) na raiz do repositório ([ADR-0036](../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)). A CI roda só o que não depende de Mac nem de emulador/simulador; testes de dispositivo rodam localmente e a evidência é o relatório da auditoria de desenvolvimento, gerado pelo portão G0 antes do PR (ADR-0044). **Ambiente local completo:** [`ambiente-local/`](ambiente-local/README.md).
 
 Comandos de cada componente: fichas em [`04-componentes`](../04-componentes/README.md); o que o CI roda: [`07-devops`](../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda).
 

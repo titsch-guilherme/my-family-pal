@@ -2,7 +2,7 @@
 id: ESP-FILA-LAND-IDF
 status: gerado
 afeta: [landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-11
 ---
 
 # Fila de `landing-page` — 01-identidade-e-familia
@@ -17,17 +17,17 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| Avatar | [Avatar/web-app.md](../../00-design-system/Avatar/web-app.md) | a fazer | pronta |
-| Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | a fazer | pronta |
-| Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | a fazer | pronta |
-| EmptyState | [EmptyState/web-app.md](../../00-design-system/EmptyState/web-app.md) | a fazer | pronta |
-| ProgressBar | [ProgressBar/web-app.md](../../00-design-system/ProgressBar/web-app.md) | a fazer | pronta |
-| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a fazer | pronta |
+| Avatar | [Avatar/web-app.md](../../00-design-system/Avatar/web-app.md) | em implementação | pronta |
+| Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | em implementação | pronta |
+| Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | em implementação | pronta |
+| EmptyState | [EmptyState/web-app.md](../../00-design-system/EmptyState/web-app.md) | em implementação | pronta |
+| ProgressBar | [ProgressBar/web-app.md](../../00-design-system/ProgressBar/web-app.md) | em implementação | pronta |
+| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | em implementação | pronta |
 
 ## Requisitos
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/landing-page.md) | a fazer | pronta |  |
-| 2 | RF-IDF-CONVITE-009 | Tela de aceite: convite válido | [spec](../convites/RF-IDF-CONVITE-009/landing-page.md) | a fazer | pronta |  |
-| 3 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | [spec](../convites/RF-IDF-CONVITE-011/landing-page.md) | a fazer | pronta |  |
+| 1 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/landing-page.md) | implementada | pronta |  |
+| 2 | RF-IDF-CONVITE-009 | Tela de aceite: convite válido | [spec](../convites/RF-IDF-CONVITE-009/landing-page.md) | implementada | pronta |  |
+| 3 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | [spec](../convites/RF-IDF-CONVITE-011/landing-page.md) | implementada | pronta |  |

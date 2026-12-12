@@ -14,7 +14,7 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
 
         dependencies {
             // Módulos core permitidos
-            for (core in listOf("common", "contracts", "designsystem", "networking", "navigation", "storage", "telemetry", "config")) {
+            for (core in listOf("common", "contracts", "designsystem", "networking", "navigation", "storage", "telemetry", "config", "auth")) {
                 add("implementation", project(":core:$core"))
             }
             add("testImplementation", project(":core:testing"))

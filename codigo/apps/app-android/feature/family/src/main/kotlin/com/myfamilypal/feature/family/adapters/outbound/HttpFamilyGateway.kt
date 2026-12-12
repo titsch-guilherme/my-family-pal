@@ -1,0 +1,155 @@
+package com.myfamilypal.feature.family.adapters.outbound
+
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.map
+import com.myfamilypal.core.contracts.AcceptInviteBody
+import com.myfamilypal.core.contracts.AddDependentBody
+import com.myfamilypal.core.contracts.ChangeMemberRoleBody
+import com.myfamilypal.core.contracts.CommandAck
+import com.myfamilypal.core.contracts.CreateFamilyBody
+import com.myfamilypal.core.contracts.CreateInviteBody
+import com.myfamilypal.core.contracts.EmptyBody
+import com.myfamilypal.core.contracts.FamilyContracts as C
+import com.myfamilypal.core.contracts.FamilyDto
+import com.myfamilypal.core.contracts.FamilyIdResult
+import com.myfamilypal.core.contracts.FamilyMemberDto
+import com.myfamilypal.core.contracts.FamilyRefBody
+import com.myfamilypal.core.contracts.InviteLinkDto
+import com.myfamilypal.core.contracts.InvitePreviewDto
+import com.myfamilypal.core.contracts.ListFamilyMembersResponse
+import com.myfamilypal.core.contracts.InviteShareLinkDto
+import com.myfamilypal.core.contracts.ListPendingInvitesResponse
+import com.myfamilypal.core.contracts.MemberIdResult
+import com.myfamilypal.core.contracts.MemberProfileDto
+import com.myfamilypal.core.contracts.MemberRefBody
+import com.myfamilypal.core.contracts.MyContextDto
+import com.myfamilypal.core.contracts.RegisterUserAccountBody
+import com.myfamilypal.core.contracts.RenameFamilyBody
+import com.myfamilypal.core.contracts.RevokeInviteBody
+import com.myfamilypal.core.contracts.UpdateMemberProfileBody
+import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.feature.family.domain.ContextFamily
+import com.myfamilypal.feature.family.domain.FamilyGateway
+import com.myfamilypal.feature.family.domain.FamilySummary
+import com.myfamilypal.feature.family.domain.InviteLink
+import com.myfamilypal.feature.family.domain.InvitePreview
+import com.myfamilypal.feature.family.domain.InviteState
+import com.myfamilypal.feature.family.domain.InviteType
+import com.myfamilypal.feature.family.domain.MemberItem
+import com.myfamilypal.feature.family.domain.MemberKind
+import com.myfamilypal.feature.family.domain.MemberProfile
+import com.myfamilypal.feature.family.domain.MemberRole
+import com.myfamilypal.feature.family.domain.MemberStatus
+import com.myfamilypal.feature.family.domain.MyContext
+import com.myfamilypal.feature.family.domain.PendingInvite
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/** Adaptador HTTP do [FamilyGateway] sobre `:core:networking`. Links de convite desta execução ficam só em memória. */
+@Singleton
+class HttpFamilyGateway @Inject constructor(private val api: ApiClient) : FamilyGateway {
+
+    override suspend fun getMyContext(): MfpResult<MyContext?> =
+        when (val result = api.query<MyContextDto>(C.getMyContextPath)) {
+            is MfpResult.Success -> MfpResult.Success(result.value.toDomain())
+            is MfpResult.Failure -> if (result.error is MfpError.NotFound) MfpResult.Success(null) else result
+        }
+
+    override suspend fun getFamily(familyId: String) =
+        api.query<FamilyDto>(C.getFamilyPath, mapOf("familyId" to familyId)).map { FamilySummary(it.familyId, it.name, it.adminMemberIds, it.activeMemberCount) }
+
+    override suspend fun listMembers(familyId: String): MfpResult<List<MemberItem>> {
+        val items = mutableListOf<MemberItem>()
+        var next: String? = null
+        do {
+            val params = buildMap { put("familyId", familyId); put("limit", "100"); next?.let { put("nextToken", it) } }
+            when (val page = api.query<ListFamilyMembersResponse>(C.listFamilyMembersPath, params)) {
+                is MfpResult.Failure -> return page
+                is MfpResult.Success -> {
+                    items += page.value.items.filter { it.status != "removed" }.map { it.toDomain() }
+                    next = page.value.nextToken
+                }
+            }
+        } while (next != null)
+        return MfpResult.Success(items)
+    }
+
+    override suspend fun getMemberProfile(familyId: String, memberId: String) =
+        api.query<MemberProfileDto>(C.getMemberProfilePath, mapOf("familyId" to familyId, "memberId" to memberId)).map {
+            MemberProfile(FamilyMemberDto(it.memberId, it.displayName, it.kind, it.role, it.status, it.hasLinkedAccount, it.isGuardianOf).toDomain(), it.email)
+        }
+
+    override suspend fun listPendingInvites(familyId: String) =
+        api.query<ListPendingInvitesResponse>(C.listPendingInvitesPath, mapOf("familyId" to familyId)).map { response ->
+            response.items.map {
+                PendingInvite(it.inviteId, inviteType(it.type), it.targetMemberId, it.invitedName, if (it.state == "open") InviteState.Open else InviteState.Expired, it.expiresAt)
+            }
+        }
+
+    override suspend fun getInvitePreview(token: String) =
+        api.query<InvitePreviewDto>(C.getInvitePreviewPath, mapOf("inviteToken" to token)).map {
+            if (it.state == "valid" && it.familyName != null && it.inviterFirstName != null && it.invitedName != null) {
+                InvitePreview.Valid(inviteType(it.type), it.familyName!!, it.inviterFirstName!!, it.invitedName!!)
+            } else {
+                InvitePreview.Unavailable
+            }
+        }
+
+    override suspend fun getInviteShareLink(familyId: String, inviteId: String) =
+        api.query<InviteShareLinkDto>(C.getInviteShareLinkPath, mapOf("familyId" to familyId, "inviteId" to inviteId)).map { it.url }
+
+    private suspend inline fun <reified B : Any> ack(path: String, body: B): MfpResult<Unit> = api.command<B, CommandAck>(path, body).map { }
+
+    private suspend inline fun <reified B : Any> invite(path: String, body: B): MfpResult<InviteLink> =
+        api.command<B, InviteLinkDto>(path, body).map {
+            InviteLink(it.inviteId, it.memberId, inviteType(it.type), it.url, it.expiresAt, it.validityDays)
+        }
+
+    override suspend fun createFamily(name: String) = api.command<CreateFamilyBody, FamilyIdResult>(C.createFamily, CreateFamilyBody(name)).map { it.familyId }
+    override suspend fun renameFamily(familyId: String, name: String) = ack(C.renameFamily, RenameFamilyBody(familyId, name))
+    override suspend fun changeMemberRole(familyId: String, memberId: String, role: MemberRole) =
+        ack(C.changeMemberRole, ChangeMemberRoleBody(familyId, memberId, if (role == MemberRole.Admin) "admin" else "member"))
+    override suspend fun removeMember(familyId: String, memberId: String) = ack(C.removeMember, MemberRefBody(familyId, memberId))
+    override suspend fun leaveFamily(familyId: String) = ack(C.leaveFamily, FamilyRefBody(familyId))
+    override suspend fun addDependent(familyId: String, displayName: String) =
+        api.command<AddDependentBody, MemberIdResult>(C.addDependent, AddDependentBody(familyId, displayName)).map { it.memberId }
+    override suspend fun updateMemberProfile(familyId: String, memberId: String, displayName: String) =
+        ack(C.updateMemberProfile, UpdateMemberProfileBody(familyId, memberId, displayName))
+    override suspend fun unlinkAccount(familyId: String, memberId: String) = ack(C.unlinkAccount, MemberRefBody(familyId, memberId))
+    override suspend fun convertDependentToAdult(familyId: String, memberId: String) = ack(C.convertDependentToAdult, MemberRefBody(familyId, memberId))
+    override suspend fun createInvite(familyId: String, invitedName: String) = invite(C.createInvite, CreateInviteBody(familyId, invitedName))
+    override suspend fun renewInvite(familyId: String, memberId: String) = invite(C.renewInvite, MemberRefBody(familyId, memberId))
+    override suspend fun createAccountLinkInvite(familyId: String, memberId: String) = invite(C.createAccountLinkInvite, MemberRefBody(familyId, memberId))
+    override suspend fun revokeInvite(familyId: String, inviteId: String) =
+        ack(C.revokeInvite, RevokeInviteBody(familyId, inviteId))
+    override suspend fun acceptInvite(token: String) = ack(C.acceptInvite, AcceptInviteBody(token))
+    override suspend fun registerUserAccount(termsVersion: String) = ack(C.registerUserAccount, RegisterUserAccountBody(termsVersion))
+    override suspend fun deleteUserAccount() = ack(C.deleteUserAccount, EmptyBody())
+}
+
+// Valores desconhecidos caem no padrão mais restritivo.
+internal fun inviteType(value: String?) = if (value == "link") InviteType.Link else InviteType.Join
+internal fun kindOf(value: String) = if (value == "dependent") MemberKind.Dependent else MemberKind.Adult
+internal fun roleOf(value: String?) = when (value) {
+    "admin" -> MemberRole.Admin
+    "member" -> MemberRole.Member
+    else -> null
+}
+
+internal fun FamilyMemberDto.toDomain() = MemberItem(
+    memberId = memberId,
+    displayName = displayName,
+    kind = kindOf(kind),
+    role = roleOf(role),
+    status = if (status == "pending") MemberStatus.Pending else MemberStatus.Active,
+    hasLinkedAccount = hasLinkedAccount,
+    isGuardianOf = isGuardianOf,
+)
+
+internal fun MyContextDto.toDomain() = MyContext(
+    userId = userId,
+    displayName = displayName,
+    family = family?.let { ContextFamily(it.familyId, it.name, it.memberId, kindOf(it.kind), roleOf(it.role)) },
+    guardianOf = guardianOf,
+)

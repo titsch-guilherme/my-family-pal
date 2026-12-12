@@ -6,7 +6,11 @@ let package = Package(
     name: "MFPFeatureFamily",
     platforms: [.iOS(.v26), .macOS(.v26)],
     products: [.library(name: "MFPFeatureFamily", targets: ["MFPFeatureFamily"])],
-    dependencies: [.package(path: "../../Core")],
+    dependencies: [
+        .package(path: "../../Core"),
+        // Só nos testes: capturas de tela nativas da auditoria de desenvolvimento (ADR-0044)
+        .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7"),
+    ],
     targets: [
         .target(
             name: "MFPFeatureFamily",
@@ -16,11 +20,17 @@ let package = Package(
                 .product(name: "MFPNetworking", package: "Core"),
                 .product(name: "MFPDesignSystem", package: "Core"),
                 .product(name: "MFPNavigation", package: "Core"),
+                .product(name: "MFPAuth", package: "Core"),
+                .product(name: "MFPConfig", package: "Core"),
             ]
         ),
         .testTarget(
             name: "MFPFeatureFamilyTests",
-            dependencies: ["MFPFeatureFamily", .product(name: "MFPTesting", package: "Core")]
+            dependencies: [
+                "MFPFeatureFamily",
+                .product(name: "MFPTesting", package: "Core"),
+                .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
+            ]
         ),
     ],
     swiftLanguageModes: [.v6]

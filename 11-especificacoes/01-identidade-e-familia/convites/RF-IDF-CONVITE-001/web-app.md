@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-CONVITE-001-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: e41ac55b93642d0a
-atualizado: 2026-12-08
+base: 91ff2ae92fb90394
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-001 · web-app — Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Convite](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/README.md) | `vazio`, `adulto`, `dependente`, `enviando`, `erroAdulto`, `erroMenor` | compact, medium, expanded, large | [Convite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html) | 3-aprovado |
+| [Convite](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/README.md) | `vazio`, `vazioWeb`, `adulto`, `dependente`, `enviando`, `erroAdulto`, `erroMenor` | compact, medium, expanded, large | [Convite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -72,6 +72,34 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ProgressBar | [ProgressBar/web-app.md](../../../00-design-system/ProgressBar/web-app.md) | 3-aprovado |
 | TabBar | [TabBar/web-app.md](../../../00-design-system/TabBar/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
+
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Convite | `mfp-action-dock` | — | `ActionDock` | ✓ |
+| Convite | `mfp-avatar` | `placeholder`, `tone-1`, `tone-2`, `tone-3`, `tone-4` | `Avatar` | ✓ |
+| Convite | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
+| Convite | `mfp-banner` | `danger`, `info`, `warning` | `Banner` | ✓ |
+| Convite | `mfp-button` | `lg`, `primary` | `Button` | ✓ |
+| Convite | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
+| Convite | `mfp-field` | — | `Field` | ✓ |
+| Convite | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| Convite | `mfp-link` | — | `Link` | falta |
+| Convite | `mfp-list-item` | `selected` | `ListItem` | ✓ |
+| Convite | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| Convite | `mfp-spinner` | — | `Spinner` | ✓ |
+| Convite | `mfp-top-bar` | — | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `adicionar-membro` | Convite `vazioWeb` | compact | — |
+| `adicionar-dependente` | Convite `dependente` | compact | — |
+| `compartilhar-convite` | Compartilhar `web` | compact | com vídeo do fluxo |
 
 **Fluxos:** [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md).
 
@@ -107,7 +135,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-CONVITE-001 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-IDF-CONVITE-001.md](../../../../06-qualidade/validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-001.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-CONVITE-001 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -128,14 +156,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-003` | `4d55e34b38dfcebe` |
 | Contrato | `codigo/contratos/family/commands/AddDependent.v1.json` | `ec0b850ec2956441` |
 | Contrato | `codigo/contratos/family/commands/CreateInvite.v1.json` | `d0743132c43a4cd1` |
-| Tela | `identidade-e-familia/Convite` | `c3c345d238ac2367` |
+| Tela | `identidade-e-familia/Convite` | `234aa23a7130c69b` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -156,3 +184,9 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-09 | status a fazer → em implementação |  |
+| 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Convite` (c3c345d2→f0778225) |
+| 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/Convite` (f0778225→234aa23a) |
+| 2026-12-11 | status a atualizar → implementada |  |

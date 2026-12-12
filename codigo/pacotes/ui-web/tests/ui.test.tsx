@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Button, Card, EmptyState, ThemeProvider, getWindowSizeClass, useTheme } from '../src/index.ts';
+import { AvatarStack, Button, Card, EmptyState, MacroBar, ProgressBar, ThemeProvider, getWindowSizeClass, useTheme } from '../src/index.ts';
 
 afterEach(() => {
   cleanup();
@@ -58,14 +58,16 @@ describe('componentes', () => {
   it('Card e EmptyState usam a anatomia do design system', () => {
     render(
       <>
-        <Card variant="filled" overline="Hoje" title="Cardápio">
-          Almoço
+        <Card variant="filled" overline="Hoje" title="Cardápio" body="Almoço">
+          <span>Conteúdo rico</span>
         </Card>
         <EmptyState title="Nada aqui" body="Adicione algo" tone="saude" illustration={<svg />} />
       </>,
     );
     expect(screen.getByRole('heading', { name: 'Cardápio' }).className).toBe('mfp-card__title');
     expect(screen.getByText('Almoço').className).toBe('mfp-card__body');
+    // Conteúdo rico vai direto no cartão, como nos protótipos (sem o texto de apoio em volta).
+    expect(screen.getByText('Conteúdo rico').parentElement?.className).toContain('mfp-card');
     expect(screen.getByRole('heading', { name: 'Nada aqui' }).className).toBe('mfp-empty-state__title');
     expect(document.querySelector('.mfp-empty-state__illustration--saude')).not.toBeNull();
   });
@@ -84,5 +86,50 @@ describe('getWindowSizeClass (ADR-0028)', () => {
       'large',
       'xlarge',
     ]);
+  });
+});
+
+describe('[DS] componentes completados', () => {
+  it('Button google mostra o logotipo e busy troca o ícone pelo indicador', () => {
+    const { container, rerender } = render(<Button variant="google">Continuar com Google</Button>);
+    expect(container.querySelector('.mfp-button--google .mfp-button__google-logo')).not.toBeNull();
+    rerender(<Button variant="google" busy>Continuar com Google</Button>);
+    expect(container.querySelector('.mfp-spinner')).not.toBeNull();
+    expect(container.querySelector('.mfp-button__google-logo')).toBeNull();
+  });
+
+  it('AvatarStack tem um nome acessível e mostra +N além do máximo', () => {
+    const people = ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, name: id.toUpperCase() }));
+    render(<AvatarStack people={people} label="A, B e mais 3" max={4} />);
+    const group = screen.getByRole('img', { name: 'A, B e mais 3' });
+    expect(group.querySelectorAll('.mfp-avatar')).toHaveLength(4);
+    expect(group.textContent).toContain('+2');
+  });
+
+  it('MacroBar divide pela proporção e descreve o total', () => {
+    render(
+      <MacroBar
+        label="Proteína 30 g, carboidrato 60 g, gordura 10 g"
+        macros={[
+          { kind: 'proteina', label: 'Proteína 30 g', grams: 30 },
+          { kind: 'carboidrato', label: 'Carboidrato 60 g', grams: 60 },
+          { kind: 'gordura', label: 'Gordura 10 g', grams: 10 },
+        ]}
+      />,
+    );
+    const bar = screen.getByRole('img', { name: /Proteína 30 g/ });
+    const segs = bar.querySelectorAll<HTMLElement>('.mfp-macro-bar__seg');
+    expect(segs[1]?.style.getPropertyValue('--mfp-macro-value')).toBe('60%');
+  });
+
+  it('ProgressBar mostra o texto visível abaixo da barra', () => {
+    render(<ProgressBar label="Proteína" value={52} caption="62 g de 120 g" captionEnd="52 %" />);
+    expect(screen.getByRole('progressbar', { name: 'Proteína' }).getAttribute('aria-valuenow')).toBe('52');
+    expect(screen.getByText('62 g de 120 g')).toBeTruthy();
+  });
+
+  it('Card interativo e com título de destaque', () => {
+    const { container } = render(<Card interactive displayTitle title="Cardápio" leading={<span>x</span>} />);
+    expect(container.querySelector('.mfp-card--interactive .mfp-card__header .mfp-card__title--display')).not.toBeNull();
   });
 });

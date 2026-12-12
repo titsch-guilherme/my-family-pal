@@ -36,18 +36,24 @@
 - [ ] Documentação atualizada (`04-componentes/landing-page`, `03-arquitetura/02-por-componente/landing-page`), com front matter e `atualizado`
 - [ ] Nenhum segredo nem dado real
 
-## Evidências
+## Evidências (obrigatória): relatório da auditoria de desenvolvimento
 
-<!-- Obrigatória quando há mudança visual ou de convite. Só dados sintéticos. -->
+<!-- Portão G0 (ADR-0044): rode o gate antes de abrir o PR. O relatório consolidado substitui capturas, vídeos e
+     relatórios de teste avulsos. Só dados sintéticos; nada de token ou e-mail real. -->
+
+```bash
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py testes <modulo> --executar
+node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/comparar-design.cjs <modulo>
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate <modulo> --publicar <pasta>
+```
 
 | Campo | Valor |
 |---|---|
+| Módulo(s) | ex.: `01-identidade-e-familia` |
 | SHA testado | |
+| Resultado do `gate` | PASSOU / BLOQUEADO (cole os bloqueios e avisos) |
+| Relatório | link do relatório publicado, ou a pasta `--publicar` compactada |
 | Navegadores | |
-| Back-end (prévia de convite) | fake, ambiente local ou `dev` |
-
-- [ ] Capturas antes/depois (claro e escuro; celular e desktop)
-- [ ] Convite: captura da página com token válido e indisponível (token sintético)
 
 ## Como testar
 

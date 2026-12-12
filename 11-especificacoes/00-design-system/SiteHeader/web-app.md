@@ -1,8 +1,8 @@
 ---
 id: ESP-DS-SiteHeader-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Claude (thread Guilherme)
 componente_ds: SiteHeader
 componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/SiteHeader]
@@ -28,6 +28,18 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `SiteHeader` exportado por `@mfp/ui` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/SiteHeader/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/SiteHeader/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-site-header__skip`: padding 10px 16px · border-radius 12px · font 700 15px/1.2 "DM Sans"
+- `.mfp-site-header__inner`: gap 12px · max-width calc(1040px + 2 * 24px) · margin-inline auto · min-height 64px · padding-inline 16px
+- `.mfp-site-header__brand`: height 36px
+- `.mfp-site-header__list`: gap 4px · margin 0 · padding 0
+- `.mfp-site-header__link`: gap 8px · min-height 44px · padding 0 12px · border-radius 999px · font 500 15px/1.2 "DM Sans" · border 0
+- `.mfp-site-header__actions`: gap 8px
+- `.mfp-site-header__panel`: padding 8px 16px 16px
+- `.mfp-site-header__inner` (min-width: 600px): padding-inline 24px
+- `.mfp-site-header__brand` (min-width: 600px): height 40px
 
 ## 3. Quem depende
 
@@ -58,3 +70,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-08 | status a fazer → em implementação | Claude (thread Guilherme) |

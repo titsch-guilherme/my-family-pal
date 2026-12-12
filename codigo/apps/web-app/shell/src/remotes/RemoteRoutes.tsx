@@ -4,8 +4,9 @@ import { FeatureModuleRoutes } from '@mfp/web-navigation/react';
 import { useTelemetry } from '@mfp/web-telemetry/react';
 import { Component, useEffect, type ErrorInfo, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
-import { MODULE_LABELS } from './module-labels.ts';
+import { moduleLabel } from './module-labels.ts';
 import { useRemoteRegistry, useRemoteState } from './remote-context.tsx';
+import { t } from '../texts.ts';
 
 /** Monta as rotas de uma montagem de um remote, carregando-o sob demanda e isolando falhas. */
 export function RemoteRoutes(props: { readonly moduleId: ModuleId; readonly mount: string }) {
@@ -35,7 +36,7 @@ export function RemoteRoutes(props: { readonly moduleId: ModuleId; readonly moun
           <div className="mfp-progress mfp-progress--indeterminate" aria-hidden="true">
             <div className="mfp-progress__fill" />
           </div>
-          <span className="mfp-visually-hidden">Carregando {MODULE_LABELS[moduleId]}…</span>
+          <span className="mfp-visually-hidden">{t.shell.loadingModule(moduleLabel(moduleId))}</span>
         </div>
       );
   }
@@ -46,9 +47,9 @@ export function RemoteUnavailable(props: { readonly moduleId: ModuleId; readonly
     <EmptyState
       role="alert"
       tone="danger"
-      title={`${MODULE_LABELS[props.moduleId]} indisponível no momento`}
-      body="O restante do app continua funcionando. Tente de novo em instantes."
-      actions={props.onRetry ? <Button onClick={props.onRetry}>Tentar de novo</Button> : undefined}
+      title={t.shell.moduleUnavailable(moduleLabel(props.moduleId))}
+      body={t.shell.moduleUnavailableBody}
+      actions={props.onRetry ? <Button onClick={props.onRetry}>{t.common.retry}</Button> : undefined}
     />
   );
 }

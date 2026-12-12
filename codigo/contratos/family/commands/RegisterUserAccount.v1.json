@@ -2,18 +2,20 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://my-family-pal.com/contracts/family/commands/RegisterUserAccount.v1.json",
   "title": "RegisterUserAccount",
-  "description": "Registra a conta do usuário no primeiro login (dados vêm do token).",
+  "description": "Registra a conta do usuário no primeiro login, depois do aceite dos Termos de Uso e da Política de Privacidade (nome, e-mail e foto vêm do token).",
   "x-contract": {
     "id": "CMD-RegisterUserAccount",
     "service": "family",
     "route": "POST /api/family/v1/commands/RegisterUserAccount",
     "authorization": "self (primeiro login)",
     "events": [
-      "EVT-UserAccountRegistered"
+      "EVT-UserAccountRegistered",
+      "EVT-UserTermsAccepted"
     ],
     "requirements": [
       "RF-IDF-AUTH-003",
-      "RF-IDF-AUTH-004"
+      "RF-IDF-AUTH-004",
+      "RF-IDF-AUTH-011"
     ]
   },
   "x-assistant": {
@@ -22,6 +24,15 @@
   },
   "type": "object",
   "additionalProperties": false,
-  "properties": {},
-  "required": []
+  "properties": {
+    "termsVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Versão dos Termos de Uso e da Política de Privacidade que o usuário aceitou (RN-IDF-AUTH-011); precisa ser a vigente."
+    }
+  },
+  "required": [
+    "termsVersion"
+  ]
 }

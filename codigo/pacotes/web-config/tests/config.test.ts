@@ -54,6 +54,15 @@ describe('parseRuntimeConfig', () => {
     expect(issues.some((i) => i.startsWith('remotes.x'))).toBe(true);
   });
 
+  it('accepts the local OIDC issuer over http on localhost only outside prod', () => {
+    const localAuth = { ...prod.auth, domain: 'http://localhost:4000' };
+    expect(parseRuntimeConfig({ ...prod, environment: 'local', auth: localAuth }).auth.mode).toBe('cognito');
+    expect(() => parseRuntimeConfig({ ...prod, auth: localAuth })).toThrow(/auth.domain deve usar https/);
+    expect(() => parseRuntimeConfig({ ...prod, environment: 'local', auth: { ...localAuth, domain: 'http://auth.example' } })).toThrow(
+      /auth.domain deve usar https/,
+    );
+  });
+
   it('exige campos do Cognito', () => {
     expect(() => parseRuntimeConfig({ ...prod, auth: { mode: 'cognito' } })).toThrow(/auth.clientId obrigatório/);
   });

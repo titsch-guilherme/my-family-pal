@@ -28,6 +28,9 @@ export default defineConfig({
     },
   ],
   server: {
+    // Fixed port of the local environment (ADR-0035): no collision with the other dev servers.
+    port: 3300,
+    strictPort: true,
     // @mfp/ui/styles.css faz @import de 05-design/ (fora de codigo/): libera a raiz do repositório.
     fs: { allow: [REPO_ROOT] },
   },

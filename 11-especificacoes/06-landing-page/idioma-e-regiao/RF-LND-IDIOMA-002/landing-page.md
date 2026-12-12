@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-LND-IDIOMA-002-landing-page
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Claude (thread do projeto)
 rf: RF-LND-IDIOMA-002
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/idioma-e-regiao/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: be567173d4eaa60c
+base: 202bdad20681b58e
 atualizado: 2026-12-11
 ---
 
@@ -75,6 +75,138 @@ Sem contrato próprio. Matriz: —.
 | SiteHeader | [SiteHeader/web-app.md](../../../00-design-system/SiteHeader/web-app.md) | 3-aprovado |
 | StoreBadge | [StoreBadge/web-app.md](../../../00-design-system/StoreBadge/web-app.md) | 3-aprovado |
 
+**Mapa da tela para React SSG (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| LandingInicio | `mfp-accordion` | — | `Accordion` | ✓ |
+| LandingInicio | `mfp-action-dock` | — | `ActionDock` | ✓ |
+| LandingInicio | `mfp-avatar` | `tone-`, `tone-1`, `tone-4` | `Avatar` | ✓ |
+| LandingInicio | `mfp-badge` | `info`, `lg`, `success` | `Badge` | ✓ |
+| LandingInicio | `mfp-banner` | `info`, `success` | `Banner` | ✓ |
+| LandingInicio | `mfp-brand-logo` | — | `BrandLogo` | ✓ |
+| LandingInicio | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
+| LandingInicio | `mfp-card` | — | `Card` | ✓ |
+| LandingInicio | `mfp-chat` | — | `Chat` | falta |
+| LandingInicio | `mfp-chat-bubble` | `assistant`, `user` | `ChatBubble` | falta |
+| LandingInicio | `mfp-chat-result` | — | `ChatResult` | falta |
+| LandingInicio | `mfp-checkbox` | — | `Checkbox` | ✓ |
+| LandingInicio | `mfp-chip` | `suggestion` | `Chip` | falta |
+| LandingInicio | `mfp-composer` | `entry` | `Composer` | falta |
+| LandingInicio | `mfp-confirm-card` | — | `ConfirmCard` | falta |
+| LandingInicio | `mfp-field` | — | `Field` | ✓ |
+| LandingInicio | `mfp-icon-button` | `filled` | `IconButton` | ✓ |
+| LandingInicio | `mfp-link` | — | `Link` | falta |
+| LandingInicio | `mfp-list-item` | `compact` | `ListItem` | ✓ |
+| LandingInicio | `mfp-macro-bar` | — | `MacroBar` | ✓ |
+| LandingInicio | `mfp-meal-card` | — | `MealCard` | falta |
+| LandingInicio | `mfp-progress` | `saude` | `Progress` | falta |
+| LandingInicio | `mfp-progress-label` | — | `ProgressLabel` | falta |
+| LandingInicio | `mfp-segmented` | — | `Segmented` | falta |
+| LandingInicio | `mfp-site-footer` | — | `SiteFooter` | ✓ |
+| LandingInicio | `mfp-site-header` | — | `SiteHeader` | ✓ |
+| LandingInicio | `mfp-store-badge` | — | `StoreBadge` | ✓ |
+| LandingInicio | `mfp-store-badges` | — | `StoreBadges` | ✓ |
+
+Variante no código: prop `variant`/`size`. Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- LandingInicio: `.lp-page`: min-height 100vh
+- LandingInicio: `.lp-wrap`: max-width calc(1040px + 2 * 24px) · margin-inline auto · padding-inline 16px
+- LandingInicio: `.lp-section`: padding-block 48px
+- LandingInicio: `.lp-h1`: margin 0 · font 600 clamp(40px, 9vw, 76px)/1.02 "Fraunces", Georgia, "Times New Roman", serif
+- LandingInicio: `.lp-h1--page`: font-size clamp(36px, 7vw, 56px) · line-height 1.06
+- LandingInicio: `.lp-h2`: margin 0 · font 600 clamp(30px, 5.4vw, 46px)/1.08 "Fraunces", Georgia, "Times New Roman", serif
+- LandingInicio: `.lp-h3`: margin 0 · font 600 20px/1.25 "Fraunces", Georgia, "Times New Roman", serif
+- LandingInicio: `.lp-lead`: margin 0 · max-width 34em · font 400 18px/1.55 "DM Sans"
+- LandingInicio: `.lp-body`: margin 0 · max-width 60ch · font 400 16px/1.6 "DM Sans"
+- LandingInicio: `.lp-wrap` (min-width: 600px): padding-inline 24px
+- LandingInicio: `.lp-section` (min-width: 840px): padding-block calc(64px + 32px)
+- LandingInicio: `.lp-lead` (min-width: 840px): font-size 20px
+- LandingInicio: `.lp-consent`: max-height calc(100vh - 24px) · border-radius 16px
+- LandingInicio: `.lp-consent__prefs`: gap 8px · margin-top 12px
+- LandingInicio: `.lp-consent` (min-width: 600px): width min(560px, calc(100% - 48px))
+- LandingInicio: `.lp-root .proto-dock--floating`: width min(340px, calc(100% - 32px))
+- LandingInicio: `.lp-dock-notes`: gap 2px 8px · margin 0 · padding-top 6px · font 500 11.5px/1.35 "DM Sans"
+- LandingInicio: `.lp-dock-notes dd`: margin 0
+- LandingInicio: `.lp-dock-notes code`: font 500 11px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace
+- LandingInicio: `.lp-consent__current`: margin 8px 0 0 · padding 8px 10px · border-radius 12px · font 400 13px/1.45 "DM Sans"
+- LandingInicio: `.lp-consent__close`: margin -6px -8px 0 auto
+- LandingInicio: `.lp-langhint__inner`: gap 8px 12px · padding-block 10px
+- LandingInicio: `.lp-langhint__inner > svg`: width 20px · height 20px
+- LandingInicio: `.lp-langhint__text`: margin 0 · font 500 15px/1.4 "DM Sans"
+- LandingInicio: `.lp-langhint__actions`: gap 8px
+- LandingInicio: `.lp-hero`: padding-block 32px 48px
+- LandingInicio: `.lp-hero__grid`: gap 40px
+- LandingInicio: `.lp-hero__text`: gap 20px
+- LandingInicio: `.lp-hero__cta`: gap 12px
+- LandingInicio: `.lp-hero__note`: margin 0 · font 400 14px/1.45 "DM Sans"
+- LandingInicio: `.lp-cabinet`: gap 10px · width 100% · max-width 460px · margin-inline auto
+- LandingInicio: `.lp-cabinet__door`: border-radius 28px
+- LandingInicio: `.lp-cabinet__handle`: width 6px · height 52px · border-radius 3px
+- LandingInicio: `.lp-cabinet__counter`: border-radius 28px
+- LandingInicio: `.lp-cabinet__ball`: width 30% · border-radius 50%
+- LandingInicio: `.lp-hero` (min-width: 840px): padding-block 64px calc(64px + 32px)
+- LandingInicio: `.lp-hero__grid` (min-width: 840px): gap 48px
+- LandingInicio: `.lp-hero__text .lp-lead` (min-width: 840px): max-width 30em
+- LandingInicio: `.lp-waitlist`: width 100% · max-width 560px
+- LandingInicio: `.lp-waitlist__row`: gap 8px
+- LandingInicio: `.lp-waitlist__row .mfp-field__input`: min-height 54px
+- LandingInicio: `.lp-steps__list`: margin 32px 0 0 · padding 0 · gap 24px
+- LandingInicio: `.lp-step`: gap 16px · padding-top 20px
+- LandingInicio: `.lp-step__num`: font 600 44px/0.9 "Fraunces", Georgia, "Times New Roman", serif · min-width 1ch
+- LandingInicio: `.lp-step .lp-body`: margin-top 8px
+- LandingInicio: `.lp-steps__list` (min-width: 840px): gap 32px
+- LandingInicio: `.lp-sechead`: gap 16px · max-width 720px
+- LandingInicio: `.lp-modules`: gap 16px · margin-top 32px
+- LandingInicio: `.lp-module`: gap 12px · padding 24px 20px · border-radius 28px
+- LandingInicio: `.lp-module__icon`: width 48px · height 48px · border-radius 999px
+- LandingInicio: `.lp-module__icon svg`: width 24px · height 24px
+- LandingInicio: `.lp-points`: margin 0 · padding 0 · gap 8px · font 400 15px/1.45 "DM Sans"
+- LandingInicio: `.lp-points li`: gap 8px
+- LandingInicio: `.lp-points svg`: width 20px · height 20px · margin-top 1px
+- LandingInicio: `.lp-more`: font 500 15px/1.4 "DM Sans"
+- LandingInicio: `.lp-module__sample`: margin-top auto · padding-top 12px
+- LandingInicio: `.lp-module__sample .mfp-composer`: padding 0
+- LandingInicio: `.lp-sample-progress + .lp-sample-progress`: margin-top 16px
+- LandingInicio: `.lp-sample-progress .mfp-text-label`: margin-bottom 6px
+- LandingInicio: `.lp-ai__band`: gap 32px · padding 32px 20px · border-radius 28px
+- LandingInicio: `.lp-ai__text`: gap 20px
+- LandingInicio: `.lp-ai__lead`: margin 0 · font 400 18px/1.55 "DM Sans" · max-width 32em
+- LandingInicio: `.lp-ai__band .lp-points`: font-size 16px
+- LandingInicio: `.lp-ai__chat`: margin 0 · padding 16px · border-radius 20px
+- LandingInicio: `.lp-ai__chat figcaption`: margin 0 0 12px · font 500 13px/1.4 "DM Sans"
+- LandingInicio: `.lp-ai__chat .mfp-confirm-card`: max-width 92%
+- LandingInicio: `.lp-ai__band` (min-width: 840px): padding 48px
+- LandingInicio: `.lp-split`: gap 32px
+- LandingInicio: `.lp-split__intro`: gap 16px
+- LandingInicio: `.lp-facts`: margin 24px 0 0 · padding 0 · gap 20px
+- LandingInicio: `.lp-fact`: gap 12px
+- LandingInicio: `.lp-fact__icon`: width 40px · height 40px · border-radius 999px
+- LandingInicio: `.lp-fact__icon svg`: width 20px · height 20px
+- LandingInicio: `.lp-fact .mfp-text-title`: margin-bottom 4px
+- LandingInicio: `.lp-minor`: max-width 440px
+- LandingInicio: `.lp-minor .mfp-list-item`: padding-inline 0
+- LandingInicio: `.lp-split` (min-width: 840px): gap 64px
+- LandingInicio: `.lp-facts` (min-width: 840px): gap 24px
+- LandingInicio: `.lp-soon__list`: margin 32px 0 0 · padding 0 · gap 24px
+- LandingInicio: `.lp-soon__item`: gap 8px · padding-top 16px
+- LandingInicio: `.lp-soon__item svg`: width 28px · height 28px · margin-bottom 4px
+- LandingInicio: `.lp-faq`: gap 32px
+- LandingInicio: `.lp-faq__intro`: gap 16px
+- LandingInicio: `.lp-faq` (min-width: 840px): gap 48px
+- LandingInicio: `.lp-final__inner`: gap 20px · padding-top 40px
+- LandingInicio: `.lp-final__dots`: gap 8px
+- LandingInicio: `.lp-final__dots span`: width 14px · height 14px · border-radius 50%
+- LandingInicio: `@supports not (animation-timeline: view())`: max-width 599px) { .lp-root:has(.lp-wl-dock) .mfp-site-footer { padding-bottom: calc(64px + 76px)
+
+**Capturas esperadas** (capturar-web.cjs (página inteira); arquivo `web-<id>-<tamanho>.png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/06-landing-page/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `inicio-sugestao-idioma` | LandingInicio `sugestao-idioma` | compact, large | — |
+
 **Fluxos:** [02-cookies-e-idioma](../../../../05-design/fluxos/3-aprovado/landing-page/02-cookies-e-idioma/README.md).
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -92,7 +224,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 ## 6. Qualidade exigida
 
 - **RNF:** [RNF-LANDING-I18N-001](../../../../02-requisitos-nao-funcionais/02-por-componente/landing-page/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** —.
+- **ADRs:** [ADR-0003](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0003-dominio-e-roteamento-por-path.md) (aprovado).
 
 ## 7. Critérios de aceite → testes
 
@@ -108,7 +240,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade e componente (Vitest + Testing Library), pré-renderização. Onde roda: CI ci-landing-page ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `pnpm --filter @mfp/landing-page typecheck test lint build` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-LND-IDIOMA-002 --componentes land`. Cada componente preenche as próprias linhas (`Componente` = `land`), acrescenta a execução e, no fim, `revalidar` e `indice 06-landing-page --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-LND-IDIOMA-002.md](../../../../06-qualidade/validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-LND-IDIOMA-002 --componentes land`. Cada componente preenche as próprias linhas (`Componente` = `land`), acrescenta a execução e, no fim, `revalidar` e `indice 06-landing-page --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/landing-page.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -126,7 +258,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-LND-IDIOMA-001` | `61030b3ac2a66959` |
 | RN | `RN-LND-IDIOMA-004` | `fd7571da904b491a` |
 | RN | `RN-LND-IDIOMA-005` | `a1a91b0c2cc9bb9b` |
-| Tela | `landing-page/LandingInicio` | `ee0f9928865469c4` |
+| Tela | `landing-page/LandingInicio` | `cfa6bc12271be298` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -154,7 +286,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- Implementado no commit `e2b9264` (branch `claude/project-thread-c521po`). Módulo real: `app/ (pages.tsx, language.ts) e marketing`; o campo "Módulo" acima (`invite-fallback`) veio do padrão do gerador.
+- Testes agrupados por capacidade em `codigo/apps/landing-page/tests/rf-lnd-idioma.test.tsx` (em vez de um arquivo por RF), cada um chamado `[RF-LND-IDIOMA-002] <cenário>`.
+- Registro de validação: `06-qualidade/validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-002.md`.
 <!-- manual:fim -->
 
 ## Histórico
@@ -162,4 +296,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
-| 2026-12-11 | base alterada | Componente `Field` (d0756c9f→d52ff7b1); RF `RF-LND-IDIOMA-002` (a22ff1be→5a1af0ea); Tela `landing-page/LandingInicio` (31f9e429→ee0f9928) |
+| 2026-12-08 | status a fazer → implementada | Claude (thread do projeto) |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); RF `RF-LND-IDIOMA-002` (a22ff1be→5a1af0ea); Tela `landing-page/LandingInicio` (31f9e429→ee0f9928) |
+| 2026-12-10 | status a atualizar → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Tela `landing-page/LandingInicio` (ee0f9928→cfa6bc12) |

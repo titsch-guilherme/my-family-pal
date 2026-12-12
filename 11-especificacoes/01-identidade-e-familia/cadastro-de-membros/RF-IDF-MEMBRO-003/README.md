@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-MEMBRO-003
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-08
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-MEMBRO-003 — Autonomia total do responsável sobre os dados do dependente
@@ -17,7 +17,7 @@ Requisito: [RF-IDF-MEMBRO-003](../../../../01-requisitos-funcionais/01-identidad
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

@@ -1,0 +1,154 @@
+import { ConflictError } from '@mfp/service-kit/errors';
+import { NO_FAMILY, type AnyDomainEvent, type EventDataMap, type EventName } from './events.ts';
+import type { Family, Member, UserAccount } from './model.ts';
+
+/** Clock and id source of one command (injected; the domain does no I/O). */
+export interface Ctx {
+  readonly now: Date;
+  readonly newId: () => string;
+}
+
+/** What a command changed, ready for one atomic commit (state + outbox + idempotency). */
+export interface Change {
+  /** `undefined`: family untouched; `null`: family deleted. */
+  readonly family: Family | null | undefined;
+  readonly users: ReadonlyArray<UserAccount>;
+  readonly deletedUserIds: ReadonlyArray<string>;
+  readonly events: ReadonlyArray<AnyDomainEvent>;
+}
+
+/**
+ * Working copy of the state a command reads (one family and the accounts of its members). Rules mutate
+ * the draft; `change()` returns only what differs, with the versions bumped once.
+ */
+export class Draft {
+  readonly ctx: Ctx;
+  readonly #originalFamily: Family | undefined;
+  #family: Family | null | undefined;
+  #familyChanged = false;
+  readonly #originalUsers: ReadonlyMap<string, UserAccount>;
+  readonly #users: Map<string, UserAccount>;
+  readonly #changedUsers = new Set<string>();
+  readonly #deletedUsers = new Set<string>();
+  readonly #events: AnyDomainEvent[] = [];
+
+  constructor(ctx: Ctx, family: Family | undefined, users: ReadonlyMap<string, UserAccount>) {
+    this.ctx = ctx;
+    this.#originalFamily = family;
+    this.#family = family;
+    this.#originalUsers = users;
+    this.#users = new Map(users);
+  }
+
+  get now(): string {
+    return this.ctx.now.toISOString();
+  }
+
+  /** The family, if it exists (and was not deleted by this command). */
+  get family(): Family | undefined {
+    return this.#family ?? undefined;
+  }
+
+  user(userId: string): UserAccount | undefined {
+    return this.#deletedUsers.has(userId) ? undefined : this.#users.get(userId);
+  }
+
+  /** The acting account; every command but registration needs it. */
+  requireUser(userId: string): UserAccount {
+    const user = this.user(userId);
+    if (!user) throw new ConflictError('A conta ainda não foi criada (aceite os termos no primeiro acesso).', 'account-not-registered');
+    return user;
+  }
+
+  setFamily(family: Family | null): void {
+    this.#family = family;
+    this.#familyChanged = true;
+  }
+
+  updateFamily(update: (family: Family) => Family): Family {
+    const current = this.#family;
+    if (!current) throw new Error('updateFamily without a family');
+    const next = update(current);
+    this.setFamily(next);
+    return next;
+  }
+
+  updateMember(memberId: string, update: (member: Member) => Member): void {
+    this.updateFamily((family) => ({
+      ...family,
+      members: family.members.map((member) => (member.memberId === memberId ? update(member) : member)),
+    }));
+  }
+
+  removeMember(memberId: string): void {
+    this.updateFamily((family) => ({ ...family, members: family.members.filter((m) => m.memberId !== memberId) }));
+  }
+
+  putUser(user: UserAccount): void {
+    this.#users.set(user.userId, user);
+    this.#changedUsers.add(user.userId);
+    this.#deletedUsers.delete(user.userId);
+  }
+
+  deleteUser(userId: string): void {
+    this.#deletedUsers.add(userId);
+    this.#changedUsers.delete(userId);
+  }
+
+  /** The account leaves its family (removed, left, unlinked, family deleted). */
+  detachUser(userId: string | undefined): void {
+    if (!userId) return;
+    const user = this.user(userId);
+    if (!user) return;
+    const { familyId: _family, memberId: _member, ...rest } = user;
+    this.putUser(rest);
+  }
+
+  attachUser(userId: string, familyId: string, memberId: string): void {
+    const user = this.requireUser(userId);
+    this.putUser({ ...user, familyId, memberId });
+  }
+
+  emitFamily<N extends EventName>(type: N, data: EventDataMap[N]): void {
+    const family = this.#family ?? this.#originalFamily;
+    if (!family) throw new Error(`${type} without a family`);
+    this.#push(type, data, family.familyId, `family/${family.familyId}`, family.familyId);
+  }
+
+  emitUser<N extends EventName>(type: N, data: EventDataMap[N], userId: string): void {
+    this.#push(type, data, userId, `user/${userId}`, NO_FAMILY);
+  }
+
+  #push<N extends EventName>(type: N, data: EventDataMap[N], aggregateId: string, subject: string, familyId: string): void {
+    this.#events.push({
+      type,
+      major: 1,
+      eventId: this.ctx.newId(),
+      subject,
+      aggregateId,
+      familyId,
+      occurredAt: this.now,
+      data,
+    } as AnyDomainEvent);
+  }
+
+  change(): Change {
+    let family: Family | null | undefined;
+    if (this.#familyChanged) {
+      family =
+        this.#family === null
+          ? this.#originalFamily
+            ? null
+            : undefined
+          : this.#family
+            ? { ...this.#family, version: (this.#originalFamily?.version ?? 0) + 1 }
+            : undefined;
+    }
+    const users = [...this.#changedUsers].map((userId) => {
+      const user = this.#users.get(userId) as UserAccount;
+      return { ...user, version: (this.#originalUsers.get(userId)?.version ?? 0) + 1 };
+    });
+    const deletedUserIds = [...this.#deletedUsers].filter((userId) => this.#originalUsers.has(userId));
+    return { family, users, deletedUserIds, events: [...this.#events] };
+  }
+}

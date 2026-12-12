@@ -16,7 +16,7 @@ Status possíveis: `proposto` → `aprovado` → (`substituido` | `obsoleto`).
 
 ## Faixas reservadas (iteração 4)
 
-Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. **Próximo número livre: ADR-0038.**
+Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. **Próximo número livre: ADR-0045.**
 
 | Faixa | Tema | Onde o detalhe mora |
 |---|---|---|
@@ -28,7 +28,8 @@ Para permitir escrita em paralelo, os números foram reservados por tema. Novos 
 | ADR-0031 a ADR-0034 | Iteração 06 — stack e modularização (sem faixa reservada; sequência normal) | `03-arquitetura/01-sistema/09-modulos-e-camadas/`, `03-arquitetura/02-por-componente/` |
 | ADR-0035 e ADR-0036 | Iteração 07 — ambiente local, workflows de CI, templates de PR e testes de dispositivo locais | `07-devops/`, `06-qualidade/`, seção "CI e testes" de cada `03-arquitetura/02-por-componente/<c>` |
 | ADR-0037 | Landing page (2026-12-08): lista de espera (PQ-009 decidida: a landing é lançada antes do app) | `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md`, `codigo/contratos/waitlist/` |
-| ADR-0042 | Início e requisitos compartilhados (2026-12-10): offline first para exibir, online first para agir. ADR-0041 está na branch do módulo 01; ADR-0043 no PR da auditoria de desenvolvimento | `01-requisitos-funcionais/07-inicio`, `09-modulos-e-camadas` |
+| ADR-0038 | Identidade e família (2026-12-09): token de convite cifrado para compartilhar de novo | `03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md`, `codigo/servicos/servicos-cqrs/servico-identidade-familia` |
+| ADR-0042 | Início e requisitos compartilhados (2026-12-10): offline first para exibir, online first para agir. ADR-0041 e ADR-0043 estão nas seções do módulo 01 e de qualidade | `01-requisitos-funcionais/07-inicio`, `09-modulos-e-camadas` |
 
 ## Índice
 
@@ -121,7 +122,20 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0038](0038-armazenamento-local-nos-apps.md) | Armazenamento local nos apps: o que fica no aparelho (preferências, cache, trabalho em andamento, fila de envio), onde, com que proteção e por quanto tempo | `aprovado` (2026-12-10, revisão holística) |
 | [ADR-0039](0039-execucao-em-segundo-plano-nos-apps.md) | Execução em segundo plano nos apps mobile: Live Activity no iOS; worker do WorkManager em primeiro plano (tipo `health`) com notificação fixa no Android; web-app fora | `aprovado` (2026-12-10, revisão holística); permissões do Android substituídas pelo ADR-0040 |
 | [ADR-0040](0040-privacidade-do-treino-em-segundo-plano.md) | Privacidade do treino em segundo plano: `HIGH_SAMPLING_RATE_SENSORS` no lugar de `ACTIVITY_RECOGNITION` no Android; conteúdo mínimo na tela de bloqueio, sem cargas nem nome do dependente | `aprovado` (2026-12-10, revisão holística) |
-| [ADR-0042](0042-offline-first-para-leitura-online-first-para-acoes.md) | Offline first para exibir dados do usuário (cache de leitura, atualização em segundo plano) e online first para ações; sem rede, só preferências do próprio membro e trabalho em andamento previsto em requisito são enfileirados | `proposto` (2026-12-10, pedido na revisão r01 de `07-inicio`, INI-P-05) |
+| [ADR-0042](0042-offline-first-para-leitura-online-first-para-acoes.md) | Offline first para exibir dados do usuário (cache de leitura, atualização em segundo plano) e online first para ações; sem rede, só preferências do próprio membro e trabalho em andamento previsto em requisito são enfileirados | `aprovado` (2026-12-11, revisão holística) |
+
+### Identidade e família (2026-12-09)
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0041](0041-token-de-convite-cifrado-com-kms.md) | Token de convite guardado também cifrado com uma chave KMS do serviço, para compartilhar de novo o mesmo link | `aprovado` (2026-12-09, decisão do responsável) |
+
+### Qualidade (2026-12-10)
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0043](0043-auditoria-de-desenvolvimento-por-rf.md) | Auditoria de desenvolvimento por RF: um relatório holístico por módulo (requisito, specs, registro de validação, testes executados e capturas), com mídias fora do git | `aprovado` (2026-12-10, revisão holística) |
+| [ADR-0044](0044-gate-de-auditoria-e-evidencias-moveis-automatizadas.md) | Auditoria de desenvolvimento como portão antes do PR (substitui as evidências avulsas) e evidências móveis automatizadas: testes de captura nativos (Roborazzi, swift-snapshot-testing) e E2E móvel com Maestro | `aprovado` (2026-12-10, decisão do responsável na revisão r03) |
 
 ## Relações importantes entre ADRs
 
@@ -139,6 +153,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | ADR-0033 (Fastify hexagonal) | **Complementa** ADR-0006 (um app Fastify por lado) e ADR-0016 (framework e runtime Node 26); **ajusta** ADR-0010 (logger: pino com os campos obrigatórios no lugar do Powertools Logger); ADR-0007 (`api-agente` em Fastify, isolado); ADR-0018 (contratos e erros) |
 | ADR-0035 (ambiente local) e ADR-0036 (workflows e PR) | **Complementam** ADR-0009 (CI/CD com GitHub Actions e OIDC: estrutura dos workflows) e ADR-0022/ADR-0031 (testes com emulador/simulador só locais, evidência no PR); ADR-0033/ADR-0034 (serviços e workspace rodando localmente) |
 | ADR-0037 (lista de espera, aprovado e ajustado) | ADR-0018/ADR-0019/ADR-0020/ADR-0033 (serviço CQRS novo pelo template), ADR-0003 e ADR-0023 (rota pública sem login no apex, como `QRY-GetInvitePreview`), ADR-0013 (modo da landing por configuração), ADR-0014 (sem e-mail em logs e telemetria); primeiro uso do Amazon SES |
+| ADR-0038 (token de convite cifrado) | ADR-0023 (convites: o hash continua a única chave de busca), ADR-0020 (campo no agregado `Family`), ADR-0033 (`@mfp/service-kit/crypto`), ADR-0014 (token nunca em log ou telemetria); primeiro uso da AWS KMS com chave própria |
 | ADR-0034 (monorepo JS/TS) | **Complementa** ADR-0016 (Node 26.14.0, workspace) e ADR-0030 (organização de `codigo/`); base de ADR-0032 e ADR-0033 |
 | Notas de implementação (iteração 06) | ADR-0023 (prévia do convite buscada no cliente por `QRY-GetInvitePreview`), ADR-0025 e ADR-0029 (gerador de tokens, fontes e ícones ainda não implementados), ADR-0026 (nomes dos módulos de design system), ADR-0031 (XcodeGen, `verifyArchitecture` em vez de Konsist, contornos do Hilt/`compileSdk`), ADR-0032 (`@mfp/web-runtime`, `./Module`, runtime MF do shell, checagem por Vitest), ADR-0033 (Ajv + JSON Schema, idempotência por usuário), ADR-0034 (`lint` = checagem de arquitetura) receberam notas datadas sem mudar a decisão principal |
 
@@ -155,6 +170,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0044**; ADR-0041 e ADR-0043 estão reservados por PRs abertos).
+1. Pegue o próximo número livre (hoje **ADR-0045**).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

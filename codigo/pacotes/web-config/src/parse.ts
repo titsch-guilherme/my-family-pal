@@ -95,7 +95,17 @@ function parseAuth(raw: unknown, prod: boolean, issues: string[]): AuthConfig {
     return typeof v === 'string' ? v : '';
   };
   const domain = str('domain');
-  if (domain && !domain.startsWith('https://')) issues.push('auth.domain deve usar https');
+  // http only for the local OIDC issuer behind the local gateway (ADR-0035), never in prod.
+  if (domain && !domain.startsWith('https://')) {
+    let local = false;
+    try {
+      const url = new URL(domain);
+      local = !prod && url.protocol === 'http:' && isLocalHost(url);
+    } catch {
+      // invalid URL: reported below
+    }
+    if (!local) issues.push('auth.domain deve usar https (http só em localhost fora de prod)');
+  }
   const scopes = raw['scopes'];
   if (!Array.isArray(scopes) || !scopes.every((s) => typeof s === 'string')) issues.push('auth.scopes deve ser lista de strings');
   const identityProvider = raw['identityProvider'];

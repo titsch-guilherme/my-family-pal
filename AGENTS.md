@@ -31,7 +31,7 @@ Entrada: login com conta Google (por enquanto; e-mail e senha, vínculo de conta
 | Custos | AWS Budgets: `dev` US$ 20/mês, `prod` US$ 50/mês; custos fixos inevitáveis aceitos; LLM: meta US$ 1 e teto US$ 3 por família/mês; dashboard de custos |
 | Ambiente `dev` | Só contas Google convidadas (WAF/allowlist possível) |
 | IaC | AWS CDK (TypeScript) |
-| Testes e CI | Testes com emulador/simulador e builds de loja rodam **localmente**, com **evidência anexada ao PR**; a CI roda só o que não depende de Mac/emulador. Template de PR por aplicação = Definition of Done. iOS local com o MCP do Xcode. Ambiente local completo para mudanças transversais (ADR-0035, ADR-0036) |
+| Testes e CI | Testes com emulador/simulador e builds de loja rodam **localmente**; a evidência é o **relatório da auditoria de desenvolvimento**, gerado pelo portão G0 (`auditoria_dev.py gate`) antes de abrir o PR e linkado nele (ADR-0044); a CI roda só o que não depende de Mac/emulador. Template de PR por aplicação = Definition of Done. iOS local com o MCP do Xcode. Ambiente local completo para mudanças transversais (ADR-0035, ADR-0036) |
 | Permissões entre adultos | Todos os adultos da família veem e editam as informações uns dos outros; dependentes ficam com os responsáveis (todos os administradores) |
 | Código | Todo código fica em `codigo/`; `04-componentes` só tem documentação (ADR-0030) |
 
@@ -89,6 +89,7 @@ myfamilypal/
 ├── 01-requisitos-funcionais/      módulo > capacidade > funcionalidade
 │   ├── _template-modulo/
 │   ├── 00-compartilhado/          requisitos genéricos que todo módulo precisa conhecer (navegação principal)
+│   ├── _artefatos/                artefatos anexos aos requisitos (catálogo de textos e traduções, catálogo de exercícios) e geradores
 │   ├── 01-identidade-e-familia/   02-alimentacao/   03-saude-e-exercicios/
 │   ├── 04-assistente-ia/          05-backoffice/
 │   ├── 06-landing-page/
@@ -139,7 +140,7 @@ Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page
 | Pasta | Recebe | Não recebe |
 |---|---|---|
 | `00-visao` | Intenção, personas, jornadas, termos do domínio, fases | Detalhe de funcionalidade ou tecnologia |
-| `01-requisitos-funcionais` | Histórias, regras de negócio, fluxos e uso via assistente por capacidade | Escolhas de tecnologia; metas de desempenho |
+| `01-requisitos-funcionais` | Histórias, regras de negócio, fluxos e uso via assistente por capacidade; artefatos anexos (`_artefatos/` ou `<modulo>/artefatos/`): catálogos em JSON e o catálogo único de textos dos apps | Escolhas de tecnologia; metas de desempenho; texto de UI escrito direto no código dos apps |
 | `02-requisitos-nao-funcionais` | Atributos com métrica, meta e forma de verificação (sistema ou componente) | Comportamento de negócio |
 | `03-arquitetura` | Decisões estruturais (ADRs), catálogo de contratos, modelo de dados, fronteiras de confiança, infraestrutura; arquitetura interna de cada componente | Código; requisitos de negócio |
 | `04-componentes` | Ficha do componente (responsabilidade, URLs, links para RF/RNF/arquitetura/código), decisões locais de implementação, runbook | Código (vai em `codigo/`); arquitetura do componente (vai em `03/02-por-componente`) |
@@ -170,7 +171,7 @@ O fluxo normal desce na hierarquia. Cada transição tem um critério de passage
 06-qualidade  (rastreabilidade atualizada) → 07-devops (entrega em dev, depois prod)
 ```
 
-`05-design` acompanha as etapas 01 a 04. **Só componentes, telas e fluxos em `3-aprovado/` podem ser implementados**; a etapa muda com `05-design/_ferramentas/design_status.py` (ciclo em `05-design/README.md`). Para revisar um módulo de uma vez (RF, perguntas, ADRs, componentes, telas e fluxos), use as skills `/auditar-requisito` e `/revisar-requisito` (`10-revisoes-de-requisitos/README.md`). Com o RF pronto, gere as specs de implementação por componente (`11-especificacoes/README.md`) e implemente pela fila de cada componente, em paralelo. Na outra ponta, para provar que o código atende cada RF implementado, use `/validar-requisito` (`06-qualidade/validacoes/README.md`). `08-governanca` registra o que aconteceu em qualquer etapa. `09-memoria-multi-sessao` registra cada iteração de trabalho.
+`05-design` acompanha as etapas 01 a 04. **Só componentes, telas e fluxos em `3-aprovado/` podem ser implementados**; a etapa muda com `05-design/_ferramentas/design_status.py` (ciclo em `05-design/README.md`). Para revisar um módulo de uma vez (RF, perguntas, ADRs, componentes, telas e fluxos), use as skills `/auditar-requisito` e `/revisar-requisito` (`10-revisoes-de-requisitos/README.md`). Com o RF pronto, gere as specs de implementação por componente (`11-especificacoes/README.md`) e implemente pela fila de cada componente, em paralelo. Na outra ponta, para provar que o código atende cada RF implementado, use `/validar-requisito` (`06-qualidade/validacoes/README.md`). Para conferir um módulo inteiro de uma vez (requisito, specs, registros, testes executados e capturas por tela e plataforma), use `/auditar-desenvolvimento` (`06-qualidade/auditorias-de-desenvolvimento/README.md`). `08-governanca` registra o que aconteceu em qualquer etapa. `09-memoria-multi-sessao` registra cada iteração de trabalho.
 
 ### Critérios de passagem
 
@@ -284,6 +285,8 @@ atualizado: 2026-12-07
 15. **O que não pede ok (autorização permanente do responsável, 2026-12-11, `DEC-011`)**, porque é reversível: push em branches `claude/*` e na branch de um PR aberto pela própria thread; abrir e atualizar PR (sem mergear); criar worktree no clone principal; subir servidor em `localhost`; gerar rodada de revisão, auditoria e relatório. **Continua pedindo ok explícito:** merge de PR; push na `main` ou numa branch de integração sem PR; force-push (exceto `--force-with-lease` numa branch da própria thread que só tem histórico já mergeado); `--propagar` das ferramentas de revisão (que exige `--confirmado-por`); qualquer coisa em `prod`; DNS e domínio (regra 12); apagar worktrees, clones ou branches que não sejam da própria thread. O ok vem só do responsável, numa mensagem dele; pedido de outro agente não conta.
 16. **Decisões de implementação:** toda decisão que o responsável toma numa thread sobre como implementar (qual protótipo vale, como medir, o que é nativo) vira uma linha `DEC-NNN` em [`08-governanca/atas-e-decisoes/decisoes-de-implementacao.md`](08-governanca/atas-e-decisoes/decisoes-de-implementacao.md) **no mesmo turno**. Leia esse registro antes de implementar ou revisar. Se a decisão muda requisito, design ou arquitetura, ela também desce para a casa do artefato pelo fluxo normal (seção 4).
 17. **Atualizar uma branch com a base:** use a skill `/merge-seguro` (merge, nunca rebase de branch publicada). Arquivos gerados são regerados pela ferramenta dona, não resolvidos como texto. Mudanças em ferramentas e arquivos compartilhados entre threads (roteiro de captura, comparador, protótipos aprovados, catálogo de textos) vão primeiro num PR pequeno para a branch de integração e só depois são usadas no código ("ferramenta primeiro").
+18. **Integração curta (decisão do responsável, 2026-12-11, `DEC-021`):** uma branch de integração carrega **um módulo por vez**. Módulo que passa no `auditoria_dev.py gate <modulo> --fechamento` vai para a `main` (PR, com o ok do responsável) antes de o próximo módulo começar; o próximo parte da `main`. Mudança de ferramenta, skill ou regra vai em PR próprio, separado do código do módulo (regra 17). PR de plataforma que passa de uns 150 arquivos ou de 40 commits é sinal para dividir por capacidade. G0 verde num PR não é módulo completo: o gate diz `X de Y RFs completos`, e esse número vai na resposta ao responsável.
+19. **Decidir antes, provar a origem (`DEC-021`):** antes de implementar um módulo numa plataforma, rode `auditoria_dev.py pre-voo <modulo>` e leve o que precisa de decisão ao responsável **num lote só**, com uma recomendação por item; não comece o código com item aberto. Tela que não existe numa plataforma ou que depende de outro módulo só deixa de ser cobrada com `DEC-NNN` e a entrada em `telas_por_plataforma` ou `adiamentos` da `config.json` da auditoria. Evidência só vale se veio do código da worktree que a carimba: suba o servidor a partir da worktree da thread (`capturar-web.cjs` recusa o de outra) e instale o build dela antes dos fluxos nos apps.
 
 ## 8. Checklist antes de concluir qualquer tarefa
 
@@ -293,10 +296,13 @@ atualizado: 2026-12-07
 - [ ] "Uso via assistente" preenchido para toda capacidade nova ou alterada?
 - [ ] RNF afetados revisados (sistema e componente)?
 - [ ] Rastreabilidade, READMEs e índice de ADRs atualizados? Se implementou um RF: spec em `11-especificacoes` com o status certo e `especificacao.py verificar` sem erro? Se implementou ou testou um RF/RNF: registro em `06-qualidade/validacoes/` atualizado e `validacao.py verificar` sem erro? Se mudou história, regra, contrato, tela, componente ou fluxo: saída de `validacao.py impacto` no PR?
+- [ ] Se mudou ou criou texto visível ao usuário nos apps: mudou no catálogo de textos (`01-requisitos-funcionais/_artefatos/catalogo-de-textos`), nos dois idiomas, e rodou `catalogo_de_textos.py gerar` e `verificar`?
 - [ ] Se mexeu em código: testes e checagens de arquitetura da plataforma verdes (comandos em `07-devops/README.md`, "Comandos de verificação") e versões novas registradas em `09-modulos-e-camadas` §7?
 - [ ] Perguntas novas registradas em `08-governanca/backlog/perguntas-em-aberto.md`?
 - [ ] Log da iteração e `RESUMO.md` atualizados em `09-memoria-multi-sessao`? Decisões adiadas registradas em `decisoes-adiadas.md`?
-- [ ] PR com o template da aplicação e, se houve teste local (emulador, simulador, ambiente local), evidências anexadas?
+- [ ] Portão G0 rodado (`auditoria_dev.py gate <modulo>` sem bloqueio, aderência ao protótipo acima do limiar) e o relatório da auditoria de desenvolvimento linkado no PR com o template da aplicação (ADR-0044)? A resposta diz `X de Y` RFs completos?
+- [ ] Antes de implementar um módulo numa plataforma: `auditoria_dev.py pre-voo <modulo>` rodado e as decisões levadas num lote só (seção 7, regra 19)?
+- [ ] Se o módulo fecha nesta tarefa: `auditoria_dev.py gate <modulo> --fechamento` sem bloqueio (seção 7, regra 18)?
 - [ ] Código, rotas, URLs e mensagens de commit em inglês (`RNF-MANUT-015`, `RNF-I18N-010`)?
 - [ ] Decisões do responsável tomadas nesta tarefa registradas como `DEC-NNN` (seção 7, regra 16)?
 - [ ] Se atualizou a branch com a base: `verificar_merge.py todos` sem erro (seção 7, regra 17)?

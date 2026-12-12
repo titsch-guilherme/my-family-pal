@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-CONVITE-002-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: cc1f0d5e7139c11e
-atualizado: 2026-12-08
+base: 350e6477e230ae4a
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-002 · app-ios — Compartilhar convite pela folha nativa
@@ -54,7 +54,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [Compartilhar](../../../../05-design/telas/3-aprovado/identidade-e-familia/Compartilhar/README.md) | `nativo`, `web`, `webCopiado`, `webErroCopiar` | compact, medium, expanded, large | [Compartilhar.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Compartilhar/Compartilhar.dc.html) | 3-aprovado |
-| [Convite](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/README.md) | `vazio`, `adulto`, `dependente`, `enviando`, `erroAdulto`, `erroMenor` | compact, medium, expanded, large | [Convite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html) | 3-aprovado |
+| [Convite](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/README.md) | `vazio`, `vazioWeb`, `adulto`, `dependente`, `enviando`, `erroAdulto`, `erroMenor` | compact, medium, expanded, large | [Convite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -76,7 +76,66 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
 | TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
 
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Compartilhar | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| Compartilhar | `mfp-avatar` | `placeholder`, `tone-1`, `tone-2`, `tone-3`, `tone-4` | `MfpAvatar` | ✓ |
+| Compartilhar | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
+| Compartilhar | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| Compartilhar | `mfp-button` | `block`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
+| Compartilhar | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
+| Compartilhar | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| Compartilhar | `mfp-field` | `error` | `MfpField` | ✓ |
+| Compartilhar | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Compartilhar | `mfp-list-item` | `selected` | `MfpListItem` | ✓ |
+| Compartilhar | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Compartilhar | `mfp-sheet` | — | `MfpSheet` | falta |
+| Compartilhar | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Compartilhar | `mfp-top-bar` | — | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+| Convite | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| Convite | `mfp-avatar` | `placeholder`, `tone-1`, `tone-2`, `tone-3`, `tone-4` | `MfpAvatar` | ✓ |
+| Convite | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
+| Convite | `mfp-banner` | `danger`, `info`, `warning` | `MfpBanner` | ✓ |
+| Convite | `mfp-button` | `lg`, `primary` | `MfpButton` | ✓ |
+| Convite | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
+| Convite | `mfp-field` | — | `MfpField` | ✓ |
+| Convite | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Convite | `mfp-link` | — | `MfpLink` | falta |
+| Convite | `mfp-list-item` | `selected` | `MfpListItem` | ✓ |
+| Convite | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Convite | `mfp-spinner` | — | `MfpSpinner` | falta |
+| Convite | `mfp-top-bar` | — | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Compartilhar: `.share-summary`: gap 12px · padding 12px · border-radius 16px · border 1px solid var(--mfp-border-default)
+- Compartilhar: `.share-summary__icon`: width 44px · height 44px · border-radius 12px
+- Compartilhar: `.share-summary__icon svg`: width 22px · height 22px
+- Compartilhar: `.share-message`: margin 0 · padding 12px 14px · font 400 14px/1.5 "DM Sans"
+- Compartilhar: `.share-native`: border 1.5px dashed var(--mfp-border-control) · border-radius 16px · padding 20px 16px · font 400 14px/1.5 "DM Sans"
+- Compartilhar: `.share-bg`: padding 0 0 16px
+- Compartilhar: `.share-sheet-wrap > .mfp-sheet` (min-width: 600px): width 440px · border-radius 28px
+- Compartilhar: `.share-link`: gap 8px
+- Compartilhar: `.share-link .mfp-field`: min-width 0
+- Compartilhar: `.share-dialog`: width min(480px, calc(100% - 32px))
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `adicionar-membro` | Convite `vazio` | compact | — |
+| `compartilhar-convite` | Compartilhar `nativo` | compact | só evidência, sem nota; com vídeo do fluxo |
+
 **Fluxos:** [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -107,7 +166,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-CONVITE-002 --componentes id-fam,and,ios`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-IDF-CONVITE-002.md](../../../../06-qualidade/validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-CONVITE-002 --componentes id-fam,and,ios`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -125,15 +184,15 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-006` | `731fdeb4cbf85be1` |
 | Contrato | `codigo/contratos/family/commands/CreateInvite.v1.json` | `d0743132c43a4cd1` |
 | Contrato | `codigo/contratos/family/events/InviteCreated.v1.json` | `df66881664bfc5c7` |
-| Tela | `identidade-e-familia/Compartilhar` | `b84918dbea9ec030` |
-| Tela | `identidade-e-familia/Convite` | `c3c345d238ac2367` |
+| Tela | `identidade-e-familia/Compartilhar` | `e72db56ee8751372` |
+| Tela | `identidade-e-familia/Convite` | `234aa23a7130c69b` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -156,3 +215,9 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-09 | status a fazer → em implementação |  |
+| 2026-12-09 | status em implementação → em implementação |  |
+| 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Compartilhar` (b84918db→c245e18c); Tela `identidade-e-familia/Convite` (c3c345d2→f0778225) |
+| 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/Compartilhar` (c245e18c→e72db56e); Tela `identidade-e-familia/Convite` (f0778225→234aa23a) |
+| 2026-12-11 | status a atualizar → implementada |  |

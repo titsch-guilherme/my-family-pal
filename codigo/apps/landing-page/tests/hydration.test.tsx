@@ -6,11 +6,17 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../src/app/App.tsx';
 import { Providers } from '../src/app/Providers.tsx';
 import type { LandingRuntime } from '../src/app/runtime.ts';
+import { DEFAULT_SETTINGS } from '../src/app/settings.ts';
 import { PAGES, renderPage } from '../src/entry-server.tsx';
+import { createMemoryConsentStore, noopAnalytics } from '@mfp/web-consent';
 
 const runtime: LandingRuntime = {
   telemetry: { event() {}, error() {}, pageView() {}, measure() {} },
   http: { request: () => new Promise(() => undefined) },
+  settings: Promise.resolve(DEFAULT_SETTINGS),
+  consentStore: createMemoryConsentStore(null),
+  analytics: noopAnalytics,
+  waitlist: { join: () => new Promise(() => undefined), confirm: () => new Promise(() => undefined), leave: () => new Promise(() => undefined) },
 };
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;

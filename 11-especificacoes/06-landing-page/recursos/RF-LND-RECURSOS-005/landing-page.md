@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-LND-RECURSOS-005-landing-page
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Claude (thread do projeto)
 rf: RF-LND-RECURSOS-005
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/recursos/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: 438c1b9307a3262f
+base: bebb8edeb8854c19
 atualizado: 2026-12-11
 ---
 
@@ -71,6 +71,85 @@ Sem contrato próprio. Matriz: —.
 | SiteHeader | [SiteHeader/web-app.md](../../../00-design-system/SiteHeader/web-app.md) | 3-aprovado |
 | StoreBadge | [StoreBadge/web-app.md](../../../00-design-system/StoreBadge/web-app.md) | 3-aprovado |
 
+**Mapa da tela para React SSG (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| LandingRecursos | `mfp-action-dock` | — | `ActionDock` | ✓ |
+| LandingRecursos | `mfp-avatar` | `tone-` | `Avatar` | ✓ |
+| LandingRecursos | `mfp-badge` | — | `Badge` | ✓ |
+| LandingRecursos | `mfp-banner` | `info`, `success` | `Banner` | ✓ |
+| LandingRecursos | `mfp-brand-logo` | — | `BrandLogo` | ✓ |
+| LandingRecursos | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
+| LandingRecursos | `mfp-card` | — | `Card` | ✓ |
+| LandingRecursos | `mfp-chat` | — | `Chat` | falta |
+| LandingRecursos | `mfp-chat-bubble` | `assistant`, `user` | `ChatBubble` | falta |
+| LandingRecursos | `mfp-checkbox` | — | `Checkbox` | ✓ |
+| LandingRecursos | `mfp-chip` | — | `Chip` | falta |
+| LandingRecursos | `mfp-field` | — | `Field` | ✓ |
+| LandingRecursos | `mfp-icon-button` | — | `IconButton` | ✓ |
+| LandingRecursos | `mfp-link` | — | `Link` | falta |
+| LandingRecursos | `mfp-list-item` | — | `ListItem` | ✓ |
+| LandingRecursos | `mfp-macro-bar` | — | `MacroBar` | ✓ |
+| LandingRecursos | `mfp-macro-legend` | — | `MacroLegend` | falta |
+| LandingRecursos | `mfp-meal-card` | — | `MealCard` | falta |
+| LandingRecursos | `mfp-progress` | `saude` | `Progress` | falta |
+| LandingRecursos | `mfp-progress-label` | — | `ProgressLabel` | falta |
+| LandingRecursos | `mfp-segmented` | — | `Segmented` | falta |
+| LandingRecursos | `mfp-site-footer` | — | `SiteFooter` | ✓ |
+| LandingRecursos | `mfp-site-header` | — | `SiteHeader` | ✓ |
+| LandingRecursos | `mfp-store-badge` | — | `StoreBadge` | ✓ |
+| LandingRecursos | `mfp-store-badges` | — | `StoreBadges` | ✓ |
+
+Variante no código: prop `variant`/`size`. Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- LandingRecursos: `.lp-page`: min-height 100vh
+- LandingRecursos: `.lp-wrap`: max-width calc(1040px + 2 * 24px) · margin-inline auto · padding-inline 16px
+- LandingRecursos: `.lp-section`: padding-block 48px
+- LandingRecursos: `.lp-h1`: margin 0 · font 600 clamp(40px, 9vw, 76px)/1.02 "Fraunces", Georgia, "Times New Roman", serif
+- LandingRecursos: `.lp-h1--page`: font-size clamp(36px, 7vw, 56px) · line-height 1.06
+- LandingRecursos: `.lp-h2`: margin 0 · font 600 clamp(30px, 5.4vw, 46px)/1.08 "Fraunces", Georgia, "Times New Roman", serif
+- LandingRecursos: `.lp-h3`: margin 0 · font 600 20px/1.25 "Fraunces", Georgia, "Times New Roman", serif
+- LandingRecursos: `.lp-lead`: margin 0 · max-width 34em · font 400 18px/1.55 "DM Sans"
+- LandingRecursos: `.lp-body`: margin 0 · max-width 60ch · font 400 16px/1.6 "DM Sans"
+- LandingRecursos: `.lp-wrap` (min-width: 600px): padding-inline 24px
+- LandingRecursos: `.lp-section` (min-width: 840px): padding-block calc(64px + 32px)
+- LandingRecursos: `.lp-lead` (min-width: 840px): font-size 20px
+- LandingRecursos: `.lp-consent`: max-height calc(100vh - 24px) · border-radius 16px
+- LandingRecursos: `.lp-consent__prefs`: gap 8px · margin-top 12px
+- LandingRecursos: `.lp-consent` (min-width: 600px): width min(560px, calc(100% - 48px))
+- LandingRecursos: `.lp-root .proto-dock--floating`: width min(340px, calc(100% - 32px))
+- LandingRecursos: `.lp-phero`: padding-block 40px 32px
+- LandingRecursos: `.lp-phero__inner`: gap 20px
+- LandingRecursos: `.lp-toc-inline`: gap 8px · margin 0 · padding 0
+- LandingRecursos: `.lp-feature`: gap 32px · padding-block 40px
+- LandingRecursos: `.lp-feature__text`: gap 16px
+- LandingRecursos: `.lp-feature__icon`: width 48px · height 48px · border-radius 999px
+- LandingRecursos: `.lp-feature__icon svg`: width 24px · height 24px
+- LandingRecursos: `.lp-dl`: margin 0 · gap 16px
+- LandingRecursos: `.lp-dl dt`: font 700 17px/1.3 "DM Sans"
+- LandingRecursos: `.lp-dl dd`: margin 4px 0 0 · font 400 16px/1.6 "DM Sans" · max-width 60ch
+- LandingRecursos: `.lp-feature__sample`: padding 20px · border-radius 28px
+- LandingRecursos: `.lp-sample-progress + .lp-sample-progress`: margin-top 16px
+- LandingRecursos: `.lp-sample-progress .mfp-text-label`: margin-bottom 6px
+- LandingRecursos: `.lp-platforms`: gap 20px · margin 24px 0 0 · padding 0
+- LandingRecursos: `.lp-platforms li`: padding-top 16px
+- LandingRecursos: `.lp-cta`: gap 12px · margin-top 24px
+- LandingRecursos: `.lp-phero` (min-width: 840px): padding-block 64px 48px
+- LandingRecursos: `.lp-feature` (min-width: 840px): gap 48px · padding-block 64px
+- LandingRecursos: `.lp-waitlist`: width 100% · max-width 560px · margin-top 24px
+- LandingRecursos: `.lp-waitlist__row`: gap 8px
+- LandingRecursos: `.lp-waitlist__row .mfp-field__input`: min-height 54px
+- LandingRecursos: `@supports not (animation-timeline: view())`: max-width 599px) { .lp-root:has(.lp-wl-dock) .mfp-site-footer { padding-bottom: calc(64px + 76px)
+
+**Capturas esperadas** (capturar-web.cjs (página inteira); arquivo `web-<id>-<tamanho>.png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/06-landing-page/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `recursos` | LandingRecursos `lista-de-espera` | compact, large | — |
+
 **Fluxos:** [01-visitante-ate-o-app](../../../../05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/README.md).
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -100,7 +179,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade e componente (Vitest + Testing Library), pré-renderização. Onde roda: CI ci-landing-page ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `pnpm --filter @mfp/landing-page typecheck test lint build` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/06-landing-page/recursos/RF-LND-RECURSOS-005.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-LND-RECURSOS-005 --componentes land`. Cada componente preenche as próprias linhas (`Componente` = `land`), acrescenta a execução e, no fim, `revalidar` e `indice 06-landing-page --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-LND-RECURSOS-005.md](../../../../06-qualidade/validacoes/06-landing-page/recursos/RF-LND-RECURSOS-005.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-LND-RECURSOS-005 --componentes land`. Cada componente preenche as próprias linhas (`Componente` = `land`), acrescenta a execução e, no fim, `revalidar` e `indice 06-landing-page --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/landing-page.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -114,7 +193,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Exemplos por fase` | `1ba04f454750b0ab` |
 | Cenário | `Idioma do assistente` | `39c74d879bea0763` |
 | RN | `RN-LND-RECURSOS-005` | `d229631443335d1e` |
-| Tela | `landing-page/LandingRecursos` | `01d85fc04a690b43` |
+| Tela | `landing-page/LandingRecursos` | `086f2f5a3c1f597a` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -138,7 +217,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- Implementado no commit `e2b9264` (branch `claude/project-thread-c521po`). Módulo real: `marketing`; o campo "Módulo" acima (`invite-fallback`) veio do padrão do gerador.
+- Testes agrupados por capacidade em `codigo/apps/landing-page/tests/rf-lnd-recursos.test.tsx` (em vez de um arquivo por RF), cada um chamado `[RF-LND-RECURSOS-005] <cenário>`.
+- Registro de validação: `06-qualidade/validacoes/06-landing-page/recursos/RF-LND-RECURSOS-005.md`.
 <!-- manual:fim -->
 
 ## Histórico
@@ -146,4 +227,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
-| 2026-12-11 | base alterada | Componente `Field` (d0756c9f→d52ff7b1); Tela `landing-page/LandingRecursos` (41ddf95f→01d85fc0) |
+| 2026-12-08 | status a fazer → implementada | Claude (thread do projeto) |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `landing-page/LandingRecursos` (41ddf95f→01d85fc0) |
+| 2026-12-10 | status a atualizar → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Tela `landing-page/LandingRecursos` (01d85fc0→086f2f5a) |

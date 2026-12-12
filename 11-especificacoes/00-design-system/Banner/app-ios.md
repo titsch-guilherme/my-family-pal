@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Banner-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Banner
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/Banner]
 afeta: [app-ios]
 base: f09fed74a5d24da1
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Banner · app-ios
@@ -28,6 +28,16 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `MfpBanner` no target `MFPDesignSystem` (`Packages/Core`) ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/Banner/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/Banner/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-banner`: gap 12px · padding 14px 16px · border-radius 16px · border 1px solid color-mix(in srgb, var(--_fg) 28%, transparent) · font 400 14px/1.5 "DM Sans"
+- `.mfp-banner__icon`: width 20px · height 20px · margin-top 1px
+- `.mfp-banner__content`: min-width 0
+- `.mfp-banner__title`: font 700 15px/1.4 "DM Sans" · margin 0
+- `.mfp-banner__body`: margin 2px 0 0
+- `.mfp-banner__actions`: gap 8px · margin-top 12px
+- `.mfp-banner__close`: margin -10px -10px -10px 0
 
 ## 3. Quem depende
 
@@ -50,7 +60,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpBanner` em `Feedback.swift`: ícone por tom, título na cor do tom e corpo em `text-primary`, borda com 28 % do tom, cantos de 16 pt, ações (`actions`) e fechar (`onDismiss`, "Fechar aviso", 44 pt); anúncio ao aparecer (`AccessibilityNotification.Announcement`, prioridade alta no erro).
+Falta: teste de UI.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +69,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

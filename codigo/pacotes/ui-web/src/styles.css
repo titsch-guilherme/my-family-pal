@@ -3,6 +3,7 @@
    Quando o gerador de @mfp/design-tokens existir, o primeiro @import passa a apontar para o CSS gerado.
    Importe uma única vez, no app hospedeiro (shell do web-app, web-admin-app, landing-page). */
 @import "../../../../05-design/design-system/tokens/tokens.css";
+@import "./fonts/fonts.css";
 @import "../../../../05-design/design-system/componentes/mfp-components.css";
 
 html,
@@ -11,3 +12,111 @@ body,
   height: 100%;
   margin: 0;
 }
+
+/* App frame. The reference sheet lays a screen out inside the prototype frame (`proto-screen`, fixed height);
+   in the app the window is the frame: the shell fills it, each pane is a column with the TopBar on top, the
+   body scrolling in between and the ActionDock anchored at the bottom (05-design/telas, revisão r01). */
+.mfp-shell { height: 100%; min-height: 0; }
+.mfp-shell > .mfp-screen { min-height: 0; overflow: hidden; }
+.mfp-shell > .mfp-tab-bar { grid-column: 1 / -1; }
+/* Large/xlarge: the drawer (NavigationRail --expanded, size-nav-drawer) takes its own width in the grid; the
+   reference sheet sizes the column for the 80 px rail only. */
+@media (min-width: 600px) {
+  .mfp-shell:has(> .mfp-nav-rail--expanded) { grid-template-columns: var(--mfp-size-nav-drawer) minmax(0, 1fr); }
+}
+.mfp-pane { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; }
+.mfp-pane > .mfp-top-bar, .mfp-pane > .mfp-action-dock { flex: none; }
+.mfp-list-detail { height: 100%; min-height: 0; }
+.mfp-list-detail__list, .mfp-list-detail__detail { height: 100%; min-height: 0; min-width: 0; }
+/* Family list-detail from expanded (FamiliaAdaptativa): one TopBar over both panes; list and profile share one
+   scrolling area with the screen margins; the list stays in place while a long profile scrolls. */
+.mfp-family-wide__panes { flex: 1; min-height: 0; overflow-y: auto; padding: var(--mfp-space-2) var(--mfp-layout-margin-medium) var(--mfp-space-6); }
+.mfp-family-wide .mfp-list-detail { height: auto; align-items: start; }
+.mfp-family-wide .mfp-list-detail__list { position: sticky; top: 0; height: auto; }
+.mfp-family-wide .mfp-list-detail__detail { height: auto; }
+.mfp-family-add { display: grid; grid-template-columns: var(--mfp-size-list-pane) minmax(0, 1fr); height: 100%; min-height: 0; }
+.mfp-family-add__list { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; border-right: 1px solid var(--mfp-border-default); padding: 8px 16px; }
+.mfp-family-add__detail { min-width: 0; min-height: 0; }
+.mfp-family-detail { display: flex; flex-direction: column; gap: var(--mfp-space-4); max-width: var(--mfp-size-content-max); }
+/* Detail screen on its own from medium up: bar and body share a centered 720 px column. */
+@media (min-width: 600px) {
+  .mfp-pane--centered > .mfp-top-bar,
+  .mfp-pane--centered > .mfp-screen__body { padding-inline: max(var(--mfp-space-6), calc((100% - 720px) / 2)); }
+}
+
+/* Entry screens (Login, Termos, Criar sua família, Aceitar convite), as the approved prototypes lay them out
+   (proto-entry in 05-design/telas/_compartilhado/proto.css): content on top and actions at the bottom in compact;
+   a centered column from medium; the cover illustration beside the form from expanded. */
+.mfp-entry-host { height: 100%; min-height: 0; display: flex; flex-direction: column; background: var(--mfp-bg-app); color: var(--mfp-text-primary); }
+.mfp-entry { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.mfp-entry__art { display: none; }
+.mfp-entry__pane {
+  min-height: 0; overflow-y: auto; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--mfp-space-4);
+  padding: 36px var(--mfp-space-6) var(--mfp-space-8);
+}
+.mfp-entry__top, .mfp-entry__bottom { display: flex; flex-direction: column; gap: var(--mfp-space-4); }
+.mfp-entry__inline-art { height: 220px; flex: none; }
+@media (min-width: 600px) {
+  .mfp-entry__pane { width: 100%; max-width: var(--mfp-size-form-max); margin: 0 auto; justify-content: center; gap: var(--mfp-space-8); padding: 48px 32px; }
+  .mfp-entry__inline-art { height: 260px; }
+}
+@media (min-width: 840px) {
+  .mfp-entry { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .mfp-entry__art { display: block; padding: var(--mfp-space-6); }
+  .mfp-entry__art .mfp-brand-art { height: 100%; }
+  .mfp-entry__inline-art { display: none; }
+  .mfp-entry__pane { max-width: 480px; }
+}
+@media (min-width: 1200px) {
+  .mfp-entry { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .mfp-entry__pane { max-width: 520px; }
+}
+
+.mfp-brand-art { position: relative; overflow: hidden; border-radius: var(--mfp-radius-2xl); background: var(--mfp-bg-app); border: 1px solid var(--mfp-border-default); }
+.mfp-brand-art svg { display: block; width: 100%; height: 100%; }
+.mfp-brand-art .a { fill: var(--mfp-color-salvia-700); }
+.mfp-brand-art .b { fill: var(--mfp-color-rose-400); }
+.mfp-brand-art .c { fill: var(--mfp-color-abeto-500); }
+.mfp-brand-art .n { fill: var(--mfp-color-nogueira-500); }
+.mfp-brand-art .e { fill: var(--mfp-bg-subtle); }
+.mfp-brand-art .d { fill: var(--mfp-color-rose-300); }
+.mfp-brand-lockup { display: inline-flex; align-items: center; gap: var(--mfp-space-3); font: 600 22px/1 var(--mfp-font-display); color: var(--mfp-text-primary); }
+.mfp-brand-lockup__symbol { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--mfp-radius-md); background: var(--mfp-bg-brand); flex: none; }
+.mfp-brand-lockup__symbol svg { width: 62%; height: 62%; }
+.mfp-brand-wordmark { margin: 0; font: 600 44px/.95 var(--mfp-font-display); color: var(--mfp-text-primary); }
+/* Pending-content note of the entry screens (Termos: texts to be defined) */
+.mfp-entry-note { margin: 0; padding: 14px var(--mfp-space-4); border: 1.5px dashed var(--mfp-border-control); border-radius: var(--mfp-radius-lg); font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-entry__brand-row { display: flex; align-items: center; justify-content: space-between; gap: var(--mfp-space-3); }
+/* Invite hero (AceitarConvite): both avatars and the invite, centered */
+.mfp-accept-hero { display: flex; flex-direction: column; gap: var(--mfp-space-5); text-align: center; }
+.mfp-accept-hero .mfp-avatar-stack { align-self: center; }
+.mfp-accept-hero .mfp-avatar--xl { font-size: 28px; }
+
+/* Gaveta (NavigationRail --expanded): seções do destino atual listadas abaixo dele (adaptatividade.md §3.1,
+   RN-APP-NAV-008). Linha de 48 px alinhada ao rótulo do destino; a seção atual em text-primary 700. */
+.mfp-nav-rail__section {
+  display: flex; align-items: center; min-height: 48px; padding: 0 var(--mfp-space-4) 0 52px; border-radius: var(--mfp-radius-full);
+  color: var(--mfp-text-secondary); font: 500 14px/1.2 var(--mfp-font-sans); text-decoration: none;
+}
+.mfp-nav-rail__section:hover { background-color: var(--mfp-state-hover); }
+.mfp-nav-rail__section:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: -2px; }
+.mfp-nav-rail__section[aria-current="page"] { color: var(--mfp-text-primary); font-weight: 700; }
+
+/* Fact list of the profile cards (term · value), the `proto-facts` of the approved prototypes
+   (05-design/telas/_compartilhado/proto.css): 14 px, term in the secondary color. */
+.mfp-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font: 400 14px/1.45 var(--mfp-font-sans); color: var(--mfp-text-primary); }
+.mfp-facts dt { color: var(--mfp-text-secondary); }
+.mfp-facts dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Reinforced confirmation: list of what changes (the `proto-consequences` of the approved prototypes). */
+.mfp-dialog__consequences { margin: 0; padding-left: 20px; font: 400 14px/1.5 var(--mfp-font-sans); color: var(--mfp-text-primary); display: flex; flex-direction: column; gap: 4px; }
+
+/* Compartilhar convite (web): diálogo mais largo, como o protótipo Compartilhar (share-dialog). */
+.mfp-dialog.mfp-share-dialog { width: min(480px, calc(100% - 32px)); }
+
+/* Login lockup (Login prototype: symbol over the wordmark; 56 px from expanded). */
+.mfp-entry__lockup { display: flex; flex-direction: column; align-items: flex-start; gap: var(--mfp-space-3); }
+.mfp-entry__wordmark { margin: 0; font: 600 44px/.95 var(--mfp-font-display); color: var(--mfp-text-primary); }
+.mfp-entry__hint { margin: 0; text-align: center; }
+@media (min-width: 840px) { .mfp-entry__lockup { gap: var(--mfp-space-4); } .mfp-entry__wordmark { font-size: 56px; } }

@@ -1,19 +1,51 @@
+import MFPAuth
+import MFPConfig
+import MFPNavigation
 import MFPNetworking
 import SwiftUI
 
-/// Composição do módulo Family: o app injeta o `APIClient` (real) ou usa o fake.
-public struct FamilyModule: Sendable {
-    private let repository: any FamilyRepository
+/// Composição do módulo Family: o app injeta o `APIClient` (real) ou usa o serviço em memória, e a sessão.
+@MainActor
+public final class FamilyModule {
+    public let useCases: FamilyUseCases
+    private let session: any SessionProvider
+    private let flash = FamilyFlash()
+    let legal: LegalLinks
 
-    public init(repository: any FamilyRepository) { self.repository = repository }
-    public init(client: APIClient) { self.init(repository: HTTPFamilyRepository(client: client)) }
-    public static func fake() -> FamilyModule { FamilyModule(repository: FakeFamilyRepository()) }
-
-    @MainActor public func makeModel() -> FamilyModel {
-        FamilyModel(listMembers: ListFamilyMembers(repository: repository))
+    public init(gateway: any FamilyGateway, session: any SessionProvider, environment: AppEnvironment) {
+        self.useCases = FamilyUseCases(gateway: gateway)
+        self.session = session
+        legal = LegalLinks(environment: environment)
     }
 
-    @MainActor public func makeRootView() -> some View {
-        FamilyView(model: makeModel())
+    public convenience init(client: APIClient, session: any SessionProvider, environment: AppEnvironment) {
+        self.init(gateway: HTTPFamilyGateway(client: client), session: session, environment: environment)
+    }
+
+    /// Mesma família semente do web-app e do Android (dev sem serviço). `persona` (testes E2E, ADR-0044): `admin`
+    /// (padrão, Guilherme logado) ou `nova` (usuário ainda sem conta registrada e sem família).
+    public static func fake(session: any SessionProvider, environment: AppEnvironment, persona: String = "admin") -> FamilyModule {
+        FamilyModule(gateway: FakeFamilyGateway(currentUserId: persona == "nova" ? FakeFamilyGateway.personaNova : "u-guilherme",
+                                         now: FakeFamilyGateway.prototypeClock()), session: session, environment: environment)
+    }
+
+    /// Aba Família: lista e, na pilha, perfis de membro e "Adicionar membro" (`path` vem do app); a partir de 840 pt de
+    /// janela, lista-detalhe (FamiliaAdaptativa) com a mesma `path`.
+    public func makeStack(path: Binding<[Route]>, navigator: any Navigator) -> some View {
+        FamilyRootView(module: self, path: path, navigator: navigator)
+    }
+
+    func listModel() -> FamilyListModel { FamilyListModel(useCases: useCases, flash: flash) }
+    func memberModel(_ id: String) -> MemberModel { MemberModel(memberId: id, useCases: useCases, flash: flash, session: session) }
+    func addModel() -> AddMemberModel { AddMemberModel(useCases: useCases, flash: flash) }
+
+    /// "Criar sua família", tela de entrada sem a navegação do app.
+    public func makeCreateFamilyView(navigator: any Navigator) -> some View {
+        CreateFamilyView(model: CreateFamilyModel(useCases: useCases, flash: flash, session: session), navigator: navigator)
+    }
+
+    /// Aceitar convite aberto por deep link (`/invite/{token}`).
+    public func makeInviteView(token: String, navigator: any Navigator) -> some View {
+        InviteView(model: InviteModel(token: token, useCases: useCases, flash: flash, session: session), legal: legal, navigator: navigator).id(token)
     }
 }

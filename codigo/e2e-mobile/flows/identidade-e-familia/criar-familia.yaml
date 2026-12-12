@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+name: "[RF-IDF-FAMILIA-001][RF-IDF-AUTH-005] criar-familia"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Criar sua família (quem entra sem convite), com o nome sugerido
+# Tela CriarFamilia · estado padrao · como chegar: Primeiro acesso sem convite, depois dos termos
+- runFlow:
+    file: ../../subflows/entrar.yaml
+    env:
+      PERSONA: nova
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 15000
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar família"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-criar-familia-compact

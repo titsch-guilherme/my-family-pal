@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Badge-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Badge
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/Badge]
 afeta: [web-app]
 base: 4fc96610985d8c16
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Badge · web-app
@@ -28,6 +28,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `Badge` exportado por `@mfp/ui` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/Badge/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/Badge/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-badge`: gap 4px · padding 4px 10px · border-radius 12px · font 700 12px/1.3 "DM Sans"
+- `.mfp-badge__icon`: width 14px · height 14px
+- `.mfp-badge--lg`: padding 10px 16px · border-radius 16px · font-size 14px
 
 ## 3. Quem depende
 
@@ -50,7 +56,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`Badge` em `display.tsx` sobre `.mfp-badge`: tons, `module-*`, `lg`, ícone. Contador da navegação é o `badge` do `NavDestination`.
+Falta: teste visual no PR.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +65,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

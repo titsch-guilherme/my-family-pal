@@ -1,0 +1,248 @@
+// GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json. Não edite à mão.
+// en-US (idioma primário) e pt-BR. O idioma vem do aparelho (`Locale.preferredLanguages`); pt* usa pt-BR, o resto en-US (RNF-I18N-001).
+// swiftlint:disable all
+import Foundation
+
+enum T {
+    /// Idioma dos textos; os testes podem fixar.
+    nonisolated(unsafe) static var portuguese: Bool = Locale.preferredLanguages.first?.hasPrefix("pt") ?? false
+    private static func pick(_ pt: String, _ en: String) -> String { portuguese ? pt : en }
+
+    static var brand: String { pick("My Family Pal", "My Family Pal") }
+    static var commonCancel: String { pick("Cancelar", "Cancel") }
+    static var commonSave: String { pick("Salvar", "Save") }
+    static var commonClose: String { pick("Fechar", "Close") }
+    static var commonBack: String { pick("Voltar", "Back") }
+    static var commonRetry: String { pick("Tentar de novo", "Try again") }
+    static func commonYou(_ name: String) -> String { pick("\(name) (você)", "\(name) (you)") }
+    static var commonName: String { pick("Nome", "Name") }
+    static var commonNameHelp: String { pick("Obrigatório. Até 60 caracteres.", "Required. Up to 60 characters.") }
+    static var commonNameInvalid: String { pick("Digite um nome de 1 a 60 caracteres.", "Enter a name with 1 to 60 characters.") }
+    static var commonNetwork: String { pick("Não foi possível concluir. Verifique a conexão e tente de novo.", "Couldn't finish. Check your connection and try again.") }
+    static var commonLoading: String { pick("Carregando…", "Loading…") }
+    static var commonSignOut: String { pick("Sair da conta", "Sign out") }
+    static var familyTitle: String { pick("Família", "Family") }
+    static var familyLoading: String { pick("Carregando membros", "Loading members") }
+    static var familyAdminHelp: String { pick("Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.", "You manage every profile in the family. Dependents don't need a Google account.") }
+    static var familyAdd: String { pick("Adicionar membro", "Add member") }
+    static var familyRename: String { pick("Renomear a família", "Rename the family") }
+    static var familyRenameTitle: String { pick("Nome da família", "Family name") }
+    static var familyRenameHelp: String { pick("Aparece para todos os membros e nos próximos convites.", "Everyone in the family sees it, and so do the next invites.") }
+    static var familyChooseMember: String { pick("Escolha um membro", "Choose a member") }
+    static var familyChooseMemberBody: String { pick("O perfil aparece aqui.", "Their profile shows up here.") }
+    static var familyChooseMemberBodyWide: String { pick("O perfil aparece aqui, ao lado da lista.", "Their profile shows up here, next to the list.") }
+    static var familyLoadError: String { pick("Não foi possível carregar os membros", "Couldn't load the members") }
+    static var familyNoAccess: String { pick("Você não tem acesso a esta família", "You don't have access to this family") }
+    static func familyMetaAdult(_ role: String) -> String { pick("Conta Google · \(role)", "Google account · \(role)") }
+    static var familyMetaPendingOpen: String { pick("Convite compartilhado · aguardando", "Invite shared · waiting") }
+    static var familyMetaPendingExpired: String { pick("Convite expirado · gere um novo", "Invite expired · create a new one") }
+    static var familyMetaDependentGuardian: String { pick("Menor de idade · gerenciado por você", "Minor · managed by you") }
+    static var familyMetaDependent: String { pick("Menor de idade", "Minor") }
+    static func familyAfterShare(_ name: String) -> String { pick("Convite pronto para \(name). Aparece como Pendente até aceitar.", "Invite ready for \(name). Shows as Pending until accepted.") }
+    static var familyListLabel: String { pick("Membros da família", "Family members") }
+    static func createHello(_ name: String) -> String { pick("Olá, \(name)", "Hi, \(name)") }
+    static var createTitle: String { pick("Criar sua família", "Create your family") }
+    static var createLead: String { pick("A família reúne cardápio, receitas e a rotina de saúde de todos. Depois de criar, você adiciona as outras pessoas.", "The family brings together everyone's menu, recipes and health routine. After you create it, you add the other people.") }
+    static var createNameLabel: String { pick("Nome da família", "Family name") }
+    static var createNameHelp: String { pick("Você pode mudar depois. Até 60 caracteres.", "You can change it later. Up to 60 characters.") }
+    static func createDefaultName(_ first: String) -> String { pick("Família de \(first)", "\(first)'s family") }
+    static var createInviteTitle: String { pick("Tem um convite?", "Have an invite?") }
+    static var createInviteBody: String { pick("Abra o link recebido para entrar na família de quem convidou.", "Open the link you received to join the family of the person who invited you.") }
+    static var createSubmit: String { pick("Criar família", "Create family") }
+    static var createSubmitting: String { pick("Criando…", "Creating…") }
+    static var createError: String { pick("Não foi possível criar a família. Verifique a conexão e tente de novo.", "Couldn't create the family. Check your connection and try again.") }
+    static func createLeft(_ family: String) -> String { pick("Você não faz mais parte da família \(family).", "You're no longer part of \(family).") }
+    static var createSignOutTitle: String { pick("Sair da conta neste dispositivo?", "Sign out on this device?") }
+    static var createSignOutBody: String { pick("Você pode entrar de novo com a mesma conta Google quando quiser.", "You can sign in again with the same Google account whenever you want.") }
+    static func createProfileLabel(_ name: String) -> String { pick("Seu perfil: \(name)", "Your profile: \(name)") }
+    static var badgeActive: String { pick("Ativo", "Active") }
+    static var badgePending: String { pick("Pendente", "Pending") }
+    static var badgeDependent: String { pick("Dependente", "Dependent") }
+    static var roleAdmin: String { pick("Administrador", "Admin") }
+    static var roleMember: String { pick("Membro", "Member") }
+    static var memberNotFound: String { pick("Membro não encontrado", "Member not found") }
+    static var addTitle: String { pick("Adicionar membro", "Add member") }
+    static var addPlaceholder: String { pick("Como a família vai ver", "How the family will see them") }
+    static var addDependent: String { pick("É dependente", "Dependent") }
+    static var addDependentHelp: String { pick("Menor de idade; você gerencia o perfil com total autonomia", "A minor; you manage the profile with full autonomy") }
+    static var addNewMember: String { pick("Novo membro", "New member") }
+    static var addNewMemberMeta: String { pick("Preenchendo à direita", "Filling in on the right") }
+    static var addAdultNoteTitle: String { pick("Convite por link", "Invite by link") }
+    static var addAdultNoteBody: String { pick("Você envia o link pelo app que preferir (WhatsApp, SMS, e-mail ou outro). A pessoa entra com a conta Google dela.", "You send the link with the app you prefer (WhatsApp, SMS, email or another). The person signs in with their own Google account.") }
+    static var addDependentNoteTitle: String { pick("Perfil gerenciado por você", "Profile managed by you") }
+    static var addDependentNoteBody: String { pick("Não precisa de conta Google nem de convite. Se a criança ou adolescente tiver uma conta, você pode vincular depois, no perfil.", "No Google account or invite needed. If the child or teen has an account, you can link it later, on the profile.") }
+    static var addDependentWarningTitle: String { pick("Dados de dependentes", "Dependents' data") }
+    static var addDependentWarningBody: String { pick("Você é responsável pelo perfil e pelos dados deste dependente. Saiba mais na Política de privacidade.", "You're responsible for this dependent's profile and data. Learn more in the Privacy Policy.") }
+    static var addSubmitAdult: String { pick("Compartilhar convite", "Share invite") }
+    static var addSubmitDependent: String { pick("Adicionar à família", "Add to family") }
+    static var addSubmitting: String { pick("Criando convite…", "Creating invite…") }
+    static var addErrorAdult: String { pick("Não foi possível criar o convite. Verifique a conexão e tente de novo.", "Couldn't create the invite. Check your connection and try again.") }
+    static var addErrorDependent: String { pick("Não foi possível adicionar agora. Verifique a conexão e tente de novo.", "Couldn't add right now. Check your connection and try again.") }
+    static func addDependentCreated(_ name: String) -> String { pick("Perfil de \(name) criado.", "\(name)'s profile created.") }
+    static var addPrivacyPolicy: String { pick("Política de privacidade", "Privacy Policy") }
+    static var shareChooser: String { pick("Compartilhar convite", "Share invite") }
+    static func shareMessage(_ inviter: String, _ link: String) -> String { pick("\(inviter) convidou você para a família no My Family Pal. Toque para entrar: \(link)", "\(inviter) invited you to their family on My Family Pal. Tap to join: \(link)") }
+    static var shareUnknownLink: String { pick("Não foi possível recuperar o link deste convite. Tente de novo ou cancele o convite e crie outro.", "Couldn't get this invite's link. Try again, or cancel the invite and create another.") }
+    static func sharePreviewTitle(_ inviter: String) -> String { pick("Convite para a família de \(inviter) · vale por 7 dias", "Invite to \(inviter)'s family · valid for 7 days") }
+    static var pendingExpiredTitle: String { pick("Convite expirado", "Invite expired") }
+    static func pendingExpiredBody(_ name: String) -> String { pick("O link não funciona mais. Gere um novo convite para \(name); não precisa cadastrar de novo.", "The link no longer works. Create a new invite for \(name); no need to add them again.") }
+    static var pendingInvite: String { pick("Convite", "Invite") }
+    static var pendingSituation: String { pick("Situação", "Status") }
+    static var pendingLink: String { pick("Link", "Link") }
+    static func pendingSees(_ name: String) -> String { pick("\(name) verá", "\(name) will see") }
+    static func pendingSeesValue(_ name: String) -> String { pick("“Você aparecerá como \(name)”", "“You'll appear as \(name)”") }
+    static func pendingExpiredOn(_ date: String) -> String { pick("Expirou em \(date)", "Expired on \(date)") }
+    static func pendingValidUntil(_ date: String) -> String { pick("Vale até \(date)", "Valid until \(date)") }
+    static var pendingLinkHidden: String { pick("enviado no convite (por segurança, não fica guardado)", "sent in the invite (for security, it isn't shown here)") }
+    static var pendingShareAgainHelp: String { pick("Envia o mesmo link de novo. A validade não muda.", "Sends the same link again. The expiration doesn't change.") }
+    static var pendingRenewHelp: String { pick("Cria um novo link, válido por 7 dias.", "Creates a new link, valid for 7 days.") }
+    static var pendingShareAgain: String { pick("Compartilhar convite", "Share invite") }
+    static var pendingRenew: String { pick("Gerar novo convite", "Create new invite") }
+    static var pendingFixName: String { pick("Corrigir nome", "Fix name") }
+    static func pendingFixNameHelp(_ name: String) -> String { pick("O convite passa a mostrar “Você aparecerá como \(name)”.", "The invite will show “You'll appear as \(name)”.") }
+    static var pendingCancel: String { pick("Cancelar convite", "Cancel invite") }
+    static func pendingCancelTitle(_ name: String) -> String { pick("Cancelar o convite de \(name)?", "Cancel \(name)'s invite?") }
+    static func pendingCancelBody(_ name: String) -> String { pick("O link deixa de funcionar e \(name) sai da lista.", "The link stops working and \(name) leaves the list.") }
+    static var pendingKeep: String { pick("Manter convite", "Keep invite") }
+    static var pendingCancelled: String { pick("Convite cancelado.", "Invite canceled.") }
+    static var adultOwnTitle: String { pick("Seu perfil", "Your profile") }
+    static var adultEmail: String { pick("E-mail", "Email") }
+    static var adultRole: String { pick("Papel", "Role") }
+    static var adultStatus: String { pick("Status", "Status") }
+    static var adultFamily: String { pick("Família", "Family") }
+    static var adultPrivacy: String { pick("Os adultos da família veem e editam as informações uns dos outros, inclusive medidas. Perfis de dependentes ficam com os responsáveis.", "Adults in the family see and edit each other's information, including measurements. Dependents' profiles stay with their guardians.") }
+    static var adultOnlyAdminNote: String { pick("Você é o único administrador. A família precisa de pelo menos um; para deixar o papel ou sair, torne outro adulto administrador antes.", "You're the only admin. The family needs at least one; to give up the role or leave, make another adult an admin first.") }
+    static var adultOnlyAdultNote: String { pick("Você é o único adulto da família. Se sair, a família é excluída.", "You're the only adult in the family. If you leave, the family is deleted.") }
+    static var adultEditName: String { pick("Editar nome", "Edit name") }
+    static var adultEditNameHelp: String { pick("Aparece para toda a família. Até 60 caracteres.", "The whole family sees it. Up to 60 characters.") }
+    static var adultPromote: String { pick("Tornar administrador", "Make admin") }
+    static var adultDemote: String { pick("Remover papel de administrador", "Remove admin role") }
+    static var adultDemoteSelf: String { pick("Remover meu papel de administrador", "Remove my admin role") }
+    static var adultRemove: String { pick("Remover da família", "Remove from family") }
+    static var adultLeave: String { pick("Sair da família", "Leave family") }
+    static var adultDeleteAccount: String { pick("Excluir conta", "Delete account") }
+    static func adultPromoteTitle(_ name: String) -> String { pick("Tornar \(name) administrador?", "Make \(name) an admin?") }
+    static func adultPromoteBody(_ name: String) -> String { pick("\(name) poderá convidar e remover membros, adicionar e gerenciar dependentes, mudar papéis e renomear a família.", "\(name) will be able to invite and remove members, add and manage dependents, change roles and rename the family.") }
+    static func adultDemoteTitle(_ name: String) -> String { pick("Remover o papel de administrador de \(name)?", "Remove \(name)'s admin role?") }
+    static func adultDemoteBody(_ name: String) -> String { pick("\(name) continua na família como Membro.", "\(name) stays in the family as a Member.") }
+    static var adultDemoteConfirm: String { pick("Remover papel", "Remove role") }
+    static var adultDemoteSelfTitle: String { pick("Deixar de ser administrador?", "Stop being an admin?") }
+    static var adultDemoteSelfBody: String { pick("Você continua na família como Membro. Só um administrador pode devolver o papel a você.", "You stay in the family as a Member. Only an admin can give the role back to you.") }
+    static var adultDemoteSelfConfirm: String { pick("Deixar de ser administrador", "Stop being an admin") }
+    static func adultRemoveTitle(_ name: String) -> String { pick("Remover \(name) da família?", "Remove \(name) from the family?") }
+    static func adultRemoveItem1(_ name: String) -> String { pick("\(name) perde o acesso agora, em todos os dispositivos e no assistente.", "\(name) loses access now, on every device and in the assistant.") }
+    static func adultRemoveItem2(_ name: String) -> String { pick("Os dados pessoais de \(name) (metas, objetivos, progresso, treinos) deixam a família.", "\(name)'s personal data (goals, objectives, progress, workouts) leaves the family.") }
+    static func adultRemoveItem3(_ name: String) -> String { pick("As receitas que \(name) criou continuam na família.", "The recipes \(name) created stay in the family.") }
+    static func adultLeaveTitle(_ family: String) -> String { pick("Sair da \(family)?", "Leave \(family)?") }
+    static var adultLeaveItem1: String { pick("Você perde o acesso ao cardápio, às metas e aos registros da família.", "You lose access to the family's menu, goals and records.") }
+    static var adultLeaveItem2: String { pick("Seus dados pessoais (metas, objetivos, progresso, treinos) deixam a família; as receitas que você criou continuam.", "Your personal data (goals, objectives, progress, workouts) leaves the family; the recipes you created stay.") }
+    static var adultLeaveItem3: String { pick("Para voltar, você precisará de um novo convite.", "To come back, you'll need a new invite.") }
+    static var adultLeaveBlockedTitle: String { pick("Antes de sair, escolha outro administrador", "Before leaving, choose another admin") }
+    static var adultLeaveBlockedBody: String { pick("Você é o único administrador. Torne outro adulto administrador antes de sair.", "You're the only admin. Make another adult an admin before leaving.") }
+    static var adultLeaveBlockedCancel: String { pick("Agora não", "Not now") }
+    static var adultLeaveBlockedConfirm: String { pick("Ver membros", "See members") }
+    static var adultLeaveOnlyTitle: String { pick("Sair e excluir a família?", "Leave and delete the family?") }
+    static var adultLeaveOnlyItem1: String { pick("Você é o único adulto da família. Sair exclui a família, os perfis de dependentes e todos os dados.", "You're the only adult in the family. Leaving deletes the family, the dependents' profiles and all data.") }
+    static var adultLeaveOnlyItem2: String { pick("Os convites pendentes deixam de funcionar.", "Pending invites stop working.") }
+    static var adultLeaveOnlyItem3: String { pick("Não dá para desfazer.", "This can't be undone.") }
+    static var adultLeaveOnlyConfirm: String { pick("Sair e excluir a família", "Leave and delete the family") }
+    static var adultSignOutTitle: String { pick("Sair da conta neste dispositivo?", "Sign out on this device?") }
+    static var adultSignOutBody: String { pick("Você continua na família e pode entrar de novo quando quiser.", "You stay in the family and can sign in again whenever you want.") }
+    static var adultDeleteTitle: String { pick("Excluir sua conta?", "Delete your account?") }
+    static var adultDeleteItem1: String { pick("Sua conta e os seus dados dentro da família (metas, objetivos, progresso, treinos, medidas) serão excluídos.", "Your account and your data in the family (goals, objectives, progress, workouts, measurements) will be deleted.") }
+    static var adultDeleteItem2: String { pick("Você sai da família agora e perde o acesso em todos os dispositivos e no assistente.", "You leave the family now and lose access on every device and in the assistant.") }
+    static var adultDeleteItem3: String { pick("As receitas que você criou continuam na família.", "The recipes you created stay in the family.") }
+    static var adultDeleteItem4: String { pick("Não dá para desfazer.", "This can't be undone.") }
+    static var adultDeleteConfirm: String { pick("Excluir minha conta", "Delete my account") }
+    static var adultDeleteFamilyTitle: String { pick("Excluir sua conta e a família?", "Delete your account and the family?") }
+    static func adultDeleteFamilyItem1(_ family: String) -> String { pick("Você é o único administrador ou o único adulto ativo: a \(family) deixa de existir.", "You're the only admin or the only active adult: \(family) will no longer exist.") }
+    static var adultDeleteFamilyConfirm: String { pick("Excluir conta e família", "Delete account and family") }
+    static var adultReauthTitle: String { pick("Confirme que é você", "Confirm it's you") }
+    static var adultReauthBody: String { pick("Por segurança, entre de novo com a sua conta Google e repita a exclusão logo em seguida.", "For security, sign in again with your Google account and repeat the deletion right after.") }
+    static var adultReauthConfirm: String { pick("Entrar de novo", "Sign in again") }
+    static func adultDeleteFamilyLosingAccess(_ adults: String) -> String { pick("Perdem o acesso: \(adults). Os convites pendentes deixam de funcionar.", "Losing access: \(adults). Pending invites stop working.") }
+    static var adultDeleteFamilyPendingInvites: String { pick("Os convites pendentes deixam de funcionar.", "Pending invites stop working.") }
+    static func adultDeleteFamilyDeleted(_ dependents: String) -> String { pick("São excluídos: \(dependents), os convites e todos os dados da família.", "Deleted: \(dependents), the invites and all of the family's data.") }
+    static var adultDeleteFamilyDeletedNoDependents: String { pick("São excluídos os convites e todos os dados da família.", "The invites and all of the family's data are deleted.") }
+    static var adultDeleteFamilyCantUndo: String { pick("Não dá para desfazer.", "This can't be undone.") }
+    static var dependentMeta: String { pick("Menor de idade · gerenciado por você", "Minor · managed by you") }
+    static var dependentMetaOther: String { pick("Menor de idade", "Minor") }
+    static var dependentControlTitle: String { pick("Você controla tudo", "You're in control") }
+    static func dependentControlBody(_ name: String) -> String { pick("Metas de macros, cardápio, treinos, objetivos e registros de progresso de \(name) são editados por você, sem precisar de conta. Com uma conta vinculada, \(name) também pode alterar as próprias metas, objetivos e treinos.", "\(name)'s macro goals, menu, workouts, objectives and progress records are edited by you, with no account needed. With a linked account, \(name) can also change their own goals, objectives and workouts.") }
+    static var dependentGoals: String { pick("Metas diárias de macros", "Daily macro goals") }
+    static var dependentObjectives: String { pick("Objetivos e progresso", "Objectives and progress") }
+    static var dependentWorkouts: String { pick("Treinos", "Workouts") }
+    static var dependentAccountTitle: String { pick("Conta Google (opcional)", "Google account (optional)") }
+    static var dependentNoAccount: String { pick("Sem conta", "No account") }
+    static var dependentLinkPending: String { pick("Vínculo pendente", "Link pending") }
+    static var dependentLinked: String { pick("Vinculada", "Linked") }
+    static func dependentNoAccountBody(_ name: String) -> String { pick("Se \(name) tiver uma conta Google, compartilhe um convite de vínculo. Com a própria conta, \(name) entra no app e você continua gerenciando o perfil.", "If \(name) has a Google account, share a link invite. With their own account, \(name) signs in to the app and you keep managing the profile.") }
+    static func dependentLinkPendingBody(_ name: String, _ date: String) -> String { pick("Convite de vínculo válido até \(date). Quando \(name) aceitar, a conta aparece aqui.", "Link invite valid until \(date). When \(name) accepts, the account shows up here.") }
+    static func dependentLinkExpiredBody(_ name: String) -> String { pick("O convite de vínculo de \(name) expirou. Gere um novo para vincular a conta.", "\(name)'s link invite expired. Create a new one to link the account.") }
+    static func dependentLinkedBody(_ name: String) -> String { pick("\(name) entra com a própria conta Google. Você continua gerenciando o perfil e os dados.", "\(name) signs in with their own Google account. You keep managing the profile and the data.") }
+    static var dependentShareLink: String { pick("Compartilhar convite de vínculo", "Share link invite") }
+    static var dependentShareAgain: String { pick("Compartilhar de novo", "Share again") }
+    static var dependentRenewLink: String { pick("Gerar novo convite de vínculo", "Create new link invite") }
+    static var dependentCancelLink: String { pick("Cancelar convite de vínculo", "Cancel link invite") }
+    static var dependentUnlink: String { pick("Desvincular", "Unlink") }
+    static var dependentConvert: String { pick("Converter em perfil adulto", "Convert to adult profile") }
+    static var dependentConvertHelp: String { pick("Para converter em perfil adulto, vincule uma conta Google antes.", "To convert to an adult profile, link a Google account first.") }
+    static var dependentCancelLinkTitle: String { pick("Cancelar o convite de vínculo?", "Cancel the link invite?") }
+    static func dependentCancelLinkBody(_ name: String) -> String { pick("O link deixa de funcionar e o perfil de \(name) volta a ficar sem conta.", "The link stops working and \(name)'s profile goes back to having no account.") }
+    static func dependentUnlinkTitle(_ name: String) -> String { pick("Desvincular a conta de \(name)?", "Unlink \(name)'s account?") }
+    static func dependentUnlinkBody(_ name: String) -> String { pick("\(name) deixa de entrar no app com a própria conta. O perfil e os dados continuam na família, gerenciados por você.", "\(name) can no longer sign in to the app with their own account. The profile and data stay in the family, managed by you.") }
+    static func dependentConvertTitle(_ name: String) -> String { pick("Converter \(name) em perfil adulto?", "Convert \(name) to an adult profile?") }
+    static func dependentConvertItem1(_ name: String) -> String { pick("\(name) passa a ser membro adulto ativo, com papel Membro, e controla os próprios dados.", "\(name) becomes an active adult member, with the Member role, and controls their own data.") }
+    static func dependentConvertItem2(_ name: String) -> String { pick("Você deixa de gerenciar as metas, os objetivos, os treinos e o progresso de \(name).", "You no longer manage \(name)'s goals, objectives, workouts and progress.") }
+    static var dependentConvertItem3: String { pick("Não dá para desfazer.", "This can't be undone.") }
+    static var dependentConvertConfirm: String { pick("Converter em adulto", "Convert to adult") }
+    static func dependentRemoveTitle(_ name: String) -> String { pick("Remover \(name) e excluir o perfil?", "Remove \(name) and delete the profile?") }
+    static func dependentRemoveItem1(_ name: String) -> String { pick("Metas, objetivos, progresso e treinos de \(name) serão apagados.", "\(name)'s goals, objectives, progress and workouts will be deleted.") }
+    static var dependentRemoveItem2: String { pick("Se houver conta Google vinculada, ela perde o acesso.", "If a Google account is linked, it loses access.") }
+    static var dependentRemoveItem3: String { pick("Não dá para desfazer.", "This can't be undone.") }
+    static var dependentRemoveConfirm: String { pick("Remover e excluir", "Remove and delete") }
+    static func dependentRemoved(_ name: String) -> String { pick("Perfil de \(name) removido.", "\(name)'s profile removed.") }
+    static var dependentAccountTitleShort: String { pick("Conta Google", "Google account") }
+    static var acceptLoading: String { pick("Carregando o convite", "Loading the invite") }
+    static func acceptOverline(_ inviter: String) -> String { pick("Convite de \(inviter)", "Invite from \(inviter)") }
+    static func acceptTitle(_ inviter: String) -> String { pick("Entre na família de \(inviter)", "Join \(inviter)'s family") }
+    static func acceptLead(_ name: String) -> String { pick("Você aparecerá como \(name). Entre com sua conta Google para planejar refeições e acompanhar treinos junto com a família.", "You'll appear as \(name). Sign in with your Google account to plan meals and track workouts with the family.") }
+    static var acceptSignInAndAccept: String { pick("Entrar com Google e aceitar", "Sign in with Google and accept") }
+    static var acceptAccept: String { pick("Aceitar convite", "Accept invite") }
+    static var acceptTermsLink: String { pick("Termos de Uso", "Terms of Use") }
+    static var acceptPolicyLink: String { pick("Política de Privacidade", "Privacy Policy") }
+    static var acceptLegal: String { pick("Ao continuar, você concorda com os Termos de Uso e com a Política de Privacidade.", "By continuing, you agree to the Terms of Use and the Privacy Policy.") }
+    static var acceptUnavailableTitle: String { pick("Este convite não está mais disponível", "This invite is no longer available") }
+    static var acceptUnavailableBody: String { pick("Ele expirou ou já foi usado. Peça a quem enviou o link para compartilhar um novo convite.", "It expired or was already used. Ask the person who sent the link to share a new invite.") }
+    static var acceptGoToApp: String { pick("Ir para o início do app", "Go to the app's home") }
+    static var acceptAlreadyTitle: String { pick("Você já faz parte desta família", "You're already part of this family") }
+    static var acceptAlreadyBody: String { pick("Nada mudou na sua conta. Continue de onde parou.", "Nothing changed in your account. Pick up where you left off.") }
+    static var acceptGoHome: String { pick("Ir para o início", "Go to home") }
+    static func acceptOtherTitle(_ family: String) -> String { pick("Você já participa da \(family)", "You're already in \(family)") }
+    static var acceptOtherBody: String { pick("Para entrar nesta, é preciso sair da atual. Cada conta participa de uma família por vez.", "To join this one, you need to leave your current one. Each account is in one family at a time.") }
+    static var acceptSwitch: String { pick("Sair da família atual e aceitar", "Leave current family and accept") }
+    static var acceptKeep: String { pick("Manter minha família", "Keep my family") }
+    static func acceptSwitchTitle(_ current: String, _ inviter: String) -> String { pick("Sair da \(current) e entrar na família de \(inviter)?", "Leave \(current) and join \(inviter)'s family?") }
+    static func acceptSwitchItem1(_ current: String) -> String { pick("Você perde o acesso ao cardápio, às metas e aos registros da \(current).", "You lose access to \(current)'s menu, goals and records.") }
+    static func acceptSwitchItem2(_ current: String) -> String { pick("Seus dados pessoais (metas, objetivos, progresso, treinos) deixam a \(current); as receitas que você criou continuam lá.", "Your personal data (goals, objectives, progress, workouts) leaves \(current); the recipes you created stay there.") }
+    static func acceptSwitchItem3(_ inviter: String, _ name: String) -> String { pick("Você entra na família de \(inviter) como Membro, com o nome \(name).", "You join \(inviter)'s family as a Member, named \(name).") }
+    static var acceptSwitchConfirm: String { pick("Sair e aceitar", "Leave and accept") }
+    static func acceptSwitchOnlyTitle(_ current: String) -> String { pick("Você é o único adulto da \(current)", "You're the only adult in \(current)") }
+    static func acceptSwitchOnlyItem1(_ current: String) -> String { pick("Sair exclui a \(current), os perfis de dependentes, os convites pendentes e todos os dados.", "Leaving deletes \(current), the dependents' profiles, the pending invites and all data.") }
+    static var acceptSwitchOnlyItem2: String { pick("Não dá para desfazer.", "This can't be undone.") }
+    static func acceptSwitchOnlyConfirm(_ current: String) -> String { pick("Excluir a \(current) e aceitar", "Delete \(current) and accept") }
+    static var acceptBlockedTitle: String { pick("Antes de sair, escolha outro administrador", "Before leaving, choose another admin") }
+    static func acceptBlockedBody(_ current: String) -> String { pick("Você é o único administrador da \(current). Torne outro adulto administrador e abra este link de novo. O convite continua válido até expirar.", "You're the only admin of \(current). Make another adult an admin and open this link again. The invite stays valid until it expires.") }
+    static var acceptOpenMembers: String { pick("Abrir a lista de membros", "Open the member list") }
+    static func acceptLinkOverline(_ inviter: String) -> String { pick("Convite de vínculo de \(inviter)", "Link invite from \(inviter)") }
+    static func acceptLinkTitle(_ name: String) -> String { pick("Vincular sua conta Google ao perfil de \(name)", "Link your Google account to \(name)'s profile") }
+    static func acceptLinkLead(_ inviter: String, _ name: String) -> String { pick("Na família de \(inviter), você aparece como \(name). Depois do vínculo, você entra com a sua conta, e quem é responsável por você na família continua cuidando do seu perfil.", "In \(inviter)'s family, you appear as \(name). After linking, you sign in with your own account, and the person responsible for you in the family keeps looking after your profile.") }
+    static var acceptSignInAndLink: String { pick("Entrar com Google e vincular", "Sign in with Google and link") }
+    static var acceptLink: String { pick("Vincular conta", "Link account") }
+    static var acceptLinkInFamilyTitle: String { pick("Esta conta já está em uma família", "This account is already in a family") }
+    static func acceptLinkInFamilyBody(_ name: String) -> String { pick("Para vincular ao perfil de \(name), entre com outra conta Google ou peça ajuda a quem enviou o convite.", "To link to \(name)'s profile, sign in with another Google account or ask the person who sent the invite for help.") }
+    static var acceptOtherAccount: String { pick("Entrar com outra conta Google", "Sign in with another Google account") }
+    static var acceptNetworkTitle: String { pick("Não foi possível carregar o convite", "Couldn't load the invite") }
+    static var acceptNetworkBody: String { pick("Verifique a conexão e tente de novo.", "Check your connection and try again.") }
+    static var navigationCustomize: String { pick("Personalizar navegação", "Customize navigation") }
+}

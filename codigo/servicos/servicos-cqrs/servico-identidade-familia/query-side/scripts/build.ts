@@ -1,0 +1,34 @@
+// Empacotamento Lambda: um bundle ESM por função, Node 26, arm64 (ADR-0006/0033).
+// Uso: `pnpm build` -> dist/query-api/, dist/projector/ e dist/cognito-triggers/ (index.mjs). Zip e publicação ficam no IaC/CI.
+import { build } from 'esbuild';
+
+const banner = [
+  "import { createRequire as __mfpCreateRequire } from 'node:module';",
+  "import { fileURLToPath as __mfpFileURLToPath } from 'node:url';",
+  "import { dirname as __mfpDirname } from 'node:path';",
+  'const require = __mfpCreateRequire(import.meta.url);',
+  'const __filename = __mfpFileURLToPath(import.meta.url);',
+  'const __dirname = __mfpDirname(__filename);',
+].join('\n');
+
+const functions = {
+  'query-api': 'src/main/lambda.ts',
+  projector: 'src/main/projector-lambda.ts',
+  'cognito-triggers': 'src/main/cognito-lambda.ts',
+} as const;
+
+for (const [name, entry] of Object.entries(functions)) {
+  await build({
+    entryPoints: { index: entry },
+    outdir: `dist/${name}`,
+    outExtension: { '.js': '.mjs' },
+    bundle: true,
+    platform: 'node',
+    target: 'node26',
+    format: 'esm',
+    sourcemap: true,
+    minify: false,
+    banner: { js: banner },
+    logLevel: 'info',
+  });
+}

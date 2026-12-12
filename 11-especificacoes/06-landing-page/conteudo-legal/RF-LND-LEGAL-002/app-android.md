@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-LND-LEGAL-002-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-LND-LEGAL-002
 componente: app-android
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [app-android]
-base: 43b2dc8643beb1d7
+base: 3f21941bc1c24cb9
 atualizado: 2026-12-11
 ---
 
@@ -61,7 +61,64 @@ Sem contrato próprio. Matriz: —.
 | SiteFooter | [SiteFooter/app-android.md](../../../00-design-system/SiteFooter/app-android.md) | 3-aprovado |
 | SiteHeader | [SiteHeader/app-android.md](../../../00-design-system/SiteHeader/app-android.md) | 3-aprovado |
 
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| LandingPrivacidade | `mfp-accordion` | — | `MfpAccordion` | falta |
+| LandingPrivacidade | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
+| LandingPrivacidade | `mfp-brand-logo` | — | `MfpBrandLogo` | ✓ |
+| LandingPrivacidade | `mfp-button` | `outline`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| LandingPrivacidade | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| LandingPrivacidade | `mfp-icon-button` | — | `MfpIconButton` | ✓ |
+| LandingPrivacidade | `mfp-link` | — | `MfpLink` | falta |
+| LandingPrivacidade | `mfp-segmented` | — | `MfpSegmented` | falta |
+| LandingPrivacidade | `mfp-site-footer` | — | `MfpSiteFooter` | falta |
+| LandingPrivacidade | `mfp-site-header` | — | `MfpSiteHeader` | falta |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- LandingPrivacidade: `.lp-page`: min-height 100vh
+- LandingPrivacidade: `.lp-wrap`: max-width calc(1040px + 2 * 24px) · margin-inline auto · padding-inline 16px
+- LandingPrivacidade: `.lp-section`: padding-block 48px
+- LandingPrivacidade: `.lp-h1`: margin 0 · font 600 clamp(40px, 9vw, 76px)/1.02 "Fraunces", Georgia, "Times New Roman", serif
+- LandingPrivacidade: `.lp-h1--page`: font-size clamp(36px, 7vw, 56px) · line-height 1.06
+- LandingPrivacidade: `.lp-h2`: margin 0 · font 600 clamp(30px, 5.4vw, 46px)/1.08 "Fraunces", Georgia, "Times New Roman", serif
+- LandingPrivacidade: `.lp-h3`: margin 0 · font 600 20px/1.25 "Fraunces", Georgia, "Times New Roman", serif
+- LandingPrivacidade: `.lp-lead`: margin 0 · max-width 34em · font 400 18px/1.55 "DM Sans"
+- LandingPrivacidade: `.lp-body`: margin 0 · max-width 60ch · font 400 16px/1.6 "DM Sans"
+- LandingPrivacidade: `.lp-wrap` (min-width: 600px): padding-inline 24px
+- LandingPrivacidade: `.lp-section` (min-width: 840px): padding-block calc(64px + 32px)
+- LandingPrivacidade: `.lp-lead` (min-width: 840px): font-size 20px
+- LandingPrivacidade: `.lp-consent`: max-height calc(100vh - 24px) · border-radius 16px
+- LandingPrivacidade: `.lp-consent__prefs`: gap 8px · margin-top 12px
+- LandingPrivacidade: `.lp-consent` (min-width: 600px): width min(560px, calc(100% - 48px))
+- LandingPrivacidade: `.lp-root .proto-dock--floating`: width min(340px, calc(100% - 32px))
+- LandingPrivacidade: `.lp-doc`: gap 32px · padding-block 40px 64px
+- LandingPrivacidade: `.lp-doc__head`: gap 16px · max-width 68ch
+- LandingPrivacidade: `.lp-doc__meta`: margin 0 · font 500 14px/1.5 "DM Sans"
+- LandingPrivacidade: `.lp-toc__title`: margin 0 0 8px · font 700 14px/1.3 "DM Sans"
+- LandingPrivacidade: `.lp-toc ol`: margin 0 · padding 0 0 0 1.4em · font 400 15px/1.4 "DM Sans"
+- LandingPrivacidade: `.lp-toc li`: padding-left 4px
+- LandingPrivacidade: `.lp-toc a`: min-height 44px
+- LandingPrivacidade: `.lp-prose`: max-width 68ch · font 400 17px/1.7 "DM Sans"
+- LandingPrivacidade: `.lp-prose section + section`: margin-top 40px
+- LandingPrivacidade: `.lp-prose h2`: margin 0 0 12px · font 600 26px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- LandingPrivacidade: `.lp-prose p`: margin 0
+- LandingPrivacidade: `.lp-prose p + p, .lp-prose ul + p, .lp-prose p + ul`: margin-top 16px
+- LandingPrivacidade: `.lp-prose ul`: margin 0 · padding-left 1.3em
+- LandingPrivacidade: `.lp-prose li + li`: margin-top 8px
+- LandingPrivacidade: `.lp-doc__aside .mfp-accordion__summary`: font-size 16px
+- LandingPrivacidade: `.lp-doc` (min-width: 1040px): column-gap 64px · padding-block 64px
+
 **Fluxos:** [01-visitante-ate-o-app](../../../../05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -78,7 +135,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 ## 6. Qualidade exigida
 
 - **RNF:** [RNF-PRIV-011](../../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** —.
+- **ADRs:** [ADR-0003](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0003-dominio-e-roteamento-por-path.md) (aprovado), [ADR-0021](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0021-frontends-web-em-react-com-vite.md) (aprovado).
 
 ## 7. Critérios de aceite → testes
 
@@ -91,7 +148,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR). Onde roda: CI ci-app-android (unidade) · Local emulador (instrumentado) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-LND-LEGAL-002 --componentes and,ios,web,land`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 06-landing-page --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-LND-LEGAL-002.md](../../../../06-qualidade/validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-LND-LEGAL-002 --componentes and,ios,web,land`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 06-landing-page --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-android.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -106,7 +163,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-LND-LEGAL-001` | `2461e043000e6d44` |
 | RN | `RN-LND-LEGAL-002` | `02cfdaab2c3711b5` |
 | RN | `RN-LND-LEGAL-003` | `2518ec70b2b3c721` |
-| Tela | `landing-page/LandingPrivacidade` | `79274577d03c826b` |
+| Tela | `landing-page/LandingPrivacidade` | `ed69b8c32fcab4e1` |
 | Componente | `Accordion` | `630532d0a271b2d3` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -128,4 +185,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
-| 2026-12-11 | base alterada | RF `RF-LND-LEGAL-002` (7a0b25a0→9bb65b15); Tela `landing-page/LandingPrivacidade` (4b8f05e9→79274577) |
+| 2026-12-09 | status a fazer → implementada |  |
+| 2026-12-10 | base alterada; status implementada → a atualizar | RF `RF-LND-LEGAL-002` (7a0b25a0→9bb65b15); Tela `landing-page/LandingPrivacidade` (4b8f05e9→79274577) |
+| 2026-12-10 | status a atualizar → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Tela `landing-page/LandingPrivacidade` (79274577→ed69b8c3) |

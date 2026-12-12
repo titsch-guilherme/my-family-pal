@@ -1,0 +1,129 @@
+// Screen state over TanStack Query: one query per contract, and `useAction` for commands (invalidates the
+// module's cache now and once more shortly after, because projections are eventually consistent).
+
+import { isHttpError } from '@mfp/web-networking';
+import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
+import { useCallback, useState } from 'react';
+import { InvalidNameError } from '../../../application/family-use-cases.ts';
+import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
+import type { MyContext } from '../../../domain/family.ts';
+
+export const familyKeys = {
+  all: ['family'] as const,
+  context: ['family', 'context'] as const,
+  family: (familyId: string) => ['family', familyId, 'summary'] as const,
+  members: (familyId: string) => ['family', familyId, 'members'] as const,
+  invites: (familyId: string) => ['family', familyId, 'invites'] as const,
+  profile: (familyId: string, memberId: string) => ['family', familyId, 'profile', memberId] as const,
+  preview: (token: string) => ['family', 'invite-preview', token] as const,
+};
+
+/** `code` of the problem+json (or `network` / `invalid-name`). */
+export const problemCode = (error: unknown): string | undefined => {
+  if (error instanceof InvalidNameError) return 'invalid-name';
+  if (isHttpError(error)) return error.kind === 'http' ? (error.problem?.code ?? String(error.status)) : 'network';
+  return undefined;
+};
+
+export const httpStatus = (error: unknown): number | undefined => (isHttpError(error) ? error.status : undefined);
+
+export function useMyContext(enabled = true) {
+  const { queries } = useFamilyUseCases();
+  return useQuery({ queryKey: familyKeys.context, queryFn: ({ signal }) => queries.myContext({ signal }), retry: false, enabled });
+}
+
+export function useFamilySummary(familyId: string | undefined) {
+  const { queries } = useFamilyUseCases();
+  return useQuery({
+    queryKey: familyKeys.family(familyId ?? ''),
+    queryFn: ({ signal }) => queries.family(familyId as string, { signal }),
+    enabled: !!familyId,
+  });
+}
+
+export function useMembers(familyId: string | undefined) {
+  const { queries } = useFamilyUseCases();
+  return useQuery({
+    queryKey: familyKeys.members(familyId ?? ''),
+    queryFn: ({ signal }) => queries.members(familyId as string, { signal }),
+    enabled: !!familyId,
+  });
+}
+
+/** Pending invites: admins only (ListPendingInvites answers 403 to others). */
+export function usePendingInvites(familyId: string | undefined, isAdmin: boolean) {
+  const { queries } = useFamilyUseCases();
+  return useQuery({
+    queryKey: familyKeys.invites(familyId ?? ''),
+    queryFn: ({ signal }) => queries.pendingInvites(familyId as string, { signal }),
+    enabled: !!familyId && isAdmin,
+  });
+}
+
+export function useMemberProfile(familyId: string | undefined, memberId: string) {
+  const { queries } = useFamilyUseCases();
+  return useQuery({
+    queryKey: familyKeys.profile(familyId ?? '', memberId),
+    queryFn: ({ signal }) => queries.memberProfile(familyId as string, memberId, { signal }),
+    enabled: !!familyId,
+    retry: false,
+  });
+}
+
+export function useInvitePreview(token: string) {
+  const { queries } = useFamilyUseCases();
+  return useQuery({ queryKey: familyKeys.preview(token), queryFn: ({ signal }) => queries.invitePreview(token, { signal }), staleTime: 0 });
+}
+
+export type Outcome<R> = { readonly ok: true; readonly value: R } | { readonly ok: false; readonly error: unknown };
+
+export interface Action<A extends unknown[], R> {
+  readonly run: (...args: A) => Promise<Outcome<R>>;
+  readonly busy: boolean;
+  readonly error: unknown;
+  readonly reset: () => void;
+}
+
+/** Runs a command; errors stay in `error` (the screen shows them) and in the outcome. */
+export function useAction<A extends unknown[], R>(
+  perform: (...args: A) => Promise<R>,
+  /** Runs right after success, before the cache is refreshed (e.g. to navigate away from a screen that is about to vanish). */
+  onSuccess?: (result: R, client: QueryClient) => void,
+): Action<A, R> {
+  const client = useQueryClient();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const run = useCallback(
+    async (...args: A): Promise<Outcome<R>> => {
+      setBusy(true);
+      setError(null);
+      try {
+        const result = await perform(...args);
+        onSuccess?.(result, client);
+        await client.invalidateQueries({ queryKey: familyKeys.all });
+        setTimeout(() => void client.invalidateQueries({ queryKey: familyKeys.all }), 800);
+        return { ok: true, value: result };
+      } catch (caught) {
+        setError(caught);
+        return { ok: false, error: caught };
+      } finally {
+        setBusy(false);
+      }
+    },
+    [perform, onSuccess, client],
+  );
+  return { run, busy, error, reset: () => setError(null) };
+}
+
+const LEFT_FAMILY = ['family-left'] as const;
+
+/**
+ * After leaving the family: the context has no family until the projection catches up, and "Criar sua família"
+ * shows which family was left (RF-IDF-FAMILIA-008), whichever redirect gets there first.
+ */
+export const forgetFamily = (client: QueryClient, leftFamilyName: string): void => {
+  client.setQueryData(LEFT_FAMILY, leftFamilyName);
+  client.setQueryData<MyContext>(familyKeys.context, (old) => (old ? { ...old, family: null, guardianOf: [] } : old));
+};
+
+export const leftFamilyName = (client: QueryClient): string | undefined => client.getQueryData<string>(LEFT_FAMILY);

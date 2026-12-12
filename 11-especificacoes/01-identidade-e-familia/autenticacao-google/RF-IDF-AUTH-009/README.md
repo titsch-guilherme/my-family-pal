@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-AUTH-009
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [web-app]
-atualizado: 2026-12-08
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-AUTH-009 — Login no web-app
@@ -17,7 +17,7 @@ Requisito: [RF-IDF-AUTH-009](../../../../01-requisitos-funcionais/01-identidade-
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

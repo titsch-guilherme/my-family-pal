@@ -1,0 +1,98 @@
+package com.myfamilypal.core.auth
+
+import kotlinx.coroutines.async
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.yield
+import java.util.Base64
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class CognitoSessionProviderTest {
+    private val config = CognitoConfig("https://auth.example.com", "client-1", "com.myfamilypal.app.dev:/oauth2redirect")
+
+    private fun jwt(claims: String): String {
+        val enc = Base64.getUrlEncoder().withoutPadding()
+        return "${enc.encodeToString("{}".toByteArray())}.${enc.encodeToString(claims.toByteArray())}.sig"
+    }
+
+    private class MemoryStore(var value: Tokens? = null) : TokenStore {
+        override fun load() = value
+        override fun save(tokens: Tokens?) { value = tokens }
+    }
+
+    private class FakeEndpoint(var next: TokenResponse?) : TokenEndpoint {
+        val forms = mutableListOf<Map<String, String>>()
+        val revoked = mutableListOf<String>()
+        override suspend fun token(form: Map<String, String>): TokenResponse? = next.also { forms += form }
+        override suspend fun revoke(refreshToken: String) { revoked += refreshToken }
+    }
+
+    private fun stateOf(url: String) = url.substringAfter("state=").substringBefore('&')
+
+    @Test
+    fun pkceMatchesTheRfc7636Example() {
+        assertEquals("E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM", Pkce.challenge("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"))
+    }
+
+    @Test
+    fun signInExchangesTheCodeAndReadsTheMfpClaims() = runTest {
+        val access = jwt("""{"sub":"s-1","mfp:uid":"u-ana","mfp:memberships":"f-1:admin","exp":4102444800}""")
+        val endpoint = FakeEndpoint(TokenResponse(access, "id", "refresh-1", 3600))
+        var opened = ""
+        val provider = CognitoSessionProvider(config, endpoint, MemoryStore(), { opened = it })
+        val result = async { provider.signIn() }
+        yield()
+        assertTrue(opened.startsWith("https://auth.example.com/oauth2/authorize?"))
+        assertTrue(opened.contains("identity_provider=Google") && opened.contains("code_challenge_method=S256"))
+        AuthRedirects.deliver("com.myfamilypal.app.dev:/oauth2redirect?code=abc&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Success, result.await())
+        assertEquals(Session("u-ana", "f-1", "admin"), provider.session.value)
+        assertEquals("abc", endpoint.forms.single()["code"])
+        assertEquals(access, provider.accessToken())
+    }
+
+    @Test
+    fun closingTheTabIsACancelAndANotInvitedAccountIsRestricted() = runTest {
+        val provider = CognitoSessionProvider(config, FakeEndpoint(null), MemoryStore(), {})
+        val cancelled = async { provider.signIn() }
+        yield()
+        AuthRedirects.onHostResumed()
+        assertEquals(SignInOutcome.Cancelled, cancelled.await())
+
+        var opened = ""
+        val restricted = CognitoSessionProvider(config, FakeEndpoint(null), MemoryStore(), { opened = it })
+        val outcome = async { restricted.signIn() }
+        yield()
+        AuthRedirects.deliver("x:/oauth2redirect?error=invalid_request&error_description=PreSignUp+failed+with+error+This+Google+account+was+not+invited&state=${stateOf(opened)}")
+        assertEquals(SignInOutcome.Restricted, outcome.await())
+        assertNull(restricted.session.value)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-006) C01-C02 token vencido é renovado e renovação recusada (revogada) encerra a sessão`() = runTest {
+        val old = jwt("""{"sub":"u-1","exp":1}""")
+        val fresh = jwt("""{"sub":"u-1","exp":4102444800}""")
+        val store = MemoryStore(Tokens(old, null, "refresh-1", 1000))
+        val endpoint = FakeEndpoint(TokenResponse(fresh, null, null, 3600))
+        val provider = CognitoSessionProvider(config, endpoint, store, {}, now = { 10_000 })
+        assertEquals(fresh, provider.accessToken())
+        assertEquals("refresh-1", store.value?.refreshToken)
+
+        store.value = Tokens(old, null, "refresh-2", 1000)
+        val refused = CognitoSessionProvider(config, FakeEndpoint(null), store, {}, now = { 10_000 })
+        assertNull(refused.accessToken())
+        assertNull(refused.session.value)
+        assertNull(store.value)
+    }
+
+    @Test
+    fun signOutRevokesTheRefreshToken() = runTest {
+        val endpoint = FakeEndpoint(null)
+        val provider = CognitoSessionProvider(config, endpoint, MemoryStore(Tokens(jwt("""{"sub":"u-1","exp":4102444800}"""), null, "r-9", Long.MAX_VALUE)), {})
+        provider.signOut()
+        assertEquals(listOf("r-9"), endpoint.revoked)
+        assertNull(provider.session.value)
+    }
+}

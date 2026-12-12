@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-SiteFooter-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: obsoleta   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: SiteFooter
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/SiteFooter]
 afeta: [app-ios]
 base: 601533ca2c85a382
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # SiteFooter · app-ios
@@ -28,6 +28,18 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `MfpSiteFooter` no target `MFPDesignSystem` (`Packages/Core`) ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/SiteFooter/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/SiteFooter/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-site-footer__inner`: gap 32px · max-width calc(1040px + 2 * 24px) · margin-inline auto · padding 48px 16px 32px
+- `.mfp-site-footer__brand`: height 40px
+- `.mfp-site-footer__tagline`: margin 12px 0 0 · font 600 22px/1.25 "Fraunces", Georgia, "Times New Roman", serif · max-width 18ch
+- `.mfp-site-footer__cols`: gap 24px 16px
+- `.mfp-site-footer__title`: margin 0 0 8px · font 700 14px/1.3 "DM Sans"
+- `.mfp-site-footer__list`: margin 0 · padding 0
+- `.mfp-site-footer__link`: min-height 44px · font 400 15px/1.3 "DM Sans" · border 0 · padding 0
+- `.mfp-site-footer__legal`: margin 0 · padding-top 24px · font 400 13px/1.5 "DM Sans"
+- `.mfp-site-footer__inner` (min-width: 600px): padding-inline 24px
 
 ## 3. Quem depende
 
@@ -50,7 +62,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+Não se aplica ao iOS: o README aprovado (Mapeamento) diz "Android / iOS: Não se aplica" (rodapé do site). Status `obsoleta` para tirar da fila.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +70,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → obsoleta |  |

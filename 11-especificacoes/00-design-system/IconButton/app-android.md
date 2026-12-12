@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-IconButton-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: IconButton
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/IconButton]
 afeta: [app-android]
 base: 30ef186af3928928
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # IconButton · app-android
@@ -28,6 +28,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `MfpIconButton` em `:core:designsystem` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/IconButton/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/IconButton/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpIconButton.kt`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-icon-button`: width 44px · height 44px · padding 0 · border 1px solid var(--_bd) · border-radius 999px
+- `.mfp-icon-button--lg`: width 48px · height 48px
 
 ## 3. Quem depende
 
@@ -50,7 +55,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpIconButton` em `MfpDisplay.kt`: simples, contorno, tonal e cheio (`MfpIconButtonStyle`), 44 dp (48 dp com `large`), ícone de 22 dp, alternado (`checked`) e carregando (`busy`). A TopBar usa o contorno para voltar.
+Falta: teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +64,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

@@ -37,18 +37,26 @@
 - [ ] Documentação atualizada (`04-componentes/web-admin-app`, `03-arquitetura/02-por-componente/web-admin-app`), com front matter e `atualizado`
 - [ ] Nenhum segredo nem dado real
 
-## Evidências
+## Evidências (obrigatória): relatório da auditoria de desenvolvimento
 
-<!-- Obrigatória quando há mudança visual ou fluxo testado no ambiente local. Só dados sintéticos (operadores e famílias do seed). -->
+<!-- Portão G0 (ADR-0044): rode o gate antes de abrir o PR. O relatório consolidado substitui capturas, vídeos e
+     relatórios de teste avulsos. Só dados sintéticos; nada de token ou e-mail real. -->
+
+```bash
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py testes <modulo> --executar
+node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/comparar-design.cjs <modulo>
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate <modulo> --publicar <pasta>
+```
 
 | Campo | Valor |
 |---|---|
+| Módulo(s) | ex.: `01-identidade-e-familia` |
 | SHA testado | |
+| Resultado do `gate` | PASSOU / BLOQUEADO (cole os bloqueios e avisos) |
+| Relatório | link do relatório publicado, ou a pasta `--publicar` compactada |
 | Papel(is) de operador testados | |
-| Back-end | adaptadores fake, ambiente local (`completo`) ou `dev` |
 
-- [ ] Capturas das telas alteradas (claro e escuro)
-- [ ] Recusa verificada para papel sem permissão (captura ou log)
+- [ ] Recusa verificada para papel sem permissão (aparece no relatório ou no log)
 
 ## Como testar
 

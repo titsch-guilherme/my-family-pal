@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+name: entrar (adaptadores simulados)
+---
+# Abre o app limpo e entra com a sessão simulada da variante dev (sem conta real).
+# PERSONA: "admin" (padrão; Guilherme, administrador da família do seed) ou "nova" (conta sem termos aceitos e sem família).
+# A persona chega ao app como argumento de lançamento `mfp.persona` (lido só pela wiring dos adaptadores simulados).
+# Com a persona "nova", o app para nos Termos: o fluxo que chama decide se aceita.
+- launchApp:
+    appId: ${APP_ID}
+    clearState: true
+    arguments:
+      mfp.persona: ${PERSONA || 'admin'}
+- extendedWaitUntil:
+    visible: "Continuar com Google"
+    timeout: 20000
+- tapOn: "Continuar com Google"
+- extendedWaitUntil:
+    notVisible: "Continuar com Google"
+    timeout: 15000

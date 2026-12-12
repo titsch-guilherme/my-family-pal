@@ -17,7 +17,7 @@ Requisito: [RF-LND-INEXISTENTE-001](../../../../01-requisitos-funcionais/06-land
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `landing-page` | [landing-page.md](landing-page.md) | a fazer | pronta |
+| `landing-page` | [landing-page.md](landing-page.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

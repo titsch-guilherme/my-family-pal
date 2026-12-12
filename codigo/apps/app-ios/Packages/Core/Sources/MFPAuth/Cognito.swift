@@ -1,0 +1,266 @@
+import CryptoKit
+import Foundation
+import Security
+
+/// App client público do Cognito para o app (ADR-0015): managed login direto no Google, Authorization Code + PKCE.
+public struct CognitoConfig: Sendable, Equatable {
+    /// Origem do managed login, ex.: `https://mfp-dev-auth.auth.us-east-1.amazoncognito.com`.
+    public let domain: URL
+    public let clientId: String
+    /// `com.myfamilypal.app.dev:/oauth2redirect`.
+    public let redirectURI: String
+    public let scopes: [String]
+
+    public init(domain: URL, clientId: String, redirectURI: String, scopes: [String] = ["openid", "email", "profile"]) {
+        self.domain = domain
+        self.clientId = clientId
+        self.redirectURI = redirectURI
+        self.scopes = scopes
+    }
+
+    public var callbackScheme: String { String(redirectURI.prefix { $0 != ":" }) }
+}
+
+/// Tokens da sessão; o refresh token mantém a sessão entre aberturas (RF-IDF-AUTH-006).
+public struct Tokens: Sendable, Equatable, Codable {
+    public let accessToken: String
+    public let idToken: String?
+    public let refreshToken: String?
+    public let expiresAt: Date
+    public init(accessToken: String, idToken: String?, refreshToken: String?, expiresAt: Date) {
+        self.accessToken = accessToken
+        self.idToken = idToken
+        self.refreshToken = refreshToken
+        self.expiresAt = expiresAt
+    }
+}
+
+public protocol TokenStore: Sendable {
+    func load() -> Tokens?
+    func save(_ tokens: Tokens?)
+}
+
+/// Resposta de `/oauth2/token`.
+public struct TokenResponse: Sendable, Equatable {
+    public let accessToken: String
+    public let idToken: String?
+    public let refreshToken: String?
+    public let expiresIn: TimeInterval
+    public init(accessToken: String, idToken: String?, refreshToken: String?, expiresIn: TimeInterval) {
+        self.accessToken = accessToken
+        self.idToken = idToken
+        self.refreshToken = refreshToken
+        self.expiresIn = expiresIn
+    }
+}
+
+public struct TokenEndpointUnavailable: Error {}
+
+/// `/oauth2/token` e `/oauth2/revoke`. `token` devolve `nil` quando o Cognito recusa; lança sem rede.
+public protocol TokenEndpoint: Sendable {
+    func token(_ form: [String: String]) async throws -> TokenResponse?
+    func revoke(refreshToken: String) async
+}
+
+/// Abre o login no navegador do sistema e devolve a URL de volta; `nil` quando a pessoa cancela.
+public protocol WebAuthenticator: Sendable {
+    func authenticate(url: URL, callbackScheme: String) async throws -> URL?
+}
+
+enum PKCE {
+    static func random(_ count: Int) -> String {
+        var bytes = [UInt8](repeating: 0, count: count)
+        _ = SecRandomCopyBytes(kSecRandomDefault, count, &bytes)
+        return base64URL(Data(bytes))
+    }
+
+    static func challenge(_ verifier: String) -> String { base64URL(Data(SHA256.hash(data: Data(verifier.utf8)))) }
+
+    static func base64URL(_ data: Data) -> String {
+        data.base64EncodedString().replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "=", with: "")
+    }
+}
+
+/// Leitura (sem verificação: quem verifica é a API) das claims do access token.
+enum Claims {
+    static func of(_ jwt: String) -> [String: Any] {
+        let parts = jwt.split(separator: ".")
+        guard parts.count > 1 else { return [:] }
+        var payload = String(parts[1]).replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+        while payload.count % 4 != 0 { payload += "=" }
+        guard let data = Data(base64Encoded: payload),
+              let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return [:] }
+        return object
+    }
+
+    static func session(_ jwt: String, idToken: String? = nil) -> Session? {
+        let claims = of(jwt)
+        let identity = idToken.map(of) ?? [:]
+        func idText(_ key: String) -> String? { (identity[key] as? String).flatMap { $0.isEmpty ? nil : $0 } }
+        func text(_ key: String) -> String? { (claims[key] as? String).flatMap { $0.isEmpty ? nil : $0 } }
+        guard let userId = text("mfp:uid") ?? text("sub") else { return nil }
+        let membership = text("mfp:memberships")?.split(separator: " ").first { $0.contains(":") }
+        return Session(
+            userId: userId,
+            familyId: membership.map { String($0.split(separator: ":")[0]) },
+            role: membership.map { String($0.split(separator: ":")[1]) },
+            name: idText("name"),
+            email: idText("email"),
+        )
+    }
+
+    static func expiry(_ jwt: String) -> Date? { (of(jwt)["exp"] as? NSNumber).map { Date(timeIntervalSince1970: $0.doubleValue) } }
+}
+
+/// Sessão real (ADR-0015): managed login do Cognito com Google via `WebAuthenticator`, tokens no `TokenStore`
+/// (Keychain) e renovados com o refresh token. Conta não convidada em dev (PQ-073) vira `.restricted`; fechar a
+/// folha vira `.cancelled` (RF-IDF-AUTH-007).
+public actor CognitoSessionProvider: SessionProvider {
+    private let config: CognitoConfig
+    private let endpoint: any TokenEndpoint
+    private let store: any TokenStore
+    private let authenticator: any WebAuthenticator
+    private let now: @Sendable () -> Date
+    private var tokens: Tokens?
+
+    public init(config: CognitoConfig, endpoint: any TokenEndpoint, store: any TokenStore, authenticator: any WebAuthenticator,
+                now: @escaping @Sendable () -> Date = Date.init) {
+        self.config = config
+        self.endpoint = endpoint
+        self.store = store
+        self.authenticator = authenticator
+        self.now = now
+        self.tokens = store.load()
+    }
+
+    func authorizeURL(challenge: String, state: String) -> URL {
+        var components = URLComponents(url: config.domain.appending(path: "oauth2/authorize"), resolvingAgainstBaseURL: false)!
+        components.queryItems = [
+            .init(name: "response_type", value: "code"),
+            .init(name: "client_id", value: config.clientId),
+            .init(name: "redirect_uri", value: config.redirectURI),
+            .init(name: "identity_provider", value: "Google"),
+            .init(name: "scope", value: config.scopes.joined(separator: " ")),
+            .init(name: "code_challenge", value: challenge),
+            .init(name: "code_challenge_method", value: "S256"),
+            .init(name: "state", value: state),
+        ]
+        return components.url!
+    }
+
+    public func currentSession() async -> Session? { tokens.flatMap { Claims.session($0.accessToken, idToken: $0.idToken) } }
+
+    public func signIn() async -> SignInOutcome {
+        let verifier = PKCE.random(32)
+        let state = PKCE.random(16)
+        let url = authorizeURL(challenge: PKCE.challenge(verifier), state: state)
+        guard let callback = try? await authenticator.authenticate(url: url, callbackScheme: config.callbackScheme) else { return .cancelled }
+        let query = Dictionary(
+            (URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems ?? []).map { ($0.name, $0.value ?? "") },
+            uniquingKeysWith: { first, _ in first },
+        )
+        guard query["state"] == state else { return .failed }
+        if let error = query["error"] {
+            if (query["error_description"] ?? "").localizedCaseInsensitiveContains("not invited") { return .restricted }
+            return error == "access_denied" ? .cancelled : .failed
+        }
+        guard let code = query["code"],
+              let response = try? await endpoint.token([
+                  "grant_type": "authorization_code", "code": code, "redirect_uri": config.redirectURI, "code_verifier": verifier,
+              ]) else { return .failed }
+        apply(response, previousRefresh: nil)
+        return .success
+    }
+
+    public func accessToken() async -> String? {
+        guard let current = tokens else { return nil }
+        if current.expiresAt.timeIntervalSince(now()) > 60 { return current.accessToken }
+        guard let refresh = current.refreshToken else { return clear() }
+        let response: TokenResponse?
+        do { response = try await endpoint.token(["grant_type": "refresh_token", "refresh_token": refresh]) } catch { return nil }
+        guard let response else { return clear() }
+        return apply(response, previousRefresh: refresh).accessToken
+    }
+
+    public func signOut() async {
+        let refresh = tokens?.refreshToken
+        _ = clear()
+        if let refresh { await endpoint.revoke(refreshToken: refresh) }
+    }
+
+    @discardableResult
+    private func apply(_ response: TokenResponse, previousRefresh: String?) -> Tokens {
+        let next = Tokens(accessToken: response.accessToken, idToken: response.idToken, refreshToken: response.refreshToken ?? previousRefresh,
+                          expiresAt: Claims.expiry(response.accessToken) ?? now().addingTimeInterval(response.expiresIn))
+        tokens = next
+        store.save(next)
+        return next
+    }
+
+    private func clear() -> String? {
+        tokens = nil
+        store.save(nil)
+        return nil
+    }
+}
+
+/// `TokenEndpoint` sobre URLSession.
+public struct HTTPTokenEndpoint: TokenEndpoint {
+    private let config: CognitoConfig
+    private let session: URLSession
+    public init(config: CognitoConfig, session: URLSession = .shared) {
+        self.config = config
+        self.session = session
+    }
+
+    private func post(_ path: String, _ form: [String: String]) async throws -> (Int, Data) {
+        var request = URLRequest(url: config.domain.appending(path: path))
+        request.httpMethod = "POST"
+        request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        var allowed = CharacterSet.alphanumerics
+        allowed.insert(charactersIn: "-._~")
+        request.httpBody = form.map { key, value in
+            "\(key.addingPercentEncoding(withAllowedCharacters: allowed) ?? key)=\(value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value)"
+        }.joined(separator: "&").data(using: .utf8)
+        let (data, response) = try await session.data(for: request)
+        return ((response as? HTTPURLResponse)?.statusCode ?? 0, data)
+    }
+
+    public func token(_ form: [String: String]) async throws -> TokenResponse? {
+        let (status, data) = try await post("oauth2/token", form.merging(["client_id": config.clientId]) { $1 })
+        guard (200..<300).contains(status), let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let access = json["access_token"] as? String else { return nil }
+        return TokenResponse(accessToken: access, idToken: json["id_token"] as? String, refreshToken: json["refresh_token"] as? String,
+                             expiresIn: (json["expires_in"] as? NSNumber)?.doubleValue ?? 3600)
+    }
+
+    public func revoke(refreshToken: String) async {
+        _ = try? await post("oauth2/revoke", ["token": refreshToken, "client_id": config.clientId])
+    }
+}
+
+/// Tokens no Keychain (só neste aparelho, após o primeiro desbloqueio).
+public struct KeychainTokenStore: TokenStore {
+    private let service: String
+    public init(service: String) { self.service = service }
+
+    private var query: [String: Any] { [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: "tokens"] }
+
+    public func load() -> Tokens? {
+        var item: CFTypeRef?
+        var search = query
+        search[kSecReturnData as String] = true
+        guard SecItemCopyMatching(search as CFDictionary, &item) == errSecSuccess, let data = item as? Data else { return nil }
+        return try? JSONDecoder().decode(Tokens.self, from: data)
+    }
+
+    public func save(_ tokens: Tokens?) {
+        SecItemDelete(query as CFDictionary)
+        guard let tokens, let data = try? JSONEncoder().encode(tokens) else { return }
+        var item = query
+        item[kSecValueData as String] = data
+        item[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        SecItemAdd(item as CFDictionary, nil)
+    }
+}

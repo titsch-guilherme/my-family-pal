@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-CONVITE-015-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-015
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: dce6652e44d2885a
-atualizado: 2026-12-08
+base: 175d057a16ffdd07
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-015 · web-app — Compartilhar convite no web-app
@@ -70,6 +70,46 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
 
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Compartilhar | `mfp-action-dock` | — | `ActionDock` | ✓ |
+| Compartilhar | `mfp-avatar` | `placeholder`, `tone-1`, `tone-2`, `tone-3`, `tone-4` | `Avatar` | ✓ |
+| Compartilhar | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
+| Compartilhar | `mfp-banner` | `info` | `Banner` | ✓ |
+| Compartilhar | `mfp-button` | `block`, `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
+| Compartilhar | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
+| Compartilhar | `mfp-dialog` | — | `Dialog` | ✓ |
+| Compartilhar | `mfp-field` | `error` | `Field` | ✓ |
+| Compartilhar | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| Compartilhar | `mfp-list-item` | `selected` | `ListItem` | ✓ |
+| Compartilhar | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| Compartilhar | `mfp-sheet` | — | `Sheet` | ✓ |
+| Compartilhar | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| Compartilhar | `mfp-top-bar` | — | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Compartilhar: `.share-summary`: gap 12px · padding 12px · border-radius 16px · border 1px solid var(--mfp-border-default)
+- Compartilhar: `.share-summary__icon`: width 44px · height 44px · border-radius 12px
+- Compartilhar: `.share-summary__icon svg`: width 22px · height 22px
+- Compartilhar: `.share-message`: margin 0 · padding 12px 14px · font 400 14px/1.5 "DM Sans"
+- Compartilhar: `.share-native`: border 1.5px dashed var(--mfp-border-control) · border-radius 16px · padding 20px 16px · font 400 14px/1.5 "DM Sans"
+- Compartilhar: `.share-bg`: padding 0 0 16px
+- Compartilhar: `.share-sheet-wrap > .mfp-sheet` (min-width: 600px): width 440px · border-radius 28px
+- Compartilhar: `.share-link`: gap 8px
+- Compartilhar: `.share-link .mfp-field`: min-width 0
+- Compartilhar: `.share-dialog`: width min(480px, calc(100% - 32px))
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `compartilhar-convite` | Compartilhar `web` | compact | com vídeo do fluxo |
+
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
 ## 5. Regras de negócio
@@ -98,7 +138,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-015.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-CONVITE-015 --componentes web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-IDF-CONVITE-015.md](../../../../06-qualidade/validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-015.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-CONVITE-015 --componentes web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -114,12 +154,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Navegador sem compartilhamento do sistema` | `da8cce46de5bdd79` |
 | RN | `RN-IDF-CONVITE-005` | `f731c2078bb1d55e` |
 | Contrato | `codigo/contratos/family/commands/CreateInvite.v1.json` | `d0743132c43a4cd1` |
-| Tela | `identidade-e-familia/Compartilhar` | `b84918dbea9ec030` |
+| Tela | `identidade-e-familia/Compartilhar` | `e72db56ee8751372` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Button` | `14619664fcc3d575` |
-| Componente | `Field` | `d0756c9fa4bfc5eb` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
@@ -139,3 +179,9 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
+| 2026-12-09 | status a fazer → implementada |  |
+| 2026-12-09 | status implementada → implementada |  |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Compartilhar` (b84918db→c245e18c) |
+| 2026-12-10 | status a atualizar → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/Compartilhar` (c245e18c→e72db56e) |
+| 2026-12-11 | status a atualizar → implementada |  |

@@ -1,0 +1,77 @@
+---
+id: CODIGO-SERVICOS-SERVICOS-CQRS-SERVICO-IDENTIDADE-FAMILIA-COMMAND-SIDE
+status: proposto
+deriva_de: [03-arquitetura/02-por-componente/servicos-cqrs, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md, ADR-0006, ADR-0018, ADR-0019, ADR-0020, ADR-0033]
+afeta: [servico-identidade-familia]
+atualizado: 2026-12-08
+---
+
+# command-side (`@mfp/servico-identidade-familia-command`)
+
+Lado de escrita do serviço: os 17 commands de [`codigo/contratos/family/commands`](../../../../contratos/family/README.md) (contas, família, membros, dependentes e convites de `01-identidade-e-familia`). Uma função Lambda (`main/lambda.ts`) atrás do API Gateway HTTP API; role IAM própria com escrita só na tabela `-write`.
+
+```
+src/
+├── domain/                  model.ts (Family, Member, Invite, UserAccount), events.ts (dados dos eventos do contrato),
+│                            draft.ts (cópia de trabalho de um command), rules.ts (regras RN-IDF-* e matriz de permissões)
+├── application/             commands.ts: um caso de uso por contrato; lê, aplica a regra, grava tudo numa transação
+├── ports/                   identity-repository.ts: IdentityRepository, ConcurrentUpdateError, Clock, IdGenerator, InviteTokens
+├── adapters/
+│   ├── inbound/http/        routes.ts (um registerCommand por contrato, schema importado do JSON publicado),
+│   │                        profile.ts (nome, e-mail, foto e auth_time do token), contract-schema.ts
+│   └── outbound/
+│       ├── dynamodb/        TransactWriteItems: estado + outbox + idempotência, com condição de versão
+│       ├── memory/          mesmo comportamento em memória (testes, perfil `memory`)
+│       ├── crypto/          token de convite: 256 bits aleatórios, guardado só como SHA-256
+│       └── outbox/          domínio -> CloudEvent (ADR-0018); item do outbox (TTL 90 d)
+└── main/                    config.ts, container.ts (composition root), app.ts, lambda.ts, server.ts
+```
+
+## Modelo e regras
+
+- **Agregado família:** a família, seus membros e convites mudam juntos, sob a `version` da família (concorrência otimista). A conta (`USER#<id>`) tem versão própria e guarda a família atual: a transação que faz alguém entrar exige a versão lida, o que garante **uma família por conta** (`RN-IDF-FAMILIA-003`) e o **aceite atômico** do convite (`RN-IDF-CONVITE-014`). Conflito de versão: o caso de uso relê e tenta de novo (até 3 vezes); depois, `409 concurrent-update`.
+- **Autorização pelo estado, não pelas claims:** todo command confere a matriz de `RN-IDF-MEMBRO-012` contra o membro ativo do usuário na família lida (as claims são dicas; `RN-IDF-MEMBRO-013`). Assim, quem foi removido perde o acesso na próxima requisição e quem foi promovido ganha na próxima interação, sem esperar a renovação do token.
+- **Responsável:** todo administrador é responsável por todos os dependentes (`RN-IDF-MEMBRO-004`, PQ-025); não há itens `Guardianship` separados.
+- **Membros removidos** (removidos, que saíram, pendentes cancelados) são apagados do modelo de escrita; o histórico fica nos eventos.
+- **Convite:** token aleatório de 256 bits; o hash é a chave de busca (`INVITETOKEN#<hash>` aponta para a família) e o token é guardado também cifrado (`tokenCiphertext`, ADR-0041) para compartilhar de novo o mesmo link; validade de 7 dias; uso único; um convite válido por pendente ou dependente. O link sai no resultado do command (`url`, `expiresAt`, `validityDays`), com a origem do ambiente (`INVITE_BASE_URL`).
+- **Termos (RF-IDF-AUTH-011):** `RegisterUserAccount` exige `termsVersion` igual à vigente (`TERMS_VERSION`); sem ela a conta não é criada. Aceite de uma versão nova (cenário C03) fica para quando os textos existirem (PQ-051).
+- **Excluir conta:** exige `auth_time` de até 5 minutos; o único administrador ou o único adulto ativo exclui a família (PQ-204); dependente com conta vinculada não exclui a conta.
+- **Eventos de conta** (`UserAccountRegistered`, `UserTermsAccepted`, `UserAccountDeleted`) não pertencem a família: `familyid = "none"` e outbox em `USER#<userId>`.
+
+Códigos de erro (`code` do problem+json): `account-not-registered`, `already-in-family`, `already-member-of-this-family`, `not-a-family-member`, `admin-required`, `guardian-required`, `profile-edit-not-allowed`, `invalid-name`, `invalid-role-target`, `last-admin`, `last-admin-must-promote`, `cannot-remove-self`, `dependent-cannot-leave`, `dependent-cannot-delete-account`, `reauthentication-required`, `terms-version-outdated`, `not-a-dependent`, `not-a-pending-member`, `account-not-linked`, `account-already-linked`, `account-link-required`, `invite-unavailable`, `invite-already-used`, `invite-still-valid`, `invite-not-revocable`, `invite-not-found`, `member-not-found`, `user-required`, `system-only`, `concurrent-update`.
+
+## Tabela `-write`
+
+| `PK` | `SK` | Item |
+|---|---|---|
+| `FAMILY#<familyId>` | `META` | família (`version`) |
+| `FAMILY#<familyId>` | `MEMBER#<memberId>` | membro (GSI1 `USER#<userId>` / `FAMILY#<familyId>`) |
+| `FAMILY#<familyId>` | `INVITE#<inviteId>` | convite (token só como hash) |
+| `FAMILY#<familyId>` ou `USER#<userId>` | `EVENT#<ulid>` | outbox (TTL 90 dias) |
+| `USER#<userId>` | `META` | conta (`familyId`, `memberId`, `version`) |
+| `INVITETOKEN#<hash>` / `INVITEREF#<inviteId>` | `REF` | onde está o convite (leitura forte, sem GSI) |
+| `IDEMP#<userId>#<key>` | `IDEMP` | idempotência (TTL 24 h) |
+
+## Validação de entrada: JSON Schema + Ajv nativo do Fastify
+
+Os schemas das rotas são os JSON publicados em `codigo/contratos/family/commands` (ADR-0018), importados com `import ... with { type: 'json' }`; `contract-schema.ts` tira só `$schema`, `$id` e `x-contract`. Os tipos dos corpos ainda são escritos à mão (geração pendente no ADR-0018).
+
+## Configuração (variáveis de ambiente, definidas no IaC)
+
+| Variável | Padrão | Uso |
+|---|---|---|
+| `SERVICE_ENV` | `local` | `local`/`test`/`dev`/`prod`; `STORE=memory` e `x-dev-actor` só em `local`/`test` |
+| `STORE` | `memory` (local/test), `dynamodb` (demais) | adaptadores |
+| `TABLE_NAME` | — | tabela `-write` (obrigatória com `dynamodb`) |
+| `TERMS_VERSION` | `terms-0.1+privacy-0.1` | versão vigente dos termos (RN-IDF-AUTH-011) |
+| `INVITE_BASE_URL` | por ambiente (`https://my-family-pal.com`, `https://dev.my-family-pal.com`, local `http://localhost:4000`) | origem do link do convite |
+| `TOKEN_CIPHER` | `local` (só local/test) ou `kms` (padrão fora de local/test) | cifra do token do convite (ADR-0041) |
+| `INVITE_TOKEN_KMS_KEY_ID` | `alias/mfp-<env>-identidade-familia-invite-token` | chave KMS; o papel do command side precisa de `kms:Encrypt` |
+| `PSEUDONYM_SECRET` | — | segredo do HMAC de `actor_hash`/`family_hash` (obrigatório em `prod`) |
+| `SERVICE_VERSION`, `LOG_LEVEL`, `PORT` | `dev`, por ambiente, `3000` | |
+
+## Testes (`pnpm test`)
+
+Um arquivo por RF (`rf-idf-<cap>-<nnn>.test.ts`, testes nomeados `[RF-IDF-...] <cenário>`) pelo `app.inject()` sobre o adaptador em memória, com relógio e tokens controlados (`tests/helpers.ts`), mais `http.test.ts` (idempotência, 400/401/403), `lambda.test.ts` (claims do autorizador JWT), `dynamo-identity-repository.test.ts` (transação e mapeamento de conflitos com client mockado) e `architecture.test.ts`.
+
+Pendente: o agendador que chama `ExpireInvite` (EventBridge Scheduler, IaC) e o gatilho pre-token do Cognito (claims `mfp:memberships`/`mfp:guardian_of` a partir da projeção).

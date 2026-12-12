@@ -1,0 +1,74 @@
+// One use case per user intention (01-identidade-e-familia). They normalize input, keep the client-side
+// rules the screens need (names, switching family) and delegate to the gateway; the service decides.
+
+import type { FamilyGateway } from '../domain/family-gateway.ts';
+import { CURRENT_TERMS_VERSION, isValidName, normalizeName, type MemberRole } from '../domain/family.ts';
+
+export class InvalidNameError extends Error {
+  constructor() {
+    super('invalid-name');
+    this.name = 'InvalidNameError';
+  }
+}
+
+const validName = (value: string): string => {
+  if (!isValidName(value)) throw new InvalidNameError();
+  return normalizeName(value);
+};
+
+export function createFamilyUseCases(gateway: FamilyGateway) {
+  return {
+    queries: {
+      myContext: gateway.getMyContext,
+      family: gateway.getFamily,
+      members: gateway.listMembers,
+      memberProfile: gateway.getMemberProfile,
+      pendingInvites: gateway.listPendingInvites,
+      invitePreview: gateway.getInvitePreview,
+      inviteShareLink: gateway.getInviteShareLink,
+    },
+    /** RF-IDF-FAMILIA-001 */
+    createFamily: (name: string) => gateway.createFamily(validName(name)),
+    /** RF-IDF-FAMILIA-003 */
+    renameFamily: (familyId: string, name: string) => gateway.renameFamily(familyId, validName(name)),
+    /** RF-IDF-FAMILIA-004/-005 */
+    changeRole: (familyId: string, memberId: string, role: MemberRole) => gateway.changeMemberRole(familyId, memberId, role),
+    /** RF-IDF-FAMILIA-006/-007 */
+    removeMember: (familyId: string, memberId: string) => gateway.removeMember(familyId, memberId),
+    /** RF-IDF-FAMILIA-008 */
+    leaveFamily: (familyId: string) => gateway.leaveFamily(familyId),
+    /** RF-IDF-MEMBRO-001 */
+    addDependent: (familyId: string, name: string) => gateway.addDependent(familyId, validName(name)),
+    /** RF-IDF-MEMBRO-009, RF-IDF-CONVITE-005 (correct the name before acceptance) */
+    rename: (familyId: string, memberId: string, name: string) => gateway.updateMemberProfile(familyId, memberId, validName(name)),
+    /** RF-IDF-MEMBRO-006 */
+    unlinkAccount: (familyId: string, memberId: string) => gateway.unlinkAccount(familyId, memberId),
+    /** RF-IDF-MEMBRO-007 */
+    convertToAdult: (familyId: string, memberId: string) => gateway.convertDependentToAdult(familyId, memberId),
+    /** RF-IDF-CONVITE-001/-002 */
+    inviteAdult: (familyId: string, name: string) => gateway.createInvite(familyId, validName(name)),
+    /** RF-IDF-CONVITE-008 */
+    renewInvite: (familyId: string, memberId: string) => gateway.renewInvite(familyId, memberId),
+    /** RF-IDF-CONVITE-014 */
+    inviteAccountLink: (familyId: string, memberId: string) => gateway.createAccountLinkInvite(familyId, memberId),
+    /** RF-IDF-CONVITE-007 */
+    revokeInvite: (familyId: string, inviteId: string) => gateway.revokeInvite(familyId, inviteId),
+    /**
+     * RF-IDF-CONVITE-010/-014. A new user accepts the terms shown on the invite screen ("Ao continuar, você concorda…")
+     * and the account is created first (RF-IDF-AUTH-004/-011).
+     */
+    acceptInvite: async (token: string, options: { readonly registerFirst?: boolean } = {}) => {
+      if (options.registerFirst) await gateway.registerUserAccount(CURRENT_TERMS_VERSION);
+      return gateway.acceptInvite(token);
+    },
+    /** RF-IDF-CONVITE-013: leave the current family, then accept (two commands; the invite stays valid if the second fails). */
+    switchFamilyAndAccept: async (currentFamilyId: string, token: string) => {
+      await gateway.leaveFamily(currentFamilyId);
+      return gateway.acceptInvite(token);
+    },
+    /** RF-IDF-AUTH-010 */
+    deleteAccount: () => gateway.deleteUserAccount(),
+  };
+}
+
+export type FamilyUseCases = ReturnType<typeof createFamilyUseCases>;

@@ -25,12 +25,15 @@ let package = Package(
         .target(name: "MFPAuth", dependencies: ["MFPCommon"]),
         .target(name: "MFPNetworking", dependencies: ["MFPCommon", "MFPContracts", "MFPAuth"]),
         .target(name: "MFPNavigation"),
-        .target(name: "MFPDesignSystem"),
+        // Brand fonts (ADR-0029), registered at first use by MfpFont.
+        .target(name: "MFPDesignSystem", resources: [.copy("Resources/Fonts")]),
         .target(name: "MFPStorage", dependencies: ["MFPCommon"]),
         .target(name: "MFPTelemetry"),
         .target(name: "MFPTesting", dependencies: ["MFPCommon", "MFPAuth", "MFPNetworking", "MFPContracts"]),
         .testTarget(name: "MFPNetworkingTests", dependencies: ["MFPNetworking", "MFPTesting", "MFPContracts", "MFPAuth", "MFPCommon"]),
-        .testTarget(name: "MFPNavigationTests", dependencies: ["MFPNavigation"]),
+        .testTarget(name: "MFPNavigationTests", dependencies: ["MFPNavigation", "MFPConfig"]),
+        .testTarget(name: "MFPAuthTests", dependencies: ["MFPAuth"]),
+        .testTarget(name: "MFPDesignSystemTests", dependencies: ["MFPDesignSystem"]),
     ],
     swiftLanguageModes: [.v6]
 )

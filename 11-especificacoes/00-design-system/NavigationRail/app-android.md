@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-NavigationRail-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: NavigationRail
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/NavigationRail]
 afeta: [app-android]
 base: 5986d9e2d2b44939
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # NavigationRail · app-android
@@ -28,6 +28,17 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `MfpNavigationRail` em `:core:designsystem` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/NavigationRail/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/NavigationRail/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationRail.kt`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-nav-rail__item`: gap 3px · min-height 52px · padding 4px 2px · border 0 · font 500 12px/1.2 "DM Sans" · border-radius 12px
+- `.mfp-nav-rail__icon`: width 56px · height 30px · border-radius 999px
+- `.mfp-nav-rail__badge`: min-width 16px · height 16px · padding 0 4px · border-radius 999px · font 700 10px/16px "DM Sans"
+- `.mfp-nav-rail`: gap 4px · width 80px · height 100% · padding max(12px, env(safe-area-inset-top)) 0 max(12px, env(safe-area-inset-bottom)) env(safe-area-inset-left)
+- `.mfp-nav-rail__header`: margin-bottom 16px
+- `.mfp-nav-rail__item`: min-height 60px
+- `.mfp-nav-rail__footer`: margin-top auto
+- `.mfp-nav-rail--expanded`: width 320px · padding-inline 12px
 
 ## 3. Quem depende
 
@@ -50,7 +61,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpNavigationSuite` em `MfpNavigation.kt` (sobre `NavigationSuiteScaffold`): rail em `medium`/`expanded` e gaveta em `large`+, `bg-surface`, pílula do ativo com o par do módulo (`MfpNavDestination.module`) ou `bg-subtle`, rótulo 700 no ativo, selo de falha. O app (`MfpApp`) passou a usá-lo.
+Falta: FAB no cabeçalho do rail e avatar do perfil no rodapé (a API do `NavigationSuiteScaffold` não expõe; exigirá rail próprio) e teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +70,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Card-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Card
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/Card]
 afeta: [web-app]
 base: ce67b69369a95da7
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Card · web-app
@@ -28,6 +28,18 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `Card` exportado por `@mfp/ui` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/Card/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/Card/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-card`: padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- `.mfp-card--brand`: border-radius 28px · padding 20px
+- `.mfp-card--interactive`: font inherit · width 100%
+- `.mfp-card__header`: gap 12px
+- `.mfp-card__overline`: font 700 12px/1.3 "DM Sans" · margin 0
+- `.mfp-card__title`: font 700 17px/1.3 "DM Sans" · margin 4px 0 0
+- `.mfp-card__title--display`: font 600 20px/1.25 "Fraunces", Georgia, "Times New Roman", serif
+- `.mfp-card__body`: font 400 14px/1.45 "DM Sans" · margin 6px 0 0
+- `.mfp-card__actions`: gap 8px · margin-top 16px
 
 ## 3. Quem depende
 
@@ -50,7 +62,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`Card` em `components.tsx` sobre `.mfp-card`: variantes, sobrelinha, título (`displayTitle` em Fraunces), `leading` no `.mfp-card__header`, ações e `interactive` (`.mfp-card--interactive`).
+Falta: teste visual no PR.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +71,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

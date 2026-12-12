@@ -29,6 +29,17 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-composer`: gap 8px · padding 8px 16px max(8px, env(safe-area-inset-bottom))
+- `.mfp-composer__suggestions`: gap 8px · padding 4px 0
+- `.mfp-composer__bar`: gap 8px · min-height 52px · padding 4px 4px 4px 16px · border 1.5px solid var(--mfp-border-control) · border-radius 26px
+- `.mfp-composer__input`: min-width 0 · min-height 42px · max-height 144px · padding 10px 0 · border 0 · font 400 16px/1.4 "DM Sans"
+- `.mfp-composer__context`: gap 6px · font 500 12px/1.3 "DM Sans" · margin 0 · padding-inline 8px
+- `.mfp-composer__placeholder`: font 400 16px/1.4 "DM Sans"
+- `.mfp-composer__spark`: width 20px · height 20px
+- `.mfp-composer` (min-width: 600px): padding-inline 24px
+
 ## 3. Quem depende
 
 - **Telas:** LandingInicio.

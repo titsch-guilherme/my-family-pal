@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-10T19:51:44",
+  "atualizado": "2026-12-11T11:43:10",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -22,14 +22,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "31b2f738dc136e13"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "29807c3fe45c7c48",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r02 (31b2f738 → 29807c3f)"
+        },
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "29807c3fe45c7c48"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-11-r04",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "31b2f738dc136e13"
+      "hash": "29807c3fe45c7c48"
     },
     "CAP:navegacao-principal": {
       "tipo": "CAP",
@@ -293,14 +309,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b594caf277805ce7"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "f7a7dea82e5e1f7b",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r01 (b594caf2 → f7a7dea8)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r01",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "b594caf277805ce7"
+      "feedback": "aprovação de 2026-12-10-r01 invalidada por alteração",
+      "hash": "f7a7dea82e5e1f7b"
     },
     "PQ:APP-P-02": {
       "tipo": "PQ",
@@ -314,14 +338,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f8df8ca4b79f12fa"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "04b756e76c5366e9",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r01 (f8df8ca4 → 04b756e7)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r01",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "f8df8ca4b79f12fa"
+      "feedback": "aprovação de 2026-12-10-r01 invalidada por alteração",
+      "hash": "04b756e76c5366e9"
     },
     "PQ:APP-P-03": {
       "tipo": "PQ",
@@ -335,14 +367,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a5a18dfa950d5e60"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "540c72b4293c27cd",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r01 (a5a18dfa → 540c72b4)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r01",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "a5a18dfa950d5e60"
+      "feedback": "aprovação de 2026-12-10-r01 invalidada por alteração",
+      "hash": "540c72b4293c27cd"
     },
     "PQ:APP-P-04": {
       "tipo": "PQ",
@@ -356,14 +396,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8c6401dd9cb99acc"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "ae92c4dc1fa8f251",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r01 (8c6401dd → ae92c4dc)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r01",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "8c6401dd9cb99acc"
+      "feedback": "aprovação de 2026-12-10-r01 invalidada por alteração",
+      "hash": "ae92c4dc1fa8f251"
     },
     "PQ:APP-P-05": {
       "tipo": "PQ",
@@ -398,14 +446,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c3b3101bba14e04d"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "2042b97b9479f4be",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r01 (c3b3101b → 2042b97b)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r01",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "c3b3101bba14e04d"
+      "feedback": "aprovação de 2026-12-10-r01 invalidada por alteração",
+      "hash": "2042b97b9479f4be"
     },
     "RF:RF-APP-NAV-010": {
       "tipo": "RF",
@@ -440,14 +496,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "702fdf0a69de177d"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "270623675e6a0d0d",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r02 (702fdf0a → 27062367)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "702fdf0a69de177d"
+      "feedback": "aprovação de 2026-12-10-r02 invalidada por alteração",
+      "hash": "270623675e6a0d0d"
     },
     "PQ:APP-P-08": {
       "tipo": "PQ",
@@ -461,14 +525,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "24450fccae24761d"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-11",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "0ab97cff2dc4b370",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-10-r02 (24450fcc → 0ab97cff)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "24450fccae24761d"
+      "feedback": "aprovação de 2026-12-10-r02 invalidada por alteração",
+      "hash": "0ab97cff2dc4b370"
     },
     "ADR:ADR-0042": {
       "tipo": "ADR",
@@ -482,14 +554,169 @@
           "decisao": "rejeitado",
           "feedback": "Adicionar mecanismo de pull-to-refresh, para o usuário ter uma forma de forçar o update se houver algo stale, fazer o ripple effect em todas as telas ja definidas",
           "hash": "39fe66232b401222"
+        },
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9a65e9cabe7b5052"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r04",
+      "data": "2026-12-11",
       "revisor": "Guilherme",
-      "feedback": "Adicionar mecanismo de pull-to-refresh, para o usuário ter uma forma de forçar o update se houver algo stale, fazer o ripple effect em todas as telas ja definidas",
-      "hash": "39fe66232b401222"
+      "feedback": "",
+      "hash": "9a65e9cabe7b5052"
+    },
+    "CAP:dados-e-conexao": {
+      "tipo": "CAP",
+      "id": "CAP-APP-DADOS",
+      "titulo": "dados-e-conexao",
+      "historico": [
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3049de056df69634"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r04",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "3049de056df69634"
+    },
+    "RF:RF-APP-DADOS-001": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-001",
+      "titulo": "Abrir com o que está guardado e atualizar sozinho",
+      "historico": [
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "def6c0b3ad0549ef"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r04",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "def6c0b3ad0549ef"
+    },
+    "RF:RF-APP-DADOS-002": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-002",
+      "titulo": "Puxar para atualizar",
+      "historico": [
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "443f9b4de2d3856d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r04",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "443f9b4de2d3856d"
+    },
+    "RF:RF-APP-DADOS-003": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-003",
+      "titulo": "Sem conexão: a tela continua legível",
+      "historico": [
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "326ab0a489740e6d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r04",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "326ab0a489740e6d"
+    },
+    "RF:RF-APP-DADOS-004": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-004",
+      "titulo": "Sem conexão: ações da família ficam indisponíveis",
+      "historico": [
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f05e0727c32ab673"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r04",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f05e0727c32ab673"
+    },
+    "RF:RF-APP-DADOS-005": {
+      "tipo": "RF",
+      "id": "RF-APP-DADOS-005",
+      "titulo": "Preferências e trabalho em andamento sem conexão",
+      "historico": [
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "99b73486fa33a773"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r04",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "99b73486fa33a773"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "historico": [
+        {
+          "rodada": "2026-12-11-r04",
+          "data": "2026-12-11",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dd6ec2806665e71f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r04",
+      "data": "2026-12-11",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "dd6ec2806665e71f"
     }
   },
   "rodadas": [
@@ -518,6 +745,16 @@
       "gerada_em": "2026-12-10T17:05:14",
       "itens": 31,
       "registrada_em": null
+    },
+    {
+      "rodada": "2026-12-11-r04",
+      "gerada_em": "2026-12-11T11:26:56",
+      "itens": 35,
+      "registrada_em": "2026-12-11T11:43:10",
+      "revisor": "Guilherme",
+      "aprovados": 9,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [

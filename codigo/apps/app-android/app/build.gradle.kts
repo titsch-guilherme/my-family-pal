@@ -5,6 +5,8 @@ plugins {
 android {
     defaultConfig {
         applicationId = "com.myfamilypal.app"
+        // `-Pmfp.fakeAdapters=false` liga o login real (Cognito) e o serviço em dev num build debug.
+        buildConfigField("boolean", "FAKE_ADAPTERS_DEFAULT", (providers.gradleProperty("mfp.fakeAdapters").orNull ?: "true"))
         versionCode = 1
         versionName = "0.1.0"
     }
@@ -22,8 +24,16 @@ android {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
             buildConfigField("String", "ENVIRONMENT", "\"dev\"")
-            buildConfigField("String", "API_BASE_URL", "\"https://dev.my-family-pal.com\"")
+            // `-Pmfp.apiBaseUrl=...` troca a API em testes locais: a borda local (http://10.0.2.2:4000) ou o API
+            // Gateway de dev (codigo/ambiente-local/config/hybrid-dev.json). Sem ela, dev.my-family-pal.com.
+            val apiBaseUrl = providers.gradleProperty("mfp.apiBaseUrl").orNull ?: "https://dev.my-family-pal.com"
+            buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
             manifestPlaceholders["inviteHost"] = "dev.my-family-pal.com"
+            manifestPlaceholders["authRedirectScheme"] = "com.myfamilypal.app.dev"
+            // Cognito de dev (pilha mfp-dev-identity): ids públicos, sem segredo (app client público + PKCE).
+            buildConfigField("String", "AUTH_DOMAIN", "\"https://mfp-dev-auth.auth.us-east-1.amazoncognito.com\"")
+            buildConfigField("String", "AUTH_CLIENT_ID", "\"391nk9e2e3cjafobnnuf5kq9tk\"")
+            buildConfigField("String", "AUTH_REDIRECT_URI", "\"com.myfamilypal.app.dev:/oauth2redirect\"")
             resValue("string", "app_name", "My Family Pal (dev)")
         }
         create("prod") {
@@ -31,6 +41,11 @@ android {
             buildConfigField("String", "ENVIRONMENT", "\"prod\"")
             buildConfigField("String", "API_BASE_URL", "\"https://my-family-pal.com\"")
             manifestPlaceholders["inviteHost"] = "my-family-pal.com"
+            manifestPlaceholders["authRedirectScheme"] = "com.myfamilypal.app"
+            // TODO(prod): ids do pool de prod quando a pilha mfp-prod-identity existir.
+            buildConfigField("String", "AUTH_DOMAIN", "\"\"")
+            buildConfigField("String", "AUTH_CLIENT_ID", "\"\"")
+            buildConfigField("String", "AUTH_REDIRECT_URI", "\"com.myfamilypal.app:/oauth2redirect\"")
             resValue("string", "app_name", "My Family Pal")
         }
     }

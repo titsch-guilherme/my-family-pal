@@ -1,0 +1,59 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-11-r05",
+  "gerado_em": "2026-12-11T11:26:56",
+  "exportado_em": "2026-12-11T16:43:33.824Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dd6ec2806665e71f",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "TELA:identidade-e-familia/Compartilhar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e72db56ee8751372",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Compartilhar",
+      "titulo": "5. Marcador da folha nativa; \"Copiar link\" no web-app"
+    },
+    "TELA:identidade-e-familia/Convite": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "234aa23a7130c69b",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Convite",
+      "titulo": "4. Adicionar membro (Nome + \"É dependente\")"
+    },
+    "TELA:identidade-e-familia/FamiliaAdaptativa": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ae4f16db0e6c5bc1",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/FamiliaAdaptativa",
+      "titulo": "9. Família adaptativa: TabBar → NavigationRail → lista-detalhe"
+    },
+    "TELA:identidade-e-familia/MembroPendente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6a530bf60f8b36c7",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/MembroPendente",
+      "titulo": "6. Detalhe do membro pendente"
+    },
+    "TELA:identidade-e-familia/PerfilAdulto": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "733fcc3f37501418",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/PerfilAdulto",
+      "titulo": "7. Perfil de adulto (de outro e o próprio)"
+    }
+  }
+}

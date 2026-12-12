@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-ListItem-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: ListItem
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/ListItem]
 afeta: [app-android]
 base: e954aec0dc7c74cb
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # ListItem · app-android
@@ -28,6 +28,18 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `MfpListItem` em `:core:designsystem` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/ListItem/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/ListItem/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpListItem.kt`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-list-item`: gap 12px · width 100% · min-height 64px · padding 10px 14px · border 1px solid var(--mfp-border-default) · border-radius 16px · font inherit
+- `.mfp-list-item--compact`: min-height 48px · padding-block 6px
+- `.mfp-list-item__content`: min-width 0 · gap 2px
+- `.mfp-list-item__overline`: font 700 12px/1.3 "DM Sans"
+- `.mfp-list-item__title`: font 700 16px/1.3 "DM Sans"
+- `.mfp-list-item__meta`: font 400 13px/1.4 "DM Sans"
+- `.mfp-list-item__trailing`: gap 8px
+- `.mfp-list-item__chevron`: width 20px · height 20px
+- `.mfp-list-item__icon`: width 44px · height 44px · border-radius 12px
 
 ## 3. Quem depende
 
@@ -50,7 +62,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpListItem` em `MfpDisplay.kt`: em cartão (`bg-surface`, borda, 16 dp, 64 dp de altura), `compact` (48 dp), `selected` (borda `border-focus`), `overline`, título 16 sp 700 e meta 13 sp, chevron; `divided = true` + `MfpDividedList` para a lista dividida. Termos e "Controle do dependente" usam linhas divididas dentro do cartão.
+Falta: teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +71,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-LND-INEXISTENTE-002-landing-page
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Claude (thread do projeto)
 rf: RF-LND-INEXISTENTE-002
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-nao-encontrada/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: cbfcb41d18125101
+base: d5dfee38ec9a3828
 atualizado: 2026-12-11
 ---
 
@@ -66,6 +66,60 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | SiteFooter | [SiteFooter/web-app.md](../../../00-design-system/SiteFooter/web-app.md) | 3-aprovado |
 | SiteHeader | [SiteHeader/web-app.md](../../../00-design-system/SiteHeader/web-app.md) | 3-aprovado |
 
+**Mapa da tela para React SSG (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Landing404 | `mfp-action-dock` | — | `ActionDock` | ✓ |
+| Landing404 | `mfp-banner` | `info` | `Banner` | ✓ |
+| Landing404 | `mfp-brand-logo` | — | `BrandLogo` | ✓ |
+| Landing404 | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
+| Landing404 | `mfp-checkbox` | — | `Checkbox` | ✓ |
+| Landing404 | `mfp-icon-button` | — | `IconButton` | ✓ |
+| Landing404 | `mfp-link` | — | `Link` | falta |
+| Landing404 | `mfp-segmented` | — | `Segmented` | falta |
+| Landing404 | `mfp-site-footer` | — | `SiteFooter` | ✓ |
+| Landing404 | `mfp-site-header` | — | `SiteHeader` | ✓ |
+
+Variante no código: prop `variant`/`size`. Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Landing404: `.lp-page`: min-height 100vh
+- Landing404: `.lp-wrap`: max-width calc(1040px + 2 * 24px) · margin-inline auto · padding-inline 16px
+- Landing404: `.lp-section`: padding-block 48px
+- Landing404: `.lp-h1`: margin 0 · font 600 clamp(40px, 9vw, 76px)/1.02 "Fraunces", Georgia, "Times New Roman", serif
+- Landing404: `.lp-h1--page`: font-size clamp(36px, 7vw, 56px) · line-height 1.06
+- Landing404: `.lp-h2`: margin 0 · font 600 clamp(30px, 5.4vw, 46px)/1.08 "Fraunces", Georgia, "Times New Roman", serif
+- Landing404: `.lp-h3`: margin 0 · font 600 20px/1.25 "Fraunces", Georgia, "Times New Roman", serif
+- Landing404: `.lp-lead`: margin 0 · max-width 34em · font 400 18px/1.55 "DM Sans"
+- Landing404: `.lp-body`: margin 0 · max-width 60ch · font 400 16px/1.6 "DM Sans"
+- Landing404: `.lp-wrap` (min-width: 600px): padding-inline 24px
+- Landing404: `.lp-section` (min-width: 840px): padding-block calc(64px + 32px)
+- Landing404: `.lp-lead` (min-width: 840px): font-size 20px
+- Landing404: `.lp-consent`: max-height calc(100vh - 24px) · border-radius 16px
+- Landing404: `.lp-consent__prefs`: gap 8px · margin-top 12px
+- Landing404: `.lp-consent` (min-width: 600px): width min(560px, calc(100% - 48px))
+- Landing404: `.lp-root .proto-dock--floating`: width min(340px, calc(100% - 32px))
+- Landing404: `.lp-404`: gap 40px · padding-block 48px 64px
+- Landing404: `.lp-404__text`: gap 20px
+- Landing404: `.lp-404__code`: margin 0 · font 500 14px/1.4 "DM Sans"
+- Landing404: `.lp-404__art`: width 100% · max-width 320px · margin-inline auto · gap 10px
+- Landing404: `.lp-404__art span`: border-radius 28px
+- Landing404: `.lp-404__art span:nth-child(2)`: border 2px dashed var(--mfp-border-control)
+- Landing404: `.lp-404__art i`: width 22% · border-radius 50%
+- Landing404: `.lp-404 .lp-cta`: gap 12px
+- Landing404: `.lp-proto-note`: margin-bottom 64px · padding 16px 20px · border 2px dashed var(--mfp-border-control) · border-radius 16px · font 400 14px/1.5 "DM Sans"
+- Landing404: `.lp-proto-note__title`: margin 0 0 4px · font 700 12px/1.3 "DM Sans"
+- Landing404: `.lp-proto-note p`: margin 0 0 12px · max-width 72ch
+- Landing404: `.lp-proto-note ul`: margin 0 · padding 0 · gap 8px
+- Landing404: `.lp-proto-note li`: gap 2px · padding-top 8px
+- Landing404: `.lp-proto-note code`: font 600 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace
+- Landing404: `.lp-proto-note li` (min-width: 840px): gap 16px
+- Landing404: `.lp-404` (min-width: 840px): padding-block 64px calc(64px * 2)
+- Landing404: `.lp-action-dock`: width 100% · max-width calc(1040px + 2 * 24px) · margin-inline auto
+- Landing404: `.lp-action-dock` (min-width: 600px): padding-inline 24px
+
 **Fluxos:** [02-cookies-e-idioma](../../../../05-design/fluxos/3-aprovado/landing-page/02-cookies-e-idioma/README.md).
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -94,7 +148,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade e componente (Vitest + Testing Library), pré-renderização. Onde roda: CI ci-landing-page ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `pnpm --filter @mfp/landing-page typecheck test lint build` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-LND-INEXISTENTE-002 --componentes web,land`. Cada componente preenche as próprias linhas (`Componente` = `land`), acrescenta a execução e, no fim, `revalidar` e `indice 06-landing-page --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-LND-INEXISTENTE-002.md](../../../../06-qualidade/validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-LND-INEXISTENTE-002 --componentes web,land`. Cada componente preenche as próprias linhas (`Componente` = `land`), acrescenta a execução e, no fim, `revalidar` e `indice 06-landing-page --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/landing-page.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -108,7 +162,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Link de convite` | `9bad6af9822af254` |
 | RN | `RN-LND-INEXISTENTE-003` | `099c3ad1bea32b76` |
 | Contrato | `codigo/contratos/family/queries/GetInvitePreview.v1.json` | `80234b6d0ef06489` |
-| Tela | `landing-page/Landing404` | `c6c030e2439d60ae` |
+| Tela | `landing-page/Landing404` | `7e46e6416334d513` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -122,7 +176,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+- Implementado no commit `e2b9264` (branch `claude/project-thread-c521po`). Módulo real: `marketing`; o campo "Módulo" acima (`invite-fallback`) veio do padrão do gerador.
+- Testes agrupados por capacidade em `codigo/apps/landing-page/tests/rf-lnd-inexistente.test.tsx` (em vez de um arquivo por RF), cada um chamado `[RF-LND-INEXISTENTE-002] <cenário>`.
+- Registro de validação: `06-qualidade/validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-002.md`.
 <!-- manual:fim -->
 
 ## Histórico
@@ -130,4 +186,7 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
-| 2026-12-11 | base alterada | Tela `landing-page/Landing404` (d19552da→c6c030e2) |
+| 2026-12-08 | status a fazer → implementada | Claude (thread do projeto) |
+| 2026-12-10 | base alterada; status implementada → a atualizar | Tela `landing-page/Landing404` (d19552da→c6c030e2) |
+| 2026-12-10 | status a atualizar → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Tela `landing-page/Landing404` (c6c030e2→7e46e641) |

@@ -1,0 +1,533 @@
+package com.myfamilypal.feature.family.adapters.inbound
+
+import com.myfamilypal.core.config.LegalPage
+import com.myfamilypal.core.config.AppConfig
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.auth.SessionProvider
+import com.myfamilypal.core.auth.SignInOutcome
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.code
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.family.application.FamilyUseCases
+import com.myfamilypal.feature.family.domain.FamilyRules
+import com.myfamilypal.feature.family.domain.FamilySummary
+import com.myfamilypal.feature.family.domain.InviteLink
+import com.myfamilypal.feature.family.domain.InvitePreview
+import com.myfamilypal.feature.family.domain.MemberItem
+import com.myfamilypal.feature.family.domain.MemberProfile
+import com.myfamilypal.feature.family.domain.MemberRole
+import com.myfamilypal.feature.family.domain.MyContext
+import com.myfamilypal.feature.family.domain.PendingInvite
+import com.myfamilypal.feature.family.domain.Viewer
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+// Estado de tela (UDF) das telas de família. Depois de cada command, recarrega na hora e de novo após ~1 s
+// (as projeções têm consistência eventual, 03-cqrs-e-eventos).
+
+/** Efeitos de uma vez só (navegar, abrir a folha de compartilhamento, Snackbar). */
+sealed interface FamilyEffect {
+    data class Navigate(val route: MfpRoute, val replace: Boolean = false) : FamilyEffect
+    data object Back : FamilyEffect
+    /** RF-IDF-CONVITE-002: folha nativa. `url` nulo = link criado em outro aparelho (RF-IDF-CONVITE-006). */
+    data class Share(val name: String, val url: String?, val inviter: String = "") : FamilyEffect
+    data class Snackbar(val message: Message) : FamilyEffect
+}
+
+/** Texto montado na UI a partir de um recurso (a camada de estado não conhece Context). */
+enum class Message { AfterShare, DependentCreated, DependentRemoved, InviteCancelled }
+
+/** Tudo o que as telas da família leem de uma vez. */
+data class FamilyData(
+    val context: MyContext,
+    val viewer: Viewer,
+    val family: FamilySummary,
+    val members: List<MemberItem>,
+    val invites: List<PendingInvite>,
+)
+
+sealed interface Load<out T> {
+    data object Loading : Load<Nothing>
+    data class Ready<T>(val value: T) : Load<T>
+    data class Failed(val error: MfpError) : Load<Nothing>
+}
+
+/** Sem família no contexto (a conta existe). */
+internal val NoFamily: MfpError = MfpError.NotFound("no-family")
+
+internal suspend fun FamilyUseCases.loadFamily(): MfpResult<FamilyData> {
+    val context = when (val r = gateway.getMyContext()) {
+        is MfpResult.Failure -> return r
+        is MfpResult.Success -> r.value ?: return MfpResult.Failure(MfpError.NotFound("account-not-registered"))
+    }
+    val viewer = FamilyRules.viewerOf(context) ?: return MfpResult.Failure(NoFamily)
+    val family = when (val r = gateway.getFamily(viewer.familyId)) {
+        is MfpResult.Failure -> return r
+        is MfpResult.Success -> r.value
+    }
+    val members = when (val r = gateway.listMembers(viewer.familyId)) {
+        is MfpResult.Failure -> return r
+        is MfpResult.Success -> FamilyRules.ordered(r.value, viewer)
+    }
+    val invites = if (viewer.isAdmin) {
+        when (val r = gateway.listPendingInvites(viewer.familyId)) {
+            is MfpResult.Failure -> return r
+            is MfpResult.Success -> r.value
+        }
+    } else {
+        emptyList()
+    }
+    return MfpResult.Success(FamilyData(context, viewer, family, members, invites))
+}
+
+/** Base com efeitos, carregamento e o padrão "command → recarrega agora e de novo em seguida". */
+abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases) : ViewModel() {
+    private val effects = Channel<FamilyEffect>(Channel.BUFFERED)
+    val effect = effects.receiveAsFlow()
+
+    protected val _busy = MutableStateFlow(false)
+    val busy: StateFlow<Boolean> = _busy.asStateFlow()
+
+    /** Erro da última ação (mostrado num Banner); `null` limpa. */
+    protected val _actionError = MutableStateFlow<MfpError?>(null)
+    val actionError: StateFlow<MfpError?> = _actionError.asStateFlow()
+
+    protected fun emit(effect: FamilyEffect) {
+        effects.trySend(effect)
+    }
+
+    abstract fun refresh()
+
+    fun clearError() {
+        _actionError.value = null
+    }
+
+    /** Roda um command; sucesso → [onSuccess] e recarga dupla; falha → [actionError] (e o resultado volta). */
+    protected fun <T> act(block: suspend () -> MfpResult<T>, onFailure: (MfpError) -> Boolean = { false }, onSuccess: (T) -> Unit = {}) {
+        if (_busy.value) return
+        viewModelScope.launch {
+            _busy.value = true
+            _actionError.value = null
+            val result = block()
+            _busy.value = false
+            when (result) {
+                is MfpResult.Success -> {
+                    onSuccess(result.value)
+                    refresh()
+                    delay(REFRESH_AGAIN_MS)
+                    refresh()
+                }
+                is MfpResult.Failure -> if (!onFailure(result.error)) _actionError.value = result.error
+            }
+        }
+    }
+
+    companion object {
+        const val REFRESH_AGAIN_MS = 1_000L
+    }
+}
+
+/** Tela Família (RF-IDF-FAMILIA-002/-003, RF-IDF-CONVITE-003). */
+@HiltViewModel
+class FamilyViewModel @Inject constructor(useCases: FamilyUseCases) : FamilyBaseViewModel(useCases) {
+    private val _state = MutableStateFlow<Load<FamilyData>>(Load.Loading)
+    val state: StateFlow<Load<FamilyData>> = _state.asStateFlow()
+
+    init {
+        refresh()
+    }
+
+    override fun refresh() {
+        viewModelScope.launch {
+            when (val r = useCases.loadFamily()) {
+                is MfpResult.Success -> _state.value = Load.Ready(r.value)
+                is MfpResult.Failure -> if (r.error === NoFamily) {
+                    emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true))
+                } else if (_state.value !is Load.Ready) {
+                    _state.value = Load.Failed(r.error)
+                }
+            }
+        }
+    }
+
+    fun rename(name: String, onDone: () -> Unit) {
+        val familyId = (state.value as? Load.Ready)?.value?.viewer?.familyId ?: return
+        act({ useCases.renameFamily(familyId, name) }) { onDone() }
+    }
+}
+
+/** Perfil de adulto, dependente ou pendente (RF-IDF-FAMILIA-004 a -008, RF-IDF-MEMBRO-*, RF-IDF-CONVITE-005 a -008). */
+@HiltViewModel
+class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val session: SessionProvider) : FamilyBaseViewModel(useCases) {
+    data class Content(val data: FamilyData, val profile: MemberProfile) {
+        val member get() = profile.member
+        val own get() = member.memberId == data.viewer.memberId
+    }
+
+    private var memberId: String? = null
+    private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
+    val state: StateFlow<Load<Content>> = _state.asStateFlow()
+
+    /** Pede login de novo para excluir a conta (RF-IDF-AUTH-010 C04). */
+    private val _needsReauth = MutableStateFlow(false)
+    val needsReauth: StateFlow<Boolean> = _needsReauth.asStateFlow()
+
+    fun load(memberId: String) {
+        if (this.memberId == memberId) return
+        this.memberId = memberId
+        _state.value = Load.Loading
+        refresh()
+    }
+
+    override fun refresh() {
+        val id = memberId ?: return
+        viewModelScope.launch {
+            val data = when (val r = useCases.loadFamily()) {
+                is MfpResult.Failure -> {
+                    if (r.error === NoFamily) emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true)) else _state.value = Load.Failed(r.error)
+                    return@launch
+                }
+                is MfpResult.Success -> r.value
+            }
+            when (val p = useCases.gateway.getMemberProfile(data.viewer.familyId, id)) {
+                is MfpResult.Success -> _state.value = Load.Ready(Content(data, p.value))
+                is MfpResult.Failure -> _state.value = Load.Failed(p.error)
+            }
+        }
+    }
+
+    private val content get() = (state.value as? Load.Ready)?.value
+    private val familyId get() = content?.data?.viewer?.familyId
+
+    fun rename(name: String, onDone: () -> Unit) {
+        val c = content ?: return
+        act({ useCases.rename(c.data.viewer.familyId, c.member.memberId, name) }) { onDone() }
+    }
+
+    /** Renomear a família pelo lápis da TopBar da lista-detalhe (FamiliaAdaptativa · renomear, RF-IDF-FAMILIA-003). */
+    fun renameFamily(name: String, onDone: () -> Unit) {
+        val c = content ?: return
+        act({ useCases.renameFamily(c.data.viewer.familyId, name) }) { onDone() }
+    }
+
+    fun changeRole(role: MemberRole) {
+        val c = content ?: return
+        act({ useCases.changeRole(c.data.viewer.familyId, c.member.memberId, role) }) {
+            if (c.own) emit(FamilyEffect.Back)
+        }
+    }
+
+    fun remove() {
+        val c = content ?: return
+        act({ useCases.removeMember(c.data.viewer.familyId, c.member.memberId) }) {
+            if (c.member.kind == com.myfamilypal.feature.family.domain.MemberKind.Dependent) emit(FamilyEffect.Snackbar(Message.DependentRemoved))
+            emit(FamilyEffect.Back)
+        }
+    }
+
+    /** RF-IDF-FAMILIA-008: depois de sair, "Criar sua família" mostra de qual família saiu. */
+    fun leave() {
+        val c = content ?: return
+        act({ useCases.leaveFamily(c.data.viewer.familyId) }) {
+            LeftFamily.name = c.data.family.name
+            emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true))
+        }
+    }
+
+    fun signOut() {
+        viewModelScope.launch { session.signOut() }
+    }
+
+    fun deleteAccount() {
+        act(
+            { useCases.deleteAccount() },
+            onFailure = { error ->
+                (error.code == REAUTH).also { if (it) _needsReauth.value = true }
+            },
+        ) { viewModelScope.launch { session.signOut() } }
+    }
+
+    fun reauthenticate() {
+        _needsReauth.value = false
+        viewModelScope.launch { session.signIn() }
+    }
+
+    fun dismissReauth() {
+        _needsReauth.value = false
+    }
+
+    private val inviter get() = FamilyRules.firstName(content?.data?.context?.displayName.orEmpty())
+
+    private fun share(link: InviteLink) = emit(FamilyEffect.Share(content?.member?.displayName.orEmpty(), link.url, inviter))
+
+    /** Pede ao serviço o mesmo link (RF-IDF-CONVITE-006); se não vier, a folha mostra "link indisponível". */
+    fun shareAgain(invite: PendingInvite) {
+        val id = familyId ?: return
+        viewModelScope.launch {
+            val url = (useCases.gateway.getInviteShareLink(id, invite.inviteId) as? MfpResult.Success)?.value
+            emit(FamilyEffect.Share(content?.member?.displayName.orEmpty(), url, inviter))
+        }
+    }
+
+    fun renewInvite() {
+        val c = content ?: return
+        act({ useCases.renewInvite(c.data.viewer.familyId, c.member.memberId) }) { share(it) }
+    }
+
+    fun inviteAccountLink() {
+        val c = content ?: return
+        act({ useCases.inviteAccountLink(c.data.viewer.familyId, c.member.memberId) }) { share(it) }
+    }
+
+    fun revokeInvite(invite: PendingInvite, leaveScreen: Boolean) {
+        val id = familyId ?: return
+        act({ useCases.revokeInvite(id, invite.inviteId) }) {
+            if (leaveScreen) {
+                emit(FamilyEffect.Snackbar(Message.InviteCancelled))
+                emit(FamilyEffect.Back)
+            }
+        }
+    }
+
+    fun unlink() {
+        val c = content ?: return
+        act({ useCases.unlinkAccount(c.data.viewer.familyId, c.member.memberId) })
+    }
+
+    fun convertToAdult() {
+        val c = content ?: return
+        act({ useCases.convertToAdult(c.data.viewer.familyId, c.member.memberId) })
+    }
+
+    companion object {
+        const val REAUTH = "reauthentication-required"
+    }
+}
+
+/** Nome da família que a pessoa acabou de deixar (para o aviso em "Criar sua família"). */
+object LeftFamily {
+    @Volatile var name: String? = null
+}
+
+/** Adicionar membro (RF-IDF-CONVITE-001/-002, RF-IDF-MEMBRO-001). */
+@HiltViewModel
+class AddMemberViewModel @Inject constructor(useCases: FamilyUseCases, config: AppConfig) : FamilyBaseViewModel(useCases) {
+    /** Link do aviso ao marcar "É dependente": seção sobre dependentes da política (RF-LND-LEGAL-001). */
+    val dependentsPolicyUrl: String = config.legalUrl(LegalPage.Privacy, "dependents")
+
+    data class Form(val name: String = "", val dependent: Boolean = false) {
+        val valid get() = FamilyRules.isValidName(name)
+    }
+
+    private val _form = MutableStateFlow(Form())
+    val form: StateFlow<Form> = _form.asStateFlow()
+
+    /** The family beside the form in expanded windows (list-detail, Convite); null while loading or on failure. */
+    private val _family = MutableStateFlow<FamilyData?>(null)
+    val family: StateFlow<FamilyData?> = _family.asStateFlow()
+
+    init {
+        refresh()
+    }
+
+    override fun refresh() {
+        viewModelScope.launch { (useCases.loadFamily() as? MfpResult.Success)?.let { _family.value = it.value } }
+    }
+
+    fun setName(value: String) = _form.update { it.copy(name = value) }
+    fun setDependent(value: Boolean) = _form.update { it.copy(dependent = value) }
+
+    fun submit() {
+        val f = form.value
+        if (!f.valid) return
+        viewModelScope.launch {
+            val context = (useCases.gateway.getMyContext() as? MfpResult.Success)?.value
+            val viewer = context?.let(FamilyRules::viewerOf) ?: return@launch
+            val name = FamilyRules.normalizeName(f.name)
+            if (f.dependent) {
+                act({ useCases.addDependent(viewer.familyId, name) }) { memberId ->
+                    emit(FamilyEffect.Snackbar(Message.DependentCreated))
+                    emit(FamilyEffect.Navigate(MfpRoute.FamilyMember(memberId), replace = true))
+                }
+            } else {
+                act({ useCases.inviteAdult(viewer.familyId, name) }) { link ->
+                    emit(FamilyEffect.Share(name, link.url, FamilyRules.firstName(context.displayName)))
+                    emit(FamilyEffect.Snackbar(Message.AfterShare))
+                    emit(FamilyEffect.Back)
+                }
+            }
+        }
+    }
+}
+
+/** Criar sua família (RF-IDF-FAMILIA-001, RF-IDF-AUTH-005/-008). */
+@HiltViewModel
+class CreateFamilyViewModel @Inject constructor(useCases: FamilyUseCases, private val session: SessionProvider) : FamilyBaseViewModel(useCases) {
+    data class Content(val displayName: String, val leftFamily: String?)
+
+    private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
+    val state: StateFlow<Load<Content>> = _state.asStateFlow()
+    private val _name = MutableStateFlow<String?>(null)
+    val name: StateFlow<String?> = _name.asStateFlow()
+
+    init {
+        refresh()
+    }
+
+    override fun refresh() {
+        viewModelScope.launch {
+            when (val r = useCases.gateway.getMyContext()) {
+                is MfpResult.Failure -> _state.value = Load.Failed(r.error)
+                is MfpResult.Success -> {
+                    val context = r.value
+                    when {
+                        context == null -> emit(FamilyEffect.Navigate(MfpRoute.AccountTerms, replace = true))
+                        context.family != null && !_busy.value -> emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
+                        else -> _state.value = Load.Ready(Content(context.displayName, LeftFamily.name))
+                    }
+                }
+            }
+        }
+    }
+
+    /** O campo vem preenchido com "Família de {primeiro nome}" (o texto é montado na UI). */
+    fun suggest(defaultName: String) {
+        if (_name.value == null) _name.value = defaultName
+    }
+
+    fun setName(value: String) {
+        _name.value = value
+    }
+
+    fun create() {
+        val value = name.value.orEmpty()
+        if (!FamilyRules.isValidName(value)) return
+        act({ useCases.createFamily(value) }) {
+            LeftFamily.name = null
+            emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
+        }
+    }
+
+    fun signOut() {
+        viewModelScope.launch { session.signOut() }
+    }
+}
+
+/** Aceitar convite (RF-IDF-CONVITE-004 e -009 a -014). */
+@HiltViewModel
+class InviteViewModel @Inject constructor(useCases: FamilyUseCases, private val session: SessionProvider, config: AppConfig) : FamilyBaseViewModel(useCases) {
+    /** Termos e política citados no aceite de quem ainda não tem conta (RF-LND-LEGAL-002). */
+    val termsUrl: String = config.legalUrl(LegalPage.Terms)
+    val policyUrl: String = config.legalUrl(LegalPage.Privacy)
+
+    sealed interface State {
+        data object Loading : State
+        data object NetworkError : State
+        data object Unavailable : State
+        data object AlreadyMember : State
+        /** Sem sessão: "Entrar com Google e aceitar". */
+        data class SignedOut(val preview: InvitePreview.Valid) : State
+        /** Com sessão e sem família (ou ainda sem conta: `registered = false`). */
+        data class Ready(val preview: InvitePreview.Valid, val registered: Boolean) : State
+        /** Já está em outra família (RF-IDF-CONVITE-013). */
+        data class OtherFamily(val preview: InvitePreview.Valid, val data: FamilyData, val blocked: Boolean, val onlyAdult: Boolean) : State
+        /** Convite de vínculo aberto por uma conta que já tem família. */
+        data class LinkInFamily(val preview: InvitePreview.Valid) : State
+    }
+
+    private var token: String? = null
+    private var mustSwitch = false
+    private var autoAccept = false
+    private val _state = MutableStateFlow<State>(State.Loading)
+    val state: StateFlow<State> = _state.asStateFlow()
+
+    fun load(token: String) {
+        if (this.token == token) return
+        this.token = token
+        refresh()
+    }
+
+    override fun refresh() {
+        val t = token ?: return
+        viewModelScope.launch {
+            val preview = when (val r = useCases.gateway.getInvitePreview(t)) {
+                is MfpResult.Failure -> return@launch run { _state.value = State.NetworkError }
+                is MfpResult.Success -> r.value
+            }
+            if (preview !is InvitePreview.Valid) return@launch run { _state.value = State.Unavailable }
+            if (session.session.value == null) return@launch run { _state.value = State.SignedOut(preview) }
+            val context = when (val r = useCases.gateway.getMyContext()) {
+                is MfpResult.Failure -> return@launch run { _state.value = State.NetworkError }
+                is MfpResult.Success -> r.value
+            }
+            if (context?.family == null) {
+                _state.value = State.Ready(preview, registered = context != null)
+                if (autoAccept) {
+                    autoAccept = false
+                    accept()
+                }
+                return@launch
+            }
+            if (preview.type == com.myfamilypal.feature.family.domain.InviteType.Link) return@launch run { _state.value = State.LinkInFamily(preview) }
+            // A prévia pública não traz o id da família: com o mesmo nome, tenta aceitar e o serviço responde.
+            if (!mustSwitch && preview.familyName == context.family.name) return@launch run { _state.value = State.Ready(preview, registered = true) }
+            val data = (useCases.loadFamily() as? MfpResult.Success)?.value ?: return@launch run { _state.value = State.NetworkError }
+            val onlyAdult = FamilyRules.isOnlyActiveAdult(data.members, data.viewer.memberId)
+            val blocked = FamilyRules.isOnlyAdmin(data.family, data.viewer.memberId) && !onlyAdult
+            _state.value = State.OtherFamily(preview, data, blocked, onlyAdult)
+        }
+    }
+
+    /** "Entrar com Google e aceitar": depois do login, aceita sem segundo toque (RF-IDF-CONVITE-010). */
+    fun signInAndAccept() {
+        viewModelScope.launch {
+            if (session.signIn() == SignInOutcome.Success) {
+                autoAccept = true
+                refresh()
+            }
+        }
+    }
+
+    fun signInWithOtherAccount() {
+        viewModelScope.launch {
+            session.signOut()
+            if (session.signIn() == SignInOutcome.Success) refresh()
+        }
+    }
+
+    fun accept() {
+        val t = token ?: return
+        val registered = (state.value as? State.Ready)?.registered ?: true
+        act({ useCases.acceptInvite(t, registerFirst = !registered) }, onFailure = ::handle) {
+            emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
+        }
+    }
+
+    fun switchAndAccept() {
+        val t = token ?: return
+        val current = (state.value as? State.OtherFamily)?.data?.viewer?.familyId ?: return
+        act({ useCases.switchFamilyAndAccept(current, t) }, onFailure = ::handle) {
+            emit(FamilyEffect.Navigate(MfpRoute.Home, replace = true))
+        }
+    }
+
+    private fun handle(error: MfpError): Boolean = when (error.code) {
+        "already-member-of-this-family" -> true.also { _state.value = State.AlreadyMember }
+        "invite-unavailable", "invite-already-used" -> true.also { _state.value = State.Unavailable }
+        "already-in-family" -> true.also {
+            mustSwitch = true
+            refresh()
+        }
+        else -> false
+    }
+}

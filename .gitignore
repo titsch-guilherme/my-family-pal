@@ -6,3 +6,7 @@
 .env
 .env.*
 !.env.example
+
+# Saídas locais de relatórios (consolidado de revisão e pacotes standalone)
+10-revisoes-de-requisitos/*/consolidado/
+relatorios-standalone/

@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import com.myfamilypal.core.navigation.LocalDestinationReselections
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -41,13 +44,19 @@ internal fun HomeScreen(state: HomeUiState, modifier: Modifier = Modifier) {
         Text(stringResource(R.string.home_title), style = MaterialTheme.typography.headlineLarge)
         when (state) {
             HomeUiState.Loading -> CircularProgressIndicator()
-            is HomeUiState.Content -> LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            is HomeUiState.Content -> {
+              // Tocar no Início já na raiz rola até o topo (RN-APP-NAV-005, APP-P-01).
+              val listState = rememberLazyListState()
+              val reselections = LocalDestinationReselections.current
+              LaunchedEffect(reselections) { if (reselections > 0) listState.animateScrollToItem(0) }
+              LazyColumn(state = listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(state.items, key = { it.id }) { item ->
                     MfpCard(modifier = Modifier.fillMaxWidth()) {
                         Text(item.title, style = MaterialTheme.typography.titleMedium)
                         Text(item.subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
+              }
             }
             is HomeUiState.Error -> Text(stringResource(R.string.home_error), color = MaterialTheme.colorScheme.error)
         }

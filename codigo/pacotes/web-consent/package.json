@@ -1,0 +1,20 @@
+{
+  "name": "@mfp/web-consent",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Consentimento de cookies dos frontends web na mesma origem (landing-page e web-app): escolha em cookie essencial por 12 meses e carga do GA4 só depois do aceite.",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "jsdom": "31.0.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

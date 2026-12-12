@@ -17,7 +17,7 @@ Requisito: [RF-LND-INICIO-008](../../../../01-requisitos-funcionais/06-landing-p
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `landing-page` | [landing-page.md](landing-page.md) | a fazer | pronta |
+| `landing-page` | [landing-page.md](landing-page.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

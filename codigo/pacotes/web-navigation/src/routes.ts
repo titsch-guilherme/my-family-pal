@@ -11,11 +11,16 @@ export const routes = {
   },
   account: {
     root: () => '/account',
+    /** Destino após o login (RF-IDF-AUTH-005): termos, criar família ou início. */
+    start: () => '/account/start',
+    terms: () => '/account/terms',
     profile: () => '/account/profile',
   },
   family: {
     root: () => '/family',
     member: (memberId: string) => `/family/members/${seg(memberId)}`,
+    create: () => '/family/create',
+    add: () => '/family/add',
     /** Link de convite aberto na web (ADR-0023): `/app/invite/{token}`. */
     acceptInvite: (token: string) => `/invite/${seg(token)}`,
   },
@@ -39,6 +44,14 @@ export const routes = {
   },
   goals: {
     root: () => '/goals',
+  },
+  /** Medidas (seção de Saúde, módulo 03; montada pelo módulo `goals`). */
+  measurements: {
+    root: () => '/measurements',
+  },
+  /** Personalizar navegação (RF-APP-NAV-010), tela do shell. */
+  navigation: {
+    customize: () => '/settings/navigation',
   },
   assistant: {
     root: () => '/assistant',

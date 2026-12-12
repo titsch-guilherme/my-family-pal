@@ -5,14 +5,14 @@ import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'text' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'text' | 'danger' | 'google';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   readonly variant?: ButtonVariant;
   readonly size?: ButtonSize;
   readonly block?: boolean;
-  /** Ação em andamento: `aria-busy` e bloqueia cliques repetidos. */
+  /** Ação em andamento: `aria-busy`, indicador no lugar do ícone e bloqueia cliques repetidos. */
   readonly busy?: boolean;
   readonly icon?: ReactNode;
 }
@@ -25,13 +25,29 @@ export function Button({ variant = 'primary', size = 'md', block, busy, icon, cl
       aria-busy={busy ? true : undefined}
       {...rest}
     >
-      {icon ? (
+      {busy ? (
+        <span className="mfp-spinner" aria-hidden="true" />
+      ) : variant === 'google' ? (
+        <GoogleLogo />
+      ) : icon ? (
         <span className="mfp-button__icon" aria-hidden="true">
           {icon}
         </span>
       ) : null}
       {children}
     </button>
+  );
+}
+
+/** "G" colorido do Google (regras de marca do botão de login: logotipo oficial sobre fundo neutro). */
+function GoogleLogo() {
+  return (
+    <svg className="mfp-button__google-logo" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+    </svg>
   );
 }
 
@@ -44,14 +60,36 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   readonly actions?: ReactNode;
   /** Elemento raiz (padrão `section`; use `article` para itens de lista). */
   readonly as?: 'section' | 'article' | 'div';
+  /** Título em Fraunces (`mfp-card__title--display`), para cartões de destaque. */
+  readonly displayTitle?: boolean;
+  /** Cabeçalho com avatar/ícone ao lado do título (`mfp-card__header`). */
+  readonly leading?: ReactNode;
+  /**
+   * Cartão inteiro clicável (`mfp-card--interactive`). Prefira um único link dentro do cartão; use isto só quando o
+   * cartão todo leva a um destino e não há outras ações dentro dele.
+   */
+  readonly interactive?: boolean;
+  /** Texto de apoio do cartão (`mfp-card__body`: body-sm, cor secundária). Conteúdo rico vai em `children`, direto no cartão. */
+  readonly body?: ReactNode;
+  /** Nível do título (`h2` nas telas, como os protótipos; `h3` dentro de seções). */
+  readonly titleAs?: 'h2' | 'h3';
 }
 
-export function Card({ variant = 'outlined', overline, title, actions, as: Tag = 'section', className, children, ...rest }: CardProps) {
+export function Card({ variant = 'outlined', overline, title, actions, as: Tag = 'section', displayTitle, leading, interactive, body, titleAs: Heading = 'h3', className, children, ...rest }: CardProps) {
+  const heading = title ? <Heading className={cx('mfp-card__title', displayTitle && 'mfp-card__title--display')}>{title}</Heading> : null;
   return (
-    <Tag className={cx('mfp-card', variant !== 'outlined' && `mfp-card--${variant}`, className)} {...rest}>
+    <Tag className={cx('mfp-card', variant !== 'outlined' && `mfp-card--${variant}`, interactive && 'mfp-card--interactive', className)} {...rest}>
       {overline ? <p className="mfp-card__overline">{overline}</p> : null}
-      {title ? <h3 className="mfp-card__title">{title}</h3> : null}
-      {children ? <div className="mfp-card__body">{children}</div> : null}
+      {leading ? (
+        <div className="mfp-card__header">
+          {leading}
+          {heading}
+        </div>
+      ) : (
+        heading
+      )}
+      {body ? <div className="mfp-card__body">{body}</div> : null}
+      {children}
       {actions ? <div className="mfp-card__actions">{actions}</div> : null}
     </Tag>
   );

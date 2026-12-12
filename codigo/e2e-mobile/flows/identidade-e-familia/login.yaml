@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "[RF-IDF-AUTH-002][RF-IDF-AUTH-003] login"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Introdução e Entrar com Google
+# Tela Login · estado primeiro · como chegar: Abrir o app sem sessão
+- launchApp:
+    appId: ${APP_ID}
+    clearState: true
+- extendedWaitUntil:
+    visible: "Continuar com Google"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-login-compact

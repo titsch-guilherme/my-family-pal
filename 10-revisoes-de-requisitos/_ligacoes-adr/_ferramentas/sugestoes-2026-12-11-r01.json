@@ -1,0 +1,404 @@
+{
+  "rodada": "2026-12-11-r01",
+  "sugestoes": [
+    {
+      "rf": "RF-APP-NAV-006",
+      "adrs": [
+        {
+          "adr": "ADR-0028",
+          "motivo": "A navegação (TabBar/NavigationRail) e suas variantes vêm do layout adaptativo; os outros RF-APP-NAV já ligam a ele."
+        },
+        {
+          "adr": "ADR-0026",
+          "motivo": "O selo é variante do componente nativo de navegação de cada plataforma."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-APP-NAV-008",
+      "adrs": [
+        {
+          "adr": "ADR-0028",
+          "motivo": "Mesma forma de navegação por largura de janela, como os outros RF-APP-NAV."
+        },
+        {
+          "adr": "ADR-0015",
+          "motivo": "O que o dependente vê (Família só leitura) sai do papel nas claims de família."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-007",
+      "adrs": [
+        {
+          "adr": "ADR-0018",
+          "motivo": "Tem comando e evento (CMD-ConvertDependentToAdult, EVT-DependentConvertedToAdult)."
+        },
+        {
+          "adr": "ADR-0015",
+          "motivo": "O convertido passa a controlar a própria conta: papel e claims de família mudam."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-009",
+      "adrs": [
+        {
+          "adr": "ADR-0018",
+          "motivo": "Os avisos voltam no resultado da geração do cardápio (contrato ainda pendente no catálogo)."
+        },
+        {
+          "adr": "ADR-0017",
+          "motivo": "A geração também roda pelo assistente (generate_weekly_menu), com as capacidades do usuário, como RF-ALI-CARDAPIO-006/007."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-004",
+      "adrs": [
+        {
+          "adr": "ADR-0039",
+          "motivo": "O timer de descanso roda no aparelho em segundo plano (Live Activity no iOS, worker no Android); a matriz já cita o ADR na coluna de contratos, mas a coluna ADR está n/a."
+        },
+        {
+          "adr": "ADR-0040",
+          "motivo": "O aviso do fim do descanso aparece na tela de bloqueio com conteúdo mínimo."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-SAU-EXECUCAO-005",
+      "adrs": [
+        {
+          "adr": "ADR-0018",
+          "motivo": "Usa o comando CMD-UpdateWorkoutSessionDraft."
+        },
+        {
+          "adr": "ADR-0038",
+          "motivo": "O rascunho da sessão em andamento fica no aparelho até ser enviado."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-SAU-PROGRESSO-005",
+      "adrs": [
+        {
+          "adr": "ADR-0018",
+          "motivo": "Tem comando e evento (CMD-RecordProgress, EVT-ProgressRecorded)."
+        },
+        {
+          "adr": "ADR-0019",
+          "motivo": "O evento é publicado pelo outbox, como em RF-SAU-PROGRESSO-001."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-SAU-PROGRESSO-008",
+      "adrs": [
+        {
+          "adr": "ADR-0018",
+          "motivo": "Tem comando e evento (CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded)."
+        },
+        {
+          "adr": "ADR-0019",
+          "motivo": "O evento é publicado pelo outbox."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-LND-COOKIES-006",
+      "adrs": [
+        {
+          "adr": "ADR-0012",
+          "motivo": "Define o GA4 só depois do consentimento (Consent Mode); recusar só desliga a medição."
+        },
+        {
+          "adr": "ADR-0021",
+          "motivo": "A landing é pré-renderizada: o conteúdo não depende de nenhum script ligado ao consentimento."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-LND-LEGAL-001",
+      "adrs": [
+        {
+          "adr": "ADR-0021",
+          "motivo": "Página pública pré-renderizada, legível por quem não tem conta e pelas lojas."
+        },
+        {
+          "adr": "ADR-0003",
+          "motivo": "Endereço no domínio de cada ambiente (my-family-pal.com e dev.), linkado pelos apps do mesmo ambiente."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-LND-LEGAL-002",
+      "adrs": [
+        {
+          "adr": "ADR-0021",
+          "motivo": "Página pública pré-renderizada (mesmo modelo da privacidade)."
+        },
+        {
+          "adr": "ADR-0003",
+          "motivo": "Endereço no domínio de cada ambiente, linkado pelos apps do mesmo ambiente."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-LND-LEGAL-003",
+      "adrs": [
+        {
+          "adr": "ADR-0021",
+          "motivo": "Versão e vigência saem no cabeçalho do texto pré-renderizado."
+        },
+        {
+          "adr": "ADR-0018",
+          "motivo": "A versão aceita é registrada pelo servico-identidade-familia por comando."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-LND-IDIOMA-001",
+      "adrs": [
+        {
+          "adr": "ADR-0021",
+          "motivo": "Cada idioma é pré-renderizado na publicação."
+        },
+        {
+          "adr": "ADR-0003",
+          "motivo": "Endereço por idioma no roteamento por path, como RF-LND-IDIOMA-004."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-LND-IDIOMA-002",
+      "adrs": [
+        {
+          "adr": "ADR-0003",
+          "motivo": "A sugestão leva ao endereço do outro idioma, no roteamento por path."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-LND-IDIOMA-003",
+      "adrs": [
+        {
+          "adr": "ADR-0003",
+          "motivo": "A troca vai para a página equivalente no path do outro idioma."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-LND-IDIOMA-005",
+      "adrs": [
+        {
+          "adr": "ADR-0003",
+          "motivo": "Landing e /app no mesmo domínio: o idioma escolhido passa ao app pelo mesmo site."
+        },
+        {
+          "adr": "ADR-0032",
+          "motivo": "O web-app lê o idioma ao iniciar."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-LND-IDIOMA-006",
+      "adrs": [],
+      "nenhum": "Regra de conteúdo e de marca das lojas (selos e formato de datas por idioma); nenhuma decisão de arquitetura está envolvida."
+    },
+    {
+      "rf": "RF-LND-INICIO-004",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial da página inicial; a arquitetura da página já está nos RF-LND-INICIO-001 a 003."
+    },
+    {
+      "rf": "RF-LND-INICIO-005",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial (módulos do produto)."
+    },
+    {
+      "rf": "RF-LND-INICIO-007",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo sobre privacidade; as obrigações vêm dos RNF de privacidade, não de um ADR."
+    },
+    {
+      "rf": "RF-LND-INICIO-008",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial (módulos futuros)."
+    },
+    {
+      "rf": "RF-LND-INICIO-009",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial (perguntas frequentes)."
+    },
+    {
+      "rf": "RF-LND-INICIO-010",
+      "adrs": [
+        {
+          "adr": "ADR-0013",
+          "motivo": "A chamada mostra as lojas ou a lista de espera conforme o feature toggle, como RF-LND-ESPERA-001."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-LND-INICIO-011",
+      "adrs": [
+        {
+          "adr": "ADR-0012",
+          "motivo": "O rodapé reabre a escolha de cookies (Consent Mode)."
+        },
+        {
+          "adr": "ADR-0003",
+          "motivo": "A troca de idioma no rodapé usa o endereço por idioma."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-LND-RECURSOS-002",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial (família e convites)."
+    },
+    {
+      "rf": "RF-LND-RECURSOS-003",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial (alimentação)."
+    },
+    {
+      "rf": "RF-LND-RECURSOS-004",
+      "adrs": [],
+      "nenhum": "Seção de conteúdo editorial (saúde e exercícios)."
+    },
+    {
+      "rf": "RF-LND-RECURSOS-006",
+      "adrs": [
+        {
+          "adr": "ADR-0013",
+          "motivo": "A chamada mostra as lojas ou a lista de espera conforme o feature toggle, como RF-LND-ESPERA-001."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-INI-ATALHO-001",
+      "adrs": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Os atalhos seguem o padrão de preferências do ADR-0042 (RN-INI-ATALHO-002), como RF-INI-ATALHO-002."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-INI-ATALHO-003",
+      "adrs": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Atalhos padrão e \"Restaurar padrão\" seguem o mesmo padrão de preferências."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-INI-PASSOS-001",
+      "adrs": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Os passos são calculados com dados dos módulos exibidos em offline first."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-INI-PASSOS-002",
+      "adrs": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "O passo feito sai quando o dado do módulo chega (offline first para exibir)."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-INI-PASSOS-003",
+      "adrs": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Dispensar vale em todos os aparelhos do membro: segue o padrão de preferências do ADR-0042."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-INI-RESUMO-001",
+      "adrs": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Exibe dados guardados (offline first para exibir), como RF-INI-RESUMO-007."
+        },
+        {
+          "adr": "ADR-0015",
+          "motivo": "Nome e família vêm da identidade (QRY-GetMyContext)."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-INI-RESUMO-002",
+      "adrs": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Pilha exibida em offline first; dispensar segue o padrão de preferências."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-INI-RESUMO-003",
+      "adrs": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Próxima refeição exibida em offline first."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-INI-RESUMO-004",
+      "adrs": [
+        {
+          "adr": "ADR-0042",
+          "motivo": "Próximo treino exibido em offline first."
+        }
+      ],
+      "nenhum": ""
+    },
+    {
+      "rf": "RF-INI-RESUMO-005",
+      "adrs": [],
+      "nenhum": "Só abre o Composer do assistente; a arquitetura do assistente é dos RFs do módulo 04."
+    },
+    {
+      "rf": "RF-INI-RESUMO-006",
+      "adrs": [],
+      "nenhum": "Regra de produto (não mostrar módulos que não existem); nenhuma decisão de arquitetura."
+    }
+  ]
+}

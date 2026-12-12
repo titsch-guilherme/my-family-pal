@@ -5,20 +5,32 @@ import type { ModuleId } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
-import { cleanup, render, screen, within } from '@testing-library/react';
-import { MemoryRouter, useParams } from 'react-router';
-import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { MemoryRouter, Navigate, useParams } from 'react-router';
+import { safeReturnTo } from '../src/auth/auth-pages.tsx';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppRoutes } from '../src/app/App.tsx';
 import { RemoteRegistryProvider } from '../src/remotes/remote-context.tsx';
 import { createRemoteRegistry, type RemoteLoader } from '../src/remotes/remote-registry.ts';
 
 afterEach(cleanup);
+// Scenarios below are written against pt-BR; the en-US block at the end covers the primary language.
+beforeEach(() => {
+  document.documentElement.lang = 'pt-BR';
+});
 
 function InvitePage() {
   return <p>convite {useParams().token}</p>;
 }
 
 const modules: Partial<Record<ModuleId, FeatureModule>> = {
+  account: {
+    id: 'account',
+    title: 'Conta',
+    // Stand-in for the real `/account/start`, which routes by GetMyContext.
+    routes: [{ path: 'account', children: [{ path: 'start', element: <Navigate to="/home" replace /> }] }],
+    navItems: [],
+  },
   home: {
     id: 'home',
     title: 'Início',
@@ -43,7 +55,7 @@ async function renderShell(path: string, options: { anonymous?: boolean; broken?
       return modules[id];
     },
   };
-  const registry = createRemoteRegistry({ loader, configured: ['home', 'family', 'menu'] });
+  const registry = createRemoteRegistry({ loader, configured: ['account', 'home', 'family', 'menu'] });
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' } });
   const session = createDevSessionProvider({ autoSignIn: !options.anonymous });
   await session.initialize();
@@ -62,11 +74,11 @@ async function renderShell(path: string, options: { anonymous?: boolean; broken?
 }
 
 describe('shell', () => {
-  it('redireciona / para o início e monta a navegação com os navItems dos remotes', async () => {
+  it('[RF-IDF-AUTH-005] / passa pelo destino de entrada e monta a navegação com os destinos configurados', async () => {
     await renderShell('/');
     expect(await screen.findByRole('heading', { name: 'Hoje' })).toBeTruthy();
     const nav = screen.getByRole('navigation', { name: 'Navegação principal' });
-    expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['Início', 'Família']);
+    expect(within(nav).getAllByRole('link').map((a) => a.textContent)).toEqual(['Início', 'Alimentação', 'Família']);
     expect(within(nav).getByRole('link', { name: 'Início' }).getAttribute('aria-current')).toBe('page');
   });
 
@@ -77,12 +89,12 @@ describe('shell', () => {
 
   it('rota protegida manda anônimo para o login', async () => {
     await renderShell('/family', { anonymous: true });
-    expect(await screen.findByRole('button', { name: 'Entrar com Google' })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: 'Continuar com Google' })).toBeTruthy();
   });
 
   it('um remote fora do ar não derruba o shell', async () => {
     await renderShell('/menu', { broken: ['menu'] });
-    expect((await screen.findByRole('alert')).textContent).toContain('Cardápio indisponível');
+    expect((await screen.findByRole('alert')).textContent).toContain('Alimentação indisponível');
     expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy();
     expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeTruthy();
   });
@@ -91,5 +103,47 @@ describe('shell', () => {
     await renderShell('/goals');
     expect((await screen.findByRole('alert')).textContent).toContain('Objetivos indisponível');
     expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull();
+  });
+
+  it('[RF-IDF-AUTH-009] C01 Acesso ao web-app sem sessão em qualquer ambiente', async () => {
+    await renderShell('/menu', { anonymous: true });
+    expect(await screen.findByRole('button', { name: 'Continuar com Google' })).toBeTruthy();
+    expect(screen.getByText('Tem um convite? Abra o link recebido.')).toBeTruthy();
+    expect(screen.queryByRole('navigation')).toBeNull();
+  });
+
+  it('[RF-IDF-AUTH-009] C02 Conta não convidada no ambiente dev', async () => {
+    await renderShell('/auth/sign-in?error=restricted', { anonymous: true });
+    expect((await screen.findByRole('alert')).textContent).toContain('Esta conta não foi convidada para o ambiente de desenvolvimento.');
+  });
+
+  it('[RF-IDF-AUTH-009] C03 Mesma regra de destino: o login com Google no web-app passa pelo destino de entrada (RF-IDF-AUTH-005)', async () => {
+    await renderShell('/auth/sign-in', { anonymous: true });
+    fireEvent.click(await screen.findByRole('button', { name: 'Continuar com Google' }));
+    // `/account/start` (here a stand-in that sends to Início) decides the destination.
+    expect(await screen.findByRole('heading', { name: 'Hoje' })).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Navegação principal' })).toBeTruthy();
+  });
+
+  it('[RF-IDF-AUTH-005] sem returnTo, o login volta para o destino de entrada', () => {
+    expect(safeReturnTo(null)).toBe('/account/start');
+    expect(safeReturnTo('//evil.example')).toBe('/account/start');
+    expect(safeReturnTo('/invite/tok')).toBe('/invite/tok');
+  });
+});
+
+describe('shell em en-US (idioma primário, RNF-I18N-001)', () => {
+  beforeEach(() => {
+    document.documentElement.lang = 'en-US';
+  });
+
+  it('login, navegação e remote indisponível em inglês', async () => {
+    await renderShell('/family', { anonymous: true });
+    expect(await screen.findByRole('button', { name: 'Continue with Google' })).toBeTruthy();
+    cleanup();
+    await renderShell('/menu', { broken: ['menu'] });
+    expect((await screen.findByRole('alert')).textContent).toContain('Food is unavailable right now');
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy();
+    expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeTruthy();
   });
 });

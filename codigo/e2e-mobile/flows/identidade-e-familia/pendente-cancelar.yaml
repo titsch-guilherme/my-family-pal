@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "[RF-IDF-CONVITE-007] pendente-cancelar"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Confirmação de cancelar convite pendente
+# Tela MembroPendente · estado cancelar · como chegar: Membro pendente → Cancelar convite
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Pedro"
+- tapOn: "Cancelar convite"
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-pendente-cancelar-compact

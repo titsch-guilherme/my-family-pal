@@ -1,0 +1,104 @@
+{
+  "descricao": "Suítes que provam o módulo 01. `{saida}` é o XML JUnit em _local/testes; `{saida_dir}` é a pasta da suíte ao lado dele; `resultados` junta vários XML (Gradle, swift test). `requer`: basta um (comando no PATH, arquivo na pasta ou $VARIAVEL). `capturas`: pasta onde a suíte grava imagens e vídeos com o nome <plataforma>-<id do roteiro>-<tamanho>[-escuro], importados no manifesto (ADR-0044). `aderencia_minima`: nota mínima de aderência de cada captura ao protótipo aprovado (comparar-design.cjs). Máquina com mais de um aparelho ligado: MFP_ANDROID_DEVICE e MFP_IOS_DEVICE (serial ou UDID) escolhem o emulador e o simulador do Maestro e dos testes de captura do iOS. `web`: endereço da landing (`base`, Vite da landing no ambiente local) e captura da página inteira (`pagina_inteira`), porque as páginas da landing são longas e o protótipo é a página inteira.",
+  "aderencia_minima": 0.95,
+  "web": {
+    "base": "http://localhost:3300",
+    "pagina_inteira": true
+  },
+  "suites": [
+    {
+      "componente": "landing-page",
+      "nome": "landing",
+      "pasta": "codigo/apps/landing-page",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "landing-page",
+      "nome": "web-consent",
+      "pasta": "codigo/pacotes/web-consent",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "landing-page",
+      "nome": "web-navigation",
+      "pasta": "codigo/pacotes/web-navigation",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "shell",
+      "pasta": "codigo/apps/web-app/shell",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "account",
+      "pasta": "codigo/apps/web-app/modules/account",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "family",
+      "pasta": "codigo/apps/web-app/modules/family",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "servico-identidade-familia",
+      "nome": "command-side",
+      "pasta": "codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "app-android",
+      "nome": "unit-jvm",
+      "pasta": "codigo/apps/app-android",
+      "requer": [
+        "$ANDROID_HOME",
+        "local.properties"
+      ],
+      "comando": "./gradlew --console=plain testDevDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test -Proborazzi.test.record=true",
+      "resultados": "**/build/test-results/**/TEST-*.xml",
+      "capturas": {
+        "pasta": "feature",
+        "plataforma": "and",
+        "origem": "roborazzi"
+      }
+    },
+    {
+      "componente": "app-ios",
+      "nome": "core",
+      "pasta": "codigo/apps/app-ios/Packages/Core",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "family",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Family",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "account",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Account",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "snapshots",
+      "pasta": "codigo/apps/app-ios",
+      "requer": "xcrun",
+      "comando": "scripts/snapshots.sh {saida_dir} {saida}",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "ios",
+        "origem": "swift-snapshot-testing"
+      }
+    }
+  ]
+}

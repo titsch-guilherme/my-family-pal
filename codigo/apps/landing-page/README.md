@@ -23,37 +23,45 @@ Rodar com Node 26.14.0 (ADR-0034). `@mfp/ui/styles.css` importa tokens de `05-de
 
 ## Rotas (em inglês)
 
-Rotas, slugs, identificadores e nomes de arquivos do código são em inglês (regra HARD do `AGENTS.md`, `RNF-I18N-010` e `RNF-MANUT-015`); a versão pt-BR, quando o código tratar idiomas, usa o prefixo `/pt-br/` com os **mesmos** slugs (`RN-LND-IDIOMA-003`). Rotas atuais: `/`, `/features/`, `/privacy/`, `/terms/`, `/invite/:token` e o 404. Ainda faltam `/delete-account/`, `/waitlist/confirm`, `/waitlist/leave` e o prefixo `/pt-br/` (o conteúdo de hoje é só o placeholder em pt-BR). `tests/prerender.test.tsx` falha se aparecer um slug em português.
+Rotas, slugs, identificadores e nomes de arquivos do código são em inglês (regra HARD do `AGENTS.md`, `RNF-I18N-010` e `RNF-MANUT-015`). Cada página existe em en-US (sem prefixo) e em pt-BR (prefixo `/pt-br/`, **mesmos** slugs e âncoras, `RN-LND-IDIOMA-002/-003`): `/`, `/features/`, `/privacy/`, `/terms/`, `/delete-account/`, `/waitlist/confirm/`, `/waitlist/leave/` e o 404 (`404.html` e `pt-br/404.html`). `/invite/:token` não tem versão por idioma. `tests/prerender.test.tsx` falha se aparecer um slug em português.
+
+Idioma no cliente (`src/app/language.ts`, `decideLanguage`): o prefixo explícito sempre vale; um endereço sem prefixo só vai para `/pt-br/` se a pessoa já escolheu pt-BR à mão (cookie essencial `mfp_lang`, lido também pelo web-app); navegador em português só mostra a faixa "Ver em português?" (dispensa lembrada em `mfp_lang_hint`). A troca de idioma mantém a âncora. Links para o web-app levam `?lang=` (`webAppEntry`).
+
+Modo da landing (`src/app/settings.ts`, flags do `config.json`): `landing.mode` = `waitlist` (padrão, usado no HTML pré-renderizado) ou `launch`; `landing.store.googlePlay` / `landing.store.appStore` = URLs das fichas (sem elas, nenhum selo aparece); `ga4.measurementId` = id do GA4 (sem ele, nada é medido).
 
 ## Pré-renderização: por que um script próprio
 
 Em vez de React Router em modo framework (`prerender`) ou plugin SSG, o build roda o bundle SSR do Vite e `scripts/prerender.ts` chama `renderToString` (`react-dom/server`) com `StaticRouter` para cada entrada de `src/app/pages.tsx`. Motivos: são poucas rotas estáticas; não há loaders nem segunda camada de roteamento; o resultado é verificável em teste (`tests/prerender.test.tsx`, `tests/hydration.test.tsx`) e o JS inicial fica em ~89 KB gzip (meta RNF-LANDING-DESEMP-002: 100 KB). O navegador **hidrata** (`hydrateRoot`) o HTML pronto; em dev, sem HTML, renderiza do zero.
 
-Saída em `dist/`: `index.html`, `features/`, `privacy/`, `terms/`, `invite/index.html`, `404.html`, `sitemap.xml`, `robots.txt`, `assets/` (com hash), `config.json` (só local, ver abaixo). `<title>`, descrição, canonical no apex, Open Graph e JSON-LD (`SoftwareApplication`, só na home) por página vêm de `scripts/seo.ts`. `SITE_ORIGIN` (opcional) muda a origem usada em canonical/sitemap.
+Saída em `dist/`: um `index.html` por página e idioma (`features/`, `pt-br/features/`...), `invite/index.html`, `404.html`, `pt-br/404.html`, `sitemap.xml` (com `xhtml:link` por idioma), `robots.txt`, `assets/` (com hash), `config.json` (só local, ver abaixo). `<html lang>`, `<title>`, descrição, canonical no apex, `hreflang` (en-US, pt-BR, `x-default`), Open Graph com `og:locale` e JSON-LD (`SoftwareApplication`, só nas homes) por página vêm de `scripts/seo.ts`. A CDN deve servir `pt-br/404.html` para endereços inexistentes sob `/pt-br/` e reescrever `/waitlist/confirm` (sem barra) para o `index.html` da pasta. `SITE_ORIGIN` (opcional) muda a origem usada em canonical/sitemap.
 
 ## Estrutura
 
 ```
 src/
-├── app/                  rotas e metadados (pages.tsx), layout/navegação (App.tsx), composição (Providers.tsx), runtime.ts
+├── app/                  páginas × idiomas (pages.tsx), idioma e contexto do site (App.tsx, language.ts), modo e flags (settings.ts),
+│                         logotipos (brand.ts), medição (analytics.ts), composição (Providers.tsx), runtime.ts
 ├── modules/
-│   ├── marketing/        domain/ (conteúdo) + adapters/inbound/ui (home, features, privacy, terms, 404)
+│   ├── marketing/        domain/ (textos en-US/pt-BR, páginas, plano "baixar o app") + adapters/inbound/ui (layout, home, features,
+│   │                     privacy, terms, delete-account, 404); recebe idioma, modo e slots pelo SiteProvider
+│   ├── consent/          domain/ (textos) + di/ (estado da escolha, liga/desliga o GA4) + adapters/inbound/ui (aviso e preferências)
+│   ├── waitlist/         domain/ (e-mail, token do link) → application/ (Join, Confirm, Leave) → adapters/{inbound/ui,outbound} → di/
 │   └── invite-fallback/  domain/ (token, prévia) → application/ (caso de uso + porta) → adapters/{inbound/ui,outbound} → di/
 ├── entry-client.tsx      hidratação
 └── entry-server.tsx      renderização estática (usada pelo prerender)
 scripts/                  prerender.ts, seo.ts, check-architecture.ts
 well-known-examples/      exemplos com placeholders (NÃO servidos)
-tests/                    arquitetura, SEO, prerender, hidratação, invite-fallback
+tests/                    arquitetura, SEO, prerender, hidratação, invite-fallback e rf-lnd-*.test.tsx (um teste por cenário, `[RF-LND-…]`)
 ```
 
-Regras de dependência (L1 a L8, no cabeçalho de `scripts/check-architecture.ts`): módulos não se importam; `domain` puro; `application` só vê `domain`; saída não importa UI; módulos não importam `app/`; `marketing` sem rede; sem `@mfp/web-auth`/`web-runtime`; sem analytics/scripts de terceiros. Catálogo canônico de módulos: [`09-modulos-e-camadas`](../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md) (não copiado aqui).
+Regras de dependência (L1 a L8, no cabeçalho de `scripts/check-architecture.ts`): módulos não se importam; `domain` puro; `application` só vê `domain`; saída não importa UI; módulos não importam `app/`; `marketing` sem rede; sem `@mfp/web-auth`/`web-runtime`; sem pacotes de analytics nem scripts de terceiros no HTML (o GA4 entra só por `@mfp/web-consent`, depois do aceite). Catálogo canônico de módulos: [`09-modulos-e-camadas`](../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md) (não copiado aqui).
 
-Pacotes usados: `@mfp/ui` (tema e componentes), `@mfp/web-navigation` (`DEFAULT_BASE_PATH`, `routes.family.acceptInvite`, `toRouteTemplate`), `@mfp/web-networking` (`query` anônimo), `@mfp/web-config` (`parseRuntimeConfig`), `@mfp/web-telemetry`.
+Pacotes usados: `@mfp/ui` (tema, componentes e peças do site público), `@mfp/web-navigation` (idiomas do site, `routes.family.acceptInvite`), `@mfp/web-networking` (`query`/`command` anônimos), `@mfp/web-config` (`parseRuntimeConfig`), `@mfp/web-consent` (cookie `mfp_consent`, GA4), `@mfp/web-telemetry`.
 
 ## `/invite/:token` (ADR-0023)
 
 1. O shell é pré-renderizado em `/invite/index.html` (estado "Verificando o convite…", igual para qualquer token; a CDN reescreve `/invite/<token>` para ele).
-2. Após a hidratação a página lê o token, valida o **formato** (`parseInviteToken`) e chama `GET /api/family/v1/queries/GetInvitePreview?token=…` (`QRY-GetInvitePreview`, pública, sem `Authorization`).
+2. Após a hidratação a página lê o token, valida o **formato** (`parseInviteToken`) e chama `GET /api/family/v1/queries/GetInvitePreview?inviteToken=…` (`QRY-GetInvitePreview`, pública, sem `Authorization`).
 3. `valid`: mostra família e quem convidou e oferece Android (Play Store com `referrer=invite_token%3D…`, Play Install Referrer), iOS (App Store), "Já instalei, abrir convite no app" (link canônico) e "Aceitar pela web" (`/app/invite/<token>`). `unavailable` (mesma resposta para expirado/usado/cancelado/inexistente) e `error` têm mensagens próprias.
 4. O token nunca vai para telemetria: `pageView` usa `toRouteTemplate` (`/invite/:token`) e o evento `invite.preview` leva só o estado. Sem scripts de terceiros; `<meta name="referrer" content="no-referrer">` no HTML (e o cabeçalho `Referrer-Policy: no-referrer` deve ser aplicado pela CDN, ver runbook).
 
@@ -70,5 +78,6 @@ Pacotes usados: `@mfp/ui` (tema e componentes), `@mfp/web-navigation` (`DEFAULT_
 1. Formato real do token de convite (aqui: 16 a 128 caracteres `[A-Za-z0-9_-]`) e se `GetInvitePreview` recebe o token por query string (usado aqui, via `@mfp/web-networking`) ou por outro formato; token em URL pode aparecer em logs de acesso.
 2. Ids reais da Play Store e da App Store (`src/modules/invite-fallback/adapters/inbound/ui/store-links.ts` tem placeholders).
 3. A arquitetura (ADR-0023/doc de componente) dizia que a página de convite "não chama a API"; o pedido da iteração 06 manda carregar a prévia no cliente via `QRY-GetInvitePreview`. Implementado assim; o doc de arquitetura foi alinhado.
-4. Textos finais de marketing, privacidade e termos (hoje placeholders coerentes com `00-visao`); página pública de exclusão de conta (exigida pelas lojas) ainda não existe.
+4. Textos jurídicos de privacidade e termos são provisórios (marcados na página com o aviso "Texto provisório"); o texto do aviso de cookies espera aprovação (PQ-051).
+6. O backend da lista de espera (`servico-lista-de-espera`, ADR-0037) ainda não existe: a landing chama `POST /api/waitlist/v1/commands/{JoinWaitlist,ConfirmWaitlistEmail,LeaveWaitlist}` e, com `dev.fakeAdapters`, usa um gateway em memória (`/waitlist/confirm#t=local-confirm-token-0001` confirma).
 5. `Referrer-Policy` e `X-Robots-Tag: noindex` (não-prod) dependem de cabeçalhos da CloudFront (IaC).

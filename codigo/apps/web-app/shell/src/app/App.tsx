@@ -8,6 +8,11 @@ import { AppLayout } from '../layout/AppLayout.tsx';
 import { RemoteRegistryProvider } from '../remotes/remote-context.tsx';
 import type { RemoteRegistry } from '../remotes/remote-registry.ts';
 import { RemoteRoutes } from '../remotes/RemoteRoutes.tsx';
+import { CustomizeNavigationPage } from '../navigation/CustomizeNavigationPage.tsx';
+import { ConsentNotice } from '../site/ConsentNotice.tsx';
+import type { ConsentStore } from '@mfp/web-consent';
+import type { SiteLocale } from '@mfp/web-navigation';
+import { t } from '../texts.ts';
 
 const MOUNTS = MODULE_IDS.flatMap((moduleId) => MODULE_MOUNTS[moduleId].map((mount) => ({ moduleId, mount })));
 
@@ -18,7 +23,17 @@ export function AppRoutes() {
       <Route path="auth/callback" element={<AuthCallbackPage />} />
       <Route path="auth/sign-in" element={<SignInPage />} />
       <Route element={<AppLayout />}>
-        <Route index element={<Navigate to={routes.home.root()} replace />} />
+        {/* RF-IDF-AUTH-005: the entry goes through `/account/start`, which routes by the person's context. */}
+        <Route index element={<Navigate to={routes.account.start()} replace />} />
+        {/* RF-APP-NAV-010: Personalizar navegação, tela do shell (fica em Família, junto das preferências do perfil). */}
+        <Route
+          path="settings/navigation"
+          element={
+            <RequireSession>
+              <CustomizeNavigationPage />
+            </RequireSession>
+          }
+        />
         {MOUNTS.map(({ moduleId, mount }) => {
           const remote = <RemoteRoutes moduleId={moduleId} mount={mount} />;
           return (
@@ -29,7 +44,7 @@ export function AppRoutes() {
             />
           );
         })}
-        <Route path="*" element={<EmptyState title="Página não encontrada" body="Confira o endereço ou volte ao início." />} />
+        <Route path="*" element={<EmptyState title={t.shell.notFoundTitle} body={t.shell.notFoundBody} />} />
       </Route>
     </Routes>
   );
@@ -43,13 +58,19 @@ function PageViewTracker() {
   return null;
 }
 
-export function App(props: { readonly registry: RemoteRegistry; readonly basePath: string }) {
+export function App(props: {
+  readonly registry: RemoteRegistry;
+  readonly basePath: string;
+  readonly locale: SiteLocale;
+  readonly consentStore: ConsentStore;
+}) {
   return (
     <ThemeProvider>
       <RemoteRegistryProvider registry={props.registry}>
         <BrowserRouter basename={props.basePath.replace(/\/$/, '')}>
           <PageViewTracker />
           <AppRoutes />
+          <ConsentNotice store={props.consentStore} locale={props.locale} />
         </BrowserRouter>
       </RemoteRegistryProvider>
     </ThemeProvider>

@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-ListItem-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: ListItem
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [05-design/design-system/componentes/3-aprovado/ListItem]
 afeta: [app-ios]
 base: e954aec0dc7c74cb
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # ListItem · app-ios
@@ -28,6 +28,18 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `MfpListItem` no target `MFPDesignSystem` (`Packages/Core`) ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/ListItem/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/ListItem/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-list-item`: gap 12px · width 100% · min-height 64px · padding 10px 14px · border 1px solid var(--mfp-border-default) · border-radius 16px · font inherit
+- `.mfp-list-item--compact`: min-height 48px · padding-block 6px
+- `.mfp-list-item__content`: min-width 0 · gap 2px
+- `.mfp-list-item__overline`: font 700 12px/1.3 "DM Sans"
+- `.mfp-list-item__title`: font 700 16px/1.3 "DM Sans"
+- `.mfp-list-item__meta`: font 400 13px/1.4 "DM Sans"
+- `.mfp-list-item__trailing`: gap 8px
+- `.mfp-list-item__chevron`: width 20px · height 20px
+- `.mfp-list-item__icon`: width 44px · height 44px · border-radius 12px
 
 ## 3. Quem depende
 
@@ -50,7 +62,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpListItem` em `Display.swift`: sobrelinha, título 16 pt 700, meta 13 pt, acessórios, `compact` (48 pt) e padrão (64 pt), `divided` (padrão, para `List`/Card) ou em cartão (`divided: false`, `bg-surface`, borda, 16 pt), `selected` com borda `border-focus` e traço `isSelected`, `chevron` só fora de `List`.
+Falta: teste de UI.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +71,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

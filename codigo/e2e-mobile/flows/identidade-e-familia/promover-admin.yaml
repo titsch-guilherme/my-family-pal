@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+name: "[RF-IDF-FAMILIA-004] promover-admin"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Fluxo: tornar um membro administrador
+# Tela PerfilAdulto · estado confirmarPromover · como chegar: Família → membro adulto → Tornar administrador → confirmar
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- startRecording: ${PLAT}-promover-admin-compact
+- tapOn: "Marina"
+- tapOn: "Tornar administrador"
+- extendedWaitUntil:
+    visible: "Tornar Marina administrador\\?"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-promover-admin-compact
+- tapOn: "Tornar administrador"
+- extendedWaitUntil:
+    notVisible: "Tornar Marina administrador\\?"
+    timeout: 10000
+- waitForAnimationToEnd
+- stopRecording

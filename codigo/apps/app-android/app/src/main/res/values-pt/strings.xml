@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (pt-BR). Não edite à mão. -->
+<!-- app_name vem dos flavors (resValue). -->
+<resources>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_save">Salvar</string>
+    <string name="common_close">Fechar</string>
+    <string name="common_back">Voltar</string>
+
+    <string name="nav_home">Início</string>
+    <string name="nav_menu">Alimentação</string>
+    <string name="nav_workouts">Saúde</string>
+    <string name="nav_assistant">Assistente</string>
+    <string name="nav_family">Família</string>
+    <string name="nav_foods">Alimentos</string>
+    <string name="nav_recipes">Receitas</string>
+    <string name="nav_goals">Objetivos</string>
+    <string name="nav_nutrition">Alimentação</string>
+    <string name="nav_health">Saúde</string>
+    <string name="nav_workouts_section">Treinos</string>
+    <string name="nav_measurements">Medidas</string>
+    <string name="nav_menu_section">Cardápio</string>
+    <string name="nav_more">Mais</string>
+
+    <string name="navigation_health_sections">Seções de saúde</string>
+    <string name="navigation_nutrition_sections">Seções de alimentação</string>
+    <string name="navigation_customize">Personalizar navegação</string>
+    <string name="navigation_customize_body">Arraste para mudar a ordem. O Início fica sempre em primeiro.</string>
+    <string name="navigation_in_bar">Na barra</string>
+    <string name="navigation_in_more">Em Mais</string>
+    <string name="navigation_fixed">Sempre em primeiro</string>
+    <string name="navigation_move_up">Mover %1$s para cima</string>
+    <string name="navigation_move_down">Mover %1$s para baixo</string>
+    <string name="navigation_moved">%1$s, posição %2$s</string>
+    <string name="navigation_restore">Restaurar padrão</string>
+    <string name="navigation_restore_title">Restaurar a ordem padrão?</string>
+    <string name="navigation_restore_body">A navegação volta para Início, Alimentação, Saúde, Assistente e Família.</string>
+    <string name="navigation_restore_confirm">Restaurar</string>
+    <string name="navigation_saved">Ordem da navegação salva</string>
+    <string name="navigation_drag_handle">Arrastar %1$s</string>
+</resources>

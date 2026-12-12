@@ -1,6 +1,6 @@
 ---
 id: ESP-DS-Avatar-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 componente_ds: Avatar
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/Avatar]
 afeta: [app-android]
 base: f8102e20985368ba
-atualizado: 2026-12-08
+atualizado: 2026-12-10
 ---
 
 # Avatar · app-android
@@ -28,6 +28,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `MfpAvatar` em `:core:designsystem` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/Avatar/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/Avatar/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpAvatar.kt`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-avatar`: width var(--_size) · height var(--_size) · border-radius 999px · font 700 calc(var(--_size) * 0.4)/1 "DM Sans"
+- `.mfp-avatar--placeholder`: border 1.5px dashed var(--mfp-border-control)
 
 ## 3. Quem depende
 
@@ -50,7 +55,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 ## Notas de implementação
 
 <!-- manual:inicio -->
-Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+`MfpAvatar` e `MfpAvatarStack` em `MfpDisplay.kt`: 4 tamanhos, tons 1–4, inicial a 40 % do diâmetro, `ring`, `placeholder` ("?" com borda `border-control`), rótulo opcional (`label`) para avatar sozinho. `avatarToneFor` agora é idêntico ao `@mfp/ui` (hash 31 em 32 bits, `abs`, mod 4), coberto por `AvatarRulesTest` com os valores do web.
+Falta: foto (`AsyncImage` com Coil, ainda sem a dependência; a inicial é o padrão da política de privacidade) e teste de UI instrumentado.
 <!-- manual:fim -->
 
 ## Histórico
@@ -58,3 +64,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-10 | status a fazer → em implementação |  |

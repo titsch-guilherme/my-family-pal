@@ -1,5 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (en-US). Não edite à mão. -->
 <resources>
-    <string name="account_title">Conta e perfil</string>
-    <string name="account_error">Não foi possível carregar. Tente de novo em instantes.</string>
+    <string name="brand">My Family Pal</string>
+
+    <string name="common_cancel">Cancel</string>
+    <string name="common_retry">Try again</string>
+    <string name="common_you">%1$s (you)</string>
+
+    <string name="intro_continue">Continue with Google</string>
+    <string name="intro_signing_in">Signing in…</string>
+    <string name="intro_invite_hint">Have an invite? Open the link you received.</string>
+    <string name="intro_legal">By continuing, you agree to the Terms of Use and the Privacy Policy.</string>
+    <string name="intro_failed">Couldn\'t sign in. Try again.</string>
+    <string name="intro_expired">Your session ended. Sign in again.</string>
+    <string name="intro_restricted_title">Restricted environment</string>
+    <string name="intro_restricted_body">This account wasn\'t invited to the development environment.</string>
+
+    <string name="start_loading">Opening your account</string>
+    <string name="start_error">Couldn\'t open your account</string>
+
+    <string name="terms_hello">Hi, %1$s</string>
+    <string name="terms_title">Before you start</string>
+    <string name="terms_lead">To create your account, read and accept the Terms of Use and the Privacy Policy.</string>
+    <string name="terms_terms">Terms of Use</string>
+    <string name="terms_policy">Privacy Policy</string>
+    <string name="terms_version">Version 1</string>
+    <string name="terms_pending">The texts of the terms and the policy are still being written (PQ-051). Each link opens the full document; the app records the accepted version and the date.</string>
+    <string name="terms_accept">Accept and create account</string>
+    <string name="terms_accepting">Creating account…</string>
+    <string name="terms_refuse">I don\'t accept</string>
+    <string name="terms_refused_title">Account not created</string>
+    <string name="terms_refused_body">You can\'t use the app without accepting the terms. You can sign in again whenever you want.</string>
+    <string name="terms_back_to_start">Back to start</string>
+    <string name="terms_error">Couldn\'t create the account. Check your connection and try again.</string>
+
+    <string name="profile_title">Your profile</string>
+    <string name="profile_google_account">Google account</string>
+    <string name="profile_email">Email</string>
+    <string name="profile_family">Family</string>
+    <string name="profile_family_none">none yet</string>
+    <string name="profile_no_family">No family</string>
+    <string name="profile_create_family">Create your family</string>
+    <string name="profile_sign_out">Sign out</string>
+    <string name="profile_sign_out_title">Sign out on this device?</string>
+    <string name="profile_sign_out_body">You can sign in again with the same Google account whenever you want.</string>
+    <string name="profile_delete">Delete account</string>
+    <string name="profile_delete_title">Delete your account?</string>
+    <string name="profile_delete_item1">Your account and the data linked to it will be deleted.</string>
+    <string name="profile_delete_item2">You lose access on every device and in the assistant.</string>
+    <string name="profile_delete_item3">This can\'t be undone.</string>
+    <string name="profile_delete_confirm">Delete my account</string>
+    <string name="profile_reauth_title">Confirm it\'s you</string>
+    <string name="profile_reauth_body">For security, sign in again with your Google account and repeat the deletion right after.</string>
+    <string name="profile_reauth_confirm">Sign in again</string>
+    <string name="profile_error">Couldn\'t finish. Check your connection and try again.</string>
 </resources>

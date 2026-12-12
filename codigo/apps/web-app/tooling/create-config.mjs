@@ -76,6 +76,8 @@ function baseConfig({ dir, mode, tools, uniqueName, publicPath }) {
           },
         },
         { test: /\.css$/, use: [tools.resolve('style-loader'), tools.resolve('css-loader')] },
+        // Brand fonts imported by @mfp/ui (ADR-0029).
+        { test: /\.(woff2?|ttf)$/, type: 'asset/resource' },
       ],
     },
     output: {

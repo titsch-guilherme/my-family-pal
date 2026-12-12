@@ -1,0 +1,6 @@
+{
+  "$comment": "Single source of the legal text versions (RN-LND-LEGAL-003/-004, RN-IDF-AUTH-011). The landing shows them; the apps send acceptanceVersion in RegisterUserAccount; the service accepts only it. Bump here, then the Android/iOS constants (checked by servico-identidade-familia command-side tests/rf-lnd-legal-003.test.ts).",
+  "privacy": { "version": "0.1", "effective": "2026-12-08", "draft": true },
+  "terms": { "version": "0.1", "effective": "2026-12-08", "draft": true },
+  "acceptanceVersion": "terms-0.1+privacy-0.1"
+}

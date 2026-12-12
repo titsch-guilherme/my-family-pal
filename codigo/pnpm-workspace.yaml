@@ -1,5 +1,7 @@
 # Workspace JS/TS do monorepo (ADR-0034). Apps nativos (Android/iOS) ficam fora: usam Gradle e SwiftPM.
 packages:
+  - ambiente-local
+  - infra
   - contratos
   - pacotes/*
   - apps/web-app/shell

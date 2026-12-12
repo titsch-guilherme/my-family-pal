@@ -17,6 +17,7 @@
     "@mfp/ui": "workspace:*",
     "@mfp/web-auth": "workspace:*",
     "@mfp/web-config": "workspace:*",
+    "@mfp/web-consent": "workspace:*",
     "@mfp/web-navigation": "workspace:*",
     "@mfp/web-networking": "workspace:*",
     "@mfp/web-runtime": "workspace:*",

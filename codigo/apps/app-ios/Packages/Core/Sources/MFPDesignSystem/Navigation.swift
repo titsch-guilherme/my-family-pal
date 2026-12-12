@@ -1,0 +1,312 @@
+import SwiftUI
+
+// TabBar, NavigationRail (rail e gaveta), TopBar e o seletor de seção como os protótipos aprovados desenham
+// (05-design/design-system/componentes/3-aprovado/<Nome>, mfp-components.css), no lugar da barra de abas e da barra de
+// navegação do sistema (decisão do responsável, 2026-12-11: "seguir o protótipo").
+
+/// Um item da navegação principal: destino (ou "Mais") com ícone de traço, par do módulo e selo.
+public struct MfpNavItem: Identifiable, Sendable {
+    public let id: String
+    public let label: String
+    public let glyph: String
+    public let module: MfpModule?
+    /// Número do selo (só falha que exige ação) e o texto do leitor de tela ("1 convite falhou").
+    public let badge: Int?
+    public let badgeLabel: String?
+
+    public init(id: String, label: String, glyph: String, module: MfpModule? = nil, badge: Int? = nil, badgeLabel: String? = nil) {
+        self.id = id; self.label = label; self.glyph = glyph; self.module = module; self.badge = badge; self.badgeLabel = badgeLabel
+    }
+}
+
+/// Ícone do item com a pílula (56 × 30 na barra, 56 × 32 no rail) e o selo.
+private struct NavIcon: View {
+    let item: MfpNavItem
+    let active: Bool
+    let pillHeight: CGFloat
+    let pill: Bool
+
+    var body: some View {
+        StrokeGlyph(item.glyph, lineWidth: active ? 2.4 : 1.8)
+            .frame(width: 24, height: 24)
+            .foregroundStyle(active ? (item.module?.foreground ?? MfpColor.textPrimary) : MfpColor.textSecondary)
+            .frame(width: pill ? 56 : 24, height: pill ? pillHeight : 24)
+            .background(active && pill ? (item.module?.background ?? MfpColor.bgSubtle) : .clear, in: .capsule)
+            .overlay(alignment: .topTrailing) {
+                if let badge = item.badge {
+                    Text("\(badge)")
+                        .font(MfpFont.sans(10, .caption2, .bold))
+                        .foregroundStyle(MfpColor.bgSurface)
+                        .padding(.horizontal, 4)
+                        .frame(minWidth: 16, minHeight: 16)
+                        .background(MfpColor.dangerFg, in: .capsule)
+                        .offset(x: pill ? -8 : 10, y: pill ? 2 : -6)
+                }
+            }
+            .accessibilityHidden(true)
+    }
+}
+
+private extension MfpNavItem {
+    var accessibilityText: String { badgeLabel.map { "\(label), \($0)" } ?? label }
+}
+
+/// TabBar (`compact`): `bg-surface` com linha superior, 6/4 pt de respiro mais a área segura, itens de 52 pt, rótulo
+/// 12 pt (700 no ativo). Até cinco itens.
+public struct MfpTabBar: View {
+    let items: [MfpNavItem]
+    let selected: String?
+    let label: String
+    let onSelect: (MfpNavItem) -> Void
+
+    public init(items: [MfpNavItem], selected: String?, label: String, onSelect: @escaping (MfpNavItem) -> Void) {
+        self.items = items; self.selected = selected; self.label = label; self.onSelect = onSelect
+    }
+
+    public var body: some View {
+        HStack(spacing: 0) {
+            ForEach(items) { item in
+                let active = item.id == selected
+                Button { onSelect(item) } label: {
+                    VStack(spacing: 3) {
+                        NavIcon(item: item, active: active, pillHeight: 30, pill: true)
+                        Text(item.label)
+                            .font(MfpFont.sans(12, .caption, active ? .bold : .medium))
+                            .foregroundStyle(active ? MfpColor.textPrimary : MfpColor.textSecondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(1)
+                    }
+                    .padding(.vertical, 4)
+                    .padding(.horizontal, 2)
+                    .frame(maxWidth: .infinity, minHeight: 52)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(item.accessibilityText)
+                .accessibilityAddTraits(active ? [.isSelected, .isButton] : .isButton)
+                // Fonte grande: segurar mostra o rótulo ampliado (RF-APP-NAV-004).
+                .accessibilityShowsLargeContentViewer { Text(item.label) }
+            }
+        }
+        .padding(.horizontal, 4)
+        .padding(.top, 6)
+        .padding(.bottom, 6)
+        .background(alignment: .top) {
+            MfpColor.bgSurface.ignoresSafeArea(edges: .bottom)
+                .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+    }
+}
+
+/// NavigationRail (`medium`/`expanded`, 80 pt, ícone sobre rótulo, itens de 60 pt) e gaveta permanente (`expanded`
+/// = true: `large`/`xlarge`, 320 pt, ícone ao lado do rótulo 15 pt, linha de 56 pt com a pílula do módulo). Na gaveta
+/// as seções do destino atual podem aparecer abaixo dele.
+public struct MfpNavRail: View {
+    public struct Section: Identifiable, Sendable {
+        public let id: String
+        public let label: String
+        public let selected: Bool
+        public init(id: String, label: String, selected: Bool) { self.id = id; self.label = label; self.selected = selected }
+    }
+
+    let items: [MfpNavItem]
+    let selected: String?
+    let expanded: Bool
+    let label: String
+    let sections: [Section]
+    let onSelect: (MfpNavItem) -> Void
+    let onSelectSection: (Section) -> Void
+
+    public init(items: [MfpNavItem], selected: String?, expanded: Bool, label: String, sections: [Section] = [],
+                onSelect: @escaping (MfpNavItem) -> Void, onSelectSection: @escaping (Section) -> Void = { _ in }) {
+        self.items = items; self.selected = selected; self.expanded = expanded; self.label = label; self.sections = sections
+        self.onSelect = onSelect; self.onSelectSection = onSelectSection
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s1) {
+            ForEach(items) { item in
+                let active = item.id == selected
+                Button { onSelect(item) } label: { row(item, active: active) }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(item.accessibilityText)
+                    .accessibilityAddTraits(active ? [.isSelected, .isButton] : .isButton)
+                if expanded && active {
+                    ForEach(sections) { section in
+                        Button { onSelectSection(section) } label: {
+                            Text(section.label)
+                                .font(MfpFont.sans(14, .subheadline, section.selected ? .bold : .medium))
+                                .foregroundStyle(section.selected ? MfpColor.textPrimary : MfpColor.textSecondary)
+                                .padding(.leading, 52)
+                                .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                                .contentShape(.rect)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(section.selected ? [.isSelected, .isButton] : .isButton)
+                    }
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, MfpSpace.s3)
+        .padding(.horizontal, expanded ? MfpSpace.s3 : 0)
+        .frame(width: expanded ? 320 : 80)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .background(MfpColor.bgSurface.ignoresSafeArea())
+        .overlay(alignment: .trailing) { Rectangle().fill(MfpColor.borderDefault).frame(width: 1).ignoresSafeArea() }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+    }
+
+    @ViewBuilder private func row(_ item: MfpNavItem, active: Bool) -> some View {
+        if expanded {
+            HStack(spacing: MfpSpace.s3) {
+                NavIcon(item: item, active: active, pillHeight: 32, pill: false)
+                Text(item.label).font(MfpFont.sans(15, .body, active ? .bold : .medium)).lineLimit(1)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(active ? (item.module?.foreground ?? MfpColor.textPrimary) : MfpColor.textSecondary)
+            .padding(.horizontal, MfpSpace.s4)
+            .frame(minHeight: 56)
+            .background(active ? (item.module?.background ?? MfpColor.bgSubtle) : .clear, in: .capsule)
+            .contentShape(.capsule)
+        } else {
+            VStack(spacing: 3) {
+                NavIcon(item: item, active: active, pillHeight: 32, pill: true)
+                Text(item.label)
+                    .font(MfpFont.sans(12, .caption, active ? .bold : .medium))
+                    .foregroundStyle(active ? MfpColor.textPrimary : MfpColor.textSecondary)
+                    .lineLimit(1)
+            }
+            .frame(maxWidth: .infinity, minHeight: 60)
+            .contentShape(.rect)
+        }
+    }
+}
+
+/// TopBar (`mfp-top-bar`): voltar em IconButton de contorno, título em Fraunces (22 pt; 28 pt com `large`, telas
+/// raiz), sobrelinha e subtítulo opcionais e ações à direita; `bg-app`, 64 pt de altura mínima, margem 16 (24 a partir
+/// de 600 pt). O título é cabeçalho para o VoiceOver.
+public struct MfpTopBar<Actions: View>: View {
+    let title: String
+    let overline: String?
+    let subtitle: String?
+    let large: Bool
+    let backLabel: String?
+    let onBack: (() -> Void)?
+    let actions: Actions
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    public init(_ title: String, overline: String? = nil, subtitle: String? = nil, large: Bool = false, backLabel: String? = nil,
+                onBack: (() -> Void)? = nil, @ViewBuilder actions: () -> Actions = { EmptyView() }) {
+        self.title = title; self.overline = overline; self.subtitle = subtitle; self.large = large
+        self.backLabel = backLabel; self.onBack = onBack; self.actions = actions()
+    }
+
+    public var body: some View {
+        HStack(spacing: MfpSpace.s2) {
+            if let onBack {
+                Button(action: onBack) { MfpChevron(back: true) }
+                    .buttonStyle(.mfpIconOutline)
+                    .accessibilityLabel(backLabel ?? "Voltar")
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                if let overline { Text(overline).font(MfpFont.sans(13, .footnote, .medium)).foregroundStyle(MfpColor.textSecondary) }
+                Text(title)
+                    .font(large ? MfpFont.h1 : MfpFont.h2)
+                    .foregroundStyle(MfpColor.textPrimary)
+                    .lineLimit(large ? 2 : 1)
+                    .mfpLineHeight(large ? 1.15 : 1.2, size: large ? 28 : 22, serif: true)
+                    .accessibilityAddTraits(.isHeader)
+                if let subtitle { Text(subtitle).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary).padding(.top, 2) }
+            }
+            Spacer(minLength: 0)
+            HStack(spacing: MfpSpace.s1) { actions }
+        }
+        .padding(.horizontal, sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4)
+        .padding(.vertical, MfpSpace.s2)
+        .frame(minHeight: 64)
+        .background(MfpColor.bgApp)
+    }
+}
+
+private struct MfpTopBarModifier<Actions: View>: ViewModifier {
+    let title: String
+    let overline: String?
+    let subtitle: String?
+    let large: Bool
+    let back: Bool
+    let backLabel: String
+    let actions: Actions
+    @Environment(\.dismiss) private var dismiss
+
+    func body(content: Content) -> some View {
+        content
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                MfpTopBar(title, overline: overline, subtitle: subtitle, large: large, backLabel: backLabel,
+                          onBack: back ? { dismiss() } : nil) { actions }
+            }
+            .background(MfpColor.bgApp)
+            #if os(iOS)
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
+            .navigationTitle(title)
+    }
+}
+
+extension View {
+    /// Puts the prototype's TopBar on a screen in place of the system navigation bar (iOS follows the prototype):
+    /// `back` shows the outline back button, which pops the stack or closes the cover; `large` for root screens.
+    public func mfpTopBar<Actions: View>(_ title: String, overline: String? = nil, subtitle: String? = nil, large: Bool = false,
+                                         back: Bool = true, backLabel: String = "Voltar",
+                                         @ViewBuilder actions: () -> Actions = { EmptyView() }) -> some View {
+        modifier(MfpTopBarModifier(title: title, overline: overline, subtitle: subtitle, large: large, back: back, backLabel: backLabel,
+                                   actions: actions()))
+    }
+}
+
+/// SegmentedControl, variante navegação (`mfp-segmented`): seções de um destino no topo da tela raiz. Trilha
+/// `bg-subtle` em pílula com 4 pt de respiro; segmento de 40 pt (alvo de 48), 14 pt 500; selecionado em
+/// `action-secondary`, 700.
+public struct MfpSectionNav: View {
+    let label: String
+    let sections: [(label: String, selected: Bool)]
+    let onSelect: (Int) -> Void
+
+    public init(label: String, sections: [(label: String, selected: Bool)], onSelect: @escaping (Int) -> Void) {
+        self.label = label; self.sections = sections; self.onSelect = onSelect
+    }
+
+    public var body: some View {
+        HStack(spacing: 4) {
+            ForEach(Array(sections.enumerated()), id: \.offset) { index, section in
+                Button { onSelect(index) } label: {
+                    Text(section.label)
+                        .font(MfpFont.sans(14, .subheadline, section.selected ? .bold : .medium))
+                        .foregroundStyle(section.selected ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
+                        .lineLimit(1)
+                        .padding(.horizontal, MfpSpace.s4)
+                        .frame(maxWidth: .infinity, minHeight: 40)
+                        .background(section.selected ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
+                        .contentShape(.capsule)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(section.selected ? [.isSelected, .isButton] : .isButton)
+            }
+        }
+        .padding(4)
+        .background(MfpColor.bgSubtle, in: .capsule)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+    }
+}
+
+extension MfpGlyph {
+    /// "Mais" (RN-APP-NAV-002): reticências.
+    public static let more = "M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"
+    public static let arrowUp = "M12 19V5M5 12l7-7 7 7"
+    public static let arrowDown = "M12 5v14M19 12l-7 7-7-7"
+}

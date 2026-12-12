@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "[RF-IDF-FAMILIA-002][RF-IDF-CONVITE-003][RF-IDF-CONVITE-005] familia-admin"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente
+# Tela Familia · estado admin · como chegar: Aba Família, logado como administrador
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-familia-admin-compact

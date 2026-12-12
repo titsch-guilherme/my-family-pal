@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: "[RF-IDF-AUTH-011] termos"
+tags:
+  - identidade-e-familia
+  - and
+  - ios
+---
+# Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso
+# Tela Termos · estado primeiroAcesso · como chegar: Primeiro login de uma conta nova
+- runFlow:
+    file: ../../subflows/entrar.yaml
+    env:
+      PERSONA: nova
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-termos-compact

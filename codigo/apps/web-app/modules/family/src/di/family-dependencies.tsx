@@ -1,32 +1,48 @@
-// Composição do módulo: escolhe adaptadores (HTTP ou fake, pela flag `dev.fakeAdapters`) e cria os
-// casos de uso. Só esta camada conhece adapters e application ao mesmo tempo.
+// Composition of the module: picks the gateway (HTTP or fake, by the `dev.fakeAdapters` flag) and creates
+// the use cases. Only this layer knows adapters and application at the same time.
 
 import { useFlag } from '@mfp/web-config/react';
 import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { createFakeFamilyRepository } from '../adapters/outbound/fake-family-repository.ts';
-import { createHttpFamilyRepository } from '../adapters/outbound/http-family-repository.ts';
-import { createListFamilyMembers, type ListFamilyMembers } from '../application/list-family-members.ts';
-import type { FamilyRepository } from '../domain/family-repository.ts';
-
-export interface FamilyUseCases {
-  readonly listFamilyMembers: ListFamilyMembers;
-}
+import { createFakeFamilyGateway, createFakeStateFor, prototypeClock, type FakePersona } from '../adapters/outbound/fake-family-gateway.ts';
+import { createHttpFamilyGateway } from '../adapters/outbound/http-family-gateway.ts';
+import { createFamilyUseCases, type FamilyUseCases } from '../application/family-use-cases.ts';
+import type { FamilyGateway } from '../domain/family-gateway.ts';
 
 const FamilyContext = createContext<FamilyUseCases | null>(null);
 
-export function createFamilyUseCases(repository: FamilyRepository): FamilyUseCases {
-  return { listFamilyMembers: createListFamilyMembers({ repository }) };
+// One fake per page load, so /family and /invite see the same data with `dev.fakeAdapters`.
+let fake: FamilyGateway | undefined;
+const PERSONA_KEY = 'mfp.dev-fake.persona';
+
+/** `?persona=nova` on any page picks the dev persona for the tab (sessionStorage), as PERSONA_NOVA on Android. */
+function devPersona(): FakePersona {
+  try {
+    const asked = new URLSearchParams(globalThis.location?.search ?? '').get('persona');
+    if (asked === 'nova' || asked === 'admin') sessionStorage.setItem(PERSONA_KEY, asked);
+    return sessionStorage.getItem(PERSONA_KEY) === 'nova' ? 'nova' : 'admin';
+  } catch {
+    return 'admin';
+  }
 }
 
-/** Provider do módulo. `repository` permite injetar um fake em testes. */
-export function FamilyDependenciesProvider(props: { readonly repository?: FamilyRepository; readonly children?: ReactNode }) {
+const sharedFake = () => (fake ??= createFakeFamilyGateway(createFakeStateFor(devPersona(), prototypeClock()), 150));
+
+/**
+ * Provider of the module. `gateway` lets tests inject a fake; without it, a provider nested in another one
+ * reuses the outer use cases (the module mounts one provider per route tree).
+ */
+export function FamilyDependenciesProvider(props: { readonly gateway?: FamilyGateway; readonly children?: ReactNode }) {
+  const outer = useContext(FamilyContext);
   const http = useHttpClient('api');
   const useFake = useFlag('dev.fakeAdapters', false);
-  const { repository } = props;
+  const { gateway } = props;
   const useCases = useMemo(
-    () => createFamilyUseCases(repository ?? (useFake ? createFakeFamilyRepository() : createHttpFamilyRepository(http))),
-    [repository, useFake, http],
+    () =>
+      !gateway && outer
+        ? outer
+        : createFamilyUseCases(gateway ?? (useFake ? sharedFake() : createHttpFamilyGateway(http))),
+    [gateway, outer, useFake, http],
   );
   return <FamilyContext.Provider value={useCases}>{props.children}</FamilyContext.Provider>;
 }

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (pt-BR). Não edite à mão. -->
+<resources>
+    <string name="brand">My Family Pal</string>
+
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_retry">Tentar de novo</string>
+    <string name="common_you">%1$s (você)</string>
+
+    <string name="intro_continue">Continuar com Google</string>
+    <string name="intro_signing_in">Entrando…</string>
+    <string name="intro_invite_hint">Tem um convite? Abra o link recebido.</string>
+    <string name="intro_legal">Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade.</string>
+    <string name="intro_failed">Não foi possível entrar. Tente de novo.</string>
+    <string name="intro_expired">Sua sessão terminou. Entre de novo.</string>
+    <string name="intro_restricted_title">Ambiente restrito</string>
+    <string name="intro_restricted_body">Esta conta não foi convidada para o ambiente de desenvolvimento.</string>
+
+    <string name="start_loading">Abrindo sua conta</string>
+    <string name="start_error">Não foi possível abrir sua conta</string>
+
+    <string name="terms_hello">Olá, %1$s</string>
+    <string name="terms_title">Antes de começar</string>
+    <string name="terms_lead">Para criar sua conta, leia e aceite os Termos de Uso e a Política de Privacidade.</string>
+    <string name="terms_terms">Termos de Uso</string>
+    <string name="terms_policy">Política de Privacidade</string>
+    <string name="terms_version">Versão 1</string>
+    <string name="terms_pending">Os textos dos termos e da política estão a definir (PQ-051). Cada link abre o documento completo; o app registra a versão aceita e a data.</string>
+    <string name="terms_accept">Aceitar e criar conta</string>
+    <string name="terms_accepting">Criando conta…</string>
+    <string name="terms_refuse">Não aceito</string>
+    <string name="terms_refused_title">Conta não criada</string>
+    <string name="terms_refused_body">Sem aceitar os termos, não dá para usar o app. Você pode entrar de novo quando quiser.</string>
+    <string name="terms_back_to_start">Voltar ao início</string>
+    <string name="terms_error">Não foi possível criar a conta. Verifique a conexão e tente de novo.</string>
+
+    <string name="profile_title">Seu perfil</string>
+    <string name="profile_google_account">Conta Google</string>
+    <string name="profile_email">E-mail</string>
+    <string name="profile_family">Família</string>
+    <string name="profile_family_none">nenhuma ainda</string>
+    <string name="profile_no_family">Sem família</string>
+    <string name="profile_create_family">Criar sua família</string>
+    <string name="profile_sign_out">Sair da conta</string>
+    <string name="profile_sign_out_title">Sair da conta neste dispositivo?</string>
+    <string name="profile_sign_out_body">Você pode entrar de novo com a mesma conta Google quando quiser.</string>
+    <string name="profile_delete">Excluir conta</string>
+    <string name="profile_delete_title">Excluir sua conta?</string>
+    <string name="profile_delete_item1">Sua conta e os dados ligados a ela serão excluídos.</string>
+    <string name="profile_delete_item2">Você perde o acesso em todos os dispositivos e no assistente.</string>
+    <string name="profile_delete_item3">Não dá para desfazer.</string>
+    <string name="profile_delete_confirm">Excluir minha conta</string>
+    <string name="profile_reauth_title">Confirme que é você</string>
+    <string name="profile_reauth_body">Por segurança, entre de novo com a sua conta Google e repita a exclusão logo em seguida.</string>
+    <string name="profile_reauth_confirm">Entrar de novo</string>
+    <string name="profile_error">Não foi possível concluir. Verifique a conexão e tente de novo.</string>
+</resources>

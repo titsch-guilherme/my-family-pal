@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    "exactOptionalPropertyTypes": false
+  },
+  "include": ["bin", "envs", "lib", "aspects", "test"]
+}

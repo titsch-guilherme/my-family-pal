@@ -1,0 +1,47 @@
+# Document checks (ADR-0036, 07-devops/ci-cd). Linux runner, standard-library Python only, no secrets.
+# First workflow of the repository: it runs the same read-only checks the agents run locally, so a pull request
+# cannot reach its base with conflict markers or with specs, validation records or the text catalog out of sync.
+# Still to come from the planned ci-docs scope (.github/workflows/README.md): relative links and front matter.
+name: ci-docs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checagens:
+    name: checagens
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Conflict markers
+        run: python3 -I 07-devops/ci-cd/_ferramentas/verificar_merge.py marcadores
+      - name: Text catalog (generated files match the catalog)
+        if: always()
+        run: python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py verificar
+      - name: Implementation specs
+        if: always()
+        run: python3 -I 11-especificacoes/_ferramentas/especificacao.py verificar
+      - name: Validation records
+        if: always()
+        run: python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar
+
+  resultado:
+    name: resultado
+    if: always()
+    needs: [checagens]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report
+        run: |
+          echo "checagens: ${{ needs.checagens.result }}"
+          test "${{ needs.checagens.result }}" = "success"

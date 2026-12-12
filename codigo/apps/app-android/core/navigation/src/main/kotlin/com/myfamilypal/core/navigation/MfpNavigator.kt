@@ -6,6 +6,15 @@ import androidx.compose.runtime.staticCompositionLocalOf
 interface MfpNavigator {
     fun navigate(route: MfpRoute)
     fun back()
+
+    /** Troca a tela atual (fluxos de entrada: depois de criar a família, não se volta para "Criar"). */
+    fun replace(route: MfpRoute) {
+        back()
+        navigate(route)
+    }
+
+    /** Recomeça a pilha numa rota (após login, logout ou trocar de família). */
+    fun reset(route: MfpRoute) = replace(route)
 }
 
 object NoOpNavigator : MfpNavigator {

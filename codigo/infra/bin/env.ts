@@ -1,0 +1,110 @@
+// CDK app of one environment (07-devops/infra-como-codigo): `cdk deploy -c env=dev --all`.
+// The account id comes from `.env` (MFP_AWS_ACCOUNT_<ENV>) or the CLI profile; it is never committed.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { App, AspectPriority, Aspects, Tags } from 'aws-cdk-lib';
+import { RequiredTags } from '../aspects/required-tags.ts';
+import { validate, type EnvConfig } from '../envs/_schema.ts';
+import { ApiStack } from '../lib/api-stack.ts';
+import { DataStack } from '../lib/data-stack.ts';
+import { DnsStack } from '../lib/dns-stack.ts';
+import { EdgeStack } from '../lib/edge-stack.ts';
+import { IdentityStack } from '../lib/identity-stack.ts';
+import { MessagingStack } from '../lib/messaging-stack.ts';
+import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
+import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
+
+// Loads the repo `.env` (gitignored) without overriding what is already set.
+try {
+  for (const line of readFileSync(join(import.meta.dirname, '..', '..', '..', '.env'), 'utf8').split('\n')) {
+    const match = /^([A-Z0-9_]+)=(.*)$/.exec(line.trim());
+    const [, key, value] = match ?? [];
+    if (key && value !== undefined && !(key in process.env)) process.env[key] = value.replace(/^["']|["']$/g, '');
+  }
+} catch {
+  // No .env: the account comes from the CLI profile (CDK_DEFAULT_ACCOUNT).
+}
+
+const app = new App();
+const envName = app.node.tryGetContext('env') ?? 'dev';
+const configs: Record<string, () => Promise<EnvConfig>> = { dev: async () => (await import('../envs/dev.ts')).dev };
+const load = configs[envName];
+if (!load) throw new Error(`Unknown environment "${envName}".`);
+const config = validate(await load());
+const version = app.node.tryGetContext('version') ?? process.env.MFP_VERSION ?? 'local';
+
+const env = { account: config.account, region: config.region };
+const name = (layer: string) => `mfp-${config.name}-${layer}`;
+type Layer = 'edge' | 'data' | 'messaging' | 'identity' | 'api' | 'service';
+type Classification = 'public' | 'internal' | 'personal' | 'sensitive-health';
+const stack = <T extends object>(suffix: string, layer: Layer, component: string, classification: Classification, make: (id: string) => T): T => {
+  const created = make(name(suffix));
+  const scope = created as unknown as import('constructs').IConstruct;
+  Tags.of(scope).add('layer', layer);
+  Tags.of(scope).add('component', component);
+  Tags.of(scope).add('data-classification', classification);
+  return created;
+};
+
+const dns = stack('dns', 'edge', 'platform', 'public', (id) => new DnsStack(app, id, config, { env }));
+const data = stack('data', 'data', 'platform', 'personal', (id) => new DataStack(app, id, config, { env }));
+const messaging = stack('messaging', 'messaging', 'platform', 'internal', (id) => new MessagingStack(app, id, config, { env }));
+const svcData = stack('svc-identidade-familia-data', 'data', 'servico-identidade-familia', 'personal', (id) =>
+  new IdentidadeFamiliaDataStack(app, id, config, data.key, { env }),
+);
+const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
+  new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable }),
+);
+const api = stack('api', 'api', 'platform', 'internal', (id) =>
+  new ApiStack(app, id, config, { env, userPool: identity.userPool, clients: Object.values(identity.clients) }),
+);
+stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'personal', (id) =>
+  new IdentidadeFamiliaStack(app, id, config, {
+    env,
+    key: data.key,
+    writeTable: svcData.writeTable,
+    readTable: svcData.readTable,
+    bus: messaging.bus,
+    api: api.api,
+    authorizer: api.authorizer,
+    version,
+  }),
+);
+
+// The edge needs the zone delegated by the registrar (certificate by DNS): deployed with `-c edge=true` once it is.
+if (app.node.tryGetContext('edge') === 'true' || app.node.tryGetContext('edge') === true) {
+  const remotes = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'];
+  const base = { environment: config.name, apiBaseUrl: '', agentBaseUrl: '', telemetry: { sink: 'console', sampleRate: 0.1 } };
+  stack('edge', 'edge', 'platform', 'public', (id) =>
+    new EdgeStack(app, id, config, {
+      env,
+      zone: dns.zone,
+      api: api.api,
+      remotes,
+      runtimeConfig: {
+        // The waitlist service does not exist yet: the landing keeps its fake waitlist in dev.
+        landing: { ...base, auth: { mode: 'dev' }, remotes: {}, flags: { 'dev.fakeAdapters': config.name !== 'prod' } },
+        webApp: {
+          ...base,
+          auth: {
+            mode: 'cognito',
+            domain: identity.domainUrl,
+            clientId: identity.clients['web-app'].userPoolClientId,
+            redirectPath: '/app/auth/callback',
+            logoutPath: '/app/',
+            scopes: ['openid', 'email', 'profile'],
+            identityProvider: 'Google',
+          },
+          remotes: Object.fromEntries(remotes.map((id) => [id, `/app/remotes/${id}/mf-manifest.json`])),
+          flags: {},
+        },
+      },
+    }),
+  );
+}
+
+Tags.of(app).add('project', 'myfamilypal');
+Tags.of(app).add('env', config.name);
+Tags.of(app).add('managed-by', 'cdk');
+Tags.of(app).add('repo', 'myfamilypal');
+Aspects.of(app).add(new RequiredTags(), { priority: AspectPriority.READONLY });

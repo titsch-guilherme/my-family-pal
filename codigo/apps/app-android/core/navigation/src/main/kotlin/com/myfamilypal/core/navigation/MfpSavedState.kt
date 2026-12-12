@@ -7,22 +7,33 @@ import kotlinx.serialization.modules.polymorphic
 import kotlinx.serialization.modules.subclass
 
 /**
- * Configuração para salvar/restaurar a pilha (rotação, processo morto): registra todas as rotas
- * como subtipos de [NavKey]. Ao criar uma rota nova em [MfpRoute], registre-a aqui também.
+ * Todas as rotas como subtipos de [NavKey], para salvar/restaurar a pilha. Uma rota de [MfpRoute] fora desta lista
+ * derruba o app na primeira vez que a pilha é salva; `MfpSavedStateTest` confere a lista contra a classe selada.
  */
-val mfpSavedStateConfiguration = SavedStateConfiguration {
-    serializersModule = SerializersModule {
-        polymorphic(NavKey::class) {
-            subclass(MfpRoute.Home::class)
-            subclass(MfpRoute.Account::class)
-            subclass(MfpRoute.Family::class)
-            subclass(MfpRoute.Foods::class)
-            subclass(MfpRoute.Recipes::class)
-            subclass(MfpRoute.Menu::class)
-            subclass(MfpRoute.Workouts::class)
-            subclass(MfpRoute.Goals::class)
-            subclass(MfpRoute.Assistant::class)
-            subclass(MfpRoute.Invite::class)
-        }
+val mfpNavKeys = SerializersModule {
+    polymorphic(NavKey::class) {
+        subclass(MfpRoute.Home::class)
+        subclass(MfpRoute.Intro::class)
+        subclass(MfpRoute.AccountStart::class)
+        subclass(MfpRoute.AccountTerms::class)
+        subclass(MfpRoute.Account::class)
+        subclass(MfpRoute.Family::class)
+        subclass(MfpRoute.FamilyCreate::class)
+        subclass(MfpRoute.FamilyAdd::class)
+        subclass(MfpRoute.FamilyMember::class)
+        subclass(MfpRoute.Foods::class)
+        subclass(MfpRoute.Recipes::class)
+        subclass(MfpRoute.Menu::class)
+        subclass(MfpRoute.Workouts::class)
+        subclass(MfpRoute.Goals::class)
+        subclass(MfpRoute.Measurements::class)
+        subclass(MfpRoute.NavigationSettings::class)
+        subclass(MfpRoute.Assistant::class)
+        subclass(MfpRoute.Invite::class)
     }
+}
+
+/** Configuração para salvar/restaurar a pilha (rotação, processo morto). */
+val mfpSavedStateConfiguration = SavedStateConfiguration {
+    serializersModule = mfpNavKeys
 }

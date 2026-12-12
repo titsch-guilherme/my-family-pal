@@ -1,8 +1,8 @@
 ---
 id: ESP-DS-Checkbox-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Claude (thread Guilherme)
 componente_ds: Checkbox
 componente: web-app
 deriva_de: [05-design/design-system/componentes/3-aprovado/Checkbox]
@@ -28,6 +28,17 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Alvo:** `Checkbox` exportado por `@mfp/ui` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/Checkbox/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/Checkbox/preview.html)).
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-checkbox`: gap 12px · min-height 44px
+- `.mfp-checkbox__input`: width 100% · height 100% · margin 0
+- `.mfp-checkbox__box`: width 24px · height 24px · border 2px solid var(--mfp-border-control) · border-radius 7px
+- `.mfp-checkbox__text`: min-width 0
+- `.mfp-checkbox__label`: font 500 16px/1.35 "DM Sans"
+- `.mfp-checkbox__description`: font 400 13px/1.4 "DM Sans"
+- `.mfp-checkbox__error`: gap 6px · margin 0 · font 500 12px/1.45 "DM Sans"
+- `.mfp-checkbox--card`: width 100% · min-height 64px · padding 10px 16px · border 1.5px solid var(--mfp-border-default) · border-radius 16px
 
 ## 3. Quem depende
 
@@ -58,3 +69,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
+| 2026-12-08 | status a fazer → em implementação | Claude (thread Guilherme) |

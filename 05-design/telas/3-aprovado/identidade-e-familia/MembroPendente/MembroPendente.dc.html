@@ -46,7 +46,7 @@
     <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
       <section class="mfp-card">
         <div class="mfp-card__header">
-          <span class="mfp-avatar mfp-avatar--lg mfp-avatar--tone-3" aria-hidden="true">{{init}}</span>
+          <span class="{{avatarCls}}" aria-hidden="true">{{init}}</span>
           <span style="flex:1;min-width:0">
             <span class="mfp-text-title" style="display:block">{{name}}</span>
             <span class="mfp-text-body-sm mfp-text-secondary" style="display:block">{{meta}}</span>
@@ -69,7 +69,7 @@
         <h2 class="mfp-card__title">Convite</h2>
         <dl class="proto-facts" style="margin-top:10px">
           <dt>Situação</dt><dd>{{statusText}}</dd>
-          <dt>Link</dt><dd>my-family-pal.com/invite/{{token}}…</dd>
+          <dt>Link</dt><dd>enviado no convite (por segurança, não fica guardado)</dd>
           <dt>{{name}} verá</dt><dd>“Você aparecerá como {{name}}”</dd>
         </dl>
       </section>
@@ -186,12 +186,14 @@ class Component extends DCLogic {
       onState: (e) => { const v = e.target.value; this.setState({ state: v, rename: undefined, person: v === 'expirado' ? 'ana' : (v === 'valido' ? 'pedro' : who) }); },
       tbc: expired ? '': '',
       name: person.name, init: person.init, token: person.token,
+      // Mesma cor da lista da Família: Pedro tom 3, Ana tom 2.
+      avatarCls: 'mfp-avatar mfp-avatar--lg mfp-avatar--tone-' + (expired ? 2 : 3),
       expired,
       meta: expired ? 'Convite expirado · gere um novo' : 'Convite compartilhado · aguardando',
-      statusText: expired ? 'Expirou em 5 de dezembro' : 'Compartilhado em 6 de dezembro · vale até 13 de dezembro',
+      statusText: expired ? 'Expirou em 5 de dezembro' : 'Vale até 13 de dezembro',
       shareHref: keep('../Compartilhar/Compartilhar.dc.html?state=nativo'),
       primaryLabel: expired ? 'Gerar novo convite' : 'Compartilhar convite',
-      primaryHelp: expired ? 'Cria um novo link, válido por 7 dias, e abre o compartilhamento do celular.' : 'Envia o mesmo link de novo. A validade não muda.',
+      primaryHelp: expired ? 'Cria um novo link, válido por 7 dias.' : 'Envia o mesmo link de novo. A validade não muda.',
       isCancel: state === 'cancelar',
       isRename: state === 'corrigirNome',
       askCancel: () => this.setState({ state: 'cancelar', person: who }),

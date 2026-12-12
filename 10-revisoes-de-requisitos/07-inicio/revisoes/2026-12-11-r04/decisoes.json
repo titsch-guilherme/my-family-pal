@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "07-inicio",
+  "rodada": "2026-12-11-r04",
+  "gerado_em": "2026-12-11T11:26:56",
+  "exportado_em": "2026-12-11T16:44:36.055Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "CAP:resumo-do-dia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c282d0043fad2786",
+      "tipo": "CAP",
+      "id": "CAP-INI-RESUMO",
+      "titulo": "resumo-do-dia"
+    },
+    "RF:RF-INI-RESUMO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8e07b5107af6658e",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-001",
+      "titulo": "Saudação com o nome e a data"
+    },
+    "RF:RF-INI-RESUMO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a76d31d6775fb94c",
+      "tipo": "RF",
+      "id": "RF-INI-RESUMO-003",
+      "titulo": "Próxima refeição da família"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dd6ec2806665e71f",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ADR:ADR-0042": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9a65e9cabe7b5052",
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir"
+    }
+  }
+}

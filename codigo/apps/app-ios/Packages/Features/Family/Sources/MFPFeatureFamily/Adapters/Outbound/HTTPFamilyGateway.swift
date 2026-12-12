@@ -1,0 +1,174 @@
+import Foundation
+import MFPContracts
+import MFPNetworking
+
+/// Adaptador HTTP do [FamilyGateway] sobre `MFPNetworking`. Links de convite desta execução ficam só em memória.
+public actor HTTPFamilyGateway: FamilyGateway {
+    private let client: APIClient
+    private let encoder = JSONEncoder()
+
+    public init(client: APIClient) { self.client = client }
+
+    // MARK: Transporte
+
+    private func mapped<T>(_ block: () async throws -> T) async throws -> T {
+        do { return try await block() } catch let error as APIError { throw Self.domainError(error) }
+    }
+
+    static func domainError(_ error: APIError) -> FamilyError {
+        switch error {
+        case .problem(let p):
+            let kind: FamilyError.Kind = switch p.status {
+            case 401: .unauthorized
+            case 403: .forbidden
+            case 404: .notFound
+            case 409: .conflict
+            case 400, 422: .validation
+            default: .network
+            }
+            return FamilyError(kind, p.code)
+        case .unexpectedStatus(401): return FamilyError(.unauthorized)
+        case .unexpectedStatus(403): return FamilyError(.forbidden)
+        case .unexpectedStatus(404): return FamilyError(.notFound)
+        default: return FamilyError(.network)
+        }
+    }
+
+    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String] = [:]) async throws -> T {
+        try await mapped {
+            try await client.send(.query(path, queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+        }
+    }
+
+    @discardableResult
+    private func command(_ path: String, _ body: [String: String]) async throws -> Data {
+        let data = try encoder.encode(body)
+        return try await mapped { try await client.sendRaw(.command(path, body: data)) }
+    }
+
+    private func command<T: Decodable>(_ path: String, _ body: [String: String], as: T.Type) async throws -> T {
+        let data = try await command(path, body)
+        return try JSONDecoder().decode(T.self, from: data)
+    }
+
+    // MARK: Mapeamento (valores desconhecidos caem no padrão mais restritivo)
+
+    static func kind(_ v: String) -> MemberKind { v == "dependent" ? .dependent : .adult }
+    static func role(_ v: String?) -> MemberRole? { v == "admin" ? .admin : v == "member" ? .member : nil }
+    static func type(_ v: String?) -> InviteType { v == "link" ? .link : .join }
+    static func date(_ v: String) -> Date {
+        let withFraction = Date.ISO8601FormatStyle(includingFractionalSeconds: true)
+        return (try? withFraction.parse(v)) ?? (try? Date.ISO8601FormatStyle().parse(v)) ?? .distantPast
+    }
+
+    static func member(_ d: FamilyMemberDTO) -> MemberItem {
+        MemberItem(memberId: d.memberId, displayName: d.displayName, kind: kind(d.kind), role: role(d.role),
+                   status: d.status == "pending" ? .pending : .active, hasLinkedAccount: d.hasLinkedAccount ?? false,
+                   isGuardianOf: d.isGuardianOf ?? false)
+    }
+
+    private func link(_ d: InviteLinkDTO) -> InviteLink {
+        let link = InviteLink(inviteId: d.inviteId, memberId: d.memberId, type: Self.type(d.type), url: URL(string: d.url)!, expiresAt: Self.date(d.expiresAt))
+        return link
+    }
+
+    // MARK: Queries
+
+    public func getMyContext() async throws -> MyContext? {
+        do {
+            let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath)
+            let family = d.family.map { ContextFamily(familyId: $0.familyId, name: $0.name, memberId: $0.memberId, kind: Self.kind($0.kind), role: Self.role($0.role)) }
+            return MyContext(userId: d.userId, displayName: d.displayName, family: family)
+        } catch let e as FamilyError where e.kind == .notFound {
+            return nil
+        }
+    }
+
+    public func getFamily(_ familyId: String) async throws -> FamilySummary {
+        let d: FamilyDTO = try await query(FamilyContracts.getFamilyPath, ["familyId": familyId])
+        return FamilySummary(familyId: d.familyId, name: d.name, adminMemberIds: d.adminMemberIds ?? [], activeMemberCount: d.activeMemberCount ?? 0)
+    }
+
+    public func listMembers(_ familyId: String) async throws -> [MemberItem] {
+        var items: [MemberItem] = []
+        var next: String?
+        repeat {
+            var params = ["familyId": familyId, "limit": "100"]
+            if let next { params["nextToken"] = next }
+            let page: ListFamilyMembersResponse = try await query(FamilyContracts.listFamilyMembersPath, params)
+            items += page.items.filter { $0.status != "removed" }.map(Self.member)
+            next = page.nextToken
+        } while next != nil
+        return items
+    }
+
+    public func getMemberProfile(_ familyId: String, memberId: String) async throws -> MemberProfile {
+        let d: FamilyMemberDTO = try await query(FamilyContracts.getMemberProfilePath, ["familyId": familyId, "memberId": memberId])
+        return MemberProfile(member: Self.member(d), email: d.email)
+    }
+
+    public func listPendingInvites(_ familyId: String) async throws -> [PendingInvite] {
+        let d: ListPendingInvitesResponse = try await query(FamilyContracts.listPendingInvitesPath, ["familyId": familyId])
+        return d.items.map {
+            PendingInvite(inviteId: $0.inviteId, type: Self.type($0.type), targetMemberId: $0.targetMemberId, invitedName: $0.invitedName,
+                          state: $0.state == "open" ? .open : .expired, expiresAt: Self.date($0.expiresAt))
+        }
+    }
+
+    public func getInvitePreview(_ token: String) async throws -> InvitePreview {
+        let d: InvitePreviewDTO = try await query(FamilyContracts.getInvitePreviewPath, ["inviteToken": token])
+        guard d.state == "valid", let familyName = d.familyName, let inviter = d.inviterFirstName, let invited = d.invitedName else { return .unavailable }
+        return .valid(type: Self.type(d.type), familyName: familyName, inviterFirstName: inviter, invitedName: invited)
+    }
+
+    public func getInviteShareLink(_ familyId: String, inviteId: String) async throws -> URL {
+        let d: InviteShareLinkDTO = try await query(FamilyContracts.getInviteShareLinkPath, ["familyId": familyId, "inviteId": inviteId])
+        guard let url = URL(string: d.url) else { throw FamilyError(.network, "invalid-link") }
+        return url
+    }
+
+    // MARK: Commands
+
+    public func createFamily(name: String) async throws -> String {
+        try await command(FamilyContracts.createFamily, ["name": name], as: FamilyIdResult.self).familyId
+    }
+    public func renameFamily(_ familyId: String, name: String) async throws {
+        try await command(FamilyContracts.renameFamily, ["familyId": familyId, "name": name])
+    }
+    public func changeMemberRole(_ familyId: String, memberId: String, role: MemberRole) async throws {
+        try await command(FamilyContracts.changeMemberRole, ["familyId": familyId, "memberId": memberId, "role": role == .admin ? "admin" : "member"])
+    }
+    public func removeMember(_ familyId: String, memberId: String) async throws {
+        try await command(FamilyContracts.removeMember, ["familyId": familyId, "memberId": memberId])
+    }
+    public func leaveFamily(_ familyId: String) async throws { try await command(FamilyContracts.leaveFamily, ["familyId": familyId]) }
+    public func addDependent(_ familyId: String, displayName: String) async throws -> String {
+        try await command(FamilyContracts.addDependent, ["familyId": familyId, "displayName": displayName], as: MemberIdResult.self).memberId
+    }
+    public func updateMemberProfile(_ familyId: String, memberId: String, displayName: String) async throws {
+        try await command(FamilyContracts.updateMemberProfile, ["familyId": familyId, "memberId": memberId, "displayName": displayName])
+    }
+    public func unlinkAccount(_ familyId: String, memberId: String) async throws {
+        try await command(FamilyContracts.unlinkAccount, ["familyId": familyId, "memberId": memberId])
+    }
+    public func convertDependentToAdult(_ familyId: String, memberId: String) async throws {
+        try await command(FamilyContracts.convertDependentToAdult, ["familyId": familyId, "memberId": memberId])
+    }
+    public func createInvite(_ familyId: String, invitedName: String) async throws -> InviteLink {
+        link(try await command(FamilyContracts.createInvite, ["familyId": familyId, "invitedName": invitedName], as: InviteLinkDTO.self))
+    }
+    public func renewInvite(_ familyId: String, memberId: String) async throws -> InviteLink {
+        link(try await command(FamilyContracts.renewInvite, ["familyId": familyId, "memberId": memberId], as: InviteLinkDTO.self))
+    }
+    public func createAccountLinkInvite(_ familyId: String, memberId: String) async throws -> InviteLink {
+        link(try await command(FamilyContracts.createAccountLinkInvite, ["familyId": familyId, "memberId": memberId], as: InviteLinkDTO.self))
+    }
+    public func revokeInvite(_ familyId: String, inviteId: String) async throws {
+        try await command(FamilyContracts.revokeInvite, ["familyId": familyId, "inviteId": inviteId])
+    }
+    public func acceptInvite(token: String) async throws { try await command(FamilyContracts.acceptInvite, ["inviteToken": token]) }
+    public func registerUserAccount(termsVersion: String) async throws {
+        try await command(FamilyContracts.registerUserAccount, ["termsVersion": termsVersion])
+    }
+    public func deleteUserAccount() async throws { try await command(FamilyContracts.deleteUserAccount, [:]) }
+}
