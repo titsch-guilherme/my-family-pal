@@ -1,0 +1,91 @@
+import Foundation
+
+/// Erro de uma chamada ao serviço de saúde.
+public struct WorkoutsError: Error, Equatable, Sendable {
+    public enum Kind: Sendable, Equatable { case validation, forbidden, notFound, conflict, network }
+    public let kind: Kind
+    public let code: String?
+    public init(_ kind: Kind, _ code: String? = nil) { self.kind = kind; self.code = code }
+}
+
+/// Item de "Meus treinos" (QRY-ListWorkouts).
+public struct WorkoutSummary: Sendable, Equatable, Identifiable {
+    public let id: String
+    public let name: String
+    public let exerciseCount: Int
+    public let estimatedMinutes: Int
+    public let lastSessionAt: Date?
+    public let inActivePlan: Bool
+    public let focus: [MuscleRegion]
+    public init(id: String, name: String, exerciseCount: Int, estimatedMinutes: Int, lastSessionAt: Date?, inActivePlan: Bool, focus: [MuscleRegion]) {
+        self.id = id; self.name = name; self.exerciseCount = exerciseCount; self.estimatedMinutes = estimatedMinutes
+        self.lastSessionAt = lastSessionAt; self.inActivePlan = inActivePlan; self.focus = focus
+    }
+}
+
+/// Sessão em andamento de outro aparelho ou desta (resumo para "Treino em andamento").
+public struct OngoingSession: Sendable, Equatable {
+    public let sessionId: String
+    public let workoutName: String
+    public let exerciseIndex: Int
+    public let exerciseCount: Int
+    public let startedAt: Date
+}
+
+/// Opções do salvamento (RN-SAU-EXECUCAO-006): atualizar o treino com as mudanças de hoje, usar as cargas de hoje como
+/// alvo, ou (sessão livre) salvar como treino novo.
+public struct SaveOptions: Sendable, Equatable, Codable {
+    public var updateWorkout: Bool
+    public var useTodayLoads: Bool
+    public var newWorkoutName: String?
+    public init(updateWorkout: Bool = false, useTodayLoads: Bool = false, newWorkoutName: String? = nil) {
+        self.updateWorkout = updateWorkout; self.useTodayLoads = useTodayLoads; self.newWorkoutName = newWorkoutName
+    }
+}
+
+/// Porta de saída para o servico-saude (contratos `codigo/contratos/health`).
+public protocol WorkoutsGateway: Sendable {
+    func viewer() async throws -> Viewer
+    func members() async throws -> [HealthMember]
+    // Biblioteca
+    func exercises() async throws -> [Exercise]
+    func recentExerciseIds(memberId: String) async throws -> [String]
+    func createCustomExercise(_ e: Exercise) async throws -> Exercise
+    func updateCustomExercise(_ e: Exercise) async throws
+    func deleteCustomExercise(id: String) async throws
+    /// Quantos treinos da família usam o exercício ("Ele sai de 2 treinos").
+    func workoutsUsing(exerciseId: String) async throws -> Int
+    func history(memberId: String, exerciseId: String) async throws -> [ExerciseHistoryEntry]
+    // Treinos e plano
+    func workouts(memberId: String) async throws -> [Workout]
+    func saveWorkout(_ w: Workout) async throws
+    func deleteWorkout(id: String) async throws
+    func plan(memberId: String) async throws -> WorkoutPlan?
+    func savePlan(_ p: WorkoutPlan) async throws
+    func copyPlan(_ planId: String, to memberId: String) async throws
+    func copyWorkout(_ workoutId: String, to memberId: String) async throws
+    // Sessões
+    /// Idempotente por sessão: reenvio sem rede e retomada não duplicam (RN-SAU-EXECUCAO-010).
+    func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws
+    func discardSession(id: String) async throws
+}
+
+/// A sessão em andamento vive no aparelho (RN-SAU-EXECUCAO-010, ADR-0038): guardada a cada série e reaberta no mesmo
+/// ponto; sessões salvas sem rede esperam aqui para envio.
+public protocol SessionStore: Sendable {
+    func load(memberId: String) async -> WorkoutSession?
+    func save(_ s: WorkoutSession) async
+    func clear(memberId: String) async
+    func pendingUploads() async -> [WorkoutSession]
+    func enqueueUpload(_ s: WorkoutSession) async
+    func removeUpload(id: String) async
+}
+
+/// Avisos fora do app (ADR-0039): Live Activity (iOS) e aviso local do fim do descanso; som dos últimos 3 s.
+public protocol RestAlerts: Sendable {
+    /// Permissão de notificação (pedida na primeira sessão guiada, nunca antes).
+    func notificationsDecided() async -> Bool
+    func requestNotifications() async -> Bool
+    func sessionChanged(_ s: WorkoutSession, language: AppLanguage) async
+    func sessionEnded() async
+}

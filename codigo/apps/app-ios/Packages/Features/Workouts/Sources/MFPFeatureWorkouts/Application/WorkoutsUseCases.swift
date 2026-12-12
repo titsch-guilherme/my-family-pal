@@ -1,0 +1,255 @@
+import Foundation
+import MFPCommon
+
+/// Uma posição do plano na visão geral (RF-SAU-TREINO-010).
+public struct PlanDay: Sendable, Equatable, Identifiable {
+    public let position: Int
+    public let workout: Workout?
+    public let isNext: Bool
+    public let isSuggestedRest: Bool
+    public let isLast: Bool
+    public var id: Int { position }
+    public var isRest: Bool { workout == nil }
+}
+
+/// Tudo o que a aba Treinos mostra para um membro.
+public struct TrainingOverview: Sendable, Equatable {
+    public let member: HealthMember
+    public let members: [HealthMember]
+    public let viewer: Viewer
+    public let plan: WorkoutPlan?
+    public let days: [PlanDay]
+    public let workouts: [Workout]
+    /// Treinos fora do plano ("Outros treinos").
+    public let others: [Workout]
+    public let next: PlanDay?
+    public let ongoing: WorkoutSession?
+    public var isEmpty: Bool { workouts.isEmpty && plan == nil }
+}
+
+/// Casos de uso do módulo Treinos (uma intenção por método).
+public struct WorkoutsUseCases: Sendable {
+    public let gateway: any WorkoutsGateway
+    public let store: any SessionStore
+    public let alerts: any RestAlerts
+    public let clock: any MFPClock
+    public let ids: any IDGenerator
+    public init(gateway: any WorkoutsGateway, store: any SessionStore, alerts: any RestAlerts, clock: any MFPClock, ids: any IDGenerator) {
+        self.gateway = gateway; self.store = store; self.alerts = alerts; self.clock = clock; self.ids = ids
+    }
+
+    public var now: Date { clock.now }
+
+    // MARK: Biblioteca (RF-SAU-EXERCICIO-001 a -006)
+
+    public func search(_ query: String, filter: ExerciseRules.Filter, language: AppLanguage, memberId: String) async throws -> [Exercise] {
+        async let all = gateway.exercises()
+        async let recent = gateway.recentExerciseIds(memberId: memberId)
+        return ExerciseRules.search(try await all, query: query, filter: filter, language: language, recent: try await recent)
+    }
+
+    public func exercise(_ id: String) async throws -> Exercise {
+        guard let e = try await gateway.exercises().first(where: { $0.id == id }) else { throw WorkoutsError(.notFound) }
+        return e
+    }
+
+    public func swapSuggestions(for exercise: Exercise, language: AppLanguage) async throws -> [Exercise] {
+        ExerciseRules.swapSuggestions(for: exercise, in: try await gateway.exercises(), language: language)
+    }
+
+    /// Cria o personalizado da família (RF-SAU-EXERCICIO-003); nada é salvo sem nome ou tipo de registro.
+    public func createCustomExercise(name: String, primary: [MuscleGroup], secondary: [MuscleGroup] = [], equipment: Equipment,
+                                     logType: LogType?, createdBy: String) async throws -> Exercise {
+        let errors = ExerciseRules.validate(name: name, logType: logType, primary: primary, secondary: secondary)
+        guard errors.isEmpty, let logType else { throw WorkoutsError(.validation, errors.first.map { "\($0)" }) }
+        let e = Exercise(id: ids.uuid(), names: .init(name.trimmingCharacters(in: .whitespacesAndNewlines)), primary: primary,
+                         secondary: secondary, equipment: equipment, logType: logType, origin: .family, createdBy: createdBy)
+        return try await gateway.createCustomExercise(e)
+    }
+
+    /// "Duplicar como exercício da família" (RF-SAU-EXERCICIO-004 C03).
+    public func duplicateAsFamily(_ base: Exercise, language: AppLanguage, createdBy: String) async throws -> Exercise {
+        var e = base
+        e = Exercise(id: ids.uuid(), names: .init(base.name(language)), primary: e.primary, secondary: e.secondary, equipment: e.equipment,
+                     logType: e.logType, origin: .family, steps: .init(base.steps(language)), createdBy: createdBy)
+        return try await gateway.createCustomExercise(e)
+    }
+
+    public func renameCustomExercise(_ e: Exercise, to name: String, viewer: Viewer) async throws {
+        guard ExerciseRules.canEdit(e, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        guard ExerciseRules.validate(name: name, logType: e.logType, primary: e.primary, secondary: e.secondary).isEmpty else {
+            throw WorkoutsError(.validation, "name")
+        }
+        var updated = e
+        updated.names = .init(name.trimmingCharacters(in: .whitespacesAndNewlines))
+        try await gateway.updateCustomExercise(updated)
+    }
+
+    /// Quantos treinos perdem o exercício ao excluir (a confirmação simples diz o número).
+    public func deletionImpact(_ e: Exercise) async throws -> Int { try await gateway.workoutsUsing(exerciseId: e.id) }
+
+    public func deleteCustomExercise(_ e: Exercise, viewer: Viewer) async throws {
+        guard ExerciseRules.canEdit(e, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        try await gateway.deleteCustomExercise(id: e.id)
+    }
+
+    /// Histórico do membro no exercício (RF-SAU-EXERCICIO-005): outro adulto vê; dependente com conta vê só o próprio.
+    public func history(of member: HealthMember, exerciseId: String, viewer: Viewer) async throws -> [ExerciseHistoryEntry] {
+        guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        return try await gateway.history(memberId: member.id, exerciseId: exerciseId).sorted { $0.date > $1.date }
+    }
+
+    // MARK: Treinos e plano (RF-SAU-TREINO-001 a -016)
+
+    public func overview(memberId: String?) async throws -> TrainingOverview {
+        async let viewerTask = gateway.viewer()
+        async let membersTask = gateway.members()
+        let viewer = try await viewerTask
+        let members = WorkoutAccess.visibleMembers(try await membersTask, viewer: viewer)
+        let id = memberId ?? viewer.memberId
+        guard let member = members.first(where: { $0.id == id }) else { throw WorkoutsError(.forbidden) }
+        async let workoutsTask = gateway.workouts(memberId: id)
+        async let planTask = gateway.plan(memberId: id)
+        let workouts = try await workoutsTask
+        let plan = try await planTask
+        var days: [PlanDay] = []
+        var next: PlanDay?
+        if let plan, plan.isCycle {
+            let n = PlanRules.next(plan.cycle, lastDone: plan.lastDonePosition)
+            for (i, slot) in plan.cycle.enumerated() {
+                let w = slot.workoutId.flatMap { wid in workouts.first { $0.id == wid } }
+                let day = PlanDay(position: i, workout: w, isNext: n?.position == i, isSuggestedRest: n?.suggestedRests.contains(i) ?? false,
+                                  isLast: i == plan.cycle.count - 1)
+                if day.isNext { next = day }
+                days.append(day)
+            }
+        }
+        let inPlan = Set(plan?.cycle.compactMap(\.workoutId) ?? [])
+        let ongoing = await store.load(memberId: id)
+        return TrainingOverview(member: member, members: members, viewer: viewer, plan: plan, days: days, workouts: workouts,
+                                others: workouts.filter { !inPlan.contains($0.id) }, next: next,
+                                ongoing: ongoing?.state == .inProgress ? ongoing : nil)
+    }
+
+    public func summaries(memberId: String) async throws -> [WorkoutSummary] {
+        let plan = try await gateway.plan(memberId: memberId)
+        let inPlan = Set(plan?.cycle.compactMap(\.workoutId) ?? [])
+        return try await gateway.workouts(memberId: memberId).map {
+            WorkoutSummary(id: $0.id, name: $0.name, exerciseCount: $0.exerciseCount, estimatedMinutes: $0.estimatedMinutes,
+                           lastSessionAt: $0.lastSessionAt, inActivePlan: inPlan.contains($0.id), focus: WorkoutRules.focus($0.items))
+        }
+    }
+
+    /// Cria um treino (RF-SAU-TREINO-003): recusa sem exercício; dependente com conta só para o próprio perfil.
+    public func createWorkout(name: String, items: [WorkoutItem], for member: HealthMember, viewer: Viewer, manualMinutes: Int? = nil) async throws -> Workout {
+        guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        let errors = WorkoutRules.validate(name: name, items: items)
+        guard errors.isEmpty else { throw WorkoutsError(.validation, "\(errors[0])") }
+        let w = Workout(id: ids.uuid(), memberId: member.id, name: name.trimmingCharacters(in: .whitespacesAndNewlines), manualMinutes: manualMinutes,
+                        items: items, createdBy: member.id == viewer.memberId ? nil : viewer.memberId)
+        try await gateway.saveWorkout(w)
+        return w
+    }
+
+    /// Salva alterações do treino (RF-SAU-TREINO-004, -011 a -015); sessões registradas não mudam.
+    public func updateWorkout(_ w: Workout, member: HealthMember, viewer: Viewer) async throws {
+        guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        guard WorkoutRules.validate(name: w.name, items: w.items).isEmpty else { throw WorkoutsError(.validation) }
+        try await gateway.saveWorkout(w)
+    }
+
+    /// Excluir o treino tira-o do plano e mantém as sessões (RF-SAU-TREINO-005).
+    public func deleteWorkout(_ w: Workout, member: HealthMember, viewer: Viewer) async throws {
+        guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        try await gateway.deleteWorkout(id: w.id)
+    }
+
+    public func savePlan(_ p: WorkoutPlan, member: HealthMember, viewer: Viewer) async throws {
+        guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        if p.isCycle, !PlanRules.validate(name: p.name, cycle: p.cycle).isEmpty { throw WorkoutsError(.validation) }
+        try await gateway.savePlan(p)
+    }
+
+    /// "Copiar para…" (RF-SAU-TREINO-016): só para destinos permitidos.
+    public func copyPlan(_ p: WorkoutPlan, to target: HealthMember, viewer: Viewer, members: [HealthMember]) async throws {
+        guard WorkoutAccess.copyTargets(members, viewer: viewer, source: p.memberId).contains(target) else { throw WorkoutsError(.forbidden) }
+        try await gateway.copyPlan(p.id, to: target.id)
+    }
+
+    public func copyWorkout(_ w: Workout, to target: HealthMember, viewer: Viewer, members: [HealthMember]) async throws {
+        guard WorkoutAccess.copyTargets(members, viewer: viewer, source: w.memberId).contains(target) else { throw WorkoutsError(.forbidden) }
+        try await gateway.copyWorkout(w.id, to: target.id)
+    }
+
+    // MARK: Execução (RF-SAU-EXECUCAO-001 a -010)
+
+    /// Sessão em andamento do membro guardada no aparelho (para "Continuar a sessão" ou retomar).
+    public func ongoing(memberId: String) async -> WorkoutSession? {
+        let s = await store.load(memberId: memberId)
+        return s?.state == .inProgress ? s : nil
+    }
+
+    /// Inicia a sessão (RF-SAU-EXECUCAO-001): de um treino ou livre; recusa se já há uma em andamento do mesmo membro.
+    public func start(workout: Workout?, member: HealthMember, viewer: Viewer, freeName: String, replacing: Bool = false) async throws -> WorkoutSession {
+        guard WorkoutAccess.canManage(member, viewer: viewer) else { throw WorkoutsError(.forbidden) }
+        if let existing = await ongoing(memberId: member.id) {
+            guard replacing else { throw WorkoutsError(.conflict, existing.id) }
+            await store.clear(memberId: member.id)
+        }
+        var history: [String: [ExerciseHistoryEntry]] = [:]
+        for item in workout?.items ?? [] where history[item.exercise.id] == nil {
+            history[item.exercise.id] = (try? await gateway.history(memberId: member.id, exerciseId: item.exercise.id)) ?? []
+        }
+        let s = SessionRules.start(id: ids.uuid(), workout: workout, memberId: member.id, recordedBy: viewer.memberId, at: now,
+                                   freeName: freeName, history: history)
+        await store.save(s)
+        return s
+    }
+
+    /// Guarda a sessão no aparelho a cada mudança (RN-SAU-EXECUCAO-010) e atualiza a Live Activity.
+    public func persist(_ s: WorkoutSession, language: AppLanguage) async {
+        await store.save(s)
+        await alerts.sessionChanged(s, language: language)
+    }
+
+    public func historyForSwap(memberId: String, exerciseId: String) async -> [ExerciseHistoryEntry] {
+        (try? await gateway.history(memberId: memberId, exerciseId: exerciseId)) ?? []
+    }
+
+    public enum SaveResult: Sendable, Equatable { case saved, savedOffline }
+
+    /// Salva a sessão (RF-SAU-EXECUCAO-008): exige ao menos uma série feita; sem rede, fica "Não sincronizada" no
+    /// aparelho e é enviada depois sem duplicar (RF-SAU-EXECUCAO-009).
+    public func save(_ s: WorkoutSession, options: SaveOptions = .init()) async throws -> SaveResult {
+        guard s.canSave else { throw WorkoutsError(.validation, "no-sets") }
+        var done = s
+        done.state = .completed
+        done.endedAt = done.endedAt ?? now
+        done.rest = nil
+        await store.clear(memberId: s.memberId)
+        await alerts.sessionEnded()
+        do {
+            try await gateway.finishSession(done, options: options)
+            return .saved
+        } catch let e as WorkoutsError where e.kind == .network {
+            done.synced = false
+            done.pendingOptions = options
+            await store.enqueueUpload(done)
+            return .savedOffline
+        }
+    }
+
+    /// Reenvia o que ficou sem rede (idempotente por sessão).
+    public func syncPending() async {
+        for s in await store.pendingUploads() {
+            if (try? await gateway.finishSession(s, options: s.pendingOptions ?? .init())) != nil { await store.removeUpload(id: s.id) }
+        }
+    }
+
+    /// Descartar: nada fica e o plano não avança (RF-SAU-EXECUCAO-008 C04).
+    public func discard(_ s: WorkoutSession) async {
+        await store.clear(memberId: s.memberId)
+        await alerts.sessionEnded()
+        try? await gateway.discardSession(id: s.id)
+    }
+}

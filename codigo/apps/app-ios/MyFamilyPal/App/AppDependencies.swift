@@ -62,7 +62,7 @@ final class AppDependencies {
         foods = FoodsModule()
         recipes = RecipesModule()
         menu = MenuModule()
-        workouts = WorkoutsModule()
+        workouts = useFakes ? .fake() : WorkoutsModule(client: apiClient)
         goals = GoalsModule()
         assistant = AssistantModule()
     }
