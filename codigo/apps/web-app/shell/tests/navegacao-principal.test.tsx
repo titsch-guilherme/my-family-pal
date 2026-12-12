@@ -298,7 +298,7 @@ describe('RF-APP-NAV-010 Ordem configurável', () => {
 
 describe('RF-APP-NAV-008 Mesma navegação para o dependente', () => {
   it('[RF-APP-NAV-008] C01 a dependente com conta vinculada vê os mesmos cinco destinos, na mesma ordem', async () => {
-    await renderShell('/home', 390, { subject: 'dependent-lia', name: 'Lia', email: 'lia@exemplo.com' });
+    await renderShell('/home', 390, { subject: 'dependent-lia', name: 'Lia', email: 'lia@example.test' });
     await screen.findByRole('heading', { name: 'Hoje' });
     expect(labels()).toEqual(['Início', 'Alimentação', 'Saúde', 'Assistente', 'Família']);
   });

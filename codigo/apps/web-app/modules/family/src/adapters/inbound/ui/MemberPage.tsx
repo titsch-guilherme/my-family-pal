@@ -370,7 +370,7 @@ function AdultProfile({ viewer, family, members, profile, confirm, closeDialog }
   // Preferências do próprio perfil: Personalizar navegação (RF-APP-NAV-010, APP-P-07), depois das ações da conta
   // (o protótipo PerfilAdulto, anterior à navegação configurável, termina em "Excluir conta").
   const preferences = own ? (
-    <Link to={routes.navigation.customize()} className={listItemClass(false, 'mfp-card')}>
+    <Link to={routes.navigation.customize()} className={listItemClass()}>
       <ListItemContent title={t.navigation.customize} chevron />
     </Link>
   ) : null;
