@@ -256,6 +256,8 @@
     <string name="session_set_of_total">Set %1$s of %2$s</string>
     <string name="session_rest_remaining">Rest: %1$s</string>
     <string name="session_rest_done_notification">Rest\'s over: set %1$s of %2$s</string>
+    <string name="session_edit_set_n">Fix set %1$s</string>
+    <string name="session_set_removed">Set %1$s removed</string>
     <string name="session_swap_today">Swap for today only</string>
     <string name="session_swap_today_help">The workout doesn\'t change unless you choose to when saving</string>
     <string name="session_add_after">Add exercise after this one</string>

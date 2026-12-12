@@ -258,6 +258,8 @@ enum T {
     static func sessionSetOfTotal(_ n: Int, _ total: Int) -> String { pick("Série \(n) de \(total)", "Set \(n) of \(total)") }
     static func sessionRestRemaining(_ time: String) -> String { pick("Descanso: \(time)", "Rest: \(time)") }
     static func sessionRestDoneNotification(_ n: Int, _ name: String) -> String { pick("Descanso acabou: série \(n) de \(name)", "Rest's over: set \(n) of \(name)") }
+    static func sessionEditSetN(_ n: Int) -> String { pick("Corrigir série \(n)", "Fix set \(n)") }
+    static func sessionSetRemoved(_ n: Int) -> String { pick("Série \(n) removida", "Set \(n) removed") }
     static var sessionSwapToday: String { pick("Trocar só hoje", "Swap for today only") }
     static var sessionSwapTodayHelp: String { pick("O treino não muda, a menos que você escolha ao salvar", "The workout doesn't change unless you choose to when saving") }
     static var sessionAddAfter: String { pick("Adicionar exercício depois deste", "Add exercise after this one") }

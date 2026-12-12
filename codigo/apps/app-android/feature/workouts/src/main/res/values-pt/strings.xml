@@ -256,6 +256,8 @@
     <string name="session_set_of_total">Série %1$s de %2$s</string>
     <string name="session_rest_remaining">Descanso: %1$s</string>
     <string name="session_rest_done_notification">Descanso acabou: série %1$s de %2$s</string>
+    <string name="session_edit_set_n">Corrigir série %1$s</string>
+    <string name="session_set_removed">Série %1$s removida</string>
     <string name="session_swap_today">Trocar só hoje</string>
     <string name="session_swap_today_help">O treino não muda, a menos que você escolha ao salvar</string>
     <string name="session_add_after">Adicionar exercício depois deste</string>

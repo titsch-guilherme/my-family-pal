@@ -6436,6 +6436,32 @@
       ],
       "nota": "Notificação no fim do descanso, fora do app (só mobile, ADR-0039)."
     },
+    "session.editSetN": {
+      "en-US": "Fix set {n}",
+      "pt-BR": "Corrigir série {n}",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Nome acessível da série já feita: abre a correção (RF-SAU-EXECUCAO-002)."
+    },
+    "session.setRemoved": {
+      "en-US": "Set {n} removed",
+      "pt-BR": "Série {n} removida",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Snackbar com \"Desfazer\" ao remover uma série não feita (RF-SAU-EXECUCAO-003)."
+    },
     "session.swapToday": {
       "en-US": "Swap for today only",
       "pt-BR": "Trocar só hoje",
