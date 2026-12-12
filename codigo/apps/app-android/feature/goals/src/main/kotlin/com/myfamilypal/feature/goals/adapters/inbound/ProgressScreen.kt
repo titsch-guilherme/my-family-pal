@@ -353,13 +353,16 @@ private fun Entries(vm: ProgressViewModel, s: HealthSnapshot, history: List<Prog
     val all by vm.allEntries.collectAsStateWithLifecycle()
     val editable = history.firstOrNull()?.let { vm.canEditEntries(it.memberId) } == true
     SectionTitle(stringResource(R.string.progress_entries))
-    val shown = if (all) history else history.take(5)
+    val justRecorded by vm.justRecorded.collectAsStateWithLifecycle()
+    // The 4 latest entries and, below them, the goal's starting entry (Progresso `objetivo`, `registrado`).
+    val start = goal?.initialEntryId?.let { id -> history.firstOrNull { it.id == id } }
+    val shown = if (all) history else history.filter { it != start }.take(ENTRIES_SHOWN) + listOfNotNull(start)
     MfpDividedList(
         items = shown.map { e ->
             {
                 MfpListItem(
                     title = formatValue(e.metric, e.value, loc),
-                    meta = entryMeta(e, s, goal, history.size),
+                    meta = entryMeta(e, s, goal, history.size, today = e.id == justRecorded && e.date == s.today),
                     chevron = editable,
                     onClick = if (editable) ({ vm.openEntry(e.id) }) else null,
                     divided = true,
@@ -367,13 +370,15 @@ private fun Entries(vm: ProgressViewModel, s: HealthSnapshot, history: List<Prog
             }
         },
     )
-    if (!all && history.size > 5) StartTextButton(stringResource(R.string.progress_view_all_entries, history.size.toString()), vm::showAllEntries)
+    if (!all && history.size > shown.size) StartTextButton(stringResource(R.string.progress_view_all_entries, history.size.toString()), vm::showAllEntries)
 }
 
+private const val ENTRIES_SHOWN = 4
+
 @Composable
-private fun entryMeta(e: ProgressEntry, s: HealthSnapshot, goal: Goal?, count: Int): String {
+private fun entryMeta(e: ProgressEntry, s: HealthSnapshot, goal: Goal?, count: Int, today: Boolean = false): String {
     val loc = locale()
-    val parts = mutableListOf(shortDate(e.date, loc))
+    val parts = mutableListOf(if (today) stringResource(R.string.progress_today, shortDate(e.date, loc)) else shortDate(e.date, loc))
     if (e.authorId != e.memberId) {
         parts += if (e.authorId == s.viewerId) stringResource(R.string.progress_recorded_by_you)
         else stringResource(R.string.progress_recorded_by, s.member(e.authorId)?.name ?: "")

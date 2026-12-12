@@ -69,6 +69,10 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
     private val _allEntries = MutableStateFlow(false)
     val allEntries: StateFlow<Boolean> = _allEntries.asStateFlow()
 
+    /** The entry recorded in this visit: its row reads "Hoje, 8 dez" while the screen is open (Progresso `registrado`). */
+    private val _justRecorded = MutableStateFlow<String?>(null)
+    val justRecorded: StateFlow<String?> = _justRecorded.asStateFlow()
+
     fun startGoal(goalId: String, memberId: String?) {
         if (started) return
         started = true
@@ -180,11 +184,13 @@ class ProgressViewModel @Inject constructor(useCases: HealthUseCases) : HealthVi
             return
         }
         val metric = metric(s)
+        val before = s.history(member(s).id, metric).map { it.id }.toSet()
         act(
             block = { useCases.recordProgress(RecordProgressCommand(member(s).id, metric, value!!, sheet.form.date, sheet.form.note)) },
             onSuccess = {
                 _sheet.value = null
                 val after = ready() ?: return@act
+                _justRecorded.value = after.history(member(after).id, metric).firstOrNull { it.id !in before }?.id
                 val goal = goal(after)?.takeIf { it.status == GoalStatus.Active } ?: activeGoals(after).firstOrNull()
                 val p = goal?.let { GoalRules.progress(it, after) }
                 emit(HealthEffect.Snackbar(HealthMessage.Recorded(metric, p?.remaining)))
