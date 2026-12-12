@@ -5,7 +5,7 @@ modulo: compartilhado
 componentes: [TopBar, IconButton, ProgressBar, Banner, ListItem, Avatar, Badge, Button, ActionDock, TabBar, NavigationRail, Snackbar]
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 aprovado_em: 2026-12-11
 ---
 
@@ -42,3 +42,7 @@ RF-APP-DADOS-005 (preferências e trabalho em andamento sem conexão) não tem e
 
 - Todos os componentes acima estão em `design-system/componentes/3-aprovado/`.
 - Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos.
+
+## Atualização de 2026-12-12
+
+Família leva o selo "1" na navegação, porque o convite da Ana expirou (RF-APP-NAV-006, DEC-036), como no app. Aguarda reaprovação.

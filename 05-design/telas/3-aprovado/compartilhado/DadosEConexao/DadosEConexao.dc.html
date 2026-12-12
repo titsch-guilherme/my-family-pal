@@ -30,8 +30,8 @@
     <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
       <sc-for list="{{tabs}}" as="t">
         <a class="mfp-nav-rail__item" href="#" aria-current="{{t.current}}" data-module="{{t.module}}">
-          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
-          <span>{{t.label}}</span>
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-nav-rail__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+          <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
         </a>
       </sc-for>
     </nav>
@@ -39,8 +39,8 @@
       <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
       <sc-for list="{{tabs}}" as="t">
         <a class="mfp-nav-rail__item" href="#" aria-current="{{t.current}}" data-module="{{t.module}}">
-          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
-          <span>{{t.label}}</span>
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-nav-rail__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+          <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
         </a>
       </sc-for>
     </nav>
@@ -107,8 +107,8 @@
       <nav class="mfp-tab-bar" aria-label="Navegação principal">
         <sc-for list="{{tabs}}" as="t">
           <a class="mfp-tab-bar__item" href="#" aria-current="{{t.current}}" data-module="{{t.module}}">
-            <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
-            <span>{{t.label}}</span>
+            <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-tab-bar__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+            <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
           </a>
         </sc-for>
       </nav>
@@ -175,7 +175,9 @@ class Component extends DCLogic {
       { id: 'health', label: 'Saúde', module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
       { id: 'ai', label: 'Assistente', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
       { id: 'family', label: 'Família', module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
-    ].map((t) => ({ ...t, current: t.id === 'family' ? 'page' : 'false' }));
+    ].map((t) => ({ ...t, current: t.id === 'family' ? 'page' : 'false',
+      // O convite da Ana expirou: Família leva o selo "1" (RF-APP-NAV-006, DEC-036), como no app
+      badge: t.id === 'family' && state !== 'primeiraVez' ? '1' : '', badgeText: t.id === 'family' && state !== 'primeiraVez' ? '1 convite falhou' : '' }));
 
     const ok = { badge: 'mfp-badge mfp-badge--success', chip: 'Ativo' };
     const wait = { badge: 'mfp-badge mfp-badge--warning', chip: 'Pendente' };

@@ -537,9 +537,9 @@
       "tema": "claro",
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:46",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:35",
       "origem": "playwright"
     },
     {
@@ -556,9 +556,9 @@
       "tema": "claro",
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:30",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:20",
       "origem": "playwright"
     },
     {
@@ -575,9 +575,9 @@
       "tema": "claro",
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:32",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:21",
       "origem": "playwright"
     },
     {
@@ -595,9 +595,9 @@
       "tema": "claro",
       "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
       "roteiro": "dados-sem-conexao",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:35",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:25",
       "origem": "playwright"
     },
     {
@@ -616,9 +616,9 @@
       "tema": "claro",
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:15",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:04",
       "origem": "playwright"
     },
     {
@@ -638,9 +638,9 @@
       "tema": "claro",
       "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
       "roteiro": "nav-dependente",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:43",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:32",
       "origem": "playwright"
     },
     {
@@ -659,9 +659,9 @@
       "tema": "claro",
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:19",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:08",
       "origem": "playwright"
     },
     {
@@ -680,9 +680,9 @@
       "tema": "claro",
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:21",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:10",
       "origem": "playwright"
     },
     {
@@ -699,9 +699,9 @@
       "tema": "claro",
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:28",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:18",
       "origem": "playwright"
     },
     {
@@ -718,9 +718,9 @@
       "tema": "claro",
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:25",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:14",
       "origem": "playwright"
     },
     {
@@ -737,9 +737,9 @@
       "tema": "claro",
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:26",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:16",
       "origem": "playwright"
     },
     {
@@ -758,9 +758,9 @@
       "tema": "claro",
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:17",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:06",
       "origem": "playwright"
     },
     {
@@ -777,9 +777,9 @@
       "tema": "claro",
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:40",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:30",
       "origem": "playwright"
     },
     {
@@ -798,9 +798,9 @@
       "tema": "claro",
       "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
       "roteiro": "nav-selo",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:39",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:28",
       "origem": "playwright"
     },
     {
@@ -817,11 +817,11 @@
       "tema": "claro",
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
-      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 11916)",
-      "sha": "b24cc240",
-      "capturado_em": "2026-12-12T07:31:23",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 29939)",
+      "sha": "1e2db7a5",
+      "capturado_em": "2026-12-12T12:46:12",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-12T11:50:11"
+  "atualizado": "2026-12-12T12:46:35"
 }

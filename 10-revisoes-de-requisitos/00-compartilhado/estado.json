@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-11T22:27:57",
+  "atualizado": "2026-12-12T12:47:57",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -819,6 +819,12 @@
         "em": "2026-12-11T22:27:57",
         "confirmado_por": "Guilherme, thread 00-compartilhado navegação e dados, 2026-12-12 03:27 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-12-r06",
+      "gerada_em": "2026-12-12T12:47:56",
+      "itens": 51,
+      "registrada_em": null
     }
   ],
   "auditorias": [
