@@ -17,10 +17,10 @@ Requisito: [RF-IDF-AUTH-011](../../../../01-requisitos-funcionais/01-identidade-
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a atualizar | pronta |
-| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
-| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | implementada | pronta |
+| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

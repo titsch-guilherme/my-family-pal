@@ -43,7 +43,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 2 | RF-IDF-AUTH-008 | Sair da conta | [spec](../autenticacao-google/RF-IDF-AUTH-008/web-app.md) | implementada | pronta |  |
 | 3 | RF-IDF-AUTH-009 | Login no web-app | [spec](../autenticacao-google/RF-IDF-AUTH-009/web-app.md) | implementada | pronta |  |
 | 4 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/web-app.md) | implementada | pronta |  |
-| 5 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/web-app.md) | a atualizar | pronta |  |
+| 5 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/web-app.md) | implementada | pronta |  |
 | 6 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/web-app.md) | implementada | pronta |  |
 | 7 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-002/web-app.md) | implementada | pronta |  |
 | 8 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/web-app.md) | implementada | pronta |  |

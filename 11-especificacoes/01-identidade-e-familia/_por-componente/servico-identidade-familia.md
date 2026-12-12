@@ -19,11 +19,11 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-IDF-AUTH-003 | Entrar com conta Google | [spec](../autenticacao-google/RF-IDF-AUTH-003/servico-identidade-familia.md) | a atualizar | pronta |  |
-| 2 | RF-IDF-AUTH-004 | Criação da conta no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-004/servico-identidade-familia.md) | a atualizar | pronta |  |
+| 1 | RF-IDF-AUTH-003 | Entrar com conta Google | [spec](../autenticacao-google/RF-IDF-AUTH-003/servico-identidade-familia.md) | implementada | pronta |  |
+| 2 | RF-IDF-AUTH-004 | Criação da conta no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-004/servico-identidade-familia.md) | implementada | pronta |  |
 | 3 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/servico-identidade-familia.md) | implementada | pronta |  |
 | 4 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/servico-identidade-familia.md) | implementada | pronta |  |
-| 5 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/servico-identidade-familia.md) | a atualizar | pronta |  |
+| 5 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/servico-identidade-familia.md) | implementada | pronta |  |
 | 6 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/servico-identidade-familia.md) | implementada | pronta |  |
 | 7 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-002/servico-identidade-familia.md) | implementada | pronta |  |
 | 8 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/servico-identidade-familia.md) | implementada | pronta |  |
