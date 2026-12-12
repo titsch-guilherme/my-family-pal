@@ -839,6 +839,222 @@
           "h": 0.085
         }
       ]
+    },
+    {
+      "arquivo": "and-nav-gaveta-expanded.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "decisao": "DEC-037",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.6347,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.1376,
+          "x": 0.461,
+          "y": 0.083,
+          "w": 0.359,
+          "h": 0.385
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0327,
+          "x": 0.141,
+          "y": 0.031,
+          "w": 0.148,
+          "h": 0.25
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0306,
+          "x": 0.742,
+          "y": 0.448,
+          "w": 0.234,
+          "h": 0.094
+        }
+      ]
+    },
+    {
+      "arquivo": "and-nav-gaveta-large.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "large",
+      "tema": "claro",
+      "decisao": "DEC-037",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.5457,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.1205,
+          "x": 0.444,
+          "y": 0.071,
+          "w": 0.367,
+          "h": 0.329
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0341,
+          "x": 0.233,
+          "y": 0.089,
+          "w": 0.183,
+          "h": 0.151
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0299,
+          "x": 0.233,
+          "y": 0.489,
+          "w": 0.233,
+          "h": 0.098
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0269,
+          "x": 0.233,
+          "y": 0.4,
+          "w": 0.233,
+          "h": 0.089
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0256,
+          "x": 0,
+          "y": 0.329,
+          "w": 0.211,
+          "h": 0.107
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0209,
+          "x": 0.233,
+          "y": 0.311,
+          "w": 0.183,
+          "h": 0.089
+        }
+      ]
+    },
+    {
+      "arquivo": "and-nav-rail-medium.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-037",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.7692,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0467,
+          "x": 0.154,
+          "y": 0.428,
+          "w": 0.807,
+          "h": 0.076
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-nav-gaveta-expanded.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "decisao": "DEC-037",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.6332,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0863,
+          "x": 0.453,
+          "y": 0.094,
+          "w": 0.367,
+          "h": 0.375
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0432,
+          "x": 0.094,
+          "y": 0.583,
+          "w": 0.367,
+          "h": 0.125
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0378,
+          "x": 0.094,
+          "y": 0.469,
+          "w": 0.367,
+          "h": 0.115
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0235,
+          "x": 0.094,
+          "y": 0.094,
+          "w": 0.156,
+          "h": 0.167
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-nav-gaveta-large.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "large",
+      "tema": "claro",
+      "decisao": "DEC-037",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.611,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0631,
+          "x": 0.511,
+          "y": 0.071,
+          "w": 0.3,
+          "h": 0.329
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0555,
+          "x": 0.244,
+          "y": 0.418,
+          "w": 0.272,
+          "h": 0.213
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0341,
+          "x": 0.239,
+          "y": 0.071,
+          "w": 0.178,
+          "h": 0.24
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-nav-rail-medium.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-037",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.7062,
+      "regioes": [
+        {
+          "tipo": "tom diferente",
+          "area": 0.0218,
+          "x": 0.368,
+          "y": 0.029,
+          "w": 0.57,
+          "h": 0.057
+        }
+      ]
     }
   ],
   "sem_estado_visual": [

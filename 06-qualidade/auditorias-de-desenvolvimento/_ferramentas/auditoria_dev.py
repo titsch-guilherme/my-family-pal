@@ -1238,20 +1238,23 @@ def cmd_gate(a) -> None:
             for t in ts:
                 if t["status"] == "falhou":
                     bloqueios.append(f"{rid}: teste falhando em {ROTULO_COMP.get(c, c)} — {t['nome'][:80]}")
+        # Verificação adiada com decisão (`adiamentos` da config.json) não bloqueia: o adiamento fica nos avisos.
+        exec_adiada = ck.get("execucao", {}).get("status") == ADIADO
+        crit_adiado = ck.get("criterios", {}).get("status") == ADIADO
         for c in r["componentes"]:
-            if c in afetados and not r["testes"].get(c):
+            if c in afetados and not exec_adiada and not r["testes"].get(c):
                 bloqueios.append(f"{rid}: nenhum teste executado em {ROTULO_COMP.get(c, c)} cita o RF")
         # Cobertura por cenário: cada cenário do RF precisa, em cada componente afetado, de uma linha no registro com
         # teste passando (ou `N/A — motivo`). Um teste qualquer que cite o RF não basta.
         for x in r["sem_linha"]:
-            if x["componente"] in afetados:
+            if x["componente"] in afetados and not crit_adiado:
                 bloqueios.append(f"{rid}: cenário {x['cenario']} ({x['titulo'][:60]}) sem teste ligado em "
                                  f"{ROTULO_COMP.get(x['componente'], x['componente'])} (`auditoria_dev.py ligar {mod}`)")
         for cen in r["cenarios"]:
             for l in cen["linhas"]:
                 comp_l = val.COMPONENTES.get(l["componente"], l["componente"])
                 t = l["teste"].strip("` ")
-                if comp_l in afetados and not t.upper().startswith("N/A") and not (t and l["resultado"].lower().startswith("passou")):
+                if comp_l in afetados and not crit_adiado and not t.upper().startswith("N/A") and not (t and l["resultado"].lower().startswith("passou")):
                     bloqueios.append(f"{rid}: cenário {cen['id']} sem teste passando em {ROTULO_COMP.get(comp_l, comp_l)} "
                                      f"({'sem teste' if not t else 'resultado: ' + (l['resultado'] or 'vazio')})")
         for item in d["roteiro"]:
