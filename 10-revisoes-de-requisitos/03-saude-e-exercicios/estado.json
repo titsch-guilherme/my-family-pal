@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-10T12:21:27",
+  "atualizado": "2026-12-11T22:26:02",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -2566,6 +2566,12 @@
       "aprovados": 2,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-11-r07",
+      "gerada_em": "2026-12-11T22:26:02",
+      "itens": 123,
+      "registrada_em": null
     }
   ],
   "auditorias": [

@@ -3,7 +3,7 @@ id: REV-SAU
 status: ativo
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # Revisões — 03-saude-e-exercicios (`03-saude-e-exercicios`)
@@ -16,23 +16,31 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-10T12:21:27. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-11T22:26:02. Não edite à mão._
 
-## Prontidão atual (2026-12-10)
+## Prontidão atual (2026-12-11)
 
-**47 de 47 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**9 de 47 RFs prontos para desenvolvimento (19.1%)**; 8 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 47 | 47 | 0 |
+| Requisito | 47 | 45 | 0 |
 | Pergunta em aberto | 25 | 6 | 0 |
 | ADR | 8 | 8 | 0 |
 | Componente | 25 | 25 | 0 |
-| Tela | 7 | 7 | 0 |
-| Fluxo | 2 | 2 | 0 |
+| Tela | 7 | 2 | 0 |
+| Fluxo | 2 | 1 | 0 |
 
 Principais bloqueios:
 
+- Tela TreinosPlano — alterada depois da aprovação (15 RF)
+- Fluxo 02-fazer-treino-guiado — alterado depois da aprovação (10 RF)
+- Tela ExecucaoTreino — alterada depois da aprovação (9 RF)
+- Tela BibliotecaExercicios — alterada depois da aprovação (8 RF)
+- Tela Progresso — alterada depois da aprovação (7 RF)
+- Tela ResumoTreino — alterada depois da aprovação (5 RF)
+- RF-SAU-EXERCICIO-001 — Buscar e filtrar exercícios da biblioteca — alterado depois da aprovação (1 RF)
+- RF-SAU-EXERCICIO-004 — Editar e excluir exercício personalizado — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -45,6 +53,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-11-r07](revisoes/2026-12-11-r07/) | 2026-12-11 | — | — | — | — | — |
 | [2026-12-10-r06](revisoes/2026-12-10-r06/) | 2026-12-10 | 2026-12-10 | Guilherme | 2 | 0 | 0 |
 | [2026-12-10-r06](revisoes/2026-12-10-r06/) | 2026-12-10 | 2026-12-10 | Guilherme | 2 | 0 | 0 |
 | [2026-12-10-r05](revisoes/2026-12-10-r05/) | 2026-12-10 | 2026-12-10 | Guilherme | 4 | 0 | 0 |

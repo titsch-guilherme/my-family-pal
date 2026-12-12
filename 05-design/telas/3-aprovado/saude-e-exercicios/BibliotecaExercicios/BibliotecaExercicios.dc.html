@@ -89,8 +89,8 @@
             <section class="mfp-empty-state" aria-labelledby="em-t">
               <div class="mfp-empty-state__illustration mfp-empty-state__illustration--saude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3"></path></svg></div>
               <h2 class="mfp-empty-state__title" id="em-t">Nenhum exercício com esse nome</h2>
-              <p class="mfp-empty-state__body">Crie um exercício da família. Ele fica disponível para todos aqui de casa.</p>
-              <div class="mfp-empty-state__actions"><a class="mfp-button mfp-button--primary" href="{{createHref}}">Criar “subida no caixote com mochila”</a></div>
+              <p class="mfp-empty-state__body">Crie um exercício da família com o nome “subida no caixote com mochila” já preenchido. Ele fica disponível para todos aqui de casa.</p>
+              <div class="mfp-empty-state__actions"><a class="mfp-button mfp-button--primary" href="{{createHref}}">Criar exercício da família</a></div>
             </section>
           </sc-if>
         </sc-if>
@@ -100,6 +100,7 @@
             <div style="display:flex;flex-direction:column;gap:var(--mfp-space-4)">
               <div class="bl-hero" role="img" aria-label="Ilustração do exercício (a definir pela curadoria, ilustração própria)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"></path></svg></div>
               <dl class="bl-facts"><dt>Equipamento</dt><dd>Halteres em par (carga por halter)</dd><dt>Registro</dt><dd>Carga e repetições</dd><dt>Origem</dt><dd>Biblioteca do My Family Pal</dd></dl>
+              <div style="display:flex;flex-direction:column;gap:6px"><a class="mfp-button mfp-button--outline" href="{{createHref}}">Duplicar como exercício da família</a><p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Exercícios da biblioteca não podem ser editados nem excluídos. A cópia fica com o selo “Da família” e pode ser ajustada.</p></div>
               <section class="mfp-card" aria-labelledby="ls-t"><h2 class="mfp-card__title" id="ls-t">Sua última vez</h2><p class="mfp-text-body-sm" style="margin:6px 0 0">2 de dezembro · 14 kg × 12, 12, 12 e 10 por halter</p><p class="mfp-text-body-sm mfp-text-secondary" style="margin:2px 0 0">1RM estimado: 19,5 kg</p><a class="mfp-button mfp-button--outline mfp-button--sm" style="margin-top:10px" href="{{historyHref}}">Ver histórico e recordes</a></section>
             </div>
             <div style="display:flex;flex-direction:column;gap:var(--mfp-space-4)">
@@ -203,7 +204,7 @@ class Component extends DCLogic {
       ['trocar', 'Trocar: mesmos músculos primeiro (RF-SAU-TREINO-014)'],
       ['vazio', 'Busca sem resultado'],
       ['criar', 'Criar exercício da família (RF-SAU-EXERCICIO-003)'],
-      ['detalhe', 'Detalhe do exercício (RF-SAU-EXERCICIO-002)'],
+      ['detalhe', 'Detalhe do exercício; base pode ser duplicado como exercício da família (RF-SAU-EXERCICIO-002, -004)'],
       ['historico', 'Histórico, 1RM estimado e recordes (RF-SAU-EXERCICIO-005, -006)']
     ];
     const self = (s) => keep('BibliotecaExercicios.dc.html?state=' + s);
@@ -236,7 +237,7 @@ class Component extends DCLogic {
     const d = docks[state] || ['', ''];
     return {
       ...common, groups, equip, mm, mb,
-      tbc: 'SAU-P-17 (biblioteca), SAU-P-18 (1RM), PQ-242 (curadoria)',
+      tbc: 'SAU-P-17 (biblioteca), SAU-P-18 (1RM), PQ-242 (curadoria), DEC-025 (r07)',
       overline: state === 'historico' ? 'Histórico · você' : (state === 'trocar' ? 'Remada curvada com barra · Puxar 1' : 'Saúde · Treinos'),
       title: titles[state],
       query: state === 'vazio' ? 'subida no caixote com mochila' : (state === 'trocar' ? '' : 'remada'),

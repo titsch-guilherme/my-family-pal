@@ -5,13 +5,13 @@ modulo: saude-e-exercicios
 componentes: [Button, IconButton, Field, Chip, Badge, Banner, Card, ListItem, EmptyState, TopBar, NavigationRail, ActionDock, SegmentedControl, MuscleMap]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-12
 aprovado_em: 2026-12-10
 ---
 
 # Biblioteca de exercícios
 
-Protótipo: [`BibliotecaExercicios.dc.html`](BibliotecaExercicios.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). **Rascunho**: ainda não está pronto para revisão.
+Protótipo: [`BibliotecaExercicios.dc.html`](BibliotecaExercicios.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). **Aprovado** (2026-12-10). Ajustado na rodada r07 do módulo 03 (2026-12-12, DEC-025): termo "exercício da família" na busca vazia e "Duplicar como exercício da família" no detalhe de um exercício base; aguarda reaprovação nessa rodada.
 
 | | |
 |---|---|
