@@ -832,9 +832,9 @@ struct SetsSheet: View {
                         let out = applyForward ? WorkoutRules.applyLoadForward(sets, from: 0) : sets
                         Task { await model.saveSets(itemId: item.id, sets: out, rest: Fmt.seconds(rest) ?? item.restSeconds) }
                     }
-                    .padding(.top, MfpSpace.s2)
                 }
-                .padding(.horizontal, MfpSpace.s6).padding(.top, MfpSpace.s3)
+                // Coluna de 12 de vão com 20 nas laterais, 16 abaixo da tabela (o gap da .mfp-sheet).
+                .padding(.horizontal, MfpSpace.s5).padding(.top, MfpSpace.s4)
             }
         }
     }
