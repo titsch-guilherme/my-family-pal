@@ -263,6 +263,9 @@ Perguntas do módulo ainda sem linha própria. Já consolidadas em outras linhas
 | PQ-280 <a id="pq-280"></a> | O diário aceita **datas futuras**? | ALI-P-31; `RF-ALI-DIARIO-002`, `RN-ALI-DIARIO-005` | Não: hoje e passado; o futuro é o cardápio | VIS-FASE-1 | Baixa |
 | PQ-281 <a id="pq-281"></a> | Existe um selo de **alimento verificado**? | ALI-P-32; `RF-ALI-ALIMENTO-015` | Sim, marcado pelo operador nos itens do catálogo base; alimentos da família nunca são verificados | VIS-FASE-1 | Baixa |
 | PQ-282 <a id="pq-282"></a> | O assistente registra refeições a partir de uma **descrição livre** ("comi dois ovos e um pão")? | ALI-P-33; `RF-IA-REGISTRO-001` | Sim (`RF-IA-REGISTRO-001`): mapeia para alimentos do catálogo, mostra um cartão para confirmar, nunca inventa valores | VIS-FASE-1 | Média |
+| PQ-283 <a id="pq-283"></a> | O diário mostra **calorias gastas em exercício** e as soma ao restante, como o Lifesum ("Burned")? | ALI-P-34; `RF-ALI-DIARIO-014`, `RN-ALI-DIARIO-015` | Não nesta fase: o app não estima gasto calórico; restante = meta − consumido; "Adicionar" leva ao registro rápido de treino do 03 | VIS-FASE-1 | Baixa |
+| PQ-284 <a id="pq-284"></a> | Onde fica o **Diário** na navegação da Alimentação (hoje Cardápio · Receitas · Alimentos, `RN-APP-NAV-008`)? | ALI-P-35; DIV-014 | Quarta seção: Cardápio · Diário · Receitas · Alimentos, abrindo em Cardápio | VIS-FASE-1 | Média |
+| PQ-285 <a id="pq-285"></a> | O diário aceita registro sem conexão (exceção ao ADR-0042)? | ALI-P-36; `RN-ALI-DIARIO-019`; ADR-0049 | Sim, só nos apps mobile, no próprio diário ou do dependente, com itens já no aparelho | VIS-FASE-1 | Média |
 
 ### 12. Saúde e exercícios (`03-saude-e-exercicios`)
 

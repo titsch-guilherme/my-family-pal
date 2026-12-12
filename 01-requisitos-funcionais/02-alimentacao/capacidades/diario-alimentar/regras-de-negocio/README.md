@@ -28,6 +28,11 @@ Dado de saúde (e de dependente): ver `02-requisitos-nao-funcionais/01-sistema/p
 | RN-ALI-DIARIO-012 | **Avisos de restrição:** registrar um item marcado com um alérgeno ou incompatível com a dieta do membro (`RN-ALI-RESTRICAO-003`) mostra um aviso com o motivo antes de registrar; **não bloqueia**. | [sugestão ALI-P-26] | RF-ALI-DIARIO-003 |
 | RN-ALI-DIARIO-013 | **Nutrientes do dia:** soma de cada nutriente do artefato `_artefatos/catalogo-de-nutrientes` entre os registros que o informam; quando algum registro do dia não informa o nutriente, o total é marcado como **parcial**, com o número de itens sem o dado. Calorias rápidas sem macros não entram no parcial de macros. | [sugestão ALI-P-27] | RF-ALI-DIARIO-012 |
 | RN-ALI-DIARIO-014 | **Retenção e exclusão:** os registros seguem a retenção de dados de saúde de `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`; saem com o membro conforme `RN-IDF-FAMILIA-008` e `-011` e são apagados na exclusão da conta (`RN-IDF-AUTH-010`). | derivado | RF-ALI-DIARIO-001 |
+| RN-ALI-DIARIO-015 | **Resumo do dia:** consumido = soma das calorias dos registros do dia; restante = meta − consumido (só com meta de calorias, `RN-ALI-MACRO-001`); acima da meta mostra a diferença positiva sem cor de erro. Cada macro com meta mostra consumido / meta em gramas. **Calorias gastas em exercício não entram** no restante nem são estimadas nesta fase. | referência Lifesum; [sugestão ALI-P-34] | RF-ALI-DIARIO-014 |
+| RN-ALI-DIARIO-016 | **Botão "Adicionar":** abre a escolha entre as cinco refeições do diário (`RN-ALI-DIARIO-002`) e "Exercício"; a refeição da janela atual (`RN-INI-RESUMO-003`) vem em destaque quando o dia aberto é hoje. "Exercício" leva ao registro rápido de treino do módulo 03 (`RF-SAU-TREINO-007`), que continua dono desse dado. | referência Lifesum | RF-ALI-DIARIO-015 |
+| RN-ALI-DIARIO-017 | **Situação da refeição:** com faixa recomendada (`RN-ALI-DIARIO-004`), a refeição fica "Abaixo da faixa", "Dentro da faixa" ou "Acima da faixa"; a situação é só informativa, sem cor de erro. A distribuição em % usa as calorias de cada macro (4/4/9 kcal por g, `RN-ALI-ALIMENTO-016`). | referência Lifesum | RF-ALI-DIARIO-016 |
+| RN-ALI-DIARIO-018 | **Vários de uma vez:** até 20 itens escolhidos por vez, cada um com quantidade e medida próprias (padrão: a última usada ou a porção padrão); registrar cria um registro por item, todos na mesma refeição e no mesmo dia. Sair com itens escolhidos pede confirmação. | referência Lifesum | RF-ALI-DIARIO-017 |
+| RN-ALI-DIARIO-019 | **Sem conexão (apps mobile):** registrar, editar e remover itens do próprio diário (ou do dependente, pelo responsável) funciona offline com alimentos e receitas já guardados no aparelho e com calorias rápidas; o item mostra "Aguardando conexão" até ser enviado. Diário de outro adulto, "Comi o planejado", copiar refeição e cadastro de alimento exigem conexão (ADR-0042, ADR-0049). | [sugestão ALI-P-36] | RF-ALI-DIARIO-003, RF-ALI-DIARIO-008 |
 
 ## Estados (se aplicável)
 
@@ -46,3 +51,5 @@ Registro: não tem estados; existe ou foi removido. A remoção pode ser desfeit
 | Aviso de dieta | "Não é {dieta}: contém {motivo}." |
 | Removido | "Item removido." · ação "Desfazer" |
 | Nutriente parcial | "Parcial: {n} item(ns) sem este dado" |
+| Situação da refeição | "Abaixo da faixa" · "Dentro da faixa" · "Acima da faixa" |
+| Sair com escolhidos | "Descartar {n} itens escolhidos?" · "Descartar" · "Continuar escolhendo" |

@@ -100,8 +100,8 @@ Derivado dos `uso-via-assistente` das capacidades de `01-requisitos-funcionais/0
 | `set_member_macro_targets` | C | macros-por-membro | MEM (a própria ou de outro adulto), RESP (dependente) | sim | nenhuma | — | S, M | RF-ALI-MACRO-001, -002, -004, -006, -009, -011 |
 | `delete_member_macro_targets` | C | macros-por-membro | MEM (a própria ou de outro adulto), RESP (dependente) | sim | simples | — | S, M | RF-ALI-MACRO-005 |
 | `calculate_suggested_macro_targets` | Q | macros-por-membro | MEM (a própria ou de outro adulto); nunca dependente | sim | nenhuma | — | S | RF-ALI-MACRO-010, -012 [sugestão ALI-P-24] |
-| `get_food_diary` | Q | [diario-alimentar](../../../02-alimentacao/capacidades/diario-alimentar/README.md) | PRÓPRIO, MEM (outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma | — | S, M | RF-ALI-DIARIO-001, -002, -011 a -013 [sugestão ALI-P-21] |
-| `log_food` | C | diario-alimentar | PRÓPRIO, MEM (outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma (cartão com "Desfazer"); simples quando vem de descrição livre (`RN-IA-REGISTRO-004`) | — | S, M | RF-ALI-DIARIO-003, -005, -007; RF-IA-REGISTRO-001 |
+| `get_food_diary` | Q | [diario-alimentar](../../../02-alimentacao/capacidades/diario-alimentar/README.md) | PRÓPRIO, MEM (outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma | — | S, M | RF-ALI-DIARIO-001, -002, -011 a -014, -016 [sugestão ALI-P-21] |
+| `log_food` | C | diario-alimentar | PRÓPRIO, MEM (outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma (cartão com "Desfazer"); simples quando vem de descrição livre (`RN-IA-REGISTRO-004`) | — | S, M | RF-ALI-DIARIO-003, -005, -007, -017; RF-IA-REGISTRO-001 |
 | `log_planned_meal` | C | diario-alimentar | os mesmos de `log_food` | sim | nenhuma | — | S, M | RF-ALI-DIARIO-006 |
 | `update_diary_entry` | C | diario-alimentar | os mesmos de `log_food` | sim | nenhuma | — | S, M | RF-ALI-DIARIO-008 |
 | `delete_diary_entry` | C | diario-alimentar | os mesmos de `log_food` | sim | simples | — | S, M | RF-ALI-DIARIO-008 |

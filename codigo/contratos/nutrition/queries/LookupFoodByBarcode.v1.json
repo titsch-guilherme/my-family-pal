@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/queries/LookupFoodByBarcode.v1.json",
+  "title": "LookupFoodByBarcode",
+  "description": "Procura um produto pelo código (EAN/UPC) no catálogo da família e no base.",
+  "x-contract": {
+    "id": "QRY-LookupFoodByBarcode",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/LookupFoodByBarcode",
+    "authorization": "qualquer membro da família",
+    "requirements": [
+      "RF-ALI-ALIMENTO-002",
+      "RF-ALI-ALIMENTO-008",
+      "RF-ALI-DIARIO-004"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "lookup_food_by_barcode",
+    "confirmation": "none",
+    "description": "Procura um produto pelo código (EAN/UPC) no catálogo da família e no base."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "barcode": {
+          "type": "string",
+          "pattern": "^[0-9]{8,14}$"
+        }
+      },
+      "required": [
+        "familyId",
+        "barcode"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "foodId": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canCreate": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "foodId",
+        "canCreate"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

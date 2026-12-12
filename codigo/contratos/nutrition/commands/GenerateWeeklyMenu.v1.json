@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/GenerateWeeklyMenu.v1.json",
+  "title": "GenerateWeeklyMenu",
+  "description": "Gera o cardápio da semana a partir das receitas da família, equilibrando as metas de cada membro e respeitando as restrições de quem come; substitui um existente com confirmação.",
+  "x-contract": {
+    "id": "CMD-GenerateWeeklyMenu",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/GenerateWeeklyMenu",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-WeeklyMenuGenerated"
+    ],
+    "requirements": [
+      "RF-ALI-CARDAPIO-002",
+      "RF-ALI-CARDAPIO-006",
+      "RF-ALI-CARDAPIO-007",
+      "RF-ALI-CARDAPIO-009",
+      "RF-ALI-RESTRICAO-004"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "generate_weekly_menu",
+    "confirmation": "conditional",
+    "description": "Gera o cardápio da semana a partir das receitas da família, equilibrando as metas de cada membro e respeitando as restrições de quem come; substitui um existente com confirmação."
+  },
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "menuId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      },
+      "coverageOk": {
+        "type": "boolean"
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 200 caracteres, sem espaços nas pontas."
+        },
+        "minItems": 0,
+        "maxItems": 20
+      }
+    },
+    "required": [
+      "menuId",
+      "coverageOk",
+      "warnings"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "weekStart": {
+      "type": "string",
+      "format": "date",
+      "description": "Segunda-feira da semana (AAAA-MM-DD)."
+    },
+    "replaceExisting": {
+      "type": "boolean"
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "excludeFoodIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "excludeCategories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Categoria do ART-CATEGORIAS-ALIMENTOS."
+          },
+          "minItems": 0,
+          "maxItems": 21
+        },
+        "excludeRecipeIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Identificador opaco (ULID)."
+          },
+          "minItems": 0,
+          "maxItems": 30
+        },
+        "lighterMeals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "breakfast",
+              "lunch",
+              "afternoon_snack",
+              "dinner",
+              "late_snack"
+            ],
+            "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+          },
+          "minItems": 0,
+          "maxItems": 5
+        },
+        "includeLateSnack": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "description": "Preferências pontuais da geração (RF-ALI-CARDAPIO-007)."
+    }
+  },
+  "required": [
+    "familyId",
+    "weekStart"
+  ]
+}

@@ -325,3 +325,98 @@ Cenário: Sem meta de calorias
   Dado que "Carlos" não tem meta completa
   Então nenhuma refeição mostra faixa recomendada
 ```
+
+### RF-ALI-DIARIO-014 — Resumo do dia: consumido, restante e por macro
+
+**Como** membro, **quero** ver no topo do diário quanto comi, quanto falta e como estão os macros, **para** decidir a próxima refeição.
+
+- Origem: referência Lifesum (topo do diário com "Eaten", "Remaining", meta e cartões de carboidrato, proteína e gordura; cartão "Daily intake" na busca com "Adjust macronutrients"); [sugestão ALI-P-34] (sem calorias gastas). Regras: `RN-ALI-DIARIO-003`, `RN-ALI-DIARIO-015`; `RN-ALI-MACRO-001`.
+
+```gherkin
+Cenário: Resumo com meta
+  Dado que "Marina" tem meta de 1.800 kcal, 200 g de carboidrato, 110 g de proteína e 62 g de gordura
+  E registrou 420 kcal hoje, com 50 g de carboidrato, 25 g de proteína e 12 g de gordura
+  Quando abre o diário de hoje
+  Então o topo mostra "Consumido 420", "Restam 1.380 kcal" e "Meta 1.800 kcal"
+  E mostra uma barra por macro: "Carboidrato 50 / 200 g", "Proteína 25 / 110 g", "Gordura 12 / 62 g"
+
+Cenário: Ajustar a meta pelo resumo
+  Quando "Marina" toca em "Ajustar meta" no resumo
+  Então o app abre a meta dela (RF-ALI-MACRO-009)
+
+Cenário: Acima da meta
+  Dado que "Marina" já registrou 1.950 kcal hoje
+  Então o topo mostra "150 kcal acima da meta" sem cor de erro
+
+Cenário: Sem meta
+  Dado que "Carlos" não tem meta
+  Então o topo mostra só "Consumido" e o convite "Defina uma meta para ver quanto falta."
+```
+
+### RF-ALI-DIARIO-015 — Adicionar pelo botão principal, escolhendo a refeição
+
+**Como** membro, **quero** um botão de adicionar sempre à mão no diário, **para** registrar sem procurar a refeição na lista.
+
+- Origem: referência Lifesum (botão "+" que abre a escolha entre café da manhã, almoço, jantar, lanches e exercício). Regras: `RN-ALI-DIARIO-002`, `RN-ALI-DIARIO-016`; `RN-INI-RESUMO-003`.
+
+```gherkin
+Cenário: Escolher a refeição
+  Dado que são 15h30 e "Marina" está no diário de hoje
+  Quando toca em "Adicionar"
+  Então o app mostra as refeições do dia, com "Lanche da tarde" em destaque pela janela do horário
+  E a opção "Exercício"
+  Quando escolhe "Almoço"
+  Então abre a busca de alimentos para o almoço (RF-ALI-DIARIO-003)
+
+Cenário: Lanche da noite desligado
+  Dado que a família não usa o lanche da noite no cardápio
+  Então "Lanche da noite" aparece na escolha mesmo assim, porque o diário sempre tem as cinco refeições (RN-ALI-DIARIO-002)
+
+Cenário: Exercício
+  Quando "Marina" escolhe "Exercício"
+  Então o app abre o registro rápido de treino do módulo de saúde (RF-SAU-TREINO-007) para ela, na data do diário
+```
+
+### RF-ALI-DIARIO-016 — Detalhe da refeição registrada
+
+**Como** membro, **quero** abrir uma refeição do dia e ver o total, a faixa recomendada e os nutrientes, **para** saber se ela ficou equilibrada.
+
+- Origem: referência Lifesum (detalhe da refeição: total, "Recommended", "Eaten", situação, distribuição de carboidrato, proteína e gordura em %, informação nutricional e "Adjust my meal"); artefato `_artefatos/catalogo-de-nutrientes`. Regras: `RN-ALI-DIARIO-004`, `RN-ALI-DIARIO-013`, `RN-ALI-DIARIO-017`; `RN-ALI-ALIMENTO-016`.
+
+```gherkin
+Cenário: Refeição abaixo da faixa
+  Dado que "Marina" tem meta de 1.800 kcal e o café da manhã tem faixa recomendada de 360 a 540 kcal
+  E registrou no café da manhã só 1 colher de sopa de requeijão, 64 kcal
+  Quando abre o café da manhã de hoje
+  Então vê os itens registrados, "Total 64 kcal", "Recomendado 360 a 540 kcal" e a situação "Abaixo da faixa"
+  E vê a distribuição das calorias entre carboidrato, proteína e gordura, em %
+  E vê os nutrientes somados da refeição, marcados como parciais quando faltar dado
+
+Cenário: Ajustar a refeição
+  Quando toca em "Adicionar alimento" no detalhe
+  Então abre a busca de alimentos para o café da manhã
+
+Cenário: Sem meta de calorias
+  Dado que "Carlos" não tem meta completa
+  Então o detalhe mostra o total e os nutrientes, sem faixa e sem situação
+```
+
+### RF-ALI-DIARIO-017 — Adicionar vários alimentos de uma vez
+
+**Como** membro, **quero** escolher vários alimentos e registrar todos juntos, **para** montar uma refeição com menos toques.
+
+- Origem: referência Lifesum (contador de itens escolhidos na busca, ao lado de recentes e favoritos). Regras: `RN-ALI-DIARIO-018`.
+
+```gherkin
+Cenário: Juntar e registrar
+  Dado que "Marina" abriu a busca para o café da manhã
+  Quando toca em "+" em "Pão italiano" e em "Manteiga" nos recentes
+  Então o contador "Escolhidos" mostra 2
+  Quando abre "Escolhidos", ajusta a manteiga para 1 colher de chá e toca em "Registrar 2 itens"
+  Então os dois itens entram no café da manhã com as quantidades mostradas
+
+Cenário: Desistir
+  Dado que há 2 itens escolhidos
+  Quando "Marina" volta ao diário sem registrar
+  Então o app pergunta "Descartar 2 itens escolhidos?"
+```

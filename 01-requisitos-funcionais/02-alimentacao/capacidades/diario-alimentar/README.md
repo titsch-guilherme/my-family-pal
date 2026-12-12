@@ -37,6 +37,10 @@ Membro adulto (o próprio diário e, pela regra de adultos, o de outro adulto [s
 | RF-ALI-DIARIO-011 | Diário de outro membro (adulto e dependente) | contexto familiar; [sugestão ALI-P-22] | rascunho |
 | RF-ALI-DIARIO-012 | Nutrientes do dia | referência Lifesum (informação nutricional); [sugestão ALI-P-27] | rascunho |
 | RF-ALI-DIARIO-013 | Faixa recomendada de calorias por refeição | referência Lifesum ("Recommended … kcal"); [sugestão ALI-P-29] | rascunho |
+| RF-ALI-DIARIO-014 | Resumo do dia: consumido, restante e por macro | referência Lifesum (topo do diário); [sugestão ALI-P-34] | rascunho |
+| RF-ALI-DIARIO-015 | Adicionar pelo botão principal, escolhendo a refeição | referência Lifesum (botão "+") | rascunho |
+| RF-ALI-DIARIO-016 | Detalhe da refeição registrada | referência Lifesum (detalhe da refeição) | rascunho |
+| RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | referência Lifesum (itens escolhidos) | rascunho |
 
 ## Documentos
 

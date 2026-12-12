@@ -18,12 +18,16 @@ Tirar da cabeça de quem organiza o trabalho de planejar o que a família come n
 
 ## Referência de funcionalidades: Lifesum (2026-12-12)
 
-O responsável pediu os requisitos funcionais do módulo tomando o **Lifesum** como base (20 capturas, iteração 33). O Lifesum é só **referência de funcionalidade**: o visual segue o design system do My Family Pal, como foi feito com o JEFIT no módulo 03. O que muda o que já estava sugerido virou pergunta nova (`ALI-P-21` a `ALI-P-33`); tudo o que veio do Lifesum está marcado **[sugestão ALI-P-NN]** até a decisão.
+O responsável pediu os requisitos funcionais do módulo tomando o **Lifesum** como base (24 capturas, iteração 33). O Lifesum é só **referência de funcionalidade**: o visual segue o design system do My Family Pal, como foi feito com o JEFIT no módulo 03. O que muda o que já estava sugerido virou pergunta nova (`ALI-P-21` a `ALI-P-36`); tudo o que veio do Lifesum está marcado **[sugestão ALI-P-NN]** até a decisão.
 
 | Funcionalidade do Lifesum | No My Family Pal | Onde |
 |---|---|---|
 | Diário com as refeições do dia, data navegável e "Track" | Diário alimentar por membro, com as cinco refeições de `RN-INI-RESUMO-003` e "Comi o planejado" ligado ao cardápio da família | [`diario-alimentar`](capacidades/diario-alimentar/README.md) |
 | "Recommended … kcal" em cada refeição | Faixa recomendada por refeição | `RF-ALI-DIARIO-013` |
+| Topo do diário (consumido, restante, meta, cartões de macro) e "Daily intake" na busca | Resumo do dia com barra por macro e "Ajustar meta"; sem calorias gastas (`ALI-P-34`) | `RF-ALI-DIARIO-014` |
+| Botão "+" com café da manhã, almoço, jantar, lanches e exercício | Botão "Adicionar" com as cinco refeições e "Exercício" (registro rápido do módulo 03) | `RF-ALI-DIARIO-015` |
+| Detalhe da refeição: total, faixa, situação, % por macro, nutrientes, "Adjust my meal" | Detalhe da refeição registrada | `RF-ALI-DIARIO-016` |
+| Itens escolhidos na busca (contador) | Adicionar vários alimentos de uma vez | `RF-ALI-DIARIO-017` |
 | Detalhe do alimento: quantidade, "How much?", refeição, anéis de % e informação nutricional | Medidas do alimento, distribuição das calorias por macro, nutrientes opcionais | `RF-ALI-ALIMENTO-010`, `-013`, `-014` |
 | "Verified by Lifesum" e favorito (coração) | Selo "Verificado" do catálogo base; favoritos e recentes por membro | `RF-ALI-ALIMENTO-015`, `RF-ALI-DIARIO-009` |
 | Leitor de código de barras com lanterna e digitação | Leitor a partir do diário, além do catálogo | `RF-ALI-DIARIO-004`, `RF-ALI-ALIMENTO-002` |
@@ -33,7 +37,7 @@ O responsável pediu os requisitos funcionais do módulo tomando o **Lifesum** c
 | "My goal" (perder, manter, ganhar), peso, peso alvo, ritmo por semana, resultado em kcal e % | Meta sugerida para adultos a partir do objetivo de peso do módulo Saúde; nunca para dependentes | `RF-ALI-MACRO-010`, `-012` |
 | "Dietary needs & preferences" (dietas e alergias) | Dieta e alergias por membro, respeitadas no cardápio de toda a família | [`preferencias-e-restricoes`](capacidades/preferencias-e-restricoes/README.md) |
 | Registro por conversa (IA) | Registro pelo chat a partir de uma descrição livre | `04-assistente-ia`, `RF-IA-REGISTRO-001` |
-| Hábitos (água), programas ("Sugar Detox"), comparar produtos, progresso e perfil Premium | Fora desta proposta (`ALI-P-30`); progresso e peso já estão no módulo 03 | — |
+| Hábitos (água), programas ("Sugar Detox"), comparar produtos, "Track with AI" por foto, calorias gastas ("Burned"), progresso e perfil Premium | Fora desta proposta (`ALI-P-30`, `ALI-P-34`); progresso e peso já estão no módulo 03 | — |
 
 ## Escopo
 
@@ -92,7 +96,7 @@ Decidido em 2026-12-07 (PQ-147, PQ-001): o app é multi-idioma desde o início (
 | [catalogo-de-receitas](capacidades/catalogo-de-receitas/README.md) | Receitas da família, ingredientes, macros calculados, foto, valores por ingrediente | `RF-ALI-RECEITA-001` a `-009` |
 | [macros-por-membro](capacidades/macros-por-membro/README.md) | Meta diária de macros por membro (gramas, ou calorias e %); meta sugerida para adultos; dependente pelo responsável | `RF-ALI-MACRO-001` a `-012` |
 | [cardapio-semanal](capacidades/cardapio-semanal/README.md) | Cardápio único semanal gerado pelo app, ajustes, cobertura das metas, aprovação | `RF-ALI-CARDAPIO-001` a `-012` (010 e 012 propostos) |
-| [diario-alimentar](capacidades/diario-alimentar/README.md) | O que cada membro comeu, por dia e refeição, contra a meta; "Comi o planejado"; favoritos; faixa por refeição | `RF-ALI-DIARIO-001` a `-013` (novo, 2026-12-12) |
+| [diario-alimentar](capacidades/diario-alimentar/README.md) | O que cada membro comeu, por dia e refeição, contra a meta; "Comi o planejado"; favoritos; faixa por refeição | `RF-ALI-DIARIO-001` a `-017` (novo, 2026-12-12) |
 | [preferencias-e-restricoes](capacidades/preferencias-e-restricoes/README.md) | Dieta e alergias por membro; cardápio e avisos as respeitam | `RF-ALI-RESTRICAO-001` a `-006` (novo, 2026-12-12) |
 
 ## Estados e termos do módulo
@@ -173,3 +177,6 @@ As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (rev
 | ALI-P-31 | O diário aceita **datas futuras**? | Não: hoje e passado; o futuro é o cardápio (PQ-280) | `RF-ALI-DIARIO-002`, `RN-ALI-DIARIO-005` |
 | ALI-P-32 | Existe um selo de **alimento verificado**? | Sim, marcado pelo operador nos itens do catálogo base; alimentos da família nunca são verificados (PQ-281) | `RF-ALI-ALIMENTO-015` |
 | ALI-P-33 | O assistente registra refeições a partir de uma **descrição livre** ("comi dois ovos e um pão")? | Sim (`RF-IA-REGISTRO-001`): mapeia para alimentos do catálogo, mostra um cartão para confirmar, nunca inventa valores (PQ-282) | `RF-IA-REGISTRO-001` |
+| ALI-P-34 | O diário mostra **calorias gastas em exercício** e as soma ao restante, como o Lifesum ("Burned")? | Não nesta fase: o app não estima gasto calórico (precisaria de peso, intensidade e dado de saúde a mais); o restante é meta − consumido; o botão "Adicionar" leva ao registro rápido de treino do módulo 03 (PQ-283) | `RF-ALI-DIARIO-014`, `RN-ALI-DIARIO-015` |
+| ALI-P-35 | Onde fica o **Diário** na navegação? `RN-APP-NAV-008` (aprovada) dá a Alimentação as seções Cardápio · Receitas · Alimentos (`DIV-014`) | Quarta seção, "Cardápio · Diário · Receitas · Alimentos", abrindo em Cardápio como hoje; metas e restrições abrem a partir do Diário, do Cardápio e do perfil do membro (PQ-284) | `RN-APP-NAV-008`, `RF-ALI-DIARIO-001` |
+| ALI-P-36 | O diário aceita **registro sem conexão** (exceção ao ADR-0042)? | Sim, só nos apps mobile e só no próprio diário ou no do dependente, com itens já guardados no aparelho (ADR-0049) (PQ-285) | `RN-ALI-DIARIO-019` |

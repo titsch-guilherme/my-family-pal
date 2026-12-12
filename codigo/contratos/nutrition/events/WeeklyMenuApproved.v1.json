@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/events/WeeklyMenuApproved.v1.json",
+  "title": "WeeklyMenuApproved",
+  "description": "Cardápio aprovado. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-WeeklyMenuApproved",
+    "service": "nutrition",
+    "type": "mfp.nutrition.WeeklyMenuApproved.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções",
+      "Início (07)"
+    ],
+    "requirements": [
+      "RF-ALI-CARDAPIO-005"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "menuId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "weekStart": {
+      "type": "string",
+      "format": "date",
+      "description": "Segunda-feira da semana (AAAA-MM-DD)."
+    }
+  },
+  "required": [
+    "menuId",
+    "weekStart"
+  ]
+}

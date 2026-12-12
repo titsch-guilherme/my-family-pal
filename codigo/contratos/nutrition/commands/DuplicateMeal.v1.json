@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/DuplicateMeal.v1.json",
+  "title": "DuplicateMeal",
+  "description": "Replica uma refeição do cardápio para outro dia ou refeição da mesma semana.",
+  "x-contract": {
+    "id": "CMD-DuplicateMeal",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/DuplicateMeal",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-WeeklyMenuUpdated"
+    ],
+    "requirements": [
+      "RF-ALI-CARDAPIO-010"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "duplicate_meal",
+    "confirmation": "conditional",
+    "description": "Replica uma refeição do cardápio para outro dia ou refeição da mesma semana."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "menuId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "from": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Data local (AAAA-MM-DD)."
+        },
+        "meal": {
+          "type": "string",
+          "enum": [
+            "breakfast",
+            "lunch",
+            "afternoon_snack",
+            "dinner",
+            "late_snack"
+          ],
+          "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+        }
+      },
+      "required": [
+        "date",
+        "meal"
+      ]
+    },
+    "to": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Data local (AAAA-MM-DD)."
+          },
+          "meal": {
+            "type": "string",
+            "enum": [
+              "breakfast",
+              "lunch",
+              "afternoon_snack",
+              "dinner",
+              "late_snack"
+            ],
+            "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+          }
+        },
+        "required": [
+          "date",
+          "meal"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 14
+    }
+  },
+  "required": [
+    "familyId",
+    "menuId",
+    "from",
+    "to"
+  ]
+}

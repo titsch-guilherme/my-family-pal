@@ -14,8 +14,8 @@ O assistente age com as permissões do usuário do chat (`RN-IA-LIMITES-001`). O
 
 | Ferramenta | Tipo | O que faz | Quem pode usar | Confirmação | Requisitos |
 |---|---|---|---|---|---|
-| `get_food_diary` | query | Diário de um membro num dia: registros por refeição, totais, restante, faixas e nutrientes | PRÓPRIO, MEM (outro adulto), RESP (dependente), DEPENDENTE* (o próprio) | nenhuma | RF-ALI-DIARIO-001, -002, -011, -012, -013 |
-| `log_food` | command | Registra alimento, receita ou calorias rápidas numa refeição | os mesmos, sobre diários que pode editar | nenhuma (o cartão mostra o que foi registrado e oferece "Desfazer") | RF-ALI-DIARIO-003, -005, -007 |
+| `get_food_diary` | query | Diário de um membro num dia: registros por refeição, totais, restante, faixas e nutrientes | PRÓPRIO, MEM (outro adulto), RESP (dependente), DEPENDENTE* (o próprio) | nenhuma | RF-ALI-DIARIO-001, -002, -011, -012, -013, -014, -016 |
+| `log_food` | command | Registra um ou vários itens (até 20: alimento, receita ou calorias rápidas) numa refeição | os mesmos, sobre diários que pode editar | nenhuma (o cartão mostra o que foi registrado e oferece "Desfazer") | RF-ALI-DIARIO-003, -005, -007, -017 |
 | `log_planned_meal` | command | "Comi o planejado" numa refeição do dia | os mesmos | nenhuma | RF-ALI-DIARIO-006 |
 | `update_diary_entry` | command | Muda quantidade, medida ou refeição de um registro | os mesmos | nenhuma | RF-ALI-DIARIO-008 |
 | `delete_diary_entry` | command | Remove um registro | os mesmos | simples | RF-ALI-DIARIO-008 |

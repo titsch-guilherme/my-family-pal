@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/CopyDiaryMeal.v1.json",
+  "title": "CopyDiaryMeal",
+  "description": "Copia os registros de uma refeição de outro dia para uma refeição do dia aberto, somando aos existentes.",
+  "x-contract": {
+    "id": "CMD-CopyDiaryMeal",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/CopyDiaryMeal",
+    "authorization": "self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-DiaryEntriesLogged"
+    ],
+    "requirements": [
+      "RF-ALI-DIARIO-010"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "copy_diary_meal",
+    "confirmation": "none",
+    "description": "Copia os registros de uma refeição de outro dia para uma refeição do dia aberto, somando aos existentes."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "fromDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    },
+    "fromMeal": {
+      "type": "string",
+      "enum": [
+        "breakfast",
+        "lunch",
+        "afternoon_snack",
+        "dinner",
+        "late_snack"
+      ],
+      "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+    },
+    "toDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    },
+    "toMeal": {
+      "type": "string",
+      "enum": [
+        "breakfast",
+        "lunch",
+        "afternoon_snack",
+        "dinner",
+        "late_snack"
+      ],
+      "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "fromDate",
+    "fromMeal",
+    "toDate",
+    "toMeal"
+  ]
+}

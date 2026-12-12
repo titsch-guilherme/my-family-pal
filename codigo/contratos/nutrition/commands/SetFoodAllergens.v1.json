@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/SetFoodAllergens.v1.json",
+  "title": "SetFoodAllergens",
+  "description": "Marca os alérgenos e as dietas incompatíveis de um alimento da família.",
+  "x-contract": {
+    "id": "CMD-SetFoodAllergens",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/SetFoodAllergens",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-FoodUpdated"
+    ],
+    "requirements": [
+      "RF-ALI-RESTRICAO-006"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "set_food_allergens",
+    "confirmation": "none",
+    "description": "Marca os alérgenos e as dietas incompatíveis de um alimento da família."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "foodId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "allergens": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40,
+        "description": "Alérgeno do ART-RESTRICOES."
+      },
+      "minItems": 0,
+      "maxItems": 11
+    },
+    "notForDiets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40,
+        "description": "Dieta do ART-RESTRICOES (`vegetarian`, `vegan`, `pescatarian`)."
+      },
+      "minItems": 0,
+      "maxItems": 3
+    }
+  },
+  "required": [
+    "familyId",
+    "foodId",
+    "allergens"
+  ]
+}

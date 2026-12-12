@@ -72,6 +72,7 @@ Achadas em 2026-12-12 no pré-voo e na leitura da revisão do módulo com refer�
 | DIV-011 | texto | `RN-INI-RESUMO-003` (aprovada): "Lanche da tarde" e "Lanche da noite" | `RN-ALI-CARDAPIO-003` e README do 02: "lanche" | 2026-12-12, leitura | corrigida | sem decisão (mecânico: o 07-inicio é a casa dos nomes das refeições) | `RN-ALI-CARDAPIO-003` e história do cardápio passam a "lanche da tarde"; reaprovar na próxima rodada do 02 |
 | DIV-012 | regra | `RN-IDF-MEMBRO-009` (aprovada): o app não coleta data de nascimento | `RF-SAU-PROGRESSO-008` (aprovado) pede sexo e idade; a nova `RN-ALI-MACRO-015` também | 2026-12-12, leitura | aberta | pendente: ALI-P-25 / PQ-274 | Sugestão: "perfil de saúde" opcional no 03 e `RN-IDF-MEMBRO-009` como "não coleta no cadastro" |
 | DIV-013 | catálogo | Cenários do módulo 02 (50 frases no pré-voo) | Catálogo de textos: sem chaves do módulo | 2026-12-12, pre-voo | aberta | sem decisão (mecânico) | Criar as chaves pt-BR e en-US quando os RFs do 02 forem aprovados |
+| DIV-014 | navegação | `RN-APP-NAV-008` (aprovada): Alimentação → Cardápio · Receitas · Alimentos | Diário alimentar novo (`RF-ALI-DIARIO-*`) e as telas do 02 com a seção "Diário" | 2026-12-12, design | aberta | pendente: ALI-P-35 / PQ-284 | Sugestão: quarta seção "Diário"; muda a RN do 00-compartilhado e as telas da TabBar/gaveta |
 
 ## Histórico: módulo 01
 

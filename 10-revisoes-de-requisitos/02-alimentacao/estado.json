@@ -1,0 +1,25 @@
+{
+  "modulo": "02-alimentacao",
+  "atualizado": "2026-12-12T00:42:55",
+  "itens": {},
+  "rodadas": [],
+  "auditorias": [
+    {
+      "data": "2026-12-12",
+      "gerado_em": "2026-12-12T00:42:55",
+      "total_rf": 68,
+      "prontos": 0,
+      "percentual": 0.0,
+      "bloqueios": 80,
+      "arquivo": "2026-12-12-auditoria.html",
+      "aprovados": {
+        "MOD": 0,
+        "PQ": 5,
+        "RF": 0,
+        "CAP": 0,
+        "ART": 2,
+        "ADR": 7
+      }
+    }
+  ]
+}
