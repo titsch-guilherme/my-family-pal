@@ -74,6 +74,15 @@ extension Tab {
     }
 }
 
+/// Forma da navegação pela largura da janela (RF-APP-NAV-002, ADR-0028): barra abaixo de 600 pt, rail de 600 a 1199 e
+/// gaveta a partir de 1200. Só a largura decide, não o tipo de aparelho nem a altura.
+public enum NavigationForm: Sendable, Equatable {
+    case bar, rail, drawer
+    public static func forWidth(_ width: Double) -> NavigationForm {
+        width >= 1200 ? .drawer : (width >= 600 ? .rail : .bar)
+    }
+}
+
 /// Selo de atenção num destino (RF-APP-NAV-006): itens que falharam e exigem ação, com o texto do leitor de tela.
 public struct DestinationBadge: Sendable, Hashable {
     public let count: Int

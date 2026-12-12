@@ -31,4 +31,37 @@ import Testing
         #expect(Tab.of(.navigationSettings) == .family)
         #expect(Tab.of(.invite(token: "x")) == nil)
     }
+
+    @Test("[RF-APP-NAV-002] C01 celular em retrato: barra; C02 foldable, tablet ou celular em paisagem: rail; C03 tela larga: gaveta")
+    func formByWidth() {
+        #expect(NavigationForm.forWidth(390) == .bar)
+        #expect(NavigationForm.forWidth(673) == .rail)
+        #expect(NavigationForm.forWidth(874) == .rail)   // iPhone em paisagem: altura compact não muda a forma
+        #expect(NavigationForm.forWidth(1024) == .rail)
+        #expect(NavigationForm.forWidth(1366) == .drawer)
+    }
+
+    @Test("[RF-APP-NAV-002] C04 a largura decide: tablet em tela dividida com largura compact usa a barra") func splitViewUsesBar() {
+        #expect(NavigationForm.forWidth(507) == .bar)
+        #expect(NavigationForm.forWidth(599.5) == .bar)
+        #expect(NavigationForm.forWidth(600) == .rail)
+    }
+
+    @MainActor
+    @Test("[RF-APP-NAV-006] C01 falha que exige ação publica o selo; C02 contagem zero não leva selo; C03 some quando resolvido")
+    func badges() {
+        let badges = DestinationBadges()
+        badges.publish(.family, DestinationBadge(count: 1, label: "1 convite falhou"))
+        #expect(badges.badges[.family] == DestinationBadge(count: 1, label: "1 convite falhou"))
+        badges.publish(.family, DestinationBadge(count: 0, label: "nada"))
+        #expect(badges.badges[.family] == nil)
+        badges.publish(.family, DestinationBadge(count: 2, label: "2 convites falharam"))
+        badges.publish(.family, nil)
+        #expect(badges.badges[.family] == nil)
+    }
+
+    @Test("[RF-APP-NAV-008] C01 dependente vê os mesmos destinos, na mesma ordem") func dependentSameDestinations() {
+        // A navegação não recebe o papel do membro: a ordem vem só da preferência salva ou da padrão.
+        #expect(Tab.arrange(Tab.normalize(nil)).bar == Tab.defaultOrder)
+    }
 }
