@@ -309,8 +309,8 @@ public struct MfpCheckboxCardStyle: ToggleStyle {
                 MfpCheckboxBox(on: configuration.isOn, error: false, enabled: enabled)
                 configuration.label.frame(maxWidth: .infinity, alignment: .leading)
             }
-            // mfp-checkbox--card: 10/16 de respiro, borda de 1.5.
-            .padding(.vertical, 10).padding(.horizontal, MfpSpace.s4)
+            // mfp-checkbox--card: 10/16 de respiro dentro da borda de 1.5 (box-sizing: border-box).
+            .padding(.vertical, 11.5).padding(.horizontal, 17.5)
             .frame(minHeight: 64)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay {
@@ -366,7 +366,7 @@ public struct MfpCheckbox: View {
         VStack(alignment: .leading, spacing: MfpSpace.s1) {
             let label = VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(card ? MfpFont.sans(16, .body, .bold) : MfpFont.body)  // mfp-checkbox--card: 700 16
-                if let description { Text(description).font(MfpFont.meta).lineSpacing(2).foregroundStyle(MfpColor.textSecondary) }  // 13/1.4
+                if let description { Text(description).font(MfpFont.meta).lineSpacing(1.2).foregroundStyle(MfpColor.textSecondary) }  // 13/1.4
             }
             if card { Toggle(isOn: $isOn) { label }.toggleStyle(.mfpCheckboxCard) }
             else { Toggle(isOn: $isOn) { label }.toggleStyle(MfpCheckboxStyle(error: error != nil)) }
