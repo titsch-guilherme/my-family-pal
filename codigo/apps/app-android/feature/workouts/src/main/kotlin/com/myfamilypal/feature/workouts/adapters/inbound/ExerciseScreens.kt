@@ -44,6 +44,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
@@ -331,7 +332,7 @@ private fun DetailBody(o: ExerciseOverview, vm: ExerciseDetailViewModel) {
                     MfpCardTitle(stringResource(R.string.exercises_last_time))
                     Text(stringResource(R.string.health_join_dot, longDate(last.date), setsLine(last, e.perDumbbell)), style = bodySm(), modifier = Modifier.padding(top = 2.dp))
                     o.lastOneRepMax?.let { Text(stringResource(R.string.exercises_estimated1rm, kg(it)), style = bodySm(), color = MfpTheme.colors.textSecondary) }
-                    MfpButton(stringResource(R.string.exercises_view_history_records), vm::history, style = MfpButtonStyle.Outline, size = MfpButtonSize.Small, modifier = Modifier.padding(top = 6.dp))
+                    MfpButton(stringResource(R.string.exercises_view_history_records), vm::history, style = MfpButtonStyle.Outline, size = MfpButtonSize.Small)
                 }
             }
         }
@@ -534,7 +535,7 @@ private fun RecordBox(label: String, value: String, small: String, modifier: Mod
     val c = MfpTheme.colors
     Column(modifier.background(c.accentBg, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 10.dp)) {
         Text(label, color = c.accentFg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium))
-        Text(value, color = c.accentFg, style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp, lineHeight = 21.6.sp), modifier = Modifier.padding(top = 2.dp))
+        Text(value, color = c.accentFg, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 18.sp, lineHeight = 21.6.sp, fontWeight = FontWeight.SemiBold), modifier = Modifier.padding(top = 2.dp))
         Text(small, color = c.accentFg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Normal))
     }
 }
@@ -620,13 +621,13 @@ private fun FieldLabel(text: String) {
 @Composable
 private fun EquipmentSelect(value: String, options: List<String>, v: ExerciseVocabulary, onSelect: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
+    val label = stringResource(R.string.exercises_equipment)
+    // A select (`<select class="mfp-field__input">`): the field as drawn by the prototype, opening the options on touch.
     Box {
-        MfpField(
-            label = stringResource(R.string.exercises_equipment),
-            value = v.equipment(value),
-            onValueChange = {},
-            readOnly = true,
-            trailing = { MfpIconButton(com.myfamilypal.core.designsystem.components.MfpIcons.ChevronRight, stringResource(R.string.exercises_equipment), { open = true }) },
+        MfpField(label = label, value = v.equipment(value), onValueChange = {})
+        Box(
+            Modifier.matchParentSize().clickable(role = Role.DropdownList, onClickLabel = label) { open = true }
+                .semantics { contentDescription = "$label: ${v.equipment(value)}" },
         )
         DropdownMenu(open, onDismissRequest = { open = false }) {
             (listOf(Equipment.OTHER) + options.filterNot { it == Equipment.OTHER }).forEach { id ->

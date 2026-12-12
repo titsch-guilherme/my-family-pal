@@ -28,7 +28,7 @@ import javax.inject.Inject
 sealed interface PlanOverlay {
     data class Actions(val exerciseId: String) : PlanOverlay
     /** Editing the targets of one exercise: text of each cell while typing, the rest and "Aplicar às séries seguintes". */
-    data class Sets(val exerciseId: String, val loads: List<String>, val reps: List<String>, val rest: String, val applyToNext: Boolean = false) : PlanOverlay
+    data class Sets(val exerciseId: String, val loads: List<String>, val reps: List<String>, val rest: String, val applyToNext: Boolean = false, val current: Int = 0) : PlanOverlay
     data class Swap(val exerciseId: String, val suggestions: List<Exercise>) : PlanOverlay
     data object PlanMenu : PlanOverlay
     data class Copy(val targetId: String?) : PlanOverlay
@@ -112,6 +112,8 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     }
     fun setReps(index: Int, text: String) = editSetsOverlay { o -> o.copy(reps = o.reps.toMutableList().also { it[index] = text }) }
     fun setRest(text: String) = editSetsOverlay { it.copy(rest = text) }
+    /** The set being edited (the highlighted row; "Aplicar às séries seguintes" copies its load). */
+    fun focusSet(index: Int) = editSetsOverlay { it.copy(current = index) }
     fun toggleApply() = editSetsOverlay { it.copy(applyToNext = !it.applyToNext) }
     fun addSet() = editSetsOverlay { o -> if (o.loads.size >= Workouts.MAX_SETS) o else o.copy(loads = o.loads + o.loads.lastOrNull().orEmpty(), reps = o.reps + o.reps.lastOrNull().orEmpty()) }
     fun removeSet(index: Int) = editSetsOverlay { o -> if (o.loads.size <= 1) o else o.copy(loads = o.loads.filterIndexed { i, _ -> i != index }, reps = o.reps.filterIndexed { i, _ -> i != index }) }

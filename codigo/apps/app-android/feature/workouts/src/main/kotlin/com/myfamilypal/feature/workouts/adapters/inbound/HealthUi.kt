@@ -98,7 +98,12 @@ internal fun longDate(date: LocalDate): String = formatDate(date, "dMMMM")
 
 /** "2/12" (chart labels and records). */
 @Composable
-internal fun shortDate(date: LocalDate): String = formatDate(date, "dM")
+internal fun shortDate(date: LocalDate): String {
+    // Day and month in the locale's order, without zero padding ("2/12"; "12/2" in en-US).
+    val pattern = android.icu.text.DateTimePatternGenerator.getInstance(appLocale()).getBestPattern("dM").replace("dd", "d").replace("MM", "M")
+    return android.icu.text.SimpleDateFormat(pattern, appLocale()).apply { timeZone = android.icu.util.TimeZone.GMT_ZONE }
+        .format(Date.from(date.atStartOfDay(ZoneId.of("UTC")).toInstant()))
+}
 
 @Composable
 private fun formatDate(date: LocalDate, skeleton: String): String =
@@ -127,7 +132,7 @@ internal fun daysAgo(date: LocalDate, today: LocalDate): String {
     }
 }
 
-/** "Costas · bíceps · halter único": primary muscles, the first secondary one and the equipment. */
+/** "Costas · bíceps · halter único": up to two muscles (primary first, then secondary) and the equipment. */
 @Composable
 internal fun exerciseMeta(exercise: Exercise, vocabulary: ExerciseVocabulary): String {
     val muscles = (exercise.primaryMuscles + exercise.secondaryMuscles).distinct().take(2).map(vocabulary::muscle)
@@ -244,12 +249,12 @@ internal fun MemberChip(name: String, initial: String, tone: Int, selected: Bool
             .background(if (selected) c.actionSecondaryBg else c.bgSurface, shape)
             .border(1.5.dp, if (selected) c.actionPrimaryBg else c.borderStrong, shape)
             .clickable(role = Role.Tab, onClick = onClick)
-            .padding(start = 8.dp, end = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(22.dp).background(avatarBg, CircleShape), contentAlignment = Alignment.Center) {
-            Text(initial, color = avatarFg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp, fontWeight = FontWeight.Bold))
+            Text(initial, color = avatarFg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.sp, fontWeight = FontWeight.Bold))
         }
         Text(name, color = if (selected) c.actionSecondaryFg else c.textPrimary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 16.8.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium))
     }
@@ -291,8 +296,14 @@ internal fun HealthFrame(
                 )
             }
         },
-        bottomBar = { dock?.invoke() },
-        snackbarHost = { if (snackbar != null) MfpSnackbarHost(snackbar) },
+        // With a dock, the snackbar shows over it (as in the prototypes) instead of pushing above it.
+        bottomBar = {
+            if (dock != null) Box {
+                dock()
+                if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
+            }
+        },
+        snackbarHost = { if (snackbar != null && dock == null) MfpSnackbarHost(snackbar) },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             val margin = if (mfpCompactWindow()) 16.dp else 24.dp

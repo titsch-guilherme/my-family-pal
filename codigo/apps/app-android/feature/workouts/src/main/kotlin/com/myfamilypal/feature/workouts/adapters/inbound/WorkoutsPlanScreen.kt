@@ -36,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -126,7 +127,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
         back = false,
         snackbar = snackbar,
         actions = { MfpIconButton(MfpHealthGlyphs.Search, stringResource(R.string.workouts_library_label), viewModel::library) },
-        dock = if (ui != null && o != null && !o.empty && o.activeSession == null && ui.overlay == null && snackbar.currentSnackbarData == null && o.nextDay?.workout != null) ({
+        dock = if (ui != null && o != null && !o.empty && o.activeSession == null && ui.overlay == null && o.nextDay?.workout != null) ({
             val text = if (ui.dayTab && !wide) stringResource(R.string.workouts_start_this) else stringResource(R.string.workouts_start_day, stringResource(R.string.workouts_day_n, (o.nextPosition ?: 0) + 1))
             MfpActionDock(withTabBar = true) {
                 MfpButton(text, { if (ui.dayTab && !wide) viewModel.start() else viewModel.start(o.nextDay?.workout?.id) }, large = true)
@@ -276,7 +277,7 @@ private fun OngoingBanner(title: String, body: String, action: String, onAction:
 
 @Composable
 private fun Overview(o: WorkoutsOverview, ui: PlanUi, vm: WorkoutsPlanViewModel) {
-    Text(stringResource(R.string.workouts_plan_hint), style = body14().copy(lineHeight = 21.sp), color = MfpTheme.colors.textSecondary)
+    Text(stringResource(R.string.workouts_plan_hint), style = body14(), color = MfpTheme.colors.textSecondary)
     Column(Modifier.semantics { contentDescription = "" }, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         o.days.forEach { d -> DayRow(d, o, ui.vocabulary.let { it }, onOpen = { vm.openDay(d.position) }) }
     }
@@ -492,7 +493,7 @@ private fun ActionRow(icon: ImageVector, title: String, meta: String?, danger: B
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(44.dp).background(c.bgSubtle, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(22.dp))
+            Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(24.dp))
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = fg)
@@ -523,12 +524,23 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
         Column {
             MfpSetTableHead(listOf(stringResource(R.string.health_col_set), stringResource(R.string.health_col_weight_unit, KG), stringResource(R.string.health_col_reps), ""))
             o.reps.indices.forEach { i ->
-                Column {
+                // mfp-set-row--current: the set being edited, with the 4 dp bar on the start edge.
+                val current = i == o.current
+                val bar = c.actionPrimaryBg
+                Column(
+                    Modifier.background(if (current) c.actionSecondaryBg else Color.Transparent).then(
+                        if (current) Modifier.drawBehind {
+                            val w = 4.dp.toPx()
+                            val inset = 8.dp.toPx()
+                            drawRoundRect(bar, Offset(-w, inset), Size(w * 2, size.height - inset * 2), CornerRadius(w, w))
+                        } else Modifier,
+                    ),
+                ) {
                     HorizontalDivider(color = c.borderDefault)
                     Row(Modifier.fillMaxWidth().heightIn(min = 55.dp).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text((i + 1).toString(), modifier = Modifier.width(44.dp), style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold))
-                        SetField(o.loads[i], { vm.setLoad(i, it) }, stringResource(R.string.health_weight_of_set, i + 1), KeyboardType.Decimal, Modifier.weight(1f))
-                        SetField(o.reps[i], { vm.setReps(i, it) }, stringResource(R.string.health_reps_of_set, i + 1), KeyboardType.Number, Modifier.weight(1f))
+                        Box(Modifier.weight(1f)) { SetField(o.loads[i], { vm.setLoad(i, it) }, stringResource(R.string.health_weight_of_set, i + 1), KeyboardType.Decimal, { vm.focusSet(i) }) }
+                        Box(Modifier.weight(1f)) { SetField(o.reps[i], { vm.setReps(i, it) }, stringResource(R.string.health_reps_of_set, i + 1), KeyboardType.Number, { vm.focusSet(i) }) }
                         Box(Modifier.width(48.dp), contentAlignment = Alignment.Center) {
                             MfpIconButton(MfpGlyphs.Close, stringResource(R.string.workouts_remove_set, i + 1), { vm.removeSet(i) }, enabled = o.reps.size > 1)
                         }
@@ -538,13 +550,13 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
             MfpSetTableAdd(stringResource(R.string.health_add_set), vm::addSet)
         }
         Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (o.reps.size > 1) {
-                val rest = (2..o.reps.size).toList().map(Int::toString)
+            if (o.current < o.reps.lastIndex) {
+                val rest = (o.current + 2..o.reps.size).toList().map(Int::toString)
                 MfpCheckbox(
                     stringResource(R.string.workouts_apply_to_next),
                     o.applyToNext,
                     { vm.toggleApply() },
-                    description = stringResource(R.string.workouts_apply_to_next_help, 1, joinedList(rest)),
+                    description = stringResource(R.string.workouts_apply_to_next_help, o.current + 1, joinedList(rest)),
                 )
             }
             val day = ui.day
@@ -564,7 +576,7 @@ private fun SetsSheet(e: WorkoutExercise, o: PlanOverlay.Sets, ui: PlanUi, vm: W
 
 /** Editable cell of the set table (as the SetRow input: 40 dp, radius 8, 20 sp semibold). */
 @Composable
-private fun SetField(value: String, onChange: (String) -> Unit, label: String, type: KeyboardType, modifier: Modifier) {
+private fun SetField(value: String, onChange: (String) -> Unit, label: String, type: KeyboardType, onFocus: () -> Unit) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(8.dp)
     BasicTextField(
@@ -574,7 +586,7 @@ private fun SetField(value: String, onChange: (String) -> Unit, label: String, t
         keyboardOptions = KeyboardOptions(keyboardType = type),
         textStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 20.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, color = c.textPrimary, fontFeatureSettings = "tnum"),
         cursorBrush = SolidColor(c.borderFocus),
-        modifier = modifier.widthIn(max = 96.dp).semantics { contentDescription = label },
+        modifier = Modifier.fillMaxWidth().widthIn(max = 96.dp).onFocusChanged { if (it.isFocused) onFocus() }.semantics { contentDescription = label },
     ) { inner ->
         Box(Modifier.fillMaxWidth().heightIn(min = 40.dp).background(c.bgSurface, shape).border(1.5.dp, c.borderControl, shape).padding(horizontal = 9.5.dp), contentAlignment = Alignment.CenterStart) { inner() }
     }
@@ -584,7 +596,7 @@ private fun SetField(value: String, onChange: (String) -> Unit, label: String, t
 private fun SwapSheet(e: WorkoutExercise, o: PlanOverlay.Swap, ui: PlanUi, vm: WorkoutsPlanViewModel) {
     val v = ui.vocabulary
     PlanSheet(vm::close, stringResource(R.string.workouts_swap_sheet_title, e.name)) {
-        Text(stringResource(R.string.workouts_swap_help), style = body14().copy(lineHeight = 21.sp), color = MfpTheme.colors.textSecondary)
+        Text(stringResource(R.string.workouts_swap_help), style = body14(), color = MfpTheme.colors.textSecondary)
         Overline(stringResource(R.string.exercises_same_muscles, joinedList(e.primaryMuscles.map { lower(v.muscle(it)) })), Modifier.padding(top = 4.dp))
         if (o.suggestions.isNotEmpty()) {
             MfpDividedList(items = o.suggestions.map { s ->
