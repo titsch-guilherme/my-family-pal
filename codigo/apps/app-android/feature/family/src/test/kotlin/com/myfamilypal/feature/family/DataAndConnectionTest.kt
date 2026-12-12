@@ -86,7 +86,8 @@ class DataAndConnectionTest {
     @Test
     fun `(RF-APP-DADOS-001) C01 abre com o que está guardado e guarda o que chegou`() {
         val first = World()
-        family(first)
+        FamilyViewModel(FamilyUseCases(first.gateway), first.data)
+        compose.waitForIdle()
         assertNotNull(first.snapshots.value, "a primeira abertura guarda o estado no aparelho")
         // Segunda abertura, já sem rede: a lista vem do aparelho, sem estado de carregamento.
         val again = World().also { it.snapshots.value = first.snapshots.value }
@@ -216,7 +217,6 @@ class DataAndConnectionTest {
     @Test
     fun `(RF-APP-DADOS-003) o perfil guardado continua legível sem conexão`() {
         val w = World()
-        family(w)
         val vm = MemberViewModel(w.useCases, w.session, w.data)
         compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides navigator) { MfpTheme { MemberRoute("m-lia1", vm) } } }
         compose.waitForIdle()
