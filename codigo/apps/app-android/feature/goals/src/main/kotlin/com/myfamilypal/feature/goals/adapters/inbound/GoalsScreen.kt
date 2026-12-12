@@ -190,6 +190,8 @@ private fun GoalsList(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMembe
     val all = s.goalsOf(member.id)
     val goals = vm.goals(s)
     val canManage = vm.canManage(member.id)
+    // As in the prototype, a dialog takes the dock's place: the list shows no "Novo objetivo" behind it.
+    val dialog by vm.dialog.collectAsStateWithLifecycle()
     val dockLabel = when {
         all.isEmpty() -> stringResource(R.string.goals_create_first)
         member.kind == MemberKind.Dependent && member.id != s.viewerId -> stringResource(R.string.goals_new_for, member.name)
@@ -199,7 +201,7 @@ private fun GoalsList(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMembe
         title = stringResource(R.string.goals_title),
         snackbar = snackbar,
         overline = overline,
-        dock = if (canManage) ({ HealthDock(dockLabel, vm::startCreate) }) else null,
+        dock = if (canManage && dialog == null) ({ HealthDock(dockLabel, vm::startCreate) }) else null,
     ) {
         Header(vm, s, member)
         if (member.kind == MemberKind.Dependent && member.id != s.viewerId && s.viewerId in member.guardianIds) {

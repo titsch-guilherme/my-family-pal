@@ -5,6 +5,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.MeasurePolicy
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -139,17 +142,17 @@ fun MfpSegmented(
     label: String? = null,
 ) {
     val c = MfpTheme.colors
-    Row(
-        (if (inline) modifier else modifier.fillMaxWidth())
+    Layout(
+        modifier = (if (inline) modifier else modifier.fillMaxWidth())
             .background(c.bgSubtle, CircleShape)
             .padding(4.dp)
             .semantics { if (label != null) contentDescription = label },
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
+        measurePolicy = segmentedPolicy(inline),
+        content = {
         items.forEachIndexed { i, item ->
             val on = i == selected
             Box(
-                (if (inline) Modifier else Modifier.weight(1f))
+                Modifier
                     .heightIn(min = 40.dp)
                     .clip(CircleShape)
                     .background(if (on) c.actionSecondaryBg else Color.Transparent, CircleShape)
@@ -166,6 +169,37 @@ fun MfpSegmented(
                 )
             }
         }
+        },
+    )
+}
+
+/**
+ * CSS `flex: 1` with `min-width: auto` and a 4 dp gap: items share the width equally, but none gets narrower than its
+ * label (a longer one takes its own width and the others share the rest). Inline items hug their labels.
+ */
+private fun segmentedPolicy(inline: Boolean) = MeasurePolicy { measurables, constraints ->
+    val gap = 4.dp.roundToPx()
+    val mins = measurables.map { it.maxIntrinsicWidth(constraints.maxHeight) }
+    val widths = if (inline || !constraints.hasBoundedWidth) mins.toMutableList() else {
+        val w = MutableList(mins.size) { 0 }
+        val frozen = BooleanArray(mins.size)
+        var free = constraints.maxWidth - gap * (mins.size - 1)
+        while (true) {
+            val open = mins.indices.filter { !frozen[it] }
+            if (open.isEmpty()) break
+            val share = free / open.size
+            val grow = open.filter { mins[it] > share }
+            if (grow.isEmpty()) { open.forEach { w[it] = share }; break }
+            grow.forEach { frozen[it] = true; w[it] = mins[it]; free -= mins[it] }
+        }
+        w
+    }
+    val placeables = measurables.mapIndexed { i, m -> m.measure(Constraints.fixedWidth(widths[i].coerceAtLeast(0)).copy(minHeight = 0, maxHeight = constraints.maxHeight)) }
+    val height = placeables.maxOfOrNull { it.height } ?: 0
+    val width = if (inline || !constraints.hasBoundedWidth) placeables.sumOf { it.width } + gap * (placeables.size - 1) else constraints.maxWidth
+    layout(width.coerceIn(constraints.minWidth, constraints.maxWidth), height.coerceAtLeast(constraints.minHeight)) {
+        var x = 0
+        placeables.forEach { p -> p.place(x, (height - p.height) / 2); x += p.width + gap }
     }
 }
 

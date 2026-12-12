@@ -24,6 +24,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -204,8 +206,8 @@ internal fun HealthFrame(
             }
             dock?.invoke()
         }
-        // proto-snackbar: over the bottom of the screen (on the dock), centred.
-        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp))
+        // mfp-snackbar-host: 24 above the tab bar (64), so 88 from the bottom on detail screens, which have no tab bar.
+        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = if (onBack != null) 88.dp else 20.dp))
     }
 }
 
@@ -382,7 +384,14 @@ internal fun NowValue(number: String, unit: String) {
             append(if (unit == MeasureUnit.Percent.symbol) unit else "  $unit")
         }
     }
-    Text(text, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 24.2.sp, fontFeatureSettings = "tnum"), color = c.textPrimary)
+    // sx-goal__now: one line box of 22 × 1.1; the smaller unit span must not grow it.
+    Text(
+        text,
+        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 24.2.sp, fontFeatureSettings = "tnum"),
+        color = c.textPrimary,
+        maxLines = 1,
+        modifier = Modifier.height(24.2.dp).wrapContentHeight(Alignment.CenterVertically, unbounded = true),
+    )
 }
 
 /** Content width helper for layouts that switch at 600 and 840 dp of window width. */

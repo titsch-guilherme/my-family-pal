@@ -141,7 +141,8 @@ private fun ProgressScreen(vm: ProgressViewModel, s: HealthSnapshot, snackbar: S
         onBack = navigator::back,
         // As in the prototype, a dependent's goal has no "…" here; its actions stay on the goal card of Objetivos.
         onMore = if (goal != null && member.kind != MemberKind.Dependent && vm.canManage(member.id)) ({ vm.openActions(goal.id) }) else null,
-        dock = if (vm.canRecord(s)) ({ HealthDock(recordLabel(metric), vm::openRecord) }) else null,
+        // As in the prototype, a dialog takes the dock's place.
+        dock = if (vm.canRecord(s) && dialog == null && deleteEntry == null) ({ HealthDock(recordLabel(metric), vm::openRecord) }) else null,
     ) {
         ProgressHeader(s, member, if (goal != null) HealthSection.Goals else HealthSection.Measures)
         if (member.kind == MemberKind.Dependent) {

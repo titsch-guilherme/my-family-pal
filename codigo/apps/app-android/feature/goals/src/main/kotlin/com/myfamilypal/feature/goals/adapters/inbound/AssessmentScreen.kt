@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -18,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -82,8 +84,8 @@ fun AssessmentRoute(memberId: String?, viewModel: AssessmentViewModel = hiltView
             },
         ) {
             if (assessment != null) {
-                // The result sits one gap lower than the form's first line (the prototype's empty step line).
-                Spacer(Modifier.height(1.dp))
+                // The result starts one body gap lower, where the form's step line would be.
+                Spacer(Modifier.height(0.dp))
                 FormColumn { AssessmentResult(s, assessment.id) }
             }
         }
@@ -134,6 +136,7 @@ fun AssessmentRoute(memberId: String?, viewModel: AssessmentViewModel = hiltView
             }
             else -> {
                 StepLabel(stringResource(R.string.assessment_before_calc))
+                FormColumn {
                 MfpBanner(stringResource(R.string.assessment_profile_banner), tone = MfpTone.Info, icon = InfoGlyph)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(R.string.assessment_sex), style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 18.2.sp), color = MfpTheme.colors.textPrimary)
@@ -151,6 +154,7 @@ fun AssessmentRoute(memberId: String?, viewModel: AssessmentViewModel = hiltView
                     kind = MfpFieldKind.Integer,
                     unit = stringResource(R.string.assessment_age_unit),
                 )
+                }
             }
         }
     }
@@ -305,11 +309,14 @@ private fun AssessmentResult(s: HealthSnapshot, assessmentId: String) {
                 stringResource(R.string.assessment_result_label, measureName(BodyAssessmentRules.BODY_FAT_MEASURE).withoutUnitSuffix()).uppercase(loc),
                 style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.72.sp, lineHeight = 15.6.sp),
                 color = c.moduleSaudeFg,
+                modifier = Modifier.height(15.6.dp).wrapContentHeight(Alignment.CenterVertically, unbounded = true),
             )
             Text(
                 formatValue(estimate.metric, estimate.value, loc),
                 style = MaterialTheme.typography.headlineLarge.copy(fontSize = 40.sp, lineHeight = 44.sp, fontFeatureSettings = "tnum"),
                 color = c.moduleSaudeFg,
+                // sx-result__value: one 44 line box (40 × 1.1).
+                modifier = Modifier.height(44.dp).wrapContentHeight(Alignment.CenterVertically, unbounded = true),
             )
             Text(
                 stringResource(R.string.assessment_result_note, count.toString()),
