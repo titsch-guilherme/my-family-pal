@@ -7,7 +7,7 @@ rf: RF-SAU-PROGRESSO-005
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 7379186fdd19f375
+base: 6824db5122fa9232
 atualizado: 2026-12-12
 ---
 
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Objetivo criado depois` | `d2fa6d9b11398846` |
 | Cenário | `Registro só no histórico` | `9d51dde5284e263c` |
 | RN | `RN-SAU-PROGRESSO-008` | `1cb2d52c15cc140a` |
-| Contrato | `codigo/contratos/health/commands/RecordProgress.v1.json` | `30699862b8606441` |
+| Contrato | `codigo/contratos/health/commands/RecordProgress.v1.json` | `b950d6865f63c9cb` |
 | Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `3d9d807a59a6b766` |
 <!-- gerado:fim -->
 
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/RecordProgress.v1.json` (94b2ca95→30699862); Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` (5c9f5321→3d9d807a) |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/RecordProgress.v1.json` (30699862→b950d686) |

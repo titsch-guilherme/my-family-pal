@@ -73,6 +73,11 @@
         "maxLength": 64,
         "description": "Identificador opaco (ULID)."
       },
+      "revision": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Revisão inicial da sessão; o próximo CMD-UpdateWorkoutSessionDraft envia uma maior."
+      },
       "exercises": {
         "type": "array",
         "items": {
@@ -174,6 +179,7 @@
     },
     "required": [
       "sessionId",
+      "revision",
       "exercises"
     ]
   }

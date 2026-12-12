@@ -7,7 +7,7 @@ rf: RF-SAU-OBJETIVO-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 62da9b047f43d996
+base: 0e303353407d545f
 atualizado: 2026-12-12
 ---
 
@@ -184,7 +184,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Arquivar` | `ef8635a8fed342aa` |
 | Cenário | `Reativar` | `de9314e181705339` |
 | RN | `RN-SAU-OBJETIVO-005` | `5252d5f82d0a21e6` |
-| Contrato | `codigo/contratos/health/commands/UpdateGoal.v1.json` | `14b73bd7a5c5d72e` |
+| Contrato | `codigo/contratos/health/commands/UpdateGoal.v1.json` | `a708c794582bf815` |
 | Contrato | `codigo/contratos/health/events/GoalUpdated.v1.json` | `7c24eb80186835d7` |
 | Tela | `saude-e-exercicios/Objetivos` | `6727f7609ed20aed` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
@@ -219,3 +219,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Alvo atingido` (f2bad067→9bc995e7); Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` (5eb77109→7c24eb80); Tela `saude-e-exercicios/Objetivos` (60836eb1→6727f760) |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/UpdateGoal.v1.json` (14b73bd7→a708c794) |

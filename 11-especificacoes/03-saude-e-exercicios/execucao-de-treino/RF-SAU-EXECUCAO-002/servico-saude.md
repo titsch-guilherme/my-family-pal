@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-002
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: e5a8b4b55fcc94c0
-atualizado: 2026-12-11
+base: c49104a6f55d71b4
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-EXECUCAO-002 · servico-saude — Registrar série
@@ -93,7 +93,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Valores sugeridos` | `2b687e52fc98e342` |
 | RN | `RN-SAU-EXECUCAO-003` | `a882f56902726d9e` |
 | RN | `RN-SAU-EXECUCAO-004` | `c6bb68277c4da4df` |
-| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `ca3316486225ca8c` |
+| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `f1697900965aa96c` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -107,3 +107,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (ca331648→f1697900) |

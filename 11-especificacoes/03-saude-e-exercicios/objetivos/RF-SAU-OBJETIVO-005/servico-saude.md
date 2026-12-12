@@ -7,7 +7,7 @@ rf: RF-SAU-OBJETIVO-005
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 375140e697d94e80
+base: 1675da16ca63a5d2
 atualizado: 2026-12-12
 ---
 
@@ -86,7 +86,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Arquivar` | `ef8635a8fed342aa` |
 | Cenário | `Reativar` | `de9314e181705339` |
 | RN | `RN-SAU-OBJETIVO-005` | `5252d5f82d0a21e6` |
-| Contrato | `codigo/contratos/health/commands/UpdateGoal.v1.json` | `14b73bd7a5c5d72e` |
+| Contrato | `codigo/contratos/health/commands/UpdateGoal.v1.json` | `a708c794582bf815` |
 | Contrato | `codigo/contratos/health/events/GoalUpdated.v1.json` | `7c24eb80186835d7` |
 <!-- gerado:fim -->
 
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Alvo atingido` (f2bad067→9bc995e7); Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` (5eb77109→7c24eb80) |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/UpdateGoal.v1.json` (14b73bd7→a708c794) |
