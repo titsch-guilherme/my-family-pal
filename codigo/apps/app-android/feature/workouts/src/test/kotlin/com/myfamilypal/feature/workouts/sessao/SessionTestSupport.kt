@@ -52,7 +52,7 @@ class SessionWorld(val store: FakeHealthStore = SessionSeed.apply(FakeHealthStor
     val drafts = InMemorySessionDrafts()
     val archive = FakeSessionArchive(store)
     val alerts = RecordingRestAlerts()
-    val sessions = SessionUseCases(store.workoutRepository, store.exercises, store.healthMembers, drafts, archive, alerts, clock) { "s-${++seq}" }
+    val sessions = SessionUseCases(store.workoutRepository, store.exercises, store.healthMembers, drafts, archive, alerts, clock) { "session-${++seq}" }
 
     suspend fun start(workoutId: String? = PULL1, memberId: String = GUILHERME): WorkoutSession =
         assertIs<StartResult.Started>(sessions.start(memberId, workoutId).ok()).session
