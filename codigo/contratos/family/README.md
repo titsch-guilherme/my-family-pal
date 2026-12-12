@@ -60,3 +60,4 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-identida
 | [`EVT-MemberRoleChanged`](events/MemberRoleChanged.v1.json) | Papel alterado. Schema do campo `data` do envelope. | — | RF-IDF-FAMILIA-004, RF-IDF-FAMILIA-005 |
 | [`EVT-UserAccountDeleted`](events/UserAccountDeleted.v1.json) | Conta excluída. Schema do campo `data` do envelope. | — | RF-IDF-AUTH-010 |
 | [`EVT-UserAccountRegistered`](events/UserAccountRegistered.v1.json) | Conta registrada no primeiro login. Schema do campo `data` do envelope. | — | RF-IDF-AUTH-004 |
+| [`EVT-UserTermsAccepted`](events/UserTermsAccepted.v1.json) | Conta existente aceitou a versão vigente dos Termos de Uso e da Política de Privacidade (nova versão pede novo aceite). Schema do campo `data` do envelope. | — | RF-IDF-AUTH-011 |

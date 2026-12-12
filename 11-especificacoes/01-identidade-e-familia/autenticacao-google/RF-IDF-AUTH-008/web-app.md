@@ -97,6 +97,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 |---|---|---|---|
 | `perfil-proprio` | PerfilAdulto `semFamilia` | compact | — |
 | `sair-conta` | PerfilAdulto `confirmarSairConta` | compact | — |
+| `criar-familia` | CriarFamilia `padrao` | compact, large | — |
 
 **Fluxos:** [01-entrada](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/01-entrada/README.md), [04-perfil-sair-e-excluir-conta](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md).
 

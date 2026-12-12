@@ -9,6 +9,7 @@ export const NO_FAMILY = 'none';
 
 export interface EventDataMap {
   readonly UserAccountRegistered: { readonly userId: string };
+  readonly UserTermsAccepted: { readonly userId: string; readonly termsVersion: string };
   readonly UserAccountDeleted: { readonly userId: string };
   readonly FamilyCreated: { readonly familyId: string; readonly name: string; readonly createdBy: string };
   readonly FamilyRenamed: { readonly familyId: string; readonly name: string };

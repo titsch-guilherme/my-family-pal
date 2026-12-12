@@ -96,6 +96,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
+| `login` | Login `primeiro` | compact | — |
 | `criar-familia` | CriarFamilia `padrao` | compact | — |
 
 **Fluxos:** [01-entrada](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/01-entrada/README.md).

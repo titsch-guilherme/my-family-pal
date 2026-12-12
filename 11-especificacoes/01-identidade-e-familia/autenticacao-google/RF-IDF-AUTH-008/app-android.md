@@ -97,6 +97,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 |---|---|---|---|
 | `perfil-proprio` | PerfilAdulto `proprioUltimoAdmin` | compact | — |
 | `sair-conta` | PerfilAdulto `confirmarSairConta` | compact | — |
+| `criar-familia` | CriarFamilia `padrao` | compact | — |
 
 **Fluxos:** [01-entrada](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/01-entrada/README.md), [04-perfil-sair-e-excluir-conta](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md).
 

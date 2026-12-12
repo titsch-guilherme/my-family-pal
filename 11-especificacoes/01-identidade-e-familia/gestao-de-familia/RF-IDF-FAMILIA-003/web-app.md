@@ -106,6 +106,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `familia-renomear` | Familia `renomear` | compact | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
+| `criar-familia` | CriarFamilia `padrao` | compact, large | — |
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 

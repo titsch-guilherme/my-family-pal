@@ -48,7 +48,9 @@ describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
       email: PEOPLE.guilherme.email,
     });
     // The projection is told, so GetMyContext answers the new version.
-    expect(h.repo.outbox.slice(before).map((e) => e.type)).toEqual(['mfp.family.UserAccountRegistered.v1']);
+    const events = h.repo.outbox.slice(before);
+    expect(events.map((e) => e.type)).toEqual(['mfp.family.UserTermsAccepted.v1']);
+    expect(events[0]?.data).toEqual({ userId: PEOPLE.guilherme.userId, termsVersion: TERMS });
   });
 
   it('[RF-IDF-AUTH-011] C03 Nova versão dos termos: sem aceitar a versão vigente nada muda', async () => {
@@ -57,6 +59,7 @@ describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
     expect(outdated.status).toBe(422);
     expect(outdated.body.code).toBe('terms-version-outdated');
     expect(h.repo.users.get(PEOPLE.guilherme.userId)?.termsAcceptedVersion).toBe('terms-0.0+privacy-0.0');
+    expect(h.repo.outbox.some((e) => e.type === 'mfp.family.UserTermsAccepted.v1')).toBe(false);
   });
 
   it('[RF-IDF-AUTH-011] C03 conta que já aceitou a versão vigente: repetir o aceite não muda nada', async () => {

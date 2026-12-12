@@ -112,6 +112,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 | Captura | Tela e estado | Tamanhos | Observação |
 |---|---|---|---|
 | `adicionar-dependente` | Convite `dependente` | compact | — |
+| `dependente` | Dependente `semConta` | compact, large | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
 
 **Fluxos:** [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md).
 

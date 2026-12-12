@@ -7,7 +7,7 @@ rf: RF-IDF-AUTH-011
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 7e79c13a0bc53901
+base: 2d563041763e0c16
 atualizado: 2026-12-11
 ---
 
@@ -84,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Não aceita` | `9cd7d8093229565a` |
 | Cenário | `Primeiro acesso` | `90ff3141539beddb` |
 | RN | `RN-IDF-AUTH-011` | `48b549b4b25bf456` |
-| Contrato | `codigo/contratos/family/commands/RegisterUserAccount.v1.json` | `3ea0e95221951c68` |
+| Contrato | `codigo/contratos/family/commands/RegisterUserAccount.v1.json` | `4c5bc1a827c8907d` |
 | Contrato | `codigo/contratos/family/queries/GetMyContext.v1.json` | `d9f9324f04285dd2` |
 <!-- gerado:fim -->
 
@@ -92,7 +92,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 <!-- manual:inicio -->
 - 2026-12-09: a versão vigente vem de `codigo/contratos/legal/legal-versions.json` (`acceptanceVersion`), a mesma que a landing publica (RF-LND-LEGAL-003). C01 e C02 implementados.
-- Falta C03 (nova versão para conta existente): hoje `RegisterUserAccount` numa conta existente não troca a versão aceita. Precisa de um command/evento novo (ex.: `AcceptTerms` / `UserTermsAccepted`) e da projeção; fica para quando a segunda versão dos textos existir (PQ-051), porque muda contrato.
+- 2026-12-12: C03 implementado. `RegisterUserAccount` numa conta que aceitou uma versão antiga registra a versão vigente e a data e emite `EVT-UserTermsAccepted` (`userId`, `termsVersion`); com versão desatualizada responde 422 `terms-version-outdated` e nada muda. O primeiro login continua emitindo `EVT-UserAccountRegistered`. A projeção relê a conta, e `GetMyContext.termsAcceptedVersion` passa à nova versão.
 <!-- manual:fim -->
 
 ## Histórico
@@ -104,3 +104,5 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | 2026-12-09 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/commands/RegisterUserAccount.v1.json` (647f9c3c→3ea0e952) |
 | 2026-12-09 | status a atualizar → em implementação |  |
 | 2026-12-11 | status em implementação → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/commands/RegisterUserAccount.v1.json` (3ea0e952→4c5bc1a8) |
+| 2026-12-11 | status a atualizar → implementada |  |

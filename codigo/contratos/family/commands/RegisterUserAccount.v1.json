@@ -9,7 +9,8 @@
     "route": "POST /api/family/v1/commands/RegisterUserAccount",
     "authorization": "self (primeiro login)",
     "events": [
-      "EVT-UserAccountRegistered"
+      "EVT-UserAccountRegistered",
+      "EVT-UserTermsAccepted"
     ],
     "requirements": [
       "RF-IDF-AUTH-003",

@@ -105,8 +105,8 @@ export const registerUserAccount = (
       throw new DomainError('terms-version-outdated', 'Aceite a versão vigente dos Termos de Uso e da Política de Privacidade.');
     }
     d.putUser({ ...existing, termsAcceptedVersion: termsVersion, termsAcceptedAt: d.now });
-    // Only the service projection consumes this event; it re-reads the account and moves the read model forward.
-    d.emitUser('UserAccountRegistered', { userId: existing.userId }, existing.userId);
+    // EVT-UserTermsAccepted: the service projection re-reads the account, so GetMyContext answers the new version.
+    d.emitUser('UserTermsAccepted', { userId: existing.userId, termsVersion }, existing.userId);
     return { userId: existing.userId, created: false, termsAcceptedVersion: termsVersion };
   }
   if (termsVersion !== currentTermsVersion) {
