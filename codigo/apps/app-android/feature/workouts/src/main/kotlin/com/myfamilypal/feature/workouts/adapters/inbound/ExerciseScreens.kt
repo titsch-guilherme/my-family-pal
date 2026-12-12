@@ -44,6 +44,8 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -331,8 +333,10 @@ private fun DetailBody(o: ExerciseOverview, vm: ExerciseDetailViewModel) {
                 MfpCard(Modifier.fillMaxWidth()) {
                     MfpCardTitle(stringResource(R.string.exercises_last_time))
                     Text(stringResource(R.string.health_join_dot, longDate(last.date), setsLine(last, e.perDumbbell)), style = bodySm(), modifier = Modifier.padding(top = 2.dp))
-                    o.lastOneRepMax?.let { Text(stringResource(R.string.exercises_estimated1rm, kg(it)), style = bodySm(), color = MfpTheme.colors.textSecondary) }
-                    MfpButton(stringResource(R.string.exercises_view_history_records), vm::history, style = MfpButtonStyle.Outline, size = MfpButtonSize.Small)
+                    o.lastOneRepMax?.let { Text(stringResource(R.string.exercises_estimated1rm, kg(it)), style = bodySm(), color = MfpTheme.colors.textSecondary, modifier = Modifier.offset(y = (-2).dp)) }
+                    // margin-top 10 on a 36dp button: the 48dp touch target overflows the layout instead of adding room.
+                    MfpButton(stringResource(R.string.exercises_view_history_records), vm::history, style = MfpButtonStyle.Outline, size = MfpButtonSize.Small,
+                        modifier = Modifier.overflowTouchTarget())
                 }
             }
         }
@@ -639,3 +643,10 @@ private fun EquipmentSelect(value: String, options: List<String>, v: ExerciseVoc
 
 /** For screens that list exercises of a session or workout: the library meta of a base or family exercise. */
 internal fun Exercise.isFamily() = origin == ExerciseOrigin.Family
+
+/** Lays the control out at its drawn size: the minimum touch target (48dp) still receives touches, overflowing by 4dp. */
+internal fun Modifier.overflowTouchTarget(): Modifier = layout { measurable, constraints ->
+    val p = measurable.measure(constraints)
+    val trim = 4.dp.roundToPx().coerceAtMost(p.height / 4)
+    layout(p.width, p.height - 2 * trim) { p.place(0, -trim) }
+}

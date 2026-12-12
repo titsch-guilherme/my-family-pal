@@ -106,12 +106,12 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
         plans[GUILHERME] = WorkoutPlan("p-guilherme", GUILHERME, "Empurrar, puxar e pernas", PlanModel.Cycle,
             cycle = listOf(push1.id, pull1.id, legs1.id, null, push2.id, pull2.id, legs2.id, null), lastDonePosition = 1)
 
-        val theoA = Workout("w-theo-a", THEO, "Corpo todo A", listOf(
-            item("goblet-squat", *sets(3, 12, 8.0)), item("push-up", *sets(3, 10, null)), item("one-arm-dumbbell-row", *sets(3, 12, 6.0)), item("plank", *sets(3, 30, null)),
-        ), lastSessionOn = ago(3))
-        val theoB = Workout("w-theo-b", THEO, "Corpo todo B", listOf(
-            item("walking-lunge", *sets(3, 10, 4.0)), item("band-pull-apart", *sets(3, 15, null)), item("bench-dip", *sets(3, 10, null)), item("crunch", *sets(3, 15, null)),
-        ), lastSessionOn = ago(2))
+        // Prototype (TreinosPlano · dependente): Theo's plan "Corpo todo" is built by Guilherme from copies of his
+        // Empurrar 1 and Puxar 1, with the loads left blank (RF-SAU-TREINO-016) and one rest day.
+        fun copyFor(member: String, w: Workout, id: String) = w.copy(id = id, memberId = member,
+            exercises = w.exercises.map { e -> e.copy(id = newId("we"), sets = e.sets.map { it.copy(loadKg = null) }) })
+        val theoA = copyFor(THEO, push1, "w-theo-a")
+        val theoB = copyFor(THEO, pull1, "w-theo-b")
         listOf(theoA, theoB).forEach { workouts[it.id] = it }
         plans[THEO] = WorkoutPlan("p-theo", THEO, "Corpo todo", PlanModel.Cycle, cycle = listOf(theoA.id, theoB.id, null), lastDonePosition = 1, builtBy = "Guilherme")
 
