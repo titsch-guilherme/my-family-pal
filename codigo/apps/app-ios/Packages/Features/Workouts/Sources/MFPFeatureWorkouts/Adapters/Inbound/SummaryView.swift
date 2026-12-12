@@ -7,14 +7,18 @@ public struct SummaryView: View {
     @Bindable var model: SummaryModel
     let onSaved: () -> Void
     let onDiscarded: () -> Void
-    @State private var members: [HealthMember] = []
-    @State private var viewerId: String?
     @State private var showAll = false
-    @State private var snackbar = MfpSnackbarCenter()
+    @State private var snackbar: MfpSnackbarCenter
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: SummaryModel, onSaved: @escaping () -> Void, onDiscarded: @escaping () -> Void) {
         self.model = model; self.onSaved = onSaved; self.onDiscarded = onDiscarded
+        // "Treino salvo" já nasce na tela (mudar estado no primeiro layout desmonta a medida da tela).
+        let center = MfpSnackbarCenter()
+        if case .saved(let n, let name)? = model.flow.flash, let n, let name {
+            center.show(MfpSnackbarMessage(T.summarySaved(T.workoutsDayWithName(n, name))))
+        }
+        _snackbar = State(initialValue: center)
     }
 
     public var body: some View {
@@ -23,15 +27,16 @@ public struct SummaryView: View {
                 VStack(spacing: 0) {
                     MfpTopBar("", overline: T.healthJoinDot(s.workoutName, Fmt.weekdayDayMonth(s.startedAt)), backLabel: T.summaryBackToWorkout,
                               onBack: { model.backToWorkout() })
+                        .healthPageTop(sizeClass)
                     ScrollView {
-                        VStack(alignment: .leading, spacing: MfpSpace.s4) { content(s, sum, wide: geo.size.width >= 840, regular: geo.size.width >= 600) }
-                            .padding(.horizontal, sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4)
+                        VStack(alignment: .leading, spacing: MfpSpace.s4) { content(s, sum, wide: geo.size.width >= 840, regular: sizeClass == .regular) }
+                            .frame(maxWidth: HealthPage.content, alignment: .leading)
+                            .padding(.horizontal, HealthPage.margin(sizeClass))
                             .padding(.top, MfpSpace.s2)
                             .padding(.bottom, 96)
-                            .frame(maxWidth: geo.size.width >= 840 ? 1100 : 720)
                             .frame(maxWidth: .infinity)
                     }
-                    .safeAreaInset(edge: .bottom, spacing: 0) { dock(s, regular: geo.size.width >= 600) }
+                    .safeAreaInset(edge: .bottom, spacing: 0) { dock(s, regular: sizeClass == .regular) }
                 }
                 .background(MfpColor.bgApp)
             }
@@ -39,12 +44,9 @@ public struct SummaryView: View {
         .mfpSnackbar(snackbar)
         .mfpDialog(isPresented: Binding(get: { model.dialog != nil }, set: { if !$0 { model.dialog = nil } })) { dialog }
         .task {
-            members = (try? await model.useCases.gateway.members()) ?? []
-            viewerId = try? await model.useCases.gateway.viewer().memberId
-            if let m = model.flow.session?.memberId, let next = try? await model.useCases.overview(memberId: m).next { discardDay = next.position + 1 }
+            await model.load()
             model.onAppear()
         }
-        .onAppear { if case .saved(let n, let name)? = model.flow.flash, let n, let name { snackbar.show(MfpSnackbarMessage(T.summarySaved(T.workoutsDayWithName(n, name)))) } }
     }
 
     @ViewBuilder private func content(_ s: WorkoutSession, _ sum: SessionSummary, wide: Bool, regular: Bool) -> some View {
@@ -88,7 +90,7 @@ public struct SummaryView: View {
 
     private func subtitle(_ s: WorkoutSession, _ sum: SessionSummary) -> String {
         guard s.canSave else { return T.summaryEmptyBody }
-        let name = members.first { $0.id == (viewerId ?? s.recordedBy) }?.name ?? ""
+        let name = model.members.first { $0.id == (model.viewerId ?? s.recordedBy) }?.name ?? ""
         if sum.records == 0 { return T.summarySubtitleNoRecords(name) }
         return T.summarySubtitle(name, sum.records == 1 ? T.summaryCountRecordsOne(1) : T.summaryCountRecords(sum.records))
     }
@@ -219,15 +221,14 @@ public struct SummaryView: View {
                 MfpDialogBody(T.summaryIncompleteBody(Fmt.list(model.flow.session.map { SessionRules.pendingExercises($0).map { $0.exercise.name(Fmt.language) } } ?? [])))
             }
         case .discard?:
-            MfpDialog(T.summaryDiscardTitle, danger: true, actions: [
+            MfpDialog(T.summaryDiscardTitle, actions: [
                 MfpDialogAction(T.commonCancel) { model.dialog = nil },
                 MfpDialogAction(T.commonDiscard, variant: .danger) { Task { await model.discard(); onDiscarded() } },
             ], onDismiss: { model.dialog = nil }) {
-                MfpDialogBody(T.summaryDiscardBody(T.workoutsDayN(discardDay)))
+                MfpDialogBody(T.summaryDiscardBody(T.workoutsDayN(model.discardDay ?? 1)))
             }
         case nil: EmptyView()
         }
     }
 
-    @State private var discardDay = 1
 }

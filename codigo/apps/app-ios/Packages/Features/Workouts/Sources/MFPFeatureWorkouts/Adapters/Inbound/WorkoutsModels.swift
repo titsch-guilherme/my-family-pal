@@ -425,7 +425,12 @@ public final class SessionModel {
     public let useCases: WorkoutsUseCases
     public let flow: WorkoutsFlow
 
+    /// Família (nome de quem treina quando o responsável registra pelo dependente).
+    public private(set) var members: [HealthMember] = []
+
     public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow) { self.useCases = useCases; self.flow = flow }
+
+    public func loadMembers() async { members = (try? await useCases.gateway.members()) ?? [] }
 
     public var session: WorkoutSession? { flow.session }
     public var now: Date { useCases.now }
@@ -522,7 +527,10 @@ public final class SessionModel {
         flow.push(.summary)
     }
 
-    /// Sessão esquecida (6 h sem atividade).
+    /// O "Você deixou um treino aberto" já foi respondido (ou fechado) nesta abertura.
+    public var resumeHandled = false
+
+    /// Sessão esquecida (6 h sem atividade); o tempo de treino para na última atividade.
     public var isForgotten: Bool { session.map { SessionRules.isForgotten($0, now: now) } ?? false }
 }
 
@@ -538,12 +546,22 @@ public final class SummaryModel {
     public private(set) var savedOffline = false
     public private(set) var busy = false
     public var actionError: WorkoutsError?
+    /// Família e quem usa o app (nome do subtítulo) e o dia que o plano mantém ao descartar.
+    public private(set) var members: [HealthMember] = []
+    public private(set) var viewerId: String?
+    public private(set) var discardDay: Int?
     public let useCases: WorkoutsUseCases
     public let flow: WorkoutsFlow
 
     public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow) {
         self.useCases = useCases; self.flow = flow
         note = flow.session?.note ?? ""
+    }
+
+    public func load() async {
+        members = (try? await useCases.gateway.members()) ?? []
+        viewerId = try? await useCases.gateway.viewer().memberId
+        if let m = flow.session?.memberId, let next = try? await useCases.overview(memberId: m).next { discardDay = next.position + 1 }
     }
 
     public var summary: SessionSummary? {

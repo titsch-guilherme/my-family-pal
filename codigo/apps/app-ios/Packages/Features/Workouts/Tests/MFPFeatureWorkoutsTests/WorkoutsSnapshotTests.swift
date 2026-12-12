@@ -70,6 +70,7 @@ import UIKit
 
     private func gravarSessao(_ id: String, _ w: World, _ f: WorkoutsFlow, prepare: (SessionModel) async -> Void = { _ in }) async throws {
         let m = SessionModel(useCases: w.uc, flow: f)
+        await m.loadMembers()
         await prepare(m)
         try await Captura.gravar(id) { SessionView(model: m, onExit: {}, onLibrary: { _ in }, onHistory: { _ in }, onDiscarded: {}) }
     }
@@ -91,21 +92,21 @@ import UIKit
     @Test("[RF-SAU-TREINO-012][RF-SAU-TREINO-013][RF-SAU-TREINO-014] treinos-plano-acoes")
     func planoAcoes() async throws {
         let w = await World()
-        let m = await plano(w, tab: .day(2)) { $0.sheet = .actions(itemId: "w-legs1-3") }
+        let m = await plano(w, tab: .day(2)) { $0.sheet = .actions(itemId: "w-legs1-1") }
         try await gravarPlano("treinos-plano-acoes", m)
     }
 
     @Test("[RF-SAU-TREINO-011][RF-SAU-TREINO-015] treinos-plano-series")
     func planoSeries() async throws {
         let w = await World()
-        let m = await plano(w, tab: .day(2)) { $0.sheet = .sets(itemId: "w-legs1-0") }
+        let m = await plano(w, tab: .day(2)) { $0.sheet = .sets(itemId: "w-legs1-1") }
         try await gravarPlano("treinos-plano-series", m)
     }
 
     @Test("[RF-SAU-TREINO-014] treinos-plano-trocar")
     func planoTrocar() async throws {
         let w = await World()
-        let m = await plano(w, tab: .day(2)) { await $0.openSwap(itemId: "w-legs1-3") }
+        let m = await plano(w, tab: .day(2)) { await $0.openSwap(itemId: "w-legs1-1") }
         try await gravarPlano("treinos-plano-trocar", m)
     }
 
@@ -167,6 +168,7 @@ import UIKit
         m.query = query
         await m.refresh()
         await prepare(m)
+        await m.refresh()
         return (m, training)
     }
 
@@ -316,8 +318,8 @@ import UIKit
         let w = await World()
         let f = try await sessaoPullover(w)
         if var s = f.session {
-            s.startedAt = at(12, 7, 18, 30)
             s.lastActivityAt = at(12, 7, 19, 10)
+            s.startedAt = s.lastActivityAt.addingTimeInterval(-(32 * 60 + 14))
             f.session = s
             await w.store.save(s)
         }
@@ -347,6 +349,8 @@ import UIKit
             let row = ex("one-arm-dumbbell-row")
             s.currentIndex = 1
             SessionRules.swap(&s, to: row, history: [])
+            // Como no protótipo: 3 séries na remada unilateral de hoje.
+            s.exercises[1].sets.removeLast()
             for e in 0..<done {
                 for i in s.exercises[e].sets.indices {
                     var v = s.exercises[e].sets[i].value
@@ -363,7 +367,9 @@ import UIKit
         f.session = s
         f.sessionWorkout = await w.gateway.workout("w-pull1")
         f.stack = [.session, .summary]
-        return SummaryModel(useCases: w.uc, flow: f)
+        let m = SummaryModel(useCases: w.uc, flow: f)
+        await m.load()
+        return m
     }
 
     private func gravarResumo(_ id: String, _ m: SummaryModel) async throws {
@@ -494,8 +500,13 @@ enum Captura {
                     .environment(\.mfpDialogHost, host)
                 let vc = UIHostingController(rootView: raiz)
                 let config = ViewImageConfig(safeArea: tamanho.safeArea, size: tamanho.tela, traits: traits)
-                let imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in
-                    Snapshotting<UIViewController, UIImage>.image(on: config, traits: traits).snapshot(vc).run { c.resume(returning: $0) }
+                // A primeira renderização de cada teste pega a tela no meio da entrada (snackbar, folha): renderiza uma
+                // vez para aquecer e grava a segunda.
+                var imagem = UIImage()
+                for _ in 0..<(tamanho == .compact && !escuro ? 2 : 1) {
+                    imagem = await withCheckedContinuation { (c: CheckedContinuation<UIImage, Never>) in
+                        Snapshotting<UIViewController, UIImage>.image(on: config, traits: traits).snapshot(vc).run { c.resume(returning: $0) }
+                    }
                 }
                 let nome = "ios-\(id)-\(tamanho.rawValue)" + (escuro ? "-escuro" : "") + ".png"
                 let png = try #require(imagem.pngData())

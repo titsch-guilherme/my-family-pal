@@ -112,3 +112,57 @@ enum WorkoutMuscles {
                             frontCaption: T.healthMapFront, backCaption: T.healthMapBack, label: parts.joined(separator: ". "))
     }
 }
+
+/// Largura das telas de Treinos como nos protótipos: o conteúdo fica em até 720 pt, centralizado, com a margem do
+/// tamanho (16 no compact, 24 a partir do medium); a TopBar acompanha a mesma coluna.
+enum HealthPage {
+    static let content: CGFloat = 720
+    static func margin(_ sizeClass: UserInterfaceSizeClass?) -> CGFloat { sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4 }
+}
+
+extension View {
+    func healthPageTop(_ sizeClass: UserInterfaceSizeClass?) -> some View {
+        frame(maxWidth: HealthPage.content + 2 * HealthPage.margin(sizeClass)).frame(maxWidth: .infinity)
+    }
+}
+
+/// Camada apresentada (folha sobre a tela inteira) que volta a ler o modelo a cada mudança: o conteúdo é montado no
+/// `body` daqui, então a troca de folha (ações → séries) aparece sem reapresentar.
+struct LiveLayer<Content: View>: View {
+    let content: () -> Content
+    var body: some View { content() }
+}
+
+extension View {
+    /// Teclado numérico com vírgula nos campos de carga (só no iOS).
+    @ViewBuilder func decimalKeyboard() -> some View {
+        #if os(iOS)
+        keyboardType(.decimalPad)
+        #else
+        self
+        #endif
+    }
+}
+
+/// Ação de uma folha de Treinos como o protótipo a desenha: `mfp-list-item` em cartão (ícone em quadro de 44, título
+/// 16/700, meta 13), um embaixo do outro com 8 pt entre eles. `danger` pinta o quadro do ícone em `danger`.
+struct HealthActionRow: View {
+    let glyph: String
+    let title: String
+    var meta: String?
+    var danger = false
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            MfpListItem(title, meta: meta) {
+                MfpStrokeIcon(glyph, size: 22)
+                    .foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)
+                    .frame(width: 44, height: 44)
+                    .background(danger ? MfpColor.dangerBg : MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
+                    .accessibilityHidden(true)
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
+}

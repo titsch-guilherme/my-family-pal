@@ -44,14 +44,15 @@ public struct LibraryView: View {
         VStack(spacing: 0) {
             MfpTopBar(title, overline: overline, large: true, backLabel: T.commonBack,
                       onBack: { if model.creating { model.creating = false } else { onBack() } })
+                .healthPageTop(sizeClass)
             ScrollView {
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     if model.creating { createForm } else { list }
                 }
-                .padding(.horizontal, sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4)
+                .frame(maxWidth: HealthPage.content, alignment: .leading)
+                .padding(.horizontal, HealthPage.margin(sizeClass))
                 .padding(.top, MfpSpace.s2)
                 .padding(.bottom, 96)
-                .frame(maxWidth: 720)
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.immediately)
@@ -81,7 +82,7 @@ public struct LibraryView: View {
         }
         if let item = swapItem, model.query.isEmpty {
             overlineText(T.exercisesSameMuscles(Fmt.list(item.exercise.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })))
-        } else if model.regions.isEmpty && model.equipment.isEmpty && !model.recent.isEmpty {
+        } else if model.regions.isEmpty && model.equipment.isEmpty && !model.recent.isEmpty && !rows.isEmpty {
             overlineText(T.exercisesRecent)
         }
         if rows.isEmpty && !model.query.isEmpty {
@@ -140,13 +141,13 @@ public struct LibraryView: View {
 
     private func row(_ e: Exercise, divided: Bool) -> some View {
         let on = model.selected.contains(e.id)
-        return HStack(spacing: MfpSpace.s4) {
+        return HStack(spacing: MfpSpace.s3) {
             Button {
                 if let s = swapping, let training {
                     Task { await training.swap(itemId: s.itemId, to: e); onDone() }
                 } else { onOpen(e.id) }
             } label: {
-                HStack(spacing: MfpSpace.s4) {
+                HStack(spacing: MfpSpace.s3) {
                     Self.art(e)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(e.name(Fmt.language)).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
@@ -161,7 +162,7 @@ public struct LibraryView: View {
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
-            HStack(spacing: 10) {
+            HStack(spacing: MfpSpace.s2) {
                 if e.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
                 if swapping == nil {
                     Button { model.toggle(e) } label: { checkbox(on) }
@@ -194,7 +195,7 @@ public struct LibraryView: View {
                 Text(T.exercisesPrimaryMuscle).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
                 ChipFlow(spacing: MfpSpace.s2) {
                     ForEach([MuscleGroup.glutes, .quadriceps, .hamstrings, .calves], id: \.self) { g in
-                        MfpChip(MuscleNames.name(g), selected: draft.primary == g) { draft.primary = g }
+                        MfpChip(MuscleNames.name(g), selected: draft.primary == g) { draft.primary = g } leading: { EmptyView().frame(width: 0) }
                     }
                     MfpChip(T.exercisesMoreMuscles) {}
                 }
@@ -209,7 +210,6 @@ public struct LibraryView: View {
                     HStack {
                         Text(MuscleNames.name(draft.equipment)).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
                         Spacer()
-                        MfpStrokeIcon(HealthGlyph.down, size: 20).foregroundStyle(MfpColor.textSecondary)
                     }
                     .padding(.horizontal, MfpSpace.s4)
                     .frame(minHeight: 52)

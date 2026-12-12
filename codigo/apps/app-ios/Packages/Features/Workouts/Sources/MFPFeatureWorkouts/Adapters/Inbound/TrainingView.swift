@@ -7,11 +7,16 @@ public struct TrainingView: View {
     @Bindable var model: TrainingModel
     let sectionNav: AnyView
     let onOpenLibrary: (LibraryPurpose) -> Void
-    @State private var snackbar = MfpSnackbarCenter()
+    @State private var snackbar: MfpSnackbarCenter
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: TrainingModel, sectionNav: AnyView, onOpenLibrary: @escaping (LibraryPurpose) -> Void = { _ in }) {
         self.model = model; self.sectionNav = sectionNav; self.onOpenLibrary = onOpenLibrary
+        // O aviso da ação que trouxe de volta ao plano já nasce na tela (mudar estado durante o primeiro layout,
+        // num onAppear, desmonta a medida da tela).
+        let center = MfpSnackbarCenter()
+        _snackbar = State(initialValue: center)
+        if let flash = model.flow.flash { Self.present(flash, on: center, model: model) }
     }
 
     private var data: TrainingOverview? { model.data }
@@ -26,27 +31,30 @@ public struct TrainingView: View {
                         .buttonStyle(.mfpIcon())
                         .accessibilityLabel(T.workoutsLibraryLabel)
                 }
+                .healthPageTop(sizeClass)
                 ScrollView {
                     VStack(alignment: .leading, spacing: MfpSpace.s4) {
                         sectionNav
                         members
                         content(wide: wide)
                     }
-                    .padding(.horizontal, sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4)
+                    .frame(maxWidth: HealthPage.content, alignment: .leading)
+                    .padding(.horizontal, HealthPage.margin(sizeClass))
                     .padding(.top, MfpSpace.s2)
                     .padding(.bottom, 96)
-                    .frame(maxWidth: wide ? 1100 : 720)
                     .frame(maxWidth: .infinity)
                 }
                 .safeAreaInset(edge: .bottom, spacing: 0) { dock }
             }
             .background(MfpColor.bgApp)
-            .overlay { sheets }
+            // A folha cobre a tela inteira, TabBar e rail incluídos, como no protótipo.
+            .mfpDialog(isPresented: Binding(get: { isSheet }, set: { if !$0 { model.sheet = nil } })) { LiveLayer { sheets } }
             .mfpSnackbar(snackbar)
         }
         .task { if model.state == .loading { await model.refresh() } }
         .onChange(of: model.flow.flash) { _, flash in show(flash) }
-        .onAppear { show(model.flow.flash) }
+        // O aviso sai do fluxo quando a Snackbar some (não volta ao reabrir o plano).
+        .onChange(of: snackbar.current?.id) { _, id in if id == nil, model.flow.flash != nil { model.flow.flash = nil } }
         .mfpDialog(item: conflictBinding) { item in conflictDialog(item.session) }
         .mfpDialog(isPresented: copyBinding) { copyDialog }
     }
@@ -331,6 +339,14 @@ public struct TrainingView: View {
 
     // MARK: Folhas, diálogos e avisos
 
+    /// Só as folhas (ações, séries, trocar); conflito e cópia são diálogos próprios.
+    private var isSheet: Bool {
+        switch model.sheet {
+        case .actions?, .sets?, .swap?: true
+        default: false
+        }
+    }
+
     @ViewBuilder private var sheets: some View {
         switch model.sheet {
         case .actions(let id)?: if let item = model.item(id) { actionsSheet(item) }
@@ -343,54 +359,58 @@ public struct TrainingView: View {
     private func actionsSheet(_ item: WorkoutItem) -> some View {
         let name = item.exercise.name(Fmt.language)
         return MfpContainedSheet(name, onDismiss: { model.sheet = nil }) {
-            VStack(spacing: 0) {
-                MfpSheetRow(glyph: HealthGlyph.edit, title: T.workoutsActionEditSets,
+            VStack(spacing: MfpSpace.s2) {
+                HealthActionRow(glyph: HealthGlyph.edit, title: T.workoutsActionEditSets,
                            meta: T.healthJoinDot(Fmt.target(item.sets), Fmt.clock(item.restSeconds))) { model.sheet = .sets(itemId: item.id) }
-                MfpSheetRow(glyph: HealthGlyph.swap, title: T.workoutsActionSwap, meta: T.workoutsActionSwapHelp) { Task { await model.openSwap(itemId: item.id) } }
-                MfpSheetRow(glyph: HealthGlyph.link, title: T.workoutsActionSuperset, meta: T.workoutsActionSupersetHelp) { Task { await model.superset(itemId: item.id) } }
-                MfpSheetRow(glyph: HealthGlyph.up, title: T.workoutsMoveUp) { Task { await model.move(itemId: item.id, by: -1) } }
-                MfpSheetRow(glyph: HealthGlyph.down, title: T.workoutsMoveDown) { Task { await model.move(itemId: item.id, by: 1) } }
-                MfpSheetRow(glyph: HealthGlyph.trash, title: T.workoutsRemoveFromDay, danger: true) { Task { await model.remove(itemId: item.id) } }
+                HealthActionRow(glyph: HealthGlyph.swap, title: T.workoutsActionSwap, meta: T.workoutsActionSwapHelp) { Task { await model.openSwap(itemId: item.id) } }
+                HealthActionRow(glyph: HealthGlyph.link, title: T.workoutsActionSuperset, meta: T.workoutsActionSupersetHelp) { Task { await model.superset(itemId: item.id) } }
+                HealthActionRow(glyph: HealthGlyph.up, title: T.workoutsMoveUp) { Task { await model.move(itemId: item.id, by: -1) } }
+                HealthActionRow(glyph: HealthGlyph.down, title: T.workoutsMoveDown) { Task { await model.move(itemId: item.id, by: 1) } }
+                HealthActionRow(glyph: HealthGlyph.trash, title: T.workoutsRemoveFromDay, danger: true) { Task { await model.remove(itemId: item.id) } }
             }
+            .padding(.horizontal, MfpSpace.s4)
         }
     }
 
     private func swapSheet(_ item: WorkoutItem, _ list: [Exercise]) -> some View {
-        MfpContainedSheet(T.workoutsSwapSheetTitle(item.exercise.name(Fmt.language)), onDismiss: { model.sheet = nil }) {
-            VStack(alignment: .leading, spacing: 0) {
+        let muscles = Fmt.list(item.exercise.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })
+        return MfpContainedSheet(T.workoutsSwapSheetTitle(item.exercise.name(Fmt.language)), onDismiss: { model.sheet = nil }) {
+            VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 Text(T.workoutsSwapHelp).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-                    .padding(.horizontal, MfpSpace.s6).padding(.bottom, MfpSpace.s2)
-                ForEach(list.prefix(3)) { e in
-                    Button { Task { await model.swap(itemId: item.id, to: e) } } label: {
-                        HStack(spacing: MfpSpace.s3) {
-                            art(e)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(e.name(Fmt.language)).font(MfpFont.sans(16, .body, .medium)).foregroundStyle(MfpColor.textPrimary)
-                                Text(swapMeta(e, item)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                    .mfpLineHeight(1.5, size: 14)
+                Text(T.exercisesSameMuscles(muscles).uppercased(with: Fmt.locale))
+                    .font(MfpFont.sans(12, .caption, .bold)).tracking(0.96).foregroundStyle(MfpColor.textSecondary)
+                VStack(spacing: 0) {
+                    let shown = Array(list.prefix(3))
+                    ForEach(Array(shown.enumerated()), id: \.element.id) { i, e in
+                        Button { Task { await model.swap(itemId: item.id, to: e) } } label: {
+                            MfpListItem(e.name(Fmt.language), meta: swapMeta(e, item), divided: true) {
+                                LibraryView.art(e, size: 44, icon: 24)
+                            } trailing: {
+                                if e.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
                             }
-                            Spacer(minLength: 0)
-                            if e.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
+                            .overlay(alignment: .bottom) { if i < shown.count - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
+                            .contentShape(.rect)
                         }
-                        .padding(.horizontal, MfpSpace.s6).padding(.vertical, MfpSpace.s2)
-                        .contentShape(.rect)
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
-                Button(T.workoutsSearchOther) {
+                .mfpDividedList()
+                MfpButton(T.workoutsSearchOther, variant: .outline) {
                     model.sheet = nil
                     onOpenLibrary(.swap(position: model.selectedDay?.position ?? 0, itemId: item.id, exerciseId: item.exercise.id))
                 }
-                    .buttonStyle(.mfp(.text, fullWidth: false))
-                    .padding(.horizontal, MfpSpace.s4)
             }
+            .padding(.horizontal, MfpSpace.s4)
         }
     }
 
+    /// "Quadríceps · máquina · mesma carga" (ou o alvo novo quando o equipamento muda e a carga fica em branco).
     private func swapMeta(_ e: Exercise, _ item: WorkoutItem) -> String {
         let swapped = WorkoutRules.swap(item, to: e)
-        let target = Fmt.target(swapped.sets)
-        return e.equipment == item.exercise.equipment ? T.healthJoinDot(MuscleNames.name(e.equipment), T.workoutsSwapSameWeight)
-            : T.healthJoinDot(MuscleNames.name(e.equipment), target)
+        let muscles = e.primary.prefix(2).enumerated().map { i, g in i == 0 ? MuscleNames.name(g) : MuscleNames.name(g).lowercased(with: Fmt.locale) }
+        let head = (muscles + [MuscleNames.name(e.equipment).lowercased(with: Fmt.locale)]).joined(separator: " · ")
+        return T.healthJoinDot(head, e.equipment == item.exercise.equipment ? T.workoutsSwapSameWeight : Fmt.target(swapped.sets))
     }
 
     private struct ConflictItem: Identifiable { let session: WorkoutSession; var id: String { session.id } }
@@ -452,6 +472,13 @@ public struct TrainingView: View {
 
     private func show(_ flash: WorkoutsFlash?) {
         guard let flash else { return }
+        // Entra já no lugar (sem a transição de baixo): a mensagem é o resultado da ação que acabou de acontecer.
+        var quiet = Transaction()
+        quiet.disablesAnimations = true
+        withTransaction(quiet) { Self.present(flash, on: snackbar, model: model) }
+    }
+
+    private static func present(_ flash: WorkoutsFlash, on snackbar: MfpSnackbarCenter, model: TrainingModel) {
         switch flash {
         case .removed(let name, let day):
             snackbar.show(MfpSnackbarMessage(T.workoutsRemoved(name, T.workoutsDayN(day)), actionLabel: T.commonUndo)) {
@@ -462,67 +489,117 @@ public struct TrainingView: View {
             if let n, let name { snackbar.show(MfpSnackbarMessage(T.summarySaved(T.workoutsDayWithName(n, name)))) }
         case .setRemoved: return
         }
-        model.flow.flash = nil
     }
 }
 
-/// Folha "Editar séries e descanso" (RF-SAU-TREINO-011, -015).
+/// Folha "Editar séries e descanso" (RF-SAU-TREINO-011, -015): alvo por série em campos (carga e repetições, ou
+/// duração), "Aplicar às séries seguintes", descanso entre séries e a duração estimada do dia.
 struct SetsSheet: View {
     let item: WorkoutItem
     let model: TrainingModel
-    @State private var sets: [SetTarget]
-    @State private var rest: Int
+    @State private var loads: [String]
+    @State private var reps: [String]
+    @State private var rest: String
     @State private var applyForward = false
 
     init(item: WorkoutItem, model: TrainingModel) {
         self.item = item; self.model = model
-        _sets = State(initialValue: item.sets); _rest = State(initialValue: item.restSeconds)
+        _loads = State(initialValue: item.sets.map { $0.loadKg.map(Fmt.number) ?? "" })
+        _reps = State(initialValue: item.sets.map { s in s.durationSeconds.map { Fmt.clock($0) } ?? s.reps.map(String.init) ?? "" })
+        _rest = State(initialValue: Fmt.clock(item.restSeconds))
+    }
+
+    private var hasLoad: Bool { item.exercise.logType.hasLoad }
+
+    private var sets: [SetTarget] {
+        loads.indices.map { i in
+            let r = reps[i]
+            let load = Double(loads[i].replacingOccurrences(of: ",", with: "."))
+            if item.exercise.logType.hasDuration { return SetTarget(durationSeconds: Fmt.seconds(r), loadKg: hasLoad ? load : nil) }
+            return SetTarget(reps: Int(r), loadKg: hasLoad ? load : nil)
+        }
+    }
+
+    private var estimate: String? {
+        guard let w = model.selectedDay?.workout, let i = w.items.firstIndex(where: { $0.id == item.id }) else { return nil }
+        var items = w.items
+        items[i].sets = sets
+        items[i].restSeconds = Fmt.seconds(rest) ?? item.restSeconds
+        return T.workoutsEstimatedDuration(Fmt.duration(minutes: WorkoutRules.estimatedMinutes(items)))
     }
 
     var body: some View {
         MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), onDismiss: { model.sheet = nil }) {
-            VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                VStack(spacing: 0) {
-                    HStack {
-                        Text(T.healthColSet).frame(width: 56, alignment: .leading)
-                        Text(T.healthColWeightUnit(T.healthUnitKg)).frame(maxWidth: .infinity, alignment: .leading)
-                        Text(T.healthColReps).frame(maxWidth: .infinity, alignment: .leading)
-                        Color.clear.frame(width: 44)
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: MfpSpace.s3) {
+                    Text(T.healthColSet).frame(width: 24, alignment: .leading)
+                    if hasLoad { Text(T.healthColWeightUnit(T.healthUnitKg)).frame(maxWidth: .infinity, alignment: .leading) }
+                    Text(item.exercise.logType.hasDuration ? T.summaryDuration : T.healthColReps).frame(maxWidth: .infinity, alignment: .leading)
+                    Color.clear.frame(width: 44, height: 1)
+                }
+                .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
+                .padding(.horizontal, 14).padding(.bottom, 6)
+                ForEach(loads.indices, id: \.self) { i in
+                    HStack(spacing: MfpSpace.s3) {
+                        Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 24, alignment: .leading)
+                        if hasLoad { field($loads[i], label: T.healthWeightOfSet(i + 1)) }
+                        field($reps[i], label: T.healthRepsOfSet(i + 1))
+                        Button { loads.remove(at: i); reps.remove(at: i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }
+                            .buttonStyle(.mfpIcon())
+                            .frame(width: 44)
+                            .accessibilityLabel(T.workoutsRemoveSet(i + 1))
                     }
-                    .font(MfpFont.sans(12, .caption, .bold)).foregroundStyle(MfpColor.textSecondary)
-                    .padding(.vertical, MfpSpace.s2)
-                    ForEach(Array(sets.enumerated()), id: \.offset) { i, s in
+                    .padding(.horizontal, 14).frame(minHeight: 56)
+                    .background(i == 0 ? MfpColor.actionSecondaryBg : .clear)
+                    .overlay(alignment: .leading) { if i == 0 { Rectangle().fill(MfpColor.actionPrimaryBg).frame(width: 4) } }
+                    .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+                }
+                Button {
+                    loads.append(loads.last ?? ""); reps.append(reps.last ?? "")
+                } label: {
+                    HStack(spacing: MfpSpace.s2) { MfpStrokeIcon(HealthGlyph.plus, size: 20); Text(T.healthAddSet) }
+                        .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.actionPrimaryBg)
+                        .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                        .padding(.horizontal, 14)
+                        .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                    if hasLoad && loads.count > 1 {
+                        MfpCheckbox(T.workoutsApplyToNext, isOn: $applyForward,
+                                    description: T.workoutsApplyToNextHelp(1, Fmt.list((2...loads.count).map(String.init))))
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(T.workoutsRestBetweenSets).font(MfpFont.sans(13, .footnote, .bold)).foregroundStyle(MfpColor.textPrimary)
                         HStack(spacing: MfpSpace.s2) {
-                            Text("\(i + 1)").font(MfpFont.sans(16, .body, .bold)).frame(width: 56, alignment: .leading)
-                            cell(s.loadKg.map(Fmt.number) ?? "–")
-                            cell(s.reps.map(String.init) ?? "–")
-                            Button { sets.remove(at: i) } label: { MfpStrokeIcon(HealthGlyph.close, size: 20) }
-                                .buttonStyle(.mfpIcon())
-                                .accessibilityLabel(T.workoutsRemoveSet(i + 1))
+                            TextField("", text: $rest).multilineTextAlignment(.trailing).monospacedDigit()
+                                .accessibilityLabel(T.workoutsRestBetweenSets)
+                            Text(T.healthUnitMinutes).foregroundStyle(MfpColor.textSecondary)
                         }
-                        .padding(.vertical, 6)
+                        .font(MfpFont.sans(16, .body)).foregroundStyle(MfpColor.textPrimary)
+                        .padding(.horizontal, 14).frame(minHeight: 48)
+                        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
+                        .overlay(RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl, lineWidth: 1))
+                        if let estimate { Text(estimate).font(MfpFont.sans(12, .caption)).foregroundStyle(MfpColor.textSecondary) }
                     }
+                    MfpButton(T.commonDone) {
+                        let out = applyForward ? WorkoutRules.applyLoadForward(sets, from: 0) : sets
+                        Task { await model.saveSets(itemId: item.id, sets: out, rest: Fmt.seconds(rest) ?? item.restSeconds) }
+                    }
+                    .padding(.top, MfpSpace.s2)
                 }
-                .accessibilityLabel(T.workoutsSetsTable)
-                MfpCheckbox(T.workoutsApplyToNext, isOn: $applyForward, description: T.workoutsApplyToNextHelp(1, (2...max(2, sets.count)).map(String.init).joined(separator: ", ")))
-                HStack {
-                    Text(T.workoutsRestBetweenSets).font(MfpFont.sans(16, .body, .medium))
-                    Spacer()
-                    Text("\(Fmt.clock(rest)) \(T.healthUnitMinutes)").font(MfpFont.sans(16, .body)).monospacedDigit()
-                }
-                MfpButton(T.commonDone) {
-                    let out = applyForward ? WorkoutRules.applyLoadForward(sets, from: 0) : sets
-                    Task { await model.saveSets(itemId: item.id, sets: out, rest: rest) }
-                }
+                .padding(.horizontal, MfpSpace.s6).padding(.top, MfpSpace.s3)
             }
-            .padding(.horizontal, MfpSpace.s6)
         }
     }
 
-    private func cell(_ text: String) -> some View {
-        Text(text).font(MfpFont.sans(16, .body)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-            .padding(.horizontal, MfpSpace.s3).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+    private func field(_ text: Binding<String>, label: String) -> some View {
+        TextField("", text: text).decimalKeyboard()
+            .font(MfpFont.sans(16, .body)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
+            .padding(.horizontal, MfpSpace.s3).frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.sm))
-            .overlay(RoundedRectangle(cornerRadius: MfpRadius.sm).strokeBorder(MfpColor.borderControl, lineWidth: 1.5))
+            .overlay(RoundedRectangle(cornerRadius: MfpRadius.sm).strokeBorder(MfpColor.borderStrong, lineWidth: 1.5))
+            .accessibilityLabel(label)
     }
 }

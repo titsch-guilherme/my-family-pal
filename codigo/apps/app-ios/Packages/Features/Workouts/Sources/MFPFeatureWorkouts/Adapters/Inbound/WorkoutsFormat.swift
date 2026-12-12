@@ -24,6 +24,13 @@ enum Fmt {
         return (pad ? String(format: "%02d", m) : "\(m)") + ":" + String(format: "%02d", s)
     }
 
+    /// "1:30" (ou "90") em segundos; nil se não der para ler.
+    static func seconds(_ text: String) -> Int? {
+        let parts = text.trimmingCharacters(in: .whitespaces).split(separator: ":")
+        if parts.count == 2, let m = Int(parts[0]), let s = Int(parts[1]), (0..<60).contains(s) { return m * 60 + s }
+        return parts.count == 1 ? Int(parts[0]) : nil
+    }
+
     /// "1 h 05", "58 min", "1 h".
     static func duration(minutes: Int) -> String {
         if minutes < 60 { return T.healthDurationMinutes(minutes) }

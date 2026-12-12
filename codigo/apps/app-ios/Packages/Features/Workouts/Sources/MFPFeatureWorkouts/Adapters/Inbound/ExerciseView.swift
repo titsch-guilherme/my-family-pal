@@ -23,14 +23,15 @@ public struct ExerciseView: View {
                 if let c = model.state.value {
                     MfpTopBar(c.exercise.name(Fmt.language), overline: history ? T.exercisesHistoryOverline(owner(c)) : T.healthOverlineWorkouts,
                               large: true, backLabel: T.commonBack, onBack: onBack)
+                        .healthPageTop(sizeClass)
                     ScrollView {
                         VStack(alignment: .leading, spacing: MfpSpace.s4) {
                             if history { historyBody(c) } else { detail(c, wide: geo.size.width >= 840) }
                         }
-                        .padding(.horizontal, sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4)
+                        .frame(maxWidth: HealthPage.content, alignment: .leading)
+                        .padding(.horizontal, HealthPage.margin(sizeClass))
                         .padding(.top, MfpSpace.s2)
                         .padding(.bottom, 96)
-                        .frame(maxWidth: geo.size.width >= 840 ? 1100 : 720)
                         .frame(maxWidth: .infinity)
                     }
                     .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -158,15 +159,19 @@ public struct ExerciseView: View {
         VStack(spacing: 0) {
             ForEach(Array(c.history.prefix(3).enumerated()), id: \.element.id) { i, h in
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(T.healthJoinDot(Fmt.dayMonth(h.date), h.workoutName)).font(MfpFont.sans(16, .body, .medium)).foregroundStyle(MfpColor.textPrimary)
-                    Text(sessionMeta(h, c.exercise)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                    Text(T.healthJoinDot(Fmt.dayMonth(h.date), h.workoutName)).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
+                        .lineLimit(1)
+                    Text(sessionMeta(h, c.exercise)).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary)
+                        .mfpLineHeight(1.4, size: 13)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                // `mfp-list--divided`: itens de 64 pt com 10/14 de respiro.
                 .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
-                .padding(.vertical, MfpSpace.s2)
+                .padding(.vertical, 10).padding(.horizontal, 14)
                 .overlay(alignment: .bottom) { if i < min(3, c.history.count) - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
             }
         }
+        .mfpDividedList()
     }
 
     private func sessionMeta(_ h: ExerciseHistoryEntry, _ e: Exercise) -> String {

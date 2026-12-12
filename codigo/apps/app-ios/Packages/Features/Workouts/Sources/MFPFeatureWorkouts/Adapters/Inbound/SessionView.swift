@@ -10,8 +10,6 @@ public struct SessionView: View {
     let onLibrary: (LibraryPurpose) -> Void
     let onHistory: (String) -> Void
     let onDiscarded: () -> Void
-    @State private var members: [HealthMember] = []
-    @State private var resume = false
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: SessionModel, onExit: @escaping () -> Void, onLibrary: @escaping (LibraryPurpose) -> Void,
@@ -22,22 +20,21 @@ public struct SessionView: View {
     public var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { _ in
             GeometryReader { geo in
-                if let s = model.session { content(s, wide: geo.size.width >= 840, regular: geo.size.width >= 600) }
+                if let s = model.session { content(s, wide: geo.size.width >= 840, regular: sizeClass == .regular) }
             }
         }
         .background(MfpColor.bgApp)
-        .overlay { sheets }
-        .mfpDialog(isPresented: $resume) { resumeDialog }
+        .mfpDialog(isPresented: Binding(get: { model.sheet != nil }, set: { if !$0 { model.sheet = nil } })) { LiveLayer { sheets } }
+        .mfpDialog(isPresented: Binding(get: { model.isForgotten && !model.resumeHandled }, set: { if !$0 { model.resumeHandled = true } })) { resumeDialog }
         .task {
             #if canImport(ActivityKit) && os(iOS)
             WorkoutLiveActivityBridge.session = model
             #endif
-            members = (try? await model.useCases.gateway.members()) ?? []
-            if model.isForgotten { resume = true }
+            await model.loadMembers()
         }
     }
 
-    private func member(_ id: String) -> HealthMember? { members.first { $0.id == id } }
+    private func member(_ id: String) -> HealthMember? { model.members.first { $0.id == id } }
     private func guardian(_ s: WorkoutSession) -> Bool { s.recordedBy != s.memberId }
 
     // MARK: Conteúdo
@@ -55,14 +52,20 @@ public struct SessionView: View {
                 .background(MfpColor.infoBg)
             }
             top(s)
-            if !s.exercises.isEmpty { progress(s).padding(.horizontal, MfpSpace.s4).padding(.top, 4) }
+            if s.exercises.isEmpty {
+                // Treino livre ainda vazio: só a linha "Treino livre · nenhum exercício ainda", sem segmentos.
+                MfpStepProgress(steps: [], label: T.healthJoinDot(s.workoutName, T.sessionNoExercisesYet))
+                    .padding(.horizontal, MfpSpace.s4).padding(.top, 4)
+            } else {
+                progress(s).padding(.horizontal, MfpSpace.s4).padding(.top, 4)
+            }
             ScrollView {
                 if wide {
+                    // `.ex-wrap`: a coluna principal já tem o respiro de 16 pt; a lista do treino encosta na borda.
                     HStack(alignment: .top, spacing: MfpSpace.s6) {
                         main(s)
                         side(s).frame(width: 360)
                     }
-                    .padding(.horizontal, MfpSpace.s4)
                 } else {
                     main(s)
                 }
@@ -81,15 +84,14 @@ public struct SessionView: View {
             VStack(spacing: 0) {
                 Text(guardian(s) ? T.healthJoinDot(s.workoutName, member(s.memberId)?.name ?? "") : s.workoutName)
                     .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.textPrimary)
-                Text(T.sessionElapsed(Fmt.clock(Int(model.now.timeIntervalSince(s.startedAt)), pad: false)))
+                Text(T.sessionElapsed(Fmt.clock(Int((model.isForgotten ? s.lastActivityAt : model.now).timeIntervalSince(s.startedAt)), pad: false)))
                     .font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
             }
             .lineLimit(1)
             .frame(maxWidth: .infinity)
-            Button { model.sheet = .menu } label: { MfpStrokeIcon(HealthGlyph.more) }
+            Button { if s.current != nil { model.sheet = .menu } } label: { MfpStrokeIcon(HealthGlyph.more) }
                 .buttonStyle(.mfpIcon())
                 .accessibilityLabel(T.sessionExerciseActions)
-                .disabled(s.current == nil)
         }
         .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2)
     }
@@ -138,7 +140,7 @@ public struct SessionView: View {
                 }
                 table(e, index: s.currentIndex)
             } else {
-                HealthEmptyState(s.workoutName, message: T.sessionFreeBody, glyph: HealthGlyph.plus)
+                HealthEmptyState(s.workoutName, message: T.sessionFreeBody, glyph: HealthGlyph.dumbbell)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -274,11 +276,10 @@ public struct SessionView: View {
             }
             HStack(spacing: 10) {
                 if regular { Spacer(minLength: 0) }
-                Button { Task { await model.openSwap() } } label: { MfpStrokeIcon(HealthGlyph.swap) }
+                Button { if s.current != nil { Task { await model.openSwap() } } } label: { MfpStrokeIcon(HealthGlyph.swap) }
                     .buttonStyle(.mfpIcon(.outline))
                     .frame(width: 56, height: 56)
                     .accessibilityLabel(T.exercisesSwapTitle)
-                    .disabled(s.current == nil)
                 Group {
                     if resting {
                         MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
@@ -324,24 +325,26 @@ public struct SessionView: View {
 
     private func menu(_ e: SessionExercise) -> some View {
         MfpContainedSheet(e.exercise.name(Fmt.language), onDismiss: { model.sheet = nil }) {
-            VStack(spacing: 0) {
-                MfpSheetRow(glyph: HealthGlyph.swap, title: T.sessionSwapToday, meta: T.sessionSwapTodayHelp) { Task { await model.openSwap() } }
-                MfpSheetRow(glyph: HealthGlyph.plus, title: T.sessionAddAfter) { model.sheet = nil; onLibrary(.addToSession) }
-                MfpSheetRow(glyph: HealthGlyph.skip, title: T.sessionSkipExercise) { model.skipExercise() }
-                MfpSheetRow(glyph: HealthGlyph.chart, title: T.sessionViewHistory) { model.sheet = .history }
-                MfpSheetRow(glyph: HealthGlyph.check, title: T.sessionFinishNow, meta: T.sessionFinishNowHelp) { model.finish() }
+            VStack(spacing: MfpSpace.s2) {
+                HealthActionRow(glyph: HealthGlyph.swap, title: T.sessionSwapToday, meta: T.sessionSwapTodayHelp) { Task { await model.openSwap() } }
+                HealthActionRow(glyph: HealthGlyph.plus, title: T.sessionAddAfter) { model.sheet = nil; onLibrary(.addToSession) }
+                HealthActionRow(glyph: HealthGlyph.skip, title: T.sessionSkipExercise) { model.skipExercise() }
+                HealthActionRow(glyph: HealthGlyph.chart, title: T.sessionViewHistory) { model.sheet = .history }
+                HealthActionRow(glyph: HealthGlyph.check, title: T.sessionFinishNow, meta: T.sessionFinishNowHelp) { model.finish() }
             }
+            .padding(.horizontal, MfpSpace.s4)
         }
     }
 
     private func history(_ e: SessionExercise) -> some View {
-        let recent = Array(e.history.prefix(6).reversed())
+        // As 6 últimas vezes, da mais antiga para a mais recente (a última à direita).
+        let recent = Array(e.history.sorted { $0.date < $1.date }.suffix(6))
         let values = recent.compactMap(\.bestOneRepMax)
         let lo = values.min() ?? 0, hi = values.max() ?? 1
         let owner = model.session.map { guardian($0) ? member($0.memberId)?.name ?? "" : T.healthYouLower } ?? T.healthYouLower
         return MfpContainedSheet(T.healthJoinDot(e.exercise.name(Fmt.language), owner), onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                if let last = e.history.first {
+                if let last = recent.last {
                     Text(T.sessionHistoryLast(Fmt.dayMonth(last.date), lastSets(last, e.exercise), Fmt.kg(last.bestOneRepMax ?? 0)))
                         .font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 15)
                         .fixedSize(horizontal: false, vertical: true)
@@ -422,11 +425,11 @@ public struct SessionView: View {
             let when = yesterday ? T.sessionYesterdayAt(Fmt.time(s.lastActivityAt)) : T.healthJoinDot(Fmt.dayMonth(s.lastActivityAt), Fmt.time(s.lastActivityAt))
             MfpDialog(T.sessionResumeTitle, actions: [
                 MfpDialogAction(T.commonDiscard) {
-                    resume = false
+                    model.resumeHandled = true
                     Task { await model.useCases.discard(s); model.flow.session = nil; onDiscarded() }
                 },
-                MfpDialogAction(T.sessionFinishWithLogged, variant: .primary) { resume = false; model.finish() },
-            ], onDismiss: { resume = false }) {
+                MfpDialogAction(T.sessionFinishWithLogged, variant: .primary) { model.resumeHandled = true; model.finish() },
+            ], onDismiss: { model.resumeHandled = true }) {
                 MfpDialogBody(T.sessionResumeBody(s.workoutName, when, s.doneSets, s.totalSets))
             }
         }
