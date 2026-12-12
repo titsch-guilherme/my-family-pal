@@ -137,7 +137,6 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
                 snackbar = snackbar,
                 overline = overline,
                 onBack = vm::back,
-                maxWidth = 560.dp,
                 dock = {
                     if (form.step == 3) HealthDock(stringResource(R.string.goals_create), { vm.submitCreate(title) }, enabled = !busy)
                     else HealthDock(stringResource(R.string.common_continue), vm::next, enabled = form.step == 1 || metric != null)
@@ -163,7 +162,6 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
                 snackbar = snackbar,
                 overline = overline,
                 onBack = vm::cancelEdit,
-                maxWidth = 560.dp,
                 dock = { HealthDock(stringResource(R.string.common_save), vm::saveEdit, enabled = !busy) },
             ) {
                 Header(vm, s, member)
@@ -287,17 +285,18 @@ private fun GoalCard(p: GoalProgress, onClick: () -> Unit, onActions: (() -> Uni
         onClick = onClick,
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Column {
-                Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(goal.title, style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp, lineHeight = 20.8.sp), color = c.textPrimary, modifier = Modifier.weight(1f))
-                    if (badge != null) MfpBadge(badge, tone = if (goal.status == GoalStatus.Archived) MfpTone.Neutral else MfpTone.Success)
+            // sx-goal__top (r11): title and meta take the space left and may wrap; the badge never shrinks.
+            Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Text(goal.title, style = MaterialTheme.typography.titleMedium.copy(fontSize = 16.sp, lineHeight = 20.8.sp), color = c.textPrimary)
+                    Text(
+                        stringResource(R.string.health_join_dot, goalKind(goal), meta),
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 17.55.sp, fontWeight = FontWeight.Normal),
+                        color = c.textSecondary,
+                        modifier = Modifier.padding(top = 2.dp),
+                    )
                 }
-                Text(
-                    stringResource(R.string.health_join_dot, goalKind(goal), meta),
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 17.55.sp, fontWeight = FontWeight.Normal),
-                    color = c.textSecondary,
-                    modifier = Modifier.padding(top = 2.dp),
-                )
+                if (badge != null) MfpBadge(badge, tone = if (goal.status == GoalStatus.Archived) MfpTone.Neutral else MfpTone.Success)
             }
             NowValue(formatMeasured(goal.metric, p.current, loc), goal.metric.unitSymbol)
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
