@@ -7,7 +7,7 @@ import { routes } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';
 import { Outlet } from 'react-router';
 import { ExerciseCreatePage, ExerciseDetailPage, ExerciseHistoryPage, LibraryPage } from './adapters/inbound/ui/LibraryPages.tsx';
-import { PlanPage } from './adapters/inbound/ui/PlanPages.tsx';
+import { PlanPage, WorkoutEditPage } from './adapters/inbound/ui/PlanPages.tsx';
 import { SessionPage, SummaryPage } from './adapters/inbound/ui/SessionPages.tsx';
 import { t } from './adapters/inbound/ui/texts.ts';
 import { WorkoutsDependenciesProvider } from './di/workouts-dependencies.tsx';
@@ -31,6 +31,8 @@ const workoutsModule: FeatureModule<'workouts'> = {
       element: root,
       children: [
         { index: true, element: <PlanPage /> },
+        { path: 'new', element: <WorkoutEditPage /> },
+        { path: ':workoutId/edit', element: <WorkoutEditPage /> },
         { path: 'exercises', element: <LibraryPage /> },
         { path: 'exercises/new', element: <ExerciseCreatePage /> },
         { path: 'exercises/:exerciseId', element: <ExerciseDetailPage /> },
