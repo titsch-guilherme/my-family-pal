@@ -6239,6 +6239,14 @@
       ],
       "nota": "A forma com dois-pontos não depende do gênero; o protótipo a usa desde a rodada r09."
     },
+    "session.sideSkipped": {
+      "en-US": "skipped",
+      "pt-BR": "pulado",
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Progresso de um exercício pulado na lista lateral da sessão (expanded e maiores), no lugar de \"1 de 3\" (ExecucaoTreino superset, rodada r12)."
+    },
     "session.stepItemSkipped": {
       "en-US": "Exercise {n} of {total}: {name} (skipped)",
       "pt-BR": "Exercício {n} de {total}: {name} (pulado)",
