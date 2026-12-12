@@ -1,0 +1,23 @@
+{
+  "_leia": "Ajustes de mapeamento do gerador de specs (especificacao.py). Edite à mão e rode `gerar` de novo. Ordem das capacidades: DEC-030. Módulos de cliente: 03-arquitetura/01-sistema/09-modulos-e-camadas §1 e §5 (exercícios, treinos e execução ficam em `workouts`; objetivos e progresso em `goals`).",
+  "ordem_capacidades": [
+    "exercicios",
+    "treinos",
+    "execucao-de-treino",
+    "objetivos",
+    "progresso"
+  ],
+  "modulo_por_capacidade": {
+    "exercicios": "workouts",
+    "treinos": "workouts",
+    "execucao-de-treino": "workouts",
+    "objetivos": "goals",
+    "progresso": "goals"
+  },
+  "modulo_por_rf": {},
+  "prerequisitos": {
+    "servico-saude": [
+      "Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README."
+    ]
+  }
+}

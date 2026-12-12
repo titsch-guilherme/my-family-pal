@@ -34,8 +34,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Módulo:** `MFPFeatureProgresso` em `codigo/apps/app-ios/Packages/Features/Progresso/` (a criar pela receita de 09-modulos-e-camadas §6).
-- **Camadas:** `Sources/MFPFeatureProgresso/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Módulo:** `MFPFeatureGoals` em `codigo/apps/app-ios/Packages/Features/Goals/` (já existe na fundação).
+- **Camadas:** `Sources/MFPFeatureGoals/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
 
@@ -148,12 +148,12 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Nível | Teste esperado |
 |---|---|---|---|
-| C01 Avaliação de 3 dobras | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Progresso/Tests/MFPFeatureProgressoTests/RfSauProgresso007Tests.swift` |
-| C02 Avaliação de 7 dobras | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Progresso/Tests/MFPFeatureProgressoTests/RfSauProgresso007Tests.swift` |
-| C03 Circunferências | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Progresso/Tests/MFPFeatureProgressoTests/RfSauProgresso007Tests.swift` |
-| C04 Protocolo incompleto | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Progresso/Tests/MFPFeatureProgressoTests/RfSauProgresso007Tests.swift` |
-| C05 Medida fora do limite | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Progresso/Tests/MFPFeatureProgressoTests/RfSauProgresso007Tests.swift` |
-| C06 Conta para os objetivos | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Progresso/Tests/MFPFeatureProgressoTests/RfSauProgresso007Tests.swift` |
+| C01 Avaliação de 3 dobras | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007Tests.swift` |
+| C02 Avaliação de 7 dobras | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007Tests.swift` |
+| C03 Circunferências | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007Tests.swift` |
+| C04 Protocolo incompleto | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007Tests.swift` |
+| C05 Medida fora do limite | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007Tests.swift` |
+| C06 Conta para os objetivos | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso007Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-PROGRESSO-007] <título do cenário>`, para `grep -r RF-SAU-PROGRESSO-007 codigo/` achar todos.
 
