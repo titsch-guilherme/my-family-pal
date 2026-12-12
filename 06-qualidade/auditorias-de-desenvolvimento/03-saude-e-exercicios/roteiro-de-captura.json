@@ -813,7 +813,11 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Treino em andamento, registrar uma série e sair do app durante o descanso (tela bloqueada e central de notificações)"
+      "como_chegar": "Treino em andamento, registrar uma série e sair do app durante o descanso (tela bloqueada e central de notificações)",
+      "so_evidencia": [
+        "and",
+        "ios"
+      ]
     },
     {
       "id": "execucao-treino-livre",

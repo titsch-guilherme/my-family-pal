@@ -48,6 +48,6 @@ stateDiagram-v2
 | Situação | Mensagem (sugerida) |
 |---|---|
 | Alvo igual ao inicial | "O alvo precisa ser diferente do valor atual." |
-| Alvo atingido | "Você atingiu o objetivo. Quer concluí-lo?" |
+| Alvo atingido | "Você chegou a {alvo}!" e "Quer concluir o objetivo?" |
 | Excluir com histórico | "Os {n} registros deste objetivo também serão apagados e não dá para desfazer. Quer arquivar?" |
 | Objetivo de dependente | "O My Family Pal não substitui orientação de médico ou nutricionista." |
