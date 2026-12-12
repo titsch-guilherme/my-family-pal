@@ -1,0 +1,51 @@
+/* Layout of the module 03 screens Objetivos, Progresso and AvaliacaoCorporal, as the approved prototypes lay them
+   out (the `sx-*` and `proto-form-col` rules of 05-design/telas/3-aprovado/saude-e-exercicios). The prototype
+   frame is the window, so its container queries are viewport media queries here. Components come from @mfp/ui. */
+
+.mfp-goals-body > * { flex-shrink: 0; }
+.mfp-goals-sections { width: 100%; }
+.mfp-goals-sections .mfp-segmented__item, .mfp-goals-tabs .mfp-segmented__item { flex: 1; text-align: center; text-decoration: none; }
+.mfp-goals-members { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
+.mfp-goals-members .mfp-chip { text-decoration: none; }
+.mfp-goals-members .mfp-avatar { width: 22px; height: 22px; font-size: 11px; }
+.mfp-goals-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-3); }
+.mfp-goals-card { display: flex; flex-direction: column; gap: 10px; padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); color: inherit; text-decoration: none; text-align: left; font: inherit; cursor: pointer; }
+.mfp-goals-card:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: 2px; }
+.mfp-goals-card__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.mfp-goals-card__title { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
+.mfp-goals-card__meta { margin: 2px 0 0; font: 400 13px/1.35 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-goals-card__now { font: 600 22px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.mfp-goals-card__now small { font: 500 13px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin-left: 4px; }
+.mfp-goals-card .mfp-progress-label, .mfp-goals-progress .mfp-progress-label { display: flex; justify-content: space-between; margin: 6px 0 0; }
+.mfp-goals-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+.mfp-goals-col { display: flex; flex-direction: column; gap: var(--mfp-space-4); min-width: 0; }
+.mfp-goals-opt { display: flex; flex-direction: column; gap: 10px; }
+.mfp-goals-group { margin: 6px 0 0; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.mfp-goals-dock { display: flex; gap: 10px; align-items: center; width: 100%; }
+.mfp-goals-dock .mfp-button--primary { flex: 1; }
+.mfp-goals-howto { margin: 4px 0 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-goals-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+.mfp-goals-result { padding: var(--mfp-space-5); border-radius: var(--mfp-radius-xl); background: var(--mfp-module-saude-bg); color: var(--mfp-module-saude-fg); }
+.mfp-goals-result p { margin: 0; }
+.mfp-goals-result__value { font: 600 40px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.mfp-goals-form { width: 100%; }
+.mfp-goals-value { font: 600 16px/1 var(--mfp-font-sans); font-variant-numeric: tabular-nums; color: var(--mfp-text-primary); }
+.mfp-goals-num { font-variant-numeric: tabular-nums; }
+.mfp-goals-sheet-body { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+.mfp-goals-sheet-dock { display: flex; gap: 10px; align-items: center; width: 100%; margin-top: 16px; }
+.mfp-goals-sheet-dock .mfp-button--primary { flex: 1; }
+.mfp-goals-danger { color: var(--mfp-danger-fg); }
+
+@media (min-width: 600px) {
+  .mfp-goals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mfp-goals-dock { justify-content: flex-end; }
+  .mfp-goals-dock .mfp-button--primary { flex: none; min-width: 280px; }
+  .mfp-goals-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mfp-goals-form { max-width: var(--mfp-size-form-max, 560px); margin-inline: auto; }
+}
+@media (min-width: 840px) {
+  .mfp-goals-split { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+}
+@media (min-width: 1200px) {
+  .mfp-goals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

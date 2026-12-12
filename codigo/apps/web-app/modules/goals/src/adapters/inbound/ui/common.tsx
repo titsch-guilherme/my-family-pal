@@ -1,0 +1,202 @@
+// Pieces shared by the Objetivos, Progresso and AvaliacaoCorporal screens: icons, the TopBar, the health header
+// (sections, whose data, guardian banners), the member in the URL and the progress chart of a series.
+
+import { Avatar, Banner, Chip, EmptyState, ProgressBar, ProgressChart, TopBar, iconButtonClass, type AvatarTone } from '@mfp/ui';
+import { DestinationSectionNav } from '@mfp/web-navigation/react';
+import type { ReactNode } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import { chartAxis, daysBetween, memberOf, visibleMembers, type Goal, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
+import { formatDate, formatNumber, formatValue, subjectName } from './format.ts';
+import { t } from './texts.ts';
+
+const icon = (d: string) =>
+  function Icon() {
+    return (
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d={d} />
+      </svg>
+    );
+  };
+
+// Same paths as the approved prototypes.
+export const BackIcon = icon('M15 6l-6 6 6 6');
+export const MoreIcon = icon('M5 12h.01M12 12h.01M19 12h.01');
+export const ChartIcon = icon('M4 20V10M10 20V4M16 20v-7M22 20H2');
+export const SearchIcon = icon('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3');
+export const EditIcon = icon('M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4');
+export const CheckIcon = icon('M5 12.5l4.5 4.5L19 7');
+export const ArchiveIcon = icon('M5 4h14v16H5zM9 9h6M9 13h6M9 17h3');
+export const TrashIcon = icon('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3');
+export const ChevronIcon = icon('M9 6l6 6-6 6');
+
+/** The member whose data the screen shows (`?member=`), the viewer by default. */
+export function useMemberParam(household: Household | undefined): [Member | undefined, (memberId: string) => string] {
+  const [params] = useSearchParams();
+  const asked = params.get('member');
+  const visible = household ? visibleMembers(household) : [];
+  const current = visible.find((m) => m.memberId === asked) ?? (household ? memberOf(household, household.viewerMemberId) : undefined);
+  return [current, (memberId) => `?member=${encodeURIComponent(memberId)}`];
+}
+
+/** `?member=` to keep on links, empty for the viewer. */
+export const memberQuery = (household: Household | undefined, member: Member | undefined): string =>
+  household && member && member.memberId !== household.viewerMemberId ? `?member=${encodeURIComponent(member.memberId)}` : '';
+
+const toneOf = (household: Household, member: Member): AvatarTone => (((household.members.indexOf(member) % 6) + 1) as AvatarTone);
+
+/** Name of a member as the viewer reads it ("Você" for himself). */
+export const nameOf = (household: Household, memberId: string): string =>
+  memberId === household.viewerMemberId ? t.health.memberYou : (memberOf(household, memberId)?.displayName ?? '');
+
+/** Overline of a health screen: "Saúde" or "Saúde · Theo" for another member's dependent. */
+export const overlineFor = (household: Household, member: Member, fallback: string): string =>
+  member.kind === 'dependent' ? t.health.overlineMember(member.displayName) : fallback;
+
+export function HealthTopBar(props: { readonly overline: ReactNode; readonly title: ReactNode; readonly back?: string; readonly more?: (() => void) | undefined }) {
+  return (
+    <TopBar
+      large
+      overline={props.overline}
+      title={props.title}
+      navigation={
+        props.back ? (
+          <Link to={props.back} className={iconButtonClass('outline')} aria-label={t.common.back}>
+            <BackIcon />
+          </Link>
+        ) : undefined
+      }
+      actions={
+        props.more ? (
+          <button type="button" className={iconButtonClass()} aria-label={t.common.moreActions} onClick={props.more}>
+            <MoreIcon />
+          </button>
+        ) : undefined
+      }
+    />
+  );
+}
+
+/** Sections of Saúde, whose data (member chips) and the banner of a dependent (guardian or the dependent himself). */
+export function HealthHeader(props: {
+  readonly household: Household;
+  readonly member: Member;
+  readonly to: (memberId: string) => string;
+  readonly guardianText: (name: string) => string;
+  /** Banner for a dependent looking at his own data. */
+  readonly ownText?: string;
+  readonly showMembers?: boolean;
+}) {
+  const { household, member } = props;
+  const visible = visibleMembers(household);
+  const ownDependent = household.viewerKind === 'dependent';
+  return (
+    <>
+      <DestinationSectionNav className="mfp-goals-sections" />
+      {props.showMembers === false ? null : (
+        <div className="mfp-goals-members" role="group" aria-label={t.health.whoseData}>
+          {visible.map((m) => (
+            <Link key={m.memberId} to={props.to(m.memberId)} className="mfp-chip" aria-pressed={m.memberId === member.memberId}>
+              <Avatar name={m.displayName} size="sm" tone={toneOf(household, m)} />
+              {m.memberId === household.viewerMemberId ? t.health.memberYou : m.displayName}
+            </Link>
+          ))}
+        </div>
+      )}
+      {member.kind === 'dependent' && !ownDependent ? <Banner>{props.guardianText(member.displayName)}</Banner> : null}
+      {ownDependent && props.ownText ? <Banner>{props.ownText}</Banner> : null}
+    </>
+  );
+}
+
+export function LoadState(props: { readonly error?: unknown; readonly retry?: () => void }) {
+  if (!props.error) return <ProgressBar label={t.common.loading} />;
+  return <EmptyState role="alert" tone="danger" title={t.common.loadError} />;
+}
+
+/** Card of a goal in the list (Objetivos): title, measure and deadline, current value and progress. */
+export function goalMeta(goal: Goal): string {
+  const kind = goal.type === 'performance' ? t.goals.typePerformance : subjectName(goal);
+  const when =
+    goal.status === 'completed'
+      ? goal.statusChangedAt
+        ? t.goals.completedOn(formatDate(goal.statusChangedAt))
+        : t.goals.completedLower
+      : goal.status === 'archived'
+        ? goal.statusChangedAt
+          ? t.goals.archivedOn(formatDate(goal.statusChangedAt))
+          : t.goals.archivedLower
+        : goal.deadline
+          ? t.goals.due(formatDate(goal.deadline))
+          : t.goals.noDeadline;
+  return t.health.joinDot(kind, when);
+}
+
+export const isPerformance = (item: { readonly performanceName?: string | null; readonly measureId?: string | null }) => !item.measureId;
+
+export const goalValue = (goal: Goal, value: number, short = false) => formatValue(value, goal.unit, short || goal.type === 'performance');
+
+export function GoalProgress(props: { readonly goal: Goal; readonly large?: boolean; readonly end: ReactNode }) {
+  const { goal } = props;
+  const percent = `${goal.percentComplete}%`;
+  return (
+    <ProgressBar
+      value={goal.percentComplete}
+      tone="saude"
+      size={props.large ? 'lg' : 'md'}
+      label={t.goals.progressLabel(goal.title, percent)}
+      caption={t.goals.percentDone(percent)}
+      captionEnd={props.end}
+    />
+  );
+}
+
+/** Points, axis and summary of a series for the ProgressChart (x by date, RF-SAU-PROGRESSO-002). */
+export function SeriesChart(props: {
+  readonly title: string;
+  readonly period: string;
+  readonly entries: ReadonlyArray<ProgressEntry>;
+  readonly target?: number | null | undefined;
+  readonly unit: string;
+  readonly performance: boolean;
+  readonly focused?: number | null;
+  readonly onFocusPoint?: (index: number | null) => void;
+}) {
+  const { entries, unit, performance } = props;
+  const short = performance;
+  const value = (v: number) => formatValue(v, unit, short);
+  const single = entries.length === 1;
+  const target = single ? null : props.target;
+  const axis = chartAxis(
+    entries.map((e) => e.value),
+    target,
+  );
+  const first = entries[0];
+  const last = entries[entries.length - 1];
+  const span = first && last ? daysBetween(first.date, last.date) : 0;
+  const positions = entries.map((e) => (single || !first || span === 0 ? 0.5 : daysBetween(first.date, e.date) / span));
+  // Four date ticks spread over the points (the prototypes repeat the last one when there are fewer).
+  const step = Math.ceil((entries.length - 1) / 3);
+  const xIdx = single ? [0] : [0, 1, 2, 3].map((k) => Math.min(k * step, entries.length - 1));
+  const summary = !first || !last
+    ? props.title
+    : single
+      ? t.progress.chartLabelSingle(props.title, value(first.value), formatDate(first.date))
+      : target !== null && target !== undefined
+        ? t.progress.chartLabel(props.title, value(first.value), formatDate(first.date), value(last.value), formatDate(last.date), value(target))
+        : t.progress.chartLabelNoTarget(props.title, value(first.value), formatDate(first.date), value(last.value), formatDate(last.date));
+  return (
+    <ProgressChart
+      title={props.title}
+      period={props.period}
+      points={entries.map((e) => ({ value: e.value, label: formatDate(e.date), valueText: value(e.value) }))}
+      positions={positions}
+      domain={axis.domain}
+      yTicks={axis.ticks.map((n) => formatNumber(n, unit, short))}
+      xTicks={xIdx.map((i) => formatDate(entries[i]!.date))}
+      target={target !== null && target !== undefined ? { value: target, label: t.progress.targetLine(value(target)) } : undefined}
+      summary={summary}
+      focused={props.focused ?? null}
+      {...(props.onFocusPoint ? { onFocusPoint: props.onFocusPoint } : {})}
+    />
+  );
+}

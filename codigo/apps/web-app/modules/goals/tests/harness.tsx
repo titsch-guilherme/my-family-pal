@@ -1,0 +1,50 @@
+// Renders the goals module as the shell does (StandaloneModuleRoutes) over the fake health gateway.
+import { SnackbarProvider } from '@mfp/ui';
+import { parseRuntimeConfig } from '@mfp/web-config';
+import { StandaloneModuleRoutes } from '@mfp/web-navigation/react';
+import { createWebRuntime } from '@mfp/web-runtime';
+import { WebRuntimeProvider } from '@mfp/web-runtime/react';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router';
+import { createFakeHealthGateway, createFakeState, type FakeState, type FakeVariant } from '../src/adapters/outbound/fake-health-gateway.ts';
+import { GoalsDependenciesProvider } from '../src/di/goals-dependencies.tsx';
+import type { HealthGateway } from '../src/domain/health-gateway.ts';
+import goalsModule from '../src/module.tsx';
+
+// The scenarios are written against the pt-BR texts.
+document.documentElement.lang = 'pt-BR';
+
+export interface Harness {
+  readonly state: FakeState;
+  readonly gateway: HealthGateway;
+}
+
+export async function renderGoals(
+  path: string,
+  options: { readonly variant?: FakeVariant; readonly state?: FakeState; readonly protoStates?: boolean; readonly edit?: (state: FakeState) => void } = {},
+): Promise<Harness> {
+  const state = options.state ?? createFakeState(options.variant ?? 'default');
+  options.edit?.(state);
+  const gateway = createFakeHealthGateway(state);
+  const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
+  const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
+  runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
+  await runtime.session.initialize();
+  render(
+    <WebRuntimeProvider runtime={runtime}>
+      <GoalsDependenciesProvider gateway={gateway} protoStates={options.protoStates ?? true}>
+        <SnackbarProvider>
+          <MemoryRouter initialEntries={[path]}>
+            <Routes>
+              <Route path="*" element={<StandaloneModuleRoutes module={goalsModule} />} />
+            </Routes>
+          </MemoryRouter>
+        </SnackbarProvider>
+      </GoalsDependenciesProvider>
+    </WebRuntimeProvider>,
+  );
+  return { state, gateway };
+}
+
+export const button = (name: string | RegExp) => screen.findByRole('button', { name });
+export const dialog = () => screen.findByRole('dialog');

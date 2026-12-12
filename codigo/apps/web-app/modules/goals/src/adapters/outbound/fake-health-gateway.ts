@@ -1,0 +1,339 @@
+// Fake HealthGateway (dev with `dev.fakeAdapters`, standalone and tests): the data of the approved prototypes
+// (05-design/telas/3-aprovado/saude-e-exercicios/{Objetivos,Progresso,AvaliacaoCorporal}): Guilherme ("Você"),
+// Marina and the dependent Theo, "today" 10 Dec 2026, the weight series 86,0 → 81,4 kg. Synthetic data only.
+// A `variant` reproduces a prototype state that needs other data (see `variantOf`).
+
+import type { Call, EntryChanges, GoalChanges, HealthGateway, HistoryQuery } from '../../domain/health-gateway.ts';
+import {
+  entryKey,
+  estimateBodyFat,
+  goalKey,
+  latestOf,
+  progressOf,
+  type Goal,
+  type GoalStatus,
+  type GoalType,
+  type Household,
+  type Member,
+  type NewAssessment,
+  type NewEntry,
+  type NewGoal,
+  type ProgressEntry,
+} from '../../domain/health.ts';
+import { BODY_FAT, BODY_WEIGHT, measureById, protocolById } from '../../domain/measures.ts';
+
+export const FAMILY_ID = 'f-1';
+export const GUILHERME = 'm-guilherme';
+export const MARINA = 'm-marina';
+export const THEO = 'm-theo';
+export const TODAY = '2026-12-10';
+
+/** Prototype states that need data other than the default. */
+export type FakeVariant = 'default' | 'noWaistGoal' | 'singleWeight' | 'waistStartOnly' | 'theoViewer' | 'error';
+
+interface StoredGoal {
+  readonly goalId: string;
+  readonly memberId: string;
+  readonly type: GoalType;
+  readonly measureId: string | null;
+  readonly performanceName: string | null;
+  readonly unit: string;
+  title: string;
+  targetValue: number;
+  deadline: string | null;
+  status: GoalStatus;
+  statusChangedAt: string | null;
+  createdAt: string;
+  /** Frozen values of a goal that is no longer active and has no entries here. */
+  readonly snapshot?: { readonly initialValue: number; readonly currentValue: number };
+}
+
+export interface FakeState {
+  viewerMemberId: string;
+  members: Member[];
+  goals: StoredGoal[];
+  entries: (ProgressEntry & { memberId: string })[];
+  today: string;
+  /** Next id suffix. */
+  seq: number;
+  /** Fail every call (the error states). */
+  failing: boolean;
+}
+
+const member = (memberId: string, displayName: string, kind: Member['kind'], extra: Partial<Member> = {}): Member => ({
+  memberId,
+  displayName,
+  kind,
+  hasLinkedAccount: kind === 'adult',
+  isGuardianOf: false,
+  ...extra,
+});
+
+type Seed = Omit<ProgressEntry, 'entryId' | 'source' | 'createdBy' | 'unit'> & { readonly by?: string; readonly unit?: string; readonly source?: ProgressEntry['source'] };
+
+export function createFakeState(variant: FakeVariant = 'default'): FakeState {
+  const state: FakeState = {
+    viewerMemberId: variant === 'theoViewer' ? THEO : GUILHERME,
+    members: [
+      member(GUILHERME, 'Guilherme', 'adult'),
+      member(MARINA, 'Marina', 'adult'),
+      member(THEO, 'Theo', 'dependent', { hasLinkedAccount: true, isGuardianOf: variant !== 'theoViewer' }),
+    ],
+    goals: [],
+    entries: [],
+    today: TODAY,
+    seq: 1,
+    failing: variant === 'error',
+  };
+  const add = (memberId: string, seeds: ReadonlyArray<Seed>) => {
+    for (const s of seeds) {
+      const measure = measureById(s.measureId);
+      state.entries.push({
+        ...s,
+        entryId: `e-${state.seq++}`,
+        memberId,
+        unit: s.unit ?? measure?.unit ?? '',
+        source: s.source ?? 'manual',
+        createdBy: s.by ?? GUILHERME,
+      });
+    }
+  };
+  const goal = (g: Omit<StoredGoal, 'statusChangedAt' | 'status' | 'deadline'> & Partial<Pick<StoredGoal, 'status' | 'statusChangedAt' | 'deadline'>>) =>
+    state.goals.push({ status: 'active', statusChangedAt: null, deadline: null, ...g });
+
+  const w = (date: string, value: number, extra: Partial<Seed> = {}): Seed => ({ measureId: BODY_WEIGHT, date, value, ...extra });
+  // Weight: the goal "Chegar a 78 kg" started at 86,0 kg on 6 Oct, ten entries (Progresso, estado objetivo).
+  if (variant === 'singleWeight') {
+    add(GUILHERME, [w(TODAY, 85.4)]);
+    goal({ goalId: 'g-weight', memberId: GUILHERME, type: 'body_weight', measureId: BODY_WEIGHT, performanceName: null, unit: 'kg', title: 'Chegar a 78 kg', targetValue: 78, deadline: '2027-03-31', createdAt: TODAY });
+  } else {
+    add(GUILHERME, [
+      w('2026-10-06', 86.0),
+      w('2026-10-13', 85.4),
+      w('2026-10-20', 85.1),
+      w('2026-10-27', 84.3),
+      w('2026-11-03', 84.0),
+      w('2026-11-10', 83.2),
+      w('2026-11-17', 82.9, { note: 'depois do feriado' }),
+      w('2026-11-24', 82.1),
+      w('2026-12-01', 81.6, { by: MARINA, createdAtTime: '07:42' }),
+      w('2026-12-08', 81.4),
+    ]);
+    goal({ goalId: 'g-weight', memberId: GUILHERME, type: 'body_weight', measureId: BODY_WEIGHT, performanceName: null, unit: 'kg', title: 'Chegar a 78 kg', targetValue: 78, deadline: '2027-03-31', createdAt: '2026-10-06' });
+  }
+
+  const perf = (performanceName: string, unit: string, date: string, value: number, extra: Partial<Seed> = {}): Seed => ({ performanceName, unit, date, value, ...extra });
+  add(GUILHERME, [perf('Nadar 1.500 m', 'min', '2026-09-15', 38), perf('Nadar 1.500 m', 'min', '2026-10-20', 35.2), perf('Nadar 1.500 m', 'min', '2026-12-02', 33.5)]);
+  goal({ goalId: 'g-swim1500', memberId: GUILHERME, type: 'performance', measureId: null, performanceName: 'Nadar 1.500 m', unit: 'min', title: 'Nadar 1.500 m em 30 min', targetValue: 30, createdAt: '2026-09-15' });
+
+  // Waist: three entries (5 Nov, 19 Nov, 3 Dec). With `noWaistGoal` they have no goal yet (criarMedida, semObjetivo).
+  const waist = (date: string, value: number, extra: Partial<Seed> = {}): Seed => ({ measureId: 'circumference-waist', date, value, ...extra });
+  // With `waistStartOnly` the goal starts at the latest one, so only its start entry counts (excluirSimples).
+  add(GUILHERME, [waist('2026-11-05', 92.0), waist('2026-11-19', 91.2), waist('2026-12-03', 90.5)]);
+  if (variant !== 'noWaistGoal') {
+    goal({ goalId: 'g-waist', memberId: GUILHERME, type: 'body_measure', measureId: 'circumference-waist', performanceName: null, unit: 'cm', title: 'Cintura em 88 cm', targetValue: 88, deadline: '2027-02-28', createdAt: variant === 'waistStartOnly' ? '2026-12-03' : '2026-11-05' });
+  }
+
+  add(GUILHERME, [perf('Nado contínuo', 'm', '2026-09-01', 1200), perf('Nado contínuo', 'm', '2026-10-15', 1600), perf('Nado contínuo', 'm', '2026-12-05', 2000)]);
+  goal({ goalId: 'g-swim2k', memberId: GUILHERME, type: 'performance', measureId: null, performanceName: 'Nado contínuo', unit: 'm', title: 'Nadar 2 km contínuos', targetValue: 2000, createdAt: '2026-09-01' });
+
+  // Completed and archived goals (Objetivos, estados concluidos e arquivados): values frozen when they left the list.
+  goal({ goalId: 'g-weight82', memberId: GUILHERME, type: 'body_weight', measureId: BODY_WEIGHT, performanceName: null, unit: 'kg', title: 'Chegar a 82 kg', targetValue: 82, status: 'completed', statusChangedAt: '2026-11-20', createdAt: '2026-06-02', snapshot: { initialValue: 84, currentValue: 81.9 } });
+  goal({ goalId: 'g-bench', memberId: GUILHERME, type: 'performance', measureId: null, performanceName: 'Supino', unit: 'kg', title: 'Supino com 80 kg', targetValue: 80, status: 'archived', statusChangedAt: '2026-10-02', createdAt: '2026-05-10', snapshot: { initialValue: 60, currentValue: 70 } });
+
+  // Single measures of 3 Dec and the 3-skinfold assessment of 10 Dec with its estimated body fat (Progresso, medidas).
+  add(GUILHERME, [
+    { measureId: 'circumference-arm-flexed-right', date: '2026-12-03', value: 38.0 },
+    { measureId: 'circumference-thigh-right', date: '2026-12-03', value: 58.5 },
+    { measureId: 'skinfold-chest', date: '2026-12-10', value: 12.0, source: 'assessment', assessmentId: 'a-1' },
+    { measureId: 'skinfold-abdominal', date: '2026-12-10', value: 22.5, source: 'assessment', assessmentId: 'a-1' },
+    { measureId: 'skinfold-thigh', date: '2026-12-10', value: 15.0, source: 'assessment', assessmentId: 'a-1' },
+    { measureId: BODY_FAT, date: '2026-12-10', value: 14.9, source: 'estimated_from_skinfolds', assessmentId: 'a-1' },
+  ]);
+
+  // Theo: "Nadar 50 m contínuos", recorded by his guardian (Progresso, estado dependente).
+  {
+    add(THEO, [perf('Nado contínuo', 'm', '2026-10-18', 25), perf('Nado contínuo', 'm', '2026-11-08', 30), perf('Nado contínuo', 'm', '2026-11-29', 30), perf('Nado contínuo', 'm', '2026-12-06', 35)]);
+    goal({ goalId: 'g-theo-swim', memberId: THEO, type: 'performance', measureId: null, performanceName: 'Nado contínuo', unit: 'm', title: 'Nadar 50 m contínuos', targetValue: 50, createdAt: '2026-10-18' });
+  }
+  return state;
+}
+
+const httpError = (status: number, code: string) => Object.assign(new Error(code), { status, code });
+
+/** Every entry of the goal's measure for the member, including those before it started (RF-SAU-PROGRESSO-005). */
+const historyOf = (state: FakeState, g: StoredGoal) => state.entries.filter((e) => e.memberId === g.memberId && entryKey(e) === goalKey(g));
+
+/** Entries that count for the goal: from its start entry on (RN-SAU-OBJETIVO-003). */
+const goalEntries = (state: FakeState, g: StoredGoal) => (g.snapshot ? [] : historyOf(state, g).filter((e) => e.date >= g.createdAt));
+
+/** The start entry of each goal (the oldest one from its creation date). */
+function initialIds(state: FakeState): Set<string> {
+  const ids = new Set<string>();
+  for (const g of state.goals) {
+    const first = goalEntries(state, g).reduce<ProgressEntry | undefined>((a, e) => (!a || e.date < a.date ? e : a), undefined);
+    if (first) ids.add(first.entryId);
+  }
+  return ids;
+}
+
+const flagged = (state: FakeState, items: ReadonlyArray<ProgressEntry>): ProgressEntry[] => {
+  const ids = initialIds(state);
+  return items.map((e) => ({ ...e, isGoalInitial: ids.has(e.entryId) }));
+};
+
+export function toGoal(state: FakeState, g: StoredGoal): Goal {
+  const entries = goalEntries(state, g);
+  const start = entries.reduce<ProgressEntry | undefined>((a, e) => (!a || e.date < a.date ? e : a), undefined);
+  const initial = g.snapshot?.initialValue ?? start?.value ?? g.targetValue;
+  const current = g.snapshot?.currentValue ?? latestOf(entries)?.value ?? initial;
+  return {
+    goalId: g.goalId,
+    memberId: g.memberId,
+    type: g.type,
+    measureId: g.measureId,
+    performanceName: g.performanceName,
+    unit: g.unit,
+    title: g.title,
+    initialValue: initial,
+    targetValue: g.targetValue,
+    currentValue: current,
+    ...progressOf(initial, current, g.targetValue),
+    deadline: g.deadline,
+    status: g.status,
+    entryCount: entries.length,
+    statusChangedAt: g.statusChangedAt,
+  };
+}
+
+/** Fake gateway over `state`; `delay` (ms) simulates the network in dev. */
+export function createFakeHealthGateway(state: FakeState = createFakeState(), delay = 0): HealthGateway {
+  const wait = async (call?: Call) => {
+    if (delay) await new Promise((r) => setTimeout(r, delay));
+    if (call?.signal?.aborted) throw httpError(499, 'aborted');
+    if (state.failing) throw httpError(503, 'unavailable');
+  };
+  const findGoal = (goalId: string) => state.goals.find((g) => g.goalId === goalId) ?? (() => { throw httpError(404, 'goal_not_found'); })();
+  const findEntry = (entryId: string) => state.entries.find((e) => e.entryId === entryId) ?? (() => { throw httpError(404, 'entry_not_found'); })();
+  const viewer = () => state.members.find((m) => m.memberId === state.viewerMemberId)!;
+  const assertCanWrite = (memberId: string, fix = false) => {
+    const me = viewer();
+    if (me.kind === 'dependent' && (memberId !== me.memberId || fix)) throw httpError(403, 'forbidden');
+    const target = state.members.find((m) => m.memberId === memberId);
+    if (me.kind === 'adult' && target?.kind === 'dependent' && !target.isGuardianOf) throw httpError(403, 'forbidden');
+  };
+
+  return {
+    today: () => state.today,
+    async getHousehold(call) {
+      await wait(call);
+      const me = viewer();
+      const household: Household = { familyId: FAMILY_ID, viewerMemberId: me.memberId, viewerKind: me.kind, members: state.members };
+      return household;
+    },
+    async listGoals(memberId, status, call) {
+      await wait(call);
+      return state.goals.filter((g) => g.memberId === memberId && (!status || g.status === status)).map((g) => toGoal(state, g));
+    },
+    async getGoal(goalId, call) {
+      await wait(call);
+      return toGoal(state, findGoal(goalId));
+    },
+    async getProgressHistory(query: HistoryQuery, call) {
+      await wait(call);
+      let items = state.entries.filter((e) => e.memberId === query.memberId);
+      let targetValue: number | null = null;
+      if (query.goalId) {
+        const g = findGoal(query.goalId);
+        items = historyOf(state, g);
+        targetValue = g.targetValue;
+      }
+      if (query.measureId) items = items.filter((e) => e.measureId === query.measureId);
+      if (query.performanceName) items = items.filter((e) => e.performanceName === query.performanceName);
+      if (query.from) items = items.filter((e) => e.date >= query.from!);
+      if (query.to) items = items.filter((e) => e.date <= query.to!);
+      return { items: flagged(state, [...items].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))), targetValue };
+    },
+    async createGoal(input: NewGoal) {
+      await wait();
+      assertCanWrite(input.memberId);
+      const key = entryKey(input);
+      const previous = latestOf(state.entries.filter((e) => e.memberId === input.memberId && entryKey(e) === key));
+      // The start value is the first entry of the goal (RN-SAU-OBJETIVO-003); an unchanged latest entry is reused.
+      const reuse = previous && previous.value === input.initialValue;
+      const createdAt = reuse ? previous.date : state.today;
+      if (!reuse) {
+        state.entries.push({ entryId: `e-${state.seq++}`, memberId: input.memberId, measureId: input.measureId ?? null, performanceName: input.performanceName ?? null, value: input.initialValue, unit: input.unit, date: state.today, source: 'manual', createdBy: state.viewerMemberId });
+      }
+      state.goals.push({ goalId: `g-${state.seq++}`, memberId: input.memberId, type: input.type, measureId: input.measureId ?? null, performanceName: input.performanceName ?? null, unit: input.unit, title: input.title, targetValue: input.targetValue, deadline: input.deadline ?? null, status: 'active', statusChangedAt: null, createdAt });
+    },
+    async updateGoal(goalId, changes: GoalChanges) {
+      await wait();
+      const g = findGoal(goalId);
+      assertCanWrite(g.memberId);
+      if (changes.title !== undefined) g.title = changes.title;
+      if (changes.targetValue !== undefined) g.targetValue = changes.targetValue;
+      if (changes.deadline !== undefined) g.deadline = changes.deadline;
+      if (changes.status !== undefined && changes.status !== g.status) {
+        g.status = changes.status;
+        g.statusChangedAt = changes.status === 'active' ? null : state.today;
+      }
+    },
+    async deleteGoal(goalId) {
+      await wait();
+      const g = findGoal(goalId);
+      assertCanWrite(g.memberId);
+      const own = new Set(goalEntries(state, g).map((e) => e.entryId));
+      state.entries = state.entries.filter((e) => !own.has(e.entryId));
+      state.goals = state.goals.filter((x) => x.goalId !== goalId);
+    },
+    async recordProgress(input: NewEntry) {
+      await wait();
+      assertCanWrite(input.memberId);
+      state.entries.push({
+        entryId: `e-${state.seq++}`,
+        memberId: input.memberId,
+        measureId: input.measureId ?? null,
+        performanceName: input.performanceName ?? null,
+        value: input.value,
+        unit: input.unit ?? measureById(input.measureId)?.unit ?? '',
+        date: input.date,
+        note: input.note ?? null,
+        source: 'manual',
+        createdBy: state.viewerMemberId,
+      });
+    },
+    async updateProgressEntry(entryId, changes: EntryChanges) {
+      await wait();
+      const e = findEntry(entryId);
+      assertCanWrite(e.memberId, true);
+      const i = state.entries.indexOf(e);
+      state.entries[i] = { ...e, ...(changes.value !== undefined ? { value: changes.value } : {}), ...(changes.date !== undefined ? { date: changes.date } : {}), ...(changes.note !== undefined ? { note: changes.note } : {}), editedBy: state.viewerMemberId };
+    },
+    async deleteProgressEntry(entryId) {
+      await wait();
+      const e = findEntry(entryId);
+      assertCanWrite(e.memberId, true);
+      if (initialIds(state).has(entryId)) throw httpError(409, 'goal_initial_entry');
+      state.entries = state.entries.filter((x) => x.entryId !== entryId);
+    },
+    async recordBodyAssessment(input: NewAssessment) {
+      await wait();
+      assertCanWrite(input.memberId);
+      for (const m of input.measures) {
+        state.entries.push({ entryId: `e-${state.seq++}`, memberId: input.memberId, measureId: m.measureId, value: m.value, unit: measureById(m.measureId)?.unit ?? '', date: input.date, source: 'assessment', assessmentId: input.assessmentId, createdBy: state.viewerMemberId });
+      }
+      const protocol = protocolById(input.protocolId);
+      const estimate = input.estimateInputs && protocol ? estimateBodyFat(input.protocolId, protocol.measures.map((id) => input.measures.find((m) => m.measureId === id)?.value ?? 0), input.estimateInputs.sex, input.estimateInputs.ageYears) : null;
+      if (estimate !== null) {
+        state.entries.push({ entryId: `e-${state.seq++}`, memberId: input.memberId, measureId: BODY_FAT, value: estimate, unit: 'percent', date: input.date, source: 'estimated_from_skinfolds', assessmentId: input.assessmentId, createdBy: state.viewerMemberId });
+      }
+    },
+    async deleteBodyAssessment(assessmentId) {
+      await wait();
+      const own = state.entries.filter((e) => e.assessmentId === assessmentId);
+      if (own[0]) assertCanWrite(own[0].memberId);
+      state.entries = state.entries.filter((e) => e.assessmentId !== assessmentId);
+    },
+  };
+}
