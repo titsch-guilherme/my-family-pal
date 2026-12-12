@@ -91,6 +91,9 @@ export class OrgServicesStack extends Stack {
       // GuardDuty answers BadRequest when the account already is the delegated administrator.
       ignoreErrorCodesMatching: 'BadRequestException',
     });
+    // An organization analyzer in the delegated administrator fails with ConflictException
+    // ("Service Linked Role is not in the organizational management account") until this role exists here.
+    new iam.CfnServiceLinkedRole(this, 'AccessAnalyzerServiceLinkedRole', { awsServiceName: 'access-analyzer.amazonaws.com' });
     call('AccessAnalyzerDelegatedAdmin', {
       service: 'Organizations',
       action: 'registerDelegatedAdministrator',
