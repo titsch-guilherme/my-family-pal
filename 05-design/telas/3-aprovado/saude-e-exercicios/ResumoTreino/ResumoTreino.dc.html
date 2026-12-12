@@ -27,10 +27,13 @@
 .rs-ex { padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); }
 .rs-ex h3 { margin: 0; font: 700 15px/1.3 var(--mfp-font-sans); display: flex; justify-content: space-between; gap: 8px; }
 .rs-ex h3 span { font-weight: 400; color: var(--mfp-text-secondary); font-size: 13px; }
-.rs-sets { width: 100%; margin-top: 8px; border-collapse: collapse; font: 400 14px/1.3 var(--mfp-font-sans); font-variant-numeric: tabular-nums; }
+/* Colunas fixas, como o SetRow: Série 44 px, 1RM 112 px; o resto para carga × repetições (r12). */
+.rs-sets { width: 100%; margin-top: 8px; border-collapse: collapse; table-layout: fixed; font: 400 14px/1.3 var(--mfp-font-sans); font-variant-numeric: tabular-nums; }
 .rs-sets th { text-align: left; font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); padding: 4px 0; }
 .rs-sets td { padding: 6px 0; border-top: 1px solid var(--mfp-border-default); }
 .rs-sets td:last-child, .rs-sets th:last-child { text-align: right; }
+.rs-sets th:first-child { width: 44px; }
+.rs-sets th:last-child { width: 112px; }
 .rs-list { display: flex; flex-direction: column; gap: 10px; }
 .rs-swapped { font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-info-fg); }
 .rs-dock { display: flex; gap: 10px; align-items: center; }
@@ -93,7 +96,8 @@
             <h2 class="mfp-text-title" style="margin:0">{{exCount}}</h2>
             <sc-if value="{{notFree}}"><section class="rs-ex"><h3>Barra fixa <span>3 séries</span></h3>
             <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>6 repetições</td><td>—</td></tr><tr><td>2</td><td>5 repetições</td><td>—</td></tr><tr><td>3</td><td>7 repetições <span class="mfp-set-row__record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>Recorde</span></td><td>—</td></tr></tbody></table></section><section class="rs-ex"><h3>Remada baixa no cabo <span>3 séries</span></h3><p class="rs-swapped">Troca só de hoje: no treino é “Remada curvada com barra”</p>
-            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>50 kg × 10</td><td>66,5 kg</td></tr><tr><td>2</td><td>50 kg × 10</td><td>66,5 kg</td></tr><tr><td>3</td><td>50 kg × 9</td><td>65 kg</td></tr></tbody></table></section><section class="rs-ex"><h3>Pullover com halter <span>3 séries · por halter</span></h3>
+            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>50 kg × 10</td><td>66,5 kg</td></tr><tr><td>2</td><td>50 kg × 10</td><td>66,5 kg</td></tr><tr><td>3</td><td>50 kg × 9</td><td>65 kg</td></tr></tbody></table></section><section class="rs-ex"><h3>Remada unilateral com halter <span>3 séries</span></h3>
+            <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>22 kg × 10</td><td>29 kg</td></tr><tr><td>2</td><td>22 kg × 10</td><td>29 kg</td></tr><tr><td>3</td><td>22 kg × 10</td><td>29 kg</td></tr></tbody></table></section><section class="rs-ex"><h3>Pullover com halter <span>3 séries · por halter</span></h3>
             <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>14 kg × 14 <span class="mfp-set-row__record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg>Recorde</span></td><td>— (mais de 12)</td></tr><tr><td>2</td><td>14 kg × 12</td><td>19,5 kg</td></tr><tr><td>3</td><td>14 kg × 12</td><td>19,5 kg</td></tr></tbody></table></section>
             <a class="mfp-button mfp-button--text" href="{{resumoHref}}">{{viewOthers}}</a></sc-if><sc-if value="{{isFree}}"><section class="rs-ex"><h3>Supino inclinado com halteres <span>3 séries · por halter</span></h3>
             <table class="rs-sets"><thead><tr><th scope="col">Série</th><th scope="col">Carga × repetições</th><th scope="col">1RM est.</th></tr></thead><tbody><tr><td>1</td><td>20 kg × 10</td><td>26,5 kg</td></tr><tr><td>2</td><td>20 kg × 10</td><td>26,5 kg</td></tr><tr><td>3</td><td>20 kg × 8</td><td>25,5 kg</td></tr></tbody></table></section><section class="rs-ex"><h3>Crucifixo no cabo <span>3 séries</span></h3>
@@ -238,8 +242,8 @@ class Component extends DCLogic {
       duration: free ? '24 min' : '58 min',
       volume: none ? '0 kg' : (free ? '1.660 kg' : (inc ? '5.938 kg' : '6.748 kg')), sets: none ? '0' : (free ? '6' : (inc ? '18' : '21')), records: none || free ? '0' : '2',
       recCls: none || free ? 'mfp-stat' : 'mfp-stat mfp-stat--accent',
-      exCount: free ? '2 exercícios' : '7 exercícios',
-      isFree: free, notFree: !free, hasSets: !none, viewOthers: 'Ver os outros ' + (inc ? 3 : 4) + ' exercícios', showBeforeSave: !none && state !== 'semRede', notSavedOffline: state !== 'semRede',
+      exCount: free ? '2 exercícios' : (inc ? '6 exercícios' : '7 exercícios'),
+      isFree: free, notFree: !free, hasSets: !none, viewOthers: 'Ver os outros ' + (inc ? 2 : 3) + ' exercícios', showBeforeSave: !none && state !== 'semRede', notSavedOffline: state !== 'semRede',
       mmLabel: none ? 'Frente: nenhum músculo trabalhado' : free ? 'Frente: peito em destaque; ombros em tom claro' : 'Frente: peito e bíceps em destaque; antebraços em tom claro',
       mbLabel: none ? 'Costas: nenhum músculo trabalhado' : free ? 'Costas: ombros e tríceps em tom claro' : (inc ? 'Costas: costas em destaque; tríceps e antebraços em tom claro' : 'Costas: costas e tríceps em destaque; antebraços em tom claro'),
       canSave: !none, cannotSave: none,
