@@ -158,7 +158,7 @@ public struct LibraryView: View {
                             .lineLimit(1).truncationMode(.tail)
                             .mfpLineHeight(1.3, size: 16)
                         Text(Self.meta(e)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
-                            .lineLimit(1)
+                            .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                             .mfpLineHeight(1.4, size: 13)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
