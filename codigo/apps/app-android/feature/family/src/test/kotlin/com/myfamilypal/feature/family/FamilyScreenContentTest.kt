@@ -1,0 +1,310 @@
+package com.myfamilypal.feature.family
+
+import android.content.Intent
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.feature.family.adapters.inbound.AddMemberRoute
+import com.myfamilypal.feature.family.adapters.inbound.AddMemberViewModel
+import com.myfamilypal.feature.family.adapters.inbound.FamilyRoute
+import com.myfamilypal.feature.family.adapters.inbound.FamilyViewModel
+import com.myfamilypal.feature.family.adapters.inbound.InviteRoute
+import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel
+import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
+import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
+import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
+import com.myfamilypal.feature.family.domain.MemberRole
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+private object NoNavigation : MfpNavigator {
+    override fun navigate(route: MfpRoute) = Unit
+    override fun back() = Unit
+}
+
+/**
+ * Conteúdo das telas da família (o que aparece e o que não aparece para cada papel), renderizado na JVM com
+ * Robolectric, em pt-BR e no tamanho compact, com o gateway em memória (família semente de Guilherme).
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h844dp-port-notnight-xhdpi")
+class FamilyScreenContentTest {
+    @get:Rule val compose = createComposeRule()
+
+    private fun show(screen: @Composable () -> Unit) {
+        compose.setContent {
+            CompositionLocalProvider(LocalMfpNavigator provides NoNavigation) { MfpTheme { screen() } }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun count(text: String, substring: Boolean) = compose.onAllNodesWithText(text, substring = substring).fetchSemanticsNodes().size
+    private fun exists(text: String, substring: Boolean = false) = assertTrue(count(text, substring) > 0, "esperava o texto \"$text\" na tela")
+    private fun absent(text: String, substring: Boolean = false) = assertEquals(0, count(text, substring), "não esperava o texto \"$text\" na tela")
+    private fun member(w: World, id: String) = show { MemberRoute(id, MemberViewModel(w.useCases, w.session)) }
+
+    /** Lia com conta vinculada (a conta de teste de Pedro, sem outra família). */
+    private fun linkLia(w: World) {
+        w.member("m-lia1")!!.userId = "u-pedro"
+        w.state.users.getValue("u-pedro").familyId = "f-1"
+    }
+
+    // ---------------------------------------------------------------- Adicionar membro
+
+    private fun dependentWarning(): AddMemberViewModel {
+        val w = World()
+        val vm = AddMemberViewModel(w.useCases, testConfig)
+        show { AddMemberRoute(vm) }
+        absent("Dados de dependentes")
+        compose.onNodeWithText("É dependente").performClick()
+        compose.waitForIdle()
+        exists("Dados de dependentes")
+        exists("Você é responsável pelo perfil e pelos dados deste dependente", substring = true)
+        exists("Política de privacidade", substring = true)
+        return vm
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-001) C02 marcar "É dependente" mostra o aviso sobre dados de dependentes com link para a política`() {
+        val vm = dependentWarning()
+        assertEquals("https://dev.my-family-pal.com/pt-br/privacy/#dependents", vm.dependentsPolicyUrl)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-001) C04 no formulário, marcar "É dependente" mostra o aviso com link para a Política de Privacidade`() {
+        val vm = dependentWarning()
+        assertTrue(vm.dependentsPolicyUrl.contains("/privacy/"))
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-002) C02 o convite vai para a folha do sistema, sem canal escolhido pelo app`() {
+        val w = World()
+        show { AddMemberRoute(AddMemberViewModel(w.useCases, testConfig)) }
+        compose.onNodeWithText("Como a família vai ver").performTextInput("Rafa")
+        compose.onNodeWithText("Compartilhar convite").performClick()
+        compose.waitForIdle()
+        val chooser = assertNotNull(shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity)
+        // A folha de compartilhamento do sistema lista os apps instalados; o app não aponta pacote nem componente.
+        assertEquals(Intent.ACTION_CHOOSER, chooser.action)
+        val send = assertNotNull(chooser.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java))
+        assertEquals(Intent.ACTION_SEND, send.action)
+        assertEquals("text/plain", send.type)
+        assertNull(send.`package`)
+        assertNull(send.component)
+        assertTrue(send.getStringExtra(Intent.EXTRA_TEXT)!!.contains("https://dev.my-family-pal.com/invite/"))
+        // Nada além da folha foi aberto (nenhum e-mail ou SMS enviado pelo app).
+        assertNull(shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity)
+    }
+
+    // ---------------------------------------------------------------- Família: o que o papel Membro não vê
+
+    private fun familyAsMember(): World {
+        val w = World("u-marina")
+        show { FamilyRoute(FamilyViewModel(w.useCases)) }
+        exists("Marina", substring = true)
+        return w
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-001) C03 papel Membro não tem acesso a "Adicionar"`() {
+        familyAsMember()
+        absent("Adicionar membro")
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-001) C06 a tela Família do papel Membro não mostra "Adicionar"`() {
+        familyAsMember()
+        absent("Adicionar membro")
+        absent("Adicionar", substring = true)
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-003) C02 papel Membro vê o nome da família sem opção de edição`() {
+        familyAsMember()
+        exists("Família de Guilherme", substring = true)
+        compose.onNodeWithContentDescription("Renomear a família").assertDoesNotExist()
+    }
+
+    @Test
+    fun `administrador vê "Adicionar membro" e o lápis de renomear (controle dos testes do papel Membro)`() {
+        val w = World()
+        show { FamilyRoute(FamilyViewModel(w.useCases)) }
+        exists("Adicionar membro")
+        compose.onNodeWithContentDescription("Renomear a família").assertExists()
+    }
+
+    // ---------------------------------------------------------------- Perfil do dependente
+
+    @Test
+    fun `(RF-IDF-MEMBRO-002) C01 conteúdo do perfil do dependente para o responsável`() {
+        member(World(), "m-lia1")
+        exists("Lia")
+        exists("Menor de idade · gerenciado por você")
+        exists("Dependente")
+        exists("Você controla tudo")
+        exists("Metas de macros, cardápio, treinos, objetivos e registros de progresso de Lia são editados por você", substring = true)
+        exists("Metas diárias de macros")
+        exists("Objetivos e progresso")
+        exists("Treinos")
+        exists("Conta Google", substring = true)
+        exists("Sem conta")
+        exists("Editar nome")
+        exists("Remover da família")
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-004) C01 perfil sem conta explica o vínculo e oferece "Compartilhar convite de vínculo"`() {
+        member(World(), "m-lia1")
+        exists("Se Lia tiver uma conta Google, compartilhe um convite de vínculo", substring = true)
+        exists("você continua gerenciando o perfil", substring = true)
+        exists("Compartilhar convite de vínculo")
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-004) C02 vínculo pendente mostra "Compartilhar de novo" e "Cancelar"`() {
+        val w = World()
+        runBlocking { w.useCases.inviteAccountLink("f-1", "m-lia1") }
+        member(w, "m-lia1")
+        exists("Vínculo pendente")
+        exists("Compartilhar de novo")
+        exists("Cancelar convite de vínculo")
+        absent("Compartilhar convite de vínculo")
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-004) C03 conta vinculada mostra o e-mail e "Desvincular", e o selo continua "Dependente"`() {
+        val w = World()
+        linkLia(w)
+        member(w, "m-lia1")
+        exists("Vinculada")
+        exists("pedro@example.test")
+        exists("Desvincular")
+        exists("Dependente")
+    }
+
+    // ---------------------------------------------------------------- Ações por papel e estado
+
+    @Test
+    fun `(RF-IDF-MEMBRO-009) C02 administrador não edita o nome de outro adulto ativo`() {
+        member(World(), "m-marina1")
+        exists("Tornar administrador")
+        absent("Editar nome")
+        absent("Corrigir nome")
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-004) C02 dependente ou pendente não tem "Tornar administrador"`() {
+        member(World(), "m-lia1")
+        exists("Dependente")
+        absent("Tornar administrador")
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-004) C02 pendente não tem "Tornar administrador"`() {
+        member(World(), "m-pedro2")
+        exists("Pendente")
+        absent("Tornar administrador")
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-006) C02 no próprio perfil a ação é "Sair da família", não "Remover"`() {
+        member(World(), "m-guilherme")
+        exists("Sair da família")
+        absent("Remover da família")
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-006) C04 para o membro pendente a ação equivalente é "Cancelar convite"`() {
+        member(World(), "m-pedro2")
+        exists("Cancelar convite")
+        absent("Remover da família")
+    }
+
+    @Test
+    fun `(RF-IDF-FAMILIA-008) C04 dependente com conta vinculada não vê "Sair da família"`() {
+        val w = World()
+        linkLia(w)
+        w.state.currentUserId = "u-pedro"
+        member(w, "m-lia1")
+        exists("Lia (você)")
+        absent("Sair da família")
+        absent("Remover da família")
+        // O serviço também recusa (RN-IDF-FAMILIA-009): só o responsável o remove.
+        val left = runBlocking { w.gateway.leaveFamily("f-1") }
+        assertEquals(MfpError.Forbidden("dependent-cannot-leave"), assertIs<MfpResult.Failure>(left).error)
+        assertEquals("f-1", w.state.users.getValue("u-pedro").familyId)
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-010) C03 único administrador exclui a conta e a família após a confirmação reforçada`() {
+        val w = World()
+        member(w, "m-guilherme")
+        compose.onNodeWithText("Excluir conta").performScrollTo().performClick()
+        compose.waitForIdle()
+        exists("Excluir sua conta e a família?")
+        exists("a Família de Guilherme deixa de existir", substring = true)
+        exists("Perdem o acesso: Marina", substring = true)
+        exists("São excluídos: Lia", substring = true)
+        exists("convites e todos os dados da família", substring = true)
+        compose.onNodeWithText("Excluir conta e família").performClick()
+        compose.waitForIdle()
+        assertTrue("f-1" !in w.state.families)
+        assertNull(w.state.users["u-guilherme"])
+        assertNull(w.state.users.getValue("u-marina").familyId)
+        assertEquals(1, w.session.signOuts)
+    }
+
+    // ---------------------------------------------------------------- Aceite do convite
+
+    @Test
+    fun `(RF-IDF-MEMBRO-009) C03 o nome corrigido do pendente aparece na tela de aceite`() {
+        val w = World()
+        // O administrador (Guilherme) corrige o nome; depois Pedro abre o link.
+        val renamed = runBlocking { w.useCases.rename("f-1", "m-pedro2", "Pedro H.") }
+        assertIs<MfpResult.Success<Unit>>(renamed)
+        w.state.currentUserId = "u-pedro"
+        show { InviteRoute(PEDRO_TOKEN, InviteViewModel(w.useCases, FakeSessionProvider(session = null), testConfig)) }
+        exists("Você aparecerá como Pedro H.", substring = true)
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-009) C02 a tela de aceite não tem botão "Recusar"`() {
+        val w = World("u-pedro")
+        show { InviteRoute(PEDRO_TOKEN, InviteViewModel(w.useCases, w.session, testConfig)) }
+        exists("Aceitar convite")
+        absent("Recusar", substring = true)
+    }
+
+    @Test
+    fun `papel Admin mantém as ações de administrador (controle)`() {
+        val w = World()
+        w.member("m-marina1")!!.role = MemberRole.Admin
+        member(w, "m-marina1")
+        exists("Remover papel de administrador")
+        exists("Remover da família")
+    }
+}

@@ -155,7 +155,9 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         val viewer = viewerIn(f)
         val m = memberOf(f, memberId)
         if (viewer.kind == MemberKind.Dependent && viewer.memberId != memberId) fail(MfpError.Forbidden("not-allowed"))
-        MemberProfile(item(viewer, m), if (m.memberId == viewer.memberId) m.userId?.let { state.users[it]?.email } else null)
+        // E-mail: o do próprio perfil e, para o responsável, o da conta vinculada do dependente (RF-IDF-MEMBRO-004).
+        val showsEmail = m.memberId == viewer.memberId || (m.kind == MemberKind.Dependent && isAdmin(viewer))
+        MemberProfile(item(viewer, m), if (showsEmail) m.userId?.let { state.users[it]?.email } else null)
     }
 
     override suspend fun listPendingInvites(familyId: String) = run {
@@ -222,6 +224,8 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
     override suspend fun leaveFamily(familyId: String) = run {
         val f = familyOf(familyId)
         val viewer = viewerIn(f)
+        // RN-IDF-FAMILIA-009: o dependente não sai por conta própria; só o responsável o remove.
+        if (viewer.kind == MemberKind.Dependent) fail(MfpError.Forbidden("dependent-cannot-leave"))
         val onlyAdult = activeAdults(f).map { it.memberId } == listOf(viewer.memberId)
         if (isAdmin(viewer) && admins(f).size == 1 && !onlyAdult) fail(MfpError.Conflict("last-admin"))
         if (onlyAdult) {

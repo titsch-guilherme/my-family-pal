@@ -182,6 +182,47 @@ class AccountTest {
     }
 
     @Test
+    fun `(RF-IDF-AUTH-007) C02 falha de rede ou do provedor mostra o aviso, permite tentar de novo e não cria conta`() = runTest(main.dispatcher) {
+        val gateway = FakeAccountGateway(null)
+        val session = FakeSessionProvider(session = null).apply { nextSignIn = SignInOutcome.Failed }
+        val vm = IntroViewModel(session, introConfig)
+        val navs = navs(vm)
+        vm.signIn()
+        advanceUntilIdle()
+        assertEquals(SignInOutcome.Failed, vm.outcome.value)
+        assertTrue(navs.isEmpty())
+        assertNull(session.session.value)
+        // Nenhuma conta parcial: nada foi registrado no serviço.
+        assertNull(gateway.context)
+        assertNull(gateway.acceptedVersion)
+        // Tentar de novo.
+        session.nextSignIn = SignInOutcome.Success
+        vm.signIn()
+        advanceUntilIdle()
+        assertNull(vm.outcome.value)
+        assertEquals(AccountNav(MfpRoute.AccountStart, reset = true), navs.single())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C03 com uma versão nova dos termos, o usuário aceita de novo para continuar`() = runTest(main.dispatcher) {
+        val gateway = FakeAccountGateway(AccountContext("u-guilherme", "Guilherme Silva", "Família de Guilherme", "m-guilherme", termsAcceptedVersion = "terms-0.0+privacy-0.0"))
+        val start = AccountStartViewModel(AccountUseCases(gateway))
+        val startNavs = navs(start)
+        advanceUntilIdle()
+        assertEquals(AccountNav(MfpRoute.AccountTerms, reset = true), startNavs.single())
+        val terms = TermsViewModel(AccountUseCases(gateway), FakeSessionProvider(), config)
+        val termsNavs = navs(terms)
+        terms.accept()
+        advanceUntilIdle()
+        assertEquals(CURRENT_TERMS_VERSION, gateway.acceptedVersion)
+        assertEquals(CURRENT_TERMS_VERSION, gateway.context?.termsAcceptedVersion)
+        assertEquals("Família de Guilherme", gateway.context?.familyName)
+        assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), termsNavs.single())
+        // Com a versão atual aceita, a próxima abertura segue direto para o início.
+        assertEquals(AccountNav(MfpRoute.Home, reset = true), startWith(gateway.context))
+    }
+
+    @Test
     fun `falha de rede ao abrir a conta permite tentar de novo`() = runTest(main.dispatcher) {
         val gateway = FakeAccountGateway(noFamily).apply { failNext = MfpError.Network() }
         val vm = AccountStartViewModel(AccountUseCases(gateway))
