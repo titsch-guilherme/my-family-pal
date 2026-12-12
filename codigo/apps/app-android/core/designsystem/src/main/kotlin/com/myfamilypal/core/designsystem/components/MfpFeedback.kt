@@ -394,7 +394,7 @@ fun MfpField(
                     // A fixed slot, so the number ends at the same place whatever the unit ("mm", "cm", "kg").
                     unit != null -> ({
                         Box(Modifier.width(54.dp), contentAlignment = Alignment.CenterEnd) {
-                            Text(unit, style = MaterialTheme.typography.bodyLarge, color = c.textSecondary, maxLines = 1, modifier = Modifier.padding(end = 8.dp))
+                            Text(unit, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium, lineHeight = 16.sp), color = c.textSecondary, maxLines = 1, modifier = Modifier.padding(end = 8.dp))
                         }
                     })
                     else -> null
