@@ -14,7 +14,7 @@ Um módulo (`01-identidade-e-familia`) ou uma lista de telas. Sem argumento, per
 ## Passos
 
 1. **Dono único.** Uma thread por protótipo durante a rodada. Avise as threads de plataforma que estão no módulo, pelo coordenador, que só esta mexe nos protótipos e que elas trazem a mudança com `/merge-seguro`.
-2. **Levantar o que diverge**, tela por tela (`05-design/telas/3-aprovado/<modulo>/<Tela>/README.md`, linha "Requisitos"):
+2. **Levantar o que diverge**, tela por tela (`05-design/telas/3-aprovado/<modulo>/<Tela>/README.md`, linha "Requisitos"). Comece pelo `auditoria_dev.py pre-voo <modulo>`, que já lista RF que cita tela que não cita o RF, textos dos cenários fora do catálogo ou de todos os protótipos do módulo, e telas sem item no roteiro de captura. Depois confira o que a ferramenta não vê:
    - **RF mais novo que a tela:** compare a data e o hash da aprovação da tela com os dos RFs citados (`estado.json` do módulo em `10-revisoes-de-requisitos`, `revisao_requisitos.py coletar <modulo>`).
    - **Cenário sem tela:** cada cenário Gherkin dos RFs citados aparece num estado (`?state=`) da tela? Exemplo: "Personalizar navegação" (`RF-APP-NAV-010`) não estava no PerfilAdulto.
    - **Elemento sem origem:** cada bloco visível do protótipo vem de um RF ou de uma `DEC`? Sem origem (como o avatar "G" do rail, APP-P-06), registre pergunta ou leve ao responsável. Não implemente.
