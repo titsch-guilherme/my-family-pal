@@ -1,0 +1,278 @@
+package com.myfamilypal.feature.workouts.adapters.inbound
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.application.ExerciseUseCases
+import com.myfamilypal.feature.workouts.application.WorkoutUseCases
+import com.myfamilypal.feature.workouts.application.WorkoutsOverview
+import com.myfamilypal.feature.workouts.domain.ActiveSessionInfo
+import com.myfamilypal.feature.workouts.domain.CopyScope
+import com.myfamilypal.feature.workouts.domain.Exercise
+import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
+import com.myfamilypal.feature.workouts.domain.SetTarget
+import com.myfamilypal.feature.workouts.domain.Workout
+import com.myfamilypal.feature.workouts.domain.WorkoutExercise
+import com.myfamilypal.feature.workouts.domain.Workouts
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+/** Overlay of the Treinos screen: one sheet or dialog at a time. */
+sealed interface PlanOverlay {
+    data class Actions(val exerciseId: String) : PlanOverlay
+    /** Editing the targets of one exercise: text of each cell while typing, the rest and "Aplicar às séries seguintes". */
+    data class Sets(val exerciseId: String, val loads: List<String>, val reps: List<String>, val rest: String, val applyToNext: Boolean = false) : PlanOverlay
+    data class Swap(val exerciseId: String, val suggestions: List<Exercise>) : PlanOverlay
+    data object PlanMenu : PlanOverlay
+    data class Copy(val targetId: String?) : PlanOverlay
+    data class Conflict(val session: ActiveSessionInfo, val workoutId: String) : PlanOverlay
+}
+
+/** Snackbars of the screen: what was removed (with undo) or where the plan was copied. */
+sealed interface PlanNotice {
+    data class Removed(val name: String, val dayNumber: Int?, val workoutName: String) : PlanNotice
+    data class Copied(val targetName: String) : PlanNotice
+}
+
+data class PlanUi(
+    val overview: WorkoutsOverview,
+    val vocabulary: ExerciseVocabulary,
+    /** Compact and medium: "Visão geral" (false) or the day detail (true). From 840 dp both panes show. */
+    val dayTab: Boolean = false,
+    /** Position of the day shown in the detail (the next one by default). */
+    val dayPosition: Int? = overview.nextPosition,
+    val overlay: PlanOverlay? = null,
+) {
+    val day: Workout? get() = dayPosition?.let { overview.days.getOrNull(it)?.workout }
+    val dayNumber: Int? get() = dayPosition?.plus(1)
+    fun exercise(id: String): WorkoutExercise? = day?.exercises?.firstOrNull { it.id == id }
+}
+
+@HiltViewModel
+class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUseCases, private val exercises: ExerciseUseCases) : ViewModel() {
+    private val _state = MutableStateFlow<Load<PlanUi>>(Load.Loading)
+    val state: StateFlow<Load<PlanUi>> = _state
+    private val effects = Channel<HealthEffect>(Channel.BUFFERED)
+    val effect = effects.receiveAsFlow()
+    private val notices = Channel<PlanNotice>(Channel.BUFFERED)
+    val notice = notices.receiveAsFlow()
+    private var memberId: String? = null
+    private var undo: Triple<String, WorkoutExercise, Int>? = null
+    private var vocabulary: ExerciseVocabulary? = null
+
+    private val ui get() = (_state.value as? Load.Ready)?.value
+
+    fun load(memberId: String? = this.memberId) {
+        this.memberId = memberId
+        viewModelScope.launch { refresh(keepView = false) }
+    }
+
+    private suspend fun refresh(keepView: Boolean = true) {
+        val v = vocabulary ?: (exercises.library(null) as? MfpResult.Success)?.value?.catalog?.vocabulary?.also { vocabulary = it }
+        when (val r = workouts.overview(memberId)) {
+            is MfpResult.Success -> {
+                val previous = ui?.takeIf { keepView && it.overview.member.id == r.value.member.id }
+                _state.value = Load.Ready(previous?.copy(overview = r.value) ?: PlanUi(r.value, v ?: ExerciseVocabulary(emptyMap(), emptyMap(), emptyMap())))
+            }
+            is MfpResult.Failure -> _state.value = Load.Failed(r.error)
+        }
+    }
+
+    private fun edit(change: (PlanUi) -> PlanUi) = _state.update { s -> if (s is Load.Ready) Load.Ready(change(s.value)) else s }
+
+    fun selectMember(id: String) = load(id)
+    fun showDay(show: Boolean) = edit { it.copy(dayTab = show) }
+    fun openDay(position: Int) = edit { it.copy(dayPosition = position, dayTab = true) }
+    fun close() = edit { it.copy(overlay = null) }
+    fun openActions(exerciseId: String) = edit { it.copy(overlay = PlanOverlay.Actions(exerciseId)) }
+    fun openPlanMenu() = edit { it.copy(overlay = PlanOverlay.PlanMenu) }
+    fun openCopy() = edit { it.copy(overlay = PlanOverlay.Copy(it.overview.copyTargets.firstOrNull()?.id)) }
+    fun chooseCopyTarget(id: String) = edit { s -> (s.overlay as? PlanOverlay.Copy)?.let { s.copy(overlay = it.copy(targetId = id)) } ?: s }
+
+    // -------------------------------------------------------------------------------------------- targets (RF-SAU-TREINO-011/-015)
+
+    fun editSets(exerciseId: String) = edit { s ->
+        val e = s.exercise(exerciseId) ?: return@edit s
+        s.copy(overlay = PlanOverlay.Sets(exerciseId, e.sets.map { it.loadKg?.let(::plain).orEmpty() }, e.sets.map { (it.reps ?: it.durationSeconds)?.toString().orEmpty() }, clock(e.restSeconds)))
+    }
+
+    private fun editSetsOverlay(change: (PlanOverlay.Sets) -> PlanOverlay.Sets) = edit { s -> (s.overlay as? PlanOverlay.Sets)?.let { s.copy(overlay = change(it)) } ?: s }
+
+    fun setLoad(index: Int, text: String) = editSetsOverlay { o ->
+        val loads = o.loads.toMutableList().also { it[index] = text }
+        // "Aplicar às séries seguintes": the load typed in a set goes to the following ones.
+        o.copy(loads = if (o.applyToNext) loads.mapIndexed { i, l -> if (i > index) text else l } else loads)
+    }
+    fun setReps(index: Int, text: String) = editSetsOverlay { o -> o.copy(reps = o.reps.toMutableList().also { it[index] = text }) }
+    fun setRest(text: String) = editSetsOverlay { it.copy(rest = text) }
+    fun toggleApply() = editSetsOverlay { it.copy(applyToNext = !it.applyToNext) }
+    fun addSet() = editSetsOverlay { o -> if (o.loads.size >= Workouts.MAX_SETS) o else o.copy(loads = o.loads + o.loads.lastOrNull().orEmpty(), reps = o.reps + o.reps.lastOrNull().orEmpty()) }
+    fun removeSet(index: Int) = editSetsOverlay { o -> if (o.loads.size <= 1) o else o.copy(loads = o.loads.filterIndexed { i, _ -> i != index }, reps = o.reps.filterIndexed { i, _ -> i != index }) }
+
+    fun saveSets() {
+        val s = ui ?: return
+        val o = s.overlay as? PlanOverlay.Sets ?: return
+        val e = s.exercise(o.exerciseId) ?: return
+        val day = s.day ?: return
+        val byDuration = e.sets.any { it.durationSeconds != null } && e.sets.none { it.reps != null }
+        val sets = o.reps.indices.map { i ->
+            val value = o.reps[i].trim().toIntOrNull()
+            SetTarget(reps = if (byDuration) null else value, durationSeconds = if (byDuration) value else null, loadKg = o.loads[i].replace(',', '.').trim().toDoubleOrNull())
+        }
+        val rest = parseRest(o.rest) ?: e.restSeconds
+        viewModelScope.launch {
+            if (workouts.updateSets(day.id, e.id, sets, rest) is MfpResult.Success) {
+                edit { it.copy(overlay = null) }
+                refresh()
+            }
+        }
+    }
+
+    // -------------------------------------------------------------------------------------------- order, superset, swap, remove
+
+    fun move(exerciseId: String, up: Boolean) = change { day -> workouts.move(day.id, exerciseId, up) }
+
+    /** "Fazer superset com…": with the exercise below, or the one above for the last of the day (RN-SAU-TREINO-013). */
+    fun superset(exerciseId: String) = change { day ->
+        val i = day.exercises.indexOfFirst { it.id == exerciseId }
+        workouts.superset(day.id, exerciseId, withAbove = i == day.exercises.lastIndex)
+    }
+
+    fun undoSuperset(group: Int) = change { day -> workouts.undoSuperset(day.id, group) }
+
+    fun remove(exerciseId: String) {
+        val s = ui ?: return
+        val day = s.day ?: return
+        val index = day.exercises.indexOfFirst { it.id == exerciseId }
+        val removed = day.exercises.getOrNull(index) ?: return
+        change { workouts.remove(day.id, exerciseId) }
+        undo = Triple(day.id, removed, index)
+        notices.trySend(PlanNotice.Removed(removed.name, s.dayNumber, day.name))
+    }
+
+    fun undoRemove() {
+        val (workoutId, exercise, index) = undo ?: return
+        undo = null
+        viewModelScope.launch { if (workouts.restore(workoutId, exercise, index) is MfpResult.Success) refresh() }
+    }
+
+    fun openSwap(exerciseId: String) {
+        val day = ui?.day ?: return
+        viewModelScope.launch {
+            val list = (workouts.swapSuggestions(day.id, exerciseId) as? MfpResult.Success)?.value.orEmpty()
+            edit { it.copy(overlay = PlanOverlay.Swap(exerciseId, list)) }
+        }
+    }
+
+    fun swapTo(replacementId: String) {
+        val o = ui?.overlay as? PlanOverlay.Swap ?: return
+        change { day -> workouts.swap(day.id, o.exerciseId, replacementId) }
+    }
+
+    fun searchOther() {
+        val s = ui ?: return
+        val o = s.overlay as? PlanOverlay.Swap ?: return
+        val day = s.day ?: return
+        edit { it.copy(overlay = null) }
+        effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseLibrary(mode = "swap", workoutId = day.id, workoutExerciseId = o.exerciseId, memberId = s.overview.member.id)))
+    }
+
+    private fun change(block: suspend (Workout) -> MfpResult<Workout>) {
+        val day = ui?.day ?: return
+        viewModelScope.launch {
+            if (block(day) is MfpResult.Success) {
+                edit { it.copy(overlay = null) }
+                refresh()
+            }
+        }
+    }
+
+    // -------------------------------------------------------------------------------------------- navigation
+
+    fun addExercise() {
+        val s = ui ?: return
+        val day = s.day ?: return
+        effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseLibrary(mode = "pick", workoutId = day.id, memberId = s.overview.member.id)))
+    }
+
+    /** "Adicionar folga": a rest at the end of the cycle (RF-SAU-TREINO-010). */
+    fun addRest() {
+        val s = ui ?: return
+        viewModelScope.launch { if (workouts.addRest(s.overview.member.id) is MfpResult.Success) refresh() }
+    }
+
+    fun library() { ui?.let { effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseLibrary(memberId = it.overview.member.id))) } }
+
+    /** Empty state: "Novo treino" and "Criar plano" pick the exercises of the first workout in the library. */
+    fun newWorkout(asPlan: Boolean) { ui?.let { effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseLibrary(mode = if (asPlan) MODE_PLAN else "pick", memberId = it.overview.member.id))) } }
+
+    /** "Copiar de alguém da família": shows the first other member with workouts, whose plan can be copied from there. */
+    fun copyFromFamily() {
+        val s = ui ?: return
+        s.overview.members.firstOrNull { it.id != s.overview.member.id }?.let { selectMember(it.id) }
+    }
+
+    fun freeWorkout() { ui?.let { effects.trySend(HealthEffect.Navigate(MfpRoute.WorkoutSession(memberId = it.overview.member.id, free = true))) } }
+
+    fun continueSession() {
+        val s = ui ?: return
+        edit { it.copy(overlay = null) }
+        effects.trySend(HealthEffect.Navigate(MfpRoute.WorkoutSession(memberId = s.overview.member.id)))
+    }
+
+    /** "Iniciar treino": with a session already open, ask first (RN-SAU-EXECUCAO-001, TreinosPlano · sessaoAberta). */
+    fun start(workoutId: String? = ui?.let { it.day?.id ?: it.overview.nextDay?.workout?.id }) {
+        val s = ui ?: return
+        val id = workoutId ?: return
+        viewModelScope.launch {
+            val open = workouts.openSession(s.overview.member.id)
+            if (open != null) edit { it.copy(overlay = PlanOverlay.Conflict(open, id)) }
+            else effects.send(HealthEffect.Navigate(MfpRoute.WorkoutSession(workoutId = id, memberId = s.overview.member.id)))
+        }
+    }
+
+    fun discardAndStart() {
+        val s = ui ?: return
+        val o = s.overlay as? PlanOverlay.Conflict ?: return
+        viewModelScope.launch {
+            if (workouts.discardSession(o.session.sessionId) is MfpResult.Success) {
+                edit { it.copy(overlay = null) }
+                effects.send(HealthEffect.Navigate(MfpRoute.WorkoutSession(workoutId = o.workoutId, memberId = s.overview.member.id)))
+                refresh()
+            }
+        }
+    }
+
+    /** "Copiar": an independent copy of the whole plan (RF-SAU-TREINO-016). */
+    fun copy() {
+        val s = ui ?: return
+        val o = s.overlay as? PlanOverlay.Copy ?: return
+        val plan = s.overview.plan ?: return
+        val target = s.overview.copyTargets.firstOrNull { it.id == o.targetId } ?: return
+        viewModelScope.launch {
+            if (workouts.copy(CopyScope.Plan, plan.id, target.id) is MfpResult.Success) {
+                edit { it.copy(overlay = null) }
+                notices.send(PlanNotice.Copied(target.name))
+            }
+        }
+    }
+
+    companion object {
+        /** "150" or "22,5" while editing (the field shows what the member types). */
+        fun plain(kg: Double): String = if (kg % 1.0 == 0.0) kg.toInt().toString() else kg.toString().replace('.', ',')
+
+        /** "1:30" or "90" → seconds, within 0 to 10 min. */
+        fun parseRest(text: String): Int? {
+            val t = text.trim()
+            val seconds = if (':' in t) t.substringBefore(':').toIntOrNull()?.let { m -> t.substringAfter(':').toIntOrNull()?.let { m * 60 + it } } else t.toIntOrNull()
+            return seconds?.takeIf { it in 0..Workouts.MAX_REST_SECONDS }
+        }
+    }
+}

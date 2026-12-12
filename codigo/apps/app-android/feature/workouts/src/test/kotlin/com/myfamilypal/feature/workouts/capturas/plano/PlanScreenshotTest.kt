@@ -1,0 +1,231 @@
+package com.myfamilypal.feature.workouts.capturas.plano
+
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
+import com.github.takahirom.roborazzi.captureScreenRoboImage
+import com.myfamilypal.core.designsystem.components.MfpModule
+import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
+import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.DestinationSections
+import com.myfamilypal.core.navigation.LocalDestinationSections
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.HealthWorld
+import com.myfamilypal.feature.workouts.R
+import com.myfamilypal.feature.workouts.adapters.inbound.EquipmentChip
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseCreateRoute
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseCreateViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailRoute
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseHistoryRoute
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseHistoryViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryRoute
+import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.MuscleChip
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsRoute
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.BOX_STEP_UP
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.LEGS1
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.LEG_CURL
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.LEG_PRESS
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.MARINA
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULLOVER
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.THEO
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.RuleChain
+import org.junit.rules.TestRule
+import org.junit.runner.Description
+import org.junit.runner.RunWith
+import org.junit.runners.model.Statement
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
+import androidx.compose.ui.test.junit4.createComposeRule
+
+/** Screen sizes of the roteiro (the same widths as comparar-design.cjs), fixed density (2x). */
+enum class PlanSize(val qualifiers: String) {
+    compact("w390dp-h844dp-port"),
+    medium("w673dp-h841dp-port"),
+    expanded("w1024dp-h768dp-land"),
+}
+
+/** A screen under test: its content and what to do on it once loaded (the state of the roteiro). */
+class PlanScreen(val content: @Composable () -> Unit, val act: () -> Unit = {})
+
+/**
+ * One state of `roteiro-de-captura.json` of module 03 (ADR-0044). The name cites the RFs, like the other tests, so the
+ * audit links the result to the RF; `id` is the roteiro's.
+ */
+class PlanCase(
+    val rfs: List<String>,
+    val id: String,
+    val build: (HealthWorld) -> PlanScreen,
+    /** Destination screen (Treinos): TabBar in compact, rail from medium. Otherwise a detail screen: rail only. */
+    val destination: Boolean = false,
+    val prepare: (HealthWorld) -> Unit = {},
+    val sizes: List<PlanSize> = listOf(PlanSize.compact),
+) {
+    override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
+}
+
+class PlanVariant(val case: PlanCase, val size: PlanSize, val dark: Boolean) {
+    /** `<platform>-<id>-<size>[-escuro]`, the convention the audit imports. */
+    val file get() = "and-${case.id}-${size.name}" + if (dark) "-escuro" else ""
+    override fun toString() = "$case ${size.name}" + if (dark) " escuro" else ""
+}
+
+class PlanQualifiersRule(private val v: PlanVariant) : TestRule {
+    override fun apply(base: Statement, description: Description) = object : Statement() {
+        override fun evaluate() {
+            RuntimeEnvironment.setQualifiers("pt-rBR-${v.size.qualifiers}-${if (v.dark) "night" else "notnight"}-xhdpi")
+            base.evaluate()
+        }
+    }
+}
+
+private object NoNavigation : MfpNavigator {
+    override fun navigate(route: MfpRoute) = Unit
+    override fun back() = Unit
+}
+
+/**
+ * Native captures of BibliotecaExercicios and TreinosPlano (module 03, ADR-0044) with the in-memory store seeded like
+ * the prototypes (8 December 2026). Records build/outputs/roborazzi/and-<id>-<size>[-escuro].png with
+ * `-Proborazzi.test.record=true`.
+ */
+@OptIn(ExperimentalRoborazziApi::class)
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36])
+class PlanScreenshotTest(private val v: PlanVariant) {
+    private val compose = createComposeRule()
+
+    @get:Rule
+    val rules: RuleChain = RuleChain.outerRule(PlanQualifiersRule(v)).around(compose)
+
+    @Test
+    fun capture() {
+        val world = HealthWorld()
+        v.case.prepare(world)
+        val screen = v.case.build(world)
+        compose.setContent {
+            val res = androidx.compose.ui.platform.LocalContext.current.resources
+            val sections = DestinationSections(
+                res.getString(R.string.navigation_health_sections),
+                listOf(
+                    DestinationSections.Item(res.getString(R.string.nav_workouts_section), MfpRoute.Workouts, selected = true),
+                    DestinationSections.Item(res.getString(R.string.nav_goals), MfpRoute.Workouts, selected = false),
+                    DestinationSections.Item(res.getString(R.string.nav_measurements), MfpRoute.Workouts, selected = false),
+                ),
+            )
+            CompositionLocalProvider(LocalMfpNavigator provides NoNavigation, LocalDestinationSections provides sections.takeIf { v.case.destination }) {
+                MfpTheme(darkTheme = v.dark) {
+                    MfpNavigationSuite(destinations = destinations, selected = "saude", onSelect = {}, showTabBar = v.case.destination) {
+                        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { screen.content() }
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.runOnIdle { screen.act() }
+        repeat(4) {
+            compose.mainClock.advanceTimeBy(500)
+            ShadowLooper.idleMainLooper()
+        }
+        captureScreenRoboImage("build/outputs/roborazzi/${v.file}.png")
+    }
+
+    companion object {
+        private val destinations = listOf(
+            MfpNavGlyphs.destination("inicio", "Início", MfpNavGlyphs.HOME),
+            MfpNavGlyphs.destination("alimentacao", "Alimentação", MfpNavGlyphs.FOOD, MfpModule.Alimentacao),
+            MfpNavGlyphs.destination("saude", "Saúde", MfpNavGlyphs.HEALTH, MfpModule.Saude),
+            MfpNavGlyphs.destination("assistente", "Assistente", MfpNavGlyphs.ASSISTANT, MfpModule.Assistente),
+            MfpNavGlyphs.destination("familia", "Família", MfpNavGlyphs.FAMILY),
+        )
+
+        private fun exerciseId(w: HealthWorld, workout: String, exercise: String) = w.workout(workout).exercises.first { it.exerciseId == exercise }.id
+
+        private fun library(route: MfpRoute.ExerciseLibrary, act: ExerciseLibraryViewModel.(HealthWorld) -> Unit = {}): (HealthWorld) -> PlanScreen = { w ->
+            val vm = ExerciseLibraryViewModel(w.exercises, w.workouts)
+            PlanScreen({ ExerciseLibraryRoute(route, vm) }, { vm.act(w) })
+        }
+
+        private val pickDay3 = MfpRoute.ExerciseLibrary(mode = "pick", workoutId = LEGS1, memberId = GUILHERME)
+
+        private fun ExerciseLibraryViewModel.rowSearch() {
+            setQuery("remada")
+            toggle("one-arm-dumbbell-row")
+            toggle(PULLOVER)
+        }
+
+        private fun plan(memberId: String? = null, act: WorkoutsPlanViewModel.(HealthWorld) -> Unit = {}): (HealthWorld) -> PlanScreen = { w ->
+            val vm = WorkoutsPlanViewModel(w.workouts, w.exercises)
+            if (memberId != null) vm.load(memberId)
+            PlanScreen({ WorkoutsRoute(vm) }, { vm.act(w) })
+        }
+
+        private val all = PlanSize.entries
+
+        val cases = listOf(
+            // BibliotecaExercicios
+            PlanCase(listOf("RF-SAU-EXERCICIO-001", "RF-SAU-TREINO-003"), "biblioteca-exercicios-lista", library(pickDay3) { rowSearch() }, sizes = all),
+            PlanCase(listOf("RF-SAU-EXERCICIO-001"), "biblioteca-exercicios-filtro", library(pickDay3) {
+                rowSearch()
+                selectMuscle(MuscleChip.Back)
+                toggleEquipment(EquipmentChip.Dumbbells)
+            }),
+            PlanCase(listOf("RF-SAU-TREINO-014"), "biblioteca-exercicios-trocar", { w ->
+                library(MfpRoute.ExerciseLibrary(mode = "swap", workoutId = PULL1, workoutExerciseId = exerciseId(w, PULL1, "barbell-bent-over-row"), memberId = GUILHERME))(w)
+            }),
+            PlanCase(listOf("RF-SAU-EXERCICIO-001", "RF-SAU-EXERCICIO-003"), "biblioteca-exercicios-vazio", library(pickDay3) { setQuery("subida no caixote com mochila") },
+                prepare = { w -> w.store.family.removeAll { it.id == BOX_STEP_UP } }),
+            PlanCase(listOf("RF-SAU-EXERCICIO-003"), "biblioteca-exercicios-criar", { w ->
+                val vm = ExerciseCreateViewModel(w.exercises)
+                PlanScreen({ ExerciseCreateRoute(MfpRoute.ExerciseCreate(name = "Subida no caixote com mochila"), vm) }, { vm.selectMuscle("quadriceps") })
+            }, prepare = { w -> w.store.family.removeAll { it.id == BOX_STEP_UP } }),
+            PlanCase(listOf("RF-SAU-EXERCICIO-002", "RF-SAU-EXERCICIO-004"), "biblioteca-exercicios-detalhe", { w ->
+                val vm = ExerciseDetailViewModel(w.exercises, w.workouts)
+                PlanScreen({ ExerciseDetailRoute(MfpRoute.ExerciseDetail(PULLOVER, GUILHERME), vm) })
+            }),
+            PlanCase(listOf("RF-SAU-EXERCICIO-005", "RF-SAU-EXERCICIO-006"), "biblioteca-exercicios-historico", { w ->
+                val vm = ExerciseHistoryViewModel(w.exercises)
+                PlanScreen({ ExerciseHistoryRoute(MfpRoute.ExerciseHistory(PULLOVER, GUILHERME), vm) })
+            }),
+            // TreinosPlano
+            PlanCase(listOf("RF-SAU-TREINO-010", "RF-SAU-TREINO-002", "RF-SAU-TREINO-004", "RF-SAU-TREINO-005", "RF-SAU-TREINO-006"), "treinos-plano-visao-geral", plan(), destination = true, sizes = all),
+            PlanCase(listOf("RF-SAU-TREINO-011", "RF-SAU-TREINO-013"), "treinos-plano-dia", plan { openDay(2) }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-012", "RF-SAU-TREINO-014"), "treinos-plano-acoes", plan { w -> openDay(2); openActions(exerciseId(w, LEGS1, LEG_PRESS)) }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-011", "RF-SAU-TREINO-015"), "treinos-plano-series", plan { w -> openDay(2); editSets(exerciseId(w, LEGS1, LEG_PRESS)) }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-014"), "treinos-plano-trocar", plan { w -> openDay(2); openSwap(exerciseId(w, LEGS1, LEG_PRESS)) }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-012"), "treinos-plano-removido", plan { w -> openDay(2); remove(exerciseId(w, LEGS1, LEG_CURL)) }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-016"), "treinos-plano-copiar", plan { openCopy(); chooseCopyTarget(MARINA) }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-016"), "treinos-plano-copiado", plan { openCopy(); chooseCopyTarget(MARINA); copy() }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-010"), "treinos-plano-em-andamento", plan(), destination = true, prepare = { it.store.openSession() }),
+            PlanCase(listOf("RF-SAU-TREINO-008"), "treinos-plano-dependente", plan(THEO), destination = true),
+            PlanCase(listOf("RF-SAU-EXECUCAO-001"), "treinos-plano-sessao-aberta", plan { w -> w.store.openSession(); start() }, destination = true),
+            PlanCase(listOf("RF-SAU-TREINO-001", "RF-SAU-TREINO-003", "RF-SAU-EXECUCAO-001"), "treinos-plano-vazio", plan(), destination = true, prepare = { w ->
+                w.store.workouts.values.removeAll { it.memberId == GUILHERME }
+                w.store.plans.remove(GUILHERME)
+            }),
+        )
+
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun variants(): List<Array<Any>> =
+            cases.flatMap { c -> c.sizes.flatMap { s -> listOf(false, true).map { d -> arrayOf<Any>(PlanVariant(c, s, d)) } } }
+    }
+}
