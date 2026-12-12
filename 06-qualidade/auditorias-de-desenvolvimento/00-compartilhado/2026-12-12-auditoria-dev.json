@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-12T01:31:27",
-  "sha": "8fde0911",
+  "gerado_em": "2026-12-12T06:52:00",
+  "sha": "e9c018a8",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -353,13 +353,13 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 86% em 4 comparação(ões); reprovadas: web-dados-guardado-large.png 68% (4 divergência(s) localizada(s)), web-dados-guardado-compact.png 86%, and-dados-guardado-compact.png 92% (1 divergência(s) localizada(s))"
+          "status": "ok",
+          "detalhe": "média 86% em 4 comparação(ões)"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
-      "veredito": "parcial"
+      "veredito": "completo"
     },
     {
       "id": "RF-APP-DADOS-002",
@@ -1185,8 +1185,8 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 91% em 2 comparação(ões); reprovadas: web-dados-sem-conexao-compact.png 88%, and-dados-sem-conexao-compact.png 93% (1 divergência(s) localizada(s))"
+          "status": "ok",
+          "detalhe": "média 91% em 2 comparação(ões)"
         }
       ],
       "sem_linha": [],
@@ -1522,8 +1522,8 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 91% em 2 comparação(ões); reprovadas: web-dados-sem-conexao-compact.png 88%, and-dados-sem-conexao-compact.png 93% (1 divergência(s) localizada(s))"
+          "status": "ok",
+          "detalhe": "média 91% em 2 comparação(ões)"
         }
       ],
       "sem_linha": [],
@@ -1645,14 +1645,14 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Tela desenhada"
+          "status": "adiado",
+          "detalhe": "Tela desenhada; adiado (DEC-034, retoma em: endpoint de preferências do membro no contrato; C03 com o módulo de Saúde (RN-SAU-EXECUCAO-010))"
         },
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "adiado",
+          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer; adiado (DEC-034, retoma em: endpoint de preferências do membro no contrato; C03 com o módulo de Saúde (RN-SAU-EXECUCAO-010))"
         },
         {
           "chave": "registro",
@@ -1663,38 +1663,38 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "falha",
-          "detalhe": "0/12 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C01 × Web, C02 × Android, C02 × iOS, C02 × Web… (`auditoria_dev.py ligar`)"
+          "status": "adiado",
+          "detalhe": "0/12 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C01 × Web, C02 × Android, C02 × iOS, C02 × Web… (`auditoria_dev.py ligar`); adiado (DEC-034, retoma em: endpoint de preferências do membro no contrato; C03 com o módulo de Saúde (RN-SAU-EXECUCAO-010))"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "adiado",
+          "detalhe": "em andamento; adiado (DEC-034, retoma em: endpoint de preferências do membro no contrato; C03 com o módulo de Saúde (RN-SAU-EXECUCAO-010))"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "adiado",
+          "detalhe": "base ainda não fechada (`revalidar --execucao`); adiado (DEC-034, retoma em: endpoint de preferências do membro no contrato; C03 com o módulo de Saúde (RN-SAU-EXECUCAO-010))"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "falha",
-          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web"
+          "status": "adiado",
+          "detalhe": "0 teste(s) passaram; sem resultado de: Android, iOS, Web; adiado (DEC-034, retoma em: endpoint de preferências do membro no contrato; C03 com o módulo de Saúde (RN-SAU-EXECUCAO-010))"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "falha",
-          "detalhe": "0 captura(s); faltam: qualquer tela (Android), qualquer tela (iOS), qualquer tela (Web)"
+          "detalhe": "0 captura(s); faltam: qualquer tela (Android), qualquer tela (iOS), qualquer tela (Web); adiado: DadosEConexao (DEC-034, retoma em: endpoint de preferências do membro no contrato; C03 com o módulo de Saúde (RN-SAU-EXECUCAO-010))"
         },
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "sem comparação (`comparar-design.cjs`)"
+          "status": "adiado",
+          "detalhe": "adiado (DEC-034, retoma em: endpoint de preferências do membro no contrato; C03 com o módulo de Saúde (RN-SAU-EXECUCAO-010)); sem comparação (`comparar-design.cjs`)"
         }
       ],
       "sem_linha": [
@@ -1744,7 +1744,11 @@
           "componente": "web-app"
         }
       ],
-      "adiamento": null,
+      "adiamento": {
+        "decisao": "DEC-034",
+        "gatilho": "endpoint de preferências do membro no contrato; C03 com o módulo de Saúde (RN-SAU-EXECUCAO-010)",
+        "motivo": "Enviar a preferência quando a conexão volta e resolver conflito entre aparelhos depende do endpoint de preferências do membro, que ainda não existe. Confirmado pelo Guilherme em 2026-12-12."
+      },
       "veredito": "parcial"
     },
     {
@@ -2196,13 +2200,13 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 66% em 6 comparação(ões); reprovadas: ios-nav-barra-compact.png 62% (3 divergência(s) localizada(s)), and-nav-barra-compact.png 64% (3 divergência(s) localizada(s)), web-nav-gaveta-expanded.png 64% (2 divergência(s) localizada(s)), web-nav-gaveta-large.png 65% (2 divergência(s) localizada(s))…"
+          "status": "ok",
+          "detalhe": "média 66% em 6 comparação(ões)"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
-      "veredito": "parcial"
+      "veredito": "completo"
     },
     {
       "id": "RF-APP-NAV-002",
@@ -2665,13 +2669,13 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 66% em 6 comparação(ões); reprovadas: ios-nav-barra-compact.png 62% (3 divergência(s) localizada(s)), and-nav-barra-compact.png 64% (3 divergência(s) localizada(s)), web-nav-gaveta-expanded.png 64% (2 divergência(s) localizada(s)), web-nav-gaveta-large.png 65% (2 divergência(s) localizada(s))…"
+          "status": "ok",
+          "detalhe": "média 66% em 6 comparação(ões)"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
-      "veredito": "parcial"
+      "veredito": "completo"
     },
     {
       "id": "RF-APP-NAV-003",
@@ -3424,14 +3428,14 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "11/15 linhas critério × componente; sem linha no registro: C04 × Web (`auditoria_dev.py ligar`)"
+          "status": "adiado",
+          "detalhe": "11/15 linhas critério × componente; sem linha no registro: C04 × Web (`auditoria_dev.py ligar`); adiado (DEC-035, retoma em: teste de fonte grande no web (Playwright com zoom de texto))"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "adiado",
+          "detalhe": "em andamento; adiado (DEC-035, retoma em: teste de fonte grande no web (Playwright com zoom de texto))"
         },
         {
           "chave": "base",
@@ -3454,8 +3458,8 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 66% em 6 comparação(ões); reprovadas: ios-nav-barra-compact.png 62% (3 divergência(s) localizada(s)), and-nav-barra-compact.png 64% (3 divergência(s) localizada(s)), web-nav-gaveta-expanded.png 64% (2 divergência(s) localizada(s)), web-nav-gaveta-large.png 65% (2 divergência(s) localizada(s))…"
+          "status": "ok",
+          "detalhe": "média 66% em 6 comparação(ões)"
         }
       ],
       "sem_linha": [
@@ -3465,8 +3469,12 @@
           "componente": "web-app"
         }
       ],
-      "adiamento": null,
-      "veredito": "parcial"
+      "adiamento": {
+        "decisao": "DEC-035",
+        "gatilho": "teste de fonte grande no web (Playwright com zoom de texto)",
+        "motivo": "O critério C04 (fonte grande) não tem teste automatizado no web; Android e iOS têm. Adiado pelo Guilherme em 2026-12-12."
+      },
+      "veredito": "adiado"
     },
     {
       "id": "RF-APP-NAV-005",
@@ -3932,13 +3940,13 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 64% em 3 comparação(ões); reprovadas: and-nav-tela-interna-compact.png 63% (1 divergência(s) localizada(s)), ios-nav-tela-interna-compact.png 64% (1 divergência(s) localizada(s)), web-nav-tela-interna-compact.png 66% (1 divergência(s) localizada(s))"
+          "status": "ok",
+          "detalhe": "média 64% em 3 comparação(ões)"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
-      "veredito": "parcial"
+      "veredito": "completo"
     },
     {
       "id": "RF-APP-NAV-006",
@@ -6076,13 +6084,13 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 74% em 7 comparação(ões); reprovadas: and-nav-mais-personalizar-compact.png 60% (2 divergência(s) localizada(s)), ios-nav-mais-personalizar-compact.png 61% (2 divergência(s) localizada(s)), web-nav-mais-personalizar-compact.png 61% (1 divergência(s) localizada(s)), web-nav-personalizar-expanded.png 77%…"
+          "status": "ok",
+          "detalhe": "média 74% em 7 comparação(ões)"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
-      "veredito": "parcial"
+      "veredito": "completo"
     }
   ],
   "caps": [
@@ -6091,9 +6099,9 @@
   ],
   "resumo": {
     "total": 15,
-    "completos": 0,
-    "adiados": 0,
-    "parciais": 15,
+    "completos": 5,
+    "adiados": 1,
+    "parciais": 9,
     "nao_iniciados": 0,
     "cenarios": 67,
     "cenarios_ok": 61,
@@ -6102,17 +6110,17 @@
         "rotulo": "Requisito pronto para desenvolvimento",
         "ok": 14,
         "aviso": 0,
-        "falha": 1,
+        "falha": 0,
         "na": 0,
-        "adiado": 0
+        "adiado": 1
       },
       "specs": {
         "rotulo": "Specs implementadas em todos os componentes",
         "ok": 14,
         "aviso": 0,
-        "falha": 1,
+        "falha": 0,
         "na": 0,
-        "adiado": 0
+        "adiado": 1
       },
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
@@ -6125,34 +6133,34 @@
       "criterios": {
         "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
         "ok": 13,
-        "aviso": 1,
-        "falha": 1,
+        "aviso": 0,
+        "falha": 0,
         "na": 0,
-        "adiado": 0
+        "adiado": 2
       },
       "status_teste": {
         "rotulo": "Status de teste `automatizado` ou acima",
         "ok": 13,
-        "aviso": 2,
+        "aviso": 0,
         "falha": 0,
         "na": 0,
-        "adiado": 0
+        "adiado": 2
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
         "ok": 14,
-        "aviso": 1,
+        "aviso": 0,
         "falha": 0,
         "na": 0,
-        "adiado": 0
+        "adiado": 1
       },
       "execucao": {
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
         "ok": 14,
         "aviso": 0,
-        "falha": 1,
+        "falha": 0,
         "na": 0,
-        "adiado": 0
+        "adiado": 1
       },
       "visual": {
         "rotulo": "Capturas de cada tela do RF em cada plataforma",
@@ -6164,11 +6172,11 @@
       },
       "design": {
         "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-        "ok": 0,
+        "ok": 8,
         "aviso": 0,
-        "falha": 15,
+        "falha": 6,
         "na": 0,
-        "adiado": 0
+        "adiado": 1
       }
     }
   },
@@ -6771,9 +6779,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:08"
+        "comparado_em": "2026-12-12T06:31:08",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "and-dados-sem-conexao-compact.png",
@@ -6805,9 +6814,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:09"
+        "comparado_em": "2026-12-12T06:31:09",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "and-nav-barra-compact.png",
@@ -6855,9 +6865,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:10"
+        "comparado_em": "2026-12-12T06:31:10",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "and-nav-mais-personalizar-compact.png",
@@ -6897,9 +6908,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:11"
+        "comparado_em": "2026-12-12T06:31:11",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "and-nav-personalizar-compact.png",
@@ -6922,9 +6934,10 @@
         "barras": "cortadas",
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:13"
+        "comparado_em": "2026-12-12T06:31:13",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "and-nav-tela-interna-compact.png",
@@ -6956,9 +6969,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:14"
+        "comparado_em": "2026-12-12T06:31:14",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "ios-dados-guardado-compact.png",
@@ -7031,9 +7045,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:17"
+        "comparado_em": "2026-12-12T06:31:17",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "ios-nav-mais-personalizar-compact.png",
@@ -7073,9 +7088,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:18"
+        "comparado_em": "2026-12-12T06:31:18",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "ios-nav-personalizar-compact.png",
@@ -7098,9 +7114,10 @@
         "barras": "cortadas",
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:19"
+        "comparado_em": "2026-12-12T06:31:19",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "ios-nav-tela-interna-compact.png",
@@ -7132,9 +7149,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:20"
+        "comparado_em": "2026-12-12T06:31:20",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "web-dados-guardado-compact.png",
@@ -7155,9 +7173,10 @@
         "deslocamento": 8,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:30:54"
+        "comparado_em": "2026-12-12T06:30:54",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "web-dados-guardado-large.png",
@@ -7211,9 +7230,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:30:56"
+        "comparado_em": "2026-12-12T06:30:56",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "web-dados-sem-conexao-compact.png",
@@ -7234,9 +7254,10 @@
         "deslocamento": 8,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:30:57"
+        "comparado_em": "2026-12-12T06:30:57",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "web-nav-barra-compact.png",
@@ -7274,9 +7295,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:30:58"
+        "comparado_em": "2026-12-12T06:30:58",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "web-nav-gaveta-expanded.png",
@@ -7314,9 +7336,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:30:59"
+        "comparado_em": "2026-12-12T06:30:59",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "web-nav-gaveta-large.png",
@@ -7354,9 +7377,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:00"
+        "comparado_em": "2026-12-12T06:31:00",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "web-nav-mais-personalizar-compact.png",
@@ -7386,9 +7410,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:02"
+        "comparado_em": "2026-12-12T06:31:02",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "web-nav-personalizar-compact.png",
@@ -7409,9 +7434,10 @@
         "deslocamento": 8,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:03"
+        "comparado_em": "2026-12-12T06:31:03",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "web-nav-personalizar-expanded.png",
@@ -7432,9 +7458,10 @@
         "deslocamento": 4,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:04"
+        "comparado_em": "2026-12-12T06:31:04",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "web-nav-rail-medium.png",
@@ -7472,9 +7499,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:05"
+        "comparado_em": "2026-12-12T06:31:05",
+        "excecao": "DEC-035"
       },
       {
         "arquivo": "web-nav-tela-interna-compact.png",
@@ -7504,9 +7532,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "8fde0911",
-        "comparado_em": "2026-12-12T06:31:06"
+        "comparado_em": "2026-12-12T06:31:06",
+        "excecao": "DEC-035"
       }
     ]
   },

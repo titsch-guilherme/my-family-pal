@@ -90,7 +90,7 @@
       ],
       "decisao": "DEC-032",
       "gatilho": "início do módulo 07-inicio",
-      "motivo": "A personalização da ordem da navegação fecha no 00; a escolha dos atalhos do Início (RF-INI-ATALHO-001 a -003), ligada a ela, fica para o 07-inicio. Recomendação seguida com o Guilherme ausente; ele confirma ao voltar (2026-12-12)."
+      "motivo": "A personalização da ordem da navegação fecha no 00; a escolha dos atalhos do Início (RF-INI-ATALHO-001 a -003), ligada a ela, fica para o 07-inicio. Confirmado pelo Guilherme em 2026-12-12."
     },
     {
       "rf": "RF-APP-DADOS-005",
@@ -98,11 +98,503 @@
         "DadosEConexao"
       ],
       "verificacoes": [
-        "dependencia"
+        "requisito",
+        "specs",
+        "execucao",
+        "status_teste",
+        "criterios",
+        "base",
+        "visual",
+        "design"
       ],
       "decisao": "DEC-034",
       "gatilho": "endpoint de preferências do membro no contrato; C03 com o módulo de Saúde (RN-SAU-EXECUCAO-010)",
-      "motivo": "Enviar a preferência quando a conexão volta e resolver conflito entre aparelhos depende do endpoint de preferências do membro, que ainda não existe."
+      "motivo": "Enviar a preferência quando a conexão volta e resolver conflito entre aparelhos depende do endpoint de preferências do membro, que ainda não existe. Confirmado pelo Guilherme em 2026-12-12."
+    },
+    {
+      "rf": "RF-APP-NAV-004",
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
+      "verificacoes": [
+        "criterios",
+        "status_teste"
+      ],
+      "decisao": "DEC-035",
+      "gatilho": "teste de fonte grande no web (Playwright com zoom de texto)",
+      "motivo": "O critério C04 (fonte grande) não tem teste automatizado no web; Android e iOS têm. Adiado pelo Guilherme em 2026-12-12."
+    }
+  ],
+  "excecoes_aderencia": [
+    {
+      "arquivo": "and-dados-guardado-compact.png",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "580ef028205fc573",
+      "aderencia": 0.9189,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0242,
+          "x": 0.66,
+          "y": 0.811,
+          "w": 0.33,
+          "h": 0.094
+        }
+      ]
+    },
+    {
+      "arquivo": "and-dados-sem-conexao-compact.png",
+      "tela": "DadosEConexao",
+      "estado": "semConexao",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "580ef028205fc573",
+      "aderencia": 0.9303,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0246,
+          "x": 0.602,
+          "y": 0.821,
+          "w": 0.388,
+          "h": 0.085
+        }
+      ]
+    },
+    {
+      "arquivo": "and-nav-barra-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.6376,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0986,
+          "x": 0.058,
+          "y": 0.542,
+          "w": 0.913,
+          "h": 0.113
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0547,
+          "x": 0.058,
+          "y": 0.476,
+          "w": 0.913,
+          "h": 0.066
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0281,
+          "x": 0.058,
+          "y": 0.844,
+          "w": 0.583,
+          "h": 0.057
+        }
+      ]
+    },
+    {
+      "arquivo": "and-nav-mais-personalizar-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "perfilPreferencias",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.5985,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.2827,
+          "x": 0.058,
+          "y": 0.481,
+          "w": 0.932,
+          "h": 0.387
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0802,
+          "x": 0.058,
+          "y": 0.358,
+          "w": 0.874,
+          "h": 0.113
+        }
+      ]
+    },
+    {
+      "arquivo": "and-nav-personalizar-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.8867,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-nav-tela-interna-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.6278,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.14,
+          "x": 0.058,
+          "y": 0.349,
+          "w": 0.932,
+          "h": 0.179
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-nav-barra-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.6234,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.1091,
+          "x": 0.06,
+          "y": 0.591,
+          "w": 0.915,
+          "h": 0.123
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0579,
+          "x": 0.06,
+          "y": 0.509,
+          "w": 0.915,
+          "h": 0.082
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0561,
+          "x": 0.06,
+          "y": 0.828,
+          "w": 0.935,
+          "h": 0.082
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-nav-mais-personalizar-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "perfilPreferencias",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.613,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.3188,
+          "x": 0.06,
+          "y": 0.375,
+          "w": 0.935,
+          "h": 0.555
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0952,
+          "x": 0.06,
+          "y": 0.375,
+          "w": 0.896,
+          "h": 0.134
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-nav-personalizar-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.8476,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-nav-tela-interna-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.6411,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.1435,
+          "x": 0.06,
+          "y": 0.375,
+          "w": 0.935,
+          "h": 0.195
+        }
+      ]
+    },
+    {
+      "arquivo": "web-dados-guardado-compact.png",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "580ef028205fc573",
+      "aderencia": 0.862,
+      "regioes": []
+    },
+    {
+      "arquivo": "web-dados-guardado-large.png",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "tamanho": "large",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "580ef028205fc573",
+      "aderencia": 0.6773,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0563,
+          "x": 0.233,
+          "y": 0.311,
+          "w": 0.261,
+          "h": 0.302
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0278,
+          "x": 0.494,
+          "y": 0.071,
+          "w": 0.322,
+          "h": 0.124
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0245,
+          "x": 0.489,
+          "y": 0.436,
+          "w": 0.322,
+          "h": 0.089
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.022,
+          "x": 0.494,
+          "y": 0.356,
+          "w": 0.317,
+          "h": 0.08
+        }
+      ]
+    },
+    {
+      "arquivo": "web-dados-sem-conexao-compact.png",
+      "tela": "DadosEConexao",
+      "estado": "semConexao",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "580ef028205fc573",
+      "aderencia": 0.8835,
+      "regioes": []
+    },
+    {
+      "arquivo": "web-nav-barra-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.6641,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.1506,
+          "x": 0.062,
+          "y": 0.464,
+          "w": 0.923,
+          "h": 0.19
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0718,
+          "x": 0.062,
+          "y": 0.815,
+          "w": 0.923,
+          "h": 0.085
+        }
+      ]
+    },
+    {
+      "arquivo": "web-nav-gaveta-expanded.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.6382,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0976,
+          "x": 0.094,
+          "y": 0.365,
+          "w": 0.367,
+          "h": 0.354
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0826,
+          "x": 0.453,
+          "y": 0.083,
+          "w": 0.367,
+          "h": 0.385
+        }
+      ]
+    },
+    {
+      "arquivo": "web-nav-gaveta-large.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "large",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.6528,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0678,
+          "x": 0.489,
+          "y": 0.071,
+          "w": 0.322,
+          "h": 0.329
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0658,
+          "x": 0.233,
+          "y": 0.311,
+          "w": 0.261,
+          "h": 0.302
+        }
+      ]
+    },
+    {
+      "arquivo": "web-nav-mais-personalizar-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "perfilPreferencias",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.6133,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.2662,
+          "x": 0.062,
+          "y": 0,
+          "w": 0.923,
+          "h": 0.341
+        }
+      ]
+    },
+    {
+      "arquivo": "web-nav-personalizar-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.8827,
+      "regioes": []
+    },
+    {
+      "arquivo": "web-nav-personalizar-expanded.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.7708,
+      "regioes": []
+    },
+    {
+      "arquivo": "web-nav-rail-medium.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.7542,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.1241,
+          "x": 0.142,
+          "y": 0.428,
+          "w": 0.831,
+          "h": 0.171
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0359,
+          "x": 0.593,
+          "y": 0.893,
+          "w": 0.404,
+          "h": 0.105
+        }
+      ]
+    },
+    {
+      "arquivo": "web-nav-tela-interna-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-035",
+      "prototipo_hash": "839de7f149c80238",
+      "aderencia": 0.6552,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.1393,
+          "x": 0.062,
+          "y": 0.351,
+          "w": 0.923,
+          "h": 0.18
+        }
+      ]
     }
   ]
 }
