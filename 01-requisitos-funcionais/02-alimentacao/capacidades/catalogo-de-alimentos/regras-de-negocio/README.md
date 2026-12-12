@@ -3,7 +3,7 @@ id: RN-ALI-ALIMENTO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao, web-admin-app]
-atualizado: 2026-12-07
+atualizado: 2026-12-12
 ---
 
 # regras-de-negocio — catalogo-de-alimentos
@@ -15,7 +15,7 @@ atualizado: 2026-12-07
 | RN-ALI-ALIMENTO-001 | O **catálogo base** é mantido só por operadores. Para as famílias é somente leitura. Um item desativado deixa de aparecer nas buscas, mas continua válido em alimentos da família e receitas que já o usam. | pedido (iteração 1); derivado | RF-ALI-ALIMENTO-001, -009 |
 | RN-ALI-ALIMENTO-002 | Um **alimento da família** pertence a uma família, é visível a todos os membros e só é criado, editado ou excluído por membros adultos. Dependente com conta vinculada não altera o catálogo. | pedido (iteração 1); (decidido em 2026-12-07, PQ-026) | RF-ALI-ALIMENTO-005, -006, -007 |
 | RN-ALI-ALIMENTO-003 | "Adicionar ao catálogo da família" cria um alimento da família com os valores copiados do item base, porção padrão editável e referência ao item de origem. Mudanças posteriores no base **não** alteram o alimento da família. Um item base só pode ser adicionado uma vez por família. | protótipo; [sugestão ALI-P-13] | RF-ALI-ALIMENTO-004 |
-| RN-ALI-ALIMENTO-004 | Todo alimento tem **valores por 100 g**: proteína, carboidrato e gordura em gramas (0 a 100, uma casa decimal) e calorias (kcal). Não há outros nutrientes nesta fase. Esses valores são a representação interna, em unidades internacionais (g, kcal, mL); a exibição converte para a unidade escolhida nas configurações do app (`RN-ALI-ALIMENTO-011`). | protótipo; [sugestão ALI-P-14]; (decidido em 2026-12-07, PQ-147) | RF-ALI-ALIMENTO-003, -005 |
+| RN-ALI-ALIMENTO-004 | Todo alimento tem **valores por 100 g**: proteína, carboidrato e gordura em gramas (0 a 100, uma casa decimal) e calorias (kcal). Outros nutrientes são opcionais e vêm do artefato `_artefatos/catalogo-de-nutrientes` (`RN-ALI-ALIMENTO-014`) [sugestão ALI-P-27]. Alimento líquido guarda os valores por 100 mL (`RF-ALI-ALIMENTO-011`). Esses valores são a representação interna, em unidades internacionais (g, kcal, mL); a exibição converte para a unidade escolhida nas configurações do app (`RN-ALI-ALIMENTO-011`). | protótipo; [sugestão ALI-P-14]; (decidido em 2026-12-07, PQ-147) | RF-ALI-ALIMENTO-003, -005 |
 | RN-ALI-ALIMENTO-005 | Em alimento próprio, nome é obrigatório (1 a 80 caracteres); marca é opcional (até 60); os três macros são obrigatórios e sua soma não passa de 100 g por 100 g; calorias são opcionais: se omitidas, são calculadas por 4 kcal/g de proteína e carboidrato e 9 kcal/g de gordura; se informadas, valem como informadas (rótulo da embalagem). Porção padrão em gramas (valor interno), maior que 0 (padrão 100 g); exibida na unidade configurada. | protótipo; [sugestão ALI-P-09] | RF-ALI-ALIMENTO-005, -006 |
 | RN-ALI-ALIMENTO-006 | **Código de barras:** de 8 a 14 dígitos (formatos EAN-8, UPC-A, EAN-13 e GTIN-14). Único no catálogo base e único no catálogo de cada família. A busca por código procura primeiro no catálogo da família e depois no base. | pedido (iteração 1); derivado | RF-ALI-ALIMENTO-002, -008 |
 | RN-ALI-ALIMENTO-007 | A busca por nome ignora maiúsculas e acentos, exige ao menos 2 caracteres, procura em nome e marca, mostra a origem de cada item e lista primeiro os da família. | derivado | RF-ALI-ALIMENTO-001 |
@@ -24,6 +24,13 @@ atualizado: 2026-12-07
 | RN-ALI-ALIMENTO-011 | **Unidades de medida:** a unidade de medida é uma configuração do app (ex.: g/mL ou oz/fl oz). Internamente tudo é armazenado em unidades internacionais (SI) e convertido só na camada de apresentação; entradas do usuário em outra unidade são convertidas ao salvar. | (decidido em 2026-12-07, PQ-147) | RF-ALI-ALIMENTO-003, -005 |
 | RN-ALI-ALIMENTO-012 | **Catálogo base inicial dos EUA:** o catálogo base começa com alimentos do mercado americano (fonte candidata: USDA FoodData Central para alimentos genéricos e Open Food Facts para produtos com código de barras; a escolha final e a licença seguem em `ALI-P-12` e na arquitetura). Nomes e textos do catálogo ficam em en-US inicialmente; a internacionalização da interface é tratada em `02-requisitos-nao-funcionais/01-sistema/internacionalizacao`. | (decidido em 2026-12-07, PQ-147) | RF-ALI-ALIMENTO-001, -002 |
 | RN-ALI-ALIMENTO-010 | Um alimento da família que é ingrediente de alguma receita não pode ser excluído; o app lista as receitas. | derivado | RF-ALI-ALIMENTO-007 |
+| RN-ALI-ALIMENTO-013 | **Medidas:** todo alimento tem a medida **gramas** (ou **mililitros**, se líquido) e uma **medida padrão**. Pode ter outras medidas nomeadas (fatia, unidade, biscoito…), cada uma com a equivalência em g ou mL. As medidas de volume do artefato `_artefatos/catalogo-de-medidas-de-porcao` (colher de chá, colher de sopa, xícara, fl oz) valem para todo líquido; para sólido, só quando o alimento informa a densidade (g por mL). Itens do catálogo base trazem as medidas da fonte. A conta interna é sempre em g ou mL. | referência Lifesum; [sugestão ALI-P-28] | RF-ALI-ALIMENTO-010, -011, -016 |
+| RN-ALI-ALIMENTO-014 | **Nutrientes opcionais:** os do artefato `_artefatos/catalogo-de-nutrientes`, com unidade e ordem de exibição do catálogo; cada um tem um "pai" para a exibição em árvore (fibras e açúcares sob carboidrato; saturada, insaturada e trans sob gordura). Nutriente não informado não é exibido nem somado como 0. Metas continuam só de calorias e macros. | referência Lifesum; [sugestão ALI-P-27] | RF-ALI-ALIMENTO-013, RF-ALI-DIARIO-012 |
+| RN-ALI-ALIMENTO-015 | **Categoria:** opcional, uma por alimento, do artefato `_artefatos/catalogo-de-categorias-de-alimentos`; itens do base trazem a categoria mapeada da fonte. É o que "excluir categorias" de `RN-ALI-CARDAPIO-008` usa. | referência Lifesum | RF-ALI-ALIMENTO-012 |
+| RN-ALI-ALIMENTO-016 | **Distribuição das calorias por macro:** % = kcal do macro (4 kcal/g para carboidrato e proteína, 9 kcal/g para gordura) ÷ soma das kcal dos três; arredondamento pelo maior resto para somar 100%. Não aparece quando a soma é 0. | referência Lifesum | RF-ALI-ALIMENTO-014, RF-ALI-RECEITA-009 |
+| RN-ALI-ALIMENTO-017 | **Verificado:** marca do operador num item do catálogo base (`gestao-de-catalogo-base`). Alimentos da família não são verificados; um item adicionado do base mantém o selo enquanto não for editado. | referência Lifesum; [sugestão ALI-P-32] | RF-ALI-ALIMENTO-015 |
+| RN-ALI-ALIMENTO-018 | **Cadastro por porção do rótulo:** o usuário pode informar os valores para a porção do rótulo em vez de por 100 g; o app converte (valor ÷ porção × 100), guarda por 100 g (ou mL) e cria a medida da porção como padrão. As validações de `RN-ALI-ALIMENTO-005` valem sobre o resultado por 100 g. | referência Lifesum; [sugestão ALI-P-28] | RF-ALI-ALIMENTO-016 |
+
 
 ## Estados (se aplicável)
 
@@ -43,4 +50,5 @@ O estado Ativo/Inativo é gerido no backoffice: ver `01-requisitos-funcionais/05
 | Código inválido | "O código deve ter de 8 a 14 números." |
 | Soma de macros maior que 100 g | "Proteína, carboidrato e gordura somam mais de 100 g em 100 g. Confira os valores." |
 | Exclusão bloqueada | "Este alimento é usado em: {receitas}. Remova-o dessas receitas antes de excluir." |
+| Nome da porção vazio | "Dê um nome à porção (ex.: fatia, unidade)." |
 | Câmera negada | "Sem acesso à câmera. Você pode digitar o código ou buscar pelo nome." |

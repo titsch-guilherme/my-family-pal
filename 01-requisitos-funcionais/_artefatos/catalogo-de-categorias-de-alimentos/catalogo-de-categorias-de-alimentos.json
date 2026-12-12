@@ -1,0 +1,200 @@
+{
+  "$schema": "./catalogo-de-categorias-de-alimentos.schema.json",
+  "id": "ART-CATEGORIAS-ALIMENTOS",
+  "version": "2026-12-12",
+  "locales": [
+    "pt-BR",
+    "en-US"
+  ],
+  "categories": [
+    {
+      "id": "fruits",
+      "name": {
+        "pt-BR": "Frutas",
+        "en-US": "Fruits"
+      },
+      "order": 1,
+      "status": "active"
+    },
+    {
+      "id": "vegetables",
+      "name": {
+        "pt-BR": "Verduras e legumes",
+        "en-US": "Vegetables"
+      },
+      "order": 2,
+      "status": "active"
+    },
+    {
+      "id": "grains-and-cereals",
+      "name": {
+        "pt-BR": "Grãos e cereais",
+        "en-US": "Grains and cereals"
+      },
+      "order": 3,
+      "status": "active"
+    },
+    {
+      "id": "bread-and-bakery",
+      "name": {
+        "pt-BR": "Pães e panificados",
+        "en-US": "Bread and bakery"
+      },
+      "order": 4,
+      "status": "active"
+    },
+    {
+      "id": "pasta",
+      "name": {
+        "pt-BR": "Massas",
+        "en-US": "Pasta"
+      },
+      "order": 5,
+      "status": "active"
+    },
+    {
+      "id": "legumes",
+      "name": {
+        "pt-BR": "Leguminosas",
+        "en-US": "Legumes and beans"
+      },
+      "order": 6,
+      "status": "active"
+    },
+    {
+      "id": "dairy",
+      "name": {
+        "pt-BR": "Leite e derivados",
+        "en-US": "Dairy"
+      },
+      "order": 7,
+      "status": "active"
+    },
+    {
+      "id": "eggs",
+      "name": {
+        "pt-BR": "Ovos",
+        "en-US": "Eggs"
+      },
+      "order": 8,
+      "status": "active"
+    },
+    {
+      "id": "poultry",
+      "name": {
+        "pt-BR": "Aves",
+        "en-US": "Poultry"
+      },
+      "order": 9,
+      "status": "active"
+    },
+    {
+      "id": "beef",
+      "name": {
+        "pt-BR": "Carne bovina",
+        "en-US": "Beef"
+      },
+      "order": 10,
+      "status": "active"
+    },
+    {
+      "id": "pork",
+      "name": {
+        "pt-BR": "Carne suína",
+        "en-US": "Pork"
+      },
+      "order": 11,
+      "status": "active"
+    },
+    {
+      "id": "fish-and-seafood",
+      "name": {
+        "pt-BR": "Peixes e frutos do mar",
+        "en-US": "Fish and seafood"
+      },
+      "order": 12,
+      "status": "active"
+    },
+    {
+      "id": "plant-protein",
+      "name": {
+        "pt-BR": "Proteína vegetal",
+        "en-US": "Plant protein"
+      },
+      "order": 13,
+      "status": "active"
+    },
+    {
+      "id": "nuts-and-seeds",
+      "name": {
+        "pt-BR": "Castanhas e sementes",
+        "en-US": "Nuts and seeds"
+      },
+      "order": 14,
+      "status": "active"
+    },
+    {
+      "id": "fats-and-oils",
+      "name": {
+        "pt-BR": "Óleos e gorduras",
+        "en-US": "Fats and oils"
+      },
+      "order": 15,
+      "status": "active"
+    },
+    {
+      "id": "sauces-and-condiments",
+      "name": {
+        "pt-BR": "Molhos e condimentos",
+        "en-US": "Sauces and condiments"
+      },
+      "order": 16,
+      "status": "active"
+    },
+    {
+      "id": "snacks",
+      "name": {
+        "pt-BR": "Petiscos",
+        "en-US": "Snacks"
+      },
+      "order": 17,
+      "status": "active"
+    },
+    {
+      "id": "sweets-and-desserts",
+      "name": {
+        "pt-BR": "Doces e sobremesas",
+        "en-US": "Sweets and desserts"
+      },
+      "order": 18,
+      "status": "active"
+    },
+    {
+      "id": "beverages",
+      "name": {
+        "pt-BR": "Bebidas",
+        "en-US": "Beverages"
+      },
+      "order": 19,
+      "status": "active"
+    },
+    {
+      "id": "prepared-meals",
+      "name": {
+        "pt-BR": "Pratos prontos",
+        "en-US": "Prepared meals"
+      },
+      "order": 20,
+      "status": "active"
+    },
+    {
+      "id": "other",
+      "name": {
+        "pt-BR": "Outros",
+        "en-US": "Other"
+      },
+      "order": 21,
+      "status": "active"
+    }
+  ]
+}

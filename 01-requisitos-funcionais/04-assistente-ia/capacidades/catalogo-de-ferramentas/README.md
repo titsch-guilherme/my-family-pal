@@ -3,7 +3,7 @@ id: CAP-IA-FERRAMENTAS
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios]
 afeta: [api-agente, servico-identidade-familia, servico-alimentacao, servico-saude]
-atualizado: 2026-12-10
+atualizado: 2026-12-12
 ---
 
 # catalogo-de-ferramentas
@@ -97,10 +97,22 @@ Derivado dos `uso-via-assistente` das capacidades de `01-requisitos-funcionais/0
 | `update_food` | C | catalogo-de-alimentos | MEM | — | nenhuma | — | — | RF-ALI-ALIMENTO-006 |
 | `delete_food` | C | catalogo-de-alimentos | MEM | — | simples | — | — | RF-ALI-ALIMENTO-007 |
 | `get_member_macro_targets` | Q | [macros-por-membro](../../../02-alimentacao/capacidades/macros-por-membro/README.md) | MEM (a própria ou de outro adulto), RESP, DEPENDENTE* (a própria) | sim | nenhuma | — | S, M | RF-ALI-MACRO-003, -008 |
-| `set_member_macro_targets` | C | macros-por-membro | MEM (a própria ou de outro adulto), RESP (dependente) | sim | nenhuma | — | S, M | RF-ALI-MACRO-001, -002, -004, -006 |
+| `set_member_macro_targets` | C | macros-por-membro | MEM (a própria ou de outro adulto), RESP (dependente) | sim | nenhuma | — | S, M | RF-ALI-MACRO-001, -002, -004, -006, -009, -011 |
 | `delete_member_macro_targets` | C | macros-por-membro | MEM (a própria ou de outro adulto), RESP (dependente) | sim | simples | — | S, M | RF-ALI-MACRO-005 |
+| `calculate_suggested_macro_targets` | Q | macros-por-membro | MEM (a própria ou de outro adulto); nunca dependente | sim | nenhuma | — | S | RF-ALI-MACRO-010, -012 [sugestão ALI-P-24] |
+| `get_food_diary` | Q | [diario-alimentar](../../../02-alimentacao/capacidades/diario-alimentar/README.md) | PRÓPRIO, MEM (outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma | — | S, M | RF-ALI-DIARIO-001, -002, -011 a -013 [sugestão ALI-P-21] |
+| `log_food` | C | diario-alimentar | PRÓPRIO, MEM (outro adulto), RESP, DEPENDENTE* (o próprio) | sim | nenhuma (cartão com "Desfazer"); simples quando vem de descrição livre (`RN-IA-REGISTRO-004`) | — | S, M | RF-ALI-DIARIO-003, -005, -007; RF-IA-REGISTRO-001 |
+| `log_planned_meal` | C | diario-alimentar | os mesmos de `log_food` | sim | nenhuma | — | S, M | RF-ALI-DIARIO-006 |
+| `update_diary_entry` | C | diario-alimentar | os mesmos de `log_food` | sim | nenhuma | — | S, M | RF-ALI-DIARIO-008 |
+| `delete_diary_entry` | C | diario-alimentar | os mesmos de `log_food` | sim | simples | — | S, M | RF-ALI-DIARIO-008 |
+| `copy_diary_meal` | C | diario-alimentar | os mesmos de `log_food` | sim | nenhuma | — | S, M | RF-ALI-DIARIO-010 |
+| `set_favorite_item` | C | diario-alimentar | PRÓPRIO, RESP | sim | nenhuma | — | — | RF-ALI-DIARIO-009 |
+| `get_dietary_restrictions` | Q | [preferencias-e-restricoes](../../../02-alimentacao/capacidades/preferencias-e-restricoes/README.md) | PRÓPRIO, MEM (outro adulto), RESP, DEPENDENTE* (as próprias) | sim | nenhuma | — | S, M | RF-ALI-RESTRICAO-001 a -003 [sugestão ALI-P-26] |
+| `set_dietary_restrictions` | C | preferencias-e-restricoes | PRÓPRIO, MEM (outro adulto), RESP, DEPENDENTE* (as próprias) | sim | simples | — | S, M | RF-ALI-RESTRICAO-001 a -003 |
+| `set_food_allergens` | C | preferencias-e-restricoes | MEM | — | nenhuma | — | — | RF-ALI-RESTRICAO-006 |
+| `add_food_measure` | C | catalogo-de-alimentos | MEM | — | nenhuma | — | — | RF-ALI-ALIMENTO-010 [sugestão ALI-P-28] |
 
-**Sem ferramenta:** delegação de metas entre adultos (não existe; decidido em 2026-12-07, PQ-028); marcar refeição como "sobra" (tipo removido; use `duplicate_meal`, PQ-145); leitura do código de barras pela câmera (ação do dispositivo, via botão "Abrir leitor"); apagar cardápios ou histórico em massa (`RN-IA-LIMITES-006`); importar receitas de sites ou fotos [sugestão ALI-P-11]; editar o catálogo base (só operadores no backoffice, que não usam o assistente: `IA-P-12`).
+**Sem ferramenta:** registro por foto (`ALI-P-30`); delegação de metas entre adultos (não existe; decidido em 2026-12-07, PQ-028); marcar refeição como "sobra" (tipo removido; use `duplicate_meal`, PQ-145); leitura do código de barras pela câmera (ação do dispositivo, via botão "Abrir leitor"); apagar cardápios ou histórico em massa (`RN-IA-LIMITES-006`); importar receitas de sites ou fotos [sugestão ALI-P-11]; editar o catálogo base (só operadores no backoffice, que não usam o assistente: `IA-P-12`).
 
 ## Catálogo — 03 Saúde e exercícios (rascunho)
 

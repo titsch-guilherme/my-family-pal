@@ -3,7 +3,7 @@ id: HU-ALI-MACRO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-07
+atualizado: 2026-12-12
 ---
 
 # historias-de-usuario — macros-por-membro
@@ -148,4 +148,115 @@ Cenário: Histórico
   Dado que a meta foi alterada duas vezes
   Quando o dono abre o histórico
   Então vê cada versão com data, valores e quem alterou
+```
+
+### RF-ALI-MACRO-009 — Definir a meta por calorias e distribuição em %
+
+**Como** membro adulto, **quero** informar quantas calorias quero por dia e quanto delas vem de cada macro, **para** não ter que calcular os gramas.
+
+- Origem: referência Lifesum ("Adjust calories" e "Adjust macronutrients": calorias por dia e carboidrato, proteína e gordura em % que somam 100%); [sugestão ALI-P-23]. Regras: `RN-ALI-MACRO-011`, `-012`. Fluxo: `FL-ALI-MACRO-04`.
+
+```gherkin
+Cenário: Meta por calorias
+  Dado que "Marina" escolhe o modo "Calorias e %" na tela de metas
+  Quando informa 2.000 kcal com carboidrato 50%, proteína 20% e gordura 30% e salva
+  Então a meta fica com 2.000 kcal, carboidrato 250 g, proteína 100 g e gordura 67 g
+  E a tela mostra, em cada macro, os gramas, o % e as kcal
+
+Cenário: Soma diferente de 100%
+  Quando "Marina" deixa carboidrato 50%, proteína 25% e gordura 30%
+  Então o anel mostra 105% e o app diz "Ajuste para somar 100%"
+  E "Salvar" fica desativado
+
+Cenário: Mudar só as calorias
+  Dado a meta de 2.000 kcal com 50/20/30
+  Quando "Marina" muda para 1.800 kcal
+  Então a distribuição continua 50/20/30 e os gramas são recalculados
+
+Cenário: Trocar de modo
+  Dado a meta de "Marina" em "Calorias e %"
+  Quando ela troca para o modo "Gramas"
+  Então a tela mostra os gramas atuais da meta, editáveis um a um
+```
+
+### RF-ALI-MACRO-010 — Calcular uma meta sugerida a partir do objetivo de peso
+
+**Como** membro adulto, **quero** que o app sugira minhas calorias e macros a partir do meu objetivo de peso, **para** começar com um número razoável sem saber a conta.
+
+- Origem: referência Lifesum ("What's your goal?": perder, manter ou ganhar peso; peso atual, peso alvo e ritmo por semana; "You've set a new goal!" com calorias e distribuição); artefato `_artefatos/catalogo-de-objetivos-nutricionais`; [sugestão ALI-P-24]; dados pessoais: [sugestão ALI-P-25]. Muda a sugestão `ALI-P-15` (`RN-ALI-MACRO-004`). Regras: `RN-ALI-MACRO-013`, `-014`, `-015`; `RN-SAU-OBJETIVO-002`. Fluxo: `FL-ALI-MACRO-05`.
+
+```gherkin
+Cenário: Perder peso
+  Dado que "Marina" é adulta, com 35 anos, sexo feminino, 165 cm e 72 kg no último registro de peso
+  Quando abre "Calcular meta", escolhe "Perder peso", alvo 68 kg, ritmo 0,5 kg por semana e nível de atividade "Moderado"
+  Então o app mostra a conta: gasto estimado de 2.190 kcal por dia, menos 550 kcal pelo ritmo
+  E sugere 1.640 kcal com a distribuição padrão de "Perder peso"
+  E mostra o aviso de que é uma estimativa e não substitui orientação de profissional de saúde
+  E oferece "Usar esta meta" e "Ajustar"
+
+Cenário: Usar a sugestão
+  Quando "Marina" toca em "Usar esta meta"
+  Então a meta dela passa a ser a sugerida, como nova versão com a origem "calculada" (RN-ALI-MACRO-010)
+  E o objetivo de peso "Chegar a 68 kg" é criado no módulo Saúde, se ela ainda não tinha um objetivo de peso ativo
+
+Cenário: Objetivo de peso já existe
+  Dado que "Marina" tem o objetivo de peso ativo "Chegar a 68 kg"
+  Quando abre "Calcular meta"
+  Então o app já traz "Perder peso" e o alvo de 68 kg, e pergunta só o ritmo e o nível de atividade
+
+Cenário: Manter o peso
+  Quando escolhe "Manter peso"
+  Então o app não pede alvo nem ritmo e sugere o gasto estimado como meta
+
+Cenário: Piso de segurança
+  Dado que a conta resulta em menos que o piso do sexo informado
+  Então o app sugere o piso e explica que não sugere menos que isso
+  E sugere um ritmo menor
+
+Cenário: Falta altura, sexo ou idade
+  Dado que o perfil de "Marina" não tem altura
+  Quando abre "Calcular meta"
+  Então o app pede a altura só para a conta e diz para que serve
+  E, se ela não informar, o cálculo não é feito e a meta manual continua disponível
+
+Cenário: Dependente
+  Dado que "Guilherme" é responsável por "Lia"
+  Quando abre as metas da Lia
+  Então "Calcular meta" não aparece (RN-ALI-MACRO-004)
+```
+
+### RF-ALI-MACRO-011 — Restaurar a distribuição padrão
+
+**Como** membro, **quero** voltar à distribuição padrão depois de mexer nos %, **para** desfazer ajustes sem lembrar os números.
+
+- Origem: referência Lifesum ("Set to original" e "Reset to default"); [sugestão ALI-P-23]. Regras: `RN-ALI-MACRO-012`.
+
+```gherkin
+Cenário: Restaurar
+  Dado que "Marina" mudou a distribuição para 40/30/30
+  Quando toca em "Restaurar padrão" e salva
+  Então a distribuição volta ao padrão do objetivo dela, mantendo as calorias
+
+Cenário: Meta calculada
+  Dado que a meta de "Marina" veio do cálculo e ela mudou as calorias à mão
+  Quando toca em "Restaurar padrão" nas calorias
+  Então as calorias voltam ao valor da última sugestão calculada
+```
+
+### RF-ALI-MACRO-012 — Avisar quando a meta sugerida ficou antiga
+
+**Como** membro com meta calculada, **quero** saber quando meu peso mudou o bastante para refazer a conta, **para** a meta acompanhar o meu progresso.
+
+- Origem: derivado; [sugestão ALI-P-24]. Regras: `RN-ALI-MACRO-016`.
+
+```gherkin
+Cenário: Peso mudou
+  Dado que a meta de "Marina" foi calculada com 72 kg
+  Quando ela registra 70 kg no progresso
+  Então a tela de metas mostra "Seu peso mudou 2 kg desde o cálculo" com "Recalcular"
+  E a meta não muda sozinha
+
+Cenário: Meta manual
+  Dado que a meta de "Guilherme" foi definida à mão
+  Então nenhum aviso de recálculo aparece
 ```

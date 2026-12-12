@@ -3,7 +3,7 @@ id: HU-ALI-CARDAPIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-07
+atualizado: 2026-12-12
 ---
 
 # historias-de-usuario — cardapio-semanal
@@ -18,7 +18,7 @@ atualizado: 2026-12-07
 Cenário: Ver um dia
   Dado que existe o cardápio da semana de 7 a 13 de dezembro
   Quando o usuário seleciona "Qua" (9)
-  Então vê as refeições do dia (café da manhã, almoço, lanche, jantar) com horário
+  Então vê as refeições do dia (café da manhã, almoço, lanche da tarde, jantar) com horário
   E cada refeição mostra a receita, as kcal por porção e as porções de cada membro com meta
   E vê o selo "Rascunho" ou "Aprovado"
 

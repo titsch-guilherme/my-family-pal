@@ -3,7 +3,7 @@ id: HU-ALI-RECEITA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-07
+atualizado: 2026-12-12
 ---
 
 # historias-de-usuario — catalogo-de-receitas
@@ -124,3 +124,57 @@ Cenário: Cálculo
 Cenário: Sem digitação manual
   Então o app não oferece campo para digitar os macros da receita
 ```
+
+### RF-ALI-RECEITA-007 — Foto da receita
+
+**Como** membro adulto, **quero** pôr uma foto na receita, **para** reconhecer o prato na lista e no cardápio.
+
+- Origem: referência Lifesum ("Photo of meal" ao editar a refeição). Regras: `RN-ALI-RECEITA-009`.
+
+```gherkin
+Cenário: Adicionar foto
+  Quando "Marina" edita "Strogonoff leve de frango" e escolhe uma foto da galeria
+  Então a foto aparece na receita, na lista de receitas e nas refeições do cardápio
+
+Cenário: Tirar foto
+  Quando "Marina" toca em "Tirar foto"
+  Então o app abre a câmera e usa a foto tirada
+
+Cenário: Sem permissão
+  Quando o sistema nega acesso à câmera e à galeria
+  Então a receita fica sem foto e o app explica como permitir
+```
+
+### RF-ALI-RECEITA-008 — Ingrediente numa medida do alimento
+
+**Como** membro adulto, **quero** informar "meia colher de sopa de molho inglês", **para** montar a receita como ela é escrita.
+
+- Origem: referência Lifesum (ingredientes como "0.5 tablespoon (15 ml)", "0.25 medium (114 g)", "2 standard serving (120 g)"); artefato `_artefatos/catalogo-de-medidas-de-porcao`; [sugestão ALI-P-28]. Regras: `RN-ALI-RECEITA-003`; `RN-ALI-ALIMENTO-013`.
+
+```gherkin
+Cenário: Ingrediente em colher de sopa
+  Quando "Marina" adiciona "Molho inglês" com 0,5 "colher de sopa"
+  Então o ingrediente aparece como "0,5 colher de sopa (7,5 mL)"
+  E os macros da receita usam 7,5 mL
+
+Cenário: Medida que o alimento não tem
+  Dado um alimento sólido sem densidade informada
+  Então "colher de sopa" não aparece entre as medidas desse ingrediente
+```
+
+### RF-ALI-RECEITA-009 — Valores por ingrediente e nutrientes por porção
+
+**Como** membro, **quero** ver quanto cada ingrediente pesa nas calorias da receita, **para** saber o que mudar para deixá-la mais leve.
+
+- Origem: referência Lifesum ("Meal content (per serving)" com kcal e macros de cada ingrediente; "Nutritional information (per serving)"); [sugestão ALI-P-27]. Regras: `RN-ALI-RECEITA-004`, `-010`; `RN-ALI-ALIMENTO-016`.
+
+```gherkin
+Cenário: Conteúdo por porção
+  Dado a receita "Strogonoff leve de frango" com 4 porções
+  Quando "Marina" abre a receita
+  Então vê, para cada ingrediente, a quantidade por porção, as kcal e os gramas de carboidrato, proteína, gordura e fibras
+  E vê a distribuição das calorias por macro da porção
+
+Cenário: Nutrientes por porção
+  Quando "Marina" abre "Informação nutricional"
+  Então vê a soma dos nutrientes dos ingredientes por porção, marcada como parcial se algum ingrediente não informa o nutriente

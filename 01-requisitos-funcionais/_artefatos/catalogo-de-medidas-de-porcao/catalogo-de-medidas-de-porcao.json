@@ -1,0 +1,185 @@
+{
+  "$schema": "./catalogo-de-medidas-de-porcao.schema.json",
+  "id": "ART-MEDIDAS-PORCAO",
+  "version": "2026-12-12",
+  "locales": [
+    "pt-BR",
+    "en-US"
+  ],
+  "measures": [
+    {
+      "id": "gram",
+      "kind": "mass",
+      "baseAmount": 1,
+      "abbreviation": {
+        "pt-BR": "g",
+        "en-US": "g"
+      },
+      "name": {
+        "pt-BR": "Gramas",
+        "en-US": "Grams"
+      },
+      "status": "active"
+    },
+    {
+      "id": "milliliter",
+      "kind": "volume",
+      "baseAmount": 1,
+      "abbreviation": {
+        "pt-BR": "mL",
+        "en-US": "mL"
+      },
+      "name": {
+        "pt-BR": "Mililitros",
+        "en-US": "Milliliters"
+      },
+      "status": "active"
+    },
+    {
+      "id": "ounce",
+      "kind": "mass",
+      "baseAmount": 28.3495,
+      "abbreviation": {
+        "pt-BR": "oz",
+        "en-US": "oz"
+      },
+      "name": {
+        "pt-BR": "Onça",
+        "en-US": "Ounce"
+      },
+      "status": "active"
+    },
+    {
+      "id": "pound",
+      "kind": "mass",
+      "baseAmount": 453.592,
+      "abbreviation": {
+        "pt-BR": "lb",
+        "en-US": "lb"
+      },
+      "name": {
+        "pt-BR": "Libra",
+        "en-US": "Pound"
+      },
+      "status": "active"
+    },
+    {
+      "id": "teaspoon",
+      "kind": "volume",
+      "baseAmount": 5,
+      "abbreviation": {
+        "pt-BR": "colher de chá",
+        "en-US": "tsp"
+      },
+      "name": {
+        "pt-BR": "Colher de chá",
+        "en-US": "Teaspoon"
+      },
+      "status": "active"
+    },
+    {
+      "id": "tablespoon",
+      "kind": "volume",
+      "baseAmount": 15,
+      "abbreviation": {
+        "pt-BR": "colher de sopa",
+        "en-US": "tbsp"
+      },
+      "name": {
+        "pt-BR": "Colher de sopa",
+        "en-US": "Tablespoon"
+      },
+      "status": "active"
+    },
+    {
+      "id": "fluid-ounce",
+      "kind": "volume",
+      "baseAmount": 29.5735,
+      "abbreviation": {
+        "pt-BR": "fl oz",
+        "en-US": "fl oz"
+      },
+      "name": {
+        "pt-BR": "Onça fluida",
+        "en-US": "Fluid ounce"
+      },
+      "status": "active"
+    },
+    {
+      "id": "cup",
+      "kind": "volume",
+      "baseAmount": 240,
+      "abbreviation": {
+        "pt-BR": "xícara",
+        "en-US": "cup"
+      },
+      "name": {
+        "pt-BR": "Xícara",
+        "en-US": "Cup"
+      },
+      "status": "active"
+    }
+  ],
+  "foodSpecificKinds": [
+    {
+      "id": "serving",
+      "name": {
+        "pt-BR": "Porção padrão",
+        "en-US": "Standard serving"
+      }
+    },
+    {
+      "id": "unit",
+      "name": {
+        "pt-BR": "Unidade",
+        "en-US": "Unit"
+      }
+    },
+    {
+      "id": "slice",
+      "name": {
+        "pt-BR": "Fatia",
+        "en-US": "Slice"
+      }
+    },
+    {
+      "id": "piece",
+      "name": {
+        "pt-BR": "Pedaço",
+        "en-US": "Piece"
+      }
+    },
+    {
+      "id": "small",
+      "name": {
+        "pt-BR": "Pequeno",
+        "en-US": "Small"
+      }
+    },
+    {
+      "id": "medium",
+      "name": {
+        "pt-BR": "Médio",
+        "en-US": "Medium"
+      }
+    },
+    {
+      "id": "large",
+      "name": {
+        "pt-BR": "Grande",
+        "en-US": "Large"
+      }
+    },
+    {
+      "id": "custom",
+      "name": {
+        "pt-BR": "Personalizada",
+        "en-US": "Custom"
+      }
+    }
+  ],
+  "rules": {
+    "volumeOnSolidsRequiresDensity": true,
+    "customNameMaxLength": 40
+  }
+}

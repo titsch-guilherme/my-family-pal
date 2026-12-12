@@ -3,7 +3,7 @@ id: HU-ALI-ALIMENTO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-07
+atualizado: 2026-12-12
 ---
 
 # historias-de-usuario — catalogo-de-alimentos
@@ -191,3 +191,139 @@ Cenário: Item desativado no catálogo base
   Quando o usuário busca por ele
   Então ele não aparece, mas continua válido onde já foi usado (RN-ALI-ALIMENTO-001)
 ```
+
+### RF-ALI-ALIMENTO-010 — Medidas do alimento ("Quanto?")
+
+**Como** membro, **quero** usar a medida que conheço (fatia, colher de sopa, unidade), **para** não ter que pesar o que vou usar ou comer.
+
+- Origem: referência Lifesum (seletor "How much?" com a porção do produto e "Gram"; ingredientes em "0.5 Tablespoon (15 ml)", "0.25 medium (114 g)", "standard serving"); artefato `_artefatos/catalogo-de-medidas-de-porcao`; [sugestão ALI-P-28]. Muda a sugestão `ALI-P-09` (medidas caseiras fora). Regras: `RN-ALI-ALIMENTO-013`.
+
+```gherkin
+Cenário: Escolher a medida
+  Dado o alimento "Pão italiano" com as medidas "fatia (32 g)" e "gramas"
+  Quando "Marina" toca em "Quanto?"
+  Então vê as duas medidas, com a porção padrão do alimento marcada
+  E, ao escolher "fatia" com quantidade 2, o app calcula 64 g
+
+Cenário: Medida de volume do catálogo
+  Dado o alimento líquido "Molho de tomate" com 1,05 g por mL
+  Quando "Marina" escolhe "colher de sopa (15 mL)" com quantidade 2
+  Então o app usa 30 mL para o cálculo
+
+Cenário: Adicionar uma medida a um alimento da família
+  Quando "Marina" edita "Pão da padaria" e adiciona a medida "fatia" com 40 g
+  Então "fatia (40 g)" passa a aparecer em "Quanto?" para esse alimento
+```
+
+### RF-ALI-ALIMENTO-011 — Alimento líquido em mililitros
+
+**Como** membro adulto, **quero** cadastrar uma bebida em mililitros, **para** usar a medida do rótulo.
+
+- Origem: referência Lifesum (conteúdo por porção em "grams (g)" ou "milliliter (ml)"). Regras: `RN-ALI-ALIMENTO-004`, `-011`, `-013`.
+
+```gherkin
+Cenário: Cadastrar em mL
+  Quando "Marina" cadastra "Suco de laranja integral" com conteúdo em mililitros e porção de 200 mL
+  Então os valores do alimento ficam por 100 mL
+  E as medidas oferecidas são de volume (mL, xícara, colher)
+
+Cenário: Unidade imperial
+  Dado que o app está configurado com oz e fl oz
+  Então a porção aparece como "6,8 fl oz" (RN-ALI-ALIMENTO-011)
+```
+
+### RF-ALI-ALIMENTO-012 — Categoria do alimento
+
+**Como** membro adulto, **quero** dar uma categoria ao alimento, **para** filtrar a busca e excluir categorias ao gerar o cardápio.
+
+- Origem: referência Lifesum ("Category" ao criar alimento); artefato `_artefatos/catalogo-de-categorias-de-alimentos`; usada por `RN-ALI-CARDAPIO-008` (excluir categorias numa geração). Regras: `RN-ALI-ALIMENTO-015`.
+
+```gherkin
+Cenário: Escolher a categoria
+  Quando "Marina" cadastra "Filé de frango" e escolhe a categoria "Aves"
+  Então o alimento fica na categoria "Aves"
+
+Cenário: Filtrar a busca
+  Quando "Marina" busca "filé" com o filtro "Aves"
+  Então vê só os alimentos da categoria "Aves"
+```
+
+### RF-ALI-ALIMENTO-013 — Informação nutricional completa
+
+**Como** membro, **quero** ver fibras, açúcares, gorduras saturadas e sódio do alimento, **para** escolher melhor.
+
+- Origem: referência Lifesum ("Nutritional information": calorias; carboidrato com fibras e açúcares; proteína; gordura com saturada e insaturada; colesterol, sódio e potássio); artefato `_artefatos/catalogo-de-nutrientes`; [sugestão ALI-P-27]. Muda a sugestão `ALI-P-14`. Regras: `RN-ALI-ALIMENTO-014`.
+
+```gherkin
+Cenário: Detalhe com nutrientes
+  Dado o alimento "Pão italiano" com fibras 2 g e açúcares 1 g por fatia
+  Quando "Marina" abre o detalhe com 1 fatia
+  Então vê calorias, carboidrato com fibras e açúcares logo abaixo, proteína, gordura com saturada e insaturada, e os demais nutrientes informados
+
+Cenário: Nutriente não informado
+  Dado que o alimento não informa sódio
+  Então o sódio não aparece na lista (não aparece como 0)
+
+Cenário: Cadastrar nutrientes opcionais
+  Quando "Marina" cadastra um alimento próprio
+  Então pode informar os nutrientes do catálogo além dos macros, todos opcionais
+```
+
+### RF-ALI-ALIMENTO-014 — Distribuição das calorias por macro
+
+**Como** membro, **quero** ver quanto das calorias do alimento vem de carboidrato, proteína e gordura, **para** comparar alimentos rapidamente.
+
+- Origem: referência Lifesum (anéis "81% Carbs", "12% Protein", "7% Fat" no detalhe). Regras: `RN-ALI-ALIMENTO-016`.
+
+```gherkin
+Cenário: Distribuição no detalhe
+  Dado um alimento com carboidrato 26 g, proteína 4 g e gordura 1 g por porção
+  Quando "Marina" abre o detalhe
+  Então vê carboidrato 81%, proteína 13% e gordura 7%, com os gramas de cada um
+  E os % somam 100% depois do arredondamento
+
+Cenário: Alimento sem calorias de macros
+  Dado um alimento com 0 g nos três macros
+  Então o detalhe não mostra a distribuição
+```
+
+### RF-ALI-ALIMENTO-015 — Selo de alimento verificado
+
+**Como** membro, **quero** saber quais valores foram conferidos pela equipe, **para** confiar mais neles.
+
+- Origem: referência Lifesum ("Verified by Lifesum"); [sugestão ALI-P-32]. Regras: `RN-ALI-ALIMENTO-017`.
+
+```gherkin
+Cenário: Item curado do catálogo base
+  Dado um item do catálogo base marcado como verificado pelo operador
+  Então o detalhe e a busca mostram o selo "Verificado"
+
+Cenário: Alimento da família
+  Dado um alimento cadastrado pela família
+  Então ele não mostra o selo
+  E um alimento adicionado do base e depois editado perde o selo
+```
+
+### RF-ALI-ALIMENTO-016 — Cadastrar alimento com os valores de uma porção do rótulo
+
+**Como** membro adulto, **quero** copiar os valores do rótulo como estão, por porção, **para** não fazer a conta para 100 g.
+
+- Origem: referência Lifesum ("Create food" em três etapas: título, marca, categoria e código de barras; porção padrão ou personalizada, nome da porção, "1 Serving = … g"; depois os valores); [sugestão ALI-P-28]. Regras: `RN-ALI-ALIMENTO-005`, `-013`, `-018`. Fluxo: `FL-ALI-ALIMENTO-02`.
+
+```gherkin
+Cenário: Valores por porção
+  Quando "Marina" cadastra "Biscoito de aveia" com a porção "3 biscoitos" = 30 g
+  E informa os valores do rótulo para a porção: 135 kcal, proteína 3 g, carboidrato 20 g, gordura 5 g
+  Então o app guarda os valores por 100 g (450 kcal, proteína 10 g, carboidrato 66,7 g, gordura 16,7 g)
+  E "3 biscoitos (30 g)" vira a medida padrão do alimento
+
+Cenário: Etapas
+  Quando "Marina" toca em "Cadastrar alimento"
+  Então o app pede primeiro nome, marca, categoria e código de barras
+  E depois a porção (padrão de 100 g ou personalizada, com nome e quantidade em g ou mL)
+  E por fim os valores da porção
+
+Cenário: Nome da porção obrigatório na porção personalizada
+  Dado que "Marina" escolheu porção personalizada
+  Quando deixa o nome da porção em branco
+  Então "Próximo" fica desativado

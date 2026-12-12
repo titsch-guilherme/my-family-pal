@@ -3,7 +3,7 @@ id: FL-ALI-ALIMENTO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-07
+atualizado: 2026-12-12
 ---
 
 # fluxos — catalogo-de-alimentos
@@ -55,6 +55,8 @@ atualizado: 2026-12-07
 
 **Pós-condições**
 - Alimento da família criado; se aplicável, sugestão enviada ao catálogo base [sugestão ALI-P-12].
+
+> **Revisão de 2026-12-12 (referência Lifesum, [sugestão ALI-P-28]):** o cadastro passa a ter três etapas, "Informações básicas" (nome, marca, categoria, código de barras) → "Porção" (padrão de 100 g ou personalizada, nome, quantidade em g ou mL) → "Valores" (da porção escolhida, com nutrientes e alérgenos opcionais). Requisitos: RF-ALI-ALIMENTO-011, -012, -016; RF-ALI-RESTRICAO-006.
 
 ### FL-ALI-ALIMENTO-03 — Buscar alimento por nome
 

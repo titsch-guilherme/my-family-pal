@@ -1,0 +1,137 @@
+---
+id: HU-ALI-RESTRICAO
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes]
+afeta: [app-android, app-ios, web-app, servico-alimentacao]
+atualizado: 2026-12-12
+---
+
+# historias-de-usuario — preferencias-e-restricoes
+
+Alergia e intolerância são **dado de saúde**: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Toda a capacidade depende de [sugestão ALI-P-26]. Dietas e alérgenos: `_artefatos/catalogo-de-restricoes-alimentares`.
+
+### RF-ALI-RESTRICAO-001 — Definir a dieta do membro
+
+**Como** membro adulto, **quero** dizer que sou vegetariano, **para** que o cardápio e os avisos considerem isso.
+
+- Origem: referência Lifesum ("Food preferences": Vegan, Vegetarian, Pescatarian); artefato `_artefatos/catalogo-de-restricoes-alimentares`; [sugestão ALI-P-26]. Regras: `RN-ALI-RESTRICAO-001`, `-002`, `-007`. Fluxo: `FL-ALI-RESTRICAO-01`.
+
+```gherkin
+Cenário: Escolher uma dieta
+  Dado que "Marina" não tem dieta definida
+  Quando abre "Dieta e alergias" no perfil, escolhe "Vegetariana" e salva
+  Então a dieta dela passa a ser "Vegetariana"
+
+Cenário: Uma dieta por vez
+  Dado que "Marina" é "Vegetariana"
+  Quando escolhe "Vegana"
+  Então a dieta passa a ser "Vegana" e "Vegetariana" deixa de estar marcada
+
+Cenário: Sem dieta
+  Quando "Marina" escolhe "Sem restrição de dieta" e salva
+  Então ela volta a não ter dieta
+```
+
+### RF-ALI-RESTRICAO-002 — Definir alergias e intolerâncias do membro
+
+**Como** membro adulto, **quero** marcar que sou intolerante à lactose, **para** ser avisado e não receber receitas com leite no cardápio.
+
+- Origem: referência Lifesum ("Allergies": nuts, fish, shellfish, egg, milk, lactose, gluten, wheat); artefato `_artefatos/catalogo-de-restricoes-alimentares` (alérgenos principais dos EUA); [sugestão ALI-P-26]. Regras: `RN-ALI-RESTRICAO-001`, `-002`, `-007`.
+
+```gherkin
+Cenário: Marcar alergias
+  Quando "Guilherme" liga "Intolerância à lactose" e "Alergia a amendoim" e salva
+  Então as duas ficam nas restrições dele
+
+Cenário: Salvar só quando muda
+  Dado que nada mudou na tela
+  Então "Salvar" fica desativado
+
+Cenário: Aviso de saúde
+  Quando "Guilherme" abre "Dieta e alergias" pela primeira vez
+  Então o app avisa que os avisos dependem dos dados dos alimentos e não substituem orientação médica
+```
+
+### RF-ALI-RESTRICAO-003 — Restrições de um dependente
+
+**Como** responsável, **quero** marcar a alergia a amendoim da minha filha, **para** que a família toda planeje sem amendoim nas refeições dela.
+
+- Origem: contexto familiar; `RN-IDF-MEMBRO-005`. Regras: `RN-ALI-RESTRICAO-007`.
+
+```gherkin
+Cenário: Responsável define
+  Dado que "Guilherme" é responsável por "Lia"
+  Quando abre "Dieta e alergias" no perfil da Lia e liga "Alergia a amendoim"
+  Então a alergia fica nas restrições da Lia
+
+Cenário: Membro que não é responsável
+  Dado que "Carlos" é membro adulto sem papel de administrador
+  Então ele vê as alergias da Lia nos avisos do cardápio, mas não as altera
+```
+
+### RF-ALI-RESTRICAO-004 — Cardápio respeita as restrições de quem come
+
+**Como** quem planeja o cardápio, **quero** que o app não proponha receitas que alguém da família não pode comer, **para** não ter que conferir cada refeição.
+
+- Origem: derivado do cardápio único da família; [sugestão ALI-P-26]. Regras: `RN-ALI-RESTRICAO-004`, `-005`; `RN-ALI-CARDAPIO-007`, `-008`.
+
+```gherkin
+Cenário: Receita com alérgeno fica de fora
+  Dado que "Lia" tem alergia a amendoim
+  E a receita "Frango xadrez com amendoim" tem amendoim
+  Quando a família gera o cardápio da semana
+  Então "Frango xadrez com amendoim" não entra em nenhuma refeição
+
+Cenário: Dieta de um membro
+  Dado que "Marina" é vegetariana
+  Quando a família gera o cardápio
+  Então todas as refeições do cardápio são compatíveis com a dieta vegetariana
+
+Cenário: Poucas receitas compatíveis
+  Dado que as restrições deixam menos receitas compatíveis do que o cardápio precisa
+  Quando a família gera o cardápio
+  Então o app gera o que dá e avisa "Poucas receitas compatíveis com as restrições da família" (RN-ALI-CARDAPIO-007)
+  E lista as restrições que mais limitaram
+
+Cenário: Troca manual de receita
+  Dado um cardápio gerado
+  Quando alguém troca uma receita por outra que tem amendoim
+  Então o app avisa que "Lia" tem alergia a amendoim e pede confirmação antes de trocar
+```
+
+### RF-ALI-RESTRICAO-005 — Avisos de restrição no alimento, na receita e no diário
+
+**Como** membro, **quero** ver o aviso quando um alimento tem algo que eu não posso comer, **para** decidir antes de usar.
+
+- Origem: derivado. Regras: `RN-ALI-RESTRICAO-003`, `-006`; `RN-ALI-DIARIO-012`.
+
+```gherkin
+Cenário: Detalhe do alimento
+  Dado que "Guilherme" é intolerante à lactose
+  Quando abre o detalhe de "Iogurte natural integral", marcado com leite
+  Então vê o aviso "Contém leite: atenção à intolerância à lactose de Guilherme"
+
+Cenário: Receita
+  Quando "Guilherme" abre uma receita com um ingrediente marcado com leite
+  Então a receita mostra o aviso com o ingrediente e o membro afetado
+
+Cenário: Alimento sem informação
+  Dado um alimento da família sem alérgenos informados
+  Então o detalhe mostra "Alérgenos não informados" e nenhum aviso
+```
+
+### RF-ALI-RESTRICAO-006 — Marcar alérgenos e dietas de um alimento da família
+
+**Como** membro adulto, **quero** marcar que o pão da padaria tem trigo e ovo, **para** que os avisos e o cardápio funcionem com os alimentos que cadastro.
+
+- Origem: derivado. Regras: `RN-ALI-RESTRICAO-003`, `-006`; `RN-ALI-ALIMENTO-005`.
+
+```gherkin
+Cenário: Marcar ao cadastrar
+  Quando "Marina" cadastra "Pão da padaria" e marca "Trigo" e "Ovo"
+  Então o alimento guarda os dois alérgenos
+
+Cenário: Alimento do catálogo base
+  Dado um item do catálogo base com alérgenos informados pela fonte
+  Quando é adicionado ao catálogo da família
+  Então os alérgenos são copiados com os valores (RN-ALI-ALIMENTO-003)

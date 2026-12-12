@@ -1,0 +1,177 @@
+{
+  "$schema": "./catalogo-de-objetivos-nutricionais.schema.json",
+  "id": "ART-OBJETIVOS-NUTRICIONAIS",
+  "version": "2026-12-12",
+  "locales": [
+    "pt-BR",
+    "en-US"
+  ],
+  "goals": [
+    {
+      "id": "lose-weight",
+      "name": {
+        "pt-BR": "Perder peso",
+        "en-US": "Lose weight"
+      },
+      "description": {
+        "pt-BR": "Comer um pouco menos do que gasta, no ritmo escolhido.",
+        "en-US": "Eat a little less than you burn, at the pace you choose."
+      },
+      "direction": -1,
+      "paces": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "recommendedPace": 0.5,
+      "macroSplit": {
+        "carbohydrate": 45,
+        "protein": 25,
+        "fat": 30
+      }
+    },
+    {
+      "id": "maintain-weight",
+      "name": {
+        "pt-BR": "Manter peso",
+        "en-US": "Maintain weight"
+      },
+      "description": {
+        "pt-BR": "Comer o que gasta.",
+        "en-US": "Eat what you burn."
+      },
+      "direction": 0,
+      "paces": [],
+      "recommendedPace": null,
+      "macroSplit": {
+        "carbohydrate": 50,
+        "protein": 20,
+        "fat": 30
+      }
+    },
+    {
+      "id": "gain-weight",
+      "name": {
+        "pt-BR": "Ganhar peso",
+        "en-US": "Gain weight"
+      },
+      "description": {
+        "pt-BR": "Comer um pouco mais do que gasta, com mais proteína.",
+        "en-US": "Eat a little more than you burn, with more protein."
+      },
+      "direction": 1,
+      "paces": [
+        0.25,
+        0.5
+      ],
+      "recommendedPace": 0.25,
+      "macroSplit": {
+        "carbohydrate": 45,
+        "protein": 25,
+        "fat": 30
+      }
+    }
+  ],
+  "activityLevels": [
+    {
+      "id": "sedentary",
+      "factor": 1.2,
+      "name": {
+        "pt-BR": "Sedentário",
+        "en-US": "Sedentary"
+      },
+      "description": {
+        "pt-BR": "Pouco ou nenhum exercício.",
+        "en-US": "Little or no exercise."
+      }
+    },
+    {
+      "id": "light",
+      "factor": 1.375,
+      "name": {
+        "pt-BR": "Leve",
+        "en-US": "Light"
+      },
+      "description": {
+        "pt-BR": "Exercício leve 1 a 3 dias por semana.",
+        "en-US": "Light exercise 1 to 3 days a week."
+      }
+    },
+    {
+      "id": "moderate",
+      "factor": 1.55,
+      "name": {
+        "pt-BR": "Moderado",
+        "en-US": "Moderate"
+      },
+      "description": {
+        "pt-BR": "Exercício moderado 3 a 5 dias por semana.",
+        "en-US": "Moderate exercise 3 to 5 days a week."
+      }
+    },
+    {
+      "id": "active",
+      "factor": 1.725,
+      "name": {
+        "pt-BR": "Ativo",
+        "en-US": "Active"
+      },
+      "description": {
+        "pt-BR": "Exercício intenso 6 a 7 dias por semana.",
+        "en-US": "Hard exercise 6 to 7 days a week."
+      }
+    },
+    {
+      "id": "very-active",
+      "factor": 1.9,
+      "name": {
+        "pt-BR": "Muito ativo",
+        "en-US": "Very active"
+      },
+      "description": {
+        "pt-BR": "Trabalho físico ou treino duas vezes por dia.",
+        "en-US": "Physical job or training twice a day."
+      }
+    }
+  ],
+  "formula": {
+    "id": "mifflin-st-jeor",
+    "weightFactor": 10,
+    "heightFactor": 6.25,
+    "ageFactor": -5,
+    "sexConstant": {
+      "male": 5,
+      "female": -161
+    },
+    "kcalPerKg": 7700,
+    "roundTo": 10
+  },
+  "minimumDailyKcal": {
+    "male": 1500,
+    "female": 1200
+  },
+  "calorieGoalLimits": {
+    "min": 800,
+    "max": 6000
+  },
+  "staleWeightDeltaKg": 2,
+  "mealDistribution": {
+    "tolerancePoints": 5,
+    "withoutLateNightSnack": {
+      "breakfast": 25,
+      "lunch": 35,
+      "afternoon-snack": 10,
+      "dinner": 30,
+      "late-night-snack": 0
+    },
+    "withLateNightSnack": {
+      "breakfast": 25,
+      "lunch": 30,
+      "afternoon-snack": 10,
+      "dinner": 25,
+      "late-night-snack": 10
+    }
+  },
+  "mealsSource": "RN-INI-RESUMO-003"
+}

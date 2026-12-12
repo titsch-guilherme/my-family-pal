@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/schemas/catalogo-de-nutrientes.schema.json",
+  "title": "Nutrients catalog (ART-NUTRIENTES)",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "locales",
+    "units",
+    "nutrients",
+    "energyFactors"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "const": "ART-NUTRIENTES"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "pt-BR",
+          "en-US"
+        ]
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "symbol"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "kcal",
+              "g",
+              "mg"
+            ]
+          },
+          "symbol": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "nutrients": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nutrient"
+      }
+    },
+    "energyFactors": {
+      "type": "object",
+      "required": [
+        "carbohydrate",
+        "protein",
+        "fat"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "carbohydrate": {
+          "type": "number"
+        },
+        "protein": {
+          "type": "number"
+        },
+        "fat": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "localizedText": {
+      "type": "object",
+      "required": [
+        "pt-BR",
+        "en-US"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pt-BR": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "en-US": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "nutrient": {
+      "type": "object",
+      "required": [
+        "id",
+        "parent",
+        "unit",
+        "name",
+        "core",
+        "order",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "parent": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unit": {
+          "enum": [
+            "kcal",
+            "g",
+            "mg"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "core": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "active",
+            "inactive"
+          ]
+        }
+      }
+    }
+  }
+}

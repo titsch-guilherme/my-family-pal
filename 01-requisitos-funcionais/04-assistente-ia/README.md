@@ -47,6 +47,7 @@ Papéis e matriz de permissões: `01-requisitos-funcionais/01-identidade-e-famil
 | [catalogo-de-ferramentas](capacidades/catalogo-de-ferramentas/README.md) | Regras do catálogo e lista de ferramentas por módulo (identidade completo; alimentação e saúde como placeholders) | `RF-IA-FERRAMENTAS-001` a `RF-IA-FERRAMENTAS-006` |
 | [confirmacoes-e-limites](capacidades/confirmacoes-e-limites/README.md) | Agir com as capacidades do usuário, autorização, confirmação, dependentes, auditoria, injeção de instruções | `RF-IA-LIMITES-001` a `RF-IA-LIMITES-012` |
 | [planos-de-treino](capacidades/planos-de-treino/README.md) | Sugerir e montar planos de treino a pedido, com revisão e confirmação (decidido em 2026-12-09, `SAU-P-14`) | `RF-IA-PLANOS-001` |
+| [registro-alimentar](capacidades/registro-alimentar/README.md) | Registrar no diário alimentar o que a pessoa conta que comeu, com cartão de confirmação (proposto em 2026-12-12, referência Lifesum; [sugestão ALI-P-33]) | `RF-IA-REGISTRO-001` |
 
 ## Dependências
 

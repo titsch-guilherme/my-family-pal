@@ -1,0 +1,327 @@
+---
+id: HU-ALI-DIARIO
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
+afeta: [app-android, app-ios, web-app, servico-alimentacao]
+atualizado: 2026-12-12
+---
+
+# historias-de-usuario — diario-alimentar
+
+Todos os requisitos tratam **dado de saúde** (e de dependente): ver `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Os nomes das refeições seguem `RN-INI-RESUMO-003`. Toda a capacidade depende de [sugestão ALI-P-21].
+
+### RF-ALI-DIARIO-001 — Ver o diário do dia
+
+**Como** membro, **quero** ver o que comi hoje em cada refeição e quanto falta para a minha meta, **para** decidir o que comer no resto do dia.
+
+- Origem: referência Lifesum (diário); [sugestão ALI-P-21]. Regras: `RN-ALI-DIARIO-001` a `-004`. Fluxo: `FL-ALI-DIARIO-01`.
+
+```gherkin
+Cenário: Dia com registros e meta completa
+  Dado que "Marina" tem a meta de 1.800 kcal com proteína 110 g, carboidrato 200 g e gordura 62 g
+  E registrou hoje 420 kcal no café da manhã e 650 kcal no almoço
+  Quando abre o diário de hoje
+  Então vê "Consumido 1.070 kcal" e "Restam 730 kcal"
+  E vê, para cada macro, os gramas consumidos sobre a meta
+  E vê as refeições "Café da manhã", "Almoço", "Lanche da tarde", "Jantar" e "Lanche da noite", cada uma com os itens e o total em kcal
+
+Cenário: Acima da meta
+  Dado que "Marina" já registrou 1.950 kcal hoje
+  Quando abre o diário
+  Então vê "150 kcal acima da meta" no lugar de "Restam"
+
+Cenário: Membro sem meta
+  Dado que "Carlos" não tem meta de macros
+  Quando abre o diário de hoje
+  Então vê só os totais consumidos, sem "Restam"
+  E vê o atalho "Definir meta"
+
+Cenário: Dia vazio
+  Dado que "Marina" não registrou nada hoje
+  Quando abre o diário
+  Então cada refeição mostra "Adicionar" e o total do dia é 0 kcal
+```
+
+### RF-ALI-DIARIO-002 — Navegar entre dias
+
+**Como** membro, **quero** voltar a dias anteriores, **para** registrar o que esqueci ou conferir o que comi.
+
+- Origem: referência Lifesum (setas e calendário no topo do diário); [sugestão ALI-P-31]. Regras: `RN-ALI-DIARIO-005`.
+
+```gherkin
+Cenário: Dia anterior pelas setas
+  Dado que "Marina" está no diário de hoje
+  Quando toca na seta para trás
+  Então vê o diário de ontem, com o título "Ontem"
+
+Cenário: Escolher a data no calendário
+  Quando toca na data no topo e escolhe um dia do mês passado
+  Então vê o diário daquele dia
+  E o botão "Hoje" volta para o dia atual
+
+Cenário: Dia futuro não é aceito
+  Dado que "Marina" está no diário de hoje
+  Então a seta para frente fica desativada
+  E o calendário não deixa escolher datas depois de hoje
+  E o app explica que o planejamento dos próximos dias fica no cardápio [sugestão ALI-P-31]
+```
+
+### RF-ALI-DIARIO-003 — Registrar um alimento numa refeição
+
+**Como** membro, **quero** registrar um alimento com a quantidade que comi, **para** que o diário some as calorias e os macros.
+
+- Origem: referência Lifesum (detalhe do alimento com quantidade, medida, refeição e "Track"); [sugestão ALI-P-21]. Regras: `RN-ALI-DIARIO-001`, `-002`, `-006`, `-012`; `RN-ALI-ALIMENTO-013`. Fluxo: `FL-ALI-DIARIO-01`.
+
+```gherkin
+Cenário: Registro com a medida do alimento
+  Dado que são 8h e "Marina" está no diário de hoje
+  Quando busca "pão italiano", abre o alimento e informa 2 "fatias"
+  Então o app já mostra a refeição "Café da manhã" escolhida pela janela do horário
+  E mostra as calorias e os macros de 2 fatias, atualizados enquanto ela muda a quantidade
+  Quando toca em "Registrar"
+  Então o item entra no café da manhã de hoje e o total do dia é recalculado
+
+Cenário: Trocar a medida
+  Dado o detalhe de um alimento com as medidas "fatia" e "gramas"
+  Quando "Marina" escolhe "gramas" em "Quanto?" e informa 80
+  Então as calorias passam a ser as de 80 g
+
+Cenário: Escolher outra refeição
+  Quando "Marina" troca a refeição para "Lanche da tarde" antes de registrar
+  Então o item entra no lanche da tarde
+
+Cenário: Quantidade inválida
+  Quando informa 0 ou deixa a quantidade em branco
+  Então "Registrar" fica desativado
+
+Cenário: Alimento com restrição do membro
+  Dado que "Lia" tem alergia a amendoim
+  Quando o responsável registra para ela um alimento marcado com amendoim
+  Então o app mostra o aviso "Contém amendoim, que está nas alergias de Lia"
+  E deixa registrar mesmo assim (RN-ALI-DIARIO-012)
+```
+
+### RF-ALI-DIARIO-004 — Registrar pelo leitor de código de barras
+
+**Como** membro, **quero** ler o código da embalagem a partir do diário, **para** registrar um produto sem digitar o nome.
+
+- Origem: referência Lifesum (leitor com "Scan barcode here", digitar o código, lanterna); `RF-ALI-ALIMENTO-002` e `-008`. Regras: `RN-ALI-ALIMENTO-006`, `-008`; `RN-ALI-DIARIO-006`.
+
+```gherkin
+Cenário: Produto encontrado
+  Dado que "Marina" está registrando no jantar
+  Quando toca em "Ler código" e aponta a câmera para o código de um produto do catálogo
+  Então o app abre o detalhe do produto já com a refeição "Jantar"
+  E ela registra com "Registrar"
+
+Cenário: Pouca luz
+  Quando o ambiente está escuro
+  Então o leitor oferece ligar a lanterna
+
+Cenário: Digitar o código
+  Quando "Marina" toca em "Digitar o código" e informa o número
+  Então o app procura o produto como na leitura pela câmera
+
+Cenário: Produto não encontrado
+  Quando o código não existe nos catálogos
+  Então o app oferece "Cadastrar este produto" com o código preenchido (RF-ALI-ALIMENTO-008)
+  E, depois de cadastrado, volta para registrar o produto na refeição
+
+Cenário: Dependente com conta
+  Dado que "Theo" é dependente com conta vinculada
+  Quando lê um código no próprio diário
+  Então o app registra o produto encontrado
+  E, se o produto não existe, explica que só um adulto cadastra alimentos
+```
+
+### RF-ALI-DIARIO-005 — Registrar uma receita da família
+
+**Como** membro, **quero** registrar uma receita da família pelo número de porções, **para** não registrar ingrediente por ingrediente.
+
+- Origem: referência Lifesum (refeição salva com "1 Serving" e "Track"). Regras: `RN-ALI-DIARIO-001`, `-006`; `RN-ALI-RECEITA-004`.
+
+```gherkin
+Cenário: Registrar porções de uma receita
+  Dado a receita "Strogonoff leve de frango" com 520 kcal por porção
+  Quando "Guilherme" a registra no almoço com 1,5 porção
+  Então o almoço ganha "Strogonoff leve de frango · 1,5 porção · 780 kcal"
+
+Cenário: A receita muda depois
+  Dado que "Guilherme" registrou a receita ontem
+  Quando alguém edita a receita hoje
+  Então o registro de ontem mantém os valores do momento em que foi feito (RN-ALI-DIARIO-001)
+```
+
+### RF-ALI-DIARIO-006 — Registrar a refeição planejada no cardápio ("Comi o planejado")
+
+**Como** membro, **quero** confirmar com um toque que comi o que estava no cardápio, **para** registrar a refeição da família sem procurar cada receita.
+
+- Origem: derivado do cardápio único da família (`RF-ALI-CARDAPIO-011`); não existe no Lifesum, que não planeja para a família. Regras: `RN-ALI-DIARIO-007`; `RN-ALI-CARDAPIO-004`.
+
+```gherkin
+Cenário: Comi o planejado
+  Dado que o cardápio de hoje tem no jantar "Frango ao curry com arroz integral"
+  E a porção de "Guilherme" nessa refeição é 1,25
+  Quando "Guilherme" toca em "Comi o planejado" no jantar do diário
+  Então o jantar ganha a receita com 1,25 porção e a marca "do cardápio"
+
+Cenário: Comi diferente
+  Quando "Guilherme" toca em "Comi o planejado" e depois muda a porção para 1
+  Então o registro fica com 1 porção e continua com a marca "do cardápio"
+
+Cenário: Sem cardápio para a refeição
+  Dado que o cardápio de hoje não tem almoço
+  Então o almoço do diário não mostra "Comi o planejado"
+
+Cenário: Membro sem meta
+  Dado que "Carlos" não tem meta e o jantar planejado é "Frango ao curry com arroz integral"
+  Quando toca em "Comi o planejado"
+  Então o registro usa 1 porção (RN-ALI-MACRO-005)
+```
+
+### RF-ALI-DIARIO-007 — Registrar calorias rápidas
+
+**Como** membro, **quero** registrar só as calorias de algo que comi fora, **para** não deixar o dia incompleto quando não acho o alimento.
+
+- Origem: derivado. Regras: `RN-ALI-DIARIO-011`.
+
+```gherkin
+Cenário: Calorias rápidas
+  Quando "Marina" escolhe "Calorias rápidas" no lanche da tarde e informa 250 kcal com a descrição "Café na padaria"
+  Então o lanche da tarde ganha "Café na padaria · 250 kcal" sem macros
+
+Cenário: Com macros
+  Quando informa 250 kcal e proteína 8 g
+  Então o item soma 8 g de proteína ao dia
+
+Cenário: Valor fora do limite
+  Quando informa 0 kcal ou mais de 5.000 kcal
+  Então o app não registra e indica o limite
+```
+
+### RF-ALI-DIARIO-008 — Editar e remover um registro
+
+**Como** membro, **quero** corrigir a quantidade, a refeição ou apagar um item, **para** que o diário fique certo.
+
+- Origem: referência Lifesum. Regras: `RN-ALI-DIARIO-006`, `-008`.
+
+```gherkin
+Cenário: Editar a quantidade
+  Dado o item "Pão italiano · 2 fatias" no café da manhã
+  Quando "Marina" muda para 1 fatia e salva
+  Então o item e o total do dia são recalculados
+
+Cenário: Mover para outra refeição
+  Quando "Marina" muda a refeição do item para "Lanche da tarde"
+  Então o item sai do café da manhã e entra no lanche da tarde
+
+Cenário: Remover
+  Quando "Marina" remove o item
+  Então o item some sem pedir confirmação e o app oferece "Desfazer" por alguns segundos
+```
+
+### RF-ALI-DIARIO-009 — Favoritos e recentes
+
+**Como** membro, **quero** achar rápido o que eu como sempre, **para** registrar em poucos toques.
+
+- Origem: referência Lifesum (coração no detalhe do alimento). Regras: `RN-ALI-DIARIO-009`.
+
+```gherkin
+Cenário: Marcar favorito
+  Quando "Marina" toca no coração no detalhe de "Iogurte natural integral"
+  Então o alimento entra nos favoritos dela
+  E aparece na aba "Favoritos" ao registrar
+
+Cenário: Recentes
+  Dado que "Marina" registrou "Banana" ontem
+  Quando abre "Adicionar" em qualquer refeição
+  Então "Banana" aparece em "Recentes" com a última quantidade usada
+
+Cenário: Favoritos são de cada membro
+  Dado que "Marina" favoritou o iogurte
+  Então o iogurte não aparece nos favoritos de "Guilherme"
+```
+
+### RF-ALI-DIARIO-010 — Copiar uma refeição de outro dia
+
+**Como** membro, **quero** repetir o café da manhã de ontem, **para** não registrar tudo de novo.
+
+- Origem: derivado (comer o mesmo café da manhã é comum). Regras: `RN-ALI-DIARIO-010`.
+
+```gherkin
+Cenário: Copiar o café da manhã de ontem
+  Dado que ontem "Marina" registrou iogurte e banana no café da manhã
+  Quando, no café da manhã de hoje, escolhe "Copiar de outro dia" e "Ontem"
+  Então os dois itens entram no café da manhã de hoje com as mesmas quantidades
+
+Cenário: Refeição de destino já tem itens
+  Dado que o café da manhã de hoje já tem um item
+  Quando copia o de ontem
+  Então os itens copiados se somam aos que já estavam
+```
+
+### RF-ALI-DIARIO-011 — Diário de outro membro (adulto e dependente)
+
+**Como** responsável, **quero** registrar o que o meu filho comeu, **para** acompanhar a alimentação dele; **como** adulto, **quero** ver o diário do meu cônjuge, **para** planejar juntos.
+
+- Origem: contexto familiar; regra de adultos (decidido em 2026-12-07: adultos veem e editam as informações uns dos outros) aplicada ao diário [sugestão ALI-P-22]. Regras: `RN-ALI-DIARIO-008`; `RN-IDF-MEMBRO-005`, `-012`.
+
+```gherkin
+Cenário: Responsável registra para o dependente
+  Dado que "Guilherme" é responsável por "Lia"
+  Quando troca o membro do diário para "Lia" e registra o almoço dela
+  Então o item entra no diário da Lia com o autor "Guilherme"
+
+Cenário: Adulto vê o diário de outro adulto
+  Dado que "Marina" e "Guilherme" são adultos da mesma família
+  Quando "Guilherme" escolhe "Marina" no seletor de membro do diário
+  Então vê e pode editar o diário dela
+
+Cenário: Dependente com conta vê só o próprio
+  Dado que "Theo" é dependente com conta vinculada
+  Então o seletor de membro do diário não aparece para ele
+  E ele registra e edita só o próprio diário
+
+Cenário: Membro adulto que não é responsável
+  Dado que "Carlos" é membro adulto sem papel de administrador
+  Então "Lia" não aparece no seletor de membro do diário dele
+```
+
+### RF-ALI-DIARIO-012 — Nutrientes do dia
+
+**Como** membro, **quero** ver fibras, açúcares e sódio do que comi no dia, **para** acompanhar mais do que calorias.
+
+- Origem: referência Lifesum (informação nutricional do alimento e da refeição); artefato `_artefatos/catalogo-de-nutrientes`; [sugestão ALI-P-27]. Regras: `RN-ALI-DIARIO-013`; `RN-ALI-ALIMENTO-014`.
+
+```gherkin
+Cenário: Nutrientes somados
+  Dado que os alimentos registrados hoje têm fibras e sódio informados
+  Quando "Marina" abre "Nutrientes do dia"
+  Então vê a soma de cada nutriente do catálogo, na ordem do catálogo
+
+Cenário: Nutriente com dado parcial
+  Dado que um dos itens de hoje não informa sódio
+  Então o sódio aparece com a nota "Parcial: 1 item sem este dado"
+```
+
+### RF-ALI-DIARIO-013 — Faixa recomendada de calorias por refeição
+
+**Como** membro com meta de calorias, **quero** ver quanto é razoável comer em cada refeição, **para** distribuir a meta ao longo do dia.
+
+- Origem: referência Lifesum ("Recommended … kcal" em cada refeição); artefato `_artefatos/catalogo-de-objetivos-nutricionais`; [sugestão ALI-P-29]. Regras: `RN-ALI-DIARIO-004`.
+
+```gherkin
+Cenário: Faixa no jantar
+  Dado que "Marina" tem meta de 1.800 kcal e o jantar recebe 30% da meta, com tolerância de 5 pontos
+  Quando abre o diário
+  Então o jantar mostra "Recomendado 450 a 630 kcal"
+
+Cenário: Lanche da noite desligado
+  Dado que a família não usa o lanche da noite no cardápio
+  Então o lanche da noite do diário não mostra faixa
+  E a participação dele é distribuída entre as outras refeições (RN-ALI-DIARIO-004)
+
+Cenário: Sem meta de calorias
+  Dado que "Carlos" não tem meta completa
+  Então nenhuma refeição mostra faixa recomendada
+```

@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/schemas/catalogo-de-objetivos-nutricionais.schema.json",
+  "title": "Nutrition goals catalog (ART-OBJETIVOS-NUTRICIONAIS)",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "locales",
+    "goals",
+    "activityLevels",
+    "formula",
+    "minimumDailyKcal",
+    "calorieGoalLimits",
+    "staleWeightDeltaKg",
+    "mealDistribution",
+    "mealsSource"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "const": "ART-OBJETIVOS-NUTRICIONAIS"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "pt-BR",
+          "en-US"
+        ]
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "direction",
+          "paces",
+          "recommendedPace",
+          "macroSplit"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "lose-weight",
+              "maintain-weight",
+              "gain-weight"
+            ]
+          },
+          "name": {
+            "$ref": "#/$defs/localizedText"
+          },
+          "description": {
+            "$ref": "#/$defs/localizedText"
+          },
+          "direction": {
+            "enum": [
+              -1,
+              0,
+              1
+            ]
+          },
+          "paces": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          },
+          "recommendedPace": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "macroSplit": {
+            "$ref": "#/$defs/split"
+          }
+        }
+      }
+    },
+    "activityLevels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "factor",
+          "name",
+          "description"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "factor": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 2.5
+          },
+          "name": {
+            "$ref": "#/$defs/localizedText"
+          },
+          "description": {
+            "$ref": "#/$defs/localizedText"
+          }
+        }
+      }
+    },
+    "formula": {
+      "type": "object",
+      "required": [
+        "id",
+        "weightFactor",
+        "heightFactor",
+        "ageFactor",
+        "sexConstant",
+        "kcalPerKg",
+        "roundTo"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "const": "mifflin-st-jeor"
+        },
+        "weightFactor": {
+          "type": "number"
+        },
+        "heightFactor": {
+          "type": "number"
+        },
+        "ageFactor": {
+          "type": "number"
+        },
+        "sexConstant": {
+          "type": "object",
+          "required": [
+            "male",
+            "female"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "male": {
+              "type": "number"
+            },
+            "female": {
+              "type": "number"
+            }
+          }
+        },
+        "kcalPerKg": {
+          "type": "number"
+        },
+        "roundTo": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "minimumDailyKcal": {
+      "type": "object",
+      "required": [
+        "male",
+        "female"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "male": {
+          "type": "integer"
+        },
+        "female": {
+          "type": "integer"
+        }
+      }
+    },
+    "calorieGoalLimits": {
+      "type": "object",
+      "required": [
+        "min",
+        "max"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "type": "integer"
+        },
+        "max": {
+          "type": "integer"
+        }
+      }
+    },
+    "staleWeightDeltaKg": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "mealDistribution": {
+      "type": "object",
+      "required": [
+        "tolerancePoints",
+        "withoutLateNightSnack",
+        "withLateNightSnack"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tolerancePoints": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50
+        },
+        "withoutLateNightSnack": {
+          "$ref": "#/$defs/meals"
+        },
+        "withLateNightSnack": {
+          "$ref": "#/$defs/meals"
+        }
+      }
+    },
+    "mealsSource": {
+      "const": "RN-INI-RESUMO-003"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "localizedText": {
+      "type": "object",
+      "required": [
+        "pt-BR",
+        "en-US"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pt-BR": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "en-US": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "split": {
+      "type": "object",
+      "required": [
+        "carbohydrate",
+        "protein",
+        "fat"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "carbohydrate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "protein": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "fat": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "meals": {
+      "type": "object",
+      "required": [
+        "breakfast",
+        "lunch",
+        "afternoon-snack",
+        "dinner",
+        "late-night-snack"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "breakfast": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "lunch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "afternoon-snack": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "dinner": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "late-night-snack": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    }
+  }
+}
