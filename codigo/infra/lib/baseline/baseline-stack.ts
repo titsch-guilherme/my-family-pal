@@ -23,18 +23,34 @@ export interface BaselineProps {
 
 /** Sets the account-level S3 Block Public Access (no CloudFormation resource exists for it). */
 const BLOCK_PUBLIC_ACCESS_CODE = `
-import boto3, cfnresponse
+import json, urllib.request
+import boto3
+
+def respond(event, context, status, reason=''):
+    body = json.dumps({
+        'Status': status,
+        'Reason': (reason or 'See CloudWatch log stream ' + context.log_stream_name)[:900],
+        'PhysicalResourceId': 'account-public-access-block',
+        'StackId': event['StackId'],
+        'RequestId': event['RequestId'],
+        'LogicalResourceId': event['LogicalResourceId'],
+    }).encode()
+    request = urllib.request.Request(event['ResponseURL'], data=body, method='PUT',
+                                     headers={'Content-Type': '', 'Content-Length': str(len(body))})
+    urllib.request.urlopen(request, timeout=10).read()
+
 def handler(event, context):
+    print(json.dumps({k: event.get(k) for k in ('RequestType', 'LogicalResourceId', 'StackId')}))
     try:
         if event['RequestType'] != 'Delete':
             boto3.client('s3control').put_public_access_block(
                 AccountId=event['ResourceProperties']['AccountId'],
                 PublicAccessBlockConfiguration={'BlockPublicAcls': True, 'IgnorePublicAcls': True,
                                                 'BlockPublicPolicy': True, 'RestrictPublicBuckets': True})
-        cfnresponse.send(event, context, cfnresponse.SUCCESS, {}, 'account-public-access-block')
+        respond(event, context, 'SUCCESS')
     except Exception as error:
         print(error)
-        cfnresponse.send(event, context, cfnresponse.FAILED, {}, 'account-public-access-block')
+        respond(event, context, 'FAILED', str(error))
 `;
 
 export class BaselineStack extends Stack {
@@ -54,7 +70,7 @@ export class BaselineStack extends Stack {
     });
 
     const bpaRole = new iam.Role(this, 'PublicAccessBlockRole', {
-      roleName: 'mfp-org-public-access-block',
+      roleName: 'mfp-org-account-bpa',
       assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
       managedPolicies: [iam.ManagedPolicy.fromAwsManagedPolicyName('service-role/AWSLambdaBasicExecutionRole')],
       inlinePolicies: {
@@ -64,7 +80,7 @@ export class BaselineStack extends Stack {
       },
     });
     const bpaFunction = new lambda.CfnFunction(this, 'PublicAccessBlockFunction', {
-      functionName: 'mfp-org-public-access-block',
+      functionName: 'mfp-org-account-bpa',
       runtime: 'python3.13',
       handler: 'index.handler',
       timeout: 30,
