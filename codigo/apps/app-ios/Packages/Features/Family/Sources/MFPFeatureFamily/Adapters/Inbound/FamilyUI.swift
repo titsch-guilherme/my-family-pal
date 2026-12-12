@@ -205,7 +205,8 @@ struct StatusBadge: View {
 }
 
 /// Dados e conexão acima do conteúdo (protótipo DadosEConexao, RF-APP-DADOS-001 a -003): a faixa de 4 pt do indicador
-/// discreto enquanto atualiza, o aviso sem conexão com a hora dos dados e o anúncio "Atualizado" ao terminar.
+/// discreto enquanto atualiza, o aviso sem conexão com a hora dos dados, a ação "Atualizar" do VoiceOver e o anúncio
+/// "Atualizado" ao terminar.
 struct DataStatus: ViewModifier {
     let model: FamilyActionModel
     let hasData: Bool
@@ -226,6 +227,8 @@ struct DataStatus: ViewModifier {
                 }
                 .background(MfpColor.bgApp)
             }
+            // Leitor de tela: "Atualizar" sem o gesto de puxar (RF-APP-DADOS-002 C03).
+            .accessibilityAction(named: Text(T.dataRefresh)) { Task { await model.userRefresh() } }
             .onChange(of: model.refreshedCount) { _, _ in
                 AccessibilityNotification.Announcement(T.dataRefreshed).post()
             }

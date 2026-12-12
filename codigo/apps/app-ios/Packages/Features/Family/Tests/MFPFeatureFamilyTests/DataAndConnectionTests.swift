@@ -53,7 +53,7 @@ struct DataWorld {
 
     // MARK: RF-APP-DADOS-002
 
-    @Test("[RF-APP-DADOS-002] C01 e C04 puxar busca de novo e conta o fim para o anúncio \"Atualizado\"")
+    @Test("[RF-APP-DADOS-002] C01 e C04 puxar busca de novo; C03 a ação Atualizar do VoiceOver usa o mesmo caminho e conta o fim para o anúncio \"Atualizado\"")
     func pullRefreshes() async {
         let d = DataWorld()
         let model = d.list()

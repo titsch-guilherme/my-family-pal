@@ -127,9 +127,10 @@ import Testing
 
     @Test("[RF-APP-NAV-010] C08 a ordem é de cada membro: a de um não muda a de outro")
     func orderPerMember() {
-        let guilherme = router(), jessica = router()
-        guilherme.saveNavigationOrder([.home, .assistant, .nutrition, .health, .family])
-        #expect(jessica.navigationOrder == Tab.defaultOrder)
+        let r = router()
+        r.saveNavigationOrder([.home, .assistant, .nutrition, .health, .family]) // Guilherme
+        r.sessionEnded() // ele sai; a Jessica entra no mesmo aparelho
+        #expect(r.navigationOrder == Tab.defaultOrder)
     }
 
     @Test("[RF-APP-NAV-010] C05 destino atual dentro de Mais: Mais aparece como atual")

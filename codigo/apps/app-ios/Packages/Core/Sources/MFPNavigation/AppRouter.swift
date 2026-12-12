@@ -99,8 +99,11 @@ public final class AppRouter: Navigator {
     }
 
     /// Sessão encerrada (sair, excluir conta): volta à introdução; um convite aberto continua na frente.
+    /// A ordem dos destinos é de cada membro (RN-APP-NAV-013) e, sem o endpoint de preferências, fica só no aparelho:
+    /// a sessão encerrada a apaga, para quem entrar depois não herdar a de outro membro (DEC-034).
     public func sessionEnded() {
         familyPath = []
+        saveNavigationOrder(nil)
         go(to: .intro)
     }
 }

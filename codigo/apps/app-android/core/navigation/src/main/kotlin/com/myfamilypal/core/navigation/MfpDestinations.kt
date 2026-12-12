@@ -79,6 +79,9 @@ enum class MfpDestination {
         }
 
         /** RN-APP-NAV-002: até cinco itens mostram todos; com mais, os quatro primeiros e "Mais". A gaveta lista todos. */
+        /** RF-APP-NAV-010 C05: destino aberto pelo "Mais" marca o "Mais" como atual na barra (`null` = "Mais"). */
+        fun <T> barCurrent(current: T, ordered: List<T>, max: Int = MAX_BAR_ITEMS): T? = if (current in arrange(ordered, max).more) null else current
+
         fun <T> arrange(ordered: List<T>, max: Int = MAX_BAR_ITEMS): Arranged<T> =
             if (ordered.size <= max) Arranged(ordered, emptyList(), ordered) else Arranged(ordered.take(max - 1), ordered.drop(max - 1), ordered)
     }
