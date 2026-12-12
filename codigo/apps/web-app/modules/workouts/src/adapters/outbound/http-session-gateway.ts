@@ -1,9 +1,238 @@
-// HTTP adapter of SessionGateway (owned by the execucao-de-treino capability).
+// HTTP adapter of SessionGateway (health service, @mfp/contracts health): QRY-GetActiveWorkoutSession,
+// CMD-StartWorkoutSession, CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, CMD-FinishWorkoutSession,
+// CMD-DiscardWorkoutSession, QRY-GetExerciseHistory, QRY-SearchExercises, QRY-GetExercise and QRY-ListPersonalRecords
+// (what the screen needs from the library). The exercise on screen and the rest are device state (localStorage):
+// the contract does not carry them (RF-SAU-EXECUCAO-009).
 
-import type { HttpClient } from '@mfp/web-networking';
-import type { SessionGateway } from '../../domain/session-gateway.ts';
+import { command, query, type HttpClient } from '@mfp/web-networking';
+import type { Call } from '../../domain/household-gateway.ts';
+import type { ActiveSession, FinishResult, PreviousBest, SessionExercise, SessionSet } from '../../domain/session.ts';
+import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
+import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord } from '../../domain/workouts.ts';
 import type { HttpHousehold } from './http-household.ts';
 
-export function createHttpSessionGateway(_http: HttpClient, _household: HttpHousehold): SessionGateway {
-  return {};
+interface WireSet extends SessionSet {
+  readonly setIndex: number;
+}
+interface WireExercise {
+  readonly exerciseId: string;
+  readonly exerciseName?: string;
+  readonly sets: ReadonlyArray<WireSet>;
+  readonly restSeconds?: number;
+  readonly supersetGroup?: number | null;
+  readonly note?: string;
+  readonly skipped?: boolean;
+}
+interface WireSession {
+  readonly sessionId: string;
+  readonly memberId: string;
+  readonly workoutId: string | null;
+  readonly workoutName?: string | null;
+  readonly startedAt: string;
+  readonly lastActivityAt: string;
+  readonly exercises: ReadonlyArray<WireExercise>;
+  readonly note?: string;
+  readonly recordedBy: string;
+  readonly stale: boolean;
+}
+interface WireExerciseDetail {
+  readonly exerciseId: string;
+  readonly name: string;
+  readonly primaryMuscles: Muscle[];
+  readonly secondaryMuscles: Muscle[];
+  readonly equipment: Equipment;
+  readonly logType: LogType;
+}
+interface WireSummary {
+  readonly exerciseId: string;
+  readonly name: string;
+  readonly primaryMuscles: Muscle[];
+  readonly equipment: Equipment;
+  readonly logType: LogType;
+}
+
+const DEVICE_KEY = 'mfp.workouts.session.';
+const DEFAULT_REST = 90;
+
+interface DeviceState {
+  readonly revision: number;
+  readonly current?: number;
+  readonly rest?: ActiveSession['rest'];
+  readonly swapped?: ReadonlyArray<SessionExercise['swappedFrom'] | null>;
+  readonly unsynced?: ActiveSession | null;
+}
+
+function readDevice(sessionId: string): DeviceState {
+  try {
+    return JSON.parse(globalThis.localStorage?.getItem(DEVICE_KEY + sessionId) ?? 'null') ?? { revision: 1 };
+  } catch {
+    return { revision: 1 };
+  }
+}
+function writeDevice(sessionId: string, state: DeviceState | null): void {
+  try {
+    if (state) globalThis.localStorage?.setItem(DEVICE_KEY + sessionId, JSON.stringify(state));
+    else globalThis.localStorage?.removeItem(DEVICE_KEY + sessionId);
+  } catch {
+    /* storage unavailable: the session still works, only the device state is lost */
+  }
+}
+
+const wireSets = (sets: ReadonlyArray<SessionSet>): WireSet[] =>
+  sets.map((s, setIndex) => ({ setIndex, ...s, ...(s.completedAt ? { completedAt: s.completedAt } : {}) })).map(({ completedAt, ...rest }) => (completedAt ? { ...rest, completedAt } : rest));
+
+const wireExercises = (s: ActiveSession) =>
+  s.exercises.map((e) => ({
+    exerciseId: e.exerciseId,
+    exerciseName: e.exerciseName,
+    sets: wireSets(e.sets),
+    restSeconds: e.restSeconds,
+    supersetGroup: e.supersetGroup ?? null,
+    ...(e.note ? { note: e.note } : {}),
+    ...(e.skipped ? { skipped: true } : {}),
+  }));
+
+const isOffline = (e: unknown): boolean => e instanceof TypeError || (typeof e === 'object' && e !== null && (e as { status?: number }).status === 0);
+
+export function createHttpSessionGateway(http: HttpClient, household: HttpHousehold): SessionGateway {
+  const get = async <T>(name: string, params: Record<string, string>, call?: Call) =>
+    query<T>(http, { service: 'health', name, params: { familyId: await household.familyId(call), ...params }, ...(call?.signal ? { signal: call.signal } : {}) });
+  const send = async <T>(name: string, body: object) => (await command<T>(http, { service: 'health', name, body: { familyId: await household.familyId(), ...body } })) as unknown as { result?: T } & T;
+
+  const details = new Map<string, Promise<WireExerciseDetail | null>>();
+  const detail = (exerciseId: string, call?: Call) => {
+    if (!details.has(exerciseId)) details.set(exerciseId, get<WireExerciseDetail>('GetExercise', { exerciseId, locale: 'pt-BR' }, call).catch(() => null));
+    return details.get(exerciseId)!;
+  };
+
+  async function bests(memberId: string, call?: Call): Promise<Map<string, PreviousBest>> {
+    const out = new Map<string, PreviousBest>();
+    try {
+      const { items } = await get<{ items: PersonalRecord[] }>('ListPersonalRecords', { memberId }, call);
+      for (const r of items) {
+        const b = { ...(out.get(r.exerciseId) ?? {}) } as { loadKg?: number; oneRmKg?: number; reps?: number };
+        if (r.kind === 'max_load') b.loadKg = r.value;
+        if (r.kind === 'max_estimated_1rm') b.oneRmKg = r.value;
+        if (r.kind === 'max_reps') b.reps = r.value;
+        out.set(r.exerciseId, b);
+      }
+    } catch {
+      /* without records the screen shows no "Recorde" mark */
+    }
+    return out;
+  }
+
+  async function toSession(w: WireSession, call?: Call): Promise<ActiveSession> {
+    const device = readDevice(w.sessionId);
+    const best = await bests(w.memberId, call);
+    const exercises = await Promise.all(
+      w.exercises.map(async (e, i): Promise<SessionExercise> => {
+        const d = await detail(e.exerciseId, call);
+        const sets = [...e.sets].sort((a, b) => a.setIndex - b.setIndex).map(({ setIndex: _i, ...s }) => s);
+        const b = best.get(e.exerciseId);
+        const swapped = device.swapped?.[i];
+        return {
+          exerciseId: e.exerciseId,
+          exerciseName: e.exerciseName ?? d?.name ?? e.exerciseId,
+          logType: d?.logType ?? 'weight_reps',
+          equipment: d?.equipment ?? 'other',
+          primaryMuscles: d?.primaryMuscles ?? [],
+          secondaryMuscles: d?.secondaryMuscles ?? [],
+          sets,
+          restSeconds: e.restSeconds ?? DEFAULT_REST,
+          supersetGroup: e.supersetGroup ?? null,
+          ...(e.note ? { note: e.note } : {}),
+          ...(e.skipped ? { skipped: true } : {}),
+          ...(swapped ? { swappedFrom: swapped } : {}),
+          ...(b ? { best: b } : {}),
+          ...(b?.oneRmKg ? { oneRm: { kg: b.oneRmKg, fromLastSession: true } } : {}),
+        };
+      }),
+    );
+    return {
+      sessionId: w.sessionId,
+      memberId: w.memberId,
+      workoutId: w.workoutId,
+      workoutName: w.workoutName ?? null,
+      startedAt: w.startedAt,
+      lastActivityAt: w.lastActivityAt,
+      exercises,
+      ...(w.note ? { note: w.note } : {}),
+      recordedBy: w.recordedBy,
+      stale: w.stale,
+      revision: device.revision,
+      ...(device.current !== undefined ? { current: device.current } : {}),
+      rest: device.rest ?? null,
+    };
+  }
+
+  const remember = (s: ActiveSession, extra: Partial<DeviceState> = {}) =>
+    writeDevice(s.sessionId, { revision: s.revision, ...(s.current !== undefined ? { current: s.current } : {}), rest: s.rest ?? null, swapped: s.exercises.map((e) => e.swappedFrom ?? null), ...extra });
+
+  return {
+    async getActiveSession(memberId, call) {
+      const { session } = await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId }, call);
+      if (session) return toSession(session, call);
+      return null;
+    },
+    async startSession(memberId, workoutId, sessionId) {
+      await send('StartWorkoutSession', { memberId, sessionId, workoutId, startedAt: new Date().toISOString() });
+      const { session } = await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId });
+      if (!session) throw Object.assign(new Error('session_not_started'), { status: 409 });
+      const s = await toSession(session);
+      remember(s);
+      return s;
+    },
+    async logSet(session, exercise, set) {
+      const v = session.exercises[exercise]?.sets[set];
+      if (!v) return;
+      await send('LogWorkoutSet', { sessionId: session.sessionId, exerciseIndex: exercise, setIndex: set, ...v, ...(v.completedAt ? { completedAt: v.completedAt } : {}) });
+      remember(session);
+    },
+    async saveDraft(session) {
+      const next = { ...session, revision: session.revision + 1 };
+      remember(next);
+      await send('UpdateWorkoutSessionDraft', { sessionId: session.sessionId, revision: next.revision, exercises: wireExercises(session), ...(session.note ? { note: session.note } : {}) });
+      return next;
+    },
+    async finishSession(session, options): Promise<FinishResult> {
+      const body = {
+        memberId: session.memberId,
+        sessionId: session.sessionId,
+        workoutId: session.workoutId,
+        startedAt: session.startedAt,
+        finishedAt: options.finishedAt,
+        exercises: wireExercises(session),
+        ...(options.note ? { note: options.note } : {}),
+        updateWorkout: options.updateWorkout,
+        useTodayLoadsAsTargets: options.useTodayLoadsAsTargets,
+        recordedBy: options.recordedBy,
+      };
+      try {
+        const r = await send<{ next?: FinishResult['next'] }>('FinishWorkoutSession', body);
+        writeDevice(session.sessionId, null);
+        return { next: r.result?.next ?? r.next ?? null, offline: false };
+      } catch (e) {
+        if (!isOffline(e)) throw e;
+        remember(session, { unsynced: { ...session, unsynced: true } });
+        return { next: null, offline: true };
+      }
+    },
+    async discardSession(session) {
+      await send('DiscardWorkoutSession', { sessionId: session.sessionId });
+      writeDevice(session.sessionId, null);
+    },
+    async exerciseHistory(memberId, exerciseId, call): Promise<ReadonlyArray<ExerciseHistoryItem>> {
+      const { items } = await get<{ items: Array<Omit<ExerciseHistoryItem, 'sets'> & { sets: DoneSet[] }> }>('GetExerciseHistory', { memberId, exerciseId, limit: '6' }, call);
+      return items;
+    },
+    async exerciseChoices(memberId, exerciseId, text, call): Promise<ReadonlyArray<ExerciseChoice>> {
+      const { items } = await get<{ items: WireSummary[] }>('SearchExercises', { memberId, locale: 'pt-BR', limit: '30', ...(text ? { text } : {}), ...(exerciseId && !text ? { similarTo: exerciseId } : {}) }, call);
+      return items
+        .filter((e) => e.exerciseId !== exerciseId)
+        .map((e) => ({
+          exercise: { exerciseId: e.exerciseId, exerciseName: e.name, logType: e.logType, equipment: e.equipment, primaryMuscles: e.primaryMuscles, secondaryMuscles: [] },
+        }));
+    },
+  };
 }

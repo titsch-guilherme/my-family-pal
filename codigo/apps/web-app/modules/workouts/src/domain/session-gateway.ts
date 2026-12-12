@@ -1,3 +1,30 @@
-// Outbound port of the guided session (owned by the execucao-de-treino capability).
+// Outbound port of the guided session (health service: QRY-GetActiveWorkoutSession, CMD-StartWorkoutSession,
+// CMD-LogWorkoutSet, CMD-UpdateWorkoutSessionDraft, CMD-FinishWorkoutSession, CMD-DiscardWorkoutSession,
+// QRY-GetExerciseHistory, QRY-SearchExercises for swaps and additions). Pure (R2).
 
-export interface SessionGateway {}
+import type { Call } from './household-gateway.ts';
+import type { ActiveSession, FinishOptions, FinishResult, SessionExercise, SessionSet } from './session.ts';
+import type { ExerciseHistoryItem } from './workouts.ts';
+
+/** An exercise the person can swap in or add, with the values of its last session. */
+export interface ExerciseChoice {
+  readonly exercise: Omit<SessionExercise, 'sets' | 'restSeconds'>;
+  readonly last?: SessionSet;
+}
+
+export interface SessionGateway {
+  /** The member's session in progress, or null (RF-SAU-EXECUCAO-001, -009). */
+  getActiveSession(memberId: string, call?: Call): Promise<ActiveSession | null>;
+  /** Starts from a workout (a copy of it) or empty (`workoutId` null: treino livre). */
+  startSession(memberId: string, workoutId: string | null, sessionId: string): Promise<ActiveSession>;
+  /** Sends a logged set (CMD-LogWorkoutSet) and keeps the session as it is now. */
+  logSet(session: ActiveSession, exercise: number, set: number): Promise<void>;
+  /** Saves the draft after a change (CMD-UpdateWorkoutSessionDraft) and the device state (exercise, rest). */
+  saveDraft(session: ActiveSession): Promise<ActiveSession>;
+  finishSession(session: ActiveSession, options: FinishOptions): Promise<FinishResult>;
+  discardSession(session: ActiveSession): Promise<void>;
+  /** Sessions of the exercise, newest first (the history sheet, RF-SAU-EXERCICIO-005). */
+  exerciseHistory(memberId: string, exerciseId: string, call?: Call): Promise<ReadonlyArray<ExerciseHistoryItem>>;
+  /** Exercises to swap in (same muscles first) or to add (`exerciseId` null), filtered by `text`. */
+  exerciseChoices(memberId: string, exerciseId: string | null, text: string, call?: Call): Promise<ReadonlyArray<ExerciseChoice>>;
+}

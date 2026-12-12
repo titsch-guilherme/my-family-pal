@@ -8,6 +8,8 @@ import { useSearchParams } from 'react-router';
 import { createFakeHouseholdGateway, createFakeHouseholdState, type FakeHouseholdState } from '../adapters/outbound/fake-household.ts';
 import { createFakeLibraryGateway, createFakeLibraryState, type FakeLibraryState } from '../adapters/outbound/fake-library-gateway.ts';
 import { createFakeSessionGateway, createFakeSessionState, type FakeSessionState } from '../adapters/outbound/fake-session-gateway.ts';
+import { createBrowserSessionDevice } from '../adapters/outbound/browser-session-device.ts';
+import { createFakeSessionDevice, type FakeSessionDevice } from '../adapters/outbound/fake-session-device.ts';
 import { createHttpHousehold } from '../adapters/outbound/http-household.ts';
 import { createHttpLibraryGateway } from '../adapters/outbound/http-library-gateway.ts';
 import { createHttpSessionGateway } from '../adapters/outbound/http-session-gateway.ts';
@@ -15,15 +17,19 @@ import { createLibraryUseCases, type LibraryUseCases } from '../application/libr
 import { createSessionUseCases, type SessionUseCases } from '../application/session-use-cases.ts';
 import type { HouseholdGateway } from '../domain/household-gateway.ts';
 import type { LibraryGateway } from '../domain/library-gateway.ts';
+import type { SessionDevice } from '../domain/session-device.ts';
 import type { SessionGateway } from '../domain/session-gateway.ts';
 
 export interface WorkoutsGateways {
   readonly household: HouseholdGateway;
   readonly library: LibraryGateway;
   readonly session: SessionGateway;
+  /** Notice, sound and motion preference of the device (browser when absent). */
+  readonly device?: SessionDevice;
 }
 
 export interface FakeWorkouts extends WorkoutsGateways {
+  readonly device: FakeSessionDevice;
   readonly state: { readonly household: FakeHouseholdState; readonly library: FakeLibraryState; readonly session: FakeSessionState };
 }
 
@@ -33,7 +39,7 @@ export function createFakeWorkouts(variant: string | null = null, latencyMs = 0)
   const household = createFakeHouseholdGateway(state.household);
   const library = createFakeLibraryGateway(state.library, latencyMs);
   const session = createFakeSessionGateway(state.session, library, latencyMs);
-  return { state, household, library, session };
+  return { state, household, library, session, device: createFakeSessionDevice() };
 }
 
 interface WorkoutsContextValue {
@@ -73,11 +79,11 @@ export function WorkoutsDependenciesProvider(props: { readonly gateways?: Workou
     else if (useFake) chosen = sharedFake();
     else {
       const household = createHttpHousehold(http);
-      chosen = { household, library: createHttpLibraryGateway(http, household), session: createHttpSessionGateway(http, household) };
+      chosen = { household, library: createHttpLibraryGateway(http, household), session: createHttpSessionGateway(http, household), device: createBrowserSessionDevice() };
     }
     return {
       library: createLibraryUseCases(chosen.library, chosen.household),
-      session: createSessionUseCases(chosen.session, chosen.library, chosen.household),
+      session: createSessionUseCases(chosen.session, chosen.library, chosen.household, chosen.device ?? createBrowserSessionDevice()),
       protoStates: gateways ? (protoStates ?? false) : useFake,
     };
   }, [gateways, protoStates, outer, useFake, http]);
