@@ -201,6 +201,72 @@ public final class MemberModel: FamilyActionModel {
     }
 }
 
+/// Ação oferecida no perfil de um membro (o botão da tela). O serviço verifica cada uma de novo.
+public enum ProfileAction: Sendable, Equatable {
+    // Próprio perfil de adulto
+    case editName, demoteSelf, leave, signOut, deleteAccount
+    // Outro adulto, para administradores
+    case promote, demote, remove
+    // Membro pendente
+    case shareInvite, renewInvite, fixName, cancelInvite
+    // Conta Google do dependente, para o responsável
+    case shareLink, shareLinkAgain, renewLink, cancelLink, unlink, convert
+}
+
+/// Situação da conta Google de um dependente (RF-IDF-MEMBRO-004).
+public enum DependentLink: Sendable, Equatable { case none, pending, expired, linked }
+
+extension MemberModel.Content {
+    public var onlyAdmin: Bool { FamilyRules.isOnlyAdmin(data.family, memberId: member.memberId) }
+    public var onlyActiveAdult: Bool { FamilyRules.isOnlyActiveAdult(data.members, memberId: member.memberId) }
+    public var joinInvite: PendingInvite? { FamilyRules.invite(of: data.invites, memberId: member.memberId, type: .join) }
+    public var linkInvite: PendingInvite? { FamilyRules.invite(of: data.invites, memberId: member.memberId, type: .link) }
+
+    public var dependentLink: DependentLink {
+        if member.hasLinkedAccount { return .linked }
+        guard let link = linkInvite else { return .none }
+        return link.state == .open ? .pending : .expired
+    }
+
+    /// E-mail da conta Google vinculada ao dependente, para o responsável (RF-IDF-MEMBRO-004 C03).
+    public var linkedEmail: String? { member.kind == .dependent && member.hasLinkedAccount ? profile.email : nil }
+
+    /// Ações que o perfil mostra, pelo papel de quem vê (RN-IDF-MEMBRO-012).
+    public var actions: [ProfileAction] {
+        if member.status == .pending {
+            let invite = joinInvite
+            return (invite.map { [$0.state == .expired ? .renewInvite : .shareInvite] } ?? []) + [.fixName] + (invite == nil ? [] : [.cancelInvite])
+        }
+        if member.kind == .dependent {
+            guard data.viewer.isAdmin else { return [] }
+            let account: [ProfileAction] = switch dependentLink {
+            case .none: [.shareLink]
+            case .pending: [.shareLinkAgain, .cancelLink]
+            case .expired: [.renewLink, .cancelLink]
+            case .linked: [.unlink, .convert]
+            }
+            return account + [.editName, .remove]
+        }
+        if own {
+            return [.editName] + (member.role == .admin && !onlyAdmin ? [.demoteSelf] : []) + [.leave, .signOut, .deleteAccount]
+        }
+        guard data.viewer.isAdmin else { return [] }
+        return [member.role == .admin ? .demote : .promote, .remove]
+    }
+
+    /// Itens da confirmação reforçada de "Excluir conta" quando a família deixa de existir (único administrador ou
+    /// único adulto ativo, RF-IDF-AUTH-010 C03): quem perde o acesso e o que é excluído. `nil` = confirmação simples.
+    public var deleteFamilyItems: [String]? {
+        guard own, onlyAdmin || onlyActiveAdult else { return nil }
+        let adults = FamilyRules.activeAdults(data.members).filter { $0.memberId != member.memberId }.map(\.displayName)
+        let dependents = data.members.filter { $0.kind == .dependent }.map(\.displayName)
+        return [T.adultDeleteFamilyItem1(data.family.name),
+                adults.isEmpty ? T.adultDeleteFamilyPendingInvites : T.adultDeleteFamilyLosingAccess(adults.joined(separator: ", ")),
+                dependents.isEmpty ? T.adultDeleteFamilyDeletedNoDependents : T.adultDeleteFamilyDeleted(dependents.joined(separator: ", ")),
+                T.adultDeleteFamilyCantUndo]
+    }
+}
+
 /// Adicionar membro (RF-IDF-CONVITE-001/-002, RF-IDF-MEMBRO-001).
 @Observable @MainActor
 public final class AddMemberModel: FamilyActionModel {
@@ -216,7 +282,10 @@ public final class AddMemberModel: FamilyActionModel {
     public func submit() async -> Outcome? {
         guard valid else { return nil }
         let clean = FamilyRules.normalizeName(name)
-        guard let context = try? await useCases.gateway.getMyContext(), let viewer = FamilyRules.viewer(of: context) else { return nil }
+        // Sem conexão, a tela avisa e mantém o formulário preenchido (RF-IDF-CONVITE-002 C03).
+        let current: MyContext?
+        do { current = try await useCases.gateway.getMyContext() } catch { actionError = asFamilyError(error); return nil }
+        guard let context = current, let viewer = FamilyRules.viewer(of: context) else { return nil }
         if dependent {
             guard let id = await act({ try await useCases.addDependent(viewer.familyId, name: clean) }) else { return nil }
             flash.toast = T.addDependentCreated(clean)

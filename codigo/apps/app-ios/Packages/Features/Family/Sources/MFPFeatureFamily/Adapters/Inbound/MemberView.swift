@@ -73,17 +73,6 @@ struct MemberView: View {
         return layout { buttons() }.environment(\.mfpInlineButtons, pane)
     }
 
-    /// Consequências de excluir a conta quando a família deixa de existir, como no PerfilAdulto
-    /// (`confirmarExcluirContaUnico`/`UltimoAdmin`): quem perde o acesso e o que é excluído, em itens separados.
-    private func deleteFamilyItems(_ data: FamilyData, familyName: String, memberId: String) -> [String] {
-        let adults = FamilyRules.activeAdults(data.members).filter { $0.memberId != memberId }.map(\.displayName)
-        let dependents = data.members.filter { $0.kind == .dependent }.map(\.displayName)
-        return [T.adultDeleteFamilyItem1(familyName),
-                adults.isEmpty ? T.adultDeleteFamilyPendingInvites : T.adultDeleteFamilyLosingAccess(adults.joined(separator: ", ")),
-                dependents.isEmpty ? T.adultDeleteFamilyDeletedNoDependents : T.adultDeleteFamilyDeleted(dependents.joined(separator: ", ")),
-                T.adultDeleteFamilyCantUndo]
-    }
-
     private func back() { if let onClose { onClose() } else { dismiss() } }
 
     private var title: String {
@@ -121,8 +110,7 @@ struct MemberView: View {
 
     @ViewBuilder private func adult(_ c: MemberModel.Content) -> some View {
         let m = c.member, name = m.displayName, familyName = c.data.family.name
-        let onlyAdmin = FamilyRules.isOnlyAdmin(c.data.family, memberId: m.memberId)
-        let onlyAdult = FamilyRules.isOnlyActiveAdult(c.data.members, memberId: m.memberId)
+        let onlyAdmin = c.onlyAdmin, onlyAdult = c.onlyActiveAdult, has = c.actions
         let role = m.role == .admin ? T.roleAdmin : T.roleMember
         header(c, name: c.own ? T.commonYou(name) : name, meta: T.familyMetaAdult(role), badge: MfpBadge(T.badgeActive, tone: .success),
                facts: [c.own ? c.profile.email.map { (T.adultEmail, $0) } : nil, (T.adultRole, role), (T.adultStatus, T.badgeActive),
@@ -133,7 +121,7 @@ struct MemberView: View {
         if c.own {
             actions {
                 MfpButton(T.adultEditName, variant: .outline) { renaming = true }
-                if m.role == .admin && !onlyAdmin {
+                if has.contains(.demoteSelf) {
                     MfpButton(T.adultDemoteSelf, variant: .outline) {
                         confirm = Confirm(title: T.adultDemoteSelfTitle, confirm: T.adultDemoteSelfConfirm, body: T.adultDemoteSelfBody,
                                           action: run({ await model.changeRole(.member) }, thenBack: true))
@@ -157,21 +145,22 @@ struct MemberView: View {
                     confirm = Confirm(title: T.adultSignOutTitle, confirm: T.commonSignOut, body: T.adultSignOutBody, action: { await model.signOut() })
                 }
                 MfpButton(T.adultDeleteAccount, variant: .danger, busy: model.busy) {
-                    confirm = onlyAdmin || onlyAdult
-                        ? Confirm(title: T.adultDeleteFamilyTitle, confirm: T.adultDeleteFamilyConfirm,
-                                  items: deleteFamilyItems(c.data, familyName: familyName, memberId: m.memberId), destructive: true,
-                                  action: { await model.deleteAccount() })
-                        : Confirm(title: T.adultDeleteTitle, confirm: T.adultDeleteConfirm,
-                                  items: [T.adultDeleteItem1, T.adultDeleteItem2, T.adultDeleteItem3, T.adultDeleteItem4], destructive: true,
-                                  action: { await model.deleteAccount() })
+                    confirm = if let items = c.deleteFamilyItems {
+                        Confirm(title: T.adultDeleteFamilyTitle, confirm: T.adultDeleteFamilyConfirm, items: items, destructive: true,
+                                action: { await model.deleteAccount() })
+                    } else {
+                        Confirm(title: T.adultDeleteTitle, confirm: T.adultDeleteConfirm,
+                                items: [T.adultDeleteItem1, T.adultDeleteItem2, T.adultDeleteItem3, T.adultDeleteItem4], destructive: true,
+                                action: { await model.deleteAccount() })
+                    }
                 }
             }
             // Personalizar navegação (RF-APP-NAV-010, APP-P-07): preferência do próprio perfil, depois das ações da conta.
             Button { navigator.go(to: .navigationSettings) } label: { MfpListItem(T.navigationCustomize, chevron: true) }
                 .buttonStyle(.plain)
-        } else if c.data.viewer.isAdmin {
+        } else if !has.isEmpty {
             actions {
-                if m.role == .admin {
+                if has.contains(.demote) {
                     MfpButton(T.adultDemote, variant: .outline) {
                         confirm = Confirm(title: T.adultDemoteTitle(name), confirm: T.adultDemoteConfirm, body: T.adultDemoteBody(name),
                                           action: { _ = await model.changeRole(.member) })
@@ -196,13 +185,12 @@ struct MemberView: View {
 
     @ViewBuilder private func dependent(_ c: MemberModel.Content) -> some View {
         let m = c.member, name = m.displayName, guardian = c.data.viewer.isAdmin
-        let link = FamilyRules.invite(of: c.data.invites, memberId: m.memberId, type: .link)
-        let linkState = m.hasLinkedAccount ? "linked" : link == nil ? "none" : link?.state == .open ? "pending" : "expired"
+        let link = c.linkInvite, linkState = c.dependentLink
         // No painel (FamiliaAdaptativa) a situação da conta Google vai para o cartão do membro.
-        let accountFact = linkState == "linked" ? T.dependentLinked : linkState == "none" ? T.dependentNoAccount : T.dependentLinkPending
+        let accountFact = linkState == .linked ? T.dependentLinked : linkState == .none ? T.dependentNoAccount : T.dependentLinkPending
         header(c, name: c.own ? T.commonYou(name) : name, meta: guardian ? T.dependentMeta : T.dependentMetaOther,
                badge: MfpBadge(T.badgeDependent, tone: .info), facts: pane ? [(T.dependentAccountTitleShort, accountFact)] : [])
-        if guardian {
+        if !c.actions.isEmpty {
             MfpCard {
                 VStack(alignment: .leading, spacing: 0) {
                     // mfp-card__title--display e mfp-card__body (6 pt abaixo); lista dividida e compacta 12 pt abaixo.
@@ -220,9 +208,9 @@ struct MemberView: View {
                     .padding(.top, MfpSpace.s3)
                 }
             }
-            if !(pane && linkState == "none") { accountCard(name: name, link: link, linkState: linkState) }
+            if !(pane && linkState == .none) { accountCard(name: name, link: link, linkState: linkState, email: c.linkedEmail) }
             actions {
-                if pane && linkState == "none" {
+                if pane && linkState == .none {
                     MfpButton(T.dependentShareLink, busy: model.busy) { Task { await model.inviteAccountLink() } }
                 }
                 MfpButton(T.adultEditName, variant: .outline) { renaming = true }
@@ -236,7 +224,7 @@ struct MemberView: View {
     }
 
     /// Cartão "Conta Google (opcional)" do dependente: vínculo, convite de vínculo e conversão em adulto.
-    private func accountCard(name: String, link: PendingInvite?, linkState: String) -> some View {
+    private func accountCard(name: String, link: PendingInvite?, linkState: DependentLink, email: String?) -> some View {
         // mfp-card__header, mfp-card__body 6 pt abaixo, mfp-card__actions 16 pt abaixo (8 entre botões) e a ajuda
         // (caption 12/1.5) 12 pt abaixo.
         MfpCard {
@@ -245,22 +233,24 @@ struct MemberView: View {
                     displayTitle(T.dependentAccountTitle)
                     Spacer()
                     switch linkState {
-                    case "linked": MfpBadge(T.dependentLinked, tone: .success)
-                    case "none": MfpBadge(T.dependentNoAccount)
-                    default: MfpBadge(T.dependentLinkPending, tone: .warning)
+                    case .linked: MfpBadge(T.dependentLinked, tone: .success)
+                    case .none: MfpBadge(T.dependentNoAccount)
+                    case .pending, .expired: MfpBadge(T.dependentLinkPending, tone: .warning)
                     }
                 }
-                Text(linkState == "linked" ? T.dependentLinkedBody(name)
-                     : linkState == "pending" ? T.dependentLinkPendingBody(name, formatDate(link!.expiresAt))
-                     : linkState == "expired" ? T.dependentLinkExpiredBody(name) : T.dependentNoAccountBody(name))
+                Text(linkState == .linked ? T.dependentLinkedBody(name)
+                     : linkState == .pending ? T.dependentLinkPendingBody(name, formatDate(link!.expiresAt))
+                     : linkState == .expired ? T.dependentLinkExpiredBody(name) : T.dependentNoAccountBody(name))
                     .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.45, size: 14).padding(.top, 6)
+                // Conta vinculada: o e-mail dela (RF-IDF-MEMBRO-004 C03).
+                if linkState == .linked, let email { Facts(rows: [(T.adultEmail, email)]).padding(.top, MfpSpace.s3) }
                 VStack(spacing: MfpSpace.s2) {
                     switch linkState {
-                    case "none": MfpButton(T.dependentShareLink, busy: model.busy) { Task { await model.inviteAccountLink() } }
-                    case "pending": MfpButton(T.dependentShareAgain, systemImage: "square.and.arrow.up") { Task { await model.shareAgain(link!) } }
-                    case "expired": MfpButton(T.dependentRenewLink, busy: model.busy) { Task { await model.renewInvite() } }
-                    default:
+                    case .none: MfpButton(T.dependentShareLink, busy: model.busy) { Task { await model.inviteAccountLink() } }
+                    case .pending: MfpButton(T.dependentShareAgain, systemImage: "square.and.arrow.up") { Task { await model.shareAgain(link!) } }
+                    case .expired: MfpButton(T.dependentRenewLink, busy: model.busy) { Task { await model.renewInvite() } }
+                    case .linked:
                         MfpButton(T.dependentUnlink, variant: .outline) {
                             confirm = Confirm(title: T.dependentUnlinkTitle(name), confirm: T.dependentUnlink, body: T.dependentUnlinkBody(name),
                                               action: { await model.unlink() })
@@ -271,7 +261,7 @@ struct MemberView: View {
                                               destructive: true, action: { await model.convertToAdult() })
                         }
                     }
-                    if let link, linkState == "pending" || linkState == "expired" {
+                    if let link, linkState == .pending || linkState == .expired {
                         MfpButton(T.dependentCancelLink, variant: .outline) {
                             confirm = Confirm(title: T.dependentCancelLinkTitle, confirm: T.pendingCancel, body: T.dependentCancelLinkBody(name),
                                               destructive: true, action: { _ = await model.revokeInvite(link, leaveScreen: false) })
@@ -279,7 +269,7 @@ struct MemberView: View {
                     }
                 }
                 .padding(.top, MfpSpace.s4)
-                if linkState != "linked" {
+                if linkState != .linked {
                     Text(T.dependentConvertHelp).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
                         .mfpLineHeight(1.5, size: 12).padding(.top, MfpSpace.s3)
                 }
@@ -310,7 +300,7 @@ struct MemberView: View {
 
     @ViewBuilder private func pending(_ c: MemberModel.Content) -> some View {
         let name = c.member.displayName
-        let invite = FamilyRules.invite(of: c.data.invites, memberId: c.member.memberId, type: .join)
+        let invite = c.joinInvite
         let expired = invite?.state == .expired
         if pane {
             // FamiliaAdaptativa: situação e link no cartão do membro; compartilhar, corrigir e cancelar lado a lado.
