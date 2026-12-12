@@ -1,0 +1,42 @@
+// Renders the workouts module as the shell does (StandaloneModuleRoutes) over the fake gateways.
+import { SnackbarProvider } from '@mfp/ui';
+import { parseRuntimeConfig } from '@mfp/web-config';
+import { StandaloneModuleRoutes } from '@mfp/web-navigation/react';
+import { createWebRuntime } from '@mfp/web-runtime';
+import { WebRuntimeProvider } from '@mfp/web-runtime/react';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router';
+import { createFakeWorkouts, WorkoutsDependenciesProvider, type FakeWorkouts } from '../src/di/workouts-dependencies.tsx';
+import workoutsModule from '../src/module.tsx';
+
+// The scenarios are written against the pt-BR texts.
+document.documentElement.lang = 'pt-BR';
+
+export async function renderWorkouts(
+  path: string,
+  options: { readonly variant?: string | null; readonly fake?: FakeWorkouts; readonly protoStates?: boolean; readonly edit?: (fake: FakeWorkouts) => void } = {},
+): Promise<FakeWorkouts> {
+  const fake = options.fake ?? createFakeWorkouts(options.variant ?? new URL(path, 'http://x').searchParams.get('state'));
+  options.edit?.(fake);
+  const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, flags: {} });
+  const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', fetch: async () => Response.json({}) });
+  runtime.queryClient.setDefaultOptions({ queries: { retry: false } });
+  await runtime.session.initialize();
+  render(
+    <WebRuntimeProvider runtime={runtime}>
+      <WorkoutsDependenciesProvider gateways={fake} protoStates={options.protoStates ?? true}>
+        <SnackbarProvider>
+          <MemoryRouter initialEntries={[path]}>
+            <Routes>
+              <Route path="*" element={<StandaloneModuleRoutes module={workoutsModule} />} />
+            </Routes>
+          </MemoryRouter>
+        </SnackbarProvider>
+      </WorkoutsDependenciesProvider>
+    </WebRuntimeProvider>,
+  );
+  return fake;
+}
+
+export const button = (name: string | RegExp) => screen.findByRole('button', { name });
+export const dialog = () => screen.findByRole('dialog');

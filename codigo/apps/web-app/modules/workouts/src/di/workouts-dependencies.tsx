@@ -1,24 +1,100 @@
-// Composição do módulo workouts. Enquanto não houver contrato HTTP, usa sempre o adaptador fake.
+// Composition of the workouts module: picks the gateways (HTTP or fake, by the `dev.fakeAdapters` flag) and creates the
+// use cases of the library/plan and of the guided session. Only this layer knows adapters and application together.
 
+import { useFlag } from '@mfp/web-config/react';
+import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { createFakeWorkoutRepository } from '../adapters/outbound/fake-workout-repository.ts';
-import { createListWorkouts, type ListWorkouts } from '../application/list-workouts.ts';
-import type { WorkoutRepository } from '../domain/workout-repository.ts';
+import { useSearchParams } from 'react-router';
+import { createFakeHouseholdGateway, createFakeHouseholdState, type FakeHouseholdState } from '../adapters/outbound/fake-household.ts';
+import { createFakeLibraryGateway, createFakeLibraryState, type FakeLibraryState } from '../adapters/outbound/fake-library-gateway.ts';
+import { createFakeSessionGateway, createFakeSessionState, type FakeSessionState } from '../adapters/outbound/fake-session-gateway.ts';
+import { createHttpHousehold } from '../adapters/outbound/http-household.ts';
+import { createHttpLibraryGateway } from '../adapters/outbound/http-library-gateway.ts';
+import { createHttpSessionGateway } from '../adapters/outbound/http-session-gateway.ts';
+import { createLibraryUseCases, type LibraryUseCases } from '../application/library-use-cases.ts';
+import { createSessionUseCases, type SessionUseCases } from '../application/session-use-cases.ts';
+import type { HouseholdGateway } from '../domain/household-gateway.ts';
+import type { LibraryGateway } from '../domain/library-gateway.ts';
+import type { SessionGateway } from '../domain/session-gateway.ts';
 
-export interface WorkoutsUseCases {
-  readonly listWorkouts: ListWorkouts;
+export interface WorkoutsGateways {
+  readonly household: HouseholdGateway;
+  readonly library: LibraryGateway;
+  readonly session: SessionGateway;
 }
 
-const WorkoutsContext = createContext<WorkoutsUseCases | null>(null);
-
-export function WorkoutsDependenciesProvider(props: { readonly repository?: WorkoutRepository; readonly children?: ReactNode }) {
-  const { repository } = props;
-  const useCases = useMemo(() => ({ listWorkouts: createListWorkouts({ repository: repository ?? createFakeWorkoutRepository() }) }), [repository]);
-  return <WorkoutsContext.Provider value={useCases}>{props.children}</WorkoutsContext.Provider>;
+export interface FakeWorkouts extends WorkoutsGateways {
+  readonly state: { readonly household: FakeHouseholdState; readonly library: FakeLibraryState; readonly session: FakeSessionState };
 }
 
-export function useWorkoutsUseCases(): WorkoutsUseCases {
+/** The fake of the whole module, seeded for a prototype state (`?state=`; null = the default data). */
+export function createFakeWorkouts(variant: string | null = null, latencyMs = 0): FakeWorkouts {
+  const state = { household: createFakeHouseholdState(), library: createFakeLibraryState(variant), session: createFakeSessionState(variant) };
+  const household = createFakeHouseholdGateway(state.household);
+  const library = createFakeLibraryGateway(state.library, latencyMs);
+  const session = createFakeSessionGateway(state.session, library, latencyMs);
+  return { state, household, library, session };
+}
+
+interface WorkoutsContextValue {
+  readonly library: LibraryUseCases;
+  readonly session: SessionUseCases;
+  /** `?state=<prototype state>` is honored (fake adapters only), so every approved state opens by URL. */
+  readonly protoStates: boolean;
+}
+
+const WorkoutsContext = createContext<WorkoutsContextValue | null>(null);
+
+const askedState = (): string | null => {
+  try {
+    return new URLSearchParams(globalThis.location?.search ?? '').get('state');
+  } catch {
+    return null;
+  }
+};
+
+// One fake per page load, so the library, the plan and the session share the data with `dev.fakeAdapters`.
+let fake: FakeWorkouts | undefined;
+const sharedFake = () => (fake ??= createFakeWorkouts(askedState(), 120));
+
+/**
+ * Provider of the module. `gateways` lets tests inject a fake (`protoStates` honors `?state=`); without it, a provider
+ * nested in another one reuses the outer value.
+ */
+export function WorkoutsDependenciesProvider(props: { readonly gateways?: WorkoutsGateways; readonly protoStates?: boolean; readonly children?: ReactNode }) {
+  const outer = useContext(WorkoutsContext);
+  const http = useHttpClient('api');
+  const useFake = useFlag('dev.fakeAdapters', false);
+  const { gateways, protoStates } = props;
+  const value = useMemo<WorkoutsContextValue>(() => {
+    if (!gateways && outer) return outer;
+    let chosen: WorkoutsGateways;
+    if (gateways) chosen = gateways;
+    else if (useFake) chosen = sharedFake();
+    else {
+      const household = createHttpHousehold(http);
+      chosen = { household, library: createHttpLibraryGateway(http, household), session: createHttpSessionGateway(http, household) };
+    }
+    return {
+      library: createLibraryUseCases(chosen.library, chosen.household),
+      session: createSessionUseCases(chosen.session, chosen.library, chosen.household),
+      protoStates: gateways ? (protoStates ?? false) : useFake,
+    };
+  }, [gateways, protoStates, outer, useFake, http]);
+  return <WorkoutsContext.Provider value={value}>{props.children}</WorkoutsContext.Provider>;
+}
+
+function useWorkoutsContext(): WorkoutsContextValue {
   const value = useContext(WorkoutsContext);
   if (!value) throw new Error('WorkoutsDependenciesProvider ausente');
   return value;
+}
+
+export const useLibraryUseCases = (): LibraryUseCases => useWorkoutsContext().library;
+export const useSessionUseCases = (): SessionUseCases => useWorkoutsContext().session;
+
+/** The prototype state asked in the URL (`?state=`), honored only with fake adapters. */
+export function useProtoState(): string | null {
+  const [params] = useSearchParams();
+  return useContext(WorkoutsContext)?.protoStates ? params.get('state') : null;
 }
