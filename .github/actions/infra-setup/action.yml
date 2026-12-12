@@ -45,8 +45,13 @@ runs:
         DOTENV: ${{ inputs.dotenv }}
       run: |
         while IFS= read -r line; do
+          key="${line%%=*}"
           value="${line#*=}"
-          if [[ "$line" == *=* && -n "$value" && "$line" != \#* ]]; then echo "::add-mask::$value"; fi
+          # Only identifying values are masked: masking names such as profiles or the region would also make GitHub
+          # drop any job output that contains them (e.g. the stack name mfp-security-audit contains mfp-security).
+          if [[ "$line" == *=* && -n "$value" && "$line" != \#* && "$key" =~ (ACCOUNT_|_ORG_|_OU_|ROOT|SSO_|EMAIL) ]]; then
+            echo "::add-mask::$value"
+          fi
         done <<< "$DOTENV"
         printf '%s\n' "$DOTENV" > .env
     - name: Placeholder ids
