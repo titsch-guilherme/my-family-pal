@@ -22,7 +22,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -143,6 +145,8 @@ fun ExerciseLibraryRoute(route: MfpRoute.ExerciseLibrary, viewModel: ExerciseLib
             val text = if (ui.dayNumber != null) stringResource(R.string.exercises_add_count_to_day, count, stringResource(R.string.workouts_day_n, ui.dayNumber)) else stringResource(R.string.exercises_add_count, count)
             val newName = stringResource(R.string.workouts_new_workout)
             MfpActionDock { MfpButton(text, { viewModel.addSelected(newName) }, large = true, busy = ui.busy) }
+        }) else if (ui != null && swap && ui.swapChoice != null) ({
+            MfpActionDock { MfpButton(stringResource(R.string.workouts_swap), viewModel::swap, large = true) }
         }) else null,
     ) {
         LoadBody(state) { s -> LibraryBody(s, viewModel) }
@@ -185,10 +189,11 @@ private fun LibraryBody(s: LibraryUi, vm: ExerciseLibraryViewModel) {
                 divided = true,
                 leading = { ExerciseArt(exerciseGlyph(e.equipment)) },
                 onClick = { vm.open(e) },
-                trailing = if (e.origin == ExerciseOrigin.Family || s.mode == LibraryMode.Pick) ({
+                trailing = if (e.origin == ExerciseOrigin.Family || s.mode != LibraryMode.Browse) ({
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (e.origin == ExerciseOrigin.Family) MfpBadge(stringResource(R.string.exercises_family_badge), module = MfpModule.Saude)
                         if (s.mode == LibraryMode.Pick) SmallCheck(e.id in s.selected, stringResource(R.string.exercises_select, e.name)) { vm.toggle(e.id) }
+                        if (s.mode == LibraryMode.Swap) SmallRadio(e.id == s.swapChoice, e.name) { vm.open(e) }
                     }
                 }) else null,
             )
@@ -232,6 +237,18 @@ internal fun SmallCheck(checked: Boolean, label: String, onToggle: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             if (checked) Icon(MfpGlyphs.Check, contentDescription = null, tint = c.actionPrimaryFg, modifier = Modifier.size(16.dp))
+        }
+    }
+}
+
+/** Single choice of the swap list (DIV-028): a 22 dp radio with a 44 dp touch area. */
+@Composable
+internal fun SmallRadio(selected: Boolean, label: String, onSelect: () -> Unit) {
+    val c = MfpTheme.colors
+    Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.requiredSize(44.dp).selectable(selected, role = Role.RadioButton, onClick = onSelect).semantics { contentDescription = label })
+        Box(Modifier.size(22.dp).border(1.5.dp, if (selected) c.actionPrimaryBg else c.borderControl, CircleShape), contentAlignment = Alignment.Center) {
+            if (selected) Box(Modifier.size(12.dp).background(c.actionPrimaryBg, CircleShape))
         }
     }
 }
@@ -476,7 +493,7 @@ private fun HistoryBody(p: ExerciseProgress, metric: HistoryMetric, onMetric: (H
         when (metric) {
             HistoryMetric.OneRepMax -> Strength.sessionOneRepMax(s.sets)
             HistoryMetric.Heaviest -> s.sets.mapNotNull { it.loadKg }.maxOrNull()
-            HistoryMetric.Volume -> Strength.volume(s.sets)
+            HistoryMetric.Volume -> Strength.volume(s.sets, e.equipment == Equipment.DUMBBELL_PAIR)
         }
     }
     if (chronological.isNotEmpty()) {
@@ -487,7 +504,8 @@ private fun HistoryBody(p: ExerciseProgress, metric: HistoryMetric, onMetric: (H
             val chartLabel = stringResource(R.string.exercises_chart_label, labels[HistoryMetric.entries.indexOf(metric)], kg(first.second), shortDate(first.first), kg(lastP.second), shortDate(lastP.first))
             Column {
                 LineChart(points.map { it.second }, Modifier.fillMaxWidth().height(160.dp).semantics { contentDescription = chartLabel; role = Role.Image })
-                val ticks = listOf(0, (points.size - 1) / 3, 2 * (points.size - 1) / 3, points.size - 1).distinct()
+                // Every date up to six sessions (bl-chart__x), otherwise four spread ticks.
+                val ticks = if (points.size <= 6) points.indices.toList() else listOf(0, (points.size - 1) / 3, 2 * (points.size - 1) / 3, points.size - 1).distinct()
                 Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                     ticks.forEach { Text(shortDate(points[it].first), style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary) }
                 }
@@ -517,10 +535,11 @@ private fun HistoryBody(p: ExerciseProgress, metric: HistoryMetric, onMetric: (H
     if (p.sessions.isNotEmpty()) {
         SectionTitle(stringResource(R.string.exercises_sessions), Modifier.semantics { heading() })
         val unit = if (e.perDumbbell) " " + stringResource(R.string.exercises_unit_per_dumbbell, KG) else ""
-        MfpDividedList(items = p.sessions.take(SESSIONS_SHOWN).map { s ->
+        // The unit ("(kg por halter)") is said once, on the first session of the list.
+        MfpDividedList(items = p.sessions.take(SESSIONS_SHOWN).mapIndexed { i, s ->
             {
                 val locale = appLocale()
-                val sets = s.sets.joinToString(DOT) { set -> set.loadKg?.let { "${number(it, locale)} × ${set.reps ?: 0}" } ?: "${set.reps ?: 0}" } + unit
+                val sets = s.sets.joinToString(DOT) { set -> set.loadKg?.let { "${number(it, locale)} × ${set.reps ?: 0}" } ?: "${set.reps ?: 0}" } + if (i == 0) unit else ""
                 val note = s.note?.let { stringResource(R.string.health_note_ref, it) }
                 MfpListItem(
                     title = stringResource(R.string.health_join_dot, longDate(s.date), s.workoutName),

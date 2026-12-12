@@ -73,6 +73,11 @@ data class LibraryUi(
     val swapping: WorkoutExercise? = null,
     val busy: Boolean = false,
     val asPlan: Boolean = false,
+    /** "Criar plano": the plan's name and model from the dialog. */
+    val planName: String? = null,
+    val planWeekly: Boolean = false,
+    /** Swap: the exercise chosen to replace the one of the workout (single choice, "Trocar"). */
+    val swapChoice: String? = null,
 ) {
     val query_: ExerciseQuery get() = ExerciseQuery(query, muscle.muscles, equipment?.equipment.orEmpty())
 
@@ -82,12 +87,17 @@ data class LibraryUi(
             val all = data.catalog.exercises
             // "Buscar outro exercício": the library in its usual order, with the muscle chip of the exercise preselected
             // (same primary group first, RN-SAU-TREINO-014), without the exercise being swapped.
-            if (mode == LibraryMode.Swap) return data.search(query_).filterNot { it.id == swapping?.exerciseId }
+            // Without a search, the section "Mesmos músculos" shows the first suggestions (RN-SAU-TREINO-014).
+            if (mode == LibraryMode.Swap) return data.search(query_).filterNot { it.id == swapping?.exerciseId }.let { if (query.isBlank()) it.take(SWAP_SUGGESTIONS) else it }
             val pinned = selected.mapNotNull { id -> all.firstOrNull { it.id == id } }
             return pinned + data.search(query_).filterNot { it.id in selected }
         }
 
     val recentOverline: Boolean get() = mode != LibraryMode.Swap && muscle == MuscleChip.All && equipment == null && rows.isNotEmpty()
+
+    companion object {
+        const val SWAP_SUGGESTIONS = 5
+    }
 }
 
 @HiltViewModel
@@ -115,7 +125,8 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
             val previous = (_state.value as? Load.Ready)?.value
             _state.value = Load.Ready(
                 previous?.copy(data = data, workout = workout, dayNumber = day, selected = previous.selected + created, query = if (created.isEmpty()) previous.query else "")
-                    ?: LibraryUi(data, mode, workout = workout, dayNumber = day, swapping = swapping, muscle = if (mode == LibraryMode.Swap) muscleChipOf(swapping) else MuscleChip.All, asPlan = route.mode == MODE_PLAN),
+                    ?: LibraryUi(data, mode, workout = workout, dayNumber = day, swapping = swapping, muscle = if (mode == LibraryMode.Swap) muscleChipOf(swapping) else MuscleChip.All, asPlan = route.mode == MODE_PLAN,
+                        planName = route.planName, planWeekly = route.planWeekly, swapChoice = if (mode == LibraryMode.Swap) data.search(ExerciseQuery("", muscleChipOf(swapping).muscles, emptySet())).firstOrNull { it.id != swapping?.exerciseId }?.id else null),
             )
         }
     }
@@ -133,7 +144,7 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
     fun open(exercise: Exercise) {
         val s = (_state.value as? Load.Ready)?.value ?: return
         when (s.mode) {
-            LibraryMode.Swap -> swapTo(exercise.id)
+            LibraryMode.Swap -> edit { it.copy(swapChoice = exercise.id) }
             else -> effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseDetail(exercise.id, s.data.memberId)))
         }
     }
@@ -152,13 +163,16 @@ class ExerciseLibraryViewModel @Inject constructor(private val exercises: Exerci
         val workout = s.workout
         viewModelScope.launch {
             edit { it.copy(busy = true) }
-            val result = if (workout != null) workouts.addExercises(workout.id, s.selected) else workouts.create(s.data.memberId, newName, s.selected, asPlan = s.asPlan)
+            val result = if (workout != null) workouts.addExercises(workout.id, s.selected) else workouts.create(s.data.memberId, newName, s.selected, asPlan = s.asPlan, planName = s.planName ?: newName, weekly = s.planWeekly)
             when (result) {
                 is MfpResult.Success -> effects.send(HealthEffect.Back)
                 is MfpResult.Failure -> edit { it.copy(busy = false) }
             }
         }
     }
+
+    /** "Trocar": the chosen exercise takes the place of the one of the workout (RF-SAU-TREINO-014). */
+    fun swap() { (_state.value as? Load.Ready)?.value?.swapChoice?.let(::swapTo) }
 
     private fun swapTo(exerciseId: String) {
         val s = (_state.value as? Load.Ready)?.value ?: return
