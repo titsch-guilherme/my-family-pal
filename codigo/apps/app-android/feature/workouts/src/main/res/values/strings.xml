@@ -239,6 +239,7 @@
     <string name="session_skipped">Skipped: %1$s</string>
     <string name="session_step_item_skipped">Exercise %1$s of %2$s: %3$s (skipped)</string>
     <string name="session_sets_done">%1$s of %2$s</string>
+    <string name="session_side_skipped">skipped</string>
     <string name="session_superset_banner">Superset · %1$s of %2$s: %3$s → %4$s. Rest starts after %4$s and adds up both: %5$s.</string>
     <string name="session_free_body">This workout starts empty. Add exercises in the order you\'ll do them; sets are prefilled with your last weight for each.</string>
     <string name="session_no_exercises_yet">no exercises yet</string>
