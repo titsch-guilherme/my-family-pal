@@ -479,16 +479,16 @@ fun MfpRestTimer(
         modifier.fillMaxWidth()
             .shadow(12.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))
             .background(bg, shape)
-            .padding(16.dp)
+            .padding(start = 16.dp, end = 16.dp, top = if (done) 16.dp else 14.5.dp, bottom = if (done) 16.dp else 13.dp)
             .semantics { if (done) liveRegion = LiveRegionMode.Assertive },
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(if (done) 6.dp else 14.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(minusText, minusLabel, fg, onMinus)
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(label.uppercase(), color = fg.copy(alpha = 0.85f), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
-                Text(time, color = fg, textAlign = TextAlign.Center, style = MaterialTheme.typography.displayLarge.copy(fontSize = 48.sp, lineHeight = 50.4.sp, fontFeatureSettings = "tnum"))
-                if (next != null) Text(next, color = fg.copy(alpha = 0.9f), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Normal), modifier = Modifier.padding(top = if (done) 2.dp else 6.dp))
+                Text(time, color = fg, textAlign = TextAlign.Center, style = MaterialTheme.typography.displayLarge.copy(fontSize = 48.sp, lineHeight = if (done) 50.4.sp else 45.sp, fontFeatureSettings = "tnum"))
+                if (next != null) Text(next, color = fg.copy(alpha = 0.9f), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Normal), modifier = Modifier.padding(top = if (done) 2.dp else 0.dp))
             }
             if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(plusText, plusLabel, fg, onPlus)
         }
