@@ -57,7 +57,6 @@ export function HealthTopBar(props: { readonly overline: ReactNode; readonly tit
   return (
     <TopBar
       large={props.large ?? true}
-      className="mfp-goals-top-bar"
       overline={props.overline}
       title={props.title}
       navigation={

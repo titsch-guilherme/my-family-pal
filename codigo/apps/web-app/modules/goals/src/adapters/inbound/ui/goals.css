@@ -51,9 +51,6 @@
   .mfp-goals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* The prototypes lay a sheet's scrim over the content only (`mfp-scrim--contained`): the top bar stays above it, under a
-   dialog's scrim (z-index 30, later in the page). */
-.mfp-goals-top-bar { z-index: 30; }
 /* The result keeps the place of the step line the other AvaliacaoCorporal states show above the content. */
 .mfp-goals-result-page { margin-top: var(--mfp-space-4); }
 .mfp-goals-chips { display: flex; flex-wrap: wrap; gap: 8px; }
