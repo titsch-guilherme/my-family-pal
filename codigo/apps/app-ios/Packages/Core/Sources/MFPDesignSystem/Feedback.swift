@@ -14,7 +14,8 @@ struct MfpFlexRow: Layout {
         guard let width = proposal.width, sum > 0 else { return ideal }
         let available = width - spacing * CGFloat(max(subviews.count - 1, 0))
         guard sum > available else { return ideal }
-        return ideal.map { $0 - (sum - available) * $0 / sum }
+        // Como no CSS, nenhum item encolhe abaixo da palavra mais longa (min-content).
+        return zip(subviews, ideal).map { s, w in max(s.sizeThatFits(.init(width: 0, height: nil)).width, w - (sum - available) * w / sum) }
     }
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let w = widths(proposal, subviews)
@@ -23,7 +24,7 @@ struct MfpFlexRow: Layout {
     }
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         var x = bounds.minX
-        for (s, w) in zip(subviews, widths(proposal, subviews)) {
+        for (s, w) in zip(subviews, widths(ProposedViewSize(width: bounds.width, height: nil), subviews)) {
             let h = s.sizeThatFits(.init(width: w, height: nil)).height
             s.place(at: CGPoint(x: x, y: bounds.midY - h / 2), proposal: .init(width: w, height: h))
             x += w + spacing
