@@ -101,8 +101,9 @@ public struct MfpTabBar: View {
 }
 
 /// NavigationRail (`medium`/`expanded`, 80 pt, ícone sobre rótulo, itens de 60 pt) e gaveta permanente (`expanded`
-/// = true: `large`/`xlarge`, 320 pt, ícone ao lado do rótulo 15 pt, linha de 56 pt com a pílula do módulo). Na gaveta
-/// as seções do destino atual podem aparecer abaixo dele.
+/// = true: `large`/`xlarge`, 320 pt, ícone ao lado do rótulo 15 pt, linha de 56 pt com a pílula do módulo). A gaveta
+/// abre com a marca (`mfp-nav-rail__header`) e lista as seções do destino atual abaixo dele (`mfp-nav-rail__section`,
+/// RF-APP-NAV-007): linha de 48 pt, recuo de 52 pt, a seção atual em text-primary 700.
 public struct MfpNavRail: View {
     public struct Section: Identifiable, Sendable {
         public let id: String
@@ -116,17 +117,24 @@ public struct MfpNavRail: View {
     let expanded: Bool
     let label: String
     let sections: [Section]
+    let brand: String?
     let onSelect: (MfpNavItem) -> Void
     let onSelectSection: (Section) -> Void
 
+    /// `brand`: nome ao lado do símbolo no topo da gaveta (`nil` tira a marca).
     public init(items: [MfpNavItem], selected: String?, expanded: Bool, label: String, sections: [Section] = [],
+                brand: String? = "My Family Pal",
                 onSelect: @escaping (MfpNavItem) -> Void, onSelectSection: @escaping (Section) -> Void = { _ in }) {
         self.items = items; self.selected = selected; self.expanded = expanded; self.label = label; self.sections = sections
-        self.onSelect = onSelect; self.onSelectSection = onSelectSection
+        self.brand = brand; self.onSelect = onSelect; self.onSelectSection = onSelectSection
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: MfpSpace.s1) {
+            if expanded, let brand {
+                // .mfp-nav-rail__header: recuo de 8 e margem de 16 abaixo (mais os 4 do gap).
+                MfpBrandLogo(brand).padding(.horizontal, MfpSpace.s2).padding(.bottom, MfpSpace.s4)
+            }
             ForEach(items) { item in
                 let active = item.id == selected
                 Button { onSelect(item) } label: { row(item, active: active) }
@@ -139,9 +147,10 @@ public struct MfpNavRail: View {
                             Text(section.label)
                                 .font(MfpFont.sans(14, .subheadline, section.selected ? .bold : .medium))
                                 .foregroundStyle(section.selected ? MfpColor.textPrimary : MfpColor.textSecondary)
-                                .padding(.leading, 52)
+                                .mfpLineHeight(1.2, size: 14)
+                                .padding(.leading, 52).padding(.trailing, MfpSpace.s4)
                                 .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                                .contentShape(.rect)
+                                .contentShape(.capsule)
                         }
                         .buttonStyle(.plain)
                         .accessibilityAddTraits(section.selected ? [.isSelected, .isButton] : .isButton)
