@@ -213,7 +213,7 @@ internal fun HealthFrame(
     maxWidth: Dp = 720.dp,
     /** Large title (h1, wraps) or the regular one (h2, one line), as the prototype's `mfp-top-bar--large`. */
     largeTitle: Boolean = true,
-    /** A sheet is open: the scrim covers the body and the dock, not the top bar (`mfp-scrim--contained`). */
+    /** A sheet is open: the scrim covers the whole window, top bar included (r11, Sheet README). */
     dimmed: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -244,9 +244,9 @@ internal fun HealthFrame(
                     }
                     dock?.invoke()
                 }
-                if (dimmed) Box(Modifier.matchParentSize().background(c.scrim))
             }
         }
+        if (dimmed) Box(Modifier.matchParentSize().background(c.scrim))
         // mfp-snackbar-host: 24 above the tab bar (64), so 88 from the bottom on detail screens, which have no tab bar.
         MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = if (onBack != null) 88.dp else 20.dp))
     }

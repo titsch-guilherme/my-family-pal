@@ -294,8 +294,9 @@ internal fun HealthFrame(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
+    Box(modifier) {
     Scaffold(
-        modifier = modifier,
+        modifier = Modifier.fillMaxSize(),
         containerColor = MfpTheme.colors.bgApp,
         topBar = {
             Box(Modifier.fillMaxWidth().background(MfpTheme.colors.bgApp), contentAlignment = Alignment.TopCenter) {
@@ -333,8 +334,9 @@ internal fun HealthFrame(
                 verticalArrangement = Arrangement.spacedBy(gap),
                 content = content,
             )
-            // mfp-scrim--contained: a sheet of the screen dims the content, not the top bar.
-            if (scrim) Box(Modifier.fillMaxSize().background(MfpTheme.colors.scrim))
         }
+    }
+    // The scrim of a sheet covers the whole window, top bar and dock included (r11, Sheet README).
+    if (scrim) Box(Modifier.matchParentSize().background(MfpTheme.colors.scrim))
     }
 }
