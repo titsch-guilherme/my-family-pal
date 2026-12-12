@@ -333,7 +333,11 @@ private fun BeforeSave(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
         )
         Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (ui.session.free) {
-                MfpCheckbox(stringResource(R.string.summary_save_as_new), ui.options.saveAsNewWorkout != null, vm::toggleSaveAsNew, description = stringResource(R.string.summary_save_as_new_help))
+                val defaultName = stringResource(R.string.workouts_free_workout)
+                MfpCheckbox(stringResource(R.string.summary_save_as_new), ui.options.saveAsNewWorkout != null, { vm.toggleSaveAsNew(it, defaultName) }, description = stringResource(R.string.summary_save_as_new_help))
+                ui.options.saveAsNewWorkout?.let { name ->
+                    MfpField(stringResource(R.string.workouts_workout_name), name, vm::setNewWorkoutName, Modifier.fillMaxWidth(), maxLength = 60)
+                }
             } else {
                 val swap = ui.session.exercises.firstOrNull { it.origin == SessionOrigin.Swapped && it.swappedFrom != null }
                 MfpCheckbox(

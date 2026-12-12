@@ -95,7 +95,14 @@ class WorkoutSummaryViewModel @Inject constructor(private val sessions: SessionU
     fun setNote(text: String) = edit { it.copy(note = text.take(SessionRules.NOTE_MAX)) }
     fun toggleUpdate(on: Boolean) = edit { it.copy(options = it.options.copy(updateWorkout = on)) }
     fun toggleLoads(on: Boolean) = edit { it.copy(options = it.options.copy(useTodayLoads = on)) }
-    fun toggleSaveAsNew(on: Boolean) = edit { it.copy(options = it.options.copy(saveAsNewWorkout = if (on) it.newWorkoutName.ifBlank { it.session.exercises.firstOrNull()?.item?.name.orEmpty() } else null)) }
+    /** "Salvar como treino novo" asks for the name, prefilled with [defaultName] ("Treino livre", DEC r11 decision 4). */
+    fun toggleSaveAsNew(on: Boolean, defaultName: String) = edit {
+        it.copy(options = it.options.copy(saveAsNewWorkout = if (on) it.newWorkoutName.ifBlank { defaultName } else null))
+    }
+
+    fun setNewWorkoutName(name: String) = edit {
+        it.copy(newWorkoutName = name, options = it.options.copy(saveAsNewWorkout = if (it.options.saveAsNewWorkout != null) name else null))
+    }
     fun showAll() = edit { it.copy(showAll = true) }
 
     fun closeDialog() = edit { it.copy(dialog = null) }

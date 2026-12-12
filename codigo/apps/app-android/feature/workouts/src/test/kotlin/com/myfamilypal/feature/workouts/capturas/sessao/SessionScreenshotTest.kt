@@ -334,7 +334,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             SessionCase(listOf("RF-SAU-EXECUCAO-008"), "resumo-treino-descartar", summary(SummaryDialog.Discard) { prototypeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-salvo", summary(act = { save() }) { prototypeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-009"), "resumo-treino-sem-rede", summary(act = { w -> w.archive.online = false; save() }) { prototypeSummary() }),
-            SessionCase(listOf("RF-SAU-EXECUCAO-006", "RF-SAU-EXECUCAO-007"), "resumo-treino-livre", summary { freeSummary() }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-006", "RF-SAU-EXECUCAO-007"), "resumo-treino-livre", summary(act = { toggleSaveAsNew(true, org.robolectric.RuntimeEnvironment.getApplication().getString(com.myfamilypal.feature.workouts.R.string.workouts_free_workout)) }) { freeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-008"), "resumo-treino-sem-recorde", summary {
                 val s = start(PULL1)
                 clock.advance(58 * 60)
