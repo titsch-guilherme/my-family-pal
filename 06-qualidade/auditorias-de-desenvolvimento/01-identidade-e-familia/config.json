@@ -217,5 +217,30 @@
       "aderencia": 0.9486,
       "regioes": []
     }
+  ],
+  "telas_por_plataforma": [
+    {
+      "tela": "ConviteWeb",
+      "plataformas": [
+        "web"
+      ],
+      "decisao": "DEC-019",
+      "motivo": "No celular é a própria página da landing aberta no navegador; a captura web com user agent de celular prova a tela (Guilherme, 2026-12-12)."
+    }
+  ],
+  "adiamentos": [
+    {
+      "rf": "RF-IDF-MEMBRO-005",
+      "telas": [
+        "InicioDependente"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-020",
+      "gatilho": "início do módulo 07-inicio",
+      "motivo": "A tela depende de metas, cardápio e treinos de outros módulos (Guilherme, 2026-12-12)."
+    }
   ]
 }
