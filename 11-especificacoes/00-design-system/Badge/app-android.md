@@ -29,6 +29,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpBadge.kt`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-badge`: gap 4px · padding 4px 10px · border-radius 12px · font 700 12px/1.3 "DM Sans"
+- `.mfp-badge__icon`: width 14px · height 14px
+- `.mfp-badge--lg`: padding 10px 16px · border-radius 16px · font-size 14px
+
 ## 3. Quem depende
 
 - **Telas:** Compartilhar, Convite, Dependente, EmailListaDeEspera, Familia, FamiliaAdaptativa, InicioDependente, LandingInicio, LandingListaDeEspera, LandingRecursos, MembroPendente, PerfilAdulto.

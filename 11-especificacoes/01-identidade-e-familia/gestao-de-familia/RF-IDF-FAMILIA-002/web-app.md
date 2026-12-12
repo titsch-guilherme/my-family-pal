@@ -7,8 +7,8 @@ rf: RF-IDF-FAMILIA-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: 9aaae659ac8e5bfa
-atualizado: 2026-12-10
+base: 233bf42405b131e1
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-FAMILIA-002 · web-app — Tela Família (gerenciar membros)
@@ -55,7 +55,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [Familia](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/README.md) | `admin`, `membro`, `carregando`, `aposCompartilhar`, `renomear` | compact, medium, expanded, large | [Familia.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html) | 3-aprovado |
-| [FamiliaAdaptativa](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md) | `nenhum`, `guilherme`, `marina`, `pedro`, `ana`, `lia` | compact, medium, expanded, large | [FamiliaAdaptativa.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html) | 3-aprovado |
+| [FamiliaAdaptativa](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md) | `nenhum`, `guilherme`, `marina`, `pedro`, `ana`, `lia`, `renomear` | compact, medium, expanded, large | [FamiliaAdaptativa.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -77,6 +77,58 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
 | TabBar | [TabBar/web-app.md](../../../00-design-system/TabBar/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
+
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Familia | `mfp-action-dock` | `with-tabbar` | `ActionDock` | ✓ |
+| Familia | `mfp-avatar` | `tone-` | `Avatar` | ✓ |
+| Familia | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
+| Familia | `mfp-button` | `lg`, `primary`, `text` | `Button` | ✓ |
+| Familia | `mfp-dialog` | — | `Dialog` | ✓ |
+| Familia | `mfp-field` | — | `Field` | ✓ |
+| Familia | `mfp-icon-button` | — | `IconButton` | ✓ |
+| Familia | `mfp-list-item` | — | `ListItem` | ✓ |
+| Familia | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| Familia | `mfp-progress` | `indeterminate` | `ProgressBar` | ✓ |
+| Familia | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| Familia | `mfp-tab-bar` | — | `TabBar` | ✓ |
+| Familia | `mfp-top-bar` | `large` | `TopBar` | ✓ |
+| FamiliaAdaptativa | `mfp-action-dock` | `with-tabbar` | `ActionDock` | ✓ |
+| FamiliaAdaptativa | `mfp-avatar` | `sm`, `tone-`, `tone-1` | `Avatar` | ✓ |
+| FamiliaAdaptativa | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
+| FamiliaAdaptativa | `mfp-banner` | `warning` | `Banner` | ✓ |
+| FamiliaAdaptativa | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
+| FamiliaAdaptativa | `mfp-card` | — | `Card` | ✓ |
+| FamiliaAdaptativa | `mfp-dialog` | — | `Dialog` | ✓ |
+| FamiliaAdaptativa | `mfp-empty-state` | — | `EmptyState` | ✓ |
+| FamiliaAdaptativa | `mfp-field` | — | `Field` | ✓ |
+| FamiliaAdaptativa | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| FamiliaAdaptativa | `mfp-list-detail` | — | `Screen (layout lista-detalhe)` | ✓ |
+| FamiliaAdaptativa | `mfp-list-item` | `compact` | `ListItem` | ✓ |
+| FamiliaAdaptativa | `mfp-nav-rail` | — | `NavigationRail` | ✓ |
+| FamiliaAdaptativa | `mfp-segmented` | — | `Segmented` | falta |
+| FamiliaAdaptativa | `mfp-tab-bar` | — | `TabBar` | ✓ |
+| FamiliaAdaptativa | `mfp-top-bar` | `large` | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- FamiliaAdaptativa: `.ad-root`: width 100% · height 100vh
+- FamiliaAdaptativa: `.ad-shell`: height 100vh
+- FamiliaAdaptativa: `.ad-root .proto-dock--floating`: width min(360px, calc(100% - 32px))
+- FamiliaAdaptativa: `.ad-main`: min-width 0 · min-height 0
+- FamiliaAdaptativa: `.ad-panes`: min-height 0 · padding 8px 16px 24px
+- FamiliaAdaptativa: `.ad-detail`: gap 16px · max-width 1040px
+- FamiliaAdaptativa: `.ad-panes` (min-width: 600px): padding-inline 24px
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `familia-admin` | Familia `admin` | compact, medium, expanded, large | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
 
 **Fluxos:** [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md).
 
@@ -125,7 +177,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` |
 | Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `89ce610bb419de8f` |
 | Tela | `identidade-e-familia/Familia` | `15eae8104de9b7f2` |
-| Tela | `identidade-e-familia/FamiliaAdaptativa` | `95474cacb955f42e` |
+| Tela | `identidade-e-familia/FamiliaAdaptativa` | `bfade68c94e1a078` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -160,3 +212,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status implementada → implementada |  |
 | 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Familia` (10c217d2→15eae810); Tela `identidade-e-familia/FamiliaAdaptativa` (0606af76→95474cac) |
 | 2026-12-10 | status a atualizar → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/FamiliaAdaptativa` (95474cac→bfade68c) |
+| 2026-12-11 | status a atualizar → implementada |  |

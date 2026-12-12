@@ -29,6 +29,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-avatar`: width var(--_size) · height var(--_size) · border-radius 999px · font 700 calc(var(--_size) * 0.4)/1 "DM Sans"
+- `.mfp-avatar--placeholder`: border 1.5px dashed var(--mfp-border-control)
+
 ## 3. Quem depende
 
 - **Telas:** AceitarConvite, Compartilhar, Convite, ConviteWeb, CriarFamilia, Dependente, Familia, FamiliaAdaptativa, InicioDependente, LandingInicio, LandingRecursos, MembroPendente, PerfilAdulto.

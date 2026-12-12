@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-CONVITE-001
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-001 — Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)
@@ -17,9 +17,9 @@ Requisito: [RF-IDF-CONVITE-001](../../../../01-requisitos-funcionais/01-identida
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
-| `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
+| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
+| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

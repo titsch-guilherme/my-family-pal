@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-MEMBRO-009-app-android
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-009
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 8c9b7d260debfc98
-atualizado: 2026-12-10
+base: a3947d11a0515859
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-MEMBRO-009 · app-android — Editar nome de exibição
@@ -54,7 +54,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | [Dependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/README.md) | `criado`, `semConta`, `vinculoPendente`, `vinculada`, `confirmarCancelarVinculo`, `confirmarDesvincular`, `confirmarConverter`, `confirmarRemover`, `editarNome` | compact, medium, expanded, large | [Dependente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Dependente/Dependente.dc.html) | 3-aprovado |
 | [MembroPendente](../../../../05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/README.md) | `valido`, `expirado`, `cancelar`, `corrigirNome` | compact, medium, expanded, large | [MembroPendente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/MembroPendente/MembroPendente.dc.html) | 3-aprovado |
-| [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarExcluirConta`, `confirmarExcluirContaUnico`, `editarNome` | compact, medium, expanded, large | [PerfilAdulto.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html) | 3-aprovado |
+| [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarSairContaUltimoAdmin`, `confirmarExcluirConta`, `confirmarExcluirContaUnico`, `confirmarExcluirContaUltimoAdmin`, `proprioUltimoAdmin`, `editarNome` | compact, medium, expanded, large | [PerfilAdulto.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -73,6 +73,52 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
 | Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
 | TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
+
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Dependente | `mfp-avatar` | `lg`, `tone-4` | `MfpAvatar` | ✓ |
+| Dependente | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
+| Dependente | `mfp-button` | `block`, `danger`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| Dependente | `mfp-card` | — | `MfpCard` | ✓ |
+| Dependente | `mfp-dialog` | — | `MfpDialog` | ✓ |
+| Dependente | `mfp-field` | — | `MfpField` | ✓ |
+| Dependente | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Dependente | `mfp-list-item` | `compact` | `MfpListItem` | ✓ |
+| Dependente | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| Dependente | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
+| Dependente | `mfp-top-bar` | — | `MfpTopBar` | ✓ |
+| MembroPendente | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| MembroPendente | `mfp-avatar` | `lg`, `tone-` | `MfpAvatar` | ✓ |
+| MembroPendente | `mfp-badge` | `warning` | `MfpBadge` | ✓ |
+| MembroPendente | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
+| MembroPendente | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
+| MembroPendente | `mfp-card` | — | `MfpCard` | ✓ |
+| MembroPendente | `mfp-dialog` | — | `MfpDialog` | ✓ |
+| MembroPendente | `mfp-field` | — | `MfpField` | ✓ |
+| MembroPendente | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| MembroPendente | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| MembroPendente | `mfp-top-bar` | — | `MfpTopBar` | ✓ |
+| PerfilAdulto | `mfp-avatar` | `lg`, `tone-` | `MfpAvatar` | ✓ |
+| PerfilAdulto | `mfp-badge` | `success` | `MfpBadge` | ✓ |
+| PerfilAdulto | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| PerfilAdulto | `mfp-button` | `block`, `danger`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| PerfilAdulto | `mfp-card` | — | `MfpCard` | ✓ |
+| PerfilAdulto | `mfp-dialog` | — | `MfpDialog` | ✓ |
+| PerfilAdulto | `mfp-field` | — | `MfpField` | ✓ |
+| PerfilAdulto | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| PerfilAdulto | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| PerfilAdulto | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| PerfilAdulto | `mfp-top-bar` | — | `MfpTopBar` | ✓ |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `pendente-corrigir-nome` | MembroPendente `corrigirNome` | compact | — |
 
 **Fluxos:** [04-perfil-sair-e-excluir-conta](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md).
 
@@ -120,8 +166,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/family/commands/UpdateMemberProfile.v1.json` | `7a060f738496c00f` |
 | Contrato | `codigo/contratos/family/events/MemberProfileUpdated.v1.json` | `22372e0e58dbbc79` |
 | Tela | `identidade-e-familia/Dependente` | `b95613b41e591c9c` |
-| Tela | `identidade-e-familia/MembroPendente` | `450bcbb1523d8417` |
-| Tela | `identidade-e-familia/PerfilAdulto` | `121f43ebed18001f` |
+| Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` |
+| Tela | `identidade-e-familia/PerfilAdulto` | `232bcbdb262361a0` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -153,3 +199,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status em implementação → em implementação |  |
 | 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Dependente` (2a7d5478→b95613b4); Tela `identidade-e-familia/MembroPendente` (84b2d0ce→450bcbb1); Tela `identidade-e-familia/PerfilAdulto` (a16274fc→121f43eb) |
 | 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/MembroPendente` (450bcbb1→21453ae3); Tela `identidade-e-familia/PerfilAdulto` (121f43eb→232bcbdb) |
+| 2026-12-11 | status a atualizar → implementada |  |

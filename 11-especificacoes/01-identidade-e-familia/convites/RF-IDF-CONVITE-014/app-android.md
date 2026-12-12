@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-CONVITE-014-app-android
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-014
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
 base: 964aa8f0992c3270
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-014 · app-android — Convite de vínculo de conta Google a perfil de dependente
@@ -75,6 +75,38 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
 | Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
 | TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
+
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| AceitarConvite | `mfp-avatar` | `placeholder`, `tone-1`, `tone-4`, `xl` | `MfpAvatar` | ✓ |
+| AceitarConvite | `mfp-avatar-stack` | — | `MfpAvatarStack` | ✓ |
+| AceitarConvite | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
+| AceitarConvite | `mfp-button` | `block`, `danger`, `google`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| AceitarConvite | `mfp-dialog` | — | `MfpDialog` | ✓ |
+| AceitarConvite | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| AceitarConvite | `mfp-link` | — | `MfpLink` | falta |
+| AceitarConvite | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
+| Dependente | `mfp-avatar` | `lg`, `tone-4` | `MfpAvatar` | ✓ |
+| Dependente | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
+| Dependente | `mfp-button` | `block`, `danger`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| Dependente | `mfp-card` | — | `MfpCard` | ✓ |
+| Dependente | `mfp-dialog` | — | `MfpDialog` | ✓ |
+| Dependente | `mfp-field` | — | `MfpField` | ✓ |
+| Dependente | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Dependente | `mfp-list-item` | `compact` | `MfpListItem` | ✓ |
+| Dependente | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| Dependente | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
+| Dependente | `mfp-top-bar` | — | `MfpTopBar` | ✓ |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- AceitarConvite: `.accept-hero`: gap 20px
+- AceitarConvite: `.accept-hero .mfp-avatar--xl`: font-size 28px
+- AceitarConvite: `.accept-loading .mfp-progress`: border-radius 0 · height 4px
 
 **Fluxos:** [03-aceitar-convite](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/03-aceitar-convite/README.md).
 
@@ -158,3 +190,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status em implementação → em implementação |  |
 | 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/AceitarConvite` (7ac20c14→d67a1e89); Tela `identidade-e-familia/Dependente` (2a7d5478→b95613b4) |
 | 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | status em implementação → implementada |  |

@@ -66,6 +66,33 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ProgressBar | [ProgressBar/app-ios.md](../../../00-design-system/ProgressBar/app-ios.md) | 3-aprovado |
 | Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
 
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| AceitarConvite | `mfp-avatar` | `placeholder`, `tone-1`, `tone-4`, `xl` | `MfpAvatar` | ✓ |
+| AceitarConvite | `mfp-avatar-stack` | — | `MfpAvatarStack` | ✓ |
+| AceitarConvite | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
+| AceitarConvite | `mfp-button` | `block`, `danger`, `google`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| AceitarConvite | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| AceitarConvite | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| AceitarConvite | `mfp-link` | — | `MfpLink` | falta |
+| AceitarConvite | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- AceitarConvite: `.accept-hero`: gap 20px
+- AceitarConvite: `.accept-hero .mfp-avatar--xl`: font-size 28px
+- AceitarConvite: `.accept-loading .mfp-progress`: border-radius 0 · height 4px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `convite-indisponivel` | AceitarConvite `indisponivel` | compact | — |
+
 **Fluxos:** [03-aceitar-convite](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/03-aceitar-convite/README.md).
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).

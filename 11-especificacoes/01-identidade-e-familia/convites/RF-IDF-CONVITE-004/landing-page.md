@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-CONVITE-004-landing-page
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-004
@@ -8,7 +8,7 @@ componente: landing-page
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [landing-page]
 base: e6d7f138af5667cb
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-004 · landing-page — Abertura do link (app instalado ou não)
@@ -66,6 +66,42 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | EmptyState | [EmptyState/web-app.md](../../../00-design-system/EmptyState/web-app.md) | 3-aprovado |
 | ProgressBar | [ProgressBar/web-app.md](../../../00-design-system/ProgressBar/web-app.md) | 3-aprovado |
 | Sheet | [Sheet/web-app.md](../../../00-design-system/Sheet/web-app.md) | 3-aprovado |
+
+**Mapa da tela para React SSG (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| AceitarConvite | `mfp-avatar` | `placeholder`, `tone-1`, `tone-4`, `xl` | `Avatar` | ✓ |
+| AceitarConvite | `mfp-avatar-stack` | — | `AvatarStack` | ✓ |
+| AceitarConvite | `mfp-banner` | `warning` | `Banner` | ✓ |
+| AceitarConvite | `mfp-button` | `block`, `danger`, `google`, `lg`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
+| AceitarConvite | `mfp-dialog` | — | `Dialog` | ✓ |
+| AceitarConvite | `mfp-empty-state` | — | `EmptyState` | ✓ |
+| AceitarConvite | `mfp-link` | — | `Link` | falta |
+| AceitarConvite | `mfp-progress` | `indeterminate` | `Progress` | falta |
+| ConviteWeb | `mfp-avatar` | `placeholder`, `tone-1`, `xl` | `Avatar` | ✓ |
+| ConviteWeb | `mfp-avatar-stack` | — | `AvatarStack` | ✓ |
+| ConviteWeb | `mfp-banner` | `info` | `Banner` | ✓ |
+| ConviteWeb | `mfp-button` | `block`, `lg`, `outline` | `Button` | ✓ |
+| ConviteWeb | `mfp-empty-state` | — | `EmptyState` | ✓ |
+| ConviteWeb | `mfp-link` | — | `Link` | falta |
+
+Variante no código: prop `variant`/`size`. Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- AceitarConvite: `.accept-hero`: gap 20px
+- AceitarConvite: `.accept-hero .mfp-avatar--xl`: font-size 28px
+- AceitarConvite: `.accept-loading .mfp-progress`: border-radius 0 · height 4px
+- ConviteWeb: `.web-page`: min-height 0 · padding 28px 24px 28px · gap 24px
+- ConviteWeb: `.web-hero`: gap 16px
+- ConviteWeb: `.web-hero .mfp-avatar--xl`: font-size 28px
+
+**Capturas esperadas** (capturar-web.cjs (página inteira); arquivo `web-<id>-<tamanho>.png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `aceitar-convite` | AceitarConvite `valido` | compact | — |
 
 **Fluxos:** [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md), [03-aceitar-convite](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/03-aceitar-convite/README.md).
 
@@ -146,3 +182,4 @@ Falta: o roteamento do CloudFront (`/invite/*` → `/invite/index.html`) e os un
 | 2026-12-10 | status a fazer → em implementação |  |
 | 2026-12-10 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/AceitarConvite` (7ac20c14→d67a1e89); Tela `identidade-e-familia/ConviteWeb` (63aff9d3→e3096ba4) |
 | 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | status em implementação → implementada |  |

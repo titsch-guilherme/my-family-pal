@@ -29,6 +29,15 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-meal-card`: gap 0 8px
+- `.mfp-meal-card__time`: font 700 12px/1.3 "DM Sans" · margin 0
+- `.mfp-meal-card__name`: font 700 17px/1.3 "DM Sans" · margin 3px 0 4px
+- `.mfp-meal-card__kcal`: font 500 13px/1.4 "DM Sans" · margin 0
+- `.mfp-meal-card__servings`: gap 6px · margin-top 12px
+- `.mfp-meal-card__serving`: gap 6px · padding 2px 10px 2px 2px · border-radius 999px · font 500 13px/1.4 "DM Sans"
+
 ## 3. Quem depende
 
 - **Telas:** LandingInicio, LandingRecursos.

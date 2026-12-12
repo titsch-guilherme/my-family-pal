@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-MEMBRO-007-web-app
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-007
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
 base: 11ded4a2feeea867
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-MEMBRO-007 · web-app — Converter perfil de dependente em adulto
@@ -70,6 +70,30 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
 
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Dependente | `mfp-avatar` | `lg`, `tone-4` | `Avatar` | ✓ |
+| Dependente | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
+| Dependente | `mfp-button` | `block`, `danger`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
+| Dependente | `mfp-card` | — | `Card` | ✓ |
+| Dependente | `mfp-dialog` | — | `Dialog` | ✓ |
+| Dependente | `mfp-field` | — | `Field` | ✓ |
+| Dependente | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| Dependente | `mfp-list-item` | `compact` | `ListItem` | ✓ |
+| Dependente | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| Dependente | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| Dependente | `mfp-top-bar` | — | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `dependente` | Dependente `semConta` | compact, large | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
+
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
 ## 5. Regras de negócio
@@ -83,7 +107,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 ## 6. Qualidade exigida
 
 - **RNF:** [RNF-PRIV-003](../../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** —.
+- **ADRs:** [ADR-0015](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md) (aprovado), [ADR-0018](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) (aprovado).
 
 ## 7. Critérios de aceite → testes
 
@@ -142,3 +166,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status em implementação → em implementação |  |
 | 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Dependente` (2a7d5478→b95613b4) |
 | 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | status em implementação → implementada |  |

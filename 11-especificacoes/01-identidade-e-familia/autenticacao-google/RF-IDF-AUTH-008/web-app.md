@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-AUTH-008-web-app
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-008
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: be1efdb91c63063a
-atualizado: 2026-12-10
+base: 09766d3395292ea5
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-AUTH-008 · web-app — Sair da conta
@@ -48,7 +48,7 @@ Sem contrato próprio. Matriz: —.
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [CriarFamilia](../../../../05-design/telas/3-aprovado/identidade-e-familia/CriarFamilia/README.md) | `padrao`, `vazio`, `criando`, `erro`, `removido`, `sairConta` | compact, medium, expanded, large | [CriarFamilia.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/CriarFamilia/CriarFamilia.dc.html) | 3-aprovado |
-| [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarExcluirConta`, `confirmarExcluirContaUnico`, `editarNome` | compact, medium, expanded, large | [PerfilAdulto.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html) | 3-aprovado |
+| [PerfilAdulto](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/README.md) | `adminVeMembro`, `adminVeAdmin`, `membroVeOutro`, `proprioAdmin`, `proprioUltimoAdmin`, `proprioUnicoAdulto`, `proprioMembro`, `semFamilia`, `confirmarPromover`, `confirmarRebaixar`, `confirmarRemover`, `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`, `confirmarSairConta`, `confirmarSairContaUltimoAdmin`, `confirmarExcluirConta`, `confirmarExcluirContaUnico`, `confirmarExcluirContaUltimoAdmin`, `proprioUltimoAdmin`, `editarNome` | compact, medium, expanded, large | [PerfilAdulto.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/PerfilAdulto/PerfilAdulto.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -65,6 +65,38 @@ Sem contrato próprio. Matriz: —.
 | ProgressBar | [ProgressBar/web-app.md](../../../00-design-system/ProgressBar/web-app.md) | 3-aprovado |
 | Sheet | [Sheet/web-app.md](../../../00-design-system/Sheet/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
+
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| CriarFamilia | `mfp-avatar` | `sm`, `tone-1` | `Avatar` | ✓ |
+| CriarFamilia | `mfp-banner` | `danger`, `info`, `warning` | `Banner` | ✓ |
+| CriarFamilia | `mfp-button` | `block`, `lg`, `primary`, `text` | `Button` | ✓ |
+| CriarFamilia | `mfp-dialog` | — | `Dialog` | ✓ |
+| CriarFamilia | `mfp-field` | — | `Field` | ✓ |
+| CriarFamilia | `mfp-icon-button` | — | `IconButton` | ✓ |
+| CriarFamilia | `mfp-spinner` | — | `Spinner` | ✓ |
+| PerfilAdulto | `mfp-avatar` | `lg`, `tone-` | `Avatar` | ✓ |
+| PerfilAdulto | `mfp-badge` | `success` | `Badge` | ✓ |
+| PerfilAdulto | `mfp-banner` | `info` | `Banner` | ✓ |
+| PerfilAdulto | `mfp-button` | `block`, `danger`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
+| PerfilAdulto | `mfp-card` | — | `Card` | ✓ |
+| PerfilAdulto | `mfp-dialog` | — | `Dialog` | ✓ |
+| PerfilAdulto | `mfp-field` | — | `Field` | ✓ |
+| PerfilAdulto | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| PerfilAdulto | `mfp-list-item` | — | `ListItem` | ✓ |
+| PerfilAdulto | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| PerfilAdulto | `mfp-top-bar` | — | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `perfil-proprio` | PerfilAdulto `semFamilia` | compact | — |
+| `sair-conta` | PerfilAdulto `confirmarSairConta` | compact | — |
 
 **Fluxos:** [01-entrada](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/01-entrada/README.md), [04-perfil-sair-e-excluir-conta](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md).
 
@@ -108,7 +140,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sair da conta não é sair da família` | `00caf9c1dcba779a` |
 | RN | `RN-IDF-AUTH-007` | `a6a9c2d97d90e492` |
 | Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` |
-| Tela | `identidade-e-familia/PerfilAdulto` | `121f43ebed18001f` |
+| Tela | `identidade-e-familia/PerfilAdulto` | `232bcbdb262361a0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -139,3 +171,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status em implementação → em implementação |  |
 | 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/CriarFamilia` (ac2b175f→1cebb4da); Tela `identidade-e-familia/PerfilAdulto` (a16274fc→121f43eb) |
 | 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/PerfilAdulto` (121f43eb→232bcbdb) |
+| 2026-12-11 | status a atualizar → implementada |  |

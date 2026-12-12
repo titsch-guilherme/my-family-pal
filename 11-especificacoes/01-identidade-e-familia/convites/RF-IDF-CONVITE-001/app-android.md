@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-CONVITE-001-app-android
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: ce279e3d7710542f
-atualizado: 2026-12-10
+base: 91ff2ae92fb90394
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-001 · app-android — Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Convite](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/README.md) | `vazio`, `adulto`, `dependente`, `enviando`, `erroAdulto`, `erroMenor` | compact, medium, expanded, large | [Convite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html) | 3-aprovado |
+| [Convite](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/README.md) | `vazio`, `vazioWeb`, `adulto`, `dependente`, `enviando`, `erroAdulto`, `erroMenor` | compact, medium, expanded, large | [Convite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -72,6 +72,34 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ProgressBar | [ProgressBar/app-android.md](../../../00-design-system/ProgressBar/app-android.md) | 3-aprovado |
 | TabBar | [TabBar/app-android.md](../../../00-design-system/TabBar/app-android.md) | 3-aprovado |
 | TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
+
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Convite | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| Convite | `mfp-avatar` | `placeholder`, `tone-1`, `tone-2`, `tone-3`, `tone-4` | `MfpAvatar` | ✓ |
+| Convite | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
+| Convite | `mfp-banner` | `danger`, `info`, `warning` | `MfpBanner` | ✓ |
+| Convite | `mfp-button` | `lg`, `primary` | `MfpButton` | ✓ |
+| Convite | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
+| Convite | `mfp-field` | — | `MfpField` | ✓ |
+| Convite | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Convite | `mfp-link` | — | `MfpLink` | falta |
+| Convite | `mfp-list-item` | `selected` | `MfpListItem` | ✓ |
+| Convite | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| Convite | `mfp-spinner` | — | `MfpSpinner` | ✓ |
+| Convite | `mfp-top-bar` | — | `MfpTopBar` | ✓ |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `adicionar-membro` | Convite `vazio` | compact | — |
+| `adicionar-dependente` | Convite `dependente` | compact | — |
+| `compartilhar-convite` | Compartilhar `nativo` | compact | só evidência, sem nota; com vídeo do fluxo |
 
 **Fluxos:** [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md).
 
@@ -128,7 +156,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-003` | `4d55e34b38dfcebe` |
 | Contrato | `codigo/contratos/family/commands/AddDependent.v1.json` | `ec0b850ec2956441` |
 | Contrato | `codigo/contratos/family/commands/CreateInvite.v1.json` | `d0743132c43a4cd1` |
-| Tela | `identidade-e-familia/Convite` | `f077822522bd4ad3` |
+| Tela | `identidade-e-familia/Convite` | `234aa23a7130c69b` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -160,3 +188,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status em implementação → em implementação |  |
 | 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Convite` (c3c345d2→f0778225) |
 | 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/Convite` (f0778225→234aa23a) |
+| 2026-12-11 | status a atualizar → implementada |  |

@@ -29,6 +29,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-ios/Packages/Core/Sources/MFPDesignSystem/Components.swift`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-tab-bar`: padding 6px 4px max(6px, env(safe-area-inset-bottom))
+- `.mfp-tab-bar__item`: gap 3px · min-height 52px · padding 4px 2px · border 0 · font 500 12px/1.2 "DM Sans" · border-radius 12px
+- `.mfp-tab-bar__icon`: width 56px · height 30px · border-radius 999px
+- `.mfp-tab-bar__badge`: min-width 16px · height 16px · padding 0 4px · border-radius 999px · font 700 10px/16px "DM Sans"
+
 ## 3. Quem depende
 
 - **Telas:** Convite, Familia, FamiliaAdaptativa, InicioDependente.

@@ -67,6 +67,27 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ProgressBar | [ProgressBar/web-app.md](../../../00-design-system/ProgressBar/web-app.md) | 3-aprovado |
 | Sheet | [Sheet/web-app.md](../../../00-design-system/Sheet/web-app.md) | 3-aprovado |
 
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| AceitarConvite | `mfp-avatar` | `placeholder`, `tone-1`, `tone-4`, `xl` | `Avatar` | ✓ |
+| AceitarConvite | `mfp-avatar-stack` | — | `AvatarStack` | ✓ |
+| AceitarConvite | `mfp-banner` | `warning` | `Banner` | ✓ |
+| AceitarConvite | `mfp-button` | `block`, `danger`, `google`, `lg`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
+| AceitarConvite | `mfp-dialog` | — | `Dialog` | ✓ |
+| AceitarConvite | `mfp-empty-state` | — | `EmptyState` | ✓ |
+| AceitarConvite | `mfp-link` | — | `Link` | falta |
+| AceitarConvite | `mfp-progress` | `indeterminate` | `ProgressBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- AceitarConvite: `.accept-hero`: gap 20px
+- AceitarConvite: `.accept-hero .mfp-avatar--xl`: font-size 28px
+- AceitarConvite: `.accept-loading .mfp-progress`: border-radius 0 · height 4px
+
 **Fluxos:** [03-aceitar-convite](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/03-aceitar-convite/README.md).
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).

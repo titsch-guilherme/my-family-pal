@@ -29,6 +29,18 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-list-item`: gap 12px · width 100% · min-height 64px · padding 10px 14px · border 1px solid var(--mfp-border-default) · border-radius 16px · font inherit
+- `.mfp-list-item--compact`: min-height 48px · padding-block 6px
+- `.mfp-list-item__content`: min-width 0 · gap 2px
+- `.mfp-list-item__overline`: font 700 12px/1.3 "DM Sans"
+- `.mfp-list-item__title`: font 700 16px/1.3 "DM Sans"
+- `.mfp-list-item__meta`: font 400 13px/1.4 "DM Sans"
+- `.mfp-list-item__trailing`: gap 8px
+- `.mfp-list-item__chevron`: width 20px · height 20px
+- `.mfp-list-item__icon`: width 44px · height 44px · border-radius 12px
+
 ## 3. Quem depende
 
 - **Telas:** Compartilhar, Convite, Dependente, Familia, FamiliaAdaptativa, InicioDependente, LandingInicio, LandingRecursos, Termos.

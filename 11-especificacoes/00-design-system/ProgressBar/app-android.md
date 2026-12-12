@@ -29,6 +29,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpProgressBar.kt`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-progress`: height 8px · border-radius 999px
+- `.mfp-progress__fill`: height 100% · width 0% · border-radius inherit
+- `.mfp-progress--lg`: height 12px
+
 ## 3. Quem depende
 
 - **Telas:** AceitarConvite, Convite, CriarFamilia, Familia, LandingInicio, LandingRecursos.

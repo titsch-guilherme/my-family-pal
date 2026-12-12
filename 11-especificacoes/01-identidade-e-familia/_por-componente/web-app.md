@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-IDF
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # Fila de `web-app` — 01-identidade-e-familia
@@ -39,33 +39,33 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/web-app.md) | em implementação | pronta |  |
-| 2 | RF-IDF-AUTH-008 | Sair da conta | [spec](../autenticacao-google/RF-IDF-AUTH-008/web-app.md) | em implementação | pronta |  |
-| 3 | RF-IDF-AUTH-009 | Login no web-app | [spec](../autenticacao-google/RF-IDF-AUTH-009/web-app.md) | em implementação | pronta |  |
-| 4 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/web-app.md) | em implementação | pronta |  |
-| 5 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/web-app.md) | em implementação | pronta |  |
-| 6 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/web-app.md) | em implementação | pronta |  |
+| 1 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/web-app.md) | implementada | pronta |  |
+| 2 | RF-IDF-AUTH-008 | Sair da conta | [spec](../autenticacao-google/RF-IDF-AUTH-008/web-app.md) | implementada | pronta |  |
+| 3 | RF-IDF-AUTH-009 | Login no web-app | [spec](../autenticacao-google/RF-IDF-AUTH-009/web-app.md) | implementada | pronta |  |
+| 4 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/web-app.md) | implementada | pronta |  |
+| 5 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/web-app.md) | implementada | pronta |  |
+| 6 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/web-app.md) | implementada | pronta |  |
 | 7 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-002/web-app.md) | implementada | pronta |  |
-| 8 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/web-app.md) | em implementação | pronta |  |
-| 9 | RF-IDF-FAMILIA-004 | Promover membro a administrador | [spec](../gestao-de-familia/RF-IDF-FAMILIA-004/web-app.md) | em implementação | pronta |  |
-| 10 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-005/web-app.md) | em implementação | pronta |  |
-| 11 | RF-IDF-FAMILIA-006 | Remover membro adulto | [spec](../gestao-de-familia/RF-IDF-FAMILIA-006/web-app.md) | em implementação | pronta |  |
+| 8 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/web-app.md) | implementada | pronta |  |
+| 9 | RF-IDF-FAMILIA-004 | Promover membro a administrador | [spec](../gestao-de-familia/RF-IDF-FAMILIA-004/web-app.md) | implementada | pronta |  |
+| 10 | RF-IDF-FAMILIA-005 | Deixar de ser administrador (rebaixar) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-005/web-app.md) | implementada | pronta |  |
+| 11 | RF-IDF-FAMILIA-006 | Remover membro adulto | [spec](../gestao-de-familia/RF-IDF-FAMILIA-006/web-app.md) | implementada | pronta |  |
 | 12 | RF-IDF-FAMILIA-007 | Remover perfil de dependente | [spec](../gestao-de-familia/RF-IDF-FAMILIA-007/web-app.md) | implementada | pronta |  |
-| 13 | RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-008/web-app.md) | em implementação | pronta |  |
-| 14 | RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "dependente", proposto) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-001/web-app.md) | em implementação | pronta |  |
+| 13 | RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-008/web-app.md) | implementada | pronta |  |
+| 14 | RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "dependente", proposto) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-001/web-app.md) | implementada | pronta |  |
 | 15 | RF-IDF-MEMBRO-002 | Perfil do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-002/web-app.md) | implementada | pronta |  |
 | 16 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-006/web-app.md) | implementada | pronta |  |
-| 17 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-007/web-app.md) | em implementação | pronta |  |
+| 17 | RF-IDF-MEMBRO-007 | Converter perfil de dependente em adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-007/web-app.md) | implementada | pronta |  |
 | 18 | RF-IDF-MEMBRO-008 | Perfil de membro adulto | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-008/web-app.md) | implementada | pronta |  |
-| 19 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/web-app.md) | em implementação | pronta |  |
-| 20 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/web-app.md) | em implementação | pronta |  |
-| 21 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/web-app.md) | em implementação | pronta |  |
-| 22 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/web-app.md) | em implementação | pronta |  |
+| 19 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/web-app.md) | implementada | pronta |  |
+| 20 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/web-app.md) | implementada | pronta |  |
+| 21 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/web-app.md) | implementada | pronta |  |
+| 22 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/web-app.md) | implementada | pronta |  |
 | 23 | RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | [spec](../convites/RF-IDF-CONVITE-006/web-app.md) | implementada | pronta |  |
-| 24 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/web-app.md) | em implementação | pronta |  |
+| 24 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/web-app.md) | implementada | pronta |  |
 | 25 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/web-app.md) | implementada | pronta |  |
-| 26 | RF-IDF-CONVITE-009 | Tela de aceite: convite válido | [spec](../convites/RF-IDF-CONVITE-009/web-app.md) | em implementação | pronta |  |
-| 27 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/web-app.md) | em implementação | pronta |  |
+| 26 | RF-IDF-CONVITE-009 | Tela de aceite: convite válido | [spec](../convites/RF-IDF-CONVITE-009/web-app.md) | implementada | pronta |  |
+| 27 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/web-app.md) | implementada | pronta |  |
 | 28 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | [spec](../convites/RF-IDF-CONVITE-011/web-app.md) | implementada | pronta |  |
 | 29 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/web-app.md) | implementada | pronta |  |
 | 30 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/web-app.md) | implementada | pronta |  |

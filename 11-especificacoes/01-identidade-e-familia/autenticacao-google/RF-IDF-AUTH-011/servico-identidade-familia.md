@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-AUTH-011-servico-identidade-familia
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-011
@@ -8,7 +8,7 @@ componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
 base: 7e79c13a0bc53901
-atualizado: 2026-12-09
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-AUTH-011 · servico-identidade-familia — Aceitar Termos de Uso e Política de Privacidade no primeiro acesso
@@ -103,3 +103,4 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | 2026-12-09 | status a fazer → em implementação |  |
 | 2026-12-09 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/family/commands/RegisterUserAccount.v1.json` (647f9c3c→3ea0e952) |
 | 2026-12-09 | status a atualizar → em implementação |  |
+| 2026-12-11 | status em implementação → implementada |  |

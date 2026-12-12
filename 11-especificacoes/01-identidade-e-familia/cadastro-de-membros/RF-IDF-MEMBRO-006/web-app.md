@@ -70,6 +70,24 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
 
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Dependente | `mfp-avatar` | `lg`, `tone-4` | `Avatar` | ✓ |
+| Dependente | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
+| Dependente | `mfp-button` | `block`, `danger`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
+| Dependente | `mfp-card` | — | `Card` | ✓ |
+| Dependente | `mfp-dialog` | — | `Dialog` | ✓ |
+| Dependente | `mfp-field` | — | `Field` | ✓ |
+| Dependente | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| Dependente | `mfp-list-item` | `compact` | `ListItem` | ✓ |
+| Dependente | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| Dependente | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| Dependente | `mfp-top-bar` | — | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
 ## 5. Regras de negócio

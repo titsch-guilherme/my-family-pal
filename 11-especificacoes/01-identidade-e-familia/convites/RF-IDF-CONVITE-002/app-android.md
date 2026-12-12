@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-CONVITE-002-app-android
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-002
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 38504515118215cb
-atualizado: 2026-12-10
+base: 350e6477e230ae4a
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-002 · app-android — Compartilhar convite pela folha nativa
@@ -54,7 +54,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [Compartilhar](../../../../05-design/telas/3-aprovado/identidade-e-familia/Compartilhar/README.md) | `nativo`, `web`, `webCopiado`, `webErroCopiar` | compact, medium, expanded, large | [Compartilhar.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Compartilhar/Compartilhar.dc.html) | 3-aprovado |
-| [Convite](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/README.md) | `vazio`, `adulto`, `dependente`, `enviando`, `erroAdulto`, `erroMenor` | compact, medium, expanded, large | [Convite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html) | 3-aprovado |
+| [Convite](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/README.md) | `vazio`, `vazioWeb`, `adulto`, `dependente`, `enviando`, `erroAdulto`, `erroMenor` | compact, medium, expanded, large | [Convite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Convite/Convite.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -75,6 +75,59 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
 | TabBar | [TabBar/app-android.md](../../../00-design-system/TabBar/app-android.md) | 3-aprovado |
 | TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
+
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Compartilhar | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| Compartilhar | `mfp-avatar` | `placeholder`, `tone-1`, `tone-2`, `tone-3`, `tone-4` | `MfpAvatar` | ✓ |
+| Compartilhar | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
+| Compartilhar | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| Compartilhar | `mfp-button` | `block`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
+| Compartilhar | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
+| Compartilhar | `mfp-dialog` | — | `MfpDialog` | ✓ |
+| Compartilhar | `mfp-field` | `error` | `MfpField` | ✓ |
+| Compartilhar | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Compartilhar | `mfp-list-item` | `selected` | `MfpListItem` | ✓ |
+| Compartilhar | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| Compartilhar | `mfp-sheet` | — | `MfpSheet` | ✓ |
+| Compartilhar | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
+| Compartilhar | `mfp-top-bar` | — | `MfpTopBar` | ✓ |
+| Convite | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| Convite | `mfp-avatar` | `placeholder`, `tone-1`, `tone-2`, `tone-3`, `tone-4` | `MfpAvatar` | ✓ |
+| Convite | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
+| Convite | `mfp-banner` | `danger`, `info`, `warning` | `MfpBanner` | ✓ |
+| Convite | `mfp-button` | `lg`, `primary` | `MfpButton` | ✓ |
+| Convite | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
+| Convite | `mfp-field` | — | `MfpField` | ✓ |
+| Convite | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Convite | `mfp-link` | — | `MfpLink` | falta |
+| Convite | `mfp-list-item` | `selected` | `MfpListItem` | ✓ |
+| Convite | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| Convite | `mfp-spinner` | — | `MfpSpinner` | ✓ |
+| Convite | `mfp-top-bar` | — | `MfpTopBar` | ✓ |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Compartilhar: `.share-summary`: gap 12px · padding 12px · border-radius 16px · border 1px solid var(--mfp-border-default)
+- Compartilhar: `.share-summary__icon`: width 44px · height 44px · border-radius 12px
+- Compartilhar: `.share-summary__icon svg`: width 22px · height 22px
+- Compartilhar: `.share-message`: margin 0 · padding 12px 14px · font 400 14px/1.5 "DM Sans"
+- Compartilhar: `.share-native`: border 1.5px dashed var(--mfp-border-control) · border-radius 16px · padding 20px 16px · font 400 14px/1.5 "DM Sans"
+- Compartilhar: `.share-bg`: padding 0 0 16px
+- Compartilhar: `.share-sheet-wrap > .mfp-sheet` (min-width: 600px): width 440px · border-radius 28px
+- Compartilhar: `.share-link`: gap 8px
+- Compartilhar: `.share-link .mfp-field`: min-width 0
+- Compartilhar: `.share-dialog`: width min(480px, calc(100% - 32px))
+
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `compartilhar-convite` | Compartilhar `nativo` | compact | só evidência, sem nota; com vídeo do fluxo |
 
 **Fluxos:** [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md).
 
@@ -125,8 +178,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-006` | `731fdeb4cbf85be1` |
 | Contrato | `codigo/contratos/family/commands/CreateInvite.v1.json` | `d0743132c43a4cd1` |
 | Contrato | `codigo/contratos/family/events/InviteCreated.v1.json` | `df66881664bfc5c7` |
-| Tela | `identidade-e-familia/Compartilhar` | `c245e18cce07c180` |
-| Tela | `identidade-e-familia/Convite` | `f077822522bd4ad3` |
+| Tela | `identidade-e-familia/Compartilhar` | `e72db56ee8751372` |
+| Tela | `identidade-e-familia/Convite` | `234aa23a7130c69b` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -160,3 +213,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status em implementação → em implementação |  |
 | 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Compartilhar` (b84918db→c245e18c); Tela `identidade-e-familia/Convite` (c3c345d2→f0778225) |
 | 2026-12-10 | status a atualizar → em implementação |  |
+| 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/Compartilhar` (c245e18c→e72db56e); Tela `identidade-e-familia/Convite` (f0778225→234aa23a) |
+| 2026-12-11 | status a atualizar → implementada |  |

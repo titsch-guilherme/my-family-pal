@@ -29,6 +29,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-empty-state`: gap 12px · max-width 400px · margin 0 auto · padding 32px 24px
+- `.mfp-empty-state__illustration`: width 96px · height 96px · border-radius 999px
+- `.mfp-empty-state__title`: font 600 20px/1.25 "Fraunces", Georgia, "Times New Roman", serif · margin 8px 0 0
+- `.mfp-empty-state__body`: font 400 15px/1.5 "DM Sans" · margin 0
+- `.mfp-empty-state__actions`: gap 8px · width 100% · max-width 320px · margin-top 8px
+
 ## 3. Quem depende
 
 - **Telas:** AceitarConvite, ConviteWeb, FamiliaAdaptativa, InicioDependente.

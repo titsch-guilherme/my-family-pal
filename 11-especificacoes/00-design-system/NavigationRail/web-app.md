@@ -29,6 +29,17 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-nav-rail__item`: gap 3px · min-height 52px · padding 4px 2px · border 0 · font 500 12px/1.2 "DM Sans" · border-radius 12px
+- `.mfp-nav-rail__icon`: width 56px · height 30px · border-radius 999px
+- `.mfp-nav-rail__badge`: min-width 16px · height 16px · padding 0 4px · border-radius 999px · font 700 10px/16px "DM Sans"
+- `.mfp-nav-rail`: gap 4px · width 80px · height 100% · padding max(12px, env(safe-area-inset-top)) 0 max(12px, env(safe-area-inset-bottom)) env(safe-area-inset-left)
+- `.mfp-nav-rail__header`: margin-bottom 16px
+- `.mfp-nav-rail__item`: min-height 60px
+- `.mfp-nav-rail__footer`: margin-top auto
+- `.mfp-nav-rail--expanded`: width 320px · padding-inline 12px
+
 ## 3. Quem depende
 
 - **Telas:** Compartilhar, Convite, Dependente, Familia, FamiliaAdaptativa, InicioDependente, MembroPendente, PerfilAdulto.

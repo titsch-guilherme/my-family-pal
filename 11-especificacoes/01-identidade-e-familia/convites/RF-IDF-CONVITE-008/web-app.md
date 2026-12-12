@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-008
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [web-app]
-base: e9739e79ed3eaf50
-atualizado: 2026-12-10
+base: 761686006243c383
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-008 · web-app — Gerar novo convite após expirar
@@ -70,6 +70,30 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Sheet | [Sheet/web-app.md](../../../00-design-system/Sheet/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
 
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| MembroPendente | `mfp-action-dock` | — | `ActionDock` | ✓ |
+| MembroPendente | `mfp-avatar` | `lg`, `tone-` | `Avatar` | ✓ |
+| MembroPendente | `mfp-badge` | `warning` | `Badge` | ✓ |
+| MembroPendente | `mfp-banner` | `warning` | `Banner` | ✓ |
+| MembroPendente | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
+| MembroPendente | `mfp-card` | — | `Card` | ✓ |
+| MembroPendente | `mfp-dialog` | — | `Dialog` | ✓ |
+| MembroPendente | `mfp-field` | — | `Field` | ✓ |
+| MembroPendente | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| MembroPendente | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| MembroPendente | `mfp-top-bar` | — | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `pendente-expirado` | MembroPendente `expirado` | compact | em expanded segue FamiliaAdaptativa, large segue FamiliaAdaptativa |
+
 **Fluxos:** [02-adicionar-membro-e-convidar](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md).
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -113,7 +137,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-012` | `b7bb1a56aa1b48c3` |
 | Contrato | `codigo/contratos/family/commands/RenewInvite.v1.json` | `a54a456a1fb9ed47` |
 | Contrato | `codigo/contratos/family/events/InviteCreated.v1.json` | `df66881664bfc5c7` |
-| Tela | `identidade-e-familia/MembroPendente` | `450bcbb1523d8417` |
+| Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -143,3 +167,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status implementada → implementada |  |
 | 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/MembroPendente` (84b2d0ce→450bcbb1) |
 | 2026-12-10 | status a atualizar → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/MembroPendente` (450bcbb1→21453ae3) |
+| 2026-12-11 | status a atualizar → implementada |  |

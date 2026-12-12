@@ -70,6 +70,24 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
 | TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
 
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Dependente | `mfp-avatar` | `lg`, `tone-4` | `MfpAvatar` | ✓ |
+| Dependente | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
+| Dependente | `mfp-button` | `block`, `danger`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| Dependente | `mfp-card` | — | `MfpCard` | ✓ |
+| Dependente | `mfp-dialog` | — | `MfpDialog` | ✓ |
+| Dependente | `mfp-field` | — | `MfpField` | ✓ |
+| Dependente | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Dependente | `mfp-list-item` | `compact` | `MfpListItem` | ✓ |
+| Dependente | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| Dependente | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
+| Dependente | `mfp-top-bar` | — | `MfpTopBar` | ✓ |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
 ## 5. Regras de negócio

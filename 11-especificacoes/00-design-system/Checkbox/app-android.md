@@ -29,6 +29,17 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpCheckbox.kt`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-checkbox`: gap 12px · min-height 44px
+- `.mfp-checkbox__input`: width 100% · height 100% · margin 0
+- `.mfp-checkbox__box`: width 24px · height 24px · border 2px solid var(--mfp-border-control) · border-radius 7px
+- `.mfp-checkbox__text`: min-width 0
+- `.mfp-checkbox__label`: font 500 16px/1.35 "DM Sans"
+- `.mfp-checkbox__description`: font 400 13px/1.4 "DM Sans"
+- `.mfp-checkbox__error`: gap 6px · margin 0 · font 500 12px/1.45 "DM Sans"
+- `.mfp-checkbox--card`: width 100% · min-height 64px · padding 10px 16px · border 1.5px solid var(--mfp-border-default) · border-radius 16px
+
 ## 3. Quem depende
 
 - **Telas:** Convite, Landing404, LandingExcluirConta, LandingInicio, LandingListaDeEspera, LandingPrivacidade.

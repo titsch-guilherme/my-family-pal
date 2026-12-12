@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-CONVITE-015
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites]
 afeta: [web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-015 — Compartilhar convite no web-app

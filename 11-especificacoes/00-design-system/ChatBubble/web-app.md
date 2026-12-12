@@ -29,6 +29,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 - **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
 - **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
 
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-chat-bubble`: max-width 80% · padding 12px 16px · border-radius 20px · font 400 15px/1.45 "DM Sans"
+- `.mfp-chat-bubble--assistant`: max-width 88% · border 1px solid var(--mfp-border-default)
+- `.mfp-chat-bubble--error`: max-width 88% · border 1px solid color-mix(in srgb, var(--mfp-danger-fg) 28%, transparent)
+- `.mfp-chat-bubble__meta`: margin-top 6px · font 500 12px/1.3 "DM Sans"
+
 ## 3. Quem depende
 
 - **Telas:** LandingInicio, LandingRecursos.

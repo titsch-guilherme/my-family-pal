@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-CONVITE-005
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites]
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-IDF-CONVITE-005 — Validade e uso único do convite
