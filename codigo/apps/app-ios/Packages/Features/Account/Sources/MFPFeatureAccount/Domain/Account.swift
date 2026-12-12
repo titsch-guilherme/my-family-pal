@@ -9,8 +9,11 @@ public struct AccountContext: Equatable, Sendable {
     public let familyName: String?
     /// Perfil de membro na família, quando há uma.
     public let memberId: String?
-    public init(userId: String, displayName: String, familyName: String?, memberId: String? = nil) {
+    /// Versão dos termos aceita (GetMyContext). `nil` = desconhecida: não pede o aceite de novo.
+    public let termsAcceptedVersion: String?
+    public init(userId: String, displayName: String, familyName: String?, memberId: String? = nil, termsAcceptedVersion: String? = nil) {
         self.userId = userId; self.displayName = displayName; self.familyName = familyName; self.memberId = memberId
+        self.termsAcceptedVersion = termsAcceptedVersion
     }
 }
 
@@ -29,6 +32,8 @@ public struct AccountError: Error, Equatable, Sendable {
 public enum AccountRules {
     public static func startDestination(_ context: AccountContext?) -> StartDestination {
         guard let context else { return .terms }
+        // Nova versão dos termos (RF-IDF-AUTH-011 C03): precisa aceitar de novo para continuar.
+        if let accepted = context.termsAcceptedVersion, accepted != currentTermsVersion { return .terms }
         return context.familyName == nil ? .createFamily : .home
     }
 

@@ -15,6 +15,17 @@ import Testing
         return model.next
     }
 
+    @Test("[RF-IDF-AUTH-011] C03 nova versão dos termos: ao abrir o app, precisa aceitar de novo; aceitando, segue")
+    func newTermsVersion() async throws {
+        let old = AccountContext(userId: "u-guilherme", displayName: "Guilherme", familyName: "Família de Guilherme", memberId: "m-guilherme", termsAcceptedVersion: "terms-0.0+privacy-0.0")
+        #expect(AccountRules.startDestination(old) == .terms)
+        let gateway = FakeAccountGateway(context: old)
+        try await AccountUseCases(gateway: gateway).acceptTerms()
+        #expect(AccountRules.startDestination(try await gateway.getMyContext()) == .home)
+        let current = AccountContext(userId: "u-guilherme", displayName: "Guilherme", familyName: nil, termsAcceptedVersion: currentTermsVersion)
+        #expect(AccountRules.startDestination(current) == .createFamily)
+    }
+
     @Test("[RF-IDF-AUTH-003] C01 entrar com Google segue para o destino da conta")
     func signsIn() async {
         let model = IntroModel(session: FakeSessionProvider(signedIn: false))
