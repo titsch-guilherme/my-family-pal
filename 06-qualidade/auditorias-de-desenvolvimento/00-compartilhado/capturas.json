@@ -2,6 +2,220 @@
   "modulo": "00-compartilhado",
   "capturas": [
     {
+      "arquivo": "and-dados-guardado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
+      "roteiro": "dados-guardado",
+      "dados": "app com adaptadores simulados",
+      "sha": "2e91a308",
+      "capturado_em": "2026-12-12T01:11:56",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-dados-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "DadosEConexao",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
+      "roteiro": "dados-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "2e91a308",
+      "capturado_em": "2026-12-12T01:11:56",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-nav-barra-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
+      "roteiro": "nav-barra",
+      "dados": "app com adaptadores simulados",
+      "sha": "2e91a308",
+      "capturado_em": "2026-12-12T01:11:56",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-nav-mais-personalizar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "perfilPreferencias",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
+      "roteiro": "nav-mais-personalizar",
+      "dados": "app com adaptadores simulados",
+      "sha": "2e91a308",
+      "capturado_em": "2026-12-12T01:11:56",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-nav-personalizar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "roteiro": "nav-personalizar",
+      "dados": "app com adaptadores simulados",
+      "sha": "2e91a308",
+      "capturado_em": "2026-12-12T01:11:56",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-nav-tela-interna-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
+      "rfs": [
+        "RF-APP-NAV-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tela interna no celular: sem a barra de navegação",
+      "roteiro": "nav-tela-interna",
+      "dados": "app com adaptadores simulados",
+      "sha": "2e91a308",
+      "capturado_em": "2026-12-12T01:11:56",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-dados-guardado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
+      "roteiro": "dados-guardado",
+      "dados": "app com adaptadores simulados",
+      "sha": "2e91a308",
+      "capturado_em": "2026-12-12T01:13:33",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-nav-barra-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
+      "roteiro": "nav-barra",
+      "dados": "app com adaptadores simulados",
+      "sha": "2e91a308",
+      "capturado_em": "2026-12-12T01:13:33",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-nav-mais-personalizar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "perfilPreferencias",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
+      "roteiro": "nav-mais-personalizar",
+      "dados": "app com adaptadores simulados",
+      "sha": "2e91a308",
+      "capturado_em": "2026-12-12T01:13:33",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-nav-personalizar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "roteiro": "nav-personalizar",
+      "dados": "app com adaptadores simulados",
+      "sha": "2e91a308",
+      "capturado_em": "2026-12-12T01:13:33",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-nav-tela-interna-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
+      "rfs": [
+        "RF-APP-NAV-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tela interna no celular: sem a barra de navegação",
+      "roteiro": "nav-tela-interna",
+      "dados": "app com adaptadores simulados",
+      "sha": "2e91a308",
+      "capturado_em": "2026-12-12T01:13:33",
+      "origem": "maestro"
+    },
+    {
       "arquivo": "web-dados-guardado-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -220,5 +434,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-12T01:03:19"
+  "atualizado": "2026-12-12T01:13:33"
 }

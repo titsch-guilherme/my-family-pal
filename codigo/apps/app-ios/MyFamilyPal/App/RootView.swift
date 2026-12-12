@@ -37,7 +37,7 @@ struct RootView: View {
         .fullScreenCover(isPresented: $router.showingAccount) {
             NavigationStack { dependencies.account.makeProfileView(navigator: router) }
         }
-        .sheet(isPresented: $router.showingNavigationSettings) {
+        .fullScreenCover(isPresented: $router.showingNavigationSettings) {
             CustomizeNavigationView(router: router)
         }
         .sheet(isPresented: $router.showingMore) { moreSheet }
