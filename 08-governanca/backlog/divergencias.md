@@ -59,9 +59,15 @@ Achadas no pré-voo de 2026-12-11 ([relatório](../atas-e-decisoes/2026-12-11-pr
 | DIV-005 | estado ausente | RF-SAU-PROGRESSO-002: "Registre mais valores para ver a evolução" | Progresso: sem o estado | 2026-12-11, pre-voo | fechada | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), reaprovada por Guilherme em 2026-12-12 (r07 e r08) |
 | DIV-006 | texto | RF-SAU-TREINO-010: "Ciclo de 8 dias · 6 treinos, 2 folgas", "Folga sugerida" | TreinosPlano: ciclo sem o resumo | 2026-12-11, pre-voo | fechada | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), reaprovada por Guilherme em 2026-12-12 (r07 e r08) |
 | DIV-007 | texto | RF-SAU-TREINO-011 e -013: "Aplicar às séries seguintes", "Desfazer superset" | TreinosPlano: "Aplicar" e "Desfazer" com outro texto | 2026-12-11, pre-voo | fechada | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), reaprovada por Guilherme em 2026-12-12 (r07 e r08) |
-| DIV-008 | catálogo | Cenários do módulo 03 (132 frases) | Catálogo de textos: nenhuma chave do módulo, nem pt-BR nem en-US | 2026-12-11, pre-voo | aberta | sem decisão (mecânico) | passo 3 do relatório |
+| DIV-008 | catálogo | Cenários do módulo 03 (132 frases) | Catálogo de textos: nenhuma chave do módulo, nem pt-BR nem en-US | 2026-12-11, pre-voo | fechada | sem decisão (mecânico) | commit e9bd5576 na branch `claude/project-thread-22hh4j` (458 textos novos, en-US e pt-BR; pré-voo: 38 frases restantes, todas dados de exemplo ou de outro catálogo) |
 | DIV-009 | plataforma | RFs do 03 × Android, iOS e web (153 itens) | Sem configuração nem roteiro de captura do 03 | 2026-12-11, pre-voo | fechada | DEC-026 | `config.json` e `roteiro-de-captura.json` em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios` (75 itens; pre-voo: 0 telas sem roteiro) |
 | DIV-010 | texto | READMEs de BibliotecaExercicios, ExecucaoTreino e ResumoTreino: "Rascunho" | Status `aprovado` das mesmas telas | 2026-12-11, leitura | fechada | sem decisão (mecânico) | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), reaprovada por Guilherme em 2026-12-12 (r07 e r08) |
+| DIV-011 | texto | RF-SAU-OBJETIVO-002: tipo de objetivo "Outro" | Objetivos: "Desempenho" | 2026-12-12, catálogo de textos | aberta | a decidir | — |
+| DIV-012 | texto | RF-SAU-OBJETIVO-002: nome sugerido "Reduzir a cintura para 86 cm" | Objetivos: "Cintura em 88 cm" | 2026-12-12, catálogo de textos | aberta | a decidir | — |
+| DIV-013 | texto | RF-SAU-EXECUCAO-009: "Não sincronizada" (a sessão) | ExecucaoTreino/ResumoTreino: "Não sincronizado" (o treino) | 2026-12-12, catálogo de textos | aberta | a decidir | — |
+| DIV-014 | texto | RF-SAU-OBJETIVO-005: "Você atingiu o objetivo" | Objetivos: "Você chegou a {valor}!" | 2026-12-12, catálogo de textos | aberta | a decidir | — |
+| DIV-015 | texto | RF-SAU-PROGRESSO-001: "Salvar registro" | Progresso: "Salvar" | 2026-12-12, catálogo de textos | aberta | a decidir | — |
+| DIV-016 | texto | RF-SAU-EXERCICIO-005: "Ver histórico" | BibliotecaExercicios (detalhe): "Ver histórico e recordes" | 2026-12-12, catálogo de textos | aberta | a decidir | — |
 
 ## Histórico: módulo 01
 
