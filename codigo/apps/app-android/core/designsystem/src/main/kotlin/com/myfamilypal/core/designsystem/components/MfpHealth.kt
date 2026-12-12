@@ -1,0 +1,606 @@
+package com.myfamilypal.core.designsystem.components
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+
+// Health components (05-design/design-system/componentes/3-aprovado): Chip, SegmentedControl, StepProgress, SetRow,
+// RestTimer, MuscleMap and StatGroup. Measures from mfp-components.css.
+
+// ---------------------------------------------------------------------------------------------- Chip
+
+/**
+ * Chip: 40 dp pill (48 dp touch target), 1.5 dp `border-strong`, 14 sp medium. `selected` (aria-pressed) fills with
+ * `action-secondary-bg`, `action-primary-bg` border, bold label and a 16 dp check. `suggestion` uses the default border.
+ */
+@Composable
+fun MfpChip(
+    text: String,
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    onClick: (() -> Unit)? = null,
+    icon: ImageVector? = null,
+    enabled: Boolean = true,
+    suggestion: Boolean = false,
+) {
+    val c = MfpTheme.colors
+    val shape = CircleShape
+    val bg = when {
+        !enabled -> c.bgSubtle
+        selected -> c.actionSecondaryBg
+        else -> c.bgSurface
+    }
+    val fg = when {
+        !enabled -> c.textDisabled
+        selected -> c.actionSecondaryFg
+        else -> c.textPrimary
+    }
+    val border = when {
+        selected -> c.actionPrimaryBg
+        suggestion -> c.borderDefault
+        else -> c.borderStrong
+    }
+    Row(
+        modifier
+            .heightIn(min = 40.dp)
+            .clip(shape)
+            .background(bg, shape)
+            .then(if (enabled) Modifier.border(1.5.dp, border, shape) else Modifier.dashedRounded(c.borderStrong, 20.dp))
+            .then(
+                if (onClick != null) Modifier.toggleable(value = selected, enabled = enabled, role = Role.Checkbox, onValueChange = { onClick() })
+                else Modifier.semantics { if (selected) stateDescription = "selecionado" },
+            )
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (selected) Icon(MfpHealthGlyphs.ChipCheck, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
+        if (icon != null) Icon(icon, contentDescription = null, tint = if (suggestion) c.moduleAssistenteFg else fg, modifier = Modifier.size(18.dp))
+        Text(
+            text,
+            color = fg,
+            maxLines = 1,
+            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 16.8.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
+        )
+    }
+}
+
+// ---------------------------------------------------------------------------------------------- SegmentedControl
+
+/**
+ * SegmentedControl: `bg-subtle` pill with 4 dp padding and gap; each item 40 dp, 14 sp medium in `text-secondary`; the
+ * selected one in `action-secondary` with a bold label. `inline` hugs the items instead of filling the width.
+ */
+@Composable
+fun MfpSegmented(
+    items: List<String>,
+    selected: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    inline: Boolean = false,
+    label: String? = null,
+) {
+    val c = MfpTheme.colors
+    Row(
+        (if (inline) modifier else modifier.fillMaxWidth())
+            .background(c.bgSubtle, CircleShape)
+            .padding(4.dp)
+            .semantics { if (label != null) contentDescription = label },
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        items.forEachIndexed { i, item ->
+            val on = i == selected
+            Box(
+                (if (inline) Modifier else Modifier.weight(1f))
+                    .heightIn(min = 40.dp)
+                    .clip(CircleShape)
+                    .background(if (on) c.actionSecondaryBg else Color.Transparent, CircleShape)
+                    .selectable(selected = on, role = Role.Tab, onClick = { onSelect(i) })
+                    .padding(horizontal = 16.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    item,
+                    color = if (on) c.actionSecondaryFg else c.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 16.8.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Medium),
+                )
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------- StepProgress
+
+enum class MfpStepState { Todo, Done, Current, Skipped }
+
+/**
+ * StepProgress: one 4 dp segment per exercise of the session (6 dp for the current one), 4 dp apart, inside a 24 dp
+ * touch row; done in `success-fg`, current in `action-primary-bg`, skipped dashed. `label` goes below (12 sp).
+ */
+@Composable
+fun MfpStepProgress(
+    steps: List<MfpStepState>,
+    modifier: Modifier = Modifier,
+    label: String? = null,
+    stepLabel: (Int) -> String = { "${it + 1}" },
+    onSelect: ((Int) -> Unit)? = null,
+) {
+    val c = MfpTheme.colors
+    Column(modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            steps.forEachIndexed { i, s ->
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .height(24.dp)
+                        .then(if (onSelect != null) Modifier.clickable(role = Role.Button) { onSelect(i) } else Modifier)
+                        .semantics { contentDescription = stepLabel(i); if (s == MfpStepState.Current) selected = true }
+                        .drawBehind {
+                            val h = (if (s == MfpStepState.Current) 6.dp else 4.dp).toPx()
+                            val top = 10.dp.toPx() - (if (s == MfpStepState.Current) 1.dp.toPx() else 0f)
+                            when (s) {
+                                MfpStepState.Skipped -> {
+                                    var x = 0f
+                                    val on = 4.dp.toPx()
+                                    val gap = 3.dp.toPx()
+                                    while (x < size.width) {
+                                        drawRect(c.borderStrong, Offset(x, top), Size(minOf(on, size.width - x), h))
+                                        x += on + gap
+                                    }
+                                }
+                                else -> drawRoundRect(
+                                    when (s) {
+                                        MfpStepState.Done -> c.successFg
+                                        MfpStepState.Current -> c.actionPrimaryBg
+                                        else -> c.progressTrack
+                                    },
+                                    Offset(0f, top), Size(size.width, h), CornerRadius(h / 2, h / 2),
+                                )
+                            }
+                        },
+                )
+            }
+        }
+        if (label != null) Text(label, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium), modifier = Modifier.padding(top = 2.dp))
+    }
+}
+
+// ---------------------------------------------------------------------------------------------- SetRow
+
+enum class MfpSetState { Planned, Current, Done, Skipped }
+
+/** One value cell of a SetRow: the number (or an input) and an optional hint below ("meta 12"). */
+data class MfpSetCell(val value: String, val hint: String? = null, val input: Boolean = false, val placeholder: Boolean = false)
+
+/**
+ * Set table head: "Série · Carga · Reps · ✓" in 12 sp medium `text-secondary`, 32 dp. With `repsOnly` the table has
+ * three columns (44 · 2fr · 48), as `.mfp-set-table--reps`.
+ */
+@Composable
+fun MfpSetTableHead(columns: List<String>, modifier: Modifier = Modifier, repsOnly: Boolean = false) {
+    val c = MfpTheme.colors
+    SetGrid(modifier.heightIn(min = 32.dp), repsOnly) { slot ->
+        val text = if (slot == SLOT_CHECK) columns.getOrNull(if (repsOnly) 2 else 3) else columns.getOrNull(slot)
+        if (text != null) Text(text, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.24.sp), maxLines = 1)
+    }
+}
+
+/**
+ * SetRow: a line of the set table (target in the workout or log in the session). 56 dp, top border, 20 sp values;
+ * `Current` row in `action-secondary-bg` with the 4 dp bar on the start edge; `Done` check in success; `Skipped` struck
+ * through. `record` shows the rosé "Recorde" pill under the first value.
+ */
+@Composable
+fun MfpSetRow(
+    index: String,
+    cells: List<MfpSetCell>,
+    state: MfpSetState,
+    checkLabel: String,
+    modifier: Modifier = Modifier,
+    repsOnly: Boolean = false,
+    record: String? = null,
+    onCheck: (() -> Unit)? = null,
+    onClick: (() -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    val c = MfpTheme.colors
+    val base = when (state) {
+        MfpSetState.Planned -> c.textSecondary
+        MfpSetState.Current, MfpSetState.Done -> c.textPrimary
+        MfpSetState.Skipped -> c.textDisabled
+    }
+    val bar = c.actionPrimaryBg
+    Column(
+        modifier
+            .fillMaxWidth()
+            .background(if (state == MfpSetState.Current) c.actionSecondaryBg else Color.Transparent)
+            .then(
+                if (state == MfpSetState.Current) Modifier.drawBehind {
+                    val w = 4.dp.toPx()
+                    val inset = 8.dp.toPx()
+                    drawRoundRect(bar, Offset(-w, inset), Size(w * 2, size.height - inset * 2), CornerRadius(w, w))
+                } else Modifier,
+            )
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier),
+    ) {
+        HorizontalDivider(color = c.borderDefault)
+        SetGrid(Modifier.heightIn(min = 55.dp), repsOnly) { slot ->
+            when (slot) {
+                0 -> Text(index, color = if (state == MfpSetState.Skipped) c.textDisabled else c.textPrimary, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold))
+                SLOT_CHECK -> if (trailing != null) trailing() else SetCheck(state, checkLabel, onCheck)
+                else -> {
+                    val cell = cells.getOrNull(slot - 1)
+                    if (cell != null) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        if (cell.input) SetInput(cell.value, cell.placeholder) else Text(
+                            cell.value,
+                            color = base,
+                            maxLines = 1,
+                            style = MaterialTheme.typography.bodyLarge.copy(
+                                fontSize = 20.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium,
+                                textDecoration = if (state == MfpSetState.Skipped) TextDecoration.LineThrough else null,
+                                fontFeatureSettings = "tnum",
+                            ),
+                        )
+                        if (cell.hint != null) Text(cell.hint, color = c.textSecondary, maxLines = 1, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 14.4.sp, fontWeight = FontWeight.Normal))
+                        if (record != null && slot == 1) MfpRecordPill(record)
+                    }
+                }
+            }
+        }
+    }
+}
+
+private const val SLOT_CHECK = 99
+
+/** Grid `44px minmax(0,1fr) minmax(0,1fr) 48px` (or `44px 2fr 48px`), 8 dp column gap, 16 dp side padding. */
+@Composable
+private fun SetGrid(modifier: Modifier, repsOnly: Boolean, slot: @Composable (Int) -> Unit) {
+    Row(modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(44.dp)) { slot(0) }
+        if (repsOnly) {
+            Box(Modifier.weight(2f)) { slot(1) }
+        } else {
+            Box(Modifier.weight(1f)) { slot(1) }
+            Box(Modifier.weight(1f)) { slot(2) }
+        }
+        Box(Modifier.width(48.dp), contentAlignment = Alignment.CenterStart) { slot(SLOT_CHECK) }
+    }
+}
+
+@Composable
+private fun SetInput(value: String, placeholder: Boolean) {
+    val c = MfpTheme.colors
+    Box(
+        Modifier.fillMaxWidth().widthIn(max = 96.dp).heightIn(min = 40.dp)
+            .background(c.bgSurface, RoundedCornerShape(8.dp))
+            .border(1.5.dp, c.borderControl, RoundedCornerShape(8.dp))
+            .padding(horizontal = 9.5.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(value, color = if (placeholder) c.textSecondary else c.textPrimary, maxLines = 1, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 20.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"))
+    }
+}
+
+@Composable
+private fun SetCheck(state: MfpSetState, label: String, onCheck: (() -> Unit)?) {
+    val c = MfpTheme.colors
+    val (bg, border, fg) = when (state) {
+        MfpSetState.Done -> Triple(c.successBg, Color.Transparent, c.successFg)
+        MfpSetState.Current -> Triple(Color.Transparent, c.actionPrimaryBg, c.actionPrimaryBg)
+        else -> Triple(Color.Transparent, c.borderStrong, c.textDisabled)
+    }
+    Box(
+        Modifier.size(44.dp).clip(CircleShape).background(bg, CircleShape).border(1.5.dp, border, CircleShape)
+            .then(if (onCheck != null) Modifier.clickable(role = Role.Checkbox, onClick = onCheck) else Modifier)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) { Icon(MfpGlyphs.Check, contentDescription = null, tint = fg, modifier = Modifier.size(22.dp)) }
+}
+
+/** Rosé "Recorde" pill (11 sp bold, trophy 12 dp) of a SetRow and of the summary. */
+@Composable
+fun MfpRecordPill(text: String, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Row(
+        modifier.background(c.accentBg, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(MfpHealthGlyphs.Trophy, contentDescription = null, tint = c.accentFg, modifier = Modifier.size(12.dp))
+        Text(text, color = c.accentFg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.3.sp, fontWeight = FontWeight.Bold))
+    }
+}
+
+/** "+ Adicionar série" row at the end of the set table (48 dp, 15 sp semibold in `action-primary-bg`). */
+@Composable
+fun MfpSetTableAdd(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Column(modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick)) {
+        HorizontalDivider(color = c.borderDefault)
+        Row(Modifier.fillMaxWidth().heightIn(min = 47.dp).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(MfpGlyphs.Add, contentDescription = null, tint = c.actionPrimaryBg, modifier = Modifier.size(20.dp))
+            Text(text, color = c.actionPrimaryBg, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold))
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------- RestTimer
+
+/**
+ * RestTimer: rest panel anchored above the ActionDock. `bg-brand` with `text-on-brand` (calm, not urgency), radius 20 on
+ * the top corners, ±15 s outlined pills (64 × 48), "DESCANSO" overline, Fraunces 48 time, next set, and the 4 dp track
+ * with the remaining fraction. `done` switches to `success-bg/fg` and announces it.
+ */
+@Composable
+fun MfpRestTimer(
+    label: String,
+    time: String,
+    fraction: Float,
+    minusText: String,
+    minusLabel: String,
+    plusText: String,
+    plusLabel: String,
+    onMinus: () -> Unit,
+    onPlus: () -> Unit,
+    modifier: Modifier = Modifier,
+    next: String? = null,
+    done: Boolean = false,
+    shape: RoundedCornerShape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+) {
+    val c = MfpTheme.colors
+    val bg = if (done) c.successBg else c.bgBrand
+    val fg = if (done) c.successFg else c.textOnBrand
+    Column(
+        modifier.fillMaxWidth()
+            .shadow(12.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))
+            .background(bg, shape)
+            .padding(16.dp)
+            .semantics { if (done) liveRegion = LiveRegionMode.Assertive },
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            RestAdjust(minusText, minusLabel, fg, onMinus)
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(label.uppercase(), color = fg.copy(alpha = 0.85f), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
+                Text(time, color = fg, textAlign = TextAlign.Center, style = MaterialTheme.typography.displayLarge.copy(fontSize = 48.sp, lineHeight = 50.4.sp, fontFeatureSettings = "tnum"))
+                if (next != null) Text(next, color = fg.copy(alpha = 0.9f), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Normal), modifier = Modifier.padding(top = 2.dp))
+            }
+            RestAdjust(plusText, plusLabel, fg, onPlus)
+        }
+        Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(fg.copy(alpha = 0.25f))) {
+            Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(4.dp).background(fg))
+        }
+    }
+}
+
+@Composable
+private fun RestAdjust(text: String, label: String, color: Color, onClick: () -> Unit) {
+    Box(
+        Modifier.widthIn(min = 64.dp).heightIn(min = 48.dp).clip(CircleShape).border(1.5.dp, color, CircleShape)
+            .clickable(role = Role.Button, onClick = onClick).semantics { contentDescription = label }.padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center,
+    ) { Text(text, color = color, style = MaterialTheme.typography.labelLarge.copy(fontSize = 15.sp, lineHeight = 15.sp, fontWeight = FontWeight.Bold), modifier = Modifier.clearAndSetSemantics {}) }
+}
+
+// ---------------------------------------------------------------------------------------------- MuscleMap
+
+/** Muscle groups drawn by the MuscleMap (front and back silhouettes of the approved component). */
+enum class MfpMuscle { Shoulders, Chest, Biceps, Forearms, Abs, Quads, Calves, Back, Triceps, LowerBack, Glutes, Hamstrings }
+
+enum class MfpMuscleLevel { Primary, Secondary }
+
+/**
+ * MuscleMap: front and back silhouettes (120 dp wide, viewBox 120 × 256), 24 dp apart, with captions. Body in
+ * `bg-subtle` with a `border-strong` outline; groups in `border-default`, primary in `module-saude-fg` and secondary at
+ * 50 % of it over the surface. One label per figure (`frontLabel`, `backLabel`) describes the highlighted groups.
+ */
+@Composable
+fun MfpMuscleMap(
+    muscles: Map<MfpMuscle, MfpMuscleLevel>,
+    frontCaption: String,
+    backCaption: String,
+    frontLabel: String,
+    backLabel: String,
+    modifier: Modifier = Modifier,
+    figureWidth: Dp = 120.dp,
+) {
+    val c = MfpTheme.colors
+    val primary = c.moduleSaudeFg
+    val secondary = lerp(c.moduleSaudeFg, c.bgSurface, 0.5f)
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterHorizontally)) {
+        listOf(Triple(true, frontCaption, frontLabel), Triple(false, backCaption, backLabel)).forEach { (front, caption, label) ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Canvas(Modifier.width(figureWidth).height(figureWidth * (256f / 120f)).semantics { contentDescription = label; role = Role.Image }) {
+                    val k = size.width / 120f
+                    scale(k, k, pivot = Offset.Zero) {
+                        BODY.forEach { drawPart(it, c.bgSubtle, c.borderStrong, 1.2f) }
+                        (if (front) FRONT else BACK).forEach { (m, shape) ->
+                            val fill = when (muscles[m]) {
+                                MfpMuscleLevel.Primary -> primary
+                                MfpMuscleLevel.Secondary -> secondary
+                                null -> c.borderDefault
+                            }
+                            drawPart(shape, fill, c.bgSurface, 1.5f)
+                        }
+                    }
+                }
+                Text(caption, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium), modifier = Modifier.padding(top = 4.dp).clearAndSetSemantics {})
+            }
+        }
+    }
+}
+
+/** Legend under the MuscleMap: 12 dp squares (radius 3) with "Principal: …" and "Auxiliar: …" (13 sp). */
+@Composable
+fun MfpMuscleLegend(primary: String?, secondary: String?, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Row(modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+        listOfNotNull(primary?.let { it to c.moduleSaudeFg }, secondary?.let { it to lerp(c.moduleSaudeFg, c.bgSurface, 0.5f) }).forEach { (text, color) ->
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(12.dp).background(color, RoundedCornerShape(3.dp)))
+                Text(text, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Normal))
+            }
+        }
+    }
+}
+
+private sealed interface Part
+private data class RectPart(val x: Float, val y: Float, val w: Float, val h: Float, val r: Float) : Part
+private data class EllipsePart(val cx: Float, val cy: Float, val rx: Float, val ry: Float) : Part
+private data class PathPart(val d: String) : Part
+
+private val FRONT: List<Pair<MfpMuscle, Part>> = listOf(
+    MfpMuscle.Shoulders to EllipsePart(31f, 50f, 10f, 9f), MfpMuscle.Shoulders to EllipsePart(89f, 50f, 10f, 9f),
+    MfpMuscle.Chest to RectPart(37f, 47f, 22f, 22f, 7f), MfpMuscle.Chest to RectPart(61f, 47f, 22f, 22f, 7f),
+    MfpMuscle.Biceps to RectPart(15f, 62f, 13f, 32f, 6f), MfpMuscle.Biceps to RectPart(92f, 62f, 13f, 32f, 6f),
+    MfpMuscle.Forearms to RectPart(15f, 98f, 13f, 36f, 6f), MfpMuscle.Forearms to RectPart(92f, 98f, 13f, 36f, 6f),
+    MfpMuscle.Abs to RectPart(46f, 73f, 28f, 48f, 7f),
+    MfpMuscle.Quads to RectPart(37f, 134f, 20f, 58f, 9f), MfpMuscle.Quads to RectPart(63f, 134f, 20f, 58f, 9f),
+    MfpMuscle.Calves to RectPart(39f, 198f, 16f, 44f, 7f), MfpMuscle.Calves to RectPart(65f, 198f, 16f, 44f, 7f),
+)
+
+private val BACK: List<Pair<MfpMuscle, Part>> = listOf(
+    MfpMuscle.Shoulders to EllipsePart(31f, 50f, 10f, 9f), MfpMuscle.Shoulders to EllipsePart(89f, 50f, 10f, 9f),
+    MfpMuscle.Back to PathPart("M42 45 L78 45 L72 68 L48 68 Z"), MfpMuscle.Back to PathPart("M38 56 L50 72 L52 104 L41 98 Z"),
+    MfpMuscle.Back to PathPart("M82 56 L70 72 L68 104 L79 98 Z"),
+    MfpMuscle.Triceps to RectPart(15f, 60f, 13f, 34f, 6f), MfpMuscle.Triceps to RectPart(92f, 60f, 13f, 34f, 6f),
+    MfpMuscle.Forearms to RectPart(15f, 98f, 13f, 36f, 6f), MfpMuscle.Forearms to RectPart(92f, 98f, 13f, 36f, 6f),
+    MfpMuscle.LowerBack to RectPart(51f, 102f, 18f, 20f, 5f),
+    MfpMuscle.Glutes to RectPart(37f, 126f, 22f, 24f, 10f), MfpMuscle.Glutes to RectPart(61f, 126f, 22f, 24f, 10f),
+    MfpMuscle.Hamstrings to RectPart(38f, 154f, 19f, 42f, 8f), MfpMuscle.Hamstrings to RectPart(63f, 154f, 19f, 42f, 8f),
+    MfpMuscle.Calves to RectPart(39f, 200f, 16f, 42f, 8f), MfpMuscle.Calves to RectPart(65f, 200f, 16f, 42f, 8f),
+)
+
+private val BODY: List<Part> = listOf(
+    EllipsePart(60f, 20f, 13f, 13f), RectPart(53f, 31f, 14f, 10f, 3f),
+    PathPart("M30 42 Q60 34 90 42 L92 70 L86 128 L34 128 L28 70 Z"),
+    RectPart(13f, 44f, 17f, 94f, 8f), RectPart(90f, 44f, 17f, 94f, 8f),
+    RectPart(35f, 124f, 24f, 126f, 10f), RectPart(61f, 124f, 24f, 126f, 10f),
+)
+
+private fun DrawScope.drawPart(p: Part, fill: Color, stroke: Color, strokeWidth: Float) {
+    val st = Stroke(strokeWidth)
+    when (p) {
+        is RectPart -> {
+            drawRoundRect(fill, Offset(p.x, p.y), Size(p.w, p.h), CornerRadius(p.r, p.r))
+            drawRoundRect(stroke, Offset(p.x, p.y), Size(p.w, p.h), CornerRadius(p.r, p.r), style = st)
+        }
+        is EllipsePart -> {
+            drawOval(fill, Offset(p.cx - p.rx, p.cy - p.ry), Size(p.rx * 2, p.ry * 2))
+            drawOval(stroke, Offset(p.cx - p.rx, p.cy - p.ry), Size(p.rx * 2, p.ry * 2), style = st)
+        }
+        is PathPart -> {
+            val path = PathParser().parsePathString(p.d).toPath()
+            drawPath(path, fill)
+            drawPath(path, stroke, style = st)
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------- StatGroup
+
+/** One number of the StatGroup: label (dt), value (dd) and the rosé `accent` variant (records). */
+data class MfpStat(val label: String, val value: String, val accent: Boolean = false)
+
+/**
+ * StatGroup: two columns, 12 dp gap; each stat in `bg-subtle` (radius 12, padding 12) with a 12 sp label and a Fraunces
+ * 22 value; `accent` in `accent-bg/fg`.
+ */
+@Composable
+fun MfpStatGroup(stats: List<MfpStat>, modifier: Modifier = Modifier, columns: Int = 2) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        stats.chunked(columns).forEach { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                row.forEach { s -> StatBox(s, Modifier.weight(1f)) }
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatBox(s: MfpStat, modifier: Modifier) {
+    val c = MfpTheme.colors
+    Column(modifier.background(if (s.accent) c.accentBg else c.bgSubtle, RoundedCornerShape(12.dp)).padding(12.dp).semantics(mergeDescendants = true) {}) {
+        Text(s.label, color = if (s.accent) c.accentFg else c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium))
+        Text(s.value, color = if (s.accent) c.accentFg else c.textPrimary, modifier = Modifier.padding(top = 2.dp), style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 26.4.sp, fontFeatureSettings = "tnum"))
+    }
+}
+
+// ---------------------------------------------------------------------------------------------- helpers
+
+/** Glyphs of the health screens (SVG paths of the prototypes, 24 grid). */
+object MfpHealthGlyphs {
+    /** Check of the selected Chip (2.5 stroke). */
+    val ChipCheck: ImageVector by lazy { mfpStrokeIcon("ChipCheck", "M5 12.5l4.5 4.5L19 7", 2.5f) }
+    val Trophy: ImageVector by lazy { mfpStrokeIcon("Trophy", "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3") }
+    val Search: ImageVector by lazy { mfpStrokeIcon("Search", "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3") }
+    val Dumbbell: ImageVector by lazy { mfpStrokeIcon("Dumbbell", "M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11") }
+    val Barbell: ImageVector by lazy { mfpStrokeIcon("Barbell", "M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19") }
+    val Cable: ImageVector by lazy { mfpStrokeIcon("Cable", "M6 3v18M6 5h10M16 5v6M14 11h4v3h-4z") }
+    val Bodyweight: ImageVector by lazy { mfpStrokeIcon("Bodyweight", "M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M12 8.5v6.5M7.5 11h9M9 21l3-6 3 6") }
+    val More: ImageVector by lazy { mfpStrokeIcon("More", "M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM12 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM12 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z") }
+}
+
+/** Dashed rounded border (disabled Chip). */
+internal fun Modifier.dashedRounded(color: Color, radius: Dp): Modifier = drawBehind {
+    val s = 1.5.dp.toPx()
+    drawRoundRect(color, Offset(s / 2, s / 2), Size(size.width - s, size.height - s), CornerRadius(radius.toPx(), radius.toPx()), style = Stroke(s, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx()))))
+}
