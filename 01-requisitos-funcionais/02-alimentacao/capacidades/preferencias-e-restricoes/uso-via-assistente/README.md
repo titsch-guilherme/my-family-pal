@@ -41,7 +41,7 @@ Cenário: Alergia de dependente pelo chat
   E só chama set_dietary_restrictions após o toque em "Confirmar"
 
 Cenário: Membro que não é responsável
-  Dado que "Carlos" é membro adulto sem papel de administrador
+  Dado que "Marina" é adulta e não é responsável pela Lia
   Quando pede "marca que a Lia é alérgica a ovo"
   Então o assistente explica que só os responsáveis pela Lia alteram as restrições dela
 ```

@@ -33,7 +33,11 @@ Requisitos funcionais do módulo de alimentação com o Lifesum como referência
 
 `revisao_requisitos.py auditar 02-alimentacao`: história, regras, assistente, matriz, contratos, schemas, RNF, tela desenhada e tamanhos de tela passam em todos os RFs. O que falta é só aprovação: RFs, artefatos, ADRs, componentes, telas, fluxos e sugestões `ALI-P`. O componente Fab aparece como alterado depois da aprovação (hash de 2026-12-07-r01 do módulo 01, mudança anterior a esta iteração); entrou nesta rodada para nova aprovação.
 
-`auditoria_dev.py pre-voo 02-alimentacao`: 228 itens de roteiro de captura (fase de implementação) e 80 textos de exemplo dos RFs que os protótipos não mostram (por exemplo, membros "Carlos" nos Gherkin e "Theo" nos protótipos, alinhados ao módulo 03). Alinhar antes do código.
+`auditoria_dev.py pre-voo 02-alimentacao`: itens de roteiro de captura (fase de implementação) e 63 textos de exemplo dos Gherkin ainda não mostrados nos protótipos (mensagens e valores, não nomes).
+
+## Merge da main e dados de exemplo
+
+A branch recebeu a main com o PR 44: `divergencias.md` resolvido mantendo as duas partes (DIV-001 a 010 da main, DIV-011 a 014 deste módulo); arquivos de revisão do módulo 03 ficaram com a versão da main. Os nomes dos exemplos seguem `ART-DADOS-EXEMPLO`: Guilherme ("Você"), Marina e a dependente Lia (tom 4). "Carlos", "Theo" e "Pedro" saíram dos Gherkin do 02 e do registro alimentar do 04; nos protótipos, Lia substitui Theo, Guilherme tem intolerância à lactose, Marina é vegetariana e Lia tem alergia a amendoim, como nos RFs. `dados_de_exemplo.py verificar --modulo alimentacao`: 0 diferenças. Rodada r01 gerada de novo e artefato republicado.
 
 ## Pendências
 

@@ -70,7 +70,7 @@ Cenário: Valores da meta não aparecem
   Então ele vê a cobertura % de Marina; os gramas da meta dela também são visíveis a adultos (PQ-028)
 
 Cenário: Membro sem meta
-  Dado que "Pedro" não tem meta
+  Dado que "Lia" não tem meta
   Então ele aparece como "sem meta" e sem cobertura
 ```
 

@@ -8,7 +8,7 @@ afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-12
 ---
 
-# Restrições e alergias
+# Dieta e alergias
 
 Protótipo: [`Restricoes.dc.html`](Restricoes.dc.html) (abrir por um servidor local, ver [como abrir](../../../alimentacao.md#como-abrir)). **Rascunho**: aguarda a revisão do responsável (rodada do módulo 02).
 

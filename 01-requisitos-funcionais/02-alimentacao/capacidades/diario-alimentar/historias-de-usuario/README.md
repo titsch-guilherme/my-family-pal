@@ -31,7 +31,7 @@ Cenário: Acima da meta
   Então vê "150 kcal acima da meta" no lugar de "Restam"
 
 Cenário: Membro sem meta
-  Dado que "Carlos" não tem meta de macros
+  Dado que "Lia" não tem meta de macros
   Quando abre o diário de hoje
   Então vê só os totais consumidos, sem "Restam"
   E vê o atalho "Definir meta"
@@ -128,7 +128,7 @@ Cenário: Produto não encontrado
   E, depois de cadastrado, volta para registrar o produto na refeição
 
 Cenário: Dependente com conta
-  Dado que "Theo" é dependente com conta vinculada
+  Dado que "Lia" é dependente com conta vinculada
   Quando lê um código no próprio diário
   Então o app registra o produto encontrado
   E, se o produto não existe, explica que só um adulto cadastra alimentos
@@ -174,7 +174,7 @@ Cenário: Sem cardápio para a refeição
   Então o almoço do diário não mostra "Comi o planejado"
 
 Cenário: Membro sem meta
-  Dado que "Carlos" não tem meta e o jantar planejado é "Frango ao curry com arroz integral"
+  Dado que "Lia" não tem meta e o jantar planejado é "Frango ao curry com arroz integral"
   Quando toca em "Comi o planejado"
   Então o registro usa 1 porção (RN-ALI-MACRO-005)
 ```
@@ -278,13 +278,13 @@ Cenário: Adulto vê o diário de outro adulto
   Então vê e pode editar o diário dela
 
 Cenário: Dependente com conta vê só o próprio
-  Dado que "Theo" é dependente com conta vinculada
-  Então o seletor de membro do diário não aparece para ele
-  E ele registra e edita só o próprio diário
+  Dado que "Lia" é dependente com conta vinculada
+  Então o seletor de membro do diário não aparece para ela
+  E ela registra e edita só o próprio diário
 
 Cenário: Membro adulto que não é responsável
-  Dado que "Carlos" é membro adulto sem papel de administrador
-  Então "Lia" não aparece no seletor de membro do diário dele
+  Dado que "Marina" é adulta e não é responsável pela Lia
+  Então "Lia" não aparece no seletor de membro do diário dela
 ```
 
 ### RF-ALI-DIARIO-012 — Nutrientes do dia
@@ -322,7 +322,7 @@ Cenário: Lanche da noite desligado
   E a participação dele é distribuída entre as outras refeições (RN-ALI-DIARIO-004)
 
 Cenário: Sem meta de calorias
-  Dado que "Carlos" não tem meta completa
+  Dado que "Lia" não tem meta completa
   Então nenhuma refeição mostra faixa recomendada
 ```
 
@@ -349,7 +349,7 @@ Cenário: Acima da meta
   Então o topo mostra "150 kcal acima da meta" sem cor de erro
 
 Cenário: Sem meta
-  Dado que "Carlos" não tem meta
+  Dado que "Lia" não tem meta
   Então o topo mostra só "Consumido" e o convite "Defina uma meta para ver quanto falta."
 ```
 
@@ -397,7 +397,7 @@ Cenário: Ajustar a refeição
   Então abre a busca de alimentos para o café da manhã
 
 Cenário: Sem meta de calorias
-  Dado que "Carlos" não tem meta completa
+  Dado que "Lia" não tem meta completa
   Então o detalhe mostra o total e os nutrientes, sem faixa e sem situação
 ```
 

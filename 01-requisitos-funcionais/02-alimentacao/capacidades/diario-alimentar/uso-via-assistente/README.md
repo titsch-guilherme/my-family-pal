@@ -54,9 +54,9 @@ Cenário: Registro do planejado pelo chat
   E mostra o cartão do registro com "Desfazer"
 
 Cenário: Dependente pede o diário de outro membro
-  Dado que o usuário do chat é "Theo", dependente com conta vinculada
+  Dado que o usuário do chat é "Lia", dependente com conta vinculada
   Quando pede "o que a Marina comeu hoje?"
-  Então o assistente explica que ele só vê o próprio diário
+  Então o assistente explica que ela só vê o próprio diário
 
 Cenário: Remoção pede confirmação
   Quando o usuário pede "apaga o pão do café"

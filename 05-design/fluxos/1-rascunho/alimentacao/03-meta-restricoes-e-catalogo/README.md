@@ -17,18 +17,18 @@ atualizado: 2026-12-12
 | Requisitos | FL-ALI-MACRO-01 a FL-ALI-MACRO-05, FL-ALI-RESTRICAO-01, FL-ALI-ALIMENTO-03, FL-ALI-ALIMENTO-04; RF-ALI-MACRO-001 a -012; RF-ALI-RESTRICAO-001 a -003, -006; RF-ALI-ALIMENTO-004 a -007, -009, -010, -012, -016 |
 
 ```
-Diário  "Ajustar meta" ou "…" > Meta nutricional  (Chips: Você | Marina | Theo)
+Diário  "Ajustar meta" ou "…" > Meta nutricional  (Chips: Você | Marina | Lia)
    ├─ sem meta ──▶ [`sem`] "Definir em gramas" [`gramas`] | "Calcular uma sugestão" [`sugerida`]
    └─ com meta ──▶ [`ver`] kcal, distribuição, quem vê
             ├─ Alterar ──▶ [`percentual`] calorias e %, "Restaurar a distribuição do objetivo" (ou [`gramas`])
             ├─ peso mudou ──▶ [`antiga`] "Recalcular?" ──▶ [`sugerida`]
             ├─ Histórico ──▶ [`historico`]
             └─ Remover ──▶ [`remover`] ──▶ [`sem`]
-   Chip Marina ──▶ [`outroAdulto`]   Chip Theo ──▶ [`dependente`] (sem sugestão automática)
-Diário "…" > Restrições e alergias ──▶ [`ver`] ──▶ [`dieta`] | [`alergias`] ──▶ [`salvo`]; Chip Theo ──▶ [`dependente`]
+   Chip Marina ──▶ [`outroAdulto`]   Chip Lia ──▶ [`dependente`] (sem sugestão automática)
+Diário "…" > Dieta e alergias ──▶ [`ver`] ──▶ [`dieta`] | [`alergias`] ──▶ [`salvo`]; Chip Lia ──▶ [`dependente`]
 Alimentação > Alimentos
    [Alimentos `lista`] família + catálogo base, categorias
-     ├─ base ──▶ [`detalheBase`] só leitura ──▶ "Adicionar à família" ──▶ [`adicionado`]
+     ├─ base ──▶ [`detalheBase`] só leitura ──▶ "Adicionar ao catálogo da família" ──▶ [`adicionado`]
      ├─ da família ──▶ [`detalheFamilia`] ──▶ "…" [`acoes`] ──▶ Editar [`criar`] | Medidas [`medidas`] | Alérgenos [`alergenos`] | Excluir [`excluir`]
      └─ Fab ──▶ [`criar`] por 100 g ou mL ──▶ ou [`criarPorcao`] pela porção do rótulo
 ```

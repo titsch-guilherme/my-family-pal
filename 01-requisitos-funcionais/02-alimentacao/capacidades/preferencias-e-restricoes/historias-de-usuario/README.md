@@ -65,8 +65,8 @@ Cenário: Responsável define
   Então a alergia fica nas restrições da Lia
 
 Cenário: Membro que não é responsável
-  Dado que "Carlos" é membro adulto sem papel de administrador
-  Então ele vê as alergias da Lia nos avisos do cardápio, mas não as altera
+  Dado que "Marina" é adulta e não é responsável pela Lia
+  Então ela vê as alergias da Lia nos avisos do cardápio, mas não as altera
 ```
 
 ### RF-ALI-RESTRICAO-004 — Cardápio respeita as restrições de quem come

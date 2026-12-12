@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-12T01:05:50",
+  "atualizado": "2026-12-12T01:10:41",
   "itens": {},
   "rodadas": [
     {
@@ -8,12 +8,18 @@
       "gerada_em": "2026-12-12T01:05:49",
       "itens": 172,
       "registrada_em": null
+    },
+    {
+      "rodada": "2026-12-12-r01",
+      "gerada_em": "2026-12-12T01:10:41",
+      "itens": 172,
+      "registrada_em": null
     }
   ],
   "auditorias": [
     {
       "data": "2026-12-12",
-      "gerado_em": "2026-12-12T01:05:00",
+      "gerado_em": "2026-12-12T01:10:41",
       "total_rf": 72,
       "prontos": 0,
       "percentual": 0.0,

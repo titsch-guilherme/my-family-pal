@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
   "rodada": "2026-12-12-r01",
-  "gerado_em": "2026-12-12T01:05:49",
+  "gerado_em": "2026-12-12T01:10:41",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -319,7 +319,7 @@
       "tipo": "RF",
       "id": "RF-ALI-CARDAPIO-003",
       "titulo": "Ver a cobertura das metas por membro e por dia",
-      "hash": "2717daf058ae4b36",
+      "hash": "22fb949d1ad4e1fa",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -623,7 +623,7 @@
       "tipo": "RF",
       "id": "RF-ALI-DIARIO-001",
       "titulo": "Ver o diário do dia",
-      "hash": "6d8718d753fe1171",
+      "hash": "527cde982b004b11",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -647,7 +647,7 @@
       "tipo": "RF",
       "id": "RF-ALI-DIARIO-004",
       "titulo": "Registrar pelo leitor de código de barras",
-      "hash": "8e9fd0d703b76a1c",
+      "hash": "8688572445d86a2f",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -663,7 +663,7 @@
       "tipo": "RF",
       "id": "RF-ALI-DIARIO-006",
       "titulo": "Registrar a refeição planejada no cardápio (\"Comi o planejado\")",
-      "hash": "e3f7daba2a63f2ee",
+      "hash": "b922998ad28bbe66",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -703,7 +703,7 @@
       "tipo": "RF",
       "id": "RF-ALI-DIARIO-011",
       "titulo": "Diário de outro membro (adulto e dependente)",
-      "hash": "0b6c21c44c2c58b5",
+      "hash": "40cbfa255d969dae",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -719,7 +719,7 @@
       "tipo": "RF",
       "id": "RF-ALI-DIARIO-013",
       "titulo": "Faixa recomendada de calorias por refeição",
-      "hash": "1bade5d0706654e2",
+      "hash": "6a9dfd9f863de394",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -727,7 +727,7 @@
       "tipo": "RF",
       "id": "RF-ALI-DIARIO-014",
       "titulo": "Resumo do dia: consumido, restante e por macro",
-      "hash": "f5921b9b4e121aaf",
+      "hash": "999125e50227ed8c",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -743,7 +743,7 @@
       "tipo": "RF",
       "id": "RF-ALI-DIARIO-016",
       "titulo": "Detalhe da refeição registrada",
-      "hash": "5f460b0d9f43253b",
+      "hash": "2c570453ce98e981",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -759,7 +759,7 @@
       "tipo": "CAP",
       "id": "CAP-ALI-DIARIO",
       "titulo": "diario-alimentar",
-      "hash": "38195214003a301d",
+      "hash": "8125ede5d328d45d",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -775,7 +775,7 @@
       "tipo": "RF",
       "id": "RF-ALI-MACRO-002",
       "titulo": "Definir a meta de macros de um dependente",
-      "hash": "2d863b614e1dc467",
+      "hash": "4723fbdec546a5e5",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -887,7 +887,7 @@
       "tipo": "RF",
       "id": "RF-ALI-RESTRICAO-003",
       "titulo": "Restrições de um dependente",
-      "hash": "3e194a43db87ecd9",
+      "hash": "e96838b249a8c219",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -919,7 +919,7 @@
       "tipo": "CAP",
       "id": "CAP-ALI-RESTRICAO",
       "titulo": "preferencias-e-restricoes",
-      "hash": "86d4b95015b5c490",
+      "hash": "4a59f86ed65e2bbc",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -983,7 +983,7 @@
       "tipo": "TELA",
       "id": "alimentacao/AdicionarAlimento",
       "titulo": "Adicionar alimento",
-      "hash": "0270ab68c8022349",
+      "hash": "565d4b1264073c1f",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -991,7 +991,7 @@
       "tipo": "TELA",
       "id": "alimentacao/Alimentos",
       "titulo": "Alimentos",
-      "hash": "e993afc409817e77",
+      "hash": "e26bc6a1471995f6",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -999,7 +999,7 @@
       "tipo": "TELA",
       "id": "alimentacao/Cardapio",
       "titulo": "Cardápio",
-      "hash": "374264f8fffca293",
+      "hash": "f09eddd3813c5a2b",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -1007,7 +1007,7 @@
       "tipo": "TELA",
       "id": "alimentacao/Diario",
       "titulo": "Diário",
-      "hash": "a192271b53421d99",
+      "hash": "2e86ccd3f3714ce4",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -1015,7 +1015,7 @@
       "tipo": "TELA",
       "id": "alimentacao/MetaNutricional",
       "titulo": "Meta nutricional",
-      "hash": "20ab727d8bc6f4b9",
+      "hash": "17666437fa542cde",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -1023,15 +1023,15 @@
       "tipo": "TELA",
       "id": "alimentacao/Receitas",
       "titulo": "Receitas",
-      "hash": "d587f1a087dfcfc6",
+      "hash": "29cce3e6af62d951",
       "status_doc": "rascunho",
       "resolvido": ""
     },
     "TELA:alimentacao/Restricoes": {
       "tipo": "TELA",
       "id": "alimentacao/Restricoes",
-      "titulo": "Restrições e alergias",
-      "hash": "051d3c605208c97e",
+      "titulo": "Dieta e alergias",
+      "hash": "d3a27f41943b3eef",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -1039,7 +1039,7 @@
       "tipo": "FLUXO",
       "id": "alimentacao/01-registrar-no-diario",
       "titulo": "Fluxo 01. Registrar o que comeu",
-      "hash": "2d85c24eadeeeda3",
+      "hash": "44b426e255f3d3d5",
       "status_doc": "rascunho",
       "resolvido": ""
     },
@@ -1055,7 +1055,7 @@
       "tipo": "FLUXO",
       "id": "alimentacao/03-meta-restricoes-e-catalogo",
       "titulo": "Fluxo 03. Definir metas e restrições e cuidar dos alimentos da família",
-      "hash": "61e60c01c0ae7cf9",
+      "hash": "73ef538e1f9e9a82",
       "status_doc": "rascunho",
       "resolvido": ""
     },

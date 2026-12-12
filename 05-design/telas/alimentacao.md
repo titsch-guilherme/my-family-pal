@@ -8,7 +8,7 @@ atualizado: 2026-12-12
 
 # Telas de alimentação: cardápio, diário, receitas e alimentos
 
-Protótipo navegável do módulo [`02-alimentacao`](../../01-requisitos-funcionais/02-alimentacao/README.md), feito a pedido do responsável em 2026-12-12 junto com os requisitos do diário alimentar. Um app de nutrição de mercado (Lifesum) serviu só de **referência de funcionalidades**: resumo do dia com restante e macros, refeições com faixa recomendada, botão de adicionar escolhendo a refeição, busca com recentes, favoritos e vários itens escolhidos, detalhe do alimento com medidas, distribuição de macros e nutrientes, leitor de código de barras e selo de verificado. Marca, ícones, cores, layout e textos são **próprios** do My Family Pal; nenhuma captura de tela foi copiada para o repositório, e os dados mostrados são de uma família fictícia (Você, Marina e o dependente Theo).
+Protótipo navegável do módulo [`02-alimentacao`](../../01-requisitos-funcionais/02-alimentacao/README.md), feito a pedido do responsável em 2026-12-12 junto com os requisitos do diário alimentar. Um app de nutrição de mercado (Lifesum) serviu só de **referência de funcionalidades**: resumo do dia com restante e macros, refeições com faixa recomendada, botão de adicionar escolhendo a refeição, busca com recentes, favoritos e vários itens escolhidos, detalhe do alimento com medidas, distribuição de macros e nutrientes, leitor de código de barras e selo de verificado. Marca, ícones, cores, layout e textos são **próprios** do My Family Pal; nenhuma captura de tela foi copiada para o repositório, e os dados mostrados são os [dados de exemplo canônicos](../../01-requisitos-funcionais/_artefatos/dados-de-exemplo/README.md) (`ART-DADOS-EXEMPLO`): Guilherme ("Você"), Marina e a dependente Lia.
 
 Design é nível 4: o protótipo **não cria requisitos**. As sugestões `ALI-P-21` a `ALI-P-36` ainda não foram decididas; o selo "A decidir" da barra do protótipo cita as de cada estado.
 
@@ -72,7 +72,7 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 
 | Requisito | Tela e estado |
 |---|---|
-| RF-ALI-DIARIO-001, -013, -014 Diário do dia, faixa, resumo | Diario `hoje`, `acima`, `theo` (sem meta) |
+| RF-ALI-DIARIO-001, -013, -014 Diário do dia, faixa, resumo | Diario `hoje`, `acima`, `lia` (sem meta) |
 | RF-ALI-DIARIO-002 Navegar entre dias | Diario `ontem`, `futuro` |
 | RF-ALI-DIARIO-003 Registrar alimento | AdicionarAlimento `busca`, `resultados`, `detalhe`, `registrado` |
 | RF-ALI-DIARIO-004 Código de barras | AdicionarAlimento `leitor`, `digitarCodigo` |
@@ -82,7 +82,7 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-DIARIO-008 Editar e remover | Diario `itemAcoes`, `editar`, `removido` |
 | RF-ALI-DIARIO-009 Favoritos e recentes | AdicionarAlimento `busca`, `favoritos` |
 | RF-ALI-DIARIO-010 Copiar refeição | Diario `copiarRefeicao`, `copiado` |
-| RF-ALI-DIARIO-011 Outro membro | Diario `marina`, `theo` |
+| RF-ALI-DIARIO-011 Outro membro | Diario `marina`, `lia` |
 | RF-ALI-DIARIO-012 Nutrientes do dia | Diario `nutrientes` |
 | RF-ALI-DIARIO-015 Botão Adicionar | Diario `menuAdd` |
 | RF-ALI-DIARIO-016 Detalhe da refeição | Diario `refeicao` |
@@ -93,7 +93,7 @@ Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` 
 | RF-ALI-MACRO-001 a -012 | MetaNutricional (todos os estados); Cardapio `semana` (`-007`) |
 | RF-ALI-RESTRICAO-001 a -003 | Restricoes |
 | RF-ALI-RESTRICAO-004 | Cardapio `gerar`, `refeicao` |
-| RF-ALI-RESTRICAO-005 | AdicionarAlimento `aviso`; Diario `theo`; Receitas `lista`, `detalhe` |
+| RF-ALI-RESTRICAO-005 | AdicionarAlimento `aviso`; Diario `lia`; Receitas `lista`, `detalhe` |
 | RF-ALI-RESTRICAO-006 | Alimentos `alergenos`, `detalheFamilia` |
 
 ## Critério para aprovar

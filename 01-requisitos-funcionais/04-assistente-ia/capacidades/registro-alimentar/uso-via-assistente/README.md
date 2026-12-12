@@ -18,7 +18,7 @@ Cenário: Nada registrado sem o toque
   Então nenhum registro é criado no diário
 
 Cenário: Dependente com conta
-  Dado que o usuário do chat é "Theo", dependente com conta vinculada
-  Quando pede "registra o que a Lia comeu"
-  Então o assistente explica que ele só registra no próprio diário
+  Dado que o usuário do chat é "Lia", dependente com conta vinculada
+  Quando pede "registra o que o Guilherme comeu"
+  Então o assistente explica que ela só registra no próprio diário
 ```

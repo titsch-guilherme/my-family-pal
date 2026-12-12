@@ -46,11 +46,11 @@ Cenário: Responsável define a meta
   Então a meta é salva sem aprovação de ninguém
 
 Cenário: Membro que não é responsável
-  Dado que "Carlos" é membro adulto sem papel de administrador
-  Então ele não vê a ação de definir meta da Lia
+  Dado que "Marina" é adulta e não é responsável pela Lia
+  Então ela não vê a ação de definir meta da Lia
 
 Cenário: Dependente com conta vinculada
-  Dado que "Theo" é dependente com conta vinculada
+  Dado que "Lia" é dependente com conta vinculada
   Quando altera a própria meta
   Então a meta é salva e o responsável vê a alteração com autor e data (revisto em 2026-12-08, revisão r01)
 ```
