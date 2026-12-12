@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-OBJETIVO-002-servico-saude
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-OBJETIVO-002
@@ -112,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Desempenho` (42123303→7401d16b); Contrato `codigo/contratos/health/commands/CreateGoal.v1.json` (2baf8785→a226d4a3); Contrato `codigo/contratos/health/events/GoalCreated.v1.json` (a4fc46a8→e2a727f0); Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` (5c9f5321→3d9d807a) |
+| 2026-12-12 | status a fazer → implementada |  |

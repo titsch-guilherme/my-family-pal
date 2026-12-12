@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-PROGRESSO-004-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-PROGRESSO-004
@@ -219,3 +219,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `saude-e-exercicios/Progresso` (ad7d49ea→ff7c3913) |
+| 2026-12-12 | status a fazer → implementada |  |

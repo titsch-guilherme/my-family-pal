@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-OBJETIVO-003-servico-saude
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-OBJETIVO-003
@@ -103,3 +103,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/queries/GetGoal.v1.json` (51b75f6b→1e0768c3); Contrato `codigo/contratos/health/queries/ListGoals.v1.json` (1074371f→b97dc54f) |
+| 2026-12-12 | status a fazer → implementada |  |
