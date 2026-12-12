@@ -21,12 +21,13 @@ Regras: cada item cita sua origem (RF/RNF/ADR/PQ/RISCO), tem um épico `EP-NN` e
 
 ## Como o backlog está organizado
 
-O backlog não é um arquivo só: são quatro registros com papéis diferentes, todos em pt-BR e versionados no repositório. Um item vive em **um** deles e os outros só apontam para ele.
+O backlog não é um arquivo só: são cinco registros com papéis diferentes, todos em pt-BR e versionados no repositório. Um item vive em **um** deles e os outros só apontam para ele.
 
 | Registro | O que guarda | ID | Quem muda o estado |
 |---|---|---|---|
 | Este arquivo | Trabalho a fazer, em épicos (`EP-NN`), com origem e dependências | `EP-NN` | Quem abre ou fecha o trabalho |
 | [`perguntas-em-aberto.md`](perguntas-em-aberto.md) | Perguntas ao responsável (aberta, encaminhada, respondida, adiada) | `PQ-NNN` | O responsável, numa revisão ou ata |
+| [`divergencias.md`](divergencias.md) | Divergências entre artefatos aprovados (requisito × protótipo × catálogo × configuração da auditoria × código), da descoberta até a correção na casa do artefato | `DIV-NNN` | Quem acha cadastra; o responsável decide o lado (`DEC-NNN`) |
 | [`09-memoria-multi-sessao/decisoes-adiadas.md`](../../09-memoria-multi-sessao/decisoes-adiadas.md) | Decisões que o responsável **adiou de propósito** (`ADI-NNN`), com gatilho de retomada, e revisões pendentes (`REV-NNN`) | `ADI-NNN`, `REV-NNN` | O responsável |
 | [`revisoes/`](revisoes/README.md) | **Revisão do backlog**: fotografia datada de tudo o que está em aberto (decisões, ADRs `proposto`, rodadas de revisão, auditorias e PRs abertos), agrupada para o responsável | data | Gerada a cada revisão do backlog |
 

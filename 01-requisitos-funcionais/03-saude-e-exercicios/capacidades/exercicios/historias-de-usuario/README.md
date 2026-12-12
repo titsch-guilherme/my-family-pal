@@ -33,7 +33,7 @@ Cenário: Busca no idioma do app
 
 Cenário: Nada encontrado
   Quando a busca não acha nada
-  Então vê "Nenhum exercício com esse nome" e a ação "Criar exercício personalizado" com o nome já preenchido
+  Então vê "Nenhum exercício com esse nome" e a ação "Criar exercício da família" com o nome já preenchido
 
 Cenário: Escolher vários para o treino
   Dado que o usuário chegou pela ação "Adicionar exercício" de um treino
@@ -96,7 +96,7 @@ Cenário: Excluir em uso
   Então a confirmação simples diz "Ele sai de 2 treinos. As sessões já registradas ficam."
 
 Cenário: Exercício base não é editável
-  Então exercícios base não oferecem editar nem excluir; o usuário pode "Duplicar como personalizado"
+  Então exercícios base não oferecem editar nem excluir; o usuário pode "Duplicar como exercício da família"
 ```
 
 ### RF-SAU-EXERCICIO-005 — Ver o histórico do exercício de um membro

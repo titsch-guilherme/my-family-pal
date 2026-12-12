@@ -5,17 +5,17 @@ modulo: saude-e-exercicios
 componentes: [Button, IconButton, Banner, Avatar, Chip, Card, Field, ListItem, ProgressBar, SegmentedControl, StatGroup, TopBar, TabBar, NavigationRail, ActionDock, Sheet, Snackbar, ProgressChart]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-12
 aprovado_em: 2026-12-10
 ---
 
 # Progresso e medidas
 
-Protótipo: [`Progresso.dc.html`](Progresso.dc.html) (abrir por um servidor local, ver [como abrir](../../../saude-e-exercicios.md#como-abrir)). **Em revisão**: aguarda a revisão do responsável (rodada r05 do módulo 03).
+Protótipo: [`Progresso.dc.html`](Progresso.dc.html) (abrir por um servidor local, ver [como abrir](../../../saude-e-exercicios.md#como-abrir)). **Aprovado** (2026-12-10). Ajustado na rodada r07 do módulo 03 (2026-12-12, DEC-025): estado `umRegistro`, com um ponto no gráfico e "Registre mais valores para ver a evolução"; aguarda reaprovação nessa rodada.
 
 | | |
 |---|---|
-| Estados (`?state=`) | `medidas`, `objetivo`, `foco`, `tabela`, `registrar`, `registrado`, `erro`, `registro`, `partida`, `excluir`, `semObjetivo`, `dependente`, `dependenteConta` |
+| Estados (`?state=`) | `medidas`, `objetivo`, `foco`, `tabela`, `umRegistro`, `registrar`, `registrado`, `erro`, `registro`, `partida`, `excluir`, `semObjetivo`, `dependente`, `dependenteConta` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): uma coluna no celular; a partir de `expanded`, gráfico e lista de registros lado a lado; o gráfico ocupa a largura disponível e mantém 4 datas no eixo |
 | Requisitos | RF-SAU-OBJETIVO-003; RF-SAU-PROGRESSO-001, -002, -003, -004, -005, -006 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [StatGroup](../../../../design-system/componentes/3-aprovado/StatGroup/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [ProgressChart](../../../../design-system/componentes/3-aprovado/ProgressChart/README.md) |

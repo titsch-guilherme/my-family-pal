@@ -1,0 +1,23 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-11-pre-voo",
+  "gerado_em": "2026-12-11T22:20:00",
+  "exportado_em": "2026-12-12T03:18:59.654Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "DEC:D1": {"decisao": "aprovado", "feedback": "", "hash": "d31e84b9c7ffb267", "tipo": "DEC", "id": "D1", "titulo": "ExecucaoTreino e fluxo 02 × segundo plano (RF-SAU-EXECUCAO-004)"},
+    "DEC:D2a": {"decisao": "aprovado", "feedback": "", "hash": "3ba447bdcfdc81a5", "tipo": "DEC", "id": "D2a", "titulo": "\"Exercício personalizado\" × \"exercício da família\" (RF-SAU-EXERCICIO-001, -004)"},
+    "DEC:D2b": {"decisao": "aprovado", "feedback": "", "hash": "d43c7cb993cfef54", "tipo": "DEC", "id": "D2b", "titulo": "Estado vazio e botão \"Novo treino\" (RF-SAU-TREINO-001, -003)"},
+    "DEC:D2c": {"decisao": "aprovado", "feedback": "", "hash": "cda26786ccb18a04", "tipo": "DEC", "id": "D2c", "titulo": "Treino livre e retomar sessão (RF-SAU-EXECUCAO-001)"},
+    "DEC:D2d": {"decisao": "aprovado", "feedback": "", "hash": "d01cc9571bc037d8", "tipo": "DEC", "id": "D2d", "titulo": "Gráfico com um valor só (RF-SAU-PROGRESSO-002)"},
+    "DEC:D2e": {"decisao": "aprovado", "feedback": "", "hash": "a40cf2ff9c97d61d", "tipo": "DEC", "id": "D2e", "titulo": "Resumo do ciclo (RF-SAU-TREINO-010)"},
+    "DEC:D2f": {"decisao": "aprovado", "feedback": "", "hash": "e3f507d6d53b2f6f", "tipo": "DEC", "id": "D2f", "titulo": "Séries e superset (RF-SAU-TREINO-011, -013)"},
+    "DEC:D3": {"decisao": "aprovado", "feedback": "", "hash": "332b93d0cf693a3f", "tipo": "DEC", "id": "D3", "titulo": "Telas por plataforma na auditoria do 03"},
+    "DEC:D4": {"decisao": "aprovado", "feedback": "", "hash": "5e4200045502b50c", "tipo": "DEC", "id": "D4", "titulo": "Dependência do módulo 01"},
+    "DEC:D5": {"decisao": "aprovado", "feedback": "", "hash": "1f8d6c5e1f74a263", "tipo": "DEC", "id": "D5", "titulo": "26 RFs que nenhum fluxo cita"},
+    "DEC:D6": {"decisao": "aprovado", "feedback": "", "hash": "aaff78e0e87f75d8", "tipo": "DEC", "id": "D6", "titulo": "6 RFs sem uso via assistente"},
+    "DEC:D7": {"decisao": "aprovado", "feedback": "", "hash": "5c76ccd58739fec9", "tipo": "DEC", "id": "D7", "titulo": "Ordem e corte dos PRs"}
+  }
+}

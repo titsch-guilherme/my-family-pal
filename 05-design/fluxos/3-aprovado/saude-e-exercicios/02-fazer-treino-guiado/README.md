@@ -5,7 +5,7 @@ modulo: saude-e-exercicios
 telas: [saude-e-exercicios/TreinosPlano, saude-e-exercicios/ExecucaoTreino, saude-e-exercicios/ResumoTreino, saude-e-exercicios/BibliotecaExercicios]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/fluxos, 05-design/telas/saude-e-exercicios.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-12
 aprovado_em: 2026-12-10
 ---
 
@@ -14,11 +14,13 @@ aprovado_em: 2026-12-10
 | | |
 |---|---|
 | Módulo | Saúde e exercícios (execução de treino) |
-| Telas | [TreinosPlano](../../../../telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) (`visaoGeral`, `emAndamento`), [ExecucaoTreino](../../../../telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) (todos os estados), [ResumoTreino](../../../../telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) (todos os estados), [BibliotecaExercicios](../../../../telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) (`trocar`, `historico`) |
+| Telas | [TreinosPlano](../../../../telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) (`visaoGeral`, `emAndamento`, `sessaoAberta`, `vazio`), [ExecucaoTreino](../../../../telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) (todos os estados), [ResumoTreino](../../../../telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) (todos os estados), [BibliotecaExercicios](../../../../telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) (`trocar`, `historico`) |
 | Requisitos | FL-SAU-EXECUCAO-01 a -03; RF-SAU-EXECUCAO-001 a -010 |
 
 ```
 [TreinosPlano `visaoGeral`] "Iniciar treino · Dia 3"
+   ├─ já há sessão aberta ──▶ [`sessaoAberta`] "Continuar a sessão" | "Descartar e começar outra"
+   ├─ [TreinosPlano `vazio`] "Treino livre" ──▶ [ExecucaoTreino `livre`] sessão vazia, "Adicionar exercício"
    ▼
 [ExecucaoTreino `serie`] exercício 1 de 7, valores sugeridos
    │ "Registrar série" (1º descanso da vida do app)
@@ -26,6 +28,7 @@ aprovado_em: 2026-12-10
    ▼
 [`descanso`] RestTimer 01:00 ── −15 s | +15 s | "Pular descanso"
    │ fim ──▶ [`descansoFim`] vibra, avisa; próxima série pronta
+   │ sai do app (Android e iOS) ──▶ [`segundoPlano`] Live Activity ou notificação fixa: "Pular descanso" | "+15 s"
    │ (repete por série; superset ──▶ [`superset`] sem descanso até o último do grupo)
    ├─ segmento da barra ──▶ outro exercício
    ├─ "…" ──▶ [`menu`] trocar só hoje (──▶ [BibliotecaExercicios `trocar`]) | adicionar | pular | histórico | concluir agora
@@ -47,6 +50,7 @@ Responsável no perfil do Theo ──▶ [ExecucaoTreino `dependente`] faixa "Tr
 
 - App fechado no meio: reabre no mesmo exercício, com o descanso que restava (`RN-SAU-EXECUCAO-010`).
 - Sem permissão de notificação: o fim do descanso só é avisado com o app aberto.
+- Web: sem segundo plano; o aviso do fim do descanso aparece só dentro do app, com a aba aberta (ADR-0039, DEC-026).
 - Valor fora do limite: o campo da série mostra o erro da regra e "Registrar série" não grava.
 
 ## Telas grandes
