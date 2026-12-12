@@ -1,0 +1,321 @@
+package com.myfamilypal.feature.workouts.capturas.sessao
+
+import android.app.Notification
+import android.content.Context
+import android.view.View
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
+import com.github.takahirom.roborazzi.captureScreenRoboImage
+import com.myfamilypal.core.designsystem.components.MfpModule
+import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
+import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.adapters.inbound.session.SummaryDialog
+import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionScreen
+import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionViewModel
+import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryScreen
+import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryViewModel
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULLOVER
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.THEO
+import com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts
+import com.myfamilypal.feature.workouts.adapters.outbound.session.SessionSeed
+import com.myfamilypal.feature.workouts.domain.session.WorkoutSession
+import com.myfamilypal.feature.workouts.sessao.SessionWorld
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.RuleChain
+import org.junit.rules.TestRule
+import org.junit.runner.Description
+import org.junit.runner.RunWith
+import org.junit.runners.model.Statement
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
+import java.time.Instant
+
+enum class SessionSize(val qualifiers: String) {
+    compact("w390dp-h844dp-port"),
+    medium("w673dp-h841dp-port"),
+    expanded("w1024dp-h768dp-land"),
+}
+
+class SessionScreen(val content: @Composable () -> Unit, val act: () -> Unit = {})
+
+/** One state of ExecucaoTreino or ResumoTreino in the roteiro of module 03 (ADR-0044). */
+class SessionCase(
+    val rfs: List<String>,
+    val id: String,
+    val build: (SessionWorld) -> SessionScreen,
+    val sizes: List<SessionSize> = listOf(SessionSize.compact),
+) {
+    override fun toString() = rfs.joinToString("") { "[$it]" } + " " + id
+}
+
+class SessionVariant(val case: SessionCase, val size: SessionSize, val dark: Boolean) {
+    val file get() = "and-${case.id}-${size.name}" + if (dark) "-escuro" else ""
+    override fun toString() = "$case ${size.name}" + if (dark) " escuro" else ""
+}
+
+class SessionQualifiersRule(private val v: SessionVariant) : TestRule {
+    override fun apply(base: Statement, description: Description) = object : Statement() {
+        override fun evaluate() {
+            RuntimeEnvironment.setQualifiers("pt-rBR-${v.size.qualifiers}-${if (v.dark) "night" else "notnight"}-xhdpi")
+            base.evaluate()
+        }
+    }
+}
+
+private object NoNavigation : MfpNavigator {
+    override fun navigate(route: MfpRoute) = Unit
+    override fun back() = Unit
+}
+
+/**
+ * Native captures of ExecucaoTreino and ResumoTreino (module 03, ADR-0044) with the family store and "Puxar 1" of the
+ * execution prototype (SessionSeed), today = 8 December 2026. Records build/outputs/roborazzi/and-<id>-<size>[-escuro].png
+ * with `-Proborazzi.test.record=true`. `segundoPlano` is the real notifications of the session (AndroidRestAlerts),
+ * inflated from their RemoteViews over a dark background.
+ */
+@OptIn(ExperimentalRoborazziApi::class)
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36])
+class SessionScreenshotTest(private val v: SessionVariant) {
+    private val compose = createComposeRule()
+
+    @get:Rule
+    val rules: RuleChain = RuleChain.outerRule(SessionQualifiersRule(v)).around(compose)
+
+    @Test
+    fun capture() {
+        val world = SessionWorld()
+        // The prototype's pullover record (14 × 14) is over the sessions before 8 December only.
+        world.store.history[GUILHERME to PULLOVER]?.removeAll { it.date.dayOfMonth == 7 }
+        val screen = v.case.build(world)
+        compose.setContent {
+            CompositionLocalProvider(LocalMfpNavigator provides NoNavigation) {
+                MfpTheme(darkTheme = v.dark) {
+                    MfpNavigationSuite(destinations = destinations, selected = "saude", onSelect = {}, showTabBar = false) {
+                        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { screen.content() }
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.runOnIdle { screen.act() }
+        repeat(4) {
+            compose.mainClock.advanceTimeBy(500)
+            ShadowLooper.idleMainLooper()
+        }
+        captureScreenRoboImage("build/outputs/roborazzi/${v.file}.png")
+    }
+
+    companion object {
+        private val destinations = listOf(
+            MfpNavGlyphs.destination("inicio", "Início", MfpNavGlyphs.HOME),
+            MfpNavGlyphs.destination("alimentacao", "Alimentação", MfpNavGlyphs.FOOD, MfpModule.Alimentacao),
+            MfpNavGlyphs.destination("saude", "Saúde", MfpNavGlyphs.HEALTH, MfpModule.Saude),
+            MfpNavGlyphs.destination("assistente", "Assistente", MfpNavGlyphs.ASSISTANT, MfpModule.Assistente),
+            MfpNavGlyphs.destination("familia", "Família", MfpNavGlyphs.FAMILY),
+        )
+
+        /** "32:14 de treino". */
+        private const val ELAPSED = 32 * 60 + 14L
+        private const val PULLOVER_INDEX = 3
+
+        private fun <T> run(block: suspend () -> T): T = runBlocking { block() }
+
+        /** Sets the values of [exercise] (adding or removing sets to match) and logs them, skipping the rests. */
+        private suspend fun SessionWorld.sets(s0: WorkoutSession, exercise: Int, values: List<Pair<Int, Double?>>): WorkoutSession {
+            var s = sessions.goTo(s0, exercise)
+            while (s.exercises[exercise].sets.size < values.size) s = sessions.addSet(s, exercise)
+            while (s.exercises[exercise].sets.size > values.size) s = sessions.removeSet(s, exercise, s.exercises[exercise].sets.lastIndex)
+            values.forEachIndexed { i, (reps, load) ->
+                s = sessions.edit(s, exercise, i, reps, load)
+                s = sessions.skipRest(sessions.log(s, exercise, i))
+            }
+            return s
+        }
+
+        /** Puxar 1 with the first three exercises done and the pullover on set 1, [ELAPSED] after the start. */
+        private suspend fun SessionWorld.atPullover(memberId: String = GUILHERME, workoutId: String = PULL1, before: Long = 0): WorkoutSession {
+            var s = start(workoutId, memberId)
+            clock.advance(ELAPSED - before)
+            for (i in 0 until PULLOVER_INDEX) s = logAll(s, i)
+            return sessions.goTo(s, PULLOVER_INDEX)
+        }
+
+        private fun session(act: WorkoutSessionViewModel.(SessionWorld) -> Unit = {}, prepare: suspend SessionWorld.() -> WorkoutSession): (SessionWorld) -> SessionScreen = { w ->
+            val s = run { w.prepare() }
+            val vm = WorkoutSessionViewModel(w.sessions).apply { tickerEnabled = false }
+            vm.open(s)
+            SessionScreen({ WorkoutSessionScreen(vm) }, { vm.act(w) })
+        }
+
+        private fun summary(dialog: SummaryDialog? = null, act: WorkoutSummaryViewModel.(SessionWorld) -> Unit = {}, prepare: suspend SessionWorld.() -> WorkoutSession): (SessionWorld) -> SessionScreen = { w ->
+            val s = run { w.prepare() }
+            val vm = WorkoutSummaryViewModel(w.sessions)
+            vm.open(s, dialog)
+            SessionScreen({ WorkoutSummaryScreen(vm, leaveAfterSave = false) }, { vm.act(w) })
+        }
+
+        /** ResumoTreino · resumo: 58 min, 6.418 kg, 24 sets, 2 records (pull-up set 3 and pullover set 1). */
+        private suspend fun SessionWorld.prototypeSummary(): WorkoutSession {
+            var s = start(PULL1)
+            clock.advance(58 * 60)
+            s = sets(s, 0, listOf(6 to null, 5 to null, 7 to null, 5 to null))
+            s = sessions.swap(s, 1, store.exercise(SessionSeed.ONE_ARM_ROW)!!)
+            s = sets(s, 1, listOf(10 to 26.0, 10 to 26.0, 9 to 26.0))
+            s = sets(s, 2, List(4) { 10 to 11.0 })
+            s = sets(s, 3, listOf(14 to 14.0, 12 to 14.0, 12 to 14.0))
+            s = sets(s, 4, List(4) { 12 to 55.0 })
+            s = sets(s, 5, listOf(12 to 25.0, 10 to 25.0, 10 to 25.0))
+            s = sets(s, 6, List(3) { 12 to 20.0 })
+            val records = setOf(0 to 2, 3 to 0)
+            s = s.copy(exercises = s.exercises.mapIndexed { i, e -> e.copy(sets = e.sets.mapIndexed { j, set -> set.copy(record = (i to j) in records) }) })
+            drafts.put(s)
+            return s
+        }
+
+        private fun notifications(w: SessionWorld): SessionScreen {
+            val ctx = RuntimeEnvironment.getApplication() as Context
+            val now = Instant.parse("2026-12-08T12:00:00Z")
+            val o = run {
+                var s = w.atPullover()
+                s = w.sets(s, PULLOVER_INDEX, listOf(12 to 14.0, 12 to 14.0))
+                AndroidRestAlerts.of(w.sessions.log(s, PULLOVER_INDEX, 2), null)
+            }.copy(setNumber = 3, restEndsAt = now.plusSeconds(42), restTotalSeconds = 60)
+            AndroidRestAlerts.channels(ctx)
+            val ongoing = AndroidRestAlerts.ongoingNotification(ctx, o, now)
+            val done = AndroidRestAlerts.restDoneNotification(ctx, o)
+            fun inflate(n: Notification, parent: FrameLayout): View =
+                Notification.Builder.recoverBuilder(ctx, n).createBigContentView()?.apply(ctx, parent) ?: View(ctx)
+            return SessionScreen({
+                Box(Modifier.fillMaxSize().background(Color(0xFF1F2530)).padding(top = 120.dp, start = 16.dp, end = 16.dp)) {
+                    AndroidView(
+                        factory = { c ->
+                            LinearLayout(c).apply {
+                                orientation = LinearLayout.VERTICAL
+                                val holder = FrameLayout(c)
+                                addView(inflate(ongoing, holder).apply { setBackgroundColor(0xFFF4F2EC.toInt()) })
+                                addView(View(c), LinearLayout.LayoutParams(1, 48))
+                                addView(inflate(done, holder).apply { setBackgroundColor(0xFF2B3240.toInt()) })
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            })
+        }
+
+        private val all = SessionSize.entries
+
+        val cases = listOf(
+            // ExecucaoTreino
+            SessionCase(listOf("RF-SAU-EXECUCAO-002", "RF-SAU-EXECUCAO-003", "RF-SAU-EXECUCAO-006"), "execucao-treino-serie", session { atPullover() }, sizes = all),
+            SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-permissao", session({ w -> w.alerts.asked = false; logCurrent() }) { atPullover() }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-descanso", session {
+                val s = atPullover(before = 2)
+                val logged = sessions.log(sessions.edit(s, PULLOVER_INDEX, 0, 14, 14.0), PULLOVER_INDEX, 0)
+                clock.advance(2)
+                logged
+            }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-descanso-fim", session {
+                val s = atPullover(before = 60)
+                val logged = sessions.log(sessions.edit(s, PULLOVER_INDEX, 0, 14, 14.0), PULLOVER_INDEX, 0)
+                clock.advance(60)
+                sessions.tick(logged)
+            }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-002"), "execucao-treino-peso-corporal", session {
+                val s = start(PULL1)
+                clock.advance(ELAPSED)
+                sets(s, 0, listOf(6 to null, 5 to null)).let { sessions.goTo(it, 0) }
+            }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-004", "RF-SAU-TREINO-013"), "execucao-treino-superset", session {
+                var s = start(PULL1)
+                clock.advance(ELAPSED)
+                for (i in 0..3) s = logAll(s, i)
+                s = sessions.skip(sessions.goTo(s, 4), 4)
+                s = sessions.log(sessions.goTo(s, 5), 5, 0)
+                s = sessions.skipRest(sessions.log(s, 6, 0))
+                sessions.goTo(s, 5)
+            }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-005"), "execucao-treino-menu", session({ openMenu() }) { atPullover() }),
+            SessionCase(listOf("RF-SAU-EXERCICIO-005"), "execucao-treino-historico", session({ openHistory() }) {
+                val s = atPullover()
+                sessions.skipRest(sessions.log(sessions.edit(s, PULLOVER_INDEX, 0, 14, 14.0), PULLOVER_INDEX, 0))
+            }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-010"), "execucao-treino-dependente", session {
+                val pull = store.workouts.getValue(PULL1)
+                store.workouts["w-theo-a"] = pull.copy(id = "w-theo-a", memberId = THEO, name = "Corpo todo A")
+                store.history.filterKeys { it.first == GUILHERME }.forEach { (k, v) -> store.history[THEO to k.second] = v.toMutableList() }
+                atPullover(memberId = THEO, workoutId = "w-theo-a")
+            }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-009"), "execucao-treino-retomar", { w ->
+                val now = w.clock.now
+                run {
+                    w.clock.now = Instant.parse("2026-12-07T22:10:00Z") // ontem às 19:10
+                    var s = w.start(PULL1)
+                    w.clock.advance(ELAPSED)
+                    for (i in 0 until PULLOVER_INDEX) s = w.logAll(s, i)
+                    w.sessions.goTo(s, PULLOVER_INDEX)
+                }
+                w.clock.now = now
+                val vm = WorkoutSessionViewModel(w.sessions).apply { tickerEnabled = false }
+                vm.load(MfpRoute.WorkoutSession(workoutId = PULL1, memberId = GUILHERME))
+                SessionScreen({ WorkoutSessionScreen(vm) })
+            }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-004"), "execucao-treino-segundo-plano", ::notifications),
+            SessionCase(listOf("RF-SAU-EXECUCAO-001"), "execucao-treino-livre", session {
+                val s = start(workoutId = null)
+                clock.advance(12)
+                s
+            }),
+            // ResumoTreino
+            SessionCase(listOf("RF-SAU-EXECUCAO-007", "RF-SAU-EXERCICIO-006", "RF-SAU-TREINO-007"), "resumo-treino-resumo", summary { prototypeSummary() }, sizes = all),
+            SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-incompleto", summary {
+                var s = prototypeSummary()
+                s = s.copy(exercises = s.exercises.mapIndexed { i, e -> if (i < 5) e else e.copy(sets = e.sets.map { it.copy(done = false, record = false) }) })
+                drafts.put(s)
+                s
+            }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-008"), "resumo-treino-descartar", summary(SummaryDialog.Discard) { prototypeSummary() }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-007"), "resumo-treino-salvo", summary(act = { save() }) { prototypeSummary() }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-009"), "resumo-treino-sem-rede", summary(act = { w -> w.archive.online = false; save() }) { prototypeSummary() }),
+            SessionCase(listOf("RF-SAU-EXECUCAO-008"), "resumo-treino-sem-recorde", summary {
+                val s = start(PULL1)
+                clock.advance(4 * 60)
+                s
+            }),
+        )
+
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun variants(): List<Array<Any>> =
+            cases.flatMap { c -> c.sizes.flatMap { s -> listOf(false, true).map { d -> arrayOf<Any>(SessionVariant(c, s, d)) } } }
+    }
+}

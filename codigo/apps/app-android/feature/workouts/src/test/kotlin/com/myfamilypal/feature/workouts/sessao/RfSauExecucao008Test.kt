@@ -1,0 +1,90 @@
+package com.myfamilypal.feature.workouts.sessao
+
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.workouts.adapters.inbound.session.SummaryDialog
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.domain.session.SaveOptions
+import com.myfamilypal.feature.workouts.domain.session.SessionRules
+import kotlinx.coroutines.test.runTest
+import java.time.LocalDate
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+/** RF-SAU-EXECUCAO-008: save or discard the session and update the workout (ResumoTreino). */
+class RfSauExecucao008Test {
+    private val pullover = 3
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C01 Salvar`() = runTest {
+        val w = SessionWorld()
+        val s = w.logAll(w.start(PULL1), 0)
+        val vm = summaryVm(w)
+        vm.open(s)
+        assertFalse(vm.ui!!.options.updateWorkout || vm.ui!!.options.useTodayLoads, "both options unchecked")
+        vm.closeDialog()
+        vm.save()
+        val out = vm.ui!!.saved!!
+        assertEquals(1, w.archive.saved.size, "the session is saved")
+        assertEquals(LocalDate.of(2026, 12, 8), w.store.workouts.getValue(PULL1).lastSessionOn, "\"feito hoje\"")
+        assertEquals(3 to "Pernas 1", out.nextDay to out.nextWorkout, "the plan moves to the next day")
+        assertNull(w.drafts.get(GUILHERME))
+        assertEquals(1, w.alerts.ended)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C02 Atualizar o treino com as mudanças`() = runTest {
+        val w = SessionWorld()
+        var s = w.start(PULL1)
+        s = w.sessions.swap(s, 1, w.store.exercise("one-arm-dumbbell-row")!!)
+        s = w.sessions.addSet(w.sessions.goTo(s, pullover), pullover)
+        s = w.logAll(s, pullover)
+        w.sessions.save(s, SaveOptions(updateWorkout = true)).ok()
+        val workout = w.store.workouts.getValue(PULL1)
+        assertEquals("one-arm-dumbbell-row", workout.exercises[1].exerciseId, "the swap is in the workout")
+        assertEquals(4, workout.exercises[pullover].sets.size, "the extra set is in the workout")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C03 Atualizar as cargas alvo`() = runTest {
+        val w = SessionWorld()
+        var s = w.sessions.goTo(w.start(PULL1), pullover)
+        for (i in 0..2) s = w.sessions.edit(s, pullover, i, 12, 16.0)
+        s = w.logAll(s, pullover)
+        w.sessions.save(s, SaveOptions(useTodayLoads = true)).ok()
+        assertTrue(w.store.workouts.getValue(PULL1).exercises[pullover].sets.all { it.loadKg == 16.0 }, "the next session suggests 16 kg")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C04 Descartar`() = runTest {
+        val w = SessionWorld()
+        val before = w.store.plans.getValue(GUILHERME)
+        val s = w.logAll(w.start(PULL1), 0)
+        val vm = summaryVm(w)
+        vm.open(s)
+        vm.askDiscard()
+        assertEquals(SummaryDialog.Discard, vm.ui!!.dialog, "simple confirmation")
+        vm.discard()
+        assertTrue(w.archive.saved.isEmpty(), "nothing is saved")
+        assertEquals(before, w.store.plans.getValue(GUILHERME), "the plan does not move")
+        assertNull(w.drafts.get(GUILHERME))
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-008) C05 Sem séries`() = runTest {
+        val w = SessionWorld()
+        val s = w.start(PULL1)
+        val vm = summaryVm(w)
+        vm.open(s)
+        assertFalse(vm.ui!!.summary.canSave, "only \"Descartar\"")
+        assertNull(vm.ui!!.dialog)
+        val r = w.sessions.save(s)
+        assertEquals("no_sets", (assertIs<MfpResult.Failure>(r).error as MfpError.Validation).code)
+        assertEquals(0, SessionRules.summary(s, w.clock.instant()).doneSets)
+    }
+}
