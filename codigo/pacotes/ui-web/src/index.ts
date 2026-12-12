@@ -13,6 +13,16 @@ export {
   type EmptyStateTone,
 } from './components.tsx';
 export {
+  DateField,
+  addDays,
+  addMonths,
+  formatShortDate,
+  parseTypedDate,
+  type DateFieldLabels,
+  type DateFieldProps,
+  type DateFieldShortcuts,
+} from './datepicker.tsx';
+export {
   Banner,
   BannerIcon,
   Checkbox,
