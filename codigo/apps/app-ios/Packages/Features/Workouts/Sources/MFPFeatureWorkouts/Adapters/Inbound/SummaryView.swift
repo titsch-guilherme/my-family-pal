@@ -79,10 +79,15 @@ public struct SummaryView: View {
             MfpField(T.summaryNoteLabel, text: $model.note, placeholder: T.summaryNotePlaceholder, optionalLabel: T.commonOptional, maxLength: 500)
                 .padding(.top, 4)
             VStack(alignment: .leading, spacing: 10) {
-                if model.structureChanged {
-                    MfpCheckbox(T.summaryUpdateWorkout, isOn: $model.updateWorkout, description: updateHelp(s))
+                if s.isFree {
+                    // Treino livre: vira um treino novo na lista, com os exercícios e as séries de hoje (RN-SAU-EXECUCAO-006).
+                    MfpCheckbox(T.summarySaveAsNew, isOn: $model.updateWorkout, description: T.summarySaveAsNewHelp)
+                } else {
+                    if model.structureChanged {
+                        MfpCheckbox(T.summaryUpdateWorkout, isOn: $model.updateWorkout, description: updateHelp(s))
+                    }
+                    MfpCheckbox(T.summaryUseTodayWeights, isOn: $model.useTodayLoads)
                 }
-                MfpCheckbox(T.summaryUseTodayWeights, isOn: $model.useTodayLoads)
             }
             .padding(.top, 4)
         }

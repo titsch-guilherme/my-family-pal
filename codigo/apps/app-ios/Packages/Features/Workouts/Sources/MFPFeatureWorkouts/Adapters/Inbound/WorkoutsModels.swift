@@ -499,7 +499,12 @@ public final class ExerciseModel {
 
 @Observable @MainActor
 public final class SessionModel {
-    public enum Sheet: Equatable, Sendable { case menu, history, swap([Exercise]), permission }
+    public enum Sheet: Equatable, Sendable { case menu, history, swap([Exercise]), permission, add }
+    /// Busca das folhas "Adicionar exercício depois deste" e "Buscar outro exercício" (troca só de hoje).
+    public var query = ""
+    public private(set) var found: [Exercise] = []
+    /// Na folha de troca, a busca no lugar das sugestões.
+    public var swapSearching = false
     public var sheet: Sheet?
     /// Série removida (para "Desfazer").
     private var removed: (exercise: Int, set: Int, value: SessionSet)?
@@ -589,8 +594,27 @@ public final class SessionModel {
         sheet = .swap(list)
     }
 
+    /// "Adicionar exercício depois deste" (RF-SAU-EXECUCAO-005): folha com a busca.
+    public func openAdd() {
+        query = ""; found = []
+        sheet = .add
+    }
+
+    /// Busca da biblioteca pelo nome (sem nada digitado, nenhum resultado).
+    public func search() async {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty, let member = session?.memberId else { found = []; return }
+        found = (try? await useCases.search(q, filter: .init(), language: flow.language, memberId: member)) ?? []
+    }
+
+    public func addAfterCurrent(_ exercise: Exercise) async {
+        sheet = nil
+        await add(exercise)
+    }
+
     public func swap(to exercise: Exercise) async {
         sheet = nil
+        swapSearching = false
         guard let member = session?.memberId else { return }
         let history = await useCases.historyForSwap(memberId: member, exerciseId: exercise.id)
         mutate { SessionRules.swap(&$0, to: exercise, history: history) }

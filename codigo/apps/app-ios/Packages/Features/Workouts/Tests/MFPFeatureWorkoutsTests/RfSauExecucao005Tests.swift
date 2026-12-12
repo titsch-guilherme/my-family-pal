@@ -53,3 +53,37 @@ import Testing
         #expect(s.totalSets == 21 - 3)
     }
 }
+
+@Suite struct RfSauExecucao005SheetTests {
+    @Test("[RF-SAU-EXECUCAO-005] C05 Adicionar depois deste pela busca na folha")
+    @MainActor func addAfterBySearch() async throws {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        var s = try await w.start("w-pull1")
+        SessionRules.go(&s, to: s.index(of: "dumbbell-pullover"))
+        f.session = s
+        let m = SessionModel(useCases: w.uc, flow: f)
+        m.openAdd()
+        m.query = "encolhimento"
+        await m.search()
+        #expect(m.found.map(\.id) == ["dumbbell-shrug"])
+        await m.addAfterCurrent(m.found[0])
+        let after = try #require(f.session)
+        #expect(after.exercises[4].exercise.id == "dumbbell-shrug" && after.currentIndex == 4 && after.exercises[4].sets.count == 3)
+        #expect(m.sheet == nil)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] C06 Trocar só hoje sem repetir o que já está no treino")
+    @MainActor func swapSkipsSessionExercises() async throws {
+        let w = await World()
+        let f = WorkoutsFlow(memberId: World.g)
+        var s = try await w.start("w-pull1")
+        SessionRules.go(&s, to: s.index(of: "dumbbell-pullover"))
+        f.session = s
+        let m = SessionModel(useCases: w.uc, flow: f)
+        await m.openSwap()
+        guard case .swap(let list)? = m.sheet else { Issue.record("sem folha"); return }
+        let inSession = Set(s.exercises.map(\.exercise.id))
+        #expect(!list.isEmpty && list.allSatisfy { !inSession.contains($0.id) })
+    }
+}

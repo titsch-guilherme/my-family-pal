@@ -386,6 +386,24 @@ import UIKit
         try await gravarSessao("execucao-treino-livre", w, f)
     }
 
+    @Test("[RF-SAU-EXECUCAO-005] execucao-treino-trocar-na-hora")
+    func execucaoTrocarNaHora() async throws {
+        let w = await World()
+        try await gravarSessao("execucao-treino-trocar-na-hora", w, try await sessaoPullover(w)) { await $0.openSwap() }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] execucao-treino-adicionar-na-hora")
+    func execucaoAdicionarNaHora() async throws {
+        let w = await World()
+        let f = try await sessaoPullover(w, logFirst: true)
+        if var s = f.session { s.rest = nil; f.session = s }
+        try await gravarSessao("execucao-treino-adicionar-na-hora", w, f) { m in
+            m.openAdd()
+            m.query = "encolhimento"
+            await m.search()
+        }
+    }
+
     // MARK: ResumoTreino
 
     /// Puxar 1 inteiro (58 min, 21 séries, 6.748 kg), com a remada curvada trocada só hoje pela remada baixa no cabo (50 kg)
@@ -459,6 +477,30 @@ import UIKit
         await w.gateway.setOffline(true)
         m.flow.session?.pendingOptions = SaveOptions()
         try await gravarResumo("resumo-treino-sem-rede", m)
+    }
+
+    @Test("[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-007] resumo-treino-livre")
+    func resumoLivre() async throws {
+        let w = await World()
+        // Treino livre de 24 min: supino inclinado com halteres (20 kg × 10, 10, 8) e crucifixo no cabo (15 kg × 12).
+        w.clock.advance(-24 * 60)
+        var s = try await w.start(nil)
+        w.clock.advance(24 * 60)
+        SessionRules.addExercise(&s, ex("incline-dumbbell-press"), id: "x1", history: [])
+        SessionRules.addExercise(&s, ex("cable-crossover"), id: "x2", history: [])
+        for (e, values) in [(0, [(20.0, 10), (20, 10), (20, 8)]), (1, [(15.0, 12), (15, 12), (15, 12)])] {
+            for (i, v) in values.enumerated() {
+                _ = SessionRules.logSet(&s, exercise: e, set: i, value: LoggedSet(loadKg: v.0, reps: v.1), at: w.clock.now)
+            }
+        }
+        s.rest = nil
+        s.endedAt = w.clock.now
+        let f = flow(w)
+        f.session = s
+        f.stack = [.session, .summary]
+        let m = SummaryModel(useCases: w.uc, flow: f)
+        await m.load()
+        try await gravarResumo("resumo-treino-livre", m)
     }
 
     @Test("[RF-SAU-EXECUCAO-007][RF-SAU-EXECUCAO-008] resumo-treino-sem-recorde")

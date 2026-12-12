@@ -320,6 +320,7 @@ public struct SessionView: View {
             case .menu?: menu(e)
             case .history?: history(e)
             case .swap(let list)?: swap(e, list)
+            case .add?: addSheet(e)
             case .permission?: permission(e, s)
             case nil: EmptyView()
             }
@@ -332,7 +333,7 @@ public struct SessionView: View {
         MfpContainedSheet(e.exercise.name(Fmt.language), onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
                 HealthActionRow(glyph: HealthGlyph.swap, title: T.sessionSwapToday, meta: T.sessionSwapTodayHelp) { Task { await model.openSwap() } }
-                HealthActionRow(glyph: HealthGlyph.plus, title: T.sessionAddAfter) { model.sheet = nil; onLibrary(.addToSession) }
+                HealthActionRow(glyph: HealthGlyph.plus, title: T.sessionAddAfter) { model.openAdd() }
                 HealthActionRow(glyph: HealthGlyph.skip, title: T.sessionSkipExercise) { model.skipExercise() }
                 HealthActionRow(glyph: HealthGlyph.chart, title: T.sessionViewHistory) { model.sheet = .history }
                 HealthActionRow(glyph: HealthGlyph.check, title: T.sessionFinishNow, meta: T.sessionFinishNowHelp) { model.finish() }
@@ -383,24 +384,63 @@ public struct SessionView: View {
         return e.equipment == .dumbbellPair ? T.healthPerDumbbellValue(text) : text
     }
 
+    /// Troca só de hoje (RF-SAU-EXECUCAO-005): os mesmos músculos primeiro e "Buscar outro exercício" (busca na folha).
     private func swap(_ e: SessionExercise, _ list: [Exercise]) -> some View {
-        MfpContainedSheet(T.workoutsSwapSheetTitle(e.exercise.name(Fmt.language)), onDismiss: { model.sheet = nil }) {
-            VStack(alignment: .leading, spacing: 0) {
-                ForEach(list.prefix(3)) { x in
-                    Button { Task { await model.swap(to: x) } } label: {
-                        HStack(spacing: MfpSpace.s3) {
-                            LibraryView.art(x)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(x.name(Fmt.language)).font(MfpFont.sans(16, .body, .medium)).foregroundStyle(MfpColor.textPrimary)
-                                Text(LibraryView.meta(x)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-                            }
-                            Spacer(minLength: 0)
+        let original = e.swappedFrom ?? e.exercise
+        let muscles = Fmt.list(original.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })
+        return MfpContainedSheet(T.workoutsSwapSheetTitle(e.exercise.name(Fmt.language)), onDismiss: { model.sheet = nil; model.swapSearching = false }) {
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                Text(T.sessionSwapTodayHelp + ". " + T.workoutsSwapHelp).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
+                    .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
+                if model.swapSearching {
+                    searchField
+                    exerciseList(model.found) { x in Task { await model.swap(to: x) } }
+                } else {
+                    Text(T.exercisesSameMuscles(muscles).uppercased(with: Fmt.locale))
+                        .font(MfpFont.sans(12, .caption, .bold)).tracking(0.96).foregroundStyle(MfpColor.textSecondary)
+                    exerciseList(Array(list.prefix(3))) { x in Task { await model.swap(to: x) } }
+                    MfpButton(T.workoutsSearchOther, variant: .outline, glyph: HealthGlyph.search) { model.query = ""; model.swapSearching = true }
+                }
+            }
+            .padding(.horizontal, MfpSpace.s5)
+        }
+    }
+
+    /// "Adicionar exercício depois deste": a busca da biblioteca na folha; entra depois do atual, com 3 séries.
+    private func addSheet(_ e: SessionExercise) -> some View {
+        MfpContainedSheet(T.sessionAddAfter, onDismiss: { model.sheet = nil }) {
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                Text(T.sessionAddAfterHelp(e.exercise.name(Fmt.language))).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
+                    .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
+                searchField
+                exerciseList(model.found) { x in Task { await model.addAfterCurrent(x) } }
+            }
+            .padding(.horizontal, MfpSpace.s5)
+        }
+    }
+
+    private var searchField: some View {
+        MfpField(T.exercisesSearchLabel, text: Binding(get: { model.query }, set: { model.query = $0; Task { await model.search() } }),
+                 placeholder: T.exercisesSearchPlaceholder, systemImage: "magnifyingglass")
+    }
+
+    @ViewBuilder private func exerciseList(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
+        if !list.isEmpty {
+            VStack(spacing: 0) {
+                ForEach(Array(list.enumerated()), id: \.element.id) { i, x in
+                    Button { pick(x) } label: {
+                        MfpListItem(x.name(Fmt.language), meta: LibraryView.meta(x), divided: true) {
+                            LibraryView.art(x, size: 44, icon: 24)
+                        } trailing: {
+                            if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
                         }
-                        .padding(.horizontal, MfpSpace.s6).padding(.vertical, MfpSpace.s2).contentShape(.rect)
+                        .overlay(alignment: .bottom) { if i < list.count - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
+                        .contentShape(.rect)
                     }
                     .buttonStyle(.plain)
                 }
             }
+            .mfpDividedList()
         }
     }
 
