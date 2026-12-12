@@ -602,7 +602,7 @@
       "estado": "atualizado",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "580ef028205fc573",
       "aderencia": 0.9169,
       "regioes": [
@@ -622,7 +622,7 @@
       "estado": "dependente",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.7623,
       "regioes": [
@@ -642,7 +642,7 @@
       "estado": "secoes",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.8079,
       "regioes": [
@@ -662,7 +662,7 @@
       "estado": "selo",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.6359,
       "regioes": [
@@ -698,7 +698,7 @@
       "estado": "semConexao",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "580ef028205fc573",
       "aderencia": 0.8549,
       "regioes": []
@@ -709,7 +709,7 @@
       "estado": "dependente",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.7611,
       "regioes": [
@@ -729,7 +729,7 @@
       "estado": "secoes",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.7868,
       "regioes": [
@@ -749,7 +749,7 @@
       "estado": "selo",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.6227,
       "regioes": [
@@ -785,7 +785,7 @@
       "estado": "atualizado",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "580ef028205fc573",
       "aderencia": 0.861,
       "regioes": []
@@ -796,7 +796,7 @@
       "estado": "dependente",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.7879,
       "regioes": []
@@ -807,7 +807,7 @@
       "estado": "secoes",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.7628,
       "regioes": []
@@ -818,7 +818,7 @@
       "estado": "selo",
       "tamanho": "compact",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.6641,
       "regioes": [
@@ -846,7 +846,7 @@
       "estado": "padrao",
       "tamanho": "expanded",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.6347,
       "regioes": [
@@ -882,7 +882,7 @@
       "estado": "padrao",
       "tamanho": "large",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.5457,
       "regioes": [
@@ -942,7 +942,7 @@
       "estado": "padrao",
       "tamanho": "medium",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.7692,
       "regioes": [
@@ -962,7 +962,7 @@
       "estado": "padrao",
       "tamanho": "expanded",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.6332,
       "regioes": [
@@ -1006,7 +1006,7 @@
       "estado": "padrao",
       "tamanho": "large",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.611,
       "regioes": [
@@ -1042,7 +1042,7 @@
       "estado": "padrao",
       "tamanho": "medium",
       "tema": "claro",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "prototipo_hash": "839de7f149c80238",
       "aderencia": 0.7062,
       "regioes": [
@@ -1060,12 +1060,12 @@
   "sem_estado_visual": [
     {
       "rf": "RF-APP-NAV-003",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "motivo": "o protótipo aprovado NavegacaoPrincipal (r05) não tem estado para manter o lugar, voltar à raiz e rolar ao topo; provado nos testes das 3 plataformas"
     },
     {
       "rf": "RF-APP-NAV-009",
-      "decisao": "DEC-037",
+      "decisao": "DEC-042",
       "motivo": "endereços do navegador e voltar do Android não têm estado visual no protótipo aprovado (r05); provados nos testes do web e do Android"
     }
   ]
