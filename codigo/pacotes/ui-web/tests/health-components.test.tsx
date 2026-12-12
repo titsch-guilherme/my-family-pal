@@ -145,6 +145,17 @@ describe('SetTable e SetRow', () => {
     expect(screen.getByRole('img', { name: 'Série 3' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Adicionar série' })).toBeTruthy();
   });
+
+  it('com onSelect, o check de uma linha que não é a atual vira botão', () => {
+    const onSelect = vi.fn();
+    render(
+      <SetTable label="Séries" headers={{ index: 'Série', values: ['Repetições'], done: 'Feita' }}>
+        <SetRow index={1} status="done" checkLabel="Corrigir série 1" onSelect={onSelect} cells={[{ value: '6' }]} />
+      </SetTable>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Corrigir série 1' }));
+    expect(onSelect).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('StatGroup e StepProgress', () => {

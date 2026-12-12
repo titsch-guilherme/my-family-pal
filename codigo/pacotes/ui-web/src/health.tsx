@@ -442,9 +442,11 @@ export interface SetRowProps {
   readonly checkLabel: string;
   /** On the current row the check submits the row (Enter in an input does the same). */
   readonly onSubmit?: () => void;
+  /** On the other rows the check becomes a button with `checkLabel` (e.g. "Corrigir série 1" on a done set). */
+  readonly onSelect?: () => void;
 }
 
-export function SetRow({ index, status, cells, checkLabel, onSubmit }: SetRowProps) {
+export function SetRow({ index, status, cells, checkLabel, onSubmit, onSelect }: SetRowProps) {
   const current = status === 'current';
   const content = (
     <>
@@ -477,6 +479,10 @@ export function SetRow({ index, status, cells, checkLabel, onSubmit }: SetRowPro
       <span role="cell">
         {current && onSubmit ? (
           <button type="submit" className="mfp-set-row__check" aria-label={checkLabel}>
+            <Glyph d={CHECK} />
+          </button>
+        ) : onSelect ? (
+          <button type="button" className="mfp-set-row__check" aria-label={checkLabel} onClick={onSelect}>
             <Glyph d={CHECK} />
           </button>
         ) : (
