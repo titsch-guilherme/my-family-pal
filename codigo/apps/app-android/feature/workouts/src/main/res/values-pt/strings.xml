@@ -24,6 +24,8 @@
     <string name="nav_health">Saúde</string>
 
     <string name="health_join_dot">%1$s · %2$s</string>
+    <string name="health_join_and">%1$s e %2$s</string>
+    <string name="health_plus">%1$s + %2$s</string>
     <string name="health_member_you">Você</string>
     <string name="health_you_lower">você</string>
     <string name="health_whose_workouts">De quem são os treinos</string>
@@ -35,6 +37,11 @@
     <string name="health_muscle_secondary">Auxiliar</string>
     <string name="health_record_badge">Recorde</string>
     <string name="health_per_dumbbell">por halter</string>
+    <string name="health_per_dumbbell_value">%1$s por halter</string>
+    <string name="health_unit_kg">kg</string>
+    <string name="health_duration_hours_minutes">%1$s h %2$s</string>
+    <string name="health_duration_hours">%1$s h</string>
+    <string name="health_duration_minutes">%1$s min</string>
     <string name="health_set_weight_reps">%1$s × %2$s</string>
     <string name="health_col_set">Série</string>
     <string name="health_col_reps">Repetições</string>
@@ -88,6 +95,7 @@
     <string name="exercises_secondary_list">Auxiliar: %1$s</string>
     <string name="exercises_how_to">Como fazer</string>
     <string name="exercises_disclaimer">Este app não substitui orientação de um profissional de educação física.</string>
+    <string name="exercises_history_overline">Histórico · %1$s</string>
     <string name="exercises_chart_metric_label">Métrica do gráfico</string>
     <string name="exercises_metric1rm">1RM estimado</string>
     <string name="exercises_metric_heaviest">Maior carga</string>

@@ -29,6 +29,7 @@ export const PT_BR = {
   },
   health: {
     joinDot: (first: string, second: string) => `${first} · ${second}`,
+    joinAnd: (first: string, last: string) => `${first} e ${last}`,
     memberYou: 'Você',
     youLower: 'você',
     whoseData: 'De quem são os dados',
@@ -36,6 +37,7 @@ export const PT_BR = {
     overlineMeasurements: 'Saúde · Medidas',
     step: (n: number, total: number, name: string) => `Passo ${n} de ${total} · ${name}`,
     recordBadge: 'Recorde',
+    unitKg: 'kg',
     note: 'Nota',
     noteRef: (note: string) => `nota: ${note}`,
   },
@@ -265,6 +267,7 @@ export const EN_US: Texts = {
   },
   health: {
     joinDot: (first: string, second: string) => `${first} · ${second}`,
+    joinAnd: (first: string, last: string) => `${first} and ${last}`,
     memberYou: 'You',
     youLower: 'you',
     whoseData: 'Whose data',
@@ -272,6 +275,7 @@ export const EN_US: Texts = {
     overlineMeasurements: 'Health · Measurements',
     step: (n: number, total: number, name: string) => `Step ${n} of ${total} · ${name}`,
     recordBadge: 'PR',
+    unitKg: 'kg',
     note: 'Note',
     noteRef: (note: string) => `note: ${note}`,
   },

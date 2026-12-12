@@ -26,6 +26,7 @@ enum T {
     static var goalsTitle: String { pick("Objetivos", "Goals") }
     static var navHealth: String { pick("Saúde", "Health") }
     static func healthJoinDot(_ first: String, _ second: String) -> String { pick("\(first) · \(second)", "\(first) · \(second)") }
+    static func healthJoinAnd(_ first: String, _ last: String) -> String { pick("\(first) e \(last)", "\(first) and \(last)") }
     static var healthMemberYou: String { pick("Você", "You") }
     static var healthYouLower: String { pick("você", "you") }
     static var healthWhoseData: String { pick("De quem são os dados", "Whose data") }
@@ -33,6 +34,7 @@ enum T {
     static var healthOverlineMeasurements: String { pick("Saúde · Medidas", "Health · Measurements") }
     static func healthStep(_ n: Int, _ total: Int, _ name: String) -> String { pick("Passo \(n) de \(total) · \(name)", "Step \(n) of \(total) · \(name)") }
     static var healthRecordBadge: String { pick("Recorde", "PR") }
+    static var healthUnitKg: String { pick("kg", "kg") }
     static var healthNote: String { pick("Nota", "Note") }
     static func healthNoteRef(_ note: String) -> String { pick("nota: \(note)", "note: \(note)") }
     static var goalsPlaceholderBody: String { pick("Objetivos e progresso.", "Goals and progress.") }
