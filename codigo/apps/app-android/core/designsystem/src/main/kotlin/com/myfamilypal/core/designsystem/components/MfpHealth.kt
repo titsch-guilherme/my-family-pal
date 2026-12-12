@@ -270,7 +270,7 @@ fun MfpStepProgress(
                 )
             }
         }
-        if (label != null) Text(label, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium), modifier = Modifier.padding(top = 2.dp))
+        if (label != null) Text(label, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = mfpLineHeight(15.6f), fontWeight = FontWeight.Medium), modifier = Modifier.padding(top = 2.dp))
     }
 }
 

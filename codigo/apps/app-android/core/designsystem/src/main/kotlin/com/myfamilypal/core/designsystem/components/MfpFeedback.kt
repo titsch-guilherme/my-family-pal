@@ -391,7 +391,12 @@ fun MfpField(
                 trailingIcon = when {
                     trailing != null -> trailing
                     // mfp-field__unit: 14 from the edge; the number ends 56 from it (padding-right 56).
-                    unit != null -> ({ Text(unit, style = MaterialTheme.typography.bodyLarge, color = c.textSecondary, modifier = Modifier.padding(start = 12.dp, end = 8.dp)) })
+                    // A fixed slot, so the number ends at the same place whatever the unit ("mm", "cm", "kg").
+                    unit != null -> ({
+                        Box(Modifier.width(54.dp), contentAlignment = Alignment.CenterEnd) {
+                            Text(unit, style = MaterialTheme.typography.bodyLarge, color = c.textSecondary, maxLines = 1, modifier = Modifier.padding(end = 8.dp))
+                        }
+                    })
                     else -> null
                 },
                 colors = fieldColors,

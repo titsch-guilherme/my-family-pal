@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.workouts.adapters.inbound.session
 
+import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -168,7 +169,7 @@ fun WorkoutSessionScreen(vm: WorkoutSessionViewModel) {
     }
 }
 
-private val bodySmall @Composable get() = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 17.55.sp, fontWeight = FontWeight.Normal)
+private val bodySmall @Composable get() = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = mfpLineHeight(17.55f), fontWeight = FontWeight.Normal)
 
 @Composable
 private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
@@ -291,7 +292,7 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
             Icon(exerciseGlyph(e.item.equipment, e.item.logType), contentDescription = null, tint = c.moduleSaudeFg, modifier = Modifier.size(40.dp))
         }
         Column(Modifier.weight(1f)) {
-            Text(e.item.name, color = c.textPrimary, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp, lineHeight = 27.6.sp), modifier = Modifier.semantics { heading() })
+            Text(e.item.name, color = c.textPrimary, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp, lineHeight = mfpLineHeight(27.6f)), modifier = Modifier.semantics { heading() })
             Text(exerciseLine(e, ui.catalog?.vocabulary), color = c.textSecondary, style = bodySmall, modifier = Modifier.padding(top = 4.dp))
         }
     }
