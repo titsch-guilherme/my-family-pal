@@ -108,8 +108,9 @@ public struct ExerciseView: View {
 
     private func fact(_ term: String, _ value: String) -> some View {
         GridRow {
-            Text(term).foregroundStyle(MfpColor.textSecondary)
-            Text(value).foregroundStyle(MfpColor.textPrimary)
+            // .bl-facts: 14/1.45, vão de 6 entre as linhas.
+            Text(term).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
+            Text(value).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.45, size: 14)
         }
     }
 
@@ -160,7 +161,7 @@ public struct ExerciseView: View {
             ForEach(Array(c.history.prefix(3).enumerated()), id: \.element.id) { i, h in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(T.healthJoinDot(Fmt.dayMonth(h.date), h.workoutName)).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
-                        .lineLimit(1)
+                        .lineLimit(1).mfpLineHeight(1.3, size: 16)
                     Text(sessionMeta(h, c.exercise)).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary)
                         .mfpLineHeight(1.4, size: 13)
                         .fixedSize(horizontal: false, vertical: true)
@@ -193,10 +194,12 @@ public struct ExerciseView: View {
         case .mostReps: (T.exercisesRecordMostReps, Fmt.number(r.value), r.set?.loadKg.map { T.exercisesRecordWithWeight(Fmt.kg($0)) } ?? "")
         case .bestVolume: (T.exercisesRecordVolume, "\(Fmt.integer(r.value)) \(T.healthUnitKg)", T.exercisesRecordInSession)
         }
-        return VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(MfpFont.sans(12, .caption, .medium))
-            Text(value).font(MfpFont.serif(18, .headline))
+        // .bl-rec: dt 500 12/1.3; dd 600 18/1.2 com 2 em cima; small 12/1.3 logo abaixo.
+        return VStack(alignment: .leading, spacing: 0) {
+            Text(title).font(MfpFont.sans(12, .caption, .medium)).mfpLineHeight(1.3, size: 12)
+            Text(value).font(MfpFont.serif(18, .headline)).mfpLineHeight(1.2, size: 18, serif: true).padding(.top, 2)
             Text(detail.isEmpty ? Fmt.shortDate(r.date) : T.healthJoinDot(detail, Fmt.shortDate(r.date))).font(MfpFont.sans(12, .caption))
+                .mfpLineHeight(1.3, size: 12)
         }
         .foregroundStyle(MfpColor.accentFg)
         .frame(maxWidth: .infinity, alignment: .leading)

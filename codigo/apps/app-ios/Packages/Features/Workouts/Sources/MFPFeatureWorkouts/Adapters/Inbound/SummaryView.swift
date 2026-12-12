@@ -147,13 +147,16 @@ public struct SummaryView: View {
         return VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(e.exercise.name(Fmt.language)).font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary)
+                    .mfpLineHeight(1.3, size: 15)  // .rs-ex h3: 700 15/1.3
                 Spacer(minLength: 0)
                 Text(perDumbbell ? T.healthJoinDot(Fmt.sets(row.rows.count), T.healthPerDumbbell) : Fmt.sets(row.rows.count))
                     .font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
             }
             if let from = e.swappedFrom {
+                // .rs-swapped é um <p>: 500 12/1.3 com a margem padrão de 1em (12); embaixo ela colapsa com os 8 da tabela.
                 Text(T.summarySwappedToday(from.name(Fmt.language))).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.infoFg)
-                    .padding(.top, 4)
+                    .mfpLineHeight(1.3, size: 12).fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 12).padding(.bottom, 4)
             }
             VStack(spacing: 0) {
                 HStack {
@@ -161,7 +164,8 @@ public struct SummaryView: View {
                     Text(T.summaryColWeightReps).frame(maxWidth: .infinity, alignment: .leading)
                     Text(T.summaryCol1rm)
                 }
-                .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary).padding(.vertical, 4)
+                .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
+                .mfpLineHeight(1.3, size: 12).padding(.vertical, 4)  // .rs-sets th: 500 12/1.3, 4 de respiro
                 ForEach(Array(row.rows.enumerated()), id: \.offset) { i, r in
                     HStack {
                         Text("\(i + 1)").frame(width: 64, alignment: .leading)
@@ -177,7 +181,7 @@ public struct SummaryView: View {
                         Text(oneRm(r, e.exercise))
                     }
                     .font(MfpFont.sans(14, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                    .padding(.vertical, 6)
+                    .mfpLineHeight(1.3, size: 14).padding(.vertical, 6)  // .rs-sets td: 14/1.3, 6 de respiro
                     .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
                 }
             }

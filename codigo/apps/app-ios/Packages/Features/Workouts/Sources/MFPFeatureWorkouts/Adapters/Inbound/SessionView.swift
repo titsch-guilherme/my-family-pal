@@ -349,31 +349,33 @@ public struct SessionView: View {
         let lo = values.min() ?? 0, hi = values.max() ?? 1
         let owner = model.session.map { guardian($0) ? member($0.memberId)?.name ?? "" : T.healthYouLower } ?? T.healthYouLower
         return MfpContainedSheet(T.healthJoinDot(e.exercise.name(Fmt.language), owner), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
-            VStack(alignment: .leading, spacing: MfpSpace.s3) {
+            // .mfp-sheet: 16 entre os blocos (o cabeçalho deixa 8; os outros 8 vêm aqui).
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
                 if let last = recent.last {
                     Text(T.sessionHistoryLast(Fmt.dayMonth(last.date), lastSets(last, e.exercise), Fmt.kg(last.bestOneRepMax ?? 0)))
                         .font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 15)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                VStack(spacing: 4) {
+                VStack(spacing: 0) {
                     HStack(alignment: .bottom, spacing: 10) {
                         ForEach(Array(values.enumerated()), id: \.offset) { _, v in
                             UnevenRoundedRectangle(topLeadingRadius: 6, topTrailingRadius: 6).fill(MfpColor.moduleSaudeFg.opacity(0.85))
                                 .frame(height: 104 * (hi > lo ? 0.55 + (v - lo) / (hi - lo) * 0.31 : 0.86))
                         }
                     }
-                    .frame(height: 120, alignment: .bottom).padding(.vertical, 8)
+                    .frame(height: 104, alignment: .bottom).padding(.vertical, 8)  // .ex-chart: 120 com o respiro (border-box)
                     .overlay(alignment: .bottom) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
                     .accessibilityElement()
                     .accessibilityLabel(T.sessionHistoryChart(values.count, Fmt.list(values.map(Fmt.number)) + " " + T.healthUnitKg))
                     HStack(spacing: 10) {
                         ForEach(Array(recent.enumerated()), id: \.offset) { _, h in Text(Fmt.shortDate(h.date)).frame(maxWidth: .infinity) }
                     }
-                    .font(MfpFont.sans(11, .caption2)).foregroundStyle(MfpColor.textSecondary)
+                    .font(MfpFont.sans(11, .caption2)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.2, size: 11)
                 }
                 MfpButton(T.sessionViewFullHistory, variant: .outline) { model.sheet = nil; onHistory(e.exercise.id) }
             }
-            .padding(.horizontal, MfpSpace.s6)
+            .padding(.top, MfpSpace.s2)
+            .padding(.horizontal, MfpSpace.s5)
         }
     }
 
@@ -402,6 +404,7 @@ public struct SessionView: View {
                     MfpButton(T.workoutsSearchOther, variant: .outline, glyph: HealthGlyph.search) { model.query = ""; model.swapSearching = true }
                 }
             }
+            .padding(.top, MfpSpace.s2)
             .padding(.horizontal, MfpSpace.s5)
         }
     }
@@ -415,6 +418,7 @@ public struct SessionView: View {
                 searchField
                 exerciseList(model.found) { x in Task { await model.addAfterCurrent(x) } }
             }
+            .padding(.top, MfpSpace.s2)
             .padding(.horizontal, MfpSpace.s5)
         }
     }
@@ -430,7 +434,7 @@ public struct SessionView: View {
                 ForEach(Array(list.enumerated()), id: \.element.id) { i, x in
                     Button { pick(x) } label: {
                         MfpListItem(x.name(Fmt.language), meta: LibraryView.meta(x), divided: true) {
-                            LibraryView.art(x, size: 44, icon: 24, fg: MfpColor.moduleSaudeFg)
+                            LibraryView.art(x, size: 44, icon: 24, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg)
                         } trailing: {
                             if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
                         }

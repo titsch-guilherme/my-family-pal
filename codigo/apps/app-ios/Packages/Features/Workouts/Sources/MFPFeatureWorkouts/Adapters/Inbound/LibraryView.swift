@@ -108,7 +108,7 @@ public struct LibraryView: View {
 
     private func chips<Content: View>(label: String, @ViewBuilder content: () -> Content) -> some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: MfpSpace.s2) { content() }.padding(.vertical, 2)
+            HStack(spacing: MfpSpace.s2) { content() }.padding(.bottom, 2)  // .bl-chips: padding-bottom 2
         }
         .scrollClipDisabled()
         .accessibilityElement(children: .contain)
