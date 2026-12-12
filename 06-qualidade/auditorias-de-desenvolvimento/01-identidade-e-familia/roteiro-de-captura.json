@@ -87,7 +87,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "descricao": "Formulário de adicionar membro (nome e É dependente)",
       "plataformas": [
@@ -191,7 +192,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "descricao": "Administrador vê o perfil de um membro adulto",
       "plataformas": [
@@ -412,7 +415,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "descricao": "Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover",
       "plataformas": [
@@ -449,7 +456,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "descricao": "Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer) (sem sessão, como o protótipo: sai da conta antes de abrir o link)",
       "plataformas": [
@@ -699,14 +708,50 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "descricao": "Introdução e Entrar com Google",
       "plataformas": [
+        "web",
         "and",
         "ios"
       ],
-      "como_chegar": "Abrir o app sem sessão"
+      "como_chegar": "Abrir o app sem sessão",
+      "web": {
+        "rota": "account/profile",
+        "passos": [
+          {
+            "clicar": "Sair da conta"
+          },
+          {
+            "pausa": 300
+          },
+          {
+            "clicar": {
+              "texto": "Sair da conta",
+              "ultimo": true
+            }
+          },
+          {
+            "pausa": 600
+          },
+          {
+            "ir": "auth/sign-in"
+          },
+          {
+            "pausa": 600
+          }
+        ],
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     },
     {
       "id": "criar-familia",
@@ -714,14 +759,24 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
       "plataformas": [
+        "web",
         "and",
         "ios"
       ],
-      "como_chegar": "Primeiro acesso sem convite, depois dos termos"
+      "como_chegar": "Primeiro acesso sem convite, depois dos termos",
+      "web": {
+        "rota": "family/create?persona=nova",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      }
     }
   ]
 }

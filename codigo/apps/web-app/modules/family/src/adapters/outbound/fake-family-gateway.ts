@@ -109,6 +109,18 @@ export function createFakeState(now: () => Date = () => new Date()): FakeState {
   return { users, families: new Map([[family.familyId, family]]), currentUserId: 'u-guilherme', now };
 }
 
+/** Persona of the dev fake: `admin` (the seed above) or `nova` (Guilherme signed in, no family yet: CriarFamilia). */
+export type FakePersona = 'admin' | 'nova';
+
+export function createFakeStateFor(persona: FakePersona, now: () => Date = () => new Date()): FakeState {
+  const state = createFakeState(now);
+  if (persona === 'nova') {
+    state.families.clear();
+    for (const [id, user] of state.users) state.users.set(id, { ...user, familyId: undefined });
+  }
+  return state;
+}
+
 export function createFakeFamilyGateway(state: FakeState = createFakeState(), delayMs = 0): FamilyGateway {
   const wait = () => (delayMs > 0 ? new Promise((resolve) => setTimeout(resolve, delayMs)) : Promise.resolve());
   const me = () => state.users.get(state.currentUserId) ?? fail(404, 'account-not-registered');

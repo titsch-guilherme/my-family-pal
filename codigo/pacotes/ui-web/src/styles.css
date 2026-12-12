@@ -114,3 +114,9 @@ body,
 
 /* Compartilhar convite (web): diálogo mais largo, como o protótipo Compartilhar (share-dialog). */
 .mfp-dialog.mfp-share-dialog { width: min(480px, calc(100% - 32px)); }
+
+/* Login lockup (Login prototype: symbol over the wordmark; 56 px from expanded). */
+.mfp-entry__lockup { display: flex; flex-direction: column; align-items: flex-start; gap: var(--mfp-space-3); }
+.mfp-entry__wordmark { margin: 0; font: 600 44px/.95 var(--mfp-font-display); color: var(--mfp-text-primary); }
+.mfp-entry__hint { margin: 0; text-align: center; }
+@media (min-width: 840px) { .mfp-entry__lockup { gap: var(--mfp-space-4); } .mfp-entry__wordmark { font-size: 56px; } }

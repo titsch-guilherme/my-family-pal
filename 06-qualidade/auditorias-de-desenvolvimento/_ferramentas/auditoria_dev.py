@@ -519,7 +519,9 @@ def coletar(mod: str) -> dict:
         for plat in plats_ui:
             if telas:
                 for t in telas:
-                    if not any(c["plataforma"] == plat and c["tela"] == t for c in caps):
+                    # A captura vale para a tela com que foi comparada (`design_por_tamanho`, ex.: Família em
+                    # expanded/large é o FamiliaAdaptativa, DEC-002).
+                    if not any(c["plataforma"] == plat and t in (c["tela"], comp_por_arq.get(c["arquivo"], {}).get("tela")) for c in caps):
                         faltando.append(f"{t} ({ROTULO_PLAT[plat]})")
             elif not any(c["plataforma"] == plat for c in caps):
                 faltando.append(f"qualquer tela ({ROTULO_PLAT[plat]})")

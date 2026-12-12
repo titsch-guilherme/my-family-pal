@@ -9,7 +9,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -29,7 +31,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -49,7 +53,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -69,7 +75,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -89,7 +97,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -269,7 +279,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -289,7 +301,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -623,7 +637,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -642,7 +657,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -661,7 +677,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -680,7 +697,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -699,7 +717,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -718,7 +737,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -737,7 +757,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -757,7 +778,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -777,7 +800,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -797,7 +822,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -817,7 +844,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -837,7 +866,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -857,7 +888,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -877,7 +910,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -900,7 +935,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -923,7 +962,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -946,7 +989,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -969,7 +1016,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -992,7 +1043,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -1015,7 +1070,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -1038,7 +1097,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -1300,7 +1363,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -1320,7 +1388,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -1340,7 +1413,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -1360,7 +1438,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -1380,7 +1463,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -1400,7 +1488,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -1420,7 +1513,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -2059,7 +2157,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -2081,7 +2181,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -2103,7 +2205,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -2125,7 +2229,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -2147,7 +2253,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -2169,7 +2277,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -2191,7 +2301,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -2833,7 +2945,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -2853,7 +2967,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -2873,7 +2989,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -2893,7 +3011,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -2913,7 +3033,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -3093,7 +3215,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -3113,7 +3237,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -3447,7 +3573,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -3466,7 +3593,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -3485,7 +3613,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -3504,7 +3633,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -3523,7 +3653,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -3542,7 +3673,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -3561,7 +3693,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -3581,7 +3714,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -3601,7 +3736,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -3621,7 +3758,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -3641,7 +3780,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -3661,7 +3802,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -3681,7 +3824,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -3701,7 +3846,9 @@
       "estado": "padrao",
       "rfs": [
         "RF-IDF-FAMILIA-001",
-        "RF-IDF-AUTH-005"
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -3724,7 +3871,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -3747,7 +3898,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -3770,7 +3925,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -3793,7 +3952,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -3816,7 +3979,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -3839,7 +4006,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -3862,7 +4033,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -4162,7 +4337,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -4182,7 +4362,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -4202,7 +4387,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -4222,7 +4412,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -4242,7 +4437,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -4262,7 +4462,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -4282,7 +4487,12 @@
       "estado": "primeiro",
       "rfs": [
         "RF-IDF-AUTH-002",
-        "RF-IDF-AUTH-003"
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -4655,7 +4865,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -4677,7 +4889,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -4699,7 +4913,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -4721,7 +4937,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -4743,7 +4961,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "expanded",
@@ -4765,7 +4985,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -4787,7 +5009,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "medium",
@@ -5163,7 +5387,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -5183,7 +5409,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -5283,7 +5511,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "large",
@@ -5303,7 +5533,9 @@
       "estado": "valido",
       "rfs": [
         "RF-IDF-CONVITE-009",
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-013",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "large",
@@ -5562,7 +5794,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -5581,7 +5814,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -5600,7 +5834,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "large",
@@ -5619,7 +5854,8 @@
       "tela": "Convite",
       "estado": "vazioWeb",
       "rfs": [
-        "RF-IDF-CONVITE-001"
+        "RF-IDF-CONVITE-001",
+        "RF-IDF-CONVITE-002"
       ],
       "criterios": [],
       "tamanho": "large",
@@ -5629,6 +5865,50 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
       "sha": "44db74d8",
       "capturado_em": "2026-12-11T18:59:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-familia-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarFamilia",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-FAMILIA-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
+      "roteiro": "criar-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "9dfdf668",
+      "capturado_em": "2026-12-11T19:17:19",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-criar-familia-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "CriarFamilia",
+      "estado": "padrao",
+      "rfs": [
+        "RF-IDF-FAMILIA-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-008",
+        "RF-IDF-FAMILIA-003"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Criar sua família (quem entra sem convite), com o nome sugerido",
+      "roteiro": "criar-familia",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "9dfdf668",
+      "capturado_em": "2026-12-11T19:17:21",
       "origem": "playwright"
     },
     {
@@ -5642,7 +5922,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -5665,7 +5949,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -5688,7 +5976,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "large",
@@ -5711,7 +6003,11 @@
         "RF-IDF-MEMBRO-003",
         "RF-IDF-MEMBRO-004",
         "RF-IDF-MEMBRO-007",
-        "RF-IDF-FAMILIA-007"
+        "RF-IDF-FAMILIA-007",
+        "RF-IDF-MEMBRO-001",
+        "RF-IDF-MEMBRO-006",
+        "RF-IDF-MEMBRO-009",
+        "RF-IDF-CONVITE-014"
       ],
       "criterios": [],
       "tamanho": "large",
@@ -5927,6 +6223,56 @@
       "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
       "sha": "44db74d8",
       "capturado_em": "2026-12-11T18:59:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Login",
+      "estado": "primeiro",
+      "rfs": [
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Introdução e Entrar com Google",
+      "roteiro": "login",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "9dfdf668",
+      "capturado_em": "2026-12-11T19:20:48",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-login-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "Login",
+      "estado": "primeiro",
+      "rfs": [
+        "RF-IDF-AUTH-002",
+        "RF-IDF-AUTH-003",
+        "RF-IDF-AUTH-001",
+        "RF-IDF-AUTH-005",
+        "RF-IDF-AUTH-006",
+        "RF-IDF-AUTH-007",
+        "RF-IDF-AUTH-009"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Introdução e Entrar com Google",
+      "roteiro": "login",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters)",
+      "sha": "9dfdf668",
+      "capturado_em": "2026-12-11T19:20:54",
       "origem": "playwright"
     },
     {
@@ -6221,7 +6567,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -6243,7 +6591,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "compact",
@@ -6265,7 +6615,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "large",
@@ -6287,7 +6639,9 @@
         "RF-IDF-MEMBRO-008",
         "RF-IDF-MEMBRO-010",
         "RF-IDF-FAMILIA-004",
-        "RF-IDF-FAMILIA-006"
+        "RF-IDF-FAMILIA-006",
+        "RF-IDF-FAMILIA-005",
+        "RF-IDF-MEMBRO-009"
       ],
       "criterios": [],
       "tamanho": "large",
@@ -6612,5 +6966,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-11T19:02:22"
+  "atualizado": "2026-12-11T19:20:54"
 }
