@@ -11,7 +11,7 @@ atualizado: 2026-12-11
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IDF-CONVITE-011](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario/README.md#rf-idf-convite-011--convite-indisponível) · capacidade `convites` · revisão: aprovado em 2026-12-08-r02 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-011.md`
+Requisito: [RF-IDF-CONVITE-011](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario/README.md#rf-idf-convite-011--convite-indisponível) · capacidade `convites` · revisão: aprovado em 2026-12-11-r09 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/convites/RF-IDF-CONVITE-011.md`
 
 ## Specs por componente
 

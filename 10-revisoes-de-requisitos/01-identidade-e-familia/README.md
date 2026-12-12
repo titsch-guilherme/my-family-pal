@@ -16,15 +16,15 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-11T20:17:17. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-11T20:26:54. Não edite à mão._
 
 ## Prontidão atual (2026-12-11)
 
-**43 de 44 RFs prontos para desenvolvimento (97.7%)**; 1 artefatos bloqueando.
+**44 de 44 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 44 | 43 | 0 |
+| Requisito | 44 | 44 | 0 |
 | Pergunta em aberto | 18 | 18 | 0 |
 | ADR | 13 | 13 | 0 |
 | Componente | 17 | 17 | 0 |
@@ -33,7 +33,6 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-11T20:17:17. Não edite �
 
 Principais bloqueios:
 
-- RF-IDF-CONVITE-011 — Convite indisponível (expirado, usado, cancelado ou inexistente) — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -46,7 +45,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-11-r09](revisoes/2026-12-11-r09/) | 2026-12-11 | — | — | — | — | — |
+| [2026-12-11-r09](revisoes/2026-12-11-r09/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |
 | [2026-12-11-r08](revisoes/2026-12-11-r08/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |
 | [2026-12-11-r07](revisoes/2026-12-11-r07/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |
 | [2026-12-11-r06](revisoes/2026-12-11-r06/) | 2026-12-11 | 2026-12-11 | Guilherme | 5 | 0 | 0 |

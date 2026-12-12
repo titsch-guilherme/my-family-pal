@@ -1,8 +1,8 @@
 {
   "modulo": "01-identidade-e-familia",
   "titulo": "01-identidade-e-familia",
-  "gerado_em": "2026-12-11T20:24:47",
-  "sha": "8ccdf5b2",
+  "gerado_em": "2026-12-11T20:27:22",
+  "sha": "83fc5d33",
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -17146,8 +17146,8 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Requisito aprovado"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
@@ -17198,7 +17198,7 @@
           "detalhe": "média 99% em 18 comparação(ões)"
         }
       ],
-      "veredito": "parcial"
+      "veredito": "completo"
     },
     {
       "id": "RF-IDF-CONVITE-012",
@@ -18558,17 +18558,17 @@
   ],
   "resumo": {
     "total": 44,
-    "completos": 41,
-    "parciais": 3,
+    "completos": 42,
+    "parciais": 2,
     "nao_iniciados": 0,
     "cenarios": 116,
     "cenarios_ok": 116,
     "por_check": {
       "requisito": {
         "rotulo": "Requisito pronto para desenvolvimento",
-        "ok": 43,
+        "ok": 44,
         "aviso": 0,
-        "falha": 1,
+        "falha": 0,
         "na": 0
       },
       "specs": {
