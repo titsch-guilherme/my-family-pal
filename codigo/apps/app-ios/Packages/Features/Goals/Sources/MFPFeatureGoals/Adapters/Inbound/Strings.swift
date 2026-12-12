@@ -73,6 +73,8 @@ enum T {
     static var goalsTypePerformance: String { pick("Desempenho", "Performance") }
     static var goalsTypePerformanceHelp: String { pick("Nome e unidade livres. Ex.: nadar 1.500 m em 30 min; correr 5 km", "Any name and unit. E.g., swim 1,500 m in 30 min; run 5 km") }
     static var goalsSearchMeasure: String { pick("Buscar medida", "Search measurements") }
+    static var goalsPerformanceName: String { pick("Nome do desempenho", "Performance name") }
+    static var goalsPerformanceUnit: String { pick("Unidade", "Unit") }
     static var goalsGroupCompositionSkinfolds: String { pick("Composição e dobras", "Composition and skinfolds") }
     static func goalsLastEntry(_ value: String, _ date: String) -> String { pick("Último registro: \(value) em \(date)", "Last entry: \(value) on \(date)") }
     static func goalsLastEstimated(_ value: String, _ date: String) -> String { pick("Último: \(value) estimado pelas dobras em \(date)", "Last: \(value) estimated from skinfolds on \(date)") }

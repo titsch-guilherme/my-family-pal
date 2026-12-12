@@ -69,6 +69,8 @@
     <string name="goals_type_performance">Performance</string>
     <string name="goals_type_performance_help">Any name and unit. E.g., swim 1,500 m in 30 min; run 5 km</string>
     <string name="goals_search_measure">Search measurements</string>
+    <string name="goals_performance_name">Performance name</string>
+    <string name="goals_performance_unit">Unit</string>
     <string name="goals_group_composition_skinfolds">Composition and skinfolds</string>
     <string name="goals_last_entry">Last entry: %1$s on %2$s</string>
     <string name="goals_last_estimated">Last: %1$s estimated from skinfolds on %2$s</string>

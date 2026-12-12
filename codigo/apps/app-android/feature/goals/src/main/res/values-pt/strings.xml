@@ -69,6 +69,8 @@
     <string name="goals_type_performance">Desempenho</string>
     <string name="goals_type_performance_help">Nome e unidade livres. Ex.: nadar 1.500 m em 30 min; correr 5 km</string>
     <string name="goals_search_measure">Buscar medida</string>
+    <string name="goals_performance_name">Nome do desempenho</string>
+    <string name="goals_performance_unit">Unidade</string>
     <string name="goals_group_composition_skinfolds">Composição e dobras</string>
     <string name="goals_last_entry">Último registro: %1$s em %2$s</string>
     <string name="goals_last_estimated">Último: %1$s estimado pelas dobras em %2$s</string>

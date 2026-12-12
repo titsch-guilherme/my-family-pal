@@ -7310,6 +7310,24 @@
         "web:goals"
       ]
     },
+    "goals.performanceName": {
+      "en-US": "Performance name",
+      "pt-BR": "Nome do desempenho",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.performanceUnit": {
+      "en-US": "Unit",
+      "pt-BR": "Unidade",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
     "goals.groupCompositionSkinfolds": {
       "en-US": "Composition and skinfolds",
       "pt-BR": "Composição e dobras",
