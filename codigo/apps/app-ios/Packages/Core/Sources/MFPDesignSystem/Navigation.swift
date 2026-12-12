@@ -214,13 +214,16 @@ public struct MfpTopBar<Actions: View>: View {
             }
             VStack(alignment: .leading, spacing: 0) {
                 if let overline { Text(overline).font(MfpFont.sans(13, .footnote, .medium)).foregroundStyle(MfpColor.textSecondary) }
-                Text(title)
-                    .font(large ? MfpFont.h1 : MfpFont.h2)
-                    .foregroundStyle(MfpColor.textPrimary)
-                    .lineLimit(large ? 2 : 1)
-                    .allowsTightening(true)
-                    .mfpLineHeight(large ? 1.15 : 1.2, size: large ? 28 : 22, serif: true)
-                    .accessibilityAddTraits(.isHeader)
+                // Título vazio (só a linha de contexto, como no ResumoTreino): a linha fica centrada no botão voltar.
+                if !title.isEmpty {
+                    Text(title)
+                        .font(large ? MfpFont.h1 : MfpFont.h2)
+                        .foregroundStyle(MfpColor.textPrimary)
+                        .lineLimit(large ? 2 : 1)
+                        .allowsTightening(true)
+                        .mfpLineHeight(large ? 1.15 : 1.2, size: large ? 28 : 22, serif: true)
+                        .accessibilityAddTraits(.isHeader)
+                }
                 if let subtitle { Text(subtitle).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary).padding(.top, 2) }
             }
             // O bloco do título ocupa o que sobra (um Spacer ao lado disputaria a largura e quebraria títulos que cabem).

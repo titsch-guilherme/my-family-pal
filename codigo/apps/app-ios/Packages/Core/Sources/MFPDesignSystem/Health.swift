@@ -321,10 +321,12 @@ public struct MfpRestTimer: View {
         VStack(spacing: MfpSpace.s3) {
             HStack(spacing: MfpSpace.s3) {
                 if !done, let minus { adjust(minus) } else { Color.clear.frame(width: 64, height: 1) }
-                VStack(spacing: 2) {
+                // __label 600 12/1.3, __time 600 48/1.05, __next 13/1.3 com 2 em cima.
+                VStack(spacing: 0) {
                     Text(title.uppercased()).font(MfpFont.sans(12, .caption, .semibold)).tracking(0.96).opacity(0.85)
-                    Text(time).font(MfpFont.serif(48, .largeTitle)).monospacedDigit()
-                    Text(next).font(MfpFont.sans(13, .footnote)).opacity(0.9)
+                        .mfpLineHeight(1.3, size: 12)
+                    Text(time).font(MfpFont.serif(48, .largeTitle)).monospacedDigit().mfpLineHeight(1.05, size: 48, serif: true)
+                    Text(next).font(MfpFont.sans(13, .footnote)).opacity(0.9).mfpLineHeight(1.3, size: 13).padding(.top, 2)
                 }
                 .frame(maxWidth: .infinity)
                 if !done, let plus { adjust(plus) } else { Color.clear.frame(width: 64, height: 1) }
@@ -340,7 +342,7 @@ public struct MfpRestTimer: View {
         }
         .foregroundStyle(done ? MfpColor.successFg : MfpColor.textOnBrand)
         .padding(MfpSpace.s4)
-        .background(done ? MfpColor.successBg : MfpColor.bgBrand, in: UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28))
+        .background(done ? MfpColor.successBg : MfpColor.bgBrand, in: UnevenRoundedRectangle(topLeadingRadius: 20, topTrailingRadius: 20))  // radius-xl
         .shadow(color: .black.opacity(done ? 0 : 0.12), radius: 8, y: -2)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(accessibilityText)
