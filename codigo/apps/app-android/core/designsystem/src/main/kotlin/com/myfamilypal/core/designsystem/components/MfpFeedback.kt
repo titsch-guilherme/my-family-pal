@@ -506,6 +506,7 @@ fun MfpDialog(
 /**
  * Folha inferior modal (opções de um item, formulário curto): `bg-surface-raised`, cantos de 28 dp, alça e véu do
  * design system; título com fechar quando `onClose` é dado. Não feche em caso de erro: mostre um Banner dentro dela.
+ * `dimBehind = false` deixa o véu para a tela, que escurece só o conteúdo (`mfp-scrim--contained`, a barra do topo fica clara).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -513,6 +514,7 @@ fun MfpSheet(
     onDismiss: () -> Unit,
     title: String? = null,
     closeLabel: String = "Fechar",
+    dimBehind: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = MfpTheme.colors
@@ -520,7 +522,7 @@ fun MfpSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = c.bgSurfaceRaised,
-        scrimColor = c.scrim,
+        scrimColor = if (dimBehind) c.scrim else Color.Transparent,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         // mfp-sheet: padding 8 20 24, gap 16; mfp-sheet__handle 36 × 4, border-control, 4 above and below.
         dragHandle = { Box(Modifier.padding(top = 12.dp, bottom = 4.dp).size(36.dp, 4.dp).background(c.borderControl, RoundedCornerShape(2.dp))) },

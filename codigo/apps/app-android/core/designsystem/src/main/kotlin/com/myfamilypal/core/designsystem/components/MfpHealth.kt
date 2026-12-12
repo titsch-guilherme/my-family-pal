@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -625,7 +627,8 @@ private fun DrawScope.drawPart(p: Part, fill: Color, stroke: Color, strokeWidth:
 // ---------------------------------------------------------------------------------------------- StatGroup
 
 /** One number of the StatGroup: label (dt), value (dd) and the rosé `accent` variant (records). */
-data class MfpStat(val label: String, val value: String, val accent: Boolean = false)
+/** A stat; `note` is the optional second line under the value (e.g. "faltam 113 dias" under the deadline). */
+data class MfpStat(val label: String, val value: String, val accent: Boolean = false, val note: String? = null)
 
 /**
  * StatGroup: two columns, 12 dp gap; each stat in `bg-subtle` (radius 12, padding 12) with a 12 sp label and a Fraunces
@@ -635,8 +638,9 @@ data class MfpStat(val label: String, val value: String, val accent: Boolean = f
 fun MfpStatGroup(stats: List<MfpStat>, modifier: Modifier = Modifier, columns: Int = 2) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         stats.chunked(columns).forEach { row ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                row.forEach { s -> StatBox(s, Modifier.weight(1f)) }
+            // A CSS grid row stretches its cells: a stat with a note makes its neighbour as tall.
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                row.forEach { s -> StatBox(s, Modifier.weight(1f).fillMaxHeight()) }
                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
@@ -649,6 +653,7 @@ private fun StatBox(s: MfpStat, modifier: Modifier) {
     Column(modifier.background(if (s.accent) c.accentBg else c.bgSubtle, RoundedCornerShape(12.dp)).padding(12.dp).semantics(mergeDescendants = true) {}) {
         Text(s.label, color = if (s.accent) c.accentFg else c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium))
         Text(s.value, color = if (s.accent) c.accentFg else c.textPrimary, modifier = Modifier.padding(top = 2.dp), style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp, lineHeight = 26.4.sp, fontFeatureSettings = "tnum"))
+        s.note?.let { Text(it, color = if (s.accent) c.accentFg else c.textSecondary, modifier = Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium)) }
     }
 }
 
