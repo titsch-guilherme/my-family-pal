@@ -116,19 +116,27 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
 
     val ready = (state as? Load.Ready)?.value
     val wide = familyListDetail() && ready != null
+    val online by viewModel.online.collectAsStateWithLifecycle()
     FamilyFrame(
+        data = rememberFamilyDataUi(viewModel, hasData = ready != null),
         side = if (wide) ({ FamilyListPane(ready!!, selected = null) }) else null,
         title = stringResource(R.string.family_title),
         overline = ready?.family?.name,
         large = true,
         back = false,
         snackbar = snackbar,
-        actions = if (ready?.viewer?.isAdmin == true) ({ MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.family_rename), onClick = { renaming = true }) }) else null,
+        actions = if (ready?.viewer?.isAdmin == true) ({
+            OfflineGuard(online, viewModel::requireOnline) { enabled ->
+                MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.family_rename), onClick = { renaming = true }, enabled = enabled)
+            }
+        }) else null,
         gap = 12.dp,
         maxWidth = 560.dp,
         dock = if (ready?.viewer?.isAdmin == true) ({
             MfpActionDock(withTabBar = true) {
-                MfpButton(stringResource(R.string.family_add), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true)
+                OfflineGuard(online, viewModel::requireOnline) { enabled ->
+                    MfpButton(stringResource(R.string.family_add), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true, enabled = enabled)
+                }
             }
         }) else null,
     ) {

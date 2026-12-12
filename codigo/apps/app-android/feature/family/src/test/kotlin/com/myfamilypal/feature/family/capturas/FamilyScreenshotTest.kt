@@ -151,8 +151,8 @@ class FamilyScreenshotTest(private val v: Variante) {
             MfpNavGlyphs.destination("assistente", "Assistente", MfpNavGlyphs.ASSISTANT, MfpModule.Assistente),
             MfpNavGlyphs.destination("familia", "Família", MfpNavGlyphs.FAMILY),
         )
-        private fun familia(w: World): @Composable () -> Unit = { FamilyRoute(FamilyViewModel(w.useCases)) }
-        private fun membro(id: String): (World) -> @Composable () -> Unit = { w -> { MemberRoute(id, MemberViewModel(w.useCases, w.session)) } }
+        private fun familia(w: World): @Composable () -> Unit = { FamilyRoute(FamilyViewModel(w.useCases, w.data)) }
+        private fun membro(id: String): (World) -> @Composable () -> Unit = { w -> { MemberRoute(id, MemberViewModel(w.useCases, w.session, w.data)) } }
         /** `logado = false`: who opens the link has no session yet (AceitarConvite · valido, "Entrar com Google e aceitar"). */
         private fun convite(token: String, logado: Boolean = true): (World) -> @Composable () -> Unit = { w ->
             val session = if (logado) w.session else com.myfamilypal.core.testing.FakeSessionProvider(session = null, token = null)
