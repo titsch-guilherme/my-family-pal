@@ -160,7 +160,7 @@ public enum ExerciseRules {
         let sameEquipment = candidates.filter { $0.equipment == current.equipment && !sameMuscle.contains($0) }
         let byName: (Exercise, Exercise) -> Bool = { fold($0.name(language)) < fold($1.name(language)) }
         // Dentro do mesmo grupo primário, o mais próximo primeiro: músculos principais em comum e o mesmo equipamento (a
-        // carga alvo é mantida); empate pelos auxiliares em comum e depois pelo nome.
+        // carga alvo é mantida); empate pelo nome.
         func jaccard(_ a: [MuscleGroup], _ b: [MuscleGroup]) -> Double {
             let (x, y) = (Set(a), Set(b))
             return x.union(y).isEmpty ? 0 : Double(x.intersection(y).count) / Double(x.union(y).count)
@@ -168,9 +168,7 @@ public enum ExerciseRules {
         func closeness(_ e: Exercise) -> Double { jaccard(current.primary, e.primary) + (e.equipment == current.equipment ? 0.5 : 0) }
         let close = sameMuscle.sorted { a, b in
             let (ca, cb) = (closeness(a), closeness(b))
-            if ca != cb { return ca > cb }
-            let (sa, sb) = (jaccard(current.secondary, a.secondary), jaccard(current.secondary, b.secondary))
-            return sa != sb ? sa > sb : byName(a, b)
+            return ca != cb ? ca > cb : byName(a, b)
         }
         return close + sameEquipment.sorted(by: byName)
     }

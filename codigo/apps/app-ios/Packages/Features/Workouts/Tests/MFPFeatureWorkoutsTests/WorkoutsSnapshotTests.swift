@@ -36,6 +36,8 @@ import UIKit
                        prepare: (TrainingModel) async -> Void = { _ in }) async -> TrainingModel {
         let m = TrainingModel(useCases: w.uc, flow: flow(w, member: member))
         await m.refresh()
+        // Como no protótipo: o Guilherme tinha aberto o Dia 3 (aba "Dia 3 · Pernas 1" e o painel do dia no tablet).
+        if member == World.g, m.data?.days.contains(where: { $0.position == 2 && $0.workout != nil }) == true { m.openedDay = 2 }
         m.tab = tab
         await prepare(m)
         return m

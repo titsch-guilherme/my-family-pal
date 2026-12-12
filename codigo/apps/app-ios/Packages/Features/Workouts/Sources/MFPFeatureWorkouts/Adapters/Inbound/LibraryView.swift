@@ -120,7 +120,7 @@ public struct LibraryView: View {
     }
 
     static func art(_ e: Exercise, size: CGFloat = 48, icon: CGFloat = 26, radius: CGFloat = MfpRadius.md,
-                    fg: Color = MfpColor.textSecondary, bg: Color = MfpColor.bgSubtle) -> some View {
+                    fg: Color = MfpColor.textSecondary, bg: Color = MfpColor.bgSubtle, lineWidth: CGFloat = 2) -> some View {
         let glyph = switch e.equipment {
         case .machine: HealthGlyph.machine
         case .cable: HealthGlyph.cable
@@ -128,7 +128,7 @@ public struct LibraryView: View {
         case .barbell: HealthGlyph.barbell
         default: HealthGlyph.dumbbell
         }
-        return MfpStrokeIcon(glyph, size: icon)
+        return MfpStrokeIcon(glyph, size: icon, lineWidth: lineWidth)
             .foregroundStyle(fg)
             .frame(width: size, height: size)
             .background(bg, in: .rect(cornerRadius: radius))

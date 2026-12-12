@@ -11,8 +11,8 @@ import Testing
         #expect(!list.contains { $0.id == "leg-press-45" })
         let ids = list.map(\.id)
         for id in ["goblet-squat", "walking-lunge", "fam-box-step-up"] { #expect(ids.contains(id)) }
-        // O mais próximo primeiro: músculos principais em comum e o mesmo equipamento, depois os auxiliares em comum.
-        #expect(Array(ids.prefix(4)) == ["walking-lunge", "back-squat", "goblet-squat", "leg-extension"], "\(ids)")
+        // O mais próximo primeiro: músculos principais em comum e o mesmo equipamento; empate pelo nome.
+        #expect(Array(ids.prefix(4)) == ["goblet-squat", "back-squat", "walking-lunge", "leg-extension"], "\(ids)")
         // Primeiro o mesmo grupo primário, depois o mesmo equipamento.
         let firstOther = list.firstIndex { Set($0.primary).isDisjoint(with: [.quadriceps, .glutes]) } ?? list.count
         #expect(list[firstOther...].allSatisfy { $0.equipment == .machine })

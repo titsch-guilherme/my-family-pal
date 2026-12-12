@@ -66,7 +66,7 @@ public struct ExerciseView: View {
 
     @ViewBuilder private func left(_ c: ExerciseModel.Content) -> some View {
         let e = c.exercise
-        LibraryView.art(e, size: 96, icon: 96, fg: MfpColor.moduleSaudeFg, bg: .clear)
+        LibraryView.art(e, size: 96, icon: 96, fg: MfpColor.moduleSaudeFg, bg: .clear, lineWidth: 8)  // traço 2 no viewBox de 24, como o <svg> de 96 do protótipo
             .frame(maxWidth: .infinity, minHeight: 180)
             .background(MfpColor.moduleSaudeBg, in: .rect(cornerRadius: 28))
             .accessibilityElement()
