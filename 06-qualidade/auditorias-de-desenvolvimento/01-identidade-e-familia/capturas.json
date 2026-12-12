@@ -5912,9 +5912,13 @@
       "tela": "ConviteWeb",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
       "tamanho": "compact",
       "tema": "escuro",
       "descricao": "Link de convite expirado, usado ou inexistente: a mesma resposta para todos os casos (RN-IDF-CONVITE-015)",
@@ -5931,9 +5935,13 @@
       "tela": "ConviteWeb",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
       "tamanho": "compact",
       "tema": "claro",
       "descricao": "Link de convite expirado, usado ou inexistente: a mesma resposta para todos os casos (RN-IDF-CONVITE-015)",
@@ -5950,9 +5958,13 @@
       "tela": "ConviteWeb",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
       "tamanho": "large",
       "tema": "escuro",
       "descricao": "Link de convite expirado, usado ou inexistente: a mesma resposta para todos os casos (RN-IDF-CONVITE-015)",
@@ -5969,9 +5981,13 @@
       "tela": "ConviteWeb",
       "estado": "indisponivel",
       "rfs": [
-        "RF-IDF-CONVITE-004"
+        "RF-IDF-CONVITE-004",
+        "RF-IDF-CONVITE-011"
       ],
-      "criterios": [],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
       "tamanho": "large",
       "tema": "claro",
       "descricao": "Link de convite expirado, usado ou inexistente: a mesma resposta para todos os casos (RN-IDF-CONVITE-015)",

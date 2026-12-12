@@ -30,7 +30,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-CONVITE-018` | `4e2b9fc8e8eabb51` | E2 |
 | Contrato | `codigo/contratos/family/queries/GetInvitePreview.v1.json` | `80234b6d0ef06489` | E2 |
 | Tela | `identidade-e-familia/AceitarConvite` | `d67a1e89ba0e1c49` | E2 |
-| Tela | `identidade-e-familia/ConviteWeb` | `e3096ba4b8f4b38e` | E2 |
+| Tela | `identidade-e-familia/ConviteWeb` | `7fa3b59ca508a76b` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E2 |
 | Componente | `Button` | `14619664fcc3d575` | E2 |
@@ -93,6 +93,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-11 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E2 |
+| V2 | 2026-12-11 | Tela `identidade-e-familia/ConviteWeb` e3096ba4→7fa3b59c | — | C01: só a linha Requisitos do README da tela mudou (passou a listar o RF-IDF-CONVITE-011), o protótipo ConviteWeb.dc.html não mudou; C02: só a linha Requisitos do README da tela mudou (passou a listar o RF-IDF-CONVITE-011), o protótipo ConviteWeb.dc.html não mudou; C03: só a linha Requisitos do README da tela mudou (passou a listar o RF-IDF-CONVITE-011), o protótipo ConviteWeb.dc.html não mudou; C04: só a linha Requisitos do README da tela mudou (passou a listar o RF-IDF-CONVITE-011), o protótipo ConviteWeb.dc.html não mudou; C05: só a linha Requisitos do README da tela mudou (passou a listar o RF-IDF-CONVITE-011), o protótipo ConviteWeb.dc.html não mudou; C06: só a linha Requisitos do README da tela mudou (passou a listar o RF-IDF-CONVITE-011), o protótipo ConviteWeb.dc.html não mudou | E3 |
 
 ## 5. Critérios retirados
 

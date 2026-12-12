@@ -11,8 +11,9 @@
   },
   {
     "data": "2026-12-11",
-    "sha": "83fc5d33",
-    "completos": 42,
+    "sha": "c7bb2cec",
+    "completos": 41,
+    "adiados": 1,
     "total": 44,
     "cenarios_ok": 116,
     "cenarios": 116,

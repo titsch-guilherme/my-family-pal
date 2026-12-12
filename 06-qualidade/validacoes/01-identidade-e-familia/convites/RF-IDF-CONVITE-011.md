@@ -26,6 +26,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-CONVITE-017` | `71efc1b5ad067024` | E1 |
 | Contrato | `codigo/contratos/family/queries/GetInvitePreview.v1.json` | `80234b6d0ef06489` | E1 |
 | Tela | `identidade-e-familia/AceitarConvite` | `d67a1e89ba0e1c49` | E3 |
+| Tela | `identidade-e-familia/ConviteWeb` | `7fa3b59ca508a76b` | E5 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Banner` | `ccded58ba9b878c6` | E1 |
 | Componente | `Button` | `14619664fcc3d575` | E1 |
@@ -75,6 +76,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | V1 | 2026-12-09 | validação inicial | C01, C02 | — | E1 |
 | V2 | 2026-12-11 | Tela `identidade-e-familia/AceitarConvite` 7ac20c14→d67a1e89 | C01, C02 | — | E3 |
 | V3 | 2026-12-11 | RF `RF-IDF-CONVITE-011` 8fb6d1b3→711787f9; Cenário `Convite expirado, usado, cancelado ou inexistente` b5d075d6→8b1bfa56 | C01, C02 | — | E5 |
+| V4 | 2026-12-11 | Tela `identidade-e-familia/ConviteWeb` novo | — | C01: a tela ConviteWeb entrou na base do RF ao listar o RF no README, e o estado indisponivel já era provado pelos testes da landing e pelas capturas convite-web-indisponivel; C02: a tela ConviteWeb entrou na base do RF ao listar o RF no README, e o estado indisponivel já era provado pelos testes da landing e pelas capturas convite-web-indisponivel | E5 |
 
 ## 5. Critérios retirados
 
