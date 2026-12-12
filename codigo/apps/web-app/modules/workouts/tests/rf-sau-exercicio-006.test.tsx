@@ -8,9 +8,9 @@ import { renderWorkouts } from './harness.tsx';
 
 afterEach(cleanup);
 
-const squat: ExerciseSummary = { exerciseId: 'back-squat', origin: 'library', name: 'Agachamento livre', primaryMuscles: ['quadriceps'], equipment: 'barbell', logType: 'weight_reps' };
+const squat: ExerciseSummary = { exerciseId: 'back-squat', origin: 'base', name: 'Agachamento livre', primaryMuscles: ['quadriceps'], equipment: 'barbell', logType: 'weight_reps' };
 const item = (id: string, day: string, loadKg: number, reps: number): ExerciseHistoryItem => ({
-  sessionId: id, performedAt: `2026-12-${day}T07:00:00.000Z`, workoutName: 'Pernas 1', sets: [{ loadKg, reps }], estimatedOneRepMaxKg: null, volumeKg: loadKg * reps,
+  sessionId: id, performedAt: `2026-12-${day}T07:00:00.000Z`, workoutName: 'Pernas 1', sets: [{ setIndex: 0, loadKg, reps }], estimatedOneRepMaxKg: null, volumeKg: loadKg * reps,
 });
 
 describe('RF-SAU-EXERCICIO-006', () => {
