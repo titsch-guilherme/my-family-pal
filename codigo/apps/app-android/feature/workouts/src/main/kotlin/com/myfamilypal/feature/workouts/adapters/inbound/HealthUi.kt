@@ -277,6 +277,7 @@ internal fun HealthFrame(
     gap: Dp = 16.dp,
     maxWidth: Dp = 720.dp,
     scroll: Boolean = true,
+    scrim: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -300,7 +301,7 @@ internal fun HealthFrame(
         bottomBar = {
             if (dock != null) Box {
                 dock()
-                if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
+                if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
             }
         },
         snackbarHost = { if (snackbar != null && dock == null) MfpSnackbarHost(snackbar) },
@@ -316,6 +317,8 @@ internal fun HealthFrame(
                 verticalArrangement = Arrangement.spacedBy(gap),
                 content = content,
             )
+            // mfp-scrim--contained: a sheet of the screen dims the content, not the top bar.
+            if (scrim) Box(Modifier.fillMaxSize().background(MfpTheme.colors.scrim))
         }
     }
 }

@@ -126,6 +126,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
         overline = if (dependent != null) stringResource(R.string.health_overline_member, dependent.name) else stringResource(R.string.workouts_title),
         back = false,
         snackbar = snackbar,
+        scrim = ui?.overlay.let { it is PlanOverlay.Actions || it is PlanOverlay.Sets || it is PlanOverlay.Swap || it is PlanOverlay.PlanMenu },
         actions = { MfpIconButton(MfpHealthGlyphs.Search, stringResource(R.string.workouts_library_label), viewModel::library) },
         dock = if (ui != null && o != null && !o.empty && o.activeSession == null && ui.overlay == null && o.nextDay?.workout != null) ({
             val text = if (ui.dayTab && !wide) stringResource(R.string.workouts_start_this) else stringResource(R.string.workouts_start_day, stringResource(R.string.workouts_day_n, (o.nextPosition ?: 0) + 1))
@@ -465,7 +466,7 @@ private fun PlanSheet(onDismiss: () -> Unit, title: String, inset: Dp = 20.dp, c
         onDismissRequest = onDismiss,
         sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = c.bgSurfaceRaised,
-        scrimColor = c.scrim,
+        scrimColor = androidx.compose.ui.graphics.Color.Transparent,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         dragHandle = { Box(Modifier.padding(top = 12.dp).size(width = 36.dp, height = 4.dp).background(c.borderControl, CircleShape)) },
     ) {
@@ -492,9 +493,8 @@ private fun ActionRow(icon: ImageVector, title: String, meta: String?, danger: B
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(44.dp).background(c.bgSubtle, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(24.dp))
-        }
+        // mfp-list-item__icon is the svg itself: the 24-unit glyph scaled to the 44dp tile, always in text-primary.
+        Icon(icon, contentDescription = null, tint = if (enabled) c.textPrimary else c.textDisabled, modifier = Modifier.size(44.dp).background(c.bgSubtle, RoundedCornerShape(12.dp)))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = fg)
             if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
