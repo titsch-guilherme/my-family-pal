@@ -7,8 +7,8 @@ rf: RF-SAU-EXECUCAO-007
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 690d6749d62f8952
-atualizado: 2026-12-11
+base: 7c9d93b2d932efa7
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-EXECUCAO-007 · app-ios — Resumo do treino concluído
@@ -54,7 +54,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde` | compact, medium, expanded, large | [ResumoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html) | 3-aprovado |
+| [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde`, `livre` | compact, medium, expanded, large | [ResumoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -129,6 +129,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-045** (2026-12-12): O cabeçalho do resumo do treino usa a data longa da plataforma ("terça-feira, 8 de dezembro"), sem texto do catálogo
+- **DEC-046** (2026-12-12): Salvar treino livre como novo pede o nome, preenchido com "Treino livre"; o checkbox começa desmarcado
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -175,11 +177,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Volume com halteres` | `4675e39aa8505b2a` |
 | RN | `RN-SAU-EXECUCAO-007` | `0e2a457d6dae9b1e` |
 | RN | `RN-SAU-EXECUCAO-008` | `977504f883c7a810` |
-| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `bfbb90bc53b9e139` |
+| Contrato | `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` | `28681171e529f3fb` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` |
 | Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `99c07256e577734d` |
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `8e39c5b81c4f221a` |
-| Tela | `saude-e-exercicios/ResumoTreino` | `80f302004947ae8d` |
+| Tela | `saude-e-exercicios/ResumoTreino` | `25922a8176211719` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -188,8 +190,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `MuscleMap` | `e811b723aa42df93` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -207,3 +209,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (bfbb90bc→28681171); Tela `saude-e-exercicios/ResumoTreino` (80f30200→25922a81) |

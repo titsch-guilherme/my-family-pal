@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-SAU
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # Fila de `app-ios` — 03-saude-e-exercicios
@@ -30,13 +30,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | IconButton | [IconButton/app-ios.md](../../00-design-system/IconButton/app-ios.md) | em implementação | pronta |
 | ListItem | [ListItem/app-ios.md](../../00-design-system/ListItem/app-ios.md) | em implementação | pronta |
 | MuscleMap | [MuscleMap/app-ios.md](../../00-design-system/MuscleMap/app-ios.md) | a fazer | pronta |
-| NavigationRail | [NavigationRail/app-ios.md](../../00-design-system/NavigationRail/app-ios.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/app-ios.md](../../00-design-system/NavigationRail/app-ios.md) | a atualizar | pronta |
 | ProgressBar | [ProgressBar/app-ios.md](../../00-design-system/ProgressBar/app-ios.md) | em implementação | pronta |
 | ProgressChart | [ProgressChart/app-ios.md](../../00-design-system/ProgressChart/app-ios.md) | a fazer | pronta |
 | RestTimer | [RestTimer/app-ios.md](../../00-design-system/RestTimer/app-ios.md) | a fazer | pronta |
 | SegmentedControl | [SegmentedControl/app-ios.md](../../00-design-system/SegmentedControl/app-ios.md) | a fazer | pronta |
 | SetRow | [SetRow/app-ios.md](../../00-design-system/SetRow/app-ios.md) | a fazer | pronta |
-| Sheet | [Sheet/app-ios.md](../../00-design-system/Sheet/app-ios.md) | em implementação | pronta |
+| Sheet | [Sheet/app-ios.md](../../00-design-system/Sheet/app-ios.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | em implementação | pronta |
 | StatGroup | [StatGroup/app-ios.md](../../00-design-system/StatGroup/app-ios.md) | a fazer | pronta |
 | StepProgress | [StepProgress/app-ios.md](../../00-design-system/StepProgress/app-ios.md) | a fazer | pronta |

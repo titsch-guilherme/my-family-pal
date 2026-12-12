@@ -7,8 +7,8 @@ rf: RF-SAU-OBJETIVO-004
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: f23365e21b1377cc
-atualizado: 2026-12-11
+base: 4f0d23925134a446
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-OBJETIVO-004 · app-android — Editar objetivo
@@ -86,7 +86,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Objetivos | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | Objetivos | `mfp-button` | `danger`, `lg`, `primary`, `text` | `MfpButton` | ✓ |
 | Objetivos | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
-| Objetivos | `mfp-chip` | — | `MfpChip` | falta |
+| Objetivos | `mfp-chip` | — | `MfpChip` | ✓ |
 | Objetivos | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | Objetivos | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | Objetivos | `mfp-field` | `leading`, `unit` | `MfpField` | ✓ |
@@ -95,7 +95,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Objetivos | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | Objetivos | `mfp-progress` | `saude` | `MfpProgressBar` | ✓ |
 | Objetivos | `mfp-progress-label` | — | `MfpProgressLabel` | falta |
-| Objetivos | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Objetivos | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | Objetivos | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | Objetivos | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
 | Objetivos | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
@@ -110,6 +110,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - Objetivos: `.sx-grid`: gap 12px
 - Objetivos: `.sx-goal`: gap 10px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
 - Objetivos: `.sx-goal__top`: gap 8px
+- Objetivos: `.sx-goal__top > div`: min-width 0
 - Objetivos: `.sx-goal__title`: margin 0 · font 700 16px/1.3 "DM Sans"
 - Objetivos: `.sx-goal__meta`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
 - Objetivos: `.sx-goal__now`: font 600 22px/1.1 "Fraunces", Georgia, "Times New Roman", serif
@@ -137,6 +138,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
+- **DEC-037** (2026-12-12): Módulo 03, textos da r09: (a) o tipo de objetivo de nome e unidade livres chama-se "Desempenho" (RF-SAU-OBJETIVO-002 muda; protótipo Objetivos e `goals.typePerformance` voltam a "Desempenho"); (b) o diálogo de alvo atingido diz "Você chegou a {alvo}!" (RF-SAU-OBJETIVO-005 e RN de mensagens mudam; título `goals.reach…
+- **DEC-048** (2026-12-12): NavigationRail ganha linhas de seção (Saúde: Treinos, Objetivos, Medidas) no tamanho large, conforme RF-APP-NAV-007
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -181,8 +184,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-OBJETIVO-002` | `aa107af6e4c94add` |
 | RN | `RN-SAU-OBJETIVO-006` | `0964cbb296bf884d` |
 | Contrato | `codigo/contratos/health/commands/UpdateGoal.v1.json` | `14b73bd7a5c5d72e` |
-| Contrato | `codigo/contratos/health/events/GoalUpdated.v1.json` | `5eb771099d9bdcb3` |
-| Tela | `saude-e-exercicios/Objetivos` | `60836eb130a1cd7c` |
+| Contrato | `codigo/contratos/health/events/GoalUpdated.v1.json` | `7c24eb80186835d7` |
+| Tela | `saude-e-exercicios/Objetivos` | `6727f7609ed20aed` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -194,10 +197,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -214,3 +217,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` (5eb77109→7c24eb80); Tela `saude-e-exercicios/Objetivos` (60836eb1→6727f760) |

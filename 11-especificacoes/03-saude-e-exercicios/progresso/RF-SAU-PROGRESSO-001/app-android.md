@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 8a7a97d6e3802498
-atualizado: 2026-12-11
+base: 6e60e338ba71005c
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-PROGRESSO-001 · app-android — Registrar progresso em um objetivo
@@ -51,7 +51,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Progresso](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Progresso/README.md) | `medidas`, `objetivo`, `foco`, `tabela`, `umRegistro`, `registrar`, `registrado`, `erro`, `registro`, `partida`, `excluir`, `semObjetivo`, `dependente`, `dependenteConta` | compact, medium, expanded, large | [Progresso.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Progresso/Progresso.dc.html) | 3-aprovado |
+| [Progresso](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Progresso/README.md) | `medidas`, `objetivo`, `foco`, `tabela`, `umRegistro`, `registrar`, `registrado`, `erro`, `registro`, `partida`, `excluir`, `semObjetivo`, `dependente`, `dependenteConta`, `acoesDependente` | compact, medium, expanded, large | [Progresso.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Progresso/Progresso.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -85,7 +85,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Progresso | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | Progresso | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
 | Progresso | `mfp-card` | — | `MfpCard` | ✓ |
-| Progresso | `mfp-chip` | — | `MfpChip` | falta |
+| Progresso | `mfp-chip` | — | `MfpChip` | ✓ |
 | Progresso | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | Progresso | `mfp-field` | `error`, `unit` | `MfpField` | ✓ |
 | Progresso | `mfp-field-row` | — | `MfpFieldRow` | falta |
@@ -93,13 +93,13 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Progresso | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
 | Progresso | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | Progresso | `mfp-progress` | `lg`, `saude` | `MfpProgressBar` | ✓ |
-| Progresso | `mfp-progress-chart` | — | `MfpProgressChart` | falta |
+| Progresso | `mfp-progress-chart` | — | `MfpProgressChart` | ✓ |
 | Progresso | `mfp-progress-label` | — | `MfpProgressLabel` | falta |
-| Progresso | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Progresso | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | Progresso | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | Progresso | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
 | Progresso | `mfp-stat` | — | `MfpStat` | falta |
-| Progresso | `mfp-stat-group` | — | `MfpStatGroup` | falta |
+| Progresso | `mfp-stat-group` | — | `MfpStatGroup` | ✓ |
 | Progresso | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
 | Progresso | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
 
@@ -194,9 +194,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-PROGRESSO-002` | `4ffbdd612eff59aa` |
 | RN | `RN-SAU-PROGRESSO-003` | `4ff1ca72c1c2b56f` |
 | RN | `RN-SAU-PROGRESSO-004` | `108261bb3b5e35f0` |
-| Contrato | `codigo/contratos/health/commands/RecordProgress.v1.json` | `94b2ca958e188c35` |
-| Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `5c9f532199fe69b5` |
-| Tela | `saude-e-exercicios/Progresso` | `ad7d49eaf62ae1c0` |
+| Contrato | `codigo/contratos/health/commands/RecordProgress.v1.json` | `30699862b8606441` |
+| Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `3d9d807a59a6b766` |
+| Tela | `saude-e-exercicios/Progresso` | `ff7c3913587ec1d5` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -206,11 +206,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `ProgressChart` | `ef28c8f9dbbe13b6` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
@@ -228,3 +228,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/commands/RecordProgress.v1.json` (94b2ca95→30699862); Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` (5c9f5321→3d9d807a); Tela `saude-e-exercicios/Progresso` (ad7d49ea→ff7c3913) |

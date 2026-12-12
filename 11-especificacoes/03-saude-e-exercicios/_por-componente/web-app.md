@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-SAU
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # Fila de `web-app` — 03-saude-e-exercicios
@@ -30,13 +30,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | IconButton | [IconButton/web-app.md](../../00-design-system/IconButton/web-app.md) | em implementação | pronta |
 | ListItem | [ListItem/web-app.md](../../00-design-system/ListItem/web-app.md) | em implementação | pronta |
 | MuscleMap | [MuscleMap/web-app.md](../../00-design-system/MuscleMap/web-app.md) | a fazer | pronta |
-| NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | a atualizar | pronta |
 | ProgressBar | [ProgressBar/web-app.md](../../00-design-system/ProgressBar/web-app.md) | em implementação | pronta |
 | ProgressChart | [ProgressChart/web-app.md](../../00-design-system/ProgressChart/web-app.md) | a fazer | pronta |
 | RestTimer | [RestTimer/web-app.md](../../00-design-system/RestTimer/web-app.md) | a fazer | pronta |
 | SegmentedControl | [SegmentedControl/web-app.md](../../00-design-system/SegmentedControl/web-app.md) | a fazer | pronta |
 | SetRow | [SetRow/web-app.md](../../00-design-system/SetRow/web-app.md) | a fazer | pronta |
-| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | em implementação | pronta |
+| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
 | StatGroup | [StatGroup/web-app.md](../../00-design-system/StatGroup/web-app.md) | a fazer | pronta |
 | StepProgress | [StepProgress/web-app.md](../../00-design-system/StepProgress/web-app.md) | a fazer | pronta |

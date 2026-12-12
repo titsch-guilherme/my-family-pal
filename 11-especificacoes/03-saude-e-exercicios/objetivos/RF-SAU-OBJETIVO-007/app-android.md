@@ -7,8 +7,8 @@ rf: RF-SAU-OBJETIVO-007
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: c0f0541bbb1690be
-atualizado: 2026-12-11
+base: 524c2d82612ced85
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-OBJETIVO-007 · app-android — Gerenciar os objetivos de um dependente
@@ -26,8 +26,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Telas em `3-aprovado` | ✅ | Objetivos |
-| Componentes do design system em `3-aprovado` | ✅ | 18 componentes |
+| Telas em `3-aprovado` | ✅ | Objetivos, Progresso |
+| Componentes do design system em `3-aprovado` | ✅ | 21 componentes |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-11 |
 
@@ -54,6 +54,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [Objetivos](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/README.md) | `lista`, `vazio`, `criarTipo`, `criarMedida`, `criarValores`, `criado`, `alvoAtingido`, `acoes`, `editar`, `concluidos`, `arquivados`, `excluir`, `excluirSimples`, `dependente`, `avisoDependente` | compact, medium, expanded, large | [Objetivos.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/Objetivos.dc.html) | 3-aprovado |
+| [Progresso](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Progresso/README.md) | `medidas`, `objetivo`, `foco`, `tabela`, `umRegistro`, `registrar`, `registrado`, `erro`, `registro`, `partida`, `excluir`, `semObjetivo`, `dependente`, `dependenteConta`, `acoesDependente` | compact, medium, expanded, large | [Progresso.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Progresso/Progresso.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -64,6 +65,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Badge | [Badge/app-android.md](../../../00-design-system/Badge/app-android.md) | 3-aprovado |
 | Banner | [Banner/app-android.md](../../../00-design-system/Banner/app-android.md) | 3-aprovado |
 | Button | [Button/app-android.md](../../../00-design-system/Button/app-android.md) | 3-aprovado |
+| Card | [Card/app-android.md](../../../00-design-system/Card/app-android.md) | 3-aprovado |
 | Checkbox | [Checkbox/app-android.md](../../../00-design-system/Checkbox/app-android.md) | 3-aprovado |
 | Chip | [Chip/app-android.md](../../../00-design-system/Chip/app-android.md) | 3-aprovado |
 | EmptyState | [EmptyState/app-android.md](../../../00-design-system/EmptyState/app-android.md) | 3-aprovado |
@@ -72,9 +74,11 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ListItem | [ListItem/app-android.md](../../../00-design-system/ListItem/app-android.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/app-android.md](../../../00-design-system/NavigationRail/app-android.md) | 3-aprovado |
 | ProgressBar | [ProgressBar/app-android.md](../../../00-design-system/ProgressBar/app-android.md) | 3-aprovado |
+| ProgressChart | [ProgressChart/app-android.md](../../../00-design-system/ProgressChart/app-android.md) | 3-aprovado |
 | SegmentedControl | [SegmentedControl/app-android.md](../../../00-design-system/SegmentedControl/app-android.md) | 3-aprovado |
 | Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
 | Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
+| StatGroup | [StatGroup/app-android.md](../../../00-design-system/StatGroup/app-android.md) | 3-aprovado |
 | TabBar | [TabBar/app-android.md](../../../00-design-system/TabBar/app-android.md) | 3-aprovado |
 | TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
 
@@ -88,7 +92,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Objetivos | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | Objetivos | `mfp-button` | `danger`, `lg`, `primary`, `text` | `MfpButton` | ✓ |
 | Objetivos | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
-| Objetivos | `mfp-chip` | — | `MfpChip` | falta |
+| Objetivos | `mfp-chip` | — | `MfpChip` | ✓ |
 | Objetivos | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | Objetivos | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | Objetivos | `mfp-field` | `leading`, `unit` | `MfpField` | ✓ |
@@ -97,11 +101,33 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Objetivos | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | Objetivos | `mfp-progress` | `saude` | `MfpProgressBar` | ✓ |
 | Objetivos | `mfp-progress-label` | — | `MfpProgressLabel` | falta |
-| Objetivos | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Objetivos | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | Objetivos | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | Objetivos | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
 | Objetivos | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
 | Objetivos | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
+| Progresso | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| Progresso | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3` | `MfpAvatar` | ✓ |
+| Progresso | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| Progresso | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
+| Progresso | `mfp-card` | — | `MfpCard` | ✓ |
+| Progresso | `mfp-chip` | — | `MfpChip` | ✓ |
+| Progresso | `mfp-dialog` | — | `MfpDialog` | ✓ |
+| Progresso | `mfp-field` | `error`, `unit` | `MfpField` | ✓ |
+| Progresso | `mfp-field-row` | — | `MfpFieldRow` | falta |
+| Progresso | `mfp-icon-button` | `lg`, `outline` | `MfpIconButton` | ✓ |
+| Progresso | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| Progresso | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| Progresso | `mfp-progress` | `lg`, `saude` | `MfpProgressBar` | ✓ |
+| Progresso | `mfp-progress-chart` | — | `MfpProgressChart` | ✓ |
+| Progresso | `mfp-progress-label` | — | `MfpProgressLabel` | falta |
+| Progresso | `mfp-segmented` | — | `MfpSegmented` | ✓ |
+| Progresso | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
+| Progresso | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
+| Progresso | `mfp-stat` | — | `MfpStat` | falta |
+| Progresso | `mfp-stat-group` | — | `MfpStatGroup` | ✓ |
+| Progresso | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
+| Progresso | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
 
 Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
@@ -112,6 +138,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - Objetivos: `.sx-grid`: gap 12px
 - Objetivos: `.sx-goal`: gap 10px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
 - Objetivos: `.sx-goal__top`: gap 8px
+- Objetivos: `.sx-goal__top > div`: min-width 0
 - Objetivos: `.sx-goal__title`: margin 0 · font 700 16px/1.3 "DM Sans"
 - Objetivos: `.sx-goal__meta`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
 - Objetivos: `.sx-goal__now`: font 600 22px/1.1 "Fraunces", Georgia, "Times New Roman", serif
@@ -127,6 +154,26 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - Objetivos: `.sx-result`: padding 20px · border-radius 20px
 - Objetivos: `.sx-result p`: margin 0
 - Objetivos: `.sx-result__value`: font 600 40px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Progresso: `.sx-members`: gap 8px · padding 2px 0 4px
+- Progresso: `.sx-section`: width 100%
+- Progresso: `.sx-grid`: gap 12px
+- Progresso: `.sx-goal`: gap 10px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Progresso: `.sx-goal__top`: gap 8px
+- Progresso: `.sx-goal__title`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Progresso: `.sx-goal__meta`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- Progresso: `.sx-goal__now`: font 600 22px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Progresso: `.sx-goal__now small`: font 500 13px/1 "DM Sans"
+- Progresso: `.sx-split`: gap 16px
+- Progresso: `.sx-col`: gap 16px · min-width 0
+- Progresso: `.sx-opt`: gap 10px
+- Progresso: `.sx-group`: margin 6px 0 0 · font 700 12px/1.3 "DM Sans"
+- Progresso: `.sx-dock`: gap 10px · width 100%
+- Progresso: `.sx-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- Progresso: `.sx-howto`: margin 4px 0 0 · font 400 13px/1.4 "DM Sans"
+- Progresso: `.sx-fields`: gap 16px
+- Progresso: `.sx-result`: padding 20px · border-radius 20px
+- Progresso: `.sx-result p`: margin 0
+- Progresso: `.sx-result__value`: font 600 40px/1.1 "Fraunces", Georgia, "Times New Roman", serif
 
 **Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json`):
 
@@ -134,11 +181,15 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 |---|---|---|---|
 | `objetivos-dependente` | Objetivos `dependente` | compact | — |
 | `objetivos-aviso-dependente` | Objetivos `avisoDependente` | compact | — |
+| `progresso-acoes-dependente` | Progresso `acoesDependente` | compact | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
+- **DEC-025** (2026-12-12): Módulo 03, textos e estados: (a) o termo é "exercício da família": RF-SAU-EXERCICIO-001 e -004 trocam "personalizado" e a BibliotecaExercicios ganha "Duplicar como exercício da família" no menu do exercício do catálogo (muda RF, com reaprovação e `validacao.py impacto` se houver registro); (b) TreinosPlano ganha o e…
+- **DEC-037** (2026-12-12): Módulo 03, textos da r09: (a) o tipo de objetivo de nome e unidade livres chama-se "Desempenho" (RF-SAU-OBJETIVO-002 muda; protótipo Objetivos e `goals.typePerformance` voltam a "Desempenho"); (b) o diálogo de alvo atingido diz "Você chegou a {alvo}!" (RF-SAU-OBJETIVO-005 e RN de mensagens mudam; título `goals.reach…
+- **DEC-048** (2026-12-12): NavigationRail ganha linhas de seção (Saúde: Treinos, Objetivos, Medidas) no tamanho large, conforme RF-APP-NAV-007
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -182,25 +233,29 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Dependente com conta vinculada` | `b56e4384eb568b9e` |
 | Cenário | `Responsável cria o objetivo` | `4716d9b8ab771637` |
 | RN | `RN-SAU-OBJETIVO-009` | `bd7656dcffddc37a` |
-| Contrato | `codigo/contratos/health/commands/CreateGoal.v1.json` | `2baf878553f3f78a` |
-| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `1074371fc3599790` |
-| Tela | `saude-e-exercicios/Objetivos` | `60836eb130a1cd7c` |
+| Contrato | `codigo/contratos/health/commands/CreateGoal.v1.json` | `a226d4a321925ed8` |
+| Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `b97dc54f31f3ebf6` |
+| Tela | `saude-e-exercicios/Objetivos` | `6727f7609ed20aed` |
+| Tela | `saude-e-exercicios/Progresso` | `ff7c3913587ec1d5` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Card` | `b02205848c0fef54` |
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
+| Componente | `ProgressChart` | `ef28c8f9dbbe13b6` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
@@ -216,3 +271,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Componente `Card` (novo); Componente `NavigationRail` (1ef68b25→4feab192); Componente `ProgressChart` (novo); Componente `Sheet` (893ee580→d93df143); Componente `StatGroup` (novo); Contrato `codigo/contratos/health/commands/CreateGoal.v1.json` (2baf8785→a226d4a3); Contrato `codigo/contratos/health/queries/ListGoals.v1.json` (1074371f→b97dc54f); Tela `saude-e-exercicios/Objetivos` (60836eb1→6727f760); Tela `saude-e-exercicios/Progresso` (novo) |

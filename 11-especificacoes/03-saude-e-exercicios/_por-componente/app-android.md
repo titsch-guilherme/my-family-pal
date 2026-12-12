@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-SAU
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # Fila de `app-android` — 03-saude-e-exercicios
@@ -30,13 +30,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | IconButton | [IconButton/app-android.md](../../00-design-system/IconButton/app-android.md) | em implementação | pronta |
 | ListItem | [ListItem/app-android.md](../../00-design-system/ListItem/app-android.md) | em implementação | pronta |
 | MuscleMap | [MuscleMap/app-android.md](../../00-design-system/MuscleMap/app-android.md) | a fazer | pronta |
-| NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | a atualizar | pronta |
 | ProgressBar | [ProgressBar/app-android.md](../../00-design-system/ProgressBar/app-android.md) | em implementação | pronta |
 | ProgressChart | [ProgressChart/app-android.md](../../00-design-system/ProgressChart/app-android.md) | a fazer | pronta |
 | RestTimer | [RestTimer/app-android.md](../../00-design-system/RestTimer/app-android.md) | a fazer | pronta |
 | SegmentedControl | [SegmentedControl/app-android.md](../../00-design-system/SegmentedControl/app-android.md) | a fazer | pronta |
 | SetRow | [SetRow/app-android.md](../../00-design-system/SetRow/app-android.md) | a fazer | pronta |
-| Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | em implementação | pronta |
+| Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | em implementação | pronta |
 | StatGroup | [StatGroup/app-android.md](../../00-design-system/StatGroup/app-android.md) | a fazer | pronta |
 | StepProgress | [StepProgress/app-android.md](../../00-design-system/StepProgress/app-android.md) | a fazer | pronta |

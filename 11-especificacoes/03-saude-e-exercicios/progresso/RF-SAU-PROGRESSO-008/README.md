@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-PROGRESSO-008
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-PROGRESSO-008 — Gordura corporal estimada pelas dobras
@@ -24,7 +24,7 @@ Requisito: [RF-SAU-PROGRESSO-008](../../../../01-requisitos-funcionais/03-saude-
 
 ## Contratos (costura entre componentes)
 
-`CMD-RecordBodyAssessment` ([RecordBodyAssessment.v1.json](../../../../codigo/contratos/health/commands/RecordBodyAssessment.v1.json)), `EVT-BodyAssessmentRecorded` ([BodyAssessmentRecorded.v1.json](../../../../codigo/contratos/health/events/BodyAssessmentRecorded.v1.json))
+`CMD-RecordBodyAssessment` ([RecordBodyAssessment.v1.json](../../../../codigo/contratos/health/commands/RecordBodyAssessment.v1.json)), `EVT-BodyAssessmentRecorded` ([BodyAssessmentRecorded.v1.json](../../../../codigo/contratos/health/events/BodyAssessmentRecorded.v1.json)), `QRY-ListBodyAssessments` ([ListBodyAssessments.v1.json](../../../../codigo/contratos/health/queries/ListBodyAssessments.v1.json))
 
 ## Ordem e paralelismo
 
