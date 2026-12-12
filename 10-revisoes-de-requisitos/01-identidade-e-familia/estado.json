@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-11T20:40:56",
+  "atualizado": "2026-12-11T20:45:17",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -3235,14 +3235,26 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e3096ba4b8f4b38e"
+        },
+        {
+          "rodada": "2026-12-11-r10",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7fa3b59ca508a76b"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-11-r10",
+      "data": "2026-12-12",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e3096ba4b8f4b38e"
+      "hash": "7fa3b59ca508a76b",
+      "rfs_hash": {
+        "RF-IDF-CONVITE-004": "9fafb291f4777a71",
+        "RF-IDF-CONVITE-011": "71b507842686a182"
+      }
     },
     "TELA:identidade-e-familia/CriarFamilia": {
       "tipo": "TELA",
@@ -4039,7 +4051,15 @@
       "rodada": "2026-12-11-r10",
       "gerada_em": "2026-12-11T20:40:56",
       "itens": 116,
-      "registrada_em": null
+      "registrada_em": "2026-12-11T20:45:17",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-11T20:45:17",
+        "confirmado_por": "Guilherme, 'aprovado' no chat do projeto em 2026-12-12 01:44 UTC"
+      }
     }
   ],
   "auditorias": [
