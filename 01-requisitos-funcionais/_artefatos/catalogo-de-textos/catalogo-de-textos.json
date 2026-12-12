@@ -7357,6 +7357,37 @@
         "web:goals"
       ]
     },
+    "goals.daysLeft": {
+      "en-US": "{count} days left",
+      "pt-BR": "faltam {count} dias",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.daysLeftOne": {
+      "en-US": "1 day left",
+      "pt-BR": "falta 1 dia",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.dueToday": {
+      "en-US": "due today",
+      "pt-BR": "vence hoje",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.overdue": {
+      "en-US": "past due",
+      "pt-BR": "prazo vencido",
+      "destinos": [
+        "web:goals"
+      ]
+    },
     "goals.name": {
       "en-US": "Goal name",
       "pt-BR": "Nome do objetivo",
@@ -7461,6 +7492,13 @@
       "destinos": [
         "android:goals",
         "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.reactivate": {
+      "en-US": "Reactivate",
+      "pt-BR": "Reativar",
+      "destinos": [
         "web:goals"
       ]
     },
@@ -8365,6 +8403,23 @@
         "web:goals"
       ],
       "nota": "Nome da avaliação com medidas escolhidas (RF-SAU-PROGRESSO-007)."
+    },
+    "assessment.requiredInProtocol": {
+      "en-US": "{measure} is required in this protocol.",
+      "pt-BR": "{measure} é obrigatória neste protocolo.",
+      "parametros": [
+        "measure"
+      ],
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "assessment.saveAsCustom": {
+      "en-US": "Save as a custom assessment",
+      "pt-BR": "Salvar como avaliação livre",
+      "destinos": [
+        "web:goals"
+      ]
     },
     "assessment.skinfold3Male": {
       "en-US": "3-site skinfold (men)",
