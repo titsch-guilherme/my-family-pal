@@ -131,7 +131,7 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
     when {
         form != null -> {
             val metric = vm.metricOf(form)
-            val title = if (form.titleEdited) form.title else defaultTitle(form.type, metric, form.target, loc)
+            val title = if (form.titleEdited) form.title else defaultTitle(form.type, metric, form.initial, form.target, loc)
             HealthFrame(
                 title = stringResource(R.string.goals_new),
                 snackbar = snackbar,
@@ -182,7 +182,7 @@ private fun GoalsScreen(vm: GoalsViewModel, s: HealthSnapshot, snackbar: Snackba
 private fun Header(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMember) {
     SectionTabs(HealthSection.Goals, member.id, s.viewerId)
     val visible = HealthAccess.visibleMembers(s)
-    if (visible.size > 1) MemberChips(visible, member.id, s.viewerId) { vm.selectMember(it.id) }
+    if (visible.isNotEmpty()) MemberChips(visible, member.id, s.viewerId) { vm.selectMember(it.id) }
 }
 
 @Composable
@@ -190,6 +190,7 @@ private fun GoalsList(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMembe
     val all = s.goalsOf(member.id)
     val goals = vm.goals(s)
     val canManage = vm.canManage(member.id)
+    val sheetGoal by vm.sheetGoal.collectAsStateWithLifecycle()
     // As in the prototype, a dialog takes the dock's place: the list shows no "Novo objetivo" behind it.
     val dialog by vm.dialog.collectAsStateWithLifecycle()
     val dockLabel = when {
@@ -202,6 +203,7 @@ private fun GoalsList(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMembe
         snackbar = snackbar,
         overline = overline,
         dock = if (canManage && dialog == null) ({ HealthDock(dockLabel, vm::startCreate) }) else null,
+        dimmed = sheetGoal != null,
     ) {
         Header(vm, s, member)
         if (member.kind == MemberKind.Dependent && member.id != s.viewerId && s.viewerId in member.guardianIds) {
@@ -399,14 +401,20 @@ private fun lastEntryText(s: HealthSnapshot, member: HealthMember, measureId: St
     else stringResource(R.string.goals_last_entry, value, shortDate(last.date, loc))
 }
 
-/** Generated title until the person edits it: "Chegar a 78 kg" (weight) or "Cintura em 88 cm". */
+/**
+ * Generated title until the person edits it: "Chegar a 78 kg" (weight and performance) or, for a body measure,
+ * "Reduzir a cintura para 86 cm" / "Aumentar o braço contraído direito para 40 cm" (RF-SAU-OBJETIVO-002, DIV-012).
+ */
 @Composable
-private fun defaultTitle(type: GoalType, metric: Metric?, target: String, loc: Locale): String {
+private fun defaultTitle(type: GoalType, metric: Metric?, initial: String, target: String, loc: Locale): String {
     val value = parseDecimal(target, loc) ?: return ""
     val unit = metric?.unitSymbol ?: return ""
     val formatted = withUnit(formatNumber(value, loc), unit)
-    return if (type == GoalType.BodyWeight) stringResource(R.string.goals_default_name_reach, formatted)
-    else stringResource(R.string.goals_default_name_measure, metric.let { if (it is PerformanceMetric) it.name else metricName(it) }, formatted)
+    if (type != GoalType.BodyMeasure || metric !is CatalogMetric) return stringResource(R.string.goals_default_name_reach, formatted)
+    val subject = measureSubject(metricName(metric).withoutUnitSuffix(), loc)
+    val start = parseDecimal(initial, loc)
+    return if (start != null && value > start) stringResource(R.string.goals_default_name_measure_increase, subject, formatted)
+    else stringResource(R.string.goals_default_name_measure, subject, formatted)
 }
 
 @Composable
@@ -460,9 +468,11 @@ private fun ValuesStep(form: GoalForm, metric: Metric?, title: String, s: Health
         maxLength = GoalRules.TITLE_MAX,
         error = form.errors["title"]?.let { stringResource(R.string.goals_name) },
     )
-    if (history.isNotEmpty() && metric != null) {
+    // The entries before the start: all of them, less the latest when it is the start (RN-SAU-PROGRESSO-008).
+    val previous = if (latest != null && initial == latest.value) history.size - 1 else history.size
+    if (previous > 0 && metric != null) {
         Text(
-            stringResource(R.string.goals_previous_entries, history.size.toString(), (if (metric is PerformanceMetric) metric.name else metricName(metric)).lowerFirst(loc)),
+            stringResource(R.string.goals_previous_entries, previous.toString(), (if (metric is PerformanceMetric) metric.name else metricName(metric)).lowerFirst(loc)),
             style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 21.sp),
             color = MfpTheme.colors.textSecondary,
         )
@@ -521,16 +531,11 @@ internal fun SheetOption(title: String, onClick: () -> Unit, help: String? = nul
     }
 }
 
-@Composable
-internal fun SheetTitle(text: String) {
-    Text(text, style = MaterialTheme.typography.headlineSmall, color = MfpTheme.colors.textPrimary)
-}
 
 /** Actions of a goal (RF-SAU-OBJETIVO-004/-005/-006). */
 @Composable
 internal fun GoalActionsSheet(goal: Goal, vm: HealthViewModel) {
-    MfpSheet(onDismiss = vm::closeActions, closeLabel = stringResource(R.string.common_close)) {
-        SheetTitle(goal.title)
+    MfpSheet(onDismiss = vm::closeActions, dimBehind = false, title = goal.title, closeLabel = stringResource(R.string.common_close)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (goal.status == GoalStatus.Active) {
                 SheetOption(stringResource(R.string.goals_action_edit), { vm.startEdit(goal.id) })

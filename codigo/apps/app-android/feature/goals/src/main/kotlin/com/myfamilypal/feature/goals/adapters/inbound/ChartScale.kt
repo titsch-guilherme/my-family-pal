@@ -36,6 +36,6 @@ internal object ChartScale {
     /** Position of each point across (0..1): evenly by order; a single point in the middle. */
     fun xs(count: Int): List<Float> = if (count == 1) listOf(0.5f) else (0 until count).map { it.toFloat() / (count - 1) }
 
-    /** Indexes of the 4 dates under the plot (0, ⌈n/3⌉, ⌈2n/3⌉, last, with n = count − 1); one date for one point. */
-    fun xLabelIndexes(count: Int): List<Int> = if (count == 1) listOf(0) else (0..3).map { ceil(it * (count - 1) / 3.0 - 1e-9).toInt() }
+    /** Indexes of the dates under the plot: every date up to 4 points; then 4 (0, ⌈n/3⌉, ⌈2n/3⌉, last, n = count − 1). */
+    fun xLabelIndexes(count: Int): List<Int> = if (count <= 4) (0 until count).toList() else (0..3).map { ceil(it * (count - 1) / 3.0 - 1e-9).toInt() }
 }

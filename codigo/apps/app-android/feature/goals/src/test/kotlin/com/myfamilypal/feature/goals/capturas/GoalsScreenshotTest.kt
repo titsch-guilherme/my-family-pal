@@ -101,7 +101,7 @@ private object SemNavegacao : MfpNavigator {
 
 /**
  * Native captures of module 03 on Android (ADR-0044): every Objetivos, Progresso and AvaliacaoCorporal state of the
- * roteiro with the in-memory health gateway (the prototypes' data, "today" = 10 Dec 2026), inside the app frame with
+ * roteiro with the in-memory health gateway (the prototypes' data, "today" = 8 Dec 2026), inside the app frame with
  * Saúde selected (TabBar on the main lists, the rail from medium on), light and dark. Records
  * build/outputs/roborazzi/and-<id>-<size>[-escuro].png with `-Proborazzi.test.record=true`.
  */
@@ -201,15 +201,15 @@ class GoalsScreenshotTest(private val v: Variante) {
                 updateCreate { it.copy(type = GoalType.BodyMeasure, measureId = "circumference-waist") }
                 next()
                 next()
-                updateCreate { it.copy(target = "88", deadline = LocalDate.of(2027, 2, 28)) }
+                updateCreate { it.copy(target = "86", deadline = LocalDate.of(2027, 2, 28)) }
             }, preparar = semCintura),
             Caso(listOf("RF-SAU-OBJETIVO-002"), "objetivos-criado", objetivos {
                 startCreate()
                 updateCreate { it.copy(type = GoalType.BodyMeasure, measureId = "circumference-waist") }
                 next()
                 next()
-                updateCreate { it.copy(target = "88", deadline = LocalDate.of(2027, 2, 28)) }
-                submitCreate("Cintura em 88 cm")
+                updateCreate { it.copy(target = "86", deadline = LocalDate.of(2027, 2, 28)) }
+                submitCreate("Reduzir a cintura para 86 cm")
             }, abas = true, preparar = { s -> s.goals.removeAll { it.id == "g-waist" || it.id == "g-swim-2k" } }),
             Caso(listOf("RF-SAU-OBJETIVO-005"), "objetivos-alvo-atingido", objetivos { openGoal("g-swim-2k") }, abas = true),
             Caso(listOf("RF-SAU-OBJETIVO-004"), "objetivos-acoes", objetivos { openActions("g-weight") }, abas = true),
@@ -218,7 +218,7 @@ class GoalsScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-SAU-OBJETIVO-001"), "objetivos-arquivados", objetivos { selectTab(GoalStatus.Archived) }, abas = true),
             Caso(listOf("RF-SAU-OBJETIVO-006"), "objetivos-excluir", objetivos { requestDelete("g-weight") }, abas = true),
             Caso(listOf("RF-SAU-OBJETIVO-006"), "objetivos-excluir-simples", objetivos { requestDelete("g-waist") }, abas = true, preparar = { s ->
-                // Only the starting entry of the waist (the prototype's "Cintura em 88 cm" with one entry).
+                // Only the starting entry of the waist (the prototype's "Reduzir a cintura para 86 cm" with one entry).
                 s.entries.removeAll { it.metric.key == "circumference-waist" && it.id != "e-waist-start" }
             }),
             Caso(listOf("RF-SAU-OBJETIVO-007"), "objetivos-dependente", objetivos("theo"), abas = true),
@@ -248,7 +248,7 @@ class GoalsScreenshotTest(private val v: Variante) {
             }),
             Caso(listOf("RF-SAU-PROGRESSO-001"), "progresso-erro", objetivo("g-weight") {
                 openRecord()
-                updateForm { it.copy(value = "0", date = LocalDate.of(2026, 12, 11)) }
+                updateForm { it.copy(value = "0", date = LocalDate.of(2026, 12, 9)) }
             }),
             Caso(listOf("RF-SAU-PROGRESSO-003"), "progresso-registro", objetivo("g-weight") { openEntry("e-weight-dec1") }),
             Caso(listOf("RF-SAU-PROGRESSO-003"), "progresso-partida", objetivo("g-weight") { openEntry("e-weight-start") }),
@@ -259,6 +259,7 @@ class GoalsScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-SAU-PROGRESSO-005"), "progresso-sem-objetivo", medida("circumference-waist"), preparar = semCintura),
             Caso(listOf("RF-SAU-PROGRESSO-006"), "progresso-dependente", objetivo("g-theo-swim", "theo")),
             Caso(listOf("RF-SAU-PROGRESSO-006"), "progresso-dependente-conta", objetivo("g-theo-swim"), viewer = "theo"),
+            Caso(listOf("RF-SAU-OBJETIVO-007"), "progresso-acoes-dependente", objetivo("g-theo-swim", "theo") { openActions("g-theo-swim") }),
             // ------------------------------------------------------------------ AvaliacaoCorporal
             Caso(listOf("RF-SAU-PROGRESSO-007"), "avaliacao-corporal-protocolo", avaliacao(), tamanhos = todos),
             Caso(listOf("RF-SAU-PROGRESSO-007"), "avaliacao-corporal-dobras3", avaliacao(agir = dobras3)),
@@ -274,7 +275,7 @@ class GoalsScreenshotTest(private val v: Variante) {
                 dobras3()
                 requestSave()
             }),
-            Caso(listOf("RF-SAU-PROGRESSO-008"), "avaliacao-corporal-resultado", avaliacao { showResult("a-dec10") }),
+            Caso(listOf("RF-SAU-PROGRESSO-008"), "avaliacao-corporal-resultado", avaliacao { showResult("a-dec8") }),
             Caso(listOf("RF-SAU-PROGRESSO-007"), "avaliacao-corporal-circunferencias", avaliacao {
                 update {
                     it.copy(
@@ -301,7 +302,7 @@ class GoalsScreenshotTest(private val v: Variante) {
                 next()
             }),
             Caso(listOf("RF-SAU-PROGRESSO-008"), "avaliacao-corporal-excluir", avaliacao {
-                showResult("a-dec10")
+                showResult("a-dec8")
                 requestDelete()
             }),
         )

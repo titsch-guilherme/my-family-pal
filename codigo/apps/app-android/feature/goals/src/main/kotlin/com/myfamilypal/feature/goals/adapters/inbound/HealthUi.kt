@@ -96,6 +96,19 @@ internal fun metricName(metric: Metric): String = when (metric) {
 @Composable
 internal fun measureName(measureId: String): String = MeasureCatalog.measure(measureId)?.names?.pick(catalogLocale()) ?: measureId
 
+/** A skinfold's name in a list ("Dobra peitoral"): one catalog key per skinfold (DEC-039), never composed. */
+@Composable
+internal fun skinfoldName(measureId: String): String = when (measureId) {
+    "skinfold-chest" -> stringResource(R.string.progress_skinfold_chest)
+    "skinfold-midaxillary" -> stringResource(R.string.progress_skinfold_midaxillary)
+    "skinfold-triceps" -> stringResource(R.string.progress_skinfold_triceps)
+    "skinfold-subscapular" -> stringResource(R.string.progress_skinfold_subscapular)
+    "skinfold-abdominal" -> stringResource(R.string.progress_skinfold_abdominal)
+    "skinfold-suprailiac" -> stringResource(R.string.progress_skinfold_suprailiac)
+    "skinfold-thigh" -> stringResource(R.string.progress_skinfold_thigh)
+    else -> measureName(measureId)
+}
+
 @Composable
 internal fun howTo(measureId: String): String = MeasureCatalog.measure(measureId)?.howTo?.pick(catalogLocale()) ?: ""
 
@@ -106,6 +119,24 @@ internal fun groupName(group: MeasureGroup): String = group.names.pick(catalogLo
 internal fun protocolName(protocol: Protocol): String = protocol.names.pick(catalogLocale())
 
 /** First letter in lower case, for a name inside a sentence ("objetivo: chegar a 78 kg", "Registrar peso"). */
+/**
+ * The measure as the subject of a suggested goal name (catalog note of `goals.defaultNameMeasure`): lower case and, in
+ * Portuguese, with the article of its first word ("a cintura", "o braço contraído direito", "as costas"); ART-MEDIDAS has
+ * no gender, so the article follows the ending of the first word.
+ */
+internal fun measureSubject(name: String, locale: Locale): String {
+    val lower = name.lowerFirst(locale)
+    if (locale.language != "pt") return lower
+    val first = lower.substringBefore(' ')
+    val article = when {
+        first.endsWith("as") -> "as"
+        first.endsWith("a") || first.endsWith("ura") -> "a"
+        first.endsWith("s") -> "os"
+        else -> "o"
+    }
+    return "$article $lower"
+}
+
 internal fun String.lowerFirst(locale: Locale): String = if (isEmpty()) this else substring(0, 1).lowercase(locale) + substring(1)
 
 /** "Gordura corporal (%)" without the unit in parentheses, where the unit is already said ("Gordura corporal · estimado"). */
@@ -180,6 +211,10 @@ internal fun HealthFrame(
     onMore: (() -> Unit)? = null,
     dock: (@Composable () -> Unit)? = null,
     maxWidth: Dp = 720.dp,
+    /** Large title (h1, wraps) or the regular one (h2, one line), as the prototype's `mfp-top-bar--large`. */
+    largeTitle: Boolean = true,
+    /** A sheet is open: the scrim covers the body and the dock, not the top bar (`mfp-scrim--contained`). */
+    dimmed: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = MfpTheme.colors
@@ -190,7 +225,7 @@ internal fun HealthFrame(
                 MfpTopBar(
                     title = title,
                     overline = overline,
-                    large = true,
+                    large = largeTitle,
                     onBack = onBack,
                     backLabel = stringResource(R.string.common_back),
                     actions = onMore?.let { { MfpIconButton(MoreGlyph, stringResource(R.string.common_more_actions), it) } },
@@ -198,14 +233,19 @@ internal fun HealthFrame(
                 )
             }
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Column(Modifier.widthIn(max = maxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp), content = content)
+                Column(Modifier.fillMaxSize()) {
+                    Box(Modifier.weight(1f).fillMaxWidth()) {
+                        Column(
+                            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Column(Modifier.widthIn(max = maxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp), content = content)
+                        }
+                    }
+                    dock?.invoke()
                 }
+                if (dimmed) Box(Modifier.matchParentSize().background(c.scrim))
             }
-            dock?.invoke()
         }
         // mfp-snackbar-host: 24 above the tab bar (64), so 88 from the bottom on detail screens, which have no tab bar.
         MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = if (onBack != null) 88.dp else 20.dp))
