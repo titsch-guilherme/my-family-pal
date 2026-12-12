@@ -23,7 +23,7 @@ describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada pelas dobras', () => {
     type('Idade', '30');
     await click('Calcular e salvar');
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Salvar' }));
-    expect(await screen.findByText('Gordura corporal (%) · estimado')).toBeTruthy();
+    expect(await screen.findByText('Gordura corporal · estimado')).toBeTruthy();
     expect(screen.getAllByText('14,9%').length).toBeGreaterThan(0);
     expect(state.entries.filter((e) => e.source === 'estimated_from_skinfolds' && e.value === 14.9)).toHaveLength(2);
   });
@@ -47,7 +47,7 @@ describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada pelas dobras', () => {
 
   it('[RF-SAU-PROGRESSO-008] C04 Sempre estimado', async () => {
     await renderGoals('/measurements/assessment/a-1');
-    expect(await screen.findByText('Gordura corporal (%) · estimado')).toBeTruthy();
+    expect(await screen.findByText('Gordura corporal · estimado')).toBeTruthy();
     expect(screen.getByText(/É uma estimativa, não um diagnóstico\./)).toBeTruthy();
     expect(screen.getByText('estimado pelas dobras')).toBeTruthy();
     cleanup();
