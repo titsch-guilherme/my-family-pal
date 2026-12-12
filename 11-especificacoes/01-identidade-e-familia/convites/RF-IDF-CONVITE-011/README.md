@@ -17,10 +17,10 @@ Requisito: [RF-IDF-CONVITE-011](../../../../01-requisitos-funcionais/01-identida
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
-| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
-| `landing-page` | [landing-page.md](landing-page.md) | implementada | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
+| `landing-page` | [landing-page.md](landing-page.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -33,4 +33,4 @@ Requisito: [RF-IDF-CONVITE-011](../../../../01-requisitos-funcionais/01-identida
 
 ## Design
 
-[AceitarConvite](../../../../05-design/telas/3-aprovado/identidade-e-familia/AceitarConvite/README.md) · fluxos: [03-aceitar-convite](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/03-aceitar-convite/README.md) · componentes do design system: Avatar, Banner, Button, EmptyState, ProgressBar, Sheet
+[AceitarConvite](../../../../05-design/telas/3-aprovado/identidade-e-familia/AceitarConvite/README.md), [ConviteWeb](../../../../05-design/telas/3-aprovado/identidade-e-familia/ConviteWeb/README.md) · fluxos: [03-aceitar-convite](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/03-aceitar-convite/README.md) · componentes do design system: Avatar, Banner, Button, EmptyState, ProgressBar, Sheet

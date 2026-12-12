@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-LND-LEGAL-004-landing-page
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Claude (thread do projeto)
 rf: RF-LND-LEGAL-004
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: 855f5f471337373b
-atualizado: 2026-12-10
+base: 6ea29030cbba24de
+atualizado: 2026-12-11
 ---
 
 # RF-LND-LEGAL-004 · landing-page — Página pública de exclusão de conta
@@ -68,6 +68,63 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | SiteFooter | [SiteFooter/web-app.md](../../../00-design-system/SiteFooter/web-app.md) | 3-aprovado |
 | SiteHeader | [SiteHeader/web-app.md](../../../00-design-system/SiteHeader/web-app.md) | 3-aprovado |
 
+**Mapa da tela para React SSG (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| LandingExcluirConta | `mfp-action-dock` | — | `ActionDock` | ✓ |
+| LandingExcluirConta | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
+| LandingExcluirConta | `mfp-brand-logo` | — | `BrandLogo` | ✓ |
+| LandingExcluirConta | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
+| LandingExcluirConta | `mfp-card` | — | `Card` | ✓ |
+| LandingExcluirConta | `mfp-checkbox` | — | `Checkbox` | ✓ |
+| LandingExcluirConta | `mfp-icon-button` | — | `IconButton` | ✓ |
+| LandingExcluirConta | `mfp-link` | — | `Link` | falta |
+| LandingExcluirConta | `mfp-segmented` | — | `Segmented` | falta |
+| LandingExcluirConta | `mfp-site-footer` | — | `SiteFooter` | ✓ |
+| LandingExcluirConta | `mfp-site-header` | — | `SiteHeader` | ✓ |
+
+Variante no código: prop `variant`/`size`. Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- LandingExcluirConta: `.lp-page`: min-height 100vh
+- LandingExcluirConta: `.lp-wrap`: max-width calc(1040px + 2 * 24px) · margin-inline auto · padding-inline 16px
+- LandingExcluirConta: `.lp-section`: padding-block 48px
+- LandingExcluirConta: `.lp-h1`: margin 0 · font 600 clamp(40px, 9vw, 76px)/1.02 "Fraunces", Georgia, "Times New Roman", serif
+- LandingExcluirConta: `.lp-h1--page`: font-size clamp(36px, 7vw, 56px) · line-height 1.06
+- LandingExcluirConta: `.lp-h2`: margin 0 · font 600 clamp(30px, 5.4vw, 46px)/1.08 "Fraunces", Georgia, "Times New Roman", serif
+- LandingExcluirConta: `.lp-h3`: margin 0 · font 600 20px/1.25 "Fraunces", Georgia, "Times New Roman", serif
+- LandingExcluirConta: `.lp-lead`: margin 0 · max-width 34em · font 400 18px/1.55 "DM Sans"
+- LandingExcluirConta: `.lp-body`: margin 0 · max-width 60ch · font 400 16px/1.6 "DM Sans"
+- LandingExcluirConta: `.lp-wrap` (min-width: 600px): padding-inline 24px
+- LandingExcluirConta: `.lp-section` (min-width: 840px): padding-block calc(64px + 32px)
+- LandingExcluirConta: `.lp-lead` (min-width: 840px): font-size 20px
+- LandingExcluirConta: `.lp-consent`: max-height calc(100vh - 24px) · border-radius 16px
+- LandingExcluirConta: `.lp-consent__prefs`: gap 8px · margin-top 12px
+- LandingExcluirConta: `.lp-consent` (min-width: 600px): width min(560px, calc(100% - 48px))
+- LandingExcluirConta: `.lp-root .proto-dock--floating`: width min(340px, calc(100% - 32px))
+- LandingExcluirConta: `.lp-del`: gap 40px · padding-block 40px 64px
+- LandingExcluirConta: `.lp-del__head`: gap 16px · max-width 68ch
+- LandingExcluirConta: `.lp-del__block`: gap 16px · max-width 68ch
+- LandingExcluirConta: `.lp-del__block h2`: margin 0 · font 600 26px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- LandingExcluirConta: `.lp-steps-v`: margin 0 · padding 0 · gap 16px
+- LandingExcluirConta: `.lp-steps-v li`: gap 12px · font 400 17px/1.6 "DM Sans"
+- LandingExcluirConta: `.lp-steps-v li::before`: width 40px · height 40px · border-radius 999px · font 600 20px/1 "Fraunces", Georgia, "Times New Roman", serif
+- LandingExcluirConta: `.lp-del__two`: gap 16px
+- LandingExcluirConta: `.lp-del__two .mfp-card ul`: margin 8px 0 0 · padding-left 1.2em · font 400 15px/1.55 "DM Sans"
+- LandingExcluirConta: `.lp-del__two .mfp-card li + li`: margin-top 6px
+- LandingExcluirConta: `.lp-del` (min-width: 840px): column-gap 64px · padding-block 64px
+- LandingExcluirConta: `.lp-del__two` (min-width: 840px): max-width none
+- LandingExcluirConta: `.lp-action-dock`: width 100% · max-width calc(1040px + 2 * 24px) · margin-inline auto
+- LandingExcluirConta: `.lp-action-dock` (min-width: 600px): padding-inline 24px
+
+**Capturas esperadas** (capturar-web.cjs (página inteira); arquivo `web-<id>-<tamanho>.png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/06-landing-page/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `excluir-conta` | LandingExcluirConta `padrao` | compact, large | — |
+
 **Fluxos:** [01-visitante-ate-o-app](../../../../05-design/fluxos/3-aprovado/landing-page/01-visitante-ate-o-app/README.md).
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -120,7 +177,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-LND-LEGAL-006` | `7a338e9d89ed2470` |
 | RN | `RN-LND-LEGAL-008` | `43a7e91d8023d6d7` |
 | Contrato | `codigo/contratos/family/commands/DeleteUserAccount.v1.json` | `86061ee1f7bd28de` |
-| Tela | `landing-page/LandingExcluirConta` | `617fa1551cdc48ab` |
+| Tela | `landing-page/LandingExcluirConta` | `cae3d5e20c8bc6d8` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -148,3 +205,4 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | 2026-12-08 | status a fazer → implementada | Claude (thread do projeto) |
 | 2026-12-10 | base alterada; status implementada → a atualizar | RF `RF-LND-LEGAL-004` (4bfe1616→559264a0); Tela `landing-page/LandingExcluirConta` (df3d19e2→617fa155) |
 | 2026-12-10 | status a atualizar → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Tela `landing-page/LandingExcluirConta` (617fa155→cae3d5e2) |

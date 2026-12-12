@@ -354,77 +354,77 @@ Módulo [`06-landing-page`](../../01-requisitos-funcionais/06-landing-page/READM
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | land, web | — | RNF-LANDING-USAB-001, RNF-LANDING-I18N-001 | ADR-0003 | LandingInicio (cabeçalho em todas) | AUT 12/12 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-001.md)) |
-| RF-LND-INICIO-002 | Proposta de valor e chamada principal (hero) | land | — | RNF-LANDING-DESEMP-001, RNF-LANDING-DESEMP-002 | ADR-0004, ADR-0027 | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-002.md)) |
-| RF-LND-INICIO-003 | Obter o app conforme o dispositivo | land, web | — | RNF-LANDING-USAB-001 | ADR-0003 | LandingInicio | AUT 14/14 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-003.md)) |
-| RF-LND-INICIO-004 | Como funciona em 3 passos | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-004.md)) |
-| RF-LND-INICIO-005 | Módulos do produto | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 4/4 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-005.md)) |
-| RF-LND-INICIO-006 | Destaque do assistente AI Native | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-006.md)) |
-| RF-LND-INICIO-007 | Privacidade e dependentes | land | — | RNF-PRIV-011, RNF-PRIV-016 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 2/2 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-007.md)) |
-| RF-LND-INICIO-008 | Em breve: módulos futuros | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-008.md)) |
-| RF-LND-INICIO-009 | Perguntas frequentes | land | — | RNF-LANDING-DESEMP-002, RNF-LANDING-USAB-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-009.md)) |
-| RF-LND-INICIO-010 | Chamada final | land | — | RNF-LANDING-USAB-001 | ADR-0013 | LandingInicio | EA 2/2 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-010.md)) |
-| RF-LND-INICIO-011 | Rodapé | land | — | RNF-PRIV-011, RNF-PRIV-014 | ADR-0012, ADR-0003 | LandingInicio (rodapé em todas) | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-011.md)) |
+| RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | land, web | — | RNF-LANDING-USAB-001, RNF-LANDING-I18N-001 | ADR-0003 | LandingInicio (cabeçalho em todas) | AUT 12/12 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-001.md)) |
+| RF-LND-INICIO-002 | Proposta de valor e chamada principal (hero) | land | — | RNF-LANDING-DESEMP-001, RNF-LANDING-DESEMP-002 | ADR-0004, ADR-0027 | LandingInicio | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-002.md)) |
+| RF-LND-INICIO-003 | Obter o app conforme o dispositivo | land, web | — | RNF-LANDING-USAB-001 | ADR-0003 | LandingInicio | AUT 14/14 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-003.md)) |
+| RF-LND-INICIO-004 | Como funciona em 3 passos | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-004.md)) |
+| RF-LND-INICIO-005 | Módulos do produto | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 4/4 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-005.md)) |
+| RF-LND-INICIO-006 | Destaque do assistente AI Native | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingInicio | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-006.md)) |
+| RF-LND-INICIO-007 | Privacidade e dependentes | land | — | RNF-PRIV-011, RNF-PRIV-016 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 2/2 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-007.md)) |
+| RF-LND-INICIO-008 | Em breve: módulos futuros | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 3/3 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-008.md)) |
+| RF-LND-INICIO-009 | Perguntas frequentes | land | — | RNF-LANDING-DESEMP-002, RNF-LANDING-USAB-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio | EA 3/3 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-009.md)) |
+| RF-LND-INICIO-010 | Chamada final | land | — | RNF-LANDING-USAB-001 | ADR-0013 | LandingInicio | EA 2/2 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-010.md)) |
+| RF-LND-INICIO-011 | Rodapé | land | — | RNF-PRIV-011, RNF-PRIV-014 | ADR-0012, ADR-0003 | LandingInicio (rodapé em todas) | EA 3/3 ⚠ revalidar (4) ([registro](../validacoes/06-landing-page/pagina-inicial/RF-LND-INICIO-011.md)) |
 
 #### Recursos (`recursos`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-RECURSOS-001 | Página de recursos com seções por módulo | land | — | RNF-LANDING-SEO-001, RNF-LANDING-DESEMP-001 | ADR-0032 | LandingRecursos | EA 3/3 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-001.md)) |
-| RF-LND-RECURSOS-002 | Seção Família e convites | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingRecursos | EA 1/1 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-002.md)) |
-| RF-LND-RECURSOS-003 | Seção Alimentação | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingRecursos | EA 3/3 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-003.md)) |
-| RF-LND-RECURSOS-004 | Seção Saúde e exercícios | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingRecursos | EA 3/3 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-004.md)) |
-| RF-LND-RECURSOS-005 | Seção Assistente | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingRecursos | EA 3/3 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-005.md)) |
-| RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | land, web | — | RNF-LANDING-USAB-001 | ADR-0013 | LandingRecursos | AUT 4/4 ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-006.md)) |
+| RF-LND-RECURSOS-001 | Página de recursos com seções por módulo | land | — | RNF-LANDING-SEO-001, RNF-LANDING-DESEMP-001 | ADR-0032 | LandingRecursos | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-001.md)) |
+| RF-LND-RECURSOS-002 | Seção Família e convites | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingRecursos | EA 1/1 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-002.md)) |
+| RF-LND-RECURSOS-003 | Seção Alimentação | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingRecursos | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-003.md)) |
+| RF-LND-RECURSOS-004 | Seção Saúde e exercícios | land | — | RNF-LANDING-SEO-001 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingRecursos | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-004.md)) |
+| RF-LND-RECURSOS-005 | Seção Assistente | land | — | RNF-LANDING-SEO-001 | ADR-0017 | LandingRecursos | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-005.md)) |
+| RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | land, web | — | RNF-LANDING-USAB-001 | ADR-0013 | LandingRecursos | AUT 4/4 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/recursos/RF-LND-RECURSOS-006.md)) |
 
 #### Conteúdo legal (`conteudo-legal`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-LEGAL-001 | Política de privacidade pública | land, and, ios, web | — | RNF-PRIV-011, RNF-PRIV-015, RNF-LANDING-SEO-001 | ADR-0021, ADR-0003 | LandingPrivacidade | AUT 20/20 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-001.md)) |
-| RF-LND-LEGAL-002 | Termos de uso públicos | land, and, ios, web | — | RNF-PRIV-011 | ADR-0021, ADR-0003 | LandingPrivacidade (modelo) | AUT 9/9 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-002.md)) |
+| RF-LND-LEGAL-001 | Política de privacidade pública | land, and, ios, web | — | RNF-PRIV-011, RNF-PRIV-015, RNF-LANDING-SEO-001 | ADR-0021, ADR-0003 | LandingPrivacidade | AUT 20/20 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-001.md)) |
+| RF-LND-LEGAL-002 | Termos de uso públicos | land, and, ios, web | — | RNF-PRIV-011 | ADR-0021, ADR-0003 | LandingPrivacidade (modelo) | AUT 9/9 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-002.md)) |
 | RF-LND-LEGAL-003 | Versão e data de vigência dos textos legais | land, id-fam | — | RNF-PRIV-011, RNF-I18N-003 | ADR-0021, ADR-0018 | LandingPrivacidade | EA 6/6 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-003.md)) |
-| RF-LND-LEGAL-004 | Página pública de exclusão de conta | land, web | — (exclusão por CMD-DeleteUserAccount no web-app, RF-IDF-AUTH-010) | RNF-PRIV-006, RNF-PRIV-012 | ADR-0015 | LandingExcluirConta | AUT 10/10 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-004.md)) |
-| RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | land, and, ios, web | — | RNF-PRIV-011, RNF-LANDING-COMPAT-001, RNF-I18N-010 | ADR-0003 | n/p | AUT 12/12 ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-005.md)) |
+| RF-LND-LEGAL-004 | Página pública de exclusão de conta | land, web | — (exclusão por CMD-DeleteUserAccount no web-app, RF-IDF-AUTH-010) | RNF-PRIV-006, RNF-PRIV-012 | ADR-0015 | LandingExcluirConta | AUT 10/10 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-004.md)) |
+| RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | land, and, ios, web | — | RNF-PRIV-011, RNF-LANDING-COMPAT-001, RNF-I18N-010 | ADR-0003 | n/p | AUT 12/12 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/conteudo-legal/RF-LND-LEGAL-005.md)) |
 
 #### Consentimento de cookies (`consentimento-de-cookies`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-COOKIES-001 | Aviso de cookies na primeira visita | land | — | RNF-PRIV-014, RNF-LANDING-PRIV-001 | ADR-0012 | LandingInicio (estado aviso) | EA 3/3 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-001.md)) |
-| RF-LND-COOKIES-002 | Aceitar ou recusar com o mesmo esforço | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado aviso) | EA 4/4 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-002.md)) |
-| RF-LND-COOKIES-003 | Medição só depois do consentimento | land | — | RNF-OBS-009, RNF-PRIV-008, RNF-LANDING-PRIV-001, RNF-LANDING-MANUT-001 | ADR-0012, ADR-0014, ADR-0023 | LandingInicio (estado recusado) | EA 3/3 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-003.md)) |
-| RF-LND-COOKIES-004 | Rever a escolha pelo rodapé | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (painel de preferências) | EA 3/3 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-004.md)) |
-| RF-LND-COOKIES-005 | Escolha lembrada e renovada | land, web | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado preferencias) | AUT 6/6 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-005.md)) |
-| RF-LND-COOKIES-006 | Landing completa sem consentimento | land | — | RNF-PRIV-014, RNF-LANDING-ESCAL-001 | ADR-0012, ADR-0021 | LandingInicio (estado recusado) | EA 1/1 ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-006.md)) |
+| RF-LND-COOKIES-001 | Aviso de cookies na primeira visita | land | — | RNF-PRIV-014, RNF-LANDING-PRIV-001 | ADR-0012 | LandingInicio (estado aviso) | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-001.md)) |
+| RF-LND-COOKIES-002 | Aceitar ou recusar com o mesmo esforço | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado aviso) | EA 4/4 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-002.md)) |
+| RF-LND-COOKIES-003 | Medição só depois do consentimento | land | — | RNF-OBS-009, RNF-PRIV-008, RNF-LANDING-PRIV-001, RNF-LANDING-MANUT-001 | ADR-0012, ADR-0014, ADR-0023 | LandingInicio (estado recusado) | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-003.md)) |
+| RF-LND-COOKIES-004 | Rever a escolha pelo rodapé | land | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (painel de preferências) | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-004.md)) |
+| RF-LND-COOKIES-005 | Escolha lembrada e renovada | land, web | — | RNF-PRIV-014 | ADR-0012 | LandingInicio (estado preferencias) | AUT 6/6 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-005.md)) |
+| RF-LND-COOKIES-006 | Landing completa sem consentimento | land | — | RNF-PRIV-014, RNF-LANDING-ESCAL-001 | ADR-0012, ADR-0021 | LandingInicio (estado recusado) | EA 1/1 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/consentimento-de-cookies/RF-LND-COOKIES-006.md)) |
 
 #### Idioma e região (`idioma-e-regiao`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-IDIOMA-001 | Todo o conteúdo em en-US e pt-BR | land | — | RNF-I18N-001, RNF-LANDING-I18N-001 | ADR-0021, ADR-0003 | todas | EA 3/3 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-001.md)) |
-| RF-LND-IDIOMA-002 | Idioma da primeira visita | land | — | RNF-LANDING-I18N-001 | ADR-0003 | LandingInicio (estado sugestao-idioma) | EA 5/5 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-002.md)) |
-| RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | land | — | RNF-LANDING-I18N-001 | ADR-0003 | todas (cabeçalho e rodapé) | EA 3/3 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-003.md)) |
-| RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores | land | — | RNF-LANDING-I18N-001, RNF-LANDING-SEO-001, RNF-I18N-010 | ADR-0003 | LandingInicio | EA 4/4 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-004.md)) |
-| RF-LND-IDIOMA-005 | Idioma levado ao app | land, web | — | RNF-I18N-001 | ADR-0003, ADR-0032 | LandingInicio | AUT 2/2 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-005.md)) |
-| RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | land | — | RNF-I18N-003 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio, LandingPrivacidade | EA 2/2 ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-006.md)) |
+| RF-LND-IDIOMA-001 | Todo o conteúdo em en-US e pt-BR | land | — | RNF-I18N-001, RNF-LANDING-I18N-001 | ADR-0021, ADR-0003 | todas | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-001.md)) |
+| RF-LND-IDIOMA-002 | Idioma da primeira visita | land | — | RNF-LANDING-I18N-001 | ADR-0003 | LandingInicio (estado sugestao-idioma) | EA 5/5 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-002.md)) |
+| RF-LND-IDIOMA-003 | Trocar o idioma na mesma página | land | — | RNF-LANDING-I18N-001 | ADR-0003 | todas (cabeçalho e rodapé) | EA 3/3 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-003.md)) |
+| RF-LND-IDIOMA-004 | Endereço por idioma e indicação aos buscadores | land | — | RNF-LANDING-I18N-001, RNF-LANDING-SEO-001, RNF-I18N-010 | ADR-0003 | LandingInicio | EA 4/4 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-004.md)) |
+| RF-LND-IDIOMA-005 | Idioma levado ao app | land, web | — | RNF-I18N-001 | ADR-0003, ADR-0032 | LandingInicio | AUT 2/2 ⚠ revalidar (3) ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-005.md)) |
+| RF-LND-IDIOMA-006 | Selos das lojas e formatos por idioma | land | — | RNF-I18N-003 | n/a (decidido em 2026-12-11, _ligacoes-adr r01) | LandingInicio, LandingPrivacidade | EA 2/2 ⚠ revalidar (2) ([registro](../validacoes/06-landing-page/idioma-e-regiao/RF-LND-IDIOMA-006.md)) |
 
 #### Lista de espera (`lista-de-espera`, hipótese)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-ESPERA-001 | Modo lista de espera no lugar dos selos das lojas | land | — | RNF-LANDING-ESCAL-001 | ADR-0013 | LandingInicio (estado lista de espera) | EA 3/3 ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-001.md)) |
-| RF-LND-ESPERA-002 | Inscrever o e-mail | land, espera | CMD-JoinWaitlist, EVT-WaitlistSignupRequested (catálogo `servico-lista-de-espera`) | RNF-PRIV-004, RNF-LANDING-PRIV-001 | ADR-0037 | LandingInicio (estado lista de espera) | EA 5/5 ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-002.md)) |
-| RF-LND-ESPERA-003 | Informar o uso do e-mail e registrar o consentimento | land, espera | CMD-JoinWaitlist, CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupConfirmed | RNF-PRIV-001, RNF-PRIV-004, RNF-PRIV-016 | ADR-0037 | LandingInicio (estado lista de espera) | EA 3/3 ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-003.md)) |
-| RF-LND-ESPERA-004 | Confirmar o e-mail | land, espera | CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupRequested, EVT-WaitlistSignupConfirmed | RNF-PRIV-004 | ADR-0037 | LandingListaDeEspera | EA 3/3 ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-004.md)) |
-| RF-LND-ESPERA-005 | Sair da lista | land, espera | CMD-LeaveWaitlist, EVT-WaitlistEntryRemoved | RNF-PRIV-006 | ADR-0037 | LandingListaDeEspera | EA 2/2 ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-005.md)) |
-| RF-LND-ESPERA-006 | Fim do modo lista de espera e retenção da inscrição | land, espera | nenhum (aviso de lançamento e contratos `*LaunchNotice*` reservados para requisito futuro, PQ-238) | RNF-PRIV-007 | ADR-0037 | n/p | EA 4/4 ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-006.md)) |
+| RF-LND-ESPERA-001 | Modo lista de espera no lugar dos selos das lojas | land | — | RNF-LANDING-ESCAL-001 | ADR-0013 | LandingInicio (estado lista de espera) | EA 3/3 ⚠ revalidar (4) ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-001.md)) |
+| RF-LND-ESPERA-002 | Inscrever o e-mail | land, espera | CMD-JoinWaitlist, EVT-WaitlistSignupRequested (catálogo `servico-lista-de-espera`) | RNF-PRIV-004, RNF-LANDING-PRIV-001 | ADR-0037 | LandingInicio (estado lista de espera) | EA 5/5 ⚠ revalidar (5) ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-002.md)) |
+| RF-LND-ESPERA-003 | Informar o uso do e-mail e registrar o consentimento | land, espera | CMD-JoinWaitlist, CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupConfirmed | RNF-PRIV-001, RNF-PRIV-004, RNF-PRIV-016 | ADR-0037 | LandingInicio (estado lista de espera) | EA 3/3 ⚠ revalidar (5) ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-003.md)) |
+| RF-LND-ESPERA-004 | Confirmar o e-mail | land, espera | CMD-ConfirmWaitlistEmail, EVT-WaitlistSignupRequested, EVT-WaitlistSignupConfirmed | RNF-PRIV-004 | ADR-0037 | LandingListaDeEspera | EA 3/3 ⚠ revalidar (4) ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-004.md)) |
+| RF-LND-ESPERA-005 | Sair da lista | land, espera | CMD-LeaveWaitlist, EVT-WaitlistEntryRemoved | RNF-PRIV-006 | ADR-0037 | LandingListaDeEspera | EA 2/2 ⚠ revalidar (4) ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-005.md)) |
+| RF-LND-ESPERA-006 | Fim do modo lista de espera e retenção da inscrição | land, espera | nenhum (aviso de lançamento e contratos `*LaunchNotice*` reservados para requisito futuro, PQ-238) | RNF-PRIV-007 | ADR-0037 | n/p | EA 4/4 ⚠ revalidar (4) ([registro](../validacoes/06-landing-page/lista-de-espera/RF-LND-ESPERA-006.md)) |
 
 #### Página não encontrada (`pagina-nao-encontrada`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-LND-INEXISTENTE-001 | Página 404 própria com caminhos de volta | land | — | RNF-LANDING-COMPAT-001, RNF-LANDING-SEO-001 | ADR-0003 | Landing404 | EA 3/3 ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-001.md)) |
+| RF-LND-INEXISTENTE-001 | Página 404 própria com caminhos de volta | land | — | RNF-LANDING-COMPAT-001, RNF-LANDING-SEO-001 | ADR-0003 | Landing404 | EA 3/3 ⚠ revalidar (1) ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-001.md)) |
 | RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | land, web | QRY-GetInvitePreview (na página de convite, RF-IDF-CONVITE-004) | RNF-LANDING-COMPAT-001 | ADR-0003, ADR-0023 | Landing404 | EA 3/4 ([registro](../validacoes/06-landing-page/pagina-nao-encontrada/RF-LND-INEXISTENTE-002.md)) |
 
 ### 1.7 Início (`RF-INI-*`)

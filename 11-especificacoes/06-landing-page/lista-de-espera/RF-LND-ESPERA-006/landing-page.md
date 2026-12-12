@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-LND-ESPERA-006-landing-page
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: Claude (thread do projeto)
 rf: RF-LND-ESPERA-006
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/lista-de-espera/historias-de-usuario, 10-revisoes-de-requisitos/06-landing-page]
 afeta: [landing-page]
-base: 029885752606f627
-atualizado: 2026-12-10
+base: 0912639df50a0192
+atualizado: 2026-12-11
 ---
 
 # RF-LND-ESPERA-006 · landing-page — Fim do modo lista de espera e retenção da inscrição
@@ -65,6 +65,88 @@ Sem contrato próprio. Matriz: nenhum (aviso de lançamento e contratos `*Launch
 | SiteHeader | [SiteHeader/web-app.md](../../../00-design-system/SiteHeader/web-app.md) | 3-aprovado |
 | StoreBadge | [StoreBadge/web-app.md](../../../00-design-system/StoreBadge/web-app.md) | 3-aprovado |
 
+**Mapa da tela para React SSG (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| EmailListaDeEspera | `mfp-badge` | `success` | `Badge` | ✓ |
+| EmailListaDeEspera | `mfp-brand-logo` | — | `BrandLogo` | ✓ |
+| EmailListaDeEspera | `mfp-button` | `lg`, `outline`, `primary`, `sm`, `text` | `Button` | ✓ |
+| EmailListaDeEspera | `mfp-segmented` | — | `Segmented` | falta |
+| EmailListaDeEspera | `mfp-store-badge` | — | `StoreBadge` | ✓ |
+| EmailListaDeEspera | `mfp-store-badges` | — | `StoreBadges` | ✓ |
+| LandingListaDeEspera | `mfp-action-dock` | — | `ActionDock` | ✓ |
+| LandingListaDeEspera | `mfp-badge` | `lg` | `Badge` | ✓ |
+| LandingListaDeEspera | `mfp-banner` | `danger`, `info`, `success` | `Banner` | ✓ |
+| LandingListaDeEspera | `mfp-brand-logo` | — | `BrandLogo` | ✓ |
+| LandingListaDeEspera | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
+| LandingListaDeEspera | `mfp-checkbox` | — | `Checkbox` | ✓ |
+| LandingListaDeEspera | `mfp-field` | `error` | `Field` | ✓ |
+| LandingListaDeEspera | `mfp-icon-button` | — | `IconButton` | ✓ |
+| LandingListaDeEspera | `mfp-link` | — | `Link` | falta |
+| LandingListaDeEspera | `mfp-segmented` | — | `Segmented` | falta |
+| LandingListaDeEspera | `mfp-site-footer` | — | `SiteFooter` | ✓ |
+| LandingListaDeEspera | `mfp-site-header` | — | `SiteHeader` | ✓ |
+| LandingListaDeEspera | `mfp-store-badge` | — | `StoreBadge` | ✓ |
+| LandingListaDeEspera | `mfp-store-badges` | — | `StoreBadges` | ✓ |
+
+Variante no código: prop `variant`/`size`. Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- EmailListaDeEspera: `.em-stage`: width 100% · max-width 600px · margin-inline auto · padding 16px 12px 64px · gap 12px
+- EmailListaDeEspera: `.em-meta`: margin 0 · padding 12px 16px · border 2px dashed var(--mfp-border-control) · border-radius 16px · gap 4px 12px · font 400 13px/1.45 "DM Sans"
+- EmailListaDeEspera: `.em-meta dd`: margin 0
+- EmailListaDeEspera: `.em-meta code`: font 500 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace
+- EmailListaDeEspera: `.em-mail`: border 1px solid var(--mfp-border-default) · border-radius 16px · padding 24px 20px
+- EmailListaDeEspera: `.em-mail .mfp-brand-logo`: height 32px
+- EmailListaDeEspera: `.em-badge`: margin-top 24px
+- EmailListaDeEspera: `.em-h1`: margin 16px 0 0 · font 600 28px/1.15 "Fraunces", Georgia, "Times New Roman", serif
+- EmailListaDeEspera: `.em-p`: margin 16px 0 0 · font 400 16px/1.6 "DM Sans"
+- EmailListaDeEspera: `.em-small`: margin 16px 0 0 · font 400 14px/1.55 "DM Sans"
+- EmailListaDeEspera: `.em-cta`: margin-top 24px · gap 12px
+- EmailListaDeEspera: `.em-cta .mfp-store-badges`: width 100%
+- EmailListaDeEspera: `.em-url`: margin 8px 0 0 · font 400 13px/1.5 "DM Sans"
+- EmailListaDeEspera: `.em-rule`: margin 32px 0 0 · border 0
+- EmailListaDeEspera: `.em-foot`: margin 16px 0 0 · font 400 13px/1.55 "DM Sans"
+- EmailListaDeEspera: `.em-root .proto-dock--floating`: width min(340px, calc(100% - 32px))
+- EmailListaDeEspera: `.em-stage` (min-width: 600px): padding 40px 0 64px
+- EmailListaDeEspera: `.em-mail` (min-width: 600px): padding 40px 40px 32px
+- EmailListaDeEspera: `.em-h1` (min-width: 600px): font-size 32px
+- LandingListaDeEspera: `.lp-page`: min-height 100vh
+- LandingListaDeEspera: `.lp-wrap`: max-width calc(1040px + 2 * 24px) · margin-inline auto · padding-inline 16px
+- LandingListaDeEspera: `.lp-section`: padding-block 48px
+- LandingListaDeEspera: `.lp-h1`: margin 0 · font 600 clamp(40px, 9vw, 76px)/1.02 "Fraunces", Georgia, "Times New Roman", serif
+- LandingListaDeEspera: `.lp-h1--page`: font-size clamp(36px, 7vw, 56px) · line-height 1.06
+- LandingListaDeEspera: `.lp-h2`: margin 0 · font 600 clamp(30px, 5.4vw, 46px)/1.08 "Fraunces", Georgia, "Times New Roman", serif
+- LandingListaDeEspera: `.lp-h3`: margin 0 · font 600 20px/1.25 "Fraunces", Georgia, "Times New Roman", serif
+- LandingListaDeEspera: `.lp-lead`: margin 0 · max-width 34em · font 400 18px/1.55 "DM Sans"
+- LandingListaDeEspera: `.lp-body`: margin 0 · max-width 60ch · font 400 16px/1.6 "DM Sans"
+- LandingListaDeEspera: `.lp-wrap` (min-width: 600px): padding-inline 24px
+- LandingListaDeEspera: `.lp-section` (min-width: 840px): padding-block calc(64px + 32px)
+- LandingListaDeEspera: `.lp-lead` (min-width: 840px): font-size 20px
+- LandingListaDeEspera: `.lp-consent`: max-height calc(100vh - 24px) · border-radius 16px
+- LandingListaDeEspera: `.lp-consent__prefs`: gap 8px · margin-top 12px
+- LandingListaDeEspera: `.lp-consent` (min-width: 600px): width min(560px, calc(100% - 48px))
+- LandingListaDeEspera: `.lp-root .proto-dock--floating`: width min(340px, calc(100% - 32px))
+- LandingListaDeEspera: `.lp-wl`: gap 40px · padding-block 48px 64px
+- LandingListaDeEspera: `.lp-wl__text`: gap 20px · min-width 0
+- LandingListaDeEspera: `.lp-wl__where`: margin 0 · font 500 14px/1.4 "DM Sans"
+- LandingListaDeEspera: `.lp-wl .lp-cta`: gap 12px
+- LandingListaDeEspera: `.lp-wl__form`: width 100% · max-width 560px
+- LandingListaDeEspera: `.lp-wl__row`: gap 8px
+- LandingListaDeEspera: `.lp-wl__row .mfp-field__input`: min-height 54px
+- LandingListaDeEspera: `.lp-wl .mfp-banner`: width 100% · max-width 560px
+- LandingListaDeEspera: `.lp-wl__small`: margin 0 · max-width 60ch · font 400 14px/1.5 "DM Sans"
+- LandingListaDeEspera: `.lp-wl__art`: width 100% · max-width 220px · margin-inline auto · gap 10px
+- LandingListaDeEspera: `.lp-wl__art span`: border-radius 28px
+- LandingListaDeEspera: `.lp-wl__art i`: width 24% · border-radius 50%
+- LandingListaDeEspera: `.lp-wl__art--tracejado span:nth-child(2)`: border 2px dashed var(--mfp-border-control)
+- LandingListaDeEspera: `.lp-wl__art` (min-width: 840px): max-width 320px
+- LandingListaDeEspera: `.lp-wl` (min-width: 840px): padding-block 64px calc(64px * 2)
+- LandingListaDeEspera: `.lp-action-dock`: width 100% · max-width calc(1040px + 2 * 24px) · margin-inline auto
+- LandingListaDeEspera: `.lp-action-dock` (min-width: 600px): padding-inline 24px
+
 **Fluxos:** [03-lista-de-espera](../../../../05-design/fluxos/3-aprovado/landing-page/03-lista-de-espera/README.md).
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
@@ -113,7 +195,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-LND-ESPERA-006` | `2b5bc8276b924747` |
 | RN | `RN-LND-ESPERA-008` | `ebefcce61267cc52` |
 | Tela | `landing-page/EmailListaDeEspera` | `ccf01a8228cd67b2` |
-| Tela | `landing-page/LandingListaDeEspera` | `43e2afb4d9dc8d48` |
+| Tela | `landing-page/LandingListaDeEspera` | `8ed6df55f2c4014b` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -143,3 +225,4 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | 2026-12-08 | status a fazer → implementada | Claude (thread do projeto) |
 | 2026-12-10 | base alterada; status implementada → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); RF `RF-LND-ESPERA-006` (465b55aa→73aa71d0); Tela `landing-page/EmailListaDeEspera` (0f671f11→ccf01a82); Tela `landing-page/LandingListaDeEspera` (64871ea4→43e2afb4) |
 | 2026-12-10 | status a atualizar → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Tela `landing-page/LandingListaDeEspera` (43e2afb4→8ed6df55) |

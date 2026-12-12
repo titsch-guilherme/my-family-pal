@@ -7,7 +7,7 @@ rf: RF-IDF-CONVITE-011
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 12af602a13e51a66
+base: 039b4b8ca8bdc2b7
 atualizado: 2026-12-11
 ---
 
@@ -26,7 +26,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-11-r09 (2026-12-12) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Telas em `3-aprovado` | ✅ | AceitarConvite |
+| Telas em `3-aprovado` | ✅ | AceitarConvite, ConviteWeb |
 | Componentes do design system em `3-aprovado` | ✅ | 6 componentes |
 | Fluxos em `3-aprovado` | ✅ | 03-aceitar-convite |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
@@ -54,6 +54,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [AceitarConvite](../../../../05-design/telas/3-aprovado/identidade-e-familia/AceitarConvite/README.md) | `carregando`, `valido`, `validoConectado`, `indisponivel`, `jaMembro`, `outraFamilia`, `trocarConfirmar`, `trocarUnicoAdulto`, `saidaBloqueada`, `vinculo`, `vinculoContaEmFamilia`, `erroRede` | compact, medium, expanded, large | [AceitarConvite.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/AceitarConvite/AceitarConvite.dc.html) | 3-aprovado |
+| [ConviteWeb](../../../../05-design/telas/3-aprovado/identidade-e-familia/ConviteWeb/README.md) | `android`, `ios`, `indisponivel` | compact, medium, expanded, large | [ConviteWeb.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/ConviteWeb/ConviteWeb.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -78,6 +79,12 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AceitarConvite | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | AceitarConvite | `mfp-link` | — | `MfpLink` | falta |
 | AceitarConvite | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
+| ConviteWeb | `mfp-avatar` | `placeholder`, `tone-1`, `xl` | `MfpAvatar` | ✓ |
+| ConviteWeb | `mfp-avatar-stack` | — | `MfpAvatarStack` | ✓ |
+| ConviteWeb | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| ConviteWeb | `mfp-button` | `block`, `lg`, `outline` | `MfpButton` | ✓ |
+| ConviteWeb | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| ConviteWeb | `mfp-link` | — | `MfpLink` | falta |
 
 Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
@@ -86,6 +93,9 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - AceitarConvite: `.accept-hero`: gap 20px
 - AceitarConvite: `.accept-hero .mfp-avatar--xl`: font-size 28px
 - AceitarConvite: `.accept-loading .mfp-progress`: border-radius 0 · height 4px
+- ConviteWeb: `.web-page`: min-height 0 · padding 28px 24px 28px · gap 24px
+- ConviteWeb: `.web-hero`: gap 16px
+- ConviteWeb: `.web-hero .mfp-avatar--xl`: font-size 28px
 
 **Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
 
@@ -94,6 +104,12 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 | `convite-indisponivel` | AceitarConvite `indisponivel` | compact | — |
 
 **Fluxos:** [03-aceitar-convite](../../../../05-design/fluxos/3-aprovado/identidade-e-familia/03-aceitar-convite/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-019** (2026-12-12): No celular, a ConviteWeb é a própria página do convite na landing, aberta no navegador. A captura web com user agent de Android (selo do Google Play) ou de iPhone (selo da App Store) vale como prova da tela no Android e no iOS; não se captura a página dentro do emulador ou do simulador. Aprovado por Guilherme em 202…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -138,6 +154,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-017` | `71efc1b5ad067024` |
 | Contrato | `codigo/contratos/family/queries/GetInvitePreview.v1.json` | `80234b6d0ef06489` |
 | Tela | `identidade-e-familia/AceitarConvite` | `d67a1e89ba0e1c49` |
+| Tela | `identidade-e-familia/ConviteWeb` | `7fa3b59ca508a76b` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -163,4 +180,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-10 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/AceitarConvite` (7ac20c14→d67a1e89) |
 | 2026-12-10 | status a atualizar → implementada |  |
 | 2026-12-11 | base alterada; status implementada → a atualizar | Cenário `Convite expirado, usado, cancelado ou inexistente` (b5d075d6→8b1bfa56); RF `RF-IDF-CONVITE-011` (8fb6d1b3→711787f9) |
+| 2026-12-11 | status a atualizar → implementada |  |
+| 2026-12-11 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/ConviteWeb` (novo) |
 | 2026-12-11 | status a atualizar → implementada |  |

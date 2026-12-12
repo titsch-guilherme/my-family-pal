@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-INICIO-003
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/pagina-inicial]
 afeta: [web-app, landing-page]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-LND-INICIO-003 — Obter o app conforme o dispositivo
@@ -17,8 +17,8 @@ Requisito: [RF-LND-INICIO-003](../../../../01-requisitos-funcionais/06-landing-p
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
-| `landing-page` | [landing-page.md](landing-page.md) | implementada | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
+| `landing-page` | [landing-page.md](landing-page.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

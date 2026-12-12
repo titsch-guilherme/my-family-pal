@@ -68,13 +68,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 27 | RF-IDF-CONVITE-001 | Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) | [spec](../convites/RF-IDF-CONVITE-001/app-ios.md) | implementada | pronta |  |
 | 28 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/app-ios.md) | implementada | pronta |  |
 | 29 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/app-ios.md) | implementada | pronta |  |
-| 30 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/app-ios.md) | implementada | pronta |  |
+| 30 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/app-ios.md) | a atualizar | pronta |  |
 | 31 | RF-IDF-CONVITE-006 | Compartilhar de novo um convite pendente | [spec](../convites/RF-IDF-CONVITE-006/app-ios.md) | implementada | pronta |  |
 | 32 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/app-ios.md) | implementada | pronta |  |
 | 33 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/app-ios.md) | implementada | pronta |  |
 | 34 | RF-IDF-CONVITE-009 | Tela de aceite: convite válido | [spec](../convites/RF-IDF-CONVITE-009/app-ios.md) | implementada | pronta |  |
 | 35 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/app-ios.md) | implementada | pronta |  |
-| 36 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | [spec](../convites/RF-IDF-CONVITE-011/app-ios.md) | implementada | pronta |  |
+| 36 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | [spec](../convites/RF-IDF-CONVITE-011/app-ios.md) | a atualizar | pronta |  |
 | 37 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/app-ios.md) | implementada | pronta |  |
 | 38 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/app-ios.md) | implementada | pronta |  |
 | 39 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/app-ios.md) | implementada | pronta |  |

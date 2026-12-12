@@ -66,7 +66,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 25 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/web-app.md) | implementada | pronta |  |
 | 26 | RF-IDF-CONVITE-009 | Tela de aceite: convite válido | [spec](../convites/RF-IDF-CONVITE-009/web-app.md) | implementada | pronta |  |
 | 27 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/web-app.md) | implementada | pronta |  |
-| 28 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | [spec](../convites/RF-IDF-CONVITE-011/web-app.md) | implementada | pronta |  |
+| 28 | RF-IDF-CONVITE-011 | Convite indisponível (expirado, usado, cancelado ou inexistente) | [spec](../convites/RF-IDF-CONVITE-011/web-app.md) | a atualizar | pronta |  |
 | 29 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/web-app.md) | implementada | pronta |  |
 | 30 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/web-app.md) | implementada | pronta |  |
 | 31 | RF-IDF-CONVITE-015 | Compartilhar convite no web-app | [spec](../convites/RF-IDF-CONVITE-015/web-app.md) | implementada | pronta |  |

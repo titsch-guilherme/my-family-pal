@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-RECURSOS-002
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/recursos]
 afeta: [landing-page]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-LND-RECURSOS-002 — Seção Família e convites
@@ -17,7 +17,7 @@ Requisito: [RF-LND-RECURSOS-002](../../../../01-requisitos-funcionais/06-landing
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `landing-page` | [landing-page.md](landing-page.md) | implementada | pronta |
+| `landing-page` | [landing-page.md](landing-page.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

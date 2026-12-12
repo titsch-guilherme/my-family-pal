@@ -4,7 +4,7 @@ status: gerado
 rf: RF-LND-ESPERA-005
 deriva_de: [01-requisitos-funcionais/06-landing-page/capacidades/lista-de-espera]
 afeta: [landing-page]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # RF-LND-ESPERA-005 — Sair da lista
@@ -17,7 +17,7 @@ Requisito: [RF-LND-ESPERA-005](../../../../01-requisitos-funcionais/06-landing-p
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `landing-page` | [landing-page.md](landing-page.md) | implementada | pronta |
+| `landing-page` | [landing-page.md](landing-page.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-LND
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 ---
 
 # Fila de `web-app` — 06-landing-page
@@ -43,13 +43,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-LND-COOKIES-005 | Escolha lembrada e renovada | [spec](../consentimento-de-cookies/RF-LND-COOKIES-005/web-app.md) | implementada | pronta |  |
-| 2 | RF-LND-LEGAL-001 | Política de privacidade pública | [spec](../conteudo-legal/RF-LND-LEGAL-001/web-app.md) | implementada | pronta |  |
-| 3 | RF-LND-LEGAL-002 | Termos de uso públicos | [spec](../conteudo-legal/RF-LND-LEGAL-002/web-app.md) | implementada | pronta |  |
-| 4 | RF-LND-LEGAL-004 | Página pública de exclusão de conta | [spec](../conteudo-legal/RF-LND-LEGAL-004/web-app.md) | implementada | pronta |  |
-| 5 | RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | [spec](../conteudo-legal/RF-LND-LEGAL-005/web-app.md) | implementada | pronta |  |
-| 6 | RF-LND-IDIOMA-005 | Idioma levado ao app | [spec](../idioma-e-regiao/RF-LND-IDIOMA-005/web-app.md) | implementada | pronta |  |
-| 7 | RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | [spec](../pagina-inicial/RF-LND-INICIO-001/web-app.md) | implementada | pronta |  |
-| 8 | RF-LND-INICIO-003 | Obter o app conforme o dispositivo | [spec](../pagina-inicial/RF-LND-INICIO-003/web-app.md) | implementada | pronta |  |
-| 9 | RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | [spec](../pagina-nao-encontrada/RF-LND-INEXISTENTE-002/web-app.md) | em implementação | pronta |  |
-| 10 | RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | [spec](../recursos/RF-LND-RECURSOS-006/web-app.md) | implementada | pronta |  |
+| 1 | RF-LND-COOKIES-005 | Escolha lembrada e renovada | [spec](../consentimento-de-cookies/RF-LND-COOKIES-005/web-app.md) | a atualizar | pronta |  |
+| 2 | RF-LND-LEGAL-001 | Política de privacidade pública | [spec](../conteudo-legal/RF-LND-LEGAL-001/web-app.md) | a atualizar | pronta |  |
+| 3 | RF-LND-LEGAL-002 | Termos de uso públicos | [spec](../conteudo-legal/RF-LND-LEGAL-002/web-app.md) | a atualizar | pronta |  |
+| 4 | RF-LND-LEGAL-004 | Página pública de exclusão de conta | [spec](../conteudo-legal/RF-LND-LEGAL-004/web-app.md) | a atualizar | pronta |  |
+| 5 | RF-LND-LEGAL-005 | Endereços legais estáveis para apps e lojas | [spec](../conteudo-legal/RF-LND-LEGAL-005/web-app.md) | a atualizar | pronta |  |
+| 6 | RF-LND-IDIOMA-005 | Idioma levado ao app | [spec](../idioma-e-regiao/RF-LND-IDIOMA-005/web-app.md) | a atualizar | pronta |  |
+| 7 | RF-LND-INICIO-001 | Cabeçalho: logotipo, navegação, idioma e "Entrar" | [spec](../pagina-inicial/RF-LND-INICIO-001/web-app.md) | a atualizar | pronta |  |
+| 8 | RF-LND-INICIO-003 | Obter o app conforme o dispositivo | [spec](../pagina-inicial/RF-LND-INICIO-003/web-app.md) | a atualizar | pronta |  |
+| 9 | RF-LND-INEXISTENTE-002 | Endereços reservados não usam o 404 da landing | [spec](../pagina-nao-encontrada/RF-LND-INEXISTENTE-002/web-app.md) | a atualizar | pronta |  |
+| 10 | RF-LND-RECURSOS-006 | Chamada para obter o app no fim da página | [spec](../recursos/RF-LND-RECURSOS-006/web-app.md) | a atualizar | pronta |  |
