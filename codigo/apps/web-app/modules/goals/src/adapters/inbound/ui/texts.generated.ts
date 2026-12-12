@@ -221,6 +221,8 @@ export const PT_BR = {
     confirmBodyNoEstimate: (protocol: string, values: string) => `${protocol}: ${values}. Cada medida vira um registro no histórico.`,
     review: 'Revisar',
     deleteTitle: (date: string) => `Excluir a avaliação de ${date}?`,
+    deleteItemsSkinfold: (sites: number) => `as ${sites} dobras e a gordura estimada`,
+    deleteItemsMeasures: (count: number) => `as ${count} medidas`,
     deleteBody: (count: number, items: string) => `Os ${count} registros dela também saem do histórico: ${items}.`,
   },
   navigation: {
@@ -450,6 +452,8 @@ export const EN_US: Texts = {
     confirmBodyNoEstimate: (protocol: string, values: string) => `${protocol}: ${values}. Each measurement becomes an entry in the history.`,
     review: 'Review',
     deleteTitle: (date: string) => `Delete the assessment from ${date}?`,
+    deleteItemsSkinfold: (sites: number) => `the ${sites} skinfolds and the estimated body fat`,
+    deleteItemsMeasures: (count: number) => `the ${count} measurements`,
     deleteBody: (count: number, items: string) => `Its ${count} entries will also be removed from the history: ${items}.`,
   },
   navigation: {

@@ -208,6 +208,8 @@
     <string name="assessment_confirm_body_no_estimate">%1$s: %2$s. Each measurement becomes an entry in the history.</string>
     <string name="assessment_review">Review</string>
     <string name="assessment_delete_title">Delete the assessment from %1$s?</string>
+    <string name="assessment_delete_items_skinfold">the %1$s skinfolds and the estimated body fat</string>
+    <string name="assessment_delete_items_measures">the %1$s measurements</string>
     <string name="assessment_delete_body">Its %1$s entries will also be removed from the history: %2$s.</string>
 
     <string name="nav_workouts_section">Workouts</string>
