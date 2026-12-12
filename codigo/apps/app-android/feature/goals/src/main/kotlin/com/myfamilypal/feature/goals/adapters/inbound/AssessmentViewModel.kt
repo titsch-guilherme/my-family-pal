@@ -206,6 +206,11 @@ class AssessmentViewModel @Inject constructor(useCases: HealthUseCases) : Health
     }
 
     companion object {
+        /** Chips of "Medidas da avaliação" (the custom protocol), as in the prototype; "Ver as 25 medidas" opens the rest. */
+        val CUSTOM_SHORTLIST = listOf(
+            "body-weight", "circumference-waist", "circumference-hips", "circumference-arm-relaxed-right", "circumference-thigh-right", "circumference-calf-right",
+        )
+
         /** Circumferences shown before "Mais 4 medidas": torso, then arms and thighs (forearms and calves after). */
         fun isExtraCircumference(id: String) = id.startsWith("circumference-forearm") || id.startsWith("circumference-calf")
 

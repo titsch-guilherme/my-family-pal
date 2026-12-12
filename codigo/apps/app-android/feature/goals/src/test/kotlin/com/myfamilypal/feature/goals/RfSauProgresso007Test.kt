@@ -107,4 +107,20 @@ class RfSauProgresso007Test {
         val s = w.snapshot()
         assertEquals(92.0, GoalRules.progress(s.goal("g-waist")!!, s).current)
     }
+
+    @Test
+    fun `(RF-SAU-PROGRESSO-007) C03 Avaliação livre escolhe as medidas`() = runTest(main.dispatcher) {
+        val w = World()
+        val vm = AssessmentViewModel(w.useCases)
+        vm.start("theo")
+        advanceUntilIdle()
+        vm.update { it.copy(choice = AssessmentChoice.Custom) }
+        // "Medidas da avaliação": the chips toggle the fields, in the order chosen.
+        assertTrue("circumference-waist" in AssessmentViewModel.CUSTOM_SHORTLIST)
+        vm.toggleCustom("circumference-waist")
+        vm.toggleCustom("circumference-arm-relaxed-right")
+        assertEquals(listOf("circumference-waist", "circumference-arm-relaxed-right"), vm.fieldIds())
+        vm.toggleCustom("circumference-waist")
+        assertEquals(listOf("circumference-arm-relaxed-right"), vm.fieldIds())
+    }
 }
