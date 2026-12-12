@@ -4,6 +4,40 @@
 import Foundation
 
 enum BaseExerciseCatalog {
+    static let muscleNames: [MuscleGroup: Localized<String>] = [
+        .chest: .init(pt: "Peito", en: "Chest"),
+        .back: .init(pt: "Costas", en: "Back"),
+        .shoulders: .init(pt: "Ombros", en: "Shoulders"),
+        .biceps: .init(pt: "Bíceps", en: "Biceps"),
+        .triceps: .init(pt: "Tríceps", en: "Triceps"),
+        .forearms: .init(pt: "Antebraços", en: "Forearms"),
+        .abs: .init(pt: "Abdômen", en: "Abs"),
+        .lowerBack: .init(pt: "Lombar", en: "Lower back"),
+        .glutes: .init(pt: "Glúteos", en: "Glutes"),
+        .quadriceps: .init(pt: "Quadríceps", en: "Quadriceps"),
+        .hamstrings: .init(pt: "Posteriores de coxa", en: "Hamstrings"),
+        .calves: .init(pt: "Panturrilhas", en: "Calves"),
+        .fullBody: .init(pt: "Corpo todo", en: "Full body"),
+        .cardio: .init(pt: "Cardio", en: "Cardio"),
+    ]
+    static let equipmentNames: [Equipment: Localized<String>] = [
+        .barbell: .init(pt: "Barra", en: "Barbell"),
+        .dumbbellPair: .init(pt: "Halteres em par", en: "Dumbbells (pair)"),
+        .dumbbellSingle: .init(pt: "Halter único", en: "Single dumbbell"),
+        .machine: .init(pt: "Máquina", en: "Machine"),
+        .cable: .init(pt: "Cabo", en: "Cable"),
+        .kettlebell: .init(pt: "Kettlebell", en: "Kettlebell"),
+        .band: .init(pt: "Elástico", en: "Resistance band"),
+        .bodyweight: .init(pt: "Peso corporal", en: "Bodyweight"),
+        .other: .init(pt: "Outro", en: "Other"),
+    ]
+    static let logTypeNames: [LogType: Localized<String>] = [
+        .weightReps: .init(pt: "Carga e repetições", en: "Weight and reps"),
+        .reps: .init(pt: "Só repetições", en: "Reps only"),
+        .duration: .init(pt: "Duração", en: "Duration"),
+        .distanceDuration: .init(pt: "Distância e duração", en: "Distance and duration"),
+    ]
+
     static let all: [Exercise] = [
         Exercise(id: "barbell-bench-press", names: .init(pt: "Supino reto com barra", en: "Barbell bench press"),
                  synonyms: .init(pt: ["supino"], en: ["bench press"]),

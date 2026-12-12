@@ -207,7 +207,7 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
                             equipment: .bodyweight, logType: .reps, origin: .base))
         all.append(Exercise(id: "dumbbell-shrug", names: .init(pt: "Encolhimento com halteres", en: "Dumbbell shrug"), primary: [.shoulders],
                             secondary: [.back], equipment: .dumbbellPair, logType: .weightReps, origin: .base))
-        all.append(Exercise(id: "fam-inverted-row", names: .init("Remada invertida na mesa"), primary: [.back], secondary: [.biceps],
+        all.append(Exercise(id: "fam-inverted-row", names: .init("Remada invertida na mesa"), primary: [.back], secondary: [],
                             equipment: .bodyweight, logType: .reps, origin: .family, createdBy: guilherme))
         return all
     }()

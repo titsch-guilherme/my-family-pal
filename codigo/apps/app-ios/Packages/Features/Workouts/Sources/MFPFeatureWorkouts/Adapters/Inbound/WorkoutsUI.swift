@@ -1,0 +1,114 @@
+import MFPDesignSystem
+import SwiftUI
+
+// Peças de tela compartilhadas pelas telas de Treinos que não são componentes do design system: os traços do
+// protótipo usados só em Saúde, o cabeçalho das telas raiz e o estado vazio com a ilustração do módulo.
+
+enum HealthGlyph {
+    static let back = "M15 6l-6 6 6 6"
+    static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3"
+    static let info = "M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
+    static let clock = "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
+    static let dumbbell = "M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11"
+    static let barbell = "M5 7v10M8 8v8M16 8v8M19 7v10M2.5 12h19"
+    static let more = "M5 12h.01M12 12h.01M19 12h.01"
+    static let handle = "M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"
+    static let plus = "M12 5v14M5 12h14"
+    static let body = "M12 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 3M8 9h8l-1 6h-6zM9 15l-1 6M15 15l1 6M8 9l-3 5M16 9l3 5"
+    static let machine = "M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6"
+    static let person = "M12 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M12 8.5v6.5M7.5 11h9M9 21l3-6 3 6"
+    static let link = "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"
+    static let edit = "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"
+    static let swap = "M4 8h13l-3-3M20 16H7l3 3"
+    static let up = "M12 19V5M6 11l6-6 6 6"
+    static let down = "M12 5v14M6 13l6 6 6-6"
+    static let trash = "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
+    static let close = "M6 6l12 12M18 6L6 18"
+    static let chart = "M4 20V10M10 20V4M16 20v-7M22 20H2"
+    static let note = "M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"
+    static let star = "M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"
+    static let check = "M5 12.5l4.5 4.5L19 7"
+    static let pulse = "M3 12h4l2-6 4 12 2-6h6"
+    static let skip = "M6 6l8 6-8 6zM18 6v12"
+    static let bell = "M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"
+    static let wifiOff = "M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 19.5h.01M3 3l18 18"
+    static let cable = "M6 3v18M6 5h10M16 5v6M14 11h4v3h-4z"
+}
+
+/// Cabeçalho das telas raiz de Saúde: TopBar grande (sobretítulo "Saúde", título da seção) e o seletor de seção.
+struct HealthHeader<Actions: View>: View {
+    let overline: String
+    let title: String
+    let actions: Actions
+    init(overline: String, title: String, @ViewBuilder actions: () -> Actions) {
+        self.overline = overline; self.title = title; self.actions = actions()
+    }
+    var body: some View {
+        MfpTopBar(title, overline: overline, large: true, actions: { actions })
+    }
+}
+
+/// `mfp-empty-state` com a ilustração do módulo Saúde (ícone de traço de 40 pt num círculo de 96 pt).
+struct HealthEmptyState<Actions: View>: View {
+    let title: String
+    let message: String?
+    let glyph: String
+    let actions: Actions
+    init(_ title: String, message: String? = nil, glyph: String, @ViewBuilder actions: () -> Actions = { EmptyView() }) {
+        self.title = title; self.message = message; self.glyph = glyph; self.actions = actions()
+    }
+    var body: some View {
+        VStack(spacing: MfpSpace.s3) {
+            MfpStrokeIcon(glyph, size: 40).foregroundStyle(MfpColor.moduleSaudeFg)
+                .frame(width: 96, height: 96).background(MfpColor.moduleSaudeBg, in: .circle)
+            MfpParagraph(title, .serif, size: 20, style: .title3, lineHeight: 1.25, alignment: .center)
+                .padding(.top, MfpSpace.s2)
+                .accessibilityAddTraits(.isHeader)
+            if let message { MfpParagraph(message, size: 15, lineHeight: 1.5, color: MfpColor.textSecondary, alignment: .center) }
+            if Actions.self != EmptyView.self {
+                VStack(spacing: MfpSpace.s2) { actions }.frame(maxWidth: 320).padding(.top, MfpSpace.s2)
+            }
+        }
+        .frame(maxWidth: 400)
+        .padding(.vertical, MfpSpace.s8)
+        .padding(.horizontal, MfpSpace.s6)
+        .frame(maxWidth: .infinity)
+    }
+}
+
+/// Mapa muscular de Treinos sobre o `MfpMuscleMap`: converte os grupos do domínio (corpo inteiro e cardio não têm
+/// região no desenho) e monta o rótulo de acessibilidade e a legenda com os nomes do catálogo.
+enum WorkoutMuscles {
+    static func mfp(_ g: MuscleGroup) -> MfpMuscle? {
+        switch g {
+        case .chest: .chest
+        case .back: .back
+        case .lowerBack: .lowerBack
+        case .shoulders: .shoulders
+        case .biceps: .biceps
+        case .triceps: .triceps
+        case .forearms: .forearms
+        case .abs: .abs
+        case .glutes: .glutes
+        case .quadriceps: .quadriceps
+        case .hamstrings: .hamstrings
+        case .calves: .calves
+        case .fullBody, .cardio: nil
+        }
+    }
+
+    /// Nomes em minúsculas; a legenda usa a lista corrida com vírgulas como o protótipo, o rótulo usa "e" no fim.
+    static func names(_ groups: [MuscleGroup], list: Bool = false) -> String {
+        let n = groups.map { MuscleNames.name($0).lowercased(with: Fmt.locale) }
+        return list ? Fmt.list(n) : n.joined(separator: ", ")
+    }
+
+    static func map<P: Collection<MuscleGroup>, S: Collection<MuscleGroup>>(primary: P, secondary: S) -> MfpMuscleMap {
+        let p = primary.sorted { $0.rawValue < $1.rawValue }, s = secondary.sorted { $0.rawValue < $1.rawValue }
+        var parts: [String] = []
+        if !p.isEmpty { parts.append(T.exercisesPrimaryList(names(p, list: true))) }
+        if !s.isEmpty { parts.append(T.exercisesSecondaryList(names(s, list: true))) }
+        return MfpMuscleMap(primary: Set(p.compactMap(mfp)), secondary: Set(s.compactMap(mfp)),
+                            frontCaption: T.healthMapFront, backCaption: T.healthMapBack, label: parts.joined(separator: ". "))
+    }
+}
