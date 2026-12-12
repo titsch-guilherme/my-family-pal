@@ -75,9 +75,11 @@ export interface SheetProps {
   readonly closeLabel?: string;
   /** False while a destructive action is running. */
   readonly dismissible?: boolean;
+  /** Decorative illustration above the title (a question sheet, e.g. asking for the notice permission). */
+  readonly illustration?: ReactNode;
 }
 
-export function Sheet({ open, title, onClose, children, actions, side, closeLabel = 'Fechar', dismissible = true }: SheetProps) {
+export function Sheet({ open, title, onClose, children, actions, side, closeLabel = 'Fechar', dismissible = true, illustration }: SheetProps) {
   const titleId = useId();
   const ref = useModal(open, onClose, dismissible);
   if (!open) return null;
@@ -93,7 +95,8 @@ export function Sheet({ open, title, onClose, children, actions, side, closeLabe
         tabIndex={-1}
       >
         {side ? null : <div className="mfp-sheet__handle" aria-hidden="true" />}
-        <div className="mfp-sheet__header">
+        {illustration ? <div className="mfp-sheet__illustration">{illustration}</div> : null}
+        <div className={illustration ? 'mfp-sheet__header mfp-sheet__header--centered' : 'mfp-sheet__header'}>
           <h2 className="mfp-sheet__title" id={titleId}>
             {title}
           </h2>
