@@ -33,6 +33,9 @@ import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionS
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryScreen
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryViewModel
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore
+import com.myfamilypal.feature.workouts.domain.ExerciseSession
+import com.myfamilypal.feature.workouts.domain.LoggedSet
 import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULLOVER
@@ -55,6 +58,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 import java.time.Instant
+import java.time.LocalDate
 
 enum class SessionSize(val qualifiers: String) {
     compact("w390dp-h844dp-port"),
@@ -294,11 +298,16 @@ class SessionScreenshotTest(private val v: SessionVariant) {
                 val s = atPullover()
                 sessions.skipRest(sessions.log(sessions.edit(s, PULLOVER_INDEX, 0, 14, 14.0), PULLOVER_INDEX, 0))
             }),
+            // Guilherme runs Theo's "Corpo todo A" (r09): goblet squat and push-ups done, one-arm row current at 14:05;
+            // last time 6 kg × 12 (1RM 8,5 kg).
             SessionCase(listOf("RF-SAU-EXECUCAO-010"), "execucao-treino-dependente", session {
-                val pull = store.workouts.getValue(PULL1)
-                store.workouts["w-theo-a"] = pull.copy(id = "w-theo-a", memberId = THEO, name = "Corpo todo A")
-                store.history.filterKeys { it.first == GUILHERME }.forEach { (k, v) -> store.history[THEO to k.second] = v.toMutableList() }
-                atPullover(memberId = THEO, workoutId = "w-theo-a")
+                store.history[THEO to "one-arm-dumbbell-row"] = mutableListOf(
+                    ExerciseSession("s-theo-row", LocalDate.of(2026, 12, 3), "Corpo todo A", List(3) { LoggedSet(12, 6.0) }),
+                )
+                var s = start(FakeHealthStore.THEO_A, THEO)
+                clock.advance(14 * 60 + 5)
+                for (i in 0 until 2) s = logAll(s, i)
+                sessions.goTo(s, 2)
             }),
             SessionCase(listOf("RF-SAU-EXECUCAO-009"), "execucao-treino-retomar", { w ->
                 val now = w.clock.now
