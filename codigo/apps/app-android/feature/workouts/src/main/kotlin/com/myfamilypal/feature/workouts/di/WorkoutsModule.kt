@@ -26,8 +26,7 @@ import javax.inject.Singleton
 /**
  * Workouts and exercise library (module 03). The health service is not implemented yet, so the ports are backed by the
  * in-memory store seeded like the prototypes (same rule as the other modules: the HTTP adapters come with the service).
- * The workout session ports ([ActiveSessionProbe]) are provided here from the same store until the session side binds
- * its own implementation.
+ * The [ActiveSessionProbe] comes from the session side ([WorkoutSessionModule]).
  */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -44,9 +43,6 @@ object WorkoutsModule {
 
     @Provides
     fun provideHealthMembers(store: FakeHealthStore): HealthMembers = store.healthMembers
-
-    @Provides
-    fun provideActiveSessionProbe(store: FakeHealthStore): ActiveSessionProbe = store.sessionProbe
 
     @Provides
     fun provideExerciseUseCases(exercises: ExerciseRepository, members: HealthMembers) = ExerciseUseCases(exercises, members)

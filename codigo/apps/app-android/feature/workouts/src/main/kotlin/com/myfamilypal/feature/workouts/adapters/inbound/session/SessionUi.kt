@@ -1,0 +1,162 @@
+package com.myfamilypal.feature.workouts.adapters.inbound.session
+
+import android.icu.text.DateFormat
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.myfamilypal.core.designsystem.components.MfpMuscle
+import com.myfamilypal.core.designsystem.components.MfpMuscleLevel
+import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.feature.workouts.adapters.inbound.appLocale
+import com.myfamilypal.feature.workouts.domain.Muscles
+import java.time.Duration
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.util.Date
+
+// Pieces shared by ExecucaoTreino and ResumoTreino.
+
+/** Glyphs of ExecucaoTreino and ResumoTreino that the design system does not have (SVG paths of the prototypes). */
+internal object SessionGlyphs {
+    val Chart: ImageVector by lazy { mfpStrokeIcon("SessionChart", "M4 20V10M10 20V4M16 20v-7M22 20H2") }
+    val Note: ImageVector by lazy { mfpStrokeIcon("SessionNote", "M5 4h14v16H5zM9 9h6M9 13h6M9 17h3") }
+    val Skip: ImageVector by lazy { mfpStrokeIcon("SessionSkip", "M6 6l8 6-8 6zM18 6v12") }
+    val Plus: ImageVector by lazy { mfpStrokeIcon("SessionPlus", "M12 5v14M5 12h14") }
+    val Check: ImageVector by lazy { mfpStrokeIcon("SessionCheck", "M5 12.5l4.5 4.5L19 7") }
+    val Bell: ImageVector by lazy { mfpStrokeIcon("SessionBell", "M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4") }
+    val Pulse: ImageVector by lazy { mfpStrokeIcon("SessionPulse", "M3 12h4l2-6 4 12 2-6h6") }
+    val Trash: ImageVector by lazy { mfpStrokeIcon("SessionTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
+    val WifiOff: ImageVector by lazy { mfpStrokeIcon("SessionWifiOff", "M2 8.8a15 15 0 0 1 4.2-2.6M9.7 5.2A15 15 0 0 1 22 8.8M5 12.9a10 10 0 0 1 3.5-2M14 10.3a10 10 0 0 1 5 2.6M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M3 3l18 18") }
+}
+
+/** "32:14" (minutes and seconds since the start; hours when there are). */
+internal fun elapsed(from: Instant, to: Instant): String {
+    val s = Duration.between(from, to).seconds.coerceAtLeast(0)
+    val h = s / 3600
+    val m = (s % 3600) / 60
+    val sec = s % 60
+    return if (h > 0) "%d:%02d:%02d".format(h, m, sec) else "%d:%02d".format(m, sec)
+}
+
+/** "00:58": the rest count. */
+internal fun restClock(seconds: Int): String = "%02d:%02d".format(seconds / 60, seconds % 60)
+
+/** "terça, 8 de dezembro". */
+@Composable
+internal fun weekdayDate(date: LocalDate): String =
+    DateFormat.getInstanceForSkeleton("EEEEdMMMM", appLocale()).apply { timeZone = android.icu.util.TimeZone.GMT_ZONE }
+        .format(Date.from(date.atStartOfDay(ZoneId.of("UTC")).toInstant()))
+
+/** "19:10". */
+@Composable
+internal fun hourMinute(instant: Instant, zone: ZoneId): String =
+    DateFormat.getInstanceForSkeleton("Hm", appLocale()).apply { timeZone = android.icu.util.TimeZone.getTimeZone(zone.id) }.format(Date.from(instant))
+
+/** Library muscle ids on the MuscleMap groups (RN-SAU-EXECUCAO-008): primary strong, secondary light. */
+internal fun muscleMap(primary: Set<String>, secondary: Set<String>): Map<MfpMuscle, MfpMuscleLevel> {
+    fun of(id: String): MfpMuscle? = when (id) {
+        Muscles.CHEST -> MfpMuscle.Chest
+        Muscles.BACK -> MfpMuscle.Back
+        Muscles.SHOULDERS -> MfpMuscle.Shoulders
+        Muscles.BICEPS -> MfpMuscle.Biceps
+        Muscles.TRICEPS -> MfpMuscle.Triceps
+        Muscles.FOREARMS -> MfpMuscle.Forearms
+        Muscles.ABS -> MfpMuscle.Abs
+        Muscles.LOWER_BACK -> MfpMuscle.LowerBack
+        Muscles.GLUTES -> MfpMuscle.Glutes
+        Muscles.QUADRICEPS -> MfpMuscle.Quads
+        Muscles.HAMSTRINGS -> MfpMuscle.Hamstrings
+        Muscles.CALVES -> MfpMuscle.Calves
+        else -> null
+    }
+    val out = linkedMapOf<MfpMuscle, MfpMuscleLevel>()
+    secondary.mapNotNull(::of).forEach { out[it] = MfpMuscleLevel.Secondary }
+    primary.mapNotNull(::of).forEach { out[it] = MfpMuscleLevel.Primary }
+    return out
+}
+
+/**
+ * Bottom sheet contained in the screen (mfp-sheet--contained over mfp-scrim--contained): `bg-surface-raised`, 28 dp
+ * top corners, the handle, 20 dp sides; the scrim closes it.
+ */
+@Composable
+internal fun BoxScope.ContainedSheet(title: String?, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    val c = MfpTheme.colors
+    Box(Modifier.matchParentSize().background(c.scrim).clickable(interactionSource = rememberSource(), indication = null, onClick = onDismiss))
+    Column(
+        Modifier.align(Alignment.BottomCenter).widthIn(max = 640.dp).fillMaxWidth()
+            .background(c.bgSurfaceRaised, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+            .clickable(interactionSource = rememberSource(), indication = null) {}
+            .navigationBarsPadding()
+            .verticalScroll(rememberScrollState())
+            .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 24.dp)
+            .semantics { if (title != null) paneTitle = title },
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Box(Modifier.align(Alignment.CenterHorizontally).size(width = 36.dp, height = 4.dp).background(c.borderControl, CircleShape))
+        if (title != null) Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.semantics { heading() })
+        content()
+    }
+}
+
+@Composable
+private fun rememberSource(): MutableInteractionSource = androidx.compose.runtime.remember { MutableInteractionSource() }
+
+/** List item of the sheets (mfp-list-item in a list): bordered card with the 44 dp glyph tile, title and help. */
+@Composable
+internal fun SheetAction(icon: ImageVector, title: String, meta: String? = null, onClick: () -> Unit) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 64.dp).background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape)
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 15.dp, vertical = 11.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = null, tint = c.textPrimary, modifier = Modifier.size(44.dp).background(c.bgSubtle, RoundedCornerShape(12.dp)))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = c.textPrimary)
+            if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+        }
+    }
+}
+
+/** Full-screen box for the screens with their own overlays. */
+@Composable
+internal fun SessionBox(content: @Composable BoxScope.() -> Unit) {
+    Box(Modifier.fillMaxSize().background(MfpTheme.colors.bgApp), content = content)
+}
