@@ -152,6 +152,49 @@ describe('InvitePage (tela ConviteWeb)', () => {
     expect(gateway.calls.length).toBeGreaterThan(before);
   });
 
+  // The landing is the first step of the accept flow (ConviteWeb): the "Entrar com Google e aceitar" screen is the web-app's
+  // (AceitarConvite), reached by "Continuar no navegador". Here: what the landing shows of a valid or unavailable invite.
+  it('[RF-IDF-CONVITE-009] C01 convite válido: quem convidou, como vai aparecer, termos, nenhum outro dado da família; segue ao aceite do web-app', async () => {
+    withUserAgent(ANDROID_UA);
+    renderInvite(createFakeInvitePreviewGateway({ preview: VALID }), `/invite/${TOKEN}`, { locale: 'pt-BR' });
+    expect(await screen.findByRole('heading', { name: 'Entre na família de Ana' })).toBeTruthy();
+    expect(screen.getByText('Convite de Ana')).toBeTruthy();
+    expect(screen.getByText(/Você aparecerá como/).textContent).toContain('Pedro');
+    expect(screen.getByRole('link', { name: 'Termos de Uso' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Política de Privacidade' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Continuar no navegador' }).getAttribute('href')).toBe(`/app/invite/${TOKEN}`);
+    // Only the preview of the contract: no family name, members, menu or health data.
+    expect(document.body.textContent).not.toContain('Silva');
+  });
+
+  it('[RF-IDF-CONVITE-009] C02 sem recusa explícita: não há botão "Recusar"', async () => {
+    renderInvite(createFakeInvitePreviewGateway({ preview: VALID }), `/invite/${TOKEN}`, { locale: 'pt-BR' });
+    await screen.findByRole('heading', { name: 'Entre na família de Ana' });
+    expect(screen.queryByRole('button', { name: /Recusar/ })).toBeNull();
+    expect(screen.queryByRole('link', { name: /Recusar/ })).toBeNull();
+  });
+
+  it('[RF-IDF-CONVITE-011] C01 expirado, usado, cancelado ou inexistente: a mesma mensagem, sem nome de pessoa nem de família', async () => {
+    const texts: string[] = [];
+    for (const path of [`/invite/${TOKEN}`, '/invite/lixo']) {
+      renderInvite(createFakeInvitePreviewGateway(), path, { locale: 'pt-BR' });
+      expect(await screen.findByRole('heading', { name: 'Este convite não está mais disponível' })).toBeTruthy();
+      expect(screen.getByText('Ele expirou ou já foi usado. Peça a quem enviou o link para compartilhar um novo convite.')).toBeTruthy();
+      expect(screen.getByRole('link', { name: 'Conhecer o My Family Pal' })).toBeTruthy();
+      texts.push(document.body.textContent ?? '');
+      cleanup();
+    }
+    expect(texts[0]).toBe(texts[1]);
+  });
+
+  it('[RF-IDF-CONVITE-011] C02 token inexistente não revela nada', async () => {
+    const gateway = createFakeInvitePreviewGateway();
+    renderInvite(gateway, `/invite/${TOKEN}`, { locale: 'pt-BR' });
+    await screen.findByRole('heading', { name: 'Este convite não está mais disponível' });
+    expect(gateway.calls).toEqual([TOKEN]);
+    for (const name of ['Ana', 'Pedro', 'Silva', 'Guilherme']) expect(document.body.textContent).not.toContain(name);
+  });
+
   it('links legais no idioma da página', async () => {
     renderInvite(createFakeInvitePreviewGateway({ preview: VALID }), `/invite/${TOKEN}`, { locale: 'pt-BR' });
     expect((await screen.findByRole('link', { name: 'Termos de Uso' })).getAttribute('href')).toBe('/pt-br/terms/');

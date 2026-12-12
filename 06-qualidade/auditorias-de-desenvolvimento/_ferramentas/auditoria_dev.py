@@ -129,7 +129,7 @@ def cmd_testes(a) -> None:
     if a.executar:
         so = set(a.componentes.split(",")) if a.componentes else None
         for s in cfg["suites"]:
-            if so and s["componente"] not in so:
+            if so and s["componente"] not in so and f"{s['componente']}/{s['nome']}" not in so:   # componente ou componente/suíte
                 continue
             req = s.get("requer") or []
             req = [req] if isinstance(req, str) else req
@@ -1136,7 +1136,7 @@ def main() -> None:
     t = sub.add_parser("testes", help="roda as suítes do módulo (JUnit em _local/testes) e mostra os resultados")
     t.add_argument("modulo")
     t.add_argument("--executar", action="store_true")
-    t.add_argument("--componentes", help="só estes componentes (ex.: web-app,servico-identidade-familia)")
+    t.add_argument("--componentes", help="só estes componentes ou suítes (ex.: web-app,servico-identidade-familia ou app-ios/family)")
     t.set_defaults(f=cmd_testes)
     c = sub.add_parser("capturas", help="confere o manifesto contra o roteiro e os arquivos")
     c.add_argument("modulo")
