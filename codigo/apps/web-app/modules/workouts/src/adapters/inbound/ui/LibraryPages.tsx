@@ -94,7 +94,8 @@ export function LibraryPage() {
   );
   const browsing = !text && muscleFilter === 'all' && !equipFilter && !ctx.swap;
   const recent = browsing ? [...filtered].filter((e) => e.lastUsedAt).sort((a, b) => b.lastUsedAt!.localeCompare(a.lastUsedAt!)).slice(0, RECENT_COUNT) : [];
-  const shown = recent.length ? recent : filtered;
+  // Swapping without a search shows the closest suggestions first, like the recent list (prototype: five rows).
+  const shown = recent.length ? recent : ctx.swap && !text ? filtered.slice(0, RECENT_COUNT) : filtered;
 
   if (!household.data || !member) return <LoadState error={household.error} />;
   const hh = household.data;
