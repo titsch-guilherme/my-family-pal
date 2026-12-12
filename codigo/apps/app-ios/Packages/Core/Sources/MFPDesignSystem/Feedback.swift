@@ -160,7 +160,8 @@ public struct MfpEmptyState<Actions: View>: View {
                 VStack(spacing: MfpSpace.s2) { actions }.frame(maxWidth: 320).padding(.top, MfpSpace.s2)
             }
         }
-        .frame(maxWidth: 400)
+        // .mfp-empty-state é border-box (max-width 400 com 24 de padding dos lados): o conteúdo vai até 352 pt.
+        .frame(maxWidth: inColumn ? 400 : 400 - 2 * MfpSpace.s6)
         .padding(.vertical, inColumn ? MfpSpace.s6 : MfpSpace.s8)
         .padding(.horizontal, inColumn ? 0 : MfpSpace.s6)
         .frame(maxWidth: .infinity)
@@ -233,7 +234,7 @@ public struct MfpField: View {
             }
             .accessibilityHidden(true)
             // Com unidade (`mfp-field--unit`): número alinhado ao fim, algarismos tabulares, unidade à direita.
-            HStack(spacing: unit == nil ? MfpSpace.s2 : MfpSpace.s4) {
+            HStack(spacing: MfpSpace.s2) {
                 if let systemImage { Image(systemName: systemImage).foregroundStyle(MfpColor.textSecondary).accessibilityHidden(true) }
                 TextField("", text: $text, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) }, axis: kind == .longText ? .vertical : .horizontal)
                     .lineLimit(kind == .longText ? 3...8 : 1...1)
@@ -256,11 +257,19 @@ public struct MfpField: View {
                     .onSubmit { onSubmit?() }
                     .accessibilityLabel(unit.map { "\(label), \($0)" } ?? label)
                     .accessibilityHint(error ?? help ?? "")
-                if let unit { Text(unit).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary).accessibilityHidden(true) }
+                    // mfp-field--unit: o número termina 56 pt dentro da borda de 1 (padding-right: 56).
+                    .padding(.trailing, unit == nil ? 0 : 43)
             }
             .padding(.horizontal, 14)
             .padding(.vertical, kind == .longText ? 12 : 0)
             .frame(minHeight: 48)
+            .overlay(alignment: .trailing) {
+                // mfp-field__unit: 500 16, a 14 pt da borda (right: 14px dentro da borda de 1).
+                if let unit {
+                    Text(unit).font(MfpFont.sans(16, .body, .medium)).foregroundStyle(MfpColor.textSecondary).padding(.trailing, 15)
+                        .accessibilityHidden(true)
+                }
+            }
             .background(readOnly || !enabled ? MfpColor.bgSubtle : MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
             .overlay { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(border, lineWidth: focused || error != nil ? 2 : 1) }
             if let error { MfpFieldMessage(error, error: true) }

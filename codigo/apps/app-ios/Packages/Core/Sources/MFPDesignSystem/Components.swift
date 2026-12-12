@@ -61,6 +61,8 @@ public struct MfpButtonStyle: ButtonStyle {
             .overlay { if configuration.isPressed { Capsule().fill(MfpColor.statePressed) } }
             .frame(minHeight: 44)
             .contentShape(.capsule)
+            // mfp-button--sm: 40 pt na página; a área de toque de 44+ fica por fora (`::before { inset: -4px 0 }`).
+            .padding(.vertical, size == .small ? -2 : 0)
     }
 }
 

@@ -493,10 +493,12 @@ public struct MfpStatGroup: View {
     private func tile(_ s: Stat) -> some View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(s.label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(s.accent ? MfpColor.accentFg : MfpColor.textSecondary)
+                    // dd: 600 22/1.2 (a linha natural do Fraunces é 1.233).
                     Text(s.value).font(MfpFont.serif(22, .title2)).monospacedDigit().foregroundStyle(s.accent ? MfpColor.accentFg : MfpColor.textPrimary)
+                        .mfpLineHeight(1.2, size: 22, serif: true)
                     if let meta = s.meta {
-                        // margin 2 com linha de 1.3; o valor em Fraunces já traz respiro embaixo.
-                        Text(meta).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary).padding(.top, -2)
+                        // margin 2, 500 12/1.3.
+                        Text(meta).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
