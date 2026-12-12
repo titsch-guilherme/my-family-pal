@@ -174,7 +174,12 @@ struct HealthPage<Content: View, Dock: View>: View {
                 dock()
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .top) {
-                        if let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }
+                        // `mfp-snackbar` é fixa na janela: centrada nela, não na tela ao lado da navegação (meio rail de
+                        // 80 pt ou meia gaveta de 256 pt para a esquerda).
+                        if let snackbar {
+                            Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar)
+                                .offset(x: regular ? -(width >= 1100 ? 128 : 40) : 0)
+                        }
                     }
             }
         }
