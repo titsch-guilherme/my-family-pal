@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-11T11:43:10",
+  "atualizado": "2026-12-11T22:27:57",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -717,6 +717,56 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "dd6ec2806665e71f"
+    },
+    "TELA:compartilhado/DadosEConexao": {
+      "tipo": "TELA",
+      "id": "compartilhado/DadosEConexao",
+      "titulo": "Dados e conexão",
+      "historico": [
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "400ab36feeef790b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r05",
+      "data": "2026-12-12",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "400ab36feeef790b",
+      "rfs_hash": {
+        "RF-APP-DADOS-001": "def6c0b3ad0549ef",
+        "RF-APP-DADOS-004": "f05e0727c32ab673"
+      }
+    },
+    "TELA:compartilhado/NavegacaoPrincipal": {
+      "tipo": "TELA",
+      "id": "compartilhado/NavegacaoPrincipal",
+      "titulo": "Navegação principal",
+      "historico": [
+        {
+          "rodada": "2026-12-11-r05",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0902a098ea10eec5"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r05",
+      "data": "2026-12-12",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0902a098ea10eec5",
+      "rfs_hash": {
+        "RF-APP-NAV-001": "2f46711022f9d392",
+        "RF-APP-NAV-010": "bf5a26f9b0383cf8"
+      }
     }
   },
   "rodadas": [
@@ -755,6 +805,20 @@
       "aprovados": 9,
       "rejeitados": 0,
       "pendentes": 0
+    },
+    {
+      "rodada": "2026-12-11-r05",
+      "gerada_em": "2026-12-11T22:14:48",
+      "itens": 51,
+      "registrada_em": "2026-12-11T22:27:57",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-11T22:27:57",
+        "confirmado_por": "Guilherme, thread 00-compartilhado navegação e dados, 2026-12-12 03:27 UTC"
+      }
     }
   ],
   "auditorias": [

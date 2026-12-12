@@ -83,7 +83,7 @@ class InvitesTest {
     @Test
     fun `(RF-IDF-CONVITE-003) C01 pendente mostra a validade`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         vm.load("m-pedro2")
         advanceUntilIdle()
         val c = assertIs<Load.Ready<MemberViewModel.Content>>(vm.state.value).value
@@ -94,7 +94,7 @@ class InvitesTest {
     @Test
     fun `(RF-IDF-CONVITE-006) C01 Reenviar convite valido - o mesmo link, criado em outra sessao, e a validade nao muda`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         val effects = effectsOf(vm)
         vm.load("m-pedro2")
         advanceUntilIdle()
@@ -110,7 +110,7 @@ class InvitesTest {
     @Test
     fun `(RF-IDF-CONVITE-007) C01 cancela e o membro sai da lista`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         val effects = effectsOf(vm)
         vm.load("m-pedro2")
         advanceUntilIdle()
@@ -126,7 +126,7 @@ class InvitesTest {
     @Test
     fun `(RF-IDF-CONVITE-008) C01 expirado gera um novo link`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         val effects = effectsOf(vm)
         vm.load("m-ana3")
         advanceUntilIdle()
@@ -239,7 +239,7 @@ class InvitesTest {
 
     /** Cria, como Guilherme, o convite de vínculo de conta de Lia e devolve o token do link compartilhado. */
     private suspend fun kotlinx.coroutines.test.TestScope.linkToken(w: World): String {
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         val effects = effectsOf(vm)
         vm.load("m-lia1")
         advanceUntilIdle()
@@ -251,7 +251,7 @@ class InvitesTest {
     @Test
     fun `(RF-IDF-CONVITE-014) C01 criar convite de vínculo abre o compartilhamento e o perfil mostra vínculo pendente`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         val effects = effectsOf(vm)
         vm.load("m-lia1")
         advanceUntilIdle()

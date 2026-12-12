@@ -2,12 +2,12 @@
 // RF-APP-NAV-001 a -010 (01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal) no shell do web-app.
 import { createDevSessionProvider } from '@mfp/web-auth';
 import { parseRuntimeConfig } from '@mfp/web-config';
-import { publishDestinationBadge, type ModuleId } from '@mfp/web-navigation';
+import { arrangeDestinations, isCurrentInMore, normalizeOrder, publishDestinationBadge, type ModuleId } from '@mfp/web-navigation';
 import { useDestinationSections, type FeatureModule } from '@mfp/web-navigation/react';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { Link, MemoryRouter, Navigate, useLocation } from 'react-router';
+import { Link, MemoryRouter, Navigate, useLocation, useNavigate } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AppRoutes } from '../src/app/App.tsx';
 import { NavigationOrderStoreProvider } from '../src/navigation/navigation-context.tsx';
@@ -17,7 +17,15 @@ import { createRemoteRegistry, type RemoteLoader } from '../src/remotes/remote-r
 
 function Where() {
   const { pathname } = useLocation();
-  return <output data-testid="where">{pathname}</output>;
+  const navigate = useNavigate();
+  return (
+    <>
+      <output data-testid="where">{pathname}</output>
+      <button type="button" onClick={() => navigate(-1)}>
+        voltar do navegador
+      </button>
+    </>
+  );
 }
 
 /** Tela raiz de uma seção, com o seletor de seção que o shell fornece (RN-APP-NAV-008). */
@@ -26,6 +34,7 @@ function SectionRoot(props: { readonly title: string }) {
   return (
     <>
       <h1>{props.title}</h1>
+      <input aria-label="Busca" />
       {sections ? (
         <nav aria-label={sections.label}>
           {sections.sections.map((s) => (
@@ -76,12 +85,12 @@ const modules: Partial<Record<ModuleId, FeatureModule>> = {
 
 let store: NavigationOrderStore;
 
-async function renderShell(path: string, width = 390) {
+async function renderShell(path: string, width = 390, user?: { readonly subject: string; readonly name: string; readonly email: string }, available: Partial<Record<ModuleId, FeatureModule>> = modules) {
   Object.defineProperty(window, 'innerWidth', { configurable: true, value: width });
-  const loader: RemoteLoader = { load: async (id) => modules[id] };
-  const registry = createRemoteRegistry({ loader, configured: Object.keys(modules) });
+  const loader: RemoteLoader = { load: async (id) => available[id] };
+  const registry = createRemoteRegistry({ loader, configured: Object.keys(available) });
   const config = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' } });
-  const session = createDevSessionProvider({ autoSignIn: true });
+  const session = createDevSessionProvider({ autoSignIn: true, ...(user ? { user } : {}) });
   await session.initialize();
   const runtime = createWebRuntime(config, { app: 'web-app', origin: 'http://localhost', session, fetch: async () => Response.json({}) });
   await registry.preloadAll();
@@ -134,7 +143,7 @@ describe('RF-APP-NAV-001 Destinos principais e ordem padrão', () => {
 });
 
 describe('RF-APP-NAV-002 Forma pela largura da janela', () => {
-  it('[RF-APP-NAV-002] C01-C03 barra, rail e gaveta pela classe de largura; C04 a largura decide', async () => {
+  it('[RF-APP-NAV-002] C01, C02 e C03 barra, rail e gaveta pela classe de largura; C04 a largura decide', async () => {
     for (const [width, cls] of [[599, 'mfp-tab-bar'], [600, 'mfp-nav-rail'], [1199, 'mfp-nav-rail'], [1200, 'mfp-nav-rail mfp-nav-rail--expanded']] as const) {
       await renderShell('/home', width);
       await screen.findByRole('heading', { name: 'Hoje' });
@@ -284,5 +293,123 @@ describe('RF-APP-NAV-010 Ordem configurável', () => {
     const dialog = screen.getByRole('alertdialog', { name: 'Restaurar a ordem padrão?' });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Restaurar' }));
     expect(store.get('dev-user')).toBeNull();
+  });
+});
+
+describe('RF-APP-NAV-008 Mesma navegação para o dependente', () => {
+  it('[RF-APP-NAV-008] C01 a dependente com conta vinculada vê os mesmos cinco destinos, na mesma ordem', async () => {
+    await renderShell('/home', 390, { subject: 'dependent-lia', name: 'Lia', email: 'lia@exemplo.com' });
+    await screen.findByRole('heading', { name: 'Hoje' });
+    expect(labels()).toEqual(['Início', 'Alimentação', 'Saúde', 'Assistente', 'Família']);
+  });
+});
+
+describe('Lacunas da navegação principal no web', () => {
+  it('[RF-APP-NAV-001] C03 módulo que ainda não existe não aparece, nem desativado', async () => {
+    const { assistant: _unreleased, ...released } = modules;
+    await renderShell('/home', 390, undefined, released);
+    await screen.findByRole('heading', { name: 'Hoje' });
+    expect(labels()).toEqual(['Início', 'Alimentação', 'Saúde', 'Família']);
+    expect(within(mainNav()).queryByText('Assistente')).toBeNull();
+  });
+
+  it('[RF-APP-NAV-001] C04 destino novo entra no fim da ordem salva pelo membro', () => {
+    expect(normalizeOrder(['home', 'assistant', 'nutrition', 'health'])).toEqual(['home', 'assistant', 'nutrition', 'health', 'family']);
+  });
+
+  it('[RF-APP-NAV-002] C05 mudar a largura não perde o lugar', async () => {
+    await renderShell('/family/members/m1', 390);
+    await screen.findByRole('heading', { name: 'Perfil do membro' });
+    expect(screen.queryByRole('navigation', { name: 'Navegação principal' })).toBeNull();
+    act(() => {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 900 });
+      window.dispatchEvent(new Event('resize'));
+    });
+    expect(mainNav().className).toBe('mfp-nav-rail');
+    expect(where()).toBe('/family/members/m1');
+    expect(within(mainNav()).getByRole('link', { current: 'page' }).textContent).toBe('Família');
+  });
+
+  it('[RF-APP-NAV-004] C03 teclado no navegador: cada destino é um link focável que abre com Enter', async () => {
+    await renderShell('/home');
+    await screen.findByRole('heading', { name: 'Hoje' });
+    for (const link of within(mainNav()).getAllByRole('link')) {
+      expect(link.tagName).toBe('A');
+      expect(link.getAttribute('href')).toBeTruthy();
+      expect(link.getAttribute('tabindex')).not.toBe('-1');
+      link.focus();
+      expect(document.activeElement).toBe(link);
+    }
+  });
+
+  it('[RF-APP-NAV-005] C02 telas raiz com navegação', async () => {
+    for (const path of ['/home', '/menu', '/workouts', '/assistant', '/family']) {
+      await renderShell(path);
+      await screen.findByTestId('where');
+      expect(await screen.findByRole('navigation', { name: 'Navegação principal' })).toBeTruthy();
+      cleanup();
+    }
+  });
+
+  it('[RF-APP-NAV-005] C05 teclado aberto esconde a barra', async () => {
+    const vv = Object.assign(new EventTarget(), { height: 768 });
+    Object.defineProperty(window, 'visualViewport', { configurable: true, value: vv });
+    try {
+      await renderShell('/home');
+      await screen.findByRole('heading', { name: 'Hoje' });
+      expect(mainNav()).toBeTruthy();
+      act(() => {
+        screen.getByRole('textbox', { name: 'Busca' }).focus();
+        vv.height = 400;
+        vv.dispatchEvent(new Event('resize'));
+      });
+      expect(screen.queryByRole('navigation', { name: 'Navegação principal' })).toBeNull();
+    } finally {
+      Object.defineProperty(window, 'visualViewport', { configurable: true, value: undefined });
+    }
+  });
+
+  it('[RF-APP-NAV-006] C02 novidade comum não leva selo', async () => {
+    await renderShell('/home');
+    await screen.findByRole('heading', { name: 'Hoje' });
+    act(() => publishDestinationBadge('nutrition', { count: 0, label: 'cardápio atualizado' }));
+    expect(within(mainNav()).getByRole('link', { name: 'Alimentação' }).textContent).toBe('Alimentação');
+  });
+
+  it('[RF-APP-NAV-007] C07 voltar do navegador leva à seção anterior', async () => {
+    await renderShell('/workouts');
+    const sections = await screen.findByRole('navigation', { name: 'Seções de saúde' });
+    fireEvent.click(within(sections).getByRole('link', { name: 'Objetivos' }));
+    expect(where()).toBe('/goals');
+    fireEvent.click(screen.getByRole('button', { name: 'voltar do navegador' }));
+    expect(where()).toBe('/workouts');
+    expect(within(mainNav()).getByRole('link', { current: 'page' }).textContent).toBe('Saúde');
+  });
+
+  it('[RF-APP-NAV-009] C02 recarregar mantém o lugar', async () => {
+    // Recarregar = abrir de novo o mesmo endereço.
+    await renderShell('/goals');
+    await screen.findByRole('heading', { name: 'Objetivos' });
+    expect(within(mainNav()).getByRole('link', { current: 'page' }).textContent).toBe('Saúde');
+    expect(within(screen.getByRole('navigation', { name: 'Seções de saúde' })).getByRole('link', { current: 'page' }).textContent).toBe('Objetivos');
+  });
+
+  it('[RF-APP-NAV-009] C03 voltar e avançar do navegador', async () => {
+    await renderShell('/family');
+    await screen.findByRole('link', { name: 'Membros' });
+    fireEvent.click(within(mainNav()).getByRole('link', { name: 'Saúde' }));
+    expect(where()).toBe('/workouts');
+    fireEvent.click(screen.getByRole('button', { name: 'voltar do navegador' }));
+    expect(where()).toBe('/family');
+  });
+
+  it('[RF-APP-NAV-010] C03 mais de cinco destinos na barra: quatro e Mais; C05 destino atual dentro de Mais; C06 gaveta mostra todos', () => {
+    const seven = ['home', 'nutrition', 'health', 'assistant', 'family', 'calendar', 'shopping'];
+    const { bar, more, drawer } = arrangeDestinations(seven);
+    expect(bar).toEqual(['home', 'nutrition', 'health', 'assistant']);
+    expect(more).toEqual(['family', 'calendar', 'shopping']);
+    expect(drawer).toEqual(seven);
+    expect(isCurrentInMore(seven, 'calendar')).toBe(true);
+    expect(isCurrentInMore(seven, 'health')).toBe(false);
   });
 });

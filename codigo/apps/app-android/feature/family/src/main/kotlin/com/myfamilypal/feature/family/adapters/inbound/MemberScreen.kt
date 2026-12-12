@@ -98,18 +98,26 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
     // the list on the left with this member selected, and the name as the detail's heading.
     // Your own profile stays a single pane (PerfilAdulto · proprio*), reached from "Seu perfil".
     val wide = familyListDetail() && content != null && !content.own
+    val online by viewModel.online.collectAsStateWithLifecycle()
     FamilyFrame(
+        data = rememberFamilyDataUi(viewModel, hasData = content != null),
         title = if (wide) stringResource(R.string.family_title) else title,
         overline = if (wide) content!!.data.family.name else null,
         large = wide,
         back = !wide,
         side = if (wide) ({ FamilyListPane(content!!.data, selected = memberId) }) else null,
         // The family's rename pencil stays in the TopBar of the list-detail, over any profile (FamiliaAdaptativa).
-        actions = if (wide && content!!.data.viewer.isAdmin) ({ MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.family_rename), onClick = { renamingFamily = true }) }) else null,
+        actions = if (wide && content!!.data.viewer.isAdmin) ({
+            OfflineGuard(online, viewModel::requireOnline) { enabled ->
+                MfpIconButton(MfpGlyphs.Edit, stringResource(R.string.family_rename), onClick = { renamingFamily = true }, enabled = enabled)
+            }
+        }) else null,
         snackbar = snackbar,
         dock = if (wide && content!!.data.viewer.isAdmin) ({
             MfpActionDock(withTabBar = true) {
-                MfpButton(stringResource(R.string.family_add), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true)
+                OfflineGuard(online, viewModel::requireOnline) { enabled ->
+                    MfpButton(stringResource(R.string.family_add), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true, enabled = enabled)
+                }
             }
         }) else if (!wide && content?.member?.status == MemberStatus.Pending && pendingInvite != null) ({
             MfpActionDock {

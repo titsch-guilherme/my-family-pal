@@ -13,3 +13,15 @@ dependencies {
     // TabBar / NavigationRail (MfpNavigationSuite)
     api(libs.androidx.compose.material3.adaptive.navigation.suite)
 }
+
+android {
+    // Testes de UI da navegação (RF-APP-NAV-002, -004, -006) na JVM, com Robolectric
+    testOptions.unitTests.isIncludeAndroidResources = true
+}
+
+dependencies {
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+    testImplementation(libs.robolectric)
+}

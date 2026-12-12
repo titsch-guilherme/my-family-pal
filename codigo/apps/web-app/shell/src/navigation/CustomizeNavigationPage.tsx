@@ -156,13 +156,13 @@ export function CustomizeNavigationPage() {
     >
       <p className="mfp-text-body mfp-text-secondary">{t.navigation.customizeBody}</p>
       {more.length ? <h2 className="mfp-text-overline">{t.navigation.inBar}</h2> : null}
-      <ul className="mfp-list mfp-list--divided" aria-label={more.length ? t.navigation.inBar : t.navigation.customize}>
+      <ul className="mfp-list" aria-label={more.length ? t.navigation.inBar : t.navigation.customize}>
         {bar.map(row)}
       </ul>
       {more.length ? (
         <>
           <h2 className="mfp-text-overline">{t.navigation.inMore}</h2>
-          <ul className="mfp-list mfp-list--divided" aria-label={t.navigation.inMore}>
+          <ul className="mfp-list" aria-label={t.navigation.inMore}>
             {more.map(row)}
           </ul>
         </>

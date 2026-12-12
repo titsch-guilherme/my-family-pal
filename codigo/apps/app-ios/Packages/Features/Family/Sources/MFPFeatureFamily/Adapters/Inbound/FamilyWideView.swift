@@ -70,8 +70,9 @@ struct FamilyWideView: View {
             if isAdding { addLayout } else { listDetail }
         }
         .background(MfpColor.bgApp)
+        .dataStatus(list, hasData: list.state.value != nil)
         .modifier(ToastOverlay(flash: list.flash))
-        .task { await list.refresh() }
+        .task { await list.load() }
         .onChange(of: list.noFamily) { _, none in if none { navigator.go(to: .familyCreate) } }
         // Uma ação no perfil (papel, nome, convite) muda a lista ao lado.
         .onChange(of: selected.flatMap { _ in cache.member?.state }) { _, _ in Task { await list.refresh() } }
@@ -110,7 +111,7 @@ struct FamilyWideView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if list.state.value?.viewer.isAdmin == true {
                 MfpActionDock {
-                    Button { path = [.familyAdd] } label: {
+                    Button { if list.requireOnline() { path = [.familyAdd] } } label: {
                         HStack(spacing: MfpSpace.s2) {
                             StrokeGlyph(MfpGlyph.add, lineWidth: 2.2).frame(width: 20, height: 20).accessibilityHidden(true)
                             Text(T.familyAdd)
@@ -123,7 +124,8 @@ struct FamilyWideView: View {
         // Lápis "Renomear a família" como na Família em coluna (FamiliaAdaptativa, estado `renomear`, 2026-12-11).
         .mfpTopBar(T.familyTitle, overline: list.state.value?.family.name, large: true, back: false) {
             if list.state.value?.viewer.isAdmin == true {
-                MfpIconButton(T.familyRename, glyph: MfpGlyph.edit) { renaming = true }
+                MfpIconButton(T.familyRename, glyph: MfpGlyph.edit) { if list.requireOnline() { renaming = true } }
+                    .opacity(list.isOnline ? 1 : 0.4)
             }
         }
         .nameDialog(T.familyRenameTitle, isPresented: $renaming, initial: list.state.value?.family.name ?? "", help: T.familyRenameHelp) { name in

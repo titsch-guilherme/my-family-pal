@@ -31,6 +31,8 @@ public enum MfpGlyph {
     /// Compartilhar (seta para cima saindo da caixa): Banner "Convite por link" e botão "Compartilhar convite".
     public static let share = "M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"
     public static let none = ""
+    /// Alça de arrastar (seis pontos), como o protótipo de Personalizar navegação.
+    public static let dragHandle = "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"
     public static let info = "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 11v5M12 7.5v.5"
     public static let clock = "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 7v5l3 2"
     public static let lock = "M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3"

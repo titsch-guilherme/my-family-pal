@@ -260,6 +260,14 @@ export const PT_BR = {
   navigation: {
     customize: 'Personalizar navegação',
   },
+  data: {
+    refresh: 'Atualizar',
+    refreshing: 'Atualizando',
+    refreshed: 'Atualizado',
+    offlineShowing: (time: string) => `Sem conexão, mostrando dados de ${time}`,
+    offlinePull: (time: string) => `Sem conexão. Os dados são de ${time}`,
+    offlineAction: 'Sem conexão. Tente quando estiver online',
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -522,5 +530,13 @@ export const EN_US: Texts = {
   },
   navigation: {
     customize: 'Customize navigation',
+  },
+  data: {
+    refresh: 'Refresh',
+    refreshing: 'Refreshing',
+    refreshed: 'Updated',
+    offlineShowing: (time: string) => `Offline, showing data from ${time}`,
+    offlinePull: (time: string) => `Offline. Data is from ${time}`,
+    offlineAction: "Offline. Try again when you're online",
   },
 };

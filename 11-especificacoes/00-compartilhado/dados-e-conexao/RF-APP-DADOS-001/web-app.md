@@ -1,0 +1,178 @@
+---
+id: ESP-RF-APP-DADOS-001-web-app
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-APP-DADOS-001
+componente: web-app
+deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
+afeta: [web-app]
+base: af7809d089d99203
+atualizado: 2026-12-12
+---
+
+# RF-APP-DADOS-001 · web-app — Abrir com o que está guardado e atualizar sozinho
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-APP-DADOS-001](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/historias-de-usuario/README.md#rf-app-dados-001--abrir-com-o-que-está-guardado-e-atualizar-sozinho) · capacidade `dados-e-conexao` · visão do RF: [README](README.md) · fila: [_por-componente/web-app.md](../../_por-componente/web-app.md)
+
+> Como membro, quero que a tela mostre na hora o que eu já tinha visto e se atualize sozinha, para não esperar a rede para ver minhas informações.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-11-r04 (2026-12-11) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | DadosEConexao |
+| Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `@mfp/web-app-dados-e-conexao` (remote) em `codigo/apps/web-app/modules/dados-e-conexao/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `src/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/web-app](../../../../03-arquitetura/02-por-componente/web-app/README.md) · ficha [04-componentes/web-app](../../../../04-componentes/web-app/README.md).
+
+## 3. Contratos
+
+Sem contrato próprio. Matriz: —.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [DadosEConexao](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/README.md) | `guardado`, `atualizando`, `primeiraVez`, `puxando`, `meioDaLista`, `atualizado`, `semConexao`, `puxarSemConexao`, `acaoIndisponivel` | compact, medium, expanded, large | [DadosEConexao.dc.html](../../../../05-design/telas/3-aprovado/compartilhado/DadosEConexao/DadosEConexao.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/web-app.md](../../../00-design-system/ActionDock/web-app.md) | 3-aprovado |
+| Avatar | [Avatar/web-app.md](../../../00-design-system/Avatar/web-app.md) | 3-aprovado |
+| Badge | [Badge/web-app.md](../../../00-design-system/Badge/web-app.md) | 3-aprovado |
+| Banner | [Banner/web-app.md](../../../00-design-system/Banner/web-app.md) | 3-aprovado |
+| Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
+| IconButton | [IconButton/web-app.md](../../../00-design-system/IconButton/web-app.md) | 3-aprovado |
+| ListItem | [ListItem/web-app.md](../../../00-design-system/ListItem/web-app.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
+| ProgressBar | [ProgressBar/web-app.md](../../../00-design-system/ProgressBar/web-app.md) | 3-aprovado |
+| Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
+| TabBar | [TabBar/web-app.md](../../../00-design-system/TabBar/web-app.md) | 3-aprovado |
+| TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
+
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| DadosEConexao | `mfp-action-dock` | `with-tabbar` | `ActionDock` | ✓ |
+| DadosEConexao | `mfp-avatar` | `tone-` | `Avatar` | ✓ |
+| DadosEConexao | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
+| DadosEConexao | `mfp-banner` | `warning` | `Banner` | ✓ |
+| DadosEConexao | `mfp-button` | `lg`, `primary` | `Button` | ✓ |
+| DadosEConexao | `mfp-icon-button` | — | `IconButton` | ✓ |
+| DadosEConexao | `mfp-list-item` | — | `ListItem` | ✓ |
+| DadosEConexao | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| DadosEConexao | `mfp-progress` | `indeterminate` | `ProgressBar` | ✓ |
+| DadosEConexao | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| DadosEConexao | `mfp-spinner` | — | `Spinner` | ✓ |
+| DadosEConexao | `mfp-tab-bar` | — | `TabBar` | ✓ |
+| DadosEConexao | `mfp-top-bar` | `large` | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- DadosEConexao: `.data-pull`: padding 4px 0 0
+- DadosEConexao: `.data-pull__puck`: width 40px · height 40px · border-radius 999px
+- DadosEConexao: `.data-progress-slot`: min-height 4px · margin 0 16px
+- DadosEConexao: `.data-skeleton`: gap 12px
+- DadosEConexao: `.data-skeleton__row`: height 56px · border-radius 12px
+- DadosEConexao: `.data-scrolled .mfp-list`: margin-top -40px
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `dados-guardado` | DadosEConexao `guardado` | compact, large | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-031** (2026-12-12): A navegação principal e os estados de dados e conexão do `00-compartilhado` têm protótipos próprios (`compartilhado/NavegacaoPrincipal` e `compartilhado/DadosEConexao`, aprovados na rodada r05), que são a referência das specs, da implementação e das capturas desses RFs; as telas do módulo 01 continuam aprovadas sem…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-APP-DADOS-001` | **Offline first para exibir:** toda tela com dados do usuário ou da família abre com o que está guardado no aparelho e atualiza em segundo plano. A atualização substitui o conteúdo sem tirar a rolagem do lugar. |
+| `RN-APP-DADOS-002` | No `web-app`, os dados ficam só na memória da aba (nada de saúde guardado no navegador); voltar a uma tela na mesma aba usa esses dados, e recarregar busca de novo. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-DISP-007](../../../../02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0042](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0042-offline-first-para-leitura-online-first-para-acoes.md) (aprovado).
+- **Decisões adiadas a conferir antes de começar** (AGENTS.md §7.2): `REV-006` ADR-0042 (offline first para leitura, online first para ações) e os RFs `RF-APP-DADOS-001`.
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Abrir com o que está guardado | cobre | unidade + UI | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-001.test.tsx` |
+| C02 Primeira vez no aparelho | cobre | unidade + UI | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-001.test.tsx` |
+| C03 Navegador | cobre | unidade + UI | `codigo/apps/web-app/modules/dados-e-conexao/tests/rf-app-dados-001.test.tsx` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-APP-DADOS-001] <título do cenário>`, para `grep -r RF-APP-DADOS-001 codigo/` achar todos.
+
+- **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** [RF-APP-DADOS-001.md](../../../../06-qualidade/validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-001.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-APP-DADOS-001 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 00-compartilhado --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-APP-DADOS-001` | `33dfdbdd9d30a6c8` |
+| Cenário | `Abrir com o que está guardado` | `cc8139db5424ad86` |
+| Cenário | `Navegador` | `ac0053ed22ef10bb` |
+| Cenário | `Primeira vez no aparelho` | `9ad3a79e3102bb82` |
+| RN | `RN-APP-DADOS-001` | `6e5e995beb3f6350` |
+| RN | `RN-APP-DADOS-002` | `a60f50837ce2ae90` |
+| Tela | `compartilhado/DadosEConexao` | `400ab36feeef790b` |
+| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Componente `ActionDock` (novo); Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Banner` (novo); Componente `Button` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `ProgressBar` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `compartilhado/DadosEConexao` (novo) |
+| 2026-12-12 | status a fazer → implementada |  |

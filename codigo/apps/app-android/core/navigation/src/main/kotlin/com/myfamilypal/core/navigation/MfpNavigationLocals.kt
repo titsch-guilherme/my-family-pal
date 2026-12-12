@@ -47,4 +47,12 @@ interface NavigationOrderStore {
     suspend fun save(order: List<String>?)
 }
 
+/**
+ * A ordem é de cada membro (RN-APP-NAV-013): enquanto ela fica só no aparelho (sem o endpoint de preferências do membro),
+ * a sessão encerrada apaga a ordem, para quem entrar depois no mesmo aparelho não herdar a de outro membro (DEC-034).
+ */
+suspend fun NavigationOrderStore.onSessionChange(signedIn: Boolean) {
+    if (!signedIn && order.value != null) save(null)
+}
+
 val LocalNavigationOrderStore = staticCompositionLocalOf<NavigationOrderStore?> { null }

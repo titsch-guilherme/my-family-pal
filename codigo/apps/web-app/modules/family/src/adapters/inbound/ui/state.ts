@@ -1,12 +1,21 @@
 // Screen state over TanStack Query: one query per contract, and `useAction` for commands (invalidates the
 // module's cache now and once more shortly after, because projections are eventually consistent).
 
+import { useSnackbar } from '@mfp/ui';
 import { isHttpError } from '@mfp/web-networking';
 import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
 import { InvalidNameError } from '../../../application/family-use-cases.ts';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
 import type { MyContext } from '../../../domain/family.ts';
+import { t } from './texts.ts';
+
+/** An action tried without connection: nothing was sent and nothing is queued (RN-APP-DADOS-005). */
+export class OfflineError extends Error {
+  constructor() {
+    super('offline');
+  }
+}
 
 export const familyKeys = {
   all: ['family'] as const,
@@ -91,10 +100,16 @@ export function useAction<A extends unknown[], R>(
   onSuccess?: (result: R, client: QueryClient) => void,
 ): Action<A, R> {
   const client = useQueryClient();
+  const snackbar = useSnackbar();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const run = useCallback(
     async (...args: A): Promise<Outcome<R>> => {
+      // RF-APP-DADOS-004: family actions need the connection; offline they say so and nothing is queued.
+      if (typeof navigator !== 'undefined' && !navigator.onLine) {
+        snackbar({ text: t.data.offlineAction });
+        return { ok: false, error: new OfflineError() };
+      }
       setBusy(true);
       setError(null);
       try {
@@ -110,7 +125,7 @@ export function useAction<A extends unknown[], R>(
         setBusy(false);
       }
     },
-    [perform, onSuccess, client],
+    [perform, onSuccess, client, snackbar],
   );
   return { run, busy, error, reset: () => setError(null) };
 }

@@ -3,7 +3,11 @@ package com.myfamilypal.feature.family
 import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.config.Environment
 import com.myfamilypal.core.testing.FakeSessionProvider
+import com.myfamilypal.core.networking.FixedConnectivity
 import com.myfamilypal.feature.family.adapters.inbound.FamilyBaseViewModel
+import com.myfamilypal.feature.family.adapters.inbound.FamilyDataEnvironment
+import com.myfamilypal.feature.family.domain.FamilySnapshot
+import com.myfamilypal.feature.family.domain.FamilySnapshots
 import com.myfamilypal.feature.family.adapters.inbound.FamilyEffect
 import com.myfamilypal.feature.family.adapters.inbound.LeftFamily
 import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway
@@ -23,6 +27,9 @@ class World(user: String = "u-guilherme") {
     val gateway = FakeFamilyGateway(state)
     val useCases = FamilyUseCases(gateway)
     val session = FakeSessionProvider()
+    val connectivity = FixedConnectivity(online = true)
+    val snapshots = MemorySnapshots()
+    val data = FamilyDataEnvironment(connectivity, snapshots) { NOW.toEpochMilli() }
 
     init {
         LeftFamily.name = null
@@ -42,4 +49,12 @@ fun TestScope.effectsOf(vm: FamilyBaseViewModel): List<FamilyEffect> {
     val list = mutableListOf<FamilyEffect>()
     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.effect.collect { list += it } }
     return list
+}
+
+/** Armazenamento do último estado em memória (o Room fica com o teste do adaptador). */
+class MemorySnapshots(var value: FamilySnapshot? = null) : FamilySnapshots {
+    override suspend fun read(): FamilySnapshot? = value
+    override suspend fun write(snapshot: FamilySnapshot) {
+        value = snapshot
+    }
 }

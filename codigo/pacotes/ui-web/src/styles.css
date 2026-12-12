@@ -120,3 +120,11 @@ body,
 .mfp-entry__wordmark { margin: 0; font: 600 44px/.95 var(--mfp-font-display); color: var(--mfp-text-primary); }
 .mfp-entry__hint { margin: 0; text-align: center; }
 @media (min-width: 840px) { .mfp-entry__lockup { gap: var(--mfp-space-4); } .mfp-entry__wordmark { font-size: 56px; } }
+
+/* Data and connection (00-compartilhado/DadosEConexao): the quiet progress bar keeps its 4 px slot so the content
+   does not jump when a refresh starts or ends; the pull puck sits at the top of the list. */
+.mfp-data-progress { min-height: 4px; }
+.mfp-pull { display: flex; flex-direction: column; gap: var(--mfp-space-3); }
+.mfp-pull__indicator { display: flex; justify-content: center; padding-top: 4px; }
+.mfp-pull__puck { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--mfp-radius-full); background: var(--mfp-bg-surface); color: var(--mfp-text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .14); }
+.mfp-pull__arrow { width: 1.15em; height: 1.15em; box-sizing: border-box; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; }

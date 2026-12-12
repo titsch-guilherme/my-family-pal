@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dados e conexão</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+.data-pull { display: flex; justify-content: center; padding: 4px 0 0; }
+.data-pull__puck { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--mfp-radius-full); background: var(--mfp-bg-surface); color: var(--mfp-text-primary); box-shadow: 0 2px 8px rgba(0,0,0,.14); }
+.data-progress-slot { min-height: 4px; margin: 0 16px; }
+.data-skeleton { display: flex; flex-direction: column; gap: var(--mfp-space-3); }
+.data-skeleton__row { height: 56px; border-radius: var(--mfp-radius-md); background: var(--mfp-bg-subtle); }
+.data-scrolled .data-intro { display: none; }
+.data-scrolled .mfp-list { margin-top: -40px; }
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="#" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="#" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main">
+      <header class="mfp-top-bar mfp-top-bar--large">
+        <div class="mfp-top-bar__titles">
+          <p class="mfp-top-bar__overline">Família de Guilherme</p>
+          <h1 class="mfp-top-bar__title">Família</h1>
+        </div>
+        <div class="mfp-top-bar__actions">
+          <sc-if value="{{showRefreshButton}}">
+            <button type="button" class="mfp-icon-button" aria-label="Atualizar" aria-disabled="{{refreshBusy}}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg>
+            </button>
+          </sc-if>
+          <button type="button" class="mfp-icon-button" aria-label="Renomear a família" aria-disabled="{{offline}}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+          </button>
+        </div>
+      </header>
+      <div class="data-progress-slot">
+        <sc-if value="{{showProgress}}">
+          <div class="mfp-progress mfp-progress--indeterminate" role="progressbar" aria-label="{{progressLabel}}"><div class="mfp-progress__fill"></div></div>
+        </sc-if>
+      </div>
+
+      <main class="{{bodyClass}}"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-3)">
+        <sc-if value="{{isPulling}}">
+          <div class="data-pull" role="status" aria-label="Atualizando"><span class="data-pull__puck"><span class="mfp-spinner" aria-hidden="true"></span></span></div>
+        </sc-if>
+        <sc-if value="{{showOfflineBanner}}">
+          <section class="mfp-banner mfp-banner--warning" role="status">
+            <svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 9.5-2.4M8.5 15.5a5 5 0 0 1 4-1.4M12 19h.01M3 3l18 18"></path></svg>
+            <div class="mfp-banner__content">
+              <p class="mfp-banner__body">Sem conexão, mostrando dados de {{savedAt}}</p>
+            </div>
+          </section>
+        </sc-if>
+        <sc-if value="{{isFirstLoad}}">
+          <div class="data-skeleton" aria-hidden="true">
+            <div class="data-skeleton__row"></div><div class="data-skeleton__row"></div><div class="data-skeleton__row"></div><div class="data-skeleton__row"></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{hasList}}">
+          <p class="mfp-text-body-sm mfp-text-secondary data-intro">Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.</p>
+          <ul class="mfp-list" aria-label="Membros da família">
+            <sc-for list="{{members}}" as="m">
+              <li><a class="mfp-list-item" href="#">
+                <span class="mfp-list-item__leading"><span class="{{m.avatar}}" aria-hidden="true">{{m.init}}</span></span>
+                <span class="mfp-list-item__content"><span class="mfp-list-item__title">{{m.name}}</span><span class="mfp-list-item__meta">{{m.meta}}</span></span>
+                <span class="mfp-list-item__trailing"><span class="{{m.badge}}">{{m.chip}}</span></span>
+              </a></li>
+            </sc-for>
+          </ul>
+        </sc-if>
+      </div></main>
+
+      <div class="mfp-action-dock mfp-action-dock--with-tabbar" role="group" aria-label="Ação principal">
+        <button type="button" class="mfp-button mfp-button--primary mfp-button--lg" aria-disabled="{{offline}}">
+          <svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          Adicionar membro
+        </button>
+      </div>
+      <nav class="mfp-tab-bar" aria-label="Navegação principal">
+        <sc-for list="{{tabs}}" as="t">
+          <a class="mfp-tab-bar__item" href="#" aria-current="{{t.current}}" data-module="{{t.module}}">
+            <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+            <span>{{t.label}}</span>
+          </a>
+        </sc-for>
+      </nav>
+    </div>
+   </div>
+    <sc-if value="{{snack}}">
+      <div class="proto-snackbar" style="bottom:156px">
+        <div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">{{snack}}</p></div>
+      </div>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const state = st.state || q.get('state') || 'guardado';
+    const defs = [
+      ['guardado', 'Abre na hora com o que está guardado (com conexão)'],
+      ['atualizando', 'Atualizando em segundo plano: só o indicador no topo'],
+      ['primeiraVez', 'Primeira vez no aparelho: carregando'],
+      ['puxando', 'Puxar para atualizar (indicador no topo da lista)'],
+      ['meioDaLista', 'Rolou até o meio: arrastar só rola'],
+      ['atualizado', 'Atualização concluída (leitor de tela ouve "Atualizado")'],
+      ['semConexao', 'Sem conexão: dados guardados com o aviso'],
+      ['puxarSemConexao', 'Puxar sem conexão'],
+      ['acaoIndisponivel', 'Sem conexão: tocar em "Adicionar membro"']
+    ];
+
+    const tabs = [
+      { id: 'home', label: 'Início', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
+      { id: 'health', label: 'Saúde', module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
+      { id: 'family', label: 'Família', module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, current: t.id === 'family' ? 'page' : 'false' }));
+
+    const ok = { badge: 'mfp-badge mfp-badge--success', chip: 'Ativo' };
+    const wait = { badge: 'mfp-badge mfp-badge--warning', chip: 'Pendente' };
+    const kid = { badge: 'mfp-badge mfp-badge--info', chip: 'Dependente' };
+    const av = (n) => 'mfp-avatar mfp-avatar--tone-' + n;
+    const members = [
+      { init: 'G', avatar: av(1), name: 'Guilherme (você)', meta: 'Conta Google · Administrador', ...ok },
+      { init: 'M', avatar: av(2), name: 'Marina', meta: 'Conta Google · Membro', ...ok },
+      { init: 'P', avatar: av(3), name: 'Pedro', meta: 'Convite compartilhado · aguardando', ...wait },
+      { init: 'A', avatar: av(2), name: 'Ana', meta: 'Convite expirado · gere um novo', ...wait },
+      { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você', ...kid }
+    ];
+
+    const offline = ['semConexao', 'puxarSemConexao', 'acaoIndisponivel'].includes(state);
+    const isFirstLoad = state === 'primeiraVez';
+    const wide = size === 'expanded' || size === 'large';
+    const isPulling = state === 'puxando';
+    const savedAt = '14:32';
+    const snacks = {
+      puxarSemConexao: 'Sem conexão. Os dados são de ' + savedAt,
+      acaoIndisponivel: 'Sem conexão. Tente quando estiver online'
+    };
+    const tbc = '';
+
+    return {
+      theme, themes, size, sizes, state,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc,
+      tabs, members, savedAt,
+      offline: offline ? 'true' : 'false',
+      showOfflineBanner: offline,
+      refreshBusy: (state === 'atualizando' || isPulling || isFirstLoad) ? 'true' : 'false',
+      showRefreshButton: wide,
+      showProgress: state === 'atualizando' || isFirstLoad || (isPulling && wide),
+      progressLabel: isFirstLoad ? 'Carregando membros' : 'Atualizando',
+      isPulling: isPulling && !wide,
+      isFirstLoad,
+      hasList: !isFirstLoad,
+      bodyClass: 'mfp-screen__body proto-shell__body' + (state === 'meioDaLista' ? ' data-scrolled' : ''),
+      snack: snacks[state] || ''
+    };
+  }
+}
+</script>
+</body>
+</html>

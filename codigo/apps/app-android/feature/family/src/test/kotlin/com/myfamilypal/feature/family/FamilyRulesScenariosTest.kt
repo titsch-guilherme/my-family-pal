@@ -60,8 +60,8 @@ class FamilyRulesScenariosTest {
     fun `(RF-IDF-AUTH-003) C02 a mesma conta em outro dispositivo vê a mesma família e os mesmos dados`() = runTest(main.dispatcher) {
         val w = World("u-marina")
         // Dois aparelhos: cada um com o próprio adaptador e a própria sessão, o mesmo usuário no serviço.
-        val phone = FamilyViewModel(FamilyUseCases(FakeFamilyGateway(w.state)))
-        val tablet = FamilyViewModel(FamilyUseCases(FakeFamilyGateway(w.state)))
+        val phone = FamilyViewModel(FamilyUseCases(FakeFamilyGateway(w.state)), w.data)
+        val tablet = FamilyViewModel(FamilyUseCases(FakeFamilyGateway(w.state)), w.data)
         advanceUntilIdle()
         assertEquals("u-marina", ready(phone).context.userId)
         assertEquals(ready(phone).context.userId, ready(tablet).context.userId)
@@ -73,7 +73,7 @@ class FamilyRulesScenariosTest {
     @Test
     fun `(RF-IDF-AUTH-008) C02 sair da conta não é sair da família - ao entrar de novo continua membro com o mesmo papel`() = runTest(main.dispatcher) {
         val w = World()
-        val profile = MemberViewModel(w.useCases, w.session)
+        val profile = MemberViewModel(w.useCases, w.session, w.data)
         profile.load("m-guilherme")
         advanceUntilIdle()
         profile.signOut()
@@ -82,7 +82,7 @@ class FamilyRulesScenariosTest {
         assertNull(w.session.session.value)
         assertEquals("f-1", w.state.users.getValue("u-guilherme").familyId)
         w.session.signIn()
-        val again = FamilyViewModel(w.useCases)
+        val again = FamilyViewModel(w.useCases, w.data)
         advanceUntilIdle()
         val data = ready(again)
         assertEquals("f-1", data.viewer.familyId)
@@ -96,9 +96,9 @@ class FamilyRulesScenariosTest {
     @Test
     fun `(RF-IDF-MEMBRO-005) C01 o dependente vê o próprio perfil e não os dados de outros membros`() = runTest(main.dispatcher) {
         val w = liaSignedIn()
-        val family = FamilyViewModel(w.useCases)
-        val own = MemberViewModel(w.useCases, w.session).apply { load("m-lia1") }
-        val other = MemberViewModel(w.useCases, w.session).apply { load("m-marina1") }
+        val family = FamilyViewModel(w.useCases, w.data)
+        val own = MemberViewModel(w.useCases, w.session, w.data).apply { load("m-lia1") }
+        val other = MemberViewModel(w.useCases, w.session, w.data).apply { load("m-marina1") }
         advanceUntilIdle()
         val data = ready(family)
         assertTrue(data.viewer.isDependent)
@@ -112,7 +112,7 @@ class FamilyRulesScenariosTest {
     @Test
     fun `(RF-IDF-MEMBRO-005) C02 o dependente altera o próprio perfil, mas não convida, adiciona, remove nem sai da família`() = runTest(main.dispatcher) {
         val w = liaSignedIn()
-        val own = MemberViewModel(w.useCases, w.session).apply { load("m-lia1") }
+        val own = MemberViewModel(w.useCases, w.session, w.data).apply { load("m-lia1") }
         advanceUntilIdle()
         var done = false
         own.rename("Lia M.") { done = true }
@@ -135,7 +135,7 @@ class FamilyRulesScenariosTest {
         val w = liaSignedIn()
         assertIs<MfpResult.Success<Unit>>(w.useCases.rename("f-1", "m-lia1", "Lia M."))
         w.state.currentUserId = "u-guilherme"
-        val guardian = MemberViewModel(w.useCases, w.session).apply { load("m-lia1") }
+        val guardian = MemberViewModel(w.useCases, w.session, w.data).apply { load("m-lia1") }
         advanceUntilIdle()
         val c = content(guardian)
         assertEquals("Lia M.", c.member.displayName)
@@ -166,7 +166,7 @@ class FamilyRulesScenariosTest {
         val w = World()
         val later = World.NOW.plus(Duration.ofDays(365L * 20))
         w.state.now = { later }
-        val vm = FamilyViewModel(w.useCases)
+        val vm = FamilyViewModel(w.useCases, w.data)
         advanceUntilIdle()
         assertEquals(MemberKind.Dependent, ready(vm).members.first { it.memberId == "m-lia1" }.kind)
         assertEquals(MemberKind.Dependent, w.member("m-lia1")?.kind)
@@ -189,7 +189,7 @@ class FamilyRulesScenariosTest {
         assertEquals(MemberRole.Member, w.member("m-marina1")?.role)
         assertEquals("Guilherme", w.member("m-guilherme")?.displayName)
         // Na interface, a recusa vira o aviso de erro da ação.
-        val vm = MemberViewModel(w.useCases, w.session).apply { load("m-guilherme") }
+        val vm = MemberViewModel(w.useCases, w.session, w.data).apply { load("m-guilherme") }
         advanceUntilIdle()
         vm.remove()
         advanceUntilIdle()
@@ -230,7 +230,7 @@ class FamilyRulesScenariosTest {
         // A folha foi fechada sem destino: nada mais acontece no app.
         val rafa = w.family().members.single { it.displayName == "Rafa" }
         assertEquals(MemberStatus.Pending, rafa.status)
-        val profile = MemberViewModel(w.useCases, w.session)
+        val profile = MemberViewModel(w.useCases, w.session, w.data)
         val effects = effectsOf(profile)
         profile.load(rafa.memberId)
         advanceUntilIdle()
@@ -311,7 +311,7 @@ class FamilyRulesScenariosTest {
     fun `(RF-IDF-FAMILIA-005) C01 rebaixar outro administrador`() = runTest(main.dispatcher) {
         val w = World()
         w.member("m-marina1")!!.role = MemberRole.Admin
-        val vm = MemberViewModel(w.useCases, w.session).apply { load("m-marina1") }
+        val vm = MemberViewModel(w.useCases, w.session, w.data).apply { load("m-marina1") }
         advanceUntilIdle()
         assertEquals(MemberRole.Admin, content(vm).member.role)
         vm.changeRole(MemberRole.Member)
@@ -325,7 +325,7 @@ class FamilyRulesScenariosTest {
     fun `(RF-IDF-FAMILIA-006) C03 com dois administradores, um remove o outro`() = runTest(main.dispatcher) {
         val w = World()
         w.member("m-marina1")!!.role = MemberRole.Admin
-        val vm = MemberViewModel(w.useCases, w.session).apply { load("m-marina1") }
+        val vm = MemberViewModel(w.useCases, w.session, w.data).apply { load("m-marina1") }
         val effects = effectsOf(vm)
         advanceUntilIdle()
         vm.remove()

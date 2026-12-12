@@ -50,7 +50,22 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlinx.coroutines.delay
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.Flow
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.testTag
+import com.myfamilypal.core.designsystem.components.MfpProgressBar
+import java.util.Date
 
 // Peças compartilhadas pelas telas de família: efeitos, moldura, diálogos de nome e de confirmação.
 
@@ -70,6 +85,7 @@ internal fun CollectEffects(effects: Flow<FamilyEffect>, snackbar: SnackbarHostS
         Message.DependentCreated to R.string.add_dependent_created,
         Message.DependentRemoved to R.string.dependent_removed,
         Message.InviteCancelled to R.string.pending_cancelled,
+        Message.OfflineAction to R.string.data_offline_action,
     ).mapValues { stringResource(it.value, messageArg()) }
     val chooser = stringResource(R.string.share_chooser)
     LaunchedEffect(effects) {
@@ -78,6 +94,7 @@ internal fun CollectEffects(effects: Flow<FamilyEffect>, snackbar: SnackbarHostS
                 is FamilyEffect.Navigate -> if (effect.replace) navigator.replace(effect.route) else navigator.navigate(effect.route)
                 FamilyEffect.Back -> navigator.back()
                 is FamilyEffect.Snackbar -> snackbar.showSnackbar(texts.getValue(effect.message))
+                is FamilyEffect.OfflinePull -> snackbar.showSnackbar(context.getString(R.string.data_offline_pull, dataTime(context, effect.savedAt)))
                 is FamilyEffect.Share -> if (effect.url == null) {
                     onShareUnknown()
                 } else {
@@ -109,6 +126,8 @@ internal fun FamilyFrame(
     maxWidth: Dp = 720.dp,
     /** List-detail from 840 dp (FamiliaAdaptativa): the 360 dp family list beside [content], 24 apart. */
     side: (@Composable ColumnScope.() -> Unit)? = null,
+    /** Dados e conexão (RF-APP-DADOS-001 a -003): puxar para atualizar, indicador discreto e aviso sem conexão. */
+    data: FamilyDataUi? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -128,7 +147,8 @@ internal fun FamilyFrame(
         bottomBar = { dock?.invoke() },
         snackbarHost = { MfpSnackbarHost(snackbar) },
     ) { padding ->
-        BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
+        DataFrame(data, Modifier.fillMaxSize().padding(padding)) {
+        BoxWithConstraints(Modifier.fillMaxSize()) {
             val margin = if (mfpCompactWindow()) 16.dp else 24.dp
             if (side != null) {
                 // mfp-list-detail: list 360, gap 24, detail fills the rest; each pane scrolls on its own.
@@ -149,8 +169,87 @@ internal fun FamilyFrame(
                 Column(Modifier.widthIn(max = maxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap), content = content)
             }
         }
+        }
     }
 }
+
+/** Estado de dados e conexão de uma tela da família, já em texto. */
+internal class FamilyDataUi(
+    val refreshing: Boolean,
+    /** "Sem conexão, mostrando dados de 14:32" quando offline com dados na tela; `null` com conexão. */
+    val offlineText: String?,
+    val refreshLabel: String,
+    val refreshingLabel: String,
+    val refreshedLabel: String,
+    val refreshedTick: Int,
+    val onRefresh: () -> Unit,
+)
+
+/** Hora dos dados guardados, no formato do aparelho (14:32 ou 2:32 PM). */
+internal fun dataTime(context: android.content.Context, savedAt: Long?): String =
+    savedAt?.let { android.text.format.DateFormat.getTimeFormat(context).format(Date(it)) } ?: ""
+
+@Composable
+internal fun rememberFamilyDataUi(vm: FamilyBaseViewModel, hasData: Boolean): FamilyDataUi {
+    val context = LocalContext.current
+    val online by vm.online.collectAsStateWithLifecycle()
+    val refreshing by vm.refreshing.collectAsStateWithLifecycle()
+    val savedAt by vm.savedAt.collectAsStateWithLifecycle()
+    val tick by vm.refreshed.collectAsStateWithLifecycle()
+    return FamilyDataUi(
+        refreshing = refreshing,
+        offlineText = if (!online && hasData) stringResource(R.string.data_offline_showing, dataTime(context, savedAt)) else null,
+        refreshLabel = stringResource(R.string.data_refresh),
+        refreshingLabel = stringResource(R.string.data_refreshing),
+        refreshedLabel = stringResource(R.string.data_refreshed),
+        refreshedTick = tick,
+        onRefresh = vm::userRefresh,
+    )
+}
+
+/**
+ * Puxar para atualizar no topo do conteúdo, com a ação "Atualizar" para leitores de tela; acima do conteúdo, a faixa
+ * de 4 dp do indicador discreto e o aviso sem conexão; "Atualizado" anunciado ao terminar (protótipo DadosEConexao).
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun DataFrame(data: FamilyDataUi?, modifier: Modifier, content: @Composable () -> Unit) {
+    if (data == null) return Box(modifier) { content() }
+    var announce by remember { mutableStateOf(false) }
+    LaunchedEffect(data.refreshedTick) {
+        if (data.refreshedTick > 0) {
+            announce = true
+            delay(3_000)
+            announce = false
+        }
+    }
+    Column(modifier) {
+        Box(Modifier.fillMaxWidth().height(4.dp).testTag(DATA_PROGRESS_TAG)) {
+            if (data.refreshing) MfpProgressBar(data.refreshingLabel, Modifier.fillMaxWidth())
+        }
+        data.offlineText?.let { MfpBanner(it, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), tone = MfpTone.Warning) }
+        if (announce) Text(data.refreshedLabel, Modifier.semantics { liveRegion = LiveRegionMode.Polite }.height(0.dp))
+        PullToRefreshBox(
+            isRefreshing = data.refreshing,
+            onRefresh = data.onRefresh,
+            modifier = Modifier.weight(1f).fillMaxWidth().semantics {
+                customActions = listOf(CustomAccessibilityAction(data.refreshLabel) { data.onRefresh(); true })
+            },
+        ) { content() }
+    }
+}
+
+/** Ação que muda dados da família, sem conexão: aparece indisponível e, ao tocar, explica (RF-APP-DADOS-004 C01). */
+@Composable
+internal fun OfflineGuard(online: Boolean, onBlocked: () -> Unit, content: @Composable (enabled: Boolean) -> Unit) {
+    Box {
+        content(online)
+        // The disabled control takes no touch: a layer over it explains why (prototype: aria-disabled + Snackbar).
+        if (!online) Box(Modifier.matchParentSize().clickable(onClick = onBlocked))
+    }
+}
+
+internal const val DATA_PROGRESS_TAG = "mfp-data-progress"
 
 @Composable
 internal fun errorText(error: MfpError?): String? = when {

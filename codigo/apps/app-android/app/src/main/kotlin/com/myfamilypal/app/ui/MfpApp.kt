@@ -42,6 +42,7 @@ import com.myfamilypal.core.navigation.MfpLaunch
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.core.navigation.NavigationOrderStore
+import com.myfamilypal.core.navigation.onSessionChange
 import kotlinx.coroutines.flow.MutableStateFlow
 
 private val moreIcon = mfpStrokeIcon("More", MfpNavGlyphs.MORE, 1.8f)
@@ -80,6 +81,7 @@ fun MfpApp(
     // Sessão encerrada (sair, excluir conta, token inválido): volta à introdução, exceto na tela de convite.
     LaunchedEffect(signedIn) {
         MfpLaunch.afterSessionChange(signedIn, nav.top)?.let(nav::reset)
+        navigationOrderStore?.onSessionChange(signedIn)
     }
 
     // Deep link (ex.: /invite/{token}) entra por cima da pilha atual.
@@ -135,12 +137,12 @@ fun MfpApp(
     // RN-APP-NAV-006: fluxos de entrada sem navegação; barra só nas telas raiz e escondida com o teclado aberto.
     MfpNavigationSuite(
         destinations = barItems,
-        selected = if (current in arranged.more) MoreKey else current,
+        selected = MfpDestination.barCurrent(current, order) ?: MoreKey,
         onSelect = { destination ->
             if (destination.key == MoreKey) moreOpen = true else nav.select(destination.key as MfpDestination)
         },
         visible = !nav.inEntryFlow,
-        showTabBar = MfpDestination.isRoot(top) && !WindowInsets.isImeVisible,
+        showTabBar = nav.showsTabBar(imeVisible = WindowInsets.isImeVisible),
         drawerDestinations = drawerItems,
         drawerSelected = current,
     ) {

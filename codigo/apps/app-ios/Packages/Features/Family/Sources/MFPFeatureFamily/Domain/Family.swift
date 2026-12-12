@@ -3,31 +3,31 @@ import Foundation
 // Modelo de leitura do servico-identidade-familia e as regras que as telas usam para decidir o que mostrar.
 // O serviço continua sendo a autoridade (RN-IDF-MEMBRO-012): toda ação é verificada de novo lá.
 
-public enum MemberKind: Sendable, Equatable { case adult, dependent }
-public enum MemberRole: Sendable, Equatable { case admin, member }
-public enum MemberStatus: Sendable, Equatable { case pending, active }
-public enum InviteType: Sendable, Equatable { case join, link }
-public enum InviteState: Sendable, Equatable { case open, expired }
+public enum MemberKind: Sendable, Equatable, Codable { case adult, dependent }
+public enum MemberRole: Sendable, Equatable, Codable { case admin, member }
+public enum MemberStatus: Sendable, Equatable, Codable { case pending, active }
+public enum InviteType: Sendable, Equatable, Codable { case join, link }
+public enum InviteState: Sendable, Equatable, Codable { case open, expired }
 
-public struct ContextFamily: Equatable, Sendable {
+public struct ContextFamily: Equatable, Sendable, Codable {
     public let familyId: String, name: String, memberId: String, kind: MemberKind, role: MemberRole?
     public init(familyId: String, name: String, memberId: String, kind: MemberKind, role: MemberRole?) {
         self.familyId = familyId; self.name = name; self.memberId = memberId; self.kind = kind; self.role = role
     }
 }
 
-public struct MyContext: Equatable, Sendable {
+public struct MyContext: Equatable, Sendable, Codable {
     public let userId: String, displayName: String, family: ContextFamily?
     public init(userId: String, displayName: String, family: ContextFamily?) {
         self.userId = userId; self.displayName = displayName; self.family = family
     }
 }
 
-public struct FamilySummary: Equatable, Sendable {
+public struct FamilySummary: Equatable, Sendable, Codable {
     public let familyId: String, name: String, adminMemberIds: [String], activeMemberCount: Int
 }
 
-public struct MemberItem: Equatable, Sendable, Identifiable {
+public struct MemberItem: Equatable, Sendable, Identifiable, Codable {
     public let memberId: String, displayName: String, kind: MemberKind, role: MemberRole?, status: MemberStatus
     public let hasLinkedAccount: Bool, isGuardianOf: Bool
     public var id: String { memberId }
@@ -38,11 +38,11 @@ public struct MemberItem: Equatable, Sendable, Identifiable {
     }
 }
 
-public struct MemberProfile: Equatable, Sendable {
+public struct MemberProfile: Equatable, Sendable, Codable {
     public let member: MemberItem, email: String?
 }
 
-public struct PendingInvite: Equatable, Sendable {
+public struct PendingInvite: Equatable, Sendable, Codable {
     public let inviteId: String, type: InviteType, targetMemberId: String, invitedName: String, state: InviteState, expiresAt: Date
 }
 
@@ -56,7 +56,7 @@ public struct InviteLink: Equatable, Sendable {
 }
 
 /// Quem está olhando a tela (papel e se é dependente).
-public struct Viewer: Equatable, Sendable {
+public struct Viewer: Equatable, Sendable, Codable {
     public let familyId: String, memberId: String, isAdmin: Bool, isDependent: Bool
 }
 

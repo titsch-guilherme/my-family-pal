@@ -1,0 +1,438 @@
+{
+  "modulo": "00-compartilhado",
+  "capturas": [
+    {
+      "arquivo": "and-dados-guardado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
+      "roteiro": "dados-guardado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:28:29",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-dados-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "DadosEConexao",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
+      "roteiro": "dados-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:28:29",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-nav-barra-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
+      "roteiro": "nav-barra",
+      "dados": "app com adaptadores simulados",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:28:29",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-nav-mais-personalizar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "perfilPreferencias",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
+      "roteiro": "nav-mais-personalizar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:28:29",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-nav-personalizar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "roteiro": "nav-personalizar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:28:29",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "and-nav-tela-interna-compact.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
+      "rfs": [
+        "RF-APP-NAV-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tela interna no celular: sem a barra de navegação",
+      "roteiro": "nav-tela-interna",
+      "dados": "app com adaptadores simulados",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:28:29",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-dados-guardado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
+      "roteiro": "dados-guardado",
+      "dados": "app com adaptadores simulados",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:30:52",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-nav-barra-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
+      "roteiro": "nav-barra",
+      "dados": "app com adaptadores simulados",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:30:52",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-nav-mais-personalizar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "perfilPreferencias",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
+      "roteiro": "nav-mais-personalizar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:30:52",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-nav-personalizar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "roteiro": "nav-personalizar",
+      "dados": "app com adaptadores simulados",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:30:52",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "ios-nav-tela-interna-compact.png",
+      "tipo": "imagem",
+      "plataforma": "ios",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
+      "rfs": [
+        "RF-APP-NAV-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tela interna no celular: sem a barra de navegação",
+      "roteiro": "nav-tela-interna",
+      "dados": "app com adaptadores simulados",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:30:52",
+      "origem": "maestro"
+    },
+    {
+      "arquivo": "web-dados-guardado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
+      "roteiro": "dados-guardado",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-dados-guardado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
+      "roteiro": "dados-guardado",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:26",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-dados-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "DadosEConexao",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
+      "roteiro": "dados-sem-conexao",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:29",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-barra-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
+      "roteiro": "nav-barra",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:09",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-gaveta-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Gaveta em tela larga",
+      "roteiro": "nav-gaveta",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:13",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-gaveta-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Gaveta em tela larga",
+      "roteiro": "nav-gaveta",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-mais-personalizar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "NavegacaoPrincipal",
+      "estado": "perfilPreferencias",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
+      "roteiro": "nav-mais-personalizar",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:22",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-personalizar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "roteiro": "nav-personalizar",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:18",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-personalizar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "roteiro": "nav-personalizar",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-rail-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Rail na largura média (foldable, tablet em retrato)",
+      "roteiro": "nav-rail",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:11",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-tela-interna-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
+      "rfs": [
+        "RF-APP-NAV-005"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tela interna no celular: sem a barra de navegação",
+      "roteiro": "nav-tela-interna",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "8fde0911",
+      "capturado_em": "2026-12-12T01:26:17",
+      "origem": "playwright"
+    }
+  ],
+  "atualizado": "2026-12-12T01:30:52"
+}

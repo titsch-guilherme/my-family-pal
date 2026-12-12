@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Navegação principal</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+.nav-sections { display: flex; flex-direction: column; gap: 2px; padding-inline-start: 44px; }
+.nav-sections a { display: block; padding: 8px 12px; border-radius: var(--mfp-radius-full); color: var(--mfp-text-secondary); text-decoration: none; font: 500 14px/1.3 var(--mfp-font-sans); }
+.nav-sections a[aria-current="page"] { color: var(--mfp-text-primary); background: var(--mfp-surface-sunken, rgba(0,0,0,.05)); }
+.nav-reorder { display: flex; align-items: center; gap: 4px; }
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{railTabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="#" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-nav-rail__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+          <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{drawerTabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="#" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-nav-rail__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+          <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
+        </a>
+        <sc-if value="{{t.sections}}">
+          <div class="nav-sections" role="list" aria-label="Seções de saúde">
+            <sc-for list="{{t.sections}}" as="s"><a href="#" role="listitem" aria-current="{{s.current}}">{{s.label}}</a></sc-for>
+          </div>
+        </sc-if>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main">
+      <header class="{{topBarClass}}">
+        <sc-if value="{{hasBack}}">
+          <a class="mfp-icon-button mfp-icon-button--outline" href="#" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>
+        </sc-if>
+        <div class="mfp-top-bar__titles">
+          <sc-if value="{{overline}}"><p class="mfp-top-bar__overline">{{overline}}</p></sc-if>
+          <h1 class="mfp-top-bar__title">{{title}}</h1>
+        </div>
+      </header>
+
+      <main class="mfp-screen__body proto-shell__body"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-3)">
+        <sc-if value="{{isFamily}}">
+          <ul class="mfp-list" aria-label="Membros da família">
+            <sc-for list="{{members}}" as="m">
+              <li><a class="mfp-list-item" href="#">
+                <span class="mfp-list-item__leading"><span class="{{m.avatar}}" aria-hidden="true">{{m.init}}</span></span>
+                <span class="mfp-list-item__content"><span class="mfp-list-item__title">{{m.name}}</span><span class="mfp-list-item__meta">{{m.meta}}</span></span>
+                <span class="mfp-list-item__trailing"><span class="{{m.badge}}">{{m.chip}}</span></span>
+              </a></li>
+            </sc-for>
+          </ul>
+        </sc-if>
+
+        <sc-if value="{{isSections}}">
+          <div class="mfp-segmented" role="tablist" aria-label="Seções de saúde">
+            <sc-for list="{{sections}}" as="s"><button type="button" class="mfp-segmented__item" role="tab" aria-selected="{{s.current}}" aria-pressed="{{s.current}}">{{s.label}}</button></sc-for>
+          </div>
+          <ul class="mfp-list" aria-label="Treinos do plano">
+            <sc-for list="{{workouts}}" as="w">
+              <li><a class="mfp-list-item" href="#">
+                <span class="mfp-list-item__leading"><span class="mfp-list-item__icon mfp-list-item__icon--saude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"></path></svg></span></span>
+                <span class="mfp-list-item__content"><span class="mfp-list-item__title">{{w.name}}</span><span class="mfp-list-item__meta">{{w.meta}}</span></span>
+              </a></li>
+            </sc-for>
+          </ul>
+        </sc-if>
+
+        <sc-if value="{{isPrefs}}">
+          <ul class="mfp-list" aria-label="Preferências">
+            <li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__overline">Idioma</span><span class="mfp-list-item__title">Português (Brasil)</span></span></div></li>
+            <li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__overline">Tema</span><span class="mfp-list-item__title">Sistema</span></span></div></li>
+            <li><a class="mfp-list-item" href="#"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span><span class="mfp-list-item__meta">Ordem dos destinos na barra</span></span><span class="mfp-list-item__chevron" aria-hidden="true">›</span></a></li>
+          </ul>
+        </sc-if>
+
+        <sc-if value="{{isInternal}}">
+          <ul class="mfp-list" aria-label="Dados do membro">
+            <li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__overline">Nome</span><span class="mfp-list-item__title">Marina</span></span></div></li>
+            <li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__overline">Papel</span><span class="mfp-list-item__title">Membro</span></span></div></li>
+            <li><div class="mfp-list-item"><span class="mfp-list-item__content"><span class="mfp-list-item__overline">Conta</span><span class="mfp-list-item__title">Conta Google</span></span></div></li>
+          </ul>
+        </sc-if>
+
+        <sc-if value="{{isCustomize}}">
+          <p class="mfp-text-body-sm mfp-text-secondary">Arraste para mudar a ordem. O Início fica sempre em primeiro.</p>
+          <ul class="mfp-list" aria-label="Ordem dos destinos">
+            <sc-for list="{{order}}" as="o">
+              <li><div class="mfp-list-item">
+                <span class="mfp-list-item__leading"><span class="{{o.iconClass}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg></span></span>
+                <span class="mfp-list-item__content"><span class="mfp-list-item__title">{{o.label}}</span><sc-if value="{{o.meta}}"><span class="mfp-list-item__meta">{{o.meta}}</span></sc-if></span>
+                <sc-if value="{{o.movable}}">
+                  <span class="mfp-list-item__trailing nav-reorder">
+                    <button type="button" class="mfp-icon-button" aria-label="{{o.upLabel}}" disabled="{{o.firstMovable}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+                    <button type="button" class="mfp-icon-button" aria-label="{{o.downLabel}}" disabled="{{o.last}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"></path></svg></button>
+                    <span class="mfp-icon-button" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"></path></svg></span>
+                  </span>
+                </sc-if>
+              </div></li>
+            </sc-for>
+          </ul>
+          <div><button type="button" class="mfp-button mfp-button--secondary" disabled="{{isDefaultOrder}}">Restaurar padrão</button></div>
+        </sc-if>
+      </div></main>
+
+      <sc-if value="{{isCustomize}}">
+        <div class="mfp-action-dock" role="group" aria-label="Ação principal">
+          <button type="button" class="mfp-button mfp-button--primary mfp-button--lg" disabled="{{isDefaultOrder}}">Salvar</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{showTabBar}}">
+        <nav class="mfp-tab-bar" aria-label="Navegação principal">
+          <sc-for list="{{barTabs}}" as="t">
+            <a class="mfp-tab-bar__item" href="#" aria-current="{{t.current}}" data-module="{{t.module}}">
+              <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-tab-bar__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+              <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
+            </a>
+          </sc-for>
+        </nav>
+      </sc-if>
+    </div>
+   </div>
+
+    <sc-if value="{{isMoreOpen}}">
+      <div class="proto-overlay" style="align-items:end">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-sheet mfp-sheet--contained" role="dialog" aria-modal="true" aria-labelledby="mais-t" style="left:0;right:0;bottom:0">
+          <span class="mfp-sheet__handle" aria-hidden="true"></span>
+          <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="mais-t">Mais</h2>
+            <button type="button" class="mfp-icon-button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+          </div>
+          <ul class="mfp-list" role="list">
+            <sc-for list="{{moreTabs}}" as="t">
+              <li><a class="mfp-list-item" href="#" aria-current="{{t.current}}">
+                <span class="mfp-list-item__leading"><span class="{{t.iconClass}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span></span>
+                <span class="mfp-list-item__content"><span class="mfp-list-item__title">{{t.label}}</span></span>
+                <span class="mfp-list-item__chevron" aria-hidden="true">›</span>
+              </a></li>
+            </sc-for>
+            <li><button type="button" class="mfp-list-item" style="width:100%"><span class="mfp-list-item__content"><span class="mfp-list-item__title">Personalizar navegação</span></span><span class="mfp-list-item__chevron" aria-hidden="true">›</span></button></li>
+          </ul>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isRestore}}">
+      <div class="proto-overlay">
+        <div class="mfp-scrim mfp-scrim--contained"></div>
+        <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="rest-t">
+          <h2 class="mfp-dialog__title" id="rest-t">Restaurar a ordem padrão?</h2>
+          <p class="mfp-dialog__body">A navegação volta para Início, Alimentação, Saúde, Assistente e Família.</p>
+          <div class="mfp-dialog__actions">
+            <button type="button" class="mfp-button mfp-button--text">Cancelar</button>
+            <button type="button" class="mfp-button mfp-button--primary">Restaurar</button>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isSaved}}">
+      <div class="proto-snackbar" style="bottom:96px">
+        <div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Ordem da navegação salva</p></div>
+      </div>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const state = st.state || q.get('state') || 'padrao';
+    const defs = [
+      ['padrao', 'Cinco destinos na ordem padrão (Família ativa)'],
+      ['selo', 'Selo de atenção em Família (1 convite falhou)'],
+      ['secoes', 'Saúde com seções (Treinos · Objetivos · Medidas)'],
+      ['telaInterna', 'Tela interna (perfil de um membro)'],
+      ['comMais', 'Mais de cinco destinos: barra com "Mais" (exemplo futuro)'],
+      ['maisAberto', '"Mais" aberto, com Personalizar navegação'],
+      ['personalizar', 'Personalizar navegação (ordem padrão)'],
+      ['personalizarAlterada', 'Personalizar navegação (Assistente em segundo)'],
+      ['restaurar', 'Restaurar a ordem padrão (confirmação)'],
+      ['salvo', 'Ordem salva (Snackbar)'],
+      ['perfilPreferencias', 'Preferências do próprio perfil: Personalizar navegação'],
+      ['dependente', 'Dependente com conta vinculada (Lia): mesmos destinos']
+    ];
+
+    const icons = {
+      home: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+      food: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5',
+      health: 'M3 12h4l2-6 4 12 2-6h6',
+      ai: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z',
+      family: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6',
+      calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+      tasks: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2',
+      more: 'M5 12h.01M12 12h.01M19 12h.01'
+    };
+    const all = {
+      home: { label: 'Início', module: '', iconClass: 'mfp-list-item__icon' },
+      food: { label: 'Alimentação', module: 'alimentacao', iconClass: 'mfp-list-item__icon mfp-list-item__icon--alimentacao' },
+      health: { label: 'Saúde', module: 'saude', iconClass: 'mfp-list-item__icon mfp-list-item__icon--saude' },
+      ai: { label: 'Assistente', module: 'assistente', iconClass: 'mfp-list-item__icon mfp-list-item__icon--assistente' },
+      family: { label: 'Família', module: '', iconClass: 'mfp-list-item__icon' },
+      calendar: { label: 'Calendário', module: '', iconClass: 'mfp-list-item__icon' },
+      tasks: { label: 'Tarefas', module: '', iconClass: 'mfp-list-item__icon' }
+    };
+
+    const withMore = state === 'comMais' || state === 'maisAberto';
+    const reordered = state === 'personalizarAlterada';
+    const base = reordered ? ['home', 'ai', 'food', 'health', 'family'] : ['home', 'food', 'health', 'ai', 'family'];
+    const ids = withMore ? base.concat(['calendar', 'tasks']) : base;
+    const currentId = state === 'secoes' ? 'health' : (withMore ? 'tasks' : 'family');
+    const badgeOn = state === 'selo';
+    const tabs = ids.map((id) => ({
+      id, ...all[id], icon: icons[id],
+      current: id === currentId ? 'page' : 'false',
+      badge: badgeOn && id === 'family' ? '1' : '',
+      badgeText: badgeOn && id === 'family' ? '1 convite falhou' : '',
+      sections: ''
+    }));
+    const sectionDefs = [['workouts', 'Treinos'], ['goals', 'Objetivos'], ['measurements', 'Medidas']];
+    const sections = sectionDefs.map(([id, label], i) => ({ id, label, current: i === 0 ? 'true' : 'false' }));
+    const drawerTabs = tabs.map((t) => (t.id === 'health' && state === 'secoes'
+      ? { ...t, sections: sections.map((s) => ({ ...s, current: s.current === 'true' ? 'page' : 'false' })) }
+      : t));
+    const over = tabs.length > 5;
+    const barTabs = over
+      ? tabs.slice(0, 4).concat([{ id: 'more', label: 'Mais', module: '', icon: icons.more, current: tabs.slice(4).some((t) => t.current === 'page') ? 'page' : 'false', badge: '', badgeText: '' }])
+      : tabs;
+    const moreTabs = over ? tabs.slice(4) : [];
+
+    const isCustomize = ['personalizar', 'personalizarAlterada', 'restaurar'].includes(state);
+    const isInternal = state === 'telaInterna';
+    const isSections = state === 'secoes';
+    const isPrefs = state === 'perfilPreferencias';
+    const isDependent = state === 'dependente';
+    const isFamily = !isCustomize && !isInternal && !isSections && !withMore && !isPrefs;
+    const compact = size === 'compact';
+    const showTabBar = !(compact && (isCustomize || isInternal || isPrefs));
+    const orderRows = base.map((id, i) => ({
+      id, ...all[id], icon: icons[id],
+      movable: id !== 'home', meta: id === 'home' ? 'Sempre em primeiro' : '',
+      upLabel: 'Mover ' + all[id].label + ' para cima', downLabel: 'Mover ' + all[id].label + ' para baixo',
+      firstMovable: i === 1, last: i === base.length - 1
+    }));
+
+    const ok = { badge: 'mfp-badge mfp-badge--success', chip: 'Ativo' };
+    const wait = { badge: 'mfp-badge mfp-badge--warning', chip: 'Pendente' };
+    const kid = { badge: 'mfp-badge mfp-badge--info', chip: 'Dependente' };
+    const av = (n) => 'mfp-avatar mfp-avatar--tone-' + n;
+    const adultMembers = [
+      { init: 'G', avatar: av(1), name: 'Guilherme (você)', meta: 'Conta Google · Administrador', ...ok },
+      { init: 'M', avatar: av(2), name: 'Marina', meta: 'Conta Google · Membro', ...ok },
+      { init: 'P', avatar: av(3), name: 'Pedro', meta: 'Convite compartilhado · aguardando', ...wait },
+      { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você', ...kid }
+    ];
+    const plain = { badge: '', chip: '' };
+    const dependentMembers = [
+      { init: 'L', avatar: av(4), name: 'Lia (você)', meta: '', ...plain },
+      { init: 'G', avatar: av(1), name: 'Guilherme', meta: '', ...plain },
+      { init: 'M', avatar: av(2), name: 'Marina', meta: '', ...plain }
+    ];
+    const members = isDependent ? dependentMembers : adultMembers;
+    const workouts = [
+      { name: 'Treino A · Superiores', meta: 'Segunda e quinta · 45 min' },
+      { name: 'Treino B · Inferiores', meta: 'Terça e sexta · 50 min' },
+      { name: 'Caminhada leve', meta: 'Quarta · 30 min' }
+    ];
+
+    let title = 'Família', overline = 'Família de Guilherme';
+    if (isSections) { title = 'Saúde'; overline = ''; }
+    if (isInternal) { title = 'Marina'; overline = ''; }
+    if (isCustomize) { title = 'Personalizar navegação'; overline = ''; }
+    if (withMore) { title = 'Tarefas'; overline = 'Destino futuro (exemplo)'; }
+    if (isPrefs) { title = 'Preferências'; overline = 'Guilherme'; }
+    if (isDependent) { overline = 'Família de Guilherme'; }
+
+    return {
+      theme, themes, size, sizes, state,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc: withMore ? 'Calendário e Tarefas são destinos futuros, só para mostrar o "Mais"' : '',
+      topBarClass: (isInternal || isCustomize || isPrefs) ? 'mfp-top-bar' : 'mfp-top-bar mfp-top-bar--large',
+      hasBack: isInternal || isCustomize || isPrefs,
+      isPrefs,
+      title, overline,
+      isFamily, isSections, isInternal, isCustomize,
+      isMoreOpen: state === 'maisAberto',
+      isRestore: state === 'restaurar',
+      isSaved: state === 'salvo',
+      isDefaultOrder: !reordered,
+      showTabBar,
+      railTabs: tabs, drawerTabs, barTabs, moreTabs,
+      sections, workouts, members, order: orderRows
+    };
+  }
+}
+</script>
+</body>
+</html>

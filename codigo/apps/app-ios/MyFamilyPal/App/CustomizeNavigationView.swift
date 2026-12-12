@@ -6,7 +6,8 @@ private typealias Destination = MFPNavigation.Tab
 
 /// Personalizar navegação (RF-APP-NAV-010, RN-APP-NAV-013): o membro muda a ordem dos destinos, com o Início fixo em
 /// primeiro, por arrastar ou pelos botões subir/descer (e ações do VoiceOver); "Restaurar padrão" pede confirmação.
-/// A ordem só vale depois de "Salvar". Sem protótipo aprovado: montada com TopBar, ListItem, IconButton e ActionDock.
+/// A ordem só vale depois de "Salvar" (desligado sem mudança). Segue o protótipo aprovado NavegacaoPrincipal
+/// (estado `personalizar`, r05): Início com "Sempre em primeiro", subir, descer e alça; "Na barra"/"Em Mais" só com "Mais".
 struct CustomizeNavigationView: View {
     let router: AppRouter
     @State private var order: [Destination]
@@ -25,16 +26,16 @@ struct CustomizeNavigationView: View {
             Text(AppText.navigationCustomizeBody).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary)
             let split = Destination.arrange(order)
             ForEach(Array(order.enumerated()), id: \.element) { index, d in
-                row(d, index: index, inBar: split.bar.contains(d))
+                row(d, index: index, inBar: split.bar.contains(d), showsPlace: !split.more.isEmpty)
             }
-            if order != Destination.defaultOrder {
-                MfpButton(AppText.navigationRestore, variant: .outline, fullWidth: false) { confirmingRestore = true }
-            }
+            MfpButton(AppText.navigationRestore, variant: .outline, fullWidth: false) { confirmingRestore = true }
+                .disabled(order == Destination.defaultOrder)
         } dock: {
             MfpButton(AppText.commonSave) {
                 router.saveNavigationOrder(order == Destination.defaultOrder ? nil : order)
                 dismiss()
             }
+            .disabled(order == router.navigationOrder)
         }
         .safeAreaInset(edge: .top, spacing: 0) {
             MfpTopBar(AppText.navigationCustomize, backLabel: AppText.commonBack, onBack: { dismiss() })
@@ -50,9 +51,9 @@ struct CustomizeNavigationView: View {
         }
     }
 
-    @ViewBuilder private func row(_ d: Destination, index: Int, inBar: Bool) -> some View {
+    @ViewBuilder private func row(_ d: Destination, index: Int, inBar: Bool, showsPlace: Bool) -> some View {
         let fixed = d == Destination.fixedFirst
-        let meta = fixed ? AppText.navigationFixed : (inBar ? AppText.navigationInBar : AppText.navigationInMore)
+        let meta: String? = fixed ? AppText.navigationFixed : (showsPlace ? (inBar ? AppText.navigationInBar : AppText.navigationInMore) : nil)
         let canUp = !fixed && index > 1
         let canDown = !fixed && index < order.count - 1
         MfpListItem(d.label, meta: meta, selected: dragging == d) {
@@ -63,6 +64,11 @@ struct CustomizeNavigationView: View {
                     .disabled(!canUp)
                 MfpIconButton(AppText.navigationMoveDown(d.label), glyph: MfpGlyph.arrowDown) { move(d, by: 1) }
                     .disabled(!canDown)
+                StrokeGlyph(MfpGlyph.dragHandle, lineWidth: 2.4)
+                    .frame(width: 24, height: 24)
+                    .foregroundStyle(MfpColor.textSecondary)
+                    .frame(width: 44, height: 44)
+                    .accessibilityHidden(true)
             }
         }
         .accessibilityActions {

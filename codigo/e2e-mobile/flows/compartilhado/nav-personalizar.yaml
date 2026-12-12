@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "[RF-APP-NAV-010] nav-personalizar"
+tags:
+  - compartilhado
+  - and
+  - ios
+---
+# Personalizar navegação: reordenar, Início fixo, Restaurar padrão · tela NavegacaoPrincipal · estado personalizar
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Guilherme \\(você\\)"
+- scrollUntilVisible:
+    element: "Personalizar navegação"
+    direction: DOWN
+- tapOn: "Personalizar navegação"
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-nav-personalizar-compact

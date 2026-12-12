@@ -1,0 +1,83 @@
+---
+id: VAL-RF-APP-NAV-008
+status: rascunho
+deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario]
+afeta: [app-android, app-ios, web-app]
+rf: RF-APP-NAV-008
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-12
+---
+
+# Validação — RF-APP-NAV-008 Mesma navegação para o dependente
+
+Requisito: [RF-APP-NAV-008](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario/README.md#rf-app-nav-008--mesma-navegação-para-o-dependente) · capacidade `navegacao-principal` · matriz: [RF-APP-NAV-008](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-APP-NAV-008` | `cf0213f8a6471ff3` | E1 |
+| Cenário | `Mesmos destinos` | `8eecb33133834d2d` | E1 |
+| Cenário | `O conteúdo segue as permissões do módulo` | `32283e1e3aaa251d` | E1 |
+| RN | `RN-APP-NAV-009` | `76221e16a0021185` | E1 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `0902a098ea10eec5` | E1 |
+| Componente | `ActionDock` | `8b6041c420c15255` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `Sheet` | `893ee580fec3df97` | E1 |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-APP-NAV-008` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Mesmos destinos | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C01 Mesmos destinos | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C01 Mesmos destinos | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 O conteúdo segue as permissões do módulo | and | — | N/A — o conteúdo de Família para o dependente é do módulo de Família e está validado em RF-IDF-MEMBRO-005 (01-identidade-e-familia) | — | E1 | passou |
+| C02 O conteúdo segue as permissões do módulo | ios | — | N/A — o conteúdo de Família para o dependente é do módulo de Família e está validado em RF-IDF-MEMBRO-005 (01-identidade-e-familia) | — | E1 | passou |
+| C02 O conteúdo segue as permissões do módulo | web | — | N/A — o conteúdo de Família para o dependente é do módulo de Família e está validado em RF-IDF-MEMBRO-005 (01-identidade-e-familia) | — | E1 | passou |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+| E1 | 2026-12-12 | `d7a7c448` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+| V1 | 2026-12-12 | validação inicial | C01, C02 | — | E1 |
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

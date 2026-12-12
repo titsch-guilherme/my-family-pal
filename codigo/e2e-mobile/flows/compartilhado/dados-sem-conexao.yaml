@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "[RF-APP-DADOS-003][RF-APP-DADOS-004] dados-sem-conexao"
+tags:
+  - compartilhado
+  - and
+---
+# Sem conexão: aviso com a hora dos dados guardados · tela DadosEConexao · estado semConexao
+# Só no Android: o Maestro liga o modo avião no emulador; no simulador iOS não há como cortar a rede pelo fluxo.
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- setAirplaneMode: enabled
+- extendedWaitUntil:
+    visible: "Sem conexão.*"
+    timeout: 20000
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-dados-sem-conexao-compact
+- setAirplaneMode: disabled

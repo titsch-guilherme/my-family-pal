@@ -51,6 +51,9 @@ class MfpNavState(start: MfpRoute) {
             return others + home + stacks.getValue(current) + entry
         }
 
+    /** RN-APP-NAV-006: navegação fora dos fluxos de entrada; a barra só nas telas raiz e com o teclado fechado. */
+    fun showsTabBar(imeVisible: Boolean): Boolean = !inEntryFlow && MfpDestination.isRoot(top) && !imeVisible
+
     /** Pilha de um destino (testes e retomada). */
     fun stackOf(destination: MfpDestination): List<NavKey> = stacks.getValue(destination)
 
