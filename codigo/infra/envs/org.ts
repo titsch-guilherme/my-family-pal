@@ -60,7 +60,8 @@ export const org: OrgConfig = {
     dev: envVar('MFP_AWS_ACCOUNT_DEV', P.dev),
     prod: envVar('MFP_AWS_ACCOUNT_PROD', P.prod),
   },
-  github: { owner: 'titsch-guilherme', repo: 'myfamilypal' },
+  // OIDC subjects name the repository: it was renamed from `myfamilypal` (GitHub keeps redirecting the old name).
+  github: { owner: 'titsch-guilherme', repo: 'my-family-pal' },
   ous: {
     security: { name: 'Security' },
     infrastructure: { name: 'Infrastructure' },
