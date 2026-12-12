@@ -3,7 +3,7 @@ id: GOV-DIVERGENCIAS
 status: proposto
 deriva_de: [08-governanca/atas-e-decisoes/2026-12-11-revisao-critica-ep-22-e-fechamento-modulo-01.md, 08-governanca/atas-e-decisoes/2026-12-11-prontidao-modulo-03.md, .claude/skills/sincronizar-prototipo/SKILL.md]
 afeta: [08-governanca/backlog, 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md, 01-requisitos-funcionais, 05-design, 01-requisitos-funcionais/_artefatos/catalogo-de-textos]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # Registro de divergências
@@ -52,16 +52,16 @@ Achadas no pré-voo de 2026-12-11 ([relatório](../atas-e-decisoes/2026-12-11-pr
 
 | ID | Tipo | Ponta A | Ponta B | Achada em | Estado | Decisão | Correção |
 |---|---|---|---|---|---|---|---|
-| DIV-001 | tela desatualizada | RF-SAU-EXECUCAO-004, segundo plano (aprovado na r03) | Tela ExecucaoTreino e fluxo 02-fazer-treino-guiado (aprovados na r02), sem o estado | 2026-12-11, pre-voo e auditar | corrigida | DEC-024 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), aguarda reaprovação |
-| DIV-002 | texto | RF-SAU-EXERCICIO-001 e -004: "exercício personalizado", "Duplicar como personalizado" | BibliotecaExercicios: "exercício da família", sem "Duplicar"; RF-SAU-EXERCICIO-003 usa "Da família" | 2026-12-11, pre-voo | corrigida | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), aguarda reaprovação |
-| DIV-003 | estado ausente | RF-SAU-TREINO-001 e -003: "Nenhum treino ainda", "Novo treino" | TreinosPlano: só "Criar plano", sem estado vazio | 2026-12-11, pre-voo | corrigida | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), aguarda reaprovação |
-| DIV-004 | estado ausente | RF-SAU-EXECUCAO-001: "Treino livre", "Continuar a sessão", "Descartar e começar outra" | ExecucaoTreino: sem treino livre; estado `retomar` com outro texto | 2026-12-11, pre-voo | corrigida | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), aguarda reaprovação |
-| DIV-005 | estado ausente | RF-SAU-PROGRESSO-002: "Registre mais valores para ver a evolução" | Progresso: sem o estado | 2026-12-11, pre-voo | corrigida | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), aguarda reaprovação |
-| DIV-006 | texto | RF-SAU-TREINO-010: "Ciclo de 8 dias · 6 treinos, 2 folgas", "Folga sugerida" | TreinosPlano: ciclo sem o resumo | 2026-12-11, pre-voo | corrigida | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), aguarda reaprovação |
-| DIV-007 | texto | RF-SAU-TREINO-011 e -013: "Aplicar às séries seguintes", "Desfazer superset" | TreinosPlano: "Aplicar" e "Desfazer" com outro texto | 2026-12-11, pre-voo | corrigida | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), aguarda reaprovação |
+| DIV-001 | tela desatualizada | RF-SAU-EXECUCAO-004, segundo plano (aprovado na r03) | Tela ExecucaoTreino e fluxo 02-fazer-treino-guiado (aprovados na r02), sem o estado | 2026-12-11, pre-voo e auditar | fechada | DEC-024 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), reaprovada por Guilherme em 2026-12-12 (r07 e r08) |
+| DIV-002 | texto | RF-SAU-EXERCICIO-001 e -004: "exercício personalizado", "Duplicar como personalizado" | BibliotecaExercicios: "exercício da família", sem "Duplicar"; RF-SAU-EXERCICIO-003 usa "Da família" | 2026-12-11, pre-voo | fechada | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), reaprovada por Guilherme em 2026-12-12 (r07 e r08) |
+| DIV-003 | estado ausente | RF-SAU-TREINO-001 e -003: "Nenhum treino ainda", "Novo treino" | TreinosPlano: só "Criar plano", sem estado vazio | 2026-12-11, pre-voo | fechada | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), reaprovada por Guilherme em 2026-12-12 (r07 e r08) |
+| DIV-004 | estado ausente | RF-SAU-EXECUCAO-001: "Treino livre", "Continuar a sessão", "Descartar e começar outra" | ExecucaoTreino: sem treino livre; estado `retomar` com outro texto | 2026-12-11, pre-voo | fechada | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), reaprovada por Guilherme em 2026-12-12 (r07 e r08) |
+| DIV-005 | estado ausente | RF-SAU-PROGRESSO-002: "Registre mais valores para ver a evolução" | Progresso: sem o estado | 2026-12-11, pre-voo | fechada | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), reaprovada por Guilherme em 2026-12-12 (r07 e r08) |
+| DIV-006 | texto | RF-SAU-TREINO-010: "Ciclo de 8 dias · 6 treinos, 2 folgas", "Folga sugerida" | TreinosPlano: ciclo sem o resumo | 2026-12-11, pre-voo | fechada | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), reaprovada por Guilherme em 2026-12-12 (r07 e r08) |
+| DIV-007 | texto | RF-SAU-TREINO-011 e -013: "Aplicar às séries seguintes", "Desfazer superset" | TreinosPlano: "Aplicar" e "Desfazer" com outro texto | 2026-12-11, pre-voo | fechada | DEC-025 | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), reaprovada por Guilherme em 2026-12-12 (r07 e r08) |
 | DIV-008 | catálogo | Cenários do módulo 03 (132 frases) | Catálogo de textos: nenhuma chave do módulo, nem pt-BR nem en-US | 2026-12-11, pre-voo | aberta | sem decisão (mecânico) | passo 3 do relatório |
-| DIV-009 | plataforma | RFs do 03 × Android, iOS e web (153 itens) | Sem configuração nem roteiro de captura do 03 | 2026-12-11, pre-voo | corrigida | DEC-026 | `config.json` e `roteiro-de-captura.json` em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios` (75 itens; pre-voo: 0 telas sem roteiro) |
-| DIV-010 | texto | READMEs de BibliotecaExercicios, ExecucaoTreino e ResumoTreino: "Rascunho" | Status `aprovado` das mesmas telas | 2026-12-11, leitura | corrigida | sem decisão (mecânico) | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), aguarda reaprovação |
+| DIV-009 | plataforma | RFs do 03 × Android, iOS e web (153 itens) | Sem configuração nem roteiro de captura do 03 | 2026-12-11, pre-voo | fechada | DEC-026 | `config.json` e `roteiro-de-captura.json` em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios` (75 itens; pre-voo: 0 telas sem roteiro) |
+| DIV-010 | texto | READMEs de BibliotecaExercicios, ExecucaoTreino e ResumoTreino: "Rascunho" | Status `aprovado` das mesmas telas | 2026-12-11, leitura | fechada | sem decisão (mecânico) | rodada r07 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-11-r07`), reaprovada por Guilherme em 2026-12-12 (r07 e r08) |
 
 ## Histórico: módulo 01
 

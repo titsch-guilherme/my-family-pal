@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-11T22:31:41",
+  "atualizado": "2026-12-11T22:32:32",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -2212,14 +2212,37 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "415a47ffec9d1de4"
+        },
+        {
+          "rodada": "2026-12-11-r08",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4255142c4160cce7"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r06",
-      "data": "2026-12-10",
+      "rodada": "2026-12-11-r08",
+      "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "415a47ffec9d1de4"
+      "hash": "4255142c4160cce7",
+      "rfs_hash": {
+        "RF-SAU-EXERCICIO-001": "9cad1a2db69811fb",
+        "RF-SAU-EXERCICIO-002": "b75bb12a059324f6",
+        "RF-SAU-EXERCICIO-003": "943a23ea1e705124",
+        "RF-SAU-EXERCICIO-004": "4676a530b5f4d9a4",
+        "RF-SAU-TREINO-001": "c33ca4a39aa7db51",
+        "RF-SAU-TREINO-003": "1564e25d5d68c1e2",
+        "RF-SAU-TREINO-010": "da1174dba38a2ed4",
+        "RF-SAU-TREINO-011": "522823cb86ba29c3",
+        "RF-SAU-TREINO-012": "3d64acbbfd71047c",
+        "RF-SAU-TREINO-013": "ff3403283be5554f",
+        "RF-SAU-TREINO-014": "fb213901ff0232ce",
+        "RF-SAU-TREINO-015": "57aecc15ac416b21",
+        "RF-SAU-TREINO-016": "d383e5730343b722"
+      }
     },
     "FLUXO:saude-e-exercicios/02-fazer-treino-guiado": {
       "tipo": "FLUXO",
@@ -2719,7 +2742,11 @@
       "rodada": "2026-12-11-r08",
       "gerada_em": "2026-12-11T22:31:41",
       "itens": 123,
-      "registrada_em": null
+      "registrada_em": "2026-12-11T22:32:32",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [
@@ -2765,7 +2792,7 @@
     },
     {
       "data": "2026-12-11",
-      "gerado_em": "2026-12-11T22:31:31",
+      "gerado_em": "2026-12-11T22:32:32",
       "total_rf": 47,
       "prontos": 47,
       "percentual": 100.0,
