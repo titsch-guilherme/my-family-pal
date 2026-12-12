@@ -220,6 +220,47 @@ export function workoutMuscles(exercises: ReadonlyArray<{ readonly exerciseId: s
   return { primary: [...primary], secondary: [...secondary].filter((m) => !primary.has(m)) };
 }
 
+/** A muscle group of a workout summary: a catalog muscle, or `legs` for quadríceps, posteriores de coxa and panturrilhas. */
+export type MuscleGroup = Muscle | 'legs';
+
+const LEG_MUSCLES: ReadonlySet<Muscle> = new Set<Muscle>(['quadriceps', 'hamstrings', 'calves']);
+const groupOf = (m: Muscle): MuscleGroup => (LEG_MUSCLES.has(m) ? 'legs' : m);
+
+/**
+ * Muscle summary of a workout ("Pernas e glúteos", RF-SAU-TREINO-002, owner decision 1 of round r11): in each exercise a
+ * group scores 2 when primary and 1 when only secondary; quadríceps, posteriores de coxa and panturrilhas count as
+ * "Pernas". The groups with 4 points or more enter, primary groups first in the order of the exercises (then the others by points), at most three. When fewer
+ * than two groups reach 4 points, the primary groups in the order of the exercises, at most three.
+ */
+export function workoutMuscleGroups(exercises: ReadonlyArray<{ readonly exerciseId: string }>, lookup: (exerciseId: string) => ExerciseSummary | undefined): MuscleGroup[] {
+  const points = new Map<MuscleGroup, number>();
+  const primary = new Set<MuscleGroup>();
+  const order: MuscleGroup[] = [];
+  for (const e of exercises) {
+    const x = lookup(e.exerciseId);
+    if (!x) continue;
+    const prim = new Set(x.primaryMuscles.map(groupOf));
+    const sec = new Set((x.secondaryMuscles ?? []).map(groupOf).filter((g) => !prim.has(g)));
+    for (const g of prim) {
+      points.set(g, (points.get(g) ?? 0) + 2);
+      primary.add(g);
+      if (!order.includes(g)) order.push(g);
+    }
+    for (const g of sec) points.set(g, (points.get(g) ?? 0) + 1);
+  }
+  const strong = [...points].filter(([, p]) => p >= 4).map(([g]) => g);
+  if (strong.length < 2) return order.slice(0, 3);
+  const rank = (g: MuscleGroup) => [primary.has(g) ? 0 : 1, order.includes(g) ? order.indexOf(g) : -(points.get(g) ?? 0)];
+  return strong
+    .sort((a, b) => {
+      const x = rank(a);
+      const y = rank(b);
+      for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return x[i]! - y[i]!;
+      return 0;
+    })
+    .slice(0, 3);
+}
+
 /* -------------------------------------------------------------------------------- plan: structure */
 
 export interface CycleCount {
