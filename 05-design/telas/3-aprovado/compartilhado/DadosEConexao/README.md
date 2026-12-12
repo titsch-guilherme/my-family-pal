@@ -1,18 +1,19 @@
 ---
 id: TELA-APP-DADOS
-status: proposto
+status: aprovado
 modulo: compartilhado
 componentes: [TopBar, IconButton, ProgressBar, Banner, ListItem, Avatar, Badge, Button, ActionDock, TabBar, NavigationRail, Snackbar]
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-11
+aprovado_em: 2026-12-11
 ---
 
 # Dados e conexão
 
 Protótipo: [`DadosEConexao.dc.html`](DadosEConexao.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)).
 
-Mostra, sobre a lista de Família (aprovada em [`Familia`](../../../3-aprovado/identidade-e-familia/Familia/README.md)), os estados que **toda tela com dados** passa a ter: abrir com o que está guardado, atualizar, puxar para atualizar, botão "Atualizar" na janela larga e o comportamento sem conexão. A Família é só o exemplo; o mesmo vale para as telas listadas na [capacidade](../../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/README.md).
+Mostra, sobre a lista de Família (aprovada em [`Familia`](../../identidade-e-familia/Familia/README.md)), os estados que **toda tela com dados** passa a ter: abrir com o que está guardado, atualizar, puxar para atualizar, botão "Atualizar" na janela larga e o comportamento sem conexão. A Família é só o exemplo; o mesmo vale para as telas listadas na [capacidade](../../../../../01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao/README.md).
 
 | | |
 |---|---|

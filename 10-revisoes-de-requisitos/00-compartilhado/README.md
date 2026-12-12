@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-11T22:27:30. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-11T22:28:01. Não edite à mão._
 
 ## Prontidão atual (2026-12-11)
 
-**0 de 15 RFs prontos para desenvolvimento (0.0%)**; 4 artefatos bloqueando.
+**4 de 15 RFs prontos para desenvolvimento (26.7%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -28,14 +28,12 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-11T22:27:30. Não edite �
 | Pergunta em aberto | 10 | 3 | 0 |
 | ADR | 6 | 6 | 0 |
 | Componente | 14 | 14 | 0 |
-| Tela | 2 | 0 | 0 |
+| Tela | 2 | 2 | 0 |
 
 Principais bloqueios:
 
 - Telas da capacidade navegacao-principal (não desenhadas) — ausentes (8 RF)
 - Telas da capacidade dados-e-conexao (não desenhadas) — ausentes (3 RF)
-- Tela DadosEConexao — em revisão; aprovada na revisão, falta mover (2 RF)
-- Tela NavegacaoPrincipal — em revisão; aprovada na revisão, falta mover (2 RF)
 
 ## Auditorias
 

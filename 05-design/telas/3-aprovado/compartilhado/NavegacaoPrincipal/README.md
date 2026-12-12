@@ -1,11 +1,12 @@
 ---
 id: TELA-APP-NAVEGACAO
-status: proposto
+status: aprovado
 modulo: compartilhado
 componentes: [TabBar, NavigationRail, TopBar, IconButton, ListItem, Avatar, Badge, SegmentedControl, Sheet, Button, ActionDock, Snackbar]
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-11
+aprovado_em: 2026-12-11
 ---
 
 # Navegação principal
