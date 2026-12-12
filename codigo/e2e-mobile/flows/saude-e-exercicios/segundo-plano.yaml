@@ -54,8 +54,19 @@ tags:
       visible: "Aguarde"
     commands:
       - tapOn: "Aguarde"
+# Com outras notificações na central, a do treino pode vir recolhida: puxá-la para baixo mostra as ações.
+- runFlow:
+    when:
+      notVisible: "Pular descanso"
+    commands:
+      - swipe:
+          from:
+            text: ".*Série \\d+ de \\d+.*"
+          direction: DOWN
 - extendedWaitUntil:
     visible: "Pular descanso"
     timeout: 10000
 - takeScreenshot: ${PLAT}-execucao-treino-segundo-plano-compact
+# Fecha a central (o primeiro Back pode só recolher a notificação expandida).
+- pressKey: Back
 - pressKey: Back

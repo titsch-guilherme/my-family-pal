@@ -88,6 +88,7 @@ import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.workouts.R
 import com.myfamilypal.feature.workouts.adapters.inbound.DOT
+import com.myfamilypal.feature.workouts.adapters.inbound.appLocale
 import com.myfamilypal.feature.workouts.adapters.inbound.KG
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutGlyphs
 import com.myfamilypal.feature.workouts.adapters.inbound.clock
@@ -184,7 +185,7 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(MfpHealthGlyphs.Bodyweight, contentDescription = null, tint = c.infoFg, modifier = Modifier.size(16.dp))
+                Icon(MfpHealthGlyphs.Bodyweight, contentDescription = null, tint = c.infoFg, modifier = Modifier.size(14.dp))
                 val by = if (ui.context.loggedBy.id == s.loggedBy && ui.context.loggedBy.id != ui.context.member.id) stringResource(R.string.session_logged_by_you) else ui.context.loggedBy.name
                 Text(
                     stringResource(R.string.health_join_dot, stringResource(R.string.session_member_workout, ui.context.member.name), by),
@@ -552,7 +553,9 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             val list = if (o.searching) {
                 SearchField(o.query, vm::search, stringResource(R.string.exercises_search_label), stringResource(R.string.exercises_search_placeholder))
                 val q = o.query.trim().lowercase()
-                all.filter { x -> x.active && x.id !in inWorkout && (q.isEmpty() || x.name.lowercase().contains(q)) }.take(12)
+                // By name, as the library's search (trocarBusca: Supino inclinado com halteres, then Supino reto com barra).
+                val collator = java.text.Collator.getInstance(appLocale())
+                all.filter { x -> x.active && x.id !in inWorkout && (q.isEmpty() || x.name.lowercase().contains(q)) }.sortedWith(compareBy(collator) { it.name }).take(12)
             } else {
                 if (current != null && v != null) Overline(stringResource(R.string.exercises_same_muscles, joinedList(current.primaryMuscles.map { lower(v.muscle(it)) })))
                 if (current == null) emptyList() else ExerciseSearch.swapSuggestions(all, current, inWorkout).take(3)
