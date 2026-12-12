@@ -3,14 +3,14 @@ id: DEVOPS-CICD
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md, 03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0030-codigo-em-pasta-raiz-codigo.md, 03-arquitetura/01-sistema/02-decisoes-adr/0004-frontends-estaticos-s3-cloudfront.md, 03-arquitetura/01-sistema/02-decisoes-adr/0008-iac-aws-cdk-typescript.md, 03-arquitetura/01-sistema/02-decisoes-adr/0031-apps-mobile-multi-modulares.md, 03-arquitetura/01-sistema/02-decisoes-adr/0032-frontends-web-react-hexagonal-e-microfrontends.md, 03-arquitetura/01-sistema/02-decisoes-adr/0033-microsservicos-fastify-hexagonal.md, 03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [.github, landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/contratos]
-atualizado: 2026-12-07
+atualizado: 2026-12-11
 ---
 
 # CI/CD
 
 Pipelines do monorepo `codigo/`. Orquestrador: **GitHub Actions** com **OIDC** para a AWS ([ADR-0009](../../03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md)). Estrutura de `.github/workflows`, templates de PR e testes locais: [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (proposto). Lista dos arquivos: [`.github/workflows/README.md`](../../.github/workflows/README.md).
 
-> **Estado:** nenhum workflow existe ainda (só a estrutura e os templates de PR). Os `.yml` são criados na primeira iteração de implementação, antes do primeiro deploy.
+> **Estado:** só o `ci-docs.yml` existe (2026-12-11): marcadores de conflito, catálogo de textos, specs e registros de validação em todo PR. Os demais `.yml` são criados na primeira iteração de implementação, antes do primeiro deploy.
 
 **Decisão do responsável (2026-12-07):** a CI roda só o que **não depende de Mac nem de emulador/simulador**; testes com dispositivo, builds iOS e builds de loja rodam **localmente**, com **evidência anexada ao PR**; todo PR segue o **template da aplicação** (Definition of Done).
 
