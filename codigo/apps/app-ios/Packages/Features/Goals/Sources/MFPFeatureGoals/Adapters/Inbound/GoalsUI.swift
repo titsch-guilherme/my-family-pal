@@ -133,8 +133,6 @@ struct HealthPage<Content: View, Dock: View>: View {
     var largeTitle = true
     /// Snackbar logo acima do dock, centrada na área do conteúdo (como no protótipo).
     var snackbar: MfpSnackbarCenter?
-    /// Moldura global da TopBar: as folhas a deixam fora do véu (`uncovered`), como no protótipo.
-    var onTopBarFrame: ((CGRect) -> Void)?
     @ViewBuilder let content: () -> Content
     @ViewBuilder let dock: () -> Dock
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -156,7 +154,6 @@ struct HealthPage<Content: View, Dock: View>: View {
             }
             .frame(maxWidth: 720 + 2 * margin)
             .frame(maxWidth: .infinity)
-            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { onTopBarFrame?($0) }
             ScrollView {
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     sectionNav
@@ -295,12 +292,17 @@ struct GoalCard: View {
                         Text(meta).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                             .mfpLineHeight(1.35, size: 13)
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    switch goal.status {
-                    case .completed: MfpBadge(T.goalsCompleted, tone: .success)
-                    case .archived: MfpBadge(T.goalsArchived)
-                    case .active: if goal.targetReached { MfpBadge(T.goalsTargetReached, tone: .success) }
+                    // O selo nunca encolhe; título e meta ficam com o resto e quebram linha.
+                    Group {
+                        switch goal.status {
+                        case .completed: MfpBadge(T.goalsCompleted, tone: .success)
+                        case .archived: MfpBadge(T.goalsArchived)
+                        case .active: if goal.targetReached { MfpBadge(T.goalsTargetReached, tone: .success) }
+                        }
                     }
+                    .fixedSize()
                 }
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Text(GFmt.entryNumber(goal.currentValue, goal.measure)).font(MfpFont.serif(22, .title2)).monospacedDigit()
@@ -461,23 +463,6 @@ struct DateFieldRow: View {
     }
 }
 
-// MARK: - Folhas
-
-/// Moldura global da TopBar, medida pela HealthPage. Observável: as folhas vivem na camada de diálogo e leem o valor no
-/// próprio `body`.
-@Observable final class TopBarBox { var frame: CGRect? }
-
-/// `MfpContainedSheet` com a TopBar fora do véu, como nas folhas do protótipo.
-struct GoalsSheet<Content: View>: View {
-    let title: String
-    let topBar: TopBarBox?
-    let onDismiss: () -> Void
-    @ViewBuilder let content: () -> Content
-    var body: some View {
-        MfpContainedSheet(title, closeLabel: T.commonClose, uncovered: topBar?.frame, onDismiss: onDismiss, content: content)
-    }
-}
-
 // MARK: - Folha de ações do objetivo
 
 enum GoalAction { case edit, complete, archive, reactivate, delete }
@@ -486,11 +471,10 @@ enum GoalAction { case edit, complete, archive, reactivate, delete }
 /// Arquivar (ativo) ou Reativar; Excluir. Itens `mfp-list-item` em cartão (64 pt, 700 16, meta 13).
 struct GoalActionsSheet: View {
     let goal: Goal
-    var topBar: TopBarBox?
     let onClose: () -> Void
     let onAction: (GoalAction) -> Void
     var body: some View {
-        GoalsSheet(title: goal.title, topBar: topBar, onDismiss: onClose) {
+        MfpContainedSheet(goal.title, closeLabel: T.commonClose, onDismiss: onClose) {
             VStack(spacing: MfpSpace.s2) {
                 item(T.goalsActionEdit) { onAction(.edit) }
                 if goal.status == .active {

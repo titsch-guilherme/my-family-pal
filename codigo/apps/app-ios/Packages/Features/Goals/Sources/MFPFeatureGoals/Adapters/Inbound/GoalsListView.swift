@@ -25,7 +25,6 @@ public struct GoalsListView: View {
     let onEdit: (Goal) -> Void
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var snackbar = MfpSnackbarCenter()
-    @State private var topBar = TopBarBox()
 
     public init(model: GoalsListModel, sectionNav: AnyView, onOpen: @escaping (Goal) -> Void = { _ in }, onCreate: @escaping () -> Void = {},
                 onEdit: @escaping (Goal) -> Void = { _ in }) {
@@ -51,7 +50,7 @@ public struct GoalsListView: View {
         HealthPage(title: T.goalsTitle, overline: overline, sectionNav: sectionNav, data: data,
                    select: { id in Task { await model.select(member: id) } },
                    // Com a barra de abas (celular) a snackbar fica no lugar do dock; ao lado da navegação, acima dele.
-                   snackbar: sizeClass == .regular ? snackbar : nil, onTopBarFrame: { topBar.frame = $0 }) {
+                   snackbar: sizeClass == .regular ? snackbar : nil) {
             content
         } dock: {
             // Com uma folha ou diálogo aberto a tela não mostra o dock (como no protótipo).
@@ -108,7 +107,7 @@ public struct GoalsListView: View {
     // MARK: Folha e diálogos
 
     private func actionsSheet(_ g: Goal) -> some View {
-        GoalActionsSheet(goal: g, topBar: topBar, onClose: { model.actionsFor = nil }) { action in
+        GoalActionsSheet(goal: g, onClose: { model.actionsFor = nil }) { action in
             model.actionsFor = nil
             switch action {
             case .edit: onEdit(g)

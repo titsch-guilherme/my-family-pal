@@ -112,7 +112,6 @@ public struct ProgressDetailView: View {
     let onCreateGoal: (MeasureKey) -> Void
     let onGoalAction: (GoalAction, Goal) -> Void
     @State private var snackbar = MfpSnackbarCenter()
-    @State private var topBar = TopBarBox()
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     public init(model: ProgressModel, sectionNav: AnyView, onBack: @escaping () -> Void = {}, onMore: @escaping (Goal) -> Void = { _ in },
@@ -154,7 +153,7 @@ public struct ProgressDetailView: View {
                            return data?.member.kind == .adult ? { onMore(g) } : { model.actionsFor = g }
                        },
                        sectionNav: sectionNav, data: data, select: { id in Task { await model.select(member: id) } },
-                       largeTitle: data?.member.kind != .dependent, snackbar: snackbar, onTopBarFrame: { topBar.frame = $0 }) {
+                       largeTitle: data?.member.kind != .dependent, snackbar: snackbar) {
                 if let d = data { content(d, wide: geo.size.width >= 840) }
             } dock: {
                 // Com uma folha ou diálogo aberto a tela não mostra o dock (como no protótipo).
@@ -169,7 +168,7 @@ public struct ProgressDetailView: View {
         .onAppear { show(model.session.flash) }
         .mfpDialog(item: $model.deleting) { e in deleteDialog(e) }
         .mfpDialog(item: $model.actionsFor) { g in
-            GoalActionsSheet(goal: g, topBar: topBar, onClose: { model.actionsFor = nil }) { action in model.actionsFor = nil; onGoalAction(action, g) }
+            GoalActionsSheet(goal: g, onClose: { model.actionsFor = nil }) { action in model.actionsFor = nil; onGoalAction(action, g) }
         }
     }
 
@@ -367,7 +366,7 @@ public struct ProgressDetailView: View {
             let entry = f.entry
             let initial = entry?.isGoalInitial == true
             let title = entry.map { initial ? T.progressStartEntryTitle(GFmt.day($0.date)) : T.progressEntryTitle(GFmt.day($0.date)) } ?? recordTitle
-            GoalsSheet(title: title, topBar: topBar, onDismiss: { model.form = nil }) {
+            MfpContainedSheet(title, closeLabel: T.commonClose, onDismiss: { model.form = nil }) {
                 VStack(alignment: .leading, spacing: 10) {  // sx-opt: 10 entre os campos
                     if let e = entry {
                         if initial {
