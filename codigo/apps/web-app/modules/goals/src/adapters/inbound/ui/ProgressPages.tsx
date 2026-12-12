@@ -23,11 +23,11 @@ import {
   type Member,
   type ProgressEntry,
 } from '../../../domain/health.ts';
-import { BODY_FAT, BODY_WEIGHT, activeMeasures, groupName, measureById, unitSymbol } from '../../../domain/measures.ts';
+import { BODY_FAT, BODY_WEIGHT, activeMeasures, groupName, measureById, skinfoldSites, unitSymbol } from '../../../domain/measures.ts';
 import { ChartIcon, ChevronIcon, GoalProgress, HealthHeader, HealthTopBar, LoadState, SeriesChart, TrashIcon, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
-import { formatDate, formatDelta, formatValue, howToOf, inputNumber, lowerFirst, measureName, subjectName } from './format.ts';
+import { formatDate, formatDelta, formatTimeOf, localDateOf, formatValue, howToOf, inputNumber, lowerFirst, measureName, subjectName } from './format.ts';
 import { DeleteGoalDialog, GoalActionsSheet } from './GoalsPage.tsx';
-import { useCommand, useGoal, useHistory, useHousehold, useMeasuresOverview } from './state.ts';
+import { useAssessments, useCommand, useGoal, useHistory, useHousehold, useMeasuresOverview } from './state.ts';
 import { t } from './texts.ts';
 
 type Period = '2m' | '6m' | '1y' | 'all';
@@ -274,7 +274,7 @@ function EntrySheet(props: { readonly entry: ProgressEntry | null; readonly seri
   const parsed = parseDecimal(value);
   const errors = validateEntry({ value: parsed, date, measureId: series.measureId }, props.today);
   const author = memberOf(series.household, entry.createdBy);
-  const time = entry.createdAtTime ? entry.createdAtTime.replace(/^0(\d)/, '$1') : null;
+  const time = entry.createdAt ? formatTimeOf(entry.createdAt) : null;
   return (
     <Sheet open title={start ? t.progress.startEntryTitle(formatDate(entry.date)) : t.progress.entryTitle(formatDate(entry.date))} onClose={props.onClose} closeLabel={t.common.close}>
       <form
@@ -292,7 +292,7 @@ function EntrySheet(props: { readonly entry: ProgressEntry | null; readonly seri
           </p>
         ) : author && time ? (
           <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>
-            {t.progress.entryMeta(author.memberId === series.household.viewerMemberId ? t.health.memberYou : author.displayName, formatDate(entry.date), time)}
+            {t.progress.entryMeta(author.memberId === series.household.viewerMemberId ? t.health.memberYou : author.displayName, formatDate(entry.createdAt ? localDateOf(entry.createdAt) : entry.date), time)}
           </p>
         ) : null}
         <Field label={series.title} inputMode="decimal" unit={unitSymbol(entry.unit)} value={value} onChange={(e) => setValue(e.target.value)} error={errors.value ? t.progress.errorPositive : undefined} />
@@ -548,7 +548,8 @@ export function MeasurementsPage() {
   const record = useCommand(uc.recordProgress);
   const [recording, setRecording] = useState(false);
   const [measureId, setMeasureId] = useState(BODY_WEIGHT);
-  const lastAssessment = useMemo(() => newestFirst((history.data?.items ?? []).filter((e) => e.assessmentId))[0], [history.data]);
+  const assessments = useAssessments(member?.memberId);
+  const lastAssessment = assessments.data?.[0];
   if (!household.data || !member) return <LoadState error={household.error} />;
   const hh = household.data;
   const forMember = memberQuery(hh, member);
@@ -558,7 +559,7 @@ export function MeasurementsPage() {
     { label: groupName('circumference', uiLocale()), ids: ['circumference'] },
     { label: groupName('skinfold', uiLocale()), ids: ['skinfold'] },
   ];
-  const assessmentSites = lastAssessment ? (history.data?.items ?? []).filter((e) => e.assessmentId === lastAssessment.assessmentId && measureById(e.measureId)?.group === 'skinfold').length : 0;
+  const assessmentSites = lastAssessment?.protocolId ? skinfoldSites(lastAssessment.protocolId) : 0;
   const unit = measureById(measureId)?.unit ?? 'kg';
   return (
     <Screen
@@ -589,7 +590,7 @@ export function MeasurementsPage() {
                 <ul className="mfp-list mfp-list--divided">
                   {rows.map(({ latest, goal }) => {
                     const estimated = latest.source === 'estimated_from_skinfolds';
-                    const sites = latest.assessmentId && measureById(latest.measureId)?.group === 'skinfold' ? assessmentSites : 0;
+                    const sites = latest.assessmentId && latest.assessmentId === lastAssessment?.assessmentId && measureById(latest.measureId)?.group === 'skinfold' ? assessmentSites : 0;
                     const meta = [formatDate(latest.date), goal ? t.progress.goalRef(lowerFirst(goal.title)) : null, estimated ? t.progress.fromSkinfolds : null, sites ? t.assessment.skinfoldShort(sites) : null]
                       .filter((x): x is string => !!x)
                       .reduce((a, b) => t.health.joinDot(a, b));

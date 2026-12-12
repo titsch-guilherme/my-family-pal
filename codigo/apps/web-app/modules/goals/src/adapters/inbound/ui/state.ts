@@ -13,6 +13,7 @@ export const keys = {
   goal: (goalId: string) => [ROOT, 'goal', goalId] as const,
   history: (q: HistoryQuery) => [ROOT, 'history', q] as const,
   overview: (memberId: string) => [ROOT, 'overview', memberId] as const,
+  assessments: (memberId: string) => [ROOT, 'assessments', memberId] as const,
 };
 
 export function useHousehold() {
@@ -40,8 +41,14 @@ export function useMeasuresOverview(memberId: string | undefined) {
   return useQuery({ queryKey: keys.overview(memberId ?? ''), queryFn: ({ signal }) => uc.measuresOverview(memberId!, { signal }), enabled: !!memberId });
 }
 
+/** The member's body assessments, newest first (QRY-ListBodyAssessments). */
+export function useAssessments(memberId: string | undefined) {
+  const uc = useGoalsUseCases();
+  return useQuery({ queryKey: keys.assessments(memberId ?? ''), queryFn: ({ signal }) => uc.listBodyAssessments(memberId!, { signal }), enabled: !!memberId });
+}
+
 /** Runs a command and refreshes everything the module shows. */
-export function useCommand<A extends unknown[]>(run: (...args: A) => Promise<void>) {
+export function useCommand<A extends unknown[], R = void>(run: (...args: A) => Promise<R>) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (args: A) => run(...args),

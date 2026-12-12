@@ -19,7 +19,12 @@ import {
   type NewEntry,
   type NewGoal,
   type ProgressEntry,
+  type AssessmentProtocolId,
+  type BodyAssessmentSummary,
 } from '../../domain/health.ts';
+
+/** UTC instant of a local date and time (the contract's createdAt/statusChangedAt, DEC-050). */
+const instant = (date: string, time = '12:00'): string => new Date(`${date}T${time}:00`).toISOString();
 import { BODY_FAT, BODY_WEIGHT, measureById, protocolById } from '../../domain/measures.ts';
 
 export const FAMILY_ID = 'f-1';
@@ -53,6 +58,8 @@ export interface FakeState {
   members: Member[];
   goals: StoredGoal[];
   entries: (ProgressEntry & { memberId: string })[];
+  /** Protocol of each body assessment (QRY-ListBodyAssessments). */
+  assessments: Map<string, AssessmentProtocolId | null>;
   today: string;
   /** Next id suffix. */
   seq: number;
@@ -69,7 +76,7 @@ const member = (memberId: string, displayName: string, kind: Member['kind'], ext
   ...extra,
 });
 
-type Seed = Omit<ProgressEntry, 'entryId' | 'source' | 'createdBy' | 'unit'> & { readonly by?: string; readonly unit?: string; readonly source?: ProgressEntry['source'] };
+type Seed = Omit<ProgressEntry, 'entryId' | 'source' | 'createdBy' | 'unit'> & { readonly by?: string; readonly unit?: string; readonly source?: ProgressEntry['source']; /** Local time it was recorded (createdAt). */ readonly at?: string };
 
 export function createFakeState(variant: FakeVariant = 'default'): FakeState {
   const state: FakeState = {
@@ -81,6 +88,7 @@ export function createFakeState(variant: FakeVariant = 'default'): FakeState {
     ],
     goals: [],
     entries: [],
+    assessments: new Map([['a-1', 'jackson-pollock-3-male']]),
     today: TODAY,
     seq: 1,
     failing: variant === 'error',
@@ -88,8 +96,11 @@ export function createFakeState(variant: FakeVariant = 'default'): FakeState {
   const add = (memberId: string, seeds: ReadonlyArray<Seed>) => {
     for (const s of seeds) {
       const measure = measureById(s.measureId);
+      const { at, by: _by, ...seed } = s;
       state.entries.push({
-        ...s,
+        ...seed,
+        createdAt: instant(s.date, at),
+        editedAt: null,
         entryId: `e-${state.seq++}`,
         memberId,
         unit: s.unit ?? measure?.unit ?? '',
@@ -116,7 +127,7 @@ export function createFakeState(variant: FakeVariant = 'default'): FakeState {
       w('2026-11-10', 83.2),
       w('2026-11-17', 82.9, { note: 'depois do feriado' }),
       w('2026-11-24', 82.1),
-      w('2026-12-01', 81.6, { by: MARINA, createdAtTime: '07:42' }),
+      w('2026-12-01', 81.6, { by: MARINA, at: '07:42' }),
       w('2026-12-08', 81.4),
     ]);
     goal({ goalId: 'g-weight', memberId: GUILHERME, type: 'body_weight', measureId: BODY_WEIGHT, performanceName: null, unit: 'kg', title: 'Chegar a 78 kg', targetValue: 78, deadline: '2027-03-31', createdAt: '2026-10-06' });
@@ -202,7 +213,8 @@ export function toGoal(state: FakeState, g: StoredGoal): Goal {
     deadline: g.deadline,
     status: g.status,
     entryCount: entries.length,
-    statusChangedAt: g.statusChangedAt,
+    createdAt: instant(g.createdAt),
+    statusChangedAt: g.statusChangedAt ? instant(g.statusChangedAt) : null,
   };
 }
 
@@ -263,9 +275,11 @@ export function createFakeHealthGateway(state: FakeState = createFakeState(), de
       const reuse = previous && previous.value === input.initialValue;
       const createdAt = reuse ? previous.date : state.today;
       if (!reuse) {
-        state.entries.push({ entryId: `e-${state.seq++}`, memberId: input.memberId, measureId: input.measureId ?? null, performanceName: input.performanceName ?? null, value: input.initialValue, unit: input.unit, date: state.today, source: 'manual', createdBy: state.viewerMemberId });
+        state.entries.push({ entryId: `e-${state.seq++}`, memberId: input.memberId, measureId: input.measureId ?? null, performanceName: input.performanceName ?? null, value: input.initialValue, unit: input.unit, date: state.today, source: 'manual', createdBy: state.viewerMemberId, createdAt: new Date().toISOString(), editedAt: null });
       }
-      state.goals.push({ goalId: `g-${state.seq++}`, memberId: input.memberId, type: input.type, measureId: input.measureId ?? null, performanceName: input.performanceName ?? null, unit: input.unit, title: input.title, targetValue: input.targetValue, deadline: input.deadline ?? null, status: 'active', statusChangedAt: null, createdAt });
+      const goalId = `g-${state.seq++}`;
+      state.goals.push({ goalId, memberId: input.memberId, type: input.type, measureId: input.measureId ?? null, performanceName: input.performanceName ?? null, unit: input.unit, title: input.title, targetValue: input.targetValue, deadline: input.deadline ?? null, status: 'active', statusChangedAt: null, createdAt });
+      return { goalId };
     },
     async updateGoal(goalId, changes: GoalChanges) {
       await wait();
@@ -301,6 +315,8 @@ export function createFakeHealthGateway(state: FakeState = createFakeState(), de
         note: input.note ?? null,
         source: 'manual',
         createdBy: state.viewerMemberId,
+        createdAt: new Date().toISOString(),
+        editedAt: null,
       });
     },
     async updateProgressEntry(entryId, changes: EntryChanges) {
@@ -308,7 +324,7 @@ export function createFakeHealthGateway(state: FakeState = createFakeState(), de
       const e = findEntry(entryId);
       assertCanWrite(e.memberId, true);
       const i = state.entries.indexOf(e);
-      state.entries[i] = { ...e, ...(changes.value !== undefined ? { value: changes.value } : {}), ...(changes.date !== undefined ? { date: changes.date } : {}), ...(changes.note !== undefined ? { note: changes.note } : {}), editedBy: state.viewerMemberId };
+      state.entries[i] = { ...e, ...(changes.value !== undefined ? { value: changes.value } : {}), ...(changes.date !== undefined ? { date: changes.date } : {}), ...(changes.note !== undefined ? { note: changes.note } : {}), editedBy: state.viewerMemberId, editedAt: new Date().toISOString() };
     },
     async deleteProgressEntry(entryId) {
       await wait();
@@ -321,12 +337,13 @@ export function createFakeHealthGateway(state: FakeState = createFakeState(), de
       await wait();
       assertCanWrite(input.memberId);
       for (const m of input.measures) {
-        state.entries.push({ entryId: `e-${state.seq++}`, memberId: input.memberId, measureId: m.measureId, value: m.value, unit: measureById(m.measureId)?.unit ?? '', date: input.date, source: 'assessment', assessmentId: input.assessmentId, createdBy: state.viewerMemberId });
+        state.entries.push({ entryId: `e-${state.seq++}`, memberId: input.memberId, measureId: m.measureId, value: m.value, unit: measureById(m.measureId)?.unit ?? '', date: input.date, source: 'assessment', assessmentId: input.assessmentId, createdBy: state.viewerMemberId, createdAt: new Date().toISOString(), editedAt: null });
       }
+      state.assessments.set(input.assessmentId, input.protocolId === 'custom' ? null : (input.protocolId as AssessmentProtocolId));
       const protocol = protocolById(input.protocolId);
       const estimate = input.estimateInputs && protocol ? estimateBodyFat(input.protocolId, protocol.measures.map((id) => input.measures.find((m) => m.measureId === id)?.value ?? 0), input.estimateInputs.sex, input.estimateInputs.ageYears) : null;
       if (estimate !== null) {
-        state.entries.push({ entryId: `e-${state.seq++}`, memberId: input.memberId, measureId: BODY_FAT, value: estimate, unit: 'percent', date: input.date, source: 'estimated_from_skinfolds', assessmentId: input.assessmentId, createdBy: state.viewerMemberId });
+        state.entries.push({ entryId: `e-${state.seq++}`, memberId: input.memberId, measureId: BODY_FAT, value: estimate, unit: 'percent', date: input.date, source: 'estimated_from_skinfolds', assessmentId: input.assessmentId, createdBy: state.viewerMemberId, createdAt: new Date().toISOString(), editedAt: null });
       }
     },
     async deleteBodyAssessment(assessmentId) {
@@ -334,6 +351,20 @@ export function createFakeHealthGateway(state: FakeState = createFakeState(), de
       const own = state.entries.filter((e) => e.assessmentId === assessmentId);
       if (own[0]) assertCanWrite(own[0].memberId);
       state.entries = state.entries.filter((e) => e.assessmentId !== assessmentId);
+      state.assessments.delete(assessmentId);
+    },
+    async listBodyAssessments(memberId, call) {
+      await wait(call);
+      const byId = new Map<string, (ProgressEntry & { memberId: string })[]>();
+      for (const e of state.entries) if (e.memberId === memberId && e.assessmentId) byId.set(e.assessmentId, [...(byId.get(e.assessmentId) ?? []), e]);
+      const items: BodyAssessmentSummary[] = [...byId].map(([assessmentId, own]) => ({
+        assessmentId,
+        date: own[0]!.date,
+        protocolId: state.assessments.get(assessmentId) ?? null,
+        measureCount: own.filter((e) => e.source !== 'estimated_from_skinfolds').length,
+        estimatedBodyFatPercent: own.find((e) => e.source === 'estimated_from_skinfolds')?.value ?? null,
+      }));
+      return items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
     },
   };
 }

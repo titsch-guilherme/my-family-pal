@@ -6,7 +6,7 @@ import { DestinationSectionNav } from '@mfp/web-navigation/react';
 import type { ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { chartAxis, daysBetween, memberOf, visibleMembers, type Goal, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
-import { formatDate, formatNumber, formatValue, subjectName } from './format.ts';
+import { formatDate, formatNumber, localDateOf, formatValue, subjectName } from './format.ts';
 import { t } from './texts.ts';
 
 const icon = (d: string) =>
@@ -120,11 +120,11 @@ export function goalMeta(goal: Goal): string {
   const when =
     goal.status === 'completed'
       ? goal.statusChangedAt
-        ? t.goals.completedOn(formatDate(goal.statusChangedAt))
+        ? t.goals.completedOn(formatDate(localDateOf(goal.statusChangedAt)))
         : t.goals.completedLower
       : goal.status === 'archived'
         ? goal.statusChangedAt
-          ? t.goals.archivedOn(formatDate(goal.statusChangedAt))
+          ? t.goals.archivedOn(formatDate(localDateOf(goal.statusChangedAt)))
           : t.goals.archivedLower
         : goal.deadline
           ? t.goals.due(formatDate(goal.deadline))

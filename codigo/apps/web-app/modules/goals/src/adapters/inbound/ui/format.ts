@@ -32,6 +32,18 @@ export function formatDelta(delta: number, unit: string): string {
 }
 
 /** Short date: "8 dez" (pt-BR) / "Dec 8" (en-US). */
+/** Local calendar date (YYYY-MM-DD) of a UTC instant (createdAt, statusChangedAt; DEC-050). */
+export function localDateOf(instant: string): string {
+  const d = new Date(instant);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** Local clock time of a UTC instant, "7:42" (no leading zero, 24 h). */
+export function formatTimeOf(instant: string): string {
+  const d = new Date(instant);
+  return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
 export function formatDate(iso: string): string {
   const date = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
   const parts = new Intl.DateTimeFormat(uiLocale(), { day: 'numeric', month: 'short', timeZone: 'UTC' }).formatToParts(date);

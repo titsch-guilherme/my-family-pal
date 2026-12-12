@@ -3,7 +3,7 @@
 
 import { command, query, type HttpClient } from '@mfp/web-networking';
 import type { Call, HealthGateway } from '../../domain/health-gateway.ts';
-import type { Goal, Household, Member, MemberKind, ProgressHistory } from '../../domain/health.ts';
+import type { BodyAssessmentSummary, Goal, Household, Member, MemberKind, ProgressHistory } from '../../domain/health.ts';
 
 interface MyContext {
   readonly family: { readonly familyId: string; readonly memberId: string; readonly kind: MemberKind } | null;
@@ -33,6 +33,9 @@ export function createHttpHealthGateway(http: HttpClient): HealthGateway {
   const send = async (name: string, body: object): Promise<void> => {
     await command(http, { service: 'health', name, body: { familyId: await family(), ...body } });
   };
+  /** A command that creates an aggregate: its id comes back in `aggregateId` (DEC-050). */
+  const create = async (name: string, body: object): Promise<string> =>
+    (await command(http, { service: 'health', name, body: { familyId: await family(), ...body } })).aggregateId ?? '';
   async function household(call?: Call): Promise<Household> {
     const context = await get<MyContext>('family', 'GetMyContext', {}, call);
     if (!context.family) throw Object.assign(new Error('no_family'), { status: 404 });
@@ -57,7 +60,7 @@ export function createHttpHealthGateway(http: HttpClient): HealthGateway {
     listGoals: async (memberId, status, call) => (await get<{ items: Goal[] }>('health', 'ListGoals', drop({ familyId: await family(call), memberId, status }), call)).items,
     getGoal: async (goalId, call) => get<Goal>('health', 'GetGoal', { familyId: await family(call), goalId }, call),
     getProgressHistory: async (q, call) => get<ProgressHistory>('health', 'GetProgressHistory', drop({ familyId: await family(call), ...q }), call),
-    createGoal: (goal) => send('CreateGoal', goal),
+    createGoal: async (goal) => ({ goalId: await create('CreateGoal', goal) }),
     updateGoal: (goalId, changes) => send('UpdateGoal', { goalId, ...changes }),
     deleteGoal: (goalId) => send('DeleteGoal', { goalId }),
     recordProgress: (entry) => send('RecordProgress', entry),
@@ -65,5 +68,7 @@ export function createHttpHealthGateway(http: HttpClient): HealthGateway {
     deleteProgressEntry: (entryId) => send('DeleteProgressEntry', { entryId }),
     recordBodyAssessment: (assessment) => send('RecordBodyAssessment', assessment),
     deleteBodyAssessment: (assessmentId) => send('DeleteBodyAssessment', { assessmentId }),
+    listBodyAssessments: async (memberId, call) =>
+      (await get<{ items: BodyAssessmentSummary[] }>('health', 'ListBodyAssessments', { familyId: await family(call), memberId }, call)).items,
   };
 }
