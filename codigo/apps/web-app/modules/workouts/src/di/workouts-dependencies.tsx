@@ -6,7 +6,7 @@ import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import { createFakeHouseholdGateway, createFakeHouseholdState, type FakeHouseholdState } from '../adapters/outbound/fake-household.ts';
-import { createFakeLibraryGateway, createFakeLibraryState, type FakeLibraryState } from '../adapters/outbound/fake-library-gateway.ts';
+import { PROTO_TYPED, createFakeLibraryGateway, createFakeLibraryState, type FakeLibraryState } from '../adapters/outbound/fake-library-gateway.ts';
 import { createFakeSessionGateway, createFakeSessionState, type FakeSessionState } from '../adapters/outbound/fake-session-gateway.ts';
 import { createBrowserSessionDevice } from '../adapters/outbound/browser-session-device.ts';
 import { createFakeSessionDevice, type FakeSessionDevice } from '../adapters/outbound/fake-session-device.ts';
@@ -103,4 +103,10 @@ export const useSessionUseCases = (): SessionUseCases => useWorkoutsContext().se
 export function useProtoState(): string | null {
   const [params] = useSearchParams();
   return useContext(WorkoutsContext)?.protoStates ? params.get('state') : null;
+}
+
+/** What the prototype state shows typed by the person (a name, a search), or '' (fake adapters only). */
+export function useProtoTyped(): string {
+  const state = useProtoState();
+  return state ? (PROTO_TYPED[state] ?? '') : '';
 }

@@ -7,7 +7,7 @@ import { routes, uiLocale } from '@mfp/web-navigation';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import { useLibraryUseCases, useProtoState } from '../../../di/workouts-dependencies.tsx';
+import { useLibraryUseCases, useProtoState, useProtoTyped } from '../../../di/workouts-dependencies.tsx';
 import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
 import { swapExercise, workoutInput } from '../../../domain/plan.ts';
 import { EQUIPMENT, MUSCLES, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
@@ -70,9 +70,11 @@ export function LibraryPage() {
   const navigate = useNavigate();
   const ctx = useContext_();
   const memberId = member?.memberId ?? '';
-  const text = params.get('q') ?? (proto === 'vazio' ? 'subida no caixote com mochila' : '');
+  const typed = useProtoTyped();
+  const text = params.get('q') ?? typed;
   const equipFilter = (params.get('equip') ?? (proto === 'filtro' ? 'dumbbells' : null)) as EquipmentFilterId | null;
-  const [picked, setPicked] = useState<string[]>(() => (proto === 'lista' || proto === 'filtro' ? ['one-arm-dumbbell-row', 'dumbbell-pullover'] : []));
+  const [picked, setPicked] = useState<string[]>(() => (proto === 'lista' ? ['one-arm-dumbbell-row', 'barbell-bent-over-row'] : proto === 'filtro' ? ['one-arm-dumbbell-row', 'dumbbell-pullover'] : []));
+  const [swapPick, setSwapPick] = useState<string | null>(null);
   const workout = useQuery({ queryKey: keys.workout(ctx.swap?.workoutId ?? ''), queryFn: ({ signal }) => uc.getWorkout(ctx.swap!.workoutId, { signal }), enabled: !!ctx.swap });
   const swapping = ctx.swap && workout.data ? workout.data.exercises[ctx.swap.index] : undefined;
   const search = useQuery({
@@ -117,6 +119,8 @@ export function LibraryPage() {
     await add.mutateAsync([ctx.add, chosen]);
     navigate(backHref(ctx, keep));
   };
+  // Swap: one choice (radio) confirmed by "Trocar"; the prototype state starts on the first suggestion.
+  const swapChoice = (search.data ?? []).find((e) => e.exerciseId === (swapPick ?? (proto === 'trocar' ? shown[0]?.exerciseId : undefined)));
   const pickSwap = async (x: ExerciseSummary) => {
     if (!workout.data || !ctx.swap) return;
     const next = workout.data.exercises.map((e, i) => (i === ctx.swap!.index ? swapExercise(e, x) : e));
@@ -140,6 +144,14 @@ export function LibraryPage() {
             <div className="tp-dock">
               <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" disabled={chosen.length === 0} onClick={() => void confirmAdd()}>
                 {dayName ? t.exercises.addCountToDay(chosen.length, dayName) : t.exercises.addCount(chosen.length)}
+              </button>
+            </div>
+          </ActionDock>
+        ) : ctx.swap ? (
+          <ActionDock aria-label={t.common.mainAction} role="group">
+            <div className="tp-dock">
+              <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" disabled={!swapChoice} onClick={() => swapChoice && void pickSwap(swapChoice)}>
+                {t.workouts.swap}
               </button>
             </div>
           </ActionDock>
@@ -176,7 +188,7 @@ export function LibraryPage() {
           {t.exercises.sameMuscles(list(source.data.primaryMuscles.map((m) => lowerFirst(muscle(m)))))}
         </p>
       ) : null}
-      {recent.length ? (
+      {recent.length || (!ctx.swap && text && shown[0]?.lastUsedAt) ? (
         <p className="mfp-text-overline mfp-text-secondary" style={{ margin: 0 }}>
           {t.exercises.recent}
         </p>
@@ -201,13 +213,14 @@ export function LibraryPage() {
             <li key={e.exerciseId}>
               <div className="mfp-list-item">
                 <span className="mfp-list-item__leading">
-                  <ExerciseArt equipment={e.equipment} className="bl-art" />
+                  {/* The library rows carry the generic exercise art (no illustration in the catalog yet), as the prototype. */}
+                  <ExerciseArt equipment="dumbbell_pair" className="bl-art" />
                 </span>
                 {ctx.swap ? (
-                  <button type="button" className="mfp-list-item__content bl-pick" onClick={() => void pickSwap(e)} style={{ textAlign: 'left', background: 'none', border: 0, padding: 0, font: 'inherit', color: 'inherit', cursor: 'pointer' }}>
+                  <label className="mfp-list-item__content bl-pick" htmlFor={`bl-swap-${e.exerciseId}`} style={{ cursor: 'pointer' }}>
                     <span className="mfp-list-item__title">{e.name}</span>
                     <span className="mfp-list-item__meta">{exerciseMeta(e)}</span>
-                  </button>
+                  </label>
                 ) : (
                   <Link className="mfp-list-item__content" to={detailHref(e.exerciseId)} style={{ textDecoration: 'none', color: 'inherit' }}>
                     <span className="mfp-list-item__title">{e.name}</span>
@@ -216,6 +229,7 @@ export function LibraryPage() {
                 )}
                 <span className="mfp-list-item__trailing" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                   {e.origin === 'family' ? <Badge tone="module-saude">{t.exercises.familyBadge}</Badge> : null}
+                  {ctx.swap ? <input className="bl-check" id={`bl-swap-${e.exerciseId}`} type="radio" name="bl-swap" aria-label={t.exercises.select(e.name)} checked={swapChoice?.exerciseId === e.exerciseId} onChange={() => setSwapPick(e.exerciseId)} /> : null}
                   {ctx.add ? <input className="bl-check" type="checkbox" aria-label={t.exercises.select(e.name)} checked={picked.includes(e.exerciseId)} onChange={() => toggle(e.exerciseId)} /> : null}
                 </span>
               </div>
@@ -587,12 +601,13 @@ export function ExerciseHistoryPage() {
             {t.exercises.sessions}
           </h2>
           <ul className="mfp-list mfp-list--divided" aria-label={t.exercises.sessions}>
-            {history.map((h) => (
+            {history.map((h, i) => (
               <li key={h.sessionId}>
                 <div className="mfp-list-item">
                   <span className="mfp-list-item__content">
-                    <span className="mfp-list-item__title">{h.workoutName ? dot(longDate(h.performedAt), h.workoutName) : longDate(h.performedAt)}</span>
-                    <span className="mfp-list-item__meta">{dot(pair ? `${doneSets(h.sets)} ${t.exercises.unitPerDumbbell(t.health.unitKg)}` : doneSets(h.sets), h.note ? t.health.noteRef(h.note) : null)}</span>
+                    <span className="mfp-list-item__title">{dot(longDate(h.performedAt), h.workoutName ?? t.workouts.freeWorkout)}</span>
+                    {/* The unit is said once, on the most recent session (prototype). */}
+                    <span className="mfp-list-item__meta">{dot(pair && i === 0 ? `${doneSets(h.sets)} ${t.exercises.unitPerDumbbell(t.health.unitKg)}` : doneSets(h.sets), h.note ? t.health.noteRef(h.note) : null)}</span>
                   </span>
                 </div>
               </li>
@@ -647,7 +662,8 @@ function HistoryChart(props: { readonly history: ReadonlyArray<ExerciseHistoryIt
   const name = props.metric === '1rm' ? t.exercises.metric1rm : props.metric === 'heaviest' ? t.exercises.metricHeaviest : t.exercises.metricVolume;
   const first = points[0]!;
   const lastP = points[points.length - 1]!;
-  const ticks = points.length <= 4 ? points : [0, Math.round((points.length - 1) / 3), Math.round((2 * (points.length - 1)) / 3), points.length - 1].map((i) => points[i]!);
+  // Every session gets its date under the chart up to six; more thin out to four.
+  const ticks = points.length <= 6 ? points : [0, Math.round((points.length - 1) / 3), Math.round((2 * (points.length - 1)) / 3), points.length - 1].map((i) => points[i]!);
   return (
     <div>
       <div className="bl-chart" role="img" aria-label={t.exercises.chartLabel(name, kg(first.v), shortDate(first.h.performedAt), kg(lastP.v), shortDate(lastP.h.performedAt))}>

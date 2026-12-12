@@ -126,6 +126,6 @@ body,
 .mfp-sheet__illustration { display: flex; justify-content: center; }
 .mfp-sheet__header--centered .mfp-sheet__title { text-align: center; }
 .mfp-sheet__header--centered > .mfp-icon-button { position: absolute; top: var(--mfp-space-3); right: var(--mfp-space-3); }
-/* The close button of a sheet does not make the header taller than its title (the prototypes draw the sheets
-   without it; the button stays for keyboard and screen reader users). */
-.mfp-sheet__header > .mfp-icon-button { margin-block: -10px; }
+
+/* Stat: a caption line under the value (prototype Progresso, deadline with the days left). */
+.mfp-stat dd.mfp-stat__detail { margin: 2px 0 0; font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }

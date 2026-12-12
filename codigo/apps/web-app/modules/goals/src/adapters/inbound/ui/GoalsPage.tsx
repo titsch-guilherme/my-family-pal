@@ -226,7 +226,7 @@ export function GoalsPage() {
   );
 }
 
-/** Actions of a goal (Objetivos, estado acoes): edit, complete, archive, delete. */
+/** Actions of a goal (Objetivos, estado acoes): edit, complete, archive, delete; text rows, as the approved sheet renders them. */
 export function GoalActionsSheet(props: { readonly goal: Goal | null; readonly onClose: () => void; readonly onDelete: (goal: Goal) => void; readonly onStatus: (goal: Goal, status: GoalStatus) => void }) {
   const { goal } = props;
   return (
@@ -235,32 +235,32 @@ export function GoalActionsSheet(props: { readonly goal: Goal | null; readonly o
         <ul className="mfp-list">
           <li>
             <Link to={`${routes.goals.root()}/${goal.goalId}/edit`} className={listItemClass(false, 'mfp-list-item--interactive')}>
-              <ListItemContent leading={<EditIcon />} title={t.goals.actionEdit} />
+              <ListItemContent title={t.goals.actionEdit} />
             </Link>
           </li>
           {goal.status === 'active' ? (
             <>
               <li>
                 <button type="button" className={listItemClass(false, 'mfp-list-item--interactive')} onClick={() => props.onStatus(goal, 'completed')}>
-                  <ListItemContent leading={<CheckIcon />} title={t.goals.complete} />
+                  <ListItemContent title={t.goals.complete} />
                 </button>
               </li>
               <li>
                 <button type="button" className={listItemClass(false, 'mfp-list-item--interactive')} onClick={() => props.onStatus(goal, 'archived')}>
-                  <ListItemContent leading={<ArchiveIcon />} title={t.goals.archive} meta={t.goals.archiveHelp} />
+                  <ListItemContent title={t.goals.archive} meta={t.goals.archiveHelp} />
                 </button>
               </li>
             </>
           ) : (
             <li>
               <button type="button" className={listItemClass(false, 'mfp-list-item--interactive')} onClick={() => props.onStatus(goal, 'active')}>
-                <ListItemContent leading={<ArchiveIcon />} title={t.goals.reactivate} />
+                <ListItemContent title={t.goals.reactivate} />
               </button>
             </li>
           )}
           <li>
             <button type="button" className={listItemClass(false, 'mfp-list-item--interactive mfp-goals-danger')} onClick={() => props.onDelete(goal)}>
-              <ListItemContent leading={<TrashIcon />} title={t.common.delete} />
+              <ListItemContent title={t.common.delete} />
             </button>
           </li>
         </ul>

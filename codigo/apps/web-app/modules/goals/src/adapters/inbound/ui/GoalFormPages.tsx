@@ -9,7 +9,7 @@ import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.
 import { entryKey, parseDecimal, type GoalType, type Household, type Member, type ProgressEntry } from '../../../domain/health.ts';
 import { BODY_FAT, BODY_WEIGHT, CATALOG, activeMeasures, groupName, measureById, unitSymbol, type MeasureDef } from '../../../domain/measures.ts';
 import { HealthHeader, HealthTopBar, LoadState, SearchIcon, memberQuery, overlineFor, useMemberParam } from './common.tsx';
-import { formatDate, formatNumber, formatValue, lowerFirst, measureName } from './format.ts';
+import { formatDate, formatNumber, formatValue, lowerFirst, measureName, measureSubject, skinfoldTitle } from './format.ts';
 import { useCommand, useGoal, useHistory, useHousehold } from './state.ts';
 import { t } from './texts.ts';
 
@@ -21,7 +21,7 @@ const FEATURED: Readonly<Record<string, ReadonlyArray<string>>> = {
 };
 
 /** Name of a measure in the picker: skinfolds read "Dobra abdominal". */
-const pickerName = (m: MeasureDef) => (m.group === 'skinfold' ? t.progress.skinfoldName(lowerFirst(measureName(m.id))) : measureName(m.id));
+const pickerName = (m: MeasureDef) => skinfoldTitle(m.id);
 
 const isoOk = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
 
@@ -81,14 +81,16 @@ export function GoalCreatePage() {
   const measure = measureById(chosen);
   const unit = measure?.unit ?? values.unit.trim();
   const latest = chosen ? latestByKey.get(`m:${chosen}`) : undefined;
-  const previousCount = chosen ? entries.filter((e) => e.measureId === chosen).length : 0;
   const start = values.start ?? (latest ? formatNumber(latest.value, latest.unit) : '');
+  // Entries before the goal's start: the latest one becomes the start value when the person keeps it.
+  const startsAtLatest = !!latest && start === formatNumber(latest.value, latest.unit);
+  const previousCount = chosen ? entries.filter((e) => e.measureId === chosen && !(startsAtLatest && e.entryId === latest?.entryId)).length : 0;
   const startValue = parseDecimal(start);
   const targetValue = parseDecimal(values.target ?? '');
   const subject = measure ? measureName(measure.id) : values.perfName.trim();
   const short = type === 'performance';
   const defaultTitle =
-    targetValue === null ? '' : type === 'body_measure' ? t.goals.defaultNameMeasure(subject, formatValue(targetValue, unit, true)) : t.goals.defaultNameReach(formatValue(targetValue, unit, true));
+    targetValue === null ? '' : type === 'body_measure' ? (startValue !== null && targetValue > startValue ? t.goals.defaultNameMeasureIncrease : t.goals.defaultNameMeasure)(measureSubject(measure?.id), formatValue(targetValue, unit, true)) : t.goals.defaultNameReach(formatValue(targetValue, unit, true));
   const title = values.title ?? defaultTitle;
   const total = type === 'body_measure' ? 3 : 2;
   const shownStep = type === 'body_measure' ? step : step === 3 ? 2 : 1;

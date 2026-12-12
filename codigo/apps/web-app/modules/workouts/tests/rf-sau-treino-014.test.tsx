@@ -20,8 +20,10 @@ describe('RF-SAU-TREINO-014', () => {
 
   it('[RF-SAU-TREINO-014] C02 Troca mantém as séries', async () => {
     const fake = await renderWorkouts('/workouts/exercises?swap=w-pull-1:1');
-    const list = within(await screen.findByRole('list', { name: 'Exercícios' }));
-    fireEvent.click(await waitFor(() => list.getByRole('button', { name: /Remada unilateral com halter/ })));
+    await screen.findByRole('list', { name: 'Exercícios' });
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'unilateral' } });
+    fireEvent.click(await screen.findByRole('radio', { name: 'Escolher Remada unilateral com halter' }));
+    fireEvent.click(await button('Trocar'));
     await waitFor(() => {
       const e = fake.state.library.workouts.get('w-pull-1')!.exercises[1]!;
       expect(e.exerciseId).toBe('one-arm-dumbbell-row');

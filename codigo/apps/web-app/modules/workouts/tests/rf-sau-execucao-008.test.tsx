@@ -3,6 +3,7 @@
 import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { GUILHERME } from '../src/adapters/outbound/fake-household.ts';
+import { freeToSummarize } from '../src/adapters/outbound/fake-session-gateway.ts';
 import { click, heading, open } from './session-helpers.ts';
 
 afterEach(cleanup);
@@ -23,11 +24,26 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino
     await heading('Treino concluído');
     const option = screen.getByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ }) as HTMLInputElement;
     expect(option.checked).toBe(false);
-    expect(screen.getByText('Remada curvada com barra vira Remada unilateral com halter em “Puxar 1”')).toBeTruthy();
+    expect(screen.getByText('Remada curvada com barra vira Remada baixa no cabo em “Puxar 1”')).toBeTruthy();
     await click(/Atualizar o treino com essas mudanças/, 'checkbox');
     await click('Salvar treino');
     await waitFor(() => expect(fake.state.session.finished).toHaveLength(1));
     expect(fake.state.session.finished[0]!.options).toMatchObject({ updateWorkout: true, useTodayLoadsAsTargets: false });
+  });
+
+  it('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: treino livre vira treino novo (RN-SAU-EXECUCAO-006)', async () => {
+    const fake = await open('/workouts/session/summary?state=livre', { edit: (f) => f.state.session.sessions.set(GUILHERME, freeToSummarize()) });
+    await heading('Treino concluído');
+    expect(screen.queryByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ })).toBeNull();
+    const option = screen.getByRole('checkbox', { name: /Salvar como treino novo/ }) as HTMLInputElement;
+    expect(option.checked).toBe(false);
+    await click(/Salvar como treino novo/, 'checkbox');
+    expect((screen.getByRole('textbox', { name: 'Nome do treino' }) as HTMLInputElement).value).toBe('Treino livre');
+    await click('Salvar treino');
+    await waitFor(() => expect(fake.state.session.finished).toHaveLength(1));
+    expect(fake.state.session.finished[0]!.options).toMatchObject({ saveAsNewWorkoutName: 'Treino livre', updateWorkout: false });
+    const created = (await fake.library.listWorkouts(GUILHERME)).find((w) => w.name === 'Treino livre');
+    expect(created).toBeTruthy();
   });
 
   it('[RF-SAU-EXECUCAO-008] C03 Atualizar as cargas alvo', async () => {

@@ -15,7 +15,7 @@ describe('RF-SAU-PROGRESSO-006 Registrar progresso de um dependente e do própri
     await click('Registrar');
     const form = await sheet();
     fireEvent.change(within(form).getByRole('textbox', { name: /Nado contínuo/ }), { target: { value } });
-    fireEvent.click(within(form).getByRole('button', { name: 'Salvar' }));
+    fireEvent.click(within(form).getByRole('button', { name: 'Salvar registro' }));
   };
 
   it('[RF-SAU-PROGRESSO-006] C01 Responsável registra', async () => {

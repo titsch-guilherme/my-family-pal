@@ -38,7 +38,7 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     await click('Continuar');
     type('Valor de partida', '96');
     type('Alvo', '86');
-    expect((screen.getByLabelText('Nome do objetivo') as HTMLInputElement).value).toBe('Cintura em 86 cm');
+    expect((screen.getByLabelText('Nome do objetivo') as HTMLInputElement).value).toBe('Reduzir a cintura para 86 cm');
     await click('Criar objetivo');
     await waitFor(() => expect(state.goals.find((g) => g.memberId === MARINA)?.measureId).toBe('circumference-waist'));
     expect(state.goals.find((g) => g.memberId === MARINA)?.targetValue).toBe(86);

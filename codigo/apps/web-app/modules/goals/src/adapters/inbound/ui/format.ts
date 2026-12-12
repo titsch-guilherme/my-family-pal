@@ -3,6 +3,7 @@
 
 import { uiLocale } from '@mfp/web-navigation';
 import { measureById, unitSymbol, type MeasureDef } from '../../../domain/measures.ts';
+import { t } from './texts.ts';
 
 const formats = new Map<string, Intl.NumberFormat>();
 const numberFormat = (min: number, max: number) => {
@@ -45,6 +46,39 @@ export const howToOf = (measure: MeasureDef | undefined): string => measure?.how
 /** Name of what a goal or an entry measures: the catalog measure or the free performance name. */
 export const subjectName = (item: { readonly measureId?: string | null; readonly performanceName?: string | null }): string =>
   item.measureId ? measureName(item.measureId) : (item.performanceName ?? '');
+
+/* pt-BR grammar of measure names (the catalog note of goals.defaultNameMeasure): the article of a measure
+   ("a cintura", "o braço contraído direito", "os ombros"). Keyed by the first word of the ART-MEDIDAS name. */
+const PT_FEMININE = new Set(['cintura', 'coxa', 'gordura', 'panturrilha']);
+const PT_PLURAL = new Set(['ombros']);
+const firstWord = (text: string) => text.split(' ')[0]!.toLocaleLowerCase('pt-BR');
+
+/** Name of a skinfold as a title ("Dobra da coxa"): one catalog key per site (DEC-040); other measures keep their name. */
+export function skinfoldTitle(measureId: string | null | undefined): string {
+  const p = t.progress;
+  const byId: Readonly<Record<string, string>> = {
+    'skinfold-chest': p.skinfoldChest,
+    'skinfold-midaxillary': p.skinfoldMidaxillary,
+    'skinfold-triceps': p.skinfoldTriceps,
+    'skinfold-subscapular': p.skinfoldSubscapular,
+    'skinfold-abdominal': p.skinfoldAbdominal,
+    'skinfold-suprailiac': p.skinfoldSuprailiac,
+    'skinfold-thigh': p.skinfoldThigh,
+  };
+  return (measureId && byId[measureId]) || measureName(measureId);
+}
+
+/** A measure as the subject of a suggested goal name: "a cintura", "a dobra abdominal" (pt-BR); "waist" (en-US). */
+export function measureSubject(measureId: string | null | undefined): string {
+  const m = measureById(measureId);
+  if (!m) return '';
+  const name = measureName(measureId);
+  if (uiLocale() !== 'pt-BR') return name.toLocaleLowerCase('en-US');
+  if (m.group === 'skinfold') return `a ${lowerFirst(skinfoldTitle(measureId))}`;
+  const w = firstWord(name);
+  const article = PT_PLURAL.has(w) ? 'os' : PT_FEMININE.has(w) ? 'a' : 'o';
+  return `${article} ${lowerFirst(name)}`;
+}
 
 export const lowerFirst = (text: string): string => (text ? text.charAt(0).toLocaleLowerCase(uiLocale()) + text.slice(1) : text);
 

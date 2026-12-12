@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios durante a sessão, on the web-app over the fakes.
-import { cleanup, screen, waitFor } from '@testing-library/react';
+import { cleanup, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { click, heading, open, sessionOf, type } from './session-helpers.ts';
 
@@ -26,10 +26,13 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     await heading('Pullover com halter');
     await click('Mais ações do exercício');
     await click(/Trocar só hoje/);
-    expect(await screen.findByRole('dialog', { name: 'Trocar exercício' })).toBeTruthy();
-    await click(/^Puxada na polia/);
-    expect(await heading('Puxada na polia')).toBeTruthy();
-    await waitFor(() => expect(sessionOf(fake).exercises[3]).toMatchObject({ exerciseId: 'lat-pulldown', swappedFrom: { exerciseName: 'Pullover com halter' } }));
+    const sheet = await screen.findByRole('dialog', { name: 'Trocar Pullover com halter' });
+    // Same muscles first, without the exercises already in the session.
+    expect(within(sheet).getByText('Mesmos músculos · costas e peito')).toBeTruthy();
+    await waitFor(() => expect(within(sheet).getAllByRole('button', { name: /·/ }).map((b) => b.querySelector('.mfp-list-item__title')?.textContent)).toEqual(['Remada baixa no cabo', 'Supino inclinado com halteres', 'Crucifixo no cabo']));
+    await click(/^Remada baixa no cabo/);
+    expect(await heading('Remada baixa no cabo')).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).exercises[3]).toMatchObject({ exerciseId: 'seated-cable-row', swappedFrom: { exerciseName: 'Pullover com halter' } }));
     expect(sessionOf(fake).exercises[3]!.sets).toHaveLength(3);
     expect(updateWorkout).not.toHaveBeenCalled();
   });

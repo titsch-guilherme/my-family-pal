@@ -1,6 +1,6 @@
 // Fake HealthGateway (dev with `dev.fakeAdapters`, standalone and tests): the data of the approved prototypes
 // (05-design/telas/3-aprovado/saude-e-exercicios/{Objetivos,Progresso,AvaliacaoCorporal}): Guilherme ("Você"),
-// Marina and the dependent Theo, "today" 10 Dec 2026, the weight series 86,0 → 81,4 kg. Synthetic data only.
+// Marina and the dependent Theo, "today" 8 Dec 2026 (r09: no data after it), the weight series 86,0 → 81,4 kg. Synthetic data only.
 // A `variant` reproduces a prototype state that needs other data (see `variantOf`).
 
 import type { Call, EntryChanges, GoalChanges, HealthGateway, HistoryQuery } from '../../domain/health-gateway.ts';
@@ -26,7 +26,7 @@ export const FAMILY_ID = 'f-1';
 export const GUILHERME = 'm-guilherme';
 export const MARINA = 'm-marina';
 export const THEO = 'm-theo';
-export const TODAY = '2026-12-10';
+export const TODAY = '2026-12-08';
 
 /** Prototype states that need data other than the default. */
 export type FakeVariant = 'default' | 'noWaistGoal' | 'singleWeight' | 'waistStartOnly' | 'theoViewer' | 'error';
@@ -128,10 +128,10 @@ export function createFakeState(variant: FakeVariant = 'default'): FakeState {
 
   // Waist: three entries (5 Nov, 19 Nov, 3 Dec). With `noWaistGoal` they have no goal yet (criarMedida, semObjetivo).
   const waist = (date: string, value: number, extra: Partial<Seed> = {}): Seed => ({ measureId: 'circumference-waist', date, value, ...extra });
-  // With `waistStartOnly` the goal starts at the latest one, so only its start entry counts (excluirSimples).
+  // The goal starts at the latest one (90,5 cm on 3 Dec), so only its start entry counts (r09: 0%, excluirSimples).
   add(GUILHERME, [waist('2026-11-05', 92.0), waist('2026-11-19', 91.2), waist('2026-12-03', 90.5)]);
   if (variant !== 'noWaistGoal') {
-    goal({ goalId: 'g-waist', memberId: GUILHERME, type: 'body_measure', measureId: 'circumference-waist', performanceName: null, unit: 'cm', title: 'Cintura em 88 cm', targetValue: 88, deadline: '2027-02-28', createdAt: variant === 'waistStartOnly' ? '2026-12-03' : '2026-11-05' });
+    goal({ goalId: 'g-waist', memberId: GUILHERME, type: 'body_measure', measureId: 'circumference-waist', performanceName: null, unit: 'cm', title: 'Reduzir a cintura para 86 cm', targetValue: 86, deadline: '2027-02-28', createdAt: '2026-12-03' });
   }
 
   add(GUILHERME, [perf('Nado contínuo', 'm', '2026-09-01', 1200), perf('Nado contínuo', 'm', '2026-10-15', 1600), perf('Nado contínuo', 'm', '2026-12-05', 2000)]);
@@ -141,14 +141,14 @@ export function createFakeState(variant: FakeVariant = 'default'): FakeState {
   goal({ goalId: 'g-weight82', memberId: GUILHERME, type: 'body_weight', measureId: BODY_WEIGHT, performanceName: null, unit: 'kg', title: 'Chegar a 82 kg', targetValue: 82, status: 'completed', statusChangedAt: '2026-11-20', createdAt: '2026-06-02', snapshot: { initialValue: 84, currentValue: 81.9 } });
   goal({ goalId: 'g-bench', memberId: GUILHERME, type: 'performance', measureId: null, performanceName: 'Supino', unit: 'kg', title: 'Supino com 80 kg', targetValue: 80, status: 'archived', statusChangedAt: '2026-10-02', createdAt: '2026-05-10', snapshot: { initialValue: 60, currentValue: 70 } });
 
-  // Single measures of 3 Dec and the 3-skinfold assessment of 10 Dec with its estimated body fat (Progresso, medidas).
+  // Single measures of 3 Dec and the 3-skinfold assessment of 8 Dec with its estimated body fat (Progresso, medidas).
   add(GUILHERME, [
     { measureId: 'circumference-arm-flexed-right', date: '2026-12-03', value: 38.0 },
     { measureId: 'circumference-thigh-right', date: '2026-12-03', value: 58.5 },
-    { measureId: 'skinfold-chest', date: '2026-12-10', value: 12.0, source: 'assessment', assessmentId: 'a-1' },
-    { measureId: 'skinfold-abdominal', date: '2026-12-10', value: 22.5, source: 'assessment', assessmentId: 'a-1' },
-    { measureId: 'skinfold-thigh', date: '2026-12-10', value: 15.0, source: 'assessment', assessmentId: 'a-1' },
-    { measureId: BODY_FAT, date: '2026-12-10', value: 14.9, source: 'estimated_from_skinfolds', assessmentId: 'a-1' },
+    { measureId: 'skinfold-chest', date: '2026-12-08', value: 12.0, source: 'assessment', assessmentId: 'a-1' },
+    { measureId: 'skinfold-abdominal', date: '2026-12-08', value: 22.5, source: 'assessment', assessmentId: 'a-1' },
+    { measureId: 'skinfold-thigh', date: '2026-12-08', value: 15.0, source: 'assessment', assessmentId: 'a-1' },
+    { measureId: BODY_FAT, date: '2026-12-08', value: 14.9, source: 'estimated_from_skinfolds', assessmentId: 'a-1' },
   ]);
 
   // Theo: "Nadar 50 m contínuos", recorded by his guardian (Progresso, estado dependente).

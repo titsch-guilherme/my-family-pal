@@ -14,8 +14,8 @@ describe('RF-SAU-TREINO-001', () => {
     const push = days.getByText('Empurrar 1').closest('a')!;
     expect(push.textContent).toContain('cerca de 1 h 05');
     expect(push.textContent).toContain('8 exercícios');
-    expect(push.textContent).toContain('há 5 dias');
-    expect(days.getByText('Puxar 1').closest('a')!.textContent).toContain('ontem');
+    expect(push.textContent).toContain('ontem');
+    expect(days.getByText('Puxar 1').closest('a')!.textContent).toContain('há 6 dias');
   });
 
   it('[RF-SAU-TREINO-001] C02 Sem treinos', async () => {

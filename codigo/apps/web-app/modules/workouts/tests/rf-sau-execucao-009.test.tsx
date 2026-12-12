@@ -14,7 +14,7 @@ describe('RF-SAU-EXECUCAO-009 Retomar sessão interrompida', () => {
     await heading('Pullover com halter');
     await click('Registrar série');
     await screen.findByRole('timer');
-    await waitFor(() => expect(doneSetCount(sessionOf(fake))).toBe(12));
+    await waitFor(() => expect(doneSetCount(sessionOf(fake))).toBe(10));
     cleanup();
     // The page opens again (same device): same exercise, the sets logged and the rest that was left.
     await open('/workouts/session', { fake });
@@ -22,14 +22,14 @@ describe('RF-SAU-EXECUCAO-009 Retomar sessão interrompida', () => {
     expect(await screen.findByRole('timer', { name: 'Descanso: faltam 60 segundos' })).toBeTruthy();
     expect(screen.getByRole('textbox', { name: 'Carga da série 2' })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /^Corrigir série/ })).toHaveLength(1);
-    expect(doneSetCount(sessionOf(fake))).toBe(12);
+    expect(doneSetCount(sessionOf(fake))).toBe(10);
   });
 
   it('[RF-SAU-EXECUCAO-009] C02 Sem rede', async () => {
     const fake = await open('/workouts/session/summary?state=resumo', { edit: (f) => (f.state.session.offline = true) });
     await heading('Treino concluído');
     await click('Salvar treino');
-    expect(await screen.findByText('Treino salvo no aparelho. Vamos enviar quando a conexão voltar; até lá ele aparece como “Não sincronizada”.')).toBeTruthy();
+    expect(await screen.findByText('Sessão salva no aparelho. Vamos enviar quando a conexão voltar; até lá ela aparece como “Não sincronizada”.')).toBeTruthy();
     expect(sessionOf(fake, GUILHERME).unsynced).toBe(true);
     expect(fake.state.session.finished).toEqual([]);
   });
@@ -37,7 +37,7 @@ describe('RF-SAU-EXECUCAO-009 Retomar sessão interrompida', () => {
   it('[RF-SAU-EXECUCAO-009] C03 Sessão esquecida', async () => {
     await open('/workouts/session?state=retomar');
     const dialog = await screen.findByRole('alertdialog', { name: 'Você deixou um treino aberto' });
-    expect(within(dialog).getByText('Puxar 1, ontem às 19:10. Você registrou 11 de 24 séries. Quer concluir com o que foi registrado ou descartar?')).toBeTruthy();
+    expect(within(dialog).getByText('Puxar 1, hoje às 7:42. Você registrou 9 de 21 séries. Quer concluir com o que foi registrado ou descartar?')).toBeTruthy();
     expect(within(dialog).getByRole('button', { name: 'Descartar' })).toBeTruthy();
     await click('Concluir com o que foi registrado');
     expect(await heading('Treino concluído')).toBeTruthy();

@@ -12,10 +12,10 @@ describe('RF-SAU-EXERCICIO-005', () => {
     await renderWorkouts('/workouts/exercises/dumbbell-pullover/history');
     const sessions = within(await screen.findByRole('list', { name: 'Sessões' }));
     const items = sessions.getAllByRole('listitem');
-    expect(items).toHaveLength(7);
-    expect(items[0]!.textContent).toContain('9 de dezembro · Puxar 1');
-    expect(items[1]!.textContent).toContain('14 × 12 · 14 × 12 · 14 × 12 · 14 × 10');
-    expect(items[1]!.textContent).toContain('banco no furo 3');
+    expect(items).toHaveLength(6);
+    expect(items[0]!.textContent).toContain('2 de dezembro · Puxar 1');
+    expect(items[0]!.textContent).toContain('14 × 12 · 14 × 12 · 14 × 12 · 14 × 10');
+    expect(items[0]!.textContent).toContain('banco no furo 3');
     expect(screen.getByRole('img', { name: /1RM estimado/ })).toBeTruthy();
   });
 

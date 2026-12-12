@@ -14,7 +14,7 @@ describe('RF-SAU-OBJETIVO-006 Excluir objetivo', () => {
     const start = state.entries.find((e) => e.measureId === 'circumference-waist' && e.date === '2026-12-03')!;
     await click('Mais ações');
     await click('Excluir');
-    const dialog = await screen.findByRole('dialog', { name: /Excluir “Cintura em 88 cm”/ });
+    const dialog = await screen.findByRole('dialog', { name: /Excluir “Reduzir a cintura para 86 cm”/ });
     expect(within(dialog).queryByRole('checkbox')).toBeNull();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Excluir' }));
     await waitFor(() => expect(state.goals.some((g) => g.goalId === 'g-waist')).toBe(false));

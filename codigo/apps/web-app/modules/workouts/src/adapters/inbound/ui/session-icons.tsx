@@ -9,6 +9,7 @@ export const ICON = {
   chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   note: 'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3',
   swap: 'M4 8h13l-3-3M20 16H7l3 3',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3',
   plus: 'M12 5v14M5 12h14',
   skip: 'M6 6l8 6-8 6zM18 6v12',
   check: 'M5 12.5l4.5 4.5L19 7',

@@ -17,7 +17,7 @@ describe('RF-SAU-PROGRESSO-005 Registrar medida sem objetivo', () => {
     await click('Registrar cintura');
     const form = await sheet();
     fireEvent.change(within(form).getByLabelText('Cintura'), { target: { value: '89,8' } });
-    fireEvent.click(within(form).getByRole('button', { name: 'Salvar' }));
+    fireEvent.click(within(form).getByRole('button', { name: 'Salvar registro' }));
     await waitFor(() => expect(state.entries.some((e) => e.measureId === 'circumference-waist' && e.value === 89.8)).toBe(true));
     expect(await screen.findByRole('link', { name: 'Criar objetivo de cintura' })).toBeTruthy();
     await click('Agora não');
@@ -31,10 +31,10 @@ describe('RF-SAU-PROGRESSO-005 Registrar medida sem objetivo', () => {
     await waitFor(() => expect((screen.getByLabelText('Valor de partida') as HTMLInputElement).value).toBe('90,5'));
     type('Alvo', '88');
     await click('Criar objetivo');
-    await click(/Cintura em 88 cm/, 'link');
+    await click(/Reduzir a cintura para 88 cm/, 'link');
     const list = await screen.findByRole('list', { name: 'Registros' });
     expect(within(list).getByRole('button', { name: /^92,0 kg|^92,0 cm/ })).toBeTruthy();
-    expect(state.goals.find((g) => g.measureId === 'circumference-waist')?.title).toBe('Cintura em 88 cm');
+    expect(state.goals.find((g) => g.measureId === 'circumference-waist')?.title).toBe('Reduzir a cintura para 88 cm');
   });
 
   it('[RF-SAU-PROGRESSO-005] C03 Com objetivo ativo da mesma medida', async () => {
@@ -44,7 +44,7 @@ describe('RF-SAU-PROGRESSO-005 Registrar medida sem objetivo', () => {
     await click('Registrar peso');
     const form = await sheet();
     type('Peso', '81');
-    fireEvent.click(within(form).getByRole('button', { name: 'Salvar' }));
+    fireEvent.click(within(form).getByRole('button', { name: 'Salvar registro' }));
     await waitFor(() => expect(goal(state, 'g-weight').currentValue).toBe(81));
     expect(goal(state, 'g-weight80').currentValue).toBe(81);
   });

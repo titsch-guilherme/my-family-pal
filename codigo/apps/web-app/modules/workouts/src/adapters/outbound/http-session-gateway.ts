@@ -206,6 +206,7 @@ export function createHttpSessionGateway(http: HttpClient, household: HttpHouseh
         ...(options.note ? { note: options.note } : {}),
         updateWorkout: options.updateWorkout,
         useTodayLoadsAsTargets: options.useTodayLoadsAsTargets,
+        ...(options.saveAsNewWorkoutName ? { saveAsNewWorkoutName: options.saveAsNewWorkoutName } : {}),
         recordedBy: options.recordedBy,
       };
       try {

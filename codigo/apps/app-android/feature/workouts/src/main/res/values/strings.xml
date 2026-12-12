@@ -268,6 +268,7 @@
     <string name="session_set_removed">Set %1$s removed.</string>
     <string name="session_swap_today">Swap for today only</string>
     <string name="session_swap_today_help">The workout doesn\'t change unless you choose to when saving</string>
+    <string name="session_swap_sheet_help">The workout doesn\'t change unless you choose to when saving. Sets and reps stay the same. The target weight is cleared when the equipment changes.</string>
     <string name="session_add_after">Add exercise after this one</string>
     <string name="session_add_after_help">It goes after %1$s, with 3 sets. The workout doesn\'t change unless you choose to when saving.</string>
     <string name="session_skip_exercise">Skip exercise</string>

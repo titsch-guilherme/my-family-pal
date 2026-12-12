@@ -54,6 +54,8 @@ export function formatDayMonth(iso: string): string {
 }
 
 /** "19:10". */
+/** "7:42" (no leading zero), as the prototypes write a time of day in a sentence. */
+export const formatShortTime = (iso: string): string => new Intl.DateTimeFormat(uiLocale(), { hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
 export const formatTime = (iso: string): string => new Intl.DateTimeFormat(uiLocale(), { hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
 /** "12, 12, 12 e 10". */

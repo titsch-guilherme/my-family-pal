@@ -18,7 +18,7 @@ describe('RF-SAU-PROGRESSO-001 Registrar progresso em um objetivo', () => {
     const form = await sheet();
     expect(within(form).getByText('Conta para “Chegar a 78 kg”.')).toBeTruthy();
     type('Peso', '81');
-    fireEvent.click(within(form).getByRole('button', { name: 'Salvar' }));
+    fireEvent.click(within(form).getByRole('button', { name: 'Salvar registro' }));
     expect(await screen.findByText('Registro salvo. Faltam 3,0 kg para o alvo.')).toBeTruthy();
     expect(goal(state, 'g-weight')).toMatchObject({ currentValue: 81, percentComplete: 63 });
     expect(state.entries.find((e) => e.value === 81)?.date).toBe(state.today);
@@ -32,7 +32,7 @@ describe('RF-SAU-PROGRESSO-001 Registrar progresso em um objetivo', () => {
     type('Peso', '81');
     type('Data', '2026-12-11');
     expect(within(form).getByText('A data não pode ser no futuro.')).toBeTruthy();
-    expect((within(form).getByRole('button', { name: 'Salvar' }) as HTMLButtonElement).disabled).toBe(true);
+    expect((within(form).getByRole('button', { name: 'Salvar registro' }) as HTMLButtonElement).disabled).toBe(true);
     expect(state.entries.length).toBe(count);
   });
 
@@ -43,7 +43,7 @@ describe('RF-SAU-PROGRESSO-001 Registrar progresso em um objetivo', () => {
     for (const value of ['0', '-2', '']) {
       type('Peso', value);
       expect(within(form).getByText('Informe um valor maior que 0.')).toBeTruthy();
-      expect((within(form).getByRole('button', { name: 'Salvar' }) as HTMLButtonElement).disabled).toBe(true);
+      expect((within(form).getByRole('button', { name: 'Salvar registro' }) as HTMLButtonElement).disabled).toBe(true);
     }
   });
 
@@ -53,7 +53,7 @@ describe('RF-SAU-PROGRESSO-001 Registrar progresso em um objetivo', () => {
     const form = await sheet();
     type('Peso', '82');
     type('Data', '2026-11-26');
-    fireEvent.click(within(form).getByRole('button', { name: 'Salvar' }));
+    fireEvent.click(within(form).getByRole('button', { name: 'Salvar registro' }));
     await waitFor(() => expect(state.entries.some((e) => e.value === 82 && e.date === '2026-11-26')).toBe(true));
     expect(goal(state, 'g-weight').currentValue).toBe(81.4);
     const list = await screen.findByRole('list', { name: 'Registros' });
@@ -65,7 +65,7 @@ describe('RF-SAU-PROGRESSO-001 Registrar progresso em um objetivo', () => {
     await click('Registrar peso');
     const form = await sheet();
     type('Peso', '77,5');
-    fireEvent.click(within(form).getByRole('button', { name: 'Salvar' }));
+    fireEvent.click(within(form).getByRole('button', { name: 'Salvar registro' }));
     expect(await screen.findByRole('dialog', { name: 'Você chegou a 77,5 kg!' })).toBeTruthy();
     await click('Concluir objetivo');
     await waitFor(() => expect(goal(state, 'g-weight').status).toBe('completed'));

@@ -56,3 +56,6 @@
 .mfp-goals-top-bar { z-index: 30; }
 /* The result keeps the place of the step line the other AvaliacaoCorporal states show above the content. */
 .mfp-goals-result-page { margin-top: var(--mfp-space-4); }
+.mfp-goals-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* The goal suggestion's buttons sit right under the text (Progresso semObjetivo draws them 8 px below the body). */
+.mfp-goals-suggest .mfp-banner__actions { margin-top: 6px; }

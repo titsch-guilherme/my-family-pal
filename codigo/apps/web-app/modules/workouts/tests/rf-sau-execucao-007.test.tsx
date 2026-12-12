@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// RF-SAU-EXECUCAO-007 Resumo do treino concluído, on the web-app over the fake gateways ("Puxar 1": 24 sets, 2 records).
+// RF-SAU-EXECUCAO-007 Resumo do treino concluído, on the web-app over the fake gateways ("Puxar 1": 21 sets, 2 records).
 import { cleanup, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { EXERCISES } from '../src/adapters/outbound/fake-session-gateway.ts';
@@ -15,15 +15,15 @@ describe('RF-SAU-EXECUCAO-007 Resumo do treino concluído', () => {
     await open('/workouts/session/summary?state=resumo');
     expect(await heading('Treino concluído')).toBeTruthy();
     expect(stat('Duração')).toBe('58 min');
-    expect(stat('Volume')).toBe('6.418 kg');
-    expect(stat('Séries')).toBe('24');
+    expect(stat('Volume')).toBe('6.748 kg');
+    expect(stat('Séries')).toBe('21');
     expect(stat('Recordes')).toBe('2');
     expect(screen.getByRole('img', { name: /^Frente · Principal: costas/ })).toBeTruthy();
     expect(screen.getByRole('img', { name: /^Costas · Auxiliar:/ })).toBeTruthy();
     expect(document.querySelectorAll('.mm-part--primary').length).toBeGreaterThan(0);
     expect(document.querySelectorAll('.mm-part--secondary').length).toBeGreaterThan(0);
-    const row = screen.getByRole('heading', { name: /Remada unilateral com halter/ }).closest('section')!;
-    expect(within(row).getAllByRole('row')[1]!.textContent).toBe('126 kg × 1034,5 kg');
+    const row = screen.getByRole('heading', { name: /Remada baixa no cabo/ }).closest('section')!;
+    expect(within(row).getAllByRole('row')[1]!.textContent).toBe('150 kg × 1066,5 kg');
     expect(screen.getByText('— (mais de 12)')).toBeTruthy();
     await click('Ver os outros 4 exercícios');
     expect(screen.getByRole('heading', { name: /Tríceps corda/ })).toBeTruthy();
@@ -41,7 +41,7 @@ describe('RF-SAU-EXECUCAO-007 Resumo do treino concluído', () => {
     await heading('Pullover com halter');
     await click('Mais ações do exercício');
     await click(/Concluir treino agora/);
-    const dialog = await screen.findByRole('alertdialog', { name: 'Concluir com 11 de 24 séries?' });
+    const dialog = await screen.findByRole('alertdialog', { name: 'Concluir com 9 de 21 séries?' });
     expect(within(dialog).getByText('Faltam Pullover com halter, Puxada na polia, Rosca direta e Tríceps corda. Você ainda pode voltar e terminar.')).toBeTruthy();
     expect(within(dialog).getByRole('button', { name: 'Voltar ao treino' })).toBeTruthy();
     await click('Concluir');

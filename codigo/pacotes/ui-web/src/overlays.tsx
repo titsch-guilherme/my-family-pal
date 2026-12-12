@@ -185,10 +185,12 @@ export interface SnackbarMessage {
 export interface SnackbarProps extends SnackbarMessage {
   readonly onClose: () => void;
   readonly closeLabel?: string;
+  /** Shows the close button: only the error snackbar (with "Tentar de novo") has one; the others dismiss themselves (approved component). */
+  readonly closable?: boolean;
 }
 
 /** Inverse surface; `role="status"` (polite) or `role="alert"` for errors. Never steals focus. */
-export function Snackbar({ text, tone = 'status', action, onClose, closeLabel = 'Fechar' }: SnackbarProps) {
+export function Snackbar({ text, tone = 'status', action, onClose, closeLabel = 'Fechar', closable = false }: SnackbarProps) {
   return (
     <div className="mfp-snackbar" role={tone === 'error' ? 'alert' : 'status'}>
       <span className="mfp-snackbar__text">{text}</span>
@@ -204,9 +206,11 @@ export function Snackbar({ text, tone = 'status', action, onClose, closeLabel = 
           {action.label}
         </button>
       ) : null}
-      <button type="button" className="mfp-icon-button mfp-snackbar__close" aria-label={closeLabel} onClick={onClose}>
-        <CloseIcon />
-      </button>
+      {closable ? (
+        <button type="button" className="mfp-icon-button mfp-snackbar__close" aria-label={closeLabel} onClick={onClose}>
+          <CloseIcon />
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -229,7 +233,7 @@ export function SnackbarProvider({ children }: { readonly children: ReactNode })
   return (
     <SnackbarContext.Provider value={value}>
       {children}
-      <div className="mfp-snackbar-host">{current ? <Snackbar {...current} key={current.key} onClose={() => setCurrent(null)} /> : null}</div>
+      <div className="mfp-snackbar-host">{current ? <Snackbar {...current} key={current.key} closable={current.tone === 'error'} onClose={() => setCurrent(null)} /> : null}</div>
     </SnackbarContext.Provider>
   );
 }

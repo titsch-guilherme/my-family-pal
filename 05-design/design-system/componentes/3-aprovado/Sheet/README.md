@@ -33,7 +33,7 @@ Folha inferior                         Dialog
 └────────────────────┘                 └──────────────────────┘
 ```
 
-1. **Véu:** `mfp-scrim` (48 % no claro, 64 % no escuro). Tocar no véu fecha a folha; **não** fecha Dialog de ação destrutiva.
+1. **Véu:** `mfp-scrim` (48 % no claro, 64 % no escuro). Cobre a janela inteira, TopBar e navegação incluídas (como o `ModalBottomSheet` do Android e a `.sheet` do iOS); só a folha ou o Dialog ficam acima dele. Tocar no véu fecha a folha; **não** fecha Dialog de ação destrutiva.
 2. **Contêiner:** `bg-surface-raised`, `shadow-overlay`; folha com cantos superiores `radius-2xl`, Dialog com `radius-2xl` em volta.
 3. **Alça** (`mfp-sheet__handle`): só na folha inferior arrastável; decorativa.
 4. **Cabeçalho:** título `h3` + [IconButton](../IconButton/README.md) fechar.
