@@ -535,7 +535,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:workouts"
       ]
     },
     "common.network": {
@@ -4935,6 +4936,22 @@
         "web:workouts"
       ]
     },
+    "exercises.nameInvalid": {
+      "en-US": "Enter a name with 1 to 80 characters.",
+      "pt-BR": "Digite um nome de 1 a 80 caracteres.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RN-SAU-EXERCICIO-002."
+    },
+    "exercises.logTypeRequired": {
+      "en-US": "Choose how to log it.",
+      "pt-BR": "Escolha como registrar.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RF-SAU-EXERCICIO-003, C02."
+    },
     "workouts.libraryLabel": {
       "en-US": "Exercise library",
       "pt-BR": "Biblioteca de exercícios",
@@ -5958,6 +5975,36 @@
         "ios:workouts",
         "web:workouts"
       ]
+    },
+    "workouts.editWorkout": {
+      "en-US": "Edit workout",
+      "pt-BR": "Editar treino",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "workouts.deleteWorkout": {
+      "en-US": "Delete workout",
+      "pt-BR": "Excluir treino",
+      "destinos": [
+        "web:workouts"
+      ]
+    },
+    "workouts.deleteWorkoutBody": {
+      "en-US": "It leaves the plan. Sessions already logged stay.",
+      "pt-BR": "Ele sai do plano. As sessões já registradas ficam.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RN-SAU-TREINO-007: confirmação simples; as sessões ficam."
+    },
+    "workouts.needOneExercise": {
+      "en-US": "Pick at least one exercise.",
+      "pt-BR": "Escolha ao menos um exercício.",
+      "destinos": [
+        "web:workouts"
+      ],
+      "nota": "RN-SAU-TREINO-004."
     },
     "session.memberWorkout": {
       "en-US": "{name}'s workout",
