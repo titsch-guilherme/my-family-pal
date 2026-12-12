@@ -331,7 +331,15 @@
         "type": [
           "string",
           "null"
-        ]
+        ],
+        "description": "Próximo treino do plano ativo depois desta sessão; null sem plano ou sem treino no plano."
+      },
+      "createdWorkoutId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Treino criado com `saveAsNewWorkoutName`; null nos outros casos."
       }
     },
     "required": [
@@ -340,7 +348,9 @@
       "volumeKg",
       "musclesPrimary",
       "musclesSecondary",
-      "records"
+      "records",
+      "nextWorkoutId",
+      "createdWorkoutId"
     ]
   }
 }

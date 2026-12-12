@@ -13,7 +13,7 @@ const weightGoal = (h: Harness, memberId = 'guilherme', who: Persona = PEOPLE.gu
   });
 
 const record = (h: Harness, value: number, extra: object = {}, memberId = 'guilherme', who: Persona = PEOPLE.guilherme) =>
-  h.ok<{ entryId: string; goalIds: string[]; reachedGoalIds: string[]; suggestCreateGoal: boolean; recordedBy: string }>(who, 'RecordProgress', {
+  h.ok<{ entryId: string; goalIds: string[]; reachedGoalIds: string[]; suggestCreateGoal: boolean }>(who, 'RecordProgress', {
     memberId,
     measureId: 'body-weight',
     value,
@@ -164,8 +164,9 @@ describe('RF-SAU-OBJETIVO-006 Excluir objetivo', () => {
   it('[RF-SAU-OBJETIVO-006] C01 Objetivo sem registros além do inicial', async () => {
     const h = await makeHarness();
     const { goalId, initialEntryId } = await weightGoal(h);
-    const result = await h.ok<{ deletedEntryCount: number; confirmation: string }>(PEOPLE.guilherme, 'DeleteGoal', { goalId });
-    expect(result).toMatchObject({ deletedEntryCount: 1, confirmation: 'simple' });
+    // Só o registro inicial: confirmação simples, decidida no cliente antes de enviar (GetGoal.entryCount = 1).
+    await h.ok(PEOPLE.guilherme, 'DeleteGoal', { goalId });
+    expect(h.lastEvent()?.data).toMatchObject({ deletedEntryCount: 1 });
     expect(h.doc('GOAL', goalId)).toBeUndefined();
     expect(h.doc('ENTRY', initialEntryId)).toBeUndefined();
   });
@@ -174,8 +175,8 @@ describe('RF-SAU-OBJETIVO-006 Excluir objetivo', () => {
     const h = await makeHarness();
     const { goalId } = await weightGoal(h);
     for (let i = 0; i < 11; i += 1) await record(h, 85 - i * 0.3, { date: `2026-11-${String(10 + i).padStart(2, '0')}` });
-    const result = await h.ok<{ deletedEntryCount: number; confirmation: string }>(PEOPLE.guilherme, 'DeleteGoal', { goalId });
-    expect(result).toMatchObject({ deletedEntryCount: 12, confirmation: 'reinforced' });
+    // Com histórico: confirmação reforçada, decidida no cliente antes de enviar (GetGoal.entryCount > 1).
+    await h.ok(PEOPLE.guilherme, 'DeleteGoal', { goalId });
     expect(entries(h, 'guilherme')).toHaveLength(0);
     expect(h.lastEvent()?.data).toMatchObject({ deletedEntryCount: 12 });
   });
@@ -335,8 +336,7 @@ describe('RF-SAU-PROGRESSO-005 Registro sem objetivo', () => {
 describe('RF-SAU-PROGRESSO-006 Quem registra', () => {
   it('[RF-SAU-PROGRESSO-006] C01 Responsável registra', async () => {
     const h = await makeHarness();
-    const { entryId, recordedBy } = await record(h, 54.2, {}, THEO, PEOPLE.guilherme);
-    expect(recordedBy).toBe('guilherme');
+    const { entryId } = await record(h, 54.2, {}, THEO, PEOPLE.guilherme);
     expect(h.doc<ProgressEntry>('ENTRY', entryId)).toMatchObject({ memberId: THEO, createdBy: 'guilherme' });
   });
 
@@ -374,7 +374,7 @@ const JP3 = [
 ];
 
 const assess = (h: Harness, body: object, memberId = 'guilherme', who: Persona = PEOPLE.guilherme) =>
-  h.ok<{ assessmentId: string; entryIds: string[]; hasEstimate: boolean; estimatedBodyFatPercent: number | null; reachedGoalIds: string[] }>(who, 'RecordBodyAssessment', {
+  h.ok<{ entryIds: string[]; estimatedBodyFatPercent: number | null; reachedGoalIds: string[] }>(who, 'RecordBodyAssessment', {
     memberId,
     assessmentId: 'A-1',
     date: '2026-12-08',
@@ -455,16 +455,28 @@ describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada', () => {
   it('[RF-SAU-PROGRESSO-008] C01 Estimativa a partir de 3 dobras', async () => {
     const h = await makeHarness();
     const result = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 30 } });
-    expect(result).toMatchObject({ hasEstimate: true, estimatedBodyFatPercent: 14.9 });
+    expect(result).toMatchObject({ estimatedBodyFatPercent: 14.9 });
+    expect(h.doc<BodyAssessment>('ASSESSMENT', 'A-1')?.hasEstimate).toBe(true);
     const estimate = entries(h, 'guilherme').find((e) => e.measureId === 'body-fat-percentage');
     expect(estimate).toMatchObject({ value: 14.9, unit: 'percent', source: 'estimated_from_skinfolds', assessmentId: 'A-1' });
+  });
+
+  it('[RF-SAU-PROGRESSO-008] C01 Estimativa a partir de 3 dobras: reenvio da mesma avaliação devolve a mesma resposta', async () => {
+    const h = await makeHarness();
+    const body = { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 30 } };
+    const first = await assess(h, body);
+    // Reenvio offline com outra chave de idempotência: o service responde pelo que já salvou, no formato do contrato.
+    const again = await assess(h, body);
+    expect(again).toEqual(first);
+    expect(again.estimatedBodyFatPercent).toBe(14.9);
   });
 
   it('[RF-SAU-PROGRESSO-008] C02 Falta sexo ou idade', async () => {
     const h = await makeHarness();
     // Sem sexo e idade (perguntados só para o cálculo), as dobras são salvas e não há estimativa.
     const result = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3 });
-    expect(result).toMatchObject({ hasEstimate: false, estimatedBodyFatPercent: null });
+    expect(result).toMatchObject({ estimatedBodyFatPercent: null });
+    expect(h.doc<BodyAssessment>('ASSESSMENT', 'A-1')?.hasEstimate).toBe(false);
     // Idade e sexo não ficam guardados no service.
     await assess(h, { assessmentId: 'A-2', protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 30 } });
     expect(JSON.stringify([...h.repo.docs.values()])).not.toMatch(/ageYears|"sex"/);
@@ -473,7 +485,8 @@ describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada', () => {
   it('[RF-SAU-PROGRESSO-008] C03 Dependente', async () => {
     const h = await makeHarness();
     const result = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 18 } }, THEO);
-    expect(result).toMatchObject({ hasEstimate: false, estimatedBodyFatPercent: null });
+    expect(result).toMatchObject({ estimatedBodyFatPercent: null });
+    expect(h.doc<BodyAssessment>('ASSESSMENT', 'A-1')?.hasEstimate).toBe(false);
     expect(result.entryIds).toHaveLength(3);
   });
 

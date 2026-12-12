@@ -6,6 +6,7 @@ import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
 import { createContainer } from '../src/main/container.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../src/service-info.ts';
+import { expectAnswerFollowsContract } from './answer-contract.ts';
 
 /** "Today" of the prototypes (ART-DADOS-EXEMPLO): Tuesday, 8 December 2026. */
 export const START = new Date('2026-12-08T12:00:00.000Z');
@@ -102,13 +103,23 @@ export const makeHarness = async () => {
       },
       payload: { familyId: FAMILY, ...body },
     });
-    return { status: res.statusCode, body: res.json() };
+    const reply = { status: res.statusCode, body: res.json() };
+    if (reply.status === 200) expectAnswerFollowsContract(name, reply.body);
+    return reply;
   };
 
   const ok = async <T = Record<string, unknown>>(who: Persona, name: string, body: object, key?: string): Promise<T> => {
     const reply = await send<T>(who, name, body, key);
     expect(reply.status, `${name}: ${JSON.stringify(reply.body)}`).toBe(200);
     return reply.body.result;
+  };
+
+  /** Id of the aggregate a command created (`CommandAccepted.aggregateId`, DEC-050). */
+  const created = async (who: Persona, name: string, body: object, key?: string): Promise<string> => {
+    const reply = await send(who, name, body, key);
+    expect(reply.status, `${name}: ${JSON.stringify(reply.body)}`).toBe(200);
+    expect(reply.body.aggregateId, `${name}: aggregateId`).toEqual(expect.any(String));
+    return reply.body.aggregateId as string;
   };
 
   /** Problem code of a refused command (and its status). */
@@ -125,23 +136,23 @@ export const makeHarness = async () => {
 
   /** "Treino A — Peito e tríceps" of a member: bench 4 × 10 @ 60 kg and triceps pushdown 3 × 12. */
   const workoutA = (memberId: string, who: Persona = PEOPLE.guilherme) =>
-    ok<{ workoutId: string }>(who, 'CreateWorkout', {
+    created(who, 'CreateWorkout', {
       memberId,
       name: 'Treino A — Peito e tríceps',
       exercises: [
         { exerciseId: EX.bench, sets: Array.from({ length: 4 }, () => ({ reps: 10, loadKg: 60 })) },
         { exerciseId: EX.pushdown, sets: Array.from({ length: 3 }, () => ({ reps: 12, loadKg: 20 })) },
       ],
-    }).then((r) => r.workoutId);
+    });
 
   const simpleWorkout = (memberId: string, name: string, exerciseId: string = EX.bench, who: Persona = PEOPLE.guilherme) =>
-    ok<{ workoutId: string }>(who, 'CreateWorkout', {
+    created(who, 'CreateWorkout', {
       memberId,
       name,
       exercises: [{ exerciseId, sets: [{ reps: 10, loadKg: 40 }, { reps: 10, loadKg: 40 }] }],
-    }).then((r) => r.workoutId);
+    });
 
-  return { app, repo, directory, clock, send, ok, refused, doc, events, lastEvent, workoutA, simpleWorkout };
+  return { app, repo, directory, clock, send, ok, created, refused, doc, events, lastEvent, workoutA, simpleWorkout };
 };
 
 export type Harness = Awaited<ReturnType<typeof makeHarness>>;
