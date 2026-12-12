@@ -136,6 +136,7 @@ struct HealthPage<Content: View, Dock: View>: View {
     @ViewBuilder let content: () -> Content
     @ViewBuilder let dock: () -> Dock
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @State private var width: CGFloat = 0
 
     var body: some View {
         let regular = sizeClass == .regular
@@ -178,7 +179,16 @@ struct HealthPage<Content: View, Dock: View>: View {
             }
         }
         .background(MfpColor.bgApp)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        // `@container proto (min-width: 1200px)` mede a janela; a tela fica ao lado da navegação (rail de 80, gaveta de
+        // 256): 1.100 pt de tela separa o `expanded` (944) do `large` (1.184).
+        .environment(\.goalsGridColumns, !regular ? 1 : width >= 1100 ? 3 : 2)
     }
+}
+
+extension EnvironmentValues {
+    /// Colunas do `sx-grid`: 1 no celular, 2 a partir de 600 pt, 3 a partir de 1200 pt.
+    @Entry var goalsGridColumns = 2
 }
 
 /// `sx-dock`: no celular, o botão ocupa a largura; a partir de 600 pt, alinhado ao fim com no mínimo 280 pt.
@@ -326,9 +336,10 @@ struct GoalCard: View {
 struct GoalsGrid<Content: View>: View {
     @ViewBuilder let content: () -> Content
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.goalsGridColumns) private var columns
     var body: some View {
         if sizeClass == .regular {
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: MfpSpace.s3, alignment: .top), GridItem(.flexible(), alignment: .top)],
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3, alignment: .top), count: max(columns, 2)),
                       alignment: .leading, spacing: MfpSpace.s3) { content() }
         } else {
             VStack(spacing: MfpSpace.s3) { content() }

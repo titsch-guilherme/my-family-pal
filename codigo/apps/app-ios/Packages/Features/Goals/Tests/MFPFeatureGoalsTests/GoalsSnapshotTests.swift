@@ -9,7 +9,7 @@ import UIKit
 
 /// Testes de captura nativos de Objetivos, Progresso (Medidas) e Avaliação corporal no iOS (ADR-0044): cada estado do
 /// `roteiro-de-captura.json` (plataforma `ios`) com o serviço em memória semeado como os protótipos (Guilherme, Marina e
-/// o dependente Theo; "hoje" = 10 de dezembro), nos tamanhos compact, medium e expanded, claro e escuro. Grava
+/// o dependente Theo; "hoje" = 10 de dezembro), nos tamanhos compact, medium, expanded e large, claro e escuro. Grava
 /// `ios-<id>-<tamanho>[-escuro].png` em `MFP_SNAPSHOTS_DIR`. Rodam no simulador: `scripts/snapshots.sh` com
 /// `MFP_SNAPSHOT_PACKAGES=Goals`.
 @MainActor @Suite(.serialized) struct GoalsSnapshotTests {
@@ -69,7 +69,7 @@ import UIKit
 
     private func gravarProgresso(_ id: String, _ m: ProgressModel, secao: Int = 1) async throws {
         let flash = m.session.flash
-        try await Captura.gravar(id) {
+        try await Captura.gravar(id, secao: secao) {
             let _ = { m.session.flash = flash }()
             ProgressDetailView(model: m, sectionNav: secoes(secao))
         }
@@ -188,7 +188,7 @@ import UIKit
     func progressoMedidas() async throws {
         let m = MeasuresModel(useCases: World().useCases, session: GoalsSession())
         await m.refresh()
-        try await Captura.gravar("progresso-medidas", moldura: .destino) { MeasuresView(model: m, sectionNav: secoes(2)) }
+        try await Captura.gravar("progresso-medidas", moldura: .destino, secao: 2) { MeasuresView(model: m, sectionNav: secoes(2)) }
     }
 
     @Test("[RF-SAU-OBJETIVO-003][RF-SAU-PROGRESSO-002] progresso-objetivo")
@@ -288,19 +288,19 @@ import UIKit
     @Test("[RF-SAU-PROGRESSO-007] avaliacao-corporal-protocolo")
     func avaliacaoProtocolo() async throws {
         let m = try await avaliacao(World()) { $0.choice = MeasureCatalog.jp3Male }
-        try await Captura.gravar("avaliacao-corporal-protocolo") { AssessmentView(model: m) }
+        try await Captura.gravar("avaliacao-corporal-protocolo", secao: 2) { AssessmentView(model: m) }
     }
 
     @Test("[RF-SAU-PROGRESSO-007] avaliacao-corporal-dobras3")
     func avaliacaoDobras3() async throws {
         let m = try await avaliacao(World()) { dobras3($0) }
-        try await Captura.gravar("avaliacao-corporal-dobras3") { AssessmentView(model: m) }
+        try await Captura.gravar("avaliacao-corporal-dobras3", secao: 2) { AssessmentView(model: m) }
     }
 
     @Test("[RF-SAU-PROGRESSO-007] avaliacao-corporal-erro-faixa")
     func avaliacaoErroFaixa() async throws {
         let m = try await avaliacao(World()) { dobras3($0, abdominal: "95") }
-        try await Captura.gravar("avaliacao-corporal-erro-faixa") { AssessmentView(model: m) }
+        try await Captura.gravar("avaliacao-corporal-erro-faixa", secao: 2) { AssessmentView(model: m) }
     }
 
     @Test("[RF-SAU-PROGRESSO-008] avaliacao-corporal-perfil")
@@ -311,19 +311,19 @@ import UIKit
             $0.sex = .male
             $0.ageText = "30"
         }
-        try await Captura.gravar("avaliacao-corporal-perfil") { AssessmentView(model: m) }
+        try await Captura.gravar("avaliacao-corporal-perfil", secao: 2) { AssessmentView(model: m) }
     }
 
     @Test("[RF-SAU-PROGRESSO-007] avaliacao-corporal-confirmar")
     func avaliacaoConfirmar() async throws {
         let m = try await avaliacao(World()) { dobras3($0) }
-        try await Captura.gravar("avaliacao-corporal-confirmar") { AssessmentView(model: m, confirming: true) }
+        try await Captura.gravar("avaliacao-corporal-confirmar", secao: 2) { AssessmentView(model: m, confirming: true) }
     }
 
     @Test("[RF-SAU-PROGRESSO-008] avaliacao-corporal-resultado")
     func avaliacaoResultado() async throws {
         let m = try await avaliacao(World(), saved: F.assessment1210)
-        try await Captura.gravar("avaliacao-corporal-resultado") { AssessmentView(model: m) }
+        try await Captura.gravar("avaliacao-corporal-resultado", secao: 2) { AssessmentView(model: m) }
     }
 
     @Test("[RF-SAU-PROGRESSO-007] avaliacao-corporal-circunferencias")
@@ -337,7 +337,7 @@ import UIKit
                         "circumference-arm-flexed-right": "38,0", "circumference-arm-flexed-left": "37,5",
                         "circumference-thigh-right": "58,5", "circumference-thigh-left": "58,0"]
         }
-        try await Captura.gravar("avaliacao-corporal-circunferencias") { AssessmentView(model: m) }
+        try await Captura.gravar("avaliacao-corporal-circunferencias", secao: 2) { AssessmentView(model: m) }
     }
 
     @Test("[RF-SAU-PROGRESSO-007][RF-SAU-PROGRESSO-008] avaliacao-corporal-dependente")
@@ -348,13 +348,13 @@ import UIKit
             $0.step = .values
             $0.texts = ["circumference-waist": "62,0", "circumference-arm-relaxed-right": "22,5"]
         }
-        try await Captura.gravar("avaliacao-corporal-dependente") { AssessmentView(model: m) }
+        try await Captura.gravar("avaliacao-corporal-dependente", secao: 2) { AssessmentView(model: m) }
     }
 
     @Test("[RF-SAU-PROGRESSO-008] avaliacao-corporal-excluir")
     func avaliacaoExcluir() async throws {
         let m = try await avaliacao(World(), saved: F.assessment1210)
-        try await Captura.gravar("avaliacao-corporal-excluir") { AssessmentView(model: m, deleting: true) }
+        try await Captura.gravar("avaliacao-corporal-excluir", secao: 2) { AssessmentView(model: m, deleting: true) }
     }
 }
 
@@ -368,13 +368,15 @@ private struct CamadaDeDialogo: View {
 @MainActor
 enum Captura {
     enum Tamanho: String, CaseIterable {
-        case compact, medium, expanded
-        /// Mesmas medidas do comparar-design.cjs; iPhone em compact e iPad (largura regular) nos demais.
+        case compact, medium, expanded, large
+        /// Mesmas medidas do comparar-design.cjs; iPhone em compact e iPad (largura regular) nos demais. `large` está nas
+        /// specs do iOS (app-ios.md de Objetivos, Progresso e AvaliacaoCorporal): a gaveta com as seções no lugar do rail.
         var tela: CGSize {
             switch self {
             case .compact: CGSize(width: 390, height: 844)
             case .medium: CGSize(width: 673, height: 841)
             case .expanded: CGSize(width: 1024, height: 768)
+            case .large: CGSize(width: 1440, height: 900)
             }
         }
         /// Sem área segura, como o Roborazzi no Android: a moldura do protótipo (390×844 etc.) é a área do app, sem barra
@@ -398,7 +400,14 @@ enum Captura {
     enum Moldura { case destino, detalhe, nenhuma }
 
     /// `largo`: a tela em `expanded` quando ali ela é outra, já com o rail ao lado (não usado em Objetivos).
-    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, largo: (() -> AnyView)? = nil,
+    /// Seções de Saúde na gaveta (`large`, RF-APP-NAV-007): Treinos · Objetivos · Medidas, com a da tela em destaque.
+    static func secoes(_ i: Int) -> [MfpNavRail.Section] {
+        [.init(id: "workouts", label: T.navWorkoutsSection, selected: i == 0), .init(id: "goals", label: T.goalsTitle, selected: i == 1),
+         .init(id: "measurements", label: T.navMeasurements, selected: i == 2)]
+    }
+
+    /// `secao`: a seção de Saúde da tela (1 Objetivos, 2 Medidas), em destaque na gaveta.
+    static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, secao: Int = 1, largo: (() -> AnyView)? = nil,
                                 @ViewBuilder _ tela: () -> V) async throws {
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
@@ -424,8 +433,9 @@ enum Captura {
                         }
                     } else {
                         HStack(spacing: 0) {
-                            MfpNavRail(items: destinos, selected: "health", expanded: false, label: "", onSelect: { _ in })
-                            if tamanho == .expanded, let largo { largo() } else { pilha }
+                            MfpNavRail(items: destinos, selected: "health", expanded: tamanho == .large, label: "",
+                                       sections: tamanho == .large ? secoes(secao) : [], onSelect: { _ in })
+                            if tamanho != .medium, let largo { largo() } else { pilha }
                         }
                     }
                 }
