@@ -165,14 +165,15 @@ const initialOverlay = (proto: string | null): Overlay =>
       ? { kind: 'history' }
       : proto === 'permissao'
         ? { kind: 'permission' }
-        : proto === 'trocarNaHora'
+        : proto === 'trocarNaHora' || proto === 'trocarBusca'
           ? { kind: 'swap' }
           : proto === 'adicionarNaHora'
             ? { kind: 'add' }
             : null;
 
-/** The search the prototype's adicionarNaHora state shows typed (fake adapters only). */
+/** The searches the prototype's adicionarNaHora and trocarBusca states show typed (fake adapters only). */
 const PROTO_ADD_SEARCH = 'encolhimento';
+const PROTO_SWAP_SEARCH = 'supino';
 
 /** Values of a set for its log type: the shown numbers become the logged ones (RN-SAU-EXECUCAO-003). */
 function valuesOf(ex: SessionExercise, load: string, reps: string): SessionSet {
@@ -454,6 +455,8 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
               </>
             )}
           </div>
+          {/* The list of the workout beside the set (tablet and up): not in a free workout nor in a dependent's session, as the prototype. */}
+          {session.workoutId && member.memberId === household.viewerMemberId ? (
           <aside className="mfp-sx-side" aria-label={t.session.exercises}>
             <p className="mfp-text-overline mfp-text-secondary">{t.session.exercises}</p>
             <ol>
@@ -465,6 +468,7 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
               ))}
             </ol>
           </aside>
+          ) : null}
         </div>
       </div>
       <div className="mfp-sx-bottom">
@@ -540,7 +544,7 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
           mode={overlay.kind}
           memberId={member.memberId}
           exercise={ex ?? null}
-          {...(proto === 'adicionarNaHora' && overlay.kind === 'add' ? { initialText: PROTO_ADD_SEARCH } : {})}
+          {...(proto === 'adicionarNaHora' && overlay.kind === 'add' ? { initialText: PROTO_ADD_SEARCH } : proto === 'trocarBusca' && overlay.kind === 'swap' ? { initialText: PROTO_SWAP_SEARCH } : {})}
           onClose={() => setOverlay(null)}
           onPick={(choice) => {
             setOverlay(null);

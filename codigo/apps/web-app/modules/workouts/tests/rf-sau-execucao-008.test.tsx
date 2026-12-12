@@ -32,7 +32,7 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar a sessão e atualizar o treino
   });
 
   it('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: treino livre vira treino novo (RN-SAU-EXECUCAO-006)', async () => {
-    const fake = await open('/workouts/session/summary?state=livre', { edit: (f) => f.state.session.sessions.set(GUILHERME, freeToSummarize()) });
+    const fake = await open('/workouts/session/summary', { edit: (f) => f.state.session.sessions.set(GUILHERME, freeToSummarize()) });
     await heading('Treino concluído');
     expect(screen.queryByRole('checkbox', { name: /Atualizar o treino com essas mudanças/ })).toBeNull();
     const option = screen.getByRole('checkbox', { name: /Salvar como treino novo/ }) as HTMLInputElement;

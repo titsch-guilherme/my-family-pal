@@ -27,14 +27,25 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios dur
     await click('Mais ações do exercício');
     await click(/Trocar só hoje/);
     const sheet = await screen.findByRole('dialog', { name: 'Trocar Pullover com halter' });
-    // Same muscles first, without the exercises already in the session.
+    // RN-SAU-TREINO-014: more primary muscles in common, then the same equipment, then the name; without the exercise
+    // itself and the ones already in the session.
     expect(within(sheet).getByText('Mesmos músculos · costas e peito')).toBeTruthy();
-    await waitFor(() => expect(within(sheet).getAllByRole('button', { name: /·/ }).map((b) => b.querySelector('.mfp-list-item__title')?.textContent)).toEqual(['Remada baixa no cabo', 'Supino inclinado com halteres', 'Crucifixo no cabo']));
-    await click(/^Remada baixa no cabo/);
-    expect(await heading('Remada baixa no cabo')).toBeTruthy();
-    await waitFor(() => expect(sessionOf(fake).exercises[3]).toMatchObject({ exerciseId: 'seated-cable-row', swappedFrom: { exerciseName: 'Pullover com halter' } }));
+    await waitFor(() => expect(within(sheet).getAllByRole('button', { name: /·/ }).map((b) => b.querySelector('.mfp-list-item__title')?.textContent)).toEqual(['Crucifixo com halteres', 'Supino inclinado com halteres', 'Crucifixo no cabo']));
+    await click(/^Crucifixo com halteres/);
+    expect(await heading('Crucifixo com halteres')).toBeTruthy();
+    await waitFor(() => expect(sessionOf(fake).exercises[3]).toMatchObject({ exerciseId: 'dumbbell-fly', swappedFrom: { exerciseName: 'Pullover com halter' } }));
     expect(sessionOf(fake).exercises[3]!.sets).toHaveLength(3);
     expect(updateWorkout).not.toHaveBeenCalled();
+  });
+
+  it('[RF-SAU-EXECUCAO-005] C02 Trocar na hora: buscar outro exercício na própria folha', async () => {
+    await open('/workouts/session?state=trocarNaHora');
+    const sheet = await screen.findByRole('dialog', { name: 'Trocar Pullover com halter' });
+    await click('Buscar outro exercício');
+    type('Buscar exercício', 'supino');
+    // The search keeps the swap order: Supino inclinado (same equipment as the Pullover) before Supino reto.
+    await waitFor(() => expect(within(sheet).getAllByRole('button', { name: /·/ }).map((b) => b.querySelector('.mfp-list-item__title')?.textContent)).toEqual(['Supino inclinado com halteres', 'Supino reto com barra']));
+    expect(within(sheet).getByText('Peito · tríceps, ombros · barra')).toBeTruthy();
   });
 
   it('[RF-SAU-EXECUCAO-005] C03 Adicionar exercício na hora', async () => {

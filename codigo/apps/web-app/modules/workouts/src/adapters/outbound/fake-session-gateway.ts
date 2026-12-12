@@ -53,10 +53,11 @@ export const EXERCISES: Readonly<Record<string, Meta>> = {
   'dumbbell-shrug': meta('dumbbell-shrug'),
 };
 
-/** The service's ranking of swap suggestions where the samples show one (ExecucaoTreino trocarNaHora). */
-const SWAP_RANK: Readonly<Record<string, ReadonlyArray<string>>> = {
-  'dumbbell-pullover': ['seated-cable-row', 'incline-dumbbell-press', 'cable-crossover'],
-};
+/** A base exercise as the session lists it, with the member's history where the samples have it. */
+const exerciseMeta = (exerciseId: string): Meta => EXERCISES[exerciseId] ?? meta(exerciseId);
+
+/** Primary muscles two exercises share (RN-SAU-TREINO-014). */
+const sharedPrimaries = (a: Meta, b: Meta): number => a.primaryMuscles.filter((m) => b.primaryMuscles.includes(m)).length;
 
 /** Last values of each exercise (the swap/add sheet and new sets). */
 const LAST: Readonly<Record<string, SessionSet>> = {
@@ -125,7 +126,7 @@ const WORKOUTS: Readonly<Record<string, { readonly memberId: string; readonly na
 
 const SUMMARY_STATES = ['resumo', 'incompleto', 'descartar', 'salvo', 'semRede', 'semRecorde'];
 /** States of ExecucaoTreino with "Pullover com halter" on screen and its first set done (no rest running). */
-const AFTER_FIRST_SET = ['menu', 'trocarNaHora', 'adicionarNaHora'];
+const AFTER_FIRST_SET = ['menu', 'trocarNaHora', 'trocarBusca', 'adicionarNaHora'];
 
 /** "Puxar 1" in progress as ExecucaoTreino shows it: the first three exercises done (9 of 21 sets), "Pullover com halter" on screen. */
 function pullInProgress(variant: string): ActiveSession {
@@ -429,17 +430,23 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
     },
     async exerciseChoices(memberId, exerciseId, text): Promise<ReadonlyArray<ExerciseChoice>> {
       await sleep(latencyMs);
-      const base = exerciseId ? EXERCISES[exerciseId] : undefined;
+      const base = exerciseId ? exerciseMeta(exerciseId) : undefined;
       const q = text.trim().toLocaleLowerCase('pt-BR');
-      // Exercises already in the member's session are not offered again.
+      // Exercises already in the member's session are not offered again, nor the exercise itself.
       const inSession = new Set((state.sessions.get(memberId)?.exercises ?? []).map((e) => e.exerciseId));
-      const all = Object.values(EXERCISES).filter((e) => e.exerciseId !== exerciseId && !inSession.has(e.exerciseId) && (!q || e.exerciseName.toLocaleLowerCase('pt-BR').includes(q)));
-      const ranked = SWAP_RANK[exerciseId ?? ''] ?? [];
-      const rank = (e: Meta) => (ranked.includes(e.exerciseId) ? ranked.indexOf(e.exerciseId) : ranked.length);
-      const score = (e: Meta) => (base ? (e.primaryMuscles.some((m) => base.primaryMuscles.includes(m)) ? 0 : e.equipment === base.equipment ? 1 : 2) : 0);
-      const list = base && !q ? all.filter((e) => score(e) < 2) : all;
+      const all = [...CATALOG.values()]
+        .filter((e) => e.status !== 'inactive' && e.exerciseId !== exerciseId && !inSession.has(e.exerciseId))
+        .filter((e) => !q || e.name.toLocaleLowerCase('pt-BR').includes(q) || e.synonyms.some((x) => x.toLocaleLowerCase('pt-BR').includes(q)))
+        .map((e) => exerciseMeta(e.exerciseId));
+      // A swap (RN-SAU-TREINO-014): more primary muscles in common, then the same equipment, then the name; without a
+      // search it lists only exercises sharing a primary muscle. Adding: by name.
+      const list = base && !q ? all.filter((e) => sharedPrimaries(e, base) > 0) : all;
+      const byName = (a: Meta, b: Meta) => a.exerciseName.localeCompare(b.exerciseName, 'pt-BR');
+      const order = base
+        ? (a: Meta, b: Meta) => sharedPrimaries(b, base) - sharedPrimaries(a, base) || Number(a.equipment !== base.equipment) - Number(b.equipment !== base.equipment) || byName(a, b)
+        : byName;
       return [...list]
-        .sort((a, b) => score(a) - score(b) || rank(a) - rank(b) || a.exerciseName.localeCompare(b.exerciseName, 'pt-BR'))
+        .sort(order)
         .map((e) => ({ exercise: e, ...(LAST[e.exerciseId] ? { last: LAST[e.exerciseId] } : {}) }));
     },
   };

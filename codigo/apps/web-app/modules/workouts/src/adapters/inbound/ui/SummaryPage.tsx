@@ -41,7 +41,8 @@ function Summary({ household, member, session, setSession }: { readonly househol
   const [note, setNote] = useState(session.note ?? '');
   const [updateWorkout, setUpdateWorkout] = useState(false);
   const [useLoads, setUseLoads] = useState(false);
-  const [saveAsNew, setSaveAsNew] = useState(false);
+  // Unchecked by default; the prototype's livre state shows the moment after checking it (r11 decision 4).
+  const [saveAsNew, setSaveAsNew] = useState(proto === 'livre');
   const [newName, setNewName] = useState<string>(t.workouts.freeWorkout);
   const [all, setAll] = useState(false);
   const [saving, setSaving] = useState(false);
