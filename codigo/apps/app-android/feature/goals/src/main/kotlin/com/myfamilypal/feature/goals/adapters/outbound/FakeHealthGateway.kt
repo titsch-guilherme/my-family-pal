@@ -79,30 +79,30 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
                 entry(me, WEIGHT, 82.1, "2026-11-24")
                 entry(me, WEIGHT, 81.6, "2026-12-01", author = "marina", time = "07:42", id = "e-weight-dec1")
                 entry(me, WEIGHT, 81.4, "2026-12-08")
-                goals += Goal("g-weight", me, GoalType.BodyWeight, WEIGHT, "Chegar a 78 kg", 86.0, weightStart.date, weightStart.id, 78.0, LocalDate.of(2027, 3, 31))
+                goals += Goal("g-weight", me, GoalType.BodyWeight, WEIGHT, "Chegar a 78 kg", 86.0, weightStart.date, weightStart.id, 78.0, LocalDate.of(2027, 3, 31), createdAt = weightStart.createdAt)
 
                 // Swimming 1,500 m: 38 → 33,5 min, target 30 (56 %).
                 val swimStart = entry(me, SWIM_1500, 38.0, "2026-10-01")
                 entry(me, SWIM_1500, 35.0, "2026-11-20")
                 entry(me, SWIM_1500, 33.5, "2026-12-05")
-                goals += Goal("g-swim-1500", me, GoalType.Performance, SWIM_1500, "Nadar 1.500 m em 30 min", 38.0, swimStart.date, swimStart.id, 30.0)
+                goals += Goal("g-swim-1500", me, GoalType.Performance, SWIM_1500, "Nadar 1.500 m em 30 min", 38.0, swimStart.date, swimStart.id, 30.0, createdAt = swimStart.createdAt)
 
                 // Waist: 92,0 on 5 Nov and 91,2 on 19 Nov; the goal starts at the latest, 90,5 on 3 Dec, target 86 (0 %).
                 entry(me, WAIST, 92.0, "2026-11-05", id = "e-waist-first")
                 entry(me, WAIST, 91.2, "2026-11-19")
                 val waistStart = entry(me, WAIST, 90.5, "2026-12-03", id = "e-waist-start")
-                goals += Goal("g-waist", me, GoalType.BodyMeasure, WAIST, "Reduzir a cintura para 86 cm", 90.5, waistStart.date, waistStart.id, 86.0, LocalDate.of(2027, 2, 28))
+                goals += Goal("g-waist", me, GoalType.BodyMeasure, WAIST, "Reduzir a cintura para 86 cm", 90.5, waistStart.date, waistStart.id, 86.0, LocalDate.of(2027, 2, 28), createdAt = waistStart.createdAt)
 
                 // Continuous swim: 1.200 → 2.000 m (target reached, not yet completed).
                 val swim2kStart = entry(me, SWIM_CONTINUOUS, 1200.0, "2026-09-15")
                 entry(me, SWIM_CONTINUOUS, 2000.0, "2026-12-06")
-                goals += Goal("g-swim-2k", me, GoalType.Performance, SWIM_CONTINUOUS, "Nadar 2 km contínuos", 1200.0, swim2kStart.date, swim2kStart.id, 2000.0)
+                goals += Goal("g-swim-2k", me, GoalType.Performance, SWIM_CONTINUOUS, "Nadar 2 km contínuos", 1200.0, swim2kStart.date, swim2kStart.id, 2000.0, createdAt = swim2kStart.createdAt)
 
                 // Closed goals: "Chegar a 82 kg" completed on 20 Nov (81,9 kg) and "Supino com 80 kg" archived on 2 Oct (70 kg).
-                goals += Goal("g-weight-82", me, GoalType.BodyWeight, WEIGHT, "Chegar a 82 kg", 86.0, weightStart.date, weightStart.id, 82.0, status = GoalStatus.Completed, closedOn = LocalDate.of(2026, 11, 20), closedValue = 81.9)
+                goals += Goal("g-weight-82", me, GoalType.BodyWeight, WEIGHT, "Chegar a 82 kg", 86.0, weightStart.date, weightStart.id, 82.0, status = GoalStatus.Completed, statusChangedAt = at("2026-11-20", "19:10"), closedValue = 81.9, createdAt = weightStart.createdAt)
                 val benchStart = entry(me, BENCH, 60.0, "2026-08-01")
                 entry(me, BENCH, 70.0, "2026-09-15")
-                goals += Goal("g-bench", me, GoalType.Performance, BENCH, "Supino com 80 kg", 60.0, benchStart.date, benchStart.id, 80.0, status = GoalStatus.Archived, closedOn = LocalDate.of(2026, 10, 2), closedValue = 70.0)
+                goals += Goal("g-bench", me, GoalType.Performance, BENCH, "Supino com 80 kg", 60.0, benchStart.date, benchStart.id, 80.0, status = GoalStatus.Archived, statusChangedAt = at("2026-10-02", "19:10"), closedValue = 70.0, createdAt = benchStart.createdAt)
 
                 // Other measures of 3 Dec and the 3-skinfold assessment of 8 Dec (14,9 % estimated).
                 entry(me, CatalogMetric("circumference-arm-flexed-right"), 38.0, "2026-12-03")
@@ -111,14 +111,14 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
                 val folds = listOf("skinfold-chest" to 12.0, "skinfold-abdominal" to 22.5, "skinfold-thigh" to 15.0)
                     .map { (m, v) -> entry(me, CatalogMetric(m), v, "2026-12-08", time = "07:30", assessment = a) }
                 val fat = entry(me, BODY_FAT, 14.9, "2026-12-08", time = "07:30", assessment = a, source = EntrySource.EstimatedFromSkinfolds)
-                assessments += BodyAssessment(a, me, LocalDate.of(2026, 12, 8), "jackson-pollock-3-male", folds.map { it.id } + fat.id, fat.id)
+                assessments += BodyAssessment(a, me, LocalDate.of(2026, 12, 8), "jackson-pollock-3-male", folds.size, fat.value)
 
                 // Theo (dependent, guardian Guilherme): "Nadar 50 m contínuos", 25 → 35 m (40 %), recorded by Guilherme.
                 val theoStart = entry("theo", SWIM_CONTINUOUS, 25.0, "2026-10-18", author = me)
                 entry("theo", SWIM_CONTINUOUS, 30.0, "2026-11-08", author = me)
                 entry("theo", SWIM_CONTINUOUS, 30.0, "2026-11-29", author = me)
                 entry("theo", SWIM_CONTINUOUS, 35.0, "2026-12-06", author = me)
-                goals += Goal("g-theo-swim", "theo", GoalType.Performance, SWIM_CONTINUOUS, "Nadar 50 m contínuos", 25.0, theoStart.date, theoStart.id, 50.0)
+                goals += Goal("g-theo-swim", "theo", GoalType.Performance, SWIM_CONTINUOUS, "Nadar 50 m contínuos", 25.0, theoStart.date, theoStart.id, 50.0, createdAt = theoStart.createdAt)
             }
         }
     }
@@ -153,7 +153,7 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
         val initial = latest?.takeIf { it.value == command.initialValue }
             ?: ProgressEntry(state.nextId("e"), target.id, command.metric, command.initialValue, state.today, viewer().id, state.tick()).also { state.entries += it }
         val id = state.nextId("g")
-        state.goals += Goal(id, target.id, command.type, command.metric, command.title, command.initialValue, initial.date, initial.id, command.target, command.deadline)
+        state.goals += Goal(id, target.id, command.type, command.metric, command.title, command.initialValue, initial.date, initial.id, command.target, command.deadline, createdAt = initial.createdAt)
         return MfpResult.Success(id)
     }
 
@@ -169,9 +169,9 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
         )
         if (command.status != null && command.status != goal.status) {
             next = if (command.status == GoalStatus.Active) {
-                next.copy(status = GoalStatus.Active, closedOn = null, closedValue = null)
+                next.copy(status = GoalStatus.Active, statusChangedAt = state.tick(), closedValue = null)
             } else {
-                next.copy(status = command.status, closedOn = state.today, closedValue = GoalRules.current(goal, snapshot.history(goal.memberId, goal.metric)))
+                next.copy(status = command.status, statusChangedAt = state.tick(), closedValue = GoalRules.current(goal, snapshot.history(goal.memberId, goal.metric)))
             }
         }
         state.goals[index] = next
@@ -199,7 +199,7 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
         val index = state.entries.indexOfFirst { it.id == entryId }.takeIf { it >= 0 } ?: return notFound()
         val entry = state.entries[index]
         if (!HealthAccess.canEditEntries(viewer(), member(entry.memberId)!!)) return forbidden
-        state.entries[index] = entry.copy(value = value, date = date, note = note, editedBy = viewer().id)
+        state.entries[index] = entry.copy(value = value, date = date, note = note, editedBy = viewer().id, editedAt = state.tick())
         // The initial entry carries the goal's initial value and date (RN-SAU-OBJETIVO-006: corrected through it).
         state.goals.replaceAll { if (it.initialEntryId == entryId) it.copy(initialValue = value, initialDate = date) else it }
         return MfpResult.Success(Unit)
@@ -227,7 +227,7 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
             ProgressEntry(state.nextId("e"), target.id, CatalogMetric(BodyAssessmentRules.BODY_FAT_MEASURE), it, command.date, viewer().id, state.tick(), assessmentId = id, source = EntrySource.EstimatedFromSkinfolds)
                 .also { e -> state.entries += e }
         }
-        state.assessments += BodyAssessment(id, target.id, command.date, command.protocolId, created.map { it.id } + listOfNotNull(fat?.id), fat?.id)
+        state.assessments += BodyAssessment(id, target.id, command.date, command.protocolId, created.size, fat?.value)
         return MfpResult.Success(id)
     }
 

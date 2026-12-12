@@ -95,14 +95,15 @@ fun AssessmentRoute(memberId: String?, viewModel: AssessmentViewModel = hiltView
             }
         }
         if (form.delete && assessment != null) {
-            val entries = (assessment.entryIds + listOfNotNull(assessment.estimateEntryId)).distinct().size
-            val skinfolds = assessment.entryIds.count { MeasureCatalog.measure(s.entry(it)?.metric?.key ?: "")?.group == MeasureGroup.Skinfold }
+            val hasEstimate = assessment.estimatedBodyFatPercent != null
+            val entries = assessment.measureCount + if (hasEstimate) 1 else 0
+            val skinfolds = s.assessmentMeasures(assessment.id).count { MeasureCatalog.measure(it.metric.key)?.group == MeasureGroup.Skinfold }
             MfpDialog(
                 title = stringResource(R.string.assessment_delete_title, shortDate(assessment.date, loc)),
                 body = stringResource(
                     R.string.assessment_delete_body,
                     entries.toString(),
-                    if (assessment.estimateEntryId != null) stringResource(R.string.assessment_delete_items_skinfolds_estimate, skinfolds.toString())
+                    if (hasEstimate) stringResource(R.string.assessment_delete_items_skinfolds_estimate, skinfolds.toString())
                     else stringResource(R.string.assessment_delete_items_measures, entries.toString()),
                 ),
                 confirm = stringResource(R.string.common_delete),
@@ -323,9 +324,9 @@ private fun AssessmentResult(s: HealthSnapshot, assessmentId: String) {
     val loc = locale()
     val c = MfpTheme.colors
     val a = s.assessment(assessmentId) ?: return
-    val estimate = a.estimateEntryId?.let { s.entry(it) }
+    val estimate = s.assessmentEstimate(a.id)
     if (estimate != null) {
-        val count = a.entryIds.count { it != a.estimateEntryId }
+        val count = a.measureCount
         Column(Modifier.fillMaxWidth().background(c.moduleSaudeBg, RoundedCornerShape(20.dp)).padding(20.dp)) {
             Text(
                 stringResource(R.string.assessment_result_label, measureName(BodyAssessmentRules.BODY_FAT_MEASURE).withoutUnitSuffix()).uppercase(loc),
@@ -349,7 +350,7 @@ private fun AssessmentResult(s: HealthSnapshot, assessmentId: String) {
         }
     }
     SectionTitle(stringResource(R.string.assessment_recorded_on, shortDate(a.date, loc)))
-    val entries = (a.entryIds + listOfNotNull(a.estimateEntryId)).distinct().mapNotNull { s.entry(it) }
+    val entries = s.assessmentMeasures(a.id) + listOfNotNull(s.assessmentEstimate(a.id))
     MfpDividedList(
         items = entries.map { e ->
             {

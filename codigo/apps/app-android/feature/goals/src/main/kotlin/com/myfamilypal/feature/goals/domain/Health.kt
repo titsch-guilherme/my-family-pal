@@ -57,9 +57,11 @@ data class Goal(
     val target: Double,
     val deadline: LocalDate? = null,
     val status: GoalStatus = GoalStatus.Active,
-    /** Completed or archived on, with the value of that day (the card of a closed goal does not move). */
-    val closedOn: LocalDate? = null,
+    /** When the status last changed (completed, archived), UTC (DEC-050), with the value of that moment (the card of a closed goal does not move). */
+    val statusChangedAt: Instant? = null,
     val closedValue: Double? = null,
+    /** When the goal was created, UTC (DEC-050). */
+    val createdAt: Instant? = null,
 )
 
 enum class EntrySource { Manual, EstimatedFromSkinfolds }
@@ -74,18 +76,23 @@ data class ProgressEntry(
     val createdAt: Instant,
     val note: String? = null,
     val editedBy: String? = null,
+    /** Last edit, UTC; null when never edited (DEC-050). */
+    val editedAt: Instant? = null,
     val assessmentId: String? = null,
     val source: EntrySource = EntrySource.Manual,
 )
 
-/** Several catalog measures on one date, free or by protocol (RN-SAU-PROGRESSO-009). */
+/**
+ * Several catalog measures on one date, free or by protocol (RN-SAU-PROGRESSO-009): one item of the query
+ * ListBodyAssessments (DEC-050). Its entries are the progress entries that carry its id.
+ */
 data class BodyAssessment(
     val id: String,
     val memberId: String,
     val date: LocalDate,
     val protocolId: String?,
-    val entryIds: List<String>,
-    val estimateEntryId: String? = null,
+    val measureCount: Int,
+    val estimatedBodyFatPercent: Double? = null,
 )
 
 /** Everything the screens of goals and progress need from the service, for one family and one signed-in member. */
@@ -103,6 +110,12 @@ data class HealthSnapshot(
     fun goal(id: String): Goal? = goals.firstOrNull { it.id == id }
     fun entry(id: String): ProgressEntry? = entries.firstOrNull { it.id == id }
     fun assessment(id: String): BodyAssessment? = assessments.firstOrNull { it.id == id }
+
+    /** The measures an assessment recorded, in recording order, without the estimate. */
+    fun assessmentMeasures(id: String): List<ProgressEntry> = entries.filter { it.assessmentId == id && it.source == EntrySource.Manual }
+
+    /** The body-fat estimate of an assessment (RN-SAU-PROGRESSO-010), when there is one. */
+    fun assessmentEstimate(id: String): ProgressEntry? = entries.firstOrNull { it.assessmentId == id && it.source == EntrySource.EstimatedFromSkinfolds }
 
     /** Entries of one member and measure, newest first (date, then creation: RN-SAU-PROGRESSO-003). */
     fun history(memberId: String, metric: Metric): List<ProgressEntry> =

@@ -42,7 +42,8 @@ class RfSauProgresso008Test {
     fun `(RF-SAU-PROGRESSO-008) C01 Estimativa a partir de 3 dobras`() = runTest(main.dispatcher) {
         val w = World()
         val id = w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", "jackson-pollock-3-male", w.state.today, male3, Sex.Male, 30)).ok()
-        val fat = w.state.entries.single { it.id == w.state.assessments.single { a -> a.id == id }.estimateEntryId }
+        val fat = w.state.entries.single { it.assessmentId == id && it.source == EntrySource.EstimatedFromSkinfolds }
+        assertEquals(14.9, w.state.assessments.single { it.id == id }.estimatedBodyFatPercent)
         assertEquals(14.9, fat.value)
         assertEquals(CatalogMetric(BodyAssessmentRules.BODY_FAT_MEASURE), fat.metric)
     }
@@ -64,7 +65,7 @@ class RfSauProgresso008Test {
         val w = World()
         val id = w.useCases.recordAssessment(RecordAssessmentCommand("theo", "jackson-pollock-3-male", w.state.today, male3, Sex.Male, 10)).ok()
         val a = w.state.assessments.single { it.id == id }
-        assertNull(a.estimateEntryId)
+        assertNull(a.estimatedBodyFatPercent)
         assertEquals(3, w.state.entries.count { it.assessmentId == id })
         assertNull(BodyAssessmentRules.estimate("jackson-pollock-3-male", male3, Sex.Male, 30, dependent = true))
     }

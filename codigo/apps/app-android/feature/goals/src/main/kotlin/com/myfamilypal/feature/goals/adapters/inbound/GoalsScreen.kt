@@ -262,8 +262,8 @@ private fun GoalCard(p: GoalProgress, onClick: () -> Unit, onActions: (() -> Uni
     val actionsLabel = stringResource(R.string.common_more_actions)
     val meta = when (goal.status) {
         GoalStatus.Active -> goal.deadline?.let { stringResource(R.string.goals_due, shortDate(it, loc)) } ?: stringResource(R.string.goals_no_deadline)
-        GoalStatus.Completed -> stringResource(R.string.goals_completed_on, shortDate(goal.closedOn ?: goal.initialDate, loc))
-        GoalStatus.Archived -> stringResource(R.string.goals_archived_on, shortDate(goal.closedOn ?: goal.initialDate, loc))
+        GoalStatus.Completed -> stringResource(R.string.goals_completed_on, shortDate(goal.statusChangedAt?.atZone(java.time.ZoneId.systemDefault())?.toLocalDate() ?: goal.initialDate, loc))
+        GoalStatus.Archived -> stringResource(R.string.goals_archived_on, shortDate(goal.statusChangedAt?.atZone(java.time.ZoneId.systemDefault())?.toLocalDate() ?: goal.initialDate, loc))
     }
     val badge = when {
         goal.status == GoalStatus.Completed -> stringResource(R.string.goals_completed)
