@@ -100,7 +100,7 @@ A organização, as contas, os permission sets e os Budgets foram criados pelo c
 | # | Passo | Comando (em `codigo/infra`) |
 |---|---|---|
 | 0 | Completar o `.env` (OUs, raiz, Identity Center, e-mails) | `node scripts/org-import-mapping.ts --profile <admin> --env` (só leitura) |
-| 1 | Bootstrap do CDK na conta de gerenciamento (as demais vêm pelo StackSet) | `npx cdk bootstrap aws://<gerenciamento>/us-east-1 --profile <admin>` |
+| 1 | Bootstrap do CDK na conta de gerenciamento (as demais vêm pelo StackSet) | `npx cdk bootstrap -a "node bin/org.ts" aws://<gerenciamento>/us-east-1 --profile <admin>` (o `-a` evita sintetizar a app `env`, que exige os bundles dos serviços) |
 | 2 | Importar OUs e contas, Identity Center e Billing; depois um deploy dessas três pilhas cria `Developer`, `BreakGlass` e as atribuições novas | `node scripts/org-import-mapping.ts --profile <admin> --out <pasta fora do repositório>` e os três `npx cdk import ...` que ele imprime; `npx cdk diff` e `npx cdk deploy -a "node bin/org.ts" mfp-org-structure mfp-org-identity mfp-org-billing` |
 | 3 | Serviços da organização: tipos de política, acesso confiável, administradora delegada (`mfp-security`), gestão centralizada de root, StackSets | `npx cdk deploy -a "node bin/org.ts" mfp-org-services` |
 | 4 | Baseline das contas-membro: bootstrap do CDK (security, shared, prod) e OIDC + `mfp-ci-plan`/`mfp-ci-deploy` em todas | `npx cdk deploy -a "node bin/org.ts" mfp-org-baseline` |
@@ -110,6 +110,8 @@ A organização, as contas, os permission sets e os Budgets foram criados pelo c
 | 8 | Zona apex na `mfp-shared` com a delegação de `dev` | `deploy-platform.yml` com `target: shared`. A troca dos servidores de nome no GoDaddy é outro passo, com `--dry-run` e ok ([`dominio-e-dns`](../dominio-e-dns/README.md)) |
 | 9 | Guardrails: criar sem anexar, depois `nonprod`, observar alguns dias, depois `all` | `mfp-org-guardrails` com `guardrails.stage` em `envs/org.ts` (`detached` → `nonprod` → `all`), cada estágio num PR com ok |
 | 10 | Tags de alocação de custo (`env`, `component`, `layer`), quando já houver custo com elas | `aws ce update-cost-allocation-tags-status --profile mfp-management ...` |
+
+Lições da adoção em 2026-12-12: a função inline do baseline não pode usar o módulo `cfnresponse` (ele não existe quando o StackSet cria a função; a resposta ao CloudFormation é feita com `urllib`). Se o StackSet `mfp-cdk-bootstrap` for apagado, os buckets `cdk-hnb659fds-assets-*` ficam retidos nas contas e impedem um novo bootstrap; apague-os (vazios) antes de reimplantar. O root, via `aws login`, não assume roles: o CDK avisa e segue com a credencial do root na conta de gerenciamento.
 
 Fora do código, de propósito: a elevação temporária para `PlatformAdmin` em `prod` (TEAM da AWS ou atribuição temporária, a decidir em [`operacao`](../operacao/README.md)) e Security Hub e AWS Config, que entram com o primeiro workload de `prod` (ADR-0001 §7).
 
