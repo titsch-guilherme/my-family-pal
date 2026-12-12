@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario]
 afeta: [servico-identidade-familia, web-app, app-android, app-ios]
 rf: RF-IDF-CONVITE-003
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-09
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-11
 ---
 
 # Validação — RF-IDF-CONVITE-003 Membro pendente após compartilhar
@@ -19,27 +19,27 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-IDF-CONVITE-003` | `42e94672eae2ae16` | — |
-| Cenário | `Membro pendente aparece na lista` | `85fd0cebaab88d7f` | — |
-| Cenário | `Folha de compartilhamento fechada sem enviar` | `04b0cfe52752cc0b` | — |
-| RN | `RN-IDF-CONVITE-004` | `81931f5f10babfea` | — |
-| Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` | — |
-| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `89ce610bb419de8f` | — |
-| Tela | `identidade-e-familia/Familia` | `10c217d27ca396e3` | — |
-| Componente | `ActionDock` | `8b6041c420c15255` | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Field` | `d0756c9fa4bfc5eb` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | — |
-| Componente | `Sheet` | `893ee580fec3df97` | — |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
-| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `8503937857032cd9` | — |
+| RF | `RF-IDF-CONVITE-003` | `42e94672eae2ae16` | E2 |
+| Cenário | `Membro pendente aparece na lista` | `85fd0cebaab88d7f` | E2 |
+| Cenário | `Folha de compartilhamento fechada sem enviar` | `04b0cfe52752cc0b` | E2 |
+| RN | `RN-IDF-CONVITE-004` | `81931f5f10babfea` | E2 |
+| Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` | E2 |
+| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `89ce610bb419de8f` | E2 |
+| Tela | `identidade-e-familia/Familia` | `15eae8104de9b7f2` | E2 |
+| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` | E2 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
+| Componente | `Sheet` | `893ee580fec3df97` | E2 |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `8503937857032cd9` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -48,13 +48,13 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Membro pendente aparece na lista | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-003.test.ts` | Local (Vitest) | E1 | passou |
-| C01 Membro pendente aparece na lista | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E1 | passou |
-| C01 Membro pendente aparece na lista | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Membro pendente aparece na lista | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C01 Membro pendente aparece na lista | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E2 | passou |
+| C01 Membro pendente aparece na lista | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Membro pendente aparece na lista | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E2 | passou |
 | C02 Folha de compartilhamento fechada sem enviar | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-003.test.ts` | Local (Vitest) | E1 | passou |
-| C02 Folha de compartilhamento fechada sem enviar | web |  |  |  |  |  |
-| C02 Folha de compartilhamento fechada sem enviar | and |  |  |  |  |  |
-| C02 Folha de compartilhamento fechada sem enviar | ios |  |  |  |  |  |
+| C02 Folha de compartilhamento fechada sem enviar | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Folha de compartilhamento fechada sem enviar | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Folha de compartilhamento fechada sem enviar | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E2 | passou |
 
 ## 2. Execuções
 
@@ -63,6 +63,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-09 | `a75d4f4` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
+| E2 | 2026-12-12 | `623c7d32` | Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS | passou | PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`. Suítes: serviço 92+41, web-app 16+67+48+28, landing 160, Android 264 JVM + 22 Maestro, iOS 22+72+20 + 15 snapshots + 22 Maestro; todas passaram. |
 
 ## 3. RNF verificados junto
 
@@ -75,6 +76,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-11 | validação inicial | C01, C02 | — | E2 |
 
 ## 5. Critérios retirados
 
