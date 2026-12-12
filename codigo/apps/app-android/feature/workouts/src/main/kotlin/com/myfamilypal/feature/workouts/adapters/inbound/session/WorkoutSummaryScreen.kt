@@ -86,7 +86,8 @@ fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostStat
             when (e) {
                 is SummaryEffect.Replace -> navigator.replace(e.route)
                 SummaryEffect.Back -> navigator.back()
-                is SummaryEffect.Saved -> {
+                // Saved without network: the "Não sincronizada" banner on the summary says it (ResumoTreino · semRede).
+                is SummaryEffect.Saved -> if (e.outcome.synced) {
                     val next = e.outcome.nextDay?.let { d -> e.outcome.nextWorkout?.let { res.getString(R.string.workouts_day_with_name, d, it) } ?: res.getString(R.string.workouts_day_n, d) }
                     snackbar.showSnackbar(next?.let { res.getString(R.string.summary_saved, it) } ?: res.getString(R.string.summary_saved_plain))
                     if (leaveAfterSave) navigator.back()
