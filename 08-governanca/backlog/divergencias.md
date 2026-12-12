@@ -48,19 +48,19 @@ Regras:
 
 ## Módulo 03 — saúde e exercícios
 
-Achadas no pré-voo de 2026-12-11 ([relatório](../atas-e-decisoes/2026-12-11-prontidao-modulo-03.md)). A decisão de cada uma está na [rodada de decisões do módulo 03](../atas-e-decisoes/2026-12-11-decisoes-modulo-03/revisao.html).
+Achadas no pré-voo de 2026-12-11 ([relatório](../atas-e-decisoes/2026-12-11-prontidao-modulo-03.md)). Decididas em 2026-12-12 na [rodada de decisões do módulo 03](../atas-e-decisoes/2026-12-11-decisoes-modulo-03/revisao.html).
 
 | ID | Tipo | Ponta A | Ponta B | Achada em | Estado | Decisão | Correção |
 |---|---|---|---|---|---|---|---|
-| DIV-001 | tela desatualizada | RF-SAU-EXECUCAO-004, segundo plano (aprovado na r03) | Tela ExecucaoTreino e fluxo 02-fazer-treino-guiado (aprovados na r02), sem o estado | 2026-12-11, pre-voo e auditar | aberta | D1 | r07 |
-| DIV-002 | texto | RF-SAU-EXERCICIO-001 e -004: "exercício personalizado", "Duplicar como personalizado" | BibliotecaExercicios: "exercício da família", sem "Duplicar"; RF-SAU-EXERCICIO-003 usa "Da família" | 2026-12-11, pre-voo | aberta | D2a | r07 |
-| DIV-003 | estado ausente | RF-SAU-TREINO-001 e -003: "Nenhum treino ainda", "Novo treino" | TreinosPlano: só "Criar plano", sem estado vazio | 2026-12-11, pre-voo | aberta | D2b | r07 |
-| DIV-004 | estado ausente | RF-SAU-EXECUCAO-001: "Treino livre", "Continuar a sessão", "Descartar e começar outra" | ExecucaoTreino: sem treino livre; estado `retomar` com outro texto | 2026-12-11, pre-voo | aberta | D2c | r07 |
-| DIV-005 | estado ausente | RF-SAU-PROGRESSO-002: "Registre mais valores para ver a evolução" | Progresso: sem o estado | 2026-12-11, pre-voo | aberta | D2d | r07 |
-| DIV-006 | texto | RF-SAU-TREINO-010: "Ciclo de 8 dias · 6 treinos, 2 folgas", "Folga sugerida" | TreinosPlano: ciclo sem o resumo | 2026-12-11, pre-voo | aberta | D2e | r07 |
-| DIV-007 | texto | RF-SAU-TREINO-011 e -013: "Aplicar às séries seguintes", "Desfazer superset" | TreinosPlano: "Aplicar" e "Desfazer" com outro texto | 2026-12-11, pre-voo | aberta | D2f | r07 |
+| DIV-001 | tela desatualizada | RF-SAU-EXECUCAO-004, segundo plano (aprovado na r03) | Tela ExecucaoTreino e fluxo 02-fazer-treino-guiado (aprovados na r02), sem o estado | 2026-12-11, pre-voo e auditar | decidida | DEC-024 | r07 |
+| DIV-002 | texto | RF-SAU-EXERCICIO-001 e -004: "exercício personalizado", "Duplicar como personalizado" | BibliotecaExercicios: "exercício da família", sem "Duplicar"; RF-SAU-EXERCICIO-003 usa "Da família" | 2026-12-11, pre-voo | decidida | DEC-025 | r07 |
+| DIV-003 | estado ausente | RF-SAU-TREINO-001 e -003: "Nenhum treino ainda", "Novo treino" | TreinosPlano: só "Criar plano", sem estado vazio | 2026-12-11, pre-voo | decidida | DEC-025 | r07 |
+| DIV-004 | estado ausente | RF-SAU-EXECUCAO-001: "Treino livre", "Continuar a sessão", "Descartar e começar outra" | ExecucaoTreino: sem treino livre; estado `retomar` com outro texto | 2026-12-11, pre-voo | decidida | DEC-025 | r07 |
+| DIV-005 | estado ausente | RF-SAU-PROGRESSO-002: "Registre mais valores para ver a evolução" | Progresso: sem o estado | 2026-12-11, pre-voo | decidida | DEC-025 | r07 |
+| DIV-006 | texto | RF-SAU-TREINO-010: "Ciclo de 8 dias · 6 treinos, 2 folgas", "Folga sugerida" | TreinosPlano: ciclo sem o resumo | 2026-12-11, pre-voo | decidida | DEC-025 | r07 |
+| DIV-007 | texto | RF-SAU-TREINO-011 e -013: "Aplicar às séries seguintes", "Desfazer superset" | TreinosPlano: "Aplicar" e "Desfazer" com outro texto | 2026-12-11, pre-voo | decidida | DEC-025 | r07 |
 | DIV-008 | catálogo | Cenários do módulo 03 (132 frases) | Catálogo de textos: nenhuma chave do módulo, nem pt-BR nem en-US | 2026-12-11, pre-voo | aberta | sem decisão (mecânico) | passo 3 do relatório |
-| DIV-009 | plataforma | RFs do 03 × Android, iOS e web (153 itens) | Sem configuração nem roteiro de captura do 03 | 2026-12-11, pre-voo | aberta | D3 | configuração da auditoria |
+| DIV-009 | plataforma | RFs do 03 × Android, iOS e web (153 itens) | Sem configuração nem roteiro de captura do 03 | 2026-12-11, pre-voo | decidida | DEC-026 | configuração da auditoria |
 | DIV-010 | texto | READMEs de BibliotecaExercicios, ExecucaoTreino e ResumoTreino: "Rascunho" | Status `aprovado` das mesmas telas | 2026-12-11, leitura | aberta | sem decisão (mecânico) | r07 |
 
 ## Histórico: módulo 01
