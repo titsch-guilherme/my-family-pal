@@ -7320,6 +7320,34 @@
         "web:goals"
       ]
     },
+    "goals.targetMustDiffer": {
+      "en-US": "The target must be different from the start value.",
+      "pt-BR": "O alvo precisa ser diferente do valor de partida.",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.performanceName": {
+      "en-US": "What to measure",
+      "pt-BR": "O que medir",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.performanceNameHint": {
+      "en-US": "E.g.: swim 1,500 m",
+      "pt-BR": "Ex.: nadar 1.500 m",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "goals.unit": {
+      "en-US": "Unit",
+      "pt-BR": "Unidade",
+      "destinos": [
+        "web:goals"
+      ]
+    },
     "goals.deadline": {
       "en-US": "Deadline",
       "pt-BR": "Prazo",
