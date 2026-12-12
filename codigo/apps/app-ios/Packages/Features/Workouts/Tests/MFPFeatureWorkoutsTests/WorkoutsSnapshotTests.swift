@@ -318,7 +318,16 @@ import UIKit
     @Test("[RF-SAU-EXECUCAO-010] execucao-treino-dependente")
     func execucaoDependente() async throws {
         let w = await World()
-        try await gravarSessao("execucao-treino-dependente", w, try await sessaoPullover(w, member: World.t, workout: "w-theo-a", current: 2))
+        // O estado do protótipo: o "Corpo todo A" do Theo com os sete exercícios mostrados (os de puxar), no Pullover com
+        // halter de 14 kg por halter (exercício 4 de 7).
+        var theo = await w.workout("w-theo-a")
+        theo.items = await w.workout("w-pull1").items.enumerated().map { i, it in
+            WorkoutItem(id: "w-theo-a-\(i)", exercise: it.exercise,
+                        sets: it.exercise.id == "dumbbell-pullover" ? Array(repeating: SetTarget(reps: 12, loadKg: 14), count: 3) : it.sets,
+                        restSeconds: it.restSeconds, supersetId: it.supersetId)
+        }
+        try await w.gateway.saveWorkout(theo)
+        try await gravarSessao("execucao-treino-dependente", w, try await sessaoPullover(w, member: World.t, workout: "w-theo-a", current: 3))
     }
 
     @Test("[RF-SAU-EXECUCAO-009] execucao-treino-retomar")

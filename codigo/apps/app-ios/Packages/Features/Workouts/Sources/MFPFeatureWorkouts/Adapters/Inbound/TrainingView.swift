@@ -51,7 +51,7 @@ public struct TrainingView: View {
             .mfpDialog(isPresented: Binding(get: { isSheet }, set: { if !$0 { model.sheet = nil } })) { LiveLayer { sheets } }
             // `.proto-snackbar`: 84 pt acima da borda de baixo da tela; no compact a TabBar (fora desta view) já ocupa
             // a maior parte disso, no medium/expanded o respiro fica aqui (acima da barra de ação).
-            .overlay { Color.clear.padding(.bottom, sizeClass == .regular ? 72 : 0).mfpSnackbar(snackbar) }
+            .overlay { Color.clear.mfpSnackbar(snackbar).padding(.bottom, sizeClass == .regular ? 72 : 0) }
         }
         .task { if model.state == .loading { await model.refresh() } }
         .onChange(of: model.flow.flash) { _, flash in show(flash) }
@@ -380,6 +380,7 @@ public struct TrainingView: View {
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
                 Text(T.workoutsSwapHelp).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.5, size: 14)
+                    .padding(.top, MfpSpace.s2)
                 Text(T.exercisesSameMuscles(muscles).uppercased(with: Fmt.locale))
                     .font(MfpFont.sans(12, .caption, .bold)).tracking(0.96).foregroundStyle(MfpColor.textSecondary)
                 VStack(spacing: 0) {
@@ -547,7 +548,8 @@ struct SetsSheet: View {
                     Color.clear.frame(width: 44, height: 1)
                 }
                 .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
-                .padding(.horizontal, 14).padding(.bottom, 6)
+                // O cabeçalho da folha do protótipo deixa mais respiro abaixo do título que o MfpContainedSheet.
+                .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 6)
                 ForEach(loads.indices, id: \.self) { i in
                     HStack(spacing: MfpSpace.s3) {
                         Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 44, alignment: .leading)

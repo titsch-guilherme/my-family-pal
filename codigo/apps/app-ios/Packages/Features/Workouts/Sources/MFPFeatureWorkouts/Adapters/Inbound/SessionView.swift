@@ -43,7 +43,7 @@ public struct SessionView: View {
         VStack(spacing: 0) {
             if guardian(s), let m = member(s.memberId) {
                 HStack(spacing: MfpSpace.s2) {
-                    MfpStrokeIcon(HealthGlyph.info, size: 18)
+                    MfpStrokeIcon(HealthGlyph.person, size: 18)
                     Text(T.healthJoinDot(T.sessionMemberWorkout(m.name), T.sessionLoggedByYou))
                 }
                 .font(MfpFont.sans(13, .footnote, .bold)).foregroundStyle(MfpColor.infoFg)
@@ -254,8 +254,9 @@ public struct SessionView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(MfpSpace.s4)
-        .background(MfpColor.bgSurface, in: .rect(cornerRadius: 28))
-        .overlay(RoundedRectangle(cornerRadius: 28).strokeBorder(MfpColor.borderDefault, lineWidth: 1))
+        // `.ex-side`: borda de 1 pt e `--mfp-radius-xl` (20 px no CSS dos protótipos).
+        .background(MfpColor.bgSurface, in: .rect(cornerRadius: 20))
+        .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(MfpColor.borderDefault, lineWidth: 1))
         .padding(.top, MfpSpace.s2)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(T.sessionExercises)

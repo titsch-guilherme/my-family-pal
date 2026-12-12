@@ -224,35 +224,45 @@ public struct LibraryView: View {
             }
             Text(T.exercisesCreateHelp).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
         }
+        // `mfp-screen__body--form`: até 560 pt, centralizado.
         .frame(maxWidth: 560, alignment: .leading)
+        .frame(maxWidth: .infinity)
     }
 
     /// Segmentado de largura natural que rola na horizontal, como no protótipo (os rótulos não são cortados).
     private var logTypePicker: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 2) {
-                ForEach([LogType.weightReps, .reps, .duration], id: \.self) { t in
-                    let on = draft.logType == t
-                    Button { draft.logType = t } label: {
-                        Text(MuscleNames.name(t))
-                            .font(MfpFont.sans(14, .subheadline, on ? .bold : .medium))
-                            .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
-                            .lineLimit(1)
-                            .padding(.horizontal, MfpSpace.s4)
-                            .frame(minHeight: 40)
-                            .background(on ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
-                            .contentShape(.capsule)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
-                }
-            }
-            .padding(4)
+        // Segmentado: com espaço, os três dividem a largura; sem espaço (compact), largura natural e rolagem horizontal,
+        // como no protótipo (os rótulos não são cortados).
+        ViewThatFits(in: .horizontal) {
+            logTypeSegments(equal: true)
+            ScrollView(.horizontal, showsIndicators: false) { logTypeSegments(equal: false) }
         }
         .background(MfpColor.bgSubtle, in: .capsule)
         .clipShape(.capsule)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(T.exercisesLogTypeLabel)
+    }
+
+    private func logTypeSegments(equal: Bool) -> some View {
+        HStack(spacing: 2) {
+            ForEach([LogType.weightReps, .reps, .duration], id: \.self) { t in
+                let on = draft.logType == t
+                Button { draft.logType = t } label: {
+                    Text(MuscleNames.name(t))
+                        .font(MfpFont.sans(14, .subheadline, on ? .bold : .medium))
+                        .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
+                        .lineLimit(1)
+                        .fixedSize()
+                        .padding(.horizontal, MfpSpace.s4)
+                        .frame(maxWidth: equal ? .infinity : nil, minHeight: 40)
+                        .background(on ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
+                        .contentShape(.capsule)
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+            }
+        }
+        .padding(4)
     }
 
     // MARK: Dock
