@@ -67,9 +67,19 @@ public protocol WorkoutsGateway: Sendable {
     @discardableResult func copyPlan(_ planId: String, to memberId: String) async throws -> WorkoutCopy
     @discardableResult func copyWorkout(_ workoutId: String, to memberId: String) async throws -> WorkoutCopy
     // Sessões
-    /// Idempotente por sessão: reenvio sem rede e retomada não duplicam (RN-SAU-EXECUCAO-010).
-    func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws
+    /// Idempotente por sessão: reenvio sem rede e retomada não duplicam (RN-SAU-EXECUCAO-010). Devolve o próximo treino
+    /// do plano e o treino criado com "salvar como novo", como o serviço respondeu.
+    @discardableResult func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish
     func discardSession(id: String) async throws
+}
+
+/// Resposta do FinishWorkoutSession: `nextWorkoutId` nulo sem plano ativo; `createdWorkoutId` só com "salvar como novo".
+public struct SessionFinish: Sendable, Equatable {
+    public let nextWorkoutId: String?
+    public let createdWorkoutId: String?
+    public init(nextWorkoutId: String? = nil, createdWorkoutId: String? = nil) {
+        self.nextWorkoutId = nextWorkoutId; self.createdWorkoutId = createdWorkoutId
+    }
 }
 
 /// A sessão em andamento vive no aparelho (RN-SAU-EXECUCAO-010, ADR-0038): guardada a cada série e reaberta no mesmo

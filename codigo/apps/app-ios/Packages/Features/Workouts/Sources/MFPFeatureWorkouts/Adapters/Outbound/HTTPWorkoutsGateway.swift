@@ -68,6 +68,15 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
         return WorkoutCopy(workoutIds: a.result.workoutIds, planId: a.result.planId)
     }
 
+    /// Resposta do FinishWorkoutSession (`x-result`): próximo treino e treino criado. Os commands StartWorkoutSession e
+    /// LogWorkoutSet não saem do iOS: a sessão em andamento vive no aparelho (ADR-0038) e só o fim é enviado.
+    static func finishResult(_ data: Data) throws -> SessionFinish {
+        guard let a = try? JSONDecoder().decode(FinishWorkoutSessionAccepted.self, from: data) else {
+            throw WorkoutsError(.network, "FinishWorkoutSession sem CommandAccepted")
+        }
+        return SessionFinish(nextWorkoutId: a.result?.nextWorkoutId, createdWorkoutId: a.result?.createdWorkoutId)
+    }
+
     // MARK: Mapeamento (valores desconhecidos caem em `other`/peso e repetições)
 
     static func muscle(_ v: String) -> MuscleGroup? { MuscleGroup(rawValue: v) }
@@ -323,10 +332,10 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
                                            recordedBy: s.recordedBy == s.memberId ? nil : s.recordedBy)
     }
 
-    public func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws {
+    public func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish {
         let fid = try await familyId()
         // A chave de idempotência é a própria sessão: retomada e envio sem rede não duplicam (RN-SAU-EXECUCAO-010).
-        try await command(HealthWorkoutsContracts.finishWorkoutSessionPath, Self.finishRequest(s, familyId: fid, options: options), idempotencyKey: s.id)
+        return try Self.finishResult(try await command(HealthWorkoutsContracts.finishWorkoutSessionPath, Self.finishRequest(s, familyId: fid, options: options), idempotencyKey: s.id))
     }
 
     public func discardSession(id: String) async throws {
