@@ -83,18 +83,30 @@ public struct MfpMiniAvatar: View {
 
 /// `mfp-sheet--contained`: folha desenhada sobre a tela com o véu, alça de 4 × 36 e cantos de 28 pt em cima; até 640
 /// pt de largura (`--mfp-size-sheet-max`). `closeLabel`: botão Fechar (IconButton de 44 com o X) à direita do título,
-/// como no `mfp-sheet__header` aprovado.
+/// como no `mfp-sheet__header` aprovado. `uncovered`: retângulo (em coordenadas globais) que o véu não cobre, para a
+/// folha desenhada dentro do corpo da tela, abaixo da TopBar (como nas folhas de TreinosPlano); `nil` cobre tudo.
 public struct MfpContainedSheet<Content: View>: View {
     let title: String?
     let closeLabel: String?
+    let uncovered: CGRect?
     let onDismiss: () -> Void
     let content: Content
-    public init(_ title: String?, closeLabel: String? = nil, onDismiss: @escaping () -> Void, @ViewBuilder content: () -> Content) {
-        self.title = title; self.closeLabel = closeLabel; self.onDismiss = onDismiss; self.content = content()
+    public init(_ title: String?, closeLabel: String? = nil, uncovered: CGRect? = nil, onDismiss: @escaping () -> Void,
+                @ViewBuilder content: () -> Content) {
+        self.title = title; self.closeLabel = closeLabel; self.uncovered = uncovered; self.onDismiss = onDismiss; self.content = content()
     }
     public var body: some View {
         ZStack(alignment: .bottom) {
-            MfpColor.scrim.ignoresSafeArea().onTapGesture(perform: onDismiss).accessibilityHidden(true)
+            GeometryReader { geo in
+                let origin = geo.frame(in: .global).origin
+                Path { p in
+                    p.addRect(CGRect(origin: .zero, size: geo.size))
+                    if let r = uncovered, !r.isEmpty { p.addRect(r.offsetBy(dx: -origin.x, dy: -origin.y)) }
+                }
+                .fill(MfpColor.scrim, style: FillStyle(eoFill: true))
+                .contentShape(.rect)
+            }
+            .ignoresSafeArea().onTapGesture(perform: onDismiss).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
                 Capsule().fill(MfpColor.borderStrong).frame(width: 36, height: 4).frame(maxWidth: .infinity)
                     .padding(.top, closeLabel == nil ? 8 : 12)  // mfp-sheet: 8 de respiro + 4 de margem da alça
