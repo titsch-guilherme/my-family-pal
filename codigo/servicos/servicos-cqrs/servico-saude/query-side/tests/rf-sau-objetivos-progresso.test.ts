@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PEOPLE, THEO, cloudEvent, entry, goal, makeHarness, type Harness } from './helpers.ts';
+import { PEOPLE, THEO, assessment, cloudEvent, entry, goal, makeHarness, type Harness } from './helpers.ts';
 
 interface GoalView { goalId: string; createdAt: string; statusChangedAt: string; title: string; currentValue: number; targetValue: number; percentComplete: number; remaining: number; targetReached: boolean; direction: string; deadline: string | null; status: string; entryCount: number }
 interface HistoryItem { entryId: string; value: number; date: string; source: string; isGoalInitial: boolean; createdBy: string; createdAt: string; editedBy: string | null; editedAt: string | null; note?: string }
@@ -213,5 +213,84 @@ describe('RF-SAU-PROGRESSO (leitura)', () => {
     await weightGoal(h, [], 'lia');
     expect((await getGoal(h, 'G1', PEOPLE.lia)).goalId).toBe('G1');
     expect(await h.refused(PEOPLE.lia, 'GetProgressHistory', { memberId: 'guilherme', measureId: 'body-weight' })).toBe('dependent-own-data-only');
+  });
+});
+
+interface AssessmentLine { assessmentId: string; date: string; protocolId: string | null; measureCount: number; estimatedBodyFatPercent: number | null }
+
+const skinfold = (id: string, assessmentId: string, measureId: string, value: number, date: string) =>
+  entry(id, 'guilherme', value, date, { measureId, unit: 'mm', source: 'assessment', assessmentId });
+
+/** 3 dobras de 1 dez (com gordura estimada de 14,2%) e circunferências livres de 5 dez, já projetadas. */
+const twoAssessments = async (h: Harness) => {
+  const memberId = 'guilherme';
+  await h.save(
+    skinfold('A1-E1', 'A1', 'skinfold-chest', 12, '2026-12-01'),
+    skinfold('A1-E2', 'A1', 'skinfold-abdominal', 22.5, '2026-12-01'),
+    skinfold('A1-E3', 'A1', 'skinfold-thigh', 15, '2026-12-01'),
+    entry('A1-E4', memberId, 14.2, '2026-12-01', { measureId: 'body-fat', unit: 'percent', source: 'estimated_from_skinfolds', assessmentId: 'A1' }),
+    entry('A2-E1', memberId, 92, '2026-12-05', { measureId: 'circumference-waist', unit: 'cm', source: 'assessment', assessmentId: 'A2' }),
+    entry('A2-E2', memberId, 101, '2026-12-05', { measureId: 'circumference-hip', unit: 'cm', source: 'assessment', assessmentId: 'A2' }),
+    assessment('A1', memberId, '2026-12-01', ['A1-E1', 'A1-E2', 'A1-E3', 'A1-E4'], { protocolId: 'jackson-pollock-3-male', hasEstimate: true }),
+    assessment('A2', memberId, '2026-12-05', ['A2-E1', 'A2-E2']),
+  );
+};
+const listAssessments = (h: Harness, memberId = 'guilherme', who: { userId: string } = PEOPLE.guilherme) =>
+  h.ok<{ items: AssessmentLine[] }>(who, 'ListBodyAssessments', { memberId });
+
+describe('RF-SAU-PROGRESSO-007 Lista das avaliações corporais (QRY-ListBodyAssessments, DEC-050)', () => {
+  it('[RF-SAU-PROGRESSO-007] C01 Avaliação de 3 dobras: entra em Medidas com protocolo, medidas e gordura estimada', async () => {
+    const h = await makeHarness();
+    await twoAssessments(h);
+    const { items } = await listAssessments(h);
+    expect(items.find((a) => a.assessmentId === 'A1')).toEqual({
+      assessmentId: 'A1',
+      date: '2026-12-01',
+      protocolId: 'jackson-pollock-3-male',
+      measureCount: 3,
+      estimatedBodyFatPercent: 14.2,
+    });
+  });
+
+  it('[RF-SAU-PROGRESSO-007] C03 Circunferências: avaliação livre sem gordura estimada; a mais recente primeiro', async () => {
+    const h = await makeHarness();
+    await twoAssessments(h);
+    const { items } = await listAssessments(h);
+    expect(items.map((a) => a.assessmentId)).toEqual(['A2', 'A1']);
+    expect(items[0]).toEqual({ assessmentId: 'A2', date: '2026-12-05', protocolId: null, measureCount: 2, estimatedBodyFatPercent: null });
+  });
+
+  it('sem avaliações, a lista vem vazia', async () => {
+    const h = await makeHarness();
+    await h.save(entry('E1', 'guilherme', 82.4, '2026-12-01'));
+    expect((await listAssessments(h)).items).toEqual([]);
+  });
+
+  it('excluir um registro ou a avaliação atualiza a lista', async () => {
+    const h = await makeHarness();
+    await twoAssessments(h);
+    // Excluir só o registro estimado: a avaliação fica, sem gordura estimada.
+    h.source.delete('familia-guilherme', 'ENTRY', 'A1-E4');
+    h.source.put({ ...assessment('A1', 'guilherme', '2026-12-01', ['A1-E1', 'A1-E2', 'A1-E3'], { protocolId: 'jackson-pollock-3-male', hasEstimate: true }), version: 9 });
+    await h.container.project(cloudEvent('mfp.health.ProgressEntryDeleted.v1', { entryId: 'A1-E4', memberId: 'guilherme' }));
+    expect((await listAssessments(h)).items.find((a) => a.assessmentId === 'A1')).toMatchObject({ measureCount: 3, estimatedBodyFatPercent: null });
+    // Excluir a avaliação inteira: some da lista.
+    for (const id of ['A2-E1', 'A2-E2']) h.source.delete('familia-guilherme', 'ENTRY', id);
+    h.source.delete('familia-guilherme', 'ASSESSMENT', 'A2');
+    await h.container.project(cloudEvent('mfp.health.BodyAssessmentDeleted.v1', { assessmentId: 'A2', memberId: 'guilherme', deletedEntryIds: ['A2-E1', 'A2-E2'] }));
+    expect((await listAssessments(h)).items.map((a) => a.assessmentId)).toEqual(['A1']);
+  });
+
+  it('quem lê: outro adulto sim; adulto sem relação com o dependente e dependente de outro, não', async () => {
+    const h = await makeHarness();
+    await twoAssessments(h);
+    await h.save(
+      entry('L1-E1', 'lia', 68, '2026-12-06', { measureId: 'circumference-waist', unit: 'cm', source: 'assessment', assessmentId: 'L1' }),
+      assessment('L1', 'lia', '2026-12-06', ['L1-E1']),
+    );
+    expect((await listAssessments(h, 'guilherme', PEOPLE.marina)).items).toHaveLength(2);
+    expect((await listAssessments(h, 'lia', PEOPLE.lia)).items.map((a) => a.assessmentId)).toEqual(['L1']);
+    expect(await h.refused(PEOPLE.lia, 'ListBodyAssessments', { memberId: 'guilherme' })).toBe('dependent-own-data-only');
+    expect(await h.refused(PEOPLE.marina, 'ListBodyAssessments', { memberId: THEO })).toBe('guardian-required');
   });
 });

@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/queries/ListBodyAssessments.v1.json",
+  "title": "ListBodyAssessments",
+  "description": "Avaliações corporais do membro, da mais recente para a mais antiga: data, protocolo, quantas medidas e a gordura estimada, quando houver (tela Medidas).",
+  "x-contract": {
+    "id": "QRY-ListBodyAssessments",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/ListBodyAssessments",
+    "authorization": "self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "requirements": [
+      "RF-SAU-PROGRESSO-007",
+      "RF-SAU-PROGRESSO-008"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none",
+    "description": "Avaliações corporais do membro, da mais recente para a mais antiga: data, protocolo, quantas medidas e a gordura estimada, quando houver (tela Medidas)."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "assessmentId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Gerado pelo cliente (ULID) em CMD-RecordBodyAssessment."
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "description": "Data local (AAAA-MM-DD)."
+              },
+              "protocolId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "jackson-pollock-3-male",
+                  "jackson-pollock-3-female",
+                  "jackson-pollock-7",
+                  "circumferences-full",
+                  null
+                ],
+                "description": "null = avaliação livre."
+              },
+              "measureCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 25,
+                "description": "Medidas registradas na avaliação que ainda existem (sem contar a gordura estimada)."
+              },
+              "estimatedBodyFatPercent": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Gordura estimada (Jackson e Pollock + Siri), 0,1%; null sem estimativa (avaliação livre, circunferências, dependente) ou se o registro estimado foi excluído."
+              }
+            },
+            "required": [
+              "assessmentId",
+              "date",
+              "protocolId",
+              "measureCount",
+              "estimatedBodyFatPercent"
+            ]
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

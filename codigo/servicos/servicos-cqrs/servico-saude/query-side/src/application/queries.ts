@@ -4,6 +4,8 @@ import { actingMember, assertAccess } from '../domain/access.ts';
 import type { Equipment, Locale, MuscleGroup } from '../domain/catalogs.ts';
 import { statusChangedAtOf, type CustomExercise, type DirectoryMember, type FamilyDirectory, type ProgressEntry, type Session, type SessionExercise, type Workout } from '../domain/model.ts';
 import {
+  assessmentSummary,
+  byAssessmentRecency,
   currentRecords,
   doneSets,
   estimatedMinutes,
@@ -419,6 +421,17 @@ export const createQueryHandlers = (deps: QueryDeps) => {
           })),
         targetValue,
       };
+    },
+
+    /**
+     * Body assessments of a member for the Medidas screen (RF-SAU-PROGRESSO-007, DEC-050): one line per assessment with
+     * its date, protocol, number of measures and estimated body fat, newest first. The values stay in
+     * GetProgressHistory (by `assessmentId`).
+     */
+    listBodyAssessments: async ({ actor }: Caller, q: { familyId: string; memberId: string }) => {
+      await reader(deps, actor, q.familyId, q.memberId);
+      const [assessments, entries] = await Promise.all([read.list(q.familyId, 'ASSESSMENT', q.memberId), read.list(q.familyId, 'ENTRY', q.memberId)]);
+      return { items: [...assessments].sort(byAssessmentRecency).map((a) => assessmentSummary(a, entries)) };
     },
   };
 };

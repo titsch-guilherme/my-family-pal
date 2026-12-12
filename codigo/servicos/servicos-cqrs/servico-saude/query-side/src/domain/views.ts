@@ -1,5 +1,5 @@
 import { baseExercise, BASE_EXERCISES, type Equipment, type Locale, type LogType, type MuscleGroup } from './catalogs.ts';
-import type { CustomExercise, Goal, Plan, ProgressEntry, Session, SessionExercise, SessionSet, Weekday, Workout } from './model.ts';
+import type { BodyAssessment, CustomExercise, Goal, Plan, ProgressEntry, Session, SessionExercise, SessionSet, Weekday, Workout } from './model.ts';
 import { WEEKDAYS } from './model.ts';
 
 // Values derived on reading (never stored): estimated duration, estimated 1RM, volume, records, goal progress and the
@@ -260,6 +260,33 @@ export const goalProgress = (goal: Goal, entries: ReadonlyArray<ProgressEntry>):
 
 /** Title of a goal without one: target and unit (or the performance name), never a sentence in a fixed language. */
 export const goalTitle = (goal: Goal): string => goal.title ?? (goal.performanceName ? `${goal.performanceName}: ${goal.targetValue} ${goal.unit}` : `${goal.targetValue} ${goal.unit}`);
+
+export interface AssessmentSummary {
+  readonly assessmentId: string;
+  readonly date: string;
+  readonly protocolId: string | null;
+  readonly measureCount: number;
+  readonly estimatedBodyFatPercent: number | null;
+}
+
+/**
+ * Line of the Medidas screen (RF-SAU-PROGRESSO-007, -008; DEC-050): the measures of the assessment that still exist
+ * (an entry can be deleted alone) and the estimated body fat, when the assessment recorded one and it was not deleted.
+ */
+export const assessmentSummary = (assessment: BodyAssessment, entries: ReadonlyArray<ProgressEntry>): AssessmentSummary => {
+  const own = entries.filter((e) => e.assessmentId === assessment.id && assessment.entryIds.includes(e.id));
+  return {
+    assessmentId: assessment.id,
+    date: assessment.date,
+    protocolId: assessment.protocolId,
+    measureCount: own.filter((e) => e.source === 'assessment').length,
+    estimatedBodyFatPercent: own.find((e) => e.source === 'estimated_from_skinfolds')?.value ?? null,
+  };
+};
+
+/** Newest assessment first: by date, then the last recorded on the same day. */
+export const byAssessmentRecency = (a: BodyAssessment, b: BodyAssessment): number =>
+  b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id);
 
 export interface NextWorkout {
   readonly position?: number | null;

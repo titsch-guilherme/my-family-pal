@@ -71,6 +71,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/health/`](../../.
 | `QRY-ListGoals` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Objetivos do membro por estado, com o andamento e os instantes `createdAt` e `statusChangedAt` (DEC-050). | `list_goals` | RF-SAU-OBJETIVO-001, RF-SAU-OBJETIVO-003, RF-SAU-OBJETIVO-007 |
 | `QRY-GetGoal` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Objetivo com andamento, prazo, `createdAt` e `statusChangedAt` (DEC-050). | `get_goal` | RF-SAU-OBJETIVO-003 |
 | `QRY-GetProgressHistory` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Registros de uma medida ou de um objetivo, por data, para o histórico e o gráfico (padrão: últimos 2 meses); cada um com autor, `createdAt`, quem editou e `editedAt` (RN-SAU-PROGRESSO-006, DEC-050). | `get_progress_history` | RF-SAU-PROGRESSO-002 |
+| `QRY-ListBodyAssessments` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Avaliações corporais do membro, da mais recente para a mais antiga: `assessmentId`, `date`, `protocolId`, `measureCount` e `estimatedBodyFatPercent` (null sem estimativa). Os valores de cada medida ficam em `QRY-GetProgressHistory` (DEC-050). | não exposto | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 |
 
 ## Eventos
 
