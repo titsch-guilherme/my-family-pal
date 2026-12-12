@@ -76,6 +76,9 @@ public final class TrainingModel {
     public enum Tab: Equatable, Sendable { case overview, day(Int) }
     /// O último dia aberto: a aba "Dia 3 · Pernas 1" (e o painel do dia no tablet) volta nele; sem nenhum, o próximo.
     public var openedDay: Int?
+    /// Onde a TopBar do plano está na tela: as folhas do plano deixam essa área fora do véu (elas ficam no corpo da
+    /// tela, como no protótipo). Observável para a camada da folha acompanhar a medida.
+    public var topBarFrame: CGRect?
     public enum Sheet: Equatable, Sendable {
         case actions(itemId: String)
         case sets(itemId: String)

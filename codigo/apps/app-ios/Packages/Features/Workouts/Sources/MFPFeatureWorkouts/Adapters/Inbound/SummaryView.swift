@@ -41,7 +41,12 @@ public struct SummaryView: View {
                 .background(MfpColor.bgApp)
             }
         }
-        .mfpSnackbar(snackbar)
+        // No protótipo o snackbar fica centrado na tela inteira (rail de 80 incluído) e 12 acima do rodapé do dock.
+        .overlay {
+            Color.clear.mfpSnackbar(snackbar)
+                .offset(x: sizeClass == .regular ? -40 : 0, y: sizeClass == .regular ? -12 : 0)
+                .allowsHitTesting(snackbar.current != nil)
+        }
         .mfpDialog(isPresented: Binding(get: { model.dialog != nil }, set: { if !$0 { model.dialog = nil } })) { dialog }
         .task {
             await model.load()

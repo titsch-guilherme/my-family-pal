@@ -53,6 +53,8 @@ public struct TrainingView: View {
                         .accessibilityLabel(T.workoutsLibraryLabel)
                 }
                 .healthPageTop(sizeClass)
+                // As folhas do plano ficam no corpo da tela: o véu não cobre a TopBar (como no protótipo).
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { model.topBarFrame = $0 }
                 ScrollView {
                     VStack(alignment: .leading, spacing: MfpSpace.s4) {
                         sectionNav
@@ -538,7 +540,7 @@ public struct TrainingView: View {
     @ViewBuilder private var sheets: some View {
         switch model.sheet {
         case .actions(let id)?: if let item = model.item(id) { actionsSheet(item) }
-        case .sets(let id)?: if let item = model.item(id) { SetsSheet(item: item, model: model) }
+        case .sets(let id)?: if let item = model.item(id) { SetsSheet(item: item, model: model, uncovered: model.topBarFrame) }
         case .swap(let id, let list)?: if let item = model.item(id) { swapSheet(item, list) }
         case .workoutActions?: if let w = model.selectedDay?.workout { workoutActionsSheet(w) }
         case .copyFrom(let sources)?: copyFromSheet(sources)
@@ -548,7 +550,7 @@ public struct TrainingView: View {
 
     private func actionsSheet(_ item: WorkoutItem) -> some View {
         let name = item.exercise.name(Fmt.language)
-        return MfpContainedSheet(name, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+        return MfpContainedSheet(name, closeLabel: T.commonClose, uncovered: model.topBarFrame, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
                 HealthActionRow(glyph: HealthGlyph.edit, title: T.workoutsActionEditSets,
                            meta: T.healthJoinDot(Fmt.target(item.sets), Fmt.clock(item.restSeconds))) { model.sheet = .sets(itemId: item.id) }
@@ -563,7 +565,7 @@ public struct TrainingView: View {
     }
 
     private func workoutActionsSheet(_ w: Workout) -> some View {
-        MfpContainedSheet(w.name, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+        MfpContainedSheet(w.name, closeLabel: T.commonClose, uncovered: model.topBarFrame, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
                 // O protótipo (r09) desenha estas três linhas sem ícone.
                 HealthActionRow(glyph: nil, title: T.workoutsEditWorkout) { model.sheet = nil; model.flow.push(.editWorkout(w.id)) }
@@ -575,7 +577,7 @@ public struct TrainingView: View {
     }
 
     private func copyFromSheet(_ sources: [TrainingModel.PlanSource]) -> some View {
-        MfpContainedSheet(T.workoutsCopyFromFamily, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+        MfpContainedSheet(T.workoutsCopyFromFamily, closeLabel: T.commonClose, uncovered: model.topBarFrame, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
                 ForEach(sources) { src in
                     Button { Task { await model.copy(from: src) } } label: {
@@ -604,7 +606,7 @@ public struct TrainingView: View {
 
     private func swapSheet(_ item: WorkoutItem, _ list: [Exercise]) -> some View {
         let muscles = Fmt.list(item.exercise.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })
-        return MfpContainedSheet(T.workoutsSwapSheetTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+        return MfpContainedSheet(T.workoutsSwapSheetTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, uncovered: model.topBarFrame, onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
                 Text(T.workoutsSwapHelp).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.5, size: 14)
@@ -737,13 +739,14 @@ public struct TrainingView: View {
 struct SetsSheet: View {
     let item: WorkoutItem
     let model: TrainingModel
+    var uncovered: CGRect?
     @State private var loads: [String]
     @State private var reps: [String]
     @State private var rest: String
     @State private var applyForward = false
 
-    init(item: WorkoutItem, model: TrainingModel) {
-        self.item = item; self.model = model
+    init(item: WorkoutItem, model: TrainingModel, uncovered: CGRect? = nil) {
+        self.item = item; self.model = model; self.uncovered = uncovered
         _loads = State(initialValue: item.sets.map { $0.loadKg.map(Fmt.number) ?? "" })
         _reps = State(initialValue: item.sets.map { s in s.durationSeconds.map { Fmt.clock($0) } ?? s.reps.map(String.init) ?? "" })
         _rest = State(initialValue: Fmt.clock(item.restSeconds))
@@ -770,7 +773,7 @@ struct SetsSheet: View {
     }
 
     var body: some View {
-        MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+        MfpContainedSheet(T.workoutsSetsTitle(item.exercise.name(Fmt.language)), closeLabel: T.commonClose, uncovered: uncovered, onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: MfpSpace.s3) {
                     Text(T.healthColSet).frame(width: 44, alignment: .leading)

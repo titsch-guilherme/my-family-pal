@@ -219,8 +219,9 @@ public struct ExerciseView: View {
     }
 
     private func axisDates(_ dates: [Date]) -> [Date] {
-        guard dates.count > 4 else { return dates }
-        let step = Double(dates.count - 1) / 3
-        return (0...3).map { dates[Int((Double($0) * step).rounded())] }
+        // Até 6 sessões, uma data por ponto (r09); mais que isso, 6 datas espalhadas.
+        guard dates.count > 6 else { return dates }
+        let step = Double(dates.count - 1) / 5
+        return (0...5).map { dates[Int((Double($0) * step).rounded())] }
     }
 }

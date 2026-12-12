@@ -172,13 +172,13 @@ public struct LibraryView: View {
                     let chosen = currentSwapChoice == e.id
                     Button { swapChoice = e.id } label: { radio(chosen) }
                         .buttonStyle(.plain)
-                        .frame(width: 44, height: 44)
+                        .frame(width: 28, height: 44).contentShape(.rect.inset(by: -8))  // controle de 22 com 44 de toque
                         .accessibilityLabel(e.name(Fmt.language))
                         .accessibilityAddTraits(chosen ? .isSelected : [])
                 } else {
                     Button { model.toggle(e) } label: { checkbox(on) }
                         .buttonStyle(.plain)
-                        .frame(width: 44, height: 44)
+                        .frame(width: 28, height: 44).contentShape(.rect.inset(by: -8))
                         .accessibilityLabel(T.exercisesSelect(e.name(Fmt.language)))
                         .accessibilityAddTraits(on ? .isSelected : [])
                 }
