@@ -29,6 +29,10 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationDrawerItemDefaults
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.PermanentDrawerSheet
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
@@ -72,6 +76,9 @@ data class MfpNavDestination(
     val badge: Int? = null,
     val badgeLabel: String? = null,
 )
+
+/** A section row of the drawer (`mfp-nav-rail__section`, RF-APP-NAV-007): "Treinos" under Saúde. */
+data class MfpNavSection(val key: Any, val label: String, val current: Boolean)
 
 @Composable
 private fun itemColors(module: MfpModule?): NavigationSuiteItemColors {
@@ -119,6 +126,9 @@ fun MfpNavigationSuite(
     drawerDestinations: List<MfpNavDestination> = destinations,
     /** Destino selecionado na gaveta (o "Mais" não existe nela). */
     drawerSelected: Any? = selected,
+    /** Seções do destino selecionado, em linhas abaixo dele na gaveta (RF-APP-NAV-007). */
+    drawerSections: List<MfpNavSection> = emptyList(),
+    onSelectSection: (MfpNavSection) -> Unit = {},
     content: @Composable () -> Unit,
 ) {
     val c = MfpTheme.colors
@@ -133,6 +143,15 @@ fun MfpNavigationSuite(
         // Compact: the approved TabBar (52 dp items, 56 x 30 pill, 12 sp labels) instead of Material's 80 dp bar.
         NavigationSuiteScaffoldLayout(
             navigationSuite = { MfpTabBar(destinations, selected, onSelect) },
+            layoutType = layoutType,
+            content = { Box(modifier.fillMaxSize().background(c.bgApp)) { content() } },
+        )
+        return
+    }
+    if (layoutType == NavigationSuiteType.NavigationDrawer && drawerSections.isNotEmpty()) {
+        // Large: the drawer with the section rows of the current destination (mfp-nav-rail__section).
+        NavigationSuiteScaffoldLayout(
+            navigationSuite = { MfpNavDrawer(drawerDestinations, drawerSelected, onSelect, drawerSections, onSelectSection, colorsByModule) },
             layoutType = layoutType,
             content = { Box(modifier.fillMaxSize().background(c.bgApp)) { content() } },
         )
@@ -289,6 +308,63 @@ fun MfpSectionNav(label: String, sections: List<Pair<String, Boolean>>, onSelect
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                     maxLines = 1,
                 )
+            }
+        }
+    }
+}
+
+/**
+ * The permanent drawer (`mfp-nav-rail--expanded`) with section rows: Material's drawer items, and under the selected
+ * one its sections, 48 dp high, 52 dp indent, 14 sp 500 secondary; the current one primary and 700.
+ */
+@Composable
+private fun MfpNavDrawer(
+    destinations: List<MfpNavDestination>,
+    selected: Any?,
+    onSelect: (MfpNavDestination) -> Unit,
+    sections: List<MfpNavSection>,
+    onSelectSection: (MfpNavSection) -> Unit,
+    colorsByModule: Map<MfpModule?, NavigationSuiteItemColors>,
+) {
+    val c = MfpTheme.colors
+    PermanentDrawerSheet(drawerContainerColor = c.bgSurface) {
+        Column(
+            Modifier
+                .fillMaxHeight()
+                .verticalScroll(rememberScrollState())
+                .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start))
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            destinations.forEach { d ->
+                val active = d.key == selected
+                NavigationDrawerItem(
+                    label = { Text(d.label, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium) },
+                    selected = active,
+                    onClick = { onSelect(d) },
+                    icon = { Icon(if (active) d.selectedIcon else d.icon, contentDescription = null) },
+                    badge = d.badge?.let { count -> { Badge(containerColor = c.dangerFg, contentColor = c.bgSurface) { Text("$count") } } },
+                    colors = colorsByModule.getValue(d.module).navigationDrawerItemColors,
+                )
+                if (active) sections.forEach { section ->
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .clip(CircleShape)
+                            .selectable(selected = section.current, onClick = { onSelectSection(section) }, role = Role.Tab)
+                            .padding(start = 52.dp, end = 16.dp),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        Text(
+                            section.label,
+                            color = if (section.current) c.textPrimary else c.textSecondary,
+                            fontSize = 14.sp,
+                            lineHeight = 16.8.sp,
+                            fontWeight = if (section.current) FontWeight.Bold else FontWeight.Medium,
+                        )
+                    }
+                }
             }
         }
     }
