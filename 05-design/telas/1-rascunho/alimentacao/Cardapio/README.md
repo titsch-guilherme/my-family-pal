@@ -1,0 +1,32 @@
+---
+id: TELA-ALI-CARDAPIO
+status: rascunho
+modulo: alimentacao
+componentes: [Button, IconButton, Banner, Badge, Avatar, Card, Chip, Field, Checkbox, ListItem, EmptyState, ProgressBar, SegmentedControl, TopBar, TabBar, NavigationRail, ActionDock, Sheet, Snackbar, MealCard]
+deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/telas/alimentacao.md]
+afeta: [app-android, app-ios, web-app]
+atualizado: 2026-12-12
+---
+
+# Cardápio
+
+Protótipo: [`Cardapio.dc.html`](Cardapio.dc.html) (abrir por um servidor local, ver [como abrir](../../../alimentacao.md#como-abrir)). **Rascunho**: aguarda a revisão do responsável (rodada do módulo 02).
+
+| | |
+|---|---|
+| Estados (`?state=`) | `semana`, `vazio`, `gerar`, `gerando`, `rascunho`, `avisos`, `aprovar`, `aprovado`, `refeicao`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje` |
+| Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): uma coluna no celular; a partir de `expanded`, a cobertura das metas fica à esquerda e as refeições do dia à direita; NavigationRail a partir de `medium` |
+| Requisitos | RF-ALI-CARDAPIO-001 a -012; RF-ALI-RESTRICAO-004; RF-ALI-MACRO-007; sugestões ALI-P-04, ALI-P-20, ALI-P-26, ALI-P-35 |
+| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [Card](../../../../design-system/componentes/3-aprovado/Card/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [MealCard](../../../../design-system/componentes/3-aprovado/MealCard/README.md) |
+
+Seção "Cardápio", a primeira da alimentação (`RN-APP-NAV-008`). O cardápio é **um só para a família**; cada refeição usa o [MealCard](../../../../design-system/componentes/3-aprovado/MealCard/README.md) aprovado, com as porções de cada membro. A cobertura das metas por pessoa fica num painel (ProgressBar), com visibilidade por `RF-ALI-MACRO-007`. Gerar abre um Sheet com o lanche da noite opcional, pedidos pontuais e substituir o rascunho; quando as metas não fecham, um Banner `warning` explica e aponta para receitas ou metas. A geração é feita no serviço (ADR-0050).
+
+Estados e o que cada um mostra: `semana`, `rascunho`, `aprovar` e `aprovado` mostram e aprovam a semana; `vazio`, `gerar`, `gerando` e `avisos` a geração; `refeicao` e `duplicarRefeicao` o ajuste de uma refeição; `duplicarSemana` e `semanaPassada` as semanas anteriores; `hoje` o cardápio do dia.
+
+Visão do módulo, rastreabilidade e decisões aplicadas: [`alimentacao.md`](../../../alimentacao.md).
+
+## Critério para aprovar
+
+- Todos os componentes acima estão em `design-system/componentes/3-aprovado/`.
+- Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
+- As sugestões que a tela desenha (`ALI-P-04`, `-20`, `-26`, `-35`) estão decididas; o selo da barra do protótipo cita cada uma.

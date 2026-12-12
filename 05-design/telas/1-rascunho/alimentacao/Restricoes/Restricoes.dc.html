@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Restrições e alergias</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+
+.proto-shell__body > * { flex-shrink: 0; }
+.sx-members { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 4px; }
+.sx-section { width: 100%; }
+.sx-stack { display: flex; flex-direction: column; gap: var(--mfp-space-3); min-width: 0; }
+.sx-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+@container proto (min-width: 840px) { .sx-split { grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr); align-items: start; } }
+.sx-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-3); }
+@container proto (min-width: 600px) { .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container proto (min-width: 1200px) { .sx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sx-day { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sx-day__label { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); text-align: center; }
+.sx-day__label small { display: block; font: 400 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.sx-group { margin: 6px 0 0; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.sx-dock { display: flex; gap: 10px; align-items: center; width: 100%; }
+.sx-dock .mfp-button--primary { flex: 1; }
+@container proto (min-width: 600px) { .sx-dock { justify-content: flex-end; } .sx-dock .mfp-button--primary { flex: none; min-width: 280px; } }
+.sx-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+@container proto (min-width: 600px) { .sx-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sx-panel { display: flex; flex-direction: column; gap: var(--mfp-space-3); padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); }
+.sx-panel h2, .sx-panel h3 { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
+.sx-note { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.sx-big { margin: 0; font: 600 34px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.sx-big small { font: 500 14px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin-left: 4px; }
+.sx-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sx-photo { aspect-ratio: 16 / 9; border-radius: var(--mfp-radius-lg); background: var(--mfp-module-alimentacao-bg); color: var(--mfp-module-alimentacao-fg); display: grid; place-items: center; }
+.sx-photo svg { width: 40px; height: 40px; }
+.sx-qty { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--mfp-space-3); }
+.sx-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sx-fab-space { height: 72px; }
+
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main" style="position:relative">
+      <header class="mfp-top-bar mfp-top-bar--large proto-center">
+        <sc-if value="{{backHref}}"><a class="mfp-icon-button mfp-icon-button--outline" href="{{backHref}}" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a></sc-if>
+        <div class="mfp-top-bar__titles"><p class="mfp-top-bar__overline">{{overline}}</p><h1 class="mfp-top-bar__title">{{title}}</h1></div>
+        <sc-if value="{{moreHref}}"><a class="mfp-icon-button" href="{{moreHref}}" aria-label="Mais ações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></a></sc-if>
+      </header>
+      <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-4)">
+        <sc-if value="{{showSections}}">
+        <nav class="mfp-segmented sx-section" aria-label="Seções de alimentação">
+          <sc-for list="{{sections}}" as="s"><a class="mfp-segmented__item" href="{{s.href}}" aria-pressed="{{s.pressed}}" style="flex:1;text-align:center;text-decoration:none">{{s.label}}</a></sc-for>
+        </nav>
+        </sc-if>
+        <sc-if value="{{showMembers}}">
+        <div class="sx-members" role="group" aria-label="De quem são os dados">
+          <sc-for list="{{members}}" as="m"><a class="mfp-chip" href="{{m.href}}" aria-pressed="{{m.pressed}}"><span class="{{m.avatar}}" aria-hidden="true" style="width:22px;height:22px;font-size:11px">{{m.initial}}</span>{{m.label}}</a></sc-for>
+        </div>
+        </sc-if>
+        <sc-if value="{{b_ver}}"><div class="sx-stack"><section class="sx-panel"><h2>Dieta</h2><p class="sx-note">Vegetariana</p><a class="mfp-button mfp-button--text" href="{{L_Restricoes_dieta}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg>Alterar</a></section><section class="sx-panel"><h2>Alergias e intolerâncias</h2><div class="sx-chips"><span class="mfp-badge mfp-badge--warning">Amendoim</span></div><a class="mfp-button mfp-button--text" href="{{L_Restricoes_alergias}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg>Alterar</a></section><p class="sx-note">O cardápio evita o que não combina com as suas restrições, e o diário, as receitas e os alimentos mostram um aviso. O aviso não impede registrar.</p></div></sc-if>
+        <sc-if value="{{b_dieta}}"><div class="sx-stack"><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="opt"><span class="mfp-checkbox__box" aria-hidden="true" style="border-radius:50%"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Sem dieta específica</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="opt" checked><span class="mfp-checkbox__box" aria-hidden="true" style="border-radius:50%"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Vegetariana</span><span class="mfp-checkbox__description">Sem carnes e peixes.</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="opt"><span class="mfp-checkbox__box" aria-hidden="true" style="border-radius:50%"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Vegana</span><span class="mfp-checkbox__description">Sem nenhum alimento de origem animal.</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="opt"><span class="mfp-checkbox__box" aria-hidden="true" style="border-radius:50%"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Pescetariana</span><span class="mfp-checkbox__description">Sem carnes; peixes e frutos do mar sim.</span></span></label></div></sc-if>
+        <sc-if value="{{b_alergias}}"><div class="sx-stack"><p class="sx-group">Alergias</p><label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Leite</span></span></label><label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Ovo</span></span></label><label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Peixe</span></span></label><label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Crustáceos</span></span></label><label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Moluscos</span></span></label><label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Castanhas</span></span></label><label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox" checked><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Amendoim</span></span></label><label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Trigo</span></span></label><label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Soja</span></span></label><label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Gergelim</span></span></label><p class="sx-group">Intolerâncias</p><label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Intolerância à lactose</span></span></label><label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Intolerância ao glúten</span></span></label></div></sc-if>
+        <sc-if value="{{b_dependente}}"><div class="mfp-banner mfp-banner--info"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Restrições do Theo. Você é responsável por ele e pode alterar.</p></div></div><div class="sx-stack"><section class="sx-panel"><h2>Dieta</h2><p class="sx-note">Sem dieta específica</p></section><section class="sx-panel"><h2>Alergias e intolerâncias</h2><div class="sx-chips"><span class="mfp-badge mfp-badge--warning">Intolerância à lactose</span></div><a class="mfp-button mfp-button--text" href="{{L_Restricoes_alergias}}"><svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg>Alterar</a></section></div></sc-if>
+      </main>
+      <sc-if value="{{fabHref}}">
+        <a class="mfp-fab mfp-fab--floating" href="{{fabHref}}" style="bottom:calc(var(--mfp-space-4) + {{fabOffset}})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Adicionar</a>
+      </sc-if>
+      <sc-if value="{{dockLabel}}">
+        <div class="mfp-action-dock" role="group" aria-label="Ação principal"><div class="sx-dock"><sc-if value="{{dock2Label}}"><a class="mfp-button mfp-button--outline mfp-button--lg" href="{{dock2Href}}">{{dock2Label}}</a></sc-if><a class="mfp-button mfp-button--primary mfp-button--lg" href="{{dockHref}}">{{dockLabel}}</a></div></div>
+      </sc-if>
+      <sc-if value="{{showTabs}}">
+      <nav class="mfp-tab-bar" aria-label="Navegação principal">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+          <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+            <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+            <span>{{t.label}}</span>
+          </a>
+        </sc-for>
+      </nav>
+      </sc-if>
+    </div>
+   </div>
+
+    <sc-if value="{{snack}}">
+      <div class="proto-snackbar"><div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">{{snack}}</p><sc-if value="{{snackAction}}"><a class="mfp-snackbar__action" href="{{snackHref}}">{{snackAction}}</a></sc-if></div></div>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo · rascunho</p><sc-if value="{{tbc}}"><span class="proto-tbc">A decidir: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+const CFG = {"name": "Restricoes", "title": "Restrições e alergias", "overline": "Alimentação", "section": "", "tbc": "ALI-P-26 (restrições permanentes)", "memberStates": {"me": "ver", "marina": "ver", "theo": "dependente"}, "blocks": ["ver", "dieta", "alergias", "dependente"], "links": [["Alimentos", "lista"], ["Cardapio", "semana"], ["Diario", "hoje"], ["Diario", "theo"], ["Receitas", "lista"], ["Restricoes", "alergias"], ["Restricoes", "dieta"], ["Restricoes", "salvo"], ["Restricoes", "ver"]], "states": [{"id": "ver", "label": "Restrições do membro (RF-ALI-RESTRICAO-001, -002)", "blocks": ["ver"], "members": true, "back": ["Diario", "hoje"]}, {"id": "dieta", "label": "Escolher a dieta (RF-ALI-RESTRICAO-001)", "blocks": ["dieta"], "title": "Dieta", "back": ["Restricoes", "ver"], "tabs": false, "dock": ["Salvar", ["Restricoes", "salvo"]]}, {"id": "alergias", "label": "Alergias e intolerâncias do catálogo (RF-ALI-RESTRICAO-002)", "blocks": ["alergias"], "title": "Alergias e intolerâncias", "back": ["Restricoes", "ver"], "tabs": false, "dock": ["Salvar", ["Restricoes", "salvo"]]}, {"id": "salvo", "label": "Restrições salvas", "blocks": ["ver"], "members": true, "snack": "Restrições salvas. O próximo cardápio já considera."}, {"id": "dependente", "label": "Restrições do dependente (RF-ALI-RESTRICAO-003)", "blocks": ["dependente"], "members": true, "who": "theo", "overline": "Alimentação · Theo", "back": ["Diario", "theo"]}]};
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const ids = CFG.states.map((s) => s.id);
+    let state = st.state || q.get('state') || CFG.states[0].id;
+    if (ids.indexOf(state) < 0) state = CFG.states[0].id;
+    const S = CFG.states[ids.indexOf(state)];
+    const path = (t) => t === CFG.name ? t + '.dc.html' : (t.indexOf('/') >= 0 ? t : '../' + t + '/' + t + '.dc.html');
+    const link = (t, s) => keep(path(t) + (s ? '?state=' + s : ''));
+    const vals = {};
+    CFG.links.forEach(([t, s]) => { vals['L_' + t.replace(/[^A-Za-z0-9]/g, '') + '_' + s] = link(t, s); });
+    CFG.blocks.forEach((b) => { vals['b_' + b] = S.blocks.indexOf(b) >= 0; });
+    const arch = '../../../../_arquivo/0-prototipo-inicial/';
+    const tabs = [
+      { id: 'home', label: 'Início', href: arch + 'Main.dc.html', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: link('Cardapio', 'semana'), module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
+      { id: 'health', label: 'Saúde', href: keep('../../../3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html'), module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: arch + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
+      { id: 'family', label: 'Família', href: arch + 'Familia.dc.html', module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, current: t.id === 'food' ? 'page' : 'false' }));
+    const SECTIONS = [['Cardápio', 'Cardapio', 'semana'], ['Diário', 'Diario', 'hoje'], ['Receitas', 'Receitas', 'lista'], ['Alimentos', 'Alimentos', 'lista']];
+    const sections = SECTIONS.map(([label, t, s]) => ({ label, href: link(t, s), pressed: String(t === CFG.section) }));
+    const who = S.who || 'me';
+    const members = [['me', 'Você', 'G', 'tone-1'], ['marina', 'Marina', 'M', 'tone-2'], ['theo', 'Theo', 'T', 'tone-3']]
+      .map(([id, label, initial, tone]) => ({ label, initial, avatar: 'mfp-avatar mfp-avatar--sm mfp-avatar--' + tone, pressed: String(id === who),
+        href: CFG.memberStates && CFG.memberStates[id] ? link(CFG.name, CFG.memberStates[id]) : link(CFG.name, state) }));
+    const L = (pair) => pair ? link(pair[0] || CFG.name, pair[1]) : '';
+    return {
+      ...vals, theme, themes, size, sizes, state, tabs, sections, members,
+      states: CFG.states.map((s) => ({ id: s.id, label: s.label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      title: S.title || CFG.title, overline: S.overline || CFG.overline,
+      backHref: L(S.back), moreHref: L(S.more), fabHref: L(S.fab), fabOffset: S.tabs === false ? '0px' : '64px',
+      showSections: !!S.sections, showMembers: !!S.members, showTabs: S.tabs !== false,
+      dockLabel: S.dock ? S.dock[0] : '', dockHref: S.dock ? L(S.dock[1]) : '',
+      dock2Label: S.dock2 ? S.dock2[0] : '', dock2Href: S.dock2 ? L(S.dock2[1]) : '',
+      snack: S.snack || '', snackAction: S.snackAction ? S.snackAction[0] : '', snackHref: S.snackAction ? L(S.snackAction[1]) : '',
+      tbc: S.tbc === undefined ? CFG.tbc : S.tbc
+    };
+  }
+}
+</script>
+</body>
+</html>

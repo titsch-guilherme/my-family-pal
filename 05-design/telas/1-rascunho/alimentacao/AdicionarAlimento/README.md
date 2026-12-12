@@ -1,0 +1,32 @@
+---
+id: TELA-ALI-ADICIONARALIMENTO
+status: rascunho
+modulo: alimentacao
+componentes: [Button, IconButton, Banner, Chip, Field, EmptyState, TopBar, NavigationRail, ActionDock, Snackbar, EnergySummary, FoodItem, NutritionFacts, MacroSplit, ScannerFrame]
+deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/telas/alimentacao.md]
+afeta: [app-android, app-ios, web-app]
+atualizado: 2026-12-12
+---
+
+# Adicionar alimento
+
+Protótipo: [`AdicionarAlimento.dc.html`](AdicionarAlimento.dc.html) (abrir por um servidor local, ver [como abrir](../../../alimentacao.md#como-abrir)). **Rascunho**: aguarda a revisão do responsável (rodada do módulo 02).
+
+| | |
+|---|---|
+| Estados (`?state=`) | `busca`, `resultados`, `favoritos`, `escolhidos`, `descartar`, `registrado`, `semResultado`, `detalhe`, `liquido`, `receita`, `aviso`, `leitor`, `digitarCodigo`, `naoEncontrado`, `caloriasRapidas` |
+| Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): tela cheia sem TabBar no celular; a partir de `medium`, NavigationRail e coluna de leitura centrada; no web, "Ler código de barras" vira "Digitar o código" (ADR-0048) |
+| Requisitos | RF-ALI-DIARIO-003, -004, -005, -007, -009, -017; RF-ALI-ALIMENTO-001, -002, -003, -008, -010, -011, -013, -014, -015; RF-ALI-RESTRICAO-005; sugestões ALI-P-26, ALI-P-27, ALI-P-28, ALI-P-32 |
+| Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Chip](../../../../design-system/componentes/3-aprovado/Chip/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [EmptyState](../../../../design-system/componentes/3-aprovado/EmptyState/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [EnergySummary](../../../../design-system/componentes/1-rascunho/EnergySummary/README.md) (rascunho), [FoodItem](../../../../design-system/componentes/1-rascunho/FoodItem/README.md) (rascunho), [NutritionFacts](../../../../design-system/componentes/1-rascunho/NutritionFacts/README.md) (rascunho), [MacroSplit](../../../../design-system/componentes/1-rascunho/MacroSplit/README.md) (rascunho), [ScannerFrame](../../../../design-system/componentes/1-rascunho/ScannerFrame/README.md) (rascunho) |
+
+Abre a partir de uma refeição do diário (ou do botão Adicionar) com a refeição já escolhida. No topo, o consumo do dia em versão compacta ("Daily intake" do Lifesum, aqui o EnergySummary `--compact`), a refeição, a busca e os atalhos: ler código de barras, calorias rápidas e cadastrar alimento. As abas Recentes, Favoritos e Escolhidos mostram [FoodItem](../../../../design-system/componentes/1-rascunho/FoodItem/README.md) com macros e selos; o "+" escolhe o item sem sair da busca, e a ActionDock registra todos de uma vez. O detalhe usa "Quanto?" (quantidade e medida do catálogo de medidas), [MacroSplit](../../../../design-system/componentes/1-rascunho/MacroSplit/README.md) e [NutritionFacts](../../../../design-system/componentes/1-rascunho/NutritionFacts/README.md). Sem "Track with AI" nem comparar produtos (`ALI-P-30`, `ALI-P-33`, fora desta fase).
+
+Estados e o que cada um mostra: `busca` abre com recentes; `resultados`, `favoritos` e `semResultado` cobrem a busca; `escolhidos`, `descartar` e `registrado` o registro de vários itens; `detalhe` e `liquido` o alimento com "Quanto?"; `receita` registra uma receita; `aviso` mostra a restrição; `leitor`, `digitarCodigo` e `naoEncontrado` o código de barras; `caloriasRapidas` o registro só de calorias.
+
+Visão do módulo, rastreabilidade e decisões aplicadas: [`alimentacao.md`](../../../alimentacao.md).
+
+## Critério para aprovar
+
+- Todos os componentes acima estão em `design-system/componentes/3-aprovado/`.
+- Os estados cobrem os requisitos citados, nos temas claro e escuro e nos quatro tamanhos de tela.
+- As sugestões que a tela desenha (`ALI-P-26`, `-27`, `-28`, `-32`) estão decididas; o selo da barra do protótipo cita cada uma.

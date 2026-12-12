@@ -16,35 +16,44 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-12T00:42:55. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-12T01:05:50. Não edite à mão._
 
 ## Prontidão atual (2026-12-12)
 
-**0 de 68 RFs prontos para desenvolvimento (0.0%)**; 80 artefatos bloqueando.
+**0 de 72 RFs prontos para desenvolvimento (0.0%)**; 64 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 68 | 0 | 0 |
-| Pergunta em aberto | 33 | 5 | 0 |
-| ADR | 8 | 7 | 0 |
+| Requisito | 72 | 0 | 0 |
+| Pergunta em aberto | 36 | 5 | 0 |
+| ADR | 13 | 7 | 0 |
+| Componente | 27 | 20 | 0 |
+| Tela | 7 | 0 | 0 |
+| Fluxo | 3 | 0 | 0 |
 
 Principais bloqueios:
 
-- Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`) — pendente / lacuna (34 RF)
-- Aprovação dos RFs da capacidade catalogo-de-alimentos — não aprovados (16 RF)
-- Telas da capacidade catalogo-de-alimentos (não desenhadas) — ausentes (15 RF)
-- Aprovação dos RFs da capacidade diario-alimentar — não aprovados (13 RF)
-- Telas da capacidade diario-alimentar (não desenhadas) — ausentes (13 RF)
-- Aprovação dos RFs da capacidade cardapio-semanal — não aprovados (12 RF)
-- Aprovação dos RFs da capacidade macros-por-membro — não aprovados (12 RF)
-- Telas da capacidade cardapio-semanal (não desenhadas) — ausentes (12 RF)
-- Telas da capacidade macros-por-membro (não desenhadas) — ausentes (10 RF)
-- Aprovação dos RFs da capacidade catalogo-de-receitas — não aprovados (9 RF)
+- ADR-0047 — Valores nutricionais por 100 g ou 100 mL, medidas convertidas no serviço e valores congelados no registro — proposto (54 RF)
+- Componente MacroSplit — rascunho (52 RF)
+- Componente NutritionFacts — rascunho (42 RF)
+- Componente Fab — alterado depois da aprovação (34 RF)
+- Componente FoodItem — rascunho (31 RF)
+- Componente EnergySummary — rascunho (27 RF)
+- Fluxo 01-registrar-no-diario — rascunho (27 RF)
+- Fluxo 02-planejar-a-semana — rascunho (22 RF)
+- Fluxo 03-meta-restricoes-e-catalogo — rascunho (21 RF)
+- ADR-0050 — Geração do cardápio por otimização determinística no serviço; o assistente só pede e explica — proposto (18 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-12 | 0 / 68 | 0.0% | 80 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
+| 2026-12-12 | 0 / 72 | 0.0% | 64 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
+
+## Rodadas de revisão
+
+| Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
+|---|---|---|---|---|---|---|
+| [2026-12-12-r01](revisoes/2026-12-12-r01/) | 2026-12-12 | — | — | — | — | — |
 
 <!-- gerado:fim -->

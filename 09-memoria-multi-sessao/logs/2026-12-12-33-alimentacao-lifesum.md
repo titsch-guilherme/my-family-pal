@@ -1,0 +1,42 @@
+---
+id: MEM-LOG-2026-12-12-33
+iteracao: 33
+status: ativo
+data: 2026-12-12
+executado_por: agente (Claude Code, Mac do responsável, worktree hopeful-turing-1d0ac4)
+pedido: thread "Projeto para criar app de gestão familiar" ([prompt](../../98-prompt/2026-12-12-001-alimentacao-lifesum.md))
+atualizado: 2026-12-12
+---
+
+# Iteração 33 — Módulo 02 (alimentação): requisitos, contratos, ADRs, design system e protótipos com base no Lifesum
+
+## Pedido
+
+Requisitos funcionais do módulo de alimentação com o Lifesum como referência de funcionalidade (24 capturas, fora do repositório por terem dados pessoais), depois design, protótipos, ADRs e decisões de design system, iterando até a auditoria passar no que não depende da aprovação do responsável.
+
+## O que foi feito
+
+| Área | Entrega |
+|---|---|
+| Requisitos | 72 RFs em 6 capacidades (novas: `diario-alimentar`, `preferencias-e-restricoes`); RF-ALI-DIARIO-001 a -017; perguntas `ALI-P-21` a `ALI-P-36` (PQ-270 a PQ-285); divergências DIV-011 a DIV-014 |
+| Artefatos | Catálogos de restrições, nutrientes, medidas de porção, categorias e objetivos nutricionais (`.json` + schema + README) |
+| Assistente | Capacidade `registro-alimentar` em 04-assistente-ia; ferramentas `get_food_diary`, `log_food` e outras no catálogo |
+| Contratos | 50 schemas em `codigo/contratos/nutrition` (23 commands, 11 queries, 16 events); `catalogo-alimentacao.md` |
+| ADRs | 0046 (fontes e licenças do catálogo base), 0047 (valores por 100 g e congelados), 0048 (leitor de código de barras), 0049 (diário sem conexão), 0050 (geração do cardápio no serviço), todos `proposto` |
+| Design system | 6 componentes em `1-rascunho`: EnergySummary, MealLog, FoodItem, NutritionFacts, MacroSplit, ScannerFrame; seção "Alimentação" em `mfp-components.css`; nenhum token novo |
+| Telas | 7 protótipos em `05-design/telas/1-rascunho/alimentacao` (Diario 17 estados, AdicionarAlimento 15, Alimentos 11, Receitas 9, Cardapio 13, MetaNutricional 10, Restricoes 5), quatro tamanhos e dois temas; índice `telas/alimentacao.md` |
+| Fluxos | 01 registrar no diário, 02 planejar a semana, 03 metas, restrições e catálogo |
+| Rastreabilidade | Matriz 1.3 com os 72 RFs, contratos e ADRs |
+| Revisão | Rodada `2026-12-12-r01` (138 itens), standalone publicado como artefato privado |
+
+## Auditoria
+
+`revisao_requisitos.py auditar 02-alimentacao`: história, regras, assistente, matriz, contratos, schemas, RNF, tela desenhada e tamanhos de tela passam em todos os RFs. O que falta é só aprovação: RFs, artefatos, ADRs, componentes, telas, fluxos e sugestões `ALI-P`. O componente Fab aparece como alterado depois da aprovação (hash de 2026-12-07-r01 do módulo 01, mudança anterior a esta iteração); entrou nesta rodada para nova aprovação.
+
+`auditoria_dev.py pre-voo 02-alimentacao`: 228 itens de roteiro de captura (fase de implementação) e 80 textos de exemplo dos RFs que os protótipos não mostram (por exemplo, membros "Carlos" nos Gherkin e "Theo" nos protótipos, alinhados ao módulo 03). Alinhar antes do código.
+
+## Pendências
+
+- Revisão r01 do módulo 02 pelo responsável; registrar `decisoes.json` e propagar.
+- Decidir `ALI-P-21` a `ALI-P-36`, DIV-012, DIV-014 (Diário como 4ª seção, revê RN-APP-NAV-008).
+- Conflito esperado em `08-governanca/backlog/divergencias.md` com o PR 44 (mesmo arquivo criado nos dois).
