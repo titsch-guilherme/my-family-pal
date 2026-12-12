@@ -3,8 +3,10 @@ import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
 import { actingMember } from '../domain/access.ts';
 import * as exercises from '../domain/exercises.ts';
 import * as goals from '../domain/goals.ts';
-import type { AnyDoc, DirectoryMember, FamilyDirectory, SessionSet } from '../domain/model.ts';
+import type { Locale } from '../domain/catalogs.ts';
+import type { AnyDoc, DirectoryMember, FamilyDirectory, Session, SessionExercise, SessionSet } from '../domain/model.ts';
 import * as sessions from '../domain/sessions.ts';
+import { finishSummary } from '../domain/summary.ts';
 import { Work } from '../domain/work.ts';
 import * as workouts from '../domain/workouts.ts';
 import {
@@ -28,6 +30,8 @@ export interface CommandEnvelope {
   readonly correlationId: string;
   readonly traceparent: string;
   readonly idempotency: IdempotencyContext;
+  /** Language of the names in the answer (base exercises in a session summary). */
+  readonly locale: Locale;
 }
 
 const MAX_ATTEMPTS = 3;
@@ -42,7 +46,15 @@ interface Plan<R> {
    * the new id (DEC-050: CreateGoal → goalId), declared in `x-contract.aggregateId` of its schema.
    */
   readonly aggregateId: (result: R) => string;
+  /**
+   * The `result` of `CommandAccepted`: exactly the `x-result` of the command's schema, or `none` when the schema has
+   * no `x-result` (the contract is the source of truth; the rule's own return may carry more).
+   */
+  readonly result: (result: R) => object | undefined;
 }
+
+/** For commands whose contract answers only `aggregateId`. */
+const none = (): undefined => undefined;
 
 /**
  * Runs one command: authorizes the acting member on the service's own family projection, reads the documents,
@@ -61,7 +73,8 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
     const work = new Work({ now: deps.clock.now(), newId: () => deps.ids.next() }, plan.familyId, docs);
     const result = plan.apply(work, directory as FamilyDirectory, member);
     const change = work.change();
-    const output: CommandOutput = { aggregateId: plan.aggregateId(result), result };
+    const answer = plan.result(result);
+    const output: CommandOutput = { aggregateId: plan.aggregateId(result), ...(answer !== undefined ? { result: answer } : {}) };
     try {
       await deps.repo.commit({
         familyId: plan.familyId,
@@ -100,6 +113,17 @@ const memberProgress = async (repo: HealthRepository, familyId: string, memberId
   ...(await repo.list(familyId, 'ENTRY', memberId)),
 ];
 
+/** An exercise of a session as the contracts show it (StartWorkoutSession, GetActiveWorkoutSession). */
+const sessionExerciseView = (e: SessionExercise) => ({
+  exerciseId: e.exerciseId,
+  ...(e.exerciseName ? { exerciseName: e.exerciseName } : {}),
+  sets: e.sets,
+  restSeconds: e.restSeconds,
+  supersetGroup: e.supersetGroup,
+  ...(e.note ? { note: e.note } : {}),
+  ...(e.skipped ? { skipped: true } : {}),
+});
+
 /** Sets of the last completed session of each exercise (suggested loads, RN-SAU-EXECUCAO-003). */
 const lastSetsByExercise = (docs: ReadonlyArray<AnyDoc>, memberId: string): Map<string, ReadonlyArray<SessionSet>> => {
   const last = new Map<string, ReadonlyArray<SessionSet>>();
@@ -127,6 +151,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         load: (r) => customs(r, body.familyId),
         apply: (work, _dir, actor) => exercises.createCustomExercise(work, actor, body),
         aggregateId: (r) => r.exerciseId,
+        result: none,
       }),
 
     updateCustomExercise: (env: CommandEnvelope, body: Fam & { exerciseId: string } & exercises.CustomExercisePatch) =>
@@ -135,6 +160,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         load: (r) => customs(r, body.familyId),
         apply: (work, _dir, actor) => exercises.updateCustomExercise(work, actor, body.exerciseId, body),
         aggregateId: (r) => r.exerciseId,
+        result: none,
       }),
 
     deleteCustomExercise: (env: CommandEnvelope, body: Fam & { exerciseId: string }) =>
@@ -143,6 +169,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         load: async (r) => [...(await customs(r, body.familyId)), ...(await r.list(body.familyId, 'WORKOUT'))],
         apply: (work, _dir, actor) => exercises.deleteCustomExercise(work, actor, body.exerciseId),
         aggregateId: (r) => r.exerciseId,
+        result: none,
       }),
 
     // --- treinos e plano --------------------------------------------------------------------------------------
@@ -155,6 +182,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
           return { workoutId: w.id, memberId: w.memberId, createdBy: w.createdBy };
         },
         aggregateId: (r) => r.workoutId,
+        result: none,
       }),
 
     updateWorkout: (env: CommandEnvelope, body: Fam & { workoutId: string } & workouts.WorkoutInput) =>
@@ -166,6 +194,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
           return { workoutId: w.id, memberId: w.memberId, updatedBy: w.updatedBy };
         },
         aggregateId: (r) => r.workoutId,
+        result: none,
       }),
 
     deleteWorkout: (env: CommandEnvelope, body: Fam & { workoutId: string }) =>
@@ -177,6 +206,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         },
         apply: (work, dir, actor) => workouts.deleteWorkout(work, dir, actor, body.workoutId),
         aggregateId: (r) => r.workoutId,
+        result: none,
       }),
 
     setWorkoutPlan: (env: CommandEnvelope, body: Fam & { memberId: string; planId?: string; plan: workouts.PlanInput }) =>
@@ -188,6 +218,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
           return { planId: plan.id, memberId: plan.memberId, model: plan.model, active: plan.active };
         },
         aggregateId: (r) => r.planId,
+        result: none,
       }),
 
     copyWorkout: (env: CommandEnvelope, body: Fam & { scope: 'workout' | 'plan'; sourceId: string; targetMemberId: string }) =>
@@ -201,6 +232,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         apply: (work, dir, actor) => workouts.copyWorkout(work, dir, actor, body.scope, body.sourceId, body.targetMemberId),
         // The copy is the new aggregate: the plan (scope plan) or the workout (scope workout).
         aggregateId: (r) => r.planId ?? (r.workoutIds[0] as string),
+        result: (r) => ({ workoutIds: r.workoutIds, planId: r.planId }),
       }),
 
     // --- sessões ----------------------------------------------------------------------------------------------
@@ -214,6 +246,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         ],
         apply: (work, dir, actor) => sessions.logQuickSession(work, dir, actor, body),
         aggregateId: (r) => r.sessionId,
+        result: none,
       }),
 
     updateWorkoutSession: (env: CommandEnvelope, body: Fam & { sessionId: string } & sessions.SessionPatch) =>
@@ -222,6 +255,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         load: async (r) => [await r.get(body.familyId, 'SESSION', body.sessionId), ...(await customs(r, body.familyId))],
         apply: (work, dir, actor) => sessions.updateSession(work, dir, actor, body.sessionId, body),
         aggregateId: (r) => r.sessionId,
+        result: none,
       }),
 
     deleteWorkoutSession: (env: CommandEnvelope, body: Fam & { sessionId: string }) =>
@@ -230,6 +264,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         load: async (r) => [await r.get(body.familyId, 'SESSION', body.sessionId)],
         apply: (work, dir, actor) => sessions.deleteSession(work, dir, actor, body.sessionId),
         aggregateId: (r) => r.sessionId,
+        result: none,
       }),
 
     startWorkoutSession: (env: CommandEnvelope, body: Fam & sessions.StartInput) =>
@@ -253,6 +288,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
           };
         },
         aggregateId: (r) => r.sessionId,
+        result: (r) => ({ sessionId: r.sessionId, revision: r.revision, exercises: r.exercises.map(sessionExerciseView) }),
       }),
 
     logWorkoutSet: (env: CommandEnvelope, body: Fam & sessions.LogSetInput) =>
@@ -261,6 +297,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         load: async (r) => [await r.get(body.familyId, 'SESSION', body.sessionId)],
         apply: (work, dir, actor) => sessions.logSet(work, dir, actor, body),
         aggregateId: (r) => r.sessionId,
+        result: (r) => ({ revision: r.revision, restSeconds: r.restSeconds }),
       }),
 
     updateWorkoutSessionDraft: (env: CommandEnvelope, body: Fam & sessions.DraftInput) =>
@@ -269,18 +306,26 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         load: async (r) => [await r.get(body.familyId, 'SESSION', body.sessionId), ...(await customs(r, body.familyId))],
         apply: (work, dir, actor) => sessions.updateDraft(work, dir, actor, body),
         aggregateId: (r) => r.sessionId,
+        result: none,
       }),
 
     finishWorkoutSession: (env: CommandEnvelope, body: Fam & sessions.FinishInput) =>
       run(deps, env, {
         familyId: body.familyId,
+        // Every session of the member: the summary answers the records this session set (RF-SAU-EXECUCAO-007).
         load: async (r) => [
           await r.get(body.familyId, 'SESSION', body.sessionId),
+          ...(await r.list(body.familyId, 'SESSION', body.memberId)),
           ...(await memberWorkoutState(r, body.familyId, body.memberId)),
           ...(await customs(r, body.familyId)),
         ],
-        apply: (work, dir, actor) => sessions.finishSession(work, dir, actor, body),
+        apply: (work, dir, actor) => {
+          const saved = sessions.finishSession(work, dir, actor, body);
+          const session = work.get('SESSION', saved.sessionId) as Session;
+          return { sessionId: saved.sessionId, summary: finishSummary(work, session, env.locale, saved.createdWorkoutId) };
+        },
         aggregateId: (r) => r.sessionId,
+        result: (r) => r.summary,
       }),
 
     discardWorkoutSession: (env: CommandEnvelope, body: Fam & { sessionId: string }) =>
@@ -289,6 +334,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         load: async (r) => [await r.get(body.familyId, 'SESSION', body.sessionId)],
         apply: (work, dir, actor) => sessions.discardSession(work, dir, actor, body.sessionId),
         aggregateId: (r) => r.sessionId,
+        result: none,
       }),
 
     // --- objetivos e progresso --------------------------------------------------------------------------------
@@ -298,6 +344,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         load: (r) => memberProgress(r, body.familyId, body.memberId),
         apply: (work, dir, actor) => goals.createGoal(work, dir, actor, body),
         aggregateId: (r) => r.goalId,
+        result: (r) => ({ goalId: r.goalId, initialEntryId: r.initialEntryId, status: r.status }),
       }),
 
     updateGoal: (env: CommandEnvelope, body: Fam & { goalId: string } & goals.GoalPatch) =>
@@ -309,6 +356,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         },
         apply: (work, dir, actor) => goals.updateGoal(work, dir, actor, body.goalId, body),
         aggregateId: (r) => r.goalId,
+        result: (r) => ({ status: r.status, targetReached: r.targetReached }),
       }),
 
     deleteGoal: (env: CommandEnvelope, body: Fam & { goalId: string }) =>
@@ -320,6 +368,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         },
         apply: (work, dir, actor) => goals.deleteGoal(work, dir, actor, body.goalId),
         aggregateId: (r) => r.goalId,
+        result: none,
       }),
 
     recordProgress: (env: CommandEnvelope, body: Fam & goals.ProgressInput) =>
@@ -328,6 +377,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         load: (r) => memberProgress(r, body.familyId, body.memberId),
         apply: (work, dir, actor) => goals.recordProgress(work, dir, actor, body),
         aggregateId: (r) => r.entryId,
+        result: (r) => ({ entryId: r.entryId, goalIds: r.goalIds, reachedGoalIds: r.reachedGoalIds, suggestCreateGoal: r.suggestCreateGoal }),
       }),
 
     updateProgressEntry: (env: CommandEnvelope, body: Fam & { entryId: string } & goals.EntryPatch) =>
@@ -339,6 +389,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         },
         apply: (work, dir, actor) => goals.updateEntry(work, dir, actor, body.entryId, body),
         aggregateId: (r) => r.entryId,
+        result: (r) => ({ reachedGoalIds: r.reachedGoalIds }),
       }),
 
     deleteProgressEntry: (env: CommandEnvelope, body: Fam & { entryId: string }) =>
@@ -352,6 +403,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         },
         apply: (work, dir, actor) => goals.deleteEntry(work, dir, actor, body.entryId),
         aggregateId: (r) => r.entryId,
+        result: none,
       }),
 
     recordBodyAssessment: (env: CommandEnvelope, body: Fam & goals.AssessmentInput) =>
@@ -360,6 +412,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         load: async (r) => [await r.get(body.familyId, 'ASSESSMENT', body.assessmentId), ...(await memberProgress(r, body.familyId, body.memberId))],
         apply: (work, dir, actor) => goals.recordAssessment(work, dir, actor, body),
         aggregateId: (r) => r.assessmentId,
+        result: (r) => ({ entryIds: r.entryIds, estimatedBodyFatPercent: r.estimatedBodyFatPercent, reachedGoalIds: r.reachedGoalIds }),
       }),
 
     deleteBodyAssessment: (env: CommandEnvelope, body: Fam & { assessmentId: string }) =>
@@ -371,6 +424,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         },
         apply: (work, dir, actor) => goals.deleteAssessment(work, dir, actor, body.assessmentId),
         aggregateId: (r) => r.assessmentId,
+        result: none,
       }),
   };
 };

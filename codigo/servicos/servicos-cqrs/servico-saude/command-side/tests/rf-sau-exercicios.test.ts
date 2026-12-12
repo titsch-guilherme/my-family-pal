@@ -10,7 +10,7 @@ const BOX_STEP = {
 };
 
 const createBoxStep = (h: Harness, who: Persona = PEOPLE.marina) =>
-  h.ok<{ exerciseId: string }>(who, 'CreateCustomExercise', BOX_STEP).then((r) => r.exerciseId);
+  h.created(who, 'CreateCustomExercise', BOX_STEP);
 
 describe('RF-SAU-EXERCICIO-003 Exercício personalizado da família', () => {
   it('[RF-SAU-EXERCICIO-003] C01 Criar', async () => {
@@ -36,7 +36,7 @@ describe('RF-SAU-EXERCICIO-003 Exercício personalizado da família', () => {
 
   it('[RF-SAU-EXERCICIO-003] C03 Sem grupo muscular', async () => {
     const h = await makeHarness();
-    const { exerciseId } = await h.ok<{ exerciseId: string }>(PEOPLE.marina, 'CreateCustomExercise', {
+    const exerciseId = await h.created(PEOPLE.marina, 'CreateCustomExercise', {
       ...BOX_STEP,
       primaryMuscles: [],
     });
@@ -48,11 +48,11 @@ describe('RF-SAU-EXERCICIO-004 Editar e excluir exercício personalizado', () =>
   it('[RF-SAU-EXERCICIO-004] C01 Editar', async () => {
     const h = await makeHarness();
     const exerciseId = await createBoxStep(h);
-    const workoutId = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', {
+    const workoutId = await h.created(PEOPLE.guilherme, 'CreateWorkout', {
       memberId: 'guilherme',
       name: 'Pernas 1',
       exercises: [{ exerciseId, sets: [{ reps: 10, loadKg: 8 }] }],
-    }).then((r) => r.workoutId);
+    });
     await h.ok(PEOPLE.guilherme, 'LogWorkoutSession', {
       memberId: 'guilherme',
       sessionId: 'S-OLD',
@@ -72,14 +72,14 @@ describe('RF-SAU-EXERCICIO-004 Editar e excluir exercício personalizado', () =>
     const h = await makeHarness();
     const exerciseId = await createBoxStep(h);
     const uses = (memberId: string, name: string) =>
-      h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', {
+      h.created(PEOPLE.guilherme, 'CreateWorkout', {
         memberId,
         name,
         exercises: [
           { exerciseId: EX.squat, sets: [{ reps: 8, loadKg: 60 }] },
           { exerciseId, sets: [{ reps: 10, loadKg: 8 }] },
         ],
-      }).then((r) => r.workoutId);
+      });
     const a = await uses('guilherme', 'Pernas 1');
     const b = await uses('marina', 'Pernas M');
     await h.ok(PEOPLE.marina, 'LogWorkoutSession', {
@@ -89,9 +89,9 @@ describe('RF-SAU-EXERCICIO-004 Editar e excluir exercício personalizado', () =>
       performedAt: '2026-12-07T18:00:00.000Z',
       exercises: [{ exerciseId, sets: [{ setIndex: 0, reps: 10, loadKg: 8 }] }],
     });
-    const result = await h.ok<{ removedFromWorkoutCount: number }>(PEOPLE.guilherme, 'DeleteCustomExercise', { exerciseId });
-    // "Ele sai de 2 treinos. As sessões já registradas ficam."
-    expect(result.removedFromWorkoutCount).toBe(2);
+    // "Ele sai de 2 treinos. As sessões já registradas ficam." (a contagem vem dos treinos, antes de confirmar).
+    await h.ok(PEOPLE.guilherme, 'DeleteCustomExercise', { exerciseId });
+    expect(h.lastEvent()?.data).toMatchObject({ removedFromWorkoutIds: [a, b].sort() });
     for (const id of [a, b]) {
       expect(h.doc<{ exercises: Array<{ exerciseId: string }> }>('WORKOUT', id)?.exercises.map((e) => e.exerciseId)).toEqual([EX.squat]);
     }
@@ -104,7 +104,7 @@ describe('RF-SAU-EXERCICIO-004 Editar e excluir exercício personalizado', () =>
     expect(await h.refused(PEOPLE.guilherme, 'UpdateCustomExercise', { exerciseId: EX.pullover, name: 'Outro' })).toBe('base-exercise-not-editable');
     expect(await h.refused(PEOPLE.guilherme, 'DeleteCustomExercise', { exerciseId: EX.pullover })).toBe('base-exercise-not-editable');
     // "Duplicar como exercício da família"
-    const { exerciseId } = await h.ok<{ exerciseId: string }>(PEOPLE.guilherme, 'CreateCustomExercise', {
+    const exerciseId = await h.created(PEOPLE.guilherme, 'CreateCustomExercise', {
       name: 'Pullover com halter (banco declinado)',
       primaryMuscles: ['back', 'chest'],
       secondaryMuscles: ['triceps'],

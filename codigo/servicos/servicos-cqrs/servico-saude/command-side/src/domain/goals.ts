@@ -416,7 +416,17 @@ export const recordAssessment = (work: Work, directory: FamilyDirectory, actor: 
   const existing = work.get('ASSESSMENT', input.assessmentId);
   if (existing) {
     if (existing.memberId !== input.memberId) throw new ConflictError('Avaliação de outro membro.', 'assessment-id-conflict');
-    return { assessmentId: existing.id, entryIds: existing.entryIds, hasEstimate: existing.hasEstimate, estimatedBodyFatEntryId: null };
+    // Repeat (offline resend): the same answer as the first time, from what was saved.
+    const saved = existing.entryIds.map((id) => work.get('ENTRY', id)).filter((e): e is ProgressEntry => e !== undefined);
+    const estimated = saved.find((e) => e.source === 'estimated_from_skinfolds');
+    return {
+      assessmentId: existing.id,
+      entryIds: existing.entryIds,
+      hasEstimate: existing.hasEstimate,
+      estimatedBodyFatEntryId: estimated?.id ?? null,
+      estimatedBodyFatPercent: estimated?.value ?? null,
+      reachedGoalIds: reachedGoals(work, [...new Set(saved.flatMap((e) => e.goalIds))], input.memberId),
+    };
   }
   notFutureDate(work, input.date, '/date');
   const ids = input.measures.map((m) => m.measureId);
