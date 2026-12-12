@@ -5,5 +5,5 @@ import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import type { HttpHousehold } from './http-household.ts';
 
 export function createHttpLibraryGateway(_http: HttpClient, _household: HttpHousehold): LibraryGateway {
-  return {};
+  return {} as LibraryGateway; // filled by the library/plan capability
 }

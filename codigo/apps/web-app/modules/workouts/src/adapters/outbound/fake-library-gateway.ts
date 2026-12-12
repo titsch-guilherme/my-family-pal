@@ -9,5 +9,5 @@ export interface FakeLibraryState {
 export const createFakeLibraryState = (variant: string | null = null): FakeLibraryState => ({ variant });
 
 export function createFakeLibraryGateway(_state: FakeLibraryState, _latencyMs = 0): LibraryGateway {
-  return {};
+  return {} as LibraryGateway; // filled by the library/plan capability
 }

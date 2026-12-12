@@ -1,3 +1,67 @@
-// Outbound port of the exercise library and of workouts and plans (owned by the library/plan capability).
+// Outbound port of the exercise library and of workouts and plans (health service: QRY-SearchExercises, QRY-GetExercise,
+// QRY-GetExerciseHistory, QRY-ListPersonalRecords, QRY-ListWorkouts, QRY-GetWorkout, QRY-GetWorkoutPlan,
+// CMD-CreateCustomExercise, CMD-UpdateCustomExercise, CMD-DeleteCustomExercise, CMD-CreateWorkout, CMD-UpdateWorkout,
+// CMD-DeleteWorkout, CMD-CopyWorkout, CMD-SetWorkoutPlan). Pure (R2).
 
-export interface LibraryGateway {}
+import type { Call } from './household-gateway.ts';
+import type {
+  Exercise,
+  ExerciseHistoryItem,
+  ExerciseSearch,
+  ExerciseSummary,
+  NewCustomExercise,
+  PersonalRecord,
+  Plan,
+  PlanView,
+  SetTarget,
+  Workout,
+  WorkoutSummary,
+} from './workouts.ts';
+
+/** One exercise of a workout as the commands take it (names and log types come from the library). */
+export interface WorkoutExerciseInput {
+  readonly exerciseId: string;
+  readonly sets: ReadonlyArray<SetTarget>;
+  readonly restSeconds?: number;
+  readonly supersetGroup?: number | null;
+  readonly note?: string;
+}
+
+export interface WorkoutInput {
+  readonly name: string;
+  /** Set only when the person typed it; otherwise the service calculates it (RN-SAU-TREINO-015). */
+  readonly estimatedMinutes?: number;
+  readonly exercises: ReadonlyArray<WorkoutExerciseInput>;
+}
+
+export type PlanInput = Omit<Plan, 'planId'>;
+
+export interface CopyResult {
+  readonly workoutIds: ReadonlyArray<string>;
+  readonly planId?: string | null;
+}
+
+export interface LibraryGateway {
+  /* exercises */
+  searchExercises(search: ExerciseSearch, call?: Call): Promise<ReadonlyArray<ExerciseSummary>>;
+  getExercise(exerciseId: string, call?: Call): Promise<Exercise>;
+  createCustomExercise(exercise: NewCustomExercise): Promise<{ readonly exerciseId: string }>;
+  updateCustomExercise(exerciseId: string, exercise: NewCustomExercise): Promise<void>;
+  deleteCustomExercise(exerciseId: string): Promise<void>;
+  /** Workouts of the family that use the exercise (the delete dialog says how many). */
+  countWorkoutsUsing(exerciseId: string, call?: Call): Promise<number>;
+  getExerciseHistory(memberId: string, exerciseId: string, call?: Call): Promise<ReadonlyArray<ExerciseHistoryItem>>;
+  listPersonalRecords(memberId: string, query: { readonly exerciseId?: string; readonly sessionId?: string }, call?: Call): Promise<ReadonlyArray<PersonalRecord>>;
+
+  /* workouts */
+  listWorkouts(memberId: string, call?: Call): Promise<ReadonlyArray<WorkoutSummary>>;
+  getWorkout(workoutId: string, call?: Call): Promise<Workout>;
+  createWorkout(memberId: string, workout: WorkoutInput): Promise<{ readonly workoutId: string }>;
+  updateWorkout(workoutId: string, workout: WorkoutInput): Promise<void>;
+  deleteWorkout(workoutId: string): Promise<void>;
+  copyWorkout(scope: 'workout' | 'plan', sourceId: string, targetMemberId: string): Promise<CopyResult>;
+
+  /* plans */
+  getWorkoutPlan(memberId: string, call?: Call): Promise<PlanView>;
+  setWorkoutPlan(memberId: string, plan: PlanInput, planId?: string): Promise<void>;
+}
