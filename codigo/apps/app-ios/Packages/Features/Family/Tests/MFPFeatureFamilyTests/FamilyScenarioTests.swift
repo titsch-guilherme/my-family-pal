@@ -318,6 +318,20 @@ private func code(_ block: () async throws -> Void) async -> String? {
         #expect(after.family.name == "Família de Guilherme")
         #expect(after.members.map(\.memberId) == model.state.value?.members.map(\.memberId))
     }
+
+    @Test("(RF-IDF-MEMBRO-010) C03 mesma regra no assistente: o pedido sem permissão não é executado e volta com o motivo")
+    func assistantSameRule() async throws {
+        // O assistente age com a identidade do usuário, pelos mesmos comandos (sem tela): Marina (Membro) pede para
+        // renomear a família e remover alguém; o serviço recusa com o motivo e nada muda.
+        let w = World("u-marina")
+        let renamed = await code { try await w.useCases.renameFamily("f-1", name: "Casa da Marina") }
+        #expect(renamed == "admin-required")
+        let removed = await code { try await w.useCases.removeMember("f-1", memberId: "m-pedro") }
+        #expect(removed == "admin-required")
+        let after = try await list(w)
+        #expect(after.family.name == "Família de Guilherme")
+        #expect(after.members.contains { $0.memberId == "m-pedro" })
+    }
 }
 
 // MARK: - Convites (RF-IDF-CONVITE)
