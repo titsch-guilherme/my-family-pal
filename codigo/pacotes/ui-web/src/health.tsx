@@ -202,6 +202,8 @@ export interface ProgressChartProps {
   readonly title: ReactNode;
   readonly period?: ReactNode;
   readonly points: ReadonlyArray<ChartPoint>;
+  /** Horizontal place of each point, 0–1 (e.g. by date); evenly spaced when absent. */
+  readonly positions?: ReadonlyArray<number>;
   /** Axis domain [min, max] and its tick labels from top to bottom (same count as grid lines). */
   readonly domain: readonly [number, number];
   readonly yTicks: ReadonlyArray<string>;
@@ -219,10 +221,10 @@ export interface ProgressChartProps {
 
 const pct = (n: number) => n.toFixed(2);
 
-export function ProgressChart({ title, period, points, domain, yTicks, xTicks, target, summary, focused, onFocusPoint, singleHint, className }: ProgressChartProps) {
+export function ProgressChart({ title, period, points, positions, domain, yTicks, xTicks, target, summary, focused, onFocusPoint, singleHint, className }: ProgressChartProps) {
   const [min, max] = domain;
   const y = (v: number) => 4 + ((max - v) / (max - min || 1)) * 92;
-  const x = (i: number) => (points.length <= 1 ? 50 : 2 + (i * 94) / (points.length - 1));
+  const x = (i: number) => (points.length <= 1 ? 50 : 2 + (positions?.[i] ?? i / (points.length - 1)) * 94);
   const grid = yTicks.map((_, i) => 4 + (yTicks.length <= 1 ? 0 : (i * 92) / (yTicks.length - 1)));
   const f = focused ?? null;
   const fp = f !== null ? points[f] : undefined;
