@@ -12,6 +12,8 @@ lifecycle = "2.11.1"
 activityCompose = "1.13.0"
 coreKtx = "1.19.1"
 coreSplashscreen = "1.2.0"
+# Sessão de treino em segundo plano: worker em primeiro plano com notificação fixa (ADR-0039)
+work = "2.12.0"
 browser = "1.10.0"
 ktor = "3.6.2"
 kotlinxSerialization = "1.13.0"
@@ -35,6 +37,7 @@ hilt-gradlePlugin = { module = "com.google.dagger:hilt-android-gradle-plugin", v
 
 # AndroidX / Compose
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
+androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
 androidx-core-splashscreen = { module = "androidx.core:core-splashscreen", version.ref = "coreSplashscreen" }
 androidx-browser = { module = "androidx.browser:browser", version.ref = "browser" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }

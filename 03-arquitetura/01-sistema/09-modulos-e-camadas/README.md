@@ -170,6 +170,7 @@ Versões exatas em uso na fundação (2026-12-07; política de atualização em 
 | Navigation 3 | `androidx.navigation3` 1.2.2 | idem |
 | Hilt | 2.61 (com KSP; **contorno:** força `kotlin-metadata-jvm` 2.5.0, ver ADR-0031 item 7); `hilt-navigation-compose` 1.4.0 | idem + `mfp.android.hilt` |
 | Lifecycle / Activity Compose / Core KTX / Splashscreen | 2.11.1 / 1.13.0 / 1.19.1 / 1.2.0 | idem |
+| WorkManager (`work-runtime-ktx`) | 2.12.0 (worker em primeiro plano tipo `health` da sessão de treino, ADR-0039; só em `:feature:workouts`) | idem |
 | Ktor Client (engine OkHttp) | 3.6.2 | idem |
 | kotlinx.serialization / kotlinx.coroutines | 1.13.0 / 1.11.0 | idem |
 | Room / DataStore | 2.8.5 / 1.3.0 | idem |

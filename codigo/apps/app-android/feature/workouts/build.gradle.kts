@@ -12,6 +12,10 @@ android {
 }
 
 dependencies {
+    // Worker em primeiro plano da sessão (notificação fixa, ADR-0039) e NotificationCompat
+    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
