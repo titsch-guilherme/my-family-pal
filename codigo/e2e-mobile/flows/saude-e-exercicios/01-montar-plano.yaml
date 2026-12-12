@@ -1,0 +1,33 @@
+appId: ${APP_ID}
+name: "[RF-SAU-TREINO-001][RF-SAU-TREINO-003][RF-SAU-EXERCICIO-001] 01-montar-plano"
+tags:
+  - saude-e-exercicios
+  - ios
+---
+# Fluxo 01 (FLUXO-SAU-01): do plano ao dia, busca na biblioteca, escolhe um exercício e volta com ele no dia.
+# Telas TreinosPlano (visaoGeral, dia) e BibliotecaExercicios (lista).
+- runFlow: ../../subflows/abrir-treinos.yaml
+- startRecording: ${PLAT}-montar-plano-fluxo-compact
+- tapOn: "Dia 2 · Puxar 1"
+- waitForAnimationToEnd
+- assertVisible: "Iniciar este treino"
+- scrollUntilVisible:
+    element: "Adicionar exercício"
+    direction: DOWN
+- tapOn: "Adicionar exercício"
+- extendedWaitUntil:
+    visible: "Exercícios"
+    timeout: 10000
+- tapOn: "Buscar exercício"
+- inputText: "remada"
+- hideKeyboard
+- tapOn: "Escolher Remada baixa no cabo"
+- tapOn: "Adicionar 1 ao Dia 2"
+- extendedWaitUntil:
+    visible: "Iniciar este treino"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Remada baixa no cabo"
+    direction: DOWN
+- assertVisible: "Remada baixa no cabo"
+- stopRecording

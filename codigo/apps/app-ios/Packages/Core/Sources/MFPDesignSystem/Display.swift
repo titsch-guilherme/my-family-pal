@@ -450,10 +450,13 @@ public struct MfpActionDock<Content: View>: View {
         HStack(spacing: MfpSpace.s3) {
             if regular { Spacer(minLength: 0) }
             // Regular: o botão (que é de bloco por padrão) fica do tamanho do rótulo, com no mínimo 220 pt (flex: none).
-            content
-                .fixedSize(horizontal: regular, vertical: false)
-                .frame(minWidth: regular ? 220 : nil, maxWidth: regular ? nil : .infinity)
-                .shadow(color: .black.opacity(0.08), radius: 6, y: 2)
+            // `fixedSize` + `frame(minWidth:)` só centralizaria o botão estreito num quadro de 220; o layout propõe a
+            // largura final ao próprio botão.
+            if regular {
+                DockMinWidth(min: 220) { content }.shadow(color: .black.opacity(0.08), radius: 6, y: 2)
+            } else {
+                content.frame(maxWidth: .infinity).shadow(color: .black.opacity(0.08), radius: 6, y: 2)
+            }
         }
         .padding(.horizontal, regular ? MfpSpace.s6 : MfpSpace.s4)
         .padding(.vertical, MfpSpace.s3)
@@ -461,6 +464,22 @@ public struct MfpActionDock<Content: View>: View {
             LinearGradient(stops: [.init(color: MfpColor.bgApp.opacity(0), location: 0), .init(color: MfpColor.bgApp, location: 0.28)],
                            startPoint: .top, endPoint: .bottom)
         )
+    }
+}
+
+/// Largura ideal do conteúdo, com mínimo: mede sem proposta e propõe ao conteúdo `max(min, ideal)`.
+private struct DockMinWidth: Layout {
+    let min: CGFloat
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let ideal = subviews.reduce(CGSize.zero) { acc, v in
+            let s = v.sizeThatFits(.unspecified); return CGSize(width: acc.width + s.width, height: Swift.max(acc.height, s.height))
+        }
+        let w = Swift.max(min, ideal.width)
+        let h = subviews.map { $0.sizeThatFits(ProposedViewSize(width: w, height: nil)).height }.max() ?? ideal.height
+        return CGSize(width: w, height: h)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for v in subviews { v.place(at: bounds.origin, proposal: ProposedViewSize(width: bounds.width, height: bounds.height)) }
     }
 }
 

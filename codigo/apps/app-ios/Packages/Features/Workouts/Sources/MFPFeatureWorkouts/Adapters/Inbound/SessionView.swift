@@ -1,0 +1,498 @@
+import MFPDesignSystem
+import SwiftUI
+
+/// ExecucaoTreino (RF-SAU-EXECUCAO-001 a -010): exercício atual, séries com valores sugeridos, descanso automático com
+/// ±15 s, superset, ações na hora (trocar, adicionar, pular), histórico sem sair, condução pelo responsável e sessão
+/// esquecida. Em largura ≥ 840 pt, a lista de exercícios fica ao lado.
+public struct SessionView: View {
+    @Bindable var model: SessionModel
+    let onExit: () -> Void
+    let onLibrary: (LibraryPurpose) -> Void
+    let onHistory: (String) -> Void
+    let onDiscarded: () -> Void
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    public init(model: SessionModel, onExit: @escaping () -> Void, onLibrary: @escaping (LibraryPurpose) -> Void,
+                onHistory: @escaping (String) -> Void, onDiscarded: @escaping () -> Void) {
+        self.model = model; self.onExit = onExit; self.onLibrary = onLibrary; self.onHistory = onHistory; self.onDiscarded = onDiscarded
+    }
+
+    public var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { _ in
+            GeometryReader { geo in
+                if let s = model.session { content(s, wide: geo.size.width >= 840, regular: sizeClass == .regular) }
+            }
+        }
+        .background(MfpColor.bgApp)
+        .mfpDialog(isPresented: Binding(get: { model.sheet != nil }, set: { if !$0 { model.sheet = nil } })) { LiveLayer { sheets } }
+        .mfpDialog(isPresented: Binding(get: { model.isForgotten && !model.resumeHandled }, set: { if !$0 { model.resumeHandled = true } })) { resumeDialog }
+        .task {
+            #if canImport(ActivityKit) && os(iOS)
+            WorkoutLiveActivityBridge.session = model
+            #endif
+            await model.loadMembers()
+        }
+    }
+
+    private func member(_ id: String) -> HealthMember? { model.members.first { $0.id == id } }
+    private func guardian(_ s: WorkoutSession) -> Bool { s.recordedBy != s.memberId }
+
+    // MARK: Conteúdo
+
+    private func content(_ s: WorkoutSession, wide: Bool, regular: Bool) -> some View {
+        VStack(spacing: 0) {
+            if guardian(s), let m = member(s.memberId) {
+                HStack(spacing: MfpSpace.s2) {
+                    MfpStrokeIcon(HealthGlyph.person, size: 18)
+                    Text(T.healthJoinDot(T.sessionMemberWorkout(m.name), T.sessionLoggedByYou))
+                }
+                .font(MfpFont.sans(13, .footnote, .bold)).foregroundStyle(MfpColor.infoFg)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
+                .background(MfpColor.infoBg)
+            }
+            top(s)
+            if s.exercises.isEmpty {
+                // Treino livre ainda vazio: só a linha "Treino livre · nenhum exercício ainda", sem segmentos.
+                MfpStepProgress(steps: [], label: T.healthJoinDot(s.workoutName, T.sessionNoExercisesYet))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, MfpSpace.s4).padding(.top, 4)
+            } else {
+                progress(s).padding(.horizontal, MfpSpace.s4).padding(.top, 4)
+            }
+            ScrollView {
+                if wide {
+                    // `.ex-wrap`: a coluna principal já tem o respiro de 16 pt; a lista do treino encosta na borda.
+                    HStack(alignment: .top, spacing: MfpSpace.s6) {
+                        main(s)
+                        // Treino livre ainda vazio: a coluna da lista fica vazia (protótipo `livre`, r11).
+                        if s.exercises.isEmpty { Color.clear.frame(width: 360, height: 1) } else { side(s).frame(width: 360) }
+                    }
+                } else {
+                    main(s)
+                }
+            }
+            .frame(maxWidth: wide ? 1100 : 720)
+            .frame(maxWidth: .infinity)
+            bottom(s, regular: regular)
+        }
+    }
+
+    private func top(_ s: WorkoutSession) -> some View {
+        HStack(spacing: MfpSpace.s2) {
+            Button(action: onExit) { MfpChevron(back: true) }
+                .buttonStyle(.mfpIcon())
+                .accessibilityLabel(T.sessionExit)
+            VStack(spacing: 0) {
+                Text(guardian(s) ? T.healthJoinDot(s.workoutName, member(s.memberId)?.name ?? "") : s.workoutName)
+                    .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.textPrimary)
+                Text(T.sessionElapsed(Fmt.clock(Int((model.isForgotten ? s.lastActivityAt : model.now).timeIntervalSince(s.startedAt)), pad: false)))
+                    .font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
+            }
+            .lineLimit(1)
+            .frame(maxWidth: .infinity)
+            Button { if s.current != nil { model.sheet = .menu } } label: { MfpStrokeIcon(HealthGlyph.more) }
+                .buttonStyle(.mfpIcon())
+                .accessibilityLabel(T.sessionExerciseActions)
+        }
+        .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2)
+    }
+
+    private func progress(_ s: WorkoutSession) -> some View {
+        let total = s.exercises.count
+        let steps: [(MfpStepProgress.Step, String)] = s.exercises.enumerated().map { i, e in
+            let name = e.exercise.name(Fmt.language)
+            if i == s.currentIndex { return (.current, T.sessionStepItemCurrent(i + 1, total, name)) }
+            if e.skipped { return (.skipped, T.sessionStepItem(i + 1, total, name)) }
+            if e.isComplete { return (.done, T.sessionStepItemDone(i + 1, total, name)) }
+            return (.pending, T.sessionStepItem(i + 1, total, name))
+        }
+        var label = T.sessionStep(s.currentIndex + 1, total)
+        if s.currentIndex == 0, let e = s.current { label = T.healthJoinDot(label, e.exercise.name(Fmt.language)) }
+        if let skipped = s.exercises.prefix(s.currentIndex).last(where: \.skipped) {
+            label = T.healthJoinDot(label, T.sessionSkipped(skipped.exercise.name(Fmt.language)))
+        }
+        return MfpStepProgress(steps: steps, label: label) { model.go(to: $0) }
+            .accessibilityLabel(T.sessionExercises)
+    }
+
+    @ViewBuilder private func main(_ s: WorkoutSession) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if let e = s.current {
+                let group = SessionRules.group(of: s.currentIndex, in: s)
+                if group.count > 1, let pos = group.firstIndex(of: s.currentIndex) {
+                    let next = s.exercises[group[(pos + 1) % group.count]].exercise.name(Fmt.language)
+                    let rest = group.map { s.exercises[$0].restSeconds }.reduce(0, +)
+                    Text(Self.boldFirst(T.sessionSupersetBanner(pos + 1, group.count, e.exercise.name(Fmt.language), next, Fmt.clock(rest)),
+                                        e.exercise.name(Fmt.language)))
+                        .font(MfpFont.sans(13, .footnote, .medium)).foregroundStyle(MfpColor.textPrimary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 10).padding(.horizontal, 12)
+                        .background(MfpColor.moduleSaudeBg, in: UnevenRoundedRectangle(bottomTrailingRadius: MfpRadius.md, topTrailingRadius: MfpRadius.md))
+                        .overlay(alignment: .leading) { Rectangle().fill(MfpColor.moduleSaudeFg).frame(width: 3) }
+                        .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2).padding(.bottom, 4)
+                }
+                head(e)
+                chips(e)
+                if let note = e.lastNote, !guardian(s) {
+                    Text(Self.boldPrefix(T.sessionLastNote(note), T.sessionLastNoteLabel)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 10).padding(.horizontal, 12)
+                        .background(MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
+                        .padding(.horizontal, MfpSpace.s4).padding(.top, 4).padding(.bottom, MfpSpace.s2)
+                }
+                table(e, index: s.currentIndex)
+            } else {
+                HealthEmptyState(s.workoutName, message: T.sessionFreeBody, glyph: HealthGlyph.dumbbell)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        // `mfp-screen__body`: 8 pt de respiro em cima.
+        .padding(.top, MfpSpace.s2)
+    }
+
+    /// O rótulo em negrito no começo da frase do catálogo ("**Nota da última vez:** banco no furo 3").
+    static func boldPrefix(_ text: String, _ label: String) -> AttributedString {
+        var a = AttributedString(text)
+        if let r = a.range(of: label) {
+            let end = a.characters.index(r.upperBound, offsetBy: a.characters[r.upperBound...].first == ":" ? 1 : 0)
+            a[r.lowerBound..<end].inlinePresentationIntent = .stronglyEmphasized
+            a[r.lowerBound..<end].foregroundColor = MfpColor.textPrimary
+        }
+        return a
+    }
+
+    private func head(_ e: SessionExercise) -> some View {
+        HStack(spacing: 14) {
+            LibraryView.art(e.exercise, size: 72, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg)
+            VStack(alignment: .leading, spacing: 4) {
+                // Quebra como o navegador ("Remada unilateral com / halter"); o Text evitaria a palavra sozinha.
+                MfpParagraph(e.exercise.name(Fmt.language), .serif, size: 24, style: .title, lineHeight: 1.15)
+                    .accessibilityAddTraits(.isHeader)
+                Text(meta(e)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.35, size: 13)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2)
+    }
+
+    /// O exercício atual em negrito na faixa do superset, como o protótipo.
+    static func boldFirst(_ text: String, _ part: String) -> AttributedString {
+        var a = AttributedString(text)
+        if let r = a.range(of: part) { a[r].font = MfpFont.sans(13, .footnote, .bold) }
+        return a
+    }
+
+    private func meta(_ e: SessionExercise) -> String {
+        let x = e.exercise
+        let muscles = Fmt.capitalizedFirst((x.primary + x.secondary).prefix(2).map { MuscleNames.name($0).lowercased(with: Fmt.locale) }.joined(separator: ", "))
+        let orm: String = x.logType.hasLoad
+            ? (e.history.max { $0.date < $1.date }?.bestOneRepMax).map { T.sessionLastEstimated1rm(Fmt.kg($0)) } ?? ""
+            : T.sessionOneRmNotApplicable
+        return [muscles, MuscleNames.name(x.equipment).lowercased(with: Fmt.locale), orm].filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
+    private func chips(_ e: SessionExercise) -> some View {
+        ChipFlow(spacing: MfpSpace.s2) {
+            MfpChip(T.sessionRestChip(Fmt.clock(e.restSeconds)), action: {}) { MfpStrokeIcon(HealthGlyph.clock, size: 18) }
+            MfpChip(T.sessionHistory, action: { model.sheet = .history }) { MfpStrokeIcon(HealthGlyph.chart, size: 18) }
+            MfpChip(T.healthNote, action: {}) { MfpStrokeIcon(HealthGlyph.note, size: 18) }
+        }
+        .padding(.horizontal, MfpSpace.s4).padding(.top, 12).padding(.bottom, 4)
+    }
+
+    private func table(_ e: SessionExercise, index: Int) -> some View {
+        let load = e.exercise.logType.hasLoad
+        let current = e.currentSetIndex
+        return VStack(spacing: 0) {
+            HStack(spacing: 8) {
+                Text(T.healthColSet).frame(width: 44, alignment: .leading)
+                if load { Text(T.healthUnitKg).frame(maxWidth: .infinity, alignment: .leading) }
+                Text(e.exercise.logType.hasDuration ? T.summaryDuration : T.healthColReps).frame(maxWidth: .infinity, alignment: .leading)
+                Color.clear.frame(width: 48, height: 1)
+            }
+            .font(MfpFont.sans(12, .caption, .medium)).tracking(0.24).foregroundStyle(MfpColor.textSecondary)
+            .padding(.horizontal, MfpSpace.s4).frame(minHeight: 32)
+            ForEach(Array(e.sets.enumerated()), id: \.offset) { i, set in
+                let state: MfpSetRow.State = set.done ? .done : i == current ? .current : .pending
+                let v = set.value
+                MfpSetRow(index: i + 1, state: state,
+                         load: load ? v.loadKg.map(Fmt.number) ?? "" : nil,
+                         reps: v.durationSeconds.map { Fmt.clock($0) } ?? v.reps.map(String.init) ?? "",
+                         hint: state == .current && load && e.exercise.equipment == .dumbbellPair ? T.healthPerDumbbell : nil,
+                         recordLabel: set.record ? T.healthRecordBadge : nil,
+                         checkLabel: state == .done ? T.sessionColDone : state == .current ? T.sessionLogSetN(i + 1) : T.healthSetN(i + 1),
+                         loadLabel: T.healthWeightOfSet(i + 1), repsLabel: T.healthRepsOfSet(i + 1),
+                         onCheck: { logged(index, i) })
+            }
+            Button { model.addSet() } label: {
+                HStack(spacing: MfpSpace.s2) { MfpStrokeIcon(HealthGlyph.plus, size: 20); Text(T.healthAddSet) }
+                    .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.actionPrimaryBg)
+                    .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                    .padding(.horizontal, MfpSpace.s4)
+                    .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.sessionSetsOf(e.exercise.name(Fmt.language)))
+    }
+
+    private func logged(_ exercise: Int, _ set: Int) {
+        model.logSet(exercise: exercise, set: set)
+        Task { await model.askPermissionIfNeeded() }
+    }
+
+    private func side(_ s: WorkoutSession) -> some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s2) {
+            Text(T.sessionExercises.uppercased()).font(MfpFont.sans(12, .caption, .bold)).tracking(0.96).foregroundStyle(MfpColor.textSecondary)
+            VStack(spacing: 2) {
+                ForEach(Array(s.exercises.enumerated()), id: \.offset) { i, e in
+                    let on = i == s.currentIndex
+                    HStack {
+                        Text(e.exercise.name(Fmt.language)).font(MfpFont.sans(14, .subheadline, on ? .bold : .medium))
+                            .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textPrimary)
+                        Spacer(minLength: MfpSpace.s2)
+                        Text(T.sessionSetsDone(e.doneCount, e.sets.count)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                    }
+                    .padding(.vertical, 8).padding(.horizontal, 10)
+                    .background(on ? MfpColor.actionSecondaryBg : .clear, in: .rect(cornerRadius: MfpRadius.md))
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(MfpSpace.s4)
+        // `.ex-side`: borda de 1 pt e `--mfp-radius-xl` (20 px no CSS dos protótipos).
+        .background(MfpColor.bgSurface, in: .rect(cornerRadius: 20))
+        .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(MfpColor.borderDefault, lineWidth: 1))
+        .padding(.top, MfpSpace.s2)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.sessionExercises)
+    }
+
+    // MARK: Descanso e dock
+
+    @ViewBuilder private func bottom(_ s: WorkoutSession, regular: Bool) -> some View {
+        let resting = s.rest.map { $0.remaining(at: model.now) > 0 } ?? false
+        VStack(spacing: 0) {
+            if let r = s.rest, let e = s.current, let i = e.currentSetIndex {
+                let target = setTarget(e.sets[i].value, e)
+                let remaining = r.remaining(at: model.now)
+                MfpRestTimer(title: remaining > 0 ? T.sessionRest : T.sessionRestDone, time: Fmt.clock(remaining, pad: true),
+                             next: remaining > 0 ? T.sessionRestNext(i + 1, target) : T.healthJoinDot(T.healthSetN(i + 1), target),
+                             progress: Double(remaining) / Double(max(r.totalSeconds, 1)), done: remaining == 0,
+                             minus: .init(text: T.sessionMinusSeconds(15), label: T.sessionMinusSecondsLabel(15)) { model.adjustRest(by: -15) },
+                             plus: .init(text: T.sessionPlusSeconds(15), label: T.sessionPlusSecondsLabel(15)) { model.adjustRest(by: 15) },
+                             accessibilityText: remaining == 0 ? T.sessionRestDone : T.sessionRestTimer(remaining))
+                    // Contagem sonora dos últimos 3 s com o app aberto (ADR-0039; fora do app, o aviso local toca o som).
+                    .onChange(of: remaining) { _, v in if v == 3 { RestSound.play() } }
+            }
+            HStack(spacing: 10) {
+                if regular { Spacer(minLength: 0) }
+                Button { if s.current != nil { Task { await model.openSwap() } } } label: { MfpStrokeIcon(HealthGlyph.swap) }
+                    .buttonStyle(.mfpIcon(.outline))
+                    .frame(width: 56, height: 56)
+                    .accessibilityLabel(T.exercisesSwapTitle)
+                Group {
+                    if resting {
+                        MfpButton(T.sessionSkipRest, variant: .secondary, large: true) { model.skipRest() }
+                    } else if s.current == nil {
+                        MfpButton(T.workoutsAddExercise, large: true) { onLibrary(.addToSession) }
+                    } else {
+                        MfpButton(T.sessionLogSet, large: true) {
+                            model.logCurrentSet()
+                            Task { await model.askPermissionIfNeeded() }
+                        }
+                    }
+                }
+                .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
+            }
+            .padding(.horizontal, MfpSpace.s4).padding(.top, 12).padding(.bottom, 16)
+            .background(MfpColor.bgApp)
+            .overlay(alignment: .top) { if s.rest == nil { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
+        }
+    }
+
+    private func setTarget(_ v: LoggedSet, _ e: SessionExercise) -> String {
+        if let d = v.durationSeconds { return Fmt.clock(d) }
+        let reps = v.reps.map(String.init) ?? "–"
+        guard e.exercise.logType.hasLoad, let l = v.loadKg else { return reps }
+        return T.healthSetWeightReps(Fmt.kg(l), reps)
+    }
+
+    // MARK: Folhas e diálogos
+
+    @ViewBuilder private var sheets: some View {
+        if let s = model.session, let e = s.current {
+            switch model.sheet {
+            case .menu?: menu(e)
+            case .history?: history(e)
+            case .swap(let list)?: swap(e, list)
+            case .add?: addSheet(e)
+            case .permission?: permission(e, s)
+            case nil: EmptyView()
+            }
+        } else if case .permission? = model.sheet, let s = model.session, let e = s.exercises.last {
+            permission(e, s)
+        }
+    }
+
+    private func menu(_ e: SessionExercise) -> some View {
+        MfpContainedSheet(e.exercise.name(Fmt.language), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+            VStack(spacing: MfpSpace.s2) {
+                HealthActionRow(glyph: HealthGlyph.swap, title: T.sessionSwapToday, meta: T.sessionSwapTodayHelp) { Task { await model.openSwap() } }
+                HealthActionRow(glyph: HealthGlyph.plus, title: T.sessionAddAfter) { model.openAdd() }
+                HealthActionRow(glyph: HealthGlyph.skip, title: T.sessionSkipExercise) { model.skipExercise() }
+                HealthActionRow(glyph: HealthGlyph.chart, title: T.sessionViewHistory) { model.sheet = .history }
+                HealthActionRow(glyph: HealthGlyph.check, title: T.sessionFinishNow, meta: T.sessionFinishNowHelp) { model.finish() }
+            }
+            .padding(.horizontal, MfpSpace.s4)
+        }
+    }
+
+    private func history(_ e: SessionExercise) -> some View {
+        // As 6 últimas vezes, da mais antiga para a mais recente (a última à direita).
+        let recent = Array(e.history.sorted { $0.date < $1.date }.suffix(6))
+        let values = recent.compactMap(\.bestOneRepMax)
+        let lo = values.min() ?? 0, hi = values.max() ?? 1
+        let owner = model.session.map { guardian($0) ? member($0.memberId)?.name ?? "" : T.healthYouLower } ?? T.healthYouLower
+        return MfpContainedSheet(T.healthJoinDot(e.exercise.name(Fmt.language), owner), closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+            // .mfp-sheet: 16 entre os blocos (o cabeçalho deixa 8; os outros 8 vêm aqui).
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                if let last = recent.last {
+                    Text(T.sessionHistoryLast(Fmt.dayMonth(last.date), lastSets(last, e.exercise), Fmt.kg(last.bestOneRepMax ?? 0)))
+                        .font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 15)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                VStack(spacing: 0) {
+                    HStack(alignment: .bottom, spacing: 10) {
+                        ForEach(Array(values.enumerated()), id: \.offset) { _, v in
+                            UnevenRoundedRectangle(topLeadingRadius: 6, topTrailingRadius: 6).fill(MfpColor.moduleSaudeFg.opacity(0.85))
+                                .frame(height: 104 * (hi > lo ? 0.55 + (v - lo) / (hi - lo) * 0.31 : 0.86))
+                        }
+                    }
+                    .frame(height: 104, alignment: .bottom).padding(.vertical, 8)  // .ex-chart: 120 com o respiro (border-box)
+                    .overlay(alignment: .bottom) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
+                    .accessibilityElement()
+                    .accessibilityLabel(T.sessionHistoryChart(values.count, Fmt.list(values.map(Fmt.number)) + " " + T.healthUnitKg))
+                    HStack(spacing: 10) {
+                        ForEach(Array(recent.enumerated()), id: \.offset) { _, h in Text(Fmt.shortDate(h.date)).frame(maxWidth: .infinity) }
+                    }
+                    .font(MfpFont.sans(11, .caption2)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.2, size: 11)
+                }
+                MfpButton(T.sessionViewFullHistory, variant: .outline) { model.sheet = nil; onHistory(e.exercise.id) }
+            }
+            .padding(.top, MfpSpace.s2)
+            .padding(.horizontal, MfpSpace.s5)
+        }
+    }
+
+    private func lastSets(_ h: ExerciseHistoryEntry, _ e: Exercise) -> String {
+        let loads = Set(h.sets.compactMap(\.loadKg))
+        guard loads.count == 1, let load = loads.first else { return Fmt.setsInline(h.sets) }
+        let text = T.healthSetWeightReps(Fmt.kg(load), Fmt.list(h.sets.map { $0.reps.map(String.init) ?? "–" }))
+        return e.equipment == .dumbbellPair ? T.healthPerDumbbellValue(text) : text
+    }
+
+    /// Troca só de hoje (RF-SAU-EXECUCAO-005): os mesmos músculos primeiro e "Buscar outro exercício" (busca na folha).
+    private func swap(_ e: SessionExercise, _ list: [Exercise]) -> some View {
+        let original = e.swappedFrom ?? e.exercise
+        let muscles = Fmt.list(original.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })
+        return MfpContainedSheet(T.workoutsSwapSheetTitle(e.exercise.name(Fmt.language)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil; model.swapSearching = false }) {
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                Text(T.sessionSwapSheetHelp).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
+                    .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
+                if model.swapSearching {
+                    searchField
+                    exerciseList(model.found) { x in Task { await model.swap(to: x) } }
+                } else {
+                    Text(T.exercisesSameMuscles(muscles).uppercased(with: Fmt.locale))
+                        .font(MfpFont.sans(12, .caption, .bold)).tracking(0.96).foregroundStyle(MfpColor.textSecondary)
+                    exerciseList(Array(list.prefix(3))) { x in Task { await model.swap(to: x) } }
+                    MfpButton(T.workoutsSearchOther, variant: .outline, glyph: HealthGlyph.search) { model.query = ""; model.swapSearching = true }
+                }
+            }
+            .padding(.top, MfpSpace.s2)
+            .padding(.horizontal, MfpSpace.s5)
+        }
+    }
+
+    /// "Adicionar exercício depois deste": a busca da biblioteca na folha; entra depois do atual, com 3 séries.
+    private func addSheet(_ e: SessionExercise) -> some View {
+        MfpContainedSheet(T.sessionAddAfter, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
+            VStack(alignment: .leading, spacing: MfpSpace.s4) {
+                Text(T.sessionAddAfterHelp(e.exercise.name(Fmt.language))).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
+                    .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
+                searchField
+                exerciseList(model.found) { x in Task { await model.addAfterCurrent(x) } }
+            }
+            .padding(.top, MfpSpace.s2)
+            .padding(.horizontal, MfpSpace.s5)
+        }
+    }
+
+    private var searchField: some View {
+        MfpSearchField(T.exercisesSearchLabel, text: Binding(get: { model.query }, set: { model.query = $0; Task { await model.search() } }),
+                       placeholder: T.exercisesSearchPlaceholder)
+    }
+
+    @ViewBuilder private func exerciseList(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
+        if !list.isEmpty {
+            VStack(spacing: 0) {
+                ForEach(Array(list.enumerated()), id: \.element.id) { i, x in
+                    Button { pick(x) } label: {
+                        MfpListItem(x.name(Fmt.language), meta: LibraryView.meta(x), divided: true) {
+                            LibraryView.art(x, size: 44, icon: 24, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg)
+                        } trailing: {
+                            if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
+                        }
+                        .overlay(alignment: .bottom) { if i < list.count - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .mfpDividedList()
+        }
+    }
+
+    private func permission(_ e: SessionExercise, _ s: WorkoutSession) -> some View {
+        let next = (e.currentSetIndex ?? 0) + 1
+        return MfpContainedSheet(nil, onDismiss: { Task { await model.answerPermission(false) } }) {
+            VStack(spacing: MfpSpace.s4) {
+                MfpStrokeIcon(HealthGlyph.bell, size: 40).foregroundStyle(MfpColor.moduleSaudeFg)
+                    .frame(width: 96, height: 96).background(MfpColor.moduleSaudeBg, in: .circle)
+                MfpParagraph(T.sessionNotifyTitle, .serif, size: 20, style: .title3, lineHeight: 1.25, alignment: .center)
+                    .accessibilityAddTraits(.isHeader)
+                MfpParagraph(T.sessionNotifyBody(T.sessionRestDoneNotification(next, e.exercise.name(Fmt.language))), size: 15, lineHeight: 1.5,
+                             color: MfpColor.textSecondary, alignment: .center)
+                VStack(spacing: MfpSpace.s2) {
+                    MfpButton(T.commonContinue) { Task { await model.answerPermission(true) } }
+                    MfpButton(T.commonNotNow, variant: .text) { Task { await model.answerPermission(false) } }
+                }
+            }
+            .padding(.horizontal, MfpSpace.s6).padding(.top, MfpSpace.s4)
+        }
+    }
+
+    @ViewBuilder private var resumeDialog: some View {
+        if let s = model.session {
+            let cal = Fmt.calendar
+            // Quando o treino começou: "hoje às 7:42", "ontem às 19:10" ou a data.
+            let start = s.startedAt
+            let when = cal.isDate(start, inSameDayAs: model.now) ? T.sessionTodayAt(Fmt.time(start))
+                : cal.isDate(start, inSameDayAs: cal.date(byAdding: .day, value: -1, to: model.now) ?? model.now) ? T.sessionYesterdayAt(Fmt.time(start))
+                : T.healthJoinDot(Fmt.dayMonth(start), Fmt.time(start))
+            MfpDialog(T.sessionResumeTitle, actions: [
+                MfpDialogAction(T.commonDiscard) {
+                    model.resumeHandled = true
+                    Task { await model.useCases.discard(s); model.flow.session = nil; onDiscarded() }
+                },
+                MfpDialogAction(T.sessionFinishWithLogged, variant: .primary) { model.resumeHandled = true; model.finish() },
+            ], onDismiss: { model.resumeHandled = true }) {
+                MfpDialogBody(T.sessionResumeBody(s.workoutName, when, s.doneSets, s.totalSets))
+            }
+        }
+    }
+}

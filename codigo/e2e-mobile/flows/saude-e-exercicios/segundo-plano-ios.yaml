@@ -1,0 +1,46 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-004] execucao-treino-segundo-plano"
+tags:
+  - saude-e-exercicios
+  - ios
+---
+# ExecucaoTreino `segundoPlano` (ADR-0039): registra uma série, aceita o aviso e sai do app durante o descanso;
+# a Live Activity mostra o descanso na central de notificações (tela bloqueada), com "Pular descanso" e "+15 s".
+- runFlow: ../../subflows/abrir-treinos.yaml
+- tapOn: "Iniciar treino · Dia 2"
+- extendedWaitUntil:
+    visible: "Registrar série"
+    timeout: 10000
+- tapOn: "Registrar série"
+- extendedWaitUntil:
+    visible: "Agora não"
+    timeout: 10000
+# "Continuar" fica acima de "Agora não" na folha; a árvore de acessibilidade do XCUITest dentro da folha só expõe o
+# último botão, então o toque vai pelo ponto do botão principal.
+- tapOn:
+    point: "50%, 84%"
+# Alerta do sistema pedindo a permissão de notificações (só na primeira vez).
+- runFlow:
+    when:
+      visible: "Permitir"
+    commands:
+      - tapOn: "Permitir"
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
+- pressKey: home
+- waitForAnimationToEnd
+# Central de notificações: puxa do canto superior esquerdo.
+- swipe:
+    start: 25%, 0%
+    end: 25%, 60%
+    duration: 600
+- waitForAnimationToEnd
+# Primeira Live Activity do app: o sistema pergunta na própria tela bloqueada.
+- runFlow:
+    when:
+      visible: "Permitir"
+    commands:
+      - tapOn: "Permitir"
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-execucao-treino-segundo-plano-compact

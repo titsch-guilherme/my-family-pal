@@ -72,6 +72,7 @@ enum T {
     static var goalsTypeMeasurementHelp: String { pick("Cintura, braço, dobras ou gordura corporal, da lista de medidas", "Waist, arm, skinfolds or body fat, from the measurement list") }
     static var goalsTypePerformance: String { pick("Desempenho", "Performance") }
     static var goalsTypePerformanceHelp: String { pick("Nome e unidade livres. Ex.: nadar 1.500 m em 30 min; correr 5 km", "Any name and unit. E.g., swim 1,500 m in 30 min; run 5 km") }
+    static var goalsPerformanceName: String { pick("Nome do desempenho", "Performance name") }
     static var goalsPerformanceUnit: String { pick("Unidade", "Unit") }
     static var goalsSearchMeasure: String { pick("Buscar medida", "Search measurements") }
     static var goalsGroupCompositionSkinfolds: String { pick("Composição e dobras", "Composition and skinfolds") }
@@ -226,9 +227,10 @@ enum T {
     static func assessmentConfirmBodyNoEstimate(_ `protocol`: String, _ values: String) -> String { pick("\(`protocol`): \(values). Cada medida vira um registro no histórico.", "\(`protocol`): \(values). Each measurement becomes an entry in the history.") }
     static var assessmentReview: String { pick("Revisar", "Review") }
     static func assessmentDeleteTitle(_ date: String) -> String { pick("Excluir a avaliação de \(date)?", "Delete the assessment from \(date)?") }
+    static func assessmentDeleteItemsSkinfold(_ sites: Int) -> String { pick("as \(sites) dobras e a gordura estimada", "the \(sites) skinfolds and the estimated body fat") }
+    static func assessmentDeleteItemsMeasures(_ count: Int) -> String { pick("as \(count) medidas", "the \(count) measurements") }
     static func assessmentDeleteBody(_ count: Int, _ items: String) -> String { pick("Os \(count) registros dela também saem do histórico: \(items).", "Its \(count) entries will also be removed from the history: \(items).") }
     static func assessmentDeleteItemsSkinfoldsEstimate(_ count: Int) -> String { pick("as \(count) dobras e a gordura estimada", "the \(count) skinfolds and the estimated body fat") }
-    static func assessmentDeleteItemsMeasures(_ count: Int) -> String { pick("as \(count) medidas", "the \(count) measurements") }
     static var navWorkoutsSection: String { pick("Treinos", "Workouts") }
     static var navMeasurements: String { pick("Medidas", "Measurements") }
     static var navigationHealthSections: String { pick("Seções de saúde", "Health sections") }

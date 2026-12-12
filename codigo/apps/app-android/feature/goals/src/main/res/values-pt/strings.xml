@@ -68,7 +68,7 @@
     <string name="goals_type_measurement_help">Cintura, braço, dobras ou gordura corporal, da lista de medidas</string>
     <string name="goals_type_performance">Desempenho</string>
     <string name="goals_type_performance_help">Nome e unidade livres. Ex.: nadar 1.500 m em 30 min; correr 5 km</string>
-    <string name="goals_performance_name">O que medir</string>
+    <string name="goals_performance_name">Nome do desempenho</string>
     <string name="goals_performance_unit">Unidade</string>
     <string name="goals_search_measure">Buscar medida</string>
     <string name="goals_group_composition_skinfolds">Composição e dobras</string>
@@ -225,9 +225,10 @@
     <string name="assessment_confirm_body_no_estimate">%1$s: %2$s. Cada medida vira um registro no histórico.</string>
     <string name="assessment_review">Revisar</string>
     <string name="assessment_delete_title">Excluir a avaliação de %1$s?</string>
+    <string name="assessment_delete_items_skinfold">as %1$s dobras e a gordura estimada</string>
+    <string name="assessment_delete_items_measures">as %1$s medidas</string>
     <string name="assessment_delete_body">Os %1$s registros dela também saem do histórico: %2$s.</string>
     <string name="assessment_delete_items_skinfolds_estimate">as %1$s dobras e a gordura estimada</string>
-    <string name="assessment_delete_items_measures">as %1$s medidas</string>
 
     <string name="nav_workouts_section">Treinos</string>
     <string name="nav_measurements">Medidas</string>

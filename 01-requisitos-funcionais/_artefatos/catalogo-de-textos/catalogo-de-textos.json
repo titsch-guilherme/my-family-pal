@@ -7607,6 +7607,24 @@
         "web:goals"
       ]
     },
+    "goals.performanceName": {
+      "en-US": "Performance name",
+      "pt-BR": "Nome do desempenho",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "goals.performanceUnit": {
+      "en-US": "Unit",
+      "pt-BR": "Unidade",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
     "goals.groupCompositionSkinfolds": {
       "en-US": "Composition and skinfolds",
       "pt-BR": "Composição e dobras",
@@ -9268,6 +9286,30 @@
       "pt-BR": "Excluir a avaliação de {date}?",
       "parametros": [
         "date"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.deleteItemsSkinfold": {
+      "en-US": "the {sites} skinfolds and the estimated body fat",
+      "pt-BR": "as {sites} dobras e a gordura estimada",
+      "parametros": [
+        "sites:number"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "assessment.deleteItemsMeasures": {
+      "en-US": "the {count} measurements",
+      "pt-BR": "as {count} medidas",
+      "parametros": [
+        "count:number"
       ],
       "destinos": [
         "android:goals",

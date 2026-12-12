@@ -113,6 +113,7 @@ struct RootView: View {
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .environment(\.mfpLeadingNavigationWidth, width >= 600 ? MfpNavRail.width(expanded: width >= 1200) : 0)
                 }
                 // RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto. Fica abaixo do conteúdo (não
                 // por cima, como um safeAreaInset, que o TabView não repassa às telas: o botão do rodapé ficava sob a barra).
@@ -139,6 +140,20 @@ struct RootView: View {
             NavigationStack {
                 rootScreen(title: AppText.navHome) { dependencies.home.makeRootView() }
             }
+        case .health where router.section(of: .health) == .workouts:
+            // Treinos desenha a própria TopBar (sobretítulo "Saúde", biblioteca) com o seletor de seção abaixo dela.
+            NavigationStack {
+                dependencies.workouts.makeRootView(sectionNav: AnyView(healthSections), onDepthChange: { router.workoutsDeep = $0 })
+                    .toolbar(.hidden, for: .navigationBar)
+            }
+        case .health where [.goals, .measurements].contains(router.section(of: .health)):
+            // Objetivos e Medidas desenham a própria TopBar com o seletor de seção e os membros abaixo dela.
+            NavigationStack {
+                dependencies.goals.makeRootView(section: router.section(of: .health) == .goals ? .goals : .measurements,
+                                                sectionNav: AnyView(healthSections), onDepthChange: { router.goalsDeep = $0 })
+                    .id(router.section(of: .health))
+                    .toolbar(.hidden, for: .navigationBar)
+            }
         case .nutrition, .health:
             NavigationStack {
                 rootScreen(title: label(d)) {
@@ -161,6 +176,12 @@ struct RootView: View {
             // Telas do módulo 01: a TopBar própria em cada uma fica com a implementação do módulo no iOS.
             dependencies.family.makeStack(path: $router.familyPath, navigator: router)
         }
+    }
+
+    private var healthSections: some View {
+        MfpSectionNav(label: AppText.navigationHealthSections,
+                      sections: Destination.health.sections.map { (sectionLabel($0), $0 == router.section(of: .health)) },
+                      onSelect: { router.go(to: Destination.health.sections[$0]) })
     }
 
     /// Tela raiz com a TopBar grande do protótipo no lugar da barra de navegação do sistema.

@@ -42,8 +42,20 @@ final class AppRouter: Navigator {
         if tab == .family && !familyPath.isEmpty { familyPath = [] } else { reselections += 1 }
     }
 
+    /// Treinos fora da tela raiz (biblioteca, execução, resumo): a barra some, como nas telas empilhadas.
+    var workoutsDeep = false
+    /// Objetivos ou Medidas fora da tela raiz (progresso, formulário, avaliação).
+    var goalsDeep = false
+
     /// Tela raiz do destino atual (a barra aparece só nela, RN-APP-NAV-006).
-    var atRoot: Bool { selectedTab != .family || familyPath.isEmpty }
+    var atRoot: Bool {
+        switch selectedTab {
+        case .family: familyPath.isEmpty
+        case .health: !(workoutsDeep && section(of: .health) == .workouts)
+            && !(goalsDeep && [.goals, .measurements].contains(section(of: .health)))
+        default: true
+        }
+    }
 
     func go(to route: Route) {
         launched = true
