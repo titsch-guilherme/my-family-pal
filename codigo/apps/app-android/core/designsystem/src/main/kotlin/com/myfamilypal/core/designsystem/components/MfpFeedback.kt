@@ -539,12 +539,15 @@ fun MfpSheet(
 
 // ---------------------------------------------------------------------------------------------- Snackbar
 
-/** Conteúdo da Snackbar do design system; `error = true` mostra o ícone de alerta e o fechar. Duração conforme o README. */
+/**
+ * Conteúdo da Snackbar do design system; `error = true` mostra o ícone de alerta. O fechar só aparece na Snackbar que
+ * não some sozinha (erro com "Tentar de novo"), como no componente aprovado. Duração conforme o README.
+ */
 data class MfpSnackbarVisuals(
     override val message: String,
     override val actionLabel: String? = null,
     val error: Boolean = false,
-    override val withDismissAction: Boolean = error,
+    override val withDismissAction: Boolean = error && actionLabel != null,
     override val duration: androidx.compose.material3.SnackbarDuration =
         when {
             error && actionLabel != null -> androidx.compose.material3.SnackbarDuration.Indefinite
@@ -556,7 +559,7 @@ data class MfpSnackbarVisuals(
 /**
  * Snackbar do design system: superfície inversa, cantos de 12 dp, até 560 dp de largura, ação em `action-inverse`.
  * Uma por vez (o `SnackbarHostState` já substitui). Erro: passe [MfpSnackbarVisuals] com `error = true`, que mostra o
- * ícone de alerta e o fechar e não some sozinho quando tem "Tentar de novo".
+ * ícone de alerta; com "Tentar de novo" não some sozinha e ganha o fechar.
  */
 @Composable
 fun MfpSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier) {
