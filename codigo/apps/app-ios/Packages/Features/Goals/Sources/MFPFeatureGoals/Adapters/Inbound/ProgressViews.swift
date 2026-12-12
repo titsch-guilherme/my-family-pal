@@ -115,6 +115,9 @@ public struct ProgressDetailView: View {
     public init(model: ProgressModel, sectionNav: AnyView, onBack: @escaping () -> Void = {}, onMore: @escaping (Goal) -> Void = { _ in },
                 onCreateGoal: @escaping (MeasureKey) -> Void = { _ in }) {
         self.model = model; self.sectionNav = sectionNav; self.onBack = onBack; self.onMore = onMore; self.onCreateGoal = onCreateGoal
+        let center = MfpSnackbarCenter()
+        if let f = model.session.flash { center.show(MfpSnackbarMessage(flashText(f))); model.session.flash = nil }
+        _snackbar = State(initialValue: center)
     }
 
     private var data: MemberHealth? { model.data }
@@ -143,7 +146,7 @@ public struct ProgressDetailView: View {
                 if data?.canManage ?? false { GoalsDock(recordTitle) { model.openNew() } }
             }
         }
-        .overlay { if model.form != nil { formSheet } }
+        .mfpDialog(isPresented: Binding(get: { model.form != nil }, set: { if !$0 { model.form = nil } })) { formSheet }
         .mfpSnackbar(snackbar)
         .task { if model.state == .loading { await model.refresh() } }
         .onChange(of: model.session.flash) { _, f in show(f) }
@@ -166,7 +169,7 @@ public struct ProgressDetailView: View {
             MfpBanner(T.progressOwnDependentBanner, tone: .info, glyph: MfpGlyph.info)
         }
         if model.suggestsGoal && d.canManage {
-            MfpBanner(T.progressSuggestGoal, tone: .info, glyph: "M4 20V10M10 20V4M16 20v-7M22 20H2") {
+            MfpBanner(T.progressSuggestGoal, tone: .info, glyph: "M4 20V10M10 20V4M16 20v-7M22 20H2", onDismiss: nil) {
                 MfpButton(T.goalsCreate, variant: .outline, size: .small, fullWidth: false) { onCreateGoal(measure) }
                 MfpButton(T.commonNotNow, variant: .text, size: .small, fullWidth: false) { model.suggestionDismissed = true }
             }
@@ -254,7 +257,7 @@ public struct ProgressDetailView: View {
             let v = values[0], step = max(0.6, (v * 0.007 * 10).rounded() / 10)
             return ((v - step)...(v + step), [v + step, v, v - step])
         }
-        var lo = (lo0).rounded(.down) - 1, hi = hi0.rounded(.up)
+        var lo = lo0.rounded(.down) - 1, hi = hi0.rounded(.up) + (target == nil ? 1 : 0)
         if hi - lo > 10 { lo = (lo0 / 10).rounded(.down) * 10; hi = (hi0 / 10).rounded(.up) * 10 }
         let step = (hi - lo) / 3
         return (lo...hi, (0...3).map { hi - Double($0) * step })
@@ -272,7 +275,7 @@ public struct ProgressDetailView: View {
     @ViewBuilder private func chart(_ d: MemberHealth) -> some View {
         let points = model.chartPoints
         let values = points.map(\.value)
-        let target = model.goal?.targetValue
+        let target = points.count > 1 ? model.goal?.targetValue : nil
         let (range, ys) = Self.axis(values, target: target)
         let unit = model.unit
         let digits = measure.measureId == nil ? 0 : 1
@@ -284,7 +287,7 @@ public struct ProgressDetailView: View {
                 ?? T.progressChartLabelNoTarget(measureName, a, GFmt.day(f.date), b, GFmt.day(l.date))
         }()
         MfpProgressChart(title: measureName, trailing: periodLabel(points), values: values, xLabels: xLabels(points),
-                         yLabels: ys.map { GFmt.number($0, min: digits) }, yRange: range, target: target,
+                         yLabels: ys.map { GFmt.fixed($0, digits) }, yRange: range, target: target,
                          targetLabel: target.map { T.progressTargetLine(GFmt.entry($0, measure, unit)) }, label: label)
     }
 

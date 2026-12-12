@@ -131,17 +131,17 @@ public struct AssessmentView: View {
             let torso = ids.filter { catalog.measure($0)?.side == nil }
             let limbs = ids.filter { catalog.measure($0)?.side != nil }
             GroupLabel(T.assessmentGroupTorso)
-            ForEach(torso, id: \.self) { field($0) }
+            FieldsGrid { ForEach(torso, id: \.self) { field($0) } }
             GroupLabel(T.assessmentGroupLimbs)
             let shownLimbs = model.showMore ? limbs : Array(limbs.prefix(max(0, Self.circumferenceFirst - torso.count)))
-            ForEach(shownLimbs, id: \.self) { field($0) }
+            FieldsGrid { ForEach(shownLimbs, id: \.self) { field($0) } }
             let rest = limbs.dropFirst(shownLimbs.count)
             if !rest.isEmpty {
                 MfpButton(T.assessmentMoreMeasures(rest.count, rest.compactMap { catalog.measure($0)?.name(portuguese: T.portuguese).lowercased(with: GFmt.locale) }.joined(separator: ", ")),
                           variant: .text) { model.showMore = true }
             }
         } else {
-            ForEach(model.measureIds, id: \.self) { field($0) }
+            FieldsGrid { ForEach(model.measureIds, id: \.self) { field($0) } }
         }
         DateFieldRow(label: T.assessmentDate, day: Binding(get: { model.date }, set: { if let d = $0 { model.date = d } }),
                      error: model.issues.contains(.futureDate) ? T.progressErrorFutureDate : nil)
@@ -228,6 +228,20 @@ public struct AssessmentView: View {
             MfpDialogAction(T.commonDelete, variant: .danger, busy: model.busy) { Task { if await model.deleteSaved() { deleting = false; onBack() } } },
         ], onDismiss: { deleting = false }) {
             MfpDialogBody(T.assessmentDeleteBody(entries.count, list))
+        }
+    }
+}
+
+/// `sx-fields`: uma coluna; duas a partir de 600 pt, com 16 pt entre os campos.
+struct FieldsGrid<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    var body: some View {
+        if sizeClass == .regular {
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: MfpSpace.s4, alignment: .top), GridItem(.flexible(), alignment: .top)],
+                      alignment: .leading, spacing: MfpSpace.s4) { content() }
+        } else {
+            VStack(alignment: .leading, spacing: MfpSpace.s4) { content() }
         }
     }
 }

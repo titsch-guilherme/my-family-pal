@@ -28,6 +28,9 @@ public struct GoalsListView: View {
     public init(model: GoalsListModel, sectionNav: AnyView, onOpen: @escaping (Goal) -> Void = { _ in }, onCreate: @escaping () -> Void = {},
                 onEdit: @escaping (Goal) -> Void = { _ in }) {
         self.model = model; self.sectionNav = sectionNav; self.onOpen = onOpen; self.onCreate = onCreate; self.onEdit = onEdit
+        let center = MfpSnackbarCenter()
+        if let f = model.session.flash { center.show(MfpSnackbarMessage(flashText(f))); model.session.flash = nil }
+        _snackbar = State(initialValue: center)
     }
 
     private var data: MemberHealth? { model.data }
@@ -49,7 +52,7 @@ public struct GoalsListView: View {
         } dock: {
             if data?.canManage ?? false { GoalsDock(dockTitle) { create() } }
         }
-        .overlay { if let g = model.actionsFor { actionsSheet(g) } }
+        .mfpDialog(item: $model.actionsFor) { g in actionsSheet(g) }
         .mfpSnackbar(snackbar)
         .task { if model.state == .loading { await model.refresh() } }
         .onChange(of: model.session.flash) { _, f in show(f) }
@@ -144,7 +147,7 @@ public struct GoalsListView: View {
             MfpDialog(T.goalsDeleteTitle(g.title), actions: [
                 MfpDialogAction(T.goalsArchive) { model.deleting = nil; Task { _ = await model.archive(g) } },
                 MfpDialogAction(T.commonDelete, variant: .danger, disabled: !model.deleteAck) { model.deleting = nil; Task { _ = await model.delete(g) } },
-            ]) {
+            ], onDismiss: nil) {
                 MfpDialogBody(T.goalsDeleteBody(g.entryCount, GFmt.typeLabel(g).lowercased(with: GFmt.locale)))
                 MfpCheckbox(T.goalsDeleteConfirm(g.entryCount), isOn: $model.deleteAck)
             }

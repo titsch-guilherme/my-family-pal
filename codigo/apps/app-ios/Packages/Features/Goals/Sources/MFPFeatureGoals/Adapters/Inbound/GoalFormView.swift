@@ -61,7 +61,7 @@ public struct GoalFormView: View {
         StepLabel(T.healthStep(model.step.rawValue, 3, names[model.step.rawValue - 1]))
         switch model.step {
         case .type: typeStep
-        case .measure: measureStep
+        case .measure: VStack(alignment: .leading, spacing: 10) { measureStep }
         case .values: valuesStep
         }
     }

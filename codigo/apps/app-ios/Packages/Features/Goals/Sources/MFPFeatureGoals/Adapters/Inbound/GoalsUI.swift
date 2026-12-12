@@ -15,6 +15,11 @@ enum GFmt {
         v.formatted(.number.precision(.fractionLength(min...2)).locale(locale))
     }
 
+    /// Número com casas fixas (rótulos do eixo do gráfico).
+    static func fixed(_ v: Double, _ digits: Int) -> String {
+        v.formatted(.number.precision(.fractionLength(digits)).locale(locale))
+    }
+
     /// Valor de um registro: medidas do catálogo com uma casa ("38,0"), desempenho como veio ("2.000", "33,5").
     static func entryNumber(_ v: Double, _ m: MeasureKey) -> String { number(v, min: m.measureId == nil ? 0 : 1) }
 

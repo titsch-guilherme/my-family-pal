@@ -174,7 +174,7 @@ public final class GoalFormModel: GoalsActionModel {
             measureId = g.measure.measureId
             performanceName = g.measure.performanceName ?? ""
             performanceUnit = g.unit
-            initialText = GoalsFormat.number(g.initialValue)
+            initialText = GoalsFormat.number(g.initialValue, minDecimals: g.measure.measureId == nil ? 0 : 1)
             targetText = GoalsFormat.number(g.targetValue)
             deadline = g.deadline
             title = g.title
@@ -238,7 +238,7 @@ public final class GoalFormModel: GoalsActionModel {
 
     public func next() {
         guard canContinue, let s = Step(rawValue: step.rawValue + 1) else { return }
-        if s == .values, editing == nil, initialText.isEmpty, let m = measure, let l = latest(m) { initialText = GoalsFormat.number(l.value) }
+        if s == .values, editing == nil, initialText.isEmpty, let m = measure, let l = latest(m) { initialText = GoalsFormat.number(l.value, minDecimals: m.measureId == nil ? 0 : 1) }
         step = s
     }
 
@@ -337,7 +337,7 @@ public final class ProgressModel: GoalsActionModel {
 
     public func openEdit(_ e: ProgressEntry) {
         guard data?.canEditEntries == true else { return }
-        form = EntryForm(entry: e, valueText: GoalsFormat.number(e.value), date: e.date, note: e.note ?? "")
+        form = EntryForm(entry: e, valueText: GoalsFormat.number(e.value, minDecimals: e.measure.measureId == nil ? 0 : 1), date: e.date, note: e.note ?? "")
     }
 
     public var formValue: Double? { form.flatMap { GoalsFormat.parse($0.valueText) } }
