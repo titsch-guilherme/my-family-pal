@@ -308,7 +308,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             SessionCase(listOf("RF-SAU-EXECUCAO-009"), "resumo-treino-sem-rede", summary(act = { w -> w.archive.online = false; save() }) { prototypeSummary() }),
             SessionCase(listOf("RF-SAU-EXECUCAO-008"), "resumo-treino-sem-recorde", summary {
                 val s = start(PULL1)
-                clock.advance(4 * 60)
+                clock.advance(58 * 60)
                 s
             }),
         )

@@ -80,16 +80,16 @@ class RfSauExecucao002Test {
     fun `(RF-SAU-EXECUCAO-002) C07 Corrigir série já registrada`() = runTest {
         val w = SessionWorld()
         var s = w.sessions.goTo(w.start(PULL1), pullover)
-        s = w.sessions.edit(s, pullover, 0, 14, 14.0)
+        s = w.sessions.edit(s, pullover, 0, 12, 30.0)
         s = w.sessions.log(s, pullover, 0)
-        assertTrue(s.exercises[pullover].sets[0].record, "14 reps beat the 12 of before")
+        assertTrue(s.exercises[pullover].sets[0].record, "30 kg beats every pullover before")
         val before = SessionRules.summary(s, w.clock.instant())
-        s = w.sessions.correct(s, pullover, 0, 12, 16.0)
+        s = w.sessions.correct(s, pullover, 0, 12, 32.0)
         val after = SessionRules.summary(s, w.clock.instant())
-        assertEquals(16.0 * 12 * 2, after.volumeKg, "volume recalculated")
+        assertEquals(32.0 * 12 * 2, after.volumeKg, "volume recalculated")
         assertTrue(after.volumeKg != before.volumeKg)
-        assertTrue(s.exercises[pullover].sets[0].record, "16 kg is now the heaviest: still a record, by load")
-        s = w.sessions.correct(s, pullover, 0, 10, 12.0)
+        assertTrue(s.exercises[pullover].sets[0].record, "32 kg: still a record, by load")
+        s = w.sessions.correct(s, pullover, 0, 8, 10.0)
         assertFalse(s.exercises[pullover].sets[0].record, "records recalculated")
     }
 }

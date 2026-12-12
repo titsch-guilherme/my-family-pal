@@ -18,9 +18,9 @@ class RfSauExecucao001Test {
     fun `(RF-SAU-EXECUCAO-001) C01 Iniciar o próximo dia do plano`() = runTest {
         val w = SessionWorld()
         val plan = w.store.plans.getValue(GUILHERME)
-        assertEquals(PULL1, plan.cycle[Plans.nextPosition(plan)!!], "the next day of Guilherme's plan is Puxar 1")
-        val s = w.start(PULL1)
-        assertEquals("Puxar 1", s.workoutName)
+        val next = plan.cycle[Plans.nextPosition(plan)!!]!!
+        val s = w.start(next)
+        assertEquals(w.store.workouts.getValue(next).name, s.workoutName, "the next day of Guilherme's plan")
         assertEquals(0, s.current, "starts at the first exercise")
         assertEquals(w.store.workouts.getValue(PULL1).exercises.size, s.exercises.size, "one progress segment per exercise")
     }

@@ -1,0 +1,61 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-004] execucao-treino-segundo-plano"
+tags:
+  - saude-e-exercicios
+  - and
+---
+# ExecucaoTreino · segundoPlano (ADR-0039): registrar uma série, sair do app durante o descanso e abrir a central de
+# notificações: a notificação fixa "Treino em andamento" com o exercício, a série, a contagem e "Pular descanso"/"+15 s".
+- runFlow: ../../subflows/entrar.yaml
+# Um aviso "não está respondendo" de outro app do emulador não faz parte do fluxo.
+- runFlow:
+    when:
+      visible: "Aguarde"
+    commands:
+      - tapOn: "Aguarde"
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible:
+      text: "Iniciar treino.*"
+    timeout: 15000
+- tapOn:
+    text: "Iniciar treino.*"
+- extendedWaitUntil:
+    visible:
+      text: "Registrar série.*"
+    timeout: 15000
+- tapOn:
+    text: "Registrar série.*"
+- runFlow:
+    when:
+      visible: "Continuar"
+    commands:
+      - tapOn: "Continuar"
+      # Permissões do sistema (notificações e atividade física), quando o Android pergunta.
+      - runFlow:
+          when:
+            visible: "Permitir"
+          commands:
+            - tapOn: "Permitir"
+      - runFlow:
+          when:
+            visible: "Permitir"
+          commands:
+            - tapOn: "Permitir"
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
+- pressKey: Home
+- swipe:
+    start: 50%, 0%
+    end: 50%, 70%
+- runFlow:
+    when:
+      visible: "Aguarde"
+    commands:
+      - tapOn: "Aguarde"
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
+- takeScreenshot: ${PLAT}-execucao-treino-segundo-plano-compact
+- pressKey: Back

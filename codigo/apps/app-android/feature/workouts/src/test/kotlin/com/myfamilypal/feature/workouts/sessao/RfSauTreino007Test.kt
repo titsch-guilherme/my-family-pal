@@ -32,7 +32,7 @@ class RfSauTreino007Test {
         s = w.sessions.edit(s, 3, 0, 12, 16.0)
         s = w.logAll(s, 3)
         w.sessions.save(s).ok()
-        assertEquals(16.0, w.archive.saved.values.single().exercises[3].sets[0].loadKg, "the actual loads")
+        assertEquals(16.0, w.archive.saved.values.single().exercises.first { it.item.exerciseId == "dumbbell-pullover" }.sets[0].loadKg, "the actual loads")
         assertTrue(w.store.workouts.getValue(PULL1).exercises[3].sets.none { it.loadKg == 16.0 }, "the workout does not change")
         assertEquals(16.0, w.store.history[GUILHERME to "dumbbell-pullover"]!!.last().sets[0].loadKg, "in the history")
     }

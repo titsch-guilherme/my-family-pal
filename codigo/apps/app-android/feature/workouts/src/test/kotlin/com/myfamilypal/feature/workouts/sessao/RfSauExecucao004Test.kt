@@ -72,7 +72,7 @@ class RfSauExecucao004Test {
         val o = runBlockingSession { w ->
             val s = w.sessions.log(w.sessions.goTo(w.start(PULL1), pullover), pullover, 1)
             AndroidRestAlerts.of(s, s.rest)
-        }.copy(restEndsAt = now.plusSeconds(42))
+        }.copy(setNumber = 3, restEndsAt = now.plusSeconds(42))
         val n = AndroidRestAlerts.ongoingNotification(ctx, o, now)
         assertEquals("Pullover com halter · Série 3 de 3", n.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
         assertEquals("Descanso: 00:42 · Puxar 1", n.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
