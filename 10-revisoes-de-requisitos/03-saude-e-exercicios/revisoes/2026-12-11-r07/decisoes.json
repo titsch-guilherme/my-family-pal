@@ -1,0 +1,83 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-11-r07",
+  "gerado_em": "2026-12-11T22:27:28",
+  "exportado_em": "2026-12-12T03:31:12.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread: \"Todos aprovados\" (2026-12-12 00:31, horário de Brasília). Arquivo montado a partir de itens.json porque a aprovação veio por mensagem, não pela exportação.",
+  "itens": {
+    "RF:RF-SAU-EXERCICIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9cad1a2db69811fb",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-001",
+      "titulo": "Buscar e filtrar exercícios da biblioteca"
+    },
+    "RF:RF-SAU-EXERCICIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4676a530b5f4d9a4",
+      "tipo": "RF",
+      "id": "RF-SAU-EXERCICIO-004",
+      "titulo": "Editar e excluir exercício personalizado"
+    },
+    "CAP:exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c9d2d1377bd87145",
+      "tipo": "CAP",
+      "id": "CAP-SAU-EXERCICIO",
+      "titulo": "exercicios"
+    },
+    "TELA:saude-e-exercicios/BibliotecaExercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "226358cf93760add",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/BibliotecaExercicios",
+      "titulo": "Biblioteca de exercícios"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d9a164d5793388d2",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino"
+    },
+    "TELA:saude-e-exercicios/Progresso": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ad7d49eaf62ae1c0",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Progresso",
+      "titulo": "Progresso e medidas"
+    },
+    "TELA:saude-e-exercicios/ResumoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "80f302004947ae8d",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ResumoTreino",
+      "titulo": "Resumo do treino concluído"
+    },
+    "TELA:saude-e-exercicios/TreinosPlano": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2ef981271da63617",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/TreinosPlano",
+      "titulo": "Treinos: plano e dias"
+    },
+    "FLUXO:saude-e-exercicios/02-fazer-treino-guiado": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b75e6d900e4aae70",
+      "tipo": "FLUXO",
+      "id": "saude-e-exercicios/02-fazer-treino-guiado",
+      "titulo": "Fluxo 02. Fazer um treino guiado"
+    }
+  }
+}

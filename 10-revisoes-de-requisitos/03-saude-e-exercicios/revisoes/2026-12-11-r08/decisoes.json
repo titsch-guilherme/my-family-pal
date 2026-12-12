@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-11-r08",
+  "gerado_em": "2026-12-11T22:31:41",
+  "exportado_em": "2026-12-12T03:32:25.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread: \"Aprovado\" (2026-12-12 00:32, horário de Brasília). Arquivo montado a partir de itens.json porque a aprovação veio por mensagem.",
+  "itens": {
+    "FLUXO:saude-e-exercicios/01-montar-plano": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4255142c4160cce7",
+      "tipo": "FLUXO",
+      "id": "saude-e-exercicios/01-montar-plano",
+      "titulo": "Fluxo 01. Montar o plano de treino"
+    }
+  }
+}

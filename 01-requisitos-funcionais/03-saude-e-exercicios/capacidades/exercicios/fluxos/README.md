@@ -22,7 +22,7 @@ atualizado: 2026-12-09
 
 **Alternativos**
 - A1 — toca no nome em vez de marcar: abre o detalhe (ilustração, músculos, passos, último registro) com "Adicionar ao treino".
-- A2 — nada encontrado: "Criar exercício personalizado" com o nome preenchido; ao salvar, volta marcado.
+- A2 — nada encontrado: "Criar exercício da família" com o nome preenchido; ao salvar, volta marcado.
 - A3 — em "Trocar", a lista começa pela seção "Mesmos músculos" (`RN-SAU-TREINO-014`).
 
 **Erros**

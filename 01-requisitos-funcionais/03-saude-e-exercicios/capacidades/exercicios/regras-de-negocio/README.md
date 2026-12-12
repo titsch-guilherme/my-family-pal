@@ -27,7 +27,7 @@ Histórico e recordes são dado de saúde (e de dependente): `02-requisitos-nao-
 
 | Situação | Mensagem (sugerida) |
 |---|---|
-| Busca vazia | "Nenhum exercício com esse nome." + "Criar exercício personalizado" |
+| Busca vazia | "Nenhum exercício com esse nome." + "Criar exercício da família" |
 | Aviso no detalhe | "Este app não substitui orientação de um profissional de educação física." |
 | Exclusão em uso | "Ele sai de {n} treinos. As sessões já registradas ficam." |
 | 1RM | "1RM estimado: {valor}" |
