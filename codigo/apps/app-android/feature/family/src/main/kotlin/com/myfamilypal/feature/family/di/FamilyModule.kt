@@ -38,6 +38,10 @@ object FamilyModule {
                     it.currentUserId = "u-nova"
                 },
             )
+            // Persona simulada "dependente" (E2E, RF-APP-NAV-008): a Lia entra com a conta vinculada de dependente.
+            flags.isEnabled(PERSONA_DEPENDENTE) -> FakeFamilyGateway(
+                FakeFamilyGateway.FakeState.seed(FakeFamilyGateway.FakeState.prototypeClock()).also { it.signInAsLinkedDependent() },
+            )
             // O relógio dos protótipos (8 de dezembro de 2026), como no iOS: as datas dos convites batem com o MembroPendente.
             else -> FakeFamilyGateway(FakeFamilyGateway.FakeState.seed(FakeFamilyGateway.FakeState.prototypeClock()))
         }
@@ -63,4 +67,5 @@ object FamilyModule {
 
     const val FAKE_ADAPTERS = "dev.fakeAdapters"
     const val PERSONA_NOVA = "dev.persona.nova"
+    const val PERSONA_DEPENDENTE = "dev.persona.dependente"
 }

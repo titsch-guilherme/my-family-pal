@@ -15,12 +15,13 @@ const FamilyContext = createContext<FamilyUseCases | null>(null);
 let fake: FamilyGateway | undefined;
 const PERSONA_KEY = 'mfp.dev-fake.persona';
 
-/** `?persona=nova` on any page picks the dev persona for the tab (sessionStorage), as PERSONA_NOVA on Android. */
+/** `?persona=nova` (or `dependente`) on any page picks the dev persona for the tab (sessionStorage), as PERSONA_NOVA on Android. */
 function devPersona(): FakePersona {
   try {
     const asked = new URLSearchParams(globalThis.location?.search ?? '').get('persona');
-    if (asked === 'nova' || asked === 'admin') sessionStorage.setItem(PERSONA_KEY, asked);
-    return sessionStorage.getItem(PERSONA_KEY) === 'nova' ? 'nova' : 'admin';
+    if (asked === 'nova' || asked === 'admin' || asked === 'dependente') sessionStorage.setItem(PERSONA_KEY, asked);
+    const saved = sessionStorage.getItem(PERSONA_KEY);
+    return saved === 'nova' || saved === 'dependente' ? saved : 'admin';
   } catch {
     return 'admin';
   }

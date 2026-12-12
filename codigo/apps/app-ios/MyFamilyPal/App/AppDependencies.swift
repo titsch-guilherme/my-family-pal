@@ -44,7 +44,7 @@ final class AppDependencies {
     /// abre no Safari, porque o domínio do ambiente não é verificado (ADR-0044).
     private let launchLink: URL?
 
-    init(config: AppConfig, session inner: any SessionProvider, useFakes: Bool, persona: String = "admin", launchLink: URL? = nil) {
+    init(config: AppConfig, session inner: any SessionProvider, useFakes: Bool, persona: String = "admin", launchLink: URL? = nil, offline: Bool = false) {
         let router = AppRouter()
         // Último estado de cada tela no aparelho (SwiftData, ADR-0038; RF-APP-DADOS-001); apagado ao sair da conta.
         let cache: any CacheStore = (try? SwiftDataCacheStore.make()) ?? InMemoryCacheStore()
@@ -61,7 +61,10 @@ final class AppDependencies {
         self.apiClient = APIClient(baseURL: config.baseURL, middlewares: .standard(session: session))
 
         let environment = config.environment
-        let data = FamilyDataEnvironment(connectivity: SystemConnectivity(), cache: cache)
+        // `mfp.offline` (só com os adaptadores em memória): o app abre sem conexão, como no modo avião (RF-APP-DADOS-003/-004);
+        // o simulador não tem como cortar a rede pelo Maestro.
+        let connectivity: any ConnectivityMonitor = offline ? FixedConnectivity(online: false) : SystemConnectivity()
+        let data = FamilyDataEnvironment(connectivity: connectivity, cache: cache)
         account = useFakes ? .fake(session: session, environment: environment, persona: persona) : AccountModule(client: apiClient, session: session, environment: environment)
         family = useFakes ? .fake(session: session, environment: environment, persona: persona, data: data) : FamilyModule(client: apiClient, session: session, environment: environment, data: data)
         home = HomeModule()
@@ -82,7 +85,8 @@ final class AppDependencies {
         guard !useFakes, let domain = URL(string: info("MFPAuthDomain")), domain.host() != nil else {
             return AppDependencies(config: config, session: InMemorySessionProvider(defaultsKey: "mfp.session.user"), useFakes: true,
                                    persona: useFakes ? launchArgument("mfp.persona") ?? "admin" : "admin",
-                                   launchLink: useFakes ? launchArgument("mfp.link").flatMap { URL(string: $0) } : nil)
+                                   launchLink: useFakes ? launchArgument("mfp.link").flatMap { URL(string: $0) } : nil,
+                                   offline: useFakes && launchArgument("mfp.offline") == "1")
         }
         let cognito = CognitoConfig(domain: domain, clientId: info("MFPAuthClientId"), redirectURI: info("MFPAuthRedirectURI"))
         let session = CognitoSessionProvider(config: cognito, endpoint: HTTPTokenEndpoint(config: cognito),
@@ -92,7 +96,7 @@ final class AppDependencies {
     }
 
     /// Argumentos de lançamento dos testes E2E (Maestro, ADR-0044), lidos só com os adaptadores em memória:
-    /// `mfp.persona` (`admin` ou `nova`) e `mfp.link` (link de convite). Aceita `-chave valor`, `chave=valor` e `chave valor`.
+    /// `mfp.persona` (`admin`, `nova` ou `dependente`), `mfp.link` (link de convite) e `mfp.offline` (`1`: sem conexão). Aceita `-chave valor`, `chave=valor` e `chave valor`.
     static func launchArgument(_ key: String, arguments: [String] = ProcessInfo.processInfo.arguments) -> String? {
         for (i, arg) in arguments.enumerated() {
             let bare = arg.hasPrefix("-") ? String(arg.drop { $0 == "-" }) : arg

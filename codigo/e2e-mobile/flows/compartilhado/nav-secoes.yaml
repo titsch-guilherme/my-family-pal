@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+name: "[RF-APP-NAV-007] nav-secoes"
+tags:
+  - compartilhado
+  - and
+  - ios
+---
+# Saúde com as seções Treinos, Objetivos e Medidas no topo · tela NavegacaoPrincipal · estado secoes
+- runFlow: ../../subflows/entrar.yaml
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 20000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Objetivos"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-nav-secoes-compact

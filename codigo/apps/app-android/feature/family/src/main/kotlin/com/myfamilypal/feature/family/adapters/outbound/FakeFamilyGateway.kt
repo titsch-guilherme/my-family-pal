@@ -34,6 +34,13 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
     class FakeState(val users: MutableMap<String, FakeUser>, val families: MutableMap<String, FakeFamily>, var currentUserId: String, var now: () -> Instant) {
         var recentSignIn = true
 
+        /** A Lia com a conta vinculada de dependente (RF-IDF-MEMBRO-005) é quem está no app. */
+        fun signInAsLinkedDependent() {
+            users["u-lia"] = FakeUser("u-lia", "Lia Silva", "lia@example.test", "f-1")
+            families.getValue("f-1").members.first { it.memberId == "m-lia1" }.userId = "u-lia"
+            currentUserId = "u-lia"
+        }
+
         companion object {
             /** Família de Guilherme: Guilherme (admin, logado), Marina, Pedro (pendente), Ana (expirado), Lia (dependente). */
             fun seed(now: () -> Instant = { Instant.now() }): FakeState {

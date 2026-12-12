@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: "[RF-APP-DADOS-003][RF-APP-DADOS-004] dados-sem-conexao-ios"
+tags:
+  - compartilhado
+  - ios
+---
+# Sem conexão no iOS: a Família abre com o que ficou guardado e o aviso com a hora dos dados · tela DadosEConexao · estado semConexao
+# O simulador não corta a rede pelo Maestro: o app reabre (sem limpar) com `mfp.offline` (só nos adaptadores simulados).
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- stopApp
+- launchApp:
+    appId: ${APP_ID}
+    clearState: false
+    arguments:
+      mfp.persona: admin
+      mfp.offline: "1"
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 20000
+- tapOn: "Família"
+- extendedWaitUntil:
+    visible: "Sem conexão.*"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-dados-sem-conexao-compact

@@ -197,6 +197,123 @@
         ]
       },
       "como_chegar": "Abrir Família, desligar a rede (modo avião)"
+    },
+    {
+      "id": "nav-selo",
+      "tela": "NavegacaoPrincipal",
+      "estado": "selo",
+      "rfs": [
+        "RF-APP-NAV-006"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Ana"
+          },
+          {
+            "clicar": "Início"
+          },
+          {
+            "pausa": 600
+          }
+        ]
+      },
+      "como_chegar": "Abrir Família como administrador (o convite da Ana expirou) e voltar ao Início"
+    },
+    {
+      "id": "nav-secoes",
+      "tela": "NavegacaoPrincipal",
+      "estado": "secoes",
+      "rfs": [
+        "RF-APP-NAV-007"
+      ],
+      "criterios": [],
+      "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Tocar em Saúde"
+    },
+    {
+      "id": "nav-dependente",
+      "tela": "NavegacaoPrincipal",
+      "estado": "dependente",
+      "rfs": [
+        "RF-APP-NAV-008"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family?persona=dependente",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          }
+        ]
+      },
+      "como_chegar": "Entrar como a Lia (persona dependente dos adaptadores simulados) e tocar em Família"
+    },
+    {
+      "id": "dados-atualizado",
+      "tela": "DadosEConexao",
+      "estado": "atualizado",
+      "rfs": [
+        "RF-APP-DADOS-002"
+      ],
+      "criterios": [],
+      "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "pausa": 600
+          }
+        ]
+      },
+      "como_chegar": "Família → puxar a lista para baixo no topo"
     }
   ]
 }

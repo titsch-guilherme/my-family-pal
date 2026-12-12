@@ -109,14 +109,23 @@ export function createFakeState(now: () => Date = () => new Date()): FakeState {
   return { users, families: new Map([[family.familyId, family]]), currentUserId: 'u-guilherme', now };
 }
 
-/** Persona of the dev fake: `admin` (the seed above) or `nova` (Guilherme signed in, no family yet: CriarFamilia). */
-export type FakePersona = 'admin' | 'nova';
+/**
+ * Persona of the dev fake: `admin` (the seed above), `nova` (Guilherme signed in, no family yet: CriarFamilia) or
+ * `dependente` (Lia signed in with her linked dependent account, RF-APP-NAV-008).
+ */
+export type FakePersona = 'admin' | 'nova' | 'dependente';
 
 export function createFakeStateFor(persona: FakePersona, now: () => Date = () => new Date()): FakeState {
   const state = createFakeState(now);
   if (persona === 'nova') {
     state.families.clear();
     for (const [id, user] of state.users) state.users.set(id, { ...user, familyId: undefined });
+  }
+  if (persona === 'dependente') {
+    state.users.set('u-lia', { userId: 'u-lia', name: 'Lia Silva', email: 'lia@exemplo.com', familyId: 'f-1' });
+    const lia = state.families.get('f-1')?.members.find((m) => m.memberId === 'm-lia1');
+    if (lia) lia.userId = 'u-lia';
+    state.currentUserId = 'u-lia';
   }
   return state;
 }

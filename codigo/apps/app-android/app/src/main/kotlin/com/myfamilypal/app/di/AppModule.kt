@@ -37,7 +37,11 @@ object AppModule {
     fun provideFeatureFlags(): FeatureFlags = StaticFeatureFlags(
         // Debug do ambiente dev roda com os adaptadores em memória (o mesmo seed do web-app), sem serviço.
         // A persona simulada (argumento de lançamento `mfp.persona`, ADR-0044) só vale com os adaptadores em memória.
-        mapOf(FAKE_ADAPTERS to useFakes, PERSONA_NOVA to (useFakes && DevLaunch.persona == "nova")),
+        mapOf(
+            FAKE_ADAPTERS to useFakes,
+            PERSONA_NOVA to (useFakes && DevLaunch.persona == "nova"),
+            PERSONA_DEPENDENTE to (useFakes && DevLaunch.persona == "dependente"),
+        ),
     )
 
     /** Sessão: em memória com os adaptadores falsos; senão o Cognito do ambiente (ADR-0015). */
@@ -58,11 +62,12 @@ object AppModule {
 
     const val FAKE_ADAPTERS = "dev.fakeAdapters"
     const val PERSONA_NOVA = "dev.persona.nova"
+    const val PERSONA_DEPENDENTE = "dev.persona.dependente"
 }
 
 /**
- * Opções de lançamento dos testes E2E (Maestro, ADR-0044): `mfp.persona` = `admin` (padrão) ou `nova` (conta sem
- * termos aceitos e sem família). Lida pela [com.myfamilypal.app.MainActivity] só em debug, antes do Hilt criar os
+ * Opções de lançamento dos testes E2E (Maestro, ADR-0044): `mfp.persona` = `admin` (padrão), `nova` (conta sem
+ * termos aceitos e sem família) ou `dependente` (a Lia, com a conta vinculada de dependente, RF-APP-NAV-008). Lida pela [com.myfamilypal.app.MainActivity] só em debug, antes do Hilt criar os
  * adaptadores; em release e fora dos adaptadores simulados não tem efeito.
  */
 object DevLaunch {
