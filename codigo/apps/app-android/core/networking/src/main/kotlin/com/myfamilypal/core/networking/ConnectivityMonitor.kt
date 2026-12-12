@@ -49,7 +49,9 @@ class AndroidConnectivityMonitor(context: Context) : ConnectivityMonitor {
                 override fun onLost(network: Network) {
                     synchronized(networks) {
                         networks -= network
-                        state.value = networks.isNotEmpty() || currentlyOnline()
+                        // Só o conjunto de redes vivas: na hora do `onLost` o `activeNetwork` ainda pode ser a rede que
+                        // caiu (modo avião), e o app ficaria "online" sem rede.
+                        state.value = networks.isNotEmpty()
                     }
                 }
             },

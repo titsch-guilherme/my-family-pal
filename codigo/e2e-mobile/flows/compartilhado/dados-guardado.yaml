@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+name: "[RF-APP-DADOS-001] dados-guardado"
+tags:
+  - compartilhado
+  - and
+  - ios
+---
+# Abrir Família de novo, com conexão: mostra o guardado e atualiza por trás · tela DadosEConexao · estado guardado
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Início"
+- tapOn: "Família"
+- extendedWaitUntil:
+    visible: "Adicionar membro"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-dados-guardado-compact

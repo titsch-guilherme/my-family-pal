@@ -2,11 +2,69 @@
   "modulo": "00-compartilhado",
   "capturas": [
     {
+      "arquivo": "web-dados-guardado-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
+      "roteiro": "dados-guardado",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "909c0fbc",
+      "capturado_em": "2026-12-12T01:03:14",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-dados-guardado-large.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [],
+      "tamanho": "large",
+      "tema": "claro",
+      "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
+      "roteiro": "dados-guardado",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "909c0fbc",
+      "capturado_em": "2026-12-12T01:03:15",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-dados-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "DadosEConexao",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
+      "roteiro": "dados-sem-conexao",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "909c0fbc",
+      "capturado_em": "2026-12-12T01:03:19",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-nav-barra-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
-      "tela": "Familia",
-      "estado": "admin",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
       "rfs": [
         "RF-APP-NAV-001",
         "RF-APP-NAV-002",
@@ -17,17 +75,17 @@
       "tema": "claro",
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
-      "sha": "d22139a7",
-      "capturado_em": "2026-12-11T21:35:13",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "909c0fbc",
+      "capturado_em": "2026-12-12T01:02:59",
       "origem": "playwright"
     },
     {
       "arquivo": "web-nav-gaveta-expanded.png",
       "tipo": "imagem",
       "plataforma": "web",
-      "tela": "Familia",
-      "estado": "admin",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
       "rfs": [
         "RF-APP-NAV-001",
         "RF-APP-NAV-002",
@@ -38,17 +96,17 @@
       "tema": "claro",
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
-      "sha": "d22139a7",
-      "capturado_em": "2026-12-11T21:35:17",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "909c0fbc",
+      "capturado_em": "2026-12-12T01:03:02",
       "origem": "playwright"
     },
     {
       "arquivo": "web-nav-gaveta-large.png",
       "tipo": "imagem",
       "plataforma": "web",
-      "tela": "Familia",
-      "estado": "admin",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
       "rfs": [
         "RF-APP-NAV-001",
         "RF-APP-NAV-002",
@@ -59,17 +117,74 @@
       "tema": "claro",
       "descricao": "Gaveta em tela larga",
       "roteiro": "nav-gaveta",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
-      "sha": "d22139a7",
-      "capturado_em": "2026-12-11T21:35:19",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "909c0fbc",
+      "capturado_em": "2026-12-12T01:03:04",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-mais-personalizar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "NavegacaoPrincipal",
+      "estado": "perfilPreferencias",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
+      "roteiro": "nav-mais-personalizar",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "909c0fbc",
+      "capturado_em": "2026-12-12T01:03:12",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-personalizar-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "roteiro": "nav-personalizar",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "909c0fbc",
+      "capturado_em": "2026-12-12T01:03:08",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-nav-personalizar-expanded.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "tamanho": "expanded",
+      "tema": "claro",
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "roteiro": "nav-personalizar",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "909c0fbc",
+      "capturado_em": "2026-12-12T01:03:10",
       "origem": "playwright"
     },
     {
       "arquivo": "web-nav-rail-medium.png",
       "tipo": "imagem",
       "plataforma": "web",
-      "tela": "Familia",
-      "estado": "admin",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
       "rfs": [
         "RF-APP-NAV-001",
         "RF-APP-NAV-002",
@@ -80,17 +195,17 @@
       "tema": "claro",
       "descricao": "Rail na largura média (foldable, tablet em retrato)",
       "roteiro": "nav-rail",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
-      "sha": "d22139a7",
-      "capturado_em": "2026-12-11T21:35:15",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "909c0fbc",
+      "capturado_em": "2026-12-12T01:03:00",
       "origem": "playwright"
     },
     {
       "arquivo": "web-nav-tela-interna-compact.png",
       "tipo": "imagem",
       "plataforma": "web",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
       "rfs": [
         "RF-APP-NAV-005"
       ],
@@ -99,49 +214,11 @@
       "tema": "claro",
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
-      "sha": "d22139a7",
-      "capturado_em": "2026-12-11T21:35:21",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-nav-personalizar-compact.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "PersonalizarNavegacao",
-      "estado": "padrao",
-      "rfs": [
-        "RF-APP-NAV-010"
-      ],
-      "criterios": [],
-      "tamanho": "compact",
-      "tema": "claro",
-      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
-      "roteiro": "nav-personalizar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
-      "sha": "d22139a7",
-      "capturado_em": "2026-12-11T21:35:23",
-      "origem": "playwright"
-    },
-    {
-      "arquivo": "web-nav-personalizar-expanded.png",
-      "tipo": "imagem",
-      "plataforma": "web",
-      "tela": "PersonalizarNavegacao",
-      "estado": "padrao",
-      "rfs": [
-        "RF-APP-NAV-010"
-      ],
-      "criterios": [],
-      "tamanho": "expanded",
-      "tema": "claro",
-      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
-      "roteiro": "nav-personalizar",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 28456)",
-      "sha": "d22139a7",
-      "capturado_em": "2026-12-11T21:35:25",
+      "dados": "adaptadores simulados · localhost:3450: servidor desta worktree (pid 86033)",
+      "sha": "909c0fbc",
+      "capturado_em": "2026-12-12T01:03:06",
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-11T21:35:25"
+  "atualizado": "2026-12-12T01:03:19"
 }

@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+name: "[RF-APP-NAV-005] nav-tela-interna"
+tags:
+  - compartilhado
+  - and
+  - ios
+---
+# Tela interna no celular: sem a barra, com Voltar · tela NavegacaoPrincipal · estado telaInterna
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Marina"
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-nav-tela-interna-compact

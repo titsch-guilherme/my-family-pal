@@ -1,7 +1,7 @@
 {
   "descricao": "Suítes que provam o módulo 00-compartilhado (navegação principal e dados e conexão). Mesmo formato da config.json do módulo 01. `modulo_design`: as capturas são comparadas com os protótipos próprios do módulo (compartilhado/NavegacaoPrincipal e compartilhado/DadosEConexao, aprovados na r05, DEC-031).",
   "aderencia_minima": 0.95,
-  "modulo_design": "identidade-e-familia",
+  "modulo_design": "compartilhado",
   "suites": [
     {
       "componente": "web-app",
@@ -53,6 +53,30 @@
       "requer": "xcrun",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-android",
+      "nome": "maestro",
+      "pasta": "codigo/e2e-mobile",
+      "requer": "maestro",
+      "comando": "adb=${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb; $adb ${MFP_ANDROID_DEVICE:+-s $MFP_ANDROID_DEVICE} shell pm set-app-links-user-selection --user 0 --package com.myfamilypal.app.dev true dev.my-family-pal.com || true; MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_ANDROID_DEVICE:+--device $MFP_ANDROID_DEVICE} --platform android test flows/compartilhado --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=and --include-tags=and --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "and",
+        "origem": "maestro"
+      }
+    },
+    {
+      "componente": "app-ios",
+      "nome": "maestro",
+      "pasta": "codigo/e2e-mobile",
+      "requer": "maestro",
+      "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_IOS_DEVICE:+--device $MFP_IOS_DEVICE} --platform ios test flows/compartilhado --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=ios --include-tags=ios --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "ios",
+        "origem": "maestro"
+      }
     }
   ],
   "adiamentos": [
