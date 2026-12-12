@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-12T16:14:15",
+  "atualizado": "2026-12-12T16:47:07",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -717,14 +717,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "10c643056215f35a"
+        },
+        {
+          "rodada": "2026-12-12-r07",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fe4b6a2fc67646e2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r06",
+      "rodada": "2026-12-12-r07",
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "10c643056215f35a"
+      "hash": "fe4b6a2fc67646e2"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",
@@ -781,14 +789,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "187cde7f9da6a663"
+        },
+        {
+          "rodada": "2026-12-12-r07",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6c0eaae22aa11020"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r06",
+      "rodada": "2026-12-12-r07",
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "187cde7f9da6a663",
+      "hash": "6c0eaae22aa11020",
       "rfs_hash": {
         "RF-APP-NAV-001": "2f46711022f9d392",
         "RF-APP-NAV-002": "8c968d5858787216",
@@ -872,7 +888,15 @@
       "rodada": "2026-12-12-r07",
       "gerada_em": "2026-12-12T16:14:15",
       "itens": 51,
-      "registrada_em": null
+      "registrada_em": "2026-12-12T16:47:07",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-12T16:47:07",
+        "confirmado_por": "Guilherme, thread 'Auditar desenvolvimento do 00-compartilhado': 'Aprovado' (2026-12-12 21:37 UTC), resposta ao pedido de aprovação da r07"
+      }
     }
   ],
   "auditorias": [
