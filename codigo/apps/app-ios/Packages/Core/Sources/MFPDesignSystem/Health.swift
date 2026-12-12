@@ -96,7 +96,8 @@ public struct MfpContainedSheet<Content: View>: View {
         ZStack(alignment: .bottom) {
             MfpColor.scrim.ignoresSafeArea().onTapGesture(perform: onDismiss).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 0) {
-                Capsule().fill(MfpColor.borderStrong).frame(width: 36, height: 4).frame(maxWidth: .infinity).padding(.top, 8)
+                Capsule().fill(MfpColor.borderStrong).frame(width: 36, height: 4).frame(maxWidth: .infinity)
+                    .padding(.top, closeLabel == nil ? 8 : 12)  // mfp-sheet: 8 de respiro + 4 de margem da alça
                 if let title, let closeLabel {
                     // mfp-sheet__header: título (flex 1) e Fechar, gap 8; 20 pt de respiro nas laterais.
                     HStack(spacing: MfpSpace.s2) {
@@ -105,7 +106,7 @@ public struct MfpContainedSheet<Content: View>: View {
                             .accessibilityAddTraits(.isHeader)
                         MfpIconButton(closeLabel, glyph: MfpGlyph.close, action: onDismiss)
                     }
-                    .padding(.horizontal, MfpSpace.s5).padding(.top, 20).padding(.bottom, MfpSpace.s2)  // alça a 12, cabeçalho a 32, gap 16
+                    .padding(.horizontal, MfpSpace.s5).padding(.top, 20).padding(.bottom, MfpSpace.s2)  // alça a 12, cabeçalho a 36, gap 16
                 } else if let title {
                     Text(title).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary)  // mfp-sheet__title: h3 (20)
                         .padding(.horizontal, MfpSpace.s6).padding(.top, MfpSpace.s4).padding(.bottom, MfpSpace.s2)
@@ -471,21 +472,31 @@ public struct MfpStatGroup: View {
     let columns: Int
     public init(_ stats: [Stat], columns: Int = 2) { self.stats = stats; self.columns = columns }
     public var body: some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3), count: columns), spacing: MfpSpace.s3) {
-            ForEach(stats) { s in
+        // Grade de linhas da mesma altura (como o `dl` em grid): cada stat estica até a mais alta da linha, conteúdo no topo.
+        let rows = stride(from: 0, to: stats.count, by: max(columns, 1)).map { Array(stats[$0..<min($0 + columns, stats.count)]) }
+        Grid(horizontalSpacing: MfpSpace.s3, verticalSpacing: MfpSpace.s3) {
+            ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
+                GridRow {
+                    ForEach(row) { s in tile(s) }
+                    ForEach(0..<(columns - row.count), id: \.self) { _ in Color.clear.gridCellUnsizedAxes(.vertical) }
+                }
+            }
+        }
+    }
+
+    private func tile(_ s: Stat) -> some View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(s.label).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(s.accent ? MfpColor.accentFg : MfpColor.textSecondary)
                     Text(s.value).font(MfpFont.serif(22, .title2)).monospacedDigit().foregroundStyle(s.accent ? MfpColor.accentFg : MfpColor.textPrimary)
                     if let meta = s.meta {
-                        Text(meta).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary).padding(.top, 2)
+                        // margin 2 com linha de 1.3; o valor em Fraunces já traz respiro embaixo.
+                        Text(meta).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary).padding(.top, -2)
                     }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 .padding(MfpSpace.s3)
                 .background(s.accent ? MfpColor.accentBg : MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
                 .accessibilityElement(children: .combine)
-            }
-        }
     }
 }
 

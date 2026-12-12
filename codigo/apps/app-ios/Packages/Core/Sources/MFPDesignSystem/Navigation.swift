@@ -223,7 +223,9 @@ public struct MfpTopBar<Actions: View>: View {
                     .accessibilityAddTraits(.isHeader)
                 if let subtitle { Text(subtitle).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary).padding(.top, 2) }
             }
-            Spacer(minLength: 0)
+            // O bloco do título ocupa o que sobra (um Spacer ao lado disputaria a largura e quebraria títulos que cabem).
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .layoutPriority(1)
             // Sem ações, o título usa a largura toda (sem o vão do HStack vazio).
             if Actions.self != EmptyView.self { HStack(spacing: MfpSpace.s1) { actions } }
         }
