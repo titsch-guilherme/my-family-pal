@@ -3,12 +3,12 @@ id: CODIGO-SERVICOS-SERVICOS-CQRS-SERVICO-SAUDE
 status: proposto
 deriva_de: [04-componentes/servicos-cqrs/servico-saude, ADR-0030, ADR-0033]
 afeta: [servico-saude]
-atualizado: 2026-12-07
+atualizado: 2026-12-12
 ---
 
 # servico-saude
 
-Código do serviço (ainda não criado). Crie a partir do template com `node scripts/new-service.ts servico-saude health` (a partir de `codigo/servicos/servicos-cqrs`): o script gera `command-side/` e `query-side/` (pacotes `@mfp/servico-saude-command` e `@mfp/servico-saude-query`) sem sobrescrever este README. Estrutura, regras e comandos: [`../_template-servico`](../_template-servico/README.md). Ficha: [`04-componentes/servicos-cqrs/servico-saude`](../../../../04-componentes/servicos-cqrs/servico-saude/README.md).
+Código do serviço: biblioteca de exercícios, treinos e planos, sessões guiadas, objetivos, progresso e avaliação corporal de `03-saude-e-exercicios` (lado de escrita em [`command-side`](command-side/README.md), leitura e projetor em [`query-side`](query-side/README.md)). Gerado com `node scripts/new-service.ts servico-saude health` (a partir de `codigo/servicos/servicos-cqrs`). Testes por cenário: `pnpm --filter "@mfp/servico-saude-*" typecheck test` (a partir de `codigo/`); cada teste cita `[RF-SAU-...] Cnn`. No ambiente local o serviço está em `ambiente-local/config/services.json` (portas `4130`/`4131`; no perfil `full` o projetor consome `mfp.health.*` e `mfp.family.*`). Estrutura, regras e comandos: [`../_template-servico`](../_template-servico/README.md). Ficha: [`04-componentes/servicos-cqrs/servico-saude`](../../../../04-componentes/servicos-cqrs/servico-saude/README.md).
 
 | Item | Valor |
 |---|---|

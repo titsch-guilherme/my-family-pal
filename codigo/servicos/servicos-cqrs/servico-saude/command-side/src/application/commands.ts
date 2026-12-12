@@ -1,0 +1,373 @@
+import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
+import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
+import { actingMember } from '../domain/access.ts';
+import * as exercises from '../domain/exercises.ts';
+import * as goals from '../domain/goals.ts';
+import type { AnyDoc, DirectoryMember, FamilyDirectory, SessionSet } from '../domain/model.ts';
+import * as sessions from '../domain/sessions.ts';
+import { Work } from '../domain/work.ts';
+import * as workouts from '../domain/workouts.ts';
+import {
+  ConcurrentUpdateError,
+  type Clock,
+  type HealthRepository,
+  type IdGenerator,
+  type MemberDirectory,
+} from '../ports/health-repository.ts';
+
+export interface CommandDeps {
+  readonly repo: HealthRepository;
+  readonly directory: MemberDirectory;
+  readonly clock: Clock;
+  readonly ids: IdGenerator;
+}
+
+/** What every command receives from the HTTP adapter. */
+export interface CommandEnvelope {
+  readonly actor: Actor;
+  readonly correlationId: string;
+  readonly traceparent: string;
+  readonly idempotency: IdempotencyContext;
+}
+
+const MAX_ATTEMPTS = 3;
+
+interface Plan<R> {
+  readonly familyId: string;
+  /** Documents the rule needs (read before applying; the rule itself does no I/O). */
+  readonly load: (repo: HealthRepository) => Promise<ReadonlyArray<AnyDoc | undefined>>;
+  readonly apply: (work: Work, directory: FamilyDirectory, actor: DirectoryMember) => R;
+  readonly aggregateId?: (result: R) => string;
+}
+
+/**
+ * Runs one command: authorizes the acting member on the service's own family projection, reads the documents,
+ * applies the rule and commits documents + outbox + idempotency in one transaction. A concurrent change is retried on
+ * fresh state.
+ */
+const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R>): Promise<CommandOutput> => {
+  const { actor } = envelope;
+  if (actor.type !== 'user' && actor.type !== 'assistant') {
+    throw new ForbiddenError('Operação permitida só a membros da família.', 'user-required');
+  }
+  for (let attempt = 1; ; attempt += 1) {
+    const directory = await deps.directory.get(plan.familyId);
+    const member = actingMember(directory, actor.userId);
+    const docs = (await plan.load(deps.repo)).filter((d): d is AnyDoc => d !== undefined);
+    const work = new Work({ now: deps.clock.now(), newId: () => deps.ids.next() }, plan.familyId, docs);
+    const result = plan.apply(work, directory as FamilyDirectory, member);
+    const change = work.change();
+    const output: CommandOutput = { ...(plan.aggregateId ? { aggregateId: plan.aggregateId(result) } : {}), result };
+    try {
+      await deps.repo.commit({
+        familyId: plan.familyId,
+        change,
+        meta: {
+          correlationId: envelope.correlationId,
+          traceparent: envelope.traceparent,
+          causationId: envelope.idempotency.key,
+          actorType: actor.type,
+        },
+        idempotency: envelope.idempotency.recordFor(output),
+      });
+      return output;
+    } catch (error) {
+      if (!(error instanceof ConcurrentUpdateError)) throw error;
+      if (attempt >= MAX_ATTEMPTS) {
+        throw new ConflictError('Outra alteração foi feita ao mesmo tempo; tente de novo.', 'concurrent-update');
+      }
+    }
+  }
+};
+
+type Fam = { readonly familyId: string };
+
+/** Custom exercises of the family (looked up by the rules as part of the library). */
+const customs = (repo: HealthRepository, familyId: string) => repo.list(familyId, 'EXERCISE', null);
+
+/** Documents of a member a session or a plan change may touch. */
+const memberWorkoutState = async (repo: HealthRepository, familyId: string, memberId: string) => [
+  ...(await repo.list(familyId, 'WORKOUT', memberId)),
+  ...(await repo.list(familyId, 'PLAN', memberId)),
+];
+
+const memberProgress = async (repo: HealthRepository, familyId: string, memberId: string) => [
+  ...(await repo.list(familyId, 'GOAL', memberId)),
+  ...(await repo.list(familyId, 'ENTRY', memberId)),
+];
+
+/** Sets of the last completed session of each exercise (suggested loads, RN-SAU-EXECUCAO-003). */
+const lastSetsByExercise = (docs: ReadonlyArray<AnyDoc>, memberId: string): Map<string, ReadonlyArray<SessionSet>> => {
+  const last = new Map<string, ReadonlyArray<SessionSet>>();
+  const done = docs
+    .filter((d) => d.kind === 'SESSION' && d.memberId === memberId && d.status === 'completed')
+    .sort((a, b) => ((a as { performedAt: string }).performedAt < (b as { performedAt: string }).performedAt ? -1 : 1));
+  for (const doc of done) {
+    if (doc.kind !== 'SESSION') continue;
+    for (const e of doc.exercises) {
+      const sets = e.sets.filter((s) => s.completedAt !== undefined);
+      if (sets.length > 0) last.set(e.exerciseId, sets);
+    }
+  }
+  return last;
+};
+
+/** Use cases of the command side (one per contract in `codigo/contratos/health/commands`). */
+export const createCommandHandlers = (deps: CommandDeps) => {
+  const { repo } = deps;
+  return {
+    // --- exercícios -------------------------------------------------------------------------------------------
+    createCustomExercise: (env: CommandEnvelope, body: Fam & exercises.CustomExerciseInput) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: (r) => customs(r, body.familyId),
+        apply: (work, _dir, actor) => exercises.createCustomExercise(work, actor, body),
+        aggregateId: (r) => r.exerciseId,
+      }),
+
+    updateCustomExercise: (env: CommandEnvelope, body: Fam & { exerciseId: string } & exercises.CustomExercisePatch) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: (r) => customs(r, body.familyId),
+        apply: (work, _dir, actor) => exercises.updateCustomExercise(work, actor, body.exerciseId, body),
+        aggregateId: (r) => r.exerciseId,
+      }),
+
+    deleteCustomExercise: (env: CommandEnvelope, body: Fam & { exerciseId: string }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => [...(await customs(r, body.familyId)), ...(await r.list(body.familyId, 'WORKOUT'))],
+        apply: (work, _dir, actor) => exercises.deleteCustomExercise(work, actor, body.exerciseId),
+        aggregateId: (r) => r.exerciseId,
+      }),
+
+    // --- treinos e plano --------------------------------------------------------------------------------------
+    createWorkout: (env: CommandEnvelope, body: Fam & { memberId: string } & workouts.WorkoutInput) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: (r) => customs(r, body.familyId),
+        apply: (work, dir, actor) => {
+          const w = workouts.createWorkout(work, dir, actor, body.memberId, body);
+          return { workoutId: w.id, memberId: w.memberId, createdBy: w.createdBy };
+        },
+        aggregateId: (r) => r.workoutId,
+      }),
+
+    updateWorkout: (env: CommandEnvelope, body: Fam & { workoutId: string } & workouts.WorkoutInput) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => [await r.get(body.familyId, 'WORKOUT', body.workoutId), ...(await customs(r, body.familyId))],
+        apply: (work, dir, actor) => {
+          const w = workouts.updateWorkout(work, dir, actor, body.workoutId, body);
+          return { workoutId: w.id, memberId: w.memberId, updatedBy: w.updatedBy };
+        },
+        aggregateId: (r) => r.workoutId,
+      }),
+
+    deleteWorkout: (env: CommandEnvelope, body: Fam & { workoutId: string }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => {
+          const workout = await r.get(body.familyId, 'WORKOUT', body.workoutId);
+          return workout ? [workout, ...(await r.list(body.familyId, 'PLAN', workout.memberId))] : [];
+        },
+        apply: (work, dir, actor) => workouts.deleteWorkout(work, dir, actor, body.workoutId),
+        aggregateId: (r) => r.workoutId,
+      }),
+
+    setWorkoutPlan: (env: CommandEnvelope, body: Fam & { memberId: string; planId?: string; plan: workouts.PlanInput }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: (r) => memberWorkoutState(r, body.familyId, body.memberId),
+        apply: (work, dir, actor) => {
+          const plan = workouts.setWorkoutPlan(work, dir, actor, body.memberId, body.planId, body.plan);
+          return { planId: plan.id, memberId: plan.memberId, model: plan.model, active: plan.active };
+        },
+        aggregateId: (r) => r.planId,
+      }),
+
+    copyWorkout: (env: CommandEnvelope, body: Fam & { scope: 'workout' | 'plan'; sourceId: string; targetMemberId: string }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => {
+          const source = body.scope === 'workout' ? await r.get(body.familyId, 'WORKOUT', body.sourceId) : await r.get(body.familyId, 'PLAN', body.sourceId);
+          const sourceState = source ? await memberWorkoutState(r, body.familyId, source.memberId as string) : [];
+          return [source, ...sourceState, ...(await r.list(body.familyId, 'PLAN', body.targetMemberId))];
+        },
+        apply: (work, dir, actor) => workouts.copyWorkout(work, dir, actor, body.scope, body.sourceId, body.targetMemberId),
+        aggregateId: () => body.sourceId,
+      }),
+
+    // --- sessões ----------------------------------------------------------------------------------------------
+    logWorkoutSession: (env: CommandEnvelope, body: Fam & sessions.QuickLogInput) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => [
+          await r.get(body.familyId, 'SESSION', body.sessionId),
+          ...(await memberWorkoutState(r, body.familyId, body.memberId)),
+          ...(await customs(r, body.familyId)),
+        ],
+        apply: (work, dir, actor) => sessions.logQuickSession(work, dir, actor, body),
+        aggregateId: (r) => r.sessionId,
+      }),
+
+    updateWorkoutSession: (env: CommandEnvelope, body: Fam & { sessionId: string } & sessions.SessionPatch) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => [await r.get(body.familyId, 'SESSION', body.sessionId), ...(await customs(r, body.familyId))],
+        apply: (work, dir, actor) => sessions.updateSession(work, dir, actor, body.sessionId, body),
+        aggregateId: (r) => r.sessionId,
+      }),
+
+    deleteWorkoutSession: (env: CommandEnvelope, body: Fam & { sessionId: string }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => [await r.get(body.familyId, 'SESSION', body.sessionId)],
+        apply: (work, dir, actor) => sessions.deleteSession(work, dir, actor, body.sessionId),
+        aggregateId: (r) => r.sessionId,
+      }),
+
+    startWorkoutSession: (env: CommandEnvelope, body: Fam & sessions.StartInput) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => [
+          ...(await r.list(body.familyId, 'SESSION', body.memberId)),
+          ...(await memberWorkoutState(r, body.familyId, body.memberId)),
+          ...(await customs(r, body.familyId)),
+        ],
+        apply: (work, dir, actor) => {
+          const session = sessions.startSession(work, dir, actor, body, lastSetsByExercise(work.all('SESSION', body.memberId), body.memberId));
+          return {
+            sessionId: session.id,
+            memberId: session.memberId,
+            workoutId: session.workoutId,
+            recordedBy: session.recordedBy,
+            revision: session.revision,
+            exerciseCount: session.exercises.length,
+            exercises: session.exercises,
+          };
+        },
+        aggregateId: (r) => r.sessionId,
+      }),
+
+    logWorkoutSet: (env: CommandEnvelope, body: Fam & sessions.LogSetInput) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => [await r.get(body.familyId, 'SESSION', body.sessionId)],
+        apply: (work, dir, actor) => sessions.logSet(work, dir, actor, body),
+        aggregateId: (r) => r.sessionId,
+      }),
+
+    updateWorkoutSessionDraft: (env: CommandEnvelope, body: Fam & sessions.DraftInput) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => [await r.get(body.familyId, 'SESSION', body.sessionId), ...(await customs(r, body.familyId))],
+        apply: (work, dir, actor) => sessions.updateDraft(work, dir, actor, body),
+        aggregateId: (r) => r.sessionId,
+      }),
+
+    finishWorkoutSession: (env: CommandEnvelope, body: Fam & sessions.FinishInput) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => [
+          await r.get(body.familyId, 'SESSION', body.sessionId),
+          ...(await memberWorkoutState(r, body.familyId, body.memberId)),
+          ...(await customs(r, body.familyId)),
+        ],
+        apply: (work, dir, actor) => sessions.finishSession(work, dir, actor, body),
+        aggregateId: (r) => r.sessionId,
+      }),
+
+    discardWorkoutSession: (env: CommandEnvelope, body: Fam & { sessionId: string }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => [await r.get(body.familyId, 'SESSION', body.sessionId)],
+        apply: (work, dir, actor) => sessions.discardSession(work, dir, actor, body.sessionId),
+        aggregateId: (r) => r.sessionId,
+      }),
+
+    // --- objetivos e progresso --------------------------------------------------------------------------------
+    createGoal: (env: CommandEnvelope, body: Fam & goals.GoalInput) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: (r) => memberProgress(r, body.familyId, body.memberId),
+        apply: (work, dir, actor) => goals.createGoal(work, dir, actor, body),
+        aggregateId: (r) => r.goalId,
+      }),
+
+    updateGoal: (env: CommandEnvelope, body: Fam & { goalId: string } & goals.GoalPatch) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => {
+          const goal = await r.get(body.familyId, 'GOAL', body.goalId);
+          return goal ? [goal, ...(await r.list(body.familyId, 'ENTRY', goal.memberId))] : [];
+        },
+        apply: (work, dir, actor) => goals.updateGoal(work, dir, actor, body.goalId, body),
+        aggregateId: (r) => r.goalId,
+      }),
+
+    deleteGoal: (env: CommandEnvelope, body: Fam & { goalId: string }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => {
+          const goal = await r.get(body.familyId, 'GOAL', body.goalId);
+          return goal ? [goal, ...(await r.list(body.familyId, 'ENTRY', goal.memberId))] : [];
+        },
+        apply: (work, dir, actor) => goals.deleteGoal(work, dir, actor, body.goalId),
+        aggregateId: (r) => r.goalId,
+      }),
+
+    recordProgress: (env: CommandEnvelope, body: Fam & goals.ProgressInput) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: (r) => memberProgress(r, body.familyId, body.memberId),
+        apply: (work, dir, actor) => goals.recordProgress(work, dir, actor, body),
+        aggregateId: (r) => r.entryId,
+      }),
+
+    updateProgressEntry: (env: CommandEnvelope, body: Fam & { entryId: string } & goals.EntryPatch) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => {
+          const entry = await r.get(body.familyId, 'ENTRY', body.entryId);
+          return entry ? memberProgress(r, body.familyId, entry.memberId) : [];
+        },
+        apply: (work, dir, actor) => goals.updateEntry(work, dir, actor, body.entryId, body),
+        aggregateId: (r) => r.entryId,
+      }),
+
+    deleteProgressEntry: (env: CommandEnvelope, body: Fam & { entryId: string }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => {
+          const entry = await r.get(body.familyId, 'ENTRY', body.entryId);
+          if (!entry) return [];
+          const assessment = entry.assessmentId ? await r.get(body.familyId, 'ASSESSMENT', entry.assessmentId) : undefined;
+          return [assessment, ...(await memberProgress(r, body.familyId, entry.memberId))];
+        },
+        apply: (work, dir, actor) => goals.deleteEntry(work, dir, actor, body.entryId),
+        aggregateId: (r) => r.entryId,
+      }),
+
+    recordBodyAssessment: (env: CommandEnvelope, body: Fam & goals.AssessmentInput) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => [await r.get(body.familyId, 'ASSESSMENT', body.assessmentId), ...(await memberProgress(r, body.familyId, body.memberId))],
+        apply: (work, dir, actor) => goals.recordAssessment(work, dir, actor, body),
+        aggregateId: (r) => r.assessmentId,
+      }),
+
+    deleteBodyAssessment: (env: CommandEnvelope, body: Fam & { assessmentId: string }) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => {
+          const assessment = await r.get(body.familyId, 'ASSESSMENT', body.assessmentId);
+          return assessment ? [assessment, ...(await r.list(body.familyId, 'ENTRY', assessment.memberId))] : [];
+        },
+        apply: (work, dir, actor) => goals.deleteAssessment(work, dir, actor, body.assessmentId),
+        aggregateId: (r) => r.assessmentId,
+      }),
+  };
+};
+
+export type CommandHandlers = ReturnType<typeof createCommandHandlers>;

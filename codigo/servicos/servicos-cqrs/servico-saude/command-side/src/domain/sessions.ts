@@ -1,0 +1,625 @@
+import { ConflictError, DomainError, NotFoundError } from '@mfp/service-kit/errors';
+import { assertAccess, type Access } from './access.ts';
+import { findExercise, requireExercise, type ExerciseInfo } from './exercises.ts';
+import type { DirectoryMember, FamilyDirectory, Session, SessionExercise, SessionSet, TargetSet, Workout, WorkoutExercise } from './model.ts';
+import { cyclePositionFor, normalizeSupersets } from './workouts.ts';
+import type { Work } from './work.ts';
+
+const invalid = (code: string, message: string, pointer?: string): DomainError =>
+  new DomainError(code, message, 422, pointer ? [{ pointer, detail: message }] : undefined);
+
+/** Tolerance for clocks of devices a little ahead of the service's. */
+const CLOCK_SKEW_MS = 5 * 60 * 1000;
+
+const isDone = (set: SessionSet): boolean => set.completedAt !== undefined;
+
+/** Sets done: the ones with `completedAt` (every set of a quick log gets one). */
+export const doneSets = (session: Pick<Session, 'exercises'>): number =>
+  session.exercises.reduce((sum, e) => sum + e.sets.filter(isDone).length, 0);
+
+/** Volume (RN-SAU-EXECUCAO-007): load × reps of the sets done; a pair of dumbbells counts twice; no load, no volume. */
+export const volumeKg = (session: Pick<Session, 'exercises'>): number =>
+  Math.round(
+    session.exercises.reduce(
+      (sum, e) =>
+        sum +
+        e.sets
+          .filter(isDone)
+          .reduce((s, set) => s + (set.loadKg ?? 0) * (set.reps ?? 0) * (e.equipment === 'dumbbell_pair' ? 2 : 1), 0),
+      0,
+    ) * 10,
+  ) / 10;
+
+export interface SessionExerciseInput {
+  readonly exerciseId: string;
+  readonly exerciseName?: string;
+  readonly sets: ReadonlyArray<SessionSet>;
+  readonly restSeconds?: number;
+  readonly supersetGroup?: number | null;
+  readonly note?: string;
+  readonly skipped?: boolean;
+}
+
+/** The values of a set follow the exercise's log type (RN-SAU-EXECUCAO-003, RN-SAU-EXERCICIO-002). */
+const checkSetValues = (info: Pick<ExerciseInfo, 'logType'>, set: SessionSet, pointer: string): void => {
+  const ok =
+    info.logType === 'duration'
+      ? set.durationSeconds !== undefined
+      : info.logType === 'distance_duration'
+        ? set.durationSeconds !== undefined || set.distanceMeters !== undefined
+        : set.reps !== undefined;
+  if (!ok) throw invalid('set-values-required', 'Informe os valores da série conforme o tipo de registro do exercício.', pointer);
+};
+
+const noteOf = (note: string | undefined, pointer: string): string | undefined => {
+  if (note === undefined || note.trim() === '') return undefined;
+  if (note.length > 500) throw invalid('note-too-long', 'A nota tem até 500 caracteres.', pointer);
+  return note;
+};
+
+/** Attributes of an exercise kept with the session (name of the time for custom ones, RN-SAU-TREINO-006). */
+const snapshot = (info: ExerciseInfo, previous?: SessionExercise): Omit<SessionExercise, 'sets' | 'targets' | 'restSeconds' | 'supersetGroup'> => ({
+  exerciseId: info.exerciseId,
+  ...(info.customName ? { exerciseName: info.customName } : previous?.exerciseName ? { exerciseName: previous.exerciseName } : {}),
+  logType: info.logType,
+  equipment: info.equipment,
+  primaryMuscles: info.primaryMuscles,
+  secondaryMuscles: info.secondaryMuscles,
+});
+
+/**
+ * Exercises sent by a client (guided draft, guided finish, quick log or correction). An exercise no longer in the
+ * library (custom deleted after the session started) keeps the attributes the session already had.
+ */
+export const sessionExercises = (
+  work: Work,
+  input: ReadonlyArray<SessionExerciseInput>,
+  previous: ReadonlyArray<SessionExercise>,
+  options: { readonly allDone?: string } = {},
+): SessionExercise[] => {
+  const exercises = input.map((e, i): SessionExercise => {
+    const before = previous.find((p) => p.exerciseId === e.exerciseId);
+    const info: ExerciseInfo =
+      findExercise(work, e.exerciseId) ??
+      (before
+        ? { exerciseId: e.exerciseId, origin: 'family', customName: before.exerciseName ?? e.exerciseName ?? null, logType: before.logType, equipment: before.equipment, primaryMuscles: before.primaryMuscles, secondaryMuscles: before.secondaryMuscles, status: 'active', createdBy: null }
+        : requireExercise(work, e.exerciseId, `/exercises/${i}/exerciseId`));
+    const indexes = new Set<number>();
+    const sets = e.sets.map((set, j) => {
+      if (indexes.has(set.setIndex)) throw invalid('duplicate-set-index', 'Série repetida.', `/exercises/${i}/sets/${j}/setIndex`);
+      indexes.add(set.setIndex);
+      const done = options.allDone !== undefined && set.completedAt === undefined ? { ...set, completedAt: options.allDone } : set;
+      if (isDone(done)) checkSetValues(info, done, `/exercises/${i}/sets/${j}`);
+      return done;
+    });
+    const note = noteOf(e.note, `/exercises/${i}/note`);
+    return {
+      ...snapshot(info, before),
+      sets: [...sets].sort((a, b) => a.setIndex - b.setIndex),
+      targets: before?.targets ?? [],
+      restSeconds: e.restSeconds ?? before?.restSeconds ?? 90,
+      supersetGroup: e.supersetGroup ?? null,
+      ...(note ? { note } : {}),
+      ...(e.skipped ? { skipped: true } : {}),
+    };
+  });
+  return normalizeSupersets(exercises);
+};
+
+/** The session and the check that the actor manages its member. */
+export const managedSession = (
+  work: Work,
+  directory: FamilyDirectory,
+  actor: DirectoryMember,
+  sessionId: string,
+  access: Access = 'manage',
+): Session => {
+  const session = work.get('SESSION', sessionId);
+  if (!session) throw new NotFoundError('Sessão não encontrada.', 'session-not-found');
+  assertAccess(directory, actor, session.memberId, access);
+  return session;
+};
+
+const notFuture = (work: Work, iso: string, pointer: string): void => {
+  if (new Date(iso).getTime() > work.ctx.now.getTime() + CLOCK_SKEW_MS) {
+    throw invalid('future-date', 'Informe uma data até agora.', pointer);
+  }
+};
+
+/**
+ * Suggested values of each set (RN-SAU-EXECUCAO-003): the target of the set; without a target load, the load of the
+ * same set in the last completed session of the exercise; otherwise blank.
+ */
+const suggestedSets = (exercise: WorkoutExercise, last: ReadonlyArray<SessionSet> | undefined): SessionSet[] =>
+  exercise.sets.map((target, setIndex) => {
+    const previousLoad = last?.find((s) => s.setIndex === setIndex)?.loadKg;
+    const loadKg = target.loadKg ?? previousLoad;
+    return {
+      setIndex,
+      ...(target.reps !== undefined ? { reps: target.reps } : {}),
+      ...(target.durationSeconds !== undefined ? { durationSeconds: target.durationSeconds } : {}),
+      ...(loadKg !== undefined ? { loadKg } : {}),
+    };
+  });
+
+/** Copy of the workout taken by the session at the start (RN-SAU-EXECUCAO-002). */
+const fromWorkout = (work: Work, workout: Workout, lastSets: ReadonlyMap<string, ReadonlyArray<SessionSet>>): SessionExercise[] =>
+  workout.exercises.map((e, i) => {
+    const info = requireExercise(work, e.exerciseId, `/exercises/${i}/exerciseId`);
+    return {
+      ...snapshot(info),
+      sets: suggestedSets(e, info.logType === 'weight_reps' ? lastSets.get(e.exerciseId) : undefined),
+      targets: e.sets,
+      restSeconds: e.restSeconds,
+      supersetGroup: e.supersetGroup,
+      ...(e.note ? { note: e.note } : {}),
+    };
+  });
+
+const activeSessionOf = (work: Work, memberId: string): Session | undefined =>
+  work.all('SESSION', memberId).find((s) => s.status === 'in_progress');
+
+export interface StartInput {
+  readonly memberId: string;
+  readonly sessionId: string;
+  readonly workoutId: string | null;
+  readonly startedAt?: string;
+}
+
+/**
+ * CMD-StartWorkoutSession (RF-SAU-EXECUCAO-001, -010): one session in progress per member (other members are
+ * independent). The client generates `sessionId`; repeating it returns the same session (RN-SAU-EXECUCAO-010).
+ */
+export const startSession = (
+  work: Work,
+  directory: FamilyDirectory,
+  actor: DirectoryMember,
+  input: StartInput,
+  lastSets: ReadonlyMap<string, ReadonlyArray<SessionSet>>,
+): Session => {
+  assertAccess(directory, actor, input.memberId);
+  const existing = work.get('SESSION', input.sessionId);
+  if (existing) {
+    if (existing.memberId !== input.memberId) throw new ConflictError('Sessão de outro membro.', 'session-id-conflict');
+    return existing;
+  }
+  const active = activeSessionOf(work, input.memberId);
+  if (active) {
+    throw new DomainError('session-in-progress', 'Já há uma sessão em andamento: continue ou descarte.', 409, [
+      { pointer: '/sessionId', detail: active.id },
+    ]);
+  }
+  let workout: Workout | undefined;
+  if (input.workoutId !== null) {
+    workout = work.get('WORKOUT', input.workoutId);
+    if (!workout || workout.memberId !== input.memberId) throw new NotFoundError('Treino não encontrado.', 'workout-not-found');
+  }
+  const startedAt = input.startedAt ?? work.now;
+  notFuture(work, startedAt, '/startedAt');
+  const session: Session = {
+    kind: 'SESSION',
+    id: input.sessionId,
+    familyId: work.familyId,
+    memberId: input.memberId,
+    version: 0,
+    status: 'in_progress',
+    mode: 'guided',
+    workoutId: workout?.id ?? null,
+    workoutName: workout?.name ?? null,
+    startedAt,
+    finishedAt: null,
+    performedAt: startedAt,
+    durationMinutes: null,
+    exercises: workout ? fromWorkout(work, workout, lastSets) : [],
+    recordedBy: actor.memberId,
+    lastActivityAt: work.now,
+    revision: 1,
+    planId: null,
+    planPosition: null,
+    createdAt: work.now,
+  };
+  work.put(session);
+  work.emit('WorkoutSessionStarted', { sessionId: session.id, memberId: session.memberId, workoutId: session.workoutId, recordedBy: actor.memberId }, session.memberId, session.id);
+  return session;
+};
+
+const inProgress = (session: Session): Session => {
+  if (session.status !== 'in_progress') throw new ConflictError('A sessão já foi concluída.', 'session-already-completed');
+  return session;
+};
+
+/**
+ * Rest to start after a set (RN-SAU-EXECUCAO-005, RN-SAU-TREINO-013): the exercise's rest; inside a superset nothing
+ * until the last exercise of the group, then the sum of the group's rests. The timer itself runs on the device
+ * (ADR-0039); the service only answers how long.
+ */
+export const restAfter = (exercises: ReadonlyArray<SessionExercise>, exerciseIndex: number): number => {
+  const exercise = exercises[exerciseIndex];
+  if (!exercise) return 0;
+  if (exercise.supersetGroup === null) return exercise.restSeconds;
+  const group = exercises.filter((e) => e.supersetGroup === exercise.supersetGroup);
+  const last = exercises[exerciseIndex + 1]?.supersetGroup !== exercise.supersetGroup;
+  return last ? group.reduce((sum, e) => sum + e.restSeconds, 0) : 0;
+};
+
+export interface LogSetInput {
+  readonly sessionId: string;
+  readonly exerciseIndex: number;
+  readonly setIndex: number;
+  readonly reps?: number;
+  readonly durationSeconds?: number;
+  readonly distanceMeters?: number;
+  readonly loadKg?: number;
+  readonly completedAt?: string;
+}
+
+/**
+ * CMD-LogWorkoutSet (RF-SAU-EXECUCAO-002, -003): records the values shown and marks the set done (button, keyboard
+ * send key or the row's check: the same command). A set already done is corrected; a new index adds a set.
+ */
+export const logSet = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, input: LogSetInput) => {
+  const session = inProgress(managedSession(work, directory, actor, input.sessionId));
+  const exercise = session.exercises[input.exerciseIndex];
+  if (!exercise) throw invalid('exercise-index-out-of-range', 'Exercício fora da sessão.', '/exerciseIndex');
+  if (input.setIndex > exercise.sets.length) throw invalid('set-index-out-of-range', 'Série fora da sessão.', '/setIndex');
+  const set: SessionSet = {
+    setIndex: input.setIndex,
+    ...(input.reps !== undefined ? { reps: input.reps } : {}),
+    ...(input.durationSeconds !== undefined ? { durationSeconds: input.durationSeconds } : {}),
+    ...(input.distanceMeters !== undefined ? { distanceMeters: input.distanceMeters } : {}),
+    ...(input.loadKg !== undefined && exercise.logType === 'weight_reps' ? { loadKg: input.loadKg } : {}),
+    completedAt: input.completedAt ?? work.now,
+  };
+  checkSetValues(exercise, set, '/');
+  const sets = [...exercise.sets.filter((s) => s.setIndex !== input.setIndex), set].sort((a, b) => a.setIndex - b.setIndex);
+  const exercises = session.exercises.map((e, i) => (i === input.exerciseIndex ? { ...e, sets, skipped: false } : e)).map(({ skipped, ...e }) => (skipped ? { ...e, skipped } : e));
+  const next: Session = { ...session, exercises, lastActivityAt: work.now, revision: session.revision + 1 };
+  work.put(next);
+  return {
+    sessionId: session.id,
+    revision: next.revision,
+    doneSetCount: doneSets(next),
+    volumeKg: volumeKg(next),
+    restSeconds: restAfter(exercises, input.exerciseIndex),
+  };
+};
+
+export interface DraftInput {
+  readonly sessionId: string;
+  readonly revision: number;
+  readonly exercises: ReadonlyArray<SessionExerciseInput>;
+  readonly note?: string;
+}
+
+/**
+ * CMD-UpdateWorkoutSessionDraft (RF-SAU-EXECUCAO-003, -005, -006, -009): the web-app sends the whole draft (swap, add,
+ * skip, reorder, notes). Changes stay in the session (RN-SAU-EXECUCAO-006). An older revision is refused.
+ */
+export const updateDraft = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, input: DraftInput) => {
+  const session = inProgress(managedSession(work, directory, actor, input.sessionId));
+  if (input.revision <= session.revision) {
+    throw new DomainError('stale-draft', 'O rascunho mudou em outro envio; leia a sessão de novo.', 409, [
+      { pointer: '/revision', detail: String(session.revision) },
+    ]);
+  }
+  const note = noteOf(input.note, '/note');
+  const { note: _old, ...rest } = session;
+  const next: Session = {
+    ...rest,
+    exercises: sessionExercises(work, input.exercises, session.exercises),
+    ...(note ? { note } : {}),
+    lastActivityAt: work.now,
+    revision: input.revision,
+  };
+  work.put(next);
+  return { sessionId: session.id, revision: next.revision, doneSetCount: doneSets(next) };
+};
+
+export interface FinishInput {
+  readonly memberId: string;
+  readonly sessionId: string;
+  readonly workoutId: string | null;
+  readonly startedAt: string;
+  readonly finishedAt: string;
+  readonly exercises: ReadonlyArray<SessionExerciseInput>;
+  readonly note?: string;
+  readonly updateWorkout?: boolean;
+  readonly useTodayLoadsAsTargets?: boolean;
+  readonly saveAsNewWorkoutName?: string;
+}
+
+export interface SessionOutput {
+  readonly sessionId: string;
+  readonly status: 'completed';
+  readonly setCount: number;
+  readonly plannedSetCount: number;
+  readonly durationMinutes: number | null;
+  readonly volumeKg: number;
+  readonly planPosition: number | null;
+  readonly workoutUpdated: boolean;
+  readonly createdWorkoutId: string | null;
+  readonly recordedBy: string;
+}
+
+export const sessionOutput = (session: Session, extra: { workoutUpdated?: boolean; createdWorkoutId?: string | null } = {}): SessionOutput => ({
+  sessionId: session.id,
+  status: 'completed',
+  setCount: doneSets(session),
+  plannedSetCount: session.exercises.reduce((sum, e) => sum + e.sets.length, 0),
+  durationMinutes: session.durationMinutes,
+  volumeKg: volumeKg(session),
+  planPosition: session.planPosition,
+  workoutUpdated: extra.workoutUpdated ?? false,
+  createdWorkoutId: extra.createdWorkoutId ?? null,
+  recordedBy: session.recordedBy,
+});
+
+/** The plan moves forward when a session is saved (RN-SAU-EXECUCAO-008, RN-SAU-TREINO-010). */
+const advancePlan = (work: Work, session: Session): Session => {
+  const plan = work.all('PLAN', session.memberId).find((p) => p.active);
+  if (!plan || session.workoutId === null) return { ...session, planId: plan?.id ?? null, planPosition: null };
+  if (plan.model !== 'cycle') return { ...session, planId: plan.id, planPosition: null };
+  const position = cyclePositionFor(plan, session.workoutId);
+  if (position !== null) work.put({ ...plan, lastPosition: position, updatedAt: work.now });
+  return { ...session, planId: plan.id, planPosition: position };
+};
+
+/** Targets taken from what was done today (RN-SAU-EXECUCAO-008). */
+const targetsFrom = (exercise: SessionExercise, original: WorkoutExercise | undefined, todayLoads: boolean): TargetSet[] =>
+  exercise.sets.map((set) => {
+    const before = original?.exerciseId === exercise.exerciseId ? original.sets[set.setIndex] : undefined;
+    const byDuration = exercise.logType === 'duration' || exercise.logType === 'distance_duration';
+    const reps = before?.reps ?? set.reps;
+    const durationSeconds = before?.durationSeconds ?? set.durationSeconds;
+    const loadKg = todayLoads && set.completedAt !== undefined ? (set.loadKg ?? before?.loadKg) : (before?.loadKg ?? set.loadKg);
+    return {
+      ...(byDuration ? { durationSeconds: durationSeconds ?? 60 } : { reps: reps ?? 1 }),
+      ...(loadKg !== undefined && exercise.logType === 'weight_reps' ? { loadKg } : {}),
+    };
+  });
+
+/** Workout exercises from the session (skipped exercises left out). */
+const workoutExercisesFrom = (session: Session, workout: Workout | undefined, todayLoads: boolean): WorkoutExercise[] =>
+  normalizeSupersets(
+    session.exercises
+      .filter((e) => !e.skipped && e.sets.length > 0)
+      .map((e, index) => {
+        const original = workout?.exercises.find((w) => w.exerciseId === e.exerciseId) ?? workout?.exercises[index];
+        return {
+          exerciseId: e.exerciseId,
+          sets: targetsFrom(e, original?.exerciseId === e.exerciseId ? original : undefined, todayLoads),
+          restSeconds: e.restSeconds,
+          supersetGroup: e.supersetGroup,
+          ...(e.note ? { note: e.note } : {}),
+        };
+      }),
+  );
+
+/**
+ * CMD-FinishWorkoutSession (RF-SAU-EXECUCAO-006 to -010): saves the session sent by the device (mobile) or the draft
+ * kept in the service (web-app). Without any set done it cannot be saved, only discarded. Repeating the same
+ * `sessionId` returns the saved result without duplicating (offline sync, RN-SAU-EXECUCAO-010).
+ */
+export const finishSession = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, input: FinishInput) => {
+  assertAccess(directory, actor, input.memberId);
+  const existing = work.get('SESSION', input.sessionId);
+  if (existing && existing.memberId !== input.memberId) throw new ConflictError('Sessão de outro membro.', 'session-id-conflict');
+  if (existing?.status === 'completed') return sessionOutput(existing);
+  notFuture(work, input.finishedAt, '/finishedAt');
+  const started = new Date(input.startedAt).getTime();
+  const finished = new Date(input.finishedAt).getTime();
+  if (finished < started) throw invalid('invalid-session-period', 'O fim vem depois do início.', '/finishedAt');
+  let workout: Workout | undefined;
+  if (input.workoutId !== null) {
+    workout = work.get('WORKOUT', input.workoutId);
+    if (workout && workout.memberId !== input.memberId) throw new NotFoundError('Treino não encontrado.', 'workout-not-found');
+  }
+  const exercises = sessionExercises(work, input.exercises, existing?.exercises ?? []);
+  const note = noteOf(input.note, '/note');
+  const draft: Session = {
+    kind: 'SESSION',
+    id: input.sessionId,
+    familyId: work.familyId,
+    memberId: input.memberId,
+    version: existing?.version ?? 0,
+    status: 'completed',
+    mode: 'guided',
+    workoutId: input.workoutId,
+    workoutName: workout?.name ?? existing?.workoutName ?? null,
+    startedAt: input.startedAt,
+    finishedAt: input.finishedAt,
+    performedAt: input.startedAt,
+    durationMinutes: Math.max(1, Math.round((finished - started) / 60000)),
+    exercises,
+    ...(note ? { note } : {}),
+    recordedBy: existing?.recordedBy ?? actor.memberId,
+    lastActivityAt: work.now,
+    revision: (existing?.revision ?? 0) + 1,
+    planId: null,
+    planPosition: null,
+    createdAt: existing?.createdAt ?? work.now,
+  };
+  const setCount = doneSets(draft);
+  if (setCount === 0) {
+    throw invalid('no-sets-done', 'Nenhuma série foi registrada: a sessão só pode ser descartada.', '/exercises');
+  }
+  const session = advancePlan(work, draft);
+  work.put(session);
+  work.emit(
+    'WorkoutSessionCompleted',
+    {
+      sessionId: session.id,
+      memberId: session.memberId,
+      workoutId: session.workoutId,
+      mode: 'guided',
+      performedAt: session.performedAt,
+      durationMinutes: session.durationMinutes,
+      setCount,
+      recordedBy: session.recordedBy,
+    },
+    session.memberId,
+    session.id,
+  );
+
+  let workoutUpdated = false;
+  let createdWorkoutId: string | null = null;
+  if (workout && (input.updateWorkout || input.useTodayLoadsAsTargets)) {
+    const exercisesForWorkout = input.updateWorkout
+      ? workoutExercisesFrom(session, workout, input.useTodayLoadsAsTargets ?? false)
+      : workout.exercises.map((w) => {
+          const done = session.exercises.find((e) => e.exerciseId === w.exerciseId);
+          return {
+            ...w,
+            sets: w.sets.map((target, setIndex) => {
+              const load = done?.sets.find((s) => s.setIndex === setIndex && s.completedAt !== undefined)?.loadKg;
+              return load !== undefined ? { ...target, loadKg: load } : target;
+            }),
+          };
+        });
+    if (exercisesForWorkout.length > 0) {
+      work.put({ ...workout, exercises: exercisesForWorkout, updatedBy: actor.memberId, updatedAt: work.now });
+      work.emit('WorkoutUpdated', { workoutId: workout.id, memberId: workout.memberId, exerciseCount: exercisesForWorkout.length }, workout.memberId, workout.id);
+      workoutUpdated = true;
+    }
+  } else if (input.workoutId === null && input.saveAsNewWorkoutName) {
+    const name = input.saveAsNewWorkoutName.trim();
+    const exercisesForWorkout = workoutExercisesFrom(session, undefined, true);
+    if (exercisesForWorkout.length > 0) {
+      createdWorkoutId = work.ctx.newId();
+      work.put({
+        kind: 'WORKOUT',
+        id: createdWorkoutId,
+        familyId: work.familyId,
+        memberId: session.memberId,
+        version: 0,
+        name,
+        estimatedMinutes: null,
+        exercises: exercisesForWorkout,
+        createdBy: actor.memberId,
+        updatedBy: actor.memberId,
+        createdAt: work.now,
+        updatedAt: work.now,
+        copiedFrom: null,
+        copiedFromMemberId: null,
+      });
+      work.emit('WorkoutCreated', { workoutId: createdWorkoutId, memberId: session.memberId, name, exerciseCount: exercisesForWorkout.length, copiedFrom: null }, session.memberId, createdWorkoutId);
+    }
+  }
+  return sessionOutput(session, { workoutUpdated, createdWorkoutId });
+};
+
+/** CMD-DiscardWorkoutSession (RF-SAU-EXECUCAO-008, -009): nothing of the session stays; the plan does not move. */
+export const discardSession = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, sessionId: string) => {
+  const session = inProgress(managedSession(work, directory, actor, sessionId));
+  work.remove('SESSION', sessionId);
+  work.emit('WorkoutSessionDiscarded', { sessionId, memberId: session.memberId }, session.memberId, sessionId);
+  return { sessionId, discarded: true };
+};
+
+export interface QuickLogInput {
+  readonly memberId: string;
+  readonly sessionId: string;
+  readonly workoutId: string | null;
+  readonly performedAt: string;
+  readonly durationMinutes?: number;
+  readonly exercises?: ReadonlyArray<SessionExerciseInput>;
+  readonly note?: string;
+}
+
+/** CMD-LogWorkoutSession (RF-SAU-TREINO-007): quick log; the workout does not change (RN-SAU-TREINO-006). */
+export const logQuickSession = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, input: QuickLogInput) => {
+  assertAccess(directory, actor, input.memberId);
+  const existing = work.get('SESSION', input.sessionId);
+  if (existing) {
+    if (existing.memberId !== input.memberId) throw new ConflictError('Sessão de outro membro.', 'session-id-conflict');
+    if (existing.status === 'completed') return sessionOutput(existing);
+    throw new ConflictError('A sessão está em andamento.', 'session-in-progress');
+  }
+  notFuture(work, input.performedAt, '/performedAt');
+  let workout: Workout | undefined;
+  if (input.workoutId !== null) {
+    workout = work.get('WORKOUT', input.workoutId);
+    if (!workout || workout.memberId !== input.memberId) throw new NotFoundError('Treino não encontrado.', 'workout-not-found');
+  }
+  const note = noteOf(input.note, '/note');
+  const draft: Session = {
+    kind: 'SESSION',
+    id: input.sessionId,
+    familyId: work.familyId,
+    memberId: input.memberId,
+    version: 0,
+    status: 'completed',
+    mode: 'quick',
+    workoutId: input.workoutId,
+    workoutName: workout?.name ?? null,
+    startedAt: input.performedAt,
+    finishedAt: null,
+    performedAt: input.performedAt,
+    durationMinutes: input.durationMinutes ?? null,
+    exercises: sessionExercises(work, input.exercises ?? [], [], { allDone: input.performedAt }),
+    ...(note ? { note } : {}),
+    recordedBy: actor.memberId,
+    lastActivityAt: work.now,
+    revision: 1,
+    planId: null,
+    planPosition: null,
+    createdAt: work.now,
+  };
+  const session = advancePlan(work, draft);
+  work.put(session);
+  work.emit(
+    'WorkoutSessionCompleted',
+    {
+      sessionId: session.id,
+      memberId: session.memberId,
+      workoutId: session.workoutId,
+      mode: 'quick',
+      performedAt: session.performedAt,
+      durationMinutes: session.durationMinutes,
+      setCount: doneSets(session),
+      recordedBy: actor.memberId,
+    },
+    session.memberId,
+    session.id,
+  );
+  return sessionOutput(session);
+};
+
+export interface SessionPatch {
+  readonly performedAt?: string;
+  readonly durationMinutes?: number;
+  readonly exercises?: ReadonlyArray<SessionExerciseInput>;
+  readonly note?: string;
+}
+
+/** CMD-UpdateWorkoutSession (RF-SAU-TREINO-007, RF-SAU-EXERCICIO-006): corrects a saved session; records are recalculated. */
+export const updateSession = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, sessionId: string, patch: SessionPatch) => {
+  const session = managedSession(work, directory, actor, sessionId);
+  if (session.status !== 'completed') throw new ConflictError('A sessão ainda está em andamento.', 'session-in-progress');
+  if (patch.performedAt) notFuture(work, patch.performedAt, '/performedAt');
+  const note = patch.note !== undefined ? noteOf(patch.note, '/note') : session.note;
+  const { note: _old, ...rest } = session;
+  const performedAt = patch.performedAt ?? session.performedAt;
+  const next: Session = {
+    ...rest,
+    performedAt,
+    durationMinutes: patch.durationMinutes ?? session.durationMinutes,
+    exercises: patch.exercises
+      ? sessionExercises(work, patch.exercises, session.exercises, session.mode === 'quick' ? { allDone: performedAt } : {})
+      : session.exercises,
+    ...(note ? { note } : {}),
+    lastActivityAt: work.now,
+  };
+  work.put(next);
+  work.emit('WorkoutSessionUpdated', { sessionId, memberId: session.memberId }, session.memberId, sessionId);
+  return sessionOutput(next);
+};
+
+/** CMD-DeleteWorkoutSession: not by a dependent (RN-SAU-EXECUCAO-011); records are recalculated. */
+export const deleteSession = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, sessionId: string) => {
+  const session = managedSession(work, directory, actor, sessionId, 'manage-not-dependent');
+  if (session.status !== 'completed') throw new ConflictError('A sessão ainda está em andamento; descarte-a.', 'session-in-progress');
+  work.remove('SESSION', sessionId);
+  work.emit('WorkoutSessionDeleted', { sessionId, memberId: session.memberId }, session.memberId, sessionId);
+  return { sessionId, deleted: true };
+};

@@ -1,0 +1,132 @@
+import { DeleteCommand, GetCommand, PutCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
+import type { AnyDoc, DocKind, DocMap, FamilyDirectory } from '../../../domain/model.ts';
+import { DirectoryConflictError, type ReadModelRepository, type StoredDirectory, type WriteModelSource } from '../../../ports/read-model.ts';
+import type { DocumentClientLike } from './document-client.ts';
+
+const pk = (familyId: string) => `FAMILY#${familyId}`;
+const sk = (kind: DocKind, id: string) => `${kind}#${id}`;
+const conditionFailed = (error: unknown) => error instanceof Error && error.name === 'ConditionalCheckFailedException';
+
+const strip = <D>(item: Record<string, unknown> | undefined): D | undefined => {
+  if (!item) return undefined;
+  const { PK: _pk, SK: _sk, entity: _entity, deleted: _deleted, directoryVersion: _dv, ...doc } = item;
+  return doc as D;
+};
+
+/** Every document of a kind in the family partition (paginated Query on `PK` + `begins_with(SK)`). */
+const queryKind = async (client: DocumentClientLike, table: string, familyId: string, kind: DocKind, consistent: boolean) => {
+  const items: Record<string, unknown>[] = [];
+  let start: Record<string, unknown> | undefined;
+  do {
+    const out = (await client.send(
+      new QueryCommand({
+        TableName: table,
+        KeyConditionExpression: 'PK = :pk AND begins_with(SK, :prefix)',
+        ExpressionAttributeValues: { ':pk': pk(familyId), ':prefix': `${kind}#` },
+        ...(consistent ? { ConsistentRead: true } : {}),
+        ...(start ? { ExclusiveStartKey: start } : {}),
+      }),
+    )) as { Items?: Record<string, unknown>[]; LastEvaluatedKey?: Record<string, unknown> } | undefined;
+    items.push(...(out?.Items ?? []));
+    start = out?.LastEvaluatedKey;
+  } while (start);
+  return items;
+};
+
+/**
+ * Table `mfp-<env>-servico-saude-read`: copies of the documents (`PK=FAMILY#<id>`, `SK=<KIND>#<id>`, written only if
+ * newer; a deletion leaves `deleted=true`) and the family projection (`SK=DIRECTORY`, optimistic `directoryVersion`).
+ */
+export class DynamoReadModel implements ReadModelRepository {
+  readonly #client: DocumentClientLike;
+  readonly #table: string;
+
+  constructor(client: DocumentClientLike, table: string) {
+    this.#client = client;
+    this.#table = table;
+  }
+
+  async get<K extends DocKind>(familyId: string, kind: K, id: string): Promise<DocMap[K] | undefined> {
+    const out = (await this.#client.send(new GetCommand({ TableName: this.#table, Key: { PK: pk(familyId), SK: sk(kind, id) } }))) as { Item?: Record<string, unknown> } | undefined;
+    return out?.Item && !out.Item.deleted ? strip<DocMap[K]>(out.Item) : undefined;
+  }
+
+  async list<K extends DocKind>(familyId: string, kind: K, memberId?: string | null): Promise<DocMap[K][]> {
+    return (await queryKind(this.#client, this.#table, familyId, kind, false))
+      .filter((item) => !item.deleted)
+      .map((item) => strip<DocMap[K]>(item) as DocMap[K])
+      .filter((doc) => memberId === undefined || doc.memberId === memberId);
+  }
+
+  async putIfNewer(doc: AnyDoc): Promise<void> {
+    try {
+      await this.#client.send(
+        new PutCommand({
+          TableName: this.#table,
+          Item: { PK: pk(doc.familyId), SK: sk(doc.kind, doc.id), entity: doc.kind, ...doc },
+          ConditionExpression: 'attribute_not_exists(PK) OR (attribute_not_exists(deleted) AND version < :v)',
+          ExpressionAttributeValues: { ':v': doc.version },
+        }),
+      );
+    } catch (error) {
+      if (!conditionFailed(error)) throw error; // older copy or deleted: the stored state wins
+    }
+  }
+
+  async remove(familyId: string, kind: DocKind, id: string): Promise<void> {
+    await this.#client.send(new PutCommand({ TableName: this.#table, Item: { PK: pk(familyId), SK: sk(kind, id), entity: kind, familyId, id, deleted: true } }));
+  }
+
+  async getDirectory(familyId: string): Promise<StoredDirectory | undefined> {
+    const out = (await this.#client.send(
+      new GetCommand({ TableName: this.#table, Key: { PK: pk(familyId), SK: 'DIRECTORY' }, ConsistentRead: true }),
+    )) as { Item?: Record<string, unknown> } | undefined;
+    if (!out?.Item) return undefined;
+    return { directory: strip<FamilyDirectory>(out.Item) as FamilyDirectory, version: Number(out.Item.directoryVersion ?? 0) };
+  }
+
+  async putDirectory(directory: FamilyDirectory, expectedVersion: number | undefined): Promise<void> {
+    try {
+      await this.#client.send(
+        new PutCommand({
+          TableName: this.#table,
+          Item: { PK: pk(directory.familyId), SK: 'DIRECTORY', entity: 'Directory', ...directory, directoryVersion: (expectedVersion ?? 0) + 1 },
+          ...(expectedVersion === undefined
+            ? { ConditionExpression: 'attribute_not_exists(PK)' }
+            : { ConditionExpression: 'directoryVersion = :v', ExpressionAttributeValues: { ':v': expectedVersion } }),
+        }),
+      );
+    } catch (error) {
+      if (conditionFailed(error)) throw new DirectoryConflictError();
+      throw error;
+    }
+  }
+
+  async deleteDirectory(familyId: string): Promise<void> {
+    await this.#client.send(new DeleteCommand({ TableName: this.#table, Key: { PK: pk(familyId), SK: 'DIRECTORY' } }));
+  }
+}
+
+/** The command side's `-write` table, read-only and consistent (the projector's role may only read it). */
+export class DynamoWriteModelSource implements WriteModelSource {
+  readonly #client: DocumentClientLike;
+  readonly #table: string;
+
+  constructor(client: DocumentClientLike, table: string) {
+    this.#client = client;
+    this.#table = table;
+  }
+
+  async get<K extends DocKind>(familyId: string, kind: K, id: string): Promise<DocMap[K] | undefined> {
+    const out = (await this.#client.send(
+      new GetCommand({ TableName: this.#table, Key: { PK: pk(familyId), SK: sk(kind, id) }, ConsistentRead: true }),
+    )) as { Item?: Record<string, unknown> } | undefined;
+    return strip<DocMap[K]>(out?.Item);
+  }
+
+  async list<K extends DocKind>(familyId: string, kind: K, memberId?: string | null): Promise<DocMap[K][]> {
+    return (await queryKind(this.#client, this.#table, familyId, kind, true))
+      .map((item) => strip<DocMap[K]>(item) as DocMap[K])
+      .filter((doc) => memberId === undefined || doc.memberId === memberId);
+  }
+}
