@@ -16,8 +16,8 @@
       "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
       "roteiro": "dados-atualizado",
       "dados": "app com adaptadores simulados",
-      "sha": "8f7a8c8a",
-      "capturado_em": "2026-12-12T16:28:34",
+      "sha": "88e27b60",
+      "capturado_em": "2026-12-12T16:54:10",
       "origem": "maestro"
     },
     {
@@ -35,8 +35,8 @@
       "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
       "roteiro": "dados-guardado",
       "dados": "app com adaptadores simulados",
-      "sha": "8f7a8c8a",
-      "capturado_em": "2026-12-12T16:28:34",
+      "sha": "88e27b60",
+      "capturado_em": "2026-12-12T16:54:10",
       "origem": "maestro"
     },
     {
@@ -76,8 +76,8 @@
       "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
       "roteiro": "nav-barra",
       "dados": "app com adaptadores simulados",
-      "sha": "8f7a8c8a",
-      "capturado_em": "2026-12-12T16:28:34",
+      "sha": "88e27b60",
+      "capturado_em": "2026-12-12T16:54:11",
       "origem": "maestro"
     },
     {
@@ -159,8 +159,8 @@
       "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
       "roteiro": "nav-mais-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "8f7a8c8a",
-      "capturado_em": "2026-12-12T16:28:34",
+      "sha": "88e27b60",
+      "capturado_em": "2026-12-12T16:54:11",
       "origem": "maestro"
     },
     {
@@ -178,8 +178,8 @@
       "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
       "roteiro": "nav-personalizar",
       "dados": "app com adaptadores simulados",
-      "sha": "8f7a8c8a",
-      "capturado_em": "2026-12-12T16:28:34",
+      "sha": "88e27b60",
+      "capturado_em": "2026-12-12T16:54:11",
       "origem": "maestro"
     },
     {
@@ -218,8 +218,8 @@
       "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
       "roteiro": "nav-secoes",
       "dados": "app com adaptadores simulados",
-      "sha": "8f7a8c8a",
-      "capturado_em": "2026-12-12T16:28:34",
+      "sha": "88e27b60",
+      "capturado_em": "2026-12-12T16:54:11",
       "origem": "maestro"
     },
     {
@@ -258,8 +258,8 @@
       "descricao": "Tela interna no celular: sem a barra de navegação",
       "roteiro": "nav-tela-interna",
       "dados": "app com adaptadores simulados",
-      "sha": "8f7a8c8a",
-      "capturado_em": "2026-12-12T16:28:34",
+      "sha": "88e27b60",
+      "capturado_em": "2026-12-12T16:54:11",
       "origem": "maestro"
     },
     {
@@ -823,5 +823,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-12T16:33:13"
+  "atualizado": "2026-12-12T16:54:11"
 }
