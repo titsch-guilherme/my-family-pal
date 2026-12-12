@@ -334,6 +334,64 @@ def coletar_artefatos() -> dict:
     return arts
 
 
+def _git(*args: str) -> str:
+    r = subprocess.run(["git", *args], cwd=R, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ""
+
+
+def versao_aprovada_artefato(pasta: str, hash_aprovado: str) -> tuple[str, dict[str, str]] | None:
+    """Commit em que o artefato tinha o hash aprovado (mesma conta de `coletar_artefatos`) e os arquivos de então."""
+    for commit in _git("log", "--format=%H", "--", pasta).split():
+        nomes = sorted(x for x in _git("ls-tree", "-r", "--name-only", commit, "--", pasta).splitlines() if x)
+        arquivos = {n: _git("show", f"{commit}:{n}") for n in nomes}
+        txt = arquivos.get(f"{pasta}/README.md", "")
+        # mesma ordem de os.walk com pastas e arquivos ordenados: arquivos da pasta antes das subpastas
+        def ordem(n: str) -> tuple:
+            partes = os.path.relpath(n, pasta).split("/")
+            return tuple((1, x) for x in partes[:-1]) + ((0, partes[-1]),)
+        conteudo = [f"{n}\n{arquivos[n]}" for n in sorted(arquivos, key=ordem)
+                    if n != f"{pasta}/README.md" and not os.path.basename(n).startswith(".")]
+        if hash_de(txt, *conteudo) == hash_aprovado:
+            return commit, arquivos
+    return None
+
+
+def diff_json_html(antigo, novo, max_linhas: int = 200) -> str:
+    """Diferença de um JSON por chave (até o segundo nível: `textos.<chave>`), em tabela: nova, removida, alterada."""
+    def achatar(j, pre: str = "", nivel: int = 0) -> dict:
+        if isinstance(j, dict) and nivel < 2:
+            out = {}
+            for k, v in j.items():
+                out.update(achatar(v, f"{pre}{k}.", nivel + 1) if isinstance(v, dict) and nivel < 1 else {f"{pre}{k}": v})
+            return out
+        return {pre.rstrip("."): j}
+    a, b = achatar(antigo), achatar(novo)
+    linhas = []
+    for k in sorted(set(a) | set(b)):
+        if a.get(k) == b.get(k):
+            continue
+        if k not in a:
+            tipo, de, para = "nova", "—", json.dumps(b[k], ensure_ascii=False)
+        elif k not in b:
+            tipo, de, para = "removida", json.dumps(a[k], ensure_ascii=False), "—"
+        else:
+            tipo = "alterada"
+            if isinstance(a[k], dict) and isinstance(b[k], dict):
+                campos = sorted(c for c in set(a[k]) | set(b[k]) if a[k].get(c) != b[k].get(c))
+                de = "; ".join(f"{c}: {json.dumps(a[k].get(c), ensure_ascii=False)}" for c in campos)
+                para = "; ".join(f"{c}: {json.dumps(b[k].get(c), ensure_ascii=False)}" for c in campos)
+            else:
+                de, para = json.dumps(a[k], ensure_ascii=False), json.dumps(b[k], ensure_ascii=False)
+        cls = {"nova": "ok", "removida": "falha", "alterada": "aviso"}[tipo]
+        linhas.append(f'<tr><td><code>{esc(k)}</code></td><td><span class="pill {cls}">{tipo}</span></td>'
+                      f'<td class="small">{esc(de)}</td><td class="small">{esc(para)}</td></tr>')
+    if not linhas:
+        return '<p class="small muted">Sem diferença nos dados.</p>'
+    mais = f'<p class="small muted">… e mais {len(linhas) - max_linhas} diferença(s).</p>' if len(linhas) > max_linhas else ""
+    return (f'<div class="tw"><table><thead><tr><th>Chave</th><th>Mudança</th><th>Aprovado</th><th>Agora</th></tr></thead>'
+            f'<tbody>{"".join(linhas[:max_linhas])}</tbody></table></div>{mais}')
+
+
 def resumo_json(j) -> str:
     if isinstance(j, list):
         return f"lista com {len(j)} item(ns)"
@@ -1516,8 +1574,16 @@ function exportar(){
     out.itens[s.dataset.key] = {decisao: d.decisao || 'pendente', feedback: (d.feedback || '').trim(), hash: s.dataset.hash, tipo: s.dataset.tipo, id: s.dataset.id, titulo: s.dataset.titulo}; });
   return out;
 }
-document.getElementById('bexp').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(exportar(), null, 2)], {type: 'application/json'});
+// Publicada como artefato (celular), o arquivo sai pelo `downloads` do visualizador; fora dele, pelo link.
+let salvarArquivo = null;
+if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { salvarArquivo = d; }, () => {});
+document.getElementById('bexp').addEventListener('click', async () => {
+  const json = JSON.stringify(exportar(), null, 2);
+  if (salvarArquivo) {
+    try { await salvarArquivo.save({filename: 'decisoes.json', data: json}); return; }
+    catch (e) { alert('O arquivo não foi salvo. Use "Copiar JSON" e cole a resposta.'); return; }
+  }
+  const blob = new Blob([json], {type: 'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'decisoes.json'; a.click();
 });
 document.getElementById('bcopy').addEventListener('click', async () => {
@@ -1762,7 +1828,33 @@ def html_revisao(inv: dict, aud: dict, est: dict, rodada: str, saida_dir: str, r
             f'<span class="muted">({d["bytes"] // 1024 or 1} KB{"; " + md_inline(d["resumo"], {"fonte": "", "saida": ""}) if d["resumo"] else ""})</span>'
             f'{previa_dados(d["arquivo"])}</li>' for d in a["dados"])
         erros = "".join(f'<li class="pill falha">{esc(e)}</li>' for e in a.get("erros", []))
-        corpo = (f'<div class="small muted">Requisitos que o artefato atende:</div><div class="rel">'
+        # Aprovado e alterado depois: o que mudou desde a versão aprovada, chave a chave (arquivos .json).
+        mudancas = ""
+        reg_a = hist_global.get(k) or (est or {}).get("itens", {}).get(k) or {}
+        if (a.get("revisao") or {}).get("alterado") and reg_a.get("decisao") == "aprovado" and reg_a.get("hash"):
+            ach = versao_aprovada_artefato(a["pasta"], reg_a["hash"])
+            if not ach:
+                mudancas = '<p class="small muted">Versão aprovada não encontrada no histórico do git: sem diferença por chave.</p>'
+            else:
+                commit, antigos = ach
+                partes = []
+                for d in a["dados"]:
+                    if not d["arquivo"].endswith(".json"):
+                        continue
+                    try:
+                        antes = json.loads(antigos.get(d["arquivo"]) or "{}")
+                        agora = json.loads(ler(d["arquivo"]) or "{}")
+                    except ValueError:
+                        continue
+                    if antes != agora:
+                        partes.append(f'<p class="small"><strong>{esc(d["arquivo"].split("/", 2)[-1])}</strong></p>' + diff_json_html(antes, agora))
+                for n in sorted(set(antigos) - {d["arquivo"] for d in a["dados"]} - {f'{a["pasta"]}/README.md'}):
+                    partes.append(f'<p class="small">Arquivo removido: <code>{esc(n)}</code></p>')
+                if (antigos.get(f'{a["pasta"]}/README.md') or "") != ler(f'{a["pasta"]}/README.md'):
+                    partes.append('<p class="small">O README do artefato também mudou.</p>')
+                mudancas = (f'<div class="decide"><strong class="small">O que mudou desde a aprovação na rodada {esc(reg_a.get("rodada") or "?")} '
+                            f'(versão aprovada: commit <code>{commit[:8]}</code>)</strong>{"".join(partes) or "<p class=small>Sem diferença nos dados.</p>"}</div>')
+        corpo = (mudancas + f'<div class="small muted">Requisitos que o artefato atende:</div><div class="rel">'
                  + ("".join(chip(f"RF:{r}", r.split("-", 2)[-1]) for r in a.get("rfs", [])) or '<span class="pill na">nenhum RF do módulo no front matter</span>')
                  + f'</div><div class="small muted">Arquivos de dados:</div><ul class="small">{arqs}{erros}</ul>'
                  + doc(a["fontes"][0], "Descrição do artefato (README)", True))
