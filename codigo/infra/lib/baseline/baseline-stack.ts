@@ -17,6 +17,8 @@ import { securityAlertPatterns } from './security-events.ts';
 export interface BaselineProps {
   readonly githubOwner: string;
   readonly githubRepo: string;
+  readonly githubOwnerId?: string;
+  readonly githubRepoId?: string;
   readonly securityAccount: string;
   readonly alertBusName: string;
 }
@@ -66,6 +68,8 @@ export class BaselineStack extends Stack {
     new CiAccess(this, 'Ci', {
       githubOwner: props.githubOwner,
       githubRepo: props.githubRepo,
+      githubOwnerId: props.githubOwnerId,
+      githubRepoId: props.githubRepoId,
       deployEnvironment: environment.valueAsString,
     });
 

@@ -56,6 +56,8 @@ export class BaselineStackSetsStack extends Stack {
       templateBody: baselineTemplate({
         githubOwner: config.github.owner,
         githubRepo: config.github.repo,
+        githubOwnerId: config.github.ownerId,
+        githubRepoId: config.github.repoId,
         securityAccount: config.accounts.security,
         alertBusName: ALERT_BUS_NAME,
       }),

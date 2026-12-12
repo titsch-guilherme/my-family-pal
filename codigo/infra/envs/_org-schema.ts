@@ -73,7 +73,7 @@ export interface OrgConfig {
   readonly organizationId: string;
   readonly rootId: string;
   readonly accounts: Readonly<Record<AccountKey, string>>;
-  readonly github: { readonly owner: string; readonly repo: string };
+  readonly github: { readonly owner: string; readonly repo: string; readonly ownerId: string; readonly repoId: string };
   readonly ous: Readonly<Record<OuKey, OuConfig>>;
   /** Live OU ids (MFP_AWS_OU_<KEY>), read by the stacks that attach policies or deploy StackSets. */
   readonly ouIds: Readonly<Record<OuKey, string>>;

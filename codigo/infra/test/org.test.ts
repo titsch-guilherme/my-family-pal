@@ -97,11 +97,12 @@ describe('guardrails', () => {
 });
 
 describe('baseline', () => {
-  const baseline = JSON.parse(baselineTemplate({ githubOwner: 'o', githubRepo: 'r', securityAccount: config.accounts.security, alertBusName: 'b' }));
+  const baseline = JSON.parse(baselineTemplate({ githubOwner: 'o', githubRepo: 'r', githubOwnerId: '1', githubRepoId: '2', securityAccount: config.accounts.security, alertBusName: 'b' }));
   const role = (name: string) => Object.values<any>(baseline.Resources).find((r) => r.Properties?.RoleName === name);
   it('lets only the GitHub Environment of the account assume the deploy role', () => {
     const trust = JSON.stringify(role('mfp-ci-deploy').Properties.AssumeRolePolicyDocument);
     expect(trust).toContain('repo:o/r:environment:');
+    expect(trust).toContain('repo:o@1/r@2:environment:');
     expect(trust).not.toContain('pull_request');
   });
   it('keeps user data away from the plan role', () => {

@@ -18,7 +18,7 @@ export class ManagementStack extends Stack {
     super(scope, id, props);
     const security = config.accounts.security;
 
-    new CiAccess(this, 'Ci', { githubOwner: config.github.owner, githubRepo: config.github.repo, deployEnvironment: 'org' });
+    new CiAccess(this, 'Ci', { githubOwner: config.github.owner, githubRepo: config.github.repo, githubOwnerId: config.github.ownerId, githubRepoId: config.github.repoId, deployEnvironment: 'org' });
 
     new cloudtrail.CfnTrail(this, 'OrganizationTrail', {
       trailName: config.security.trailName,

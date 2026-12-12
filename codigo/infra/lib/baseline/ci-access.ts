@@ -13,6 +13,9 @@ export const CDK_QUALIFIER = 'hnb659fds';
 export interface CiAccessProps {
   readonly githubOwner: string;
   readonly githubRepo: string;
+  /** Numeric ids of the owner and the repository, for the immutable subject (`repo:owner@id/repo@id`) GitHub issues when the repository opts in. */
+  readonly githubOwnerId?: string;
+  readonly githubRepoId?: string;
   /** GitHub Environment allowed to deploy (a token, when it comes from a StackSet parameter). */
   readonly deployEnvironment: string;
 }
@@ -31,7 +34,12 @@ export class CiAccess extends Construct {
 
   constructor(scope: Construct, id: string, props: CiAccessProps) {
     super(scope, id);
-    const repo = `repo:${props.githubOwner}/${props.githubRepo}`;
+    // Both subject forms are exact, so a look-alike repository never matches; the immutable one survives renames.
+    const repos = [`repo:${props.githubOwner}/${props.githubRepo}`];
+    if (props.githubOwnerId && props.githubRepoId) {
+      repos.push(`repo:${props.githubOwner}@${props.githubOwnerId}/${props.githubRepo}@${props.githubRepoId}`);
+    }
+    const subjects = (suffix: string) => repos.map((repo) => `${repo}:${suffix}`);
 
     const provider = new iam.CfnOIDCProvider(this, 'GithubOidc', {
       url: `https://${GITHUB_OIDC_HOST}`,
@@ -58,7 +66,7 @@ export class CiAccess extends Construct {
       roleName: 'mfp-ci-plan',
       description: 'GitHub Actions: cdk synth/diff on pull requests and main (read only, no user data).',
       maxSessionDuration: Duration.hours(1).toSeconds(),
-      assumeRolePolicyDocument: trust([`${repo}:pull_request`, `${repo}:ref:refs/heads/main`]),
+      assumeRolePolicyDocument: trust([...subjects('pull_request'), ...subjects('ref:refs/heads/main')]),
       managedPolicyArns: [`arn:${Aws.PARTITION}:iam::aws:policy/ReadOnlyAccess`],
       policies: [
         {
@@ -89,7 +97,7 @@ export class CiAccess extends Construct {
       roleName: 'mfp-ci-deploy',
       description: 'GitHub Actions: cdk deploy through the bootstrap roles, only from the GitHub Environment of this account.',
       maxSessionDuration: Duration.hours(1).toSeconds(),
-      assumeRolePolicyDocument: trust([Fn.join('', [`${repo}:environment:`, props.deployEnvironment])]),
+      assumeRolePolicyDocument: trust(repos.map((repo) => Fn.join('', [`${repo}:environment:`, props.deployEnvironment]))),
       policies: [
         {
           policyName: 'deploy',

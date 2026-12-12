@@ -61,7 +61,8 @@ export const org: OrgConfig = {
     prod: envVar('MFP_AWS_ACCOUNT_PROD', P.prod),
   },
   // OIDC subjects name the repository: it was renamed from `myfamilypal` (GitHub keeps redirecting the old name).
-  github: { owner: 'titsch-guilherme', repo: 'my-family-pal' },
+  // Public numeric ids (GitHub API), for the immutable OIDC subject this repository uses.
+  github: { owner: 'titsch-guilherme', repo: 'my-family-pal', ownerId: '24875973', repoId: '1486175084' },
   ous: {
     security: { name: 'Security' },
     infrastructure: { name: 'Infrastructure' },
