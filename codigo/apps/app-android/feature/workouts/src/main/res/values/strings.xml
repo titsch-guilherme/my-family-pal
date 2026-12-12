@@ -266,6 +266,7 @@
     <string name="session_yesterday_at">yesterday at %1$s</string>
     <string name="session_finish_with_logged">Finish with what\'s logged</string>
     <string name="session_not_synced">Not synced</string>
+    <string name="session_set_removed">Set %1$s removed.</string>
 
     <string name="summary_back_to_workout">Back to workout</string>
     <string name="summary_offline">Workout saved on this device. We\'ll upload it when you\'re back online; until then it shows as “%1$s”.</string>
@@ -301,6 +302,11 @@
     <string name="summary_discard_title">Discard this workout?</string>
     <string name="summary_discard_body">Nothing you logged today will be saved, and your plan stays on %1$s.</string>
     <string name="summary_saved">Workout saved. Up next: %1$s.</string>
+    <string name="summary_saved_plain">Workout saved.</string>
+    <string name="summary_save_as_new">Save as a new workout</string>
+
+    <string name="session_channel_ongoing">Workout in progress</string>
+    <string name="session_channel_rest">Workout rest</string>
 
     <string name="nav_workouts_section">Workouts</string>
     <string name="nav_measurements">Measurements</string>

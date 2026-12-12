@@ -266,6 +266,7 @@
     <string name="session_yesterday_at">ontem às %1$s</string>
     <string name="session_finish_with_logged">Concluir com o que foi registrado</string>
     <string name="session_not_synced">Não sincronizada</string>
+    <string name="session_set_removed">Série %1$s removida.</string>
 
     <string name="summary_back_to_workout">Voltar ao treino</string>
     <string name="summary_offline">Treino salvo no aparelho. Vamos enviar quando a conexão voltar; até lá ele aparece como “%1$s”.</string>
@@ -301,6 +302,11 @@
     <string name="summary_discard_title">Descartar este treino?</string>
     <string name="summary_discard_body">Nada do que você registrou hoje será guardado, e o plano continua no %1$s.</string>
     <string name="summary_saved">Treino salvo. Próximo: %1$s.</string>
+    <string name="summary_saved_plain">Treino salvo.</string>
+    <string name="summary_save_as_new">Salvar como treino novo</string>
+
+    <string name="session_channel_ongoing">Treino em andamento</string>
+    <string name="session_channel_rest">Descanso do treino</string>
 
     <string name="nav_workouts_section">Treinos</string>
     <string name="nav_measurements">Medidas</string>

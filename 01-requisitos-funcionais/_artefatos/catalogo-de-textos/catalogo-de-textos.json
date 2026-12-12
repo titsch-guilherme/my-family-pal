@@ -6466,6 +6466,17 @@
       ],
       "nota": "Selo da sessão salva sem rede (RF-SAU-EXECUCAO-009). O banner do resumo do protótipo escreve \"Não sincronizado\" (treino); o RF escreve \"Não sincronizada\" (sessão)."
     },
+    "session.setRemoved": {
+      "en-US": "Set {n} removed.",
+      "pt-BR": "Série {n} removida.",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Snackbar com \"Desfazer\" ao remover uma série ainda não feita (RF-SAU-EXECUCAO-003)."
+    },
     "summary.backToWorkout": {
       "en-US": "Back to workout",
       "pt-BR": "Voltar ao treino",
@@ -6821,6 +6832,38 @@
         "web:workouts"
       ],
       "nota": "next: workouts.dayWithName."
+    },
+    "summary.savedPlain": {
+      "en-US": "Workout saved.",
+      "pt-BR": "Treino salvo.",
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Sem plano ativo para dizer o próximo dia."
+    },
+    "summary.saveAsNew": {
+      "en-US": "Save as a new workout",
+      "pt-BR": "Salvar como treino novo",
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Treino livre (RN-SAU-EXECUCAO-006)."
+    },
+    "session.channelOngoing": {
+      "en-US": "Workout in progress",
+      "pt-BR": "Treino em andamento",
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Canal de notificação do Android: notificação fixa da sessão (ADR-0039)."
+    },
+    "session.channelRest": {
+      "en-US": "Workout rest",
+      "pt-BR": "Descanso do treino",
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Canal de notificação do Android: aviso do fim do descanso com som (ADR-0039)."
     },
     "goals.skeletonBody": {
       "en-US": "Goals and progress. (skeleton)",
