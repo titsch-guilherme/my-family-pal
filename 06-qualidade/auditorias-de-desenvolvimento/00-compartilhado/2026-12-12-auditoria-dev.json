@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-12T00:57:57",
-  "sha": "14f79b35",
+  "gerado_em": "2026-12-12T01:01:14",
+  "sha": "b59e1748",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",
@@ -25,24 +25,24 @@
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-001/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "app-ios",
           "caminho": "11-especificacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-001/app-ios.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-001/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-001.md",
-      "status_teste": "em andamento",
+      "status_teste": "automatizado",
       "execucoes": [
         {
           "id": "E1",
@@ -66,7 +66,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "(RF-APP-DADOS-001) C01 abre com o que está guardado e guarda o que chegou",
@@ -77,7 +77,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "(RF-APP-DADOS-001) C03 atualização mantém a lista e mostra só o indicador discreto",
@@ -88,7 +88,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "app-ios": [
@@ -96,43 +96,43 @@
             "nome": "[RF-APP-DADOS-001] C02 primeira vez sem nada guardado e sem rede mostra o erro, não uma lista vazia (firstTimeOffline)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.034531666",
+            "tempo": "0.032265791",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "[RF-APP-DADOS-001] C01 abre com o que está guardado no aparelho, mesmo sem rede (opensWithSaved)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.040531292",
+            "tempo": "0.038687917",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "[RF-APP-DADOS-001] C03 a atualização substitui o conteúdo sem passar por carregamento (refreshKeepsContent)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.039761166",
+            "tempo": "0.038519542",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "[RF-APP-DADOS-001] o cache SwiftData guarda e apaga no logout (swiftDataCache)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.035409042",
+            "tempo": "0.033476833",
             "criterios": [],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -140,24 +140,24 @@
             "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C01 e C03 a atualização mantém a lista na tela e só mostra o indicador discreto",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.115479958",
+            "tempo": "0.088941625",
             "criterios": [
               "C01",
               "C03"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-DADOS-001 Abrir com o que está guardado e atualizar sozinho > [RF-APP-DADOS-001] C02 primeira vez: estado de carregamento até os dados chegarem",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.01778625",
+            "tempo": "0.024797333",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -170,15 +170,6 @@
           "linhas": [
             {
               "criterio": "C01 Abrir com o que está guardado",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C01 Abrir com o que está guardado",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
@@ -206,7 +197,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -215,15 +206,6 @@
           "linhas": [
             {
               "criterio": "C02 Primeira vez no aparelho",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C02 Primeira vez no aparelho",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
@@ -251,7 +233,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -260,15 +242,6 @@
           "linhas": [
             {
               "criterio": "C03 Navegador",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C03 Navegador",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
@@ -296,7 +269,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -310,8 +283,8 @@
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "3 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -322,20 +295,20 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "9/12 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "9/9 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "automatizado"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -374,29 +347,31 @@
         "ios",
         "web"
       ],
-      "telas": [],
+      "telas": [
+        "DadosEConexao"
+      ],
       "specs": [
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-002/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "app-ios",
           "caminho": "11-especificacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-002/app-ios.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-002/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-002.md",
-      "status_teste": "em andamento",
+      "status_teste": "automatizado",
       "execucoes": [
         {
           "id": "E1",
@@ -428,7 +403,7 @@
               "C05"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "(RF-APP-DADOS-002) C04 ao terminar anuncia \"Atualizado\"",
@@ -439,7 +414,7 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "(RF-APP-DADOS-002) C01 e C03 atualizar (gesto ou ação de acessibilidade \"Atualizar\") busca de novo",
@@ -451,7 +426,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "(RF-APP-DADOS-002) uma atualização em andamento não começa outra",
@@ -460,33 +435,33 @@
             "tempo": "0.04",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "app-ios": [
           {
+            "nome": "[RF-APP-DADOS-002] C05 puxar sem conexão avisa com a hora dos dados e não busca (pullOffline)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "0.038258125",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "family",
+            "sha": "b59e1748"
+          },
+          {
             "nome": "[RF-APP-DADOS-002] C01 e C04 puxar busca de novo; C03 a ação Atualizar do VoiceOver usa o mesmo caminho e conta o fim para o anúncio \\\"Atualizado\\\" (pullRefreshes)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.040816208",
+            "tempo": "0.039214667",
             "criterios": [
               "C01",
               "C04",
               "C03"
             ],
             "suite": "family",
-            "sha": "14f79b35"
-          },
-          {
-            "nome": "[RF-APP-DADOS-002] C05 puxar sem conexão avisa com a hora dos dados e não busca (pullOffline)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "0.040015458",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -494,55 +469,55 @@
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C01 puxar no topo da lista e soltar busca de novo",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.0189815",
+            "tempo": "0.023633333",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C02 arrastar no meio da lista só rola, sem atualizar",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.064604125",
+            "tempo": "0.065703917",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C03 e C04 botão \"Atualizar\" na janela larga e anúncio \"Atualizado\"",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.022375542",
+            "tempo": "0.020466916",
             "criterios": [
               "C03",
               "C04"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] celular não tem o botão \"Atualizar\" (usa o gesto)",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.014403417",
+            "tempo": "0.011864875",
             "criterios": [],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-DADOS-002 Puxar para atualizar > [RF-APP-DADOS-002] C05 puxar sem conexão mostra a hora dos dados e mantém a lista",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.017583417",
+            "tempo": "0.01557575",
             "criterios": [
               "C05"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -555,15 +530,6 @@
           "linhas": [
             {
               "criterio": "C01 Puxar para atualizar no celular",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C01 Puxar para atualizar no celular",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
@@ -591,7 +557,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -600,15 +566,6 @@
           "linhas": [
             {
               "criterio": "C02 Puxar no meio da lista não atualiza",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C02 Puxar no meio da lista não atualiza",
               "componente": "web",
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/modules/family/tests/rf-app-dados.test.tsx`",
@@ -636,7 +593,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -645,15 +602,6 @@
           "linhas": [
             {
               "criterio": "C03 Leitor de tela",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C03 Leitor de tela",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
@@ -681,7 +629,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -690,15 +638,6 @@
           "linhas": [
             {
               "criterio": "C04 Computador (decidido em 2026-12-10, APP-P-09)",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C04 Computador (decidido em 2026-12-10, APP-P-09)",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
@@ -726,7 +665,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -735,15 +674,6 @@
           "linhas": [
             {
               "criterio": "C05 Puxar sem conexão",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C05 Puxar sem conexão",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
@@ -771,22 +701,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C06",
           "titulo": "Tela de tarefa em andamento não tem puxar",
           "linhas": [
-            {
-              "criterio": "C06 Tela de tarefa em andamento não tem puxar",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C06 Tela de tarefa em andamento não tem puxar",
               "componente": "and",
@@ -816,7 +737,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -824,14 +745,14 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Tela desenhada"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "3 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -842,20 +763,20 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "18/24 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "18/18 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "automatizado"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -867,7 +788,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "falha",
-          "detalhe": "0 captura(s); faltam: qualquer tela (Android), qualquer tela (iOS), qualquer tela (Web)"
+          "detalhe": "0 captura(s); faltam: DadosEConexao (Android), DadosEConexao (iOS), DadosEConexao (Web)"
         },
         {
           "chave": "design",
@@ -894,29 +815,31 @@
         "ios",
         "web"
       ],
-      "telas": [],
+      "telas": [
+        "DadosEConexao"
+      ],
       "specs": [
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-003/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "app-ios",
           "caminho": "11-especificacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-003/app-ios.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-003/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-003.md",
-      "status_teste": "em andamento",
+      "status_teste": "automatizado",
       "execucoes": [
         {
           "id": "E1",
@@ -940,7 +863,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "(RF-APP-DADOS-003) C03 com conexão não há aviso de dado antigo",
@@ -951,7 +874,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "(RF-APP-DADOS-003) o perfil guardado continua legível sem conexão",
@@ -960,7 +883,7 @@
             "tempo": "0.062",
             "criterios": [],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "(RF-APP-DADOS-003) C01 sem conexão a tela continua legível, com o aviso e a hora",
@@ -971,7 +894,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "app-ios": [
@@ -979,33 +902,33 @@
             "nome": "[RF-APP-DADOS-003] o perfil guardado continua legível sem conexão (profileOffline)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.040616041",
+            "tempo": "0.038985",
             "criterios": [],
             "suite": "family",
-            "sha": "14f79b35"
-          },
-          {
-            "nome": "[RF-APP-DADOS-003] C01 sem conexão mostra o aviso com a hora; C03 com conexão, nenhum aviso (offlineBanner)",
-            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
-            "status": "passou",
-            "tempo": "0.039385542",
-            "criterios": [
-              "C01",
-              "C03"
-            ],
-            "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "[RF-APP-DADOS-003] C02 a conexão volta: atualiza sozinha e o aviso some (reconnectRefreshes)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.055235541",
+            "tempo": "0.053225333",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
+          },
+          {
+            "nome": "[RF-APP-DADOS-003] C01 sem conexão mostra o aviso com a hora; C03 com conexão, nenhum aviso (offlineBanner)",
+            "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
+            "status": "passou",
+            "tempo": "0.037979208",
+            "criterios": [
+              "C01",
+              "C03"
+            ],
+            "suite": "family",
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -1013,45 +936,45 @@
             "nome": "RF-APP-DADOS-003 Sem conexão: a tela continua legível > [RF-APP-DADOS-003] C01 sem conexão mostra o guardado com o aviso e a hora",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.012098375",
+            "tempo": "0.015043292",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-DADOS-003 Sem conexão: a tela continua legível > [RF-APP-DADOS-003] C02 a conexão volta: atualiza sozinha e o aviso some",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.021572417",
+            "tempo": "0.017535917",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-DADOS-003 Sem conexão: a tela continua legível > [RF-APP-DADOS-003] C03 com conexão não há aviso de dado antigo",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.009664208",
+            "tempo": "0.011399291",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-DADOS perfis de membro > [RF-APP-DADOS-003] C01 o perfil continua legível sem conexão, com o aviso e a hora",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.0218835",
+            "tempo": "0.022446208",
             "criterios": [
               "C01"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -1064,15 +987,6 @@
           "linhas": [
             {
               "criterio": "C01 Abrir sem conexão",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C01 Abrir sem conexão",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
@@ -1100,7 +1014,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -1109,15 +1023,6 @@
           "linhas": [
             {
               "criterio": "C02 A conexão volta",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C02 A conexão volta",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
@@ -1145,7 +1050,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -1154,15 +1059,6 @@
           "linhas": [
             {
               "criterio": "C03 Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10)",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C03 Com conexão, sem aviso de dado antigo (decidido em 2026-12-10, APP-P-10)",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
@@ -1190,7 +1086,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -1198,14 +1094,14 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Tela desenhada"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "3 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -1216,20 +1112,20 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "9/12 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "9/9 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "automatizado"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -1241,7 +1137,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "falha",
-          "detalhe": "0 captura(s); faltam: qualquer tela (Android), qualquer tela (iOS), qualquer tela (Web)"
+          "detalhe": "0 captura(s); faltam: DadosEConexao (Android), DadosEConexao (iOS), DadosEConexao (Web)"
         },
         {
           "chave": "design",
@@ -1275,24 +1171,24 @@
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-004/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "app-ios",
           "caminho": "11-especificacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-004/app-ios.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-004/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/dados-e-conexao/RF-APP-DADOS-004.md",
-      "status_teste": "em andamento",
+      "status_teste": "automatizado",
       "execucoes": [
         {
           "id": "E1",
@@ -1316,7 +1212,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "(RF-APP-DADOS-004) C03 a ação volta com a conexão, sem sair da tela",
@@ -1327,7 +1223,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "(RF-APP-DADOS-004) C01 e C02 \"Adicionar membro\" indisponível sem conexão, com o aviso, e nada acontece",
@@ -1339,7 +1235,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "app-ios": [
@@ -1347,24 +1243,24 @@
             "nome": "[RF-APP-DADOS-004] C01 e C02 ação da família sem conexão avisa e não envia nem enfileira (actionOffline)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.0394525",
+            "tempo": "0.038016625",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "[RF-APP-DADOS-004] C03 a ação volta com a conexão (actionBack)",
             "classe": "MFPFeatureFamilyTests.DataAndConnectionTests",
             "status": "passou",
-            "tempo": "0.0406535",
+            "tempo": "0.039115792",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -1372,35 +1268,35 @@
             "nome": "RF-APP-DADOS-004 Sem conexão: ações da família ficam indisponíveis > [RF-APP-DADOS-004] C01 e C02 \"Adicionar membro\" indisponível, com o aviso, e nada é enfileirado",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.015893209",
+            "tempo": "0.016922459",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-DADOS-004 Sem conexão: ações da família ficam indisponíveis > [RF-APP-DADOS-004] C03 a ação volta com a conexão, sem sair da tela",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.015406209",
+            "tempo": "0.016969541",
             "criterios": [
               "C03"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-DADOS perfis de membro > [RF-APP-DADOS-004] C02 ação no perfil sem conexão avisa e não envia nada",
             "classe": "tests/rf-app-dados.test.tsx",
             "status": "passou",
-            "tempo": "0.025607416",
+            "tempo": "0.023723292",
             "criterios": [
               "C02"
             ],
             "suite": "family",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -1413,15 +1309,6 @@
           "linhas": [
             {
               "criterio": "C01 Ação que muda dados da família",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C01 Ação que muda dados da família",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
@@ -1449,7 +1336,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -1458,15 +1345,6 @@
           "linhas": [
             {
               "criterio": "C02 Nada é enfileirado",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C02 Nada é enfileirado",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
@@ -1494,7 +1372,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -1503,15 +1381,6 @@
           "linhas": [
             {
               "criterio": "C03 A ação volta com a conexão",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C03 A ação volta com a conexão",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/DataAndConnectionTest.kt`",
@@ -1539,7 +1408,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -1553,8 +1422,8 @@
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "3 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -1565,20 +1434,20 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "9/12 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "9/9 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "automatizado"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -1841,24 +1710,24 @@
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-001/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "app-ios",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-001/app-ios.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-001/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-001.md",
-      "status_teste": "em andamento",
+      "status_teste": "automatizado",
       "execucoes": [
         {
           "id": "E1",
@@ -1890,7 +1759,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-001 C03 modulo que ainda nao existe nao aparece",
@@ -1901,7 +1770,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-001 C02 mesma ordem em todas as formas",
@@ -1912,7 +1781,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-001 C04 modulo novo entra no fim da ordem salva",
@@ -1923,53 +1792,53 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-001] C02 mesma ordem em todas as formas: barra, rail e gaveta usam a mesma lista (sameOrderEveryForm)",
-            "classe": "MFPNavigationTests.AppRouterTests",
+            "nome": "[RF-APP-NAV-001] C01 os cinco destinos na ordem padrão (defaultOrder)",
+            "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.006940417",
+            "tempo": "0.000182083",
             "criterios": [
-              "C02"
+              "C01"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "[RF-APP-NAV-001] C04 destino novo entra no fim da ordem salva pelo membro (newModuleAtTheEnd)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.007087125",
+            "tempo": "0.006261208",
             "criterios": [
               "C04"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "[RF-APP-NAV-001] C03 módulo que ainda não existe não aparece, nem desativado (unreleasedModuleHidden)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.007097083",
+            "tempo": "0.004943",
             "criterios": [
               "C03"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
-            "nome": "[RF-APP-NAV-001] C01 os cinco destinos na ordem padrão (defaultOrder)",
-            "classe": "MFPNavigationTests.DestinationsTests",
+            "nome": "[RF-APP-NAV-001] C02 mesma ordem em todas as formas: barra, rail e gaveta usam a mesma lista (sameOrderEveryForm)",
+            "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.00035125",
+            "tempo": "0.004913583",
             "criterios": [
-              "C01"
+              "C02"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -1977,63 +1846,63 @@
             "nome": "RF-APP-NAV-001 Destinos principais e ordem padrão > [RF-APP-NAV-001] C01 os cinco destinos, na ordem padrão, com rótulo escrito",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.167395625",
+            "tempo": "0.096210458",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-001 Destinos principais e ordem padrão > [RF-APP-NAV-001] C02 mesma ordem e nomes no rail e na gaveta",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.032988375",
+            "tempo": "0.032354542",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-001] C03 módulo que ainda não existe não aparece, nem desativado",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.004348458",
+            "tempo": "0.003600709",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-001] C04 destino novo entra no fim da ordem salva pelo membro",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.000131375",
+            "tempo": "0.000089917",
             "criterios": [
               "C04"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-001 destinos e ordem padrão > Início, Alimentação, Saúde, Assistente e Família, nessa ordem",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.001656708",
+            "tempo": "0.000704625",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-001 destinos e ordem padrão > módulo novo entra no fim e, na barra, vai para \"Mais\"",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000231667",
+            "tempo": "0.000169625",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -2054,15 +1923,6 @@
           "id": "C01",
           "titulo": "Os cinco destinos de hoje, na ordem padrão",
           "linhas": [
-            {
-              "criterio": "C01 Os cinco destinos de hoje, na ordem padrão",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C01 Os cinco destinos de hoje, na ordem padrão",
               "componente": "and",
@@ -2092,22 +1952,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Mesma ordem em todas as plataformas e formas",
           "linhas": [
-            {
-              "criterio": "C02 Mesma ordem em todas as plataformas e formas",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C02 Mesma ordem em todas as plataformas e formas",
               "componente": "web",
@@ -2137,7 +1988,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -2146,15 +1997,6 @@
           "linhas": [
             {
               "criterio": "C03 Módulo que ainda não existe não aparece",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C03 Módulo que ainda não existe não aparece",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt`",
@@ -2182,7 +2024,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -2191,15 +2033,6 @@
           "linhas": [
             {
               "criterio": "C04 Módulo novo entra no fim da ordem",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C04 Módulo novo entra no fim da ordem",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt`",
@@ -2227,7 +2060,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -2241,8 +2074,8 @@
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "3 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -2253,20 +2086,20 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "12/16 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "12/12 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "automatizado"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -2305,29 +2138,31 @@
         "ios",
         "web"
       ],
-      "telas": [],
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
       "specs": [
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-002/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "app-ios",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-002/app-ios.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-002/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-002.md",
-      "status_teste": "em andamento",
+      "status_teste": "automatizado",
       "execucoes": [
         {
           "id": "E1",
@@ -2359,7 +2194,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-002 C04 a largura decide - tablet em tela dividida com largura compact usa a barra",
@@ -2370,7 +2205,7 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-002 C02 celular em paisagem mostra o rail",
@@ -2381,7 +2216,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-002 C01 celular em retrato mostra a barra",
@@ -2392,7 +2227,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-002 C03 tela larga mostra a gaveta com os destinos",
@@ -2403,7 +2238,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-002 C05 mudar a largura nao perde o lugar",
@@ -2414,44 +2249,44 @@
               "C05"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-002] C05 mudar a largura não perde o lugar: a pilha e o destino não dependem da forma (widthChangeKeepsPlace)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.006927875",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "core",
-            "sha": "14f79b35"
-          },
-          {
-            "nome": "[RF-APP-NAV-002] C04 a largura decide: tablet em tela dividida com largura compact usa a barra (splitViewUsesBar)",
-            "classe": "MFPNavigationTests.DestinationsTests",
-            "status": "passou",
-            "tempo": "0.000340125",
-            "criterios": [
-              "C04"
-            ],
-            "suite": "core",
-            "sha": "14f79b35"
-          },
-          {
             "nome": "[RF-APP-NAV-002] C01 celular em retrato: barra; C02 foldable, tablet ou celular em paisagem: rail; C03 tela larga: gaveta (formByWidth)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.00026225",
+            "tempo": "0.000121542",
             "criterios": [
               "C01",
               "C02",
               "C03"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
+          },
+          {
+            "nome": "[RF-APP-NAV-002] C04 a largura decide: tablet em tela dividida com largura compact usa a barra (splitViewUsesBar)",
+            "classe": "MFPNavigationTests.DestinationsTests",
+            "status": "passou",
+            "tempo": "0.000280292",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "core",
+            "sha": "b59e1748"
+          },
+          {
+            "nome": "[RF-APP-NAV-002] C05 mudar a largura não perde o lugar: a pilha e o destino não dependem da forma (widthChangeKeepsPlace)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.006075708",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "core",
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -2459,7 +2294,7 @@
             "nome": "RF-APP-NAV-002 Forma pela largura da janela > [RF-APP-NAV-002] C01, C02 e C03 barra, rail e gaveta pela classe de largura; C04 a largura decide",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.0413475",
+            "tempo": "0.078750208",
             "criterios": [
               "C01",
               "C02",
@@ -2467,18 +2302,18 @@
               "C04"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-002] C05 mudar a largura não perde o lugar",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.018350875",
+            "tempo": "0.003936792",
             "criterios": [
               "C05"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -2499,15 +2334,6 @@
           "id": "C01",
           "titulo": "Celular em retrato",
           "linhas": [
-            {
-              "criterio": "C01 Celular em retrato",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C01 Celular em retrato",
               "componente": "and",
@@ -2537,22 +2363,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Foldable aberto, tablet ou celular em paisagem",
           "linhas": [
-            {
-              "criterio": "C02 Foldable aberto, tablet ou celular em paisagem",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C02 Foldable aberto, tablet ou celular em paisagem",
               "componente": "and",
@@ -2582,7 +2399,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -2591,15 +2408,6 @@
           "linhas": [
             {
               "criterio": "C03 Tela larga",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C03 Tela larga",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt`",
@@ -2627,7 +2435,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -2636,15 +2444,6 @@
           "linhas": [
             {
               "criterio": "C04 A largura decide, não o tipo de aparelho",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C04 A largura decide, não o tipo de aparelho",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt`",
@@ -2672,22 +2471,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C05",
           "titulo": "Mudar a largura não perde o lugar",
           "linhas": [
-            {
-              "criterio": "C05 Mudar a largura não perde o lugar",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C05 Mudar a largura não perde o lugar",
               "componente": "and",
@@ -2717,7 +2507,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -2725,14 +2515,14 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Tela desenhada"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "3 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -2743,20 +2533,20 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "15/20 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "15/15 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "automatizado"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -2768,7 +2558,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "4 captura(s); faltam: qualquer tela (Android), qualquer tela (iOS)"
+          "detalhe": "4 captura(s); faltam: NavegacaoPrincipal (Android), NavegacaoPrincipal (iOS), NavegacaoPrincipal (Web)"
         },
         {
           "chave": "design",
@@ -2795,29 +2585,31 @@
         "ios",
         "web"
       ],
-      "telas": [],
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
       "specs": [
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-003/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "app-ios",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-003/app-ios.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-003/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-003.md",
-      "status_teste": "em andamento",
+      "status_teste": "automatizado",
       "execucoes": [
         {
           "id": "E1",
@@ -2849,7 +2641,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-003 C03 e C04 tocar no destino atual volta a raiz e ja na raiz rola ao topo",
@@ -2861,7 +2653,7 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-003 C02 rascunho nao se perde ao trocar de destino",
@@ -2872,42 +2664,42 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-003] C04 tocar no destino atual já na raiz rola ao topo (reselectAtRootScrolls)",
+            "nome": "[RF-APP-NAV-003] C03 tocar no destino atual numa tela interna volta à raiz (reselectGoesToRoot)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.006967334",
+            "tempo": "0.006319416",
             "criterios": [
-              "C04"
+              "C03"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "[RF-APP-NAV-003] C01 voltar a um destino retoma onde parou (returnKeepsPlace)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.00727",
+            "tempo": "0.006245375",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
-            "nome": "[RF-APP-NAV-003] C03 tocar no destino atual numa tela interna volta à raiz (reselectGoesToRoot)",
+            "nome": "[RF-APP-NAV-003] C04 tocar no destino atual já na raiz rola ao topo (reselectAtRootScrolls)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.006898875",
+            "tempo": "0.006147875",
             "criterios": [
-              "C03"
+              "C04"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -2915,34 +2707,34 @@
             "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C01 voltar a um destino retoma onde parou",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.0232665",
+            "tempo": "0.0253295",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C03 tocar no destino atual numa tela interna volta à raiz",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.012081542",
+            "tempo": "0.02838475",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-003 Trocar de destino sem perder o lugar > [RF-APP-NAV-003] C04 tocar no destino atual já na raiz rola ao topo, sem navegar",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.008609292",
+            "tempo": "0.028091208",
             "criterios": [
               "C04"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -2953,15 +2745,6 @@
           "id": "C01",
           "titulo": "Voltar a um destino retoma onde parou",
           "linhas": [
-            {
-              "criterio": "C01 Voltar a um destino retoma onde parou",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C01 Voltar a um destino retoma onde parou",
               "componente": "and",
@@ -2991,22 +2774,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Rascunho não se perde ao trocar de destino",
           "linhas": [
-            {
-              "criterio": "C02 Rascunho não se perde ao trocar de destino",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C02 Rascunho não se perde ao trocar de destino",
               "componente": "and",
@@ -3036,7 +2810,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -3045,15 +2819,6 @@
           "linhas": [
             {
               "criterio": "C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01)",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01)",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt`",
@@ -3081,7 +2846,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -3090,15 +2855,6 @@
           "linhas": [
             {
               "criterio": "C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01)",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01)",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt`",
@@ -3126,7 +2882,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -3134,14 +2890,14 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Tela desenhada"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "3 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -3152,20 +2908,20 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "12/16 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "12/12 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "automatizado"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -3177,7 +2933,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "falha",
-          "detalhe": "0 captura(s); faltam: qualquer tela (Android), qualquer tela (iOS), qualquer tela (Web)"
+          "detalhe": "0 captura(s); faltam: NavegacaoPrincipal (Android), NavegacaoPrincipal (iOS), NavegacaoPrincipal (Web)"
         },
         {
           "chave": "design",
@@ -3204,25 +2960,27 @@
         "ios",
         "web"
       ],
-      "telas": [],
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
       "specs": [
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-004/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "app-ios",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-004/app-ios.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-004/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-004.md",
@@ -3243,6 +3001,14 @@
           "onde": "Local (Vitest)",
           "resultado": "passou",
           "evidencia": "PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/`"
+        },
+        {
+          "id": "E3",
+          "data": "2026-12-12",
+          "sha": "b59e1748",
+          "onde": "Local (swift test, macOS)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/`"
         }
       ],
       "erros_registro": [],
@@ -3259,7 +3025,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-004 C04 fonte grande mostra todos os rótulos",
@@ -3270,7 +3036,42 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
+          }
+        ],
+        "app-ios": [
+          {
+            "nome": "[RF-APP-NAV-004] C02 leitor de tela: o destino atual é anunciado como selecionado (announcedSelected)",
+            "classe": "MFPDesignSystemTests.TabBarLookTests",
+            "status": "passou",
+            "tempo": "0.000359167",
+            "criterios": [
+              "C02"
+            ],
+            "suite": "core",
+            "sha": "b59e1748"
+          },
+          {
+            "nome": "[RF-APP-NAV-004] C01 destino atual destacado com a cor do módulo e o rótulo em negrito (currentHighlighted)",
+            "classe": "MFPDesignSystemTests.TabBarLookTests",
+            "status": "passou",
+            "tempo": "0.000336833",
+            "criterios": [
+              "C01"
+            ],
+            "suite": "core",
+            "sha": "b59e1748"
+          },
+          {
+            "nome": "[RF-APP-NAV-004] C04 fonte grande: rótulo de 12 pt em uma linha, sem encolher, e ampliado ao segurar (largeFont)",
+            "classe": "MFPDesignSystemTests.TabBarLookTests",
+            "status": "passou",
+            "tempo": "0.000305291",
+            "criterios": [
+              "C04"
+            ],
+            "suite": "core",
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -3278,24 +3079,24 @@
             "nome": "RF-APP-NAV-004 Destino atual visível e anunciado > [RF-APP-NAV-004] C01/C02 destino atual com aria-current e cor do módulo; navegação nomeada",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.015369083",
+            "tempo": "0.013424417",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-004] C03 teclado no navegador: cada destino é um link focável que abre com Enter",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.010045542",
+            "tempo": "0.004173209",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -3342,11 +3143,18 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Destino atual destacado",
+              "componente": "ios",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/TabBarLookTests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E3",
+              "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "app-ios"
-          ],
+          "sem_linha": [],
           "status": "aviso",
           "capturas": []
         },
@@ -3380,11 +3188,18 @@
               "onde": "Local (Vitest)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Leitor de tela",
+              "componente": "ios",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/TabBarLookTests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E3",
+              "resultado": "passou"
             }
           ],
-          "sem_linha": [
-            "app-ios"
-          ],
+          "sem_linha": [],
           "status": "aviso",
           "capturas": []
         },
@@ -3392,15 +3207,6 @@
           "id": "C03",
           "titulo": "Teclado no navegador",
           "linhas": [
-            {
-              "criterio": "C03 Teclado no navegador",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C03 Teclado no navegador",
               "componente": "web",
@@ -3430,7 +3236,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -3454,10 +3260,18 @@
               "onde": "Local (JVM, Gradle)",
               "execucao": "E1",
               "resultado": "passou"
+            },
+            {
+              "criterio": "C04 Fonte grande",
+              "componente": "ios",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/TabBarLookTests.swift`",
+              "onde": "Local (swift test, macOS)",
+              "execucao": "E3",
+              "resultado": "passou"
             }
           ],
           "sem_linha": [
-            "app-ios",
             "web-app"
           ],
           "status": "aviso",
@@ -3468,14 +3282,14 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Tela desenhada"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "3 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -3487,7 +3301,7 @@
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
           "status": "aviso",
-          "detalhe": "8/16 linhas critério × componente; sem linha no registro: C01 × iOS, C02 × iOS, C04 × iOS, C04 × Web (`auditoria_dev.py ligar`)"
+          "detalhe": "11/15 linhas critério × componente; sem linha no registro: C04 × Web (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
@@ -3498,20 +3312,20 @@
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
           "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-          "status": "aviso",
-          "detalhe": "4 teste(s) passaram; sem resultado de: iOS"
+          "status": "ok",
+          "detalhe": "7 teste(s) passaram"
         },
         {
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "4 captura(s); faltam: qualquer tela (Android), qualquer tela (iOS)"
+          "detalhe": "4 captura(s); faltam: NavegacaoPrincipal (Android), NavegacaoPrincipal (iOS), NavegacaoPrincipal (Web)"
         },
         {
           "chave": "design",
@@ -3521,21 +3335,6 @@
         }
       ],
       "sem_linha": [
-        {
-          "cenario": "C01",
-          "titulo": "Destino atual destacado",
-          "componente": "app-ios"
-        },
-        {
-          "cenario": "C02",
-          "titulo": "Leitor de tela",
-          "componente": "app-ios"
-        },
-        {
-          "cenario": "C04",
-          "titulo": "Fonte grande",
-          "componente": "app-ios"
-        },
         {
           "cenario": "C04",
           "titulo": "Fonte grande",
@@ -3559,29 +3358,31 @@
         "ios",
         "web"
       ],
-      "telas": [],
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
       "specs": [
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-005/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "app-ios",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-005/app-ios.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-005/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-005.md",
-      "status_teste": "em andamento",
+      "status_teste": "automatizado",
       "execucoes": [
         {
           "id": "E1",
@@ -3613,7 +3414,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-005 C02 telas raiz com navegacao C03 tela interna no celular sem a barra",
@@ -3625,7 +3426,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-005 C05 teclado aberto esconde a barra",
@@ -3636,7 +3437,7 @@
               "C05"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-005 C04 tela interna em tela larga mantem rail e gaveta",
@@ -3647,54 +3448,54 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-005] C01 telas de entrada sem navegação (entryHidesNavigation)",
+            "nome": "[RF-APP-NAV-005] C04 tela interna em tela larga: rail e gaveta continuam visíveis (wideKeepsRail)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.007050917",
+            "tempo": "0.0048985",
             "criterios": [
-              "C01"
+              "C04"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "[RF-APP-NAV-005] C02 telas raiz com navegação; C03 tela interna no celular sem a barra (rootShowsBarInnerHides)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.0069885",
+            "tempo": "0.004894542",
             "criterios": [
               "C02",
               "C03"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
-            "nome": "[RF-APP-NAV-005] C04 tela interna em tela larga: rail e gaveta continuam visíveis (wideKeepsRail)",
+            "nome": "[RF-APP-NAV-005] C01 telas de entrada sem navegação (entryHidesNavigation)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.006880417",
+            "tempo": "0.006063584",
             "criterios": [
-              "C04"
+              "C01"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "[RF-APP-NAV-005] C05 teclado aberto esconde a barra (keyboardHidesBar)",
             "classe": "MFPNavigationTests.AppRouterTests",
             "status": "passou",
-            "tempo": "0.006960542",
+            "tempo": "0.004953584",
             "criterios": [
               "C05"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -3702,46 +3503,46 @@
             "nome": "RF-APP-NAV-005 Onde a navegação aparece > [RF-APP-NAV-005] C01 telas de entrada sem navegação",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.0055615",
+            "tempo": "0.004471875",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-005 Onde a navegação aparece > [RF-APP-NAV-005] C03 tela interna no celular: sem barra; C04 em tela larga: rail continua",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.012487625",
+            "tempo": "0.013791166",
             "criterios": [
               "C03",
               "C04"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-005] C02 telas raiz com navegação",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.055288625",
+            "tempo": "0.021629417",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-005] C05 teclado aberto esconde a barra",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.00699425",
+            "tempo": "0.004193916",
             "criterios": [
               "C05"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -3756,15 +3557,6 @@
           "id": "C01",
           "titulo": "Telas de entrada sem navegação",
           "linhas": [
-            {
-              "criterio": "C01 Telas de entrada sem navegação",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C01 Telas de entrada sem navegação",
               "componente": "and",
@@ -3794,7 +3586,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -3803,15 +3595,6 @@
           "linhas": [
             {
               "criterio": "C02 Telas raiz com navegação",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C02 Telas raiz com navegação",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt`",
@@ -3839,7 +3622,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -3848,15 +3631,6 @@
           "linhas": [
             {
               "criterio": "C03 Tela interna no celular",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C03 Tela interna no celular",
               "componente": "web",
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx`",
@@ -3884,7 +3658,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -3893,15 +3667,6 @@
           "linhas": [
             {
               "criterio": "C04 Tela interna em tela larga",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C04 Tela interna em tela larga",
               "componente": "web",
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx`",
@@ -3929,22 +3694,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C05",
           "titulo": "Teclado aberto",
           "linhas": [
-            {
-              "criterio": "C05 Teclado aberto",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C05 Teclado aberto",
               "componente": "and",
@@ -3974,7 +3730,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -3982,14 +3738,14 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Tela desenhada"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "3 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -4000,20 +3756,20 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "15/20 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "15/15 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "automatizado"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -4025,7 +3781,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "1 captura(s); faltam: qualquer tela (Android), qualquer tela (iOS)"
+          "detalhe": "1 captura(s); faltam: NavegacaoPrincipal (Android), NavegacaoPrincipal (iOS), NavegacaoPrincipal (Web)"
         },
         {
           "chave": "design",
@@ -4052,29 +3808,31 @@
         "ios",
         "web"
       ],
-      "telas": [],
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
       "specs": [
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-006/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "app-ios",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-006/app-ios.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-006/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-006.md",
-      "status_teste": "em andamento",
+      "status_teste": "automatizado",
       "execucoes": [
         {
           "id": "E1",
@@ -4106,7 +3864,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-006 C02 sem falha nenhum destino leva selo",
@@ -4117,7 +3875,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-006 C01 falha que exige ação publica o selo com número e texto",
@@ -4128,7 +3886,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-006 C02 novidade comum (contagem zero) não leva selo",
@@ -4139,7 +3897,7 @@
               "C02"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-006 C03 selo some quando resolvido",
@@ -4150,7 +3908,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "app-ios": [
@@ -4158,14 +3916,14 @@
             "nome": "[RF-APP-NAV-006] C01 falha que exige ação publica o selo; C02 contagem zero não leva selo; C03 some quando resolvido (badges)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000447625",
+            "tempo": "0.004642958",
             "criterios": [
               "C01",
               "C02",
               "C03"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -4173,24 +3931,24 @@
             "nome": "RF-APP-NAV-006 Selo de atenção > [RF-APP-NAV-006] C01 selo com número e texto para o leitor de tela; C03 some quando resolvido",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.015143167",
+            "tempo": "0.005283125",
             "criterios": [
               "C01",
               "C03"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-006] C02 novidade comum não leva selo",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.009667792",
+            "tempo": "0.003467667",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -4201,15 +3959,6 @@
           "id": "C01",
           "titulo": "Falha que exige ação",
           "linhas": [
-            {
-              "criterio": "C01 Falha que exige ação",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C01 Falha que exige ação",
               "componente": "and",
@@ -4239,22 +3988,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Novidade comum não leva selo",
           "linhas": [
-            {
-              "criterio": "C02 Novidade comum não leva selo",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C02 Novidade comum não leva selo",
               "componente": "and",
@@ -4284,22 +4024,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Selo some quando resolvido",
           "linhas": [
-            {
-              "criterio": "C03 Selo some quando resolvido",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C03 Selo some quando resolvido",
               "componente": "and",
@@ -4329,7 +4060,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -4337,14 +4068,14 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Tela desenhada"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "3 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -4355,20 +4086,20 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "9/12 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "9/9 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "automatizado"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -4380,7 +4111,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "falha",
-          "detalhe": "0 captura(s); faltam: qualquer tela (Android), qualquer tela (iOS), qualquer tela (Web)"
+          "detalhe": "0 captura(s); faltam: NavegacaoPrincipal (Android), NavegacaoPrincipal (iOS), NavegacaoPrincipal (Web)"
         },
         {
           "chave": "design",
@@ -4407,29 +4138,31 @@
         "ios",
         "web"
       ],
-      "telas": [],
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
       "specs": [
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-007/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "app-ios",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-007/app-ios.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-007/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-007.md",
-      "status_teste": "em andamento",
+      "status_teste": "automatizado",
       "execucoes": [
         {
           "id": "E1",
@@ -4463,7 +4196,7 @@
               "C08"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-007 C03 secao lembrada ao voltar ao destino",
@@ -4474,7 +4207,7 @@
               "C03"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-007 C09 trocar pelo seletor tambem empilha",
@@ -4485,7 +4218,7 @@
               "C09"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-007 C04 secoes na gaveta abrem o destino na secao C05 secoes de Alimentacao",
@@ -4497,33 +4230,33 @@
               "C05"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-007] C03 seção lembrada ao voltar ao destino; C04 tocar numa seção da gaveta abre o destino nela (sectionRemembered)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.006991791",
-            "criterios": [
-              "C03",
-              "C04"
-            ],
-            "suite": "core",
-            "sha": "14f79b35"
-          },
-          {
             "nome": "[RF-APP-NAV-007] C01 seções de Saúde; C05 seções de Alimentação (sectionsAndOwners)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000408791",
+            "tempo": "0.00025475",
             "criterios": [
               "C01",
               "C05"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
+          },
+          {
+            "nome": "[RF-APP-NAV-007] C03 seção lembrada ao voltar ao destino; C04 tocar numa seção da gaveta abre o destino nela (sectionRemembered)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.004926792",
+            "criterios": [
+              "C03",
+              "C04"
+            ],
+            "suite": "core",
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -4531,82 +4264,82 @@
             "nome": "RF-APP-NAV-007 Seções dentro de um destino > [RF-APP-NAV-007] C01 Saúde abre em Treinos com o seletor Treinos · Objetivos · Medidas",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.011470209",
+            "tempo": "0.010534125",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-007 Seções dentro de um destino > [RF-APP-NAV-007] C03 seção lembrada ao voltar ao destino",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.033602041",
+            "tempo": "0.040344875",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-007 Seções dentro de um destino > [RF-APP-NAV-007] C04 seções na gaveta; C05 Alimentação abre em Cardápio",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.058165708",
+            "tempo": "0.010194917",
             "criterios": [
               "C04",
               "C05"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-007] C07 voltar do navegador leva à seção anterior",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.035723333",
+            "tempo": "0.008244542",
             "criterios": [
               "C07"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-007/-009 destino dono, seções e endereços > cada destino abre a rota da primeira seção",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000324709",
+            "tempo": "0.000158791",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-007/-009 destino dono, seções e endereços > seções de Saúde e de Alimentação",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.00033725",
+            "tempo": "0.00012975",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-007/-009 destino dono, seções e endereços > perfil, conta e preferências ficam em Família; entrada e convite ficam fora",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000191208",
+            "tempo": "0.0000765",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-007/-009 destino dono, seções e endereços > tela raiz de destino ou seção",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000266584",
+            "tempo": "0.000123167",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -4619,15 +4352,6 @@
           "linhas": [
             {
               "criterio": "C01 Seções de Saúde",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C01 Seções de Saúde",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt`",
@@ -4655,7 +4379,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -4664,15 +4388,6 @@
           "linhas": [
             {
               "criterio": "C02 O membro escolhido acompanha a troca de seção",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C02 O membro escolhido acompanha a troca de seção",
               "componente": "and",
               "nivel": "—",
               "teste": "N/A — o seletor de membro fica nas telas de Saúde, que ainda não existem; volta na validação do módulo de Saúde (DEC-034)",
@@ -4700,22 +4415,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Seção lembrada ao voltar ao destino",
           "linhas": [
-            {
-              "criterio": "C03 Seção lembrada ao voltar ao destino",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C03 Seção lembrada ao voltar ao destino",
               "componente": "and",
@@ -4745,22 +4451,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C04",
           "titulo": "Seções na gaveta",
           "linhas": [
-            {
-              "criterio": "C04 Seções na gaveta",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C04 Seções na gaveta",
               "componente": "web",
@@ -4790,22 +4487,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C05",
           "titulo": "Seções de Alimentação (decidido em 2026-12-10, APP-P-03)",
           "linhas": [
-            {
-              "criterio": "C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03)",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03)",
               "componente": "ios",
@@ -4835,22 +4523,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C06",
           "titulo": "Voltar do Android leva à seção anterior",
           "linhas": [
-            {
-              "criterio": "C06 Voltar do Android leva à seção anterior",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C06 Voltar do Android leva à seção anterior",
               "componente": "and",
@@ -4880,22 +4559,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C07",
           "titulo": "Voltar do navegador leva à seção anterior",
           "linhas": [
-            {
-              "criterio": "C07 Voltar do navegador leva à seção anterior",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C07 Voltar do navegador leva à seção anterior",
               "componente": "web",
@@ -4925,7 +4595,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -4934,15 +4604,6 @@
           "linhas": [
             {
               "criterio": "C08 Na primeira seção aberta, vale o voltar da navegação principal",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C08 Na primeira seção aberta, vale o voltar da navegação principal",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt`",
@@ -4970,7 +4631,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -4979,15 +4640,6 @@
           "linhas": [
             {
               "criterio": "C09 Trocar de seção pelo seletor também empilha",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C09 Trocar de seção pelo seletor também empilha",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt`",
@@ -5015,7 +4667,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -5023,14 +4675,14 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Tela desenhada"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "3 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -5041,20 +4693,20 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "27/36 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "27/27 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "automatizado"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -5066,7 +4718,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "falha",
-          "detalhe": "0 captura(s); faltam: qualquer tela (Android), qualquer tela (iOS), qualquer tela (Web)"
+          "detalhe": "0 captura(s); faltam: NavegacaoPrincipal (Android), NavegacaoPrincipal (iOS), NavegacaoPrincipal (Web)"
         },
         {
           "chave": "design",
@@ -5093,29 +4745,31 @@
         "ios",
         "web"
       ],
-      "telas": [],
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
       "specs": [
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-008/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "app-ios",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-008/app-ios.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-008/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-008.md",
-      "status_teste": "em andamento",
+      "status_teste": "automatizado",
       "execucoes": [
         {
           "id": "E1",
@@ -5139,7 +4793,7 @@
               "C01"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "app-ios": [
@@ -5147,12 +4801,12 @@
             "nome": "[RF-APP-NAV-008] C01 dependente vê os mesmos destinos, na mesma ordem (dependentSameDestinations)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000457209",
+            "tempo": "0.000202208",
             "criterios": [
               "C01"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -5160,12 +4814,12 @@
             "nome": "RF-APP-NAV-008 Mesma navegação para o dependente > [RF-APP-NAV-008] C01 a dependente com conta vinculada vê os mesmos cinco destinos, na mesma ordem",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.007598416",
+            "tempo": "0.003739458",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -5176,15 +4830,6 @@
           "id": "C01",
           "titulo": "Mesmos destinos",
           "linhas": [
-            {
-              "criterio": "C01 Mesmos destinos",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C01 Mesmos destinos",
               "componente": "and",
@@ -5214,22 +4859,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "O conteúdo segue as permissões do módulo",
           "linhas": [
-            {
-              "criterio": "C02 O conteúdo segue as permissões do módulo",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C02 O conteúdo segue as permissões do módulo",
               "componente": "and",
@@ -5259,7 +4895,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -5267,14 +4903,14 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Tela desenhada"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "3 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -5285,20 +4921,20 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "6/8 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "6/6 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "automatizado"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -5310,7 +4946,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "falha",
-          "detalhe": "0 captura(s); faltam: qualquer tela (Android), qualquer tela (iOS), qualquer tela (Web)"
+          "detalhe": "0 captura(s); faltam: NavegacaoPrincipal (Android), NavegacaoPrincipal (iOS), NavegacaoPrincipal (Web)"
         },
         {
           "chave": "design",
@@ -5335,23 +4971,25 @@
         "and",
         "web"
       ],
-      "telas": [],
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
       "specs": [
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-009/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-009/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-009.md",
-      "status_teste": "em andamento",
+      "status_teste": "automatizado",
       "execucoes": [
         {
           "id": "E1",
@@ -5383,7 +5021,7 @@
               "C05"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-009 C04 voltar do Android numa tela interna volta dentro do destino",
@@ -5394,7 +5032,7 @@
               "C04"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -5402,34 +5040,34 @@
             "nome": "RF-APP-NAV-009 Endereços > [RF-APP-NAV-009] C01 endereço de cada destino",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.018569208",
+            "tempo": "0.032762",
             "criterios": [
               "C01"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-009] C02 recarregar mantém o lugar",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.016104875",
+            "tempo": "0.00441425",
             "criterios": [
               "C02"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-009] C03 voltar e avançar do navegador",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.022176542",
+            "tempo": "0.009779875",
             "criterios": [
               "C03"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -5440,15 +5078,6 @@
           "id": "C01",
           "titulo": "Endereço de cada destino (decidido em 2026-12-10, APP-P-04)",
           "linhas": [
-            {
-              "criterio": "C01 Endereço de cada destino (decidido em 2026-12-10, APP-P-04)",
-              "componente": "and, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C01 Endereço de cada destino (decidido em 2026-12-10, APP-P-04)",
               "componente": "web",
@@ -5469,22 +5098,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Recarregar mantém o lugar",
           "linhas": [
-            {
-              "criterio": "C02 Recarregar mantém o lugar",
-              "componente": "and, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C02 Recarregar mantém o lugar",
               "componente": "web",
@@ -5505,22 +5125,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Voltar e avançar do navegador",
           "linhas": [
-            {
-              "criterio": "C03 Voltar e avançar do navegador",
-              "componente": "and, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C03 Voltar e avançar do navegador",
               "componente": "web",
@@ -5541,22 +5152,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C04",
           "titulo": "Voltar do Android numa tela interna",
           "linhas": [
-            {
-              "criterio": "C04 Voltar do Android numa tela interna",
-              "componente": "and, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C04 Voltar do Android numa tela interna",
               "componente": "and",
@@ -5577,22 +5179,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C05",
           "titulo": "Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02)",
           "linhas": [
-            {
-              "criterio": "C05 Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02)",
-              "componente": "and, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C05 Voltar do Android na raiz de um destino (decidido em 2026-12-10, APP-P-02)",
               "componente": "and",
@@ -5613,7 +5206,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -5621,14 +5214,14 @@
         {
           "chave": "requisito",
           "rotulo": "Requisito pronto para desenvolvimento",
-          "status": "falha",
-          "detalhe": "Tela desenhada"
+          "status": "ok",
+          "detalhe": "auditoria de requisitos sem falhas"
         },
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "2 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -5639,20 +5232,20 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "10/15 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "10/10 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "automatizado"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -5664,7 +5257,7 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "falha",
-          "detalhe": "0 captura(s); faltam: qualquer tela (Android), qualquer tela (Web)"
+          "detalhe": "0 captura(s); faltam: NavegacaoPrincipal (Android), NavegacaoPrincipal (Web)"
         },
         {
           "chave": "design",
@@ -5698,24 +5291,24 @@
         {
           "componente": "app-android",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-010/app-android.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "app-ios",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-010/app-ios.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         },
         {
           "componente": "web-app",
           "caminho": "11-especificacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-010/web-app.md",
-          "status": "a fazer",
-          "prontidao": "bloqueada"
+          "status": "implementada",
+          "prontidao": "pronta"
         }
       ],
       "registro": "06-qualidade/validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-010.md",
-      "status_teste": "em andamento",
+      "status_teste": "automatizado",
       "execucoes": [
         {
           "id": "E1",
@@ -5751,7 +5344,7 @@
               "C06"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-010 C08 a ordem e de cada membro",
@@ -5762,7 +5355,7 @@
               "C08"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-010 C07 restaurar a ordem padrao",
@@ -5773,7 +5366,7 @@
               "C07"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-010 C05 destino atual dentro de Mais marca Mais",
@@ -5784,67 +5377,67 @@
               "C05"
             ],
             "suite": "unit-jvm",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ],
         "app-ios": [
           {
-            "nome": "[RF-APP-NAV-010] C07 restaurar a ordem padrão (restoreDefault)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.006927083",
-            "criterios": [
-              "C07"
-            ],
-            "suite": "core",
-            "sha": "14f79b35"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C05 destino atual dentro de Mais: Mais aparece como atual (currentInsideMore)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.0070875",
-            "criterios": [
-              "C05"
-            ],
-            "suite": "core",
-            "sha": "14f79b35"
-          },
-          {
-            "nome": "[RF-APP-NAV-010] C08 a ordem é de cada membro: a de um não muda a de outro (orderPerMember)",
-            "classe": "MFPNavigationTests.AppRouterTests",
-            "status": "passou",
-            "tempo": "0.006904417",
-            "criterios": [
-              "C08"
-            ],
-            "suite": "core",
-            "sha": "14f79b35"
-          },
-          {
             "nome": "[RF-APP-NAV-010] C03 mais de cinco destinos vão para Mais; C04 cinco ou menos sem Mais; C06 gaveta mostra todos (barWithMoreAboveFive)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000911167",
+            "tempo": "0.000314833",
             "criterios": [
               "C03",
               "C04",
               "C06"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "[RF-APP-NAV-010] C01 reordenar: Assistente em segundo; C02 Início fixo na primeira posição (reorderKeepsHomeFirst)",
             "classe": "MFPNavigationTests.DestinationsTests",
             "status": "passou",
-            "tempo": "0.000495917",
+            "tempo": "0.00025075",
             "criterios": [
               "C01",
               "C02"
             ],
             "suite": "core",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C05 destino atual dentro de Mais: Mais aparece como atual (currentInsideMore)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.004905",
+            "criterios": [
+              "C05"
+            ],
+            "suite": "core",
+            "sha": "b59e1748"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C08 a ordem é de cada membro: a de um não muda a de outro (orderPerMember)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.0062395",
+            "criterios": [
+              "C08"
+            ],
+            "suite": "core",
+            "sha": "b59e1748"
+          },
+          {
+            "nome": "[RF-APP-NAV-010] C07 restaurar a ordem padrão (restoreDefault)",
+            "classe": "MFPNavigationTests.AppRouterTests",
+            "status": "passou",
+            "tempo": "0.006183875",
+            "criterios": [
+              "C07"
+            ],
+            "suite": "core",
+            "sha": "b59e1748"
           }
         ],
         "web-app": [
@@ -5852,92 +5445,92 @@
             "nome": "RF-APP-NAV-010 Ordem configurável > [RF-APP-NAV-010] C01 reordenar: Assistente em segundo; C02 Início fixo; C08 a ordem é do membro",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.033114084",
+            "tempo": "0.033458291",
             "criterios": [
               "C01",
               "C02",
               "C08"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-010 Ordem configurável > [RF-APP-NAV-010] C07 restaurar a ordem padrão, com confirmação",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.02996775",
+            "tempo": "0.027422375",
             "criterios": [
               "C07"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "Lacunas da navegação principal no web > [RF-APP-NAV-010] C03 mais de cinco destinos na barra: quatro e Mais; C05 destino atual dentro de Mais; C06 gaveta mostra todos",
             "classe": "tests/navegacao-principal.test.tsx",
             "status": "passou",
-            "tempo": "0.000326292",
+            "tempo": "0.000423584",
             "criterios": [
               "C03",
               "C05",
               "C06"
             ],
             "suite": "shell",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-010 ordem do membro e \"Mais\" > reordenar: Assistente em segundo",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000130417",
+            "tempo": "0.000123458",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-010 ordem do membro e \"Mais\" > o Início fica fixo na primeira posição",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000142792",
+            "tempo": "0.00011575",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-010 ordem do membro e \"Mais\" > ordem salva com destino que não existe mais ou repetido é corrigida",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000285625",
+            "tempo": "0.00005475",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-010 ordem do membro e \"Mais\" > cinco destinos ou menos: sem \"Mais\"; a gaveta lista todos",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.001325625",
+            "tempo": "0.000344166",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-010 ordem do membro e \"Mais\" > sete destinos: quatro na barra + \"Mais\"; a gaveta mostra os sete",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000279833",
+            "tempo": "0.000121083",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           },
           {
             "nome": "RF-APP-NAV-010 ordem do membro e \"Mais\" > restaurar padrão",
             "classe": "tests/destinations.test.ts",
             "status": "passou",
-            "tempo": "0.000145125",
+            "tempo": "0.000065708",
             "criterios": [],
             "suite": "web-navigation",
-            "sha": "14f79b35"
+            "sha": "b59e1748"
           }
         ]
       },
@@ -5953,15 +5546,6 @@
           "linhas": [
             {
               "criterio": "C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C01 Reordenar os destinos (decidido em 2026-12-10, APP-P-07)",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt`",
@@ -5989,7 +5573,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -5998,15 +5582,6 @@
           "linhas": [
             {
               "criterio": "C02 Início fica fixo na primeira posição (decidido em 2026-12-10, APP-P-07)",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C02 Início fica fixo na primeira posição (decidido em 2026-12-10, APP-P-07)",
               "componente": "and",
               "nivel": "unidade",
               "teste": "`codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt`",
@@ -6034,22 +5609,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Mais de cinco destinos na barra",
           "linhas": [
-            {
-              "criterio": "C03 Mais de cinco destinos na barra",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C03 Mais de cinco destinos na barra",
               "componente": "and",
@@ -6079,22 +5645,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C04",
           "titulo": "Cinco destinos ou menos",
           "linhas": [
-            {
-              "criterio": "C04 Cinco destinos ou menos",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C04 Cinco destinos ou menos",
               "componente": "and",
@@ -6124,22 +5681,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C05",
           "titulo": "Destino atual dentro de \"Mais\"",
           "linhas": [
-            {
-              "criterio": "C05 Destino atual dentro de \"Mais\"",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C05 Destino atual dentro de \"Mais\"",
               "componente": "and",
@@ -6169,22 +5717,13 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
           "id": "C06",
           "titulo": "Gaveta mostra todos (decidido em 2026-12-10, APP-P-08)",
           "linhas": [
-            {
-              "criterio": "C06 Gaveta mostra todos (decidido em 2026-12-10, APP-P-08)",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
             {
               "criterio": "C06 Gaveta mostra todos (decidido em 2026-12-10, APP-P-08)",
               "componente": "and",
@@ -6214,7 +5753,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -6223,15 +5762,6 @@
           "linhas": [
             {
               "criterio": "C07 Restaurar a ordem padrão",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C07 Restaurar a ordem padrão",
               "componente": "web",
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx`",
@@ -6259,7 +5789,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         },
         {
@@ -6268,15 +5798,6 @@
           "linhas": [
             {
               "criterio": "C08 A ordem é de cada membro",
-              "componente": "and, ios, web",
-              "nivel": "",
-              "teste": "",
-              "onde": "",
-              "execucao": "",
-              "resultado": ""
-            },
-            {
-              "criterio": "C08 A ordem é de cada membro",
               "componente": "web",
               "nivel": "unidade",
               "teste": "`codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx`",
@@ -6304,7 +5825,7 @@
             }
           ],
           "sem_linha": [],
-          "status": "aviso",
+          "status": "ok",
           "capturas": []
         }
       ],
@@ -6318,8 +5839,8 @@
         {
           "chave": "specs",
           "rotulo": "Specs implementadas em todos os componentes",
-          "status": "falha",
-          "detalhe": "Android: a fazer; iOS: a fazer; Web: a fazer"
+          "status": "ok",
+          "detalhe": "3 spec(s) `implementada`"
         },
         {
           "chave": "registro",
@@ -6330,20 +5851,20 @@
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "aviso",
-          "detalhe": "24/32 linhas critério × componente"
+          "status": "ok",
+          "detalhe": "24/24 linhas critério × componente"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "aviso",
-          "detalhe": "em andamento"
+          "status": "ok",
+          "detalhe": "automatizado"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "aviso",
-          "detalhe": "base ainda não fechada (`revalidar --execucao`)"
+          "status": "ok",
+          "detalhe": "fechada"
         },
         {
           "chave": "execucao",
@@ -6380,21 +5901,21 @@
     "parciais": 15,
     "nao_iniciados": 0,
     "cenarios": 67,
-    "cenarios_ok": 0,
+    "cenarios_ok": 61,
     "por_check": {
       "requisito": {
         "rotulo": "Requisito pronto para desenvolvimento",
-        "ok": 4,
+        "ok": 14,
         "aviso": 0,
-        "falha": 11,
+        "falha": 1,
         "na": 0,
         "adiado": 0
       },
       "specs": {
         "rotulo": "Specs implementadas em todos os componentes",
-        "ok": 0,
+        "ok": 14,
         "aviso": 0,
-        "falha": 15,
+        "falha": 1,
         "na": 0,
         "adiado": 0
       },
@@ -6408,32 +5929,32 @@
       },
       "criterios": {
         "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-        "ok": 0,
-        "aviso": 14,
+        "ok": 13,
+        "aviso": 1,
         "falha": 1,
         "na": 0,
         "adiado": 0
       },
       "status_teste": {
         "rotulo": "Status de teste `automatizado` ou acima",
-        "ok": 0,
-        "aviso": 15,
+        "ok": 13,
+        "aviso": 2,
         "falha": 0,
         "na": 0,
         "adiado": 0
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-        "ok": 0,
-        "aviso": 15,
+        "ok": 14,
+        "aviso": 1,
         "falha": 0,
         "na": 0,
         "adiado": 0
       },
       "execucao": {
         "rotulo": "Testes que citam o RF executados e passando, em cada componente",
-        "ok": 13,
-        "aviso": 1,
+        "ok": 14,
+        "aviso": 0,
         "falha": 1,
         "na": 0,
         "adiado": 0
@@ -6465,8 +5986,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 242,
-      "sha": "14f79b35",
-      "data": "2026-12-12T00:56:53",
+      "sha": "b59e1748",
+      "data": "2026-12-12T00:59:58",
       "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :core:designsystem:testDebugUnitTest :feature:family:testDebugUnitTest",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -6475,12 +5996,12 @@
       "componente": "app-ios",
       "nome": "core",
       "arquivo": "06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/app-ios__core.xml",
-      "passou": 39,
+      "passou": 42,
       "falhou": 0,
       "pulou": 0,
-      "total": 39,
-      "sha": "14f79b35",
-      "data": "2026-12-12T00:56:58",
+      "total": 42,
+      "sha": "b59e1748",
+      "data": "2026-12-12T01:00:01",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -6493,8 +6014,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 83,
-      "sha": "14f79b35",
-      "data": "2026-12-12T00:57:01",
+      "sha": "b59e1748",
+      "data": "2026-12-12T01:00:11",
       "comando": "swift test --xunit-output .build/xunit.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -6507,8 +6028,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 81,
-      "sha": "14f79b35",
-      "data": "2026-12-12T00:56:36",
+      "sha": "b59e1748",
+      "data": "2026-12-12T00:59:57",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/amazing-haslett-e4617b/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__family.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -6521,8 +6042,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 60,
-      "sha": "14f79b35",
-      "data": "2026-12-12T00:56:33",
+      "sha": "b59e1748",
+      "data": "2026-12-12T00:59:55",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/amazing-haslett-e4617b/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__shell.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -6535,8 +6056,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 28,
-      "sha": "14f79b35",
-      "data": "2026-12-12T00:56:37",
+      "sha": "b59e1748",
+      "data": "2026-12-12T00:59:57",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/amazing-haslett-e4617b/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__ui-web.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"
@@ -6549,8 +6070,8 @@
       "falhou": 0,
       "pulou": 0,
       "total": 25,
-      "sha": "14f79b35",
-      "data": "2026-12-12T00:56:34",
+      "sha": "b59e1748",
+      "data": "2026-12-12T00:59:56",
       "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit=/Users/jessicatitschkoski/projects/my-family-pal/.claude/worktrees/amazing-haslett-e4617b/06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/testes/web-app__web-navigation.xml",
       "codigo_saida": 0,
       "maquina": "Darwin"

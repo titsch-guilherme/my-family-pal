@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario]
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-NAV-008
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-11
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-12
 ---
 
 # Validação — RF-APP-NAV-008 Mesma navegação para o dependente
@@ -19,10 +19,23 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-APP-NAV-008` | `cf0213f8a6471ff3` | — |
-| Cenário | `Mesmos destinos` | `8eecb33133834d2d` | — |
-| Cenário | `O conteúdo segue as permissões do módulo` | `32283e1e3aaa251d` | — |
-| RN | `RN-APP-NAV-009` | `76221e16a0021185` | — |
+| RF | `RF-APP-NAV-008` | `cf0213f8a6471ff3` | E1 |
+| Cenário | `Mesmos destinos` | `8eecb33133834d2d` | E1 |
+| Cenário | `O conteúdo segue as permissões do módulo` | `32283e1e3aaa251d` | E1 |
+| RN | `RN-APP-NAV-009` | `76221e16a0021185` | E1 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `0902a098ea10eec5` | E1 |
+| Componente | `ActionDock` | `8b6041c420c15255` | E1 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
+| Componente | `Button` | `14619664fcc3d575` | E1 |
+| Componente | `IconButton` | `9f61e15a74322502` | E1 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E1 |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` | E1 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E1 |
+| Componente | `Sheet` | `893ee580fec3df97` | E1 |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E1 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E1 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -56,6 +69,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-12 | validação inicial | C01, C02 | — | E1 |
 
 ## 5. Critérios retirados
 

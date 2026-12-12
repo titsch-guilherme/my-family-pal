@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-prin
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-NAV-004
 status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # Validação — RF-APP-NAV-004 Destino atual visível e anunciado
@@ -19,12 +19,25 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-APP-NAV-004` | `76ff0a5b0ba2a395` | — |
-| Cenário | `Destino atual destacado` | `e30a1da7204f1d9f` | — |
-| Cenário | `Leitor de tela` | `b6026d789d82584e` | — |
-| Cenário | `Teclado no navegador` | `ccddf52c44a3464b` | — |
-| Cenário | `Fonte grande` | `b71e28e150e96ca7` | — |
-| RN | `RN-APP-NAV-012` | `2abf0201d7836dfe` | — |
+| RF | `RF-APP-NAV-004` | `76ff0a5b0ba2a395` | E3 |
+| Cenário | `Destino atual destacado` | `e30a1da7204f1d9f` | E3 |
+| Cenário | `Leitor de tela` | `b6026d789d82584e` | E3 |
+| Cenário | `Teclado no navegador` | `ccddf52c44a3464b` | E3 |
+| Cenário | `Fonte grande` | `b71e28e150e96ca7` | E3 |
+| RN | `RN-APP-NAV-012` | `2abf0201d7836dfe` | E3 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `0902a098ea10eec5` | E3 |
+| Componente | `ActionDock` | `8b6041c420c15255` | E3 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E3 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E3 |
+| Componente | `Button` | `14619664fcc3d575` | E3 |
+| Componente | `IconButton` | `9f61e15a74322502` | E3 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E3 |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` | E3 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E3 |
+| Componente | `Sheet` | `893ee580fec3df97` | E3 |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E3 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E3 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E3 |
 
 ## 1. Critérios de aceite → testes
 
@@ -43,6 +56,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Teclado no navegador | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Teclado no navegador | and | — | N/A — cenário do teclado no navegador (web-app) | — | E2 | passou |
 | C03 Teclado no navegador | ios | — | N/A — cenário do teclado no navegador (web-app) | — | E2 | passou |
+| C01 Destino atual destacado | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/TabBarLookTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 Leitor de tela | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/TabBarLookTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C04 Fonte grande | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/TabBarLookTests.swift` | Local (swift test, macOS) | E3 | passou |
 
 ## 2. Execuções
 
@@ -52,6 +68,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-12 | `d7a7c448` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E2 | 2026-12-12 | `14f79b35` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+| E3 | 2026-12-12 | `b59e1748` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -64,6 +81,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-12 | validação inicial | C01, C02, C03, C04 | — | E3 |
 
 ## 5. Critérios retirados
 

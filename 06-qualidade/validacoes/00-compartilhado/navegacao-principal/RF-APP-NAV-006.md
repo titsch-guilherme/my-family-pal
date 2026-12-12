@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario]
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-NAV-006
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-11
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-12
 ---
 
 # Validação — RF-APP-NAV-006 Selo de atenção num destino
@@ -19,11 +19,24 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-APP-NAV-006` | `afc8bdf2aaa7e7bf` | — |
-| Cenário | `Falha que exige ação` | `8b9914914af73cd6` | — |
-| Cenário | `Novidade comum não leva selo` | `e2ba7c8e97cee199` | — |
-| Cenário | `Selo some quando resolvido` | `00ef3f5426ad674e` | — |
-| RN | `RN-APP-NAV-007` | `29ff888f51b176d0` | — |
+| RF | `RF-APP-NAV-006` | `afc8bdf2aaa7e7bf` | E2 |
+| Cenário | `Falha que exige ação` | `8b9914914af73cd6` | E2 |
+| Cenário | `Novidade comum não leva selo` | `e2ba7c8e97cee199` | E2 |
+| Cenário | `Selo some quando resolvido` | `00ef3f5426ad674e` | E2 |
+| RN | `RN-APP-NAV-007` | `29ff888f51b176d0` | E2 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `0902a098ea10eec5` | E2 |
+| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` | E2 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `Sheet` | `893ee580fec3df97` | E2 |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -61,6 +74,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-12 | validação inicial | C01, C02, C03 | — | E2 |
 
 ## 5. Critérios retirados
 

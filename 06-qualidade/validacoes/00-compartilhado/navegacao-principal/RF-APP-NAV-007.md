@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario]
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-NAV-007
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-11
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-12
 ---
 
 # Validação — RF-APP-NAV-007 Seções dentro de um destino, com voltar entre seções
@@ -19,17 +19,30 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-APP-NAV-007` | `e835391d4258b40f` | — |
-| Cenário | `Seções de Saúde` | `33a6145ce2f01dc3` | — |
-| Cenário | `O membro escolhido acompanha a troca de seção` | `a8ba002a418112b9` | — |
-| Cenário | `Seção lembrada ao voltar ao destino` | `8b1be822f137e55e` | — |
-| Cenário | `Seções na gaveta` | `0bddceef923c40e8` | — |
-| Cenário | `Seções de Alimentação (decidido em 2026-12-10, APP-P-03)` | `f92caf2a7d30387f` | — |
-| Cenário | `Voltar do Android leva à seção anterior` | `3154bc15cdb50537` | — |
-| Cenário | `Voltar do navegador leva à seção anterior` | `5ed18dab879d5235` | — |
-| Cenário | `Na primeira seção aberta, vale o voltar da navegação principal` | `9bc6c8b08bb993b5` | — |
-| Cenário | `Trocar de seção pelo seletor também empilha` | `849ca74a066e51af` | — |
-| RN | `RN-APP-NAV-008` | `8a300cd56f90f6bb` | — |
+| RF | `RF-APP-NAV-007` | `e835391d4258b40f` | E2 |
+| Cenário | `Seções de Saúde` | `33a6145ce2f01dc3` | E2 |
+| Cenário | `O membro escolhido acompanha a troca de seção` | `a8ba002a418112b9` | E2 |
+| Cenário | `Seção lembrada ao voltar ao destino` | `8b1be822f137e55e` | E2 |
+| Cenário | `Seções na gaveta` | `0bddceef923c40e8` | E2 |
+| Cenário | `Seções de Alimentação (decidido em 2026-12-10, APP-P-03)` | `f92caf2a7d30387f` | E2 |
+| Cenário | `Voltar do Android leva à seção anterior` | `3154bc15cdb50537` | E2 |
+| Cenário | `Voltar do navegador leva à seção anterior` | `5ed18dab879d5235` | E2 |
+| Cenário | `Na primeira seção aberta, vale o voltar da navegação principal` | `9bc6c8b08bb993b5` | E2 |
+| Cenário | `Trocar de seção pelo seletor também empilha` | `849ca74a066e51af` | E2 |
+| RN | `RN-APP-NAV-008` | `8a300cd56f90f6bb` | E2 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `0902a098ea10eec5` | E2 |
+| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` | E2 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `Sheet` | `893ee580fec3df97` | E2 |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -85,6 +98,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-12 | validação inicial | C01, C02, C03, C04, C05, C06, C07, C08, C09 | — | E2 |
 
 ## 5. Critérios retirados
 

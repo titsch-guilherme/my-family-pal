@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario]
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-NAV-005
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-11
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-12
 ---
 
 # Validação — RF-APP-NAV-005 Onde a navegação aparece e onde some
@@ -19,13 +19,26 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-APP-NAV-005` | `4052db398d46770a` | — |
-| Cenário | `Telas de entrada sem navegação` | `9f1d9d76cf5200ae` | — |
-| Cenário | `Telas raiz com navegação` | `6968b8779efa584b` | — |
-| Cenário | `Tela interna no celular` | `ca2bb28204e51cfa` | — |
-| Cenário | `Tela interna em tela larga` | `da8661234c86c038` | — |
-| Cenário | `Teclado aberto` | `a4c68213f53e44d1` | — |
-| RN | `RN-APP-NAV-006` | `829cc01efcb5ad6c` | — |
+| RF | `RF-APP-NAV-005` | `4052db398d46770a` | E2 |
+| Cenário | `Telas de entrada sem navegação` | `9f1d9d76cf5200ae` | E2 |
+| Cenário | `Telas raiz com navegação` | `6968b8779efa584b` | E2 |
+| Cenário | `Tela interna no celular` | `ca2bb28204e51cfa` | E2 |
+| Cenário | `Tela interna em tela larga` | `da8661234c86c038` | E2 |
+| Cenário | `Teclado aberto` | `a4c68213f53e44d1` | E2 |
+| RN | `RN-APP-NAV-006` | `829cc01efcb5ad6c` | E2 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `0902a098ea10eec5` | E2 |
+| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` | E2 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `Sheet` | `893ee580fec3df97` | E2 |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -69,6 +82,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-12 | validação inicial | C01, C02, C03, C04, C05 | — | E2 |
 
 ## 5. Critérios retirados
 

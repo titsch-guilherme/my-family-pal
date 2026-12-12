@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario]
 afeta: [app-android, app-ios, web-app]
 rf: RF-APP-NAV-010
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-11
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-12
 ---
 
 # Validação — RF-APP-NAV-010 Ordem dos destinos configurável e item "Mais"
@@ -19,18 +19,31 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-APP-NAV-010` | `c19f3a2794f44f15` | — |
-| Cenário | `Reordenar os destinos (decidido em 2026-12-10, APP-P-07)` | `385106fae6b48cbf` | — |
-| Cenário | `Início fica fixo na primeira posição (decidido em 2026-12-10, APP-P-07)` | `70fb6686223f6a03` | — |
-| Cenário | `Mais de cinco destinos na barra` | `880e0a00a51142b6` | — |
-| Cenário | `Cinco destinos ou menos` | `60856af1c360f8b5` | — |
-| Cenário | `Destino atual dentro de "Mais"` | `2536f4ca1766b2df` | — |
-| Cenário | `Gaveta mostra todos (decidido em 2026-12-10, APP-P-08)` | `b23054f95828a7da` | — |
-| Cenário | `Restaurar a ordem padrão` | `05708024f5c2683a` | — |
-| Cenário | `A ordem é de cada membro` | `1093850e8902a914` | — |
-| RN | `RN-APP-NAV-001` | `ed793803da8316fa` | — |
-| RN | `RN-APP-NAV-002` | `73402bc0b4462379` | — |
-| RN | `RN-APP-NAV-013` | `cb8054b35b19df22` | — |
+| RF | `RF-APP-NAV-010` | `c19f3a2794f44f15` | E2 |
+| Cenário | `Reordenar os destinos (decidido em 2026-12-10, APP-P-07)` | `385106fae6b48cbf` | E2 |
+| Cenário | `Início fica fixo na primeira posição (decidido em 2026-12-10, APP-P-07)` | `70fb6686223f6a03` | E2 |
+| Cenário | `Mais de cinco destinos na barra` | `880e0a00a51142b6` | E2 |
+| Cenário | `Cinco destinos ou menos` | `60856af1c360f8b5` | E2 |
+| Cenário | `Destino atual dentro de "Mais"` | `2536f4ca1766b2df` | E2 |
+| Cenário | `Gaveta mostra todos (decidido em 2026-12-10, APP-P-08)` | `b23054f95828a7da` | E2 |
+| Cenário | `Restaurar a ordem padrão` | `05708024f5c2683a` | E2 |
+| Cenário | `A ordem é de cada membro` | `1093850e8902a914` | E2 |
+| RN | `RN-APP-NAV-001` | `ed793803da8316fa` | E2 |
+| RN | `RN-APP-NAV-002` | `73402bc0b4462379` | E2 |
+| RN | `RN-APP-NAV-013` | `cb8054b35b19df22` | E2 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `0902a098ea10eec5` | E2 |
+| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` | E2 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `Sheet` | `893ee580fec3df97` | E2 |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -83,6 +96,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-12 | validação inicial | C01, C02, C03, C04, C05, C06, C07, C08 | — | E2 |
 
 ## 5. Critérios retirados
 

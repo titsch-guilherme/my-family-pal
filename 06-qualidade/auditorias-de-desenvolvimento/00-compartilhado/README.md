@@ -11,7 +11,7 @@ Gerado por `auditoria_dev.py auditar 00-compartilhado` (não edite à mão). Pro
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-12 | `14f79b35` | 0/15 | 0/67 | 7 | [2026-12-12-auditoria-dev.html](2026-12-12-auditoria-dev.html) |
+| 2026-12-12 | `b59e1748` | 0/15 | 61/67 | 7 | [2026-12-12-auditoria-dev.html](2026-12-12-auditoria-dev.html) |
 | 2026-12-11 | `d22139a7` | 0/15 | 0/67 | 7 | [2026-12-11-auditoria-dev.html](2026-12-11-auditoria-dev.html) |
 
 Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), `historico.json`. Mídias e XML de testes ficam em `_local/` (fora do git; ADR-0043).
