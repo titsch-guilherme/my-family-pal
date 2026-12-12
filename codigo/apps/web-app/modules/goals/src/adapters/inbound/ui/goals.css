@@ -32,7 +32,8 @@
 .mfp-goals-value { font: 600 16px/1 var(--mfp-font-sans); font-variant-numeric: tabular-nums; color: var(--mfp-text-primary); }
 .mfp-goals-num { font-variant-numeric: tabular-nums; }
 .mfp-goals-sheet-body { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
-.mfp-goals-sheet-dock { display: flex; gap: 10px; align-items: center; width: 100%; margin-top: 16px; }
+/* In the prototypes the dock follows the fields block (sheet gap 16 + margin 16); here it is inside the form (gap 10). */
+.mfp-goals-sheet-dock { display: flex; gap: 10px; align-items: center; width: 100%; margin-top: 22px; }
 .mfp-goals-sheet-dock .mfp-button--primary { flex: 1; }
 .mfp-goals-danger { color: var(--mfp-danger-fg); }
 
@@ -49,3 +50,9 @@
 @media (min-width: 1200px) {
   .mfp-goals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* The prototypes lay a sheet's scrim over the content only (`mfp-scrim--contained`): the top bar stays above it, under a
+   dialog's scrim (z-index 30, later in the page). */
+.mfp-goals-top-bar { z-index: 30; }
+/* The result keeps the place of the step line the other AvaliacaoCorporal states show above the content. */
+.mfp-goals-result-page { margin-top: var(--mfp-space-4); }

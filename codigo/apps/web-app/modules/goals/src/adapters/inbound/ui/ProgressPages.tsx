@@ -378,7 +378,9 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
       gap={4}
       aria-labelledby="series-title"
       topBar={<HealthTopBar overline={props.overline} title={<span id="series-title">{goal ? goal.title : series.title}</span>} back={props.back} more={goal && (fix || member.memberId === household.viewerMemberId) ? () => setOverlay({ kind: 'actions' }) : undefined} />}
+      // A delete confirmation hides the dock, as the prototype's excluir state does.
       dock={
+        overlay?.kind === 'delete' || overlay?.kind === 'deleteGoal' ? null : (
         <ActionDock aria-label={t.common.mainAction} role="group">
           <div className="mfp-goals-dock">
             <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" onClick={() => setOverlay({ kind: 'record' })}>
@@ -386,6 +388,7 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
             </button>
           </div>
         </ActionDock>
+        )
       }
     >
       <HealthHeader

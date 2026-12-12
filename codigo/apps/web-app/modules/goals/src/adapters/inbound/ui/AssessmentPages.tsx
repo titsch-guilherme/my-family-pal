@@ -347,7 +347,7 @@ export function AssessmentResultPage() {
         </ActionDock>
       }
     >
-      <div className="mfp-goals-form mfp-goals-opt">
+      <div className="mfp-goals-form mfp-goals-opt mfp-goals-result-page">
         {estimate ? (
           <div className="mfp-goals-result" role="status">
             <p className="mfp-text-overline">{t.assessment.resultLabel(measureName(BODY_FAT).replace(/\s*\(%\)$/, ''))}</p>
