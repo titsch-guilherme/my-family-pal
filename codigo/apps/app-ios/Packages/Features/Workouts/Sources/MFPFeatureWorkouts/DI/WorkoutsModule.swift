@@ -1,6 +1,7 @@
 import Foundation
 import MFPCommon
 import MFPNetworking
+import MFPNotifications
 import SwiftUI
 
 /// Composição do módulo Treinos: o app escolhe o gateway (HTTP ou fake), o depósito da sessão e os avisos.
@@ -23,8 +24,22 @@ public final class WorkoutsModule: Sendable {
         WorkoutsModule(gateway: gateway, store: store, alerts: alerts, clock: FunctionClock(now))
     }
 
-    @MainActor public func makeRootView() -> some View {
-        WorkoutsPlaceholderView(title: T.workoutsTitle)
+    /// Avisos do descanso do aparelho: Live Activity e aviso local no iOS (ADR-0039); `now` é o relógio do módulo.
+    public static func systemRestAlerts(now: @escaping @Sendable () -> Date = { Date() }) -> any RestAlerts {
+        #if canImport(ActivityKit) && os(iOS)
+        LiveActivityRestAlerts(notifier: SystemLocalNotifier(), presenter: ActivityKitPresenter(), now: now)
+        #else
+        RecordingRestAlerts()
+        #endif
+    }
+
+    /// Envia as sessões salvas sem rede (ao voltar para o app e na atualização em segundo plano).
+    public func syncPending() async { await useCases.syncPending() }
+
+    /// Raiz de Saúde → Treinos; `sectionNav` é o seletor de seção do destino Saúde (o app o desenha) e `onDepthChange`
+    /// avisa quando a tela sai da raiz (para esconder a TabBar no celular).
+    @MainActor public func makeRootView(sectionNav: AnyView = AnyView(EmptyView()), onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
+        WorkoutsRootView(useCases: useCases, sectionNav: sectionNav, onDepthChange: onDepthChange)
     }
 }
 

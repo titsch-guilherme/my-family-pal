@@ -1,0 +1,86 @@
+import MFPDesignSystem
+import SwiftUI
+
+/// Raiz de Saúde → Treinos: plano (com o seletor de seção do destino), biblioteca, exercício, execução e resumo.
+/// `onDepthChange` avisa o app quando sai da tela raiz (a TabBar some nas telas de detalhe, RN-APP-NAV-006).
+public struct WorkoutsRootView: View {
+    let useCases: WorkoutsUseCases
+    let sectionNav: AnyView
+    let onDepthChange: (Bool) -> Void
+    @State private var flow: WorkoutsFlow
+    @State private var training: TrainingModel
+    @State private var session: SessionModel
+    @State private var library: LibraryModel?
+    @State private var exercise: ExerciseModel?
+    @State private var summary: SummaryModel?
+
+    public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow = WorkoutsFlow(), sectionNav: AnyView, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+        self.useCases = useCases; self.sectionNav = sectionNav; self.onDepthChange = onDepthChange
+        flow.freeWorkoutName = T.workoutsFreeWorkout
+        flow.language = Fmt.language
+        _flow = State(initialValue: flow)
+        _training = State(initialValue: TrainingModel(useCases: useCases, flow: flow))
+        _session = State(initialValue: SessionModel(useCases: useCases, flow: flow))
+    }
+
+    public var body: some View {
+        screen
+            .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
+            .onAppear { prepare(); onDepthChange(!flow.stack.isEmpty) }
+    }
+
+    /// Modelos das telas empilhadas, criados ao entrar.
+    private func prepare() {
+        switch flow.screen {
+        case .library(let p): if library?.purpose != p { library = LibraryModel(purpose: p, useCases: useCases, flow: flow) }
+        case .exercise(let id), .history(let id): if exercise?.exerciseId != id { exercise = ExerciseModel(exerciseId: id, useCases: useCases, flow: flow) }
+        case .summary: if summary == nil { summary = SummaryModel(useCases: useCases, flow: flow) }
+        case .plan: summary = nil; Task { await training.refresh() }
+        case .session: summary = nil
+        }
+    }
+
+    @ViewBuilder private var screen: some View {
+        switch flow.screen {
+        case .plan:
+            TrainingView(model: training, sectionNav: sectionNav) { flow.push(.library($0)) }
+        case .library:
+            if let library {
+                LibraryView(model: library, training: training, onBack: { flow.pop() }, onOpen: { flow.push(.exercise($0)) }) {
+                    if case .addToSession = library.purpose {
+                        Task {
+                            for e in await library.selectedExercises { await session.add(e) }
+                            library.selected = []
+                            flow.pop()
+                        }
+                    } else {
+                        flow.pop()
+                    }
+                }
+            }
+        case .exercise:
+            if let exercise {
+                ExerciseView(model: exercise, history: false, addLabel: addLabel, onBack: { flow.pop() },
+                             onHistory: { flow.push(.history(exercise.exerciseId)) }, onAdd: { addFromDetail(exercise.exerciseId) })
+            }
+        case .history:
+            if let exercise { ExerciseView(model: exercise, history: true, onBack: { flow.pop() }) }
+        case .session:
+            SessionView(model: session, onExit: { flow.reset() }, onLibrary: { flow.push(.library($0)) },
+                        onHistory: { flow.push(.history($0)) }, onDiscarded: { flow.reset() })
+        case .summary:
+            if let summary { SummaryView(model: summary, onSaved: {}, onDiscarded: {}) }
+        }
+    }
+
+    private var addLabel: String? {
+        guard flow.stack.dropLast().last.map({ if case .library(let p) = $0, p != .browse { true } else { false } }) == true else { return nil }
+        return T.exercisesAddToWorkout
+    }
+
+    private func addFromDetail(_ id: String) {
+        guard let library else { return }
+        if !library.selected.contains(id) { library.toggle(id) }
+        flow.pop()
+    }
+}
