@@ -129,4 +129,13 @@ class MfpNavStateTest {
         assertEquals(Family, nav.current)
         assertEquals(listOf<Any>(MfpRoute.Family, MfpRoute.NavigationSettings), nav.stackOf(Family))
     }
+
+    @Test
+    fun `RF-APP-NAV-008 C01 dependente vê os mesmos destinos, na mesma ordem`() {
+        // A navegação não recebe o papel do membro: a ordem vem só da preferência salva (ou da padrão).
+        val adult = MfpDestination.arrange(MfpDestination.normalize(null))
+        val dependent = MfpDestination.arrange(MfpDestination.normalize(null))
+        assertEquals(MfpDestination.defaultOrder, dependent.bar)
+        assertEquals(adult, dependent)
+    }
 }
