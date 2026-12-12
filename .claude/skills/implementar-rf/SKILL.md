@@ -14,10 +14,15 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 ## Antes de escrever código
 
 1. `/iniciar-trabalho <área>`: worktree no clone principal e toolchain. Código de Android e iOS só no Mac, onde compila.
-2. Leia o [registro de decisões](../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md). Ele diz, por exemplo, que no tablet a Família segue o FamiliaAdaptativa (DEC-002) e que o iOS usa o Dialog do design system (DEC-001).
-3. Confira a spec: `especificacao.py verificar <modulo>` e a seção "Pronta para implementar?". Spec `bloqueada` não se implementa.
-4. **Protótipo coerente com o requisito?** Se algum cenário do RF não aparece na tela aprovada, ou a tela é anterior a uma mudança do RF, pare e rode `/sincronizar-prototipo` (DEC-003). Não implemente o requisito contra o desenho, nem o desenho contra o requisito.
-5. Marque a spec: `especificacao.py status <RF> <componente> "em implementação" --responsavel "<thread>"`.
+2. **Pré-voo do módulo** (uma vez por módulo e plataforma, antes do primeiro RF; só leitura):
+   ```sh
+   python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pre-voo <modulo>
+   ```
+   Ele lista o que a rodada do módulo 01 só descobriu no fim: tela do RF sem item no roteiro de captura numa plataforma, RF que cita uma tela que não cita o RF, dependência de outro módulo, e textos dos cenários que não estão no catálogo ou em nenhum protótipo. Leve os itens "Para decidir" ao responsável **num lote só**, com uma recomendação por item. Cada resposta vira `DEC-NNN` no mesmo turno e, quando for o caso, uma entrada em `telas_por_plataforma` ou `adiamentos` na `config.json` da auditoria. Não comece o código com item "Para decidir" aberto.
+3. Leia o [registro de decisões](../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md). Ele diz, por exemplo, que no tablet a Família segue o FamiliaAdaptativa (DEC-002) e que o iOS usa o Dialog do design system (DEC-001). A seção "Interface" de cada spec já traz as decisões que valem para as telas e a plataforma dela.
+4. Confira a spec: `especificacao.py verificar <modulo>` e a seção "Pronta para implementar?". Spec `bloqueada` não se implementa.
+5. **Protótipo coerente com o requisito?** Se algum cenário do RF não aparece na tela aprovada, ou a tela é anterior a uma mudança do RF, pare e rode `/sincronizar-prototipo` (DEC-003). Não implemente o requisito contra o desenho, nem o desenho contra o requisito.
+6. Marque a spec: `especificacao.py status <RF> <componente> "em implementação" --responsavel "<thread>"`.
 
 ## Implementar
 
@@ -27,7 +32,7 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 - **Todos os estados e tamanhos** da tela (`?state=`, `?size=` compact, medium, expanded, large), claro e escuro.
 - **Textos só do catálogo** (`01-requisitos-funcionais/_artefatos/catalogo-de-textos`): falta chave → acrescente no JSON e rode `catalogo_de_textos.py gerar` e `verificar`. Nunca texto fixo no código; nunca edite arquivo gerado.
 - **Dados de exemplo** iguais aos do protótipo (família semente, "hoje" = 8 de dezembro), nos fakes, snapshots e fluxos Maestro.
-- **Testes citam o RF** no nome (`[RF-IDF-CONVITE-001] <cenário>`), um por critério de aceite da spec.
+- **Testes citam o RF e o cenário** no nome (`[RF-IDF-CONVITE-001] C01 <cenário>`), um por critério de aceite da spec, **em cada componente do RF** (app, serviço, landing). É o `Cnn` no nome que deixa a ferramenta ligar o teste ao cenário no registro; cenário que não é daquele componente entra no registro como `N/A — motivo`.
 
 ### Por plataforma
 
@@ -35,7 +40,7 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 |---|---|---|---|
 | Onde | `codigo/apps/app-android` (`:feature:*`, `:core:designsystem`) | `codigo/apps/app-ios` (`Packages/Core/Sources/MFPDesignSystem`, pacote da feature) | `codigo/apps/web-app` (remote do domínio), `@mfp/ui` |
 | Build e testes | `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` | `scripts/verify.sh`, `scripts/generate-project.sh`, `xcodebuild` do esquema `MyFamilyPal-Dev` no simulador | em `codigo/`: `pnpm --filter "./apps/web-app/**" typecheck`, `test`, `lint` (lista completa em `07-devops/README.md`, "Comandos de verificação") |
-| Capturas nativas | Roborazzi (`-Proborazzi.test.record=true`, cache de build desligado) | `scripts/snapshots.sh` | `capturar-web.cjs <modulo>` com o web-app de pé (`pnpm local:up --profile memory --only web-app`) |
+| Capturas nativas | Roborazzi (`-Proborazzi.test.record=true`, cache de build desligado) | `scripts/snapshots.sh` | `capturar-web.cjs <modulo>` com o web-app de pé **a partir desta worktree** (`pnpm local:up --profile memory --only web-app`). O script recusa servidor de outra worktree; `--conferir-servidor sim` só confere |
 | Fluxos | Maestro em `codigo/e2e-mobile` (emulador de referência) | Maestro (simulador de referência) | Playwright |
 | Nativo permitido | Barras do sistema mascaradas; folha de compartilhar só evidência (DEC-005, DEC-006a) | Idem; TopBar, TabBar e Dialog do design system (DEC-001) | — |
 
@@ -49,8 +54,12 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 
 ## Fechar
 
-1. Registro de validação: `/validar-requisito` (linhas do seu componente e a execução com SHA).
-2. `auditoria_dev.py gate <modulo> --base origin/<base> --publicar <worktree>/06-qualidade/auditorias-de-desenvolvimento/<modulo>/_local/relatorio-publicado`.
+1. Registro de validação: `auditoria_dev.py ligar <modulo>` mostra cada cenário × componente sem linha e o teste executado que o prova; `ligar <modulo> --aplicar --evidencia "PR <repo>#<n>"` escreve as linhas e a execução com o SHA. O que sobra (cenário sem teste, `N/A`, status do registro) segue por `/validar-requisito`.
+2. `auditoria_dev.py gate <modulo> --base origin/<base> --publicar <worktree>/06-qualidade/auditorias-de-desenvolvimento/<modulo>/_local/relatorio-publicado`. O gate bloqueia cenário sem teste ligado nos componentes que o diff toca e sempre diz quantos RFs do módulo estão completos: G0 verde no PR não é módulo completo.
 3. Base atualizada com `/merge-seguro`; commit e push na branch da thread (regra 15).
-4. PR com o template do componente (`.github/PULL_REQUEST_TEMPLATE/<componente>.md`) e o relatório do gate como evidência. Spec `implementada` só com o código na base.
-5. Resposta ao responsável: antes e depois por tela, o resultado do G0, o que ainda bloqueia e por quê, e o caminho absoluto do relatório (`/preparar-revisao`).
+4. PR com o template do componente (`.github/PULL_REQUEST_TEMPLATE/<componente>.md`) e o relatório do gate como evidência. Spec `implementada` só com o código na base: `auditoria_dev.py specs <modulo>` lista as que o registro já prova, e `--aplicar` marca.
+5. Resposta ao responsável: antes e depois por tela, o resultado do G0, `X de Y` RFs completos, o que ainda bloqueia e por quê, e o caminho absoluto do relatório (`/preparar-revisao`).
+
+## Fechar o módulo
+
+Quando a última plataforma do módulo entra, rode `auditoria_dev.py gate <modulo> --base origin/<base> --fechamento`. Ele cobra o módulo inteiro (todos os RFs, componentes e plataformas) e só passa com cada RF completo ou adiado com `DEC`. Módulo que passa vai para a `main` antes de o próximo começar (`AGENTS.md`, seção 7, regra 18).

@@ -30,6 +30,16 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/07-devops/ci-cd/_ferramentas/verificar_ambiente.sh\" --sessao 2>/dev/null || true"
+          }
+        ]
+      }
     ]
   },
   "extraKnownMarketplaces": {

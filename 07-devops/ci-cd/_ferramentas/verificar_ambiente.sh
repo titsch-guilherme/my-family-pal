@@ -2,9 +2,26 @@
 # Checks where a session is working and which local toolchains are present
 # (skill /iniciar-trabalho, AGENTS.md section 7, rule 14). Read-only.
 # Usage: sh 07-devops/ci-cd/_ferramentas/verificar_ambiente.sh [android|ios|web|servicos|docs]...
+#        sh 07-devops/ci-cd/_ferramentas/verificar_ambiente.sh --sessao   (SessionStart hook in .claude/settings.json)
 MAIN_CLONE="/Users/jessicatitschkoski/projects/my-family-pal"
 TOOLS_DIR="$HOME/projects/.mfp-tools"
 fail=0
+
+# --sessao: one short warning when a session opens on the owner's Mac outside the main clone. Silent everywhere
+# else (cloud sessions, the main clone and its worktrees), so the hook adds nothing to a session that is in place.
+if [ "$1" = "--sessao" ]; then
+  [ -d "$MAIN_CLONE/.git" ] || exit 0
+  top=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+  case "$top" in
+    "$MAIN_CLONE"|"$MAIN_CLONE"/.claude/worktrees/*) exit 0 ;;
+  esac
+  echo "AVISO (AGENTS.md, seção 7, regra 14): esta sessão abriu em $top, fora do clone principal $MAIN_CLONE."
+  echo "Antes de alterar o repositório, crie ou reuse a worktree da thread no clone principal e trabalhe nela pelo shell:"
+  echo "  git -C $MAIN_CLONE worktree list"
+  echo "  git -C $MAIN_CLONE worktree add .claude/worktrees/<nome> -b <branch> origin/<base>"
+  echo "Arquivos para o responsável abrir saem de lá, com o caminho absoluto (skill /iniciar-trabalho)."
+  exit 0
+fi
 
 ok()   { printf 'ok    %s\n' "$1"; }
 warn() { printf 'WARN  %s\n' "$1"; }

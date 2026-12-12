@@ -15,8 +15,14 @@
 // capturado); `web.flags` = flags somadas ao /config.json só nesta captura; `web.userAgent` = navegador simulado (ex.: celular Android, para a página que muda por aparelho); `web.idioma` = idioma do navegador (padrão pt-BR; ex.: en-US, ou pt-BR numa página en-US para a sugestão de idioma).
 // Passos: clicar, preencher, marcar, esperar, tecla, pausa, ir; `capturar` marca onde a imagem é tirada num fluxo com vídeo.
 // Precisa do pacote `playwright` resolvível (global, NODE_PATH ou `pnpm dlx`). Dados sempre sintéticos.
+//
+// Prova de origem: antes de capturar, o script confere que o servidor em `localhost` roda a partir DESTA worktree
+// (o processo que escuta a porta tem a pasta de trabalho dentro da raiz do repositório atual). Servidor de outra
+// worktree mostra código velho com o commit desta: o gate aceitaria captura errada. Para só conferir, sem capturar:
+//   node .../capturar-web.cjs <modulo> --conferir-servidor sim
+// Servidor que não dá para conferir (contêiner, outra máquina em `localhost` por túnel): `--servidor-externo "<motivo>"`,
+// que fica gravado nos dados da captura.
 'use strict';
-const { chromium } = require('playwright');
 const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -35,6 +41,45 @@ function args() {
 }
 
 const raiz = spawnSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).stdout.trim();
+
+// Pasta de trabalho de cada processo que escuta a porta (macOS e Linux, via lsof; no Linux, /proc como reserva).
+function servidoresDaPorta(porta) {
+  const r = spawnSync('lsof', ['-nP', `-iTCP:${porta}`, '-sTCP:LISTEN', '-Fp'], { encoding: 'utf8' });
+  const pids = [...new Set((r.stdout || '').split('\n').filter((l) => l.startsWith('p')).map((l) => l.slice(1)))];
+  return pids.map((pid) => {
+    let cwd = '';
+    const c = spawnSync('lsof', ['-a', '-p', pid, '-d', 'cwd', '-Fn'], { encoding: 'utf8' });
+    const linha = (c.stdout || '').split('\n').find((l) => l.startsWith('n'));
+    if (linha) cwd = linha.slice(1);
+    if (!cwd) { try { cwd = fs.readlinkSync(`/proc/${pid}/cwd`); } catch { /* sem /proc */ } }
+    return { pid, cwd };
+  });
+}
+
+// Recusa capturar de um servidor local que não é desta worktree. Devolve o texto que entra nos dados da captura.
+function conferirServidor(base, externo) {
+  let u;
+  try { u = new URL(base); } catch { throw new Error(`endereço inválido: ${base}`); }
+  if (!['localhost', '127.0.0.1', '[::1]', '::1'].includes(u.hostname)) return `servidor remoto ${u.host}`;
+  if (externo) return `servidor local não conferido (${externo})`;
+  const porta = u.port || (u.protocol === 'https:' ? '443' : '80');
+  const procs = servidoresDaPorta(porta);
+  const real = (p) => { try { return fs.realpathSync(p); } catch { return p; } };
+  const aqui = real(raiz);
+  const dentro = (p) => p && (real(p) === aqui || real(p).startsWith(aqui + path.sep));
+  if (!procs.length) {
+    throw new Error(`nenhum servidor escutando em ${u.host}. Suba o app a partir desta worktree (${raiz}) e rode de novo.`);
+  }
+  const fora = procs.filter((p) => !dentro(p.cwd));
+  if (fora.length) {
+    const quem = fora.map((p) => `pid ${p.pid} em ${p.cwd || 'pasta desconhecida'}`).join('; ');
+    throw new Error(`o servidor em ${u.host} não é desta worktree (${quem}).\n`
+      + `  Esta worktree: ${raiz}\n`
+      + '  A captura sairia com o código de lá e o commit daqui. Pare esse servidor e suba o app a partir desta worktree,\n'
+      + '  ou use outra porta com --base. Se o servidor não pode ser conferido (contêiner, túnel): --servidor-externo "<motivo>".');
+  }
+  return `servidor desta worktree (pid ${procs.map((p) => p.pid).join(', ')})`;
+}
 const PY = process.env.MFP_PYTHON || 'python3';
 const FERRAMENTA = path.join(raiz, '06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py');
 
@@ -85,6 +130,19 @@ async function fecharCookies(page, modo = 'recusar') {
   const roteiro = JSON.parse(fs.readFileSync(path.join(pastaMod, 'roteiro-de-captura.json'), 'utf8'));
   const cfgWeb = (JSON.parse(fs.readFileSync(path.join(pastaMod, 'config.json'), 'utf8')).web) || {};
   const base = o.base || cfgWeb.base || 'http://localhost:3000/app';
+  const soIds = o.so ? new Set(o.so.split(',')) : null;
+  // Todos os servidores que as capturas pedidas vão abrir: a base e os passos `ir` com endereço completo (ex.: a landing).
+  const enderecos = new Set([base]);
+  for (const c of roteiro.capturas) {
+    if (!(c.plataformas || []).includes('web') || (soIds && !soIds.has(c.id))) continue;
+    for (const p of (c.web || {}).passos || []) if (p.ir && /^https?:/.test(p.ir)) enderecos.add(new URL(p.ir).origin);
+  }
+  const origens = [...enderecos].map((e) => `${new URL(e).host}: ${conferirServidor(e, o['servidor-externo'])}`);
+  const origem = origens.join('; ');
+  console.log(`origem: ${origem}`);
+  if (o['conferir-servidor']) return;
+  o.dados = `${o.dados} · ${origem}`;
+  const { chromium } = require('playwright');
   const midia = path.join(pastaMod, '_local', 'midia');
   const tmpVideo = path.join(pastaMod, '_local', 'video-tmp');
   fs.mkdirSync(midia, { recursive: true });
@@ -168,4 +226,7 @@ async function fecharCookies(page, modo = 'recusar') {
   fs.rmSync(tmpVideo, { recursive: true, force: true });
   console.log(`\n${n} arquivo(s) capturado(s); ${falhas.length} falha(s).`);
   process.exitCode = falhas.length ? 1 : 0;
-})();
+})().catch((e) => {
+  console.error(`✗ ${e.message || e}`);
+  process.exitCode = 2;
+});
