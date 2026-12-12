@@ -7,7 +7,7 @@ rf: RF-SAU-PROGRESSO-003
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 41e37d44417a34c7
+base: 4569818279796bf8
 atualizado: 2026-12-12
 ---
 
@@ -183,7 +183,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Dependente com conta vinculada` | `2752142c0d67efed` |
 | RN | `RN-SAU-PROGRESSO-004` | `108261bb3b5e35f0` |
 | RN | `RN-SAU-PROGRESSO-006` | `47223a6baba0c5f3` |
-| Contrato | `codigo/contratos/health/commands/UpdateProgressEntry.v1.json` | `99a81614401dbfd3` |
+| Contrato | `codigo/contratos/health/commands/UpdateProgressEntry.v1.json` | `d58e9e092d9b365d` |
 | Contrato | `codigo/contratos/health/events/ProgressEntryUpdated.v1.json` | `51fb96013ecc54a2` |
 | Tela | `saude-e-exercicios/Progresso` | `ff7c3913587ec1d5` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
@@ -218,3 +218,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/events/ProgressEntryUpdated.v1.json` (ab1c249c→51fb9601); Tela `saude-e-exercicios/Progresso` (ad7d49ea→ff7c3913) |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/UpdateProgressEntry.v1.json` (99a81614→d58e9e09) |

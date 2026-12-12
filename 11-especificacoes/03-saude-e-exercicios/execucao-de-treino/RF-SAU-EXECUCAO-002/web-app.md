@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: e98be2d42209085b
+base: eaaa2d1028712459
 atualizado: 2026-12-12
 ---
 
@@ -202,7 +202,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Valores sugeridos` | `2b687e52fc98e342` |
 | RN | `RN-SAU-EXECUCAO-003` | `a882f56902726d9e` |
 | RN | `RN-SAU-EXECUCAO-004` | `c6bb68277c4da4df` |
-| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `ca3316486225ca8c` |
+| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `f1697900965aa96c` |
 | Tela | `saude-e-exercicios/ExecucaoTreino` | `4af4ba6a79d23639` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -231,3 +231,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `saude-e-exercicios/ExecucaoTreino` (d9a164d5→4af4ba6a) |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/LogWorkoutSet.v1.json` (ca331648→f1697900) |
