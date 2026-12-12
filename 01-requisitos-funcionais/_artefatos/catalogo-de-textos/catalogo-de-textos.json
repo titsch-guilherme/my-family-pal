@@ -6725,6 +6725,17 @@
       ],
       "nota": "Selo da sessão salva sem rede (RF-SAU-EXECUCAO-009). O banner do resumo do protótipo escreve \"Não sincronizado\" (treino); o RF escreve \"Não sincronizada\" (sessão)."
     },
+    "session.setRemoved": {
+      "en-US": "Set {n} removed.",
+      "pt-BR": "Série {n} removida.",
+      "parametros": [
+        "n:number"
+      ],
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Snackbar com \"Desfazer\" ao remover uma série ainda não feita (RF-SAU-EXECUCAO-003)."
+    },
     "summary.backToWorkout": {
       "en-US": "Back to workout",
       "pt-BR": "Voltar ao treino",
@@ -7080,6 +7091,38 @@
         "web:workouts"
       ],
       "nota": "next: workouts.dayWithName."
+    },
+    "summary.savedPlain": {
+      "en-US": "Workout saved.",
+      "pt-BR": "Treino salvo.",
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Sem plano ativo para dizer o próximo dia."
+    },
+    "summary.saveAsNew": {
+      "en-US": "Save as a new workout",
+      "pt-BR": "Salvar como treino novo",
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Treino livre (RN-SAU-EXECUCAO-006)."
+    },
+    "session.channelOngoing": {
+      "en-US": "Workout in progress",
+      "pt-BR": "Treino em andamento",
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Canal de notificação do Android: notificação fixa da sessão (ADR-0039)."
+    },
+    "session.channelRest": {
+      "en-US": "Workout rest",
+      "pt-BR": "Descanso do treino",
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Canal de notificação do Android: aviso do fim do descanso com som (ADR-0039)."
     },
     "goals.skeletonBody": {
       "en-US": "Goals and progress. (skeleton)",
@@ -7450,6 +7493,26 @@
         "web:goals"
       ]
     },
+    "goals.performanceName": {
+      "en-US": "Measure name",
+      "pt-BR": "Nome da medida",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Desempenho: nome livre da medida (RN-SAU-OBJETIVO-002), ex.: \"Nadar 1.500 m\"."
+    },
+    "goals.performanceUnit": {
+      "en-US": "Unit",
+      "pt-BR": "Unidade",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "Desempenho: unidade livre, ex.: min, m."
+    },
     "goals.searchMeasure": {
       "en-US": "Search measurements",
       "pt-BR": "Buscar medida",
@@ -7566,6 +7629,26 @@
         "ios:goals",
         "web:goals"
       ]
+    },
+    "goals.errorTargetEqualsStart": {
+      "en-US": "The target must be different from the starting value.",
+      "pt-BR": "O alvo precisa ser diferente do valor de partida.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "RF-SAU-OBJETIVO-002 C04."
+    },
+    "goals.errorDeadlinePast": {
+      "en-US": "The deadline must be after today.",
+      "pt-BR": "O prazo precisa ser depois de hoje.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "RN-SAU-OBJETIVO-001: prazo futuro na criação."
     },
     "goals.increaseBy": {
       "en-US": "Up {value}.",
@@ -7769,6 +7852,16 @@
         "ios:goals",
         "web:goals"
       ]
+    },
+    "goals.reactivate": {
+      "en-US": "Reactivate",
+      "pt-BR": "Reativar",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "RF-SAU-OBJETIVO-005 C03: volta a Ativo um objetivo Concluído ou Arquivado."
     },
     "goals.reachedTitle": {
       "en-US": "You reached {value}!",
@@ -8734,6 +8827,26 @@
       ],
       "nota": "Dobras ficam sempre em mm (ART-MEDIDAS)."
     },
+    "assessment.requiredInProtocol": {
+      "en-US": "Required in this protocol.",
+      "pt-BR": "Obrigatória no protocolo.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "RF-SAU-PROGRESSO-007 C04."
+    },
+    "assessment.saveAsFree": {
+      "en-US": "Save as a free assessment",
+      "pt-BR": "Salvar como avaliação livre",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "RF-SAU-PROGRESSO-007 C03/C04: guarda só as medidas preenchidas."
+    },
     "assessment.groupTorso": {
       "en-US": "Torso",
       "pt-BR": "Tronco",
@@ -8765,6 +8878,16 @@
         "web:goals"
       ],
       "nota": "names: \"antebraços e panturrilhas\"."
+    },
+    "assessment.moreMeasuresForearmsCalves": {
+      "en-US": "forearms and calves",
+      "pt-BR": "antebraços e panturrilhas",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "names de assessment.moreMeasures nas circunferências completas."
     },
     "assessment.beforeCalc": {
       "en-US": "Before calculating",
@@ -9005,6 +9128,32 @@
         "web:goals"
       ],
       "nota": "items: \"as 3 dobras e a gordura estimada\"."
+    },
+    "assessment.deleteItemsSkinfoldsEstimate": {
+      "en-US": "the {count} skinfolds and the estimated body fat",
+      "pt-BR": "as {count} dobras e a gordura estimada",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "items de assessment.deleteBody."
+    },
+    "assessment.deleteItemsMeasures": {
+      "en-US": "the {count} measurements",
+      "pt-BR": "as {count} medidas",
+      "parametros": [
+        "count:number"
+      ],
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ],
+      "nota": "items de assessment.deleteBody sem estimativa."
     },
     "recipes.skeletonBody": {
       "en-US": "The family's recipes. (skeleton)",

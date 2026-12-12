@@ -257,7 +257,7 @@
     <string name="session_rest_remaining">Rest: %1$s</string>
     <string name="session_rest_done_notification">Rest\'s over: set %1$s of %2$s</string>
     <string name="session_edit_set_n">Fix set %1$s</string>
-    <string name="session_set_removed">Set %1$s removed</string>
+    <string name="session_set_removed">Set %1$s removed.</string>
     <string name="session_swap_today">Swap for today only</string>
     <string name="session_swap_today_help">The workout doesn\'t change unless you choose to when saving</string>
     <string name="session_add_after">Add exercise after this one</string>
@@ -311,6 +311,11 @@
     <string name="summary_discard_title">Discard this workout?</string>
     <string name="summary_discard_body">Nothing you logged today will be saved, and your plan stays on %1$s.</string>
     <string name="summary_saved">Workout saved. Up next: %1$s.</string>
+    <string name="summary_saved_plain">Workout saved.</string>
+    <string name="summary_save_as_new">Save as a new workout</string>
+
+    <string name="session_channel_ongoing">Workout in progress</string>
+    <string name="session_channel_rest">Workout rest</string>
 
     <string name="nav_workouts_section">Workouts</string>
     <string name="nav_measurements">Measurements</string>

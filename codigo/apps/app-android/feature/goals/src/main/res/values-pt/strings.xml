@@ -68,6 +68,7 @@
     <string name="goals_type_measurement_help">Cintura, braço, dobras ou gordura corporal, da lista de medidas</string>
     <string name="goals_type_performance">Desempenho</string>
     <string name="goals_type_performance_help">Nome e unidade livres. Ex.: nadar 1.500 m em 30 min; correr 5 km</string>
+    <string name="goals_performance_unit">Unidade</string>
     <string name="goals_search_measure">Buscar medida</string>
     <string name="goals_group_composition_skinfolds">Composição e dobras</string>
     <string name="goals_last_entry">Último registro: %1$s em %2$s</string>
@@ -79,6 +80,8 @@
     <string name="goals_start_value_locked_help">Para corrigir, edite o primeiro registro no histórico.</string>
     <string name="goals_target">Alvo</string>
     <string name="goals_reduce_by">Reduzir %1$s.</string>
+    <string name="goals_error_target_equals_start">O alvo precisa ser diferente do valor de partida.</string>
+    <string name="goals_error_deadline_past">O prazo precisa ser depois de hoje.</string>
     <string name="goals_increase_by">Aumentar %1$s.</string>
     <string name="goals_deadline">Prazo</string>
     <string name="goals_name">Nome do objetivo</string>
@@ -91,6 +94,7 @@
     <string name="goals_action_edit">Editar nome, alvo ou prazo</string>
     <string name="goals_complete">Concluir</string>
     <string name="goals_archive">Arquivar</string>
+    <string name="goals_reactivate">Reativar</string>
     <string name="goals_archive_help">Sai da lista e guarda o histórico</string>
     <string name="goals_reached_title">Você chegou a %1$s!</string>
     <string name="goals_reached_body">“%1$s” atingiu o alvo. Quer concluir o objetivo? Ele continua com o histórico em Concluídos.</string>
@@ -176,14 +180,17 @@
     <string name="assessment_protocol_custom">Escolher as medidas</string>
     <string name="assessment_protocol_custom_help">Só as que você quiser, da lista de %1$s medidas.</string>
     <string name="assessment_protocol_custom_name">Avaliação livre</string>
+    <string name="assessment_required_in_protocol">Obrigatória no protocolo.</string>
     <string name="assessment_skinfold3_male">3 dobras (homens)</string>
     <string name="assessment_skinfold3_female">3 dobras (mulheres)</string>
     <string name="assessment_skinfold_short">%1$s dobras</string>
     <string name="assessment_skinfold_hint">Dobras são medidas com adipômetro, no lado direito do corpo; registre a média de 3 medições.</string>
     <string name="assessment_range_error">Entre %1$s e %2$s mm. Confira se a medida está em milímetros.</string>
+    <string name="assessment_save_as_free">Salvar como avaliação livre</string>
     <string name="assessment_group_torso">Tronco</string>
     <string name="assessment_group_limbs">Membros · direito e esquerdo</string>
     <string name="assessment_more_measures">Mais %1$s medidas: %2$s</string>
+    <string name="assessment_more_measures_forearms_calves">antebraços e panturrilhas</string>
     <string name="assessment_before_calc">Antes de calcular</string>
     <string name="assessment_profile_banner">Para estimar a gordura, a conta precisa de sexo e idade. Eles servem só para este cálculo e não ficam no seu perfil.</string>
     <string name="assessment_sex">Sexo para a equação</string>
@@ -207,6 +214,8 @@
     <string name="assessment_review">Revisar</string>
     <string name="assessment_delete_title">Excluir a avaliação de %1$s?</string>
     <string name="assessment_delete_body">Os %1$s registros dela também saem do histórico: %2$s.</string>
+    <string name="assessment_delete_items_skinfolds_estimate">as %1$s dobras e a gordura estimada</string>
+    <string name="assessment_delete_items_measures">as %1$s medidas</string>
 
     <string name="nav_workouts_section">Treinos</string>
     <string name="nav_measurements">Medidas</string>

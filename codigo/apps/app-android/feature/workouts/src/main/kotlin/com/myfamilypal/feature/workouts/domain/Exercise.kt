@@ -1,0 +1,163 @@
+package com.myfamilypal.feature.workouts.domain
+
+import java.text.Collator
+import java.text.Normalizer
+import java.time.Instant
+import java.util.Locale
+
+/** Where an exercise comes from (RN-SAU-EXERCICIO-001): the product catalog, or the family's own. */
+enum class ExerciseOrigin { Base, Family }
+
+/** How a set is logged (RN-SAU-EXERCICIO-002); [key] is the id in ART-EXERCICIOS and in the contracts. */
+enum class LogType(val key: String) {
+    WeightReps("weight_reps"),
+    Reps("reps"),
+    Duration("duration"),
+    DistanceDuration("distance_duration");
+
+    companion object {
+        fun of(key: String): LogType = entries.first { it.key == key }
+    }
+}
+
+/** Closed lists of RN-SAU-EXERCICIO-002 (ids of ART-EXERCICIOS). */
+object Muscles {
+    const val CHEST = "chest"
+    const val BACK = "back"
+    const val SHOULDERS = "shoulders"
+    const val BICEPS = "biceps"
+    const val TRICEPS = "triceps"
+    const val FOREARMS = "forearms"
+    const val ABS = "abs"
+    const val LOWER_BACK = "lower_back"
+    const val GLUTES = "glutes"
+    const val QUADRICEPS = "quadriceps"
+    const val HAMSTRINGS = "hamstrings"
+    const val CALVES = "calves"
+    const val FULL_BODY = "full_body"
+    const val CARDIO = "cardio"
+
+    /** Group chips of the library: "Pernas" and "Braços" join several muscle groups. */
+    val LEGS = setOf(QUADRICEPS, HAMSTRINGS, GLUTES, CALVES)
+    val ARMS = setOf(BICEPS, TRICEPS, FOREARMS)
+}
+
+object Equipment {
+    const val BARBELL = "barbell"
+    const val DUMBBELL_PAIR = "dumbbell_pair"
+    const val DUMBBELL_SINGLE = "dumbbell_single"
+    const val MACHINE = "machine"
+    const val CABLE = "cable"
+    const val KETTLEBELL = "kettlebell"
+    const val BAND = "band"
+    const val BODYWEIGHT = "bodyweight"
+    const val OTHER = "other"
+
+    /** "Halteres" chip: both dumbbell kinds. */
+    val DUMBBELLS = setOf(DUMBBELL_PAIR, DUMBBELL_SINGLE)
+}
+
+/** An exercise in the app language (base names are resolved from the catalog's locale; family ones have one name). */
+data class Exercise(
+    val id: String,
+    val origin: ExerciseOrigin,
+    val name: String,
+    val primaryMuscles: List<String>,
+    val secondaryMuscles: List<String>,
+    val equipment: String,
+    val logType: LogType,
+    val synonyms: List<String> = emptyList(),
+    val steps: List<String> = emptyList(),
+    val active: Boolean = true,
+    val createdBy: String? = null,
+    val duplicatedFrom: String? = null,
+) {
+    /** Pair of dumbbells: the load is per dumbbell (SAU-P-19). */
+    val perDumbbell: Boolean get() = equipment == Equipment.DUMBBELL_PAIR
+}
+
+/** Names of the closed lists in the app language, in the catalog's order. */
+data class ExerciseVocabulary(
+    val muscles: Map<String, String>,
+    val equipment: Map<String, String>,
+    val logTypes: Map<LogType, String>,
+) {
+    fun muscle(id: String) = muscles[id] ?: id
+    fun equipment(id: String) = equipment[id] ?: id
+    fun logType(type: LogType) = logTypes[type] ?: type.key
+}
+
+data class ExerciseCatalog(val vocabulary: ExerciseVocabulary, val exercises: List<Exercise>)
+
+/** Fields of a family exercise (RF-SAU-EXERCICIO-003/-004). */
+data class ExerciseDraft(
+    val name: String,
+    val primaryMuscles: List<String>,
+    val secondaryMuscles: List<String> = emptyList(),
+    val equipment: String = Equipment.OTHER,
+    val logType: LogType = LogType.WeightReps,
+    val duplicatedFrom: String? = null,
+)
+
+/** Search filters of the library: text plus one muscle chip and one equipment chip, combinable. */
+data class ExerciseQuery(
+    val text: String = "",
+    val muscles: Set<String> = emptySet(),
+    val equipment: Set<String> = emptySet(),
+)
+
+/** RN-SAU-EXERCICIO-004: search, filters and order. Pure. */
+object ExerciseSearch {
+    private val marks = Regex("\\p{Mn}+")
+
+    fun normalize(text: String): String = marks.replace(Normalizer.normalize(text.trim(), Normalizer.Form.NFD), "").lowercase(Locale.ROOT)
+
+    fun matchesText(exercise: Exercise, text: String): Boolean {
+        val q = normalize(text)
+        if (q.isEmpty()) return true
+        return (listOf(exercise.name) + exercise.synonyms).any { normalize(it).contains(q) }
+    }
+
+    fun matches(exercise: Exercise, query: ExerciseQuery): Boolean {
+        if (!exercise.active) return false
+        if (!matchesText(exercise, query.text)) return false
+        if (query.muscles.isNotEmpty() && (exercise.primaryMuscles + exercise.secondaryMuscles).none { it in query.muscles }) return false
+        if (query.equipment.isNotEmpty() && exercise.equipment !in query.equipment) return false
+        return true
+    }
+
+    /** Exact match first, then the ones the member used (most recent first), then alphabetical in the app language. */
+    fun search(all: List<Exercise>, query: ExerciseQuery, lastUsed: Map<String, Instant>, locale: Locale = Locale.forLanguageTag("pt-BR")): List<Exercise> {
+        val q = normalize(query.text)
+        val collator = Collator.getInstance(locale).apply { strength = Collator.PRIMARY }
+        return all.filter { matches(it, query) }.sortedWith(
+            compareBy<Exercise> { e -> if (q.isNotEmpty() && (listOf(e.name) + e.synonyms).any { normalize(it) == q }) 0 else 1 }
+                .thenBy { e -> if (lastUsed.containsKey(e.id)) 0 else 1 }
+                .thenByDescending { e -> lastUsed[e.id] ?: Instant.MIN }
+                .thenComparator { a, b -> collator.compare(a.name, b.name) },
+        )
+    }
+
+    /**
+     * Swap suggestions (RN-SAU-TREINO-014): exercises with the same primary muscle first (more shared first), then
+     * the ones with the same equipment; never the exercise itself nor the ones already in the workout.
+     */
+    fun swapSuggestions(all: List<Exercise>, current: Exercise, exclude: Set<String>, locale: Locale = Locale.forLanguageTag("pt-BR")): List<Exercise> {
+        val collator = Collator.getInstance(locale).apply { strength = Collator.PRIMARY }
+        return all.filter { it.active && it.id != current.id && it.id !in exclude }
+            .filter { e -> e.primaryMuscles.any { it in current.primaryMuscles } || e.equipment == current.equipment }
+            .sortedWith(
+                compareByDescending<Exercise> { e -> e.primaryMuscles.count { it in current.primaryMuscles } }
+                    .thenBy { e -> if (e.equipment == current.equipment) 0 else 1 }
+                    .thenComparator { a, b -> collator.compare(a.name, b.name) },
+            )
+    }
+
+    const val NAME_MAX = 80
+    const val PRIMARY_MAX = 3
+    const val SECONDARY_MAX = 5
+
+    /** RN-SAU-EXERCICIO-002: name 1 to 80, up to 3 primary and 5 secondary muscle groups. */
+    fun validate(draft: ExerciseDraft): Boolean =
+        draft.name.trim().length in 1..NAME_MAX && draft.primaryMuscles.size <= PRIMARY_MAX && draft.secondaryMuscles.size <= SECONDARY_MAX
+}

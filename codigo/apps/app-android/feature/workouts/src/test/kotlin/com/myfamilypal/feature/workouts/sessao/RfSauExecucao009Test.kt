@@ -1,0 +1,69 @@
+package com.myfamilypal.feature.workouts.sessao
+
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.adapters.outbound.session.LocalSessionDrafts
+import com.myfamilypal.feature.workouts.application.session.SessionUseCases
+import kotlinx.coroutines.test.runTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
+
+/** RF-SAU-EXECUCAO-009: resume an interrupted session (ExecucaoTreino · retomar; ResumoTreino · offline). */
+class RfSauExecucao009Test {
+    private val pullover = 3
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-009) C01 App fechado`() = runTest {
+        val w = SessionWorld()
+        val cache = object : com.myfamilypal.core.storage.LocalCache {
+            val map = mutableMapOf<String, String>()
+            override suspend fun get(key: String) = map[key]
+            override suspend fun put(key: String, json: String) { map[key] = json }
+            override suspend fun clear() = map.clear()
+        }
+        val first = SessionUseCases(w.store.workoutRepository, w.store.exercises, w.store.healthMembers, LocalSessionDrafts(cache), w.archive, w.alerts, w.clock) { "s-1" }
+        val started = (first.start(GUILHERME, PULL1).ok() as com.myfamilypal.feature.workouts.application.session.StartResult.Started).session
+        var s = first.goTo(started, pullover)
+        s = first.log(s, pullover, 0)
+        s = first.log(first.skipRest(s), pullover, 1)
+        w.clock.advance(20)
+        // The process dies; a new one reads the device.
+        val again = SessionUseCases(w.store.workoutRepository, w.store.exercises, w.store.healthMembers, LocalSessionDrafts(cache), w.archive, w.alerts, w.clock) { "s-2" }
+        val back = assertNotNull(again.open(GUILHERME), "the session comes back")
+        assertEquals(pullover, back.current, "in the same exercise")
+        assertEquals(2, back.exercises[pullover].doneSets, "with the sets logged")
+        assertEquals(40, back.rest!!.remainingSeconds(w.clock.instant()), "with the rest that was left")
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-009) C02 Sem rede`() = runTest {
+        val w = SessionWorld()
+        w.archive.online = false
+        val s = w.logAll(w.start(PULL1), 0)
+        val out = w.sessions.save(s).ok()
+        assertFalse(out.synced, "\"Não sincronizada\"")
+        assertTrue(w.archive.saved.isEmpty())
+        w.archive.online = true
+        assertEquals(1, w.sessions.flush(), "sent when the network comes back")
+        assertEquals(0, w.sessions.flush(), "only once")
+        assertEquals(1, w.archive.saved.size)
+    }
+
+    @Test
+    fun `(RF-SAU-EXECUCAO-009) C03 Sessão esquecida`() = runTest {
+        val w = SessionWorld()
+        val s = w.logAll(w.start(PULL1), 0)
+        w.clock.advance(5 * 3600)
+        assertFalse(w.sessions.idle(s))
+        w.clock.advance(3600)
+        assertTrue(w.sessions.idle(s), "6 h without activity: \"Concluir com o que foi registrado\" or \"Descartar\"")
+        val h = SessionVmHarness(w)
+        h.vm.load(com.myfamilypal.core.navigation.MfpRoute.WorkoutSession(workoutId = PULL1, memberId = GUILHERME))
+        assertEquals(com.myfamilypal.feature.workouts.adapters.inbound.session.SessionOverlay.Resume, h.vm.ui!!.overlay)
+        h.vm.discardForgotten()
+        assertEquals(null, w.drafts.get(GUILHERME))
+    }
+}

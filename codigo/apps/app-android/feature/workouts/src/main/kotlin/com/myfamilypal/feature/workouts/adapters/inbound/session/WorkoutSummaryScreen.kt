@@ -1,0 +1,311 @@
+package com.myfamilypal.feature.workouts.adapters.inbound.session
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpCard
+import com.myfamilypal.core.designsystem.components.MfpCardTitle
+import com.myfamilypal.core.designsystem.components.MfpCheckbox
+import com.myfamilypal.core.designsystem.components.MfpDialog
+import com.myfamilypal.core.designsystem.components.MfpField
+import com.myfamilypal.core.designsystem.components.MfpIconButton
+import com.myfamilypal.core.designsystem.components.MfpIconButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpIcons
+import com.myfamilypal.core.designsystem.components.MfpMuscleLegend
+import com.myfamilypal.core.designsystem.components.MfpMuscleMap
+import com.myfamilypal.core.designsystem.components.MfpRecordPill
+import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
+import com.myfamilypal.core.designsystem.components.MfpStat
+import com.myfamilypal.core.designsystem.components.MfpStatGroup
+import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.R
+import com.myfamilypal.feature.workouts.adapters.inbound.joinedList
+import com.myfamilypal.feature.workouts.adapters.inbound.kg
+import com.myfamilypal.feature.workouts.domain.Equipment
+import com.myfamilypal.feature.workouts.domain.LogType
+import com.myfamilypal.feature.workouts.domain.Strength
+import com.myfamilypal.feature.workouts.domain.session.SessionExercise
+import com.myfamilypal.feature.workouts.domain.session.SessionOrigin
+
+/** ResumoTreino (route [MfpRoute.WorkoutSummary]). */
+@Composable
+fun WorkoutSummaryRoute(route: MfpRoute.WorkoutSummary, viewModel: WorkoutSummaryViewModel = hiltViewModel()) {
+    LaunchedEffect(route) { viewModel.load(route) }
+    WorkoutSummaryScreen(viewModel)
+}
+
+@Composable
+fun WorkoutSummaryScreen(vm: WorkoutSummaryViewModel, snackbar: SnackbarHostState = remember { SnackbarHostState() }, leaveAfterSave: Boolean = true) {
+    val state by vm.state.collectAsStateWithLifecycle()
+    val navigator = LocalMfpNavigator.current
+    val res = LocalContext.current.resources
+    LaunchedEffect(vm) {
+        vm.effects.collect { e ->
+            when (e) {
+                is SummaryEffect.Replace -> navigator.replace(e.route)
+                SummaryEffect.Back -> navigator.back()
+                // Saved without network: the "Não sincronizada" banner on the summary says it (ResumoTreino · semRede).
+                is SummaryEffect.Saved -> if (e.outcome.synced) {
+                    val next = e.outcome.nextDay?.let { d -> e.outcome.nextWorkout?.let { res.getString(R.string.workouts_day_with_name, d, it) } ?: res.getString(R.string.workouts_day_n, d) }
+                    snackbar.showSnackbar(next?.let { res.getString(R.string.summary_saved, it) } ?: res.getString(R.string.summary_saved_plain))
+                    if (leaveAfterSave) navigator.back()
+                }
+            }
+        }
+    }
+    val ui = (state as? SummaryLoad.Ready)?.ui
+    SessionBox {
+        if (ui != null) SummaryContent(ui, vm)
+        MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
+        if (ui != null) when (ui.dialog) {
+            SummaryDialog.Incomplete -> MfpDialog(
+                title = stringResource(R.string.summary_incomplete_title, ui.summary.doneSets, ui.summary.totalSets),
+                body = stringResource(R.string.summary_incomplete_body, joinedList(ui.summary.unfinished)),
+                confirm = stringResource(R.string.summary_finish),
+                onConfirm = vm::closeDialog,
+                dismiss = stringResource(R.string.summary_back_to_workout),
+                onDismiss = vm::backToWorkout,
+                dismissOnScrim = false,
+            )
+            SummaryDialog.Discard -> MfpDialog(
+                title = stringResource(R.string.summary_discard_title),
+                body = ui.plan.day?.let { stringResource(R.string.summary_discard_body, stringResource(R.string.workouts_day_n, it)) },
+                confirm = stringResource(R.string.common_discard),
+                onConfirm = vm::discard,
+                dismiss = stringResource(R.string.common_cancel),
+                onDismiss = vm::closeDialog,
+                danger = true,
+            )
+            null -> Unit
+        }
+    }
+}
+
+@Composable
+private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
+    val c = MfpTheme.colors
+    val s = ui.session
+    val sum = ui.summary
+    val compact = mfpCompactWindow()
+    val margin = if (compact) 16.dp else 24.dp
+    Column(Modifier.fillMaxSize().statusBarsPadding()) {
+        // mfp-top-bar with the overline only: "Puxar 1 · terça, 8 de dezembro".
+        Row(Modifier.align(Alignment.CenterHorizontally).widthIn(max = 720.dp + margin * 2).fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = margin, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.summary_back_to_workout), vm::backToWorkout, style = MfpIconButtonStyle.Outline)
+            val name = s.workoutName.ifEmpty { stringResource(R.string.workouts_free_workout) }
+            Text(stringResource(R.string.health_join_dot, name, weekdayDate(ui.date)), color = c.textSecondary, style = MaterialTheme.typography.labelMedium.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Medium))
+        }
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            val wide = maxWidth >= 840.dp
+            Column(
+                Modifier.widthIn(max = 720.dp + margin * 2).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 4.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                if (ui.saved?.synced == false) {
+                    MfpBanner(stringResource(R.string.summary_offline, stringResource(R.string.session_not_synced)), tone = MfpTone.Warning, icon = SessionGlyphs.WifiOff)
+                }
+                Column {
+                    Text(
+                        stringResource(if (sum.canSave) R.string.summary_title else R.string.summary_empty_title),
+                        color = c.textPrimary,
+                        style = MaterialTheme.typography.headlineLarge.copy(fontSize = 30.sp, lineHeight = 33.sp),
+                        modifier = Modifier.semantics { heading() },
+                    )
+                    val sub = when {
+                        !sum.canSave -> stringResource(R.string.summary_empty_body)
+                        sum.records > 0 -> stringResource(R.string.summary_subtitle, ui.context.member.name, recordsText(sum.records))
+                        else -> stringResource(R.string.summary_subtitle_no_records, ui.context.member.name)
+                    }
+                    Text(sub, color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 19.6.sp), modifier = Modifier.padding(top = 6.dp))
+                }
+                MfpStatGroup(
+                    listOf(
+                        MfpStat(stringResource(R.string.summary_duration), "${sum.durationMinutes} ${stringResource(R.string.health_unit_minutes)}"),
+                        MfpStat(stringResource(R.string.summary_volume), kg(sum.volumeKg)),
+                        MfpStat(stringResource(R.string.summary_sets), sum.doneSets.toString()),
+                        MfpStat(stringResource(R.string.summary_records), sum.records.toString(), accent = sum.records > 0),
+                    ),
+                    columns = if (compact) 2 else 4,
+                )
+                val muscles: @Composable (Modifier) -> Unit = { m ->
+                    MfpCard(m) {
+                        MfpCardTitle(stringResource(R.string.summary_muscles_worked))
+                        val front = stringResource(R.string.health_map_front)
+                        val back = stringResource(R.string.health_map_back)
+                        MfpMuscleMap(muscleMap(sum.primaryMuscles, sum.secondaryMuscles), front, back, front, back, Modifier.padding(top = 4.dp))
+                        MfpMuscleLegend(stringResource(R.string.health_muscle_primary), stringResource(R.string.health_muscle_secondary))
+                    }
+                }
+                val list: @Composable (Modifier) -> Unit = { m -> ExerciseList(ui, vm, m) }
+                if (wide) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        muscles(Modifier.weight(1f))
+                        list(Modifier.weight(1f))
+                    }
+                } else {
+                    muscles(Modifier.fillMaxWidth())
+                    list(Modifier.fillMaxWidth())
+                }
+                if (sum.canSave) BeforeSave(ui, vm)
+            }
+        }
+        // mfp-action-dock: discard + save (save unavailable without sets, RN-SAU-EXECUCAO-008).
+        Row(
+            Modifier.fillMaxWidth().background(c.bgApp).navigationBarsPadding().padding(start = margin, end = margin, top = 12.dp, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp, if (compact) Alignment.Start else Alignment.End),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            MfpIconButton(SessionGlyphs.Trash, stringResource(R.string.summary_discard_workout), vm::askDiscard, style = MfpIconButtonStyle.Outline, large = true)
+            MfpButton(
+                stringResource(R.string.summary_save),
+                vm::save,
+                if (compact) Modifier.weight(1f) else Modifier.widthIn(min = 280.dp),
+                enabled = sum.canSave,
+                busy = ui.busy,
+                large = true,
+            )
+        }
+    }
+}
+
+@Composable
+private fun recordsText(n: Int): String = if (n == 1) stringResource(R.string.summary_count_records_one, n) else stringResource(R.string.summary_count_records, n)
+
+@Composable
+private fun ExerciseList(ui: SummaryUi, vm: WorkoutSummaryViewModel, modifier: Modifier) {
+    val worked = ui.session.exercises.filter { it.doneSets > 0 }
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        val count = ui.session.exercises.size
+        Text(
+            if (count == 1) stringResource(R.string.workouts_count_exercises_one, count) else stringResource(R.string.workouts_count_exercises, count),
+            style = MaterialTheme.typography.titleMedium,
+            color = MfpTheme.colors.textPrimary,
+            modifier = Modifier.semantics { heading() },
+        )
+        val shown = if (ui.showAll) worked else worked.take(PREVIEW)
+        shown.forEach { ExerciseCard(it) }
+        val others = count - shown.size
+        if (!ui.showAll && others > 0 && worked.size > shown.size) {
+            MfpButton(stringResource(R.string.summary_view_others, others), vm::showAll, style = MfpButtonStyle.Text)
+        }
+    }
+}
+
+private const val PREVIEW = 3
+
+/** rs-ex: the exercise with its sets (load × reps), records and estimated 1RM. */
+@Composable
+private fun ExerciseCard(e: SessionExercise) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(16.dp)
+    val small = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium)
+    val body = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontFeatureSettings = "tnum")
+    Column(Modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).padding(17.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(e.item.name, Modifier.weight(1f), color = c.textPrimary, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.Bold))
+            val sets = if (e.doneSets == 1) stringResource(R.string.health_count_sets_one, e.doneSets) else stringResource(R.string.health_count_sets, e.doneSets)
+            val per = if (e.item.equipment == Equipment.DUMBBELL_PAIR) stringResource(R.string.health_join_dot, sets, stringResource(R.string.health_per_dumbbell)) else sets
+            Text(per, color = c.textSecondary, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 19.5.sp, fontWeight = FontWeight.Normal))
+        }
+        if (e.origin == SessionOrigin.Swapped && e.swappedFrom != null) {
+            Text(stringResource(R.string.summary_swapped_today, e.swappedFrom), color = c.infoFg, style = small, modifier = Modifier.padding(top = 2.dp))
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp)) {
+            Text(stringResource(R.string.health_col_set), Modifier.width(56.dp), color = c.textSecondary, style = small)
+            Text(stringResource(R.string.summary_col_weight_reps), Modifier.weight(1f), color = c.textSecondary, style = small)
+            Text(stringResource(R.string.summary_col1rm), color = c.textSecondary, style = small, textAlign = TextAlign.End)
+        }
+        e.sets.filter { it.done }.forEachIndexed { i, set ->
+            HorizontalDivider(color = c.borderDefault)
+            Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text((i + 1).toString(), Modifier.width(56.dp), color = c.textPrimary, style = body)
+                Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    val reps = set.reps ?: 0
+                    val text = if (e.item.logType == LogType.WeightReps && set.loadKg != null) stringResource(R.string.health_set_weight_reps, kg(set.loadKg), reps)
+                    else if (reps == 1) stringResource(R.string.health_count_reps_one, reps) else stringResource(R.string.health_count_reps, reps)
+                    Text(text, color = c.textPrimary, style = body)
+                    if (set.record) MfpRecordPill(stringResource(R.string.health_record_badge))
+                }
+                val oneRm = Strength.epley(set.loadKg, set.reps)?.let(Strength::roundHalf)
+                val est = when {
+                    oneRm != null -> kg(oneRm)
+                    (set.reps ?: 0) > 12 && (set.loadKg ?: 0.0) > 0 -> stringResource(R.string.summary_one_rm_over_reps, 12)
+                    else -> "—"
+                }
+                Text(est, color = c.textPrimary, style = body, textAlign = TextAlign.End)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BeforeSave(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
+    MfpCard(Modifier.fillMaxWidth()) {
+        MfpCardTitle(stringResource(R.string.summary_before_save))
+        MfpField(
+            stringResource(R.string.summary_note_label),
+            ui.note,
+            vm::setNote,
+            Modifier.padding(top = 12.dp),
+            placeholder = stringResource(R.string.summary_note_placeholder),
+            optionalLabel = stringResource(R.string.common_optional),
+        )
+        Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (ui.session.free) {
+                MfpCheckbox(stringResource(R.string.summary_save_as_new), ui.options.saveAsNewWorkout != null, vm::toggleSaveAsNew)
+            } else {
+                val swap = ui.session.exercises.firstOrNull { it.origin == SessionOrigin.Swapped && it.swappedFrom != null }
+                MfpCheckbox(
+                    stringResource(R.string.summary_update_workout),
+                    ui.options.updateWorkout,
+                    vm::toggleUpdate,
+                    description = swap?.let { stringResource(R.string.summary_update_workout_help, it.swappedFrom!!, it.item.name, ui.session.workoutName) },
+                )
+                MfpCheckbox(stringResource(R.string.summary_use_today_weights), ui.options.useTodayLoads, vm::toggleLoads)
+            }
+        }
+    }
+}
+

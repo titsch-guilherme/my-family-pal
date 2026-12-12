@@ -257,7 +257,7 @@
     <string name="session_rest_remaining">Descanso: %1$s</string>
     <string name="session_rest_done_notification">Descanso acabou: série %1$s de %2$s</string>
     <string name="session_edit_set_n">Corrigir série %1$s</string>
-    <string name="session_set_removed">Série %1$s removida</string>
+    <string name="session_set_removed">Série %1$s removida.</string>
     <string name="session_swap_today">Trocar só hoje</string>
     <string name="session_swap_today_help">O treino não muda, a menos que você escolha ao salvar</string>
     <string name="session_add_after">Adicionar exercício depois deste</string>
@@ -311,6 +311,11 @@
     <string name="summary_discard_title">Descartar este treino?</string>
     <string name="summary_discard_body">Nada do que você registrou hoje será guardado, e o plano continua no %1$s.</string>
     <string name="summary_saved">Treino salvo. Próximo: %1$s.</string>
+    <string name="summary_saved_plain">Treino salvo.</string>
+    <string name="summary_save_as_new">Salvar como treino novo</string>
+
+    <string name="session_channel_ongoing">Treino em andamento</string>
+    <string name="session_channel_rest">Descanso do treino</string>
 
     <string name="nav_workouts_section">Treinos</string>
     <string name="nav_measurements">Medidas</string>

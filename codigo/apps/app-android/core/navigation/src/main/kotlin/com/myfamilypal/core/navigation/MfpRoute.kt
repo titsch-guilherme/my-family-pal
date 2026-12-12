@@ -35,6 +35,26 @@ sealed interface MfpRoute : NavKey {
     /** Medidas, seção de Saúde (Treinos · Objetivos · Medidas, RN-APP-NAV-008). */
     @Serializable data object Measurements : MfpRoute
 
+    /**
+     * Telas de detalhe de Saúde (módulo 03). `memberId` nulo = o próprio membro; com o id de um dependente ou de outro
+     * adulto, a tela é a daquele membro (RN-SAU-TREINO-002). `mode` da biblioteca: `browse`, `pick` (escolher para um
+     * treino) ou `swap` (trocar um exercício do treino), com o treino e o exercício de origem.
+     */
+    @Serializable data class ExerciseLibrary(val mode: String = "browse", val workoutId: String? = null, val workoutExerciseId: String? = null, val memberId: String? = null) : MfpRoute
+    @Serializable data class ExerciseDetail(val exerciseId: String, val memberId: String? = null) : MfpRoute
+    @Serializable data class ExerciseHistory(val exerciseId: String, val memberId: String? = null) : MfpRoute
+    @Serializable data class ExerciseCreate(val name: String? = null, val copyOf: String? = null, val workoutId: String? = null) : MfpRoute
+
+    /** Execução guiada (RF-SAU-EXECUCAO-*): `workoutId` nulo = treino livre ou a sessão aberta. */
+    @Serializable data class WorkoutSession(val workoutId: String? = null, val memberId: String? = null, val free: Boolean = false) : MfpRoute
+    @Serializable data class WorkoutSummary(val sessionId: String) : MfpRoute
+
+    /** Objetivos e medidas de outro membro, criar objetivo, andamento e avaliação corporal (RF-SAU-OBJETIVO-*, -PROGRESSO-*). */
+    @Serializable data class MemberGoals(val memberId: String) : MfpRoute
+    @Serializable data class GoalDetail(val goalId: String, val memberId: String? = null) : MfpRoute
+    @Serializable data class MeasureDetail(val measureId: String, val memberId: String? = null) : MfpRoute
+    @Serializable data class BodyAssessment(val memberId: String? = null) : MfpRoute
+
     /** Personalizar navegação (RF-APP-NAV-010), em Família junto das preferências do perfil. */
     @Serializable data object NavigationSettings : MfpRoute
     @Serializable data object Assistant : MfpRoute

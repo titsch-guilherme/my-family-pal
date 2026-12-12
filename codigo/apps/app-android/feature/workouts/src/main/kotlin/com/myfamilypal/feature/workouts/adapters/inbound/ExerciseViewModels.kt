@@ -1,0 +1,327 @@
+package com.myfamilypal.feature.workouts.adapters.inbound
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.application.ExerciseOverview
+import com.myfamilypal.feature.workouts.application.ExerciseProgress
+import com.myfamilypal.feature.workouts.application.ExerciseUseCases
+import com.myfamilypal.feature.workouts.application.LibraryData
+import com.myfamilypal.feature.workouts.application.WorkoutUseCases
+import com.myfamilypal.feature.workouts.domain.Equipment
+import com.myfamilypal.feature.workouts.domain.Exercise
+import com.myfamilypal.feature.workouts.domain.ExerciseDraft
+import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
+import com.myfamilypal.feature.workouts.domain.ExerciseQuery
+import com.myfamilypal.feature.workouts.domain.ExerciseSearch
+import com.myfamilypal.feature.workouts.domain.LogType
+import com.myfamilypal.feature.workouts.domain.Muscles
+import com.myfamilypal.feature.workouts.domain.Workout
+import com.myfamilypal.feature.workouts.domain.WorkoutExercise
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+/** Loading state shared by the workouts screens. */
+sealed interface Load<out T> {
+    data object Loading : Load<Nothing>
+    data class Ready<T>(val value: T) : Load<T>
+    data class Failed(val error: MfpError) : Load<Nothing>
+}
+
+/** One-shot outcomes for the screen: go somewhere, go back, or show a snackbar. */
+sealed interface HealthEffect {
+    data class Navigate(val route: MfpRoute) : HealthEffect
+    data object Back : HealthEffect
+}
+
+/** Group chips of the library (RF-SAU-EXERCICIO-001): "Todos" plus the prototype's groups. */
+enum class MuscleChip(val muscles: Set<String>) {
+    All(emptySet()), Back(setOf(Muscles.BACK)), Chest(setOf(Muscles.CHEST)), Legs(Muscles.LEGS), Shoulders(setOf(Muscles.SHOULDERS)),
+    Arms(Muscles.ARMS), Abs(setOf(Muscles.ABS)), Cardio(setOf(Muscles.CARDIO)),
+}
+
+enum class EquipmentChip(val equipment: Set<String>) {
+    Dumbbells(Equipment.DUMBBELLS), Barbell(setOf(Equipment.BARBELL)), Machine(setOf(Equipment.MACHINE)), Cable(setOf(Equipment.CABLE)), Bodyweight(setOf(Equipment.BODYWEIGHT)),
+}
+
+/** How the library was opened: to browse, to pick exercises for a workout, or to swap one (RF-SAU-TREINO-014). */
+enum class LibraryMode { Browse, Pick, Swap;
+    companion object { fun of(value: String) = when (value) { "pick", MODE_PLAN -> Pick; "swap" -> Swap; else -> Browse } }
+}
+
+/** Library opened by "Criar plano": the chosen exercises make the first workout of a new plan. */
+const val MODE_PLAN = "plan"
+
+data class LibraryUi(
+    val data: LibraryData,
+    val mode: LibraryMode,
+    val query: String = "",
+    val muscle: MuscleChip = MuscleChip.All,
+    val equipment: EquipmentChip? = null,
+    val selected: List<String> = emptyList(),
+    val workout: Workout? = null,
+    /** "Dia 3": position of the workout in the member's plan (the dock says where the exercises go). */
+    val dayNumber: Int? = null,
+    val swapping: WorkoutExercise? = null,
+    val busy: Boolean = false,
+    val asPlan: Boolean = false,
+) {
+    val query_: ExerciseQuery get() = ExerciseQuery(query, muscle.muscles, equipment?.equipment.orEmpty())
+
+    /** Chosen exercises stay on top while the member keeps searching; then the results (RN-SAU-EXERCICIO-004). */
+    val rows: List<Exercise>
+        get() {
+            val all = data.catalog.exercises
+            // "Buscar outro exercício": the library in its usual order, with the muscle chip of the exercise preselected
+            // (same primary group first, RN-SAU-TREINO-014), without the exercise being swapped.
+            if (mode == LibraryMode.Swap) return data.search(query_).filterNot { it.id == swapping?.exerciseId }
+            val pinned = selected.mapNotNull { id -> all.firstOrNull { it.id == id } }
+            return pinned + data.search(query_).filterNot { it.id in selected }
+        }
+
+    val recentOverline: Boolean get() = mode != LibraryMode.Swap && muscle == MuscleChip.All && equipment == null && rows.isNotEmpty()
+}
+
+@HiltViewModel
+class ExerciseLibraryViewModel @Inject constructor(private val exercises: ExerciseUseCases, private val workouts: WorkoutUseCases) : ViewModel() {
+    private val _state = MutableStateFlow<Load<LibraryUi>>(Load.Loading)
+    val state: StateFlow<Load<LibraryUi>> = _state
+    private val effects = Channel<HealthEffect>(Channel.BUFFERED)
+    val effect = effects.receiveAsFlow()
+    private var knownFamily: Set<String>? = null
+
+    fun load(route: MfpRoute.ExerciseLibrary) {
+        viewModelScope.launch {
+            val data = when (val r = exercises.library(route.memberId)) {
+                is MfpResult.Success -> r.value
+                is MfpResult.Failure -> { _state.value = Load.Failed(r.error); return@launch }
+            }
+            val workout = route.workoutId?.let { (workouts.workout(it) as? MfpResult.Success)?.value }
+            val day = workout?.let { w -> (workouts.overview(w.memberId) as? MfpResult.Success)?.value?.plan?.cycle?.indexOf(w.id)?.takeIf { it >= 0 }?.plus(1) }
+            val mode = LibraryMode.of(route.mode)
+            val swapping = workout?.exercises?.firstOrNull { it.id == route.workoutExerciseId }
+            // A family exercise created from here (empty search, "Criar exercício da família") comes back chosen.
+            val family = data.catalog.exercises.filter { it.origin == ExerciseOrigin.Family }.map { it.id }.toSet()
+            val created = knownFamily?.let { family - it }.orEmpty()
+            knownFamily = family
+            val previous = (_state.value as? Load.Ready)?.value
+            _state.value = Load.Ready(
+                previous?.copy(data = data, workout = workout, dayNumber = day, selected = previous.selected + created, query = if (created.isEmpty()) previous.query else "")
+                    ?: LibraryUi(data, mode, workout = workout, dayNumber = day, swapping = swapping, muscle = if (mode == LibraryMode.Swap) muscleChipOf(swapping) else MuscleChip.All, asPlan = route.mode == MODE_PLAN),
+            )
+        }
+    }
+
+    private fun muscleChipOf(exercise: WorkoutExercise?): MuscleChip =
+        exercise?.primaryMuscles?.firstOrNull()?.let { m -> MuscleChip.entries.firstOrNull { it != MuscleChip.All && m in it.muscles } } ?: MuscleChip.All
+
+    private fun edit(change: (LibraryUi) -> LibraryUi) = _state.update { s -> if (s is Load.Ready) Load.Ready(change(s.value)) else s }
+
+    fun setQuery(text: String) = edit { it.copy(query = text) }
+    fun selectMuscle(chip: MuscleChip) = edit { it.copy(muscle = chip) }
+    fun toggleEquipment(chip: EquipmentChip) = edit { it.copy(equipment = if (it.equipment == chip) null else chip) }
+    fun toggle(exerciseId: String) = edit { s -> s.copy(selected = if (exerciseId in s.selected) s.selected - exerciseId else s.selected + exerciseId) }
+
+    fun open(exercise: Exercise) {
+        val s = (_state.value as? Load.Ready)?.value ?: return
+        when (s.mode) {
+            LibraryMode.Swap -> swapTo(exercise.id)
+            else -> effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseDetail(exercise.id, s.data.memberId)))
+        }
+    }
+
+    fun create() {
+        val s = (_state.value as? Load.Ready)?.value ?: return
+        effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseCreate(name = s.query.trim().ifEmpty { null }, workoutId = s.workout?.id)))
+    }
+
+    /**
+     * "Adicionar 2 ao Dia 3": the chosen exercises go to the end of the workout (RF-SAU-EXERCICIO-001 C05). Without a
+     * workout ("Novo treino", "Criar plano"), they make a new one named [newName].
+     */
+    fun addSelected(newName: String = "") {
+        val s = (_state.value as? Load.Ready)?.value ?: return
+        val workout = s.workout
+        viewModelScope.launch {
+            edit { it.copy(busy = true) }
+            val result = if (workout != null) workouts.addExercises(workout.id, s.selected) else workouts.create(s.data.memberId, newName, s.selected, asPlan = s.asPlan)
+            when (result) {
+                is MfpResult.Success -> effects.send(HealthEffect.Back)
+                is MfpResult.Failure -> edit { it.copy(busy = false) }
+            }
+        }
+    }
+
+    private fun swapTo(exerciseId: String) {
+        val s = (_state.value as? Load.Ready)?.value ?: return
+        val workout = s.workout ?: return
+        val old = s.swapping ?: return
+        viewModelScope.launch {
+            if (workouts.swap(workout.id, old.id, exerciseId) is MfpResult.Success) effects.send(HealthEffect.Back)
+        }
+    }
+}
+
+// ------------------------------------------------------------------------------------------------ Detail
+
+@HiltViewModel
+class ExerciseDetailViewModel @Inject constructor(private val exercises: ExerciseUseCases, private val workouts: WorkoutUseCases) : ViewModel() {
+    private val _state = MutableStateFlow<Load<ExerciseOverview>>(Load.Loading)
+    val state: StateFlow<Load<ExerciseOverview>> = _state
+    private val effects = Channel<HealthEffect>(Channel.BUFFERED)
+    val effect = effects.receiveAsFlow()
+    /** Workouts that would lose the exercise (delete dialog), or null when the dialog is closed. */
+    val deleting = MutableStateFlow<Int?>(null)
+    private var memberId: String? = null
+
+    fun load(exerciseId: String, memberId: String?) {
+        this.memberId = memberId
+        viewModelScope.launch {
+            _state.value = when (val r = exercises.overview(exerciseId, memberId)) {
+                is MfpResult.Success -> Load.Ready(r.value)
+                is MfpResult.Failure -> Load.Failed(r.error)
+            }
+        }
+    }
+
+    private val ready get() = (_state.value as? Load.Ready)?.value
+
+    fun history() { ready?.let { effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseHistory(it.exercise.id, memberId))) } }
+
+    /** Base: "Duplicar como exercício da família"; family: edit it (same form). */
+    fun duplicateOrEdit() { ready?.let { effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseCreate(copyOf = it.exercise.id))) } }
+
+    fun askDelete() {
+        val id = ready?.exercise?.id ?: return
+        viewModelScope.launch { deleting.value = (exercises.workoutsUsing(id) as? MfpResult.Success)?.value ?: 0 }
+    }
+
+    fun dismissDelete() { deleting.value = null }
+
+    fun confirmDelete() {
+        val id = ready?.exercise?.id ?: return
+        viewModelScope.launch {
+            if (exercises.delete(id) is MfpResult.Success) { deleting.value = null; effects.send(HealthEffect.Back) }
+        }
+    }
+
+    /** "Adicionar ao treino": to the member's next workout of the plan (or the first workout), then back. */
+    fun addToWorkout() {
+        val exercise = ready?.exercise ?: return
+        viewModelScope.launch {
+            val overview = (workouts.overview(memberId) as? MfpResult.Success)?.value ?: return@launch
+            val target = overview.nextDay?.workout ?: overview.workouts.firstOrNull() ?: return@launch
+            if (workouts.addExercises(target.id, listOf(exercise.id)) is MfpResult.Success) effects.send(HealthEffect.Back)
+        }
+    }
+}
+
+// ------------------------------------------------------------------------------------------------ History
+
+enum class HistoryMetric { OneRepMax, Heaviest, Volume }
+
+@HiltViewModel
+class ExerciseHistoryViewModel @Inject constructor(private val exercises: ExerciseUseCases) : ViewModel() {
+    private val _state = MutableStateFlow<Load<ExerciseProgress>>(Load.Loading)
+    val state: StateFlow<Load<ExerciseProgress>> = _state
+    val metric = MutableStateFlow(HistoryMetric.OneRepMax)
+
+    fun load(exerciseId: String, memberId: String?) {
+        viewModelScope.launch {
+            _state.value = when (val r = exercises.progress(exerciseId, memberId)) {
+                is MfpResult.Success -> Load.Ready(r.value)
+                is MfpResult.Failure -> Load.Failed(r.error)
+            }
+        }
+    }
+
+    fun select(m: HistoryMetric) { metric.value = m }
+}
+
+// ------------------------------------------------------------------------------------------------ Create / edit
+
+data class ExerciseForm(
+    val name: String = "",
+    val primary: String? = null,
+    val equipment: String = Equipment.OTHER,
+    val logType: LogType = LogType.WeightReps,
+    val secondary: List<String> = emptyList(),
+    val allMuscles: Boolean = false,
+    val editingId: String? = null,
+    val duplicatedFrom: String? = null,
+    val suggested: List<String> = emptyList(),
+    val muscleOrder: List<String> = emptyList(),
+    val equipmentOrder: List<String> = emptyList(),
+    val vocabulary: com.myfamilypal.feature.workouts.domain.ExerciseVocabulary? = null,
+    val invalid: Boolean = false,
+    val busy: Boolean = false,
+)
+
+@HiltViewModel
+class ExerciseCreateViewModel @Inject constructor(private val exercises: ExerciseUseCases, private val workouts: WorkoutUseCases) : ViewModel() {
+    private val _state = MutableStateFlow(ExerciseForm())
+    val state: StateFlow<ExerciseForm> = _state
+    private val effects = Channel<HealthEffect>(Channel.BUFFERED)
+    val effect = effects.receiveAsFlow()
+
+    fun load(name: String?, copyOf: String?, workoutId: String? = null) {
+        viewModelScope.launch {
+            val data = (exercises.library(null) as? MfpResult.Success)?.value ?: return@launch
+            val vocabulary = data.catalog.vocabulary
+            val source = copyOf?.let { id -> data.catalog.exercises.firstOrNull { it.id == id } }
+            // The four groups most used as primary in the library, then "Mais…" for the whole list.
+            val byLibrary = data.catalog.exercises.flatMap { it.primaryMuscles }.groupingBy { it }.eachCount()
+                .entries.sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { vocabulary.muscles.keys.indexOf(it.key) }).map { it.key }
+            // Created from a workout's library (Pernas 1): its muscles first, in the library's order.
+            val fromWorkout = workoutId?.let { (workouts.workout(it) as? MfpResult.Success)?.value }?.exercises.orEmpty()
+                .flatMap { it.primaryMuscles }.toSet().let { used -> vocabulary.muscles.keys.filter { it in used } }
+            val frequent = (fromWorkout + byLibrary).distinct()
+            val base = ExerciseForm(
+                name = name.orEmpty(),
+                vocabulary = vocabulary,
+                muscleOrder = vocabulary.muscles.keys.toList(),
+                equipmentOrder = vocabulary.equipment.keys.toList(),
+            )
+            _state.value = when {
+                source == null -> base.copy(suggested = frequent.take(SUGGESTED))
+                source.origin == ExerciseOrigin.Family -> base.copy(
+                    name = source.name, primary = source.primaryMuscles.firstOrNull(), secondary = source.secondaryMuscles, equipment = source.equipment,
+                    logType = source.logType, editingId = source.id, suggested = (source.primaryMuscles + frequent).distinct().take(SUGGESTED),
+                )
+                else -> exercises.duplicateDraft(source).let { d ->
+                    base.copy(name = d.name, primary = d.primaryMuscles.firstOrNull(), secondary = d.primaryMuscles.drop(1) + d.secondaryMuscles, equipment = d.equipment,
+                        logType = d.logType, duplicatedFrom = source.id, suggested = (d.primaryMuscles + frequent).distinct().take(SUGGESTED))
+                }
+            }
+        }
+    }
+
+    fun setName(v: String) = _state.update { it.copy(name = v.take(ExerciseSearch.NAME_MAX), invalid = false) }
+    fun selectMuscle(id: String) = _state.update { it.copy(primary = if (it.primary == id) null else id) }
+    fun showAllMuscles() = _state.update { it.copy(allMuscles = true) }
+    fun setEquipment(id: String) = _state.update { it.copy(equipment = id) }
+    fun setLogType(t: LogType) = _state.update { it.copy(logType = t) }
+
+    /** "Salvar e adicionar": creates (or saves) the family exercise; the library that opened the form picks it. */
+    fun save() {
+        val f = _state.value
+        val draft = ExerciseDraft(f.name, listOfNotNull(f.primary), f.secondary.filter { it != f.primary }, f.equipment, f.logType, f.duplicatedFrom)
+        if (!ExerciseSearch.validate(draft)) { _state.update { it.copy(invalid = true) }; return }
+        viewModelScope.launch {
+            _state.update { it.copy(busy = true) }
+            val r = if (f.editingId != null) exercises.update(f.editingId, draft) else exercises.create(draft)
+            if (r is MfpResult.Success) effects.send(HealthEffect.Back) else _state.update { it.copy(busy = false, invalid = true) }
+        }
+    }
+
+    companion object { const val SUGGESTED = 4 }
+}
+

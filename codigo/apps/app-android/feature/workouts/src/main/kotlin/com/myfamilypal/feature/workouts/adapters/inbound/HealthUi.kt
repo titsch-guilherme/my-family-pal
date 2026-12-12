@@ -1,0 +1,324 @@
+package com.myfamilypal.feature.workouts.adapters.inbound
+
+import android.icu.text.DateFormat
+import android.icu.text.ListFormatter
+import android.icu.text.NumberFormat
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.myfamilypal.core.designsystem.components.MfpHealthGlyphs
+import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
+import com.myfamilypal.core.designsystem.components.MfpTopBar
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.feature.workouts.R
+import com.myfamilypal.feature.workouts.domain.Equipment
+import com.myfamilypal.feature.workouts.domain.Exercise
+import com.myfamilypal.feature.workouts.domain.ExerciseVocabulary
+import com.myfamilypal.feature.workouts.domain.LogType
+import com.myfamilypal.feature.workouts.domain.Muscles
+import com.myfamilypal.feature.workouts.domain.TargetSummary
+import com.myfamilypal.feature.workouts.domain.Workout
+import com.myfamilypal.feature.workouts.domain.WorkoutExercise
+import com.myfamilypal.feature.workouts.domain.Workouts
+import java.time.LocalDate
+import java.time.ZoneId
+import java.util.Date
+import java.util.Locale
+
+// Shared pieces of the workouts screens: formatting in the app language and small UI parts of the prototypes.
+
+@Composable
+internal fun appLocale(): Locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+
+/** "14 kg", "19,5 kg", "1.288 kg": the load in kg, the unit symbol after the number (PQ-147: kg is the default unit). */
+@Composable
+internal fun kg(value: Double): String = "${number(value)} $KG"
+
+@Composable
+internal fun number(value: Double): String = number(value, appLocale())
+
+internal fun number(value: Double, locale: Locale): String = NumberFormat.getInstance(locale).apply { maximumFractionDigits = 1 }.format(value)
+
+internal const val KG = "kg"
+
+/** Duration in the prototypes' style: "58 min", "1 h", "1 h 05". */
+@Composable
+internal fun duration(minutes: Int): String {
+    val h = minutes / 60
+    val m = minutes % 60
+    val min = stringResource(R.string.health_unit_minutes)
+    return when {
+        h == 0 -> "$m $min"
+        m == 0 -> "$h h"
+        else -> "$h h ${"%02d".format(m)}"
+    }
+}
+
+/** Rest as m:ss ("1:30"). */
+internal fun clock(seconds: Int): String = "${seconds / 60}:${"%02d".format(seconds % 60)}"
+
+/** "2 de dezembro" (day and month in the app language). */
+@Composable
+internal fun longDate(date: LocalDate): String = formatDate(date, "dMMMM")
+
+/** "2/12" (chart labels and records). */
+@Composable
+internal fun shortDate(date: LocalDate): String {
+    // Day and month in the locale's order, without zero padding ("2/12"; "12/2" in en-US).
+    val pattern = android.icu.text.DateTimePatternGenerator.getInstance(appLocale()).getBestPattern("dM").replace("dd", "d").replace("MM", "M")
+    return android.icu.text.SimpleDateFormat(pattern, appLocale()).apply { timeZone = android.icu.util.TimeZone.GMT_ZONE }
+        .format(Date.from(date.atStartOfDay(ZoneId.of("UTC")).toInstant()))
+}
+
+@Composable
+private fun formatDate(date: LocalDate, skeleton: String): String =
+    DateFormat.getInstanceForSkeleton(skeleton, appLocale()).apply { timeZone = android.icu.util.TimeZone.GMT_ZONE }
+        .format(Date.from(date.atStartOfDay(ZoneId.of("UTC")).toInstant()))
+
+/** "quadríceps e glúteos": a list in the app language. */
+@Composable
+internal fun joinedList(items: List<String>): String = ListFormatter.getInstance(appLocale()).format(items)
+
+/** First letter upper-case, the rest as given (lists that start a line). */
+@Composable
+internal fun capitalized(text: String): String = text.replaceFirstChar { it.titlecase(appLocale()) }
+
+@Composable
+internal fun lower(text: String): String = text.lowercase(appLocale())
+
+/** "há 5 dias", "ontem", "hoje". */
+@Composable
+internal fun daysAgo(date: LocalDate, today: LocalDate): String {
+    val days = java.time.temporal.ChronoUnit.DAYS.between(date, today).toInt()
+    return when {
+        days <= 0 -> stringResource(R.string.workouts_last_done_today)
+        days == 1 -> stringResource(R.string.workouts_last_done_yesterday)
+        else -> stringResource(R.string.workouts_last_done_days_ago, days)
+    }
+}
+
+/** "Costas · bíceps · halter único": up to two muscles (primary first, then secondary) and the equipment. */
+@Composable
+internal fun exerciseMeta(exercise: Exercise, vocabulary: ExerciseVocabulary): String {
+    val muscles = (exercise.primaryMuscles + exercise.secondaryMuscles).distinct().take(2).map(vocabulary::muscle)
+    val parts = muscles.mapIndexed { i, m -> if (i == 0) m else lower(m) } + lower(vocabulary.equipment(exercise.equipment))
+    return parts.joinToString(DOT)
+}
+
+/** "Quadríceps, glúteos · halteres em par" (swap suggestions). */
+@Composable
+internal fun swapMeta(exercise: Exercise, vocabulary: ExerciseVocabulary, sameEquipment: Boolean): String {
+    val muscles = exercise.primaryMuscles.mapIndexed { i, m -> if (i == 0) vocabulary.muscle(m) else lower(vocabulary.muscle(m)) }.joinToString(", ")
+    val parts = listOfNotNull(muscles.ifEmpty { null }, lower(vocabulary.equipment(exercise.equipment)), if (sameEquipment) stringResource(R.string.workouts_swap_same_weight) else null)
+    return parts.joinToString(DOT)
+}
+
+internal const val DOT = " · "
+
+/** Target of an exercise (RN-SAU-TREINO-011): "3 × 12 · 150 kg", "4 × 10, 8, 8, 6 · 60 a 80 kg", "3 × 15". */
+@Composable
+internal fun targetText(exercise: WorkoutExercise): String {
+    val s = Workouts.summary(exercise)
+    val reps = when (s) {
+        is TargetSummary.Uniform -> (s.reps ?: s.durationSeconds?.let { "${it}s" }) ?: ""
+        is TargetSummary.PerSet -> s.values.joinToString(", ") { it?.toString() ?: "–" }
+    }
+    val min = s.minLoadKg
+    val max = s.maxLoadKg
+    return when {
+        min == null || max == null -> stringResource(R.string.workouts_target_short, s.sets, reps)
+        min == max -> stringResource(R.string.workouts_target_short_weight, s.sets, reps, kg(min))
+        else -> stringResource(R.string.workouts_target_short_weight, s.sets, reps, stringResource(R.string.workouts_weight_range, number(min), number(max), KG))
+    }
+}
+
+/**
+ * The muscles that describe a workout ("Peito, ombros e tríceps", "Pernas e glúteos"): the primary groups of at least
+ * two exercises, in order, with thighs and calves read as "Pernas".
+ */
+@Composable
+internal fun workoutMuscles(workout: Workout, vocabulary: ExerciseVocabulary): String {
+    val legs = Muscles.LEGS - Muscles.GLUTES
+    val counts = linkedMapOf<String, Int>()
+    workout.exercises.forEach { e -> e.primaryMuscles.map { if (it in legs) LEGS_KEY else it }.distinct().forEach { counts[it] = (counts[it] ?: 0) + 1 } }
+    val chosen = counts.filter { it.value >= 2 }.keys.ifEmpty { counts.keys }.toList()
+    val names = chosen.mapIndexed { i, k ->
+        val name = if (k == LEGS_KEY) stringResource(R.string.exercises_filter_legs) else vocabulary.muscle(k)
+        if (i == 0) name else lower(name)
+    }
+    return joinedList(names)
+}
+
+private const val LEGS_KEY = "_legs"
+
+/** Library glyph of an exercise (by equipment, as the prototypes draw them). */
+internal fun exerciseGlyph(equipment: String, logType: LogType? = null): ImageVector = when (equipment) {
+    Equipment.BARBELL -> MfpHealthGlyphs.Barbell
+    Equipment.DUMBBELL_PAIR, Equipment.DUMBBELL_SINGLE, Equipment.KETTLEBELL -> MfpHealthGlyphs.Dumbbell
+    Equipment.MACHINE -> WorkoutGlyphs.Machine
+    Equipment.CABLE -> MfpHealthGlyphs.Cable
+    else -> MfpHealthGlyphs.Bodyweight
+}
+
+/** Glyphs of the TreinosPlano prototype that the design system does not have. */
+internal object WorkoutGlyphs {
+    val Machine: ImageVector by lazy { mfpStrokeIcon("Machine", "M5 21V4M19 21V4M5 8h14M9 8v7h6V8M9 15v6") }
+    val Handle: ImageVector by lazy { mfpStrokeIcon("Handle", "M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01") }
+    val MoreHorizontal: ImageVector by lazy { mfpStrokeIcon("MoreHorizontal", "M5 12h.01M12 12h.01M19 12h.01") }
+    val Body: ImageVector by lazy { mfpStrokeIcon("Body", "M12 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 12 3M8 9h8l-1 6h-6zM9 15l-1 6M15 15l1 6M8 9l-3 5M16 9l3 5") }
+    val EditSets: ImageVector by lazy { mfpStrokeIcon("EditSets", "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4") }
+    val Swap: ImageVector by lazy { mfpStrokeIcon("Swap", "M4 8h13l-3-3M20 16H7l3 3") }
+    val Superset: ImageVector by lazy { mfpStrokeIcon("Superset", "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1") }
+    val Up: ImageVector by lazy { mfpStrokeIcon("Up", "M12 19V5M6 11l6-6 6 6") }
+    val Down: ImageVector by lazy { mfpStrokeIcon("Down", "M12 5v14M6 13l6 6 6-6") }
+    val Trash: ImageVector by lazy { mfpStrokeIcon("Trash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
+    val Clock: ImageVector by lazy { mfpStrokeIcon("Clock", "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0") }
+    val Info: ImageVector by lazy { mfpStrokeIcon("InfoCircle", "M12 11v5M12 8v.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0") }
+}
+
+/** bl-art / tp-ex__art: the exercise glyph on a `bg-subtle` tile. */
+@Composable
+internal fun ExerciseArt(icon: ImageVector, size: Dp = 48.dp, glyph: Dp = 26.dp) {
+    val c = MfpTheme.colors
+    Box(Modifier.size(size).background(c.bgSubtle, RoundedCornerShape(12.dp)).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+        Icon(icon, contentDescription = null, tint = c.textSecondary, modifier = Modifier.size(glyph))
+    }
+}
+
+/** mfp-text-overline: 12/1.3 700, upper case, `.08em`, secondary. */
+@Composable
+internal fun Overline(text: String, modifier: Modifier = Modifier, color: androidx.compose.ui.graphics.Color = MfpTheme.colors.textSecondary) {
+    Text(text.uppercase(appLocale()), modifier, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.96.sp), color = color)
+}
+
+/** mfp-text-title: Fraunces 600 20/1.25. */
+@Composable
+internal fun SectionTitle(text: String, modifier: Modifier = Modifier) {
+    Text(text, modifier, style = MaterialTheme.typography.titleLarge)
+}
+
+/** Member chip of the selector (avatar of 22 dp inside a Chip). */
+@Composable
+internal fun MemberChip(name: String, initial: String, tone: Int, selected: Boolean, onClick: () -> Unit) {
+    val c = MfpTheme.colors
+    val shape = CircleShape
+    val (avatarBg, avatarFg) = when (tone) {
+        2 -> c.avatar2Bg to c.avatar2Fg
+        3 -> c.avatar3Bg to c.avatar3Fg
+        4 -> c.avatar4Bg to c.avatar4Fg
+        else -> c.avatar1Bg to c.avatar1Fg
+    }
+    Row(
+        Modifier
+            .heightIn(min = 40.dp)
+            .background(if (selected) c.actionSecondaryBg else c.bgSurface, shape)
+            .border(1.5.dp, if (selected) c.actionPrimaryBg else c.borderStrong, shape)
+            .clickable(role = Role.Tab, onClick = onClick)
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(22.dp).background(avatarBg, CircleShape), contentAlignment = Alignment.Center) {
+            Text(initial, color = avatarFg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 13.sp, fontWeight = FontWeight.Bold))
+        }
+        Text(name, color = if (selected) c.actionSecondaryFg else c.textPrimary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 16.8.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium))
+    }
+}
+
+/**
+ * Frame of the workouts screens: top bar, the scrolling body centred up to 720 dp (proto-center) with the prototypes'
+ * margins (16 compact, 24 from medium), an optional dock and the snackbar.
+ */
+@Composable
+internal fun HealthFrame(
+    title: String,
+    snackbar: SnackbarHostState?,
+    modifier: Modifier = Modifier,
+    overline: String? = null,
+    back: Boolean = true,
+    large: Boolean = true,
+    actions: (@Composable () -> Unit)? = null,
+    dock: (@Composable () -> Unit)? = null,
+    gap: Dp = 16.dp,
+    maxWidth: Dp = 720.dp,
+    scroll: Boolean = true,
+    scrim: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val navigator = LocalMfpNavigator.current
+    Scaffold(
+        modifier = modifier,
+        containerColor = MfpTheme.colors.bgApp,
+        topBar = {
+            Box(Modifier.fillMaxWidth().background(MfpTheme.colors.bgApp), contentAlignment = Alignment.TopCenter) {
+                MfpTopBar(
+                    title = title,
+                    overline = overline,
+                    large = large,
+                    onBack = if (back) navigator::back else null,
+                    backLabel = stringResource(R.string.common_back),
+                    actions = actions,
+                    modifier = Modifier.widthIn(max = maxWidth + if (mfpCompactWindow()) 32.dp else 48.dp),
+                )
+            }
+        },
+        // With a dock, the snackbar shows over it (as in the prototypes) instead of pushing above it.
+        bottomBar = {
+            if (dock != null) Box {
+                dock()
+                if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
+            }
+        },
+        snackbarHost = { if (snackbar != null && dock == null) MfpSnackbarHost(snackbar, Modifier.padding(bottom = 6.dp)) },
+    ) { padding ->
+        Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+            val margin = if (mfpCompactWindow()) 16.dp else 24.dp
+            Column(
+                Modifier
+                    .widthIn(max = maxWidth + margin * 2)
+                    .fillMaxWidth()
+                    .then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                    .padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(gap),
+                content = content,
+            )
+            // mfp-scrim--contained: a sheet of the screen dims the content, not the top bar.
+            if (scrim) Box(Modifier.fillMaxSize().background(MfpTheme.colors.scrim))
+        }
+    }
+}

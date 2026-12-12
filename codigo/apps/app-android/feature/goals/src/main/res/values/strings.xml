@@ -68,6 +68,7 @@
     <string name="goals_type_measurement_help">Waist, arm, skinfolds or body fat, from the measurement list</string>
     <string name="goals_type_performance">Performance</string>
     <string name="goals_type_performance_help">Any name and unit. E.g., swim 1,500 m in 30 min; run 5 km</string>
+    <string name="goals_performance_unit">Unit</string>
     <string name="goals_search_measure">Search measurements</string>
     <string name="goals_group_composition_skinfolds">Composition and skinfolds</string>
     <string name="goals_last_entry">Last entry: %1$s on %2$s</string>
@@ -79,6 +80,8 @@
     <string name="goals_start_value_locked_help">To correct it, edit the first entry in the history.</string>
     <string name="goals_target">Target</string>
     <string name="goals_reduce_by">Down %1$s.</string>
+    <string name="goals_error_target_equals_start">The target must be different from the starting value.</string>
+    <string name="goals_error_deadline_past">The deadline must be after today.</string>
     <string name="goals_increase_by">Up %1$s.</string>
     <string name="goals_deadline">Deadline</string>
     <string name="goals_name">Goal name</string>
@@ -91,6 +94,7 @@
     <string name="goals_action_edit">Edit name, target or deadline</string>
     <string name="goals_complete">Complete</string>
     <string name="goals_archive">Archive</string>
+    <string name="goals_reactivate">Reactivate</string>
     <string name="goals_archive_help">Removes it from the list and keeps its history</string>
     <string name="goals_reached_title">You reached %1$s!</string>
     <string name="goals_reached_body">“%1$s” hit its target. Mark the goal as complete? It keeps its history under Completed.</string>
@@ -176,14 +180,17 @@
     <string name="assessment_protocol_custom">Choose measurements</string>
     <string name="assessment_protocol_custom_help">Just the ones you want, from the list of %1$s measurements.</string>
     <string name="assessment_protocol_custom_name">Custom assessment</string>
+    <string name="assessment_required_in_protocol">Required in this protocol.</string>
     <string name="assessment_skinfold3_male">3-site skinfold (men)</string>
     <string name="assessment_skinfold3_female">3-site skinfold (women)</string>
     <string name="assessment_skinfold_short">%1$s-site skinfold</string>
     <string name="assessment_skinfold_hint">Skinfolds are measured with calipers on the right side of the body; log the average of 3 readings.</string>
     <string name="assessment_range_error">Between %1$s and %2$s mm. Check that the measurement is in millimeters.</string>
+    <string name="assessment_save_as_free">Save as a free assessment</string>
     <string name="assessment_group_torso">Torso</string>
     <string name="assessment_group_limbs">Limbs · right and left</string>
     <string name="assessment_more_measures">%1$s more measurements: %2$s</string>
+    <string name="assessment_more_measures_forearms_calves">forearms and calves</string>
     <string name="assessment_before_calc">Before calculating</string>
     <string name="assessment_profile_banner">To estimate body fat, the formula needs sex and age. They\'re used only for this calculation and aren\'t saved to your profile.</string>
     <string name="assessment_sex">Sex for the formula</string>
@@ -207,6 +214,8 @@
     <string name="assessment_review">Review</string>
     <string name="assessment_delete_title">Delete the assessment from %1$s?</string>
     <string name="assessment_delete_body">Its %1$s entries will also be removed from the history: %2$s.</string>
+    <string name="assessment_delete_items_skinfolds_estimate">the %1$s skinfolds and the estimated body fat</string>
+    <string name="assessment_delete_items_measures">the %1$s measurements</string>
 
     <string name="nav_workouts_section">Workouts</string>
     <string name="nav_measurements">Measurements</string>

@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalView
@@ -46,7 +48,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -355,7 +356,8 @@ fun MfpField(
             },
             enabled = enabled,
             readOnly = readOnly,
-            textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp, color = textColor),
+            // mfp-field--unit: the number aligns to the end, next to the unit.
+            textStyle = MaterialTheme.typography.bodyLarge.copy(lineHeight = 22.4.sp, color = textColor, textAlign = if (unit != null) TextAlign.End else TextAlign.Start),
             cursorBrush = SolidColor(c.borderFocus),
             singleLine = singleLine,
             minLines = if (singleLine) 1 else 3,
@@ -387,7 +389,8 @@ fun MfpField(
                 leadingIcon = leadingIcon?.let { { Icon(it, contentDescription = null, tint = c.textSecondary) } },
                 trailingIcon = when {
                     trailing != null -> trailing
-                    unit != null -> ({ Text(unit, style = MaterialTheme.typography.bodyLarge, color = c.textSecondary, modifier = Modifier.padding(end = 12.dp)) })
+                    // mfp-field__unit: 14 from the edge; the number ends 56 from it (padding-right 56).
+                    unit != null -> ({ Text(unit, style = MaterialTheme.typography.bodyLarge, color = c.textSecondary, modifier = Modifier.padding(start = 12.dp, end = 8.dp)) })
                     else -> null
                 },
                 colors = fieldColors,
@@ -436,10 +439,12 @@ fun MfpDialog(
     icon: ImageVector? = if (items.isNotEmpty()) MfpGlyphs.Warning else null,
     iconTint: Color? = null,
     confirmEnabled: Boolean = true,
+    /** False when the dismiss button is itself a choice ("Descartar"): the scrim and back then do nothing. */
+    dismissOnScrim: Boolean = true,
     content: (@Composable () -> Unit)? = null,
 ) {
     val c = MfpTheme.colors
-    val dismissible = !busy && !danger
+    val dismissible = !busy && !danger && dismissOnScrim
     Dialog(
         onDismissRequest = { if (dismissible) onDismiss() },
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false, decorFitsSystemWindows = false),
@@ -517,9 +522,10 @@ fun MfpSheet(
         containerColor = c.bgSurfaceRaised,
         scrimColor = c.scrim,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        dragHandle = { BottomSheetDefaults.DragHandle() },
+        // mfp-sheet: padding 8 20 24, gap 16; mfp-sheet__handle 36 × 4, border-control, 4 above and below.
+        dragHandle = { Box(Modifier.padding(top = 12.dp, bottom = 4.dp).size(36.dp, 4.dp).background(c.borderControl, RoundedCornerShape(2.dp))) },
     ) {
-        Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             if (title != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
@@ -559,26 +565,33 @@ fun MfpSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier) {
 
 @Composable
 private fun MfpSnackbar(data: SnackbarData) {
+    // mfp-snackbar: min-height 48, padding 6 6 6 16, gap 12, radius md, bg-inverse, shadow-raised;
+    // text 400 14/1.45 with 6 of block padding; action 700 14 on a 44 touch target, padding-inline 12.
     val c = MfpTheme.colors
     val error = (data.visuals as? MfpSnackbarVisuals)?.error == true
-    Snackbar(
-        modifier = Modifier.widthIn(max = 560.dp),
-        shape = RoundedCornerShape(12.dp),
-        containerColor = c.bgInverse,
-        contentColor = c.textInverse,
-        actionContentColor = c.actionInverse,
-        dismissActionContentColor = c.textInverse,
-        action = data.visuals.actionLabel?.let { label ->
-            { TextButton(onClick = { data.performAction() }) { Text(label, fontWeight = FontWeight.Bold, color = c.actionInverse) } }
-        },
-        dismissAction = if (data.visuals.withDismissAction) ({
-            MfpIconButtonInverse(onClick = { data.dismiss() })
-        }) else null,
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        Modifier.widthIn(max = 560.dp).heightIn(min = 48.dp)
+            .shadow(6.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))
+            .background(c.bgInverse, shape)
+            .padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (error) Icon(MfpIcons.Alert, contentDescription = null, tint = c.textInverse, modifier = Modifier.size(20.dp))
-            Text(data.visuals.message, style = MaterialTheme.typography.bodyMedium)
+        if (error) Icon(MfpIcons.Alert, contentDescription = null, tint = c.textInverse, modifier = Modifier.size(20.dp))
+        Text(
+            data.visuals.message,
+            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 20.3.sp, fontWeight = FontWeight.Normal),
+            color = c.textInverse,
+            modifier = Modifier.weight(1f, fill = false).padding(vertical = 6.dp),
+        )
+        data.visuals.actionLabel?.let { label ->
+            Box(
+                Modifier.heightIn(min = 44.dp).clip(CircleShape).clickable(role = Role.Button) { data.performAction() }.padding(horizontal = 12.dp),
+                contentAlignment = Alignment.Center,
+            ) { Text(label, style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold), color = c.actionInverse) }
         }
+        if (data.visuals.withDismissAction) MfpIconButtonInverse(onClick = { data.dismiss() })
     }
 }
 
