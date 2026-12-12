@@ -35,7 +35,7 @@ Tela própria do módulo `00-compartilhado` (decisão do responsável em 2026-12
 | `personalizar`, `personalizarAlterada` | Ordem com Início fixo em primeiro, mover para cima e para baixo (acessível) e arrastar; "Salvar" e "Restaurar padrão" só com a ordem mudada | RF-APP-NAV-010 |
 | `restaurar`, `salvo` | Confirmação de restaurar e Snackbar "Ordem da navegação salva" | RF-APP-NAV-010 |
 | `perfilPreferencias` | "Seu perfil" (PerfilAdulto, `proprioUltimoAdmin`) com a entrada "Personalizar navegação" depois das ações da conta (APP-P-07) | RF-APP-NAV-010 |
-| `dependente` | A Lia vê os mesmos cinco destinos; em Família, só os nomes dos membros e nenhuma ação (RF-IDF-MEMBRO-005) | RF-APP-NAV-008 |
+| `dependente` | A Lia vê os mesmos cinco destinos; em Família, só os nomes dos membros e nenhuma ação (RF-IDF-MEMBRO-005), com o mesmo conteúdo do estado `familia` do InicioDependente: texto de apoio, papel de cada adulto, sem convites pendentes e o Badge só na linha dela | RF-APP-NAV-008 |
 
 Os critérios de comportamento (voltar à raiz ao tocar no destino atual, rolar ao topo, endereços do navegador, voltar do Android) não têm estado visual próprio e são verificados nos testes (RF-APP-NAV-003, RF-APP-NAV-009).
 
@@ -54,3 +54,7 @@ Alinhado aos requisitos a pedido do Guilherme ("desatualizados em relação ao r
 - RF-APP-NAV-008: a Lia continua vendo só os nomes.
 
 A navegação não mudou. Aguarda reaprovação.
+
+## Atualização de 2026-12-12 (depois da r06)
+
+- Estado `dependente` alinhado ao estado `familia` do InicioDependente (01), que é a origem do RF-APP-NAV-008: texto "Quem gerencia a família são os administradores. Você vê só os nomes dos membros.", Guilherme ("Administrador · seu responsável"), Marina ("Membro") e Lia por último ("Dependente · conta vinculada", com o Badge). Na r06 o estado mostrava só os nomes, sem texto de apoio nem papel, o que divergia do protótipo de origem. Vai para reaprovação na r07.

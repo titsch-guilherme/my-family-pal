@@ -1,8 +1,8 @@
 {
   "modulo": "00-compartilhado",
   "titulo": "00-compartilhado",
-  "gerado_em": "2026-12-12T15:43:58",
-  "sha": "78496973",
+  "gerado_em": "2026-12-12T15:45:14",
+  "sha": "17290ac8",
   "rfs": [
     {
       "id": "RF-APP-DADOS-001",

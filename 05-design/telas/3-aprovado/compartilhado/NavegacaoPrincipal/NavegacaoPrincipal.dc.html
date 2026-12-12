@@ -74,6 +74,7 @@
         <div class="nav-ld">
           <section aria-label="Membros" style="display:flex;flex-direction:column;gap:var(--mfp-space-3)">
             <sc-if value="{{isAdminFamily}}"><p class="mfp-text-body-sm mfp-text-secondary">Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.</p></sc-if>
+            <sc-if value="{{isDependent}}"><p class="mfp-text-body-sm mfp-text-secondary">Quem gerencia a família são os administradores. Você vê só os nomes dos membros.</p></sc-if>
             <ul class="mfp-list" aria-label="Membros da família">
               <sc-for list="{{members}}" as="m">
                 <li><a class="mfp-list-item" href="#">
@@ -360,12 +361,14 @@ class Component extends DCLogic {
       { init: 'A', avatar: av(2), name: 'Ana', meta: 'Convite expirado · gere um novo', ...wait },
       { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você', ...kid }
     ];
-    // RF-APP-NAV-008 / RF-IDF-MEMBRO-005: a Lia vê só os nomes dos membros e nenhuma ação de família
+    // RF-APP-NAV-008 / RF-IDF-MEMBRO-005: a Lia vê só os nomes dos membros e nenhuma ação de família.
+    // Mesmo conteúdo do estado `familia` do InicioDependente (01), origem do RF: sem convites pendentes, papel de
+    // cada adulto, e o Badge só na linha dela.
     const plain = { badge: '', chip: '' };
     const dependentMembers = [
-      { init: 'L', avatar: av(4), name: 'Lia (você)', meta: '', ...plain },
-      { init: 'G', avatar: av(1), name: 'Guilherme', meta: '', ...plain },
-      { init: 'M', avatar: av(2), name: 'Marina', meta: '', ...plain }
+      { init: 'G', avatar: av(1), name: 'Guilherme', meta: 'Administrador · seu responsável', ...plain },
+      { init: 'M', avatar: av(2), name: 'Marina', meta: 'Membro', ...plain },
+      { init: 'L', avatar: av(4), name: 'Lia (você)', meta: 'Dependente · conta vinculada', ...kid }
     ];
     // Perfis como no protótipo PerfilAdulto (01): adminVeMembro e proprioUltimoAdmin
     const B = (variant, label) => ({ cls: 'mfp-button ' + variant + ' mfp-button--block', label });
@@ -413,7 +416,7 @@ class Component extends DCLogic {
       isFamily, isSections, isCustomize,
       isProfile: isInternal || isPrefs, profile,
       isOther: !isFamily && !isInternal && !isPrefs,
-      isAdminFamily: isFamily && !isDependent, canRename: isFamily && !isDependent,
+      isAdminFamily: isFamily && !isDependent, isDependent, canRename: isFamily && !isDependent,
       isMoreOpen: state === 'maisAberto',
       isRestore: state === 'restaurar',
       isSaved: state === 'salvo',

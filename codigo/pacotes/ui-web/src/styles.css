@@ -121,9 +121,12 @@ body,
 .mfp-entry__hint { margin: 0; text-align: center; }
 @media (min-width: 840px) { .mfp-entry__lockup { gap: var(--mfp-space-4); } .mfp-entry__wordmark { font-size: 56px; } }
 
-/* Data and connection (00-compartilhado/DadosEConexao): the quiet progress bar keeps its 4 px slot so the content
-   does not jump when a refresh starts or ends; the pull puck sits at the top of the list. */
-.mfp-data-progress { min-height: 4px; }
+/* Data and connection (00-compartilhado/DadosEConexao): the quiet progress bar lies over the top padding of the
+   screen body, out of the flow, so the content neither jumps when a refresh starts or ends nor sits lower than in
+   the prototypes (an in-flow slot added a flex gap above every data screen); the pull puck sits at the top of the
+   list. */
+:where(*:has(> .mfp-data-progress)) { position: relative; }
+.mfp-data-progress { position: absolute; top: 0; left: var(--mfp-space-4); right: var(--mfp-space-4); height: 4px; }
 .mfp-pull { display: flex; flex-direction: column; gap: var(--mfp-space-3); }
 .mfp-pull__indicator { display: flex; justify-content: center; padding-top: 4px; }
 .mfp-pull__puck { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--mfp-radius-full); background: var(--mfp-bg-surface); color: var(--mfp-text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .14); }
