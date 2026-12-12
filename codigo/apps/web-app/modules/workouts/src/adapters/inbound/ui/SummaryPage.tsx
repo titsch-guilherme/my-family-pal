@@ -5,7 +5,7 @@
 // Route `/workouts/session/summary` (?member=<memberId>; ?finish=1 when "Concluir treino" was asked with sets to do;
 // ?state=resumo|incompleto|descartar|salvo|semRede|semRecorde with fake adapters).
 
-import { ActionDock, Banner, Button, Card, Checkbox, Dialog, Field, MuscleLegend, MuscleMap, Screen, StatGroup, TopBar, iconButtonClass, useSnackbar } from '@mfp/ui';
+import { ActionDock, Banner, BannerIcon, Button, Card, Checkbox, Dialog, Field, MuscleLegend, MuscleMap, Screen, StatGroup, TopBar, iconButtonClass, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
@@ -88,6 +88,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
   return (
     <Screen
       centered
+      className="mfp-rs-page"
       gap={4}
       aria-labelledby="rs-title"
       topBar={
@@ -107,7 +108,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
             <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.summary.discardWorkout} onClick={() => setDiscarding(true)}>
               <Icon d={ICON.trash} />
             </button>
-            <Button size="lg" disabled={none || saving || offline} busy={saving} onClick={() => void save()}>
+            <Button size="lg" disabled={none || saving} busy={saving} onClick={() => void save()}>
               {t.summary.save}
             </Button>
           </div>
@@ -149,7 +150,11 @@ function Summary({ household, member, session, setSession }: { readonly househol
         </>
       }
     >
-      {offline ? <Banner tone="warning">{t.summary.offline(t.session.notSynced)}</Banner> : null}
+      {offline ? (
+        <Banner tone="warning" icon={<BannerIcon path={ICON.offline} circle={false} />}>
+          {t.summary.offline(t.session.notSynced)}
+        </Banner>
+      ) : null}
       <div className="mfp-rs-hero">
         <h1 className="mfp-rs-title" id="rs-title">
           {none ? t.summary.emptyTitle : t.summary.title}

@@ -553,6 +553,11 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
         title={t.session.notifyTitle}
         onClose={() => void answerNotice(false)}
         closeLabel={t.common.close}
+        illustration={
+          <div className="mfp-empty-state__illustration mfp-empty-state__illustration--saude">
+            <Icon d={ICON.bell} />
+          </div>
+        }
         actions={
           <>
             <Button block onClick={() => void answerNotice(true)}>
@@ -564,9 +569,6 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
           </>
         }
       >
-        <div className="mfp-empty-state__illustration mfp-empty-state__illustration--saude mfp-sx-bell">
-          <Icon d={ICON.bell} />
-        </div>
         <p className="mfp-sheet__body mfp-sx-center">{t.session.notifyBody(t.session.restDoneNotification((current >= 0 ? current : 0) + 2, ex?.exerciseName ?? ''))}</p>
       </Sheet>
       <Dialog

@@ -68,3 +68,6 @@
   .mfp-rs-dock .mfp-button--primary { flex: none; min-width: 280px; }
 }
 @media (min-width: 840px) { .mfp-rs-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+
+/* Task screens without a TabBar: the snackbar sits near the bottom, over the dock (proto-snackbar--no-tabbar). */
+body:has(.mfp-rs-page, .mfp-sx) .mfp-snackbar-host { bottom: var(--mfp-space-6); }
