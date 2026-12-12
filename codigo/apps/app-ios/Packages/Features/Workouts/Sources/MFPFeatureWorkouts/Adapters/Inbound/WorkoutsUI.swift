@@ -186,3 +186,25 @@ struct HealthActionRow: View {
         .buttonStyle(.plain)
     }
 }
+
+/// Duas colunas em proporção (`grid-template-columns: <ratio>fr 1fr`), alinhadas no topo.
+struct RatioColumns: Layout {
+    var ratio: CGFloat
+    var spacing: CGFloat
+    private func widths(_ total: CGFloat) -> (CGFloat, CGFloat) {
+        let free = max(0, total - spacing)
+        return (free * ratio / (ratio + 1), free / (ratio + 1))
+    }
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard subviews.count == 2, let total = proposal.width else { return .zero }
+        let (a, b) = widths(total)
+        let h = max(subviews[0].sizeThatFits(.init(width: a, height: nil)).height, subviews[1].sizeThatFits(.init(width: b, height: nil)).height)
+        return CGSize(width: total, height: h)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard subviews.count == 2 else { return }
+        let (a, b) = widths(bounds.width)
+        subviews[0].place(at: bounds.origin, proposal: .init(width: a, height: nil))
+        subviews[1].place(at: CGPoint(x: bounds.minX + a + spacing, y: bounds.minY), proposal: .init(width: b, height: nil))
+    }
+}

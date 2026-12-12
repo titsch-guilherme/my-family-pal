@@ -420,8 +420,8 @@ public struct SessionView: View {
     }
 
     private var searchField: some View {
-        MfpField(T.exercisesSearchLabel, text: Binding(get: { model.query }, set: { model.query = $0; Task { await model.search() } }),
-                 placeholder: T.exercisesSearchPlaceholder, systemImage: "magnifyingglass")
+        MfpSearchField(T.exercisesSearchLabel, text: Binding(get: { model.query }, set: { model.query = $0; Task { await model.search() } }),
+                       placeholder: T.exercisesSearchPlaceholder)
     }
 
     @ViewBuilder private func exerciseList(_ list: [Exercise], pick: @escaping (Exercise) -> Void) -> some View {
@@ -430,7 +430,7 @@ public struct SessionView: View {
                 ForEach(Array(list.enumerated()), id: \.element.id) { i, x in
                     Button { pick(x) } label: {
                         MfpListItem(x.name(Fmt.language), meta: LibraryView.meta(x), divided: true) {
-                            LibraryView.art(x, size: 44, icon: 24)
+                            LibraryView.art(x, size: 44, icon: 24, fg: MfpColor.moduleSaudeFg)
                         } trailing: {
                             if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
                         }

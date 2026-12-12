@@ -152,7 +152,7 @@ import UIKit
     func planoSessaoAberta() async throws {
         let w = await World()
         _ = try await sessaoPullover(w)
-        let m = await plano(w) { _ = await $0.start() }
+        let m = await plano(w, tab: .day(2)) { _ = await $0.start() }
         try await gravarPlano("treinos-plano-sessao-aberta", m)
     }
 
@@ -228,7 +228,7 @@ import UIKit
     func bibliotecaLista() async throws {
         let w = await World()
         let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "remada") { m in
-            m.toggle("one-arm-dumbbell-row"); m.toggle("dumbbell-pullover")
+            m.toggle("one-arm-dumbbell-row"); m.toggle("barbell-bent-over-row")
         }
         try await gravarBiblioteca("biblioteca-exercicios-lista", m, t)
     }
@@ -236,7 +236,7 @@ import UIKit
     @Test("[RF-SAU-EXERCICIO-001] biblioteca-exercicios-filtro")
     func bibliotecaFiltro() async throws {
         let w = await World()
-        let (m, t) = await biblioteca(w, .addToDay(position: 2), query: "remada") { m in
+        let (m, t) = await biblioteca(w, .addToDay(position: 2)) { m in
             m.toggle("one-arm-dumbbell-row"); m.toggle("dumbbell-pullover")
             await m.toggle(region: .back)
             await m.toggle(equipment: .dumbbellPair)
@@ -475,7 +475,8 @@ import UIKit
         let w = await World()
         let m = try await resumo(w)
         await w.gateway.setOffline(true)
-        m.flow.session?.pendingOptions = SaveOptions()
+        m.dialog = nil
+        #expect(!(await m.save()) && m.savedOffline)
         try await gravarResumo("resumo-treino-sem-rede", m)
     }
 

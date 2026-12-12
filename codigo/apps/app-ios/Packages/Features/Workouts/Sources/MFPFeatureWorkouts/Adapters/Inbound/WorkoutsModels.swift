@@ -687,7 +687,7 @@ public final class SummaryModel {
 
     /// Ao abrir o resumo com séries faltando: "Concluir com 18 de 24 séries?".
     public func onAppear() {
-        if let s = flow.session, s.canSave, let p = SessionRules.needsCompletionConfirmation(s) { dialog = .incomplete(done: p.done, total: p.total) }
+        if !savedOffline, let s = flow.session, s.canSave, let p = SessionRules.needsCompletionConfirmation(s) { dialog = .incomplete(done: p.done, total: p.total) }
     }
 
     public func backToWorkout() {
@@ -705,6 +705,13 @@ public final class SummaryModel {
         do {
             let result = try await useCases.save(s, options: options)
             savedOffline = result == .savedOffline
+            if savedOffline {
+                // Sem rede (RF-SAU-EXECUCAO-009): o resumo fica na tela com o aviso e "Pronto"; a sessão vai quando voltar a conexão.
+                s.synced = false
+                s.pendingOptions = options
+                flow.session = s
+                return false
+            }
             let overview = try? await useCases.overview(memberId: s.memberId)
             flow.session = nil
             flow.sessionWorkout = nil
@@ -712,6 +719,14 @@ public final class SummaryModel {
             flow.reset()
             return true
         } catch { actionError = asWorkoutsError(error); return false }
+    }
+
+    /// "Pronto" depois de salvar sem rede: volta ao plano.
+    public func done() async {
+        flow.session = nil
+        flow.sessionWorkout = nil
+        flow.flash = nil
+        flow.reset()
     }
 
     public func discard() async {

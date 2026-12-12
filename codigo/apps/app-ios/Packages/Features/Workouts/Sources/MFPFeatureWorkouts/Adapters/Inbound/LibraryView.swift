@@ -10,6 +10,8 @@ public struct LibraryView: View {
     let onOpen: (String) -> Void
     let onDone: () -> Void
     @State private var draft = Draft()
+    /// Na troca (r09): a escolha marcada no rádio; sem toque, a primeira sugestão. "Trocar" no dock confirma.
+    @State private var swapChoice: String?
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     struct Draft { var name = ""; var primary: MuscleGroup? = .quadriceps; var equipment: Equipment = .other; var logType: LogType = .weightReps }
@@ -133,19 +135,21 @@ public struct LibraryView: View {
     }
 
     static func meta(_ e: Exercise) -> String {
-        let muscles = (e.primary + e.secondary).prefix(2).enumerated().map { i, g in
-            i == 0 ? MuscleNames.name(g) : MuscleNames.name(g).lowercased(with: Fmt.locale)
+        // Como no protótipo (r09): principais ", " · auxiliares ", " · equipamento ("Costas, peito · tríceps · halteres em par").
+        let lower = { (g: MuscleGroup) in MuscleNames.name(g).lowercased(with: Fmt.locale) }
+        var parts: [String] = []
+        if let first = e.primary.first {
+            parts.append(([MuscleNames.name(first)] + e.primary.dropFirst().map(lower)).joined(separator: ", "))
         }
-        return (muscles + [MuscleNames.name(e.equipment).lowercased(with: Fmt.locale)]).joined(separator: " · ")
+        if !e.secondary.isEmpty { parts.append(e.secondary.map(lower).joined(separator: ", ")) }
+        return (parts + [MuscleNames.name(e.equipment).lowercased(with: Fmt.locale)]).joined(separator: " · ")
     }
 
     private func row(_ e: Exercise, divided: Bool) -> some View {
         let on = model.selected.contains(e.id)
         return HStack(spacing: MfpSpace.s3) {
             Button {
-                if let s = swapping, let training {
-                    Task { await training.swap(itemId: s.itemId, to: e); onDone() }
-                } else { onOpen(e.id) }
+                if swapping != nil { swapChoice = e.id } else { onOpen(e.id) }
             } label: {
                 HStack(spacing: MfpSpace.s3) {
                     Self.art(e)
@@ -164,7 +168,14 @@ public struct LibraryView: View {
             .buttonStyle(.plain)
             HStack(spacing: MfpSpace.s2) {
                 if e.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
-                if swapping == nil {
+                if swapping != nil {
+                    let chosen = currentSwapChoice == e.id
+                    Button { swapChoice = e.id } label: { radio(chosen) }
+                        .buttonStyle(.plain)
+                        .frame(width: 44, height: 44)
+                        .accessibilityLabel(e.name(Fmt.language))
+                        .accessibilityAddTraits(chosen ? .isSelected : [])
+                } else {
                     Button { model.toggle(e) } label: { checkbox(on) }
                         .buttonStyle(.plain)
                         .frame(width: 44, height: 44)
@@ -176,6 +187,16 @@ public struct LibraryView: View {
         .padding(.vertical, 10).padding(.horizontal, 14)
         .frame(minHeight: 64)
         .overlay(alignment: .bottom) { if divided { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
+    }
+
+    private var currentSwapChoice: String? { swapChoice ?? rows.first?.id }
+
+    /// Rádio de 22 pt: anel de 1,5 em `border-control`; marcado, anel na cor da ação com o miolo de 10.
+    private func radio(_ on: Bool) -> some View {
+        Circle().strokeBorder(on ? MfpColor.actionPrimaryBg : MfpColor.borderControl, lineWidth: 1.5)
+            .background(Circle().fill(MfpColor.bgSurface))
+            .overlay { if on { Circle().fill(MfpColor.actionPrimaryBg).frame(width: 10, height: 10) } }
+            .frame(width: 22, height: 22)
     }
 
     private func checkbox(_ on: Bool) -> some View {
@@ -282,6 +303,10 @@ public struct LibraryView: View {
                 MfpButton(T.exercisesAddCountToDay(model.selected.count, T.workoutsDayN(position + 1)), large: true) {
                     Task { if let training, await model.addSelected(to: training) { onDone() } }
                 }
+            }
+        } else if let s = swapping, let training, let id = currentSwapChoice, let e = rows.first(where: { $0.id == id }) {
+            MfpActionDock {
+                MfpButton(T.workoutsSwap, large: true) { Task { await training.swap(itemId: s.itemId, to: e); onDone() } }
             }
         } else if case .addToSession = model.purpose, !model.selected.isEmpty {
             MfpActionDock { MfpButton(T.exercisesAddCount(model.selected.count), large: true) { onDone() } }

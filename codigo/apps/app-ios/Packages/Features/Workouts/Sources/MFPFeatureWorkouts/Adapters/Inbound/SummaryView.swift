@@ -199,15 +199,21 @@ public struct SummaryView: View {
     private func dock(_ s: WorkoutSession, regular: Bool) -> some View {
         HStack(spacing: 10) {
             if regular { Spacer(minLength: 0) }
-            Button { model.dialog = .discard } label: { MfpStrokeIcon(HealthGlyph.trash) }
-                .buttonStyle(.mfpIcon(.outline))
-                .frame(width: 56, height: 56)
-                .accessibilityLabel(T.summaryDiscardWorkout)
-            MfpButton(T.summarySave, busy: model.busy, large: true) {
-                Task { if await model.save() { onSaved() } }
+            if model.savedOffline {
+                // Já salvo no aparelho: só "Pronto".
+                MfpButton(T.commonDone, large: true) { Task { await model.done(); onSaved() } }
+                    .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
+            } else {
+                Button { model.dialog = .discard } label: { MfpStrokeIcon(HealthGlyph.trash) }
+                    .buttonStyle(.mfpIcon(.outline))
+                    .frame(width: 56, height: 56)
+                    .accessibilityLabel(T.summaryDiscardWorkout)
+                MfpButton(T.summarySave, busy: model.busy, large: true) {
+                    Task { if await model.save() { onSaved() } }
+                }
+                .disabled(!s.canSave)
+                .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
             }
-            .disabled(!s.canSave)
-            .frame(minWidth: regular ? 280 : nil, maxWidth: regular ? 280 : .infinity)
         }
         .padding(.horizontal, regular ? MfpSpace.s6 : MfpSpace.s4)
         .padding(.vertical, MfpSpace.s3)

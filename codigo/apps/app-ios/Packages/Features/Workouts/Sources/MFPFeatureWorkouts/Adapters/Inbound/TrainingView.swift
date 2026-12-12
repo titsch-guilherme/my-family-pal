@@ -222,8 +222,9 @@ public struct TrainingView: View {
                     ]) { i in model.tab = i == 0 ? .overview : .day(model.selectedDay?.position ?? 0) }
                 }
                 if wide {
-                    HStack(alignment: .top, spacing: MfpSpace.s6) {
-                        overview(d).frame(minWidth: 300, maxWidth: 380)
+                    // `.tp-split`: colunas 1.2fr e 1fr com 24 de vão.
+                    RatioColumns(ratio: 1.2, spacing: MfpSpace.s6) {
+                        overview(d)
                         dayDetail(d)
                     }
                 } else if model.tab == .overview {

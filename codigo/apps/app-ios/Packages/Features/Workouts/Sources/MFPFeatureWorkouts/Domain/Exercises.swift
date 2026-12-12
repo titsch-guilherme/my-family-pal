@@ -254,7 +254,9 @@ public enum Records {
         var best: [RecordKind: PersonalRecord] = [:]
         func offer(_ kind: RecordKind, _ value: Double?, _ date: Date, _ set: LoggedSet?) {
             guard let value, value > 0 else { return }
-            if let current = best[kind], current.value >= value { return }
+            // Empate em repetições: fica a série mais pesada (e, igual, a mais recente).
+            if let current = best[kind], current.value > value
+                || current.value == value && (kind != .mostReps || (current.set?.loadKg ?? 0) > (set?.loadKg ?? 0)) { return }
             best[kind] = PersonalRecord(kind: kind, value: value, date: date, set: set)
         }
         for entry in ordered {

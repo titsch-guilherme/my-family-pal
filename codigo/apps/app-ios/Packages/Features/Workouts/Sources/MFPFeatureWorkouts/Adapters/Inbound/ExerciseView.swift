@@ -176,9 +176,10 @@ public struct ExerciseView: View {
     }
 
     private func sessionMeta(_ h: ExerciseHistoryEntry, _ e: Exercise) -> String {
+        // A unidade por halter vai na sessão mais recente, antes da nota (r09).
         var text = Fmt.setsInline(h.sets)
+        if i(h) == 0, e.equipment == .dumbbellPair { text += " " + T.exercisesUnitPerDumbbell(T.healthUnitKg) }
         if let note = h.note, !note.isEmpty { text = T.healthJoinDot(text, T.healthNoteRef(note)) }
-        else if i(h) == 0, e.equipment == .dumbbellPair { text += " " + T.exercisesUnitPerDumbbell(T.healthUnitKg) }
         return text
     }
 
