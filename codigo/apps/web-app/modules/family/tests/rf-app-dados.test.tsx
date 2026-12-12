@@ -194,3 +194,27 @@ describe('RF-APP-DADOS-004 Sem conexão: ações da família ficam indisponívei
     expect(await screen.findByRole('link', { name: 'Adicionar membro' })).toBeTruthy();
   });
 });
+
+describe('RF-APP-DADOS perfis de membro', () => {
+  it('[RF-APP-DADOS-003] C01 o perfil continua legível sem conexão, com o aviso e a hora', async () => {
+    await renderFamily('/family/members/m-lia1');
+    await screen.findByRole('button', { name: 'Editar nome' });
+    setOnline(false);
+    // The family list behind (hidden in compact) has its own banner; the profile draws one at its top.
+    const banners = await screen.findAllByText(/^Sem conexão, mostrando dados de \d{2}:\d{2}$/);
+    expect(banners.some((b) => b.closest('.mfp-list-detail__detail'))).toBe(true);
+    expect(screen.getByRole('button', { name: 'Editar nome' })).toBeTruthy();
+  });
+
+  it('[RF-APP-DADOS-004] C02 ação no perfil sem conexão avisa e não envia nada', async () => {
+    const { state } = await renderFamily('/family/members/m-lia1');
+    await screen.findByRole('button', { name: 'Editar nome' });
+    const before = JSON.stringify(state.families.get('f-1'));
+    setOnline(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Editar nome' }));
+    fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'Lia Souza' } });
+    fireEvent.click(await screen.findByRole('button', { name: 'Salvar' }));
+    expect(await screen.findByText('Sem conexão. Tente quando estiver online')).toBeTruthy();
+    expect(JSON.stringify(state.families.get('f-1'))).toBe(before);
+  });
+});

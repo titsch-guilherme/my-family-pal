@@ -4,7 +4,7 @@
 
 import { DataStatus, formatDataTime, useOnlineStatus, useScreenRefresh, useSnackbar } from '@mfp/ui';
 import type { UseQueryResult } from '@tanstack/react-query';
-import { useCallback } from 'react';
+import { createContext, useCallback, useContext, type ReactNode } from 'react';
 import { t } from './texts.ts';
 
 export function useDataScreen(queries: readonly UseQueryResult<unknown>[]) {
@@ -35,3 +35,12 @@ export function useDataScreen(queries: readonly UseQueryResult<unknown>[]) {
   );
   return { online, refresh, refreshing: refreshing || background, status, guard } as const;
 }
+
+const StatusContext = createContext<ReactNode>(null);
+
+/** Gives the screen's data status to the views below (the member profiles draw it at the top of their Screen). */
+export const DataStatusProvider = ({ status, children }: { readonly status: ReactNode; readonly children: ReactNode }) => (
+  <StatusContext.Provider value={status}>{children}</StatusContext.Provider>
+);
+
+export const DataStatusSlot = () => <>{useContext(StatusContext)}</>;
