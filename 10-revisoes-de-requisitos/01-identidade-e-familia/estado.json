@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-11T20:10:27",
+  "atualizado": "2026-12-11T20:26:54",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -1141,14 +1141,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "45d5393d0b0d717f"
+        },
+        {
+          "rodada": "2026-12-11-r09",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "71b507842686a182"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-11-r09",
+      "data": "2026-12-12",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "45d5393d0b0d717f"
+      "hash": "71b507842686a182"
     },
     "RF:RF-IDF-CONVITE-012": {
       "tipo": "RF",
@@ -4011,6 +4019,20 @@
       "propagado": {
         "em": "2026-12-11T20:10:27",
         "confirmado_por": "Guilherme, decisoes.json da r08 enviado na thread em 2026-12-12 01:10 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-11-r09",
+      "gerada_em": "2026-12-11T20:17:17",
+      "itens": 116,
+      "registrada_em": "2026-12-11T20:26:54",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-11T20:26:54",
+        "confirmado_por": "Guilherme, 'aprovado' na thread em 2026-12-12 01:26 UTC"
       }
     }
   ],

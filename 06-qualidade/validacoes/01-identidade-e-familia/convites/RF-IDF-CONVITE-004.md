@@ -2,7 +2,7 @@
 id: VAL-RF-IDF-CONVITE-004
 status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario]
-afeta: [servico-identidade-familia, app-android, app-ios]
+afeta: [servico-identidade-familia, app-android, app-ios, landing-page]
 rf: RF-IDF-CONVITE-004
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-11
@@ -49,21 +49,27 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 App instalado | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E1 | passou |
 | C01 App instalado | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/InviteLinkTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C01 App instalado | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/InviteLinkTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 App instalado | land | — | N/A — com o app instalado, o sistema abre o app pelo link e a página do convite não é carregada | — | E3 | passou |
 | C02 App não instalado em celular | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E1 | passou |
 | C02 App não instalado em celular | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C02 App não instalado em celular | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 App não instalado em celular | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E3 | passou |
 | C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E2 | passou |
 | C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/InviteLinkTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Account/Tests/MFPFeatureAccountTests/IntroTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Convite preservado após instalar (decidido em 2026-12-07, PQ-021) | land | unidade (domínio) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 O link funciona em qualquer ambiente | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E1 | passou |
 | C04 O link funciona em qualquer ambiente | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/InviteLinkTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C04 O link funciona em qualquer ambiente | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/InviteLinkTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C04 O link funciona em qualquer ambiente | land | — | N/A — a página do convite é servida no domínio do próprio ambiente e consulta a API desse ambiente pela configuração de runtime; abrir o app certo é dos App Links e Universal Links de cada app, provados no Android e no iOS | — | E3 | passou |
 | C05 App de outro ambiente instalado | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E2 | passou |
 | C05 App de outro ambiente instalado | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/app/src/test/kotlin/com/myfamilypal/app/InviteLinkTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C05 App de outro ambiente instalado | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/InviteLinkTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C05 App de outro ambiente instalado | land | — | N/A — a página do convite é servida no domínio do próprio ambiente e consulta a API desse ambiente pela configuração de runtime; abrir o app certo é dos App Links e Universal Links de cada app, provados no Android e no iOS | — | E3 | passou |
 | C06 Continuar no navegador ou link aberto no computador | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-convite-004.test.ts` | Local (Vitest) | E2 | passou |
 | C06 Continuar no navegador ou link aberto no computador | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyRulesScenariosTest.kt` | Local (JVM, Gradle) | E2 | passou |
 | C06 Continuar no navegador ou link aberto no computador | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C06 Continuar no navegador ou link aberto no computador | land | unidade + UI (jsdom) | `codigo/apps/landing-page/tests/invite-fallback.test.tsx` | Local (Vitest) | E3 | passou |
 
 ## 2. Execuções
 
@@ -73,6 +79,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-09 | `a75d4f4` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2026-12-12 | `623c7d32` | Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS | passou | PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`. Suítes: serviço 92+41, web-app 16+67+48+28, landing 160, Android 264 JVM + 22 Maestro, iOS 22+72+20 + 15 snapshots + 22 Maestro; todas passaram. |
+| E3 | 2026-12-12 | `8ccdf5b2` | Local macOS: Vitest (landing-page) | passou | Linhas da landing-page (página do convite, ConviteWeb) incluídas; PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`) |
 
 ## 3. RNF verificados junto
 

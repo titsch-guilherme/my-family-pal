@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-11-r09",
+  "gerado_em": "2026-12-11T20:17:17",
+  "exportado_em": "2026-12-12T01:26:19Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "aprovado por mensagem na thread em 2026-12-12 01:26 UTC",
+  "itens": {
+    "RF:RF-IDF-CONVITE-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "71b507842686a182",
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-011",
+      "titulo": "Convite indisponível (expirado, usado, cancelado ou inexistente)"
+    }
+  }
+}
