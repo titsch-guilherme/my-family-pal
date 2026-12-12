@@ -11,7 +11,7 @@ import { copyTargets } from '../../../domain/members.ts';
 import { DEFAULT_REST_SECONDS, applyLoadToNext, editedMinutes, withLoad } from '../../../domain/plan.ts';
 import type { ExerciseSummary, Household, Member, Muscle, SetTarget, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
 import { CloseIcon, DownIcon, EditIcon, ExerciseArt, LinkIcon, SearchIcon, SwapIcon, TrashIcon, UpIcon, keys, toneOf } from './library-common.tsx';
-import { clock, dot, duration, equipment, exerciseMetaShort, list, lowerFirst, muscle, num, parseClock, parseNumber, setValue, target } from './library-format.ts';
+import { clock, dot, duration, equipment, exerciseMeta, list, lowerFirst, muscle, num, parseClock, parseNumber, setValue, target } from './library-format.ts';
 import { t } from './texts.ts';
 
 const item = (extra = '') => listItemClass(false, `mfp-list-item--interactive ${extra}`.trim());
@@ -159,7 +159,7 @@ export function SwapSheet(props: { readonly exercise: WorkoutExercise | null; re
         {shown.map((x) => (
           <li key={x.exerciseId}>
             <button type="button" className={item()} onClick={() => props.onPick(x)}>
-              <ListItemContent leading={<ExerciseArt equipment={x.equipment} className="tp-ex__art tp-ex__art--sm" />} title={x.name} meta={e && x.equipment === e.equipment ? dot(muscleList(x.primaryMuscles), lowerFirst(equipment(x.equipment)), t.workouts.swapSameWeight) : exerciseMetaShort(x)} {...(x.origin === 'family' ? { trailing: <Badge tone="module-saude">{t.exercises.familyBadge}</Badge> } : {})} />
+              <ListItemContent leading={<ExerciseArt equipment={x.equipment} className="tp-ex__art tp-ex__art--sm" />} title={x.name} meta={exerciseMeta(x)} {...(x.origin === 'family' ? { trailing: <Badge tone="module-saude">{t.exercises.familyBadge}</Badge> } : {})} />
             </button>
           </li>
         ))}
@@ -172,7 +172,6 @@ export function SwapSheet(props: { readonly exercise: WorkoutExercise | null; re
   );
 }
 
-const muscleList = (ms: ReadonlyArray<Muscle>): string => ms.map((m, i) => (i === 0 ? muscle(m) : lowerFirst(muscle(m)))).join(', ');
 
 /** "Fazer superset com…": the exercise above or below. */
 export function SupersetSheet(props: { readonly exercises: ReadonlyArray<WorkoutExercise>; readonly index: number | null; readonly onPick: (withIndex: number) => void; readonly onClose: () => void }) {
