@@ -4,6 +4,33 @@ import SwiftUI
 
 // MARK: - Banner
 
+/// Linha flex do CSS (`display: flex`, `flex-shrink: 1`): cada item fica na largura ideal; sem espaço, todos encolhem
+/// na proporção da largura ideal e quebram linha (as ações do banner).
+struct MfpFlexRow: Layout {
+    var spacing: CGFloat
+    private func widths(_ proposal: ProposedViewSize, _ subviews: Subviews) -> [CGFloat] {
+        let ideal = subviews.map { $0.sizeThatFits(.unspecified).width }
+        let sum = ideal.reduce(0, +)
+        guard let width = proposal.width, sum > 0 else { return ideal }
+        let available = width - spacing * CGFloat(max(subviews.count - 1, 0))
+        guard sum > available else { return ideal }
+        return ideal.map { $0 - (sum - available) * $0 / sum }
+    }
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let w = widths(proposal, subviews)
+        let h = zip(subviews, w).map { $0.sizeThatFits(.init(width: $1, height: nil)).height }.max() ?? 0
+        return CGSize(width: w.reduce(0, +) + spacing * CGFloat(max(subviews.count - 1, 0)), height: h)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX
+        for (s, w) in zip(subviews, widths(proposal, subviews)) {
+            let h = s.sizeThatFits(.init(width: w, height: nil)).height
+            s.place(at: CGPoint(x: x, y: bounds.midY - h / 2), proposal: .init(width: w, height: h))
+            x += w + spacing
+        }
+    }
+}
+
 /// Aviso dentro do conteúdo: ícone obrigatório, título opcional na cor do tom, corpo em `text-primary` quando há
 /// título, borda de 1 pt com 28 % da cor do tom, cantos de 16 pt, até duas ações e fechar opcional. Anunciado ao
 /// aparecer (o erro com prioridade alta).
@@ -49,7 +76,7 @@ public struct MfpBanner<Actions: View>: View {
             VStack(alignment: .leading, spacing: 2) {
                 if let title { Text(title).font(MfpFont.button).foregroundStyle(tone.foreground).mfpLineHeight(1.4, size: 15) }
                 Text(styledMessage).font(MfpFont.bodySm).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.5, size: 14)
-                if Actions.self != EmptyView.self { HStack(spacing: MfpSpace.s2) { actions }.padding(.top, 10) }
+                if Actions.self != EmptyView.self { MfpFlexRow(spacing: MfpSpace.s2) { actions }.padding(.top, 10) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)

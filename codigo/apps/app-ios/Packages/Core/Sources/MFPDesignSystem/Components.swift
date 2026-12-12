@@ -42,6 +42,7 @@ public struct MfpButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         let c = colors
         return configuration.label
+            .multilineTextAlignment(.center)
             .font(size == .large ? MfpFont.buttonLarge : size == .small ? MfpFont.sans(14, .body, .bold) : MfpFont.button)
             .foregroundStyle(c.fg)
             .padding(.horizontal, variant == .text ? MfpSpace.s4 : size.paddingX)
