@@ -370,9 +370,13 @@ public struct MfpCheckbox: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: MfpSpace.s1) {
-            let label = VStack(alignment: .leading, spacing: 2) {
+            // mfp-checkbox__text: coluna sem gap; label 16/1.35, descrição 13/1.4.
+            let label = VStack(alignment: .leading, spacing: 0) {
                 Text(title).font(card ? MfpFont.sans(16, .body, .bold) : MfpFont.body)  // mfp-checkbox--card: 700 16
-                if let description { Text(description).font(MfpFont.meta).lineSpacing(1.2).foregroundStyle(MfpColor.textSecondary) }  // 13/1.4
+                    .mfpLineHeight(1.35, size: 16)
+                if let description {
+                    Text(description).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+                }
             }
             if card { Toggle(isOn: $isOn) { label }.toggleStyle(.mfpCheckboxCard) }
             else { Toggle(isOn: $isOn) { label }.toggleStyle(MfpCheckboxStyle(error: error != nil)) }
