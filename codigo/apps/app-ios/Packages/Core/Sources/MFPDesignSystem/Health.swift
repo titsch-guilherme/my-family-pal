@@ -79,13 +79,12 @@ public struct MfpMiniAvatar: View {
 
 // MARK: - Sheet contained e busca
 
-/// `mfp-sheet--contained`: folha desenhada sobre a tela com o véu, alça de 4 × 36 e cantos de 28 pt em cima; até 560
-/// pt de largura a partir de `medium`.
+/// `mfp-sheet--contained`: folha desenhada sobre a tela com o véu, alça de 4 × 36 e cantos de 28 pt em cima; até 640
+/// pt de largura (`--mfp-size-sheet-max`).
 public struct MfpContainedSheet<Content: View>: View {
     let title: String?
     let onDismiss: () -> Void
     let content: Content
-    @Environment(\.horizontalSizeClass) private var sizeClass
     public init(_ title: String?, onDismiss: @escaping () -> Void, @ViewBuilder content: () -> Content) {
         self.title = title; self.onDismiss = onDismiss; self.content = content()
     }
@@ -102,7 +101,7 @@ public struct MfpContainedSheet<Content: View>: View {
                 content
             }
             .padding(.bottom, MfpSpace.s6)
-            .frame(maxWidth: sizeClass == .regular ? 560 : .infinity, alignment: .leading)
+            .frame(maxWidth: 640, alignment: .leading)  // --mfp-size-sheet-max
             .background(MfpColor.bgSurfaceRaised, in: UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28))
             .accessibilityAddTraits(.isModal)
         }

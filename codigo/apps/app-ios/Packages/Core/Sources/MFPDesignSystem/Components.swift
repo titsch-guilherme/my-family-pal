@@ -361,7 +361,7 @@ public struct MfpCheckbox: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: MfpSpace.s1) {
             let label = VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(card ? MfpFont.title : MfpFont.body)
+                Text(title).font(card ? MfpFont.sans(16, .body, .bold) : MfpFont.body)  // mfp-checkbox--card: 700 16
                 if let description { Text(description).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
             }
             if card { Toggle(isOn: $isOn) { label }.toggleStyle(.mfpCheckboxCard) }

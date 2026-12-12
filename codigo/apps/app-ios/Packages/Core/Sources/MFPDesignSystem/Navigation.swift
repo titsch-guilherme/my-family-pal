@@ -218,12 +218,14 @@ public struct MfpTopBar<Actions: View>: View {
                     .font(large ? MfpFont.h1 : MfpFont.h2)
                     .foregroundStyle(MfpColor.textPrimary)
                     .lineLimit(large ? 2 : 1)
+                    .allowsTightening(true)
                     .mfpLineHeight(large ? 1.15 : 1.2, size: large ? 28 : 22, serif: true)
                     .accessibilityAddTraits(.isHeader)
                 if let subtitle { Text(subtitle).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary).padding(.top, 2) }
             }
             Spacer(minLength: 0)
-            HStack(spacing: MfpSpace.s1) { actions }
+            // Sem ações, o título usa a largura toda (sem o vão do HStack vazio).
+            if Actions.self != EmptyView.self { HStack(spacing: MfpSpace.s1) { actions } }
         }
         .padding(.horizontal, sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4)
         .padding(.vertical, MfpSpace.s2)
