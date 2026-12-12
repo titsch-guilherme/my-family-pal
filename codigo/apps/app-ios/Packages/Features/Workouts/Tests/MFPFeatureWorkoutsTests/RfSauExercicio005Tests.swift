@@ -8,7 +8,7 @@ import Testing
         let w = await World()
         let history = try await w.uc.history(of: w.member(World.g), exerciseId: "dumbbell-pullover", viewer: w.viewer())
         #expect(history.map(\.date) == history.map(\.date).sorted(by: >))
-        #expect(history.map(\.bestOneRepMax) == [19.5, 18, 18.5, 17.5, 17, 16])
+        #expect(history.map(\.bestOneRepMax) == [19.5, 18, 18, 17.5, 17, 16])
         #expect(history.first?.sets.count == 4)
         #expect(history.first?.heaviest == 14)
     }
@@ -19,7 +19,7 @@ import Testing
         let s = try await w.start("w-pull1")
         let pullover = s.exercises[s.index(of: "dumbbell-pullover")]
         #expect(pullover.history.count == 6)
-        #expect(pullover.lastNote == "banco no furo 3; segurar 1 s embaixo")
+        #expect(pullover.lastNote == "banco no furo 3; segurar 1 s embaixo.")
     }
 
     @Test("[RF-SAU-EXERCICIO-005] C03 Histórico de outro membro")

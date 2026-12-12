@@ -159,7 +159,19 @@ public enum ExerciseRules {
         let sameMuscle = candidates.filter { !primary.isDisjoint(with: $0.primary) }
         let sameEquipment = candidates.filter { $0.equipment == current.equipment && !sameMuscle.contains($0) }
         let byName: (Exercise, Exercise) -> Bool = { fold($0.name(language)) < fold($1.name(language)) }
-        return sameMuscle.sorted(by: byName) + sameEquipment.sorted(by: byName)
+        // Dentro do mesmo grupo primário, o mais próximo primeiro: músculos em comum (primários e secundários) e o mesmo
+        // equipamento (a carga alvo é mantida); empate pelo nome.
+        let muscles = Set(current.primary + current.secondary)
+        func closeness(_ e: Exercise) -> Double {
+            let other = Set(e.primary + e.secondary)
+            let shared = Double(muscles.intersection(other).count) / Double(max(1, muscles.union(other).count))
+            return shared + (e.equipment == current.equipment ? 0.5 : 0)
+        }
+        let close = sameMuscle.sorted { a, b in
+            let (ca, cb) = (closeness(a), closeness(b))
+            return ca != cb ? ca > cb : byName(a, b)
+        }
+        return close + sameEquipment.sorted(by: byName)
     }
 
     public enum DraftError: Error, Equatable, Sendable { case nameRequired, nameTooLong, logTypeRequired, tooManyMuscles }

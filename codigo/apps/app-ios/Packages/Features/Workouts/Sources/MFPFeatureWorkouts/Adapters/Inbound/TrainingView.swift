@@ -396,21 +396,21 @@ public struct TrainingView: View {
                     }
                 }
                 .mfpDividedList()
-                MfpButton(T.workoutsSearchOther, variant: .outline) {
+                MfpButton(T.workoutsSearchOther, variant: .outline, glyph: HealthGlyph.search) {
                     model.sheet = nil
                     onOpenLibrary(.swap(position: model.selectedDay?.position ?? 0, itemId: item.id, exerciseId: item.exercise.id))
                 }
             }
-            .padding(.horizontal, MfpSpace.s4)
+            .padding(.horizontal, MfpSpace.s5)
         }
     }
 
-    /// "Quadríceps · máquina · mesma carga" (ou o alvo novo quando o equipamento muda e a carga fica em branco).
+    /// "Quadríceps · máquina · mesma carga" ou "Quadríceps, glúteos · halteres em par" (a ajuda acima já diz que a carga
+    /// fica em branco quando o equipamento muda).
     private func swapMeta(_ e: Exercise, _ item: WorkoutItem) -> String {
-        let swapped = WorkoutRules.swap(item, to: e)
         let muscles = e.primary.prefix(2).enumerated().map { i, g in i == 0 ? MuscleNames.name(g) : MuscleNames.name(g).lowercased(with: Fmt.locale) }
-        let head = (muscles + [MuscleNames.name(e.equipment).lowercased(with: Fmt.locale)]).joined(separator: " · ")
-        return T.healthJoinDot(head, e.equipment == item.exercise.equipment ? T.workoutsSwapSameWeight : Fmt.target(swapped.sets))
+        let head = T.healthJoinDot(muscles.joined(separator: ", "), MuscleNames.name(e.equipment).lowercased(with: Fmt.locale))
+        return e.equipment == item.exercise.equipment ? T.healthJoinDot(head, T.workoutsSwapSameWeight) : head
     }
 
     private struct ConflictItem: Identifiable { let session: WorkoutSession; var id: String { session.id } }
@@ -450,17 +450,23 @@ public struct TrainingView: View {
                 ForEach(targets) { m in
                     let on = (copyTarget ?? targets.first?.id) == m.id
                     Button { copyTarget = m.id } label: {
+                        // Cartão de escolha do protótipo: avatar, nome e o efeito da cópia, o rádio à direita.
                         HStack(spacing: MfpSpace.s3) {
-                            Circle().strokeBorder(on ? MfpColor.actionPrimaryBg : MfpColor.borderControl, lineWidth: on ? 6 : 2).frame(width: 22, height: 22)
-                            MfpAvatar(m.name, tone: m.avatarTone, size: .small)
+                            MfpAvatar(m.name, tone: m.avatarTone, size: .medium)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(m.name).font(MfpFont.sans(16, .body, .medium)).foregroundStyle(MfpColor.textPrimary)
+                                Text(m.name).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
                                 Text(T.healthJoinDot(m.isDependent ? T.workoutsCopyRoleDependent : T.workoutsCopyRoleAdult,
                                                      m.isDependent ? T.workoutsCopyBlankWeights : T.workoutsCopyReplacesPlan))
-                                    .font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+                                    .font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                                    .mfpLineHeight(1.4, size: 14)
                             }
                             Spacer(minLength: 0)
+                            Circle().strokeBorder(on ? MfpColor.actionPrimaryBg : MfpColor.borderControl, lineWidth: on ? 5 : 1.5)
+                                .frame(width: 18, height: 18)
                         }
+                        .padding(.vertical, MfpSpace.s3).padding(.horizontal, 14)
+                        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+                        .overlay(RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault))
                         .contentShape(.rect)
                     }
                     .buttonStyle(.plain)

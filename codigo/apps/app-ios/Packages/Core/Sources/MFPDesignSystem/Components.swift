@@ -50,9 +50,11 @@ public struct MfpButtonStyle: ButtonStyle {
             .background(c.bg, in: .capsule)
             .overlay {
                 if !enabled && variant != .text {
-                    Capsule().strokeBorder(MfpColor.borderStrong, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+                    RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(MfpColor.borderStrong, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
                 } else if let border = c.border {
-                    Capsule().strokeBorder(border, lineWidth: 1.5)
+                    // Pílula com borda como retângulo de cantos circulares: o `Capsule` com borda sai com traços retos
+                    // nas pontas na renderização das capturas.
+                    RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(border, lineWidth: 1.5)
                 }
             }
             .overlay { if configuration.isPressed { Capsule().fill(MfpColor.statePressed) } }

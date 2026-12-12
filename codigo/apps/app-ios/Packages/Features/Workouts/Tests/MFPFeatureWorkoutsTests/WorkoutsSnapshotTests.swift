@@ -99,6 +99,10 @@ import UIKit
     @Test("[RF-SAU-TREINO-011][RF-SAU-TREINO-015] treinos-plano-series")
     func planoSeries() async throws {
         let w = await World()
+        // As séries que o protótipo mostra na folha: 140 × 12, 150 × 12 e 150 × 10.
+        var legs = await w.workout("w-legs1")
+        legs.items[1].sets = [SetTarget(reps: 12, loadKg: 140), SetTarget(reps: 12, loadKg: 150), SetTarget(reps: 10, loadKg: 150)]
+        try await w.gateway.saveWorkout(legs)
         let m = await plano(w, tab: .day(2)) { $0.sheet = .sets(itemId: "w-legs1-1") }
         try await gravarPlano("treinos-plano-series", m)
     }
@@ -248,7 +252,11 @@ import UIKit
     @Test("[RF-SAU-EXECUCAO-004] execucao-treino-permissao")
     func execucaoPermissao() async throws {
         let w = await World(decided: false)
-        try await gravarSessao("execucao-treino-permissao", w, try await sessaoPullover(w)) { await $0.askPermissionIfNeeded() }
+        try await gravarSessao("execucao-treino-permissao", w, try await sessaoPullover(w)) {
+            // Como no app: a pergunta vem logo depois de registrar a primeira série (o aviso cita a série 2).
+            $0.logCurrentSet()
+            await $0.askPermissionIfNeeded()
+        }
     }
 
     @Test("[RF-SAU-EXECUCAO-004][RF-SAU-EXERCICIO-006] execucao-treino-descanso")

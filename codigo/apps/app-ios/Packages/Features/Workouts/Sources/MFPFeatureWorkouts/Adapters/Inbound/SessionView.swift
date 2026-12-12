@@ -55,6 +55,7 @@ public struct SessionView: View {
             if s.exercises.isEmpty {
                 // Treino livre ainda vazio: só a linha "Treino livre · nenhum exercício ainda", sem segmentos.
                 MfpStepProgress(steps: [], label: T.healthJoinDot(s.workoutName, T.sessionNoExercisesYet))
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, MfpSpace.s4).padding(.top, 4)
             } else {
                 progress(s).padding(.horizontal, MfpSpace.s4).padding(.top, 4)
@@ -249,6 +250,7 @@ public struct SessionView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(MfpSpace.s4)
         .background(MfpColor.bgSurface, in: .rect(cornerRadius: 28))
         .overlay(RoundedRectangle(cornerRadius: 28).strokeBorder(MfpColor.borderDefault, lineWidth: 1))
@@ -402,10 +404,10 @@ public struct SessionView: View {
     private func permission(_ e: SessionExercise, _ s: WorkoutSession) -> some View {
         let next = (e.currentSetIndex ?? 0) + 1
         return MfpContainedSheet(nil, onDismiss: { Task { await model.answerPermission(false) } }) {
-            VStack(spacing: MfpSpace.s3) {
+            VStack(spacing: MfpSpace.s4) {
                 MfpStrokeIcon(HealthGlyph.bell, size: 40).foregroundStyle(MfpColor.moduleSaudeFg)
                     .frame(width: 96, height: 96).background(MfpColor.moduleSaudeBg, in: .circle)
-                MfpParagraph(T.sessionNotifyTitle, .serif, size: 22, style: .title2, lineHeight: 1.25, alignment: .center)
+                MfpParagraph(T.sessionNotifyTitle, .serif, size: 20, style: .title3, lineHeight: 1.25, alignment: .center)
                     .accessibilityAddTraits(.isHeader)
                 MfpParagraph(T.sessionNotifyBody(T.sessionRestDoneNotification(next, e.exercise.name(Fmt.language))), size: 15, lineHeight: 1.5,
                              color: MfpColor.textSecondary, alignment: .center)
@@ -414,7 +416,7 @@ public struct SessionView: View {
                     MfpButton(T.commonNotNow, variant: .text) { Task { await model.answerPermission(false) } }
                 }
             }
-            .padding(.horizontal, MfpSpace.s6).padding(.top, MfpSpace.s2)
+            .padding(.horizontal, MfpSpace.s6).padding(.top, MfpSpace.s4)
         }
     }
 

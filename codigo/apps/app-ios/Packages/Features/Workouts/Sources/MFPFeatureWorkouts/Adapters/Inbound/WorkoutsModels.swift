@@ -286,6 +286,9 @@ public final class LibraryModel {
         self.purpose = purpose; self.useCases = useCases; self.flow = flow
     }
 
+    /// Sugestões mostradas ao trocar sem busca.
+    static let swapShown = 5
+
     public func refresh() async {
         await load()
         for e in results { known[e.id] = e }
@@ -301,10 +304,11 @@ public final class LibraryModel {
             // Trocar: mesmos músculos primeiro, depois mesmo equipamento; os filtros só recortam essa ordem.
             if !initialized, let r = current.primary.first?.region { regions = [r]; initialized = true }
             let all = (try? await useCases.swapSuggestions(for: current, language: flow.language)) ?? []
-            results = all.filter { e in
+            // Sem busca, as cinco mais próximas (como a lista de recentes); a busca por nome abre o catálogo todo.
+            results = Array(all.filter { e in
                 (regions.isEmpty || e.primary.contains { regions.contains($0.region) })
                     && (equipment.isEmpty || equipment.contains(e.equipment.filterFamily))
-            }
+            }.prefix(Self.swapShown))
             return
         }
         results = (try? await useCases.search(query, filter: .init(regions: regions, equipment: equipment), language: flow.language,

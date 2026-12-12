@@ -211,7 +211,9 @@ public struct ExerciseView: View {
         let label = values.isEmpty ? metricName : T.exercisesChartLabel(metricName, Fmt.kg(values.first ?? 0), Fmt.shortDate(dates.first ?? .now),
                                                                        Fmt.kg(values.last ?? 0), Fmt.shortDate(dates.last ?? .now))
         return MfpProgressChart(values: values, xLabels: axisDates(dates).map(Fmt.shortDate), yLabels: [],
-                                yRange: (lo - span * 30 / 78)...(hi + span * 52 / 78), highlight: recordIndex, height: 160, label: label)
+                                yRange: (lo - span * 30 / 78)...(hi + span * 52 / 78), highlight: recordIndex, height: 160, label: label,
+                                // Grade tracejada nas alturas do protótipo (40 e 90 de 160).
+                                style: .history, grid: [hi + span * 12 / 78, lo + span * 40 / 78])
     }
 
     private func axisDates(_ dates: [Date]) -> [Date] {

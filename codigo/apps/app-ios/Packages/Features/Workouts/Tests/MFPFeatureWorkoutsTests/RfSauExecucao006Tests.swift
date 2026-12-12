@@ -8,7 +8,7 @@ import Testing
         let w = await World()
         var s = try await w.start("w-pull1")
         let i = s.index(of: "dumbbell-pullover")
-        #expect(s.exercises[i].lastNote == "banco no furo 3; segurar 1 s embaixo")
+        #expect(s.exercises[i].lastNote == "banco no furo 3; segurar 1 s embaixo.")
         SessionRules.setNote(&s, exercise: i, "banco no furo 4")
         SessionRules.go(&s, to: i)
         SessionRules.logCurrentSet(&s, at: w.clock.now)

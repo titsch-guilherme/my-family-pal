@@ -44,8 +44,10 @@ public struct MfpChip<Leading: View>: View {
             .padding(.horizontal, MfpSpace.s4)
             .frame(minHeight: 40)
             .background {
-                Capsule().fill(selected ? MfpColor.actionSecondaryBg : MfpColor.bgSurface)
-                    .overlay { Capsule().strokeBorder(selected ? MfpColor.actionPrimaryBg : MfpColor.borderStrong, lineWidth: 1.5) }
+                // Pílula desenhada como retângulo de cantos circulares (o `Capsule` com borda sai com traços retos nas
+                // pontas na renderização das capturas).
+                RoundedRectangle(cornerRadius: 999, style: .circular).fill(selected ? MfpColor.actionSecondaryBg : MfpColor.bgSurface)
+                    .overlay { RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(selected ? MfpColor.actionPrimaryBg : MfpColor.borderStrong, lineWidth: 1.5) }
             }
             .fixedSize()
             .contentShape(.capsule)
@@ -323,7 +325,7 @@ public struct MfpRestTimer: View {
         Button(action: a.action) {
             Text(a.text).font(MfpFont.sans(15, .subheadline, .bold))
                 .padding(.horizontal, 12).frame(minWidth: 64, minHeight: 48)
-                .overlay(Capsule().strokeBorder(lineWidth: 1.5))
+                .overlay(RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(lineWidth: 1.5))
                 .contentShape(.capsule)
         }
         .buttonStyle(.plain)
@@ -474,7 +476,11 @@ public struct MfpStatGroup: View {
 /// `mfp-progress-chart`: uma série na cor do módulo Saúde, linha de 2 pt, pontos de 8 (o último de 12) com anel da
 /// superfície, alvo tracejado (6 5) com rótulo direto, eixo y à esquerda (11 pt), x embaixo, área de 180 pt.
 /// `highlight`: ponto em `accent-fg` (recorde).
+/// `style: .history` é o gráfico do histórico do exercício (`.bl-chart`): pontos vazados de 8 (anel de 2 pt na cor do
+/// módulo, miolo da superfície), o recorde cheio de 10, linha de 2,5, grade tracejada (3 4) nos valores de `grid`,
+/// respiro de 10/320 nas pontas e a base em `border-default`.
 public struct MfpProgressChart: View {
+    public enum Style: Sendable { case standard, history }
     let title: String?
     let trailing: String?
     let values: [Double]
@@ -486,11 +492,14 @@ public struct MfpProgressChart: View {
     let highlight: Int?
     let height: CGFloat
     let label: String
+    let style: Style
+    let grid: [Double]
     public init(title: String? = nil, trailing: String? = nil, values: [Double], xLabels: [String], yLabels: [String],
                 yRange: ClosedRange<Double>, target: Double? = nil, targetLabel: String? = nil, highlight: Int? = nil,
-                height: CGFloat = 180, label: String) {
+                height: CGFloat = 180, label: String, style: Style = .standard, grid: [Double] = []) {
         self.title = title; self.trailing = trailing; self.values = values; self.xLabels = xLabels; self.yLabels = yLabels
         self.yRange = yRange; self.target = target; self.targetLabel = targetLabel; self.highlight = highlight; self.height = height; self.label = label
+        self.style = style; self.grid = grid
     }
 
     public var body: some View {
@@ -540,8 +549,17 @@ public struct MfpProgressChart: View {
         GeometryReader { g in
             let w = g.size.width, h = g.size.height
             let n = values.count
-            let pts = values.enumerated().map { i, v in CGPoint(x: n > 1 ? w * CGFloat(i) / CGFloat(n - 1) : w / 2, y: y(v, h)) }
+            let history = style == .history
+            let inset: CGFloat = history ? w * 10 / 320 : 0
+            let pts = values.enumerated().map { i, v in
+                CGPoint(x: n > 1 ? inset + (w - 2 * inset) * CGFloat(i) / CGFloat(n - 1) : w / 2, y: y(v, h))
+            }
             ZStack(alignment: .topLeading) {
+                ForEach(Array(grid.enumerated()), id: \.offset) { _, v in
+                    let gy = y(v, h)
+                    Path { p in p.move(to: CGPoint(x: 0, y: gy)); p.addLine(to: CGPoint(x: w, y: gy)) }
+                        .stroke(MfpColor.borderDefault, style: StrokeStyle(lineWidth: 1, dash: [3, 4]))
+                }
                 if yLabels.count > 1 {
                     ForEach(0..<yLabels.count, id: \.self) { i in
                         Path { p in let yy = h * CGFloat(i) / CGFloat(yLabels.count - 1); p.move(to: CGPoint(x: 0, y: yy)); p.addLine(to: CGPoint(x: w, y: yy)) }
@@ -566,7 +584,16 @@ public struct MfpProgressChart: View {
                     p.move(to: first)
                     for q in pts.dropFirst() { p.addLine(to: q) }
                 }
-                .stroke(MfpColor.moduleSaudeFg, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+                .stroke(MfpColor.moduleSaudeFg, style: StrokeStyle(lineWidth: history ? 2.5 : 2, lineCap: .round, lineJoin: .round))
+                if history {
+                    ForEach(Array(pts.enumerated()), id: \.offset) { i, q in
+                        let record = i == highlight
+                        Circle().fill(record ? MfpColor.accentFg : MfpColor.bgSurface)
+                            .overlay { Circle().stroke(record ? MfpColor.accentFg : MfpColor.moduleSaudeFg, lineWidth: 2) }
+                            .frame(width: record ? 10 : 8, height: record ? 10 : 8)
+                            .position(q)
+                    }
+                } else {
                 ForEach(Array(pts.enumerated()), id: \.offset) { i, q in
                     let big = i == n - 1 || i == highlight
                     let d: CGFloat = big ? 12 : 8
@@ -575,8 +602,9 @@ public struct MfpProgressChart: View {
                         .background(Circle().fill(MfpColor.bgSurface).padding(-2))
                         .position(q)
                 }
+                }
             }
-            .overlay(alignment: .bottom) { Rectangle().fill(MfpColor.borderStrong).frame(height: 1) }
+            .overlay(alignment: .bottom) { Rectangle().fill(history ? MfpColor.borderDefault : MfpColor.borderStrong).frame(height: 1) }
         }
     }
 }

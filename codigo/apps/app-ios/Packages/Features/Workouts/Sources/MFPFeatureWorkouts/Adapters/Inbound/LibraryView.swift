@@ -220,13 +220,39 @@ public struct LibraryView: View {
             }
             VStack(alignment: .leading, spacing: MfpSpace.s2) {
                 Text(T.exercisesHowToLog).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
-                MfpSectionNav(label: T.exercisesLogTypeLabel, sections: [LogType.weightReps, .reps, .duration].map { (MuscleNames.name($0), draft.logType == $0) }) { i in
-                    draft.logType = [LogType.weightReps, .reps, .duration][i]
-                }
+                logTypePicker
             }
             Text(T.exercisesCreateHelp).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
         }
         .frame(maxWidth: 560, alignment: .leading)
+    }
+
+    /// Segmentado de largura natural que rola na horizontal, como no protótipo (os rótulos não são cortados).
+    private var logTypePicker: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 2) {
+                ForEach([LogType.weightReps, .reps, .duration], id: \.self) { t in
+                    let on = draft.logType == t
+                    Button { draft.logType = t } label: {
+                        Text(MuscleNames.name(t))
+                            .font(MfpFont.sans(14, .subheadline, on ? .bold : .medium))
+                            .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
+                            .lineLimit(1)
+                            .padding(.horizontal, MfpSpace.s4)
+                            .frame(minHeight: 40)
+                            .background(on ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
+                            .contentShape(.capsule)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+                }
+            }
+            .padding(4)
+        }
+        .background(MfpColor.bgSubtle, in: .capsule)
+        .clipShape(.capsule)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(T.exercisesLogTypeLabel)
     }
 
     // MARK: Dock
