@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalView
@@ -559,26 +561,33 @@ fun MfpSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier) {
 
 @Composable
 private fun MfpSnackbar(data: SnackbarData) {
+    // mfp-snackbar: min-height 48, padding 6 6 6 16, gap 12, radius md, bg-inverse, shadow-raised;
+    // text 400 14/1.45 with 6 of block padding; action 700 14 on a 44 touch target, padding-inline 12.
     val c = MfpTheme.colors
     val error = (data.visuals as? MfpSnackbarVisuals)?.error == true
-    Snackbar(
-        modifier = Modifier.widthIn(max = 560.dp),
-        shape = RoundedCornerShape(12.dp),
-        containerColor = c.bgInverse,
-        contentColor = c.textInverse,
-        actionContentColor = c.actionInverse,
-        dismissActionContentColor = c.textInverse,
-        action = data.visuals.actionLabel?.let { label ->
-            { TextButton(onClick = { data.performAction() }) { Text(label, fontWeight = FontWeight.Bold, color = c.actionInverse) } }
-        },
-        dismissAction = if (data.visuals.withDismissAction) ({
-            MfpIconButtonInverse(onClick = { data.dismiss() })
-        }) else null,
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        Modifier.widthIn(max = 560.dp).heightIn(min = 48.dp)
+            .shadow(6.dp, shape, ambientColor = Color(0x1F201F18), spotColor = Color(0x1F201F18))
+            .background(c.bgInverse, shape)
+            .padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (error) Icon(MfpIcons.Alert, contentDescription = null, tint = c.textInverse, modifier = Modifier.size(20.dp))
-            Text(data.visuals.message, style = MaterialTheme.typography.bodyMedium)
+        if (error) Icon(MfpIcons.Alert, contentDescription = null, tint = c.textInverse, modifier = Modifier.size(20.dp))
+        Text(
+            data.visuals.message,
+            style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 20.3.sp, fontWeight = FontWeight.Normal),
+            color = c.textInverse,
+            modifier = Modifier.weight(1f, fill = false).padding(vertical = 6.dp),
+        )
+        data.visuals.actionLabel?.let { label ->
+            Box(
+                Modifier.heightIn(min = 44.dp).clip(CircleShape).clickable(role = Role.Button) { data.performAction() }.padding(horizontal = 12.dp),
+                contentAlignment = Alignment.Center,
+            ) { Text(label, style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold), color = c.actionInverse) }
         }
+        if (data.visuals.withDismissAction) MfpIconButtonInverse(onClick = { data.dismiss() })
     }
 }
 
