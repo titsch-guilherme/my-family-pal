@@ -25,7 +25,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Teclado no navegador` | `ccddf52c44a3464b` | E3 |
 | Cenário | `Fonte grande` | `b71e28e150e96ca7` | E3 |
 | RN | `RN-APP-NAV-012` | `2abf0201d7836dfe` | E3 |
-| Tela | `compartilhado/NavegacaoPrincipal` | `0902a098ea10eec5` | E3 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `6c0eaae22aa11020` | E4 |
 | Componente | `ActionDock` | `8b6041c420c15255` | E3 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E3 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E3 |
@@ -48,17 +48,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C01 Destino atual destacado | and, ios, web |  |  |  |  |  |
 | C02 Leitor de tela | and, ios, web |  |  |  |  |  |
 | C04 Fonte grande | and, ios, web |  |  |  |  |  |
-| C01 Destino atual destacado | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Destino atual destacado | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 Leitor de tela | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Leitor de tela | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 Fonte grande | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C03 Teclado no navegador | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 Teclado no navegador | and | — | N/A — cenário do teclado no navegador (web-app) | — | E2 | passou |
-| C03 Teclado no navegador | ios | — | N/A — cenário do teclado no navegador (web-app) | — | E2 | passou |
-| C01 Destino atual destacado | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/TabBarLookTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C02 Leitor de tela | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/TabBarLookTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C04 Fonte grande | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/TabBarLookTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C01 Destino atual destacado | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C01 Destino atual destacado | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E4 | passou |
+| C02 Leitor de tela | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C02 Leitor de tela | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E4 | passou |
+| C04 Fonte grande | and | unidade | `codigo/apps/app-android/core/designsystem/src/test/kotlin/com/myfamilypal/core/designsystem/components/MfpNavigationSuiteTest.kt` | Local (JVM, Gradle) | E4 | passou |
+| C03 Teclado no navegador | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E4 | passou |
+| C03 Teclado no navegador | and | — | N/A — cenário do teclado no navegador (web-app) | — | E4 | passou |
+| C03 Teclado no navegador | ios | — | N/A — cenário do teclado no navegador (web-app) | — | E4 | passou |
+| C01 Destino atual destacado | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/TabBarLookTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C02 Leitor de tela | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/TabBarLookTests.swift` | Local (swift test, macOS) | E4 | passou |
+| C04 Fonte grande | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPDesignSystemTests/TabBarLookTests.swift` | Local (swift test, macOS) | E4 | passou |
 
 ## 2. Execuções
 
@@ -69,6 +69,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | E1 | 2026-12-12 | `d7a7c448` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E2 | 2026-12-12 | `14f79b35` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E3 | 2026-12-12 | `b59e1748` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+| E4 | 2026-12-12 | `338c0cf8` | Local (JVM e Gradle; swift test; Vitest; Maestro no emulador Android e no simulador iOS) | passou | PR titsch-guilherme/my-family-pal#48; suítes do 00 todas verdes (Android 246 + Maestro 10, iOS 42 + 87 + Maestro 10, web 86 + 60 + 28 + 25); anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -82,6 +83,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-12 | validação inicial | C01, C02, C03, C04 | — | E3 |
+| V2 | 2026-12-12 | Tela `compartilhado/NavegacaoPrincipal` 0902a098→6c0eaae2 | C01, C02, C03, C04 | — | E4 |
 
 ## 5. Critérios retirados
 

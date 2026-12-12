@@ -23,7 +23,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Mesmos destinos` | `8eecb33133834d2d` | E1 |
 | Cenário | `O conteúdo segue as permissões do módulo` | `32283e1e3aaa251d` | E1 |
 | RN | `RN-APP-NAV-009` | `76221e16a0021185` | E1 |
-| Tela | `compartilhado/NavegacaoPrincipal` | `0902a098ea10eec5` | E1 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `6c0eaae22aa11020` | E2 |
 | Componente | `ActionDock` | `8b6041c420c15255` | E1 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E1 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E1 |
@@ -43,12 +43,12 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Mesmos destinos | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Mesmos destinos | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E1 | passou |
-| C01 Mesmos destinos | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
-| C02 O conteúdo segue as permissões do módulo | and | — | N/A — o conteúdo de Família para o dependente é do módulo de Família e está validado em RF-IDF-MEMBRO-005 (01-identidade-e-familia) | — | E1 | passou |
-| C02 O conteúdo segue as permissões do módulo | ios | — | N/A — o conteúdo de Família para o dependente é do módulo de Família e está validado em RF-IDF-MEMBRO-005 (01-identidade-e-familia) | — | E1 | passou |
-| C02 O conteúdo segue as permissões do módulo | web | — | N/A — o conteúdo de Família para o dependente é do módulo de Família e está validado em RF-IDF-MEMBRO-005 (01-identidade-e-familia) | — | E1 | passou |
+| C01 Mesmos destinos | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Mesmos destinos | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Mesmos destinos | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 O conteúdo segue as permissões do módulo | and | unidade | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 O conteúdo segue as permissões do módulo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 O conteúdo segue as permissões do módulo | web | unidade | `codigo/apps/web-app/modules/family/tests/rf-app-nav-dependente.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -57,6 +57,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-12 | `d7a7c448` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+| E2 | 2026-12-12 | `338c0cf8` | Local (JVM e Gradle; swift test; Vitest; Maestro no emulador Android e no simulador iOS) | passou | PR titsch-guilherme/my-family-pal#48; suítes do 00 todas verdes (Android 246 + Maestro 10, iOS 42 + 87 + Maestro 10, web 86 + 60 + 28 + 25); anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -70,6 +71,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-12 | validação inicial | C01, C02 | — | E1 |
+| V2 | 2026-12-12 | Tela `compartilhado/NavegacaoPrincipal` 0902a098→6c0eaae2 | C01, C02 | — | E2 |
 
 ## 5. Critérios retirados
 
