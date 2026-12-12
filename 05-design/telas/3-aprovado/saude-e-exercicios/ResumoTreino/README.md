@@ -11,7 +11,7 @@ aprovado_em: 2026-12-10
 
 # Resumo do treino concluído
 
-Protótipo: [`ResumoTreino.dc.html`](ResumoTreino.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). **Rascunho**: ainda não está pronto para revisão.
+Protótipo: [`ResumoTreino.dc.html`](ResumoTreino.dc.html) (abrir por um servidor local, ver [como abrir](../../../README.md#como-abrir)). **Aprovado** (2026-12-10).
 
 | | |
 |---|---|

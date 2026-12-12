@@ -130,6 +130,19 @@
         <sc-if value="{{isTable}}">
 <div class="sx-split"><div class="sx-col"><dl class="mfp-stat-group"><div class="mfp-stat"><dt>Atual</dt><dd>81,4 kg</dd></div><div class="mfp-stat"><dt>Alvo</dt><dd>78 kg</dd></div><div class="mfp-stat"><dt>Faltam</dt><dd>3,4 kg</dd></div><div class="mfp-stat"><dt>Prazo</dt><dd>31 mar</dd></div></dl><div class="mfp-segmented" role="group" aria-label="Período do gráfico"><button type="button" class="mfp-segmented__item" aria-pressed="true">2 meses</button><button type="button" class="mfp-segmented__item" aria-pressed="false">6 meses</button><button type="button" class="mfp-segmented__item" aria-pressed="false">1 ano</button><button type="button" class="mfp-segmented__item" aria-pressed="false">Tudo</button></div><a class="mfp-button mfp-button--text mfp-button--sm" href="{{goalHref}}" style="align-self:flex-start">Ver como gráfico</a><table class="mfp-progress-chart__table"><thead><tr><th scope="col">Data</th><th scope="col">Valor</th></tr></thead><tbody><tr><td>8 dez</td><td>81,4 kg</td></tr><tr><td>1 dez</td><td>81,6 kg</td></tr><tr><td>24 nov</td><td>82,1 kg</td></tr><tr><td>17 nov</td><td>82,9 kg</td></tr><tr><td>10 nov</td><td>83,2 kg</td></tr><tr><td>3 nov</td><td>84,0 kg</td></tr><tr><td>27 out</td><td>84,3 kg</td></tr><tr><td>20 out</td><td>85,1 kg</td></tr><tr><td>13 out</td><td>85,4 kg</td></tr></tbody></table></div></div>
         </sc-if>
+        <sc-if value="{{isSingle}}">
+<div class="sx-split"><div class="sx-col"><dl class="mfp-stat-group"><div class="mfp-stat"><dt>Atual</dt><dd>85,4 kg</dd></div><div class="mfp-stat"><dt>Alvo</dt><dd>78 kg</dd></div><div class="mfp-stat"><dt>Faltam</dt><dd>7,4 kg</dd></div><div class="mfp-stat"><dt>Prazo</dt><dd>31 mar</dd></div></dl><figure class="mfp-progress-chart">
+              <div class="mfp-progress-chart__head"><figcaption class="mfp-progress-chart__title">Peso</figcaption><span class="mfp-text-caption mfp-text-secondary">Desde 10 dez</span></div>
+              <div class="mfp-progress-chart__frame">
+                <div class="mfp-progress-chart__y" aria-hidden="true"><span>86,0</span><span>85,4</span><span>84,8</span></div>
+                <div class="mfp-progress-chart__plot" role="group" aria-label="Peso: um registro, 85,4 kg em 10 dez">
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="4.00" y2="4.00" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="50.00" y2="50.00" vector-effect="non-scaling-stroke"></line><line class="mfp-progress-chart__grid" x1="0" x2="100" y1="96.00" y2="96.00" vector-effect="non-scaling-stroke"></line></svg>
+                  <span class="mfp-progress-chart__point mfp-progress-chart__point--last" style="left:50.00%;top:50.00%"></span><button type="button" class="mfp-progress-chart__hit" style="left:50.00%;top:50.00%" aria-label="10 dez: 85,4 kg, valor de partida"></button>
+                </div>
+                <span></span><div class="mfp-progress-chart__x" aria-hidden="true"><span>10 dez</span></div>
+              </div>
+            </figure><p class="mfp-text-body-sm mfp-text-secondary" style="margin:0" role="status">Registre mais valores para ver a evolução</p></div><div class="sx-col"><h2 class="mfp-text-title" style="margin:0">Registros</h2><ul class="mfp-list mfp-list--divided" aria-label="Registros"><li><a class="mfp-list-item mfp-list-item--interactive" href="{{initialHref}}"><span class="mfp-list-item__content"><span class="mfp-list-item__title" style="font-variant-numeric:tabular-nums">85,4 kg</span><span class="mfp-list-item__meta">10 dez · valor de partida</span></span><span class="mfp-list-item__trailing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span></a></li></ul></div></div>
+        </sc-if>
         <sc-if value="{{isWaist}}">
 <div class="mfp-banner mfp-banner--info"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">Quer transformar isso em um objetivo? O último registro vira o valor de partida.</p><div style="display:flex;gap:8px;margin-top:8px"><a class="mfp-button mfp-button--outline mfp-button--sm" href="{{createGoalHref}}">Criar objetivo</a><a class="mfp-button mfp-button--text mfp-button--sm" href="{{waistNoBannerHref}}">Agora não</a></div></div></div>
         </sc-if>
@@ -270,6 +283,7 @@ class Component extends DCLogic {
       ['objetivo', 'Andamento do objetivo, gráfico e registros (RF-SAU-OBJETIVO-003, RF-SAU-PROGRESSO-002)'],
       ['foco', 'Gráfico: ponto em foco'],
       ['tabela', 'Gráfico como tabela'],
+      ['umRegistro', 'Só o valor de partida: um ponto no gráfico (RF-SAU-PROGRESSO-002)'],
       ['registrar', 'Registrar peso (RF-SAU-PROGRESSO-001)'],
       ['registrado', 'Registrado: andamento recalculado'],
       ['erro', 'Registrar: valor e data inválidos'],
@@ -308,16 +322,16 @@ class Component extends DCLogic {
     const titles = { medidas: 'Medidas', semObjetivo: 'Cintura', dependente: 'Nadar 50 m contínuos', dependenteConta: 'Nadar 50 m contínuos' };
     const own = state === 'dependenteConta';
     const docks = { medidas: ['Registrar medida', self('registrar')], semObjetivo: ['Registrar cintura', self('registrar')], dependente: ['Registrar', self('registrar')], dependenteConta: ['Registrar', self('registrar')] };
-    const d = docks[state] || (['objetivo', 'foco', 'tabela', 'registrado', 'excluido'].indexOf(state) >= 0 ? ['Registrar peso', self('registrar')] : ['', '']);
+    const d = docks[state] || (['objetivo', 'foco', 'tabela', 'umRegistro', 'registrado', 'excluido'].indexOf(state) >= 0 ? ['Registrar peso', self('registrar')] : ['', '']);
     const snacks = { registrado: 'Peso registrado. Faltam 2,9 kg para o alvo.', excluir: '' };
     return {
       ...common, members, sections,
-      tbc: 'SAU-P-07 (sem objetivo), SAU-P-08 (vários por dia), SAU-P-09 (unidades)',
+      tbc: 'SAU-P-07 (sem objetivo), SAU-P-08 (vários por dia), SAU-P-09 (unidades), DEC-025 (r07)',
       overline: who === 'theo' ? 'Saúde · Theo' : (SECTION === 'medidas' ? 'Saúde' : 'Objetivo · peso'),
       title: titles[state] || 'Chegar a 78 kg',
       backHref: state === 'medidas' ? '' : (SECTION === 'medidas' ? self('medidas') : go(goalsF, who === 'theo' ? 'dependente' : 'lista')),
       moreHref: goalStates.indexOf(state) >= 0 || state === 'foco' ? go(goalsF, 'acoes') : '',
-      isMeasures: state === 'medidas', isGoal: goalStates.indexOf(state) >= 0, isGoal2: state === 'registrado', isTip: state === 'foco', isTable: state === 'tabela',
+      isMeasures: state === 'medidas', isGoal: goalStates.indexOf(state) >= 0, isGoal2: state === 'registrado', isTip: state === 'foco', isTable: state === 'tabela', isSingle: state === 'umRegistro',
       isWaist: state === 'semObjetivo', isWaistBody: state === 'semObjetivo', isTheo: who === 'theo', isGuardian: state === 'dependente', isOwnDependent: own,
       isRecord: state === 'registrar', isRecordErr: state === 'erro', isEntry: state === 'registro', isInitial: state === 'partida', isDelete: state === 'excluir',
       snack: snacks[state] || '', snackUndo: false,

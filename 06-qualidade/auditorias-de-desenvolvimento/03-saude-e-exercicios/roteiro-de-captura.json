@@ -1,0 +1,1693 @@
+{
+  "descricao": "O que capturar para provar visualmente o módulo 03. Mesmo formato do roteiro do módulo 01 (06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json): um item por estado aprovado de cada tela, na ordem de implementação por capacidade (DEC-030). As rotas `web.rota` são as previstas sob `health` e se confirmam na implementação; `como_chegar` orienta a captura no Android e no iOS. `segundoPlano` (Live Activity no iOS, notificação fixa no Android) só existe nos apps mobile (DEC-026, ADR-0039). Dados sempre sintéticos. Gerado na rodada r07 (2026-12-12).",
+  "capturas": [
+    {
+      "id": "biblioteca-exercicios-lista",
+      "tela": "BibliotecaExercicios",
+      "estado": "lista",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001",
+        "RF-SAU-TREINO-003"
+      ],
+      "criterios": [],
+      "descricao": "Escolher exercícios para o treino",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/exercises",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"lista\" do protótipo: Escolher exercícios para o treino"
+    },
+    {
+      "id": "biblioteca-exercicios-filtro",
+      "tela": "BibliotecaExercicios",
+      "estado": "filtro",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001"
+      ],
+      "criterios": [],
+      "descricao": "Filtros: costas + halteres",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/exercises",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"filtro\" do protótipo: Filtros: costas + halteres"
+    },
+    {
+      "id": "biblioteca-exercicios-trocar",
+      "tela": "BibliotecaExercicios",
+      "estado": "trocar",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [],
+      "descricao": "Trocar: mesmos músculos primeiro",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/exercises",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"trocar\" do protótipo: Trocar: mesmos músculos primeiro"
+    },
+    {
+      "id": "biblioteca-exercicios-vazio",
+      "tela": "BibliotecaExercicios",
+      "estado": "vazio",
+      "rfs": [
+        "RF-SAU-EXERCICIO-001",
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [],
+      "descricao": "Busca sem resultado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/exercises",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"vazio\" do protótipo: Busca sem resultado"
+    },
+    {
+      "id": "biblioteca-exercicios-criar",
+      "tela": "BibliotecaExercicios",
+      "estado": "criar",
+      "rfs": [
+        "RF-SAU-EXERCICIO-003"
+      ],
+      "criterios": [],
+      "descricao": "Criar exercício da família",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/exercises",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"criar\" do protótipo: Criar exercício da família"
+    },
+    {
+      "id": "biblioteca-exercicios-detalhe",
+      "tela": "BibliotecaExercicios",
+      "estado": "detalhe",
+      "rfs": [
+        "RF-SAU-EXERCICIO-002",
+        "RF-SAU-EXERCICIO-004"
+      ],
+      "criterios": [],
+      "descricao": "Detalhe do exercício; base pode ser duplicado como exercício da família",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/exercises",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"detalhe\" do protótipo: Detalhe do exercício; base pode ser duplicado como exercício da família"
+    },
+    {
+      "id": "biblioteca-exercicios-historico",
+      "tela": "BibliotecaExercicios",
+      "estado": "historico",
+      "rfs": [
+        "RF-SAU-EXERCICIO-005",
+        "RF-SAU-EXERCICIO-006"
+      ],
+      "criterios": [],
+      "descricao": "Histórico, 1RM estimado e recordes",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/exercises",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → BibliotecaExercicios, estado \"historico\" do protótipo: Histórico, 1RM estimado e recordes"
+    },
+    {
+      "id": "treinos-plano-visao-geral",
+      "tela": "TreinosPlano",
+      "estado": "visaoGeral",
+      "rfs": [
+        "RF-SAU-TREINO-010",
+        "RF-SAU-TREINO-002",
+        "RF-SAU-TREINO-004",
+        "RF-SAU-TREINO-005",
+        "RF-SAU-TREINO-006"
+      ],
+      "criterios": [],
+      "descricao": "Plano: visão geral dos dias",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"visaoGeral\" do protótipo: Plano: visão geral dos dias"
+    },
+    {
+      "id": "treinos-plano-dia",
+      "tela": "TreinosPlano",
+      "estado": "dia",
+      "rfs": [
+        "RF-SAU-TREINO-011",
+        "RF-SAU-TREINO-013"
+      ],
+      "criterios": [],
+      "descricao": "Detalhe do dia: alvos por série e superset",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"dia\" do protótipo: Detalhe do dia: alvos por série e superset"
+    },
+    {
+      "id": "treinos-plano-acoes",
+      "tela": "TreinosPlano",
+      "estado": "acoes",
+      "rfs": [
+        "RF-SAU-TREINO-012",
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [],
+      "descricao": "Ações do exercício: trocar, superset, mover, remover",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"acoes\" do protótipo: Ações do exercício: trocar, superset, mover, remover"
+    },
+    {
+      "id": "treinos-plano-series",
+      "tela": "TreinosPlano",
+      "estado": "series",
+      "rfs": [
+        "RF-SAU-TREINO-011",
+        "RF-SAU-TREINO-015"
+      ],
+      "criterios": [],
+      "descricao": "Editar séries e descanso",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"series\" do protótipo: Editar séries e descanso"
+    },
+    {
+      "id": "treinos-plano-trocar",
+      "tela": "TreinosPlano",
+      "estado": "trocar",
+      "rfs": [
+        "RF-SAU-TREINO-014"
+      ],
+      "criterios": [],
+      "descricao": "Trocar por equivalente",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"trocar\" do protótipo: Trocar por equivalente"
+    },
+    {
+      "id": "treinos-plano-removido",
+      "tela": "TreinosPlano",
+      "estado": "removido",
+      "rfs": [
+        "RF-SAU-TREINO-012"
+      ],
+      "criterios": [],
+      "descricao": "Exercício removido, com Desfazer",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"removido\" do protótipo: Exercício removido, com Desfazer"
+    },
+    {
+      "id": "treinos-plano-copiar",
+      "tela": "TreinosPlano",
+      "estado": "copiar",
+      "rfs": [
+        "RF-SAU-TREINO-016"
+      ],
+      "criterios": [],
+      "descricao": "Copiar plano para alguém da família",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"copiar\" do protótipo: Copiar plano para alguém da família"
+    },
+    {
+      "id": "treinos-plano-copiado",
+      "tela": "TreinosPlano",
+      "estado": "copiado",
+      "rfs": [
+        "RF-SAU-TREINO-016"
+      ],
+      "criterios": [],
+      "descricao": "Plano copiado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"copiado\" do protótipo: Plano copiado"
+    },
+    {
+      "id": "treinos-plano-em-andamento",
+      "tela": "TreinosPlano",
+      "estado": "emAndamento",
+      "rfs": [
+        "RF-SAU-TREINO-010"
+      ],
+      "criterios": [],
+      "descricao": "Plano com treino em andamento",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"emAndamento\" do protótipo: Plano com treino em andamento"
+    },
+    {
+      "id": "treinos-plano-dependente",
+      "tela": "TreinosPlano",
+      "estado": "dependente",
+      "rfs": [
+        "RF-SAU-TREINO-008"
+      ],
+      "criterios": [],
+      "descricao": "Responsável vendo os treinos do Theo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"dependente\" do protótipo: Responsável vendo os treinos do Theo"
+    },
+    {
+      "id": "treinos-plano-sessao-aberta",
+      "tela": "TreinosPlano",
+      "estado": "sessaoAberta",
+      "rfs": [
+        "RF-SAU-EXECUCAO-001"
+      ],
+      "criterios": [],
+      "descricao": "Iniciar com um treino já em andamento",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"sessaoAberta\" do protótipo: Iniciar com um treino já em andamento"
+    },
+    {
+      "id": "treinos-plano-vazio",
+      "tela": "TreinosPlano",
+      "estado": "vazio",
+      "rfs": [
+        "RF-SAU-TREINO-001",
+        "RF-SAU-TREINO-003",
+        "RF-SAU-EXECUCAO-001"
+      ],
+      "criterios": [],
+      "descricao": "Sem treinos ainda: Novo treino, plano ou treino livre",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"vazio\" do protótipo: Sem treinos ainda: Novo treino, plano ou treino livre"
+    },
+    {
+      "id": "execucao-treino-serie",
+      "tela": "ExecucaoTreino",
+      "estado": "serie",
+      "rfs": [
+        "RF-SAU-EXECUCAO-002",
+        "RF-SAU-EXECUCAO-003",
+        "RF-SAU-EXECUCAO-006"
+      ],
+      "criterios": [],
+      "descricao": "Registrar série: valores sugeridos",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"serie\" do protótipo: Registrar série: valores sugeridos"
+    },
+    {
+      "id": "execucao-treino-permissao",
+      "tela": "ExecucaoTreino",
+      "estado": "permissao",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [],
+      "descricao": "Antes do 1º descanso: pedir aviso de notificação",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"permissao\" do protótipo: Antes do 1º descanso: pedir aviso de notificação"
+    },
+    {
+      "id": "execucao-treino-descanso",
+      "tela": "ExecucaoTreino",
+      "estado": "descanso",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [],
+      "descricao": "Descanso automático com ±15 s e recorde",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"descanso\" do protótipo: Descanso automático com ±15 s e recorde"
+    },
+    {
+      "id": "execucao-treino-descanso-fim",
+      "tela": "ExecucaoTreino",
+      "estado": "descansoFim",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [],
+      "descricao": "Fim do descanso",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"descansoFim\" do protótipo: Fim do descanso"
+    },
+    {
+      "id": "execucao-treino-peso-corporal",
+      "tela": "ExecucaoTreino",
+      "estado": "pesoCorporal",
+      "rfs": [
+        "RF-SAU-EXECUCAO-002"
+      ],
+      "criterios": [],
+      "descricao": "Exercício só de repetições: barra fixa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"pesoCorporal\" do protótipo: Exercício só de repetições: barra fixa"
+    },
+    {
+      "id": "execucao-treino-superset",
+      "tela": "ExecucaoTreino",
+      "estado": "superset",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004",
+        "RF-SAU-TREINO-013"
+      ],
+      "criterios": [],
+      "descricao": "Superset: sem descanso até o segundo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"superset\" do protótipo: Superset: sem descanso até o segundo"
+    },
+    {
+      "id": "execucao-treino-menu",
+      "tela": "ExecucaoTreino",
+      "estado": "menu",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [],
+      "descricao": "Ações na hora: trocar, adicionar, pular",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"menu\" do protótipo: Ações na hora: trocar, adicionar, pular"
+    },
+    {
+      "id": "execucao-treino-historico",
+      "tela": "ExecucaoTreino",
+      "estado": "historico",
+      "rfs": [
+        "RF-SAU-EXERCICIO-005"
+      ],
+      "criterios": [],
+      "descricao": "Histórico do exercício sem sair",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"historico\" do protótipo: Histórico do exercício sem sair"
+    },
+    {
+      "id": "execucao-treino-dependente",
+      "tela": "ExecucaoTreino",
+      "estado": "dependente",
+      "rfs": [
+        "RF-SAU-EXECUCAO-010"
+      ],
+      "criterios": [],
+      "descricao": "Responsável conduz o treino do Theo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"dependente\" do protótipo: Responsável conduz o treino do Theo"
+    },
+    {
+      "id": "execucao-treino-retomar",
+      "tela": "ExecucaoTreino",
+      "estado": "retomar",
+      "rfs": [
+        "RF-SAU-EXECUCAO-009"
+      ],
+      "criterios": [],
+      "descricao": "Treino esquecido aberto",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"retomar\" do protótipo: Treino esquecido aberto"
+    },
+    {
+      "id": "execucao-treino-segundo-plano",
+      "tela": "ExecucaoTreino",
+      "estado": "segundoPlano",
+      "rfs": [
+        "RF-SAU-EXECUCAO-004"
+      ],
+      "criterios": [],
+      "descricao": "Fora do app: Live Activity e notificação fixa, só mobile",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "como_chegar": "Treino em andamento, registrar uma série e sair do app durante o descanso (tela bloqueada e central de notificações)"
+    },
+    {
+      "id": "execucao-treino-livre",
+      "tela": "ExecucaoTreino",
+      "estado": "livre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-001"
+      ],
+      "criterios": [],
+      "descricao": "Treino livre: começa vazio",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"livre\" do protótipo: Treino livre: começa vazio"
+    },
+    {
+      "id": "resumo-treino-resumo",
+      "tela": "ResumoTreino",
+      "estado": "resumo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007",
+        "RF-SAU-EXERCICIO-006",
+        "RF-SAU-TREINO-007"
+      ],
+      "criterios": [],
+      "descricao": "Resumo com recordes e mapa muscular",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session/summary",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"resumo\" do protótipo: Resumo com recordes e mapa muscular"
+    },
+    {
+      "id": "resumo-treino-incompleto",
+      "tela": "ResumoTreino",
+      "estado": "incompleto",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [],
+      "descricao": "Concluir com séries por fazer",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session/summary",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"incompleto\" do protótipo: Concluir com séries por fazer"
+    },
+    {
+      "id": "resumo-treino-descartar",
+      "tela": "ResumoTreino",
+      "estado": "descartar",
+      "rfs": [
+        "RF-SAU-EXECUCAO-008"
+      ],
+      "criterios": [],
+      "descricao": "Descartar o treino",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session/summary",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"descartar\" do protótipo: Descartar o treino"
+    },
+    {
+      "id": "resumo-treino-salvo",
+      "tela": "ResumoTreino",
+      "estado": "salvo",
+      "rfs": [
+        "RF-SAU-EXECUCAO-007"
+      ],
+      "criterios": [],
+      "descricao": "Treino salvo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session/summary",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"salvo\" do protótipo: Treino salvo"
+    },
+    {
+      "id": "resumo-treino-sem-rede",
+      "tela": "ResumoTreino",
+      "estado": "semRede",
+      "rfs": [
+        "RF-SAU-EXECUCAO-009"
+      ],
+      "criterios": [],
+      "descricao": "Salvo sem rede",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session/summary",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"semRede\" do protótipo: Salvo sem rede"
+    },
+    {
+      "id": "resumo-treino-sem-recorde",
+      "tela": "ResumoTreino",
+      "estado": "semRecorde",
+      "rfs": [
+        "RF-SAU-EXECUCAO-008"
+      ],
+      "criterios": [],
+      "descricao": "Sem recordes e sem séries: só descartar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/workouts/session/summary",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"semRecorde\" do protótipo: Sem recordes e sem séries: só descartar"
+    },
+    {
+      "id": "objetivos-lista",
+      "tela": "Objetivos",
+      "estado": "lista",
+      "rfs": [
+        "RF-SAU-OBJETIVO-001"
+      ],
+      "criterios": [],
+      "descricao": "Objetivos ativos, um com alvo atingido",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"lista\" do protótipo: Objetivos ativos, um com alvo atingido"
+    },
+    {
+      "id": "objetivos-vazio",
+      "tela": "Objetivos",
+      "estado": "vazio",
+      "rfs": [
+        "RF-SAU-OBJETIVO-001"
+      ],
+      "criterios": [],
+      "descricao": "Sem objetivos",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"vazio\" do protótipo: Sem objetivos"
+    },
+    {
+      "id": "objetivos-criar-tipo",
+      "tela": "Objetivos",
+      "estado": "criarTipo",
+      "rfs": [
+        "RF-SAU-OBJETIVO-002"
+      ],
+      "criterios": [],
+      "descricao": "Criar: tipo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"criarTipo\" do protótipo: Criar: tipo"
+    },
+    {
+      "id": "objetivos-criar-medida",
+      "tela": "Objetivos",
+      "estado": "criarMedida",
+      "rfs": [
+        "RF-SAU-OBJETIVO-002"
+      ],
+      "criterios": [],
+      "descricao": "Criar: medida da lista",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"criarMedida\" do protótipo: Criar: medida da lista"
+    },
+    {
+      "id": "objetivos-criar-valores",
+      "tela": "Objetivos",
+      "estado": "criarValores",
+      "rfs": [
+        "RF-SAU-OBJETIVO-002"
+      ],
+      "criterios": [],
+      "descricao": "Criar: partida, alvo, prazo e nome",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"criarValores\" do protótipo: Criar: partida, alvo, prazo e nome"
+    },
+    {
+      "id": "objetivos-criado",
+      "tela": "Objetivos",
+      "estado": "criado",
+      "rfs": [
+        "RF-SAU-OBJETIVO-002"
+      ],
+      "criterios": [],
+      "descricao": "Objetivo criado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"criado\" do protótipo: Objetivo criado"
+    },
+    {
+      "id": "objetivos-alvo-atingido",
+      "tela": "Objetivos",
+      "estado": "alvoAtingido",
+      "rfs": [
+        "RF-SAU-OBJETIVO-005"
+      ],
+      "criterios": [],
+      "descricao": "Alvo atingido: oferecer concluir",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"alvoAtingido\" do protótipo: Alvo atingido: oferecer concluir"
+    },
+    {
+      "id": "objetivos-acoes",
+      "tela": "Objetivos",
+      "estado": "acoes",
+      "rfs": [
+        "RF-SAU-OBJETIVO-004"
+      ],
+      "criterios": [],
+      "descricao": "Ações do objetivo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"acoes\" do protótipo: Ações do objetivo"
+    },
+    {
+      "id": "objetivos-editar",
+      "tela": "Objetivos",
+      "estado": "editar",
+      "rfs": [
+        "RF-SAU-OBJETIVO-004"
+      ],
+      "criterios": [],
+      "descricao": "Editar nome, alvo ou prazo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"editar\" do protótipo: Editar nome, alvo ou prazo"
+    },
+    {
+      "id": "objetivos-concluidos",
+      "tela": "Objetivos",
+      "estado": "concluidos",
+      "rfs": [
+        "RF-SAU-OBJETIVO-001",
+        "RF-SAU-OBJETIVO-005"
+      ],
+      "criterios": [],
+      "descricao": "Concluídos",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"concluidos\" do protótipo: Concluídos"
+    },
+    {
+      "id": "objetivos-arquivados",
+      "tela": "Objetivos",
+      "estado": "arquivados",
+      "rfs": [
+        "RF-SAU-OBJETIVO-001"
+      ],
+      "criterios": [],
+      "descricao": "Arquivados",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"arquivados\" do protótipo: Arquivados"
+    },
+    {
+      "id": "objetivos-excluir",
+      "tela": "Objetivos",
+      "estado": "excluir",
+      "rfs": [
+        "RF-SAU-OBJETIVO-006"
+      ],
+      "criterios": [],
+      "descricao": "Excluir com outros registros: confirmação reforçada",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"excluir\" do protótipo: Excluir com outros registros: confirmação reforçada"
+    },
+    {
+      "id": "objetivos-excluir-simples",
+      "tela": "Objetivos",
+      "estado": "excluirSimples",
+      "rfs": [
+        "RF-SAU-OBJETIVO-006"
+      ],
+      "criterios": [],
+      "descricao": "Excluir só com o registro de partida: confirmação simples",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"excluirSimples\" do protótipo: Excluir só com o registro de partida: confirmação simples"
+    },
+    {
+      "id": "objetivos-dependente",
+      "tela": "Objetivos",
+      "estado": "dependente",
+      "rfs": [
+        "RF-SAU-OBJETIVO-007"
+      ],
+      "criterios": [],
+      "descricao": "Objetivos do Theo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"dependente\" do protótipo: Objetivos do Theo"
+    },
+    {
+      "id": "objetivos-aviso-dependente",
+      "tela": "Objetivos",
+      "estado": "avisoDependente",
+      "rfs": [
+        "RF-SAU-OBJETIVO-007"
+      ],
+      "criterios": [],
+      "descricao": "Aviso antes do primeiro objetivo do dependente",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/goals",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Objetivos, estado \"avisoDependente\" do protótipo: Aviso antes do primeiro objetivo do dependente"
+    },
+    {
+      "id": "progresso-medidas",
+      "tela": "Progresso",
+      "estado": "medidas",
+      "rfs": [
+        "RF-SAU-PROGRESSO-002",
+        "RF-SAU-PROGRESSO-005"
+      ],
+      "criterios": [],
+      "descricao": "Medidas: último valor de cada uma",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"medidas\" do protótipo: Medidas: último valor de cada uma"
+    },
+    {
+      "id": "progresso-objetivo",
+      "tela": "Progresso",
+      "estado": "objetivo",
+      "rfs": [
+        "RF-SAU-OBJETIVO-003",
+        "RF-SAU-PROGRESSO-002"
+      ],
+      "criterios": [],
+      "descricao": "Andamento do objetivo, gráfico e registros",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"objetivo\" do protótipo: Andamento do objetivo, gráfico e registros"
+    },
+    {
+      "id": "progresso-foco",
+      "tela": "Progresso",
+      "estado": "foco",
+      "rfs": [
+        "RF-SAU-OBJETIVO-003",
+        "RF-SAU-PROGRESSO-002"
+      ],
+      "criterios": [],
+      "descricao": "Gráfico: ponto em foco",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"foco\" do protótipo: Gráfico: ponto em foco"
+    },
+    {
+      "id": "progresso-tabela",
+      "tela": "Progresso",
+      "estado": "tabela",
+      "rfs": [
+        "RF-SAU-OBJETIVO-003",
+        "RF-SAU-PROGRESSO-002"
+      ],
+      "criterios": [],
+      "descricao": "Gráfico como tabela",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"tabela\" do protótipo: Gráfico como tabela"
+    },
+    {
+      "id": "progresso-um-registro",
+      "tela": "Progresso",
+      "estado": "umRegistro",
+      "rfs": [
+        "RF-SAU-PROGRESSO-002"
+      ],
+      "criterios": [],
+      "descricao": "Só o valor de partida: um ponto no gráfico",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"umRegistro\" do protótipo: Só o valor de partida: um ponto no gráfico"
+    },
+    {
+      "id": "progresso-registrar",
+      "tela": "Progresso",
+      "estado": "registrar",
+      "rfs": [
+        "RF-SAU-PROGRESSO-001"
+      ],
+      "criterios": [],
+      "descricao": "Registrar peso",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"registrar\" do protótipo: Registrar peso"
+    },
+    {
+      "id": "progresso-registrado",
+      "tela": "Progresso",
+      "estado": "registrado",
+      "rfs": [
+        "RF-SAU-PROGRESSO-001"
+      ],
+      "criterios": [],
+      "descricao": "Registrado: andamento recalculado",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"registrado\" do protótipo: Registrado: andamento recalculado"
+    },
+    {
+      "id": "progresso-erro",
+      "tela": "Progresso",
+      "estado": "erro",
+      "rfs": [
+        "RF-SAU-PROGRESSO-001"
+      ],
+      "criterios": [],
+      "descricao": "Registrar: valor e data inválidos",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"erro\" do protótipo: Registrar: valor e data inválidos"
+    },
+    {
+      "id": "progresso-registro",
+      "tela": "Progresso",
+      "estado": "registro",
+      "rfs": [
+        "RF-SAU-PROGRESSO-003"
+      ],
+      "criterios": [],
+      "descricao": "Corrigir um registro",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"registro\" do protótipo: Corrigir um registro"
+    },
+    {
+      "id": "progresso-partida",
+      "tela": "Progresso",
+      "estado": "partida",
+      "rfs": [
+        "RF-SAU-PROGRESSO-003"
+      ],
+      "criterios": [],
+      "descricao": "Registro de partida: corrigir, não excluir",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"partida\" do protótipo: Registro de partida: corrigir, não excluir"
+    },
+    {
+      "id": "progresso-excluir",
+      "tela": "Progresso",
+      "estado": "excluir",
+      "rfs": [
+        "RF-SAU-PROGRESSO-004"
+      ],
+      "criterios": [],
+      "descricao": "Excluir registro",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"excluir\" do protótipo: Excluir registro"
+    },
+    {
+      "id": "progresso-sem-objetivo",
+      "tela": "Progresso",
+      "estado": "semObjetivo",
+      "rfs": [
+        "RF-SAU-PROGRESSO-005"
+      ],
+      "criterios": [],
+      "descricao": "Medida sem objetivo: sugerir criar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"semObjetivo\" do protótipo: Medida sem objetivo: sugerir criar"
+    },
+    {
+      "id": "progresso-dependente",
+      "tela": "Progresso",
+      "estado": "dependente",
+      "rfs": [
+        "RF-SAU-PROGRESSO-006"
+      ],
+      "criterios": [],
+      "descricao": "Responsável registra pelo Theo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"dependente\" do protótipo: Responsável registra pelo Theo"
+    },
+    {
+      "id": "progresso-dependente-conta",
+      "tela": "Progresso",
+      "estado": "dependenteConta",
+      "rfs": [
+        "RF-SAU-PROGRESSO-006"
+      ],
+      "criterios": [],
+      "descricao": "Theo, com conta, vê o próprio progresso",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"dependenteConta\" do protótipo: Theo, com conta, vê o próprio progresso"
+    },
+    {
+      "id": "avaliacao-corporal-protocolo",
+      "tela": "AvaliacaoCorporal",
+      "estado": "protocolo",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007"
+      ],
+      "criterios": [],
+      "descricao": "Escolher o protocolo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures/assessment",
+        "tamanhos": [
+          "compact",
+          "medium",
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Saúde → AvaliacaoCorporal, estado \"protocolo\" do protótipo: Escolher o protocolo"
+    },
+    {
+      "id": "avaliacao-corporal-dobras3",
+      "tela": "AvaliacaoCorporal",
+      "estado": "dobras3",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007"
+      ],
+      "criterios": [],
+      "descricao": "3 dobras, com o “como medir” de cada uma",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures/assessment",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → AvaliacaoCorporal, estado \"dobras3\" do protótipo: 3 dobras, com o “como medir” de cada uma"
+    },
+    {
+      "id": "avaliacao-corporal-erro-faixa",
+      "tela": "AvaliacaoCorporal",
+      "estado": "erroFaixa",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007"
+      ],
+      "criterios": [],
+      "descricao": "Valor fora da faixa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures/assessment",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → AvaliacaoCorporal, estado \"erroFaixa\" do protótipo: Valor fora da faixa"
+    },
+    {
+      "id": "avaliacao-corporal-perfil",
+      "tela": "AvaliacaoCorporal",
+      "estado": "perfil",
+      "rfs": [
+        "RF-SAU-PROGRESSO-008"
+      ],
+      "criterios": [],
+      "descricao": "Sem sexo e idade no perfil: perguntar só para o cálculo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures/assessment",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → AvaliacaoCorporal, estado \"perfil\" do protótipo: Sem sexo e idade no perfil: perguntar só para o cálculo"
+    },
+    {
+      "id": "avaliacao-corporal-confirmar",
+      "tela": "AvaliacaoCorporal",
+      "estado": "confirmar",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007"
+      ],
+      "criterios": [],
+      "descricao": "Confirmar antes de salvar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures/assessment",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → AvaliacaoCorporal, estado \"confirmar\" do protótipo: Confirmar antes de salvar"
+    },
+    {
+      "id": "avaliacao-corporal-resultado",
+      "tela": "AvaliacaoCorporal",
+      "estado": "resultado",
+      "rfs": [
+        "RF-SAU-PROGRESSO-008"
+      ],
+      "criterios": [],
+      "descricao": "Salvo: gordura estimada e registros",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures/assessment",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → AvaliacaoCorporal, estado \"resultado\" do protótipo: Salvo: gordura estimada e registros"
+    },
+    {
+      "id": "avaliacao-corporal-circunferencias",
+      "tela": "AvaliacaoCorporal",
+      "estado": "circunferencias",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007"
+      ],
+      "criterios": [],
+      "descricao": "Circunferências completas, lado direito e esquerdo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures/assessment",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → AvaliacaoCorporal, estado \"circunferencias\" do protótipo: Circunferências completas, lado direito e esquerdo"
+    },
+    {
+      "id": "avaliacao-corporal-dependente",
+      "tela": "AvaliacaoCorporal",
+      "estado": "dependente",
+      "rfs": [
+        "RF-SAU-PROGRESSO-007",
+        "RF-SAU-PROGRESSO-008"
+      ],
+      "criterios": [],
+      "descricao": "Avaliação do Theo: sem gordura estimada",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures/assessment",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → AvaliacaoCorporal, estado \"dependente\" do protótipo: Avaliação do Theo: sem gordura estimada"
+    },
+    {
+      "id": "avaliacao-corporal-excluir",
+      "tela": "AvaliacaoCorporal",
+      "estado": "excluir",
+      "rfs": [
+        "RF-SAU-PROGRESSO-008"
+      ],
+      "criterios": [],
+      "descricao": "Excluir a avaliação",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "health/measures/assessment",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → AvaliacaoCorporal, estado \"excluir\" do protótipo: Excluir a avaliação"
+    }
+  ]
+}
