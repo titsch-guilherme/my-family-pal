@@ -25,7 +25,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | Card | [EI](Card/app-android.md) | [EI](Card/app-ios.md) | [EI](Card/web-app.md) |
 | ChatBubble |  |  | [AF](ChatBubble/web-app.md) |
 | Checkbox | [EI](Checkbox/app-android.md) | [EI](Checkbox/app-ios.md) | [EI](Checkbox/web-app.md) |
-| Chip |  |  | [AF](Chip/web-app.md) |
+| Chip | [AF](Chip/app-android.md) | [AF](Chip/app-ios.md) | [AF](Chip/web-app.md) |
 | Composer |  |  | [AF](Composer/web-app.md) |
 | ConfirmCard |  |  | [AF](ConfirmCard/web-app.md) |
 | ConsentBanner | [OB](ConsentBanner/app-android.md) | [OB](ConsentBanner/app-ios.md) | [EI](ConsentBanner/web-app.md) |
@@ -34,12 +34,19 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | IconButton | [EI](IconButton/app-android.md) | [EI](IconButton/app-ios.md) | [EI](IconButton/web-app.md) |
 | ListItem | [EI](ListItem/app-android.md) | [EI](ListItem/app-ios.md) | [EI](ListItem/web-app.md) |
 | MealCard |  |  | [AF](MealCard/web-app.md) |
+| MuscleMap | [AF](MuscleMap/app-android.md) | [AF](MuscleMap/app-ios.md) | [AF](MuscleMap/web-app.md) |
 | NavigationRail | [EI](NavigationRail/app-android.md) | [EI](NavigationRail/app-ios.md) | [EI](NavigationRail/web-app.md) |
 | ProgressBar | [EI](ProgressBar/app-android.md) | [EI](ProgressBar/app-ios.md) | [EI](ProgressBar/web-app.md) |
+| ProgressChart | [AF](ProgressChart/app-android.md) | [AF](ProgressChart/app-ios.md) | [AF](ProgressChart/web-app.md) |
+| RestTimer | [AF](RestTimer/app-android.md) | [AF](RestTimer/app-ios.md) | [AF](RestTimer/web-app.md) |
+| SegmentedControl | [AF](SegmentedControl/app-android.md) | [AF](SegmentedControl/app-ios.md) | [AF](SegmentedControl/web-app.md) |
+| SetRow | [AF](SetRow/app-android.md) | [AF](SetRow/app-ios.md) | [AF](SetRow/web-app.md) |
 | Sheet | [EI](Sheet/app-android.md) | [EI](Sheet/app-ios.md) | [EI](Sheet/web-app.md) |
 | SiteFooter | [OB](SiteFooter/app-android.md) | [OB](SiteFooter/app-ios.md) | [EI](SiteFooter/web-app.md) |
 | SiteHeader | [OB](SiteHeader/app-android.md) | [OB](SiteHeader/app-ios.md) | [EI](SiteHeader/web-app.md) |
 | Snackbar | [EI](Snackbar/app-android.md) | [EI](Snackbar/app-ios.md) | [EI](Snackbar/web-app.md) |
+| StatGroup | [AF](StatGroup/app-android.md) | [AF](StatGroup/app-ios.md) | [AF](StatGroup/web-app.md) |
+| StepProgress | [AF](StepProgress/app-android.md) | [AF](StepProgress/app-ios.md) | [AF](StepProgress/web-app.md) |
 | StoreBadge |  |  | [EI](StoreBadge/web-app.md) |
 | TabBar | [EI](TabBar/app-android.md) | [EI](TabBar/app-ios.md) | [EI](TabBar/web-app.md) |
 | TopBar | [EI](TopBar/app-android.md) | [EI](TopBar/app-ios.md) | [EI](TopBar/web-app.md) |

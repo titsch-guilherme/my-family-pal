@@ -1,0 +1,301 @@
+---
+id: ESP-RF-SAU-EXECUCAO-001-app-ios
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-SAU-EXECUCAO-001
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
+afeta: [app-ios]
+base: 06195d3c4e2743ff
+atualizado: 2026-12-11
+---
+
+# RF-SAU-EXECUCAO-001 · app-ios — Iniciar sessão guiada
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-SAU-EXECUCAO-001](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario/README.md#rf-sau-execucao-001--iniciar-sessão-guiada) · capacidade `execucao-de-treino` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como membro, quero iniciar o treino do dia e ser guiado exercício por exercício, para não precisar lembrar de séries e cargas.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | ExecucaoTreino, TreinosPlano |
+| Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
+| Fluxos em `3-aprovado` | ✅ | 02-fazer-treino-guiado |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureExecucao-de-treino` em `codigo/apps/app-ios/Packages/Features/Execucao-de-treino/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `Sources/MFPFeatureExecucao-de-treino/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-StartWorkoutSession` | envia (`POST`, com `Idempotency-Key` por tentativa) | [StartWorkoutSession.v1.json](../../../../codigo/contratos/health/commands/StartWorkoutSession.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md) |
+| `QRY-GetActiveWorkoutSession` | consulta (`GET`); respeita a consistência eventual | [GetActiveWorkoutSession.v1.json](../../../../codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `MFPContracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [ExecucaoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/README.md) | `serie`, `permissao`, `descanso`, `descansoFim`, `pesoCorporal`, `superset`, `menu`, `historico`, `dependente`, `retomar`, `segundoPlano`, `livre` | compact, medium, expanded, large | [ExecucaoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ExecucaoTreino/ExecucaoTreino.dc.html) | 3-aprovado |
+| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-ios.md](../../../00-design-system/ActionDock/app-ios.md) | 3-aprovado |
+| Avatar | [Avatar/app-ios.md](../../../00-design-system/Avatar/app-ios.md) | 3-aprovado |
+| Badge | [Badge/app-ios.md](../../../00-design-system/Badge/app-ios.md) | 3-aprovado |
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-ios.md](../../../00-design-system/Checkbox/app-ios.md) | 3-aprovado |
+| Chip | [Chip/app-ios.md](../../../00-design-system/Chip/app-ios.md) | 3-aprovado |
+| EmptyState | [EmptyState/app-ios.md](../../../00-design-system/EmptyState/app-ios.md) | 3-aprovado |
+| Field | [Field/app-ios.md](../../../00-design-system/Field/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| RestTimer | [RestTimer/app-ios.md](../../../00-design-system/RestTimer/app-ios.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/app-ios.md](../../../00-design-system/SegmentedControl/app-ios.md) | 3-aprovado |
+| SetRow | [SetRow/app-ios.md](../../../00-design-system/SetRow/app-ios.md) | 3-aprovado |
+| Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| StepProgress | [StepProgress/app-ios.md](../../../00-design-system/StepProgress/app-ios.md) | 3-aprovado |
+| TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| ExecucaoTreino | `mfp-badge` | — | `MfpBadge` | ✓ |
+| ExecucaoTreino | `mfp-button` | `block`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| ExecucaoTreino | `mfp-chip` | — | `MfpChip` | falta |
+| ExecucaoTreino | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| ExecucaoTreino | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| ExecucaoTreino | `mfp-icon-button` | `lg`, `outline` | `MfpIconButton` | ✓ |
+| ExecucaoTreino | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| ExecucaoTreino | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| ExecucaoTreino | `mfp-rest-timer` | `done` | `MfpRestTimer` | falta |
+| ExecucaoTreino | `mfp-set-row` | `current`, `done` | `MfpSetRow` | falta |
+| ExecucaoTreino | `mfp-set-table` | `reps` | `MfpSetTable` | falta |
+| ExecucaoTreino | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| ExecucaoTreino | `mfp-step-progress` | — | `MfpStepProgress` | falta |
+| TreinosPlano | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| TreinosPlano | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3` | `MfpAvatar` | ✓ |
+| TreinosPlano | `mfp-badge` | `module-saude`, `success` | `MfpBadge` | ✓ |
+| TreinosPlano | `mfp-banner` | `info`, `success` | `MfpBanner` | ✓ |
+| TreinosPlano | `mfp-button` | `block`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
+| TreinosPlano | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| TreinosPlano | `mfp-chip` | — | `MfpChip` | falta |
+| TreinosPlano | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| TreinosPlano | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| TreinosPlano | `mfp-field` | `unit` | `MfpField` | ✓ |
+| TreinosPlano | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| TreinosPlano | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| TreinosPlano | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| TreinosPlano | `mfp-segmented` | — | `MfpSegmented` | falta |
+| TreinosPlano | `mfp-set-row` | `current` | `MfpSetRow` | falta |
+| TreinosPlano | `mfp-set-table` | — | `MfpSetTable` | falta |
+| TreinosPlano | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| TreinosPlano | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| TreinosPlano | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| TreinosPlano | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- ExecucaoTreino: `.ex-top`: gap 8px · padding 8px 16px 0
+- ExecucaoTreino: `.ex-top__title`: min-width 0 · margin 0 · font 600 14px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-top__title strong`: font-size 15px
+- ExecucaoTreino: `.ex-progress`: padding 4px 16px 0
+- ExecucaoTreino: `.ex-head`: gap 14px · padding 8px 16px 0
+- ExecucaoTreino: `.ex-art`: width 72px · height 72px · border-radius 16px
+- ExecucaoTreino: `.ex-art svg`: width 40px · height 40px
+- ExecucaoTreino: `.ex-name`: margin 0 · font 600 24px/1.15 "Fraunces", Georgia, "Times New Roman", serif
+- ExecucaoTreino: `.ex-meta`: margin 4px 0 0 · font 400 13px/1.35 "DM Sans"
+- ExecucaoTreino: `.ex-chips`: gap 8px · padding 12px 16px 4px
+- ExecucaoTreino: `.ex-note`: margin 4px 16px 8px · padding 10px 12px · border-radius 12px · font 400 13px/1.4 "DM Sans"
+- ExecucaoTreino: `.ex-ss`: margin 8px 16px 4px · padding 10px 12px · border-radius 0 12px 12px 0 · font 500 13px/1.4 "DM Sans"
+- ExecucaoTreino: `.ex-for`: gap 8px · padding 8px 16px · font 700 13px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-dock`: gap 10px · padding 12px 16px 16px
+- ExecucaoTreino: `.ex-chart`: gap 10px · height 120px · padding 8px 0
+- ExecucaoTreino: `.ex-chart span`: border-radius 6px 6px 0 0
+- ExecucaoTreino: `.ex-chart-x`: gap 10px · font 400 11px/1.2 "DM Sans"
+- ExecucaoTreino: `.ex-dock .mfp-button` (min-width: 600px): min-width 280px
+- ExecucaoTreino: `.ex-wrap` (min-width: 840px): gap 24px
+- ExecucaoTreino: `.ex-side`: padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
+- ExecucaoTreino: `.ex-side ol`: margin 8px 0 0 · padding 0 · gap 2px
+- ExecucaoTreino: `.ex-side li`: gap 8px · padding 8px 10px · border-radius 12px · font 500 14px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-os`: gap 14px · padding 48px 16px 24px
+- ExecucaoTreino: `.ex-os__clock`: margin 0 0 8px · font 600 56px/1 "DM Sans"
+- ExecucaoTreino: `.ex-os__tag`: margin 4px 0 0 · font 700 11px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-os__card`: padding 14px · border-radius 22px
+- ExecucaoTreino: `.ex-os__card--android`: border-radius 16px
+- ExecucaoTreino: `.ex-os__row`: gap 10px
+- ExecucaoTreino: `.ex-os__app`: width 28px · height 28px · border-radius 8px
+- ExecucaoTreino: `.ex-os__app svg`: width 16px · height 16px
+- ExecucaoTreino: `.ex-os__title`: min-width 0 · margin 0 · font 700 15px/1.3 "DM Sans"
+- ExecucaoTreino: `.ex-os__sub`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- ExecucaoTreino: `.ex-os__time`: margin 0 · font 600 30px/1 "DM Sans"
+- ExecucaoTreino: `.ex-os__bar`: height 6px · margin 12px 0 · border-radius 99px
+- ExecucaoTreino: `.ex-os__bar span`: width 70% · height 100%
+- ExecucaoTreino: `.ex-os__actions`: gap 8px
+- ExecucaoTreino: `.ex-os__actions a`: padding 9px 10px · border-radius 99px · font 700 14px/1.2 "DM Sans"
+- ExecucaoTreino: `.ex-os__card--android .ex-os__actions a`: border-radius 8px · padding-inline 0
+- ExecucaoTreino: `.ex-os__note`: margin 4px 0 0 · font 400 13px/1.4 "DM Sans"
+- TreinosPlano: `.tp-section`: width 100%
+- TreinosPlano: `.tp-members`: gap 8px · padding 2px 0 4px
+- TreinosPlano: `.tp-plan`: gap 12px · padding 16px · border-radius 20px
+- TreinosPlano: `.tp-plan__icon`: width 48px · height 48px · border-radius 16px
+- TreinosPlano: `.tp-plan__icon svg`: width 26px · height 26px
+- TreinosPlano: `.tp-plan__text`: min-width 0
+- TreinosPlano: `.tp-plan__name`: margin 0 · font 600 20px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- TreinosPlano: `.tp-plan__meta`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- TreinosPlano: `.tp-split`: gap 24px
+- TreinosPlano: `.tp-pane`: gap 12px · min-width 0
+- TreinosPlano: `.tp-days`: gap 10px · margin 0 · padding 0
+- TreinosPlano: `.tp-day`: gap 10px · padding 12px 12px 12px 6px · border 1.5px solid var(--mfp-border-default) · border-radius 16px
+- TreinosPlano: `.tp-handle`: width 20px · height 20px
+- TreinosPlano: `.tp-num`: width 56px · height 56px · border-radius 12px
+- TreinosPlano: `.tp-num small`: font 600 10px/1 "DM Sans"
+- TreinosPlano: `.tp-num strong`: font 600 24px/1 "Fraunces", Georgia, "Times New Roman", serif
+- TreinosPlano: `.tp-day__name`: margin 0 · font 700 16px/1.25 "DM Sans"
+- TreinosPlano: `.tp-day__meta`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- TreinosPlano: `.tp-day__right`: gap 6px · font 400 12px/1.2 "DM Sans"
+- TreinosPlano: `.tp-dayhead`: gap 12px
+- TreinosPlano: `.tp-dayhead__text`: min-width 0
+- TreinosPlano: `.tp-dayhead h2`: margin 0 · font 600 22px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- TreinosPlano: `.tp-ex`: margin 0 · padding 0
+- TreinosPlano: `.tp-ex__item`: gap 10px · padding 10px 0
+- TreinosPlano: `.tp-ex__art`: width 52px · height 52px · border-radius 12px
+- TreinosPlano: `.tp-ex__art svg`: width 28px · height 28px
+- TreinosPlano: `.tp-ex__name`: margin 0 · font 700 15px/1.3 "DM Sans"
+- TreinosPlano: `.tp-ex__target`: margin 2px 0 0 · font 400 14px/1.35 "DM Sans"
+- TreinosPlano: `.tp-ss`: margin 6px 0 · padding-left 12px
+- TreinosPlano: `.tp-ss__label`: gap 6px · margin 4px 0 0 · font 700 12px/1.3 "DM Sans"
+- TreinosPlano: `.tp-ss__label svg`: width 14px · height 14px
+- TreinosPlano: `.tp-sheet-list`: margin 0 · padding 0
+- TreinosPlano: `.tp-ongoing`: gap 12px
+- TreinosPlano: `.tp-add`: gap 8px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `treinos-plano-sessao-aberta` | TreinosPlano `sessaoAberta` | compact | — |
+| `treinos-plano-vazio` | TreinosPlano `vazio` | compact | — |
+| `execucao-treino-livre` | ExecucaoTreino `livre` | compact | — |
+
+**Fluxos:** [02-fazer-treino-guiado](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-024** (2026-12-12): Módulo 03, segundo plano: ExecucaoTreino e o fluxo `02-fazer-treino-guiado` ganham o estado `segundoPlano` (Live Activity no iOS, notificação fixa no Android, aviso só com a aba aberta no web), conforme o RF-SAU-EXECUCAO-004 e a ADR-0039. Muda o protótipo, não o RF (DEC-003); reaprovação na mini rodada r07 do módulo…
+- **DEC-025** (2026-12-12): Módulo 03, textos e estados: (a) o termo é "exercício da família": RF-SAU-EXERCICIO-001 e -004 trocam "personalizado" e a BibliotecaExercicios ganha "Duplicar como exercício da família" no menu do exercício do catálogo (muda RF, com reaprovação e `validacao.py impacto` se houver registro); (b) TreinosPlano ganha o e…
+- **DEC-026** (2026-12-12): Módulo 03, plataformas: as 7 telas valem em Android, iOS e web; o estado `segundoPlano` da ExecucaoTreino só em Android e iOS (ADR-0039). Registrado em `telas_por_plataforma` na configuração da auditoria do 03 (D3)
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-SAU-EXECUCAO-001` | **Estados da sessão:** **em andamento** → **concluída** (salva) ou **descartada** (nada fica). Cada membro tem no máximo **uma** sessão em andamento; membros diferentes podem ter sessões simultâneas. A duração vai do início até "Concluir treino". |
+| `RN-SAU-EXECUCAO-002` | **Início:** a partir do próximo dia do plano (`RN-SAU-TREINO-010`), de qualquer treino do membro, ou como **treino livre** (sem treino de origem). Ao iniciar, a sessão guarda uma **cópia** dos exercícios, séries, alvos, descansos e supersets do treino; mudanças no treino depois disso não afetam a sessão. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-USAB-010](../../../../02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0018](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Iniciar o próximo dia do plano | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Execucao-de-treino/Tests/MFPFeatureExecucao-de-treinoTests/RfSauExecucao001Tests.swift` |
+| C02 Iniciar outro treino | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Execucao-de-treino/Tests/MFPFeatureExecucao-de-treinoTests/RfSauExecucao001Tests.swift` |
+| C03 Treino livre | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Execucao-de-treino/Tests/MFPFeatureExecucao-de-treinoTests/RfSauExecucao001Tests.swift` |
+| C04 Já há uma sessão em andamento | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Execucao-de-treino/Tests/MFPFeatureExecucao-de-treinoTests/RfSauExecucao001Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-001] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-001 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXECUCAO-001 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-SAU-EXECUCAO-001` | `77e6a6468d52e6e7` |
+| Cenário | `Iniciar o próximo dia do plano` | `fe356836f3a6def7` |
+| Cenário | `Iniciar outro treino` | `5262cf2b15071a1c` |
+| Cenário | `Já há uma sessão em andamento` | `f0d730ba9a42f488` |
+| Cenário | `Treino livre` | `49d4a0f89f8472b0` |
+| RN | `RN-SAU-EXECUCAO-001` | `91910af996fba49c` |
+| RN | `RN-SAU-EXECUCAO-002` | `722e5adc16052d39` |
+| Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `c8f675a7d1874597` |
+| Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` |
+| Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `94003f966a24d6b5` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `d9a164d5793388d2` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `2ef981271da63617` |
+| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `RestTimer` | `14d6d0372f28a999` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `SetRow` | `9b27b89f868bc0ca` |
+| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `StepProgress` | `84ba4408cd950179` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `b75e6d900e4aae70` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-11 | criada | gerada a partir do RF aprovado |

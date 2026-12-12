@@ -1,0 +1,205 @@
+---
+id: ESP-RF-SAU-EXERCICIO-002-app-android
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-SAU-EXERCICIO-002
+componente: app-android
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
+afeta: [app-android]
+base: 86d044d090158c36
+atualizado: 2026-12-11
+---
+
+# RF-SAU-EXERCICIO-002 · app-android — Ver exercício
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-SAU-EXERCICIO-002](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario/README.md#rf-sau-exercicio-002--ver-exercício) · capacidade `exercicios` · visão do RF: [README](README.md) · fila: [_por-componente/app-android.md](../../_por-componente/app-android.md)
+
+> Como membro adulto, quero ver como fazer um exercício e quais músculos ele trabalha, para executar com segurança.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | BibliotecaExercicios |
+| Componentes do design system em `3-aprovado` | ✅ | 14 componentes |
+| Fluxos em `3-aprovado` | ✅ | 01-montar-plano |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `:feature:exercicios` em `codigo/apps/app-android/feature/exercicios/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/exercicios/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-android](../../../../03-arquitetura/02-por-componente/app-android/README.md) · ficha [04-componentes/app-android](../../../../04-componentes/app-android/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `QRY-GetExercise` | consulta (`GET`); respeita a consistência eventual | [GetExercise.v1.json](../../../../codigo/contratos/health/queries/GetExercise.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `:core:contracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) | `lista`, `filtro`, `trocar`, `vazio`, `criar`, `detalhe`, `historico` | compact, medium, expanded, large | [BibliotecaExercicios.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-android.md](../../../00-design-system/ActionDock/app-android.md) | 3-aprovado |
+| Badge | [Badge/app-android.md](../../../00-design-system/Badge/app-android.md) | 3-aprovado |
+| Banner | [Banner/app-android.md](../../../00-design-system/Banner/app-android.md) | 3-aprovado |
+| Button | [Button/app-android.md](../../../00-design-system/Button/app-android.md) | 3-aprovado |
+| Card | [Card/app-android.md](../../../00-design-system/Card/app-android.md) | 3-aprovado |
+| Chip | [Chip/app-android.md](../../../00-design-system/Chip/app-android.md) | 3-aprovado |
+| EmptyState | [EmptyState/app-android.md](../../../00-design-system/EmptyState/app-android.md) | 3-aprovado |
+| Field | [Field/app-android.md](../../../00-design-system/Field/app-android.md) | 3-aprovado |
+| IconButton | [IconButton/app-android.md](../../../00-design-system/IconButton/app-android.md) | 3-aprovado |
+| ListItem | [ListItem/app-android.md](../../../00-design-system/ListItem/app-android.md) | 3-aprovado |
+| MuscleMap | [MuscleMap/app-android.md](../../../00-design-system/MuscleMap/app-android.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-android.md](../../../00-design-system/NavigationRail/app-android.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/app-android.md](../../../00-design-system/SegmentedControl/app-android.md) | 3-aprovado |
+| TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
+
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| BibliotecaExercicios | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| BibliotecaExercicios | `mfp-badge` | `module-saude` | `MfpBadge` | ✓ |
+| BibliotecaExercicios | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| BibliotecaExercicios | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `MfpButton` | ✓ |
+| BibliotecaExercicios | `mfp-card` | — | `MfpCard` | ✓ |
+| BibliotecaExercicios | `mfp-chip` | — | `MfpChip` | falta |
+| BibliotecaExercicios | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| BibliotecaExercicios | `mfp-field` | `leading` | `MfpField` | ✓ |
+| BibliotecaExercicios | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| BibliotecaExercicios | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| BibliotecaExercicios | `mfp-muscle-legend` | — | `MfpMuscleLegend` | falta |
+| BibliotecaExercicios | `mfp-muscle-map` | — | `MfpMuscleMap` | falta |
+| BibliotecaExercicios | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| BibliotecaExercicios | `mfp-segmented` | — | `MfpSegmented` | falta |
+| BibliotecaExercicios | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
+| BibliotecaExercicios | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- BibliotecaExercicios: `.bl-chips`: gap 8px · padding-bottom 2px
+- BibliotecaExercicios: `.bl-art`: width 48px · height 48px · border-radius 12px
+- BibliotecaExercicios: `.bl-art svg`: width 26px · height 26px
+- BibliotecaExercicios: `.bl-check`: width 22px · height 22px
+- BibliotecaExercicios: `.bl-hero`: height 180px · border-radius 20px
+- BibliotecaExercicios: `.bl-hero svg`: width 96px · height 96px
+- BibliotecaExercicios: `.bl-steps`: margin 0 · padding-left 20px · gap 6px · font 400 15px/1.5 "DM Sans"
+- BibliotecaExercicios: `.bl-facts`: gap 6px 16px · margin 0 · font 400 14px/1.45 "DM Sans"
+- BibliotecaExercicios: `.bl-facts dd`: margin 0
+- BibliotecaExercicios: `.bl-split`: gap 16px
+- BibliotecaExercicios: `.bl-chart`: height 160px
+- BibliotecaExercicios: `.bl-chart svg`: width 100% · height 100%
+- BibliotecaExercicios: `.bl-x`: font 400 11px/1.2 "DM Sans" · margin-top 4px
+- BibliotecaExercicios: `.bl-recs`: gap 8px · margin 0
+- BibliotecaExercicios: `.bl-rec`: padding 10px 12px · border-radius 12px
+- BibliotecaExercicios: `.bl-rec dt`: font 500 12px/1.3 "DM Sans"
+- BibliotecaExercicios: `.bl-rec dd`: margin 2px 0 0 · font 600 18px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- BibliotecaExercicios: `.bl-rec small`: font 400 12px/1.3 "DM Sans"
+
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `biblioteca-exercicios-detalhe` | BibliotecaExercicios `detalhe` | compact | — |
+
+**Fluxos:** [01-montar-plano](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/01-montar-plano/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
+- **DEC-025** (2026-12-12): Módulo 03, textos e estados: (a) o termo é "exercício da família": RF-SAU-EXERCICIO-001 e -004 trocam "personalizado" e a BibliotecaExercicios ganha "Duplicar como exercício da família" no menu do exercício do catálogo (muda RF, com reaprovação e `validacao.py impacto` se houver registro); (b) TreinosPlano ganha o e…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-SAU-EXERCICIO-001` | **Origem do exercício:** **base** (catálogo do produto, definido nos requisitos em [`_artefatos/catalogo-de-exercicios`](../../../../_artefatos/catalogo-de-exercicios/README.md), igual para todas as famílias, com nome e passos traduzidos em en-US e pt-BR, ilustração estática própria, estados Ativo e Inativo) ou **personalizado** (da família, num só idioma, sem ilustração nesta fase). A busca e as sugestões trazem os dois; exercício base Inativo some da busca, mas continua nos treinos e no histórico que já o usam. |
+| `RN-SAU-EXERCICIO-002` | **Atributos:** nome (1 a 80); grupos musculares **primários** (0 a 3) e **secundários** (0 a 5) de uma lista fechada (peito, costas, ombros, bíceps, tríceps, antebraços, abdômen, lombar, glúteos, quadríceps, posteriores de coxa, panturrilhas, corpo todo, cardio); equipamento (barra, halteres em par, halter único, máquina, cabo, kettlebell, elástico, peso corporal, outro); **tipo de registro**: carga e repetições, só repetições (peso corporal), duração, ou distância e duração (cardio). O tipo de registro define as colunas da série. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-CQRS-DESEMP-001](../../../../02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0020](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0020-persistencia-dynamodb-tabela-por-servico.md) (aprovado).
+- **Decisões adiadas a conferir antes de começar** (AGENTS.md §7.2): `ADI-006` Revisão do módulo 03: saúde e exercícios (RFs).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Detalhe de um exercício base | cobre | unidade + UI | `codigo/apps/app-android/feature/exercicios/src/test/kotlin/com/myfamilypal/feature/exercicios/RfSauExercicio002Test.kt` |
+| C02 Atalho para o histórico | cobre | unidade + UI | `codigo/apps/app-android/feature/exercicios/src/test/kotlin/com/myfamilypal/feature/exercicios/RfSauExercicio002Test.kt` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXERCICIO-002] <título do cenário>`, para `grep -r RF-SAU-EXERCICIO-002 codigo/` achar todos.
+
+- **Níveis:** unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR). Onde roda: CI ci-app-android (unidade) · Local emulador (instrumentado) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXERCICIO-002 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-android.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-SAU-EXERCICIO-002` | `3cf121e343f9c1b2` |
+| Cenário | `Atalho para o histórico` | `8702600e53e8ef90` |
+| Cenário | `Detalhe de um exercício base` | `0530697ad14ed288` |
+| RN | `RN-SAU-EXERCICIO-001` | `ff14aa9fd5757a97` |
+| RN | `RN-SAU-EXERCICIO-002` | `a800938f5ae47af7` |
+| Contrato | `codigo/contratos/health/queries/GetExercise.v1.json` | `d48bb75ad5c8cc6d` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `226358cf93760add` |
+| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `MuscleMap` | `e811b723aa42df93` |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-11 | criada | gerada a partir do RF aprovado |

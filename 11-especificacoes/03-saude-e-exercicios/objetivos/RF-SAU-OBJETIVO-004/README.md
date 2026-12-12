@@ -1,0 +1,37 @@
+---
+id: ESP-RF-SAU-OBJETIVO-004
+status: gerado
+rf: RF-SAU-OBJETIVO-004
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos]
+afeta: [servico-saude, app-android, app-ios, web-app]
+atualizado: 2026-12-11
+---
+
+# RF-SAU-OBJETIVO-004 — Editar objetivo
+
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
+
+Requisito: [RF-SAU-OBJETIVO-004](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario/README.md#rf-sau-objetivo-004--editar-objetivo) · capacidade `objetivos` · revisão: aprovado em 2026-12-09-r02 · registro de validação: `06-qualidade/validacoes/03-saude-e-exercicios/objetivos/RF-SAU-OBJETIVO-004.md`
+
+## Specs por componente
+
+| Componente | Spec | Status | Prontidão |
+|---|---|---|---|
+| `servico-saude` | [servico-saude.md](servico-saude.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+
+## Contratos (costura entre componentes)
+
+`CMD-UpdateGoal` ([UpdateGoal.v1.json](../../../../codigo/contratos/health/commands/UpdateGoal.v1.json)), `EVT-GoalUpdated` ([GoalUpdated.v1.json](../../../../codigo/contratos/health/events/GoalUpdated.v1.json))
+
+## Ordem e paralelismo
+
+1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
+2. **Em paralelo:** `servico-saude`, `app-android`, `app-ios`, `web-app`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
+3. **Integração:** quando `servico-saude` estiver `implementada`, o teste E2E ou de integração do fluxo troca o fake pelo serviço real (ambiente local, ADR-0035).
+
+## Design
+
+[Objetivos](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Objetivos/README.md) · componentes do design system: ActionDock, Avatar, Badge, Banner, Button, Checkbox, Chip, EmptyState, Field, IconButton, ListItem, NavigationRail, ProgressBar, SegmentedControl, Sheet, Snackbar, TabBar, TopBar

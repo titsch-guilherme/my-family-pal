@@ -1,0 +1,248 @@
+---
+id: ESP-RF-SAU-TREINO-010-app-android
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-SAU-TREINO-010
+componente: app-android
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
+afeta: [app-android]
+base: c219fe871feae60b
+atualizado: 2026-12-11
+---
+
+# RF-SAU-TREINO-010 · app-android — Plano de treino por estrutura (ciclo com folgas)
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-SAU-TREINO-010](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario/README.md#rf-sau-treino-010--plano-de-treino-por-estrutura-ciclo-com-folgas) · capacidade `treinos` · visão do RF: [README](README.md) · fila: [_por-componente/app-android.md](../../_por-componente/app-android.md)
+
+> Como membro adulto, quero organizar meus treinos num ciclo de treinos e folgas, sem dia fixo da semana (ex.: "A B C folga A B C folga"), para seguir minha divisão nos dias em que eu puder treinar.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | TreinosPlano |
+| Componentes do design system em `3-aprovado` | ✅ | 18 componentes |
+| Fluxos em `3-aprovado` | ✅ | 01-montar-plano |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-15 |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `:feature:treinos` em `codigo/apps/app-android/feature/treinos/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/treinos/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-android](../../../../03-arquitetura/02-por-componente/app-android/README.md) · ficha [04-componentes/app-android](../../../../04-componentes/app-android/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-SetWorkoutPlan` | envia (`POST`, com `Idempotency-Key` por tentativa) | [SetWorkoutPlan.v1.json](../../../../codigo/contratos/health/commands/SetWorkoutPlan.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md) |
+| `QRY-GetWorkoutPlan` | consulta (`GET`); respeita a consistência eventual | [GetWorkoutPlan.v1.json](../../../../codigo/contratos/health/queries/GetWorkoutPlan.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `:core:contracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-android.md](../../../00-design-system/ActionDock/app-android.md) | 3-aprovado |
+| Avatar | [Avatar/app-android.md](../../../00-design-system/Avatar/app-android.md) | 3-aprovado |
+| Badge | [Badge/app-android.md](../../../00-design-system/Badge/app-android.md) | 3-aprovado |
+| Banner | [Banner/app-android.md](../../../00-design-system/Banner/app-android.md) | 3-aprovado |
+| Button | [Button/app-android.md](../../../00-design-system/Button/app-android.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-android.md](../../../00-design-system/Checkbox/app-android.md) | 3-aprovado |
+| Chip | [Chip/app-android.md](../../../00-design-system/Chip/app-android.md) | 3-aprovado |
+| EmptyState | [EmptyState/app-android.md](../../../00-design-system/EmptyState/app-android.md) | 3-aprovado |
+| Field | [Field/app-android.md](../../../00-design-system/Field/app-android.md) | 3-aprovado |
+| IconButton | [IconButton/app-android.md](../../../00-design-system/IconButton/app-android.md) | 3-aprovado |
+| ListItem | [ListItem/app-android.md](../../../00-design-system/ListItem/app-android.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-android.md](../../../00-design-system/NavigationRail/app-android.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/app-android.md](../../../00-design-system/SegmentedControl/app-android.md) | 3-aprovado |
+| SetRow | [SetRow/app-android.md](../../../00-design-system/SetRow/app-android.md) | 3-aprovado |
+| Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
+| TabBar | [TabBar/app-android.md](../../../00-design-system/TabBar/app-android.md) | 3-aprovado |
+| TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
+
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| TreinosPlano | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| TreinosPlano | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3` | `MfpAvatar` | ✓ |
+| TreinosPlano | `mfp-badge` | `module-saude`, `success` | `MfpBadge` | ✓ |
+| TreinosPlano | `mfp-banner` | `info`, `success` | `MfpBanner` | ✓ |
+| TreinosPlano | `mfp-button` | `block`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
+| TreinosPlano | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| TreinosPlano | `mfp-chip` | — | `MfpChip` | falta |
+| TreinosPlano | `mfp-dialog` | — | `MfpDialog` | ✓ |
+| TreinosPlano | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| TreinosPlano | `mfp-field` | `unit` | `MfpField` | ✓ |
+| TreinosPlano | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| TreinosPlano | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| TreinosPlano | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| TreinosPlano | `mfp-segmented` | — | `MfpSegmented` | falta |
+| TreinosPlano | `mfp-set-row` | `current` | `MfpSetRow` | falta |
+| TreinosPlano | `mfp-set-table` | — | `MfpSetTable` | falta |
+| TreinosPlano | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
+| TreinosPlano | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
+| TreinosPlano | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
+| TreinosPlano | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- TreinosPlano: `.tp-section`: width 100%
+- TreinosPlano: `.tp-members`: gap 8px · padding 2px 0 4px
+- TreinosPlano: `.tp-plan`: gap 12px · padding 16px · border-radius 20px
+- TreinosPlano: `.tp-plan__icon`: width 48px · height 48px · border-radius 16px
+- TreinosPlano: `.tp-plan__icon svg`: width 26px · height 26px
+- TreinosPlano: `.tp-plan__text`: min-width 0
+- TreinosPlano: `.tp-plan__name`: margin 0 · font 600 20px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- TreinosPlano: `.tp-plan__meta`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- TreinosPlano: `.tp-split`: gap 24px
+- TreinosPlano: `.tp-pane`: gap 12px · min-width 0
+- TreinosPlano: `.tp-days`: gap 10px · margin 0 · padding 0
+- TreinosPlano: `.tp-day`: gap 10px · padding 12px 12px 12px 6px · border 1.5px solid var(--mfp-border-default) · border-radius 16px
+- TreinosPlano: `.tp-handle`: width 20px · height 20px
+- TreinosPlano: `.tp-num`: width 56px · height 56px · border-radius 12px
+- TreinosPlano: `.tp-num small`: font 600 10px/1 "DM Sans"
+- TreinosPlano: `.tp-num strong`: font 600 24px/1 "Fraunces", Georgia, "Times New Roman", serif
+- TreinosPlano: `.tp-day__name`: margin 0 · font 700 16px/1.25 "DM Sans"
+- TreinosPlano: `.tp-day__meta`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- TreinosPlano: `.tp-day__right`: gap 6px · font 400 12px/1.2 "DM Sans"
+- TreinosPlano: `.tp-dayhead`: gap 12px
+- TreinosPlano: `.tp-dayhead__text`: min-width 0
+- TreinosPlano: `.tp-dayhead h2`: margin 0 · font 600 22px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- TreinosPlano: `.tp-ex`: margin 0 · padding 0
+- TreinosPlano: `.tp-ex__item`: gap 10px · padding 10px 0
+- TreinosPlano: `.tp-ex__art`: width 52px · height 52px · border-radius 12px
+- TreinosPlano: `.tp-ex__art svg`: width 28px · height 28px
+- TreinosPlano: `.tp-ex__name`: margin 0 · font 700 15px/1.3 "DM Sans"
+- TreinosPlano: `.tp-ex__target`: margin 2px 0 0 · font 400 14px/1.35 "DM Sans"
+- TreinosPlano: `.tp-ss`: margin 6px 0 · padding-left 12px
+- TreinosPlano: `.tp-ss__label`: gap 6px · margin 4px 0 0 · font 700 12px/1.3 "DM Sans"
+- TreinosPlano: `.tp-ss__label svg`: width 14px · height 14px
+- TreinosPlano: `.tp-sheet-list`: margin 0 · padding 0
+- TreinosPlano: `.tp-ongoing`: gap 12px
+- TreinosPlano: `.tp-add`: gap 8px
+
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `treinos-plano-visao-geral` | TreinosPlano `visaoGeral` | compact | — |
+| `treinos-plano-em-andamento` | TreinosPlano `emAndamento` | compact | — |
+
+**Fluxos:** [01-montar-plano](../../../../05-design/fluxos/3-aprovado/saude-e-exercicios/01-montar-plano/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
+- **DEC-025** (2026-12-12): Módulo 03, textos e estados: (a) o termo é "exercício da família": RF-SAU-EXERCICIO-001 e -004 trocam "personalizado" e a BibliotecaExercicios ganha "Duplicar como exercício da família" no menu do exercício do catálogo (muda RF, com reaprovação e `validacao.py impacto` se houver registro); (b) TreinosPlano ganha o e…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-SAU-TREINO-010` | **Plano de treino:** cada membro tem no máximo **um plano ativo**, com nome (1 a 60) e um de dois modelos: **semanal** (`RN-SAU-TREINO-005`) ou **por estrutura**. No modelo por estrutura, o **ciclo** é uma lista ordenada de 1 a 28 posições, cada uma um treino do membro ou uma **folga**, com ao menos um treino; o mesmo treino pode aparecer mais de uma vez (ex.: "A B C folga A B C folga", ciclo de 8; "A B C D folga"; "A B C D E"). Os dias são livres: o **próximo** treino é o da primeira posição de treino depois da última posição feita, e as folgas no caminho aparecem como "Folga sugerida", sem bloquear nada; depois da última posição, volta ao início; sem sessão, é o primeiro treino do ciclo. O tempo passado não pula posições. Treinos fora do plano continuam em "Outros treinos". Planos inativos ficam guardados e podem ser reativados. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-CQRS-SEG-001](../../../../02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0018](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) (aprovado).
+- **Decisões adiadas a conferir antes de começar** (AGENTS.md §7.2): `ADI-006` Revisão do módulo 03: saúde e exercícios (RFs).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Plano por estrutura com folgas | cobre | unidade + UI | `codigo/apps/app-android/feature/treinos/src/test/kotlin/com/myfamilypal/feature/treinos/RfSauTreino010Test.kt` |
+| C02 Exemplos de estrutura | provável N/A | unidade + UI | `codigo/apps/app-android/feature/treinos/src/test/kotlin/com/myfamilypal/feature/treinos/RfSauTreino010Test.kt` |
+| C03 ciclo de <tamanho> dias | provável N/A | unidade + UI | `codigo/apps/app-android/feature/treinos/src/test/kotlin/com/myfamilypal/feature/treinos/RfSauTreino010Test.kt` |
+| C04 Próximo treino pula a folga | cobre | unidade + UI | `codigo/apps/app-android/feature/treinos/src/test/kotlin/com/myfamilypal/feature/treinos/RfSauTreino010Test.kt` |
+| C05 Dias livres | provável N/A | unidade + UI | `codigo/apps/app-android/feature/treinos/src/test/kotlin/com/myfamilypal/feature/treinos/RfSauTreino010Test.kt` |
+| C06 Volta ao início | provável N/A | unidade + UI | `codigo/apps/app-android/feature/treinos/src/test/kotlin/com/myfamilypal/feature/treinos/RfSauTreino010Test.kt` |
+| C07 Reordenar o ciclo | provável N/A | unidade + UI | `codigo/apps/app-android/feature/treinos/src/test/kotlin/com/myfamilypal/feature/treinos/RfSauTreino010Test.kt` |
+| C08 Trocar o modelo do plano | provável N/A | unidade + UI | `codigo/apps/app-android/feature/treinos/src/test/kotlin/com/myfamilypal/feature/treinos/RfSauTreino010Test.kt` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-TREINO-010] <título do cenário>`, para `grep -r RF-SAU-TREINO-010 codigo/` achar todos.
+
+- **Níveis:** unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR). Onde roda: CI ci-app-android (unidade) · Local emulador (instrumentado) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-010.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-010 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-android.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-SAU-TREINO-010` | `b0300037493ad690` |
+| Cenário | `Dias livres` | `17d110675b524806` |
+| Cenário | `Exemplos de estrutura` | `f7bf94df235a0954` |
+| Cenário | `Plano por estrutura com folgas` | `273bbd79b950c641` |
+| Cenário | `Próximo treino pula a folga` | `e7c41fff5b53a18e` |
+| Cenário | `Reordenar o ciclo` | `5bc5fb5205676a7e` |
+| Cenário | `Trocar o modelo do plano` | `8114cf2d72fff74f` |
+| Cenário | `Volta ao início` | `e511797cab4ee147` |
+| Cenário | `ciclo de <tamanho> dias` | `b8d3ee96e3a887c7` |
+| RN | `RN-SAU-TREINO-010` | `063a33190a695ff3` |
+| Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `647ee9cc882c891c` |
+| Contrato | `codigo/contratos/health/events/WorkoutPlanSet.v1.json` | `6a494985392176fd` |
+| Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `10db1056aad1bc6e` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `2ef981271da63617` |
+| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `SetRow` | `9b27b89f868bc0ca` |
+| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Fluxo | `saude-e-exercicios/01-montar-plano` | `4255142c4160cce7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-11 | criada | gerada a partir do RF aprovado |

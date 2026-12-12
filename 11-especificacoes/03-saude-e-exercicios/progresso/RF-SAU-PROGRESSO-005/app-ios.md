@@ -1,0 +1,220 @@
+---
+id: ESP-RF-SAU-PROGRESSO-005-app-ios
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-SAU-PROGRESSO-005
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
+afeta: [app-ios]
+base: 4667d0c25f77173d
+atualizado: 2026-12-11
+---
+
+# RF-SAU-PROGRESSO-005 · app-ios — Registrar medida sem objetivo
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-SAU-PROGRESSO-005](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario/README.md#rf-sau-progresso-005--registrar-medida-sem-objetivo) · capacidade `progresso` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como membro, quero registrar "pesei 77,4 kg hoje" mesmo sem objetivo, para manter o histórico do meu peso e das minhas medidas sem precisar de uma meta.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Progresso |
+| Componentes do design system em `3-aprovado` | ✅ | 18 componentes |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-07 |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureProgresso` em `codigo/apps/app-ios/Packages/Features/Progresso/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `Sources/MFPFeatureProgresso/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-RecordProgress` | envia (`POST`, com `Idempotency-Key` por tentativa) | [RecordProgress.v1.json](../../../../codigo/contratos/health/commands/RecordProgress.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `MFPContracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Progresso](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Progresso/README.md) | `medidas`, `objetivo`, `foco`, `tabela`, `umRegistro`, `registrar`, `registrado`, `erro`, `registro`, `partida`, `excluir`, `semObjetivo`, `dependente`, `dependenteConta` | compact, medium, expanded, large | [Progresso.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/Progresso/Progresso.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-ios.md](../../../00-design-system/ActionDock/app-ios.md) | 3-aprovado |
+| Avatar | [Avatar/app-ios.md](../../../00-design-system/Avatar/app-ios.md) | 3-aprovado |
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Card | [Card/app-ios.md](../../../00-design-system/Card/app-ios.md) | 3-aprovado |
+| Chip | [Chip/app-ios.md](../../../00-design-system/Chip/app-ios.md) | 3-aprovado |
+| Field | [Field/app-ios.md](../../../00-design-system/Field/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| ListItem | [ListItem/app-ios.md](../../../00-design-system/ListItem/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| ProgressBar | [ProgressBar/app-ios.md](../../../00-design-system/ProgressBar/app-ios.md) | 3-aprovado |
+| ProgressChart | [ProgressChart/app-ios.md](../../../00-design-system/ProgressChart/app-ios.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/app-ios.md](../../../00-design-system/SegmentedControl/app-ios.md) | 3-aprovado |
+| Sheet | [Sheet/app-ios.md](../../../00-design-system/Sheet/app-ios.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| StatGroup | [StatGroup/app-ios.md](../../../00-design-system/StatGroup/app-ios.md) | 3-aprovado |
+| TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Progresso | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| Progresso | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3` | `MfpAvatar` | ✓ |
+| Progresso | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| Progresso | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
+| Progresso | `mfp-card` | — | `MfpCard` | ✓ |
+| Progresso | `mfp-chip` | — | `MfpChip` | falta |
+| Progresso | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| Progresso | `mfp-field` | `error`, `unit` | `MfpField` | ✓ |
+| Progresso | `mfp-field-row` | — | `MfpFieldRow` | falta |
+| Progresso | `mfp-icon-button` | `lg`, `outline` | `MfpIconButton` | ✓ |
+| Progresso | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| Progresso | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Progresso | `mfp-progress` | `lg`, `saude` | `MfpProgressBar` | ✓ |
+| Progresso | `mfp-progress-chart` | — | `MfpProgressChart` | falta |
+| Progresso | `mfp-progress-label` | — | `MfpProgressLabel` | falta |
+| Progresso | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Progresso | `mfp-sheet` | `contained` | `MfpSheet` | falta |
+| Progresso | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Progresso | `mfp-stat` | — | `MfpStat` | falta |
+| Progresso | `mfp-stat-group` | — | `MfpStatGroup` | falta |
+| Progresso | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| Progresso | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Progresso: `.sx-members`: gap 8px · padding 2px 0 4px
+- Progresso: `.sx-section`: width 100%
+- Progresso: `.sx-grid`: gap 12px
+- Progresso: `.sx-goal`: gap 10px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Progresso: `.sx-goal__top`: gap 8px
+- Progresso: `.sx-goal__title`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Progresso: `.sx-goal__meta`: margin 2px 0 0 · font 400 13px/1.35 "DM Sans"
+- Progresso: `.sx-goal__now`: font 600 22px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Progresso: `.sx-goal__now small`: font 500 13px/1 "DM Sans"
+- Progresso: `.sx-split`: gap 16px
+- Progresso: `.sx-col`: gap 16px · min-width 0
+- Progresso: `.sx-opt`: gap 10px
+- Progresso: `.sx-group`: margin 6px 0 0 · font 700 12px/1.3 "DM Sans"
+- Progresso: `.sx-dock`: gap 10px · width 100%
+- Progresso: `.sx-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- Progresso: `.sx-howto`: margin 4px 0 0 · font 400 13px/1.4 "DM Sans"
+- Progresso: `.sx-fields`: gap 16px
+- Progresso: `.sx-result`: padding 20px · border-radius 20px
+- Progresso: `.sx-result p`: margin 0
+- Progresso: `.sx-result__value`: font 600 40px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `progresso-medidas` | Progresso `medidas` | compact | — |
+| `progresso-sem-objetivo` | Progresso `semObjetivo` | compact | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-025** (2026-12-12): Módulo 03, textos e estados: (a) o termo é "exercício da família": RF-SAU-EXERCICIO-001 e -004 trocam "personalizado" e a BibliotecaExercicios ganha "Duplicar como exercício da família" no menu do exercício do catálogo (muda RF, com reaprovação e `validacao.py impacto` se houver registro); (b) TreinosPlano ganha o e…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-SAU-PROGRESSO-008` | **Registro sem objetivo:** permitido, só para manter o histórico da medida; objetivo e registro não precisam existir juntos. Sem objetivo ativo da medida, o app (e o assistente) **sugere** criar um, sem exigir ("Agora não" mantém o registro). Com um ou mais objetivos ativos da medida, o registro conta para todos, sem perguntar. Um objetivo criado depois sugere como valor inicial o registro mais recente da medida e mostra no histórico os registros anteriores. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-PRIV-004](../../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0018](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) (aprovado), [ADR-0019](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0019-eventos-com-eventbridge-sqs-e-outbox.md) (aprovado).
+- **Decisões adiadas a conferir antes de começar** (AGENTS.md §7.2): `ADI-006` Revisão do módulo 03: saúde e exercícios (RFs).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Registro só no histórico | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Progresso/Tests/MFPFeatureProgressoTests/RfSauProgresso005Tests.swift` |
+| C02 Objetivo criado depois | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Progresso/Tests/MFPFeatureProgressoTests/RfSauProgresso005Tests.swift` |
+| C03 Com objetivo ativo da mesma medida | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Progresso/Tests/MFPFeatureProgressoTests/RfSauProgresso005Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-PROGRESSO-005] <título do cenário>`, para `grep -r RF-SAU-PROGRESSO-005 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/progresso/RF-SAU-PROGRESSO-005.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-PROGRESSO-005 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-SAU-PROGRESSO-005` | `bd17f5f9f72bcc3d` |
+| Cenário | `Com objetivo ativo da mesma medida` | `9f100e4796cc24e2` |
+| Cenário | `Objetivo criado depois` | `d2fa6d9b11398846` |
+| Cenário | `Registro só no histórico` | `9d51dde5284e263c` |
+| RN | `RN-SAU-PROGRESSO-008` | `1cb2d52c15cc140a` |
+| Contrato | `codigo/contratos/health/commands/RecordProgress.v1.json` | `94b2ca958e188c35` |
+| Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `5c9f532199fe69b5` |
+| Tela | `saude-e-exercicios/Progresso` | `ad7d49eaf62ae1c0` |
+| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
+| Componente | `ProgressChart` | `ef28c8f9dbbe13b6` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `StatGroup` | `cc5cce7564c42049` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-11 | criada | gerada a partir do RF aprovado |

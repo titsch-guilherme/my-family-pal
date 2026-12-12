@@ -1,0 +1,108 @@
+---
+id: ESP-RF-SAU-EXECUCAO-002-servico-saude
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-SAU-EXECUCAO-002
+componente: servico-saude
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
+afeta: [servico-saude]
+base: e5a8b4b55fcc94c0
+atualizado: 2026-12-11
+---
+
+# RF-SAU-EXECUCAO-002 · servico-saude — Registrar série
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-SAU-EXECUCAO-002](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario/README.md#rf-sau-execucao-002--registrar-série) · capacidade `execucao-de-treino` · visão do RF: [README](README.md) · fila: [_por-componente/servico-saude.md](../../_por-componente/servico-saude.md)
+
+> Como membro, quero confirmar cada série com a carga e as repetições que fiz, para registrar o treino real com poucos toques.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Serviço:** `codigo/servicos/servicos-cqrs/servico-saude/` (ainda não gerado: `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033)); rota base `/api/health`.
+- **Camadas (cada lado):** `src/domain` (agregados, regras RN, eventos), `src/application` (handlers de command ou query), `src/ports`, `src/adapters` (http Fastify, dynamodb, outbox), `src/main` (composição).
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.2 e §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#32-serviços-command-side-e-query-side-e-api-agente); autorização por papel em todo command e query (`RN-IDF-MEMBRO-012`).
+- **Arquitetura e ficha:** [03-arquitetura/02-por-componente/servicos-cqrs](../../../../03-arquitetura/02-por-componente/servicos-cqrs/README.md) · [04-componentes/servicos-cqrs/servico-saude](../../../../04-componentes/servicos-cqrs/servico-saude/README.md) · [modelo de dados](../../../../03-arquitetura/01-sistema/04-dados/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-LogWorkoutSet` | trata no `command-side` (handler + agregado + outbox) | [LogWorkoutSet.v1.json](../../../../codigo/contratos/health/commands/LogWorkoutSet.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md) |
+
+## 4. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-SAU-EXECUCAO-003` | **Série registrada:** as colunas seguem o tipo de registro do exercício (`RN-SAU-EXERCICIO-002`). Valores sugeridos, nesta ordem: o alvo da série no treino; se não houver alvo de carga, a carga da mesma série na última sessão concluída do exercício; senão, em branco. "Registrar série" grava os valores mostrados e marca a série como feita. Série feita pode ser corrigida até salvar a sessão; depois, pela edição da sessão (`RF-SAU-TREINO-007`). |
+| `RN-SAU-EXECUCAO-004` | **Entrada de valores:** teclado numérico e botões de passo (carga: 2,5 kg ou 5 lb para barra e máquina, 1 kg ou 2 lb para halteres; repetições: 1); unidade da configuração do app, armazenamento em SI (PQ-147). "Adicionar série" copia a última série; remover série não feita não pede confirmação e oferece "Desfazer". **Envio pelo teclado:** a tecla de envio do teclado (Enter, "Ir", "Concluído") em qualquer campo da série atual registra a série, como o botão "Registrar série" e o toque no check da linha; as três formas gravam os valores mostrados (regra do [Field](../../../../../05-design/design-system/componentes/3-aprovado/Field/README.md#envio-pelo-teclado); decidido em 2026-12-09, revisão r01 do módulo). |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
+
+## 5. Qualidade exigida
+
+- **RNF:** [RNF-USAB-010](../../../../02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade/README.md), [RNF-DISP-007](../../../../02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0018](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) (aprovado).
+
+## 6. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Valores sugeridos | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
+| C02 Registrar com um toque | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
+| C03 Ajustar antes de registrar | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
+| C04 Registrar pela tecla de envio do teclado | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
+| C05 Registrar pelo check da linha | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
+| C06 Peso corporal | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
+| C07 Corrigir série já registrada | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-002.test.ts` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-002] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-002 codigo/` achar todos.
+
+- **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXECUCAO-002 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 7. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-SAU-EXECUCAO-002` | `9c1e1d2447131193` |
+| Cenário | `Ajustar antes de registrar` | `a9316ee0dd76bb5f` |
+| Cenário | `Corrigir série já registrada` | `bb20b93a9a925e69` |
+| Cenário | `Peso corporal` | `1e7a27a2650c1b36` |
+| Cenário | `Registrar com um toque` | `b3dd4b6fba07f934` |
+| Cenário | `Registrar pela tecla de envio do teclado` | `01115bf4150e86b6` |
+| Cenário | `Registrar pelo check da linha` | `5e07f2dd2d71514f` |
+| Cenário | `Valores sugeridos` | `2b687e52fc98e342` |
+| RN | `RN-SAU-EXECUCAO-003` | `a882f56902726d9e` |
+| RN | `RN-SAU-EXECUCAO-004` | `c6bb68277c4da4df` |
+| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `ca3316486225ca8c` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-11 | criada | gerada a partir do RF aprovado |

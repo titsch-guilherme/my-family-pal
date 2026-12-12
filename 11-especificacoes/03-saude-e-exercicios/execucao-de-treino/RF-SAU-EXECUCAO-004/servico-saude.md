@@ -1,0 +1,107 @@
+---
+id: ESP-RF-SAU-EXECUCAO-004-servico-saude
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-SAU-EXECUCAO-004
+componente: servico-saude
+deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
+afeta: [servico-saude]
+base: fd2a0b7d3a93e8a3
+atualizado: 2026-12-11
+---
+
+# RF-SAU-EXECUCAO-004 · servico-saude — Timer de descanso
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-SAU-EXECUCAO-004](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario/README.md#rf-sau-execucao-004--timer-de-descanso) · capacidade `execucao-de-treino` · visão do RF: [README](README.md) · fila: [_por-componente/servico-saude.md](../../_por-componente/servico-saude.md)
+
+> Como membro, quero que o descanso comece sozinho depois de cada série e me avise quando acabar, para manter o ritmo do treino.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-10-r03 (2026-12-10) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-20 |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Serviço:** `codigo/servicos/servicos-cqrs/servico-saude/` (ainda não gerado: `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033)); rota base `/api/health`.
+- **Camadas (cada lado):** `src/domain` (agregados, regras RN, eventos), `src/application` (handlers de command ou query), `src/ports`, `src/adapters` (http Fastify, dynamodb, outbox), `src/main` (composição).
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.2 e §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#32-serviços-command-side-e-query-side-e-api-agente); autorização por papel em todo command e query (`RN-IDF-MEMBRO-012`).
+- **Arquitetura e ficha:** [03-arquitetura/02-por-componente/servicos-cqrs](../../../../03-arquitetura/02-por-componente/servicos-cqrs/README.md) · [04-componentes/servicos-cqrs/servico-saude](../../../../04-componentes/servicos-cqrs/servico-saude/README.md) · [modelo de dados](../../../../03-arquitetura/01-sistema/04-dados/README.md).
+
+## 3. Contratos
+
+Sem contrato próprio. Matriz: sem contrato (timer no aparelho, ADR-0039).
+
+## 4. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-SAU-EXECUCAO-005` | **Descanso:** começa sozinho ao registrar uma série, com o descanso do exercício (`RN-SAU-TREINO-015`); num superset, só depois do último exercício do grupo, com a **soma** dos descansos dos exercícios do grupo (`RN-SAU-TREINO-013`; decidido em 2026-12-09, revisão r01 do módulo). Ajuste de ±15 s (entre 0 e 10 min), "Pular descanso" encerra. O descanso não bloqueia: o usuário pode registrar a próxima série antes do fim. Nos últimos 3 s, o som de contagem (`RN-SAU-EXECUCAO-013`); ao terminar, vibração conforme o aparelho; com o app em segundo plano, aviso local, se houver permissão de notificação (pedida na primeira sessão guiada, nunca antes); sem permissão, só o aviso dentro do app. **Fora do app** (só nos apps mobile), a sessão e a contagem do descanso aparecem na Live Activity (iOS) e na notificação fixa (Android), com "Pular descanso" e "+15 s" (ADR-0039; decidido em 2026-12-10, revisão r02). No web-app, o aviso é só dentro do app, com a aba aberta. Respeita movimento reduzido e anuncia o fim ao leitor de tela. |
+| `RN-SAU-EXECUCAO-013` | **Som do fim do descanso:** três pulsos com 1 s de intervalo nos últimos 3 s do descanso (som próprio [`rest-countdown.wav`](../../../../../05-design/design-system/sons/README.md)), tocado num canal de áudio de aviso, **separado do canal de música**: a música da pessoa não para, no máximo abaixa durante o som. Com o app em segundo plano, o mesmo som vem na notificação local (se houver permissão). Segue o volume e o modo silencioso do aparelho; "Pular descanso" e o ajuste do tempo reagendam ou cancelam o som. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/regras-de-negocio/README.md).
+
+## 5. Qualidade exigida
+
+- **RNF:** [RNF-USAB-010](../../../../02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0039](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0039-execucao-em-segundo-plano-nos-apps.md) (aprovado), [ADR-0040](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0040-privacidade-do-treino-em-segundo-plano.md) (aprovado).
+
+## 6. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Descanso automático | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-004.test.ts` |
+| C02 Ajustar e pular | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-004.test.ts` |
+| C03 Fim do descanso com o app em segundo plano | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-004.test.ts` |
+| C04 Treino visível fora do app (apps mobile) | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-004.test.ts` |
+| C05 Web sem segundo plano | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-004.test.ts` |
+| C06 Superset | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-004.test.ts` |
+| C07 Som nos últimos 3 segundos | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-004.test.ts` |
+| C08 Movimento reduzido | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao-004.test.ts` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-EXECUCAO-004] <título do cenário>`, para `grep -r RF-SAU-EXECUCAO-004 codigo/` achar todos.
+
+- **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-004.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXECUCAO-004 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 7. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-SAU-EXECUCAO-004` | `0d4b199371096f8a` |
+| Cenário | `Ajustar e pular` | `8cfe6ac8f9f67c64` |
+| Cenário | `Descanso automático` | `5c091002548e7adf` |
+| Cenário | `Fim do descanso com o app em segundo plano` | `e8c1ae93e9f63df0` |
+| Cenário | `Movimento reduzido` | `e46f7749ccfcb04d` |
+| Cenário | `Som nos últimos 3 segundos` | `0f32fd5d48eaeccd` |
+| Cenário | `Superset` | `4281e618b46e6849` |
+| Cenário | `Treino visível fora do app (apps mobile)` | `c8d7e05ea2b6f749` |
+| Cenário | `Web sem segundo plano` | `b95d2a432de9d8ad` |
+| RN | `RN-SAU-EXECUCAO-005` | `21943306c3b67b19` |
+| RN | `RN-SAU-EXECUCAO-013` | `aa6ac98bb6695cb8` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-11 | criada | gerada a partir do RF aprovado |
