@@ -20,6 +20,7 @@ let package = Package(
                 .product(name: "MFPNetworking", package: "Core"),
                 .product(name: "MFPDesignSystem", package: "Core"),
                 .product(name: "MFPNavigation", package: "Core"),
+                .product(name: "MFPNotifications", package: "Core"),
             ]
         ),
         .testTarget(
