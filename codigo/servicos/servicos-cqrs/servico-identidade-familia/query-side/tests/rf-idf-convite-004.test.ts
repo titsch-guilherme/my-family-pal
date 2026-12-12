@@ -52,3 +52,45 @@ describe('RF-IDF-CONVITE-004 Abertura do link do convite', () => {
     expect(await h.read(null, 'GetInvitePreview', { inviteToken: token })).toEqual({ state: 'unavailable' });
   });
 });
+
+describe('RF-IDF-CONVITE-004 Convite depois de instalar, outro ambiente e navegador', () => {
+  it('[RF-IDF-CONVITE-004] C03 Convite preservado após instalar: abrir o link não consome o convite e o app recupera a mesma tela de aceite', async () => {
+    const { h, token } = await setup();
+    // The invite page (before installing) and the app on its first open (after installing) read the same token.
+    const first = await h.read(null, 'GetInvitePreview', { inviteToken: token });
+    h.commands.clock.current = new Date('2026-12-09T12:00:00.000Z');
+    const afterInstall = await h.read(null, 'GetInvitePreview', { inviteToken: token });
+    expect(afterInstall).toEqual(first);
+    expect(afterInstall).toMatchObject({ state: 'valid', invitedName: 'Pedro' });
+    // Still acceptable from the app.
+    await h.commands.ok(PEOPLE.pedro, 'AcceptInvite', { inviteToken: token });
+  });
+
+  it('[RF-IDF-CONVITE-004] C05 App de outro ambiente instalado: o link usa o domínio do ambiente e outro ambiente não conhece o convite', async () => {
+    const { loadConfig } = await import('../../command-side/src/main/config.ts');
+    const aws = { TABLE_NAME: 'mfp-x-family-write', INVITE_TOKEN_KMS_KEY_ID: 'alias/x' };
+    expect(loadConfig({ ...aws, SERVICE_ENV: 'dev' }).inviteBaseUrl).toBe('https://dev.my-family-pal.com');
+    expect(loadConfig({ ...aws, SERVICE_ENV: 'prod' }).inviteBaseUrl).toBe('https://my-family-pal.com');
+
+    // dev link: its host is dev's (the prod app does not claim it), and prod's service does not know the token.
+    const { invite, token } = await setup();
+    expect(new URL(invite.url).host).toBe('dev.my-family-pal.com');
+    const prod = await makeHarness();
+    await prod.commands.familyWithMembers();
+    await prod.sync();
+    expect(await prod.read(null, 'GetInvitePreview', { inviteToken: token })).toEqual({ state: 'unavailable' });
+    const accept = await prod.commands.send(PEOPLE.pedro, 'AcceptInvite', { inviteToken: token });
+    expect(accept.status).toBe(422);
+    expect(accept.body.code).toBe('invite-unavailable');
+  });
+
+  it('[RF-IDF-CONVITE-004] C06 Continuar no navegador ou link aberto no computador: a prévia é pública e o aceite com a conta Google funciona', async () => {
+    const { h, familyId, invite, token } = await setup();
+    // No login yet: the web-app accept screen reads the public preview.
+    expect(await h.read(null, 'GetInvitePreview', { inviteToken: token })).toMatchObject({ state: 'valid', invitedName: 'Pedro' });
+    // After "Entrar com Google e aceitar".
+    await h.commands.ok(PEOPLE.pedro, 'AcceptInvite', { inviteToken: token });
+    await h.sync();
+    expect(await h.read(PEOPLE.pedro, 'GetMyContext')).toMatchObject({ family: { familyId, memberId: invite.memberId, role: 'member' } });
+  });
+});

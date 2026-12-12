@@ -85,7 +85,8 @@ export interface RegisterResult {
 /**
  * CMD-RegisterUserAccount (RF-IDF-AUTH-003/-004/-011): the account is created on the first login with the
  * Google name, e-mail and picture, after the terms are accepted; no family is created (RN-IDF-AUTH-004).
- * A second call is a no-op that returns the same account.
+ * A second call is a no-op that returns the same account, unless the account accepted an older version: then the
+ * version in force is recorded (C03).
  */
 export const registerUserAccount = (
   d: Draft,
@@ -94,7 +95,20 @@ export const registerUserAccount = (
   currentTermsVersion: string,
 ): RegisterResult => {
   const existing = d.user(profile.userId);
-  if (existing) return { userId: existing.userId, created: false, termsAcceptedVersion: existing.termsAcceptedVersion };
+  // A newer version of the terms asks for a new acceptance (RN-IDF-AUTH-011, RF-IDF-AUTH-011 C03): the existing
+  // account records the version in force and its date; an outdated version is refused and nothing changes.
+  if (existing) {
+    if (existing.termsAcceptedVersion === currentTermsVersion) {
+      return { userId: existing.userId, created: false, termsAcceptedVersion: existing.termsAcceptedVersion };
+    }
+    if (termsVersion !== currentTermsVersion) {
+      throw new DomainError('terms-version-outdated', 'Aceite a versão vigente dos Termos de Uso e da Política de Privacidade.');
+    }
+    d.putUser({ ...existing, termsAcceptedVersion: termsVersion, termsAcceptedAt: d.now });
+    // Only the service projection consumes this event; it re-reads the account and moves the read model forward.
+    d.emitUser('UserAccountRegistered', { userId: existing.userId }, existing.userId);
+    return { userId: existing.userId, created: false, termsAcceptedVersion: termsVersion };
+  }
   if (termsVersion !== currentTermsVersion) {
     throw new DomainError('terms-version-outdated', 'Aceite a versão vigente dos Termos de Uso e da Política de Privacidade.');
   }
