@@ -1,0 +1,299 @@
+package com.myfamilypal.feature.goals.adapters.inbound
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.code
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.goals.application.HealthUseCases
+import com.myfamilypal.feature.goals.domain.Goal
+import com.myfamilypal.feature.goals.domain.GoalRules
+import com.myfamilypal.feature.goals.domain.GoalStatus
+import com.myfamilypal.feature.goals.domain.HealthAccess
+import com.myfamilypal.feature.goals.domain.HealthErrors
+import com.myfamilypal.feature.goals.domain.HealthMember
+import com.myfamilypal.feature.goals.domain.HealthSnapshot
+import com.myfamilypal.feature.goals.domain.MemberKind
+import com.myfamilypal.feature.goals.domain.Metric
+import com.myfamilypal.feature.goals.domain.UpdateGoalCommand
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.util.Locale
+
+sealed interface Load<out T> {
+    data object Loading : Load<Nothing>
+    data class Failed(val error: MfpError) : Load<Nothing>
+    data class Ready<T>(val value: T) : Load<T>
+}
+
+/** Snackbar messages; the screen turns each into a catalog text. */
+sealed interface HealthMessage {
+    data class GoalCreated(val title: String) : HealthMessage
+    data class Recorded(val metric: Metric, val remaining: Double?) : HealthMessage
+    data object Saved : HealthMessage
+}
+
+sealed interface HealthEffect {
+    data class Navigate(val route: MfpRoute) : HealthEffect
+    data object Back : HealthEffect
+    data class Snackbar(val message: HealthMessage) : HealthEffect
+}
+
+/** Form of a goal (create in 3 steps, or edit of title, target and deadline). Text fields keep what the person typed. */
+data class GoalForm(
+    val step: Int = 1,
+    val type: com.myfamilypal.feature.goals.domain.GoalType = com.myfamilypal.feature.goals.domain.GoalType.BodyWeight,
+    val measureId: String? = null,
+    val performanceName: String = "",
+    val performanceUnit: String = "",
+    val search: String = "",
+    val allMeasures: Boolean = false,
+    val initial: String = "",
+    val target: String = "",
+    val deadline: LocalDate? = null,
+    val title: String = "",
+    val titleEdited: Boolean = false,
+    /** Field → domain error code (HealthErrors). */
+    val errors: Map<String, String> = emptyMap(),
+)
+
+sealed interface GoalDialog {
+    /** "Você chegou a 2.000 m!": offer to complete; the status changes only if the person accepts (RN-SAU-OBJETIVO-005). */
+    data class Reached(val goalId: String) : GoalDialog
+
+    /** Simple or reinforced confirmation by the number of entries (RN-SAU-OBJETIVO-007). */
+    data class Delete(val goalId: String, val understood: Boolean = false) : GoalDialog
+
+    /** Health warning before the first goal of a dependent, and before editing one (RN-SAU-OBJETIVO-009). */
+    data class DependentWarning(val memberId: String, val editGoalId: String? = null) : GoalDialog
+}
+
+/**
+ * Base of the health screens: the snapshot of the service, effects (navigation, Snackbar), and the operations on a goal
+ * shared by the list and the goal's progress: actions sheet, edit, complete, archive, reactivate and delete.
+ */
+abstract class HealthViewModel(protected val useCases: HealthUseCases) : ViewModel() {
+    private val effects = Channel<HealthEffect>(Channel.BUFFERED)
+    val effect = effects.receiveAsFlow()
+
+    protected val _snapshot = MutableStateFlow<Load<HealthSnapshot>>(Load.Loading)
+    val snapshot: StateFlow<Load<HealthSnapshot>> = _snapshot.asStateFlow()
+
+    private val _busy = MutableStateFlow(false)
+    val busy: StateFlow<Boolean> = _busy.asStateFlow()
+
+    /** Error of the last action (Banner); `null` clears it. */
+    protected val _actionError = MutableStateFlow<MfpError?>(null)
+    val actionError: StateFlow<MfpError?> = _actionError.asStateFlow()
+
+    /** Goal whose actions sheet is open. */
+    protected val _sheetGoal = MutableStateFlow<String?>(null)
+    val sheetGoal: StateFlow<String?> = _sheetGoal.asStateFlow()
+
+    protected val _dialog = MutableStateFlow<GoalDialog?>(null)
+    val dialog: StateFlow<GoalDialog?> = _dialog.asStateFlow()
+
+    /** Goal being edited (title, target, deadline), with its form. */
+    protected val _edit = MutableStateFlow<Pair<String, GoalForm>?>(null)
+    val edit: StateFlow<Pair<String, GoalForm>?> = _edit.asStateFlow()
+
+    /** Dependents whose health warning was already shown in this session (RN-SAU-OBJETIVO-009). */
+    protected val warned = mutableSetOf<String>()
+
+    protected val locale: Locale get() = Locale.getDefault()
+
+    protected fun emit(effect: HealthEffect) {
+        effects.trySend(effect)
+    }
+
+    fun ready(): HealthSnapshot? = (_snapshot.value as? Load.Ready)?.value
+
+    open fun refresh() {
+        viewModelScope.launch {
+            _snapshot.value = when (val r = useCases.snapshot()) {
+                is MfpResult.Success -> Load.Ready(r.value)
+                is MfpResult.Failure -> if (_snapshot.value is Load.Ready) _snapshot.value else Load.Failed(r.error)
+            }
+            onRefreshed()
+        }
+    }
+
+    protected open fun onRefreshed() = Unit
+
+    fun clearError() {
+        _actionError.value = null
+    }
+
+    protected fun <T> act(block: suspend () -> MfpResult<T>, onFailure: (MfpError) -> Boolean = { false }, onSuccess: (T) -> Unit = {}) {
+        if (_busy.value) return
+        viewModelScope.launch {
+            _busy.value = true
+            _actionError.value = null
+            val result = block()
+            when (result) {
+                is MfpResult.Success -> {
+                    when (val r = useCases.snapshot()) {
+                        is MfpResult.Success -> _snapshot.value = Load.Ready(r.value)
+                        is MfpResult.Failure -> Unit
+                    }
+                    onSuccess(result.value)
+                    onRefreshed()
+                }
+                is MfpResult.Failure -> if (!onFailure(result.error)) _actionError.value = result.error
+            }
+            _busy.value = false
+        }
+    }
+
+    protected fun member(id: String): HealthMember? = ready()?.member(id)
+
+    fun canManage(memberId: String): Boolean {
+        val s = ready() ?: return false
+        val m = s.member(memberId) ?: return false
+        return HealthAccess.canManageGoals(s.viewer, m)
+    }
+
+    fun canEditEntries(memberId: String): Boolean {
+        val s = ready() ?: return false
+        val m = s.member(memberId) ?: return false
+        return HealthAccess.canEditEntries(s.viewer, m)
+    }
+
+    // ------------------------------------------------------------------------------------------ goal actions
+
+    /** RF-SAU-OBJETIVO-004/-005/-006: the actions sheet of a goal. */
+    fun openActions(goalId: String) {
+        _sheetGoal.value = goalId
+    }
+
+    fun closeActions() {
+        _sheetGoal.value = null
+    }
+
+    fun dismissDialog() {
+        _dialog.value = null
+    }
+
+    /** RF-SAU-OBJETIVO-004: edit title, target or deadline (never type, unit or the initial value). */
+    fun startEdit(goalId: String, skipWarning: Boolean = false) {
+        val goal = ready()?.goal(goalId) ?: return
+        _sheetGoal.value = null
+        if (!skipWarning && member(goal.memberId)?.kind == MemberKind.Dependent && goal.memberId !in warned) {
+            _dialog.value = GoalDialog.DependentWarning(goal.memberId, editGoalId = goalId)
+            return
+        }
+        _edit.value = goalId to GoalForm(
+            step = 3,
+            type = goal.type,
+            initial = formatMeasured(goal.metric, goal.initialValue, locale),
+            target = formatNumber(goal.target, locale),
+            deadline = goal.deadline,
+            title = goal.title,
+            titleEdited = true,
+        )
+    }
+
+    fun cancelEdit() {
+        _edit.value = null
+    }
+
+    fun updateEdit(change: (GoalForm) -> GoalForm) {
+        _edit.update { current -> current?.let { it.first to change(it.second).copy(errors = emptyMap()) } }
+    }
+
+    fun saveEdit() {
+        val (goalId, form) = _edit.value ?: return
+        val goal = ready()?.goal(goalId) ?: return
+        val target = parseDecimal(form.target, locale)
+        val errors = buildMap {
+            if (!GoalRules.isValidValue(target)) put("target", HealthErrors.VALUE_NOT_POSITIVE)
+            else if (target == goal.initialValue) put("target", HealthErrors.TARGET_EQUALS_INITIAL)
+            if (!GoalRules.isValidTitle(form.title)) put("title", HealthErrors.TITLE_INVALID)
+        }
+        if (errors.isNotEmpty()) {
+            _edit.value = goalId to form.copy(errors = errors)
+            return
+        }
+        act(
+            block = {
+                useCases.updateGoal(
+                    UpdateGoalCommand(goalId, title = form.title, target = target, deadline = form.deadline, clearDeadline = form.deadline == null),
+                    initialValue = goal.initialValue,
+                )
+            },
+            onSuccess = {
+                _edit.value = null
+                emit(HealthEffect.Snackbar(HealthMessage.Saved))
+            },
+        )
+    }
+
+    /** RF-SAU-OBJETIVO-005 C01: complete (from the sheet or when the target was reached). */
+    fun complete(goalId: String) {
+        _sheetGoal.value = null
+        _dialog.value = null
+        act({ useCases.completeGoal(goalId) })
+    }
+
+    /** RF-SAU-OBJETIVO-005 C02 */
+    fun archive(goalId: String) {
+        _sheetGoal.value = null
+        _dialog.value = null
+        act({ useCases.archiveGoal(goalId) })
+    }
+
+    /** RF-SAU-OBJETIVO-005 C03 */
+    fun reactivate(goalId: String) {
+        _sheetGoal.value = null
+        act({ useCases.reactivateGoal(goalId) })
+    }
+
+    /** RF-SAU-OBJETIVO-006: open the simple or reinforced confirmation. */
+    fun requestDelete(goalId: String) {
+        _sheetGoal.value = null
+        _dialog.value = GoalDialog.Delete(goalId)
+    }
+
+    fun setUnderstood(value: Boolean) {
+        _dialog.update { (it as? GoalDialog.Delete)?.copy(understood = value) ?: it }
+    }
+
+    fun deleteCount(goal: Goal): Int = ready()?.history(goal.memberId, goal.metric)?.size ?: 1
+
+    fun confirmDelete() {
+        val d = _dialog.value as? GoalDialog.Delete ?: return
+        val goal = ready()?.goal(d.goalId) ?: return
+        if (GoalRules.deleteConfirmation(deleteCount(goal)) == GoalRules.DeleteConfirmation.Reinforced && !d.understood) return
+        _dialog.value = null
+        act({ useCases.deleteGoal(d.goalId) }, onSuccess = { onGoalDeleted(goal) })
+    }
+
+    protected open fun onGoalDeleted(goal: Goal) = Unit
+
+    /** "Entendi" on the health warning of a dependent: create or edit goes on (RN-SAU-OBJETIVO-009). */
+    fun acceptWarning() {
+        val d = _dialog.value as? GoalDialog.DependentWarning ?: return
+        warned += d.memberId
+        _dialog.value = null
+        if (d.editGoalId != null) startEdit(d.editGoalId, skipWarning = true) else onWarningAccepted(d.memberId)
+    }
+
+    protected open fun onWarningAccepted(memberId: String) = Unit
+
+    /** "Concluir objetivo" from the reached dialog; "Agora não" keeps it active. */
+    fun acceptReached() {
+        val d = _dialog.value as? GoalDialog.Reached ?: return
+        complete(d.goalId)
+    }
+
+    protected fun statusOf(goalId: String): GoalStatus? = ready()?.goal(goalId)?.status
+
+    protected fun isFieldError(error: MfpError, code: String) = error.code == code
+}
