@@ -1,7 +1,11 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { Headers, commandPath, type ProblemDetails } from '@mfp/contracts';
 import { describe, expect, it } from 'vitest';
 import { API_MAJOR, SERVICE_SLUG } from '../src/service-info.ts';
-import { FAMILY, OTHER_FAMILY, PEOPLE, commandUrl, makeHarness } from './helpers.ts';
+import { EX, FAMILY, OTHER_FAMILY, PEOPLE, commandUrl, makeHarness } from './helpers.ts';
+
+const COMMANDS = new URL('../../../../../contratos/health/commands/', import.meta.url);
+const contractOf = (file: string) => JSON.parse(readFileSync(new URL(file, COMMANDS), 'utf8')) as { title: string; 'x-contract': { aggregateId?: string } };
 
 describe('commands de saúde (HTTP)', () => {
   it('usa o formato de path do contrato', () => {
@@ -73,6 +77,47 @@ describe('commands de saúde (HTTP)', () => {
     await h.ok(PEOPLE.guilherme, 'UpdateWorkout', { workoutId, name: 'Treino A2', exercises: [{ exerciseId: 'push-up', sets: [{ reps: 10 }] }] });
     expect(raced).toBe(true);
     expect(h.doc<{ name: string }>('WORKOUT', workoutId)?.name).toBe('Treino A2');
+  });
+
+  it('commands que criam um agregado declaram o aggregateId no contrato (DEC-050)', () => {
+    const declared = readdirSync(COMMANDS)
+      .map(contractOf)
+      .filter((c) => c['x-contract'].aggregateId !== undefined)
+      .map((c) => c.title)
+      .sort();
+    expect(declared).toEqual([
+      'CopyWorkout',
+      'CreateCustomExercise',
+      'CreateGoal',
+      'CreateWorkout',
+      'FinishWorkoutSession',
+      'LogWorkoutSession',
+      'RecordBodyAssessment',
+      'RecordProgress',
+      'SetWorkoutPlan',
+      'StartWorkoutSession',
+    ]);
+  });
+
+  it('commands que criam um agregado respondem aggregateId com o id criado (DEC-050)', async () => {
+    const h = await makeHarness();
+    const created = async (name: string, body: object, kind: string) => {
+      const reply = await h.send(PEOPLE.guilherme, name, { memberId: 'guilherme', ...body });
+      expect(reply.status, `${name}: ${JSON.stringify(reply.body)}`).toBe(200);
+      expect(reply.body).toMatchObject({ status: 'completed', aggregateId: expect.any(String) });
+      expect(h.doc(kind, reply.body.aggregateId as string), name).toBeDefined();
+      return reply.body.aggregateId as string;
+    };
+    const workoutId = await created('CreateWorkout', { name: 'A', exercises: [{ exerciseId: EX.bench, sets: [{ reps: 10 }] }] }, 'WORKOUT');
+    await created('SetWorkoutPlan', { plan: { name: 'P', model: 'cycle', cycle: [{ workoutId }] } }, 'PLAN');
+    expect(await created('LogWorkoutSession', { sessionId: 'S-LOG', workoutId, performedAt: '2026-12-07T10:00:00.000Z' }, 'SESSION')).toBe('S-LOG');
+    expect(await created('StartWorkoutSession', { sessionId: 'S-RUN', workoutId }, 'SESSION')).toBe('S-RUN');
+    await created('RecordProgress', { measureId: 'body-weight', value: 82.4 }, 'ENTRY');
+    expect(
+      await created('RecordBodyAssessment', { assessmentId: 'A-9', protocolId: null, date: '2026-12-08', measures: [{ measureId: 'circumference-waist', value: 92 }] }, 'ASSESSMENT'),
+    ).toBe('A-9');
+    const exercise = await h.send(PEOPLE.guilherme, 'CreateCustomExercise', { name: 'Remada no TRX', primaryMuscles: ['back'], secondaryMuscles: [], equipment: 'other', logType: 'reps' });
+    expect(h.doc('EXERCISE', exercise.body.aggregateId as string)).toBeDefined();
   });
 
   it('eventos não levam valores de medidas, cargas nem notas (RNF-PRIV-004)', async () => {

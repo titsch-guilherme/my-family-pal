@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-003
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: d86b681df181972a
-atualizado: 2026-12-11
+base: 9c5f0ee876e9a374
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-PROGRESSO-003 · servico-saude — Editar registro
@@ -33,7 +33,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Serviço:** `codigo/servicos/servicos-cqrs/servico-saude/` (ainda não gerado: `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033)); rota base `/api/health`.
+- **Serviço:** `codigo/servicos/servicos-cqrs/servico-saude/` (gerado); rota base `/api/health`.
 - **Camadas (cada lado):** `src/domain` (agregados, regras RN, eventos), `src/application` (handlers de command ou query), `src/ports`, `src/adapters` (http Fastify, dynamodb, outbox), `src/main` (composição).
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.2 e §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#32-serviços-command-side-e-query-side-e-api-agente); autorização por papel em todo command e query (`RN-IDF-MEMBRO-012`).
 - **Arquitetura e ficha:** [03-arquitetura/02-por-componente/servicos-cqrs](../../../../03-arquitetura/02-por-componente/servicos-cqrs/README.md) · [04-componentes/servicos-cqrs/servico-saude](../../../../04-componentes/servicos-cqrs/servico-saude/README.md) · [modelo de dados](../../../../03-arquitetura/01-sistema/04-dados/README.md).
@@ -85,8 +85,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Dependente com conta vinculada` | `2752142c0d67efed` |
 | RN | `RN-SAU-PROGRESSO-004` | `108261bb3b5e35f0` |
 | RN | `RN-SAU-PROGRESSO-006` | `47223a6baba0c5f3` |
-| Contrato | `codigo/contratos/health/commands/UpdateProgressEntry.v1.json` | `99a81614401dbfd3` |
-| Contrato | `codigo/contratos/health/events/ProgressEntryUpdated.v1.json` | `ab1c249c1c530352` |
+| Contrato | `codigo/contratos/health/commands/UpdateProgressEntry.v1.json` | `d58e9e092d9b365d` |
+| Contrato | `codigo/contratos/health/events/ProgressEntryUpdated.v1.json` | `51fb96013ecc54a2` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -100,3 +100,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/health/events/ProgressEntryUpdated.v1.json` (ab1c249c→51fb9601) |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/UpdateProgressEntry.v1.json` (99a81614→d58e9e09) |

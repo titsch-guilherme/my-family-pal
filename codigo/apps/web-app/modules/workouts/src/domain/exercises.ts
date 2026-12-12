@@ -129,33 +129,38 @@ export function matchesFilters(exercise: SearchableExercise, query: LibraryQuery
   return true;
 }
 
-/** Swap tier: 0 = shares a primary muscle, 1 = same equipment, 2 = the rest. */
-export function similarityTier(exercise: ExerciseSummary, source: ExerciseSummary): number {
-  if (exercise.primaryMuscles.some((m) => source.primaryMuscles.includes(m))) return 0;
-  if (exercise.equipment === source.equipment) return 1;
-  return 2;
+/** Primary muscles two exercises have in common (the swap order of RN-SAU-TREINO-014). */
+export const sharedPrimaryMuscles = (exercise: ExerciseSummary, source: ExerciseSummary): number => exercise.primaryMuscles.filter((m) => source.primaryMuscles.includes(m)).length;
+
+/** Swap key (RN-SAU-TREINO-014, literal): more primary muscles in common first, then the same equipment; then the name. */
+const swapKey = (exercise: ExerciseSummary, source: ExerciseSummary): number[] => [-sharedPrimaryMuscles(exercise, source), exercise.equipment === source.equipment ? 0 : 1];
+
+/**
+ * Swap suggestions for `source` (RN-SAU-TREINO-014): without the exercise itself and those the workout already has
+ * (`exclude`), more primary muscles in common first, then the same equipment, then the name. Used by the plan's swap,
+ * the library's swap mode and the session's swap-today sheet.
+ */
+export function swapSuggestions<T extends ExerciseSummary>(candidates: ReadonlyArray<T>, source: ExerciseSummary, exclude: ReadonlyArray<string>, locale: Locale): T[] {
+  const collator = new Intl.Collator(locale, { sensitivity: 'base' });
+  return candidates
+    .filter((e) => e.exerciseId !== source.exerciseId && !exclude.includes(e.exerciseId))
+    .map((e) => ({ e, k: swapKey(e, source) }))
+    .sort((a, b) => a.k[0]! - b.k[0]! || a.k[1]! - b.k[1]! || collator.compare(a.e.name, b.e.name))
+    .map((x) => x.e);
 }
 
 /**
  * Search of the library (RN-SAU-EXERCICIO-004): name and synonyms without accents or case; muscle (primary or
  * secondary) and equipment filters; exact match first, then the ones the member used (most recent first), then
- * alphabetical. In a swap, the similarity tiers (and same equipment first inside the first tier), then alphabetical.
+ * alphabetical. In a swap, more primary muscles in common, then the same equipment, then alphabetical.
  */
 export function searchLibrary<T extends SearchableExercise>(all: ReadonlyArray<T>, query: LibraryQuery, locale: Locale): T[] {
   const source = query.similarTo ?? null;
   const key = (e: T): Array<number | string> => {
     const used = e.lastUsedAt ? -Date.parse(e.lastUsedAt) : Number.POSITIVE_INFINITY;
-    // Inside a tier, the closer primary muscles first (Jaccard: Agachamento goblet before Levantamento terra for Leg press).
-    // Then the closer secondary muscles too (Remada baixa no cabo before Barra fixa for Remada curvada).
-    const jaccard = (a: ReadonlyArray<string>, b: ReadonlyArray<string>) => {
-      const all = new Set([...a, ...b]);
-      return all.size ? a.filter((m) => b.includes(m)).length / all.size : 0;
-    };
-    const muscles = (x: ExerciseSummary) => [...new Set([...x.primaryMuscles, ...(x.secondaryMuscles ?? [])])];
-    const swap = source
-      ? [similarityTier(e, source), -jaccard(e.primaryMuscles, source.primaryMuscles), -jaccard(muscles(e), muscles(source)), e.equipment === source.equipment ? 0 : 1]
-      : [];
-    // A swap ranks by closeness only (RN-SAU-TREINO-014), then by name; the plain search puts the member's recent ones first.
+    const swap = source ? swapKey(e, source) : [];
+    // A swap ranks by primary muscles in common, then equipment (RN-SAU-TREINO-014), then by name; the plain search puts
+    // the member's recent ones first.
     return source ? [...swap, isExact(e, query.text) ? 0 : 1] : [isExact(e, query.text) ? 0 : 1, e.lastUsedAt ? 0 : 1, used];
   };
   const collator = new Intl.Collator(locale, { sensitivity: 'base' });

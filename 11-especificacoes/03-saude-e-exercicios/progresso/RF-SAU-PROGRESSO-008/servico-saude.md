@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-008
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 36a17f6cc343b9f8
-atualizado: 2026-12-11
+base: bfdc406ab28d717e
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-PROGRESSO-008 · servico-saude — Gordura corporal estimada pelas dobras
@@ -26,7 +26,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-10-r03 (2026-12-10) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
-| Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: SAU-P-25 |
 
@@ -34,7 +34,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Serviço:** `codigo/servicos/servicos-cqrs/servico-saude/` (ainda não gerado: `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033)); rota base `/api/health`.
+- **Serviço:** `codigo/servicos/servicos-cqrs/servico-saude/` (gerado); rota base `/api/health`.
 - **Camadas (cada lado):** `src/domain` (agregados, regras RN, eventos), `src/application` (handlers de command ou query), `src/ports`, `src/adapters` (http Fastify, dynamodb, outbox), `src/main` (composição).
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.2 e §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#32-serviços-command-side-e-query-side-e-api-agente); autorização por papel em todo command e query (`RN-IDF-MEMBRO-012`).
 - **Arquitetura e ficha:** [03-arquitetura/02-por-componente/servicos-cqrs](../../../../03-arquitetura/02-por-componente/servicos-cqrs/README.md) · [04-componentes/servicos-cqrs/servico-saude](../../../../04-componentes/servicos-cqrs/servico-saude/README.md) · [modelo de dados](../../../../03-arquitetura/01-sistema/04-dados/README.md).
@@ -45,6 +45,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|---|
 | `CMD-RecordBodyAssessment` | trata no `command-side` (handler + agregado + outbox) | [RecordBodyAssessment.v1.json](../../../../codigo/contratos/health/commands/RecordBodyAssessment.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md) |
 | `EVT-BodyAssessmentRecorded` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [BodyAssessmentRecorded.v1.json](../../../../codigo/contratos/health/events/BodyAssessmentRecorded.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md) |
+| `QRY-ListBodyAssessments` | responde no `query-side` (projeção) | [ListBodyAssessments.v1.json](../../../../codigo/contratos/health/queries/ListBodyAssessments.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md) |
 
 ## 4. Regras de negócio
 
@@ -88,8 +89,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Falta sexo ou idade` | `19ece1363cafc16f` |
 | Cenário | `Sempre estimado` | `e4b3582a3728a9be` |
 | RN | `RN-SAU-PROGRESSO-010` | `2d9d1716861bcd16` |
-| Contrato | `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` | `bfe5ef464cfacee1` |
+| Contrato | `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` | `29744d436887f98b` |
 | Contrato | `codigo/contratos/health/events/BodyAssessmentRecorded.v1.json` | `39a1a95a1525c1fc` |
+| Contrato | `codigo/contratos/health/queries/ListBodyAssessments.v1.json` | `2f1e69fa93017c72` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -103,3 +105,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` (bfe5ef46→be690fc3); Contrato `codigo/contratos/health/queries/ListBodyAssessments.v1.json` (novo) |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` (be690fc3→29744d43) |

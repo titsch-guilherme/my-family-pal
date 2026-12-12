@@ -73,7 +73,7 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
   readonly label: ReactNode;
   readonly description?: ReactNode;
   readonly card?: boolean;
-  /** `radio` for a single choice among cards (the box stays empty, as the prototypes' radio cards). */
+  /** `radio` for a single choice among cards; the checked box shows the check, as every checked box (r11). */
   readonly type?: 'checkbox' | 'radio';
   readonly className?: string;
 }
@@ -83,11 +83,9 @@ export function Checkbox({ label, description, card, type = 'checkbox', classNam
     <label className={cx('mfp-checkbox', card && 'mfp-checkbox--card', className)}>
       <input className="mfp-checkbox__input" type={type} {...input} />
       <span className="mfp-checkbox__box" aria-hidden="true">
-        {type === 'radio' ? null : (
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-            <path d="m5 12 5 5 9-10" />
-          </svg>
-        )}
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m5 12 5 5 9-10" />
+        </svg>
       </span>
       <span className="mfp-checkbox__text">
         <span className="mfp-checkbox__label">{label}</span>

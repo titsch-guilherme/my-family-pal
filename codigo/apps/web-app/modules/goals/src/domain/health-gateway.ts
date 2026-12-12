@@ -1,7 +1,7 @@
 // Outbound port of the goals module: the health service (codigo/contratos/health) and, for who is looking and
 // whose data they may open, the family service (QRY-GetMyContext, QRY-ListFamilyMembers).
 
-import type { Goal, GoalStatus, Household, NewAssessment, NewEntry, NewGoal, ProgressHistory } from './health.ts';
+import type { BodyAssessmentSummary, Goal, GoalStatus, Household, NewAssessment, NewEntry, NewGoal, ProgressHistory } from './health.ts';
 
 export interface Call {
   readonly signal?: AbortSignal;
@@ -34,7 +34,8 @@ export interface HealthGateway {
   listGoals(memberId: string, status: GoalStatus | undefined, call?: Call): Promise<ReadonlyArray<Goal>>;
   getGoal(goalId: string, call?: Call): Promise<Goal>;
   getProgressHistory(query: HistoryQuery, call?: Call): Promise<ProgressHistory>;
-  createGoal(goal: NewGoal): Promise<void>;
+  /** The new goal's id comes back in `aggregateId` (DEC-050). */
+  createGoal(goal: NewGoal): Promise<{ readonly goalId: string }>;
   updateGoal(goalId: string, changes: GoalChanges): Promise<void>;
   deleteGoal(goalId: string): Promise<void>;
   recordProgress(entry: NewEntry): Promise<void>;
@@ -42,6 +43,8 @@ export interface HealthGateway {
   deleteProgressEntry(entryId: string): Promise<void>;
   recordBodyAssessment(assessment: NewAssessment): Promise<void>;
   deleteBodyAssessment(assessmentId: string): Promise<void>;
+  /** The member's body assessments, newest first (QRY-ListBodyAssessments). */
+  listBodyAssessments(memberId: string, call?: Call): Promise<ReadonlyArray<BodyAssessmentSummary>>;
   /** Today in the member's local calendar (YYYY-MM-DD). */
   today(): string;
 }

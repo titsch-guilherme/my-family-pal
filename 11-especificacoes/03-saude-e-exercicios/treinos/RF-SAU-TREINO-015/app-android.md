@@ -7,8 +7,8 @@ rf: RF-SAU-TREINO-015
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 8f6fc60bebfa74b8
-atualizado: 2026-12-11
+base: a6912c691318e58c
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-TREINO-015 · app-android — Descanso por exercício e duração estimada do treino
@@ -54,7 +54,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
+| [TreinosPlano](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/README.md) | `visaoGeral`, `dia`, `acoes`, `series`, `trocar`, `removido`, `copiar`, `copiado`, `emAndamento`, `sessaoAberta`, `dependente`, `vazio`, `acoesTreino`, `editarTreino`, `excluirTreino`, `planoSemanal`, `criarPlano`, `copiarDe` | compact, medium, expanded, large | [TreinosPlano.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/TreinosPlano/TreinosPlano.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -87,17 +87,17 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TreinosPlano | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3` | `MfpAvatar` | ✓ |
 | TreinosPlano | `mfp-badge` | `module-saude`, `success` | `MfpBadge` | ✓ |
 | TreinosPlano | `mfp-banner` | `info`, `success` | `MfpBanner` | ✓ |
-| TreinosPlano | `mfp-button` | `block`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
+| TreinosPlano | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
 | TreinosPlano | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
-| TreinosPlano | `mfp-chip` | — | `MfpChip` | falta |
+| TreinosPlano | `mfp-chip` | — | `MfpChip` | ✓ |
 | TreinosPlano | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | TreinosPlano | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | TreinosPlano | `mfp-field` | `unit` | `MfpField` | ✓ |
 | TreinosPlano | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | TreinosPlano | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | TreinosPlano | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| TreinosPlano | `mfp-segmented` | — | `MfpSegmented` | falta |
-| TreinosPlano | `mfp-set-row` | `current` | `MfpSetRow` | falta |
+| TreinosPlano | `mfp-segmented` | — | `MfpSegmented` | ✓ |
+| TreinosPlano | `mfp-set-row` | `current` | `MfpSetRow` | ✓ |
 | TreinosPlano | `mfp-set-table` | — | `MfpSetTable` | falta |
 | TreinosPlano | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | TreinosPlano | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
@@ -142,6 +142,10 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - TreinosPlano: `.tp-sheet-list`: margin 0 · padding 0
 - TreinosPlano: `.tp-ongoing`: gap 12px
 - TreinosPlano: `.tp-add`: gap 8px
+- TreinosPlano: `.tp-week`: gap 6px · margin 0 · padding 0
+- TreinosPlano: `.tp-week li`: gap 2px · padding 8px 0 · border-radius 12px · border 1px dashed var(--mfp-border-default) · font 400 12px/1.2 "DM Sans"
+- TreinosPlano: `.tp-week li strong`: font 600 18px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- TreinosPlano: `.tp-week li[data-workout="true"]`: border 0
 
 **Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/roteiro-de-captura.json`):
 
@@ -156,6 +160,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
 - **DEC-025** (2026-12-12): Módulo 03, textos e estados: (a) o termo é "exercício da família": RF-SAU-EXERCICIO-001 e -004 trocam "personalizado" e a BibliotecaExercicios ganha "Duplicar como exercício da família" no menu do exercício do catálogo (muda RF, com reaprovação e `validacao.py impacto` se houver registro); (b) TreinosPlano ganha o e…
+- **DEC-043** (2026-12-12): Resumo de músculos de um treino: primário vale 2, secundário 1; quadríceps, posteriores e panturrilhas contam como "Pernas"; nomeia quem soma 4 ou mais, até 3 nomes; se menos de dois grupos chegam a 4, nomeia os primários na ordem dos exercícios, até 3
+- **DEC-044** (2026-12-12): Sugestões de troca seguem a RN-SAU-TREINO-014 literalmente: mais músculos primários em comum, depois mesmo equipamento, depois nome; excluem o próprio exercício e os que já estão no treino
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -197,10 +203,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Descanso padrão` | `74e86adca72f51e0` |
 | Cenário | `Duração estimada` | `c85d5ad333fd3c12` |
 | RN | `RN-SAU-TREINO-015` | `215bea775e6448ce` |
-| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `a3a2fd22a70a07fc` |
+| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `defd01bcdcfa0ff4` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkout.v1.json` | `c4869c5392bb912d` |
 | Contrato | `codigo/contratos/health/queries/GetWorkout.v1.json` | `fa09d1d5384b293e` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `2ef981271da63617` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `e25d14f9f3d07237` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -212,10 +218,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `SetRow` | `9b27b89f868bc0ca` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -233,3 +239,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (a3a2fd22→defd01bc); Tela `saude-e-exercicios/TreinosPlano` (2ef98127→e25d14f9) |

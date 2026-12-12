@@ -204,7 +204,7 @@ export function PlanPage() {
       dock={dock}
     >
       <MembersHeader household={hh} member={member} to={(m) => withParams(ROOT, memberParam(hh, m))} />
-      {session && (!proto || proto === 'emAndamento') ? (
+      {session && (!proto || proto === 'emAndamento' || proto === 'sessaoAberta') ? (
         <section className="mfp-banner mfp-banner--success tp-ongoing" role="status">
           <span className="mfp-banner__icon">
             <ClockIcon />

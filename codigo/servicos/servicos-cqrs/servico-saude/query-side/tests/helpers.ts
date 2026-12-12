@@ -3,6 +3,7 @@ import { expect } from 'vitest';
 import { MemoryReadModel, MemoryWriteModelSource } from '../src/adapters/outbound/memory/memory-read-model.ts';
 import type {
   AnyDoc,
+  BodyAssessment,
   CustomExercise,
   FamilyDirectory,
   Goal,
@@ -188,6 +189,18 @@ export const entry = (id: string, memberId: string, value: number, date: string,
   createdAt: `${date}T08:00:00.000Z`,
   editedBy: null,
   editedAt: null,
+  ...extra,
+});
+
+export const assessment = (id: string, memberId: string, date: string, entryIds: string[], extra: Partial<BodyAssessment> = {}): BodyAssessment => ({
+  ...base('ASSESSMENT', id, memberId),
+  memberId,
+  protocolId: null,
+  date,
+  entryIds,
+  hasEstimate: false,
+  createdBy: memberId,
+  createdAt: `${date}T08:00:00.000Z`,
   ...extra,
 });
 

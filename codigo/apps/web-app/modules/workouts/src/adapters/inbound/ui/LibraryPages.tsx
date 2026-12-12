@@ -8,7 +8,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useLibraryUseCases, useProtoState, useProtoTyped } from '../../../di/workouts-dependencies.tsx';
-import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
+import { EQUIPMENT_FILTERS, MUSCLE_FILTERS, equipmentOfFilter, matchesFilters, musclesOfFilter, sharedPrimaryMuscles, type EquipmentFilterId, type MuscleFilterId } from '../../../domain/exercises.ts';
 import { swapExercise, workoutInput } from '../../../domain/plan.ts';
 import { EQUIPMENT, MUSCLES, type DoneSet, type Equipment, type Exercise, type ExerciseHistoryItem, type ExerciseSummary, type LogType, type Muscle, type PersonalRecord, type RecordKind } from '../../../domain/workouts.ts';
 import { DumbbellIcon, ExerciseArt, LoadState, SearchIcon, TrashIcon, EditIcon, keys, memberParam, useCommand, useHousehold, useMember, withParams, WorkoutsTopBar } from './library-common.tsx';
@@ -91,13 +91,19 @@ export function LibraryPage() {
   const snackbar = useSnackbar();
 
   const filtered = useMemo(
-    () => (search.data ?? []).filter((e) => matchesFilters(e, { muscles: musclesOfFilter(muscleFilter), equipment: equipmentOfFilter(equipFilter) })),
-    [search.data, muscleFilter, equipFilter],
+    () => {
+      // A swap leaves out the exercises the workout already has (RN-SAU-TREINO-014).
+      const inWorkout = ctx.swap ? (workout.data?.exercises ?? []).map((x) => x.exerciseId) : [];
+      return (search.data ?? []).filter((e) => !inWorkout.includes(e.exerciseId) && matchesFilters(e, { muscles: musclesOfFilter(muscleFilter), equipment: equipmentOfFilter(equipFilter) }));
+    },
+    [search.data, muscleFilter, equipFilter, ctx.swap, workout.data],
   );
   const browsing = !text && muscleFilter === 'all' && !equipFilter && !ctx.swap;
   const recent = browsing ? [...filtered].filter((e) => e.lastUsedAt).sort((a, b) => b.lastUsedAt!.localeCompare(a.lastUsedAt!)).slice(0, RECENT_COUNT) : [];
-  // Swapping without a search shows the closest suggestions first, like the recent list (prototype: five rows).
-  const shown = recent.length ? recent : ctx.swap && !text ? filtered.slice(0, RECENT_COUNT) : filtered;
+  // Swapping without a search shows the suggestions: the exercises sharing a primary muscle, in the order of
+  // RN-SAU-TREINO-014 (the search already sorts them), at most five.
+  const suggestions = ctx.swap && !text && source.data ? filtered.filter((e) => sharedPrimaryMuscles(e, source.data) > 0).slice(0, RECENT_COUNT) : null;
+  const shown = recent.length ? recent : (suggestions ?? filtered);
 
   if (!household.data || !member) return <LoadState error={household.error} />;
   const hh = household.data;
@@ -120,7 +126,7 @@ export function LibraryPage() {
     navigate(backHref(ctx, keep));
   };
   // Swap: one choice (radio) confirmed by "Trocar"; the prototype state starts on the first suggestion.
-  const swapChoice = (search.data ?? []).find((e) => e.exerciseId === (swapPick ?? (proto === 'trocar' ? shown[0]?.exerciseId : undefined)));
+  const swapChoice = (search.data ?? []).find((e) => e.exerciseId === (swapPick ?? (proto === 'trocar' ? 'seated-cable-row' : undefined)));
   const pickSwap = async (x: ExerciseSummary) => {
     if (!workout.data || !ctx.swap) return;
     const next = workout.data.exercises.map((e, i) => (i === ctx.swap!.index ? swapExercise(e, x) : e));
@@ -213,8 +219,8 @@ export function LibraryPage() {
             <li key={e.exerciseId}>
               <div className="mfp-list-item">
                 <span className="mfp-list-item__leading">
-                  {/* The library rows carry the generic exercise art (no illustration in the catalog yet), as the prototype. */}
-                  <ExerciseArt equipment="dumbbell_pair" className="bl-art" />
+                  {/* An icon by equipment until the catalog has illustrations (r11). */}
+                  <ExerciseArt equipment={e.equipment} className="bl-art" />
                 </span>
                 {ctx.swap ? (
                   <label className="mfp-list-item__content bl-pick" htmlFor={`bl-swap-${e.exerciseId}`} style={{ cursor: 'pointer' }}>
@@ -248,7 +254,7 @@ const muscleFilterName = (id: MuscleFilterId): string =>
 
 const FORM_MUSCLES: ReadonlyArray<Muscle> = ['glutes', 'quadriceps', 'hamstrings', 'calves'];
 const FORM_EQUIPMENT: ReadonlyArray<Equipment> = ['other', 'dumbbell_pair', 'dumbbell_single', 'barbell', 'machine', 'bodyweight', 'cable', 'kettlebell', 'band'];
-const FORM_LOG: ReadonlyArray<LogType> = ['weight_reps', 'reps', 'duration'];
+const FORM_LOG: ReadonlyArray<LogType> = ['weight_reps', 'reps', 'duration', 'distance_duration'];
 
 /** Novo exercício da família (RF-SAU-EXERCICIO-003), editar e excluir (-004), duplicar um exercício base (-004 C03). */
 export function ExerciseCreatePage() {
@@ -265,7 +271,7 @@ export function ExerciseCreatePage() {
   const base = useQuery({ queryKey: keys.exercise(baseId ?? ''), queryFn: ({ signal }) => uc.getExercise(baseId!, { signal }), enabled: !!baseId });
   const inUse = useQuery({ queryKey: [...keys.exercise(editId ?? ''), 'uses'], queryFn: ({ signal }) => uc.countWorkoutsUsing(editId!, { signal }), enabled: !!editId });
   const [name, setName] = useState(params.get('name') ?? (proto === 'criar' ? 'Subida no caixote com mochila' : ''));
-  const [primary, setPrimary] = useState<Muscle[]>(proto === 'criar' ? ['quadriceps'] : []);
+  const [primary, setPrimary] = useState<Muscle[]>(proto === 'criar' ? ['glutes', 'quadriceps'] : []);
   const [equip, setEquip] = useState<Equipment>('other');
   const [log, setLog] = useState<LogType | null>(proto === 'criar' ? 'weight_reps' : null);
   const [more, setMore] = useState(false);
@@ -333,7 +339,7 @@ export function ExerciseCreatePage() {
           <p className="mfp-field__label" style={{ margin: '0 0 8px' }} id="ex-muscle">
             {t.exercises.primaryMuscle}
           </p>
-          <div className="bl-chips" style={{ flexWrap: 'wrap' }} role="group" aria-labelledby="ex-muscle">
+          <div className="bl-chips" role="group" aria-labelledby="ex-muscle">
             {muscles.map((m) => (
               <Chip key={m} selected={primary.includes(m)} onClick={() => setPrimary((p) => (p.includes(m) ? p.filter((x) => x !== m) : [...p, m]))}>
                 {muscle(m)}
@@ -358,11 +364,19 @@ export function ExerciseCreatePage() {
             ))}
           </select>
         </div>
-        <div>
-          <p className="mfp-field__label" style={{ margin: '0 0 8px' }}>
+        <div className="mfp-field">
+          <label className="mfp-field__label" htmlFor="ex-log">
             {t.exercises.howToLog}
-          </p>
-          <SegmentedControl mode="radio" label={t.exercises.logTypeLabel} value={(log ?? '') as LogType} items={FORM_LOG.map((l) => ({ id: l, label: logType(l) }))} onChange={(l) => setLog(l)} />
+          </label>
+          {/* A choice field with the four log types (r11); empty until the person picks one. */}
+          <select className="mfp-field__input bl-select" id="ex-log" value={log ?? ''} aria-invalid={errors.log ? true : undefined} onChange={(e) => setLog((e.target.value || null) as LogType | null)}>
+            {log ? null : <option value="" disabled />}
+            {FORM_LOG.map((l) => (
+              <option key={l} value={l}>
+                {logType(l)}
+              </option>
+            ))}
+          </select>
           {errors.log ? (
             <p className="mfp-field__error" role="alert" style={{ margin: '6px 0 0' }}>
               {t.exercises.logTypeRequired}

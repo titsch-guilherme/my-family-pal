@@ -6,14 +6,28 @@ interface Started {
   sessionId: string;
   revision: number;
   exercises: SessionExercise[];
-  recordedBy: string;
 }
+
+interface Summary {
+  durationMinutes: number;
+  setCount: number;
+  volumeKg: number;
+  musclesPrimary: string[];
+  musclesSecondary: string[];
+  records: Array<{ exerciseId: string; exerciseName: string; kind: string; value: number; unit: string; sessionId: string }>;
+  nextWorkoutId: string | null;
+  createdWorkoutId: string | null;
+}
+
+/** Sets done in the stored session. */
+const doneIn = (h: Harness, sessionId = 'S-1') =>
+  (h.doc<Session>('SESSION', sessionId) as Session).exercises.reduce((sum, e) => sum + e.sets.filter((s) => s.completedAt !== undefined).length, 0);
 
 const start = (h: Harness, workoutId: string | null, sessionId = 'S-1', memberId = 'guilherme', who: Persona = PEOPLE.guilherme) =>
   h.ok<Started>(who, 'StartWorkoutSession', { memberId, sessionId, workoutId });
 
 const logSet = (h: Harness, values: object, sessionId = 'S-1', who: Persona = PEOPLE.guilherme) =>
-  h.ok<{ revision: number; restSeconds: number; doneSetCount: number; volumeKg: number }>(who, 'LogWorkoutSet', { sessionId, ...values });
+  h.ok<{ revision: number; restSeconds: number }>(who, 'LogWorkoutSet', { sessionId, ...values });
 
 /** Exercises of the stored session, as the client sends them back (draft or finish). */
 const asInput = (session: Session) =>
@@ -29,7 +43,7 @@ const asInput = (session: Session) =>
 const finishStored = (h: Harness, sessionId = 'S-1', extra: object = {}, memberId = 'guilherme', who: Persona = PEOPLE.guilherme) => {
   const session = h.doc<Session>('SESSION', sessionId) as Session;
   h.clock.current = new Date(h.clock.current.getTime() + minutes(1));
-  return h.ok<{ setCount: number; plannedSetCount: number; volumeKg: number; durationMinutes: number; planPosition: number | null; workoutUpdated: boolean; recordedBy: string }>(
+  return h.ok<Summary>(
     who,
     'FinishWorkoutSession',
     {
@@ -50,7 +64,7 @@ const draft = (h: Harness, exercises: object[], extra: object = {}, sessionId = 
 };
 
 const pull1 = (h: Harness) =>
-  h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', {
+  h.created(PEOPLE.guilherme, 'CreateWorkout', {
     memberId: 'guilherme',
     name: 'Puxar 1',
     exercises: [
@@ -58,7 +72,7 @@ const pull1 = (h: Harness) =>
       { exerciseId: EX.row, sets: [{ reps: 10, loadKg: 40 }, { reps: 10, loadKg: 40 }] },
       { exerciseId: EX.pullUp, sets: [{ reps: 8 }, { reps: 8 }] },
     ],
-  }).then((r) => r.workoutId);
+  });
 
 describe('RF-SAU-EXECUCAO-001 Iniciar sessão guiada', () => {
   it('[RF-SAU-EXECUCAO-001] C01 Iniciar o próximo dia do plano', async () => {
@@ -127,7 +141,8 @@ describe('RF-SAU-EXECUCAO-002 Registrar séries', () => {
     const result = await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 14 });
     const set = h.doc<Session>('SESSION', 'S-1')?.exercises[0]?.sets[0];
     expect(set).toMatchObject({ reps: 12, loadKg: 14, completedAt: START.toISOString() });
-    expect(result).toMatchObject({ doneSetCount: 1, restSeconds: 60 });
+    expect(result).toMatchObject({ revision: 2, restSeconds: 60 });
+    expect(doneIn(h)).toBe(1);
     expect(h.doc<Session>('SESSION', 'S-1')?.exercises[0]?.sets[1]?.completedAt).toBeUndefined();
   });
 
@@ -142,8 +157,8 @@ describe('RF-SAU-EXECUCAO-002 Registrar séries', () => {
     const h = await makeHarness();
     await withHistory(h);
     // A tecla de envio dispara o mesmo LogWorkoutSet do botão.
-    const result = await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 14 });
-    expect(result.doneSetCount).toBe(1);
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 14 });
+    expect(doneIn(h)).toBe(1);
     expect(h.doc<Session>('SESSION', 'S-1')?.exercises[0]?.sets[0]).toMatchObject({ reps: 10, loadKg: 14, completedAt: START.toISOString() });
   });
 
@@ -169,9 +184,9 @@ describe('RF-SAU-EXECUCAO-002 Registrar séries', () => {
     await withHistory(h);
     const first = await logSet(h, { exerciseIndex: 1, setIndex: 0, reps: 10, loadKg: 40 });
     const fixed = await logSet(h, { exerciseIndex: 1, setIndex: 0, reps: 10, loadKg: 45 });
-    expect(first.volumeKg).toBe(400);
-    expect(fixed).toMatchObject({ volumeKg: 450, doneSetCount: 1 });
     expect(fixed.revision).toBeGreaterThan(first.revision);
+    expect(h.doc<Session>('SESSION', 'S-1')?.exercises[1]?.sets[0]).toMatchObject({ setIndex: 0, reps: 10, loadKg: 45 });
+    expect(doneIn(h)).toBe(1);
   });
 });
 
@@ -221,9 +236,9 @@ describe('RF-SAU-EXECUCAO-004 Descanso entre séries', () => {
     const h = await makeHarness();
     const workoutId = await pull1(h);
     await start(h, workoutId);
-    // A Live Activity / notificação fixa é local (ADR-0039); o service só devolve o que ela mostra: a série feita e o descanso.
+    // A Live Activity / notificação fixa é local (ADR-0039); o service só devolve o descanso a cronometrar e a revisão.
     const result = await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 14 });
-    expect(result).toMatchObject({ doneSetCount: 1, restSeconds: 60 });
+    expect(result).toEqual({ revision: 2, restSeconds: 60 });
     expect(h.events()).not.toContain('WorkoutSetLogged');
   });
 
@@ -239,7 +254,7 @@ describe('RF-SAU-EXECUCAO-004 Descanso entre séries', () => {
 
   it('[RF-SAU-EXECUCAO-004] C06 Superset', async () => {
     const h = await makeHarness();
-    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', {
+    const workoutId = await h.created(PEOPLE.guilherme, 'CreateWorkout', {
       memberId: 'guilherme',
       name: 'Braços',
       exercises: [
@@ -301,7 +316,7 @@ describe('RF-SAU-EXECUCAO-005 Navegar, trocar, adicionar e pular exercícios', (
 describe('RF-SAU-EXECUCAO-006 Notas', () => {
   it('[RF-SAU-EXECUCAO-006] C01 Nota do exercício', async () => {
     const h = await makeHarness();
-    const { workoutId } = await h.ok<{ workoutId: string }>(PEOPLE.guilherme, 'CreateWorkout', { memberId: 'guilherme', name: 'Peito', exercises: [{ exerciseId: EX.inclinePress, sets: [{ reps: 10, loadKg: 20 }] }] });
+    const workoutId = await h.created(PEOPLE.guilherme, 'CreateWorkout', { memberId: 'guilherme', name: 'Peito', exercises: [{ exerciseId: EX.inclinePress, sets: [{ reps: 10, loadKg: 20 }] }] });
     await start(h, workoutId);
     await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 20 });
     await draft(h, asInput(h.doc<Session>('SESSION', 'S-1') as Session).map((e) => ({ ...e, note: 'banco no furo 3' })));
@@ -330,7 +345,9 @@ describe('RF-SAU-EXECUCAO-007 Resumo da sessão', () => {
     for (const setIndex of [0, 1]) await logSet(h, { exerciseIndex: 2, setIndex, reps: 8 });
     h.clock.current = new Date(START.getTime() + minutes(47));
     const summary = await finishStored(h);
-    expect(summary).toMatchObject({ setCount: 7, plannedSetCount: 7, durationMinutes: 48, volumeKg: 14 * 12 * 3 + 40 * 10 * 2 });
+    expect(summary).toMatchObject({ setCount: 7, durationMinutes: 48, volumeKg: 14 * 12 * 3 * 2 + 40 * 10 * 2, records: [], nextWorkoutId: null, createdWorkoutId: null });
+    expect(summary.musclesPrimary).toEqual(expect.arrayContaining(['back']));
+    expect(summary.musclesSecondary.some((m) => summary.musclesPrimary.includes(m))).toBe(false);
   });
 
   it('[RF-SAU-EXECUCAO-007] C02 Recordes em destaque', async () => {
@@ -342,9 +359,12 @@ describe('RF-SAU-EXECUCAO-007 Resumo da sessão', () => {
     });
     await start(h, workoutId);
     await logSet(h, { exerciseIndex: 1, setIndex: 0, reps: 10, loadKg: 45 });
-    await finishStored(h);
-    // A contagem de recordes do resumo é calculada na leitura (QRY-GetWorkoutSessionSummary, query-side); o fato publicado
-    // permite reprojetar os recordes.
+    const summary = await finishStored(h);
+    // Os recordes desta sessão vêm no resultado (o mesmo cálculo de QRY-GetWorkoutSessionSummary); o fato publicado
+    // permite reprojetá-los.
+    expect(summary.records).toEqual(
+      expect.arrayContaining([expect.objectContaining({ exerciseId: EX.row, exerciseName: 'Remada curvada com barra', kind: 'max_load', value: 45, unit: 'kg', sessionId: 'S-1' })]),
+    );
     expect(h.repo.outbox.filter((e) => e.type === 'mfp.health.WorkoutSessionCompleted.v1')).toHaveLength(2);
     expect(h.doc<Session>('SESSION', 'S-1')?.exercises[1]?.sets[0]).toMatchObject({ loadKg: 45, reps: 10 });
   });
@@ -355,8 +375,9 @@ describe('RF-SAU-EXECUCAO-007 Resumo da sessão', () => {
     await start(h, workoutId);
     for (const setIndex of [0, 1, 2]) await logSet(h, { exerciseIndex: 0, setIndex, reps: 12, loadKg: 14 });
     for (const setIndex of [0, 1]) await logSet(h, { exerciseIndex: 1, setIndex, reps: 10, loadKg: 40 });
-    // "Concluir com 5 de 7 séries?": o resultado traz as feitas e as previstas.
-    expect(await finishStored(h)).toMatchObject({ setCount: 5, plannedSetCount: 7 });
+    // "Concluir com 5 de 7 séries?" é perguntado no cliente, antes; o resultado traz as feitas.
+    expect(await finishStored(h)).toMatchObject({ setCount: 5 });
+    expect(h.doc<Session>('SESSION', 'S-1')?.exercises.reduce((sum, e) => sum + e.sets.length, 0)).toBe(7);
   });
 
   it('[RF-SAU-EXECUCAO-007] C04 Volume com halteres', async () => {
@@ -373,17 +394,18 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
   const cycleWith = async (h: Harness) => {
     const a = await pull1(h);
     const b = await h.simpleWorkout('guilherme', 'Pernas 1', EX.squat);
-    const { planId } = await h.ok<{ planId: string }>(PEOPLE.guilherme, 'SetWorkoutPlan', { memberId: 'guilherme', plan: { name: 'AB', model: 'cycle', cycle: [{ workoutId: a }, { workoutId: b }] } });
+    const planId = await h.created(PEOPLE.guilherme, 'SetWorkoutPlan', { memberId: 'guilherme', plan: { name: 'AB', model: 'cycle', cycle: [{ workoutId: a }, { workoutId: b }] } });
     return { a, b, planId };
   };
 
   it('[RF-SAU-EXECUCAO-008] C01 Salvar', async () => {
     const h = await makeHarness();
-    const { a, planId } = await cycleWith(h);
+    const { a, b, planId } = await cycleWith(h);
     await start(h, a);
     await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 12, loadKg: 14 });
     const result = await finishStored(h);
-    expect(result.planPosition).toBe(0);
+    // O próximo treino do ciclo, depois do feito (RN-SAU-EXECUCAO-008).
+    expect(result.nextWorkoutId).toBe(b);
     expect(h.doc<Plan>('PLAN', planId)?.lastPosition).toBe(0);
     expect(h.doc<Session>('SESSION', 'S-1')).toMatchObject({ status: 'completed', planId, planPosition: 0 });
     expect(h.events().at(-1)).toBe('WorkoutSessionCompleted');
@@ -398,7 +420,8 @@ describe('RF-SAU-EXECUCAO-008 Salvar ou descartar', () => {
     exercises[1] = { ...exercises[1]!, exerciseId: EX.oneArmRow, sets: [0, 1].map((setIndex) => ({ setIndex, reps: 10, loadKg: 18, completedAt: START.toISOString() })) };
     exercises[2] = { ...exercises[2]!, sets: [0, 1, 2].map((setIndex) => ({ setIndex, reps: 8, completedAt: START.toISOString() })) };
     await draft(h, exercises);
-    expect((await finishStored(h, 'S-1', { updateWorkout: true })).workoutUpdated).toBe(true);
+    expect((await finishStored(h, 'S-1', { updateWorkout: true })).createdWorkoutId).toBeNull();
+    expect(h.events()).toContain('WorkoutUpdated');
     const workout = h.doc<Workout>('WORKOUT', a) as Workout;
     expect(workout.exercises.map((e) => e.exerciseId)).toEqual([EX.pullover, EX.oneArmRow, EX.pullUp]);
     expect(workout.exercises[2]?.sets).toHaveLength(3);
@@ -485,15 +508,46 @@ describe('RF-SAU-EXECUCAO-009 Retomar e sincronizar', () => {
   });
 });
 
+describe('Resultado de CMD-FinishWorkoutSession', () => {
+  it('[RF-SAU-EXECUCAO-008] C02 Atualizar o treino com as mudanças: treino livre salvo como treino novo devolve createdWorkoutId', async () => {
+    const h = await makeHarness();
+    await start(h, null);
+    await draft(h, [{ exerciseId: EX.bench, sets: [{ setIndex: 0, reps: 10, loadKg: 60, completedAt: START.toISOString() }] }]);
+    const summary = await finishStored(h, 'S-1', { saveAsNewWorkoutName: 'Peito livre' });
+    expect(summary.createdWorkoutId).toEqual(expect.any(String));
+    expect(h.doc<Workout>('WORKOUT', summary.createdWorkoutId as string)).toMatchObject({ name: 'Peito livre', memberId: 'guilherme' });
+  });
+
+  it('nomes dos recordes no idioma do pedido (Accept-Language)', async () => {
+    const h = await makeHarness();
+    const workoutId = await h.simpleWorkout('guilherme', 'Supino');
+    await h.ok(PEOPLE.guilherme, 'LogWorkoutSession', {
+      memberId: 'guilherme', sessionId: 'S-PREV', workoutId, performedAt: '2026-12-04T10:00:00.000Z',
+      exercises: [{ exerciseId: EX.bench, sets: [{ setIndex: 0, reps: 10, loadKg: 40 }] }],
+    });
+    await start(h, workoutId);
+    await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 50 });
+    const session = h.doc<Session>('SESSION', 'S-1') as Session;
+    const reply = await h.app.inject({
+      method: 'POST',
+      url: '/api/health/v1/commands/FinishWorkoutSession',
+      headers: { 'x-dev-actor': JSON.stringify({ userId: 'U-GUILHERME', memberships: { 'familia-guilherme': 'member' } }), 'idempotency-key': 'finish-en-0001', 'accept-language': 'en-US' },
+      payload: { familyId: 'familia-guilherme', memberId: 'guilherme', sessionId: 'S-1', workoutId, startedAt: session.startedAt, finishedAt: START.toISOString(), exercises: asInput(session) },
+    });
+    expect(reply.statusCode).toBe(200);
+    const records = (reply.json() as { result: Summary }).result.records;
+    expect(records.find((r) => r.kind === 'max_load')).toMatchObject({ exerciseId: EX.bench, exerciseName: 'Barbell bench press', value: 50 });
+  });
+});
+
 describe('RF-SAU-EXECUCAO-010 Quem executa', () => {
   it('[RF-SAU-EXECUCAO-010] C01 Responsável conduz', async () => {
     const h = await makeHarness();
     const workoutId = await h.simpleWorkout(THEO, 'Treino do Theo');
-    const started = await start(h, workoutId, 'S-THEO', THEO);
-    expect(started.recordedBy).toBe('guilherme');
+    await start(h, workoutId, 'S-THEO', THEO);
+    expect(h.doc<Session>('SESSION', 'S-THEO')?.recordedBy).toBe('guilherme');
     await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 40 }, 'S-THEO');
-    const done = await finishStored(h, 'S-THEO', {}, THEO);
-    expect(done.recordedBy).toBe('guilherme');
+    await finishStored(h, 'S-THEO', {}, THEO);
     expect(h.doc<Session>('SESSION', 'S-THEO')).toMatchObject({ memberId: THEO, recordedBy: 'guilherme' });
     // Adulto que não é responsável não conduz a sessão do dependente.
     expect(await h.refused(PEOPLE.marina, 'StartWorkoutSession', { memberId: THEO, sessionId: 'S-X', workoutId: null }, 403)).toBe('guardian-required');

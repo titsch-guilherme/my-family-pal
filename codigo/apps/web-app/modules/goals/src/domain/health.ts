@@ -46,7 +46,9 @@ export interface Goal {
   readonly status: GoalStatus;
   readonly targetReached: boolean;
   readonly entryCount: number;
-  /** When it was completed or archived; not in QRY-ListGoals v1 (the card then shows only the state). */
+  /** When the goal was created (UTC ISO instant, DEC-050). */
+  readonly createdAt?: string;
+  /** When it was completed or archived (UTC ISO instant, DEC-050); null while active. */
   readonly statusChangedAt?: string | null;
 }
 
@@ -67,8 +69,10 @@ export interface ProgressEntry {
   readonly isGoalInitial?: boolean;
   readonly createdBy: string;
   readonly editedBy?: string | null;
-  /** Local time of the record ("07:42"); not in QRY-GetProgressHistory v1. */
-  readonly createdAtTime?: string | null;
+  /** When the entry was recorded (UTC ISO instant, never changes; DEC-050). */
+  readonly createdAt?: string;
+  /** When it was last edited (UTC ISO instant), null if never (DEC-050). */
+  readonly editedAt?: string | null;
 }
 
 export interface ProgressHistory {
@@ -260,4 +264,17 @@ export function addDays(date: string, days: number): string {
   const d = new Date(`${date}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
+}
+
+export type AssessmentProtocolId = 'jackson-pollock-3-male' | 'jackson-pollock-3-female' | 'jackson-pollock-7' | 'circumferences-full';
+
+/** One body assessment of a member (QRY-ListBodyAssessments, DEC-050), newest first. */
+export interface BodyAssessmentSummary {
+  readonly assessmentId: string;
+  /** Local date (YYYY-MM-DD). */
+  readonly date: string;
+  /** null: free assessment (measures chosen by the person). */
+  readonly protocolId: AssessmentProtocolId | null;
+  readonly measureCount: number;
+  readonly estimatedBodyFatPercent: number | null;
 }

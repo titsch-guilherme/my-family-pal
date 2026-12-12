@@ -8,7 +8,7 @@ import { command, query, type HttpClient } from '@mfp/web-networking';
 import type { Call } from '../../domain/household-gateway.ts';
 import type { ActiveSession, FinishResult, PreviousBest, SessionExercise, SessionSet } from '../../domain/session.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
-import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord } from '../../domain/workouts.ts';
+import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView } from '../../domain/workouts.ts';
 import type { HttpHousehold } from './http-household.ts';
 
 interface WireSet extends SessionSet {
@@ -166,6 +166,20 @@ export function createHttpSessionGateway(http: HttpClient, household: HttpHouseh
     };
   }
 
+  /** Position and name of the plan's next workout (the snackbar "Próximo: Dia 3, Pernas 1"); null when unknown. */
+  async function nextOf(memberId: string, workoutId: string | null): Promise<FinishResult['next']> {
+    if (!workoutId) return null;
+    try {
+      const view = await get<PlanView>('GetWorkoutPlan', { memberId });
+      if (view.next?.workoutId === workoutId) return { position: view.next.position ?? null, workoutName: view.next.workoutName };
+      const index = view.active?.cycle?.findIndex((d) => d.workoutId === workoutId) ?? -1;
+      const workout = await get<{ name: string }>('GetWorkout', { workoutId });
+      return { position: index >= 0 ? index + 1 : null, workoutName: workout.name };
+    } catch {
+      return null;
+    }
+  }
+
   const remember = (s: ActiveSession, extra: Partial<DeviceState> = {}) =>
     writeDevice(s.sessionId, { revision: s.revision, ...(s.current !== undefined ? { current: s.current } : {}), rest: s.rest ?? null, swapped: s.exercises.map((e) => e.swappedFrom ?? null), ...extra });
 
@@ -176,18 +190,23 @@ export function createHttpSessionGateway(http: HttpClient, household: HttpHouseh
       return null;
     },
     async startSession(memberId, workoutId, sessionId) {
-      await send('StartWorkoutSession', { memberId, sessionId, workoutId, startedAt: new Date().toISOString() });
+      // The result is `{ sessionId, revision, exercises }` (x-result of CMD-StartWorkoutSession); the revision starts the draft.
+      const started = await send<{ revision?: number }>('StartWorkoutSession', { memberId, sessionId, workoutId, startedAt: new Date().toISOString() });
       const { session } = await get<{ session: WireSession | null }>('GetActiveWorkoutSession', { memberId });
       if (!session) throw Object.assign(new Error('session_not_started'), { status: 409 });
-      const s = await toSession(session);
+      const read = await toSession(session);
+      const s = started.result?.revision !== undefined ? { ...read, revision: started.result.revision } : read;
       remember(s);
       return s;
     },
     async logSet(session, exercise, set) {
       const v = session.exercises[exercise]?.sets[set];
-      if (!v) return;
-      await send('LogWorkoutSet', { sessionId: session.sessionId, exerciseIndex: exercise, setIndex: set, ...v, ...(v.completedAt ? { completedAt: v.completedAt } : {}) });
-      remember(session);
+      if (!v) return session;
+      // The result is `{ revision, restSeconds }` (x-result of CMD-LogWorkoutSet): the next draft follows that revision.
+      const r = await send<{ revision?: number }>('LogWorkoutSet', { sessionId: session.sessionId, exerciseIndex: exercise, setIndex: set, ...v, ...(v.completedAt ? { completedAt: v.completedAt } : {}) });
+      const logged = r.result?.revision !== undefined ? { ...session, revision: r.result.revision } : session;
+      remember(logged);
+      return logged;
     },
     async saveDraft(session) {
       const next = { ...session, revision: session.revision + 1 };
@@ -210,9 +229,10 @@ export function createHttpSessionGateway(http: HttpClient, household: HttpHouseh
         recordedBy: options.recordedBy,
       };
       try {
-        const r = await send<{ next?: FinishResult['next'] }>('FinishWorkoutSession', body);
+        // The result names the next workout by id (`nextWorkoutId`, x-result of CMD-FinishWorkoutSession).
+        const r = await send<{ nextWorkoutId?: string | null }>('FinishWorkoutSession', body);
         writeDevice(session.sessionId, null);
-        return { next: r.result?.next ?? r.next ?? null, offline: false };
+        return { next: await nextOf(session.memberId, r.result?.nextWorkoutId ?? null), offline: false };
       } catch (e) {
         if (!isOffline(e)) throw e;
         remember(session, { unsynced: { ...session, unsynced: true } });

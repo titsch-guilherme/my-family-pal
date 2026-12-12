@@ -7,8 +7,8 @@ rf: RF-SAU-EXERCICIO-006
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 28e43acfaddc0336
-atualizado: 2026-12-11
+base: 6c5a42319330b476
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-EXERCICIO-006 · web-app — Recordes pessoais por exercício
@@ -55,7 +55,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
 | [BibliotecaExercicios](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/README.md) | `lista`, `filtro`, `trocar`, `vazio`, `criar`, `detalhe`, `historico` | compact, medium, expanded, large | [BibliotecaExercicios.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/BibliotecaExercicios/BibliotecaExercicios.dc.html) | 3-aprovado |
-| [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde` | compact, medium, expanded, large | [ResumoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html) | 3-aprovado |
+| [ResumoTreino](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/README.md) | `resumo`, `incompleto`, `descartar`, `salvo`, `semRede`, `semRecorde`, `livre` | compact, medium, expanded, large | [ResumoTreino.dc.html](../../../../05-design/telas/3-aprovado/saude-e-exercicios/ResumoTreino/ResumoTreino.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -89,13 +89,13 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | BibliotecaExercicios | `mfp-banner` | `info` | `Banner` | ✓ |
 | BibliotecaExercicios | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `Button` | ✓ |
 | BibliotecaExercicios | `mfp-card` | — | `Card` | ✓ |
-| BibliotecaExercicios | `mfp-chip` | — | `Chip` | falta |
+| BibliotecaExercicios | `mfp-chip` | — | `Chip` | ✓ |
 | BibliotecaExercicios | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | BibliotecaExercicios | `mfp-field` | `leading` | `Field` | ✓ |
 | BibliotecaExercicios | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | BibliotecaExercicios | `mfp-list-item` | — | `ListItem` | ✓ |
-| BibliotecaExercicios | `mfp-muscle-legend` | — | `MuscleLegend` | falta |
-| BibliotecaExercicios | `mfp-muscle-map` | — | `MuscleMap` | falta |
+| BibliotecaExercicios | `mfp-muscle-legend` | — | `MuscleLegend` | ✓ |
+| BibliotecaExercicios | `mfp-muscle-map` | — | `MuscleMap` | ✓ |
 | BibliotecaExercicios | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | BibliotecaExercicios | `mfp-segmented` | — | `Segmented` | falta |
 | BibliotecaExercicios | `mfp-tab-bar` | — | `TabBar` | ✓ |
@@ -108,20 +108,20 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ResumoTreino | `mfp-dialog` | — | `Dialog` | ✓ |
 | ResumoTreino | `mfp-field` | — | `Field` | ✓ |
 | ResumoTreino | `mfp-icon-button` | `lg`, `outline` | `IconButton` | ✓ |
-| ResumoTreino | `mfp-muscle-legend` | — | `MuscleLegend` | falta |
-| ResumoTreino | `mfp-muscle-map` | — | `MuscleMap` | falta |
+| ResumoTreino | `mfp-muscle-legend` | — | `MuscleLegend` | ✓ |
+| ResumoTreino | `mfp-muscle-map` | — | `MuscleMap` | ✓ |
 | ResumoTreino | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
-| ResumoTreino | `mfp-set-row` | — | `SetRow` | falta |
+| ResumoTreino | `mfp-set-row` | — | `SetRow` | ✓ |
 | ResumoTreino | `mfp-snackbar` | — | `Snackbar` | ✓ |
 | ResumoTreino | `mfp-stat` | `accent` | `Stat` | falta |
-| ResumoTreino | `mfp-stat-group` | — | `StatGroup` | falta |
+| ResumoTreino | `mfp-stat-group` | — | `StatGroup` | ✓ |
 | ResumoTreino | `mfp-top-bar` | — | `TopBar` | ✓ |
 
 Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
 **Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
 
-- BibliotecaExercicios: `.bl-chips`: gap 8px · padding-bottom 2px
+- BibliotecaExercicios: `.bl-chips`: gap 8px · min-width 0 · max-width 100% · padding-bottom 2px
 - BibliotecaExercicios: `.bl-art`: width 48px · height 48px · border-radius 12px
 - BibliotecaExercicios: `.bl-art svg`: width 26px · height 26px
 - BibliotecaExercicios: `.bl-check`: width 22px · height 22px
@@ -165,6 +165,9 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-025** (2026-12-12): Módulo 03, textos e estados: (a) o termo é "exercício da família": RF-SAU-EXERCICIO-001 e -004 trocam "personalizado" e a BibliotecaExercicios ganha "Duplicar como exercício da família" no menu do exercício do catálogo (muda RF, com reaprovação e `validacao.py impacto` se houver registro); (b) TreinosPlano ganha o e…
+- **DEC-044** (2026-12-12): Sugestões de troca seguem a RN-SAU-TREINO-014 literalmente: mais músculos primários em comum, depois mesmo equipamento, depois nome; excluem o próprio exercício e os que já estão no treino
+- **DEC-045** (2026-12-12): O cabeçalho do resumo do treino usa a data longa da plataforma ("terça-feira, 8 de dezembro"), sem texto do catálogo
+- **DEC-046** (2026-12-12): Salvar treino livre como novo pede o nome, preenchido com "Treino livre"; o checkbox começa desmarcado
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -213,8 +216,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/commands/DeleteWorkoutSession.v1.json` | `fb318efc16e94d88` |
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSession.v1.json` | `5e8f97860c1993ca` |
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `8e39c5b81c4f221a` |
-| Tela | `saude-e-exercicios/BibliotecaExercicios` | `226358cf93760add` |
-| Tela | `saude-e-exercicios/ResumoTreino` | `80f302004947ae8d` |
+| Tela | `saude-e-exercicios/BibliotecaExercicios` | `2d2bab5f3b7bbd04` |
+| Tela | `saude-e-exercicios/ResumoTreino` | `25922a8176211719` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -227,9 +230,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MuscleMap` | `e811b723aa42df93` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -246,3 +249,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `saude-e-exercicios/BibliotecaExercicios` (226358cf→2d2bab5f); Tela `saude-e-exercicios/ResumoTreino` (80f30200→25922a81) |

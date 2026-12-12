@@ -41,7 +41,7 @@
 .mfp-sx--still .mfp-rest-timer__fill, .mfp-sx--still .mfp-rest-timer * { transition: none !important; animation: none !important; }
 @media (min-width: 600px) { .mfp-sx-dock { justify-content: flex-end; } .mfp-sx-dock .mfp-button { flex: none; min-width: 280px; } }
 @media (min-width: 840px) {
-  .mfp-sx-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--mfp-space-6); align-items: start; }
+  .mfp-sx-wrap:has(> .mfp-sx-side) { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--mfp-space-6); align-items: start; }
   .mfp-sx-side { display: block; position: sticky; top: 0; }
 }
 

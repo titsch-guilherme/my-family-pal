@@ -12,6 +12,7 @@
       "EVT-GoalCreated",
       "EVT-ProgressRecorded"
     ],
+    "aggregateId": "goalId",
     "requirements": [
       "RF-SAU-OBJETIVO-002",
       "RF-SAU-OBJETIVO-007"
@@ -99,5 +100,34 @@
     "unit",
     "initialValue",
     "targetValue"
-  ]
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "goalId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Objetivo criado; o mesmo valor de `aggregateId` (DEC-050)."
+      },
+      "initialEntryId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Registro inicial (o valor atual informado, na data de hoje)."
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "active"
+        ]
+      }
+    },
+    "required": [
+      "goalId",
+      "initialEntryId",
+      "status"
+    ]
+  }
 }

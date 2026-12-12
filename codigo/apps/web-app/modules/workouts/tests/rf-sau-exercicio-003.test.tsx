@@ -12,7 +12,7 @@ describe('RF-SAU-EXERCICIO-003', () => {
     const fake = await renderWorkouts('/workouts/exercises/new?add=w-legs-1&day=3&name=Subida%20no%20caixote%20com%20mochila', { variant: 'criar' });
     expect(((await name()) as HTMLInputElement).value).toBe('Subida no caixote com mochila');
     fireEvent.click(screen.getByRole('button', { name: 'Quadríceps' }));
-    fireEvent.click(screen.getByRole('radio', { name: 'Carga e repetições' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Como registrar' }), { target: { value: 'weight_reps' } });
     fireEvent.click(await button('Salvar e adicionar'));
     await waitFor(() => {
       const created = fake.state.library.family.find((e) => e.name === 'Subida no caixote com mochila');
@@ -34,7 +34,7 @@ describe('RF-SAU-EXERCICIO-003', () => {
   it('[RF-SAU-EXERCICIO-003] C03 Sem grupo muscular', async () => {
     const fake = await renderWorkouts('/workouts/exercises/new', { variant: 'criar' });
     fireEvent.change(await name(), { target: { value: 'Prancha com toque no ombro' } });
-    fireEvent.click(screen.getByRole('radio', { name: 'Só repetições' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Como registrar' }), { target: { value: 'reps' } });
     fireEvent.click(await button('Salvar'));
     await waitFor(() => expect(fake.state.library.family.find((e) => e.name === 'Prancha com toque no ombro')?.primaryMuscles).toEqual([]));
     void within;

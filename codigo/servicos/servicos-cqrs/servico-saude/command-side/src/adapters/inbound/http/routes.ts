@@ -25,14 +25,22 @@ import UpdateWorkoutSession from '@mfp/contracts/health/commands/UpdateWorkoutSe
 import UpdateWorkoutSessionDraft from '@mfp/contracts/health/commands/UpdateWorkoutSessionDraft.v1.json' with { type: 'json' };
 import { registerCommand, type CommandContext, type CommandOutput, type ServiceApp } from '@mfp/service-kit';
 import type { CommandEnvelope, CommandHandlers } from '../../../application/commands.ts';
+import type { Locale } from '../../../domain/catalogs.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 import { checkMultipleOf, routeSchema } from './contract-schema.ts';
 
-const envelope = ({ actor, ctx, idempotency }: CommandContext<unknown>): CommandEnvelope => ({
+/** Language of the names in an answer: `Accept-Language` (en → en-US, otherwise pt-BR), as in the query side. */
+export const localeOf = (header: string | string[] | undefined): Locale => {
+  const value = (Array.isArray(header) ? header[0] : header) ?? '';
+  return value.trim().toLowerCase().startsWith('en') ? 'en-US' : 'pt-BR';
+};
+
+const envelope = ({ actor, ctx, idempotency, request }: CommandContext<unknown>): CommandEnvelope => ({
   actor,
   correlationId: ctx.correlationId,
   traceparent: ctx.traceparent,
   idempotency,
+  locale: localeOf(request.headers['accept-language']),
 });
 
 type Handler = (envelope: CommandEnvelope, body: never) => Promise<CommandOutput>;

@@ -181,7 +181,15 @@ export interface Goal extends DocBase<'GOAL'> {
   readonly createdBy: string;
   readonly createdAt: string;
   readonly updatedAt: string;
+  /**
+   * Last change of state (complete, archive, reactivate); the creation instant while the state never changed. Absent in
+   * goals written before DEC-050: read as `createdAt` (`statusChangedAtOf`).
+   */
+  readonly statusChangedAt?: string;
 }
+
+/** Instant of the goal's last change of state (DEC-050): `createdAt` for goals written before the field existed. */
+export const statusChangedAtOf = (goal: Goal): string => goal.statusChangedAt ?? goal.createdAt;
 
 export type EntrySource = 'manual' | 'assessment' | 'estimated_from_skinfolds' | 'goal_initial';
 

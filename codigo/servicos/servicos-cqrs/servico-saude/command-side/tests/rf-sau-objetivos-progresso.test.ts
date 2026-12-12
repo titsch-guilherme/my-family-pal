@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BodyAssessment, Goal, ProgressEntry } from '../src/domain/model.ts';
-import { PEOPLE, THEO, makeHarness, type Harness, type Persona } from './helpers.ts';
+import { PEOPLE, START, THEO, makeHarness, type Harness, type Persona } from './helpers.ts';
 
 const weightGoal = (h: Harness, memberId = 'guilherme', who: Persona = PEOPLE.guilherme, initialValue = 86, targetValue = 78) =>
   h.ok<{ goalId: string; initialEntryId: string }>(who, 'CreateGoal', {
@@ -13,12 +13,15 @@ const weightGoal = (h: Harness, memberId = 'guilherme', who: Persona = PEOPLE.gu
   });
 
 const record = (h: Harness, value: number, extra: object = {}, memberId = 'guilherme', who: Persona = PEOPLE.guilherme) =>
-  h.ok<{ entryId: string; goalIds: string[]; reachedGoalIds: string[]; suggestCreateGoal: boolean; recordedBy: string }>(who, 'RecordProgress', {
+  h.ok<{ entryId: string; goalIds: string[]; reachedGoalIds: string[]; suggestCreateGoal: boolean }>(who, 'RecordProgress', {
     memberId,
     measureId: 'body-weight',
     value,
     ...extra,
   });
+
+/** `data` of the last event of a type in the outbox. */
+const eventData = (h: Harness, type: string) => h.repo.outbox.filter((e) => e.type === `mfp.health.${type}.v1`).at(-1)?.data;
 
 const entries = (h: Harness, memberId: string) =>
   [...h.repo.docs.values()].filter((d): d is ProgressEntry => d.kind === 'ENTRY' && d.memberId === memberId);
@@ -30,6 +33,19 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     expect(h.doc<Goal>('GOAL', goalId)).toMatchObject({ type: 'body_weight', measureId: 'body-weight', unit: 'kg', initialValue: 86, targetValue: 78, status: 'active', deadline: '2027-06-30', title: null });
     expect(h.doc<ProgressEntry>('ENTRY', initialEntryId)).toMatchObject({ value: 86, date: '2026-12-08', source: 'goal_initial', goalIds: [goalId] });
     expect(h.events()).toEqual(['ProgressRecorded', 'GoalCreated']);
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C01 Objetivo de peso: a resposta traz aggregateId = goalId, também na repetição (DEC-050)', async () => {
+    const h = await makeHarness();
+    const body = { memberId: 'guilherme', type: 'body_weight', unit: 'kg', initialValue: 86, targetValue: 78, deadline: '2027-06-30' };
+    const reply = await h.send<{ goalId: string; initialEntryId: string; status: string }>(PEOPLE.guilherme, 'CreateGoal', body, 'create-goal-0001');
+    expect(reply.status).toBe(200);
+    expect(reply.body).toMatchObject({ status: 'completed', aggregateId: reply.body.result.goalId, result: { status: 'active' } });
+    expect(h.doc<Goal>('GOAL', reply.body.aggregateId as string)).toMatchObject({ status: 'active' });
+    // Reenvio com a mesma Idempotency-Key: o mesmo objetivo, nada novo.
+    const again = await h.send(PEOPLE.guilherme, 'CreateGoal', body, 'create-goal-0001');
+    expect(again.body).toEqual(reply.body);
+    expect([...h.repo.docs.values()].filter((d) => d.kind === 'GOAL')).toHaveLength(1);
   });
 
   it('[RF-SAU-OBJETIVO-002] C02 Medida corporal', async () => {
@@ -56,6 +72,16 @@ describe('RF-SAU-OBJETIVO-002 Criar objetivo', () => {
     const h = await makeHarness();
     await weightGoal(h, 'lia', PEOPLE.lia, 40, 42);
     expect(await h.refused(PEOPLE.lia, 'CreateGoal', { memberId: 'marina', type: 'body_weight', unit: 'kg', initialValue: 60, targetValue: 58 }, 403)).toBe('dependent-own-data-only');
+  });
+
+  it('[RF-SAU-OBJETIVO-002] C01 Objetivo de peso: instantes de criação e de estado (DEC-050)', async () => {
+    const h = await makeHarness();
+    const { goalId, initialEntryId } = await weightGoal(h);
+    const now = START.toISOString();
+    expect(h.doc<Goal>('GOAL', goalId)).toMatchObject({ createdAt: now, statusChangedAt: now });
+    expect(h.doc<ProgressEntry>('ENTRY', initialEntryId)).toMatchObject({ createdAt: now, editedAt: null });
+    expect(eventData(h, 'GoalCreated')).toMatchObject({ goalId, createdAt: now });
+    expect(eventData(h, 'ProgressRecorded')).toMatchObject({ entryId: initialEntryId, createdAt: now });
   });
 
   it('prazo no passado é recusado', async () => {
@@ -109,6 +135,19 @@ describe('RF-SAU-OBJETIVO-005 Concluir, arquivar e reativar', () => {
     expect((await record(h, 83)).goalIds).toEqual([]);
   });
 
+  it('[RF-SAU-OBJETIVO-005] C02 Arquivar: statusChangedAt marca a mudança de estado; editar o alvo não o move (DEC-050)', async () => {
+    const h = await makeHarness();
+    const { goalId } = await weightGoal(h);
+    h.clock.current = new Date('2026-12-09T09:30:00.000Z');
+    await h.ok(PEOPLE.guilherme, 'UpdateGoal', { goalId, status: 'archived' });
+    expect(h.doc<Goal>('GOAL', goalId)).toMatchObject({ createdAt: START.toISOString(), statusChangedAt: '2026-12-09T09:30:00.000Z' });
+    expect(eventData(h, 'GoalUpdated')).toMatchObject({ status: 'archived', statusChangedAt: '2026-12-09T09:30:00.000Z' });
+    h.clock.current = new Date('2026-12-10T10:00:00.000Z');
+    await h.ok(PEOPLE.guilherme, 'UpdateGoal', { goalId, title: 'Peso de verão' });
+    expect(h.doc<Goal>('GOAL', goalId)).toMatchObject({ statusChangedAt: '2026-12-09T09:30:00.000Z', updatedAt: '2026-12-10T10:00:00.000Z' });
+    expect(eventData(h, 'GoalUpdated')).toMatchObject({ statusChangedAt: '2026-12-09T09:30:00.000Z' });
+  });
+
   it('[RF-SAU-OBJETIVO-005] C03 Reativar', async () => {
     const h = await makeHarness();
     const { goalId } = await weightGoal(h);
@@ -125,8 +164,9 @@ describe('RF-SAU-OBJETIVO-006 Excluir objetivo', () => {
   it('[RF-SAU-OBJETIVO-006] C01 Objetivo sem registros além do inicial', async () => {
     const h = await makeHarness();
     const { goalId, initialEntryId } = await weightGoal(h);
-    const result = await h.ok<{ deletedEntryCount: number; confirmation: string }>(PEOPLE.guilherme, 'DeleteGoal', { goalId });
-    expect(result).toMatchObject({ deletedEntryCount: 1, confirmation: 'simple' });
+    // Só o registro inicial: confirmação simples, decidida no cliente antes de enviar (GetGoal.entryCount = 1).
+    await h.ok(PEOPLE.guilherme, 'DeleteGoal', { goalId });
+    expect(h.lastEvent()?.data).toMatchObject({ deletedEntryCount: 1 });
     expect(h.doc('GOAL', goalId)).toBeUndefined();
     expect(h.doc('ENTRY', initialEntryId)).toBeUndefined();
   });
@@ -135,8 +175,8 @@ describe('RF-SAU-OBJETIVO-006 Excluir objetivo', () => {
     const h = await makeHarness();
     const { goalId } = await weightGoal(h);
     for (let i = 0; i < 11; i += 1) await record(h, 85 - i * 0.3, { date: `2026-11-${String(10 + i).padStart(2, '0')}` });
-    const result = await h.ok<{ deletedEntryCount: number; confirmation: string }>(PEOPLE.guilherme, 'DeleteGoal', { goalId });
-    expect(result).toMatchObject({ deletedEntryCount: 12, confirmation: 'reinforced' });
+    // Com histórico: confirmação reforçada, decidida no cliente antes de enviar (GetGoal.entryCount > 1).
+    await h.ok(PEOPLE.guilherme, 'DeleteGoal', { goalId });
     expect(entries(h, 'guilherme')).toHaveLength(0);
     expect(h.lastEvent()?.data).toMatchObject({ deletedEntryCount: 12 });
   });
@@ -222,6 +262,22 @@ describe('RF-SAU-PROGRESSO-003 Corrigir registro', () => {
     expect(h.events().at(-1)).toBe('ProgressEntryUpdated');
   });
 
+  it('[RF-SAU-PROGRESSO-003] C01 Correção mantém o instante de criação e guarda o da edição (RN-SAU-PROGRESSO-006)', async () => {
+    const h = await makeHarness();
+    const { entryId } = await record(h, 28.4);
+    const createdAt = START.toISOString();
+    h.clock.current = new Date('2026-12-09T07:42:00.000Z');
+    await h.ok(PEOPLE.marina, 'UpdateProgressEntry', { entryId, value: 82.4, date: '2026-12-07' });
+    expect(h.doc<ProgressEntry>('ENTRY', entryId)).toMatchObject({
+      date: '2026-12-07',
+      createdBy: 'guilherme',
+      createdAt,
+      editedBy: 'marina',
+      editedAt: '2026-12-09T07:42:00.000Z',
+    });
+    expect(eventData(h, 'ProgressEntryUpdated')).toEqual({ entryId, memberId: 'guilherme', editedBy: 'marina', createdAt, editedAt: '2026-12-09T07:42:00.000Z' });
+  });
+
   it('[RF-SAU-PROGRESSO-003] C02 Dependente com conta vinculada', async () => {
     const h = await makeHarness();
     const { entryId } = await record(h, 40.2, {}, 'lia', PEOPLE.lia);
@@ -280,9 +336,16 @@ describe('RF-SAU-PROGRESSO-005 Registro sem objetivo', () => {
 describe('RF-SAU-PROGRESSO-006 Quem registra', () => {
   it('[RF-SAU-PROGRESSO-006] C01 Responsável registra', async () => {
     const h = await makeHarness();
-    const { entryId, recordedBy } = await record(h, 54.2, {}, THEO, PEOPLE.guilherme);
-    expect(recordedBy).toBe('guilherme');
+    const { entryId } = await record(h, 54.2, {}, THEO, PEOPLE.guilherme);
     expect(h.doc<ProgressEntry>('ENTRY', entryId)).toMatchObject({ memberId: THEO, createdBy: 'guilherme' });
+  });
+
+  it('[RF-SAU-PROGRESSO-006] C01 Responsável registra: autor e instante de criação em UTC (DEC-050)', async () => {
+    const h = await makeHarness();
+    h.clock.current = new Date('2026-12-01T07:42:00.000Z');
+    const { entryId } = await record(h, 54.2, {}, THEO, PEOPLE.guilherme);
+    expect(h.doc<ProgressEntry>('ENTRY', entryId)).toMatchObject({ createdBy: 'guilherme', createdAt: '2026-12-01T07:42:00.000Z', editedBy: null, editedAt: null });
+    expect(eventData(h, 'ProgressRecorded')).toMatchObject({ entryId, recordedBy: 'guilherme', createdAt: '2026-12-01T07:42:00.000Z' });
   });
 
   it('[RF-SAU-PROGRESSO-006] C02 Dependente com conta registra o próprio', async () => {
@@ -311,7 +374,7 @@ const JP3 = [
 ];
 
 const assess = (h: Harness, body: object, memberId = 'guilherme', who: Persona = PEOPLE.guilherme) =>
-  h.ok<{ assessmentId: string; entryIds: string[]; hasEstimate: boolean; estimatedBodyFatPercent: number | null; reachedGoalIds: string[] }>(who, 'RecordBodyAssessment', {
+  h.ok<{ entryIds: string[]; estimatedBodyFatPercent: number | null; reachedGoalIds: string[] }>(who, 'RecordBodyAssessment', {
     memberId,
     assessmentId: 'A-1',
     date: '2026-12-08',
@@ -392,16 +455,28 @@ describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada', () => {
   it('[RF-SAU-PROGRESSO-008] C01 Estimativa a partir de 3 dobras', async () => {
     const h = await makeHarness();
     const result = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 30 } });
-    expect(result).toMatchObject({ hasEstimate: true, estimatedBodyFatPercent: 14.9 });
+    expect(result).toMatchObject({ estimatedBodyFatPercent: 14.9 });
+    expect(h.doc<BodyAssessment>('ASSESSMENT', 'A-1')?.hasEstimate).toBe(true);
     const estimate = entries(h, 'guilherme').find((e) => e.measureId === 'body-fat-percentage');
     expect(estimate).toMatchObject({ value: 14.9, unit: 'percent', source: 'estimated_from_skinfolds', assessmentId: 'A-1' });
+  });
+
+  it('[RF-SAU-PROGRESSO-008] C01 Estimativa a partir de 3 dobras: reenvio da mesma avaliação devolve a mesma resposta', async () => {
+    const h = await makeHarness();
+    const body = { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 30 } };
+    const first = await assess(h, body);
+    // Reenvio offline com outra chave de idempotência: o service responde pelo que já salvou, no formato do contrato.
+    const again = await assess(h, body);
+    expect(again).toEqual(first);
+    expect(again.estimatedBodyFatPercent).toBe(14.9);
   });
 
   it('[RF-SAU-PROGRESSO-008] C02 Falta sexo ou idade', async () => {
     const h = await makeHarness();
     // Sem sexo e idade (perguntados só para o cálculo), as dobras são salvas e não há estimativa.
     const result = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3 });
-    expect(result).toMatchObject({ hasEstimate: false, estimatedBodyFatPercent: null });
+    expect(result).toMatchObject({ estimatedBodyFatPercent: null });
+    expect(h.doc<BodyAssessment>('ASSESSMENT', 'A-1')?.hasEstimate).toBe(false);
     // Idade e sexo não ficam guardados no service.
     await assess(h, { assessmentId: 'A-2', protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 30 } });
     expect(JSON.stringify([...h.repo.docs.values()])).not.toMatch(/ageYears|"sex"/);
@@ -410,7 +485,8 @@ describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada', () => {
   it('[RF-SAU-PROGRESSO-008] C03 Dependente', async () => {
     const h = await makeHarness();
     const result = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 18 } }, THEO);
-    expect(result).toMatchObject({ hasEstimate: false, estimatedBodyFatPercent: null });
+    expect(result).toMatchObject({ estimatedBodyFatPercent: null });
+    expect(h.doc<BodyAssessment>('ASSESSMENT', 'A-1')?.hasEstimate).toBe(false);
     expect(result.entryIds).toHaveLength(3);
   });
 

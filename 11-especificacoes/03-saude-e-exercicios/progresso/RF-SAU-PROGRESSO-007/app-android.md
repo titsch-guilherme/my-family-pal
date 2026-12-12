@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-007
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: e0396e5309f080c2
-atualizado: 2026-12-11
+base: 4549ddc652e0d191
+atualizado: 2026-12-12
 ---
 
 # RF-SAU-PROGRESSO-007 · app-android — Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências)
@@ -28,7 +28,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | AvaliacaoCorporal |
 | Componentes do design system em `3-aprovado` | ✅ | 11 componentes |
-| Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 
 **Pronta.**
 
@@ -45,6 +45,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|---|
 | `CMD-DeleteBodyAssessment` | envia (`POST`, com `Idempotency-Key` por tentativa) | [DeleteBodyAssessment.v1.json](../../../../codigo/contratos/health/commands/DeleteBodyAssessment.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md) |
 | `CMD-RecordBodyAssessment` | envia (`POST`, com `Idempotency-Key` por tentativa) | [RecordBodyAssessment.v1.json](../../../../codigo/contratos/health/commands/RecordBodyAssessment.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md) |
+| `QRY-ListBodyAssessments` | consulta (`GET`); respeita a consistência eventual | [ListBodyAssessments.v1.json](../../../../codigo/contratos/health/queries/ListBodyAssessments.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md) |
 
 Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `:core:contracts`.
 
@@ -76,14 +77,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 |---|---|---|---|---|
 | AvaliacaoCorporal | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | AvaliacaoCorporal | `mfp-banner` | `info` | `MfpBanner` | ✓ |
-| AvaliacaoCorporal | `mfp-button` | `danger`, `lg`, `primary`, `text` | `MfpButton` | ✓ |
+| AvaliacaoCorporal | `mfp-button` | `danger`, `lg`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
 | AvaliacaoCorporal | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
+| AvaliacaoCorporal | `mfp-chip` | — | `MfpChip` | ✓ |
 | AvaliacaoCorporal | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | AvaliacaoCorporal | `mfp-field` | `error`, `unit` | `MfpField` | ✓ |
 | AvaliacaoCorporal | `mfp-icon-button` | `lg`, `outline` | `MfpIconButton` | ✓ |
 | AvaliacaoCorporal | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | AvaliacaoCorporal | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| AvaliacaoCorporal | `mfp-segmented` | — | `MfpSegmented` | falta |
+| AvaliacaoCorporal | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | AvaliacaoCorporal | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
 | AvaliacaoCorporal | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
 
@@ -177,12 +179,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Protocolo incompleto` | `f92ab62209fd1aa6` |
 | RN | `RN-SAU-PROGRESSO-009` | `718226291a59527b` |
 | Contrato | `codigo/contratos/health/commands/DeleteBodyAssessment.v1.json` | `3febaf51ca51c685` |
-| Contrato | `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` | `bfe5ef464cfacee1` |
+| Contrato | `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` | `29744d436887f98b` |
 | Contrato | `codigo/contratos/health/events/BodyAssessmentDeleted.v1.json` | `e18dd00549e5be63` |
 | Contrato | `codigo/contratos/health/events/BodyAssessmentRecorded.v1.json` | `39a1a95a1525c1fc` |
 | Contrato | `codigo/contratos/health/events/ProgressEntryDeleted.v1.json` | `c5af4842a4038dda` |
-| Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `5c9f532199fe69b5` |
-| Tela | `saude-e-exercicios/AvaliacaoCorporal` | `66468fd73c503bc3` |
+| Contrato | `codigo/contratos/health/events/ProgressRecorded.v1.json` | `3d9d807a59a6b766` |
+| Contrato | `codigo/contratos/health/queries/ListBodyAssessments.v1.json` | `2f1e69fa93017c72` |
+| Tela | `saude-e-exercicios/AvaliacaoCorporal` | `0cb9dd1787c029a4` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -190,7 +193,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -207,3 +210,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Contrato `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` (bfe5ef46→be690fc3); Contrato `codigo/contratos/health/events/ProgressRecorded.v1.json` (5c9f5321→3d9d807a); Contrato `codigo/contratos/health/queries/ListBodyAssessments.v1.json` (novo); Tela `saude-e-exercicios/AvaliacaoCorporal` (66468fd7→0cb9dd17) |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` (be690fc3→29744d43) |

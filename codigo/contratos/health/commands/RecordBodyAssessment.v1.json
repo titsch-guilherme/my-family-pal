@@ -12,6 +12,7 @@
       "EVT-BodyAssessmentRecorded",
       "EVT-ProgressRecorded"
     ],
+    "aggregateId": "assessmentId",
     "requirements": [
       "RF-SAU-PROGRESSO-007",
       "RF-SAU-PROGRESSO-008"
@@ -149,11 +150,23 @@
           "null"
         ],
         "description": "Gordura estimada (Jackson e Pollock + Siri), 0,1%; null fora de 3/7 dobras ou para dependente."
+      },
+      "reachedGoalIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "minItems": 0,
+        "description": "Objetivos cujo alvo o novo valor atingiu: o app avisa e oferece concluir (RN-SAU-OBJETIVO-005)."
       }
     },
     "required": [
       "entryIds",
-      "estimatedBodyFatPercent"
+      "estimatedBodyFatPercent",
+      "reachedGoalIds"
     ]
   }
 }
