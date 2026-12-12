@@ -84,7 +84,10 @@ class ExerciseUseCases(private val exercises: ExerciseRepository, private val me
         val viewer = members.viewer().orFail { return it }
         val current = exercises.get(exerciseId).orFail { return it }
         if (!canEdit(viewer, current)) return MfpResult.Failure(MfpError.Forbidden(BASE_READ_ONLY))
-        return exercises.deleteCustom(exerciseId)
+        // DeleteCustomExercise answers with the envelope only (DEC-050): the count comes from the query before.
+        val using = exercises.workoutsUsing(exerciseId).orFail { return it }
+        exercises.deleteCustom(exerciseId).orFail { return it }
+        return MfpResult.Success(using)
     }
 
     /** Base exercises are read-only; adults edit any family one, a dependent only the ones they created. */

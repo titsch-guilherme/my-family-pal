@@ -21,8 +21,8 @@ interface ExerciseRepository {
 
     suspend fun updateCustom(exerciseId: String, draft: ExerciseDraft): MfpResult<Exercise>
 
-    /** Removes it from every workout that uses it; returns how many workouts lost it (RN-SAU-EXERCICIO-005). */
-    suspend fun deleteCustom(exerciseId: String): MfpResult<Int>
+    /** Removes it from every workout that uses it (RN-SAU-EXERCICIO-005). The command answers with the envelope only (DEC-050). */
+    suspend fun deleteCustom(exerciseId: String): MfpResult<Unit>
 
     /** How many workouts of the family use the exercise (the warning before deleting). */
     suspend fun workoutsUsing(exerciseId: String): MfpResult<Int>
@@ -44,8 +44,8 @@ interface WorkoutRepository {
 
     suspend fun savePlan(plan: WorkoutPlan): MfpResult<WorkoutPlan>
 
-    /** Independent copy of a workout or of the whole plan for another member (RN-SAU-TREINO-016); returns the new id. */
-    suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<String>
+    /** Independent copy of a workout or of the whole plan for another member (RN-SAU-TREINO-016). */
+    suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult>
 }
 
 enum class CopyScope { Workout, Plan }
@@ -72,3 +72,9 @@ interface ActiveSessionProbe {
     /** "Descartar e começar outra" (RN-SAU-EXECUCAO-001): the open session is discarded before the new one starts. */
     suspend fun discard(sessionId: String): MfpResult<Unit>
 }
+
+/**
+ * CopyWorkout's answer (DEC-050): `aggregateId` is the copy (the workout, or the plan when the scope is the plan),
+ * with every workout created and the plan created, if any.
+ */
+data class CopyResult(val aggregateId: String, val workoutIds: List<String>, val planId: String?)

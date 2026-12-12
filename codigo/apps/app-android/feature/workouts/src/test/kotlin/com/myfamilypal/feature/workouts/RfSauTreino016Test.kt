@@ -46,7 +46,7 @@ class RfSauTreino016Test {
     @Test
     fun `(RF-SAU-TREINO-016) C02 Copiar para um dependente`() = runTest {
         val world = HealthWorld()
-        val id = world.workouts.copy(CopyScope.Workout, "w-legs1", THEO).ok()
+        val id = world.workouts.copy(CopyScope.Workout, "w-legs1", THEO).ok().aggregateId
         val copy = world.workout(id)
         assertEquals(THEO, copy.memberId)
         assertTrue(copy.exercises.flatMap { it.sets }.all { it.loadKg == null }, "blank loads")
@@ -55,7 +55,7 @@ class RfSauTreino016Test {
     @Test
     fun `(RF-SAU-TREINO-016) C03 Copia independente`() = runTest {
         val world = HealthWorld()
-        val id = world.workouts.copy(CopyScope.Workout, "w-legs1", MARINA).ok()
+        val id = world.workouts.copy(CopyScope.Workout, "w-legs1", MARINA).ok().aggregateId
         val before = world.workout(id)
         val e = world.workout("w-legs1").exercises.first()
         world.workouts.updateSets("w-legs1", e.id, e.sets.map { it.copy(loadKg = 100.0) }, e.restSeconds).ok()

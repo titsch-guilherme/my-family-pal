@@ -4,6 +4,7 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.workouts.domain.ActiveSessionInfo
 import com.myfamilypal.feature.workouts.domain.ActiveSessionProbe
+import com.myfamilypal.feature.workouts.domain.CopyResult
 import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.Exercise
@@ -183,12 +184,11 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
             workouts.replaceAll { _, w -> w.copy(exercises = w.exercises.map { if (it.exerciseId == exerciseId) it.copy(name = draft.name, equipment = draft.equipment, logType = draft.logType, primaryMuscles = draft.primaryMuscles) else it }) }
             return MfpResult.Success(family[i])
         }
-        override suspend fun deleteCustom(exerciseId: String): MfpResult<Int> {
+        override suspend fun deleteCustom(exerciseId: String): MfpResult<Unit> {
             if (family.none { it.id == exerciseId }) return MfpResult.Failure(MfpError.NotFound())
-            val using = workoutsUsingNow(exerciseId)
             family.removeAll { it.id == exerciseId }
             workouts.replaceAll { _, w -> w.copy(exercises = w.exercises.filterNot { it.exerciseId == exerciseId }) }
-            return MfpResult.Success(using)
+            return MfpResult.Success(Unit)
         }
         override suspend fun workoutsUsing(exerciseId: String) = MfpResult.Success(workoutsUsingNow(exerciseId))
     }
@@ -212,7 +212,7 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
             plans[plan.memberId] = plan
             return MfpResult.Success(plan)
         }
-        override suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<String> {
+        override suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult> {
             val target = members.firstOrNull { it.id == targetMemberId } ?: return MfpResult.Failure(MfpError.NotFound())
             fun copyWorkout(id: String): String {
                 val w = workouts.getValue(id)
@@ -221,7 +221,7 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
                 return copy.id
             }
             return when (scope) {
-                CopyScope.Workout -> if (workouts.containsKey(sourceId)) MfpResult.Success(copyWorkout(sourceId)) else MfpResult.Failure(MfpError.NotFound())
+                CopyScope.Workout -> if (workouts.containsKey(sourceId)) copyWorkout(sourceId).let { MfpResult.Success(CopyResult(it, listOf(it), null)) } else MfpResult.Failure(MfpError.NotFound())
                 CopyScope.Plan -> {
                     val plan = plans.values.firstOrNull { it.id == sourceId } ?: return MfpResult.Failure(MfpError.NotFound())
                     val ids = (plan.cycle.filterNotNull() + plan.weekly.values.filterNotNull()).distinct().associateWith(::copyWorkout)
@@ -229,7 +229,7 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
                     // "Montado por": the member the plan comes from. The target's active plan is kept as an inactive one (only the copy is active here).
                     val copy = Plans.copyFor(plan, newId("p"), targetMemberId, ids, builtBy = author)
                     plans[targetMemberId] = copy
-                    MfpResult.Success(copy.id)
+                    MfpResult.Success(CopyResult(copy.id, ids.values.toList(), copy.id))
                 }
             }
         }

@@ -5,6 +5,7 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.workouts.domain.ActiveSessionInfo
 import com.myfamilypal.feature.workouts.domain.ActiveSessionProbe
+import com.myfamilypal.feature.workouts.domain.CopyResult
 import com.myfamilypal.feature.workouts.domain.CopyScope
 import com.myfamilypal.feature.workouts.domain.Exercise
 import com.myfamilypal.feature.workouts.domain.ExerciseRepository
@@ -165,7 +166,7 @@ class WorkoutUseCases(
         return edit(workoutId) { list -> list + chosen.map { Workouts.newExercise(ids.newId(), it) } }
     }
 
-    suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<String> {
+    suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult> {
         val viewer = members.viewer().orFail { return it }
         if (!HealthAccess.canManage(viewer, targetMemberId)) return MfpResult.Failure(MfpError.Forbidden(ExerciseUseCases.FORBIDDEN))
         return workouts.copy(scope, sourceId, targetMemberId)
