@@ -7,6 +7,7 @@ import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseCreateRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseHistoryRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseLibraryRoute
+import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsRoute
 import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
@@ -60,5 +61,6 @@ object WorkoutsModule {
         scope.entry<MfpRoute.ExerciseDetail> { ExerciseDetailRoute(it) }
         scope.entry<MfpRoute.ExerciseHistory> { ExerciseHistoryRoute(it) }
         scope.entry<MfpRoute.ExerciseCreate> { ExerciseCreateRoute(it) }
+        scope.entry<MfpRoute.WorkoutEdit> { WorkoutEditRoute(it) }
     }
 }

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.workouts.application.CopySource
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
 import com.myfamilypal.feature.workouts.application.WorkoutUseCases
 import com.myfamilypal.feature.workouts.application.WorkoutsOverview
@@ -31,7 +32,15 @@ sealed interface PlanOverlay {
     data class Sets(val exerciseId: String, val loads: List<String>, val reps: List<String>, val rest: String, val applyToNext: Boolean = false, val current: Int = 0) : PlanOverlay
     data class Swap(val exerciseId: String, val suggestions: List<Exercise>) : PlanOverlay
     data object PlanMenu : PlanOverlay
-    data class Copy(val targetId: String?) : PlanOverlay
+    /** Copy of the plan, or of one workout when [workoutId] is given ("Copiar para…" of the workout actions). */
+    data class Copy(val targetId: String?, val workoutId: String? = null) : PlanOverlay
+    /** "Ações do treino": edit, copy or delete the workout of the day (RF-SAU-TREINO-004/-005/-016). */
+    data class WorkoutActions(val workoutId: String) : PlanOverlay
+    data class DeleteWorkout(val workoutId: String) : PlanOverlay
+    /** "Criar plano": its name and model (RF-SAU-TREINO-006/-010). */
+    data class CreatePlan(val name: String = "", val weekly: Boolean = false) : PlanOverlay
+    /** "Copiar de alguém da família": the plans of the other adults (RF-SAU-TREINO-016). */
+    data class CopyFrom(val sources: List<CopySource>) : PlanOverlay
     data class Conflict(val session: ActiveSessionInfo, val workoutId: String) : PlanOverlay
 }
 
@@ -90,11 +99,76 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     fun selectMember(id: String) = load(id)
     fun showDay(show: Boolean) = edit { it.copy(dayTab = show) }
     fun openDay(position: Int) = edit { it.copy(dayPosition = position, dayTab = true) }
+    /** The day the detail tab shows, without leaving the overview. */
+    fun focusDay(position: Int) = edit { it.copy(dayPosition = position) }
     fun close() = edit { it.copy(overlay = null) }
     fun openActions(exerciseId: String) = edit { it.copy(overlay = PlanOverlay.Actions(exerciseId)) }
     fun openPlanMenu() = edit { it.copy(overlay = PlanOverlay.PlanMenu) }
     fun openCopy() = edit { it.copy(overlay = PlanOverlay.Copy(it.overview.copyTargets.firstOrNull()?.id)) }
     fun chooseCopyTarget(id: String) = edit { s -> (s.overlay as? PlanOverlay.Copy)?.let { s.copy(overlay = it.copy(targetId = id)) } ?: s }
+
+    // -------------------------------------------------------------------------------------------- the workout of the day
+
+    fun openWorkoutActions() = edit { s -> s.day?.let { s.copy(overlay = PlanOverlay.WorkoutActions(it.id)) } ?: s }
+
+    /** "Editar treino": its own screen (name, exercises, delete). */
+    fun editWorkout() {
+        val id = (ui?.overlay as? PlanOverlay.WorkoutActions)?.workoutId ?: ui?.day?.id ?: return
+        edit { it.copy(overlay = null) }
+        effects.trySend(HealthEffect.Navigate(MfpRoute.WorkoutEdit(id)))
+    }
+
+    fun copyWorkout() = edit { s ->
+        val id = (s.overlay as? PlanOverlay.WorkoutActions)?.workoutId ?: return@edit s
+        s.copy(overlay = PlanOverlay.Copy(s.overview.copyTargets.firstOrNull()?.id, workoutId = id))
+    }
+
+    fun askDeleteWorkout() = edit { s -> ((s.overlay as? PlanOverlay.WorkoutActions)?.workoutId ?: s.day?.id)?.let { s.copy(overlay = PlanOverlay.DeleteWorkout(it)) } ?: s }
+
+    /** Deletes the workout; it leaves the plan and the sessions stay (RF-SAU-TREINO-005). */
+    fun deleteWorkout() {
+        val o = ui?.overlay as? PlanOverlay.DeleteWorkout ?: return
+        viewModelScope.launch {
+            if (workouts.delete(o.workoutId) is MfpResult.Success) {
+                edit { it.copy(overlay = null, dayPosition = it.overview.nextPosition, dayTab = false) }
+                refresh()
+            }
+        }
+    }
+
+    // -------------------------------------------------------------------------------------------- new plan (empty state)
+
+    fun openCreatePlan() = edit { it.copy(overlay = PlanOverlay.CreatePlan()) }
+    fun setPlanName(text: String) = edit { s -> (s.overlay as? PlanOverlay.CreatePlan)?.let { s.copy(overlay = it.copy(name = text)) } ?: s }
+    fun setPlanWeekly(weekly: Boolean) = edit { s -> (s.overlay as? PlanOverlay.CreatePlan)?.let { s.copy(overlay = it.copy(weekly = weekly)) } ?: s }
+
+    /** "Salvar": the plan gets its first workout from the library (RF-SAU-TREINO-003/-010). */
+    fun savePlan() {
+        val s = ui ?: return
+        val o = s.overlay as? PlanOverlay.CreatePlan ?: return
+        if (o.name.isBlank()) return
+        edit { it.copy(overlay = null) }
+        effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseLibrary(mode = MODE_PLAN, memberId = s.overview.member.id, planName = o.name.trim(), planWeekly = o.weekly)))
+    }
+
+    fun openCopyFrom() {
+        val s = ui ?: return
+        viewModelScope.launch {
+            val list = (workouts.copySources(s.overview.member.id) as? MfpResult.Success)?.value.orEmpty()
+            edit { it.copy(overlay = PlanOverlay.CopyFrom(list)) }
+        }
+    }
+
+    /** Copies the chosen plan as the member's active plan, independent from now on (RF-SAU-TREINO-016). */
+    fun copyFrom(planId: String) {
+        val s = ui ?: return
+        viewModelScope.launch {
+            if (workouts.copy(CopyScope.Plan, planId, s.overview.member.id) is MfpResult.Success) {
+                edit { it.copy(overlay = null) }
+                refresh(keepView = false)
+            }
+        }
+    }
 
     // -------------------------------------------------------------------------------------------- targets (RF-SAU-TREINO-011/-015)
 
@@ -215,12 +289,6 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     /** Empty state: "Novo treino" and "Criar plano" pick the exercises of the first workout in the library. */
     fun newWorkout(asPlan: Boolean) { ui?.let { effects.trySend(HealthEffect.Navigate(MfpRoute.ExerciseLibrary(mode = if (asPlan) MODE_PLAN else "pick", memberId = it.overview.member.id))) } }
 
-    /** "Copiar de alguém da família": shows the first other member with workouts, whose plan can be copied from there. */
-    fun copyFromFamily() {
-        val s = ui ?: return
-        s.overview.members.firstOrNull { it.id != s.overview.member.id }?.let { selectMember(it.id) }
-    }
-
     fun freeWorkout() { ui?.let { effects.trySend(HealthEffect.Navigate(MfpRoute.WorkoutSession(memberId = it.overview.member.id, free = true))) } }
 
     fun continueSession() {
@@ -256,10 +324,10 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
     fun copy() {
         val s = ui ?: return
         val o = s.overlay as? PlanOverlay.Copy ?: return
-        val plan = s.overview.plan ?: return
+        val (scope, source) = if (o.workoutId != null) CopyScope.Workout to o.workoutId else CopyScope.Plan to (s.overview.plan?.id ?: return)
         val target = s.overview.copyTargets.firstOrNull { it.id == o.targetId } ?: return
         viewModelScope.launch {
-            if (workouts.copy(CopyScope.Plan, plan.id, target.id) is MfpResult.Success) {
+            if (workouts.copy(scope, source, target.id) is MfpResult.Success) {
                 edit { it.copy(overlay = null) }
                 notices.send(PlanNotice.Copied(target.name))
             }

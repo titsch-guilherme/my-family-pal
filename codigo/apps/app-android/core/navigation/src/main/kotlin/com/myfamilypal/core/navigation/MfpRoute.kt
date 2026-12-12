@@ -38,12 +38,23 @@ sealed interface MfpRoute : NavKey {
     /**
      * Telas de detalhe de Saúde (módulo 03). `memberId` nulo = o próprio membro; com o id de um dependente ou de outro
      * adulto, a tela é a daquele membro (RN-SAU-TREINO-002). `mode` da biblioteca: `browse`, `pick` (escolher para um
-     * treino) ou `swap` (trocar um exercício do treino), com o treino e o exercício de origem.
+     * treino) ou `swap` (trocar um exercício do treino), com o treino e o exercício de origem; `plan` (o primeiro treino
+     * de um plano novo, com o nome e o modelo do diálogo "Criar plano").
      */
-    @Serializable data class ExerciseLibrary(val mode: String = "browse", val workoutId: String? = null, val workoutExerciseId: String? = null, val memberId: String? = null) : MfpRoute
+    @Serializable data class ExerciseLibrary(
+        val mode: String = "browse",
+        val workoutId: String? = null,
+        val workoutExerciseId: String? = null,
+        val memberId: String? = null,
+        val planName: String? = null,
+        val planWeekly: Boolean = false,
+    ) : MfpRoute
     @Serializable data class ExerciseDetail(val exerciseId: String, val memberId: String? = null) : MfpRoute
     @Serializable data class ExerciseHistory(val exerciseId: String, val memberId: String? = null) : MfpRoute
     @Serializable data class ExerciseCreate(val name: String? = null, val copyOf: String? = null, val workoutId: String? = null) : MfpRoute
+
+    /** Editar treino (RF-SAU-TREINO-004/-005): nome, exercícios e excluir. */
+    @Serializable data class WorkoutEdit(val workoutId: String) : MfpRoute
 
     /** Execução guiada (RF-SAU-EXECUCAO-*): `workoutId` nulo = treino livre ou a sessão aberta. */
     @Serializable data class WorkoutSession(val workoutId: String? = null, val memberId: String? = null, val free: Boolean = false) : MfpRoute

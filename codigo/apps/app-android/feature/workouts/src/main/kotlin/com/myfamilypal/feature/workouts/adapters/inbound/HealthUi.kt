@@ -278,6 +278,8 @@ internal fun HealthFrame(
     maxWidth: Dp = 720.dp,
     scroll: Boolean = true,
     scrim: Boolean = false,
+    /** TreinosPlano: the snackbar sits above the dock instead of over it (copiado, removido). */
+    snackbarAboveDock: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -299,7 +301,10 @@ internal fun HealthFrame(
         },
         // With a dock, the snackbar shows over it (as in the prototypes) instead of pushing above it.
         bottomBar = {
-            if (dock != null) Box {
+            if (dock != null && snackbarAboveDock) Column {
+                if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.padding(bottom = 4.dp))
+                dock()
+            } else if (dock != null) Box {
                 dock()
                 if (snackbar != null) MfpSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
             }

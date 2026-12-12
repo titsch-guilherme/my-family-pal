@@ -121,16 +121,23 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
     val ui = (state as? Load.Ready)?.value
     val o = ui?.overview
     val wide = LocalConfiguration.current.screenWidthDp >= 840
-    val dependent = o?.member?.takeIf { it.dependent }
+    // Another member's workouts (a dependent or another adult): "Saúde · Theo".
+    val other = o?.member?.takeIf { it.id != o.viewer.memberId }
+    val weekly = o?.plan?.model == PlanModel.Weekly
     HealthFrame(
         title = stringResource(R.string.nav_workouts_section),
-        overline = if (dependent != null) stringResource(R.string.health_overline_member, dependent.name) else stringResource(R.string.workouts_title),
+        overline = if (other != null) stringResource(R.string.health_overline_member, other.name) else stringResource(R.string.workouts_title),
         back = false,
         snackbar = snackbar,
-        scrim = ui?.overlay.let { it is PlanOverlay.Actions || it is PlanOverlay.Sets || it is PlanOverlay.Swap || it is PlanOverlay.PlanMenu },
+        snackbarAboveDock = true,
+        scrim = ui?.overlay.let { it is PlanOverlay.Actions || it is PlanOverlay.Sets || it is PlanOverlay.Swap || it is PlanOverlay.PlanMenu || it is PlanOverlay.WorkoutActions || it is PlanOverlay.CopyFrom },
         actions = { MfpIconButton(MfpHealthGlyphs.Search, stringResource(R.string.workouts_library_label), viewModel::library) },
         dock = if (ui != null && o != null && !o.empty && o.activeSession == null && ui.overlay == null && o.nextDay?.workout != null) ({
-            val text = if (ui.dayTab && !wide) stringResource(R.string.workouts_start_this) else stringResource(R.string.workouts_start_day, stringResource(R.string.workouts_day_n, (o.nextPosition ?: 0) + 1))
+            val text = when {
+                ui.dayTab && !wide -> stringResource(R.string.workouts_start_this)
+                weekly -> stringResource(R.string.workouts_start)
+                else -> stringResource(R.string.workouts_start_day, stringResource(R.string.workouts_day_n, (o.nextPosition ?: 0) + 1))
+            }
             MfpActionDock(withTabBar = true) {
                 MfpButton(text, { if (ui.dayTab && !wide) viewModel.start() else viewModel.start(o.nextDay?.workout?.id) }, large = true)
             }
@@ -188,8 +195,8 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
             module = MfpModule.Saude,
             actions = {
                 MfpButton(stringResource(R.string.workouts_new_workout), { vm.newWorkout(asPlan = false) }, modifier = Modifier.fillMaxWidth())
-                MfpButton(stringResource(R.string.workouts_create_plan), { vm.newWorkout(asPlan = true) }, style = MfpButtonStyle.Outline, modifier = Modifier.fillMaxWidth())
-                MfpButton(stringResource(R.string.workouts_copy_from_family), vm::copyFromFamily, style = MfpButtonStyle.Text, modifier = Modifier.fillMaxWidth())
+                MfpButton(stringResource(R.string.workouts_create_plan), vm::openCreatePlan, style = MfpButtonStyle.Outline, modifier = Modifier.fillMaxWidth())
+                MfpButton(stringResource(R.string.workouts_copy_from_family), vm::openCopyFrom, style = MfpButtonStyle.Text, modifier = Modifier.fillMaxWidth())
                 MfpButton(stringResource(R.string.workouts_free_workout), vm::freeWorkout, style = MfpButtonStyle.Text, modifier = Modifier.fillMaxWidth())
             },
         )
@@ -204,8 +211,14 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
         }
     } else {
         val day = ui.day
+        val weekday = o.days.getOrNull(ui.dayPosition ?: -1)?.weekday
+        val dayLabel = when {
+            day == null -> stringResource(R.string.workouts_day_detail)
+            weekday != null -> stringResource(R.string.health_join_dot, weekdayShort(weekday), day.name)
+            else -> stringResource(R.string.workouts_day_tab, ui.dayNumber ?: 0, day.name)
+        }
         MfpSegmented(
-            listOf(stringResource(R.string.workouts_tab_overview), if (day != null) stringResource(R.string.workouts_day_tab, ui.dayNumber ?: 0, day.name) else stringResource(R.string.workouts_day_detail)),
+            listOf(stringResource(R.string.workouts_tab_overview), dayLabel),
             if (ui.dayTab) 1 else 0,
             { vm.showDay(it == 1) },
             label = stringResource(R.string.workouts_plan_view),
@@ -218,21 +231,50 @@ private fun ColumnScope.PlanBody(ui: PlanUi, vm: WorkoutsPlanViewModel, wide: Bo
 private fun planMeta(o: WorkoutsOverview): String {
     val plan = o.plan ?: return ""
     val model = stringResource(if (plan.model == PlanModel.Cycle) R.string.workouts_plan_by_structure else R.string.workouts_plan_by_weekday)
+    if (plan.model == PlanModel.Weekly) {
+        // "Por dia da semana · 3 treinos · próximo: amanhã 18:00" (RF-SAU-TREINO-006).
+        val n = plan.weekly.values.count { it != null }
+        val wText = if (n == 1) stringResource(R.string.workouts_count_workouts_one, n) else stringResource(R.string.workouts_count_workouts, n)
+        return listOfNotNull(model, wText, nextWhen(o)?.let { stringResource(R.string.workouts_next_ref, it) }).joinToString(DOT)
+    }
     val workouts = plan.cycle.count { it != null }
     val rests = plan.cycle.size - workouts
     val wText = if (workouts == 1) stringResource(R.string.workouts_count_workouts_one, workouts) else stringResource(R.string.workouts_count_workouts, workouts)
     val rText = if (rests == 1) stringResource(R.string.workouts_count_rests_one, rests) else stringResource(R.string.workouts_count_rests, rests)
     val builtBy = plan.builtBy?.takeIf { it != o.member.name }
+    val next = o.nextDay?.workout?.let { stringResource(R.string.workouts_next_ref, stringResource(R.string.workouts_day_with_name, (o.nextPosition ?: 0) + 1, it.name)) }
     val parts = if (builtBy != null) {
-        listOf(model, stringResource(R.string.workouts_workouts_and_rests, wText, rText), stringResource(R.string.workouts_built_by, builtBy))
+        listOfNotNull(model, stringResource(R.string.workouts_workouts_and_rests, wText, rText), stringResource(R.string.workouts_built_by, builtBy), next)
     } else {
-        listOfNotNull(
-            model,
-            stringResource(R.string.workouts_cycle_summary, plan.cycle.size, wText, rText),
-            o.nextDay?.workout?.let { stringResource(R.string.workouts_next_ref, stringResource(R.string.workouts_day_with_name, it.let { _ -> (o.nextPosition ?: 0) + 1 }, it.name)) },
-        )
+        listOfNotNull(model, stringResource(R.string.workouts_cycle_summary, plan.cycle.size, wText, rText), next)
     }
     return parts.joinToString(DOT)
+}
+
+/** When the next workout of a weekly plan is: "amanhã 18:00", "hoje 18:00" or "Sex 18:00". */
+@Composable
+private fun nextWhen(o: WorkoutsOverview): String? {
+    val date = o.nextDate ?: return null
+    val time = o.nextDay?.time?.let { "%d:%02d".format(it.hour, it.minute) }.orEmpty()
+    val inDays = java.time.temporal.ChronoUnit.DAYS.between(o.today, date)
+    return when (inDays) {
+        1L -> stringResource(R.string.workouts_tomorrow_at, time).trim()
+        else -> listOf(weekdayShort(date.dayOfWeek), time).filter { it.isNotEmpty() }.joinToString(" ")
+    }
+}
+
+/** "Seg", "Ter"… in the app language (the locale's short weekday, without the abbreviation dot). */
+@Composable
+internal fun weekdayShort(d: java.time.DayOfWeek): String {
+    val locale = appLocale()
+    return d.getDisplayName(java.time.format.TextStyle.SHORT, locale).removeSuffix(".").replaceFirstChar { it.titlecase(locale) }
+}
+
+@Composable
+private fun weekdayLong(d: java.time.DayOfWeek): String {
+    val locale = appLocale()
+    // "Terça", as the prototype writes it (the pt-BR name without "-feira").
+    return d.getDisplayName(java.time.format.TextStyle.FULL, locale).substringBefore('-').replaceFirstChar { it.titlecase(locale) }
 }
 
 /** tp-plan: the active plan in `module-saude-bg`, glyph tile, Fraunces name, meta and the plan actions. */
@@ -279,13 +321,44 @@ private fun OngoingBanner(title: String, body: String, action: String, onAction:
 
 @Composable
 private fun Overview(o: WorkoutsOverview, ui: PlanUi, vm: WorkoutsPlanViewModel) {
-    Text(stringResource(R.string.workouts_plan_hint), style = body14(), color = MfpTheme.colors.textSecondary)
+    if (o.plan?.model == PlanModel.Weekly) {
+        WeekStrip(o)
+        val next = o.nextDay?.workout
+        val whenText = nextWhen(o)
+        if (next != null && whenText != null) {
+            Text(stringResource(R.string.health_join_dot, stringResource(R.string.workouts_next_workout, whenText), next.name), style = body14(), color = MfpTheme.colors.textPrimary)
+        }
+    } else {
+        Text(stringResource(R.string.workouts_plan_hint), style = body14(), color = MfpTheme.colors.textSecondary)
+    }
     Column(Modifier.semantics { contentDescription = "" }, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         o.days.forEach { d -> DayRow(d, o, ui.vocabulary.let { it }, onOpen = { vm.openDay(d.position) }) }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         MfpButton(stringResource(R.string.workouts_add_workout), { vm.newWorkout(asPlan = false) }, style = MfpButtonStyle.Outline, icon = MfpGlyphs.Add)
         MfpButton(stringResource(R.string.workouts_add_rest), vm::addRest, style = MfpButtonStyle.Text)
+    }
+}
+
+/** tp-week: the seven weekdays, each with the workout's short label (the first word of its name) or "–" for a rest. */
+@Composable
+private fun WeekStrip(o: WorkoutsOverview) {
+    val c = MfpTheme.colors
+    val label = stringResource(R.string.workouts_week_label)
+    Row(Modifier.fillMaxWidth().semantics { contentDescription = label }, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        o.days.forEach { d ->
+            val w = d.workout
+            val shape = RoundedCornerShape(12.dp)
+            Column(
+                Modifier.weight(1f).heightIn(min = 56.dp).then(if (w != null) Modifier.background(c.moduleSaudeBg, shape) else Modifier.dashed(c.borderStrong, 12.dp, 1.dp)).padding(vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                val fg = if (w != null) c.moduleSaudeFg else c.textSecondary
+                Text(d.weekday?.let { weekdayShort(it) }.orEmpty(), color = fg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium))
+                Text(w?.name?.substringBefore(' ') ?: "–", color = fg, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 18.sp, lineHeight = 21.6.sp))
+            }
+        }
     }
 }
 
@@ -313,11 +386,16 @@ private fun DayRow(d: PlanDay, o: WorkoutsOverview, vocabulary: com.myfamilypal.
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(WorkoutGlyphs.Handle, contentDescription = null, tint = c.textSecondary.copy(alpha = .6f), modifier = Modifier.size(20.dp))
-        DayNumber(d.position + 1, rest)
+        val weekday = d.weekday
+        if (weekday != null) WeekdayTile(weekday, d.time, rest) else DayNumber(d.position + 1, rest)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(if (w != null) w.name else stringResource(R.string.workouts_rest), style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold), color = c.textPrimary)
             Text(
-                if (w != null) dayMeta(w, vocabulary) else stringResource(if (last) R.string.workouts_rest_suggested_cycle_end else R.string.workouts_rest_suggested_between),
+                when {
+                    w != null -> dayMeta(w, vocabulary)
+                    weekday != null -> weekdayLong(weekday)
+                    else -> stringResource(if (last) R.string.workouts_rest_suggested_cycle_end else R.string.workouts_rest_suggested_between)
+                },
                 style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 17.55.sp, fontWeight = FontWeight.Normal),
                 color = c.textSecondary,
             )
@@ -353,6 +431,21 @@ private fun DayNumber(n: Int, rest: Boolean = false) {
     }
 }
 
+/** Weekly plan: the weekday ("SEG") over the time ("18:00") in the 56 dp tile; a rest shows the weekday only. */
+@Composable
+private fun WeekdayTile(d: java.time.DayOfWeek, time: java.time.LocalTime?, rest: Boolean) {
+    val c = MfpTheme.colors
+    Column(
+        Modifier.size(56.dp).background(if (rest) c.bgSubtle else c.moduleSaudeBg, RoundedCornerShape(12.dp)),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        val fg = if (rest) c.textSecondary else c.moduleSaudeFg
+        Text(weekdayShort(d).uppercase(appLocale()), color = fg, style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.8.sp))
+        if (!rest && time != null) Text("%d:%02d".format(time.hour, time.minute), color = fg, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 16.sp, lineHeight = 20.sp))
+    }
+}
+
 private fun Modifier.dashed(color: Color, radius: Dp, width: Dp) = drawBehind {
     val s = width.toPx()
     drawRoundRect(color, Offset(s / 2, s / 2), Size(size.width - s, size.height - s), CornerRadius(radius.toPx(), radius.toPx()), style = Stroke(s, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx()))))
@@ -366,7 +459,8 @@ private fun DayDetail(ui: PlanUi, vm: WorkoutsPlanViewModel) {
     val day = ui.day ?: return
     var muscles by remember { mutableStateOf(false) }
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
-        DayNumber(ui.dayNumber ?: 1)
+        val weekday = ui.overview.days.getOrNull(ui.dayPosition ?: -1)
+        if (weekday?.weekday != null) WeekdayTile(weekday.weekday, weekday.time, rest = false) else DayNumber(ui.dayNumber ?: 1)
         Column(Modifier.weight(1f)) {
             Text(day.name, style = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp, lineHeight = 26.4.sp), modifier = Modifier.semantics { heading() })
             val n = day.exercises.size
@@ -376,7 +470,10 @@ private fun DayDetail(ui: PlanUi, vm: WorkoutsPlanViewModel) {
                 style = bodySm(), color = c.textSecondary, modifier = Modifier.padding(top = 2.dp),
             )
         }
-        MfpIconButton(WorkoutGlyphs.Body, stringResource(R.string.workouts_day_muscles), { muscles = true }, style = MfpIconButtonStyle.Outline)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MfpIconButton(WorkoutGlyphs.Body, stringResource(R.string.workouts_day_muscles), { muscles = true }, style = MfpIconButtonStyle.Outline)
+            MfpIconButton(WorkoutGlyphs.MoreHorizontal, stringResource(R.string.workouts_workout_actions), vm::openWorkoutActions, style = MfpIconButtonStyle.Outline)
+        }
     }
     Column(Modifier.semantics { contentDescription = "" }) {
         Workouts.blocks(day.exercises).forEach { block ->
@@ -439,6 +536,63 @@ private fun PlanOverlays(ui: PlanUi, vm: WorkoutsPlanViewModel) {
             ActionRow(WorkoutGlyphs.Swap, stringResource(R.string.workouts_copy_to), null, onClick = vm::openCopy)
         }
         is PlanOverlay.Copy -> CopyDialog(o, ui, vm)
+        is PlanOverlay.WorkoutActions -> PlanSheet(vm::close, ui.overview.workouts.firstOrNull { it.id == o.workoutId }?.name.orEmpty()) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextActionRow(stringResource(R.string.workouts_edit_workout), onClick = vm::editWorkout)
+                TextActionRow(stringResource(R.string.workouts_copy_to), onClick = vm::copyWorkout)
+                TextActionRow(stringResource(R.string.workouts_delete_workout), danger = true, onClick = vm::askDeleteWorkout)
+            }
+        }
+        is PlanOverlay.DeleteWorkout -> MfpDialog(
+            title = stringResource(R.string.workouts_delete_title, ui.overview.workouts.firstOrNull { it.id == o.workoutId }?.name.orEmpty()),
+            body = stringResource(R.string.workouts_delete_workout_body),
+            confirm = stringResource(R.string.common_delete),
+            dismiss = stringResource(R.string.common_cancel),
+            danger = true,
+            onConfirm = vm::deleteWorkout,
+            onDismiss = vm::close,
+        )
+        is PlanOverlay.CreatePlan -> MfpDialog(
+            title = stringResource(R.string.workouts_create_plan),
+            confirm = stringResource(R.string.common_save),
+            dismiss = stringResource(R.string.common_cancel),
+            onConfirm = vm::savePlan,
+            onDismiss = vm::close,
+            confirmEnabled = o.name.isNotBlank(),
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                MfpField(label = stringResource(R.string.common_name), value = o.name, onValueChange = vm::setPlanName, kind = MfpFieldKind.Text)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.workouts_plan_model), style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Bold), color = MfpTheme.colors.textPrimary)
+                    MfpSegmented(
+                        listOf(stringResource(R.string.workouts_plan_by_structure), stringResource(R.string.workouts_plan_by_weekday)),
+                        if (o.weekly) 1 else 0,
+                        { vm.setPlanWeekly(it == 1) },
+                        label = stringResource(R.string.workouts_plan_model),
+                    )
+                }
+            }
+        }
+        is PlanOverlay.CopyFrom -> PlanSheet(vm::close, stringResource(R.string.workouts_copy_from_family)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                o.sources.forEach { src ->
+                    val c = MfpTheme.colors
+                    val shape = RoundedCornerShape(16.dp)
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 64.dp).background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape)
+                            .clickable(role = Role.Button) { vm.copyFrom(src.plan.id) }.padding(horizontal = 15.dp, vertical = 11.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        com.myfamilypal.core.designsystem.components.MfpAvatar(src.member.name, tone = src.member.tone, size = com.myfamilypal.core.designsystem.components.MfpAvatarSize.Medium)
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(src.plan.name, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = c.textPrimary)
+                            Text(src.member.name, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+                        }
+                    }
+                }
+            }
+        }
         is PlanOverlay.Conflict -> {
             val a = o.session
             val time = "%d:%02d".format(a.startedAt.hour, a.startedAt.minute)
@@ -456,7 +610,7 @@ private fun PlanOverlays(ui: PlanUi, vm: WorkoutsPlanViewModel) {
 }
 
 /**
- * `mfp-sheet` as the prototypes draw it: 36 × 4 handle, H3 title with no close button, 16 dp gap, 20 dp sides
+ * `mfp-sheet` as the prototypes draw it: 36 × 4 handle, H3 title with the close button (DIV-031), 16 dp gap, 20 dp sides
  * ([inset] = 0 lets a set table run edge to edge, as `padding-inline: 0`).
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
@@ -472,9 +626,26 @@ private fun PlanSheet(onDismiss: () -> Unit, title: String, inset: Dp = 20.dp, c
         dragHandle = { Box(Modifier.padding(top = 12.dp).size(width = 36.dp, height = 4.dp).background(c.borderControl, CircleShape)) },
     ) {
         Column(Modifier.fillMaxWidth().padding(start = inset, end = inset, top = 12.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.padding(horizontal = 20.dp - inset).semantics { heading() })
+            Row(Modifier.padding(horizontal = 20.dp - inset), verticalAlignment = Alignment.CenterVertically) {
+                Text(title, style = MaterialTheme.typography.headlineSmall, color = c.textPrimary, modifier = Modifier.weight(1f).semantics { heading() })
+                MfpIconButton(MfpGlyphs.Close, stringResource(R.string.common_close), onDismiss)
+            }
             content()
         }
+    }
+}
+
+/** Row of the workout actions sheet: a bordered card with the title only; `danger` in red. */
+@Composable
+private fun TextActionRow(title: String, danger: Boolean = false, onClick: () -> Unit) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 64.dp).background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape)
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 27.dp, vertical = 11.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = if (danger) c.dangerFg else c.textPrimary)
     }
 }
 
@@ -620,9 +791,9 @@ private fun SwapSheet(e: WorkoutExercise, o: PlanOverlay.Swap, ui: PlanUi, vm: W
 @Composable
 private fun CopyDialog(o: PlanOverlay.Copy, ui: PlanUi, vm: WorkoutsPlanViewModel) {
     val c = MfpTheme.colors
-    val plan = ui.overview.plan ?: return
+    val name = o.workoutId?.let { id -> ui.overview.workouts.firstOrNull { it.id == id }?.name } ?: ui.overview.plan?.name ?: return
     MfpDialog(
-        title = stringResource(R.string.workouts_copy_title, plan.name),
+        title = stringResource(R.string.workouts_copy_title, name),
         body = stringResource(R.string.workouts_copy_body),
         confirm = stringResource(R.string.workouts_copy),
         dismiss = stringResource(R.string.common_cancel),
