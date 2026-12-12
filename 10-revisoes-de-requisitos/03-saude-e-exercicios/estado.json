@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-11T22:32:32",
+  "atualizado": "2026-12-11T22:36:38",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -2792,7 +2792,7 @@
     },
     {
       "data": "2026-12-11",
-      "gerado_em": "2026-12-11T22:32:32",
+      "gerado_em": "2026-12-11T22:36:38",
       "total_rf": 47,
       "prontos": 47,
       "percentual": 100.0,
