@@ -1,6 +1,8 @@
 import Foundation
 import MFPAuth
 import MFPNavigation
+import MFPNetworking
+import MFPStorage
 import Observation
 
 // Estado de tela (UDF) das telas de família. Cada ação devolve se deu certo; a tela decide fechar, navegar ou
@@ -31,6 +33,45 @@ public final class FamilyFlash {
     public init() {}
 }
 
+/// Último estado conhecido da família no aparelho (RF-APP-DADOS-001): a tela abre com ele e atualiza em seguida.
+struct FamilySnapshot: Codable, Sendable {
+    var data: FamilyData
+    var profiles: [String: MemberProfile]
+    /// Quando os dados vieram do servidor: a hora do aviso "Sem conexão, mostrando dados de {hora}".
+    var savedAt: Date
+}
+
+/// Dados e conexão das telas da família (00-compartilhado, RF-APP-DADOS-001 a -004; ADR-0042 e ADR-0038).
+@MainActor
+public final class FamilyDataEnvironment {
+    let connectivity: any ConnectivityMonitor
+    let cache: any CacheStore
+    let now: () -> Date
+    private static let key = "family.snapshot.v1"
+
+    public init(connectivity: any ConnectivityMonitor, cache: any CacheStore, now: @escaping () -> Date = Date.init) {
+        self.connectivity = connectivity; self.cache = cache; self.now = now
+    }
+
+    func read() async -> FamilySnapshot? {
+        guard let data = await cache.value(forKey: Self.key) else { return nil }
+        return try? JSONDecoder().decode(FamilySnapshot.self, from: data)
+    }
+
+    func write(_ data: FamilyData, profile: MemberProfile? = nil) async -> Date {
+        var profiles = await read()?.profiles ?? [:]
+        if let profile { profiles[profile.member.memberId] = profile }
+        let at = now()
+        if let json = try? JSONEncoder().encode(FamilySnapshot(data: data, profiles: profiles, savedAt: at)) {
+            await cache.set(json, forKey: Self.key)
+        }
+        return at
+    }
+}
+
+/// "14:32" no formato do aparelho.
+func dataTime(_ date: Date?) -> String { date.map { $0.formatted(date: .omitted, time: .shortened) } ?? "" }
+
 private func asFamilyError(_ error: Error) -> FamilyError { error as? FamilyError ?? FamilyError(.network) }
 
 /// Base: ocupado, erro da última ação e a execução de um command.
@@ -40,14 +81,48 @@ public class FamilyActionModel {
     public var actionError: FamilyError?
     let useCases: FamilyUseCases
     let flash: FamilyFlash
+    let env: FamilyDataEnvironment?
+    /// Atualização pedida pela pessoa em andamento (só o indicador discreto, APP-P-10).
+    public private(set) var refreshing = false
+    /// Hora dos dados na tela (RN-APP-DADOS-004).
+    public internal(set) var savedAt: Date?
+    /// Conta as atualizações pedidas que terminaram: a tela anuncia "Atualizado" (RF-APP-DADOS-002 C04).
+    public private(set) var refreshedCount = 0
 
-    init(useCases: FamilyUseCases, flash: FamilyFlash) { self.useCases = useCases; self.flash = flash }
+    init(useCases: FamilyUseCases, flash: FamilyFlash, env: FamilyDataEnvironment? = nil) {
+        self.useCases = useCases; self.flash = flash; self.env = env
+        // RF-APP-DADOS-003 C02: a conexão voltou → atualiza sozinha.
+        env?.connectivity.onReconnect { [weak self] in Task { await self?.refresh() } }
+    }
+
+    /// Há conexão (RF-APP-DADOS-003/-004); sem ambiente, sempre.
+    public var isOnline: Bool { env?.connectivity.isOnline ?? true }
+
+    /// "Sem conexão, mostrando dados de 14:32" com dados na tela e sem rede; `nil` com conexão.
+    public func offlineText(hasData: Bool) -> String? { !isOnline && hasData ? T.dataOfflineShowing(dataTime(savedAt)) : nil }
 
     func refresh() async {}
 
+    /// Puxar para atualizar (RF-APP-DADOS-002): uma de cada vez; sem conexão, avisa com a hora dos dados.
+    public func userRefresh() async {
+        guard isOnline else { flash.toast = T.dataOfflinePull(dataTime(savedAt)); return }
+        guard !refreshing else { return }
+        refreshing = true
+        defer { refreshing = false }
+        await refresh()
+        refreshedCount += 1
+    }
+
+    /// RF-APP-DADOS-004: ações que mudam dados da família exigem conexão; sem ela, avisa e nada é enfileirado.
+    @discardableResult
+    public func requireOnline() -> Bool {
+        if !isOnline { flash.toast = T.dataOfflineAction }
+        return isOnline
+    }
+
     /// Roda o command; sucesso → recarrega e devolve o valor; falha → `actionError` (se `handle` não tratar).
     func act<V>(_ block: () async throws -> V, handle: (FamilyError) -> Bool = { _ in false }) async -> V? {
-        guard !busy else { return nil }
+        guard !busy, requireOnline() else { return nil }
         busy = true
         actionError = nil
         defer { busy = false }
@@ -70,9 +145,21 @@ public final class FamilyListModel: FamilyActionModel {
     /// Conta sem família: a tela leva a "Criar sua família".
     public private(set) var noFamily = false
 
+    /// RF-APP-DADOS-001: abre com o que está guardado no aparelho e atualiza em seguida.
+    public func load() async {
+        if state.value == nil, let snap = await env?.read() {
+            state = .ready(snap.data)
+            savedAt = snap.savedAt
+        }
+        await refresh()
+    }
+
     override public func refresh() async {
         do {
-            if let data = try await useCases.loadFamily() { state = .ready(data) } else { noFamily = true }
+            if let data = try await useCases.loadFamily() {
+                state = .ready(data)
+                if let env { savedAt = await env.write(data) }
+            } else { noFamily = true }
         } catch {
             if state.value == nil { state = .failed(asFamilyError(error)) }
         }
@@ -102,10 +189,19 @@ public final class MemberModel: FamilyActionModel {
     public var needsReauth = false
     public var share: ShareRequest?
 
-    init(memberId: String, useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider) {
+    init(memberId: String, useCases: FamilyUseCases, flash: FamilyFlash, session: any SessionProvider, env: FamilyDataEnvironment? = nil) {
         self.memberId = memberId
         self.session = session
-        super.init(useCases: useCases, flash: flash)
+        super.init(useCases: useCases, flash: flash, env: env)
+    }
+
+    /// RF-APP-DADOS-001: o perfil guardado aparece na hora; a atualização vem em seguida.
+    public func load() async {
+        if state.value == nil, let snap = await env?.read(), let profile = snap.profiles[memberId] {
+            state = .ready(Content(data: snap.data, profile: profile))
+            savedAt = snap.savedAt
+        }
+        await refresh()
     }
 
     override public func refresh() async {
@@ -113,8 +209,11 @@ public final class MemberModel: FamilyActionModel {
             guard let data = try await useCases.loadFamily() else { noFamily = true; return }
             let profile = try await useCases.gateway.getMemberProfile(data.viewer.familyId, memberId: memberId)
             state = .ready(Content(data: data, profile: profile))
+            if let env { savedAt = await env.write(data, profile: profile) }
         } catch {
-            state = .failed(asFamilyError(error))
+            // Sem rede e com o perfil guardado na tela, ele continua (RF-APP-DADOS-003).
+            let e = asFamilyError(error)
+            if state.value == nil || e.kind != .network { state = .failed(e) }
         }
     }
 

@@ -1,7 +1,7 @@
 import Foundation
 
 /// Tudo o que as telas da família leem de uma vez.
-public struct FamilyData: Equatable, Sendable {
+public struct FamilyData: Equatable, Sendable, Codable {
     public let context: MyContext
     public let viewer: Viewer
     public let family: FamilySummary

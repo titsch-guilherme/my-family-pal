@@ -85,6 +85,10 @@ public actor FakeFamilyGateway: FamilyGateway {
 
     public func setCurrentUser(_ id: String) { currentUserId = id }
     public func setRecentSignIn(_ value: Bool) { recentSignIn = value }
+    /// Leituras da família (cada carga começa por `getMyContext`) e queda de rede simulada (RF-APP-DADOS, testes).
+    public private(set) var contextReads = 0
+    public var networkDown = false
+    public func setNetworkDown(_ value: Bool) { networkDown = value }
     public func member(_ id: String, in familyId: String = "f-1") -> Member? { families[familyId]?.members.first { $0.memberId == id } }
     public func familyId(ofUser id: String) -> String? { users[id]?.familyId }
     public func linkAccount(memberId: String, userId: String) {
@@ -152,6 +156,8 @@ public actor FakeFamilyGateway: FamilyGateway {
     // MARK: Queries
 
     public func getMyContext() async throws -> MyContext? {
+        contextReads += 1
+        if networkDown { throw FamilyError(.network) }
         guard let user = users[currentUserId] else { return nil }
         let f = user.familyId.flatMap { families[$0] }
         let m = f?.members.first { $0.userId == user.userId }

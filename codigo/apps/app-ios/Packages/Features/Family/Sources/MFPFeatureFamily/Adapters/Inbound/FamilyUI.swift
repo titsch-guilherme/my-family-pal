@@ -203,3 +203,35 @@ struct StatusBadge: View {
         else { MfpBadge(T.badgeActive, tone: .success) }
     }
 }
+
+/// Dados e conexão acima do conteúdo (protótipo DadosEConexao, RF-APP-DADOS-001 a -003): a faixa de 4 pt do indicador
+/// discreto enquanto atualiza, o aviso sem conexão com a hora dos dados e o anúncio "Atualizado" ao terminar.
+struct DataStatus: ViewModifier {
+    let model: FamilyActionModel
+    let hasData: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .safeAreaInset(edge: .top, spacing: 0) {
+                VStack(spacing: 0) {
+                    ZStack {
+                        if model.refreshing { MfpProgressBar(T.dataRefreshing, showLabel: false) }
+                    }
+                    .frame(height: 4)
+                    if let text = model.offlineText(hasData: hasData) {
+                        MfpBanner(text, tone: .warning, glyph: MfpGlyph.warning)
+                            .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
+                            .accessibilityIdentifier("mfp-offline-banner")
+                    }
+                }
+                .background(MfpColor.bgApp)
+            }
+            .onChange(of: model.refreshedCount) { _, _ in
+                AccessibilityNotification.Announcement(T.dataRefreshed).post()
+            }
+    }
+}
+
+extension View {
+    func dataStatus(_ model: FamilyActionModel, hasData: Bool) -> some View { modifier(DataStatus(model: model, hasData: hasData)) }
+}

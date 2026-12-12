@@ -46,18 +46,24 @@ final class AppDependencies {
 
     init(config: AppConfig, session inner: any SessionProvider, useFakes: Bool, persona: String = "admin", launchLink: URL? = nil) {
         let router = AppRouter()
-        let session = AppSession(inner: inner) { await router.sessionEnded() }
+        // Último estado de cada tela no aparelho (SwiftData, ADR-0038; RF-APP-DADOS-001); apagado ao sair da conta.
+        let cache: any CacheStore = (try? SwiftDataCacheStore.make()) ?? InMemoryCacheStore()
+        let session = AppSession(inner: inner) {
+            await cache.removeAll()
+            await router.sessionEnded()
+        }
         self.config = config
         self.session = session
         self.telemetry = NoopTelemetry()
-        self.cache = InMemoryCacheStore()
+        self.cache = cache
         self.router = router
         self.launchLink = launchLink
         self.apiClient = APIClient(baseURL: config.baseURL, middlewares: .standard(session: session))
 
         let environment = config.environment
+        let data = FamilyDataEnvironment(connectivity: SystemConnectivity(), cache: cache)
         account = useFakes ? .fake(session: session, environment: environment, persona: persona) : AccountModule(client: apiClient, session: session, environment: environment)
-        family = useFakes ? .fake(session: session, environment: environment, persona: persona) : FamilyModule(client: apiClient, session: session, environment: environment)
+        family = useFakes ? .fake(session: session, environment: environment, persona: persona, data: data) : FamilyModule(client: apiClient, session: session, environment: environment, data: data)
         home = HomeModule()
         foods = FoodsModule()
         recipes = RecipesModule()
