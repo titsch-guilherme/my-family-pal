@@ -139,7 +139,7 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             val wide = maxWidth >= 840.dp
             Column(
-                Modifier.widthIn(max = 720.dp + margin * 2).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = 24.dp),
+                Modifier.widthIn(max = 720.dp + margin * 2).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 4.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 if (ui.saved?.synced == false) {
@@ -173,7 +173,7 @@ private fun SummaryContent(ui: SummaryUi, vm: WorkoutSummaryViewModel) {
                         MfpCardTitle(stringResource(R.string.summary_muscles_worked))
                         val front = stringResource(R.string.health_map_front)
                         val back = stringResource(R.string.health_map_back)
-                        MfpMuscleMap(muscleMap(sum.primaryMuscles, sum.secondaryMuscles), front, back, front, back, Modifier.padding(top = 12.dp))
+                        MfpMuscleMap(muscleMap(sum.primaryMuscles, sum.secondaryMuscles), front, back, front, back, Modifier.padding(top = 4.dp))
                         MfpMuscleLegend(stringResource(R.string.health_muscle_primary), stringResource(R.string.health_muscle_secondary))
                     }
                 }

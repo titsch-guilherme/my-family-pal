@@ -37,8 +37,10 @@ class RfSauTreino006Test {
 
     @Test
     fun `(RF-SAU-TREINO-006) C04 Sem lembrete`() {
-        // No notification in this phase: the workouts module declares no notification permission, channel or worker.
-        val manifest = java.io.File("src/main/AndroidManifest.xml")
-        assertTrue(!manifest.exists() || "POST_NOTIFICATIONS" !in manifest.readText())
+        // No plan reminder: the only notifications of the module are the ones of a session in progress (ADR-0039,
+        // "Treino em andamento" and "Descanso do treino"); nothing schedules an alarm or runs at boot for the plan.
+        val manifest = java.io.File("src/main/AndroidManifest.xml").readText()
+        assertTrue(listOf("SCHEDULE_EXACT_ALARM", "USE_EXACT_ALARM", "RECEIVE_BOOT_COMPLETED").none { it in manifest })
+        assertTrue(com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts.CHANNEL_ONGOING.startsWith("workout_"))
     }
 }

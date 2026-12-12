@@ -387,7 +387,7 @@ private fun SetInput(cell: MfpSetCell) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(8.dp)
     val style = MaterialTheme.typography.bodyLarge.copy(fontSize = 20.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum", color = if (cell.placeholder) c.textSecondary else c.textPrimary)
-    val box = Modifier.fillMaxWidth().widthIn(max = 96.dp).heightIn(min = 40.dp).background(c.bgSurface, shape).border(1.5.dp, c.borderControl, shape)
+    val box = Modifier.widthIn(max = 96.dp).fillMaxWidth().heightIn(min = 40.dp).background(c.bgSurface, shape).border(1.5.dp, c.borderControl, shape)
     val change = cell.onValueChange
     if (change == null) {
         Box(box.padding(horizontal = 9.5.dp), contentAlignment = Alignment.CenterStart) { Text(cell.value, maxLines = 1, style = style) }

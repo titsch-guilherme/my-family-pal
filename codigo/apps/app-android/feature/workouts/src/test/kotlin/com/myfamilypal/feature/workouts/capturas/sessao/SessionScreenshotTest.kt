@@ -253,7 +253,8 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             SessionCase(listOf("RF-SAU-EXECUCAO-002"), "execucao-treino-peso-corporal", session {
                 val s = start(PULL1)
                 clock.advance(ELAPSED)
-                sets(s, 0, listOf(6 to null, 5 to null)).let { sessions.goTo(it, 0) }
+                val one = sessions.skipRest(sessions.log(sessions.goTo(s, 0), 0, 0))
+                sessions.skipRest(sessions.log(one, 0, 1))
             }),
             SessionCase(listOf("RF-SAU-EXECUCAO-004", "RF-SAU-TREINO-013"), "execucao-treino-superset", session {
                 var s = start(PULL1)

@@ -233,7 +233,7 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             val wide = maxWidth >= 840.dp
             Row(
-                Modifier.fillMaxHeight().widthIn(max = if (wide) 1104.dp else 720.dp).fillMaxWidth().padding(horizontal = if (wide) 24.dp else 0.dp),
+                Modifier.fillMaxHeight().widthIn(max = if (wide) 1104.dp else 720.dp).fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(24.dp),
             ) {
                 Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
@@ -277,7 +277,7 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
         )
     }
     // ex-head: the glyph on the module tile, the name and the meta.
-    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 18.dp), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(72.dp).background(c.moduleSaudeBg, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
             Icon(exerciseGlyph(e.item.equipment, e.item.logType), contentDescription = null, tint = c.moduleSaudeFg, modifier = Modifier.size(40.dp))
         }
@@ -286,7 +286,7 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
             Text(exerciseLine(e, ui.catalog?.vocabulary), color = c.textSecondary, style = bodySmall, modifier = Modifier.padding(top = 4.dp))
         }
     }
-    FlowRow(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = if (e.lastNote != null && !ui.context.guardian) 4.dp else 0.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         MfpChip(stringResource(R.string.session_rest_chip, clock(e.item.restSeconds)), icon = WorkoutGlyphs.Clock)
         MfpChip(stringResource(R.string.session_history), icon = SessionGlyphs.Chart, onClick = vm::openHistory)
         MfpChip(stringResource(R.string.health_note), icon = SessionGlyphs.Note, onClick = vm::openNote)
@@ -298,10 +298,10 @@ private fun ExerciseBlock(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSe
             bold(full, label),
             color = c.textSecondary,
             style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal),
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp).fillMaxWidth().background(c.bgSubtle, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 10.dp),
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp).fillMaxWidth().background(c.bgSubtle, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 7.dp),
         )
     }
-    SetTable(ui, e, vm)
+    SetTable(ui, e, vm, top = if (e.lastNote != null && !ui.context.guardian) 8.dp else 0.dp)
 }
 
 /** "Costas, peito · halteres em par · 1RM estimado da última vez: 19,5 kg". */
@@ -317,14 +317,14 @@ private fun exerciseLine(e: SessionExercise, v: ExerciseVocabulary?): String {
 }
 
 @Composable
-private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSessionViewModel) {
+private fun SetTable(ui: SessionScreenUi, e: SessionExercise, vm: WorkoutSessionViewModel, top: androidx.compose.ui.unit.Dp = 8.dp) {
     val s = ui.session
     val repsOnly = e.repsOnly
     val duration = e.item.logType == LogType.Duration
     val single = repsOnly || duration
     val cols = if (single) listOf(stringResource(R.string.health_col_set), stringResource(R.string.health_col_reps), stringResource(R.string.session_col_done))
     else listOf(stringResource(R.string.health_col_set), KG, stringResource(R.string.health_col_reps), stringResource(R.string.session_col_done))
-    Column(Modifier.fillMaxWidth().padding(top = 8.dp).semantics { }) {
+    Column(Modifier.fillMaxWidth().padding(top = top).semantics { }) {
         MfpSetTableHead(cols.mapIndexed { i, t -> if (i == cols.lastIndex) "" else t }, repsOnly = single)
         val pending = e.pendingSet
         val perDumbbell = e.item.equipment == Equipment.DUMBBELL_PAIR
@@ -464,10 +464,10 @@ private fun androidx.compose.foundation.layout.BoxScope.Overlays(ui: SessionScre
             }
             Text(stringResource(R.string.session_notify_title), Modifier.fillMaxWidth().semantics { heading() }, color = c.textPrimary, textAlign = TextAlign.Center, style = MaterialTheme.typography.headlineSmall)
             val example = stringResource(R.string.session_rest_done_notification, o.set + 2, s.exercises[o.exercise].item.name)
-            Text(stringResource(R.string.session_notify_body, example), Modifier.fillMaxWidth(), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 24.sp))
+            Text(stringResource(R.string.session_notify_body, example), Modifier.fillMaxWidth(), color = c.textSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 23.sp))
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                MfpButton(stringResource(R.string.common_continue), { vm.answerPermission(true) }, Modifier.fillMaxWidth(), large = true)
-                MfpButton(stringResource(R.string.common_not_now), { vm.answerPermission(false) }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Text, large = true)
+                MfpButton(stringResource(R.string.common_continue), { vm.answerPermission(true) }, Modifier.fillMaxWidth())
+                MfpButton(stringResource(R.string.common_not_now), { vm.answerPermission(false) }, Modifier.fillMaxWidth(), style = MfpButtonStyle.Text)
             }
         }
         SessionOverlay.Menu -> if (e != null) ContainedSheet(e.item.name, vm::close) {
