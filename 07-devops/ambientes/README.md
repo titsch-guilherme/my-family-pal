@@ -3,7 +3,7 @@ id: DEVOPS-AMBIENTES
 status: aprovado
 deriva_de: [98-prompt/2026-12-07-001-initial-review.md (itens 4 e 4.1.1), 03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md, 03-arquitetura/01-sistema/02-decisoes-adr/0003-dominio-e-roteamento-por-path.md, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md, 03-arquitetura/01-sistema/02-decisoes-adr/0015-identidade-cognito-com-google-federado.md, 03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md, 02-requisitos-nao-funcionais/01-sistema/custos, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: [landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, codigo/infra, codigo/ambiente-local]
-atualizado: 2026-12-08
+atualizado: 2026-12-12
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -44,11 +44,15 @@ O repositório é **público**: aqui ficam só identificadores que já são púb
 
 | Recurso | `prod` | `dev` | Variável no `.env` |
 |---|---|---|---|
-| Conta AWS | A criar (`mfp-prod`) | Conta "My-family-pal-dev" (planejado `mfp-dev`) | `MFP_AWS_ACCOUNT_PROD`, `MFP_AWS_ACCOUNT_DEV` |
-| Organização AWS e conta de gerenciamento | `mfp-management` | idem | `MFP_AWS_ORG_ID`, `MFP_AWS_ACCOUNT_MANAGEMENT` |
+| Conta AWS | `mfp-prod` (OU `Workloads/Prod`, criada em 2026-12-12) | Conta "My-family-pal-dev" (planejado `mfp-dev`; OU `Workloads/NonProd`) | `MFP_AWS_ACCOUNT_PROD`, `MFP_AWS_ACCOUNT_DEV` |
+| Organização AWS e conta de gerenciamento | `mfp-management` (conta "guilherme.ti") | idem | `MFP_AWS_ORG_ID`, `MFP_AWS_ACCOUNT_MANAGEMENT` |
+| Contas de suporte | `mfp-shared` (OU `Infrastructure`) e `mfp-security` (OU `Security`), criadas em 2026-12-12 | idem | `MFP_AWS_ACCOUNT_SHARED`, `MFP_AWS_ACCOUNT_SECURITY` |
+| Perfil do AWS CLI (Identity Center) | `mfp-prod` (`ReadOnly`) | `mfp-dev` (`PlatformAdmin`) | `MFP_AWS_PROFILE_*`; também `mfp-shared` (`PlatformAdmin`) e `mfp-security` (`SecurityAudit`) |
 | Projeto Google Cloud (OAuth, APIs) | `my-family-pal` | `my-family-pal-dev` | `MFP_GCP_PROJECT_PROD`, `MFP_GCP_PROJECT_DEV` |
 | Projeto Firebase | `my-family-pal` (mesmo projeto do Google Cloud) | `my-family-pal-dev` (mesmo projeto do Google Cloud) | idem |
 | Alias no Firebase CLI ([`.firebaserc`](../../.firebaserc)) | `prod` | `dev` (padrão) | — |
+
+O e-mail de root de cada conta segue o padrão `guilherme.ti+mfp-<conta>@outlook.com` (o mesmo da `dev`). A organização, as OUs (`Security`, `Infrastructure`, `Workloads/NonProd`, `Workloads/Prod`, `Suspended`), as contas e as atribuições do Identity Center foram criadas pelo console em 2026-12-12, porque o IaC da organização (`codigo/infra/envs/org.ts`) ainda não existe; quando ele existir, deve importar esses recursos em vez de recriá-los. Ainda faltam, pela [ADR-0001](../../03-arquitetura/01-sistema/02-decisoes-adr/0001-estrategia-multi-conta-aws.md): SCPs e RCPs, os permission sets `Developer`, `BreakGlass` e `Billing` e a elevação temporária em `prod`, a gestão centralizada de root, o CloudTrail organizacional e o GuardDuty na `mfp-security`, e os Budgets por conta.
 
 Um projeto Google por ambiente serve Google Cloud e Firebase ao mesmo tempo (decisão do responsável, 2026-12-08). Para quem opera: `gcloud` aponta para o projeto de `dev` por padrão; `firebase use dev|prod` troca o ambiente; o AWS CLI usa um perfil do IAM Identity Center na conta do ambiente (`MFP_AWS_PROFILE_DEV`).
 
