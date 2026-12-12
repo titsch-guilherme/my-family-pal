@@ -193,20 +193,9 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     static func base(_ id: String) -> Exercise { BaseExerciseCatalog.all.first { $0.id == id }! }
 
-    /// Catálogo do serviço: o catálogo base (ART-EXERCICIOS) com os nomes e equipamentos que os protótipos mostram, mais
-    /// os exercícios que os protótipos usam e o catálogo ainda não tem, e o personalizado da família "Remada invertida".
+    /// Catálogo do serviço: o catálogo base (ART-EXERCICIOS, r09) e o personalizado da família "Remada invertida".
     static let exercises: [Exercise] = {
         var all = BaseExerciseCatalog.all
-        func patch(_ id: String, _ f: (inout Exercise) -> Void) { if let i = all.firstIndex(where: { $0.id == id }) { f(&all[i]) } }
-        patch("dumbbell-pullover") { $0.equipment = .dumbbellPair; $0.secondary = [.chest, .triceps]; $0.primary = [.back] }
-        patch("seated-cable-row") { $0.names.pt = "Remada baixa na polia" }
-        patch("walking-lunge") { $0.names.pt = "Afundo com halteres" }
-        all.append(Exercise(id: "hack-squat", names: .init(pt: "Agachamento no hack", en: "Hack squat"), primary: [.quadriceps],
-                            secondary: [.glutes], equipment: .machine, logType: .weightReps, origin: .base))
-        all.append(Exercise(id: "reverse-crunch", names: .init(pt: "Abdominal infra", en: "Reverse crunch"), primary: [.abs],
-                            equipment: .bodyweight, logType: .reps, origin: .base))
-        all.append(Exercise(id: "dumbbell-shrug", names: .init(pt: "Encolhimento com halteres", en: "Dumbbell shrug"), primary: [.shoulders],
-                            secondary: [.back], equipment: .dumbbellPair, logType: .weightReps, origin: .base))
         all.append(Exercise(id: "fam-inverted-row", names: .init("Remada invertida na mesa"), primary: [.back], secondary: [],
                             equipment: .bodyweight, logType: .reps, origin: .family, createdBy: guilherme))
         return all
@@ -234,73 +223,91 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
         let g = guilherme
         func at(_ mo: Int, _ day: Int, _ h: Int = 9, _ mi: Int = 0) -> Date { Self.at(mo, day, h, mi) }
         func add(_ w: Workout) { d.workouts[w.id] = w; d.order.append(w.id) }
+        // Último feito por dia como no protótipo (r09): D1 ontem, D2 há 6 dias, D3 há 5, D5 há 4, D6 há 3, D7 há 2; próximo, Dia 2.
         add(Workout(id: "w-push1", memberId: g, name: "Empurrar 1", manualMinutes: 65, items: [
             item("w-push1", 0, "barbell-bench-press", same(4, 10, 60)), item("w-push1", 1, "incline-dumbbell-press", same(3, 10, 22)),
             item("w-push1", 2, "cable-crossover", same(3, 12, 15)), item("w-push1", 3, "seated-dumbbell-shoulder-press", same(3, 10, 16)),
             item("w-push1", 4, "lateral-raise", same(3, 12, 8)), item("w-push1", 5, "triceps-rope-pushdown", same(3, 12, 25)),
             item("w-push1", 6, "overhead-dumbbell-triceps-extension", same(3, 12, 14)), item("w-push1", 7, "push-up", same(3, 15)),
-        ], lastSessionAt: at(12, 3, 7, 30)))
+        ], lastSessionAt: at(12, 7, 7, 30)))
         add(Workout(id: "w-pull1", memberId: g, name: "Puxar 1", manualMinutes: 58, items: [
-            item("w-pull1", 0, "pull-up", [SetTarget(reps: 6), SetTarget(reps: 5), SetTarget(reps: 5), SetTarget(reps: 5)], rest: 120),
-            item("w-pull1", 1, "barbell-bent-over-row", [13, 9, 11, 11].map { SetTarget(reps: $0, loadKg: 40) }),
-            item("w-pull1", 2, "one-arm-dumbbell-row", same(3, 10, 26)),
-            item("w-pull1", 3, "dumbbell-pullover", same(3, 12), rest: 60),
-            item("w-pull1", 4, "lat-pulldown", same(4, 10, 50)),
+            // Todos com 3 séries (21 no total); o resumo do protótipo soma 6.748 kg com estes alvos.
+            item("w-pull1", 0, "pull-up", [SetTarget(reps: 6), SetTarget(reps: 5), SetTarget(reps: 5)], rest: 120),
+            item("w-pull1", 1, "barbell-bent-over-row", same(3, 10, 40)),
+            item("w-pull1", 2, "one-arm-dumbbell-row", same(3, 12, 24)),
+            item("w-pull1", 3, "dumbbell-pullover", same(3, 12, 14), rest: 60),
+            item("w-pull1", 4, "lat-pulldown", [SetTarget(reps: 12, loadKg: 55), SetTarget(reps: 10, loadKg: 55), SetTarget(reps: 10, loadKg: 55)]),
             item("w-pull1", 5, "barbell-curl", [SetTarget(reps: 12, loadKg: 25), SetTarget(reps: 10, loadKg: 25), SetTarget(reps: 10, loadKg: 25)], rest: 60, ss: "ss-arms"),
-            item("w-pull1", 6, "triceps-rope-pushdown", same(3, 12, 25), rest: 90, ss: "ss-arms"),
-        ], lastSessionAt: at(12, 7, 19, 10)))
+            item("w-pull1", 6, "triceps-rope-pushdown", same(3, 12, 22.5), rest: 90, ss: "ss-arms"),
+        ], lastSessionAt: at(12, 2, 7, 30)))
         add(Workout(id: "w-legs1", memberId: g, name: "Pernas 1", manualMinutes: 62, items: [
             item("w-legs1", 0, "back-squat", [SetTarget(reps: 10, loadKg: 60), SetTarget(reps: 8, loadKg: 70), SetTarget(reps: 8, loadKg: 75), SetTarget(reps: 6, loadKg: 80)]),
             item("w-legs1", 1, "leg-press-45", same(3, 12, 150)),
             item("w-legs1", 2, "leg-extension", same(3, 12, 45)),
             item("w-legs1", 3, "lying-leg-curl", same(3, 12, 35)),
             item("w-legs1", 4, "barbell-hip-thrust", same(3, 10, 60), ss: "ss-legs"),
-            item("w-legs1", 5, "reverse-crunch", same(3, 15), ss: "ss-legs"),
+            item("w-legs1", 5, "crunch", same(3, 15), ss: "ss-legs"),
             item("w-legs1", 6, "standing-calf-raise", same(4, 15, 50)),
-        ], lastSessionAt: at(11, 27, 7, 30)))
+        ], lastSessionAt: at(12, 3, 7, 30)))
         add(Workout(id: "w-push2", memberId: g, name: "Empurrar 2", manualMinutes: 61, items: [
             item("w-push2", 0, "incline-dumbbell-press", same(4, 10, 24)), item("w-push2", 1, "barbell-bench-press", same(3, 8, 65)),
             item("w-push2", 2, "dumbbell-fly", same(3, 12, 12)), item("w-push2", 3, "overhead-press", same(3, 8, 35)),
             item("w-push2", 4, "lateral-raise", same(3, 15, 7)), item("w-push2", 5, "bench-dip", same(3, 12)),
             item("w-push2", 6, "triceps-rope-pushdown", same(3, 12, 27.5)),
-        ], lastSessionAt: at(11, 28, 7, 30)))
+        ], lastSessionAt: at(12, 4, 7, 30)))
         add(Workout(id: "w-pull2", memberId: g, name: "Puxar 2", manualMinutes: 60, items: [
             item("w-pull2", 0, "lat-pulldown", same(4, 10, 52)), item("w-pull2", 1, "seated-cable-row", same(3, 12, 45)),
             item("w-pull2", 2, "dumbbell-pullover", same(3, 12, 13)), item("w-pull2", 3, "one-arm-dumbbell-row", same(3, 10, 24)),
             item("w-pull2", 4, "face-pull", same(3, 15, 15)), item("w-pull2", 5, "hammer-curl", same(3, 12, 12)),
             item("w-pull2", 6, "dumbbell-curl", same(3, 12, 10)),
-        ], lastSessionAt: at(11, 29, 7, 30)))
+        ], lastSessionAt: at(12, 5, 7, 30)))
         add(Workout(id: "w-legs2", memberId: g, name: "Pernas 2", manualMinutes: 55, items: [
             item("w-legs2", 0, "romanian-deadlift", same(4, 10, 20)), item("w-legs2", 1, "goblet-squat", same(3, 12, 24)),
             item("w-legs2", 2, "walking-lunge", same(3, 12, 12)), item("w-legs2", 3, "lying-leg-curl", same(3, 12, 35)),
             item("w-legs2", 4, "barbell-hip-thrust", same(3, 12, 60)), item("w-legs2", 5, "standing-calf-raise", same(4, 15, 50)),
-        ], lastSessionAt: at(11, 30, 7, 30)))
+        ], lastSessionAt: at(12, 6, 7, 30)))
         d.plans[g] = WorkoutPlan(id: "p-ppl", memberId: g, name: "Empurrar, puxar e pernas", model: .cycle([
             .workout("w-push1"), .workout("w-pull1"), .workout("w-legs1"), .rest,
             .workout("w-push2"), .workout("w-pull2"), .workout("w-legs2"), .rest,
-        ]), lastDonePosition: 1)
+        ]), lastDonePosition: 0)
 
         // Theo (dependente de Guilherme): plano "Corpo todo" montado por Guilherme.
         let t = theo
-        add(Workout(id: "w-theo-a", memberId: t, name: "Corpo todo A", manualMinutes: 40, items: [
+        // D1 Corpo todo A há 5 dias, D2 Corpo todo B há 3 dias; próximo, Dia 1.
+        add(Workout(id: "w-theo-a", memberId: t, name: "Corpo todo A", manualMinutes: 30, items: [
             item("w-theo-a", 0, "goblet-squat", same(3, 12, 8)), item("w-theo-a", 1, "push-up", same(3, 10)),
-            item("w-theo-a", 2, "one-arm-dumbbell-row", same(3, 12, 8)), item("w-theo-a", 3, "plank", Array(repeating: SetTarget(durationSeconds: 30), count: 3)),
-        ], lastSessionAt: at(12, 5, 17, 0), createdBy: g))
-        add(Workout(id: "w-theo-b", memberId: t, name: "Corpo todo B", manualMinutes: 40, items: [
-            item("w-theo-b", 0, "walking-lunge", same(3, 10, 4)), item("w-theo-b", 1, "band-pull-apart", same(3, 15)),
-            item("w-theo-b", 2, "bench-dip", same(3, 10)), item("w-theo-b", 3, "crunch", same(3, 15)),
+            item("w-theo-a", 2, "one-arm-dumbbell-row", same(3, 12, 6)), item("w-theo-a", 3, "plank", Array(repeating: SetTarget(durationSeconds: 30), count: 3)),
         ], lastSessionAt: at(12, 3, 17, 0), createdBy: g))
+        add(Workout(id: "w-theo-b", memberId: t, name: "Corpo todo B", manualMinutes: 30, items: [
+            item("w-theo-b", 0, "walking-lunge", same(3, 10, 4)), item("w-theo-b", 1, "one-arm-dumbbell-row", same(3, 12, 6)),
+            item("w-theo-b", 2, "band-pull-apart", same(3, 15)), item("w-theo-b", 3, "crunch", same(3, 15)),
+        ], lastSessionAt: at(12, 5, 17, 0), createdBy: g))
         d.plans[t] = WorkoutPlan(id: "p-theo", memberId: t, name: "Corpo todo", model: .cycle([.workout("w-theo-a"), .workout("w-theo-b"), .rest]),
                                lastDonePosition: 1, createdBy: g)
 
-        // Marina: plano ativo próprio (a cópia o substitui e o guarda).
+        // Marina: plano semanal próprio "Semana ABC" (a cópia o substitui e o guarda): A segunda, B quarta e C sexta, às 18:00.
         let m = marina
-        add(Workout(id: "w-marina-a", memberId: m, name: "Força A", manualMinutes: 50, items: [
-            item("w-marina-a", 0, "back-squat", same(5, 5, 60)), item("w-marina-a", 1, "barbell-bench-press", same(5, 5, 40)),
-        ], lastSessionAt: at(12, 6, 18, 0)))
-        d.plans[m] = WorkoutPlan(id: "p-marina", memberId: m, name: "Força em 5 dias", model: .cycle([.workout("w-marina-a"), .rest]))
+        add(Workout(id: "w-marina-a", memberId: m, name: "A — Peito e tríceps", manualMinutes: 50, items: [
+            item("w-marina-a", 0, "barbell-bench-press", same(4, 10, 30)), item("w-marina-a", 1, "incline-dumbbell-press", same(3, 12, 10)),
+            item("w-marina-a", 2, "lateral-raise", same(3, 12, 5)), item("w-marina-a", 3, "triceps-rope-pushdown", same(3, 12, 15)),
+            item("w-marina-a", 4, "push-up", same(3, 10)),
+        ], lastSessionAt: at(12, 7, 18, 0)))
+        add(Workout(id: "w-marina-b", memberId: m, name: "B — Pernas e glúteos", manualMinutes: 55, items: [
+            item("w-marina-b", 0, "back-squat", same(4, 10, 40)), item("w-marina-b", 1, "romanian-deadlift", same(3, 12, 12)),
+            item("w-marina-b", 2, "barbell-hip-thrust", same(3, 12, 40)), item("w-marina-b", 3, "leg-extension", same(3, 12, 30)),
+            item("w-marina-b", 4, "standing-calf-raise", same(3, 15, 30)),
+        ], lastSessionAt: at(12, 2, 18, 0)))
+        add(Workout(id: "w-marina-c", memberId: m, name: "C — Costas e ombros", manualMinutes: 50, items: [
+            item("w-marina-c", 0, "lat-pulldown", same(4, 10, 35)), item("w-marina-c", 1, "seated-cable-row", same(3, 12, 30)),
+            item("w-marina-c", 2, "overhead-press", same(3, 10, 20)), item("w-marina-c", 3, "lateral-raise", same(3, 12, 5)),
+            item("w-marina-c", 4, "face-pull", same(3, 15, 10)),
+        ], lastSessionAt: at(12, 4, 18, 0)))
+        d.plans[m] = WorkoutPlan(id: "p-marina", memberId: m, name: "Semana ABC", model: .weekly([
+            .mon: WeeklySlot(workoutId: "w-marina-a", time: "18:00"), .wed: WeeklySlot(workoutId: "w-marina-b", time: "18:00"),
+            .fri: WeeklySlot(workoutId: "w-marina-c", time: "18:00"),
+        ]))
 
-        // Histórico do Pullover com halter de Guilherme (1RM estimado 16 → 19,5 kg; por halter).
+        // Histórico do Pullover com halter de Guilherme (1RM estimado 16 → 19,5 kg; por halter), como o protótipo (r09).
         func h(_ id: String, _ d: Date, _ w: String, _ sets: [(Double, Int)], note: String? = nil) -> ExerciseHistoryEntry {
             ExerciseHistoryEntry(sessionId: id, date: d, workoutName: w, sets: sets.map { LoggedSet(loadKg: $0.0, reps: $0.1) }, note: note)
         }
@@ -308,14 +315,18 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
             h("s-1104", at(11, 4, 7, 30), "Puxar 1", [(12, 10), (12, 10), (12, 9)]),
             h("s-1111", at(11, 11, 7, 30), "Puxar 1", [(12, 12), (12, 12), (12, 10)]),
             h("s-1118", at(11, 18, 7, 30), "Puxar 1", [(13, 10), (13, 10), (13, 10)]),
-            h("s-1125", at(11, 25, 7, 30), "Puxar 1", [(13, 12), (13, 10), (13, 10)]),
-            h("s-1128", at(11, 28, 7, 30), "Puxar 2", [(13, 12), (13, 12), (13, 10)]),
+            h("s-1125", at(11, 25, 7, 30), "Puxar 1", [(14, 10), (14, 10), (13, 10)]),
+            h("s-1128", at(11, 28, 7, 30), "Treino livre", [(14, 11), (14, 10), (14, 9)]),
             h("s-1202", at(12, 2, 7, 30), "Puxar 1", [(14, 12), (14, 12), (14, 12), (14, 10)], note: "banco no furo 3; segurar 1 s embaixo."),
         ], "barbell-curl": [
             h("s-1202c", at(12, 2, 7, 30), "Puxar 1", [(25, 12), (25, 10), (25, 10)]),
         ], "pull-up": [
             ExerciseHistoryEntry(sessionId: "s-1202p", date: at(12, 2, 7, 30), workoutName: "Puxar 1",
                                  sets: [6, 5, 6, 5].map { LoggedSet(reps: $0) }),
+        ]]
+        // Theo: a remada do "Corpo todo A" (1RM estimado 8,5 kg).
+        d.histories[t] = ["one-arm-dumbbell-row": [
+            h("s-theo-1203", at(12, 3, 17, 0), "Corpo todo A", [(6, 12), (6, 12), (6, 12)]),
         ]]
         d.recent[g] = ["one-arm-dumbbell-row", "dumbbell-pullover", "seated-cable-row", "barbell-bent-over-row", "fam-inverted-row"]
         return d

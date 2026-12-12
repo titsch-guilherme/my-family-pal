@@ -47,10 +47,10 @@ import UIKit
 
     /// Sessão do Puxar 1 em andamento há 32:14, no Pullover (exercício 4 de 7), com os três primeiros feitos.
     private func sessaoPullover(_ w: World, member: String = World.g, workout: String = "w-pull1", current: Int = 3,
-                                logFirst: Bool = false) async throws -> WorkoutsFlow {
-        w.clock.advance(-(32 * 60 + 14))
+                                logFirst: Bool = false, elapsed: TimeInterval = 32 * 60 + 14) async throws -> WorkoutsFlow {
+        w.clock.advance(-elapsed)
         var s = try await w.start(workout, member: member)
-        w.clock.advance(32 * 60 + 14)
+        w.clock.advance(elapsed)
         for e in 0..<current {
             for i in s.exercises[e].sets.indices { _ = SessionRules.logSet(&s, exercise: e, set: i, value: nil, at: w.clock.now) }
         }
@@ -99,10 +99,6 @@ import UIKit
     @Test("[RF-SAU-TREINO-011][RF-SAU-TREINO-015] treinos-plano-series")
     func planoSeries() async throws {
         let w = await World()
-        // As séries que o protótipo mostra na folha: 140 × 12, 150 × 12 e 150 × 10.
-        var legs = await w.workout("w-legs1")
-        legs.items[1].sets = [SetTarget(reps: 12, loadKg: 140), SetTarget(reps: 12, loadKg: 150), SetTarget(reps: 10, loadKg: 150)]
-        try await w.gateway.saveWorkout(legs)
         let m = await plano(w, tab: .day(2)) { $0.sheet = .sets(itemId: "w-legs1-1") }
         try await gravarPlano("treinos-plano-series", m)
     }
@@ -110,6 +106,8 @@ import UIKit
     @Test("[RF-SAU-TREINO-014] treinos-plano-trocar")
     func planoTrocar() async throws {
         let w = await World()
+        // O personalizado da família que o fluxo 01 cria entra nas sugestões, como no protótipo.
+        _ = try await w.gateway.createCustomExercise(FakeWorkoutsGateway.boxStepUp)
         let m = await plano(w, tab: .day(2)) { await $0.openSwap(itemId: "w-legs1-1") }
         try await gravarPlano("treinos-plano-trocar", m)
     }
@@ -318,28 +316,15 @@ import UIKit
     @Test("[RF-SAU-EXECUCAO-010] execucao-treino-dependente")
     func execucaoDependente() async throws {
         let w = await World()
-        // O estado do protótipo: o "Corpo todo A" do Theo com os sete exercícios mostrados (os de puxar), no Pullover com
-        // halter de 14 kg por halter (exercício 4 de 7).
-        var theo = await w.workout("w-theo-a")
-        theo.items = await w.workout("w-pull1").items.enumerated().map { i, it in
-            WorkoutItem(id: "w-theo-a-\(i)", exercise: it.exercise,
-                        sets: it.exercise.id == "dumbbell-pullover" ? Array(repeating: SetTarget(reps: 12, loadKg: 14), count: 3) : it.sets,
-                        restSeconds: it.restSeconds, supersetId: it.supersetId)
-        }
-        try await w.gateway.saveWorkout(theo)
-        try await gravarSessao("execucao-treino-dependente", w, try await sessaoPullover(w, member: World.t, workout: "w-theo-a", current: 3))
+        try await gravarSessao("execucao-treino-dependente", w, try await sessaoPullover(w, member: World.t, workout: "w-theo-a", current: 2, elapsed: 14 * 60 + 5))
     }
 
     @Test("[RF-SAU-EXECUCAO-009] execucao-treino-retomar")
     func execucaoRetomar() async throws {
         let w = await World()
         let f = try await sessaoPullover(w)
-        if var s = f.session {
-            s.lastActivityAt = at(12, 7, 19, 10)
-            s.startedAt = s.lastActivityAt.addingTimeInterval(-(32 * 60 + 14))
-            f.session = s
-            await w.store.save(s)
-        }
+        // Começou hoje às 7:42 (9 de 21 séries) e ficou parada mais de 6 horas.
+        w.clock.advance(6 * 3600)
         try await gravarSessao("execucao-treino-retomar", w, f)
     }
 
@@ -357,22 +342,20 @@ import UIKit
 
     // MARK: ResumoTreino
 
-    /// Puxar 1 inteiro (58 min), com a remada curvada trocada pela unilateral, recordes no Pullover e na barra.
+    /// Puxar 1 inteiro (58 min, 21 séries, 6.748 kg), com a remada curvada trocada só hoje pela remada baixa no cabo (50 kg)
+    /// e recordes no Pullover (14 × 14) e na barra fixa (7 repetições).
     private func resumo(_ w: World, done: Int = 7, empty: Bool = false) async throws -> SummaryModel {
         w.clock.advance(-58 * 60)
         var s = try await w.start("w-pull1")
         w.clock.advance(58 * 60)
         if !empty {
-            let row = ex("one-arm-dumbbell-row")
             s.currentIndex = 1
-            SessionRules.swap(&s, to: row, history: [])
-            // Como no protótipo: 3 séries na remada unilateral de hoje.
-            s.exercises[1].sets.removeLast()
+            SessionRules.swap(&s, to: ex("seated-cable-row"), history: [])
             for e in 0..<done {
                 for i in s.exercises[e].sets.indices {
                     var v = s.exercises[e].sets[i].value
-                    if e == 0 { v = LoggedSet(reps: [6, 5, 7, 5][i]) }
-                    if e == 1 { v = LoggedSet(loadKg: 26, reps: [10, 10, 9, 9][i]) }
+                    if e == 0 { v = LoggedSet(reps: [6, 5, 7][i]) }
+                    if e == 1 { v = LoggedSet(loadKg: 50, reps: [10, 10, 9][i]) }
                     if e == 3 { v = LoggedSet(loadKg: 14, reps: [14, 12, 12][i]) }
                     _ = SessionRules.logSet(&s, exercise: e, set: i, value: v, at: w.clock.now)
                 }
@@ -402,7 +385,7 @@ import UIKit
     @Test("[RF-SAU-EXECUCAO-007] resumo-treino-incompleto")
     func resumoIncompleto() async throws {
         let w = await World()
-        let m = try await resumo(w, done: 5)
+        let m = try await resumo(w, done: 6)
         m.onAppear()
         try await gravarResumo("resumo-treino-incompleto", m)
     }

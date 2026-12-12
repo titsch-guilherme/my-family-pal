@@ -16,8 +16,8 @@ import Testing
         for day in overview.days where !day.isRest {
             #expect(day.workout!.estimatedMinutes > 0 && day.workout!.exerciseCount > 0 && day.workout!.lastSessionAt != nil)
         }
-        #expect(overview.next?.workout?.name == "Pernas 1")
-        #expect(overview.next?.position == 2)
+        #expect(overview.next?.workout?.name == "Puxar 1")
+        #expect(overview.next?.position == 1)
         #expect(overview.days.last?.isLast == true)
     }
 

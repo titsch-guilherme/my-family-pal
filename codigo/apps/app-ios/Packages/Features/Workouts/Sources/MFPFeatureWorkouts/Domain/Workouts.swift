@@ -201,22 +201,37 @@ public enum WorkoutRules {
                        lastSessionAt: nil, createdBy: author, copiedFrom: w.memberId)
     }
 
-    /// Regiões do dia ("Costas e bíceps", "Peito, ombros e tríceps"): as que têm 2 ou mais exercícios; se forem menos de
-    /// duas, completa com as seguintes, pela ordem de aparição. Abdômen, lombar, corpo todo e cardio não entram.
+    /// Regiões do dia ("Costas e bíceps", "Peito, ombros e tríceps"): as que são principais em 2 ou mais exercícios, mais
+    /// as que aparecem em 3 ou mais exercícios contando os músculos auxiliares. Sem nenhuma região forte (treino de corpo
+    /// todo), as três primeiras pelo músculo principal de cada exercício; com uma só, completa até duas pela participação.
+    /// Abdômen, lombar, corpo todo e cardio não entram.
     public static func focus(_ items: [WorkoutItem]) -> [MuscleRegion] {
-        var counts: [MuscleRegion: Int] = [:]
-        var order: [MuscleRegion] = []
-        for item in items {
+        let skip: Set<MuscleRegion> = [.abs, .fullBody, .cardio]
+        var counts: [MuscleRegion: Int] = [:], involvement: [MuscleRegion: Int] = [:]
+        var order: [MuscleRegion] = [], firstOrder: [MuscleRegion] = []
+        func regions(_ groups: [MuscleGroup]) -> [MuscleRegion] {
             var seen: [MuscleRegion] = []
-            for g in item.exercise.primary where g != .lowerBack && !seen.contains(g.region) { seen.append(g.region) }
-            for region in seen where ![.abs, .fullBody, .cardio].contains(region) {
+            for g in groups where g != .lowerBack && !seen.contains(g.region) && !skip.contains(g.region) { seen.append(g.region) }
+            return seen
+        }
+        for item in items {
+            let primary = regions(item.exercise.primary)
+            if let first = primary.first, !firstOrder.contains(first) { firstOrder.append(first) }
+            for region in primary {
                 if counts[region] == nil { order.append(region) }
                 counts[region, default: 0] += 1
             }
+            for region in Set(primary + regions(item.exercise.secondary)) { involvement[region, default: 0] += 1 }
         }
         let strong = order.filter { (counts[$0] ?? 0) >= 2 }
-        guard strong.count < 2 else { return strong }
-        let rest = order.filter { !strong.contains($0) }.sorted { (counts[$0] ?? 0) > (counts[$1] ?? 0) }
+        guard !strong.isEmpty else { return Array(firstOrder.prefix(3)) }
+        let wide = order.filter { !strong.contains($0) && (involvement[$0] ?? 0) >= 3 }
+        if strong.count + wide.count >= 2 { return strong + wide }
+        let rest = order.filter { !strong.contains($0) }.enumerated()
+            .sorted { a, b in
+                let (ia, ib) = (involvement[a.element] ?? 0, involvement[b.element] ?? 0)
+                return ia != ib ? ia > ib : a.offset < b.offset
+            }.map(\.element)
         return Array((strong + rest).prefix(2))
     }
 }

@@ -8,7 +8,7 @@ import Testing
         let w = await World()
         let history = try await w.uc.history(of: w.member(World.g), exerciseId: "dumbbell-pullover", viewer: w.viewer())
         #expect(history.map(\.date) == history.map(\.date).sorted(by: >))
-        #expect(history.map(\.bestOneRepMax) == [19.5, 18, 18, 17.5, 17, 16])
+        #expect(history.map(\.bestOneRepMax) == [19.5, 19, 18.5, 17.5, 17, 16])
         #expect(history.first?.sets.count == 4)
         #expect(history.first?.heaviest == 14)
     }

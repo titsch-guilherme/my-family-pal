@@ -11,7 +11,7 @@ import Testing
         w.clock.advance(58 * 60)
         let summary = SessionSummary(s, endedAt: w.clock.now)
         #expect(summary.durationMinutes == 58)
-        #expect(summary.sets == 24)
+        #expect(summary.sets == 21)
         #expect(SessionRules.needsCompletionConfirmation(s) == nil)
         #expect(summary.primary.isSuperset(of: [.back, .biceps, .triceps]))
         #expect(summary.secondary.isDisjoint(with: summary.primary))
@@ -41,7 +41,7 @@ import Testing
         var s = try await w.start("w-pull1")
         for _ in 0..<18 { SessionRules.logCurrentSet(&s, at: w.clock.now) }
         let pending = try #require(SessionRules.needsCompletionConfirmation(s))
-        #expect(pending.done == 18 && pending.total == 24)
+        #expect(pending.done == 18 && pending.total == 21)
     }
 
     @Test("[RF-SAU-EXECUCAO-007] C04 Volume com halteres")

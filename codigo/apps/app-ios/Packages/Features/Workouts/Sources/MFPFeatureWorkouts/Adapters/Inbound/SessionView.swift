@@ -426,8 +426,11 @@ public struct SessionView: View {
     @ViewBuilder private var resumeDialog: some View {
         if let s = model.session {
             let cal = Fmt.calendar
-            let yesterday = cal.isDate(s.lastActivityAt, inSameDayAs: cal.date(byAdding: .day, value: -1, to: model.now) ?? model.now)
-            let when = yesterday ? T.sessionYesterdayAt(Fmt.time(s.lastActivityAt)) : T.healthJoinDot(Fmt.dayMonth(s.lastActivityAt), Fmt.time(s.lastActivityAt))
+            // Quando o treino começou: "hoje às 7:42", "ontem às 19:10" ou a data.
+            let start = s.startedAt
+            let when = cal.isDate(start, inSameDayAs: model.now) ? T.sessionTodayAt(Fmt.time(start))
+                : cal.isDate(start, inSameDayAs: cal.date(byAdding: .day, value: -1, to: model.now) ?? model.now) ? T.sessionYesterdayAt(Fmt.time(start))
+                : T.healthJoinDot(Fmt.dayMonth(start), Fmt.time(start))
             MfpDialog(T.sessionResumeTitle, actions: [
                 MfpDialogAction(T.commonDiscard) {
                     model.resumeHandled = true

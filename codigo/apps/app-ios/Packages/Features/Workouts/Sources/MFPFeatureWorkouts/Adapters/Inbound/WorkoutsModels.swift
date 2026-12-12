@@ -184,7 +184,9 @@ public final class TrainingModel {
 
     public func openSwap(itemId: String) async {
         guard let it = item(itemId) else { return }
-        let list = (try? await useCases.swapSuggestions(for: it.exercise, language: flow.language)) ?? []
+        // Os que já estão no dia não entram nas sugestões (trocar por um deles repetiria o exercício no treino).
+        let inDay = Set(selectedDay?.workout?.items.map(\.exercise.id) ?? [])
+        let list = ((try? await useCases.swapSuggestions(for: it.exercise, language: flow.language)) ?? []).filter { !inDay.contains($0.id) }
         sheet = .swap(itemId: itemId, suggestions: list)
     }
 
@@ -505,7 +507,10 @@ public final class SessionModel {
 
     public func openSwap() async {
         guard let ex = session?.current else { return }
-        let list = (try? await useCases.swapSuggestions(for: ex.swappedFrom ?? ex.exercise, language: flow.language)) ?? []
+        // Os que já estão na sessão não entram (trocar por um deles repetiria o exercício hoje).
+        let inSession = Set(session?.exercises.map(\.exercise.id) ?? [])
+        let list = ((try? await useCases.swapSuggestions(for: ex.swappedFrom ?? ex.exercise, language: flow.language)) ?? [])
+            .filter { !inSession.contains($0.id) }
         sheet = .swap(list)
     }
 

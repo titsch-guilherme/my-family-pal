@@ -14,7 +14,7 @@ import Testing
         #expect(list[0].focus == [.chest, .shoulders, .triceps])
         #expect(list[1].focus == [.back, .biceps])
         #expect(list[2].focus == [.legs, .glutes])
-        #expect(list[1].lastSessionAt == at(12, 7, 19, 10))
+        #expect(list[1].lastSessionAt == at(12, 2, 7, 30))
     }
 
     @Test("[RF-SAU-TREINO-001] C02 Sem treinos")

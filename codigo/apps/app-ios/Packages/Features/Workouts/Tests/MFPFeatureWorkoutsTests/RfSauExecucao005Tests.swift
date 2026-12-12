@@ -26,7 +26,7 @@ import Testing
         SessionRules.swap(&s, to: row, history: [])
         #expect(s.current?.exercise.id == "one-arm-dumbbell-row")
         #expect(s.current?.swappedFrom?.id == "barbell-bent-over-row")
-        #expect(s.current?.sets.map(\.target.reps) == [13, 9, 11, 11])
+        #expect(s.current?.sets.map(\.target.reps) == [10, 10, 10])
         SessionRules.logCurrentSet(&s, at: w.clock.now)
         _ = try await w.uc.save(s)
         #expect(await w.workout("w-pull1").items == original.items)
@@ -50,6 +50,6 @@ import Testing
         SessionRules.skip(&s)
         #expect(s.exercises[0].skipped)
         #expect(s.currentIndex == 1)
-        #expect(s.totalSets == 24 - 4)
+        #expect(s.totalSets == 21 - 3)
     }
 }

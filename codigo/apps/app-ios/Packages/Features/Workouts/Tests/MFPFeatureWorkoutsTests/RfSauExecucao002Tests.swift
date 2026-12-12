@@ -59,7 +59,7 @@ import Testing
         let pullUp = s.exercises[0]
         #expect(pullUp.exercise.name(.ptBR) == "Barra fixa")
         #expect(!pullUp.exercise.logType.hasLoad && pullUp.exercise.logType.hasReps)
-        #expect(pullUp.sets.map(\.value.reps) == [6, 5, 5, 5])
+        #expect(pullUp.sets.map(\.value.reps) == [6, 5, 5])
         #expect(pullUp.sets.allSatisfy { $0.value.loadKg == nil })
         #expect(pullUp.restSeconds == 120)
     }

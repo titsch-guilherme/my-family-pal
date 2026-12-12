@@ -9,7 +9,7 @@ import Testing
         let overview = try await w.uc.overview(memberId: nil)
         let next = try #require(overview.next?.workout)
         let s = try await w.uc.start(workout: next, member: overview.member, viewer: overview.viewer, freeName: "Treino livre")
-        #expect(s.workoutName == "Pernas 1")
+        #expect(s.workoutName == "Puxar 1")
         #expect(s.currentIndex == 0)
         #expect(s.exercises.count == 7)
         #expect(await w.store.load(memberId: World.g)?.id == s.id)

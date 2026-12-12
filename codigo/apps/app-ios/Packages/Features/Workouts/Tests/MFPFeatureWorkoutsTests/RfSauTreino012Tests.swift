@@ -9,7 +9,7 @@ import Testing
     func drag() async {
         let legs = await World().workout("w-legs1")
         let moved = WorkoutRules.move(legs.items, itemId: legs.items[3].id, before: legs.items[1].id)
-        #expect(ids(moved) == ["back-squat", "lying-leg-curl", "leg-press-45", "leg-extension", "barbell-hip-thrust", "reverse-crunch", "standing-calf-raise"])
+        #expect(ids(moved) == ["back-squat", "lying-leg-curl", "leg-press-45", "leg-extension", "barbell-hip-thrust", "crunch", "standing-calf-raise"])
     }
 
     @Test("[RF-SAU-TREINO-012] C02 Reordenar sem arrastar (acessibilidade)")
@@ -25,7 +25,7 @@ import Testing
     func supersetMovesTogether() async {
         let legs = await World().workout("w-legs1")
         let up = WorkoutRules.move(legs.items, itemId: legs.items[5].id, by: -1)
-        #expect(ids(up) == ["back-squat", "leg-press-45", "leg-extension", "barbell-hip-thrust", "reverse-crunch", "lying-leg-curl", "standing-calf-raise"])
+        #expect(ids(up) == ["back-squat", "leg-press-45", "leg-extension", "barbell-hip-thrust", "crunch", "lying-leg-curl", "standing-calf-raise"])
         #expect(up[3].supersetId == up[4].supersetId)
     }
 }

@@ -28,7 +28,7 @@ import Testing
         _ = try await w.uc.save(s, options: SaveOptions(updateWorkout: true))
         let updated = await w.workout("w-pull1")
         #expect(updated.items[1].exercise.id == "one-arm-dumbbell-row")
-        #expect(updated.items[0].sets.count == 5)
+        #expect(updated.items[0].sets.count == 4)
     }
 
     @Test("[RF-SAU-EXECUCAO-008] C03 Atualizar as cargas alvo")
@@ -50,7 +50,7 @@ import Testing
         #expect(await w.uc.ongoing(memberId: World.g) == nil)
         #expect(await w.gateway.finished.isEmpty)
         #expect(await w.gateway.discarded == [s.id])
-        #expect(try await w.uc.overview(memberId: nil).next?.workout?.name == "Pernas 1")
+        #expect(try await w.uc.overview(memberId: nil).next?.workout?.name == "Puxar 1")
     }
 
     @Test("[RF-SAU-EXECUCAO-008] C05 Sem séries")
