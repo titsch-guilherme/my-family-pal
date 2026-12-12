@@ -1,10 +1,10 @@
 {
-  "descricao": "O que capturar para provar visualmente a navegação principal (00-compartilhado). Mesmo formato do roteiro do módulo 01. A navegação aparece sobre a tela Família (módulo 01), a única área com conteúdo nos três apps; a tela de personalizar a navegação (RF-APP-NAV-010) não tem protótipo aprovado.",
+  "descricao": "O que capturar para provar visualmente a navegação principal e os dados e conexão (00-compartilhado). Mesmo formato do roteiro do módulo 01. A referência visual são os protótipos próprios do módulo, NavegacaoPrincipal e DadosEConexao (aprovados na r05, DEC-031); o conteúdo de exemplo é a Família, a única área com dados nos três apps.",
   "capturas": [
     {
       "id": "nav-barra",
-      "tela": "Familia",
-      "estado": "admin",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
       "rfs": [
         "RF-APP-NAV-001",
         "RF-APP-NAV-002",
@@ -27,8 +27,8 @@
     },
     {
       "id": "nav-rail",
-      "tela": "Familia",
-      "estado": "admin",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
       "rfs": [
         "RF-APP-NAV-001",
         "RF-APP-NAV-002",
@@ -51,8 +51,8 @@
     },
     {
       "id": "nav-gaveta",
-      "tela": "Familia",
-      "estado": "admin",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
       "rfs": [
         "RF-APP-NAV-001",
         "RF-APP-NAV-002",
@@ -72,26 +72,12 @@
           "large"
         ]
       },
-      "como_chegar": "Família em tablet na horizontal ou desktop",
-      "design_por_tamanho": {
-        "expanded": {
-          "tela": "FamiliaAdaptativa",
-          "estado": "nenhum"
-        },
-        "large": {
-          "tela": "FamiliaAdaptativa",
-          "estado": "nenhum",
-          "navegacao": {
-            "prototipo": 80,
-            "implementacao": 320
-          }
-        }
-      }
+      "como_chegar": "Família em tablet na horizontal ou desktop"
     },
     {
       "id": "nav-tela-interna",
-      "tela": "PerfilAdulto",
-      "estado": "adminVeMembro",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
       "rfs": [
         "RF-APP-NAV-005"
       ],
@@ -112,8 +98,8 @@
     },
     {
       "id": "nav-personalizar",
-      "tela": "PersonalizarNavegacao",
-      "estado": "padrao",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
       "rfs": [
         "RF-APP-NAV-010"
       ],
@@ -132,6 +118,85 @@
         ]
       },
       "como_chegar": "Mais → Personalizar navegação (ou toque longo na barra)"
+    },
+    {
+      "id": "nav-mais-personalizar",
+      "tela": "NavegacaoPrincipal",
+      "estado": "perfilPreferencias",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/account",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família → próprio perfil → Personalizar navegação"
+    },
+    {
+      "id": "dados-guardado",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [],
+      "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Abrir Família de novo, com conexão"
+    },
+    {
+      "id": "dados-sem-conexao",
+      "tela": "DadosEConexao",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004"
+      ],
+      "criterios": [],
+      "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Família"
+          },
+          {
+            "offline": true
+          },
+          {
+            "pausa": 600
+          }
+        ]
+      },
+      "como_chegar": "Abrir Família, desligar a rede (modo avião)"
     }
   ]
 }
