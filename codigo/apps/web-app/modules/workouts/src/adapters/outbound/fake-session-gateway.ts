@@ -161,7 +161,8 @@ function pullInProgress(variant: string): ActiveSession {
     memberId: GUILHERME,
     workoutId: 'w-pull-1',
     workoutName: 'Puxar 1',
-    startedAt: at(stale ? todayAt(7, 10) : NOW - (32 * 60 + 14) * 1000),
+    // The plan's emAndamento and sessaoAberta show "começou às 7:42" (TreinosPlano r11).
+    startedAt: at(stale ? todayAt(7, 10) : ['emAndamento', 'sessaoAberta'].includes(variant) ? todayAt(7, 42) : NOW - (32 * 60 + 14) * 1000),
     lastActivityAt: at(lastActivity),
     exercises: list,
     recordedBy: GUILHERME,
