@@ -22,7 +22,7 @@ describe('RF-SAU-EXERCICIO-002', () => {
     await renderWorkouts('/workouts/exercises/dumbbell-pullover');
     expect(await screen.findByRole('heading', { name: 'Sua última vez' })).toBeTruthy();
     expect(screen.getByText(/^2 de dezembro · 14 kg × 12, 12, 12 e 10/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('link', { name: 'Ver histórico e recordes' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Ver histórico' }));
     expect(await screen.findByText('Histórico · você')).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Recordes' })).toBeTruthy();
   });

@@ -79,6 +79,8 @@ export interface FinishOptions {
   readonly note?: string;
   readonly updateWorkout: boolean;
   readonly useTodayLoadsAsTargets: boolean;
+  /** Free workout: "Salvar como treino novo" with this name (RN-SAU-EXECUCAO-006). */
+  readonly saveAsNewWorkoutName?: string;
   readonly recordedBy: string;
   readonly finishedAt: string;
 }

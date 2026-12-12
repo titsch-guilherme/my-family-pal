@@ -81,8 +81,8 @@ function SeriesBody(props: { readonly series: Series; readonly today: string; re
   const last = chronological[chronological.length - 1];
   const single = chronological.length === 1;
   const fix = canFixEntries(household);
-  const twoMonthsAgo = monthsBefore(today, 2);
-  const longHistory = !!goal && !!first && first.date < twoMonthsAgo && !single;
+  // RN-SAU-PROGRESSO-005: 2 months by default (or what there is); the period can always be widened.
+  const longHistory = !!goal && !!first && !single;
   const from = !longHistory || period === 'all' ? null : monthsBefore(today, MONTHS[period]);
   const windowed = from ? chronological.filter((e) => e.date >= from) : chronological;
   const periodLabel = goal && !single ? (period === 'all' ? t.progress.since(formatDate(first!.date)) : t.progress.lastMonths(MONTHS[period])) : first ? t.progress.since(formatDate(first.date)) : '';
@@ -94,7 +94,7 @@ function SeriesBody(props: { readonly series: Series; readonly today: string; re
         { label: t.progress.current, value: value(goal.currentValue) },
         { label: t.goals.target, value: goalValue(goal, goal.targetValue, true) },
         { label: t.progress.remaining, value: goalValue(goal, goal.remaining) },
-        { label: goal.deadline && goal.status === 'active' ? t.health.joinDot(t.goals.deadline, daysLeft(today, goal.deadline)) : t.goals.deadline, value: goal.deadline ? formatDate(goal.deadline) : t.goals.noDeadline },
+        { label: t.goals.deadline, value: goal.deadline ? formatDate(goal.deadline) : t.goals.noDeadline, ...(goal.deadline && goal.status === 'active' ? { detail: daysLeft(today, goal.deadline) } : {}) },
       ]
     : first && last
       ? [
@@ -248,7 +248,7 @@ function RecordSheet(props: {
         <Field label={t.health.note} optionalLabel={t.common.optional} placeholder={t.progress.notePlaceholder} value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />
         <div className="mfp-goals-sheet-dock">
           <button type="submit" className="mfp-button mfp-button--primary mfp-button--lg" disabled={busy || (touched && invalid)}>
-            {t.common.save}
+            {t.progress.saveEntry}
           </button>
         </div>
       </form>
@@ -361,6 +361,7 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
       if (start) setOverlay({ kind: 'entry', entry: start });
     }
     if (proto === 'registrado') void save(80.9, today, '');
+    if (proto === 'acoesDependente') setOverlay({ kind: 'actions' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [proto]);
 
@@ -377,7 +378,7 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
       centered
       gap={4}
       aria-labelledby="series-title"
-      topBar={<HealthTopBar overline={props.overline} title={<span id="series-title">{goal ? goal.title : series.title}</span>} back={props.back} more={goal && (fix || member.memberId === household.viewerMemberId) ? () => setOverlay({ kind: 'actions' }) : undefined} />}
+      topBar={<HealthTopBar large={member.kind !== 'dependent'} overline={props.overline} title={<span id="series-title">{goal ? goal.title : series.title}</span>} back={props.back} more={goal && (fix || member.memberId === household.viewerMemberId) ? () => setOverlay({ kind: 'actions' }) : undefined} />}
       // A delete confirmation hides the dock, as the prototype's excluir state does.
       dock={
         overlay?.kind === 'delete' || overlay?.kind === 'deleteGoal' ? null : (
@@ -409,7 +410,7 @@ function SeriesScreen(props: { readonly series: Series; readonly overline: strin
           measureId={series.measureId}
           help={goal ? t.progress.countsFor(goal.title) : undefined}
           today={today}
-          initial={proto === 'erro' ? { value: '0', date: addDays(today, 1) } : proto === 'registrar' ? { value: inputNumber(80.9, series.unit), date: today } : undefined}
+          initial={proto === 'erro' ? { value: '0', date: addDays(today, 3) } : proto === 'registrar' ? { value: inputNumber(80.9, series.unit), date: today } : undefined}
           onClose={() => setOverlay(null)}
           onSave={save}
         />
@@ -517,6 +518,7 @@ export function MeasurePage() {
   const suggest =
     !goal && !dismissed && history.data.items.length > 0 && measureId !== BODY_FAT ? (
       <Banner
+        className="mfp-goals-suggest"
         icon={<ChartIcon />}
         actions={
           <div style={{ display: 'flex', gap: 8 }}>

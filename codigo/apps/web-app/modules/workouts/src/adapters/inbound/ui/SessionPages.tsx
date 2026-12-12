@@ -43,7 +43,7 @@ import {
 import type { ExerciseChoice } from '../../../domain/session-gateway.ts';
 import type { ExerciseHistoryItem, Household, Member } from '../../../domain/workouts.ts';
 import { ICON, Icon, artOf } from './session-icons.tsx';
-import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLongDate, formatNumber, formatRest, formatTime, listAnd, musclesText, parseNumber } from './session-format.ts';
+import { equipmentText, formatDayMonth, formatElapsed, formatKg, formatLongDate, formatNumber, formatRest, formatShortTime, formatTime, listAnd, musclesText, parseNumber } from './session-format.ts';
 import { leadsDependent, useSerial, useSessionData } from './session-state.ts';
 import { t } from './texts.ts';
 import './session.css';
@@ -159,7 +159,20 @@ type Overlay =
   | null;
 
 const initialOverlay = (proto: string | null): Overlay =>
-  proto === 'menu' ? { kind: 'menu' } : proto === 'historico' ? { kind: 'history' } : proto === 'permissao' ? { kind: 'permission' } : null;
+  proto === 'menu'
+    ? { kind: 'menu' }
+    : proto === 'historico'
+      ? { kind: 'history' }
+      : proto === 'permissao'
+        ? { kind: 'permission' }
+        : proto === 'trocarNaHora'
+          ? { kind: 'swap' }
+          : proto === 'adicionarNaHora'
+            ? { kind: 'add' }
+            : null;
+
+/** The search the prototype's adicionarNaHora state shows typed (fake adapters only). */
+const PROTO_ADD_SEARCH = 'encolhimento';
 
 /** Values of a set for its log type: the shown numbers become the logged ones (RN-SAU-EXECUCAO-003). */
 function valuesOf(ex: SessionExercise, load: string, reps: string): SessionSet {
@@ -526,7 +539,8 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
         <ChoiceSheet
           mode={overlay.kind}
           memberId={member.memberId}
-          exercise={overlay.kind === 'swap' ? (ex ?? null) : null}
+          exercise={ex ?? null}
+          {...(proto === 'adicionarNaHora' && overlay.kind === 'add' ? { initialText: PROTO_ADD_SEARCH } : {})}
           onClose={() => setOverlay(null)}
           onPick={(choice) => {
             setOverlay(null);
@@ -595,14 +609,15 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
   );
 }
 
-/** "ontem às 19:10", or the date and time for older sessions. */
+/** "hoje às 7:42", "ontem às 19:10", or the date and time for older sessions. */
 function whenText(iso: string, nowMs: number): string {
   const day = (ms: number) => {
     const d = new Date(ms);
     return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
   };
   const diff = Math.round((day(nowMs) - day(Date.parse(iso))) / 86_400_000);
-  return diff === 1 ? t.session.yesterdayAt(formatTime(iso)) : t.health.joinDot(formatLongDate(iso), formatTime(iso));
+  const time = formatShortTime(iso);
+  return diff === 0 ? t.session.todayAt(time) : diff === 1 ? t.session.yesterdayAt(time) : t.health.joinDot(formatLongDate(iso), formatTime(iso));
 }
 
 /** "Costas, peito · halteres em par · 1RM estimado: 19,5 kg" (RF-SAU-EXERCICIO-006). */
@@ -712,34 +727,80 @@ function RestSheet({ exercise, onClose, onChange }: { readonly exercise: Session
 }
 
 /** Swap for today (same muscles first) or add an exercise after the current one (RF-SAU-EXECUCAO-005). */
-function ChoiceSheet({ mode, memberId, exercise, onClose, onPick }: { readonly mode: 'swap' | 'add'; readonly memberId: string; readonly exercise: SessionExercise | null; readonly onClose: () => void; readonly onPick: (c: ExerciseChoice) => void }) {
+/** "Costas · bíceps · cabo": main muscles, the others, and the equipment (as the sheets of the prototypes list them). */
+const choiceMeta = (e: ExerciseChoice['exercise']): string => {
+  const main = musclesText(e.primaryMuscles);
+  const others = e.secondaryMuscles.filter((m) => !e.primaryMuscles.includes(m));
+  const withOthers = others.length ? t.health.joinDot(main, musclesText(others).toLocaleLowerCase()) : main;
+  return t.health.joinDot(withOthers, equipmentText(e.equipment));
+};
+
+/** Exercises the sheet lists before the person searches (the closest suggestions of a swap). */
+const SWAP_SUGGESTIONS = 3;
+
+/**
+ * Swap only today (same muscles first, RF-SAU-EXECUCAO-005 C02) or add an exercise after this one (C03), from the
+ * session. "Buscar outro exercício" opens the search in the same sheet, so the swap stays in the session.
+ */
+function ChoiceSheet({ mode, memberId, exercise, initialText = '', onClose, onPick }: { readonly mode: 'swap' | 'add'; readonly memberId: string; readonly exercise: SessionExercise | null; readonly initialText?: string; readonly onClose: () => void; readonly onPick: (c: ExerciseChoice) => void }) {
   const uc = useSessionUseCases();
-  const [text, setText] = useState('');
+  const [text, setText] = useState(initialText);
+  const [searching, setSearching] = useState(mode === 'add' || initialText !== '');
   const [choices, setChoices] = useState<ReadonlyArray<ExerciseChoice> | null>(null);
   useEffect(() => {
     let alive = true;
-    void uc.exerciseChoices(memberId, exercise?.exerciseId ?? null, text).then((x) => alive && setChoices(x), () => alive && setChoices([]));
+    void uc.exerciseChoices(memberId, mode === 'swap' ? (exercise?.exerciseId ?? null) : null, text).then((x) => alive && setChoices(x), () => alive && setChoices([]));
     return () => {
       alive = false;
     };
-  }, [uc, memberId, exercise?.exerciseId, text]);
+  }, [uc, memberId, mode, exercise?.exerciseId, text]);
+  const swap = mode === 'swap' && exercise;
+  const title = swap ? t.workouts.swapSheetTitle(exercise.exerciseName) : exercise ? t.session.addAfter : t.workouts.addExercise;
+  const shown = swap && !searching ? (choices ?? []).slice(0, SWAP_SUGGESTIONS) : (choices ?? []);
   return (
-    <Sheet open title={mode === 'swap' ? t.exercises.swapTitle : t.workouts.addExercise} onClose={onClose} closeLabel={t.common.close}>
-      {mode === 'swap' ? <p className="mfp-sheet__body">{t.workouts.swapHelp}</p> : null}
-      <Field label={t.exercises.searchLabel} placeholder={t.exercises.searchPlaceholder} value={text} onChange={(e) => setText(e.target.value)} type="search" />
+    <Sheet open title={title} onClose={onClose} closeLabel={t.common.close}>
+      {swap ? <p className="mfp-sheet__body">{t.session.swapSheetHelp}</p> : exercise ? <p className="mfp-sheet__body">{t.session.addAfterHelp(exercise.exerciseName)}</p> : null}
+      {swap && !searching ? (
+        <p className="mfp-text-overline mfp-text-secondary" style={{ margin: 0 }}>
+          {t.exercises.sameMuscles(listAnd(exercise.primaryMuscles.map((m) => musclesText([m]).toLocaleLowerCase())))}
+        </p>
+      ) : (
+        <div className="mfp-field mfp-field--leading">
+          <label className="mfp-visually-hidden" htmlFor="sx-choice-q">
+            {t.exercises.searchLabel}
+          </label>
+          <div className="mfp-field__control">
+            <span className="mfp-field__leading">
+              <Icon d={ICON.search} />
+            </span>
+            <input className="mfp-field__input" id="sx-choice-q" type="search" value={text} placeholder={t.exercises.searchPlaceholder} autoFocus={searching && !initialText} onChange={(e) => setText(e.target.value)} />
+          </div>
+        </div>
+      )}
       {choices === null ? <Spinner label={t.common.loading} /> : null}
-      <ul className="mfp-list">
-        {(choices ?? []).map((c) => (
+      <ul className="mfp-list mfp-list--divided">
+        {shown.map((c) => (
           <li key={c.exercise.exerciseId}>
             <ListItem
               as="button"
+              leading={
+                <span className="mfp-sx-art mfp-sx-art--sm" aria-hidden="true">
+                  <Icon d={artOf(c.exercise.equipment, c.exercise.logType)} />
+                </span>
+              }
               title={c.exercise.exerciseName}
-              meta={t.health.joinDot(musclesText(c.exercise.primaryMuscles), equipmentText(c.exercise.equipment))}
+              meta={choiceMeta(c.exercise)}
               onClick={() => onPick(c)}
             />
           </li>
         ))}
       </ul>
+      {swap && !searching ? (
+        <button type="button" className="mfp-button mfp-button--outline mfp-button--block" onClick={() => setSearching(true)}>
+          <Icon d={ICON.search} className="mfp-button__icon" />
+          {t.workouts.searchOther}
+        </button>
+      ) : null}
     </Sheet>
   );
 }

@@ -520,6 +520,8 @@ export function SetRow({ index, status, cells, checkLabel, onSubmit, onSelect }:
 export interface Stat {
   readonly label: ReactNode;
   readonly value: ReactNode;
+  /** A line under the value, in the caption style (the Progresso prototype: "faltam 113 dias" under the deadline). */
+  readonly detail?: ReactNode;
   readonly accent?: boolean;
 }
 
@@ -530,6 +532,7 @@ export function StatGroup({ stats, className, ...rest }: HTMLAttributes<HTMLDLis
         <div key={i} className={cx('mfp-stat', s.accent && 'mfp-stat--accent')}>
           <dt>{s.label}</dt>
           <dd>{s.value}</dd>
+          {s.detail ? <dd className="mfp-stat__detail">{s.detail}</dd> : null}
         </div>
       ))}
     </dl>

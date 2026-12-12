@@ -10,7 +10,7 @@ afterEach(cleanup);
 describe('RF-SAU-EXECUCAO-010 Sessão guiada de um dependente', () => {
   it('[RF-SAU-EXECUCAO-010] C01 Responsável conduz', async () => {
     const fake = await open('/workouts/session?state=dependente&member=m-theo');
-    expect(await heading('Pullover com halter')).toBeTruthy();
+    expect(await heading('Remada unilateral com halter')).toBeTruthy();
     expect(screen.getByText('Treino do Theo · registrado por você')).toBeTruthy();
     expect(screen.getByText('Corpo todo A · Theo')).toBeTruthy();
     expect(sessionOf(fake, THEO).memberId).toBe(THEO);

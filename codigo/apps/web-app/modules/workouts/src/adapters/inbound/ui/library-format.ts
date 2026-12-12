@@ -24,8 +24,13 @@ export const logType = (l: LogType): string => logTypeName(l, locale() as 'pt-BR
 
 /** "Costas · bíceps · halter único": the first two muscles and the equipment of a list row. */
 export function exerciseMeta(e: ExerciseSummary): string {
-  const muscles = [...new Set([...e.primaryMuscles, ...(e.secondaryMuscles ?? [])])].slice(0, 2).map((m, i) => (i === 0 ? muscle(m) : lowerFirst(muscle(m))));
-  return dot(...muscles, lowerFirst(equipment(e.equipment)));
+  const secondary = (e.secondaryMuscles ?? []).filter((m) => !e.primaryMuscles.includes(m));
+  return dot(e.primaryMuscles.map((m, i) => (i === 0 ? muscle(m) : lowerFirst(muscle(m)))).join(', '), secondary.map((m) => lowerFirst(muscle(m))).join(', ') || null, lowerFirst(equipment(e.equipment)));
+}
+
+/** "Quadríceps, glúteos · halter único": the primary muscles and the equipment (the swap sheet of the plan). */
+export function exerciseMetaShort(e: ExerciseSummary): string {
+  return dot(e.primaryMuscles.map((m, i) => (i === 0 ? muscle(m) : lowerFirst(muscle(m)))).join(', '), lowerFirst(equipment(e.equipment)));
 }
 
 /** "1 h 02", "1 h", "58 min". */
@@ -72,8 +77,13 @@ export function workoutGroups(exercises: ReadonlyArray<{ readonly exerciseId: st
     const groups = new Set((lookup.get(e.exerciseId)?.primaryMuscles ?? []).map((m) => (LEGS.has(m) ? 'legs' : m)));
     for (const g of groups) counts.set(g, (counts.get(g) ?? 0) + 1);
   }
-  let names = [...counts].filter(([, c]) => c >= 2).map(([g]) => g);
-  if (!names.length) names = [...counts.keys()].slice(0, 2);
+  // The groups that carry the day (in at least a fifth of the exercises); when no group repeats, the first muscle of each
+  // exercise. At most three.
+  const group = (m: Muscle | undefined): string | undefined => (m && LEGS.has(m) ? 'legs' : m);
+  let names = Math.max(0, ...counts.values()) <= 1
+    ? [...new Set(exercises.map((e) => group(lookup.get(e.exerciseId)?.primaryMuscles[0])).filter((g): g is string => !!g))]
+    : [...counts].filter(([, c]) => c >= Math.max(1, exercises.length / 5)).map(([g]) => g);
+  names = names.slice(0, 3);
   return upperFirst(list(names.map((g, i) => { const n = g === 'legs' ? t.exercises.filterLegs : muscle(g as Muscle); return i === 0 ? n : lowerFirst(n); })));
 }
 

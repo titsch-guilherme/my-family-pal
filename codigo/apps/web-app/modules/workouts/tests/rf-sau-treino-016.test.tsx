@@ -20,8 +20,9 @@ describe('RF-SAU-TREINO-016', () => {
     expect(await screen.findByText('Plano copiado para Marina. As mudanças daqui em diante não se propagam.')).toBeTruthy();
     const plan = fake.state.library.plans.find((p) => p.memberId === MARINA && p.active)!;
     expect(plan.createdBy).toBe(GUILHERME);
-    expect(ofMember(fake, MARINA)).toHaveLength(6);
-    expect(fake.state.library.sessions.filter((s) => s.memberId === MARINA && s.workoutId && ofMember(fake, MARINA).some((w) => w.workoutId === s.workoutId))).toHaveLength(0);
+    // Her own 3 workouts (Semana ABC, kept) plus the 6 copies.
+    expect(ofMember(fake, MARINA)).toHaveLength(9);
+    expect(fake.state.library.sessions.filter((s) => s.memberId === MARINA && s.workoutId && ofMember(fake, MARINA).some((w) => w.workoutId === s.workoutId && !w.workoutId.startsWith('w-marina-')))).toHaveLength(0);
   });
 
   it('[RF-SAU-TREINO-016] C02 Copiar para um dependente', async () => {

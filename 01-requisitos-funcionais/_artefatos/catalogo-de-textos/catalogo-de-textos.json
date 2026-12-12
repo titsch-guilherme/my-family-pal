@@ -6573,7 +6573,8 @@
         "n:number"
       ],
       "destinos": [
-        "android:workouts"
+        "android:workouts",
+        "web:workouts"
       ],
       "nota": "Snackbar com \"Desfazer\" ao remover uma série ainda não feita (RF-SAU-EXECUCAO-003)."
     },
@@ -6594,6 +6595,16 @@
         "ios:workouts",
         "web:workouts"
       ]
+    },
+    "session.swapSheetHelp": {
+      "en-US": "The workout doesn't change unless you choose to when saving. Sets and reps stay the same. The target weight is cleared when the equipment changes.",
+      "pt-BR": "O treino não muda, a menos que você escolha ao salvar. As séries e repetições ficam. A carga alvo fica em branco quando o equipamento muda.",
+      "destinos": [
+        "android:workouts",
+        "ios:workouts",
+        "web:workouts"
+      ],
+      "nota": "Folha de trocar só hoje durante a sessão (ExecucaoTreino trocarNaHora e trocarBusca, RF-SAU-EXECUCAO-005). Uma chave só nas três plataformas: não juntar session.swapTodayHelp e workouts.swapHelp no código (DIV-039, rodada r11)."
     },
     "session.addAfter": {
       "en-US": "Add exercise after this one",

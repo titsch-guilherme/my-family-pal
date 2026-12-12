@@ -1,7 +1,7 @@
 // Tela AvaliacaoCorporal (RF-SAU-PROGRESSO-007, -008): several measures on one date, free or by protocol (3 or 7
 // skinfolds, full circumferences) with the "how to measure" of each; skinfolds estimate body fat for adults.
 
-import { ActionDock, Banner, Checkbox, Dialog, Field, ListItemContent, Screen, SegmentedControl, iconButtonClass, listItemClass } from '@mfp/ui';
+import { ActionDock, Banner, Checkbox, Chip, ChipGroup, Dialog, Field, ListItemContent, Screen, SegmentedControl, iconButtonClass, listItemClass } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router';
@@ -9,9 +9,12 @@ import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.
 import { entryKey, parseDecimal, type Household, type Sex } from '../../../domain/health.ts';
 import { BODY_FAT, CATALOG, activeMeasures, isSkinfoldProtocol, measureById, protocolById, rangeOf, unitSymbol } from '../../../domain/measures.ts';
 import { HealthTopBar, LoadState, TrashIcon, memberQuery, useMemberParam } from './common.tsx';
-import { formatDate, formatValue, howToOf, inputNumber, lowerFirst, measureName } from './format.ts';
+import { formatDate, formatValue, howToOf, inputNumber, lowerFirst, measureName, skinfoldTitle } from './format.ts';
 import { useCommand, useGoals, useHistory, useHousehold } from './state.ts';
 import { t } from './texts.ts';
+
+/** Measures offered first when the person picks the measures (AvaliacaoCorporal dependente); the rest behind "Ver as 25 medidas". */
+const CUSTOM_FIRST = ['body-weight', 'circumference-waist', 'circumference-hips', 'circumference-arm-relaxed-right', 'circumference-thigh-right', 'circumference-calf-right'];
 
 type Choice = 'skinfold3' | 'skinfold7' | 'circumferences' | 'custom';
 type Step = 'protocol' | 'fields' | 'profile';
@@ -87,7 +90,7 @@ export function AssessmentPage() {
   const [age, setAge] = useState(setup.age);
   const [confirm, setConfirm] = useState(setup.confirm);
   const [moreLimbs, setMoreLimbs] = useState(false);
-  const [extra, setExtra] = useState('');
+  const [allMeasures, setAllMeasures] = useState(false);
   const [tried, setTried] = useState(false);
 
   if (!household.data || !member) return <LoadState error={household.error} />;
@@ -143,7 +146,7 @@ export function AssessmentPage() {
   const field = (id: string) => {
     const m = measureById(id);
     const missing = tried && !!protocol && parseDecimal(values[id] ?? '') === null;
-    const error = errorOf(id) ?? (missing ? t.assessment.requiredInProtocol(measureName(id)) : null);
+    const error = errorOf(id) ?? (missing ? t.assessment.requiredInProtocol : null);
     return (
       <Field
         key={id}
@@ -216,33 +219,38 @@ export function AssessmentPage() {
               )}
             </>
           ) : (
-            <div className="mfp-goals-fields">{measureIds.map(field)}</div>
+            <>
+              {choice === 'custom' ? (
+                <div className="mfp-goals-opt">
+                  <p className="mfp-field__label" style={{ margin: 0 }}>
+                    {t.assessment.measuresLabel}
+                  </p>
+                  <ChipGroup label={t.assessment.measuresLabel} className="mfp-goals-chips">
+                    {(allMeasures ? activeMeasures().filter((m) => m.id !== BODY_FAT).map((m) => m.id) : CUSTOM_FIRST).map((id) => (
+                      <Chip
+                        key={id}
+                        selected={values[id] !== undefined}
+                        onClick={() => {
+                          const next = { ...values };
+                          if (next[id] === undefined) next[id] = '';
+                          else delete next[id];
+                          setValues(next);
+                        }}
+                      >
+                        {skinfoldTitle(id)}
+                      </Chip>
+                    ))}
+                  </ChipGroup>
+                  {allMeasures ? null : (
+                    <button type="button" className="mfp-button mfp-button--text mfp-button--sm" style={{ alignSelf: 'flex-start' }} onClick={() => setAllMeasures(true)}>
+                      {t.goals.viewAllMeasures(CATALOG.measures.length)}
+                    </button>
+                  )}
+                </div>
+              ) : null}
+              <div className="mfp-goals-fields">{measureIds.map(field)}</div>
+            </>
           )}
-          {choice === 'custom' ? (
-            <div className="mfp-field">
-              <label className="mfp-field__label" htmlFor="assessment-add">
-                {t.goals.stepMeasure}
-              </label>
-              <select
-                className="mfp-field__input"
-                id="assessment-add"
-                value={extra}
-                onChange={(e) => {
-                  setExtra('');
-                  if (e.target.value) setValues({ ...values, [e.target.value]: values[e.target.value] ?? '' });
-                }}
-              >
-                <option value="">{t.goals.searchMeasure}</option>
-                {activeMeasures()
-                  .filter((m) => m.id !== BODY_FAT && values[m.id] === undefined)
-                  .map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {measureName(m.id)}
-                    </option>
-                  ))}
-              </select>
-            </div>
-          ) : null}
           {tried && protocol && !complete && parsed.some((p) => p.value !== null) ? (
             <button
               type="button"
@@ -326,7 +334,7 @@ export function AssessmentResultPage() {
   const recorded = entries.filter((e) => e !== estimate);
   const sites = recorded.filter((e) => measureById(e.measureId)?.group === 'skinfold').length;
   const ordered = [...recorded, ...(estimate ? [estimate] : [])];
-  const titleOf = (id: string | null | undefined) => (measureById(id)?.group === 'skinfold' ? t.progress.skinfoldName(lowerFirst(measureName(id))) : measureName(id));
+  const titleOf = (id: string | null | undefined) => skinfoldTitle(id);
   const goalFor = (key: string) => goals.data?.find((g) => entryKey(g) === key);
   return (
     <Screen

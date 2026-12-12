@@ -139,14 +139,24 @@ export function similarityTier(exercise: ExerciseSummary, source: ExerciseSummar
 /**
  * Search of the library (RN-SAU-EXERCICIO-004): name and synonyms without accents or case; muscle (primary or
  * secondary) and equipment filters; exact match first, then the ones the member used (most recent first), then
- * alphabetical. In a swap, the similarity tiers come before (and same equipment first inside the first tier).
+ * alphabetical. In a swap, the similarity tiers (and same equipment first inside the first tier), then alphabetical.
  */
 export function searchLibrary<T extends SearchableExercise>(all: ReadonlyArray<T>, query: LibraryQuery, locale: Locale): T[] {
   const source = query.similarTo ?? null;
   const key = (e: T): Array<number | string> => {
     const used = e.lastUsedAt ? -Date.parse(e.lastUsedAt) : Number.POSITIVE_INFINITY;
-    const swap = source ? [similarityTier(e, source), e.equipment === source.equipment ? 0 : 1] : [];
-    return [...swap, isExact(e, query.text) ? 0 : 1, e.lastUsedAt ? 0 : 1, used];
+    // Inside a tier, the closer primary muscles first (Jaccard: Agachamento goblet before Levantamento terra for Leg press).
+    // Then the closer secondary muscles too (Remada baixa no cabo before Barra fixa for Remada curvada).
+    const jaccard = (a: ReadonlyArray<string>, b: ReadonlyArray<string>) => {
+      const all = new Set([...a, ...b]);
+      return all.size ? a.filter((m) => b.includes(m)).length / all.size : 0;
+    };
+    const muscles = (x: ExerciseSummary) => [...new Set([...x.primaryMuscles, ...(x.secondaryMuscles ?? [])])];
+    const swap = source
+      ? [similarityTier(e, source), -jaccard(e.primaryMuscles, source.primaryMuscles), -jaccard(muscles(e), muscles(source)), e.equipment === source.equipment ? 0 : 1]
+      : [];
+    // A swap ranks by closeness only (RN-SAU-TREINO-014), then by name; the plain search puts the member's recent ones first.
+    return source ? [...swap, isExact(e, query.text) ? 0 : 1] : [isExact(e, query.text) ? 0 : 1, e.lastUsedAt ? 0 : 1, used];
   };
   const collator = new Intl.Collator(locale, { sensitivity: 'base' });
   return all
@@ -206,7 +216,9 @@ export function personalRecords(exercise: ExerciseSummary, history: ReadonlyArra
   const offer = (kind: RecordKind, value: number | null, item: ExerciseHistoryItem, detail: { loadKg?: number; reps?: number }) => {
     if (value === null || value <= 0) return;
     const current = best.get(kind);
-    if (!current || value > current.value) best.set(kind, { value, item, detail });
+    // Most reps: the same count with a heavier load is the better set (Pullover: 12 with 14 kg beats 12 with 12,5 kg).
+    const heavierTie = kind === 'max_reps' && !!current && value === current.value && (detail.loadKg ?? 0) > (current.detail.loadKg ?? 0);
+    if (!current || value > current.value || heavierTie) best.set(kind, { value, item, detail });
   };
   for (const item of sessions) {
     for (const set of item.sets) {

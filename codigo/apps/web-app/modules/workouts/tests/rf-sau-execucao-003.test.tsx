@@ -24,7 +24,7 @@ describe('RF-SAU-EXECUCAO-003 Ajustar séries durante a sessão', () => {
     await click('Remover série 3');
     await waitFor(() => expect(rows()).toHaveLength(2));
     expect(screen.queryByRole('alertdialog')).toBeNull();
-    expect(await screen.findByText('Série 3 removida')).toBeTruthy();
+    expect(await screen.findByText('Série 3 removida.')).toBeTruthy();
     await click('Desfazer');
     await waitFor(() => expect(rows()).toHaveLength(3));
     await waitFor(() => expect(sessionOf(fake).exercises[3]!.sets).toHaveLength(3));

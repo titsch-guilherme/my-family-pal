@@ -8,25 +8,25 @@ afterEach(cleanup);
 
 describe('RF-SAU-EXERCICIO-004', () => {
   it('[RF-SAU-EXERCICIO-004] C01 Editar', async () => {
-    const fake = await renderWorkouts('/workouts/exercises/fx-abdominal-infra');
+    const fake = await renderWorkouts('/workouts/exercises/fx-remada-invertida');
     fireEvent.click(await screen.findByRole('link', { name: 'Editar exercício' }));
     const field = await screen.findByRole('textbox', { name: 'Nome' });
-    await waitFor(() => expect((field as HTMLInputElement).value).toBe('Abdominal infra'));
-    fireEvent.change(field, { target: { value: 'Abdominal infra no banco' } });
+    await waitFor(() => expect((field as HTMLInputElement).value).toBe('Remada invertida na mesa'));
+    fireEvent.change(field, { target: { value: 'Remada invertida na mesa baixa' } });
     fireEvent.click(await button('Salvar'));
-    await waitFor(() => expect(fake.state.library.family.find((e) => e.exerciseId === 'fx-abdominal-infra')?.name).toBe('Abdominal infra no banco'));
+    await waitFor(() => expect(fake.state.library.family.find((e) => e.exerciseId === 'fx-remada-invertida')?.name).toBe('Remada invertida na mesa baixa'));
     // Workouts that use it show the new name.
-    expect(fake.state.library.workouts.get('w-legs-1')!.exercises.find((e) => e.exerciseId === 'fx-abdominal-infra')?.exerciseName).toBe('Abdominal infra no banco');
+    expect(fake.state.library.workouts.get('w-theo-b')!.exercises.find((e) => e.exerciseId === 'fx-remada-invertida')?.exerciseName).toBe('Remada invertida na mesa baixa');
   });
 
   it('[RF-SAU-EXERCICIO-004] C02 Excluir em uso', async () => {
-    const fake = await renderWorkouts('/workouts/exercises/new?edit=fx-abdominal-infra');
+    const fake = await renderWorkouts('/workouts/exercises/new?edit=fx-remada-invertida');
     fireEvent.click(await button('Excluir'));
     const d = within(await screen.findByRole('alertdialog'));
     expect(d.getByText(/^Ele sai de 1 treino\. As sessões já registradas ficam\.$/)).toBeTruthy();
     fireEvent.click(d.getByRole('button', { name: 'Excluir' }));
-    await waitFor(() => expect(fake.state.library.family.some((e) => e.exerciseId === 'fx-abdominal-infra')).toBe(false));
-    expect(fake.state.library.workouts.get('w-legs-1')!.exercises.some((e) => e.exerciseId === 'fx-abdominal-infra')).toBe(false);
+    await waitFor(() => expect(fake.state.library.family.some((e) => e.exerciseId === 'fx-remada-invertida')).toBe(false));
+    expect(fake.state.library.workouts.get('w-theo-b')!.exercises.some((e) => e.exerciseId === 'fx-remada-invertida')).toBe(false);
   });
 
   it('[RF-SAU-EXERCICIO-004] C03 Exercício base não é editável', async () => {

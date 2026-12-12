@@ -41,6 +41,8 @@ function Summary({ household, member, session, setSession }: { readonly househol
   const [note, setNote] = useState(session.note ?? '');
   const [updateWorkout, setUpdateWorkout] = useState(false);
   const [useLoads, setUseLoads] = useState(false);
+  const [saveAsNew, setSaveAsNew] = useState(false);
+  const [newName, setNewName] = useState<string>(t.workouts.freeWorkout);
   const [all, setAll] = useState(false);
   const [saving, setSaving] = useState(false);
   const [offline, setOffline] = useState(!!session.unsynced);
@@ -63,7 +65,13 @@ function Summary({ household, member, session, setSession }: { readonly househol
   const save = async () => {
     setSaving(true);
     try {
-      const result = await uc.finish(session, { ...(note.trim() ? { note: note.trim() } : {}), updateWorkout, useTodayLoadsAsTargets: useLoads, recordedBy: household.viewerMemberId });
+      const result = await uc.finish(session, {
+        ...(note.trim() ? { note: note.trim() } : {}),
+        updateWorkout,
+        useTodayLoadsAsTargets: useLoads,
+        ...(!session.workoutId && saveAsNew && newName.trim() ? { saveAsNewWorkoutName: newName.trim() } : {}),
+        recordedBy: household.viewerMemberId,
+      });
       if (result.offline) {
         setOffline(true);
         return;
@@ -108,7 +116,7 @@ function Summary({ household, member, session, setSession }: { readonly househol
             <button type="button" className={iconButtonClass('outline', 'lg')} aria-label={t.summary.discardWorkout} onClick={() => setDiscarding(true)}>
               <Icon d={ICON.trash} />
             </button>
-            <Button size="lg" disabled={none || saving} busy={saving} onClick={() => void save()}>
+            <Button size="lg" disabled={none || saving || (saveAsNew && !newName.trim())} busy={saving} onClick={() => void save()}>
               {t.summary.save}
             </Button>
           </div>
@@ -209,7 +217,12 @@ function Summary({ household, member, session, setSession }: { readonly househol
             />
             <Checkbox label={t.summary.useTodayWeights} checked={useLoads} onChange={(e) => setUseLoads(e.target.checked)} />
           </div>
-        ) : null}
+        ) : (
+          <div className="mfp-rs-options">
+            <Checkbox label={t.summary.saveAsNew} description={t.summary.saveAsNewHelp} checked={saveAsNew} onChange={(e) => setSaveAsNew(e.target.checked)} />
+            {saveAsNew ? <Field label={t.workouts.workoutName} value={newName} maxLength={60} onChange={(e) => setNewName(e.target.value)} {...(newName.trim() ? {} : { error: t.common.nameInvalid })} /> : null}
+          </div>
+        )}
       </Card>
     </Screen>
   );

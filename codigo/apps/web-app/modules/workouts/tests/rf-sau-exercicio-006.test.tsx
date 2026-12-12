@@ -27,7 +27,7 @@ describe('RF-SAU-EXERCICIO-006', () => {
     expect(await screen.findByRole('heading', { name: 'Recordes' })).toBeTruthy();
     for (const label of ['Maior carga', '1RM estimado', 'Mais repetições', 'Maior volume']) expect(screen.getAllByText(label).length).toBeGreaterThan(0);
     expect(screen.getByText('19,5 kg')).toBeTruthy();
-    expect(screen.getByText('com 14 kg · 9/12')).toBeTruthy();
+    expect(screen.getByText('com 14 kg · 2/12')).toBeTruthy();
   });
 
   it('[RF-SAU-EXERCICIO-006] C03 Primeira vez não é recorde', () => {

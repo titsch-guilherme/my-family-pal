@@ -1,9 +1,11 @@
 // In-memory guided session with the data of the approved prototypes ExecucaoTreino and ResumoTreino
-// (05-design/telas/3-aprovado/saude-e-exercicios): Guilherme's "Puxar 1" (7 exercises), Theo's "Corpo todo A",
-// "Pernas 1", the free workout, and one seeded session per prototype state (`?state=`). "Hoje" is 8 Dec 2026, 19:42.
+// (05-design/telas/3-aprovado/saude-e-exercicios, round r09): Guilherme's "Puxar 1" (7 exercises, 3 sets each, 21 sets),
+// Theo's "Corpo todo A", "Pernas 1", the free workout, and one seeded session per prototype state (`?state=`).
+// "Hoje" is Tuesday 8 Dec 2026, 19:42. Names, muscles and equipment come from the base catalog (ART-EXERCICIOS).
 // Synthetic data only.
 
 import type { Call } from '../../domain/household-gateway.ts';
+import { catalogExercises } from '../../domain/exercises.ts';
 import type { LibraryGateway } from '../../domain/library-gateway.ts';
 import type { ActiveSession, FinishOptions, FinishResult, SessionExercise, SessionSet } from '../../domain/session.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
@@ -12,49 +14,58 @@ import { GUILHERME, NOW, THEO } from './fake-household.ts';
 
 type Meta = Omit<SessionExercise, 'sets' | 'restSeconds'>;
 
-const meta = (exerciseId: string, exerciseName: string, rest: Partial<Meta> & Pick<Meta, 'logType' | 'equipment' | 'primaryMuscles'>): Meta => ({
-  exerciseId,
-  exerciseName,
-  secondaryMuscles: [],
-  ...rest,
-});
+const CATALOG = new Map(catalogExercises('pt-BR').map((e) => [e.exerciseId, e]));
 
-/** Exercises of the samples (ids of the base catalog, ART-EXERCICIOS; "Encolhimento com halteres" is a family one). */
+/** An exercise of the base catalog with what the member's history adds (last note, 1RM, previous best marks). */
+const meta = (exerciseId: string, extra: Partial<Meta> = {}): Meta => {
+  const e = CATALOG.get(exerciseId)!;
+  return {
+    exerciseId,
+    exerciseName: e.name,
+    logType: e.logType,
+    equipment: e.equipment,
+    primaryMuscles: e.primaryMuscles,
+    secondaryMuscles: e.secondaryMuscles,
+    ...extra,
+  };
+};
+
+/** Exercises of the samples. The best marks are set so that the summary has the prototype's 2 records. */
 export const EXERCISES: Readonly<Record<string, Meta>> = {
-  'pull-up': meta('pull-up', 'Barra fixa', { logType: 'reps', equipment: 'bodyweight', primaryMuscles: ['back'], secondaryMuscles: ['biceps'], best: { reps: 6 } }),
-  'barbell-bent-over-row': meta('barbell-bent-over-row', 'Remada curvada com barra', { logType: 'weight_reps', equipment: 'barbell', primaryMuscles: ['back'], secondaryMuscles: ['lower_back'] }),
-  'one-arm-dumbbell-row': meta('one-arm-dumbbell-row', 'Remada unilateral com halter', { logType: 'weight_reps', equipment: 'dumbbell_single', primaryMuscles: ['back'], secondaryMuscles: ['forearms'], best: { loadKg: 28, oneRmKg: 36, reps: 12 } }),
-  // Prototype and RF-SAU-EXECUCAO-007 C04: dumbbells in pairs, load per dumbbell.
-  'dumbbell-pullover': meta('dumbbell-pullover', 'Pullover com halter', {
-    logType: 'weight_reps',
-    equipment: 'dumbbell_pair',
-    primaryMuscles: ['back'],
-    secondaryMuscles: ['chest'],
-    lastNote: 'banco no furo 3; segurar 1 s embaixo.',
-    oneRm: { kg: 19.5, fromLastSession: false },
-    best: { loadKg: 14, oneRmKg: 19.6, reps: 12 },
-  }),
-  'lat-pulldown': meta('lat-pulldown', 'Puxada na polia', { logType: 'weight_reps', equipment: 'cable', primaryMuscles: ['back'], secondaryMuscles: ['shoulders'], best: { loadKg: 55, oneRmKg: 70, reps: 12 } }),
-  'seated-cable-row': meta('seated-cable-row', 'Remada baixa no cabo', { logType: 'weight_reps', equipment: 'cable', primaryMuscles: ['back'], secondaryMuscles: ['lower_back'], best: { loadKg: 50, oneRmKg: 60, reps: 12 } }),
-  'barbell-curl': meta('barbell-curl', 'Rosca direta', { logType: 'weight_reps', equipment: 'barbell', primaryMuscles: ['biceps'], oneRm: { kg: 33, fromLastSession: true }, best: { loadKg: 27.5, oneRmKg: 34, reps: 12 } }),
-  'triceps-rope-pushdown': meta('triceps-rope-pushdown', 'Tríceps corda', { logType: 'weight_reps', equipment: 'cable', primaryMuscles: ['triceps'], best: { loadKg: 22.5, oneRmKg: 28, reps: 12 } }),
-  'back-squat': meta('back-squat', 'Agachamento livre', { logType: 'weight_reps', equipment: 'barbell', primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['hamstrings', 'lower_back'] }),
-  'leg-press-45': meta('leg-press-45', 'Leg press 45°', { logType: 'weight_reps', equipment: 'machine', primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['hamstrings'] }),
-  'lying-leg-curl': meta('lying-leg-curl', 'Mesa flexora', { logType: 'weight_reps', equipment: 'machine', primaryMuscles: ['hamstrings'], secondaryMuscles: ['calves'] }),
-  'standing-calf-raise': meta('standing-calf-raise', 'Panturrilha em pé', { logType: 'weight_reps', equipment: 'machine', primaryMuscles: ['calves'] }),
-  'push-up': meta('push-up', 'Flexão de braços', { logType: 'reps', equipment: 'bodyweight', primaryMuscles: ['chest'], secondaryMuscles: ['triceps', 'shoulders'] }),
-  'goblet-squat': meta('goblet-squat', 'Agachamento goblet', { logType: 'weight_reps', equipment: 'dumbbell_single', primaryMuscles: ['quadriceps', 'glutes'], secondaryMuscles: ['abs'] }),
-  'seated-dumbbell-shoulder-press': meta('seated-dumbbell-shoulder-press', 'Desenvolvimento com halteres', { logType: 'weight_reps', equipment: 'dumbbell_pair', primaryMuscles: ['shoulders'], secondaryMuscles: ['triceps'] }),
-  'fam-shrug': meta('fam-shrug', 'Encolhimento com halteres', { logType: 'weight_reps', equipment: 'dumbbell_pair', primaryMuscles: ['shoulders'] }),
+  'pull-up': meta('pull-up', { best: { reps: 6 } }),
+  'barbell-bent-over-row': meta('barbell-bent-over-row', { best: { loadKg: 45, oneRmKg: 58, reps: 12 } }),
+  'one-arm-dumbbell-row': meta('one-arm-dumbbell-row', { best: { loadKg: 28, oneRmKg: 36, reps: 12 } }),
+  // RF-SAU-EXECUCAO-002 C01 and -007 C04: dumbbells in pairs, load per dumbbell.
+  'dumbbell-pullover': meta('dumbbell-pullover', { lastNote: 'banco no furo 3; segurar 1 s embaixo.', oneRm: { kg: 19.5, fromLastSession: true }, best: { loadKg: 14, oneRmKg: 19.6, reps: 12 } }),
+  'lat-pulldown': meta('lat-pulldown', { best: { loadKg: 60, oneRmKg: 80, reps: 12 } }),
+  'seated-cable-row': meta('seated-cable-row', { best: { loadKg: 55, oneRmKg: 70, reps: 12 } }),
+  'barbell-curl': meta('barbell-curl', { oneRm: { kg: 33, fromLastSession: true }, best: { loadKg: 27.5, oneRmKg: 36, reps: 12 } }),
+  'triceps-rope-pushdown': meta('triceps-rope-pushdown', { best: { loadKg: 25, oneRmKg: 33, reps: 12 } }),
+  'back-squat': meta('back-squat'),
+  'leg-press-45': meta('leg-press-45'),
+  'lying-leg-curl': meta('lying-leg-curl'),
+  'standing-calf-raise': meta('standing-calf-raise'),
+  'push-up': meta('push-up'),
+  'goblet-squat': meta('goblet-squat'),
+  plank: meta('plank'),
+  'incline-dumbbell-press': meta('incline-dumbbell-press', { best: { loadKg: 22, oneRmKg: 30, reps: 12 } }),
+  'cable-crossover': meta('cable-crossover', { best: { loadKg: 17.5, oneRmKg: 24, reps: 15 } }),
+  'dumbbell-shrug': meta('dumbbell-shrug'),
+};
+
+/** The service's ranking of swap suggestions where the samples show one (ExecucaoTreino trocarNaHora). */
+const SWAP_RANK: Readonly<Record<string, ReadonlyArray<string>>> = {
+  'dumbbell-pullover': ['seated-cable-row', 'incline-dumbbell-press', 'cable-crossover'],
 };
 
 /** Last values of each exercise (the swap/add sheet and new sets). */
 const LAST: Readonly<Record<string, SessionSet>> = {
-  'fam-shrug': { reps: 12, loadKg: 20 },
+  'dumbbell-shrug': { reps: 12, loadKg: 20 },
   'one-arm-dumbbell-row': { reps: 10, loadKg: 26 },
-  'seated-cable-row': { reps: 10, loadKg: 45 },
+  'seated-cable-row': { reps: 10, loadKg: 50 },
   'lat-pulldown': { reps: 10, loadKg: 50 },
-  'seated-dumbbell-shoulder-press': { reps: 10, loadKg: 16 },
+  'incline-dumbbell-press': { reps: 10, loadKg: 20 },
+  'cable-crossover': { reps: 12, loadKg: 15 },
 };
 
 const sets = (...values: ReadonlyArray<SessionSet>): SessionSet[] => values.map((v) => ({ ...v }));
@@ -65,6 +76,12 @@ const at = (ms: number) => new Date(ms).toISOString();
 const MIN = 60_000;
 /** Sets done "now" (the prototypes' clock). */
 const done = (v: SessionSet, minutesAgo = 10): SessionSet => ({ ...v, completedAt: at(NOW - minutesAgo * MIN) });
+/** Today at a local time (the prototypes' "hoje às 7:42"). */
+const todayAt = (hours: number, minutes: number): number => {
+  const d = new Date(NOW);
+  d.setHours(hours, minutes, 0, 0);
+  return d.getTime();
+};
 
 /** Workouts of the samples (also used when the library has no such workout). */
 const WORKOUTS: Readonly<Record<string, { readonly memberId: string; readonly name: string; readonly planDay: number | null; readonly exercises: () => SessionExercise[] }>> = {
@@ -73,13 +90,13 @@ const WORKOUTS: Readonly<Record<string, { readonly memberId: string; readonly na
     name: 'Puxar 1',
     planDay: 2,
     exercises: () => [
-      ex('pull-up', 120, sets({ reps: 6 }, { reps: 5 }, { reps: 5 }, { reps: 5 })),
-      ex('barbell-bent-over-row', 90, rep(4, { reps: 10, loadKg: 40 })),
+      ex('pull-up', 120, sets({ reps: 6 }, { reps: 5 }, { reps: 5 })),
+      ex('barbell-bent-over-row', 90, rep(3, { reps: 10, loadKg: 40 })),
       ex('one-arm-dumbbell-row', 60, rep(3, { reps: 10, loadKg: 26 })),
       ex('dumbbell-pullover', 60, rep(3, { reps: 12, loadKg: 14 })),
       ex('lat-pulldown', 60, rep(3, { reps: 10, loadKg: 50 })),
       ex('barbell-curl', 60, sets({ reps: 12, loadKg: 25 }, { reps: 10, loadKg: 25 }, { reps: 10, loadKg: 25 }), { supersetGroup: 1 }),
-      ex('triceps-rope-pushdown', 90, rep(4, { reps: 12, loadKg: 20 }), { supersetGroup: 1 }),
+      ex('triceps-rope-pushdown', 90, rep(3, { reps: 12, loadKg: 22.5 }), { supersetGroup: 1 }),
     ],
   },
   'w-legs-1': {
@@ -97,23 +114,30 @@ const WORKOUTS: Readonly<Record<string, { readonly memberId: string; readonly na
     memberId: THEO,
     name: 'Corpo todo A',
     planDay: 1,
-    exercises: () => [ex('goblet-squat', 60, rep(3, { reps: 12, loadKg: 8 })), ex('push-up', 60, rep(3, { reps: 10 })), ex('one-arm-dumbbell-row', 60, rep(3, { reps: 10, loadKg: 8 }))],
+    exercises: () => [
+      ex('goblet-squat', 60, rep(3, { reps: 12, loadKg: 8 })),
+      ex('push-up', 60, rep(3, { reps: 10 })),
+      ex('one-arm-dumbbell-row', 90, rep(3, { reps: 12, loadKg: 6 }), { oneRm: { kg: 8.5, fromLastSession: true }, best: { loadKg: 7, oneRmKg: 9.5, reps: 12 } }),
+      ex('plank', 60, rep(3, { durationSeconds: 30 })),
+    ],
   },
 };
 
 const SUMMARY_STATES = ['resumo', 'incompleto', 'descartar', 'salvo', 'semRede', 'semRecorde'];
+/** States of ExecucaoTreino with "Pullover com halter" on screen and its first set done (no rest running). */
+const AFTER_FIRST_SET = ['menu', 'trocarNaHora', 'adicionarNaHora'];
 
-/** "Puxar 1" in progress as ExecucaoTreino shows it: the first three exercises done, "Pullover com halter" on screen. */
-function pullInProgress(memberId: string, variant: string): ActiveSession {
+/** "Puxar 1" in progress as ExecucaoTreino shows it: the first three exercises done (9 of 21 sets), "Pullover com halter" on screen. */
+function pullInProgress(variant: string): ActiveSession {
   const list = WORKOUTS['w-pull-1']!.exercises();
   const doneAll = (i: number) => ({ ...list[i]!, sets: list[i]!.sets.map((s) => done(s, 20)) });
-  list[0] = { ...list[0]!, sets: sets(done({ reps: 6 }, 30), done({ reps: 5 }, 28), done({ reps: 6 }, 26), done({ reps: 5 }, 24)) };
+  list[0] = { ...list[0]!, sets: sets(done({ reps: 6 }, 30), done({ reps: 5 }, 28), done({ reps: 6 }, 26)) };
   list[1] = doneAll(1);
   list[2] = doneAll(2);
   let current = 3;
   let rest: ActiveSession['rest'] = null;
   if (variant === 'pesoCorporal') {
-    list[0] = { ...list[0]!, sets: sets(done({ reps: 6 }, 3), done({ reps: 5 }, 1), { reps: 5 }, { reps: 5 }) };
+    list[0] = { ...list[0]!, sets: sets(done({ reps: 6 }, 3), done({ reps: 5 }, 1), { reps: 5 }) };
     list[1] = WORKOUTS['w-pull-1']!.exercises()[1]!;
     list[2] = WORKOUTS['w-pull-1']!.exercises()[2]!;
     current = 0;
@@ -121,27 +145,24 @@ function pullInProgress(memberId: string, variant: string): ActiveSession {
     list[3] = doneAll(3);
     list[4] = { ...list[4]!, skipped: true };
     list[5] = { ...list[5]!, sets: [done({ reps: 12, loadKg: 25 }, 2), { reps: 10, loadKg: 25 }, { reps: 10, loadKg: 25 }] };
-    list[6] = { ...list[6]!, sets: [done({ reps: 12, loadKg: 20 }, 1), ...rep(3, { reps: 12, loadKg: 20 })] };
+    list[6] = { ...list[6]!, sets: [done({ reps: 12, loadKg: 22.5 }, 1), { reps: 12, loadKg: 22.5 }, { reps: 12, loadKg: 22.5 }] };
     current = 5;
-  } else if (['descanso', 'historico', 'descansoFim', 'menu'].includes(variant)) {
+  } else if (['descanso', 'historico', 'descansoFim', ...AFTER_FIRST_SET].includes(variant)) {
     list[3] = { ...list[3]!, sets: [done({ reps: 14, loadKg: 14 }, 0), { reps: 12, loadKg: 14 }, { reps: 12, loadKg: 14 }] };
     if (variant === 'descansoFim') rest = { endsAt: NOW - 1000, totalSeconds: 60 };
-    else if (variant !== 'menu') rest = { endsAt: NOW + 58_000, totalSeconds: 60 };
+    else if (!AFTER_FIRST_SET.includes(variant)) rest = { endsAt: NOW + 58_000, totalSeconds: 60 };
   }
-  const dependent = memberId === THEO;
-  const startedAt = NOW - (32 * 60 + 14) * 1000;
   const stale = variant === 'retomar';
-  const yesterday = new Date(NOW);
-  yesterday.setDate(yesterday.getDate() - 1);
-  yesterday.setHours(19, 10, 0, 0);
+  // "Puxar 1, hoje às 7:42. Você registrou 9 de 21 séries." (more than 6 hours without activity).
+  const lastActivity = stale ? todayAt(7, 42) : NOW;
   return {
     sessionId: `s-${variant}`,
-    memberId,
-    workoutId: dependent ? 'w-theo-a' : 'w-pull-1',
-    workoutName: dependent ? 'Corpo todo A' : 'Puxar 1',
-    startedAt: at(stale ? yesterday.getTime() - 30 * MIN : startedAt),
-    lastActivityAt: at(stale ? yesterday.getTime() : NOW),
-    exercises: dependent ? list.map((e) => ({ ...e, lastNote: null })) : list,
+    memberId: GUILHERME,
+    workoutId: 'w-pull-1',
+    workoutName: 'Puxar 1',
+    startedAt: at(stale ? todayAt(7, 10) : NOW - (32 * 60 + 14) * 1000),
+    lastActivityAt: at(lastActivity),
+    exercises: list,
     recordedBy: GUILHERME,
     stale,
     revision: 12,
@@ -151,22 +172,49 @@ function pullInProgress(memberId: string, variant: string): ActiveSession {
   };
 }
 
-/** The session ResumoTreino summarizes: 7 exercises, 24 sets, 6.418 kg, 2 records, 58 minutes. */
+/** Theo's "Corpo todo A" led by Guilherme: exercise 3 of 4 ("Remada unilateral com halter", 6 kg × 12 × 3). */
+function theoInProgress(): ActiveSession {
+  const list = WORKOUTS['w-theo-a']!.exercises();
+  list[0] = { ...list[0]!, sets: list[0]!.sets.map((s) => done(s, 10)) };
+  list[1] = { ...list[1]!, sets: list[1]!.sets.map((s) => done(s, 5)) };
+  return {
+    sessionId: 's-dependente',
+    memberId: THEO,
+    workoutId: 'w-theo-a',
+    workoutName: 'Corpo todo A',
+    startedAt: at(NOW - (14 * 60 + 5) * 1000),
+    lastActivityAt: at(NOW),
+    exercises: list,
+    recordedBy: GUILHERME,
+    stale: false,
+    revision: 6,
+    planDay: 1,
+    current: 2,
+    rest: null,
+  };
+}
+
+const pending = (e: SessionExercise): SessionExercise => ({ ...e, sets: e.sets.map(({ completedAt: _c, ...v }) => v) });
+
+/**
+ * The session ResumoTreino summarizes: 7 exercises, 21 sets, 6.748 kg, 2 records (Barra fixa 7 repetições, Pullover
+ * 14 kg × 14), 58 minutes; "Remada baixa no cabo" swapped for today.
+ */
 function pullToSummarize(variant: string): ActiveSession {
   const d = (v: SessionSet) => done(v, 5);
   const list: SessionExercise[] = [
-    ex('pull-up', 120, sets(d({ reps: 6 }), d({ reps: 5 }), d({ reps: 7 }), d({ reps: 5 }))),
-    ex('one-arm-dumbbell-row', 60, sets(d({ loadKg: 26, reps: 10 }), d({ loadKg: 26, reps: 10 }), d({ loadKg: 26, reps: 9 })), {
-      swappedFrom: { exerciseId: 'barbell-bent-over-row', exerciseName: 'Remada curvada com barra' },
+    ex('pull-up', 120, sets(d({ reps: 6 }), d({ reps: 5 }), d({ reps: 7 }))),
+    ex('seated-cable-row', 90, sets(d({ loadKg: 50, reps: 10 }), d({ loadKg: 50, reps: 10 }), d({ loadKg: 50, reps: 9 })), {
+      swappedFrom: { exerciseId: 'barbell-bent-over-row', exerciseName: EXERCISES['barbell-bent-over-row']!.exerciseName },
     }),
     ex('dumbbell-pullover', 60, sets(d({ loadKg: 14, reps: 14 }), d({ loadKg: 14, reps: 12 }), d({ loadKg: 14, reps: 12 }))),
-    ex('lat-pulldown', 60, rep(4, d({ loadKg: 50, reps: 10 }))),
-    ex('seated-cable-row', 60, rep(4, d({ loadKg: 40, reps: 10 }))),
-    ex('barbell-curl', 60, sets(d({ loadKg: 25, reps: 10 }), d({ loadKg: 25, reps: 8 }), d({ loadKg: 25, reps: 8 })), { supersetGroup: 1 }),
-    ex('triceps-rope-pushdown', 90, sets(d({ loadKg: 17.5, reps: 8 }), d({ loadKg: 17.5, reps: 6 }), d({ loadKg: 17.5, reps: 6 })), { supersetGroup: 1 }),
+    ex('one-arm-dumbbell-row', 60, sets(d({ loadKg: 26, reps: 10 }), d({ loadKg: 26, reps: 10 }), d({ loadKg: 26, reps: 9 }))),
+    ex('lat-pulldown', 60, sets(d({ loadKg: 55, reps: 12 }), d({ loadKg: 55, reps: 12 }), d({ loadKg: 55, reps: 10 }))),
+    ex('barbell-curl', 60, sets(d({ loadKg: 25, reps: 12 }), d({ loadKg: 25, reps: 10 }), d({ loadKg: 25, reps: 10 })), { supersetGroup: 1 }),
+    ex('triceps-rope-pushdown', 90, rep(3, d({ loadKg: 22.5, reps: 12 })), { supersetGroup: 1 }),
   ];
-  const pending = (e: SessionExercise): SessionExercise => ({ ...e, sets: e.sets.map(({ completedAt: _c, ...v }) => v) });
-  const exercises = variant === 'semRecorde' ? list.map(pending) : variant === 'incompleto' ? list.map((e, i) => (i >= 5 ? pending(e) : e)) : list;
+  // incompleto: "Concluir com 18 de 21 séries?" / "Faltam Tríceps corda."; semRecorde: nothing done.
+  const exercises = variant === 'semRecorde' ? list.map(pending) : variant === 'incompleto' ? list.map((e, i) => (i === 6 ? pending(e) : e)) : list;
   return {
     sessionId: `s-${variant}`,
     memberId: GUILHERME,
@@ -185,27 +233,60 @@ function pullToSummarize(variant: string): ActiveSession {
   };
 }
 
-function seed(variant: string | null): Map<string, ActiveSession> {
+/** The free workout ResumoTreino `livre` summarizes: 2 exercises, 6 sets, 1.660 kg, 24 minutes, no records. */
+export function freeToSummarize(): ActiveSession {
+  const d = (v: SessionSet) => done(v, 3);
+  return {
+    sessionId: 's-livre-resumo',
+    memberId: GUILHERME,
+    workoutId: null,
+    workoutName: null,
+    startedAt: at(NOW - 24 * MIN),
+    lastActivityAt: at(NOW),
+    exercises: [
+      ex('incline-dumbbell-press', 90, sets(d({ loadKg: 20, reps: 10 }), d({ loadKg: 20, reps: 10 }), d({ loadKg: 20, reps: 8 })), { added: true }),
+      ex('cable-crossover', 60, rep(3, d({ loadKg: 15, reps: 12 })), { added: true }),
+    ],
+    recordedBy: GUILHERME,
+    stale: false,
+    revision: 9,
+    current: 1,
+    rest: null,
+  };
+}
+
+/** The empty free workout ExecucaoTreino `livre` starts with. */
+const freeEmpty = (): ActiveSession => ({
+  sessionId: 's-livre',
+  memberId: GUILHERME,
+  workoutId: null,
+  workoutName: null,
+  startedAt: at(NOW - 12_000),
+  lastActivityAt: at(NOW),
+  exercises: [],
+  recordedBy: GUILHERME,
+  stale: false,
+  revision: 1,
+  current: 0,
+  rest: null,
+});
+
+/** Whether the page is ResumoTreino (the `livre` state exists on both screens). */
+const onSummaryPage = (): boolean => {
+  try {
+    return (globalThis.location?.pathname ?? '').endsWith('/session/summary');
+  } catch {
+    return false;
+  }
+};
+
+function seed(variant: string | null, summary: boolean): Map<string, ActiveSession> {
   const map = new Map<string, ActiveSession>();
   if (!variant) return map;
-  if (variant === 'livre') {
-    map.set(GUILHERME, {
-      sessionId: 's-livre',
-      memberId: GUILHERME,
-      workoutId: null,
-      workoutName: null,
-      startedAt: at(NOW - 12_000),
-      lastActivityAt: at(NOW),
-      exercises: [],
-      recordedBy: GUILHERME,
-      stale: false,
-      revision: 1,
-      current: 0,
-      rest: null,
-    });
-  } else if (SUMMARY_STATES.includes(variant)) map.set(GUILHERME, pullToSummarize(variant));
-  else if (variant === 'dependente') map.set(THEO, pullInProgress(THEO, variant));
-  else if (variant !== 'segundoPlano') map.set(GUILHERME, pullInProgress(GUILHERME, variant));
+  if (variant === 'livre') map.set(GUILHERME, summary ? freeToSummarize() : freeEmpty());
+  else if (SUMMARY_STATES.includes(variant)) map.set(GUILHERME, pullToSummarize(variant));
+  else if (variant === 'dependente') map.set(THEO, theoInProgress());
+  else if (variant !== 'segundoPlano') map.set(GUILHERME, pullInProgress(variant));
   return map;
 }
 
@@ -230,9 +311,10 @@ export interface FakeSessionState {
   offline: boolean;
 }
 
-export const createFakeSessionState = (variant: string | null = null): FakeSessionState => ({
+/** `summary`: seed for ResumoTreino (by default, when the page is the summary). */
+export const createFakeSessionState = (variant: string | null = null, summary = onSummaryPage()): FakeSessionState => ({
   variant,
-  sessions: seed(variant),
+  sessions: seed(variant, summary),
   logged: [],
   drafts: [],
   finished: [],
@@ -310,7 +392,15 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
         state.sessions.set(session.memberId, { ...session, unsynced: true });
         return { next, offline: true };
       }
-      if (!state.finished.some((f) => f.session.sessionId === session.sessionId)) state.finished.push({ session, options });
+      if (!state.finished.some((f) => f.session.sessionId === session.sessionId)) {
+        state.finished.push({ session, options });
+        // Free workout saved as a new one: today's exercises and sets become the workout (RN-SAU-EXECUCAO-006).
+        if (options.saveAsNewWorkoutName)
+          await library.createWorkout(session.memberId, {
+            name: options.saveAsNewWorkoutName,
+            exercises: session.exercises.map((e) => ({ exerciseId: e.exerciseId, sets: e.sets.map(({ completedAt: _c, ...v }) => v), restSeconds: e.restSeconds })),
+          });
+      }
       state.sessions.delete(session.memberId);
       return { next, offline: false };
     },
@@ -337,14 +427,20 @@ export function createFakeSessionGateway(state: FakeSessionState, library: Libra
         };
       }).reverse();
     },
-    async exerciseChoices(_memberId, exerciseId, text): Promise<ReadonlyArray<ExerciseChoice>> {
+    async exerciseChoices(memberId, exerciseId, text): Promise<ReadonlyArray<ExerciseChoice>> {
       await sleep(latencyMs);
       const base = exerciseId ? EXERCISES[exerciseId] : undefined;
       const q = text.trim().toLocaleLowerCase('pt-BR');
-      const all = Object.values(EXERCISES).filter((e) => e.exerciseId !== exerciseId && (!q || e.exerciseName.toLocaleLowerCase('pt-BR').includes(q)));
+      // Exercises already in the member's session are not offered again.
+      const inSession = new Set((state.sessions.get(memberId)?.exercises ?? []).map((e) => e.exerciseId));
+      const all = Object.values(EXERCISES).filter((e) => e.exerciseId !== exerciseId && !inSession.has(e.exerciseId) && (!q || e.exerciseName.toLocaleLowerCase('pt-BR').includes(q)));
+      const ranked = SWAP_RANK[exerciseId ?? ''] ?? [];
+      const rank = (e: Meta) => (ranked.includes(e.exerciseId) ? ranked.indexOf(e.exerciseId) : ranked.length);
       const score = (e: Meta) => (base ? (e.primaryMuscles.some((m) => base.primaryMuscles.includes(m)) ? 0 : e.equipment === base.equipment ? 1 : 2) : 0);
       const list = base && !q ? all.filter((e) => score(e) < 2) : all;
-      return [...list].sort((a, b) => score(a) - score(b) || a.exerciseName.localeCompare(b.exerciseName, 'pt-BR')).map((e) => ({ exercise: e, ...(LAST[e.exerciseId] ? { last: LAST[e.exerciseId] } : {}) }));
+      return [...list]
+        .sort((a, b) => score(a) - score(b) || rank(a) - rank(b) || a.exerciseName.localeCompare(b.exerciseName, 'pt-BR'))
+        .map((e) => ({ exercise: e, ...(LAST[e.exerciseId] ? { last: LAST[e.exerciseId] } : {}) }));
     },
   };
 }

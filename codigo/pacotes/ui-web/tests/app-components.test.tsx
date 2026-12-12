@@ -170,6 +170,7 @@ describe('Snackbar', () => {
     fireEvent.click(go);
     expect(screen.getByRole('status').textContent).toContain('Convite cancelado');
     expect(document.activeElement).toBe(go);
+    expect(screen.queryByRole('button', { name: 'Fechar' }), 'a snackbar that dismisses itself has no close button').toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
     expect(undo).toHaveBeenCalled();
     fireEvent.click(go);

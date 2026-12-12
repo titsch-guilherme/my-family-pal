@@ -91,7 +91,7 @@ function seedWorkouts(state: FakeLibraryState): void {
     ['leg-extension', sets([12, 12, 12], 45)],
     ['lying-leg-curl', sets([12, 12, 12], 35)],
     ['barbell-hip-thrust', sets([10, 10, 10], 60), { group: 1 }],
-    ['fx-abdominal-infra', sets([15, 15, 15]), { group: 1 }],
+    ['crunch', sets([15, 15, 15]), { group: 1 }],
     ['standing-calf-raise', sets([15, 15, 15, 15], 50)],
   ]);
   add('w-push-2', GUILHERME, 'Empurrar 2', 61, [
@@ -120,17 +120,40 @@ function seedWorkouts(state: FakeLibraryState): void {
     ['barbell-hip-thrust', sets([10, 10, 10], 60)],
     ['standing-calf-raise', sets([15, 15, 15, 15], 50)],
   ]);
-  add('w-theo-a', THEO, 'Corpo todo A', 35, [
-    ['goblet-squat', sets([12, 12, 12])],
+  add('w-theo-a', THEO, 'Corpo todo A', 30, [
+    ['goblet-squat', sets([12, 12, 12], 8)],
     ['push-up', sets([10, 10, 10])],
-    ['one-arm-dumbbell-row', sets([12, 12, 12])],
+    ['one-arm-dumbbell-row', sets([12, 12, 12], 6)],
     ['plank', [{ durationSeconds: 30 }, { durationSeconds: 30 }, { durationSeconds: 30 }]],
   ], 'w-full-g');
-  add('w-theo-b', THEO, 'Corpo todo B', 32, [
-    ['walking-lunge', sets([10, 10, 10])],
-    ['pull-up', sets([5, 5, 5])],
+  add('w-theo-b', THEO, 'Corpo todo B', 30, [
+    ['walking-lunge', sets([10, 10, 10], 4)],
+    ['fx-remada-invertida', sets([10, 10, 10])],
+    ['lateral-raise', sets([12, 12, 12], 2)],
     ['crunch', sets([15, 15, 15])],
   ], 'w-full-g');
+  // Marina's weekly plan "Semana ABC" (TreinosPlano, estado planoSemanal).
+  add('w-marina-a', MARINA, 'A — Peito e tríceps', 50, [
+    ['barbell-bench-press', sets([10, 10, 10, 10], 30)],
+    ['dumbbell-fly', sets([12, 12, 12], 8)],
+    ['seated-dumbbell-shoulder-press', sets([12, 12, 12], 10)],
+    ['lateral-raise', sets([12, 12, 12], 5)],
+    ['triceps-rope-pushdown', sets([12, 12, 12], 20)],
+  ]);
+  add('w-marina-b', MARINA, 'B — Pernas e glúteos', 55, [
+    ['back-squat', sets([10, 10, 10, 10], 40)],
+    ['romanian-deadlift', sets([12, 12, 12], 12)],
+    ['barbell-hip-thrust', sets([12, 12, 12], 40)],
+    ['leg-extension', sets([12, 12, 12], 30)],
+    ['standing-calf-raise', sets([15, 15, 15], 30)],
+  ]);
+  add('w-marina-c', MARINA, 'C — Costas e ombros', 50, [
+    ['lat-pulldown', sets([10, 10, 10, 10], 35)],
+    ['seated-cable-row', sets([12, 12, 12], 30)],
+    ['one-arm-dumbbell-row', sets([12, 12, 12], 12)],
+    ['lateral-raise', sets([12, 12, 12], 5)],
+    ['face-pull', sets([15, 15, 15], 12)],
+  ]);
 }
 
 function line(state: FakeLibraryState, exerciseId: string, s: SetsOf, restSeconds: number, supersetGroup: number | null): WorkoutExercise {
@@ -154,26 +177,31 @@ function seedSessions(state: FakeLibraryState): void {
     const w = state.workouts.get(workoutId);
     state.sessions.push({ sessionId, memberId, workoutId, workoutName: w?.name ?? null, performedAt: at, planPosition: position, exercises });
   };
-  const pull = (load: number, reps: number[], note?: string) => [{ exerciseId: 'dumbbell-pullover', exerciseName: 'Pullover com halter', sets: reps.map((r, i) => ({ setIndex: i, reps: r, loadKg: load })), ...(note ? { note } : {}) }];
-  // Plan days (cycle positions 0..7): last done is Puxar 1 yesterday, so the next is Dia 3, Pernas 1.
-  s('s-legs1', GUILHERME, 'w-legs-1', nov(27), 2);
-  s('s-push2', GUILHERME, 'w-push-2', nov(28), 4);
-  s('s-pull2', GUILHERME, 'w-pull-2', nov(29), 5);
-  s('s-legs2', GUILHERME, 'w-legs-2', nov(30), 6);
-  s('s-push1', GUILHERME, 'w-push-1', dec(3), 0);
-  s('s-pull1', GUILHERME, 'w-pull-1', dec(7), 1);
-  // History of "Pullover com halter" (BibliotecaExercicios, estado historico): 1RM from 16 kg to 19,5 kg.
-  s('s-pv1', GUILHERME, 'w-pull-1', nov(4), null, pull(12, [10, 10, 10]));
-  s('s-pv2', GUILHERME, 'w-pull-2', nov(11), null, pull(12, [12, 12, 12]));
-  s('s-pv3', GUILHERME, 'w-pull-1', nov(18), null, pull(12.5, [12, 12, 12]));
-  s('s-pv4', GUILHERME, 'w-pull-2', nov(21), null, pull(13, [12, 12, 10]));
-  s('s-pv5', GUILHERME, 'w-pull-2', nov(28, 18), null, pull(13, [12, 12, 10]));
-  s('s-pv6', GUILHERME, 'w-pull-1', dec(2), null, pull(14, [12, 12, 12, 10], 'banco no furo 3'));
-  s('s-pv7', GUILHERME, 'w-pull-1', dec(9), null, pull(14, [14, 12, 12]));
+  const pull = (done: ReadonlyArray<readonly [load: number, reps: number]>, note?: string) => [{ exerciseId: 'dumbbell-pullover', exerciseName: 'Pullover com halter', sets: done.map(([load, reps], i) => ({ setIndex: i, reps, loadKg: load })), ...(note ? { note } : {}) }];
+  // Plan days (cycle positions 0..7): last done is Dia 1, Empurrar 1, yesterday, so the next is Dia 2, Puxar 1. The
+  // other days were done 6 (Dia 2), 5, 4, 3 and 2 days ago (TreinosPlano r09).
+  s('s-pull1', GUILHERME, 'w-pull-1', dec(2, 7), 1, pull([[14, 12], [14, 12], [14, 12], [14, 10]], 'banco no furo 3; segurar 1 s embaixo'));
+  s('s-legs1', GUILHERME, 'w-legs-1', dec(3), 2);
+  s('s-push2', GUILHERME, 'w-push-2', dec(4), 4);
+  s('s-pull2', GUILHERME, 'w-pull-2', dec(5), 5);
+  s('s-legs2', GUILHERME, 'w-legs-2', dec(6), 6);
+  s('s-push1', GUILHERME, 'w-push-1', dec(7), 0);
+  // History of "Pullover com halter" (BibliotecaExercicios, estado historico): 6 sessions, 1RM from 16 kg (4/11) to
+  // 19,5 kg (2/12); the first 14 kg was on 25/11.
+  s('s-pv1', GUILHERME, 'w-pull-1', nov(4), null, pull([[12, 10], [12, 10], [12, 10]]));
+  s('s-pv2', GUILHERME, 'w-pull-2', nov(11), null, pull([[12.5, 12], [12.5, 12], [12.5, 11]]));
+  s('s-pv3', GUILHERME, 'w-pull-1', nov(18), null, pull([[13, 12], [13, 12], [13, 10]]));
+  s('s-pv4', GUILHERME, 'w-pull-1', nov(25), null, pull([[14, 10], [14, 10], [13, 10]]));
+  state.sessions.push({ sessionId: 's-pv5', memberId: GUILHERME, workoutId: null, workoutName: null, performedAt: nov(28, 18), exercises: pull([[14, 11], [14, 10], [14, 9]]) });
   // Marina's squat (RF-SAU-EXERCICIO-006): her heaviest set so far is 60 kg.
   state.sessions.push({ sessionId: 's-m1', memberId: MARINA, workoutId: null, workoutName: null, performedAt: nov(26), exercises: [{ exerciseId: 'back-squat', exerciseName: 'Agachamento livre', sets: [{ setIndex: 0, reps: 8, loadKg: 55 }] }] });
   state.sessions.push({ sessionId: 's-m2', memberId: MARINA, workoutId: null, workoutName: null, performedAt: dec(4), exercises: [{ exerciseId: 'back-squat', exerciseName: 'Agachamento livre', sets: [{ setIndex: 0, reps: 8, loadKg: 60 }] }] });
-  s('s-theo1', THEO, 'w-theo-a', dec(6), 0);
+  s('s-theo1', THEO, 'w-theo-a', dec(3), 0);
+  s('s-theo2', THEO, 'w-theo-b', dec(5), 1);
+  // Marina's weekly plan: A on Monday (yesterday), B on Wednesday 2 Dec, C on Friday 4 Dec.
+  s('s-ma', MARINA, 'w-marina-a', dec(7, 18), null);
+  s('s-mb', MARINA, 'w-marina-b', dec(2, 18), null);
+  s('s-mc', MARINA, 'w-marina-c', dec(4, 18), null);
 }
 
 const documentLocale = (): Locale => (globalThis.document?.documentElement.lang === 'en-US' ? 'en-US' : 'pt-BR');
@@ -182,16 +210,14 @@ export function createFakeLibraryState(variant: string | null = null, locale: Lo
   const state: FakeLibraryState = { variant, locale, family: [], lastUsed: new Map(), workouts: new Map(), plans: [], sessions: [], failNext: false, seq: 1 };
   state.family.push(
     family('fx-remada-invertida', 'Remada invertida na mesa', ['back'], 'bodyweight', 'reps'),
-    family('fx-abdominal-infra', 'Abdominal infra', ['abs'], 'bodyweight', 'reps'),
-    family('fx-agachamento-hack', 'Agachamento no hack', ['quadriceps'], 'machine', 'weight_reps'),
   );
   // "Subida no caixote com mochila" is the one the person creates in the library (estados vazio e criar).
   if (variant !== 'vazio' && variant !== 'criar') state.family.push(family('fx-subida-caixote', 'Subida no caixote com mochila', ['quadriceps', 'glutes'], 'other', 'weight_reps'));
   const used = new Map<string, string>([
     ['one-arm-dumbbell-row', dec(7, 8)],
     ['dumbbell-pullover', dec(7, 7)],
-    ['seated-cable-row', nov(29, 8)],
-    ['barbell-bent-over-row', nov(29, 7)],
+    ['barbell-bent-over-row', nov(29, 8)],
+    ['seated-cable-row', nov(29, 7)],
     ['fx-remada-invertida', nov(25)],
     ['walking-lunge', nov(30)],
     ['fx-subida-caixote', nov(30, 6)],
@@ -199,7 +225,8 @@ export function createFakeLibraryState(variant: string | null = null, locale: Lo
   state.lastUsed.set(GUILHERME, used);
   seedWorkouts(state);
   seedSessions(state);
-  if (variant !== 'vazio') {
+  // TreinosPlano vazio, criarPlano and copiarDe: the viewer has no workouts nor plan yet.
+  if (!['vazio', 'criarPlano', 'copiarDe'].includes(variant ?? '')) {
     state.plans.push({
       planId: 'p-ppl',
       memberId: GUILHERME,
@@ -213,6 +240,19 @@ export function createFakeLibraryState(variant: string | null = null, locale: Lo
     // Empty state (TreinosPlano vazio): no workouts nor plan for the viewer.
     for (const [id, w] of state.workouts) if (w.memberId === GUILHERME) state.workouts.delete(id);
   }
+  state.plans.push({
+    planId: 'p-marina',
+    memberId: MARINA,
+    name: 'Semana ABC',
+    model: 'weekly',
+    days: [
+      { weekday: 'mon', workoutId: 'w-marina-a', time: '18:00' },
+      { weekday: 'wed', workoutId: 'w-marina-b', time: '18:00' },
+      { weekday: 'fri', workoutId: 'w-marina-c', time: '18:00' },
+    ],
+    createdBy: MARINA,
+    active: true,
+  });
   state.plans.push({ planId: 'p-theo', memberId: THEO, name: 'Corpo todo', model: 'cycle', cycle: [{ workoutId: 'w-theo-a' }, { workoutId: 'w-theo-b' }, { workoutId: null }], createdBy: GUILHERME, active: true });
   return state;
 }
@@ -498,3 +538,10 @@ export function createFakeLibraryGateway(state: FakeLibraryState, latencyMs = 0)
     },
   };
 }
+
+/** What the prototype states show typed by the person (fake adapters only): the plan name and the library search. */
+export const PROTO_TYPED: Readonly<Record<string, string>> = {
+  criarPlano: 'Empurrar, puxar e pernas',
+  lista: 'remada',
+  vazio: 'subida no caixote com mochila',
+};

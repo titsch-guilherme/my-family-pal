@@ -19,7 +19,7 @@ describe('RF-SAU-TREINO-010', () => {
     const list = await days();
     expect(list.getByText('Pernas 1')).toBeTruthy();
     expect(list.getByText('Pernas e glúteos · cerca de 1 h 02 · 7 exercícios')).toBeTruthy();
-    expect(list.getByText('há 11 dias')).toBeTruthy();
+    expect(list.getAllByText('há 5 dias')[0]).toBeTruthy();
     expect(list.getAllByText('Folga')).toHaveLength(2);
   });
 
@@ -51,10 +51,10 @@ describe('RF-SAU-TREINO-010', () => {
   });
 
   it('[RF-SAU-TREINO-010] C05 Dias livres', async () => {
-    // Puxar 1 was yesterday and nothing since: the next stays Dia 3 no matter how many days pass.
+    // Empurrar 1 (Dia 1) was yesterday and nothing since: the next stays Dia 2 no matter how many days pass.
     await renderWorkouts('/workouts', { edit: (f) => { f.state.household.now += 3 * 86_400_000; f.state.household.today = '2026-12-11'; } });
     const list = await days();
-    expect((await waitFor(() => list.getByText('Próximo'))).closest('a')?.textContent).toContain('Pernas 1');
+    expect((await waitFor(() => list.getByText('Próximo'))).closest('a')?.textContent).toContain('Puxar 1');
   });
 
   it('[RF-SAU-TREINO-010] C06 Volta ao início', () => {

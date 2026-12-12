@@ -26,13 +26,13 @@ describe('RF-SAU-PROGRESSO-002 Ver histórico e gráfico de progresso', () => {
     const list = await screen.findByRole('list', { name: 'Registros' });
     expect(within(list).getByText('1 dez · registrado por Marina')).toBeTruthy();
     expect(within(list).getByText('17 nov · nota: depois do feriado')).toBeTruthy();
-    expect(within(list).getByText('8 dez')).toBeTruthy();
+    expect(within(list).getByText('Hoje, 8 dez')).toBeTruthy();
     expect(within(list).getAllByRole('button')).toHaveLength(10);
   });
 
   it('[RF-SAU-PROGRESSO-002] C03 Poucos dados', async () => {
     await renderGoals('/goals/g-weight', { variant: 'singleWeight' });
     expect(await screen.findByText('Registre mais valores para ver a evolução')).toBeTruthy();
-    expect(screen.getByRole('group', { name: /^Peso: um registro, 85,4 kg em 10 dez/ })).toBeTruthy();
+    expect(screen.getByRole('group', { name: /^Peso: um registro, 85,4 kg em 8 dez/ })).toBeTruthy();
   });
 });

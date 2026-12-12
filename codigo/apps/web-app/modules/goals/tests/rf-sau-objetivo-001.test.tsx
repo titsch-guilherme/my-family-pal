@@ -11,7 +11,7 @@ describe('RF-SAU-OBJETIVO-001 Listar e ver os objetivos do membro', () => {
   it('[RF-SAU-OBJETIVO-001] C01 Lista', async () => {
     await renderGoals('/goals');
     expect(await screen.findByText('Chegar a 78 kg')).toBeTruthy();
-    expect(screen.getByText('Cintura em 88 cm')).toBeTruthy();
+    expect(screen.getByText('Reduzir a cintura para 86 cm')).toBeTruthy();
     const weight = screen.getByText('Chegar a 78 kg').closest('a')!;
     expect(within(weight).getByText('81,4')).toBeTruthy();
     expect(within(weight).getByText('58% concluído')).toBeTruthy();

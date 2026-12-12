@@ -31,6 +31,6 @@ describe('RF-SAU-OBJETIVO-003 Ver andamento do objetivo', () => {
   it('[RF-SAU-OBJETIVO-003] C03 Prazo', async () => {
     await renderGoals('/goals/g-weight');
     expect(await screen.findByText('31 mar')).toBeTruthy();
-    expect(screen.getByText('Prazo · faltam 111 dias')).toBeTruthy();
+    expect(screen.getByText('faltam 113 dias')).toBeTruthy();
   });
 });

@@ -163,11 +163,12 @@ describe('StatGroup e StepProgress', () => {
     const onSelect = vi.fn();
     const { container } = render(
       <>
-        <StatGroup stats={[{ label: 'Duração', value: '52 min' }, { label: 'Recordes', value: '2', accent: true }]} />
+        <StatGroup stats={[{ label: 'Duração', value: '52 min' }, { label: 'Recordes', value: '2', accent: true }, { label: 'Prazo', value: '31 mar', detail: 'faltam 113 dias' }]} />
         <StepProgress label="Exercícios" caption="Exercício 2 de 3" onSelect={onSelect} steps={[{ label: 'Ex 1 (feito)', status: 'done' }, { label: 'Ex 2 (atual)', status: 'current' }, { label: 'Ex 3', status: 'skipped' }]} />
       </>,
     );
     expect(container.querySelector('.mfp-stat--accent dd')?.textContent).toBe('2');
+    expect(container.querySelector('.mfp-stat__detail')?.textContent).toBe('faltam 113 dias');
     expect(screen.getByRole('button', { name: 'Ex 2 (atual)' }).getAttribute('aria-current')).toBe('step');
     fireEvent.click(screen.getByRole('button', { name: 'Ex 3' }));
     expect(onSelect).toHaveBeenCalledWith(2);

@@ -29,7 +29,7 @@
 .bl-metric { width: 100%; }
 @media (min-width: 600px) {
   .tp-dock { justify-content: flex-end; }
-  .tp-dock .mfp-button--primary { flex: none; min-width: 280px; }
+  .tp-dock .mfp-button--primary { flex: none; }
   .bl-form { max-width: var(--mfp-size-form-max, 560px); width: 100%; margin-inline: auto; }
 }
 
@@ -110,3 +110,8 @@
 .tp-sets-sheet > .mfp-set-table { margin-inline: calc(-1 * var(--mfp-space-5)); }
 .tp-swap-list .mfp-list-item { padding-block: 8px; min-height: 0; }
 .bl-form .mfp-chip__check { display: none; }
+/* The swap sheet rows draw a smaller art (44 px), as the prototype. */
+.tp-ex__art--sm { width: 44px; height: 44px; margin-block: 2px; }
+/* TreinosPlano: a snackbar sits above the dock and the TabBar (prototype tp-snack--dock). */
+body:has(.tp-screen .mfp-action-dock) .mfp-snackbar-host { bottom: 164px; }
+@media (min-width: 840px) { body:has(.tp-screen .mfp-action-dock) .mfp-snackbar-host { bottom: 104px; } }

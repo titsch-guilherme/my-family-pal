@@ -56,7 +56,7 @@ describe('RF-SAU-PROGRESSO-007 Registrar uma avaliação corporal', () => {
     await click('Continuar');
     fill({ Peitoral: '12,0', Abdominal: '22,5' });
     await click('Salvar avaliação');
-    expect(await screen.findByText('Coxa é obrigatória neste protocolo.')).toBeTruthy();
+    expect(await screen.findByText('Obrigatória no protocolo.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Salvar como avaliação livre' })).toBeTruthy();
   });
 
@@ -72,7 +72,7 @@ describe('RF-SAU-PROGRESSO-007 Registrar uma avaliação corporal', () => {
     const { state } = await renderGoals('/measurements/assessment');
     await click(/^Escolher as medidas/, 'radio');
     await click('Continuar');
-    fireEvent.change(screen.getByLabelText('Medida'), { target: { value: 'circumference-waist' } });
+    fireEvent.click(within(screen.getByRole('group', { name: 'Medidas da avaliação' })).getByRole('button', { name: 'Cintura' }));
     fireEvent.change(screen.getByRole('textbox', { name: 'Cintura' }), { target: { value: '92' } });
     await click('Salvar avaliação');
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Salvar' }));
