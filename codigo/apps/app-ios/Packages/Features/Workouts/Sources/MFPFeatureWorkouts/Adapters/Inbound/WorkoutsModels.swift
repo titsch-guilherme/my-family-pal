@@ -44,7 +44,8 @@ public enum LibraryPurpose: Equatable, Sendable {
     /// Adicionar na sessão em andamento ("Adicionar exercício depois deste" / treino livre).
     case addToSession
     /// Trocar o exercício `itemId` do dia `position` por outro (mesmos músculos primeiro, RF-SAU-TREINO-014).
-    case swap(position: Int, itemId: String, exerciseId: String)
+    /// `inWorkout`: exercícios que o treino já tem (não entram nas sugestões, RN-SAU-TREINO-014).
+    case swap(position: Int, itemId: String, exerciseId: String, inWorkout: [String] = [])
     /// Navegar.
     case browse
 }
@@ -76,9 +77,6 @@ public final class TrainingModel {
     public enum Tab: Equatable, Sendable { case overview, day(Int) }
     /// O último dia aberto: a aba "Dia 3 · Pernas 1" (e o painel do dia no tablet) volta nele; sem nenhum, o próximo.
     public var openedDay: Int?
-    /// Onde a TopBar do plano está na tela: as folhas do plano deixam essa área fora do véu (elas ficam no corpo da
-    /// tela, como no protótipo). Observável para a camada da folha acompanhar a medida.
-    public var topBarFrame: CGRect?
     public enum Sheet: Equatable, Sendable {
         case actions(itemId: String)
         case sets(itemId: String)
@@ -210,7 +208,7 @@ public final class TrainingModel {
         guard let it = item(itemId) else { return }
         // Os que já estão no dia não entram nas sugestões (trocar por um deles repetiria o exercício no treino).
         let inDay = Set(selectedDay?.workout?.items.map(\.exercise.id) ?? [])
-        let list = ((try? await useCases.swapSuggestions(for: it.exercise, language: flow.language)) ?? []).filter { !inDay.contains($0.id) }
+        let list = (try? await useCases.swapSuggestions(for: it.exercise, excluding: inDay, language: flow.language)) ?? []
         sheet = .swap(itemId: itemId, suggestions: list)
     }
 
@@ -383,10 +381,10 @@ public final class LibraryModel {
     private func load() async {
         let member = flow.memberId ?? ""
         recent = (try? await useCases.gateway.recentExerciseIds(memberId: member)) ?? []
-        if case .swap(_, _, let exerciseId) = purpose, query.isEmpty, let current = try? await useCases.exercise(exerciseId) {
+        if case .swap(_, _, let exerciseId, let inWorkout) = purpose, query.isEmpty, let current = try? await useCases.exercise(exerciseId) {
             // Trocar: mesmos músculos primeiro, depois mesmo equipamento; os filtros só recortam essa ordem.
             if !initialized, let r = current.primary.first?.region { regions = [r]; initialized = true }
-            let all = (try? await useCases.swapSuggestions(for: current, language: flow.language)) ?? []
+            let all = (try? await useCases.swapSuggestions(for: current, excluding: Set(inWorkout), language: flow.language)) ?? []
             // Sem busca, as cinco mais próximas (como a lista de recentes); a busca por nome abre o catálogo todo.
             results = Array(all.filter { e in
                 (regions.isEmpty || e.primary.contains { regions.contains($0.region) })
@@ -595,8 +593,7 @@ public final class SessionModel {
         guard let ex = session?.current else { return }
         // Os que já estão na sessão não entram (trocar por um deles repetiria o exercício hoje).
         let inSession = Set(session?.exercises.map(\.exercise.id) ?? [])
-        let list = ((try? await useCases.swapSuggestions(for: ex.swappedFrom ?? ex.exercise, language: flow.language)) ?? [])
-            .filter { !inSession.contains($0.id) }
+        let list = (try? await useCases.swapSuggestions(for: ex.swappedFrom ?? ex.exercise, excluding: inSession, language: flow.language)) ?? []
         sheet = .swap(list)
     }
 
@@ -657,6 +654,8 @@ public final class SummaryModel {
     public var note = ""
     public var updateWorkout = false
     public var useTodayLoads = false
+    /// Nome do treino novo ao salvar um treino livre (decisão 4 da r11): já vem com o nome da sessão ("Treino livre").
+    public var newWorkoutName = ""
     public private(set) var savedOffline = false
     public private(set) var busy = false
     public var actionError: WorkoutsError?
@@ -670,6 +669,7 @@ public final class SummaryModel {
     public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow) {
         self.useCases = useCases; self.flow = flow
         note = flow.session?.note ?? ""
+        newWorkoutName = flow.session?.workoutName ?? ""
     }
 
     public func load() async {
@@ -698,13 +698,19 @@ public final class SummaryModel {
         flow.pop()
     }
 
+    /// Nome digitado sem os espaços das pontas; vazio fica o nome da sessão.
+    static func workoutName(_ typed: String, fallback: String) -> String {
+        let t = typed.trimmingCharacters(in: .whitespacesAndNewlines)
+        return t.isEmpty ? fallback : String(t.prefix(60))
+    }
+
     public func save() async -> Bool {
         guard var s = flow.session, !busy else { return false }
         busy = true
         defer { busy = false }
         SessionRules.setSessionNote(&s, note)
         let options = SaveOptions(updateWorkout: updateWorkout, useTodayLoads: useTodayLoads,
-                                  newWorkoutName: s.isFree && updateWorkout ? s.workoutName : nil)
+                                  newWorkoutName: s.isFree && updateWorkout ? Self.workoutName(newWorkoutName, fallback: s.workoutName) : nil)
         do {
             let result = try await useCases.save(s, options: options)
             savedOffline = result == .savedOffline

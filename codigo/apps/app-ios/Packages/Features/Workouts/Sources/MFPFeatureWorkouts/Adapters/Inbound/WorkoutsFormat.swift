@@ -52,11 +52,11 @@ enum Fmt {
         return date.formatted(f)
     }
 
-    /// "terça, 9 de dezembro".
+    /// "terça-feira, 8 de dezembro": a data longa do formatador do idioma (decisão 3 da r11), sem texto no catálogo.
     static func weekdayDayMonth(_ date: Date) -> String {
         var f = Date.FormatStyle(date: .omitted, time: .omitted).weekday(.wide).day().month(.wide).locale(locale)
         f.timeZone = timeZone
-        return date.formatted(f).replacingOccurrences(of: "-feira", with: "")
+        return date.formatted(f)
     }
 
     /// "2/12".

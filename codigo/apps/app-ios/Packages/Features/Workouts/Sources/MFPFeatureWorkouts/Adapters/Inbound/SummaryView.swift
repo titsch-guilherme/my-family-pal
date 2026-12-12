@@ -70,31 +70,38 @@ public struct SummaryView: View {
             stat(T.summarySets, "\(sum.sets)")
             stat(T.summaryRecords, "\(sum.records)", accent: sum.records > 0)
         }
+        // Sem série feita, não há lista de exercícios (como o protótipo `semRecorde`, r11).
         if wide {
             HStack(alignment: .top, spacing: MfpSpace.s4) {
                 muscles(sum).frame(maxWidth: .infinity)
-                exercises(s, sum).frame(maxWidth: .infinity)
+                if canSave { exercises(s, sum).frame(maxWidth: .infinity) } else { Color.clear.frame(maxWidth: .infinity, maxHeight: 1) }
             }
         } else {
             muscles(sum)
-            exercises(s, sum)
+            if canSave { exercises(s, sum) }
         }
-        MfpCard {
-            Text(T.summaryBeforeSave).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
-            MfpField(T.summaryNoteLabel, text: $model.note, placeholder: T.summaryNotePlaceholder, optionalLabel: T.commonOptional, maxLength: 500)
-                .padding(.top, 4)
-            VStack(alignment: .leading, spacing: 10) {
-                if s.isFree {
-                    // Treino livre: vira um treino novo na lista, com os exercícios e as séries de hoje (RN-SAU-EXECUCAO-006).
-                    MfpCheckbox(T.summarySaveAsNew, isOn: $model.updateWorkout, description: T.summarySaveAsNewHelp)
-                } else {
-                    if model.structureChanged {
-                        MfpCheckbox(T.summaryUpdateWorkout, isOn: $model.updateWorkout, description: updateHelp(s))
+        // "Antes de salvar" só quando dá para salvar e a sessão ainda não foi salva sem rede (protótipo r11).
+        if canSave && !(model.savedOffline || !s.synced && s.pendingOptions != nil) {
+            MfpCard {
+                Text(T.summaryBeforeSave).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+                MfpField(T.summaryNoteLabel, text: $model.note, placeholder: T.summaryNotePlaceholder, optionalLabel: T.commonOptional, maxLength: 500)
+                    .padding(.top, 4)
+                VStack(alignment: .leading, spacing: 10) {
+                    if s.isFree {
+                        // Treino livre: vira um treino novo na lista, com os exercícios e as séries de hoje (RN-SAU-EXECUCAO-006).
+                        MfpCheckbox(T.summarySaveAsNew, isOn: $model.updateWorkout, description: T.summarySaveAsNewHelp)
+                        if model.updateWorkout {
+                            MfpField(T.workoutsWorkoutName, text: $model.newWorkoutName, maxLength: 60)
+                        }
+                    } else {
+                        if model.structureChanged {
+                            MfpCheckbox(T.summaryUpdateWorkout, isOn: $model.updateWorkout, description: updateHelp(s))
+                        }
+                        MfpCheckbox(T.summaryUseTodayWeights, isOn: $model.useTodayLoads)
                     }
-                    MfpCheckbox(T.summaryUseTodayWeights, isOn: $model.useTodayLoads)
                 }
+                .padding(.top, 4)
             }
-            .padding(.top, 4)
         }
     }
 
@@ -132,7 +139,8 @@ public struct SummaryView: View {
     private func exercises(_ s: WorkoutSession, _ sum: SessionSummary) -> some View {
         let shown = showAll ? sum.exercises : Array(sum.exercises.prefix(3))
         return VStack(alignment: .leading, spacing: 10) {
-            Text(Fmt.exercises(sum.exercises.count)).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+            // O título conta os exercícios do treino; a lista traz só os que têm série feita (RN-SAU-EXECUCAO-008).
+            Text(Fmt.exercises(s.exercises.count)).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
             ForEach(Array(shown.enumerated()), id: \.offset) { _, row in exerciseCard(row) }
             if !showAll && sum.exercises.count > 3 {
                 Button(T.summaryViewOthers(sum.exercises.count - 3)) { showAll = true }.buttonStyle(.mfp(.text, fullWidth: false))

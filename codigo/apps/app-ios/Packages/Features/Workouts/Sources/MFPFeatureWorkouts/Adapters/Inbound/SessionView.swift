@@ -65,7 +65,8 @@ public struct SessionView: View {
                     // `.ex-wrap`: a coluna principal já tem o respiro de 16 pt; a lista do treino encosta na borda.
                     HStack(alignment: .top, spacing: MfpSpace.s6) {
                         main(s)
-                        side(s).frame(width: 360)
+                        // Treino livre ainda vazio: a coluna da lista fica vazia (protótipo `livre`, r11).
+                        if s.exercises.isEmpty { Color.clear.frame(width: 360, height: 1) } else { side(s).frame(width: 360) }
                     }
                 } else {
                     main(s)
@@ -122,7 +123,8 @@ public struct SessionView: View {
                 if group.count > 1, let pos = group.firstIndex(of: s.currentIndex) {
                     let next = s.exercises[group[(pos + 1) % group.count]].exercise.name(Fmt.language)
                     let rest = group.map { s.exercises[$0].restSeconds }.reduce(0, +)
-                    Text(T.sessionSupersetBanner(pos + 1, group.count, e.exercise.name(Fmt.language), next, Fmt.clock(rest)))
+                    Text(Self.boldFirst(T.sessionSupersetBanner(pos + 1, group.count, e.exercise.name(Fmt.language), next, Fmt.clock(rest)),
+                                        e.exercise.name(Fmt.language)))
                         .font(MfpFont.sans(13, .footnote, .medium)).foregroundStyle(MfpColor.textPrimary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, 10).padding(.horizontal, 12)
@@ -174,11 +176,18 @@ public struct SessionView: View {
         .padding(.horizontal, MfpSpace.s4).padding(.top, MfpSpace.s2)
     }
 
+    /// O exercício atual em negrito na faixa do superset, como o protótipo.
+    static func boldFirst(_ text: String, _ part: String) -> AttributedString {
+        var a = AttributedString(text)
+        if let r = a.range(of: part) { a[r].font = MfpFont.sans(13, .footnote, .bold) }
+        return a
+    }
+
     private func meta(_ e: SessionExercise) -> String {
         let x = e.exercise
         let muscles = Fmt.capitalizedFirst((x.primary + x.secondary).prefix(2).map { MuscleNames.name($0).lowercased(with: Fmt.locale) }.joined(separator: ", "))
         let orm: String = x.logType.hasLoad
-            ? (e.history.max { $0.date < $1.date }?.bestOneRepMax).map { T.exercisesEstimated1rm(Fmt.kg($0)) } ?? ""
+            ? (e.history.max { $0.date < $1.date }?.bestOneRepMax).map { T.sessionLastEstimated1rm(Fmt.kg($0)) } ?? ""
             : T.sessionOneRmNotApplicable
         return [muscles, MuscleNames.name(x.equipment).lowercased(with: Fmt.locale), orm].filter { !$0.isEmpty }.joined(separator: " · ")
     }
@@ -392,7 +401,7 @@ public struct SessionView: View {
         let muscles = Fmt.list(original.primary.map { MuscleNames.name($0).lowercased(with: Fmt.locale) })
         return MfpContainedSheet(T.workoutsSwapSheetTitle(e.exercise.name(Fmt.language)), closeLabel: T.commonClose, onDismiss: { model.sheet = nil; model.swapSearching = false }) {
             VStack(alignment: .leading, spacing: MfpSpace.s4) {
-                Text(T.sessionSwapTodayHelp + ". " + T.workoutsSwapHelp).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
+                Text(T.sessionSwapSheetHelp).font(MfpFont.sans(15, .body)).foregroundStyle(MfpColor.textSecondary)
                     .mfpLineHeight(1.5, size: 15).fixedSize(horizontal: false, vertical: true)
                 if model.swapSearching {
                     searchField

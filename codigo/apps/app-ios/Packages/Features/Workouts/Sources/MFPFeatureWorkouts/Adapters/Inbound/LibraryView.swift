@@ -14,16 +14,19 @@ public struct LibraryView: View {
     @State private var swapChoice: String?
     @Environment(\.horizontalSizeClass) private var sizeClass
 
-    struct Draft { var name = ""; var primary: MuscleGroup? = .quadriceps; var equipment: Equipment = .other; var logType: LogType = .weightReps }
+    /// Rascunho do personalizado: até 3 músculos principais (RF-SAU-EXERCICIO-003); começa com Glúteos e Quadríceps, como
+    /// o protótipo (r11), e com Carga e repetições.
+    struct Draft { var name = ""; var primary: [MuscleGroup] = [.glutes, .quadriceps]; var equipment: Equipment = .other; var logType: LogType = .weightReps }
 
     public init(model: LibraryModel, training: TrainingModel?, onBack: @escaping () -> Void, onOpen: @escaping (String) -> Void,
-                onDone: @escaping () -> Void, draftName: String? = nil) {
+                onDone: @escaping () -> Void, draftName: String? = nil, swapChoice: String? = nil) {
         self.model = model; self.training = training; self.onBack = onBack; self.onOpen = onOpen; self.onDone = onDone
         _draft = State(initialValue: Draft(name: draftName ?? model.query))
+        _swapChoice = State(initialValue: swapChoice)
     }
 
     private var swapping: (position: Int, itemId: String, exerciseId: String)? {
-        if case .swap(let p, let i, let e) = model.purpose { (p, i, e) } else { nil }
+        if case .swap(let p, let i, let e, _) = model.purpose { (p, i, e) } else { nil }
     }
 
     private var swapItem: WorkoutItem? {
@@ -106,11 +109,19 @@ public struct LibraryView: View {
         model.picked + model.results.filter { !model.selected.contains($0.id) }
     }
 
+    @ViewBuilder
     private func chips<Content: View>(label: String, @ViewBuilder content: () -> Content) -> some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: MfpSpace.s2) { content() }.padding(.bottom, 2)  // .bl-chips: padding-bottom 2
+        // .bl-chips: rolam na horizontal no celular e quebram linha a partir de 600 pt (padding-bottom 2).
+        Group {
+            if sizeClass == .regular {
+                ChipFlow(spacing: MfpSpace.s2) { content() }.padding(.bottom, 2)
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: MfpSpace.s2) { content() }.padding(.bottom, 2)
+                }
+                // Recorta na margem do conteúdo, como .bl-chips (overflow-x: auto) no protótipo.
+            }
         }
-        .scrollClipDisabled()
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
     }
@@ -122,9 +133,10 @@ public struct LibraryView: View {
     static func art(_ e: Exercise, size: CGFloat = 48, icon: CGFloat = 26, radius: CGFloat = MfpRadius.md,
                     fg: Color = MfpColor.textSecondary, bg: Color = MfpColor.bgSubtle, lineWidth: CGFloat = 2) -> some View {
         let glyph = switch e.equipment {
-        case .machine: HealthGlyph.machine
-        case .cable: HealthGlyph.cable
-        case .bodyweight: HealthGlyph.person
+        // O cabo usa o ícone de máquina, como o protótipo (r11) e a web.
+        case .machine, .cable: HealthGlyph.machine
+        // "Outro" usa a pessoa, como o protótipo (r11: "Subida no caixote com mochila").
+        case .bodyweight, .other: HealthGlyph.person
         case .barbell: HealthGlyph.barbell
         default: HealthGlyph.dumbbell
         }
@@ -158,7 +170,7 @@ public struct LibraryView: View {
                             .lineLimit(1).truncationMode(.tail)
                             .mfpLineHeight(1.3, size: 16)
                         Text(Self.meta(e)).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
-                            .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                            .fixedSize(horizontal: false, vertical: true)  // .mfp-list-item__meta quebra sem limite
                             .mfpLineHeight(1.4, size: 13)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -214,76 +226,62 @@ public struct LibraryView: View {
             MfpField(T.commonName, text: $draft.name)
             VStack(alignment: .leading, spacing: MfpSpace.s2) {
                 Text(T.exercisesPrimaryMuscle).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
-                ChipFlow(spacing: MfpSpace.s2) {
-                    ForEach([MuscleGroup.glutes, .quadriceps, .hamstrings, .calves], id: \.self) { g in
-                        MfpChip(MuscleNames.name(g), selected: draft.primary == g) { draft.primary = g } leading: { EmptyView().frame(width: 0) }
+                // .bl-chips: rolam na horizontal no celular e quebram linha a partir de 600 pt.
+                if sizeClass == .regular {
+                    ChipFlow(spacing: MfpSpace.s2) { muscleChips }.padding(.bottom, 2)
+                } else {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: MfpSpace.s2) { muscleChips }.padding(.bottom, 2)
                     }
-                    MfpChip(T.exercisesMoreMuscles) {}
+                    .scrollClipDisabled(false)
                 }
             }
-            VStack(alignment: .leading, spacing: MfpSpace.s2) {
-                Text(T.exercisesEquipment).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
-                Menu {
-                    ForEach([Equipment.other, .dumbbellPair, .dumbbellSingle, .barbell, .machine, .bodyweight], id: \.self) { e in
-                        Button(MuscleNames.name(e)) { draft.equipment = e }
-                    }
-                } label: {
-                    HStack {
-                        Text(MuscleNames.name(draft.equipment)).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
-                        Spacer()
-                    }
-                    .padding(.horizontal, MfpSpace.s4)
-                    .frame(minHeight: 52)
-                    .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
-                    .overlay(RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl, lineWidth: 1.5))
+            selectField(T.exercisesEquipment, value: MuscleNames.name(draft.equipment)) {
+                ForEach([Equipment.other, .dumbbellPair, .dumbbellSingle, .barbell, .machine, .bodyweight], id: \.self) { e in
+                    Button(MuscleNames.name(e)) { draft.equipment = e }
                 }
-                .accessibilityLabel(T.exercisesEquipment)
             }
-            VStack(alignment: .leading, spacing: MfpSpace.s2) {
-                Text(T.exercisesHowToLog).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
-                logTypePicker
+            // "Como registrar" é um campo de escolha, como o Equipamento (r11).
+            selectField(T.exercisesHowToLog, value: MuscleNames.name(draft.logType)) {
+                ForEach([LogType.weightReps, .reps, .duration, .distanceDuration], id: \.self) { t in
+                    Button(MuscleNames.name(t)) { draft.logType = t }
+                }
             }
             Text(T.exercisesCreateHelp).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                .mfpLineHeight(1.45, size: 14)
         }
         // `mfp-screen__body--form`: até 560 pt, centralizado.
         .frame(maxWidth: 560, alignment: .leading)
         .frame(maxWidth: .infinity)
     }
 
-    /// Segmentado de largura natural que rola na horizontal, como no protótipo (os rótulos não são cortados).
-    private var logTypePicker: some View {
-        // Segmentado: com espaço, os três dividem a largura; sem espaço (compact), largura natural e rolagem horizontal,
-        // como no protótipo (os rótulos não são cortados).
-        ViewThatFits(in: .horizontal) {
-            logTypeSegments(equal: true)
-            ScrollView(.horizontal, showsIndicators: false) { logTypeSegments(equal: false) }
+    @ViewBuilder private var muscleChips: some View {
+        ForEach([MuscleGroup.glutes, .quadriceps, .hamstrings, .calves], id: \.self) { g in
+            let on = draft.primary.contains(g)
+            MfpChip(MuscleNames.name(g), selected: on) {
+                if on { draft.primary.removeAll { $0 == g } } else if draft.primary.count < 3 { draft.primary.append(g) }
+            } leading: { EmptyView().frame(width: 0) }
         }
-        .background(MfpColor.bgSubtle, in: .capsule)
-        .clipShape(.capsule)
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel(T.exercisesLogTypeLabel)
+        MfpChip(T.exercisesMoreMuscles) {}
     }
 
-    private func logTypeSegments(equal: Bool) -> some View {
-        HStack(spacing: 2) {
-            ForEach([LogType.weightReps, .reps, .duration], id: \.self) { t in
-                let on = draft.logType == t
-                Button { draft.logType = t } label: {
-                    Text(MuscleNames.name(t))
-                        .font(MfpFont.sans(14, .subheadline, on ? .bold : .medium))
-                        .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
-                        .lineLimit(1)
-                        .fixedSize()
-                        .padding(.horizontal, MfpSpace.s4)
-                        .frame(maxWidth: equal ? .infinity : nil, minHeight: 40)
-                        .background(on ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
-                        .contentShape(.capsule)
+    /// Campo de escolha (`select.mfp-field__input`): rótulo em cima e o valor no campo; o menu lista as opções.
+    private func selectField<Options: View>(_ label: String, value: String, @ViewBuilder options: () -> Options) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
+            Menu { options() } label: {
+                HStack {
+                    Text(value).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
+                    Spacer()
                 }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(on ? [.isSelected, .isButton] : .isButton)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 48)
+                .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
+                .overlay(RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl, lineWidth: 1))
             }
+            .accessibilityLabel(label)
+            .accessibilityValue(value)
         }
-        .padding(4)
     }
 
     // MARK: Dock
@@ -293,7 +291,7 @@ public struct LibraryView: View {
             MfpActionDock {
                 MfpButton(T.exercisesSaveAndAdd, large: true) {
                     Task {
-                        _ = await model.create(name: draft.name, primary: draft.primary.map { [$0] } ?? [], equipment: draft.equipment,
+                        _ = await model.create(name: draft.name, primary: draft.primary, equipment: draft.equipment,
                                                logType: draft.logType)
                     }
                 }

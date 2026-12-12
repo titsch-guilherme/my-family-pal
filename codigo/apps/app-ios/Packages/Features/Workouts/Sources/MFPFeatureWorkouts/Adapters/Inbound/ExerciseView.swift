@@ -86,14 +86,20 @@ public struct ExerciseView: View {
         }
         if let last = c.history.max(by: { $0.date < $1.date }) {
             MfpCard {
-                Text(T.exercisesLastTime).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
-                Text(T.healthJoinDot(Fmt.dayMonth(last.date), lastSets(last, e))).font(MfpFont.sans(14, .subheadline))
-                    .foregroundStyle(MfpColor.textPrimary)
-                if let orm = last.bestOneRepMax {
-                    Text(T.exercisesEstimated1rm(Fmt.kg(orm))).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                // Como o protótipo: título, 6 pt, linha, 2 pt, 1RM, 10 pt, botão (corpo pequeno em 1.45).
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(T.exercisesLastTime).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+                    Text(T.healthJoinDot(Fmt.dayMonth(last.date), lastSets(last, e))).font(MfpFont.sans(14, .subheadline))
+                        .foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.45, size: 14)
+                        .padding(.top, 6)
+                    if let orm = last.bestOneRepMax {
+                        Text(T.exercisesEstimated1rm(Fmt.kg(orm))).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                            .mfpLineHeight(1.45, size: 14)
+                            .padding(.top, 2)
+                    }
+                    MfpButton(T.exercisesViewHistoryRecords, variant: .outline, size: .small, fullWidth: false, action: onHistory)
+                        .padding(.top, 10)
                 }
-                MfpButton(T.exercisesViewHistoryRecords, variant: .outline, size: .small, fullWidth: false, action: onHistory)
-                    .padding(.top, 2)
             }
         }
     }
@@ -158,7 +164,8 @@ public struct ExerciseView: View {
         }
         Text(T.exercisesSessions).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
         VStack(spacing: 0) {
-            ForEach(Array(c.history.prefix(3).enumerated()), id: \.element.id) { i, h in
+            // Todas as sessões do exercício, da mais recente para a mais antiga (o protótipo r11 lista as seis).
+            ForEach(Array(c.history.enumerated()), id: \.element.id) { i, h in
                 VStack(alignment: .leading, spacing: 2) {
                     Text(T.healthJoinDot(Fmt.dayMonth(h.date), h.workoutName)).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
                         .lineLimit(1).mfpLineHeight(1.3, size: 16)
@@ -170,7 +177,7 @@ public struct ExerciseView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 10).padding(.horizontal, 14)
                 .frame(minHeight: 64)
-                .overlay(alignment: .bottom) { if i < min(3, c.history.count) - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
+                .overlay(alignment: .bottom) { if i < c.history.count - 1 { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) } }
             }
         }
         .mfpDividedList()
@@ -180,7 +187,10 @@ public struct ExerciseView: View {
         // A unidade por halter vai na sessão mais recente, antes da nota (r09).
         var text = Fmt.setsInline(h.sets)
         if i(h) == 0, e.equipment == .dumbbellPair { text += " " + T.exercisesUnitPerDumbbell(T.healthUnitKg) }
-        if let note = h.note, !note.isEmpty { text = T.healthJoinDot(text, T.healthNoteRef(note)) }
+        // Na linha separada por pontos, a nota entra sem o ponto final (protótipo r11).
+        if let note = h.note?.trimmingCharacters(in: CharacterSet(charactersIn: ". ")), !note.isEmpty {
+            text = T.healthJoinDot(text, T.healthNoteRef(note))
+        }
         return text
     }
 

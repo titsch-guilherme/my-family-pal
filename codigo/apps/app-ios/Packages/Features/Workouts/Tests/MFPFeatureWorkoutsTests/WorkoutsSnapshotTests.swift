@@ -222,8 +222,8 @@ import UIKit
         return (m, training)
     }
 
-    private func gravarBiblioteca(_ id: String, _ m: LibraryModel, _ t: TrainingModel) async throws {
-        try await Captura.gravar(id) { LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}) }
+    private func gravarBiblioteca(_ id: String, _ m: LibraryModel, _ t: TrainingModel, swapChoice: String? = nil) async throws {
+        try await Captura.gravar(id) { LibraryView(model: m, training: t, onBack: {}, onOpen: { _ in }, onDone: {}, swapChoice: swapChoice) }
     }
 
     @Test("[RF-SAU-EXERCICIO-001][RF-SAU-TREINO-003] biblioteca-exercicios-lista")
@@ -249,8 +249,10 @@ import UIKit
     @Test("[RF-SAU-TREINO-014] biblioteca-exercicios-trocar")
     func bibliotecaTrocar() async throws {
         let w = await World()
-        let (m, t) = await biblioteca(w, .swap(position: 1, itemId: "w-pull1-1", exerciseId: "barbell-bent-over-row"))
-        try await gravarBiblioteca("biblioteca-exercicios-trocar", m, t)
+        let (m, t) = await biblioteca(w, .swap(position: 1, itemId: "w-pull1-1", exerciseId: "barbell-bent-over-row",
+                                                         inWorkout: await w.workout("w-pull1").items.map(\.exercise.id)))
+        // O protótipo mostra a Remada baixa no cabo escolhida.
+        try await gravarBiblioteca("biblioteca-exercicios-trocar", m, t, swapChoice: "seated-cable-row")
     }
 
     @Test("[RF-SAU-EXERCICIO-001][RF-SAU-EXERCICIO-003] biblioteca-exercicios-vazio")
@@ -298,11 +300,11 @@ import UIKit
     @Test("[RF-SAU-EXECUCAO-004] execucao-treino-permissao")
     func execucaoPermissao() async throws {
         let w = await World(decided: false)
-        try await gravarSessao("execucao-treino-permissao", w, try await sessaoPullover(w)) {
-            // Como no app: a pergunta vem logo depois de registrar a primeira série (o aviso cita a série 2).
-            $0.logCurrentSet()
-            await $0.askPermissionIfNeeded()
-        }
+        // Como o protótipo (r11): a série 1 registrada com 14 × 14 (recorde), a série 2 em edição e o descanso ainda
+        // não contando enquanto a pergunta está aberta; o aviso cita a série 2.
+        let f = try await sessaoPullover(w, logFirst: true)
+        if var s = f.session { s.rest = nil; f.session = s }
+        try await gravarSessao("execucao-treino-permissao", w, f) { await $0.askPermissionIfNeeded() }
     }
 
     @Test("[RF-SAU-EXECUCAO-004][RF-SAU-EXERCICIO-006] execucao-treino-descanso")
@@ -392,6 +394,19 @@ import UIKit
     func execucaoTrocarNaHora() async throws {
         let w = await World()
         try await gravarSessao("execucao-treino-trocar-na-hora", w, try await sessaoPullover(w)) { await $0.openSwap() }
+    }
+
+    @Test("[RF-SAU-EXECUCAO-005] execucao-treino-trocar-busca")
+    func execucaoTrocarBusca() async throws {
+        let w = await World()
+        let f = try await sessaoPullover(w, logFirst: true)
+        if var s = f.session { s.rest = nil; f.session = s }
+        try await gravarSessao("execucao-treino-trocar-busca", w, f) { m in
+            await m.openSwap()
+            m.swapSearching = true
+            m.query = "supino"
+            await m.search()
+        }
     }
 
     @Test("[RF-SAU-EXECUCAO-005] execucao-treino-adicionar-na-hora")
@@ -503,6 +518,8 @@ import UIKit
         f.stack = [.session, .summary]
         let m = SummaryModel(useCases: w.uc, flow: f)
         await m.load()
+        // O estado mostra o momento depois de marcar "Salvar como treino novo" (padrão desmarcado).
+        m.updateWorkout = true
         try await gravarResumo("resumo-treino-livre", m)
     }
 
@@ -523,13 +540,15 @@ private struct CamadaDeDialogo: View {
 @MainActor
 enum Captura {
     enum Tamanho: String, CaseIterable {
-        case compact, medium, expanded
-        /// Mesmas medidas do comparar-design.cjs; iPhone em compact e iPad (largura regular) nos demais.
+        case compact, medium, expanded, large
+        /// Mesmas medidas do comparar-design.cjs; iPhone em compact e iPad (largura regular) nos demais. `large` está nas
+        /// specs do iOS (app-ios.md das telas de Treinos): a gaveta com as seções no lugar do rail.
         var tela: CGSize {
             switch self {
             case .compact: CGSize(width: 390, height: 844)
             case .medium: CGSize(width: 673, height: 841)
             case .expanded: CGSize(width: 1024, height: 768)
+            case .large: CGSize(width: 1440, height: 900)
             }
         }
         /// Sem área segura, como o Roborazzi no Android: a moldura do protótipo (390×844 etc.) é a área do app, sem barra
@@ -551,6 +570,12 @@ enum Captura {
     /// nos demais, como o teste de captura do Android faz com o MfpNavigationSuite); `detalhe` é uma tela empilhada no
     /// destino (sem TabBar no celular; o rail continua a partir de 600 pt); `nenhuma` são as telas de entrada.
     enum Moldura { case destino, detalhe, nenhuma }
+
+    /// Seções de Saúde na gaveta, com Treinos em destaque (as quatro telas de Treinos).
+    static let secoes: [MfpNavRail.Section] = [
+        .init(id: "workouts", label: "Treinos", selected: true), .init(id: "goals", label: "Objetivos", selected: false),
+        .init(id: "measurements", label: "Medidas", selected: false),
+    ]
 
     /// `largo`: a tela em `expanded` quando ali ela é outra, já com o rail ao lado (não usado em Treinos).
     static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, largo: (() -> AnyView)? = nil,
@@ -579,8 +604,10 @@ enum Captura {
                         }
                     } else {
                         HStack(spacing: 0) {
-                            MfpNavRail(items: destinos, selected: "health", expanded: false, label: "", onSelect: { _ in })
-                            if tamanho == .expanded, let largo { largo() } else { pilha }
+                            // Gaveta em `large` (RF-APP-NAV-007): Treinos · Objetivos · Medidas abaixo de Saúde, Treinos em destaque.
+                            MfpNavRail(items: destinos, selected: "health", expanded: tamanho == .large, label: "",
+                                       sections: tamanho == .large ? secoes : [], onSelect: { _ in })
+                            if tamanho != .medium, let largo { largo() } else { pilha }
                         }
                     }
                 }
