@@ -1,0 +1,39 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-003][RF-SAU-EXECUCAO-008] 02-fazer-treino-guiado"
+tags:
+  - saude-e-exercicios
+  - ios
+---
+# Fluxo 02 (FLUXO-SAU-02): inicia o próximo treino, registra a série (recusa o aviso), pula o descanso,
+# conclui pelo menu e salva o resumo. Telas TreinosPlano, ExecucaoTreino e ResumoTreino.
+- runFlow: ../../subflows/abrir-treinos.yaml
+- startRecording: ${PLAT}-fazer-treino-guiado-fluxo-compact
+- tapOn: "Iniciar treino · Dia 3"
+- extendedWaitUntil:
+    visible: "Registrar série"
+    timeout: 10000
+- tapOn: "Registrar série"
+- extendedWaitUntil:
+    visible: "Agora não"
+    timeout: 10000
+- tapOn: "Agora não"
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
+- tapOn: "Pular descanso"
+- tapOn: "Mais ações do exercício"
+- tapOn: "Concluir treino agora"
+# Séries por fazer: confirma no diálogo "Concluir com 1 de N séries?" (ResumoTreino `incompleto`).
+- extendedWaitUntil:
+    visible: "Voltar ao treino"
+    timeout: 10000
+- tapOn: "Concluir"
+- extendedWaitUntil:
+    visible: "Salvar treino"
+    timeout: 10000
+- tapOn: "Salvar treino"
+- extendedWaitUntil:
+    visible:
+      text: "Treino salvo.*"
+    timeout: 10000
+- stopRecording

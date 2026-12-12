@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+name: abrir-treinos (adaptadores simulados)
+---
+# Entra com a persona padrão (Guilherme, plano "Empurrar, puxar e pernas" do seed) e abre Saúde → Treinos.
+- runFlow: entrar.yaml
+- extendedWaitUntil:
+    visible: "Saúde"
+    timeout: 20000
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible: "Iniciar treino · Dia 3"
+    timeout: 15000
