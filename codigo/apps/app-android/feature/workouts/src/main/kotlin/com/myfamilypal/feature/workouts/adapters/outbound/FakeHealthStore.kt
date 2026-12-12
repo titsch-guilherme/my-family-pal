@@ -106,12 +106,12 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
         plans[GUILHERME] = WorkoutPlan("p-guilherme", GUILHERME, "Empurrar, puxar e pernas", PlanModel.Cycle,
             cycle = listOf(push1.id, pull1.id, legs1.id, null, push2.id, pull2.id, legs2.id, null), lastDonePosition = 1)
 
-        val theoA = Workout("w-theo-a", THEO, "Corpo todo A", listOf(
-            item("goblet-squat", *sets(3, 12, 8.0)), item("push-up", *sets(3, 10, null)), item("one-arm-dumbbell-row", *sets(3, 12, 6.0)), item("plank", *sets(3, 30, null)),
-        ), lastSessionOn = ago(3))
-        val theoB = Workout("w-theo-b", THEO, "Corpo todo B", listOf(
-            item("walking-lunge", *sets(3, 10, 4.0)), item("band-pull-apart", *sets(3, 15, null)), item("bench-dip", *sets(3, 10, null)), item("crunch", *sets(3, 15, null)),
-        ), lastSessionOn = ago(2))
+        // Prototype (TreinosPlano · dependente): Theo's plan "Corpo todo" is built by Guilherme from copies of his
+        // Empurrar 1 and Puxar 1, with the loads left blank (RF-SAU-TREINO-016) and one rest day.
+        fun copyFor(member: String, w: Workout, id: String) = w.copy(id = id, memberId = member,
+            exercises = w.exercises.map { e -> e.copy(id = newId("we"), sets = e.sets.map { it.copy(loadKg = null) }) })
+        val theoA = copyFor(THEO, push1, "w-theo-a")
+        val theoB = copyFor(THEO, pull1, "w-theo-b")
         listOf(theoA, theoB).forEach { workouts[it.id] = it }
         plans[THEO] = WorkoutPlan("p-theo", THEO, "Corpo todo", PlanModel.Cycle, cycle = listOf(theoA.id, theoB.id, null), lastDonePosition = 1, builtBy = "Guilherme")
 
@@ -119,12 +119,13 @@ class FakeHealthStore(val catalog: ExerciseCatalog = ExerciseCatalogSource.load(
         workouts[marina.id] = marina
         plans[MARINA] = WorkoutPlan("p-marina", MARINA, "Força em 3 dias", PlanModel.Cycle, cycle = listOf(marina.id, null))
 
-        // Pullover com halter: the history of BibliotecaExercicios (14 kg per dumbbell, record of 2 December).
+        // Pullover com halter: the history of BibliotecaExercicios (14 kg, record of 2 December). The 1RM line climbs
+        // 16 → 19,5 kg as the prototype draws it; its 9/12 session (after the prototype's today) is dated 7/12.
         history[GUILHERME to PULLOVER] = mutableListOf(
-            ExerciseSession("s-1", LocalDate.of(2026, 11, 4), "Puxar 1", List(3) { LoggedSet(12, 12.0) }),
-            ExerciseSession("s-2", LocalDate.of(2026, 11, 11), "Puxar 2", listOf(LoggedSet(12, 12.0), LoggedSet(12, 12.0), LoggedSet(12, 13.0))),
-            ExerciseSession("s-3", LocalDate.of(2026, 11, 18), "Puxar 1", listOf(LoggedSet(12, 13.0), LoggedSet(10, 13.0), LoggedSet(10, 13.0))),
-            ExerciseSession("s-4", LocalDate.of(2026, 11, 25), "Puxar 2", listOf(LoggedSet(12, 13.0), LoggedSet(12, 13.0), LoggedSet(11, 13.0))),
+            ExerciseSession("s-1", LocalDate.of(2026, 11, 4), "Puxar 1", List(3) { LoggedSet(10, 12.0) }),
+            ExerciseSession("s-2", LocalDate.of(2026, 11, 11), "Puxar 2", List(3) { LoggedSet(12, 12.0) }),
+            ExerciseSession("s-3", LocalDate.of(2026, 11, 18), "Puxar 1", List(3) { LoggedSet(10, 13.0) }),
+            ExerciseSession("s-4", LocalDate.of(2026, 11, 25), "Puxar 2", List(3) { LoggedSet(11, 13.0) }),
             ExerciseSession("s-5", LocalDate.of(2026, 11, 28), "Puxar 2", listOf(LoggedSet(12, 13.0), LoggedSet(12, 13.0), LoggedSet(10, 13.0))),
             ExerciseSession("s-6", LocalDate.of(2026, 12, 2), "Puxar 1", listOf(LoggedSet(12, 14.0), LoggedSet(12, 14.0), LoggedSet(12, 14.0), LoggedSet(10, 14.0)), note = "banco no furo 3"),
             ExerciseSession("s-7", LocalDate.of(2026, 12, 7), "Puxar 1", listOf(LoggedSet(14, 14.0), LoggedSet(12, 14.0), LoggedSet(12, 14.0))),

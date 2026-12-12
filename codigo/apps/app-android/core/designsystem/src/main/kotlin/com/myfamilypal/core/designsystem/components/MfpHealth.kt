@@ -142,17 +142,15 @@ fun MfpSegmented(
     label: String? = null,
 ) {
     val c = MfpTheme.colors
-    Row(
-        (if (inline) modifier else modifier.fillMaxWidth())
-            .background(c.bgSubtle, CircleShape)
-            .padding(4.dp)
-            .semantics { if (label != null) contentDescription = label },
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
+    val container = (if (inline) modifier else modifier.fillMaxWidth())
+        .background(c.bgSubtle, CircleShape)
+        .padding(4.dp)
+        .semantics { if (label != null) contentDescription = label }
+    val content: @Composable () -> Unit = {
         items.forEachIndexed { i, item ->
             val on = i == selected
             Box(
-                (if (inline) Modifier else Modifier.weight(1f))
+                Modifier
                     .heightIn(min = 40.dp)
                     .clip(CircleShape)
                     .background(if (on) c.actionSecondaryBg else Color.Transparent, CircleShape)
@@ -168,6 +166,47 @@ fun MfpSegmented(
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 16.8.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Medium),
                 )
             }
+        }
+    }
+    if (inline) {
+        Row(container, horizontalArrangement = Arrangement.spacedBy(4.dp), content = { content() })
+        return
+    }
+    // `flex: 1` with `white-space: nowrap`: equal shares, but an item never narrower than its label; the others split
+    // what is left. Only when even the labels do not fit are all of them narrowed in proportion (and ellipsized).
+    androidx.compose.ui.layout.Layout(content, container) { measurables, constraints ->
+        val gap = 4.dp.roundToPx()
+        val total = (constraints.maxWidth - gap * (measurables.size - 1)).coerceAtLeast(0)
+        val mins = measurables.map { it.maxIntrinsicWidth(constraints.maxHeight) }
+        val widths = IntArray(measurables.size)
+        if (mins.sum() >= total) {
+            var used = 0
+            mins.forEachIndexed { i, m -> widths[i] = if (i == mins.lastIndex) total - used else (m.toLong() * total / mins.sum()).toInt(); used += widths[i] }
+        } else {
+            val frozen = BooleanArray(measurables.size)
+            var changed = true
+            while (changed) {
+                changed = false
+                val free = total - mins.indices.filter { frozen[it] }.sumOf { mins[it] }
+                val share = free / frozen.count { !it }.coerceAtLeast(1)
+                mins.forEachIndexed { i, m -> if (!frozen[i] && m > share) { frozen[i] = true; changed = true } }
+            }
+            val free = total - mins.indices.filter { frozen[it] }.sumOf { mins[it] }
+            val open = mins.indices.filter { !frozen[it] }
+            var given = 0
+            mins.indices.forEach { i ->
+                widths[i] = when {
+                    frozen[i] -> mins[i]
+                    i == open.last() -> free - given
+                    else -> (free / open.size).also { given += it }
+                }
+            }
+        }
+        val placeables = measurables.mapIndexed { i, m -> m.measure(constraints.copy(minWidth = widths[i], maxWidth = widths[i], minHeight = 0)) }
+        val height = placeables.maxOfOrNull { it.height } ?: 0
+        layout(constraints.maxWidth, height) {
+            var x = 0
+            placeables.forEach { p -> p.place(x, (height - p.height) / 2); x += p.width + gap }
         }
     }
 }

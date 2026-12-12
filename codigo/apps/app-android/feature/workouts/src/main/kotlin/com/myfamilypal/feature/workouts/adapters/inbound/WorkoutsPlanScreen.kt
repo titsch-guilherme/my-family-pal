@@ -35,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
@@ -126,6 +127,7 @@ fun WorkoutsRoute(viewModel: WorkoutsPlanViewModel = hiltViewModel()) {
         overline = if (dependent != null) stringResource(R.string.health_overline_member, dependent.name) else stringResource(R.string.workouts_title),
         back = false,
         snackbar = snackbar,
+        scrim = ui?.overlay.let { it is PlanOverlay.Actions || it is PlanOverlay.Sets || it is PlanOverlay.Swap || it is PlanOverlay.PlanMenu },
         actions = { MfpIconButton(MfpHealthGlyphs.Search, stringResource(R.string.workouts_library_label), viewModel::library) },
         dock = if (ui != null && o != null && !o.empty && o.activeSession == null && ui.overlay == null && o.nextDay?.workout != null) ({
             val text = if (ui.dayTab && !wide) stringResource(R.string.workouts_start_this) else stringResource(R.string.workouts_start_day, stringResource(R.string.workouts_day_n, (o.nextPosition ?: 0) + 1))
@@ -465,7 +467,7 @@ private fun PlanSheet(onDismiss: () -> Unit, title: String, inset: Dp = 20.dp, c
         onDismissRequest = onDismiss,
         sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = c.bgSurfaceRaised,
-        scrimColor = c.scrim,
+        scrimColor = androidx.compose.ui.graphics.Color.Transparent,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         dragHandle = { Box(Modifier.padding(top = 12.dp).size(width = 36.dp, height = 4.dp).background(c.borderControl, CircleShape)) },
     ) {
@@ -492,9 +494,8 @@ private fun ActionRow(icon: ImageVector, title: String, meta: String?, danger: B
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(44.dp).background(c.bgSubtle, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(24.dp))
-        }
+        // mfp-list-item__icon is the svg itself: the 24-unit glyph scaled to the 44dp tile, always in text-primary.
+        Icon(icon, contentDescription = null, tint = if (enabled) c.textPrimary else c.textDisabled, modifier = Modifier.size(44.dp).background(c.bgSubtle, RoundedCornerShape(12.dp)))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = fg)
             if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
@@ -636,7 +637,7 @@ private fun CopyDialog(o: PlanOverlay.Copy, ui: PlanUi, vm: WorkoutsPlanViewMode
                 val role = stringResource(if (m.dependent) R.string.workouts_copy_role_dependent else R.string.workouts_copy_role_adult)
                 val effect = stringResource(if (m.dependent) R.string.workouts_copy_blank_weights else R.string.workouts_copy_replaces_plan)
                 Row(
-                    Modifier.fillMaxWidth().background(c.bgSurface, shape).border(if (selected) 1.5.dp else 1.dp, if (selected) c.actionPrimaryBg else c.borderDefault, shape)
+                    Modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape)
                         .selectable(selected, role = Role.RadioButton, onClick = { vm.chooseCopyTarget(m.id) }).padding(horizontal = 12.dp, vertical = 10.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -646,7 +647,7 @@ private fun CopyDialog(o: PlanOverlay.Copy, ui: PlanUi, vm: WorkoutsPlanViewMode
                         Text(m.name, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp))
                         Text(stringResource(R.string.health_join_dot, role, effect), style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
                     }
-                    RadioButton(selected, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = c.actionPrimaryBg, unselectedColor = c.borderControl))
+                    RadioButton(selected, onClick = null, modifier = Modifier.scale(0.7f), colors = RadioButtonDefaults.colors(selectedColor = c.actionPrimaryBg, unselectedColor = c.borderControl))
                 }
             }
         }

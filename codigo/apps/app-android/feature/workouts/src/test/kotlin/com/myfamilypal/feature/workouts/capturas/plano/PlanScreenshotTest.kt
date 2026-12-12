@@ -194,8 +194,8 @@ class PlanScreenshotTest(private val v: PlanVariant) {
             PlanCase(listOf("RF-SAU-EXERCICIO-001", "RF-SAU-EXERCICIO-003"), "biblioteca-exercicios-vazio", library(pickDay3) { setQuery("subida no caixote com mochila") },
                 prepare = { w -> w.store.family.removeAll { it.id == BOX_STEP_UP } }),
             PlanCase(listOf("RF-SAU-EXERCICIO-003"), "biblioteca-exercicios-criar", { w ->
-                val vm = ExerciseCreateViewModel(w.exercises)
-                PlanScreen({ ExerciseCreateRoute(MfpRoute.ExerciseCreate(name = "Subida no caixote com mochila"), vm) }, { vm.selectMuscle("quadriceps") })
+                val vm = ExerciseCreateViewModel(w.exercises, w.workouts)
+                PlanScreen({ ExerciseCreateRoute(MfpRoute.ExerciseCreate(name = "Subida no caixote com mochila", workoutId = LEGS1), vm) }, { vm.selectMuscle("quadriceps") })
             }, prepare = { w -> w.store.family.removeAll { it.id == BOX_STEP_UP } }),
             PlanCase(listOf("RF-SAU-EXERCICIO-002", "RF-SAU-EXERCICIO-004"), "biblioteca-exercicios-detalhe", { w ->
                 val vm = ExerciseDetailViewModel(w.exercises, w.workouts)

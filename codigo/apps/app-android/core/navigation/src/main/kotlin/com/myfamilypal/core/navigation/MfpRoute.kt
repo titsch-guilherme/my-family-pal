@@ -43,7 +43,7 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class ExerciseLibrary(val mode: String = "browse", val workoutId: String? = null, val workoutExerciseId: String? = null, val memberId: String? = null) : MfpRoute
     @Serializable data class ExerciseDetail(val exerciseId: String, val memberId: String? = null) : MfpRoute
     @Serializable data class ExerciseHistory(val exerciseId: String, val memberId: String? = null) : MfpRoute
-    @Serializable data class ExerciseCreate(val name: String? = null, val copyOf: String? = null) : MfpRoute
+    @Serializable data class ExerciseCreate(val name: String? = null, val copyOf: String? = null, val workoutId: String? = null) : MfpRoute
 
     /** Execução guiada (RF-SAU-EXECUCAO-*): `workoutId` nulo = treino livre ou a sessão aberta. */
     @Serializable data class WorkoutSession(val workoutId: String? = null, val memberId: String? = null, val free: Boolean = false) : MfpRoute
