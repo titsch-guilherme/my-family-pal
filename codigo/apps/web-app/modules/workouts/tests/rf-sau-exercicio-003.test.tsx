@@ -1,0 +1,42 @@
+// @vitest-environment jsdom
+// RF-SAU-EXERCICIO-003 — Criar exercício da família.
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { button, renderWorkouts } from './harness.tsx';
+
+afterEach(cleanup);
+const name = () => screen.findByRole('textbox', { name: 'Nome' });
+
+describe('RF-SAU-EXERCICIO-003', () => {
+  it('[RF-SAU-EXERCICIO-003] C01 Criar', async () => {
+    const fake = await renderWorkouts('/workouts/exercises/new?add=w-legs-1&day=3&name=Subida%20no%20caixote%20com%20mochila', { variant: 'criar' });
+    expect(((await name()) as HTMLInputElement).value).toBe('Subida no caixote com mochila');
+    fireEvent.click(screen.getByRole('button', { name: 'Quadríceps' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Carga e repetições' }));
+    fireEvent.click(await button('Salvar e adicionar'));
+    await waitFor(() => {
+      const created = fake.state.library.family.find((e) => e.name === 'Subida no caixote com mochila');
+      expect(created?.origin).toBe('family');
+      expect(created?.primaryMuscles).toEqual(['quadriceps']);
+      expect(fake.state.library.workouts.get('w-legs-1')!.exercises.at(-1)?.exerciseId).toBe(created?.exerciseId);
+    });
+  });
+
+  it('[RF-SAU-EXERCICIO-003] C02 Campos mínimos', async () => {
+    const fake = await renderWorkouts('/workouts/exercises/new', { variant: 'criar' });
+    fireEvent.change(await name(), { target: { value: '' } });
+    fireEvent.click(await button('Salvar'));
+    expect(await screen.findByText('Digite um nome de 1 a 80 caracteres.')).toBeTruthy();
+    expect(screen.getByText('Escolha como registrar.')).toBeTruthy();
+    expect(fake.state.library.family.some((e) => e.name === '')).toBe(false);
+  });
+
+  it('[RF-SAU-EXERCICIO-003] C03 Sem grupo muscular', async () => {
+    const fake = await renderWorkouts('/workouts/exercises/new', { variant: 'criar' });
+    fireEvent.change(await name(), { target: { value: 'Prancha com toque no ombro' } });
+    fireEvent.click(screen.getByRole('radio', { name: 'Só repetições' }));
+    fireEvent.click(await button('Salvar'));
+    await waitFor(() => expect(fake.state.library.family.find((e) => e.name === 'Prancha com toque no ombro')?.primaryMuscles).toEqual([]));
+    void within;
+  });
+});
