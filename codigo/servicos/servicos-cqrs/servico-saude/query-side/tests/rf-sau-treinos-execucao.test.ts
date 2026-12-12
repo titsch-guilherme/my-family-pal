@@ -177,7 +177,7 @@ describe('RF-SAU-EXECUCAO (leitura)', () => {
       sessionExercise('pull-up', sets(when, [null, 8], [null, 8])),
     ], { durationMinutes: 48, workoutName: 'Puxar 1' }));
     const summary = await h.ok<Record<string, unknown>>(PEOPLE.guilherme, 'GetWorkoutSessionSummary', { sessionId: 'S1' });
-    expect(summary).toMatchObject({ durationMinutes: 48, setCount: 5, volumeKg: 504, workoutName: 'Puxar 1', records: [] });
+    expect(summary).toMatchObject({ durationMinutes: 48, setCount: 5, volumeKg: 14 * 12 * 3 * 2, workoutName: 'Puxar 1', records: [] });
     expect(summary.musclesPrimary).toEqual(['back', 'chest']);
     expect(summary.musclesSecondary).toEqual(['triceps', 'biceps', 'forearms']);
     const history = await h.ok<{ items: Array<{ estimatedOneRepMaxKg: number }> }>(PEOPLE.guilherme, 'GetExerciseHistory', { memberId: 'guilherme', exerciseId: 'dumbbell-pullover' });

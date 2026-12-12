@@ -330,7 +330,7 @@ describe('RF-SAU-EXECUCAO-007 Resumo da sessão', () => {
     for (const setIndex of [0, 1]) await logSet(h, { exerciseIndex: 2, setIndex, reps: 8 });
     h.clock.current = new Date(START.getTime() + minutes(47));
     const summary = await finishStored(h);
-    expect(summary).toMatchObject({ setCount: 7, plannedSetCount: 7, durationMinutes: 48, volumeKg: 14 * 12 * 3 + 40 * 10 * 2 });
+    expect(summary).toMatchObject({ setCount: 7, plannedSetCount: 7, durationMinutes: 48, volumeKg: 14 * 12 * 3 * 2 + 40 * 10 * 2 });
   });
 
   it('[RF-SAU-EXECUCAO-007] C02 Recordes em destaque', async () => {

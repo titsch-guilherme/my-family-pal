@@ -19,8 +19,9 @@ describe('RF-SAU-EXERCICIO-001 Buscar exercícios', () => {
 
   it('[RF-SAU-EXERCICIO-001] C02 Filtrar por grupo muscular e equipamento', async () => {
     const h = await makeHarness();
-    const items = await search(h, { muscle: 'back', equipment: 'dumbbell_single' });
-    expect(items.map((i) => i.exerciseId).sort()).toEqual(['dumbbell-pullover', 'one-arm-dumbbell-row'].sort());
+    // O pullover usa um par de halteres (catálogo de exercícios, 2026-12-12); a remada unilateral, um halter só.
+    expect((await search(h, { muscle: 'back', equipment: 'dumbbell_single' })).map((i) => i.exerciseId)).toEqual(['one-arm-dumbbell-row']);
+    expect((await search(h, { muscle: 'back', equipment: 'dumbbell_pair' })).map((i) => i.exerciseId)).toContain('dumbbell-pullover');
     // Grupo secundário também conta: costas é secundário do face pull.
     expect((await search(h, { muscle: 'back', equipment: 'cable' })).map((i) => i.exerciseId)).toContain('face-pull');
   });
@@ -60,7 +61,7 @@ describe('RF-SAU-EXERCICIO-002 Detalhe do exercício', () => {
       name: 'Pullover com halter',
       primaryMuscles: ['back', 'chest'],
       secondaryMuscles: ['triceps'],
-      equipment: 'dumbbell_single',
+      equipment: 'dumbbell_pair',
       illustration: null,
     });
     expect((detail.steps as string[]).length).toBe(3);
@@ -93,7 +94,7 @@ describe('RF-SAU-EXERCICIO-005 Histórico do exercício', () => {
     await sixSessions(h);
     const history = await h.ok<{ items: Array<{ performedAt: string; sets: unknown[]; estimatedOneRepMaxKg: number; volumeKg: number }> }>(PEOPLE.guilherme, 'GetExerciseHistory', { memberId: 'guilherme', exerciseId: 'dumbbell-pullover' });
     expect(history.items).toHaveLength(6);
-    expect(history.items[0]).toMatchObject({ performedAt: '2026-11-24T10:00:00.000Z', estimatedOneRepMaxKg: 22.5, volumeKg: 16 * 12 * 2 });
+    expect(history.items[0]).toMatchObject({ performedAt: '2026-11-24T10:00:00.000Z', estimatedOneRepMaxKg: 22.5, volumeKg: 16 * 12 * 2 * 2 });
     expect(history.items.every((i) => i.sets.length === 2)).toBe(true);
     const page = await h.ok<{ items: unknown[]; nextToken: string }>(PEOPLE.guilherme, 'GetExerciseHistory', { memberId: 'guilherme', exerciseId: 'dumbbell-pullover', limit: 4 });
     expect(page.items).toHaveLength(4);
