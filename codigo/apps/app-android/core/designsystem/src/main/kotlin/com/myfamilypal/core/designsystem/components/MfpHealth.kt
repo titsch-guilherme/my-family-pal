@@ -1,6 +1,12 @@
 package com.myfamilypal.core.designsystem.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -227,7 +233,17 @@ fun MfpStepProgress(
 enum class MfpSetState { Planned, Current, Done, Skipped }
 
 /** One value cell of a SetRow: the number (or an input) and an optional hint below ("meta 12"). */
-data class MfpSetCell(val value: String, val hint: String? = null, val input: Boolean = false, val placeholder: Boolean = false)
+data class MfpSetCell(
+    val value: String,
+    val hint: String? = null,
+    val input: Boolean = false,
+    val placeholder: Boolean = false,
+    /** Editable input (the current set of a session): the typed text, numeric keyboard and the keyboard send key. */
+    val onValueChange: ((String) -> Unit)? = null,
+    val decimal: Boolean = false,
+    val label: String? = null,
+    val onSubmit: (() -> Unit)? = null,
+)
 
 /**
  * Set table head: "Série · Carga · Reps · ✓" in 12 sp medium `text-secondary`, 32 dp. With `repsOnly` the table has
@@ -288,7 +304,7 @@ fun MfpSetRow(
                 else -> {
                     val cell = cells.getOrNull(slot - 1)
                     if (cell != null) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        if (cell.input) SetInput(cell.value, cell.placeholder) else Text(
+                        if (cell.input) SetInput(cell) else Text(
                             cell.value,
                             color = base,
                             maxLines = 1,
@@ -299,7 +315,7 @@ fun MfpSetRow(
                             ),
                         )
                         if (cell.hint != null) Text(cell.hint, color = c.textSecondary, maxLines = 1, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 14.4.sp, fontWeight = FontWeight.Normal))
-                        if (record != null && slot == 1) MfpRecordPill(record)
+                        if (record != null && slot == (if (repsOnly) 1 else 2)) MfpRecordPill(record)
                     }
                 }
             }
@@ -325,17 +341,27 @@ private fun SetGrid(modifier: Modifier, repsOnly: Boolean, slot: @Composable (In
 }
 
 @Composable
-private fun SetInput(value: String, placeholder: Boolean) {
+private fun SetInput(cell: MfpSetCell) {
     val c = MfpTheme.colors
-    Box(
-        Modifier.fillMaxWidth().widthIn(max = 96.dp).heightIn(min = 40.dp)
-            .background(c.bgSurface, RoundedCornerShape(8.dp))
-            .border(1.5.dp, c.borderControl, RoundedCornerShape(8.dp))
-            .padding(horizontal = 9.5.dp),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        Text(value, color = if (placeholder) c.textSecondary else c.textPrimary, maxLines = 1, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 20.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"))
+    val shape = RoundedCornerShape(8.dp)
+    val style = MaterialTheme.typography.bodyLarge.copy(fontSize = 20.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum", color = if (cell.placeholder) c.textSecondary else c.textPrimary)
+    val box = Modifier.fillMaxWidth().widthIn(max = 96.dp).heightIn(min = 40.dp).background(c.bgSurface, shape).border(1.5.dp, c.borderControl, shape)
+    val change = cell.onValueChange
+    if (change == null) {
+        Box(box.padding(horizontal = 9.5.dp), contentAlignment = Alignment.CenterStart) { Text(cell.value, maxLines = 1, style = style) }
+        return
     }
+    BasicTextField(
+        value = cell.value,
+        onValueChange = change,
+        singleLine = true,
+        textStyle = style,
+        cursorBrush = SolidColor(c.textPrimary),
+        keyboardOptions = KeyboardOptions(keyboardType = if (cell.decimal) KeyboardType.Decimal else KeyboardType.Number, imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { cell.onSubmit?.invoke() }),
+        modifier = box.semantics { if (cell.label != null) contentDescription = cell.label },
+        decorationBox = { inner -> Box(Modifier.padding(horizontal = 9.5.dp), contentAlignment = Alignment.CenterStart) { inner() } },
+    )
 }
 
 @Composable
@@ -416,15 +442,15 @@ fun MfpRestTimer(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            RestAdjust(minusText, minusLabel, fg, onMinus)
+            if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(minusText, minusLabel, fg, onMinus)
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(label.uppercase(), color = fg.copy(alpha = 0.85f), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.96.sp))
                 Text(time, color = fg, textAlign = TextAlign.Center, style = MaterialTheme.typography.displayLarge.copy(fontSize = 48.sp, lineHeight = 50.4.sp, fontFeatureSettings = "tnum"))
                 if (next != null) Text(next, color = fg.copy(alpha = 0.9f), textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 16.9.sp, fontWeight = FontWeight.Normal), modifier = Modifier.padding(top = 2.dp))
             }
-            RestAdjust(plusText, plusLabel, fg, onPlus)
+            if (done) Spacer(Modifier.width(64.dp)) else RestAdjust(plusText, plusLabel, fg, onPlus)
         }
-        Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(fg.copy(alpha = 0.25f))) {
+        if (!done) Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(fg.copy(alpha = 0.25f))) {
             Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(4.dp).background(fg))
         }
     }

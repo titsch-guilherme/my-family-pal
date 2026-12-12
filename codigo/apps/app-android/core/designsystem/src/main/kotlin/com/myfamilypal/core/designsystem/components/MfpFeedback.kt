@@ -436,10 +436,12 @@ fun MfpDialog(
     icon: ImageVector? = if (items.isNotEmpty()) MfpGlyphs.Warning else null,
     iconTint: Color? = null,
     confirmEnabled: Boolean = true,
+    /** False when the dismiss button is itself a choice ("Descartar"): the scrim and back then do nothing. */
+    dismissOnScrim: Boolean = true,
     content: (@Composable () -> Unit)? = null,
 ) {
     val c = MfpTheme.colors
-    val dismissible = !busy && !danger
+    val dismissible = !busy && !danger && dismissOnScrim
     Dialog(
         onDismissRequest = { if (dismissible) onDismiss() },
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false, decorFitsSystemWindows = false),
