@@ -1,0 +1,155 @@
+import { describe, expect, it } from 'vitest';
+import { PEOPLE, customExercise, makeHarness, session, sessionExercise, sets, type Harness } from './helpers.ts';
+
+interface Item { exerciseId: string; name: string; origin: string; primaryMuscles: string[]; equipment: string; logType: string; lastUsedAt: string | null }
+const search = (h: Harness, params: Record<string, string | number>, headers: Record<string, string> = {}) =>
+  h.ok<{ items: Item[] }>(PEOPLE.guilherme, 'SearchExercises', params, headers).then((r) => r.items);
+
+describe('RF-SAU-EXERCICIO-001 Buscar exercícios', () => {
+  it('[RF-SAU-EXERCICIO-001] C01 Buscar por nome', async () => {
+    const h = await makeHarness();
+    await h.save(customExercise('X-REMADA', 'Remada com elástico', { primaryMuscles: ['back'], equipment: 'band' }));
+    const items = await search(h, { text: 'REMADA' });
+    expect(items.map((i) => i.exerciseId).sort()).toEqual(['X-REMADA', 'barbell-bent-over-row', 'one-arm-dumbbell-row', 'seated-cable-row'].sort());
+    expect(items.find((i) => i.exerciseId === 'X-REMADA')?.origin).toBe('family');
+    // Sinônimo e acento: "serrote" acha a remada unilateral; "flexao" acha "Flexão de braços".
+    expect((await search(h, { text: 'serrote' })).map((i) => i.exerciseId)).toEqual(['one-arm-dumbbell-row']);
+    expect((await search(h, { text: 'flexao' })).map((i) => i.exerciseId)).toContain('push-up');
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C02 Filtrar por grupo muscular e equipamento', async () => {
+    const h = await makeHarness();
+    const items = await search(h, { muscle: 'back', equipment: 'dumbbell_single' });
+    expect(items.map((i) => i.exerciseId).sort()).toEqual(['dumbbell-pullover', 'one-arm-dumbbell-row'].sort());
+    // Grupo secundário também conta: costas é secundário do face pull.
+    expect((await search(h, { muscle: 'back', equipment: 'cable' })).map((i) => i.exerciseId)).toContain('face-pull');
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C03 Busca no idioma do app', async () => {
+    const h = await makeHarness();
+    const english = await search(h, { text: 'row' }, { 'accept-language': 'en-US,en;q=0.9' });
+    expect(english.map((i) => i.name)).toContain('Barbell bent-over row');
+    expect(english.map((i) => i.exerciseId)).toContain('barbell-bent-over-row');
+    const explicit = await search(h, { text: 'remada', locale: 'pt-BR' }, { 'accept-language': 'en-US' });
+    expect(explicit.map((i) => i.name)).toContain('Remada curvada com barra');
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C04 Nada encontrado', async () => {
+    const h = await makeHarness();
+    expect(await search(h, { text: 'subida no caixote' })).toEqual([]);
+  });
+
+  it('[RF-SAU-EXERCICIO-001] C05 Escolher vários para o treino', async () => {
+    const h = await makeHarness();
+    await h.save(session('S1', 'guilherme', '2026-12-05T10:00:00.000Z', [sessionExercise('lat-pulldown', sets('2026-12-05T10:00:00.000Z', [50, 10]))]));
+    // A seleção múltipla é do cliente; a busca devolve o tipo de registro de cada um (para as 3 séries) e ordena:
+    // correspondência exata, os já usados pelo membro, depois alfabética.
+    const items = await search(h, { text: 'puxada', memberId: 'guilherme' });
+    expect(items[0]).toMatchObject({ exerciseId: 'lat-pulldown', lastUsedAt: '2026-12-05T10:00:00.000Z', logType: 'weight_reps' });
+    const exact = await search(h, { text: 'barra fixa', memberId: 'guilherme' });
+    expect(exact[0]?.exerciseId).toBe('pull-up');
+  });
+});
+
+describe('RF-SAU-EXERCICIO-002 Detalhe do exercício', () => {
+  it('[RF-SAU-EXERCICIO-002] C01 Detalhe de um exercício base', async () => {
+    const h = await makeHarness();
+    const detail = await h.ok<Record<string, unknown>>(PEOPLE.guilherme, 'GetExercise', { exerciseId: 'dumbbell-pullover' });
+    expect(detail).toMatchObject({
+      origin: 'base',
+      name: 'Pullover com halter',
+      primaryMuscles: ['back', 'chest'],
+      secondaryMuscles: ['triceps'],
+      equipment: 'dumbbell_single',
+      illustration: null,
+    });
+    expect((detail.steps as string[]).length).toBe(3);
+    expect((await h.get(PEOPLE.guilherme, 'GetExercise', { exerciseId: 'nao-existe' })).status).toBe(404);
+  });
+
+  it('[RF-SAU-EXERCICIO-002] C02 Atalho para o histórico', async () => {
+    const h = await makeHarness();
+    await h.save(
+      session('S1', 'guilherme', '2026-12-01T10:00:00.000Z', [sessionExercise('dumbbell-pullover', sets('2026-12-01T10:00:00.000Z', [12, 12]))]),
+      session('S2', 'guilherme', '2026-12-05T10:00:00.000Z', [sessionExercise('dumbbell-pullover', sets('2026-12-05T10:00:00.000Z', [14, 12], [14, 10]))]),
+    );
+    const last = await h.ok<{ items: Array<{ sessionId: string; estimatedOneRepMaxKg: number }> }>(PEOPLE.guilherme, 'GetExerciseHistory', { memberId: 'guilherme', exerciseId: 'dumbbell-pullover', limit: 1 });
+    // 14 × (1 + 12/30) = 19,6 -> 19,5 (arredondado a 0,5 kg)
+    expect(last.items).toEqual([expect.objectContaining({ sessionId: 'S2', estimatedOneRepMaxKg: 19.5 })]);
+  });
+});
+
+const sixSessions = (h: Harness, memberId = 'guilherme') =>
+  h.save(
+    ...[1, 2, 3, 4, 5, 6].map((n) => {
+      const when = `2026-11-${String(n * 4).padStart(2, '0')}T10:00:00.000Z`;
+      return session(`S${memberId}${n}`, memberId, when, [sessionExercise('dumbbell-pullover', sets(when, [10 + n, 12], [10 + n, 12]), n === 6 ? { note: 'banco inclinado' } : {})]);
+    }),
+  );
+
+describe('RF-SAU-EXERCICIO-005 Histórico do exercício', () => {
+  it('[RF-SAU-EXERCICIO-005] C01 Histórico', async () => {
+    const h = await makeHarness();
+    await sixSessions(h);
+    const history = await h.ok<{ items: Array<{ performedAt: string; sets: unknown[]; estimatedOneRepMaxKg: number; volumeKg: number }> }>(PEOPLE.guilherme, 'GetExerciseHistory', { memberId: 'guilherme', exerciseId: 'dumbbell-pullover' });
+    expect(history.items).toHaveLength(6);
+    expect(history.items[0]).toMatchObject({ performedAt: '2026-11-24T10:00:00.000Z', estimatedOneRepMaxKg: 22.5, volumeKg: 16 * 12 * 2 });
+    expect(history.items.every((i) => i.sets.length === 2)).toBe(true);
+    const page = await h.ok<{ items: unknown[]; nextToken: string }>(PEOPLE.guilherme, 'GetExerciseHistory', { memberId: 'guilherme', exerciseId: 'dumbbell-pullover', limit: 4 });
+    expect(page.items).toHaveLength(4);
+    const rest = await h.ok<{ items: unknown[]; nextToken: string | null }>(PEOPLE.guilherme, 'GetExerciseHistory', { memberId: 'guilherme', exerciseId: 'dumbbell-pullover', limit: 4, nextToken: page.nextToken });
+    expect(rest).toMatchObject({ nextToken: null });
+    expect(rest.items).toHaveLength(2);
+  });
+
+  it('[RF-SAU-EXERCICIO-005] C02 Durante a execução', async () => {
+    const h = await makeHarness();
+    await sixSessions(h);
+    // Sem sair da execução: só a última sessão (e a "Nota da última vez", RF-SAU-EXECUCAO-006).
+    const last = await h.ok<{ items: Array<{ sessionId: string; note?: string }> }>(PEOPLE.guilherme, 'GetExerciseHistory', { memberId: 'guilherme', exerciseId: 'dumbbell-pullover', limit: 1 });
+    expect(last.items).toEqual([expect.objectContaining({ sessionId: 'Sguilherme6', note: 'banco inclinado' })]);
+  });
+
+  it('[RF-SAU-EXERCICIO-005] C03 Histórico de outro membro', async () => {
+    const h = await makeHarness();
+    await sixSessions(h, 'marina');
+    await sixSessions(h, 'lia');
+    expect((await h.ok<{ items: unknown[] }>(PEOPLE.guilherme, 'GetExerciseHistory', { memberId: 'marina', exerciseId: 'dumbbell-pullover' })).items).toHaveLength(6);
+    expect((await h.ok<{ items: unknown[] }>(PEOPLE.lia, 'GetExerciseHistory', { memberId: 'lia', exerciseId: 'dumbbell-pullover' })).items).toHaveLength(6);
+    expect(await h.refused(PEOPLE.lia, 'GetExerciseHistory', { memberId: 'marina', exerciseId: 'dumbbell-pullover' })).toBe('dependent-own-data-only');
+  });
+});
+
+describe('RF-SAU-EXERCICIO-006 Recordes pessoais', () => {
+  it('[RF-SAU-EXERCICIO-006] C01 Recorde na sessão', async () => {
+    const h = await makeHarness();
+    await h.save(
+      session('M1', 'marina', '2026-12-01T10:00:00.000Z', [sessionExercise('back-squat', sets('2026-12-01T10:00:00.000Z', [60, 10], [60, 10]))]),
+      session('M2', 'marina', '2026-12-08T10:00:00.000Z', [sessionExercise('back-squat', sets('2026-12-08T10:00:00.000Z', [62.5, 5]))]),
+    );
+    const summary = await h.ok<{ records: Array<{ kind: string; value: number }> }>(PEOPLE.marina, 'GetWorkoutSessionSummary', { sessionId: 'M2' });
+    expect(summary.records).toEqual([expect.objectContaining({ kind: 'max_load', value: 62.5, exerciseName: 'Agachamento livre' })]);
+  });
+
+  it('[RF-SAU-EXERCICIO-006] C02 Lista de recordes', async () => {
+    const h = await makeHarness();
+    await h.save(
+      session('M1', 'marina', '2026-11-20T10:00:00.000Z', [sessionExercise('back-squat', sets('2026-11-20T10:00:00.000Z', [50, 8]))]),
+      session('M2', 'marina', '2026-11-27T10:00:00.000Z', [sessionExercise('back-squat', sets('2026-11-27T10:00:00.000Z', [55, 8], [50, 12]))]),
+      session('M3', 'marina', '2026-12-04T10:00:00.000Z', [sessionExercise('back-squat', sets('2026-12-04T10:00:00.000Z', [60, 6], [60, 6], [60, 6]))]),
+    );
+    const { items } = await h.ok<{ items: Array<{ kind: string; value: number; sessionId: string; achievedAt: string; unit: string }> }>(PEOPLE.guilherme, 'ListPersonalRecords', { memberId: 'marina', exerciseId: 'back-squat' });
+    const byKind = Object.fromEntries(items.map((r) => [r.kind, r]));
+    expect(byKind.max_load).toMatchObject({ value: 60, sessionId: 'M3', achievedAt: '2026-12-04T10:00:00.000Z', unit: 'kg' });
+    expect(byKind.max_estimated_1rm).toMatchObject({ value: 72, sessionId: 'M3' }); // 60 × (1 + 6/30) = 72 > 70 (50 × 12)
+    expect(byKind.max_reps).toMatchObject({ value: 12, sessionId: 'M2', unit: 'reps' });
+    expect(byKind.max_session_volume).toMatchObject({ value: 1080, sessionId: 'M3' });
+  });
+
+  it('[RF-SAU-EXERCICIO-006] C03 Primeira vez não é recorde', async () => {
+    const h = await makeHarness();
+    await h.save(session('M1', 'marina', '2026-12-01T10:00:00.000Z', [sessionExercise('back-squat', sets('2026-12-01T10:00:00.000Z', [100, 5]))]));
+    expect((await h.ok<{ records: unknown[] }>(PEOPLE.marina, 'GetWorkoutSessionSummary', { sessionId: 'M1' })).records).toEqual([]);
+    expect((await h.ok<{ items: unknown[] }>(PEOPLE.marina, 'ListPersonalRecords', { memberId: 'marina' })).items).toEqual([]);
+  });
+});
