@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-11T20:07:59",
+  "atualizado": "2026-12-11T20:10:27",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -3864,14 +3864,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "48fea649a5e2f3f7"
+        },
+        {
+          "rodada": "2026-12-11-r08",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c1cd5d0a3c04dd08"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r06",
-      "data": "2026-12-11",
+      "rodada": "2026-12-11-r08",
+      "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "48fea649a5e2f3f7"
+      "hash": "c1cd5d0a3c04dd08"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -3995,7 +4003,15 @@
       "rodada": "2026-12-11-r08",
       "gerada_em": "2026-12-11T20:07:58",
       "itens": 116,
-      "registrada_em": null
+      "registrada_em": "2026-12-11T20:10:27",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-11T20:10:27",
+        "confirmado_por": "Guilherme, decisoes.json da r08 enviado na thread em 2026-12-12 01:10 UTC"
+      }
     }
   ],
   "auditorias": [

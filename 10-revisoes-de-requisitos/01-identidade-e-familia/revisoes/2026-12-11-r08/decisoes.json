@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-11-r08",
+  "gerado_em": "2026-12-11T20:07:58",
+  "exportado_em": "2026-12-12T01:09:44.869Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c1cd5d0a3c04dd08",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    }
+  }
+}
