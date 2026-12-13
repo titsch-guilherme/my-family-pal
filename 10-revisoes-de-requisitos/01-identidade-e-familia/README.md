@@ -3,7 +3,7 @@ id: REV-IDF
 status: ativo
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/01-identidade-e-familia, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # Revisões — 01-identidade-e-familia (`01-identidade-e-familia`)
@@ -16,23 +16,31 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-11T20:45:17. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-12T23:32:37. Não edite à mão._
 
-## Prontidão atual (2026-12-11)
+## Prontidão atual (2026-12-12)
 
-**44 de 44 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**28 de 44 RFs prontos para desenvolvimento (63.6%)**; 8 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 44 | 44 | 0 |
-| Pergunta em aberto | 18 | 18 | 0 |
+| Requisito | 44 | 41 | 0 |
+| Pergunta em aberto | 18 | 16 | 0 |
 | ADR | 13 | 13 | 0 |
 | Componente | 17 | 17 | 0 |
-| Tela | 13 | 13 | 0 |
-| Fluxo | 4 | 4 | 0 |
+| Tela | 13 | 9 | 0 |
+| Fluxo | 4 | 3 | 0 |
 
 Principais bloqueios:
 
+- Fluxo 02-adicionar-membro-e-convidar — alterado depois da aprovação (11 RF)
+- Tela PerfilAdulto — alterada depois da aprovação (9 RF)
+- Tela Convite — alterada depois da aprovação (3 RF)
+- Tela Familia — alterada depois da aprovação (3 RF)
+- RF-IDF-CONVITE-001 — Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`) — alterado depois da aprovação (1 RF)
+- RF-IDF-FAMILIA-002 — Tela Família (gerenciar membros) — alterado depois da aprovação (1 RF)
+- RF-IDF-MEMBRO-001 — Adicionar dependente (com aviso ao marcar "dependente", proposto) — alterado depois da aprovação (1 RF)
+- Tela InicioDependente — alterada depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -45,6 +53,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-12-r11](revisoes/2026-12-12-r11/) | 2026-12-12 | — | — | — | — | — |
 | [2026-12-11-r10](revisoes/2026-12-11-r10/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |
 | [2026-12-11-r09](revisoes/2026-12-11-r09/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |
 | [2026-12-11-r08](revisoes/2026-12-11-r08/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |

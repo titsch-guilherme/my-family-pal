@@ -16,23 +16,25 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-12T20:42:07. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-12T23:32:38. Não edite à mão._
 
 ## Prontidão atual (2026-12-12)
 
-**47 de 47 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**45 de 47 RFs prontos para desenvolvimento (95.7%)**; 2 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 47 | 47 | 0 |
+| Requisito | 47 | 46 | 0 |
 | Pergunta em aberto | 25 | 6 | 0 |
 | ADR | 8 | 8 | 0 |
 | Componente | 25 | 25 | 0 |
-| Tela | 7 | 7 | 0 |
+| Tela | 7 | 6 | 0 |
 | Fluxo | 2 | 2 | 0 |
 
 Principais bloqueios:
 
+- Tela AvaliacaoCorporal — alterada depois da aprovação (2 RF)
+- RF-SAU-PROGRESSO-008 — Gordura corporal estimada pelas dobras — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -47,6 +49,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-12-r13](revisoes/2026-12-12-r13/) | 2026-12-12 | — | — | — | — | — |
 | [2026-12-12-r12](revisoes/2026-12-12-r12/) | 2026-12-12 | 2026-12-12 | Guilherme | 7 | 0 | 0 |
 | [2026-12-12-r11](revisoes/2026-12-12-r11/) | 2026-12-12 | 2026-12-12 | Guilherme | 10 | 0 | 0 |
 | [2026-12-12-r10](revisoes/2026-12-12-r10/) | 2026-12-12 | 2026-12-12 | Guilherme | 5 | 0 | 0 |

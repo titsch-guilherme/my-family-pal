@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-12T20:42:07",
+  "atualizado": "2026-12-12T23:32:38",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -3103,6 +3103,12 @@
         "em": "2026-12-12T20:42:07",
         "confirmado_por": "Guilherme, thread Projeto para criar app de gestão familiar, 2026-12-12 23:41 UTC (\"Aprovado\", rodada r12 e item 4)"
       }
+    },
+    {
+      "rodada": "2026-12-12-r13",
+      "gerada_em": "2026-12-12T23:32:37",
+      "itens": 124,
+      "registrada_em": null
     }
   ],
   "auditorias": [
