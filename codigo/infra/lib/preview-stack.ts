@@ -19,6 +19,11 @@ export interface PreviewStackProps extends StackProps {
   readonly remotes: readonly string[];
   /** Changes on every publication so Amplify deploys the new files. */
   readonly version: string;
+  /**
+   * Custom domain of the environment (its own Route 53 zone in this account, where Amplify writes the records and the
+   * certificate validation). Remove it before deploying the edge, which creates the same records.
+   */
+  readonly domain?: string;
 }
 
 const BRANCH = 'main';
@@ -59,6 +64,15 @@ export class PreviewStack extends Stack {
     });
     const branch = new amplify.CfnBranch(this, 'Branch', { appId: app.attrAppId, branchName: BRANCH, stage: 'DEVELOPMENT' });
     this.origin = `https://${BRANCH}.${app.attrDefaultDomain}`;
+    if (props.domain) {
+      const domain = new amplify.CfnDomain(this, 'Domain', {
+        appId: app.attrAppId,
+        domainName: props.domain,
+        subDomainSettings: [{ branchName: BRANCH, prefix: '' }],
+      });
+      domain.addDependency(branch);
+      new CfnOutput(this, 'DomainStatus', { value: domain.attrDomainStatus });
+    }
 
     const bucket = new s3.Bucket(this, 'Site', {
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
