@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/AddFoodToFamilyCatalog.v1.json",
+  "title": "AddFoodToFamilyCatalog",
+  "description": "Cria um alimento da família vinculado a um item do catálogo base, com os valores copiados e a porção padrão editável.",
+  "x-contract": {
+    "id": "CMD-AddFoodToFamilyCatalog",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/AddFoodToFamilyCatalog",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-FoodCreated"
+    ],
+    "requirements": [
+      "RF-ALI-ALIMENTO-004",
+      "RF-ALI-ALIMENTO-009"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "add_food_to_family_catalog",
+    "confirmation": "none",
+    "description": "Cria um alimento da família vinculado a um item do catálogo base, com os valores copiados e a porção padrão editável."
+  },
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "foodId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      }
+    },
+    "required": [
+      "foodId"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "baseFoodId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Item do catálogo base."
+    },
+    "defaultMeasure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "measureId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "serving",
+            "unit",
+            "slice",
+            "piece",
+            "small",
+            "medium",
+            "large",
+            "custom"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 40 caracteres, sem espaços nas pontas."
+        },
+        "baseAmount": {
+          "type": "number",
+          "maximum": 5000,
+          "multipleOf": 0.01,
+          "exclusiveMinimum": 0,
+          "description": "Equivalência em g (sólido) ou mL (líquido)."
+        }
+      },
+      "required": [
+        "kind",
+        "baseAmount"
+      ],
+      "description": "Medida própria do alimento (RN-ALI-ALIMENTO-013)."
+    }
+  },
+  "required": [
+    "familyId",
+    "baseFoodId"
+  ]
+}

@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+name: "[RF-APP-NAV-010] nav-mais-personalizar"
+tags:
+  - compartilhado
+  - and
+  - ios
+---
+# Personalizar navegação nas preferências do próprio perfil · tela NavegacaoPrincipal · estado perfilPreferencias
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- tapOn: "Guilherme \\(você\\)"
+- scrollUntilVisible:
+    element: "Personalizar navegação"
+    direction: DOWN
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-nav-mais-personalizar-compact

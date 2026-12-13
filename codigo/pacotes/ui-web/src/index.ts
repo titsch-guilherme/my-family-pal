@@ -13,6 +13,16 @@ export {
   type EmptyStateTone,
 } from './components.tsx';
 export {
+  DateField,
+  addDays,
+  addMonths,
+  formatShortDate,
+  parseTypedDate,
+  type DateFieldLabels,
+  type DateFieldProps,
+  type DateFieldShortcuts,
+} from './datepicker.tsx';
+export {
   Banner,
   BannerIcon,
   Checkbox,
@@ -135,3 +145,14 @@ export {
   type Step,
   type StepProgressProps,
 } from './health.tsx';
+export {
+  DataStatus,
+  PullToRefresh,
+  RefreshIcon,
+  formatDataTime,
+  useOnlineStatus,
+  useScreenRefresh,
+  type DataStatusProps,
+  type PullToRefreshProps,
+  type ScreenRefreshOptions,
+} from './data.tsx';

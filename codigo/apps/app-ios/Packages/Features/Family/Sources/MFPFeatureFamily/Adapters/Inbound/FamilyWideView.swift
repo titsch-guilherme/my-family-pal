@@ -70,8 +70,9 @@ struct FamilyWideView: View {
             if isAdding { addLayout } else { listDetail }
         }
         .background(MfpColor.bgApp)
+        .dataStatus(list, hasData: list.state.value != nil)
         .modifier(ToastOverlay(flash: list.flash))
-        .task { await list.refresh() }
+        .task { await list.load() }
         .onChange(of: list.noFamily) { _, none in if none { navigator.go(to: .familyCreate) } }
         // Uma ação no perfil (papel, nome, convite) muda a lista ao lado.
         .onChange(of: selected.flatMap { _ in cache.member?.state }) { _, _ in Task { await list.refresh() } }
@@ -84,9 +85,7 @@ struct FamilyWideView: View {
         HStack(alignment: .top, spacing: MfpSpace.s6) {
             ScrollView {
                 VStack(alignment: .leading, spacing: MfpSpace.s3) {
-                    if list.state.value?.viewer.isAdmin == true {
-                        Text(T.familyAdminHelp).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
-                    }
+                    if let viewer = list.state.value?.viewer { FamilyHelp(viewer: viewer) }
                     rows(newMember: false)
                 }
                 .padding(.top, MfpSpace.s2)
@@ -110,7 +109,7 @@ struct FamilyWideView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if list.state.value?.viewer.isAdmin == true {
                 MfpActionDock {
-                    Button { path = [.familyAdd] } label: {
+                    Button { if list.requireOnline() { path = [.familyAdd] } } label: {
                         HStack(spacing: MfpSpace.s2) {
                             StrokeGlyph(MfpGlyph.add, lineWidth: 2.2).frame(width: 20, height: 20).accessibilityHidden(true)
                             Text(T.familyAdd)
@@ -123,7 +122,8 @@ struct FamilyWideView: View {
         // Lápis "Renomear a família" como na Família em coluna (FamiliaAdaptativa, estado `renomear`, 2026-12-11).
         .mfpTopBar(T.familyTitle, overline: list.state.value?.family.name, large: true, back: false) {
             if list.state.value?.viewer.isAdmin == true {
-                MfpIconButton(T.familyRename, glyph: MfpGlyph.edit) { renaming = true }
+                MfpIconButton(T.familyRename, glyph: MfpGlyph.edit) { if list.requireOnline() { renaming = true } }
+                    .opacity(list.isOnline ? 1 : 0.4)
             }
         }
         .nameDialog(T.familyRenameTitle, isPresented: $renaming, initial: list.state.value?.family.name ?? "", help: T.familyRenameHelp) { name in
@@ -160,12 +160,12 @@ struct FamilyWideView: View {
     @ViewBuilder private func rows(newMember: Bool) -> some View {
         if let data = list.state.value {
             VStack(spacing: MfpSpace.s2) {
-                ForEach(data.members) { member in
+                ForEach(FamilyRules.visibleMembers(data.viewer, data.members)) { member in
                     let row = MfpListItem(member.memberId == data.viewer.memberId ? T.commonYou(member.displayName) : member.displayName,
                                           meta: memberMeta(member, viewer: data.viewer, invites: data.invites),
                                           selected: member.memberId == selected) {
                         MfpAvatar(member.displayName, tone: MfpAvatar.tone(for: member.memberId))
-                    } trailing: { StatusBadge(member: member) }
+                    } trailing: { StatusBadge(member: member, viewer: data.viewer) }
                     if FamilyRules.canOpen(data.viewer, member) {
                         Button { path = [.familyMember(id: member.memberId)] } label: { row }.buttonStyle(.plain)
                             .accessibilityAddTraits(member.memberId == selected ? .isSelected : [])

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/UpdateMenuMeal.v1.json",
+  "title": "UpdateMenuMeal",
+  "description": "Troca a receita ou as porções de uma refeição do cardápio, ou a marca como sobra de outra; em cardápio aprovado, mantém o estado e registra a alteração.",
+  "x-contract": {
+    "id": "CMD-UpdateMenuMeal",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/UpdateMenuMeal",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-WeeklyMenuUpdated"
+    ],
+    "requirements": [
+      "RF-ALI-CARDAPIO-004",
+      "RF-ALI-CARDAPIO-010"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "update_menu_meal",
+    "confirmation": "conditional",
+    "description": "Troca a receita ou as porções de uma refeição do cardápio, ou a marca como sobra de outra; em cardápio aprovado, mantém o estado e registra a alteração."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "menuId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    },
+    "meal": {
+      "type": "string",
+      "enum": [
+        "breakfast",
+        "lunch",
+        "afternoon_snack",
+        "dinner",
+        "late_snack"
+      ],
+      "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+    },
+    "recipeId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "servings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "memberId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Membro-alvo (ULID)."
+          },
+          "servings": {
+            "type": "number",
+            "maximum": 3,
+            "multipleOf": 0.25,
+            "minimum": 0.5
+          }
+        },
+        "required": [
+          "memberId",
+          "servings"
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 20
+    },
+    "leftoverOf": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "date": {
+              "type": "string",
+              "format": "date",
+              "description": "Data local (AAAA-MM-DD)."
+            },
+            "meal": {
+              "type": "string",
+              "enum": [
+                "breakfast",
+                "lunch",
+                "afternoon_snack",
+                "dinner",
+                "late_snack"
+              ],
+              "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+            }
+          },
+          "required": [
+            "date",
+            "meal"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "familyId",
+    "menuId",
+    "date",
+    "meal"
+  ]
+}

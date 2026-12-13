@@ -17,10 +17,10 @@ Requisito: [RF-SAU-EXECUCAO-001](../../../../01-requisitos-funcionais/03-saude-e
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-saude` | [servico-saude.md](servico-saude.md) | a fazer | pronta |
-| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
 | `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
-| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

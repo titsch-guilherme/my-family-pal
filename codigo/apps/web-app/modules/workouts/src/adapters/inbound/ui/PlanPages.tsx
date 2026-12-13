@@ -3,7 +3,7 @@
 // swap, superset, move, remove), copies to another member, the session in progress and the empty state; and the
 // workout form (RF-SAU-TREINO-003, -004) at /workouts/new and /workouts/:workoutId/edit.
 
-import { ActionDock, Avatar, Badge, Dialog, EmptyState, Field, ListItemContent, Screen, SegmentedControl, Sheet, iconButtonClass, listItemClass, useSnackbar } from '@mfp/ui';
+import { ActionDock, Avatar, Badge, Dialog, EmptyState, Field, ListItemContent, ListItemIcon, Screen, SegmentedControl, Sheet, iconButtonClass, listItemClass, useSnackbar } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState, type DragEvent, type ReactNode } from 'react';
@@ -457,7 +457,7 @@ export function PlanPage() {
           <ul className="mfp-list tp-sheet-list">
             <li>
               <button type="button" className={listItemClass(false, 'mfp-list-item--interactive')} onClick={() => setOverlay({ kind: 'copy', scope: 'plan', id: plan.planId, name: plan.name })}>
-                <ListItemContent title={t.workouts.copyTo} />
+                <ListItemContent leading={<ListItemIcon><CopyIcon /></ListItemIcon>} title={t.workouts.copyTo} />
               </button>
             </li>
             <li>
@@ -466,7 +466,7 @@ export function PlanPage() {
                 className={listItemClass(false, 'mfp-list-item--interactive')}
                 onClick={() => (plan.model === 'cycle' ? setOverlay({ kind: 'weekly' }) : (close(), void savePlan({ name: plan.name, model: 'cycle', cycle: weekOf(plan.days).map((d) => ({ workoutId: d.workoutId })) })))}
               >
-                <ListItemContent leading={<PlanIcon className="mfp-list-item__icon" />} title={plan.model === 'cycle' ? t.workouts.planByWeekday : t.workouts.planByStructure} />
+                <ListItemContent leading={<ListItemIcon><PlanIcon /></ListItemIcon>} title={plan.model === 'cycle' ? t.workouts.planByWeekday : t.workouts.planByStructure} />
               </button>
             </li>
           </ul>
@@ -477,7 +477,7 @@ export function PlanPage() {
           <ul className="mfp-list tp-sheet-list">
             <li>
               <Link to={withParams(`${ROOT}/${workout.workoutId}/edit`, keep)} className={listItemClass(false, 'mfp-list-item--interactive')}>
-                <ListItemContent title={t.workouts.editWorkout} />
+                <ListItemContent leading={<ListItemIcon><EditIcon /></ListItemIcon>} title={t.workouts.editWorkout} />
               </Link>
             </li>
             <li>
@@ -487,7 +487,7 @@ export function PlanPage() {
             </li>
             <li>
               <button type="button" className={listItemClass(false, 'mfp-list-item--interactive tp-danger')} onClick={() => setOverlay({ kind: 'deleteWorkout' })}>
-                <ListItemContent title={t.workouts.deleteWorkout} />
+                <ListItemContent leading={<ListItemIcon tone="danger"><TrashIcon /></ListItemIcon>} title={t.workouts.deleteWorkout} />
               </button>
             </li>
           </ul>
@@ -595,7 +595,7 @@ export function PlanPage() {
               ))}
               <li>
                 <Link to={libraryHref({ add: 'new' })} className={listItemClass(false, 'mfp-list-item--interactive')}>
-                  <ListItemContent leading={<PlusIcon className="mfp-list-item__icon" />} title={t.workouts.newWorkout} />
+                  <ListItemContent leading={<ListItemIcon><PlusIcon /></ListItemIcon>} title={t.workouts.newWorkout} />
                 </Link>
               </li>
             </ul>

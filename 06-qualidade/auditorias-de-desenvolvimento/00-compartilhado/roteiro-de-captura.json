@@ -1,0 +1,316 @@
+{
+  "descricao": "O que capturar para provar visualmente a navegação principal e os dados e conexão (00-compartilhado). Mesmo formato do roteiro do módulo 01. A referência visual são os protótipos próprios do módulo, NavegacaoPrincipal e DadosEConexao (aprovados na r05, DEC-031); o conteúdo de exemplo é a Família, a única área com dados nos três apps.",
+  "capturas": [
+    {
+      "id": "nav-barra",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "descricao": "Barra inferior no celular: cinco destinos na ordem padrão, Família ativa",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Aba Família, logado como administrador, em celular"
+    },
+    {
+      "id": "nav-rail",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "descricao": "Rail na largura média (foldable, tablet em retrato)",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "medium"
+        ]
+      },
+      "como_chegar": "Aba Família em tablet ou foldable aberto"
+    },
+    {
+      "id": "nav-gaveta",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "rfs": [
+        "RF-APP-NAV-001",
+        "RF-APP-NAV-002",
+        "RF-APP-NAV-004"
+      ],
+      "criterios": [],
+      "descricao": "Gaveta em tela larga",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "expanded",
+          "large"
+        ]
+      },
+      "como_chegar": "Família em tablet na horizontal ou desktop"
+    },
+    {
+      "id": "nav-tela-interna",
+      "tela": "NavegacaoPrincipal",
+      "estado": "telaInterna",
+      "rfs": [
+        "RF-APP-NAV-005"
+      ],
+      "criterios": [],
+      "descricao": "Tela interna no celular: sem a barra de navegação",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/members/m-marina1",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família → tocar num adulto"
+    },
+    {
+      "id": "nav-personalizar",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "descricao": "Personalizar a ordem dos destinos (Início fixo, restaurar padrão)",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "settings/navigation",
+        "tamanhos": [
+          "compact",
+          "expanded"
+        ]
+      },
+      "como_chegar": "Mais → Personalizar navegação (ou toque longo na barra)"
+    },
+    {
+      "id": "nav-mais-personalizar",
+      "tela": "NavegacaoPrincipal",
+      "estado": "perfilPreferencias",
+      "rfs": [
+        "RF-APP-NAV-010"
+      ],
+      "criterios": [],
+      "descricao": "Entrada \"Personalizar navegação\" nas preferências do próprio perfil",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family/members/m-guilherme",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Família → próprio perfil (Seu perfil) → Personalizar navegação no fim"
+    },
+    {
+      "id": "dados-guardado",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "rfs": [
+        "RF-APP-DADOS-001"
+      ],
+      "criterios": [],
+      "descricao": "Família abre com o que está guardado, sem aviso de dado antigo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact",
+          "large"
+        ]
+      },
+      "como_chegar": "Abrir Família de novo, com conexão"
+    },
+    {
+      "id": "dados-sem-conexao",
+      "tela": "DadosEConexao",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-APP-DADOS-003",
+        "RF-APP-DADOS-004"
+      ],
+      "criterios": [],
+      "descricao": "Sem conexão: banner com a hora dos dados e \"Adicionar membro\" indisponível",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Família"
+          },
+          {
+            "offline": true
+          },
+          {
+            "pausa": 600
+          }
+        ]
+      },
+      "como_chegar": "Abrir Família, desligar a rede (modo avião)"
+    },
+    {
+      "id": "nav-selo",
+      "tela": "NavegacaoPrincipal",
+      "estado": "selo",
+      "rfs": [
+        "RF-APP-NAV-006"
+      ],
+      "criterios": [
+        "C01"
+      ],
+      "descricao": "Selo \"1\" em Família pelo convite expirado da Ana, anunciado como \"Família, 1 convite falhou\"",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Ana"
+          },
+          {
+            "pausa": 800
+          }
+        ]
+      },
+      "como_chegar": "Abrir Família como administrador (o convite da Ana expirou)"
+    },
+    {
+      "id": "nav-secoes",
+      "tela": "NavegacaoPrincipal",
+      "estado": "secoes",
+      "rfs": [
+        "RF-APP-NAV-007"
+      ],
+      "criterios": [],
+      "descricao": "Saúde com as seções Treinos, Objetivos e Medidas no topo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Tocar em Saúde"
+    },
+    {
+      "id": "nav-dependente",
+      "tela": "NavegacaoPrincipal",
+      "estado": "dependente",
+      "rfs": [
+        "RF-APP-NAV-008"
+      ],
+      "criterios": [
+        "C01",
+        "C02"
+      ],
+      "descricao": "A Lia, com a conta vinculada de dependente: os mesmos cinco destinos e Família sem ações",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family?persona=dependente",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          }
+        ]
+      },
+      "como_chegar": "Entrar como a Lia (persona dependente dos adaptadores simulados) e tocar em Família"
+    },
+    {
+      "id": "dados-atualizado",
+      "tela": "DadosEConexao",
+      "estado": "atualizado",
+      "rfs": [
+        "RF-APP-DADOS-002"
+      ],
+      "criterios": [],
+      "descricao": "Fim de puxar para atualizar: a lista fica no mesmo lugar",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "family",
+        "tamanhos": [
+          "compact"
+        ],
+        "passos": [
+          {
+            "esperar": "Marina"
+          },
+          {
+            "pausa": 600
+          }
+        ]
+      },
+      "como_chegar": "Família → puxar a lista para baixo no topo"
+    }
+  ]
+}

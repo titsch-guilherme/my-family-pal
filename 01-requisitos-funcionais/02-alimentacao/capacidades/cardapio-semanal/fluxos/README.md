@@ -16,9 +16,9 @@ atualizado: 2026-12-07
 - Gatilho: toca em "Gerar cardápio" na aba Cardápio.
 
 **Caminho feliz**
-1. O app mostra a semana alvo e as opções (refeições a planejar; preferências pontuais, opcionais).
+1. O app mostra a semana alvo e as opções (refeições a planejar).
 2. O usuário confirma.
-3. O app monta o cardápio (`RN-ALI-CARDAPIO-004` a `-008`) e o abre em **Rascunho**, com a cobertura por membro e por dia.
+3. O app monta o cardápio (`RN-ALI-CARDAPIO-004` a `-007`) e o abre em **Rascunho**, com a cobertura por membro e por dia.
 
 **Caminhos alternativos**
 - A1 — no passo 1, a semana já tem cardápio: o app avisa que será substituído e pede confirmação simples (`RF-ALI-CARDAPIO-006`).
@@ -54,32 +54,9 @@ atualizado: 2026-12-07
 **Pós-condições**
 - Cardápio aprovado, visível a todos os membros.
 
-### FL-ALI-CARDAPIO-03 — Gerar pelo assistente com preferências
+### FL-ALI-CARDAPIO-03 — Gerar pelo assistente (removido)
 
-- Ator principal: membro adulto, via assistente.
-- Requisitos: RF-ALI-CARDAPIO-002, -006, -007; `RN-IA-LIMITES-005`.
-
-```mermaid
-sequenceDiagram
-  actor U as Usuário
-  participant A as Assistente
-  participant S as Serviço de alimentação
-  U->>A: "Monta o cardápio da semana que vem, sem peixe, jantar de quarta mais leve"
-  A->>S: get_weekly_menu (semana)
-  S-->>A: sem cardápio
-  A->>S: generate_weekly_menu (preferências)
-  S-->>A: rascunho + cobertura
-  A-->>U: resumo e cartão "Cardápio de 7 a 13 dez · Rascunho" com "Revisar"
-```
-
-**Caminho feliz**
-1. O assistente interpreta semana e preferências; consulta se há cardápio.
-2. Sem cardápio: gera direto (sem confirmação). Com cardápio: pede confirmação simples antes de substituir.
-3. Responde com resumo (quantas receitas, cobertura por membro em faixa) e o cartão do rascunho; "Revisar" abre a tela (`FL-ALI-CARDAPIO-02`).
-
-**Erros**
-- E1 — pedido ambíguo (semana não clara): o assistente pergunta.
-- E2 — sem permissão (dependente com conta): explica e não executa.
+Removido em 2026-12-12 (revisão r02 do módulo 02): o fluxo dependia do assistente e do provedor de LLM, adiados (ADR-0024, `ADI-001`). Volta com `BL-ALI-CARDAPIO-01`.
 
 ### FL-ALI-CARDAPIO-04 — Consultar o cardápio de hoje
 

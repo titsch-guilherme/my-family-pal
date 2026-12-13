@@ -24,6 +24,8 @@ Origem: achado L3 da [revisão do vai e volta](../atas-e-decisoes/2026-12-11-rev
 
 `aberta` → `decidida` (o responsável escolheu o lado; vira `DEC-NNN` no [registro de decisões](../atas-e-decisoes/decisoes-de-implementacao.md)) → `corrigida` (a mudança foi feita na casa do artefato e reaprovada na rodada indicada) → `fechada` (o pré-voo ou a auditoria não acusa mais).
 
+**Classe da correção** (`AGENTS.md`, seção 7, regra 21; `DEC-054`). Na coluna "Decisão", `sem decisão (mecânico: <o que já decide>)` marca a correção **mecânica**: um artefato aprovado já escolhe o lado, a thread dona corrige, mantém a aprovação com `revisao_requisitos.py recarimbar` e a linha vai direto de `aberta` a `corrigida`, sem rodada. Qualquer outra divergência é **decisão**: passa por `decidida`, com `DEC-NNN`.
+
 Também existe o estado `aceita`: a divergência fica como está, por decisão (`DEC-NNN`), e a configuração da auditoria registra a exceção (`telas_por_plataforma`, `adiamentos` ou `excecoes_aderencia`).
 
 Regras:
@@ -31,7 +33,7 @@ Regras:
 - **Uma linha por divergência**, com as duas pontas citadas pelo caminho ou pelo ID. Não copie o conteúdo.
 - O **lado padrão** segue a DEC-003: quando o RF aprovado é mais novo que o protótipo aprovado, quem muda é o protótipo. Mudar o RF pede decisão.
 - A correção é feita na casa do artefato (protótipo, RF, catálogo ou configuração), nunca só aqui nem só no código (`AGENTS.md`, seção 4, "Fluxo de retorno").
-- Quem acha uma divergência a cadastra no mesmo turno. Antes de implementar um módulo, todas as divergências `aberta` dele vão para o lote único de decisões do pré-voo (`AGENTS.md`, regra 19).
+- Quem acha uma divergência a cadastra no mesmo turno. Antes de implementar um módulo, todas as divergências `aberta` dele vão para o lote único de decisões do pré-voo (`AGENTS.md`, regra 19). `auditoria_dev.py pronto <modulo>` não passa com linha `aberta` ou `decidida` na seção do módulo (regra 20).
 
 ## Colunas
 
@@ -128,6 +130,18 @@ Achadas no pré-voo de 2026-12-11 ([relatório](../atas-e-decisoes/2026-12-11-pr
 | DIV-074 | layout | Objetivos: título e meta do cartão em uma linha quando há espaço | Objetivos `large`: três colunas numa coluna de conteúdo de 720 px; cartões de 232 px, títulos em duas linhas e "Desempenho · sem prazo" quebrando ao lado do selo | 2026-12-12, app-ios (pós-r11) | corrigida | regra 5; item 2 da r12 | duas colunas a partir do `medium`, também no `large` (cartões de 354 px); rodada r12 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-12-r12`), aguarda reaprovação |
 | DIV-075 | dados de exemplo | SetRow: "atual" é estado da execução | TreinosPlano `series` (editar alvo): série 1 marcada como atual | 2026-12-12, app-ios (pós-r11) | corrigida | regra 3 | as três séries sem estado; rodada r12 (`10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-12-r12`), aguarda reaprovação |
 | DIV-076 | — | Conferência pedida pelo iOS: TreinosPlano `series`, `copiarDe`, `removido` e ExecucaoTreino `menu` no `large` | — | 2026-12-12, app-ios (pós-r11) | fechada | conferido | `menu`: ícones (DIV-067); `series`: série atual (DIV-075); `copiarDe` e `removido` sem controle nativo, elemento sem tamanho ou dado que contradiz os irmãos. Captura: a folha entra com animação de 280 ms de opacidade; capturar antes do fim mostra o fundo através dela |
+
+## Módulo 02 — alimentação
+
+Achadas em 2026-12-12 no pré-voo e na leitura da revisão do módulo com referência no Lifesum (`98-prompt/2026-12-12-001-alimentacao-lifesum.md`).
+
+| ID | Tipo | Ponta A | Ponta B | Achada em | Estado | Decisão | Correção |
+|---|---|---|---|---|---|---|---|
+| DIV-011 | texto | `RN-INI-RESUMO-003` (aprovada): "Lanche da tarde" e "Lanche da noite" | `RN-ALI-CARDAPIO-003` e README do 02: "lanche" | 2026-12-12, leitura | corrigida | sem decisão (mecânico: o 07-inicio é a casa dos nomes das refeições) | `RN-ALI-CARDAPIO-003` e história do cardápio passam a "lanche da tarde"; reaprovar na próxima rodada do 02 |
+| DIV-012 | regra | `RN-IDF-MEMBRO-009` (aprovada): o app não coleta data de nascimento | `RF-SAU-PROGRESSO-008` (aprovado) pede sexo e idade; a nova `RN-ALI-MACRO-015` também | 2026-12-12, leitura | aberta | pendente: ALI-P-25 / PQ-274 | Sugestão: "perfil de saúde" opcional no 03 e `RN-IDF-MEMBRO-009` como "não coleta no cadastro" |
+| DIV-013 | catálogo | Cenários do módulo 02 (50 frases no pré-voo) | Catálogo de textos: sem chaves do módulo | 2026-12-12, pre-voo | aberta | sem decisão (mecânico) | Criar as chaves pt-BR e en-US quando os RFs do 02 forem aprovados |
+| DIV-015 | regra | `PQ-025` e `IDF-P-07` (módulo 01, aprovado): responsáveis pelos dependentes são os administradores; regras de dependente do módulo 03 (aprovado) | Feedback do responsável na revisão r01 do 02 (2026-12-12): qualquer membro adulto da família gerencia os dependentes, não só o administrador; `PQ-214` respondida | 2026-12-12, revisão | aberta | decidido pelo responsável (ata `2026-12-12-revisao-r01-alimentacao`) | Já aplicado no módulo 02. Alinhar `RN-IDF-MEMBRO-*`, a matriz `RN-IDF-MEMBRO-012`, o README do 01 e as regras de dependente do 03 na próxima rodada de cada um |
+| DIV-014 | navegação | `RN-APP-NAV-008` (aprovada): Alimentação → Cardápio · Receitas · Alimentos | Diário alimentar novo (`RF-ALI-DIARIO-*`) e as telas do 02 com a seção "Diário" | 2026-12-12, design | aberta | pendente: ALI-P-35 / PQ-284 | Sugestão: quarta seção "Diário"; muda a RN do 00-compartilhado e as telas da TabBar/gaveta |
 
 ## Histórico: módulo 01
 

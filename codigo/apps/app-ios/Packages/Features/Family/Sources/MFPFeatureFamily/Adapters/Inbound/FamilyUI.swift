@@ -188,6 +188,12 @@ struct Facts: View {
 }
 
 func memberMeta(_ member: MemberItem, viewer: Viewer, invites: [PendingInvite]) -> String {
+    // Dependente com conta vinculada (InicioDependente, estado `familia`).
+    if viewer.isDependent {
+        if member.memberId == viewer.memberId { return T.familyMetaDependentLinkedSelf }
+        if member.kind == .dependent { return T.familyMetaDependent }
+        return member.role == .admin ? T.familyMetaYourGuardian : T.roleMember
+    }
     if member.status == .pending {
         return FamilyRules.invite(of: invites, memberId: member.memberId, type: .join)?.state == .expired ? T.familyMetaPendingExpired : T.familyMetaPendingOpen
     }
@@ -195,11 +201,59 @@ func memberMeta(_ member: MemberItem, viewer: Viewer, invites: [PendingInvite]) 
     return T.familyMetaAdult(member.role == .admin ? T.roleAdmin : T.roleMember)
 }
 
+/// Texto de apoio da lista: o do administrador ou, para o dependente, que ele vê só os nomes.
+struct FamilyHelp: View {
+    let viewer: Viewer
+    var body: some View {
+        if viewer.isAdmin || viewer.isDependent {
+            Text(viewer.isAdmin ? T.familyAdminHelp : T.familyDependentViewIntro)
+                .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
+        }
+    }
+}
+
 struct StatusBadge: View {
     let member: MemberItem
+    var viewer: Viewer?
     var body: some View {
-        if member.status == .pending { MfpBadge(T.badgePending, tone: .warning) }
+        if let viewer, !FamilyRules.showsStatusBadge(viewer, member) { EmptyView() }
+        else if member.status == .pending { MfpBadge(T.badgePending, tone: .warning) }
         else if member.kind == .dependent { MfpBadge(T.badgeDependent, tone: .info) }
         else { MfpBadge(T.badgeActive, tone: .success) }
     }
+}
+
+/// Dados e conexão acima do conteúdo (protótipo DadosEConexao, RF-APP-DADOS-001 a -003): a faixa de 4 pt do indicador
+/// discreto enquanto atualiza, o aviso sem conexão com a hora dos dados, a ação "Atualizar" do VoiceOver e o anúncio
+/// "Atualizado" ao terminar.
+struct DataStatus: ViewModifier {
+    let model: FamilyActionModel
+    let hasData: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .safeAreaInset(edge: .top, spacing: 0) {
+                VStack(spacing: 0) {
+                    ZStack {
+                        if model.refreshing { MfpProgressBar(T.dataRefreshing, showLabel: false) }
+                    }
+                    .frame(height: 4)
+                    if let text = model.offlineText(hasData: hasData) {
+                        MfpBanner(text, tone: .warning, glyph: MfpGlyph.warning)
+                            .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
+                            .accessibilityIdentifier("mfp-offline-banner")
+                    }
+                }
+                .background(MfpColor.bgApp)
+            }
+            // Leitor de tela: "Atualizar" sem o gesto de puxar (RF-APP-DADOS-002 C03).
+            .accessibilityAction(named: Text(T.dataRefresh)) { Task { await model.userRefresh() } }
+            .onChange(of: model.refreshedCount) { _, _ in
+                AccessibilityNotification.Announcement(T.dataRefreshed).post()
+            }
+    }
+}
+
+extension View {
+    func dataStatus(_ model: FamilyActionModel, hasData: Bool) -> some View { modifier(DataStatus(model: model, hasData: hasData)) }
 }

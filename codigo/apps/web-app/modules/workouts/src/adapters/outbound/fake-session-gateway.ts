@@ -126,7 +126,7 @@ const WORKOUTS: Readonly<Record<string, { readonly memberId: string; readonly na
 
 const SUMMARY_STATES = ['resumo', 'incompleto', 'descartar', 'salvo', 'semRede', 'semRecorde'];
 /** States of ExecucaoTreino with "Pullover com halter" on screen and its first set done (no rest running). */
-const AFTER_FIRST_SET = ['menu', 'trocarNaHora', 'trocarBusca', 'adicionarNaHora'];
+const AFTER_FIRST_SET = ['permissao', 'menu', 'trocarNaHora', 'trocarBusca', 'adicionarNaHora'];
 
 /** "Puxar 1" in progress as ExecucaoTreino shows it: the first three exercises done (9 of 21 sets), "Pullover com halter" on screen. */
 function pullInProgress(variant: string): ActiveSession {
@@ -209,10 +209,12 @@ function pullToSummarize(variant: string): ActiveSession {
     ex('seated-cable-row', 90, sets(d({ loadKg: 50, reps: 10 }), d({ loadKg: 50, reps: 10 }), d({ loadKg: 50, reps: 9 })), {
       swappedFrom: { exerciseId: 'barbell-bent-over-row', exerciseName: EXERCISES['barbell-bent-over-row']!.exerciseName },
     }),
+    // The workout's order (r12): "Remada unilateral com halter" 22 kg × 10 in the three sets, then "Pullover com halter".
+    ex('one-arm-dumbbell-row', 60, rep(3, d({ loadKg: 22, reps: 10 }))),
     ex('dumbbell-pullover', 60, sets(d({ loadKg: 14, reps: 14 }), d({ loadKg: 14, reps: 12 }), d({ loadKg: 14, reps: 12 }))),
-    ex('one-arm-dumbbell-row', 60, sets(d({ loadKg: 26, reps: 10 }), d({ loadKg: 26, reps: 10 }), d({ loadKg: 26, reps: 9 }))),
-    ex('lat-pulldown', 60, sets(d({ loadKg: 55, reps: 12 }), d({ loadKg: 55, reps: 12 }), d({ loadKg: 55, reps: 10 }))),
-    ex('barbell-curl', 60, sets(d({ loadKg: 25, reps: 12 }), d({ loadKg: 25, reps: 10 }), d({ loadKg: 25, reps: 10 })), { supersetGroup: 1 }),
+    // Loads that keep the prototype's 6.748 kg (and its 2 records) with the r12 row; hidden behind "Ver os outros 3 exercícios".
+    ex('lat-pulldown', 60, sets(d({ loadKg: 56, reps: 12 }), d({ loadKg: 56, reps: 12 }), d({ loadKg: 60, reps: 10 }))),
+    ex('barbell-curl', 60, sets(d({ loadKg: 25, reps: 12 }), d({ loadKg: 26, reps: 10 }), d({ loadKg: 26, reps: 10 })), { supersetGroup: 1 }),
     ex('triceps-rope-pushdown', 90, rep(3, d({ loadKg: 22.5, reps: 12 })), { supersetGroup: 1 }),
   ];
   // incompleto: "Concluir com 18 de 21 séries?" / "Faltam Tríceps corda."; semRecorde: nothing done.

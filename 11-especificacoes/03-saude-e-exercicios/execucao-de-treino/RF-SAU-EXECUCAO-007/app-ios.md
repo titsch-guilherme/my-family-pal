@@ -7,7 +7,7 @@ rf: RF-SAU-EXECUCAO-007
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: cf3fbf8f4fd5e1fa
+base: db8dc9acfdcaeb08
 atualizado: 2026-12-12
 ---
 
@@ -86,13 +86,13 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | ResumoTreino | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | ResumoTreino | `mfp-field` | — | `MfpField` | ✓ |
 | ResumoTreino | `mfp-icon-button` | `lg`, `outline` | `MfpIconButton` | ✓ |
-| ResumoTreino | `mfp-muscle-legend` | — | `MfpMuscleLegend` | falta |
-| ResumoTreino | `mfp-muscle-map` | — | `MfpMuscleMap` | falta |
+| ResumoTreino | `mfp-muscle-legend` | — | `MfpMuscleLegend` | ✓ |
+| ResumoTreino | `mfp-muscle-map` | — | `MfpMuscleMap` | ✓ |
 | ResumoTreino | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
-| ResumoTreino | `mfp-set-row` | — | `MfpSetRow` | falta |
+| ResumoTreino | `mfp-set-row` | — | `MfpSetRow` | ✓ |
 | ResumoTreino | `mfp-snackbar` | — | `MfpSnackbar` | falta |
 | ResumoTreino | `mfp-stat` | `accent` | `MfpStat` | falta |
-| ResumoTreino | `mfp-stat-group` | — | `MfpStatGroup` | falta |
+| ResumoTreino | `mfp-stat-group` | — | `MfpStatGroup` | ✓ |
 | ResumoTreino | `mfp-top-bar` | — | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
 
 Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
@@ -110,6 +110,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - ResumoTreino: `.rs-sets`: width 100% · margin-top 8px · font 400 14px/1.3 "DM Sans"
 - ResumoTreino: `.rs-sets th`: font 500 12px/1.3 "DM Sans" · padding 4px 0
 - ResumoTreino: `.rs-sets td`: padding 6px 0
+- ResumoTreino: `.rs-sets th:first-child`: width 44px
+- ResumoTreino: `.rs-sets th:last-child`: width 112px
 - ResumoTreino: `.rs-list`: gap 10px
 - ResumoTreino: `.rs-swapped`: font 500 12px/1.3 "DM Sans"
 - ResumoTreino: `.rs-dock`: gap 10px
@@ -161,7 +163,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-007.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXECUCAO-007 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-EXECUCAO-007.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-007.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXECUCAO-007 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -181,7 +183,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/events/WorkoutSessionCompleted.v1.json` | `c84a0edbc907edb6` |
 | Contrato | `codigo/contratos/health/queries/GetWorkoutSessionSummary.v1.json` | `99c07256e577734d` |
 | Contrato | `codigo/contratos/health/queries/ListPersonalRecords.v1.json` | `8e39c5b81c4f221a` |
-| Tela | `saude-e-exercicios/ResumoTreino` | `25922a8176211719` |
+| Tela | `saude-e-exercicios/ResumoTreino` | `2d363f831d9117a5` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -211,3 +213,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (bfbb90bc→28681171); Tela `saude-e-exercicios/ResumoTreino` (80f30200→25922a81) |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (28681171→55a1f095) |
+| 2026-12-12 | base alterada | Tela `saude-e-exercicios/ResumoTreino` (25922a81→2d363f83) |

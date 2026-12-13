@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-SAU-OBJETIVO-003-app-android
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-OBJETIVO-003
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 6a8855f6faaebb35
+base: 0e9f0728e560233e
 atualizado: 2026-12-12
 ---
 
@@ -87,6 +87,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Progresso | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
 | Progresso | `mfp-card` | — | `MfpCard` | ✓ |
 | Progresso | `mfp-chip` | — | `MfpChip` | ✓ |
+| Progresso | `mfp-date-field` | — | `MfpDateField` | ✓ |
 | Progresso | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | Progresso | `mfp-field` | `error`, `unit` | `MfpField` | ✓ |
 | Progresso | `mfp-field-row` | — | `MfpFieldRow` | falta |
@@ -172,7 +173,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR). Onde roda: CI ci-app-android (unidade) · Local emulador (instrumentado) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/objetivos/RF-SAU-OBJETIVO-003.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-OBJETIVO-003 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-OBJETIVO-003.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/objetivos/RF-SAU-OBJETIVO-003.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-OBJETIVO-003 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-android.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -189,7 +190,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-SAU-OBJETIVO-004` | `ad619b8a4951cfff` |
 | Contrato | `codigo/contratos/health/queries/GetGoal.v1.json` | `1e0768c38eb09c6e` |
 | Contrato | `codigo/contratos/health/queries/ListGoals.v1.json` | `b97dc54f31f3ebf6` |
-| Tela | `saude-e-exercicios/Progresso` | `ff7c3913587ec1d5` |
+| Tela | `saude-e-exercicios/Progresso` | `6f0f86d0aa9e5b2d` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -223,3 +224,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/queries/GetGoal.v1.json` (51b75f6b→1e0768c3); Contrato `codigo/contratos/health/queries/ListGoals.v1.json` (1074371f→b97dc54f); Tela `saude-e-exercicios/Progresso` (ad7d49ea→ff7c3913) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/Progresso` (ff7c3913→6f0f86d0) |

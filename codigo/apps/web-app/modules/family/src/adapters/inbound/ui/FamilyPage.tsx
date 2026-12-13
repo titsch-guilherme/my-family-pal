@@ -2,12 +2,13 @@
 // `expanded` width, list-detail with the profile on the right (FamiliaAdaptativa). "Adicionar membro" sits in
 // the ActionDock for admins (decision 13 of the module's design).
 
-import { ActionDock, Avatar, avatarToneFor, Badge, Button, EmptyState, IconButton, ListItemContent, ProgressBar, Screen, TopBar, listItemClass, useWindowSizeClass } from '@mfp/ui';
-import { routes } from '@mfp/web-navigation';
-import { useState } from 'react';
+import { ActionDock, Avatar, avatarToneFor, Badge, Button, EmptyState, IconButton, ListItemContent, ProgressBar, PullToRefresh, RefreshIcon, Screen, TopBar, listItemClass, useWindowSizeClass } from '@mfp/ui';
+import { publishDestinationBadge, routes } from '@mfp/web-navigation';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useMatch } from 'react-router';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
-import { badgeOf, inviteOf, viewerOf, type MemberItem, type PendingInvite, type Viewer } from '../../../domain/family.ts';
+import { badgeOf, failedInviteCount, inviteOf, viewerOf, type MemberItem, type PendingInvite, type Viewer } from '../../../domain/family.ts';
+import { useDataScreen } from './data-screen.tsx';
 import { NameDialog } from './dialogs.tsx';
 import { EditIcon, PeopleIcon, PlusIcon } from './icons.tsx';
 import { httpStatus, useAction, useFamilySummary, useMembers, useMyContext, usePendingInvites } from './state.ts';
@@ -20,6 +21,12 @@ const BADGE = {
 } as const;
 
 export const metaOf = (member: MemberItem, viewer: Viewer, invites: ReadonlyArray<PendingInvite>): string => {
+  // Dependent with a linked account (InicioDependente, state `familia`; RF-APP-NAV-008, RF-IDF-MEMBRO-005).
+  if (viewer.isDependent) {
+    if (member.memberId === viewer.memberId) return t.family.metaDependentLinkedSelf;
+    if (member.kind === 'dependent') return t.family.metaDependent;
+    return member.role === 'admin' ? t.family.metaYourGuardian : t.badge.member;
+  }
   if (member.status === 'pending') return inviteOf(invites, member.memberId, 'join')?.state === 'expired' ? t.family.metaPendingExpired : t.family.metaPendingOpen;
   if (member.kind === 'dependent') return member.isGuardianOf || viewer.isAdmin ? t.family.metaDependentGuardian : t.family.metaDependent;
   return t.family.metaAdult(member.role === 'admin' ? t.badge.admin : t.badge.member);
@@ -34,7 +41,7 @@ function MemberRow(props: { readonly member: MemberItem; readonly viewer: Viewer
       leading={<Avatar name={member.displayName} tone={avatarToneFor(member.memberId)} />}
       title={self ? `${member.displayName} ${t.common.you}` : member.displayName}
       meta={metaOf(member, viewer, props.invites)}
-      trailing={<Badge tone={badge.tone}>{badge.label}</Badge>}
+      trailing={viewer.isDependent && !(self && member.kind === 'dependent') ? undefined : <Badge tone={badge.tone}>{badge.label}</Badge>}
     />
   );
   // A dependent opens only his own profile (RN-IDF-MEMBRO-012); everyone else opens any visible member.
@@ -52,6 +59,15 @@ function MemberRow(props: { readonly member: MemberItem; readonly viewer: Viewer
   );
 }
 
+/** Selo de Família na navegação (RF-APP-NAV-006): convites que falharam; some quando resolvidos. */
+export function useFamilyBadge(invites: ReadonlyArray<PendingInvite> | undefined, isAdmin: boolean): void {
+  const count = invites ? failedInviteCount(invites, isAdmin) : undefined;
+  useEffect(() => {
+    if (count === undefined) return;
+    publishDestinationBadge('family', count > 0 ? { count, label: count === 1 ? t.family.badgeInviteFailedOne : t.family.badgeInviteFailedMany(String(count)) } : null);
+  }, [count]);
+}
+
 export function FamilyPage() {
   const context = useMyContext();
   const viewer = context.data ? viewerOf(context.data) : null;
@@ -66,6 +82,8 @@ export function FamilyPage() {
   const adding = useMatch({ path: '/family/add' });
   const size = useWindowSizeClass();
   const wide = size !== 'compact' && size !== 'medium';
+  const data = useDataScreen([members, summary, invites]);
+  useFamilyBadge(invites.data, viewer?.isAdmin ?? false);
 
   if (context.isPending) return <ProgressBar label={t.family.loading} />;
   if (context.error) {
@@ -75,7 +93,10 @@ export function FamilyPage() {
 
   const error = members.error ?? summary.error;
   const familyName = summary.data?.name ?? context.data.family?.name ?? '';
-  const list = members.data ?? [];
+  // A dependent sees only the members' names: no pending invites (RF-APP-NAV-008, RF-IDF-MEMBRO-005).
+  // InicioDependente (`familia`) lists the adults first and the dependent herself last.
+  const visible = (members.data ?? []).filter((m) => !viewer.isDependent || m.status !== 'pending');
+  const list = viewer.isDependent ? [...visible.filter((m) => m.memberId !== viewer.memberId), ...visible.filter((m) => m.memberId === viewer.memberId)] : visible;
 
   const topBar = (
     <TopBar
@@ -84,10 +105,19 @@ export function FamilyPage() {
       overline={familyName}
       title={t.family.title}
       actions={
-        viewer.isAdmin ? (
-          <IconButton label={t.family.rename} onClick={() => setRenaming(true)}>
-            <EditIcon />
-          </IconButton>
+        wide || viewer.isAdmin ? (
+          <>
+            {wide ? (
+              <IconButton label={t.data.refresh} aria-disabled={data.refreshing || undefined} onClick={data.refresh}>
+                <RefreshIcon />
+              </IconButton>
+            ) : null}
+            {viewer.isAdmin ? (
+              <IconButton label={t.family.rename} aria-disabled={!data.online || undefined} onClick={data.guard(() => setRenaming(true))}>
+                <EditIcon />
+              </IconButton>
+            ) : null}
+          </>
         ) : undefined
       }
     />
@@ -95,12 +125,21 @@ export function FamilyPage() {
   // FamiliaAdaptativa: "Adicionar membro" in the bottom dock at every size (`--with-tabbar`), right-aligned from medium.
   const dock = viewer.isAdmin ? (
     <ActionDock aria-label={t.common.mainAction} role="group" withTabBar>
-      <Link to={routes.family.add()} className="mfp-button mfp-button--primary mfp-button--lg">
-        <span className="mfp-button__icon" aria-hidden="true">
-          <PlusIcon />
-        </span>
-        {t.family.add}
-      </Link>
+      {data.online ? (
+        <Link to={routes.family.add()} className="mfp-button mfp-button--primary mfp-button--lg">
+          <span className="mfp-button__icon" aria-hidden="true">
+            <PlusIcon />
+          </span>
+          {t.family.add}
+        </Link>
+      ) : (
+        <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" aria-disabled="true" onClick={data.guard(() => undefined)}>
+          <span className="mfp-button__icon" aria-hidden="true">
+            <PlusIcon />
+          </span>
+          {t.family.add}
+        </button>
+      )}
     </ActionDock>
   ) : undefined;
   const listBody = error ? (
@@ -111,14 +150,18 @@ export function FamilyPage() {
       actions={httpStatus(error) === 403 ? undefined : <Button onClick={() => void members.refetch()}>{t.common.retry}</Button>}
     />
   ) : (
-    <>
-      {viewer.isAdmin ? <p className="mfp-text-body-sm mfp-text-secondary" style={wide ? { marginBottom: 12 } : undefined}>{t.family.adminHelp}</p> : null}
+    <PullToRefresh onRefresh={data.refresh} refreshing={data.refreshing} label={t.data.refreshing}>
+      {viewer.isAdmin || viewer.isDependent ? (
+        <p className="mfp-text-body-sm mfp-text-secondary" style={wide ? { marginBottom: 12 } : undefined}>
+          {viewer.isAdmin ? t.family.adminHelp : t.family.dependentViewIntro}
+        </p>
+      ) : null}
       <ul className="mfp-list" aria-label={t.family.listLabel}>
         {list.map((member) => (
           <MemberRow key={member.memberId} member={member} viewer={viewer} invites={invites.data ?? []} />
         ))}
       </ul>
-    </>
+    </PullToRefresh>
   );
   const nameDialog = (
     <NameDialog
@@ -180,7 +223,7 @@ export function FamilyPage() {
         <div className="mfp-family-wide__panes">
           <div className="mfp-list-detail" data-pane={detail ? 'detail' : 'list'}>
             <section className="mfp-list-detail__list" aria-label={t.family.listLabel}>
-              {members.isPending ? <ProgressBar label={t.family.loading} /> : null}
+              {members.isPending ? <ProgressBar label={t.family.loading} /> : data.status}
               {listBody}
             </section>
             <section className="mfp-list-detail__detail">
@@ -197,7 +240,7 @@ export function FamilyPage() {
   return (
     <div className="mfp-list-detail" data-pane={detail ? 'detail' : 'list'}>
       <Screen className="mfp-list-detail__list" aria-labelledby="family-title" topBar={topBar} dock={dock}>
-        {members.isPending ? <ProgressBar label={t.family.loading} /> : null}
+        {members.isPending ? <ProgressBar label={t.family.loading} /> : data.status}
         {listBody}
       </Screen>
       <section className="mfp-list-detail__detail">{detail ? <Outlet /> : null}</section>

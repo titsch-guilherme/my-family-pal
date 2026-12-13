@@ -50,9 +50,6 @@
 @media (min-width: 840px) {
   .mfp-goals-split { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
 }
-@media (min-width: 1200px) {
-  .mfp-goals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 
 /* The result keeps the place of the step line the other AvaliacaoCorporal states show above the content. */
 .mfp-goals-result-page { margin-top: var(--mfp-space-4); }

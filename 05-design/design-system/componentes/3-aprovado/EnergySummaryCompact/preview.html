@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EnergySummaryCompact — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; background: var(--mfp-bg-app); color: var(--mfp-text-primary); }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+.pv-group > h3 { margin: 0; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>EnergySummaryCompact (rascunho)</h1>
+  <p>Resumo do dia em uma faixa, para o topo de Adicionar alimento: restante, consumido de meta e barras de macro.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div class="pv-group"><h3>Com meta</h3>
+<section class="mfp-energy-summary-compact" aria-label="Resumo do dia"><div class="mfp-energy-summary-compact__ring" role="img" aria-label="Consumido 1.247 de 2.200 kcal" style="--mfp-energy-value:0.57"></div><div class="mfp-energy-summary-compact__text"><p class="mfp-energy-summary-compact__main">Restam <strong>953</strong> kcal</p><p class="mfp-energy-summary-compact__sub">1.247 de 2.200 kcal</p></div><div class="mfp-energy-summary-compact__macros"><div class="mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--carboidrato"><span aria-hidden="true">C</span><div class="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow="69" aria-valuemin="0" aria-valuemax="100" aria-label="Carboidrato: 172 de 250 g"><span style="--mfp-macro-value:69%"></span></div></div><div class="mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--proteina"><span aria-hidden="true">P</span><div class="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow="51" aria-valuemin="0" aria-valuemax="100" aria-label="Proteína: 71 de 140 g"><span style="--mfp-macro-value:51%"></span></div></div><div class="mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--gordura"><span aria-hidden="true">G</span><div class="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow="51" aria-valuemin="0" aria-valuemax="100" aria-label="Gordura: 36 de 70 g"><span style="--mfp-macro-value:51%"></span></div></div></div></section>
+    </div>
+    <div class="pv-group"><h3>Acima da meta (sem cor de erro)</h3>
+<section class="mfp-energy-summary-compact mfp-energy-summary-compact--over" aria-label="Resumo do dia"><div class="mfp-energy-summary-compact__ring" role="img" aria-label="Consumido 1.950 de 1.800 kcal" style="--mfp-energy-value:1.00"></div><div class="mfp-energy-summary-compact__text"><p class="mfp-energy-summary-compact__main">Acima <strong>+150</strong> kcal</p><p class="mfp-energy-summary-compact__sub">1.950 de 1.800 kcal</p></div><div class="mfp-energy-summary-compact__macros"><div class="mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--carboidrato"><span aria-hidden="true">C</span><div class="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Carboidrato: 230 de 200 g"><span style="--mfp-macro-value:100%"></span></div></div><div class="mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--proteina"><span aria-hidden="true">P</span><div class="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow="87" aria-valuemin="0" aria-valuemax="100" aria-label="Proteína: 96 de 110 g"><span style="--mfp-macro-value:87%"></span></div></div><div class="mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--gordura"><span aria-hidden="true">G</span><div class="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Gordura: 70 de 62 g"><span style="--mfp-macro-value:100%"></span></div></div></div></section>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+    <div class="pv-group"><h3>Com meta</h3>
+<section class="mfp-energy-summary-compact" aria-label="Resumo do dia"><div class="mfp-energy-summary-compact__ring" role="img" aria-label="Consumido 1.247 de 2.200 kcal" style="--mfp-energy-value:0.57"></div><div class="mfp-energy-summary-compact__text"><p class="mfp-energy-summary-compact__main">Restam <strong>953</strong> kcal</p><p class="mfp-energy-summary-compact__sub">1.247 de 2.200 kcal</p></div><div class="mfp-energy-summary-compact__macros"><div class="mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--carboidrato"><span aria-hidden="true">C</span><div class="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow="69" aria-valuemin="0" aria-valuemax="100" aria-label="Carboidrato: 172 de 250 g"><span style="--mfp-macro-value:69%"></span></div></div><div class="mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--proteina"><span aria-hidden="true">P</span><div class="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow="51" aria-valuemin="0" aria-valuemax="100" aria-label="Proteína: 71 de 140 g"><span style="--mfp-macro-value:51%"></span></div></div><div class="mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--gordura"><span aria-hidden="true">G</span><div class="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow="51" aria-valuemin="0" aria-valuemax="100" aria-label="Gordura: 36 de 70 g"><span style="--mfp-macro-value:51%"></span></div></div></div></section>
+    </div>
+    <div class="pv-group"><h3>Acima da meta (sem cor de erro)</h3>
+<section class="mfp-energy-summary-compact mfp-energy-summary-compact--over" aria-label="Resumo do dia"><div class="mfp-energy-summary-compact__ring" role="img" aria-label="Consumido 1.950 de 1.800 kcal" style="--mfp-energy-value:1.00"></div><div class="mfp-energy-summary-compact__text"><p class="mfp-energy-summary-compact__main">Acima <strong>+150</strong> kcal</p><p class="mfp-energy-summary-compact__sub">1.950 de 1.800 kcal</p></div><div class="mfp-energy-summary-compact__macros"><div class="mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--carboidrato"><span aria-hidden="true">C</span><div class="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Carboidrato: 230 de 200 g"><span style="--mfp-macro-value:100%"></span></div></div><div class="mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--proteina"><span aria-hidden="true">P</span><div class="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow="87" aria-valuemin="0" aria-valuemax="100" aria-label="Proteína: 96 de 110 g"><span style="--mfp-macro-value:87%"></span></div></div><div class="mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--gordura"><span aria-hidden="true">G</span><div class="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Gordura: 70 de 62 g"><span style="--mfp-macro-value:100%"></span></div></div></div></section>
+    </div>
+  </section>
+</main>
+</body>
+</html>

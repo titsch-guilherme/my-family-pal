@@ -153,3 +153,8 @@ export function arrangeDestinations<T>(ordered: readonly T[], max: number = MAX_
   if (ordered.length <= max) return { bar: ordered, more: [], drawer: ordered };
   return { bar: ordered.slice(0, max - 1), more: ordered.slice(max - 1), drawer: ordered };
 }
+
+/** RF-APP-NAV-010 C05: destino aberto pelo "Mais" marca o "Mais" como atual na barra (a gaveta não tem "Mais"). */
+export function isCurrentInMore<T>(ordered: readonly T[], current: T | null | undefined, max: number = MAX_BAR_ITEMS): boolean {
+  return current != null && arrangeDestinations(ordered, max).more.includes(current);
+}

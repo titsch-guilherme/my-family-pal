@@ -24,7 +24,7 @@ import {
   type ProgressEntry,
 } from '../../../domain/health.ts';
 import { BODY_FAT, BODY_WEIGHT, activeMeasures, groupName, measureById, skinfoldSites, unitSymbol } from '../../../domain/measures.ts';
-import { ChartIcon, ChevronIcon, GoalProgress, HealthHeader, HealthTopBar, LoadState, SeriesChart, TrashIcon, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { ChartIcon, ChevronIcon, GoalProgress, GoalsDateField, HealthHeader, HealthTopBar, LoadState, SeriesChart, TrashIcon, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
 import { formatDate, formatDelta, formatTimeOf, localDateOf, formatValue, howToOf, inputNumber, lowerFirst, measureName, subjectName } from './format.ts';
 import { DeleteGoalDialog, GoalActionsSheet } from './GoalsPage.tsx';
 import { useAssessments, useCommand, useGoal, useHistory, useHousehold, useMeasuresOverview } from './state.ts';
@@ -244,7 +244,9 @@ function RecordSheet(props: {
           </div>
         ) : null}
         <Field label={props.label} inputMode="decimal" unit={unitSymbol(props.unit)} value={value} onChange={(e) => { setValue(e.target.value); setTouched(true); }} help={props.help} error={valueError} />
-        <Field label={t.progress.date} type="date" value={date} max={props.today} onChange={(e) => { setDate(e.target.value); setTouched(true); }} error={errors.date ? t.progress.errorFutureDate : undefined} />
+        <div className="mfp-field-row">
+          <GoalsDateField label={t.progress.date} value={date} today={props.today} max={props.today} shortcuts="record" onChange={(next) => { setDate(next); setTouched(true); }} error={errors.date ? t.progress.errorFutureDate : undefined} />
+        </div>
         <Field label={t.health.note} optionalLabel={t.common.optional} placeholder={t.progress.notePlaceholder} value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />
         <div className="mfp-goals-sheet-dock">
           <button type="submit" className="mfp-button mfp-button--primary mfp-button--lg" disabled={busy || (touched && invalid)}>
@@ -296,7 +298,7 @@ function EntrySheet(props: { readonly entry: ProgressEntry | null; readonly seri
           </p>
         ) : null}
         <Field label={series.title} inputMode="decimal" unit={unitSymbol(entry.unit)} value={value} onChange={(e) => setValue(e.target.value)} error={errors.value ? t.progress.errorPositive : undefined} />
-        <Field label={t.progress.date} type="date" value={date} max={props.today} onChange={(e) => setDate(e.target.value)} error={errors.date ? t.progress.errorFutureDate : undefined} />
+        <GoalsDateField label={t.progress.date} value={date} today={props.today} max={props.today} shortcuts="record" onChange={setDate} error={errors.date ? t.progress.errorFutureDate : undefined} />
         {start ? null : <Field label={t.health.note} optionalLabel={t.common.optional} value={note} onChange={(e) => setNote(e.target.value)} maxLength={200} />}
         <div className="mfp-goals-sheet-dock">
           {start ? null : (

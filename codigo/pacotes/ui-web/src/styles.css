@@ -119,3 +119,14 @@ body,
 
 /* Stat: a caption line under the value (prototype Progresso, deadline with the days left). */
 .mfp-stat dd.mfp-stat__detail { margin: 2px 0 0; font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+
+/* Data and connection (00-compartilhado/DadosEConexao): the quiet progress bar lies over the top padding of the
+   screen body, out of the flow, so the content neither jumps when a refresh starts or ends nor sits lower than in
+   the prototypes (an in-flow slot added a flex gap above every data screen); the pull puck sits at the top of the
+   list. */
+:where(*:has(> .mfp-data-progress)) { position: relative; }
+.mfp-data-progress { position: absolute; top: 0; left: var(--mfp-space-4); right: var(--mfp-space-4); height: 4px; }
+.mfp-pull { display: flex; flex-direction: column; gap: var(--mfp-space-3); }
+.mfp-pull__indicator { display: flex; justify-content: center; padding-top: 4px; }
+.mfp-pull__puck { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--mfp-radius-full); background: var(--mfp-bg-surface); color: var(--mfp-text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .14); }
+.mfp-pull__arrow { width: 1.15em; height: 1.15em; box-sizing: border-box; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; }

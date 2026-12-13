@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/ApproveWeeklyMenu.v1.json",
+  "title": "ApproveWeeklyMenu",
+  "description": "Aprova o cardápio da semana (Rascunho → Aprovado).",
+  "x-contract": {
+    "id": "CMD-ApproveWeeklyMenu",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/ApproveWeeklyMenu",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-WeeklyMenuApproved"
+    ],
+    "requirements": [
+      "RF-ALI-CARDAPIO-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "approve_weekly_menu",
+    "confirmation": "simple",
+    "description": "Aprova o cardápio da semana (Rascunho → Aprovado)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "menuId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "menuId"
+  ]
+}

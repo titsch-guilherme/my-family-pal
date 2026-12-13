@@ -15,7 +15,7 @@ describe('RF-SAU-TREINO-016', () => {
     fireEvent.click(await button('Ações do plano'));
     fireEvent.click(await button('Copiar para…'));
     const d = within(await screen.findByRole('dialog', { name: /Copiar “Empurrar, puxar e pernas” para…/ }));
-    fireEvent.click(d.getByRole('radio', { name: 'Marina' }));
+    fireEvent.click(d.getByRole('radio', { name: /^Marina/ }));
     fireEvent.click(d.getByRole('button', { name: 'Copiar' }));
     expect(await screen.findByText('Plano copiado para Marina. As mudanças daqui em diante não se propagam.')).toBeTruthy();
     const plan = fake.state.library.plans.find((p) => p.memberId === MARINA && p.active)!;
@@ -30,7 +30,7 @@ describe('RF-SAU-TREINO-016', () => {
     fireEvent.click(await button('Ações do treino'));
     fireEvent.click(await button('Copiar para…'));
     const d = within(await screen.findByRole('dialog', { name: /Copiar “Pernas 1” para…/ }));
-    fireEvent.click(d.getByRole('radio', { name: 'Theo' }));
+    fireEvent.click(d.getByRole('radio', { name: /^Theo/ }));
     fireEvent.click(d.getByRole('button', { name: 'Copiar' }));
     await waitFor(() => expect(ofMember(fake, THEO).some((w) => w.name === 'Pernas 1')).toBe(true));
     const copy = ofMember(fake, THEO).find((w) => w.name === 'Pernas 1')!;

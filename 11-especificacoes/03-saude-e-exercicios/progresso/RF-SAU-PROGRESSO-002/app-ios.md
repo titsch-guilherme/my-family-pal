@@ -7,7 +7,7 @@ rf: RF-SAU-PROGRESSO-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 3621561d65d73174
+base: fd5e44115c406da8
 atualizado: 2026-12-12
 ---
 
@@ -85,7 +85,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Progresso | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | Progresso | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
 | Progresso | `mfp-card` | — | `MfpCard` | ✓ |
-| Progresso | `mfp-chip` | — | `MfpChip` | falta |
+| Progresso | `mfp-chip` | — | `MfpChip` | ✓ |
+| Progresso | `mfp-date-field` | — | `MfpDateField` | falta |
 | Progresso | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | Progresso | `mfp-field` | `error`, `unit` | `MfpField` | ✓ |
 | Progresso | `mfp-field-row` | — | `MfpFieldRow` | falta |
@@ -93,13 +94,13 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Progresso | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
 | Progresso | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
 | Progresso | `mfp-progress` | `lg`, `saude` | `MfpProgressBar` | ✓ |
-| Progresso | `mfp-progress-chart` | — | `MfpProgressChart` | falta |
+| Progresso | `mfp-progress-chart` | — | `MfpProgressChart` | ✓ |
 | Progresso | `mfp-progress-label` | — | `MfpProgressLabel` | falta |
 | Progresso | `mfp-segmented` | — | `MfpSegmented` | falta |
 | Progresso | `mfp-sheet` | `contained` | `MfpSheet` | falta |
 | Progresso | `mfp-snackbar` | — | `MfpSnackbar` | falta |
 | Progresso | `mfp-stat` | — | `MfpStat` | falta |
-| Progresso | `mfp-stat-group` | — | `MfpStatGroup` | falta |
+| Progresso | `mfp-stat-group` | — | `MfpStatGroup` | ✓ |
 | Progresso | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
 | Progresso | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
 
@@ -172,7 +173,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/progresso/RF-SAU-PROGRESSO-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-PROGRESSO-002 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-PROGRESSO-002.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/progresso/RF-SAU-PROGRESSO-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-PROGRESSO-002 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -187,7 +188,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Poucos dados` | `6d144b6286f740be` |
 | RN | `RN-SAU-PROGRESSO-005` | `150ab7132407c802` |
 | Contrato | `codigo/contratos/health/queries/GetProgressHistory.v1.json` | `5b030b7413a53874` |
-| Tela | `saude-e-exercicios/Progresso` | `ff7c3913587ec1d5` |
+| Tela | `saude-e-exercicios/Progresso` | `6f0f86d0aa9e5b2d` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -220,3 +221,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/queries/GetProgressHistory.v1.json` (6e6c80d3→5b030b74); Tela `saude-e-exercicios/Progresso` (ad7d49ea→ff7c3913) |
+| 2026-12-12 | base alterada | Tela `saude-e-exercicios/Progresso` (ff7c3913→6f0f86d0) |

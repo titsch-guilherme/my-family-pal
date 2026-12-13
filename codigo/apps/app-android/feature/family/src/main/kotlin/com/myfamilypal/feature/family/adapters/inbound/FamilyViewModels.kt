@@ -10,8 +10,11 @@ import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.core.networking.ConnectivityMonitor
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.domain.FamilyRules
+import com.myfamilypal.feature.family.domain.FamilySnapshot
+import com.myfamilypal.feature.family.domain.FamilySnapshots
 import com.myfamilypal.feature.family.domain.FamilySummary
 import com.myfamilypal.feature.family.domain.InviteLink
 import com.myfamilypal.feature.family.domain.InvitePreview
@@ -27,6 +30,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -42,10 +47,12 @@ sealed interface FamilyEffect {
     /** RF-IDF-CONVITE-002: folha nativa. `url` nulo = link criado em outro aparelho (RF-IDF-CONVITE-006). */
     data class Share(val name: String, val url: String?, val inviter: String = "") : FamilyEffect
     data class Snackbar(val message: Message) : FamilyEffect
+    /** RF-APP-DADOS-002 C05: puxou sem conexão; a mensagem traz a hora dos dados guardados. */
+    data class OfflinePull(val savedAt: Long?) : FamilyEffect
 }
 
 /** Texto montado na UI a partir de um recurso (a camada de estado não conhece Context). */
-enum class Message { AfterShare, DependentCreated, DependentRemoved, InviteCancelled }
+enum class Message { AfterShare, DependentCreated, DependentRemoved, InviteCancelled, OfflineAction }
 
 /** Tudo o que as telas da família leem de uma vez. */
 data class FamilyData(
@@ -90,8 +97,24 @@ internal suspend fun FamilyUseCases.loadFamily(): MfpResult<FamilyData> {
     return MfpResult.Success(FamilyData(context, viewer, family, members, invites))
 }
 
+/**
+ * Dados e conexão das telas da família (00-compartilhado, RF-APP-DADOS-001 a -004; ADR-0042): se há rede e o último
+ * estado guardado no aparelho. [now] é o relógio da hora dos dados.
+ */
+class FamilyDataEnvironment(val connectivity: ConnectivityMonitor, val snapshots: FamilySnapshots, val now: () -> Long) {
+    @Inject constructor(connectivity: ConnectivityMonitor, snapshots: FamilySnapshots) : this(connectivity, snapshots, System::currentTimeMillis)
+}
+
+internal fun FamilyData.toSnapshot(profiles: Map<String, MemberProfile>, savedAt: Long) =
+    FamilySnapshot(context, family, members, invites, profiles, savedAt)
+
+internal fun FamilySnapshot.toData(): FamilyData? {
+    val viewer = FamilyRules.viewerOf(context) ?: return null
+    return FamilyData(context, viewer, family, members, invites)
+}
+
 /** Base com efeitos, carregamento e o padrão "command → recarrega agora e de novo em seguida". */
-abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases) : ViewModel() {
+abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, protected val env: FamilyDataEnvironment? = null) : ViewModel() {
     private val effects = Channel<FamilyEffect>(Channel.BUFFERED)
     val effect = effects.receiveAsFlow()
 
@@ -106,7 +129,50 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases) : Vie
         effects.trySend(effect)
     }
 
-    abstract fun refresh()
+    /** Há conexão (RF-APP-DADOS-003/-004); sem [env], sempre. */
+    val online: StateFlow<Boolean> = env?.connectivity?.online ?: MutableStateFlow(true).asStateFlow()
+
+    /** Atualização pedida pela pessoa (puxar ou "Atualizar") em andamento: só o indicador discreto (APP-P-10). */
+    private val _refreshing = MutableStateFlow(false)
+    val refreshing: StateFlow<Boolean> = _refreshing.asStateFlow()
+
+    /** Hora (epoch ms) dos dados na tela: a do aviso "Sem conexão, mostrando dados de {hora}". */
+    protected val _savedAt = MutableStateFlow<Long?>(null)
+    val savedAt: StateFlow<Long?> = _savedAt.asStateFlow()
+
+    /** Uma atualização pedida terminou: a tela anuncia "Atualizado" (RF-APP-DADOS-002 C04). */
+    private val _refreshed = MutableStateFlow(0)
+    val refreshed: StateFlow<Int> = _refreshed.asStateFlow()
+
+    init {
+        // RF-APP-DADOS-003 C02: a conexão voltou → atualiza sozinha (o aviso some com `online`).
+        env?.let { e -> viewModelScope.launch { e.connectivity.online.drop(1).filter { it }.collect { refresh() } } }
+    }
+
+    /** Busca de novo e guarda; termina quando os dados chegaram (ou falharam). */
+    protected open suspend fun reload() = Unit
+
+    open fun refresh() {
+        viewModelScope.launch { reload() }
+    }
+
+    /** Puxar para atualizar ou "Atualizar" (RF-APP-DADOS-002): uma de cada vez; sem conexão, avisa com a hora dos dados. */
+    fun userRefresh() {
+        if (!online.value) return emit(FamilyEffect.OfflinePull(savedAt.value))
+        if (_refreshing.value) return
+        _refreshing.value = true
+        viewModelScope.launch {
+            try {
+                reload()
+                _refreshed.value += 1
+            } finally {
+                _refreshing.value = false
+            }
+        }
+    }
+
+    /** RF-APP-DADOS-004: ações que mudam dados da família exigem conexão; sem ela, avisa e nada é enfileirado. */
+    fun requireOnline(): Boolean = online.value.also { if (!it) emit(FamilyEffect.Snackbar(Message.OfflineAction)) }
 
     fun clearError() {
         _actionError.value = null
@@ -114,7 +180,7 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases) : Vie
 
     /** Roda um command; sucesso → [onSuccess] e recarga dupla; falha → [actionError] (e o resultado volta). */
     protected fun <T> act(block: suspend () -> MfpResult<T>, onFailure: (MfpError) -> Boolean = { false }, onSuccess: (T) -> Unit = {}) {
-        if (_busy.value) return
+        if (_busy.value || !requireOnline()) return
         viewModelScope.launch {
             _busy.value = true
             _actionError.value = null
@@ -139,23 +205,34 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases) : Vie
 
 /** Tela Família (RF-IDF-FAMILIA-002/-003, RF-IDF-CONVITE-003). */
 @HiltViewModel
-class FamilyViewModel @Inject constructor(useCases: FamilyUseCases) : FamilyBaseViewModel(useCases) {
+class FamilyViewModel @Inject constructor(useCases: FamilyUseCases, env: FamilyDataEnvironment) : FamilyBaseViewModel(useCases, env) {
     private val _state = MutableStateFlow<Load<FamilyData>>(Load.Loading)
     val state: StateFlow<Load<FamilyData>> = _state.asStateFlow()
 
     init {
-        refresh()
+        // RF-APP-DADOS-001: abre com o que está guardado e atualiza em segundo plano.
+        viewModelScope.launch {
+            env.snapshots.read()?.let { snap ->
+                snap.toData()?.let { if (_state.value is Load.Loading) _state.value = Load.Ready(it).also { _savedAt.value = snap.savedAt } }
+            }
+            reload()
+        }
     }
 
-    override fun refresh() {
-        viewModelScope.launch {
-            when (val r = useCases.loadFamily()) {
-                is MfpResult.Success -> _state.value = Load.Ready(r.value)
-                is MfpResult.Failure -> if (r.error === NoFamily) {
-                    emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true))
-                } else if (_state.value !is Load.Ready) {
-                    _state.value = Load.Failed(r.error)
+    override suspend fun reload() {
+        when (val r = useCases.loadFamily()) {
+            is MfpResult.Success -> {
+                _state.value = Load.Ready(r.value)
+                env?.let { e ->
+                    val at = e.now()
+                    _savedAt.value = at
+                    e.snapshots.write(r.value.toSnapshot(e.snapshots.read()?.profiles.orEmpty(), at))
                 }
+            }
+            is MfpResult.Failure -> if (r.error === NoFamily) {
+                emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true))
+            } else if (_state.value !is Load.Ready) {
+                _state.value = Load.Failed(r.error)
             }
         }
     }
@@ -168,7 +245,7 @@ class FamilyViewModel @Inject constructor(useCases: FamilyUseCases) : FamilyBase
 
 /** Perfil de adulto, dependente ou pendente (RF-IDF-FAMILIA-004 a -008, RF-IDF-MEMBRO-*, RF-IDF-CONVITE-005 a -008). */
 @HiltViewModel
-class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val session: SessionProvider) : FamilyBaseViewModel(useCases) {
+class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val session: SessionProvider, env: FamilyDataEnvironment) : FamilyBaseViewModel(useCases, env) {
     data class Content(val data: FamilyData, val profile: MemberProfile) {
         val member get() = profile.member
         val own get() = member.memberId == data.viewer.memberId
@@ -186,23 +263,41 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
         if (this.memberId == memberId) return
         this.memberId = memberId
         _state.value = Load.Loading
-        refresh()
+        viewModelScope.launch {
+            // RF-APP-DADOS-001: o perfil guardado aparece na hora; a atualização vem em seguida.
+            env?.snapshots?.read()?.let { snap ->
+                val data = snap.toData()
+                val profile = snap.profiles[memberId]
+                if (data != null && profile != null && _state.value is Load.Loading) {
+                    _state.value = Load.Ready(Content(data, profile))
+                    _savedAt.value = snap.savedAt
+                }
+            }
+            reload()
+        }
     }
 
-    override fun refresh() {
+    override suspend fun reload() {
         val id = memberId ?: return
-        viewModelScope.launch {
-            val data = when (val r = useCases.loadFamily()) {
-                is MfpResult.Failure -> {
-                    if (r.error === NoFamily) emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true)) else _state.value = Load.Failed(r.error)
-                    return@launch
+        // Sem rede e com o perfil guardado na tela, ele continua (RF-APP-DADOS-003); só um erro sem nada guardado vira estado de erro.
+        val keep = _state.value is Load.Ready
+        val data = when (val r = useCases.loadFamily()) {
+            is MfpResult.Failure -> {
+                if (r.error === NoFamily) emit(FamilyEffect.Navigate(MfpRoute.FamilyCreate, replace = true)) else if (!keep || r.error !is MfpError.Network) _state.value = Load.Failed(r.error)
+                return
+            }
+            is MfpResult.Success -> r.value
+        }
+        when (val p = useCases.gateway.getMemberProfile(data.viewer.familyId, id)) {
+            is MfpResult.Success -> {
+                _state.value = Load.Ready(Content(data, p.value))
+                env?.let { e ->
+                    val at = e.now()
+                    _savedAt.value = at
+                    e.snapshots.write(data.toSnapshot(e.snapshots.read()?.profiles.orEmpty() + (id to p.value), at))
                 }
-                is MfpResult.Success -> r.value
             }
-            when (val p = useCases.gateway.getMemberProfile(data.viewer.familyId, id)) {
-                is MfpResult.Success -> _state.value = Load.Ready(Content(data, p.value))
-                is MfpResult.Failure -> _state.value = Load.Failed(p.error)
-            }
+            is MfpResult.Failure -> if (!keep || p.error !is MfpError.Network) _state.value = Load.Failed(p.error)
         }
     }
 
@@ -273,6 +368,7 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
     /** Pede ao serviço o mesmo link (RF-IDF-CONVITE-006); se não vier, a folha mostra "link indisponível". */
     fun shareAgain(invite: PendingInvite) {
         val id = familyId ?: return
+        if (!requireOnline()) return
         viewModelScope.launch {
             val url = (useCases.gateway.getInviteShareLink(id, invite.inviteId) as? MfpResult.Success)?.value
             emit(FamilyEffect.Share(content?.member?.displayName.orEmpty(), url, inviter))

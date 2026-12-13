@@ -24,8 +24,13 @@ describe('RF-SAU-EXECUCAO-007 Resumo do treino concluído', () => {
     expect(document.querySelectorAll('.mm-part--secondary').length).toBeGreaterThan(0);
     const row = screen.getByRole('heading', { name: /Remada baixa no cabo/ }).closest('section')!;
     expect(within(row).getAllByRole('row')[1]!.textContent).toBe('150 kg × 1066,5 kg');
+    // The workout's order (r12): the row after the swap, then the Pullover. 1RM 22 × (1 + 10/30) = 29,33, rounded to 0,5 kg (RN-SAU-EXERCICIO-006).
+    const sections = [...document.querySelectorAll('.mfp-rs-ex h3')].map((h) => h.firstChild?.textContent?.trim());
+    expect(sections).toEqual(['Barra fixa', 'Remada baixa no cabo', 'Remada unilateral com halter', 'Pullover com halter']);
+    const unilateral = screen.getByRole('heading', { name: /Remada unilateral com halter/ }).closest('section')!;
+    expect(within(unilateral).getAllByRole('row').slice(1).map((r) => r.textContent)).toEqual(['122 kg × 1029,5 kg', '222 kg × 1029,5 kg', '322 kg × 1029,5 kg']);
     expect(screen.getByText('— (mais de 12)')).toBeTruthy();
-    await click('Ver os outros 4 exercícios');
+    await click('Ver os outros 3 exercícios');
     expect(screen.getByRole('heading', { name: /Tríceps corda/ })).toBeTruthy();
   });
 

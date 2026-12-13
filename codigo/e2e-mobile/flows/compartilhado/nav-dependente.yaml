@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+name: "[RF-APP-NAV-008] nav-dependente"
+tags:
+  - compartilhado
+  - and
+  - ios
+env:
+  PERSONA: dependente
+---
+# A Lia, com a conta vinculada de dependente: os mesmos cinco destinos; Família só com os nomes · tela NavegacaoPrincipal · estado dependente
+- runFlow: ../../subflows/entrar.yaml
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 20000
+- tapOn: "Família"
+- extendedWaitUntil:
+    visible: "Marina"
+    timeout: 15000
+- assertNotVisible: "Adicionar membro"
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-nav-dependente-compact

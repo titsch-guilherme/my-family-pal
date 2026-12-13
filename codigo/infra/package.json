@@ -3,15 +3,20 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Infraestrutura como código (AWS CDK v2, TypeScript): app de um ambiente (ADR-0008, 07-devops/infra-como-codigo).",
+  "description": "Infraestrutura como c\u00f3digo (AWS CDK v2, TypeScript): apps de ambiente (bin/env.ts), da organiza\u00e7\u00e3o (bin/org.ts) e das contas de suporte (bin/platform.ts) (ADR-0001, ADR-0008, 07-devops/infra-como-codigo).",
   "scripts": {
     "cdk": "cdk",
     "synth": "cdk synth -c env=dev",
+    "synth:org": "cdk synth -a \"node bin/org.ts\"",
+    "synth:platform": "cdk synth -a \"node bin/platform.ts\"",
+    "org-import-mapping": "node scripts/org-import-mapping.ts",
+    "bootstrap-template": "cdk bootstrap --show-template > lib/baseline/cdk-bootstrap-template.yaml",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run"
   },
   "dependencies": {
     "aws-cdk-lib": "2.278.0",
+    "cdk-nag": "3.1.0",
     "constructs": "10.8.1"
   },
   "devDependencies": {

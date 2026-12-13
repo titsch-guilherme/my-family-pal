@@ -8,7 +8,7 @@ import { useNavigate, useParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import { entryKey, parseDecimal, type Household, type Sex } from '../../../domain/health.ts';
 import { BODY_FAT, CATALOG, activeMeasures, isSkinfoldProtocol, measureById, protocolById, rangeOf, unitSymbol } from '../../../domain/measures.ts';
-import { HealthTopBar, LoadState, TrashIcon, memberQuery, useMemberParam } from './common.tsx';
+import { GoalsDateField, HealthTopBar, LoadState, TrashIcon, memberQuery, useMemberParam } from './common.tsx';
 import { formatDate, formatValue, howToOf, inputNumber, lowerFirst, measureName, skinfoldTitle } from './format.ts';
 import { useCommand, useGoals, useHistory, useHousehold } from './state.ts';
 import { t } from './texts.ts';
@@ -266,7 +266,7 @@ export function AssessmentPage() {
               {t.assessment.saveAsCustom}
             </button>
           ) : null}
-          <Field label={t.assessment.date} type="date" value={date} max={uc.today()} onChange={(e) => setDate(e.target.value)} />
+          <GoalsDateField label={t.assessment.date} value={date} today={uc.today()} max={uc.today()} shortcuts="record" onChange={setDate} />
         </div>
       ) : null}
       {step === 'profile' ? (

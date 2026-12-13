@@ -1,13 +1,13 @@
 // Tela Objetivos (RF-SAU-OBJETIVO-001, -005, -006, -007): the member's goals by state, with current value and
 // progress; a goal that reached its target offers to complete it; actions, deletion and the dependent warning.
 
-import { ActionDock, Badge, Checkbox, Dialog, EmptyState, ListItemContent, Screen, SegmentedControl, Sheet, listItemClass, useSnackbar } from '@mfp/ui';
+import { ActionDock, Badge, Checkbox, Dialog, EmptyState, ListItemContent, ListItemIcon, Screen, SegmentedControl, Sheet, listItemClass, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
 import type { Goal, GoalStatus, Household, Member } from '../../../domain/health.ts';
-import { ArchiveIcon, ChartIcon, CheckIcon, EditIcon, GoalProgress, HealthHeader, HealthTopBar, LoadState, TrashIcon, goalMeta, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
+import { ArchiveIcon, ChartIcon, CheckIcon, EditIcon, GoalProgress, HealthHeader, HealthTopBar, LoadState, ReactivateIcon, TrashIcon, goalMeta, goalValue, memberQuery, overlineFor, useMemberParam } from './common.tsx';
 import { unitSymbol } from '../../../domain/measures.ts';
 import { formatNumber, lowerFirst, subjectName } from './format.ts';
 import { useCommand, useGoals, useHousehold } from './state.ts';
@@ -235,32 +235,32 @@ export function GoalActionsSheet(props: { readonly goal: Goal | null; readonly o
         <ul className="mfp-list">
           <li>
             <Link to={`${routes.goals.root()}/${goal.goalId}/edit`} className={listItemClass(false, 'mfp-list-item--interactive')}>
-              <ListItemContent title={t.goals.actionEdit} />
+              <ListItemContent title={t.goals.actionEdit} leading={<ListItemIcon><EditIcon /></ListItemIcon>} />
             </Link>
           </li>
           {goal.status === 'active' ? (
             <>
               <li>
                 <button type="button" className={listItemClass(false, 'mfp-list-item--interactive')} onClick={() => props.onStatus(goal, 'completed')}>
-                  <ListItemContent title={t.goals.complete} />
+                  <ListItemContent title={t.goals.complete} leading={<ListItemIcon><CheckIcon /></ListItemIcon>} />
                 </button>
               </li>
               <li>
                 <button type="button" className={listItemClass(false, 'mfp-list-item--interactive')} onClick={() => props.onStatus(goal, 'archived')}>
-                  <ListItemContent title={t.goals.archive} meta={t.goals.archiveHelp} />
+                  <ListItemContent title={t.goals.archive} meta={t.goals.archiveHelp} leading={<ListItemIcon><ArchiveIcon /></ListItemIcon>} />
                 </button>
               </li>
             </>
           ) : (
             <li>
               <button type="button" className={listItemClass(false, 'mfp-list-item--interactive')} onClick={() => props.onStatus(goal, 'active')}>
-                <ListItemContent title={t.goals.reactivate} />
+                <ListItemContent title={t.goals.reactivate} leading={<ListItemIcon><ReactivateIcon /></ListItemIcon>} />
               </button>
             </li>
           )}
           <li>
             <button type="button" className={listItemClass(false, 'mfp-list-item--interactive mfp-goals-danger')} onClick={() => props.onDelete(goal)}>
-              <ListItemContent title={t.common.delete} />
+              <ListItemContent title={t.common.delete} leading={<ListItemIcon tone="danger"><TrashIcon /></ListItemIcon>} />
             </button>
           </li>
         </ul>

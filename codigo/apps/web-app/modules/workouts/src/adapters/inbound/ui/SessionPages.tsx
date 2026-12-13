@@ -10,7 +10,7 @@
 //                        superset, menu, historico, dependente (with member=m-theo), retomar, livre
 // Without a session and without `workout`, it goes back to the plan.
 
-import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useSnackbar, type SetCell } from '@mfp/ui';
+import { Banner, Button, Chip, Dialog, EmptyState, Field, ListItem, ListItemIcon, RestTimer, Screen, SetRow, SetTable, Sheet, Spinner, StepProgress, iconButtonClass, useCountdown, useSnackbar, type SetCell } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
@@ -463,7 +463,7 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
               {session.exercises.map((e, i) => (
                 <li key={i} aria-current={i === index ? 'step' : undefined}>
                   <span>{e.exerciseName}</span>
-                  <span>{t.session.setsDone(doneSets(e), e.sets.length)}</span>
+                  <span>{e.skipped ? t.session.sideSkipped : t.session.setsDone(doneSets(e), e.sets.length)}</span>
                 </li>
               ))}
             </ol>
@@ -502,15 +502,15 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
         <Sheet open={overlay?.kind === 'menu'} title={ex.exerciseName} onClose={() => setOverlay(null)} closeLabel={t.common.close}>
           <ul className="mfp-list">
             <li>
-              <ListItem as="button" leading={<Icon d={ICON.swap} className="mfp-list-item__icon" />} title={t.session.swapToday} meta={t.session.swapTodayHelp} onClick={() => setOverlay({ kind: 'swap' })} />
+              <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.swap} /></ListItemIcon>} title={t.session.swapToday} meta={t.session.swapTodayHelp} onClick={() => setOverlay({ kind: 'swap' })} />
             </li>
             <li>
-              <ListItem as="button" leading={<Icon d={ICON.plus} className="mfp-list-item__icon" />} title={t.session.addAfter} onClick={() => setOverlay({ kind: 'add' })} />
+              <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.plus} /></ListItemIcon>} title={t.session.addAfter} onClick={() => setOverlay({ kind: 'add' })} />
             </li>
             <li>
               <ListItem
                 as="button"
-                leading={<Icon d={ICON.skip} className="mfp-list-item__icon" />}
+                leading={<ListItemIcon><Icon d={ICON.skip} /></ListItemIcon>}
                 title={t.session.skipExercise}
                 onClick={() => {
                   setOverlay(null);
@@ -522,10 +522,10 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
               />
             </li>
             <li>
-              <ListItem as="button" leading={<Icon d={ICON.chart} className="mfp-list-item__icon" />} title={t.session.viewHistory} onClick={() => setOverlay({ kind: 'history' })} />
+              <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.chart} /></ListItemIcon>} title={t.session.viewHistory} onClick={() => setOverlay({ kind: 'history' })} />
             </li>
             <li>
-              <ListItem as="button" leading={<Icon d={ICON.check} className="mfp-list-item__icon" />} title={t.session.finishNow} meta={t.session.finishNowHelp} onClick={() => navigate(`${summary}${summary.includes('?') ? '&' : '?'}finish=1`)} />
+              <ListItem as="button" leading={<ListItemIcon><Icon d={ICON.check} /></ListItemIcon>} title={t.session.finishNow} meta={t.session.finishNowHelp} onClick={() => navigate(`${summary}${summary.includes('?') ? '&' : '?'}finish=1`)} />
             </li>
           </ul>
         </Sheet>
@@ -561,7 +561,7 @@ function ActiveSessionView({ household, member, session, setSession }: ViewProps
         <Sheet open title={t.health.setN(overlay.set + 1)} onClose={() => setOverlay(null)} closeLabel={t.common.close}>
           <ul className="mfp-list">
             <li>
-              <ListItem as="button" leading={<Icon d={ICON.trash} className="mfp-list-item__icon" />} title={t.workouts.removeSet(overlay.set + 1)} onClick={() => remove(overlay.set)} />
+              <ListItem as="button" leading={<ListItemIcon tone="danger"><Icon d={ICON.trash} /></ListItemIcon>} title={t.workouts.removeSet(overlay.set + 1)} onClick={() => remove(overlay.set)} />
             </li>
           </ul>
         </Sheet>

@@ -23,6 +23,7 @@ Uso (a partir da raiz do repositório; só biblioteca padrão):
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py revisar 01-identidade-e-familia [--revisor "Nome"]
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py registrar 01-identidade-e-familia <decisoes.json> [--propagar --confirmado-por "<quem, onde, quando>"]
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py reabrir 01-identidade-e-familia [--propagar --confirmado-por "<quem, onde, quando>"]
+    python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py recarimbar 02-alimentacao --itens TELA:Diario --regra "DEC-003: vale o RF" --divergencias DIV-080 [--aplicar]
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py coletar 01-identidade-e-familia   # JSON do inventário
     python3 -I 10-revisoes-de-requisitos/_ferramentas/revisao_requisitos.py consolidar 06-landing-page [--saida <arquivo.html>]
 
@@ -231,10 +232,12 @@ def secao(md: str, titulo_regex: str) -> str:
 
 ID_COMPLETO = re.compile(r"\b((?:RF|RN|FL)-[A-Z]+-[A-Z]+-)(\d{2,3})\b")
 CONTINUA = re.compile(r"\s*(,|;|\ba\b|\baté\b|\be\b|–|—)\s*-?(\d{2,3})\b(?![\d-])")
+# Faixa com o ID completo dos dois lados: `RF-APP-NAV-001 a RF-APP-NAV-010`.
+FAIXA_COMPLETA = re.compile(r"\b((?:RF|RN|FL)-[A-Z]+-[A-Z]+-)(\d{2,3})\s*(?:\ba\b|\baté\b|–|—)\s*\1(\d{2,3})\b")
 
 
 def expandir_ids(texto: str) -> set[str]:
-    """Expande `RF-IDF-AUTH-002 a -007, -009` em todos os IDs citados."""
+    """Expande `RF-IDF-AUTH-002 a -007, -009` (e `RF-IDF-AUTH-002 a RF-IDF-AUTH-007`) em todos os IDs citados."""
     out: set[str] = set()
     for m in ID_COMPLETO.finditer(texto):
         prefixo, num = m.group(1), m.group(2)
@@ -254,6 +257,10 @@ def expandir_ids(texto: str) -> set[str]:
                 out.add(f"{prefixo}{n:0{largura}d}")
             atual = n
             pos = c.end()
+    for m in FAIXA_COMPLETA.finditer(texto):
+        prefixo, ini, fim = m.group(1), m.group(2), m.group(3)
+        for k in range(int(ini), int(fim) + 1):
+            out.add(f"{prefixo}{k:0{len(ini)}d}")
     return out
 
 
@@ -2533,6 +2540,76 @@ def cmd_rebasear(a) -> None:
         print("(simulação: nada foi gravado; use --aplicar)")
 
 
+MECANICA_TIPOS = ("TELA", "FLUXO", "ART", "COMP")   # RF, capacidade, pergunta e ADR nunca: mudar um deles é decisão
+DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
+DIVERGENCIAS_MD = "08-governanca/backlog/divergencias.md"
+
+
+def cmd_recarimbar(a) -> None:
+    """Correção mecânica (DEC-053; AGENTS.md, seção 7, regra 21): o item aprovado foi alterado só para obedecer a algo
+    já aprovado (RF, componente, catálogo, dados de exemplo), sem escolha nova. A aprovação continua valendo para o
+    conteúdo novo, sem rodada: o histórico ganha uma entrada `aprovado` de classe `mecanica`, com a regra e as
+    divergências citadas, e a mudança entra em `correcoes-mecanicas.md`, que o responsável lê depois e pode desfazer.
+    """
+    mod, inv, est, aud = preparar(a.modulo)
+    alterados = {x["chave"]: x for x in aud["alterados_desde_decisao"] if x.get("invalida_aprovacao")}
+    pedidos = [k.strip() for k in a.itens.split(",") if k.strip()]
+    divs = [d.strip() for d in a.divergencias.split(",") if d.strip()]
+    erros = []
+    decs = set(re.findall(r"^\|\s*(DEC-\d{3,})\s*\|", ler(DECISOES_MD), re.M))
+    citadas = set(re.findall(r"DEC-\d{3,}", a.regra))
+    if not citadas:
+        erros.append("--regra precisa citar a decisão que já decide o caso (ex.: 'DEC-003: vale o RF aprovado')")
+    erros += [f"{d} não está em {DECISOES_MD}" for d in sorted(citadas - decs)]
+    registradas = set(re.findall(r"^\|\s*(DIV-[A-Z0-9]+)\s*\|", ler(DIVERGENCIAS_MD), re.M))
+    if not divs:
+        erros.append("--divergencias é obrigatório: cadastre a divergência em " + DIVERGENCIAS_MD + " antes de corrigir")
+    erros += [f"{d} não está em {DIVERGENCIAS_MD}" for d in divs if d not in registradas]
+    for k in pedidos:
+        if k not in inv["itens"]:
+            erros.append(f"{k}: não existe no módulo {mod}")
+        elif inv["itens"][k]["tipo"] not in MECANICA_TIPOS:
+            erros.append(f"{k}: {TIPO_ROTULO[inv['itens'][k]['tipo']].lower()} não aceita correção mecânica; mudar esse item é decisão do responsável")
+        elif k not in alterados:
+            erros.append(f"{k}: não está aprovado e alterado depois (nada a recarimbar)")
+    if erros:
+        sys.exit("Correção mecânica recusada:\n  - " + "\n  - ".join(erros))
+    ests = {mod: est}
+    linhas = []
+    for k in pedidos:
+        v = inv["itens"][k]
+        origem = v.get("revisao", {}).get("modulo") or mod
+        if origem not in ests:
+            ests[origem] = carregar_estado(origem)
+        reg = ests[origem]["itens"][k]
+        antes = reg.get("hash", "")
+        print(f"  {'ok   ' if a.aplicar else 'faria'} {TIPO_ROTULO[v['tipo']]} {v['id']}: aprovação de {reg.get('rodada')} passa a valer para {v['hash'][:8]} (era {antes[:8]})")
+        reg.setdefault("historico", []).append({
+            "rodada": reg.get("rodada", ""), "data": hoje(), "revisor": reg.get("revisor", ""), "decisao": "aprovado",
+            "classe": "mecanica", "regra": a.regra, "divergencias": divs, "hash": v["hash"], "hash_anterior": antes,
+            "feedback": f"correção mecânica ({a.regra}); {', '.join(divs)}"})
+        reg["hash"] = v["hash"]
+        linhas.append(f"| {hoje()} | {TIPO_ROTULO[v['tipo']]} {v['id']} | {', '.join(divs)} | {a.regra.replace('|', '/')} | {a.resumo.replace('|', '/') or '—'} | `{antes[:8]}` → `{v['hash'][:8]}` |")
+    if not a.aplicar:
+        print("(simulação: nada foi gravado; use --aplicar)")
+        return
+    for m, e in ests.items():
+        salvar_estado(m, e)
+    arq = f"{PASTA_REV}/{mod}/correcoes-mecanicas.md"
+    txt = ler(arq) or (
+        f"---\nid: REV-{inv['sigla']}-CORRECOES-MECANICAS\nstatus: registro\nderiva_de: [{DIVERGENCIAS_MD}, {DECISOES_MD}]\n"
+        f"afeta: [{PASTA_REV}/{mod}/estado.json]\natualizado: {hoje()}\n---\n\n# Correções mecânicas — {inv['titulo']}\n\n"
+        "Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha nova (`AGENTS.md`, seção 7, regra 21). "
+        "A aprovação continuou valendo, sem rodada. O responsável lê esta lista depois e pode desfazer qualquer linha: "
+        "basta dizer qual, e o item volta para uma rodada (`revisao_requisitos.py reabrir`).\n\n"
+        "| Data | Item | Divergência | Regra que já decidia | O que mudou | Hash |\n|---|---|---|---|---|---|\n")
+    txt = re.sub(r"^atualizado: .*$", f"atualizado: {hoje()}", txt, count=1, flags=re.M)
+    escrever(arq, txt.rstrip("\n") + "\n" + "\n".join(linhas) + "\n")
+    print(f"Registrado em {arq}. Inclua essas linhas no resumo ao responsável.")
+    _, _, est2, aud2 = preparar(mod)
+    atualizar_readme_modulo(mod, inv, est2, aud2)
+
+
 def cmd_consolidar(a) -> None:
     mod, inv, est, aud = preparar(a.modulo)
     saida = a.saida or f"{PASTA_REV}/{mod}/consolidado/revisao-consolidada.html"
@@ -2586,6 +2663,14 @@ def main() -> None:
     s.add_argument("--rev", default="HEAD", help="revisão git cuja árvore corresponde ao conteúdo aprovado (padrão: HEAD)")
     s.add_argument("--aplicar", action="store_true")
     s.set_defaults(f=cmd_rebasear)
+    s = sub.add_parser("recarimbar", help="correção mecânica: mantém a aprovação de tela, fluxo, artefato ou componente alterado para obedecer a algo já aprovado")
+    s.add_argument("modulo")
+    s.add_argument("--itens", required=True, help="chaves dos itens, ex.: TELA:Diario,ART:ART-TEXTOS")
+    s.add_argument("--regra", required=True, help="a decisão que já decide o caso, ex.: 'DEC-003: vale o RF aprovado'")
+    s.add_argument("--divergencias", required=True, help="DIV-NNN cadastradas, separadas por vírgula")
+    s.add_argument("--resumo", default="", help="o que mudou, em uma linha (vai para correcoes-mecanicas.md)")
+    s.add_argument("--aplicar", action="store_true")
+    s.set_defaults(f=cmd_recarimbar)
     s = sub.add_parser("consolidar", help="gera o relatório consolidado (só leitura) com todos os itens e o histórico de decisões")
     s.add_argument("modulo")
     s.add_argument("--saida", default="", help="arquivo HTML (padrão: 10-revisoes-de-requisitos/<modulo>/consolidado/revisao-consolidada.html)")

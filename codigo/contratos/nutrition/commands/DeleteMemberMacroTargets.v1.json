@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/DeleteMemberMacroTargets.v1.json",
+  "title": "DeleteMemberMacroTargets",
+  "description": "Remove a meta do membro; ele sai do cálculo de porções e das faixas do diário.",
+  "x-contract": {
+    "id": "CMD-DeleteMemberMacroTargets",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/DeleteMemberMacroTargets",
+    "authorization": "self; outro adulto da família (sem delegação); guardian (dependente)",
+    "events": [
+      "EVT-MacroTargetsDeleted"
+    ],
+    "requirements": [
+      "RF-ALI-MACRO-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "delete_member_macro_targets",
+    "confirmation": "simple",
+    "description": "Remove a meta do membro; ele sai do cálculo de porções e das faixas do diário."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId"
+  ]
+}

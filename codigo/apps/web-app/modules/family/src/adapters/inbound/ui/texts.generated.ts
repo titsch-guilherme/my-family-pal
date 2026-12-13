@@ -37,8 +37,13 @@ export const PT_BR = {
     metaAdult: (role: string) => `Conta Google · ${role}`,
     metaPendingOpen: 'Convite compartilhado · aguardando',
     metaPendingExpired: 'Convite expirado · gere um novo',
+    badgeInviteFailedOne: '1 convite falhou',
+    badgeInviteFailedMany: (count: string) => `${count} convites falharam`,
     metaDependentGuardian: 'Menor de idade · gerenciado por você',
     metaDependent: 'Menor de idade',
+    dependentViewIntro: 'Quem gerencia a família são os administradores. Você vê só os nomes dos membros.',
+    metaYourGuardian: 'Administrador · seu responsável',
+    metaDependentLinkedSelf: 'Dependente · conta vinculada',
     afterShare: (name: string) => `Convite pronto para ${name}. Aparece como Pendente até aceitar.`,
     listLabel: 'Membros da família',
   },
@@ -260,6 +265,14 @@ export const PT_BR = {
   navigation: {
     customize: 'Personalizar navegação',
   },
+  data: {
+    refresh: 'Atualizar',
+    refreshing: 'Atualizando',
+    refreshed: 'Atualizado',
+    offlineShowing: (time: string) => `Sem conexão, mostrando dados de ${time}`,
+    offlinePull: (time: string) => `Sem conexão. Os dados são de ${time}`,
+    offlineAction: 'Sem conexão. Tente quando estiver online',
+  },
 };
 
 export type Texts = typeof PT_BR;
@@ -300,8 +313,13 @@ export const EN_US: Texts = {
     metaAdult: (role: string) => `Google account · ${role}`,
     metaPendingOpen: 'Invite shared · waiting',
     metaPendingExpired: 'Invite expired · create a new one',
+    badgeInviteFailedOne: '1 invite failed',
+    badgeInviteFailedMany: (count: string) => `${count} invites failed`,
     metaDependentGuardian: 'Minor · managed by you',
     metaDependent: 'Minor',
+    dependentViewIntro: "The admins manage the family. You only see the members' names.",
+    metaYourGuardian: 'Admin · your guardian',
+    metaDependentLinkedSelf: 'Dependent · linked account',
     afterShare: (name: string) => `Invite ready for ${name}. Shows as Pending until accepted.`,
     listLabel: 'Family members',
   },
@@ -522,5 +540,13 @@ export const EN_US: Texts = {
   },
   navigation: {
     customize: 'Customize navigation',
+  },
+  data: {
+    refresh: 'Refresh',
+    refreshing: 'Refreshing',
+    refreshed: 'Updated',
+    offlineShowing: (time: string) => `Offline, showing data from ${time}`,
+    offlinePull: (time: string) => `Offline. Data is from ${time}`,
+    offlineAction: "Offline. Try again when you're online",
   },
 };

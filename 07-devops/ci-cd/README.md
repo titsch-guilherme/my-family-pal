@@ -10,7 +10,7 @@ atualizado: 2026-12-11
 
 Pipelines do monorepo `codigo/`. Orquestrador: **GitHub Actions** com **OIDC** para a AWS ([ADR-0009](../../03-arquitetura/01-sistema/02-decisoes-adr/0009-ci-cd-github-actions-oidc.md)). Estrutura de `.github/workflows`, templates de PR e testes locais: [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) (proposto). Lista dos arquivos: [`.github/workflows/README.md`](../../.github/workflows/README.md).
 
-> **Estado:** só o `ci-docs.yml` existe (2026-12-11): marcadores de conflito, catálogo de textos, specs e registros de validação em todo PR. Os demais `.yml` são criados na primeira iteração de implementação, antes do primeiro deploy.
+> **Estado (2026-12-12):** ativos `ci-docs.yml` e os workflows da infraestrutura: `ci-infra.yml`, `_cdk-deploy.yml`, `deploy-dev.yml`, `deploy-prod.yml` e `deploy-platform.yml` (seção 3.5). Tudo o que fala com a AWS espera as roles de CI existirem (variável `MFP_CI_AWS_READY=true`, seção 5.1). Os demais `ci-*.yml` seguem planejados.
 
 **Decisão do responsável (2026-12-07):** a CI roda só o que **não depende de Mac nem de emulador/simulador**; testes com dispositivo, builds iOS e builds de loja rodam **localmente**, com **evidência anexada ao PR**; todo PR segue o **template da aplicação** (Definition of Done).
 
@@ -53,6 +53,7 @@ flowchart LR
 | `ci-docs.yml` | `**/*.md`, `.github/**` | Linux | Links relativos e front matter (templates de PR são exceção) |
 | `deploy-dev.yml` | push em `main` | Linux | Seção 4 |
 | `deploy-prod.yml` | manual | Linux | Seção 4 |
+| `deploy-platform.yml` | manual | Linux | Apps `org` (conta de gerenciamento) e `platform` (`mfp-security`, `mfp-shared`): synth, diff no resumo e deploy com aprovação no Environment `org` ou `platform` (seção 3.5) |
 | `_node.yml`, `_cdk-deploy.yml`, `_frontend-deploy.yml` | reutilizáveis (`workflow_call`) | Linux | Setup Node/pnpm e tarefas; deploy CDK; deploy de frontend |
 
 "Base" = `codigo/package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `tsconfig.base.json`, `.nvmrc` (disparam todos os workflows JS/TS). O filtro de caminho fica num job `changes` (não em `on.paths`) para que o job `resultado` sempre reporte; a proteção de `main` exige só os `resultado`. Regras comuns (permissões mínimas, ações fixadas por SHA, toolchain conferido no início, concorrência): [ADR-0036 §2](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#2-regras-comuns-a-todos-os-workflows).
@@ -108,11 +109,11 @@ Não há `deploy-*.yml` para os apps. Os arquivos `/.well-known/assetlinks.json`
 
 | Etapa | Detalhe |
 |---|---|
-| CI (PR) | `ci-infra.yml`: instalação congelada, testes de asserção e snapshot, `cdk synth` de `dev`, `prod` e do ambiente fictício `test`, `cdk-nag`, `cdk diff` contra `dev` e `prod` (role `mfp-ci-plan` via OIDC) publicado no PR. `codigo/infra` ainda não tem código nem está no workspace pnpm (pergunta 3 do [ADR-0034](../../03-arquitetura/01-sistema/02-decisoes-adr/0034-monorepo-js-pnpm-node-26.md)); se entrar, usa `pnpm install --frozen-lockfile` como o resto do JS/TS |
-| Merge | `deploy-dev.yml` sintetiza o `cdk.out` uma vez e implanta em `dev` via `_cdk-deploy.yml` |
+| CI (PR) | `ci-infra.yml`: instalação congelada (`codigo/infra` está no workspace pnpm), typecheck, testes de asserção, `cdk synth` das apps de ambiente (`dev`), `org` e `platform` com IDs fictícios (`MFP_PLACEHOLDER_IDS=1`), `cdk-nag` dentro do synth de `org` e `platform`, e `cdk diff` contra `dev`, gerenciamento, `mfp-security` e `mfp-shared` (role `mfp-ci-plan` via OIDC), publicado como comentário no PR sem IDs de conta, e-mails nem IDs da organização. Setup comum na ação composta `.github/actions/infra-setup` |
+| Merge | `deploy-dev.yml` sintetiza o `cdk.out` uma vez por SHA (de `dev` e, quando `envs/prod.ts` existir, de `prod`), guarda-o como artefato **cifrado** (tem IDs de conta e o repositório é público; chave `MFP_ARTIFACT_KEY`, 30 dias) e implanta em `dev` via `_cdk-deploy.yml` |
 | Prod | `deploy-prod.yml`: aprovação manual com change sets visíveis; `cdk deploy` em `prod` do **mesmo** `cdk.out` |
-| Organização | App `org` (conta `mfp-management`) fora dos deploys de ambiente, sempre com aprovação manual (execução manual com SSO ou `workflow_dispatch` dedicado no `deploy-prod.yml`, a decidir na implementação), inclusive para SCPs (primeiro `NonProd`, depois `Prod`) |
-| Agendado | Drift detection semanal em `prod` (`schedule` do `ci-infra.yml`) |
+| Organização | Apps `org` e `platform` fora dos deploys de ambiente: `deploy-platform.yml` (`workflow_dispatch`) faz synth, mostra o `cdk diff` no resumo da execução e implanta depois da aprovação no Environment `org` (conta de gerenciamento) ou `platform` (`mfp-security`, `mfp-shared`). O primeiro `cdk import` e o bootstrap da conta de gerenciamento são manuais, com SSO ([`infra-como-codigo` §4.1](../infra-como-codigo/README.md#41-adoção-da-organização-criada-à-mão-e-ordem-de-deploy)). SCP/RCP sobem por estágio (`detached` → `nonprod` → `all`), cada um num PR com ok |
+| Agendado | `cdk drift` semanal (`schedule` do `ci-infra.yml`); hoje só `dev`, `prod` entra com o primeiro deploy |
 
 Detalhes em [`infra-como-codigo`](../infra-como-codigo/README.md). Região única: `us-east-1` ([ADR-0002](../../03-arquitetura/01-sistema/02-decisoes-adr/0002-regiao-aws-primaria.md)).
 
@@ -136,6 +137,20 @@ Detalhes em [`infra-como-codigo`](../infra-como-codigo/README.md). Região únic
 - Logs do pipeline não imprimem tokens nem `config.json` de outros ambientes.
 - Evidências anexadas aos PRs só com dados sintéticos (ADR-0036 §7).
 
+### 5.1 Configuração do GitHub para a infraestrutura
+
+| Item | Valor | Para quê |
+|---|---|---|
+| Segredo `MFP_DOTENV` | Conteúdo do `.env` da raiz (IDs de conta, OUs, Identity Center, e-mails) | Synth e diff com os valores reais; cada valor é mascarado nos logs |
+| Segredo `MFP_ARTIFACT_KEY` | Senha aleatória longa | Cifra o `cdk.out` guardado entre o deploy de `dev` e o de `prod` |
+| Variável `MFP_CI_AWS_READY` | `true` depois do passo 4 de [`infra-como-codigo` §4.1](../infra-como-codigo/README.md#41-adoção-da-organização-criada-à-mão-e-ordem-de-deploy) | Liga diff, drift e deploys |
+| Environment `dev` | Sem revisor; só a branch `main` | Confiado pela `mfp-ci-deploy` da `mfp-dev` |
+| Environment `prod` | Revisor obrigatório: responsável; só `main` | `mfp-ci-deploy` da `mfp-prod` |
+| Environment `org` | Revisor obrigatório: responsável; só `main` | `mfp-ci-deploy` da conta de gerenciamento |
+| Environment `platform` | Revisor obrigatório: responsável; só `main` | `mfp-ci-deploy` da `mfp-security` e da `mfp-shared` |
+
+As roles são do baseline (StackSet `mfp-baseline`; na conta de gerenciamento, pilha `mfp-org-management`): `mfp-ci-plan` aceita PRs e `main`, com `ReadOnlyAccess` menos leituras de dados (DynamoDB, logs, Cognito, segredos, objetos S3 fora dos assets do CDK); `mfp-ci-deploy` aceita só o Environment da conta e só assume as roles do bootstrap do CDK.
+
 ## 6. Checagens locais do fluxo de trabalho
 
 Ferramentas em [`_ferramentas/`](_ferramentas/), só com biblioteca padrão, para o trabalho no Mac (`AGENTS.md`, seção 7, regras 14 a 17). Origem: [análise de 2026-12-11](../../08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md), EP-22.
@@ -151,4 +166,4 @@ Ferramentas em [`_ferramentas/`](_ferramentas/), só com biblioteca padrão, par
 1. ~~Plano do GitHub (minutos de macOS para iOS entram no custo).~~ Respondida em 2026-12-07: a CI não usa macOS.
 2. Ferramenta de assinatura/distribuição local (fastlane, Gradle Play Publisher, Xcode Organizer) e quem guarda as chaves de upload (PQ-089; pergunta 4 do ADR-0036).
 3. Política de janela de deploy em prod (ex.: não implantar sexta à noite) (PQ-089).
-4. Como executar a app `org` (manual com SSO ou workflow dedicado com aprovação)?
+4. ~~Como executar a app `org`?~~ Proposta em 2026-12-12 (aguarda o ok do responsável): primeira vez manual com SSO (bootstrap e `cdk import`), depois `deploy-platform.yml` com aprovação no Environment `org`.

@@ -362,6 +362,18 @@
         "saude-e-exercicios/AvaliacaoCorporal"
       ]
     },
+    "datePicker": {
+      "descricao": "Campo de data e calendário (DS-COMP-DATEPICKER): atalhos, navegação do mês, digitação e limites.",
+      "capacidades": [
+        "CAP-SAU-PROGRESSO",
+        "CAP-SAU-OBJETIVOS"
+      ],
+      "telas": [
+        "saude-e-exercicios/Progresso",
+        "saude-e-exercicios/Objetivos",
+        "saude-e-exercicios/AvaliacaoCorporal"
+      ]
+    },
     "recipes": {
       "descricao": "Receitas (esqueleto)."
     },
@@ -375,6 +387,12 @@
       "descricao": "Navegação principal: \"Mais\", seções dos destinos e Personalizar navegação (00-compartilhado).",
       "capacidades": [
         "CAP-APP-NAV"
+      ]
+    },
+    "data": {
+      "descricao": "Dados e conexão: atualizar, puxar para atualizar e sem conexão (00-compartilhado).",
+      "capacidades": [
+        "CAP-APP-DADOS"
       ]
     }
   },
@@ -1543,6 +1561,29 @@
         "web:family"
       ]
     },
+    "family.badgeInviteFailedOne": {
+      "en-US": "1 invite failed",
+      "pt-BR": "1 convite falhou",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Selo de Família na navegação (RF-APP-NAV-006): a navegação anuncia \"Família, <texto>\"."
+    },
+    "family.badgeInviteFailedMany": {
+      "en-US": "{count} invites failed",
+      "pt-BR": "{count} convites falharam",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Selo de Família na navegação (RF-APP-NAV-006): a navegação anuncia \"Família, <texto>\"."
+    },
     "family.metaDependentGuardian": {
       "en-US": "Minor · managed by you",
       "pt-BR": "Menor de idade · gerenciado por você",
@@ -1555,6 +1596,33 @@
     "family.metaDependent": {
       "en-US": "Minor",
       "pt-BR": "Menor de idade",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.dependentViewIntro": {
+      "en-US": "The admins manage the family. You only see the members' names.",
+      "pt-BR": "Quem gerencia a família são os administradores. Você vê só os nomes dos membros.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.metaYourGuardian": {
+      "en-US": "Admin · your guardian",
+      "pt-BR": "Administrador · seu responsável",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.metaDependentLinkedSelf": {
+      "en-US": "Dependent · linked account",
+      "pt-BR": "Dependente · conta vinculada",
       "destinos": [
         "android:family",
         "ios:family",
@@ -7591,10 +7659,11 @@
       ]
     },
     "goals.performanceName": {
-      "en-US": "What to measure",
-      "pt-BR": "O que medir",
+      "en-US": "Performance name",
+      "pt-BR": "Nome do desempenho",
       "destinos": [
         "android:goals",
+        "ios:goals",
         "web:goals"
       ]
     },
@@ -7611,24 +7680,6 @@
     "goals.searchMeasure": {
       "en-US": "Search measurements",
       "pt-BR": "Buscar medida",
-      "destinos": [
-        "android:goals",
-        "ios:goals",
-        "web:goals"
-      ]
-    },
-    "goals.performanceName": {
-      "en-US": "Performance name",
-      "pt-BR": "Nome do desempenho",
-      "destinos": [
-        "android:goals",
-        "ios:goals",
-        "web:goals"
-      ]
-    },
-    "goals.performanceUnit": {
-      "en-US": "Unit",
-      "pt-BR": "Unidade",
       "destinos": [
         "android:goals",
         "ios:goals",
@@ -9343,7 +9394,8 @@
         "android:goals",
         "ios:goals",
         "web:goals"
-      ]
+      ],
+      "nota": "items de assessment.deleteBody sem estimativa."
     },
     "assessment.deleteBody": {
       "en-US": "Its {count} entries will also be removed from the history: {items}.",
@@ -9372,18 +9424,142 @@
       ],
       "nota": "items de assessment.deleteBody."
     },
-    "assessment.deleteItemsMeasures": {
-      "en-US": "the {count} measurements",
-      "pt-BR": "as {count} medidas",
+    "datePicker.choose": {
+      "en-US": "Choose date",
+      "pt-BR": "Escolher data",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.today": {
+      "en-US": "Today",
+      "pt-BR": "Hoje",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.yesterday": {
+      "en-US": "Yesterday",
+      "pt-BR": "Ontem",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.inOneMonth": {
+      "en-US": "In 1 month",
+      "pt-BR": "Em 1 mês",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.inMonths": {
+      "en-US": "In {count} months",
+      "pt-BR": "Em {count} meses",
       "parametros": [
         "count:number"
       ],
       "destinos": [
-        "android:goals",
-        "ios:goals",
+        "web:goals"
+      ]
+    },
+    "datePicker.use": {
+      "en-US": "Use {date}",
+      "pt-BR": "Usar {date}",
+      "parametros": [
+        "date"
+      ],
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.previousMonth": {
+      "en-US": "Previous month",
+      "pt-BR": "Mês anterior",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.nextMonth": {
+      "en-US": "Next month",
+      "pt-BR": "Próximo mês",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.previousYear": {
+      "en-US": "Previous year",
+      "pt-BR": "Ano anterior",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.nextYear": {
+      "en-US": "Next year",
+      "pt-BR": "Próximo ano",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.chooseMonth": {
+      "en-US": "Choose month and year",
+      "pt-BR": "Escolher mês e ano",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.typeDate": {
+      "en-US": "Type the date",
+      "pt-BR": "Digitar",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.calendar": {
+      "en-US": "Calendar",
+      "pt-BR": "Calendário",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.mask": {
+      "en-US": "mm/dd/yyyy",
+      "pt-BR": "dd/mm/aaaa",
+      "destinos": [
         "web:goals"
       ],
-      "nota": "items de assessment.deleteBody sem estimativa."
+      "nota": "Máscara de digitação da data no idioma (DS-COMP-DATEPICKER, Digitar)."
+    },
+    "datePicker.invalid": {
+      "en-US": "Enter a valid date.",
+      "pt-BR": "Informe uma data válida.",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.noteNoFuture": {
+      "en-US": "Future dates can't be chosen.",
+      "pt-BR": "Datas futuras não podem ser escolhidas.",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.noteFutureOnly": {
+      "en-US": "Only dates after today can be chosen.",
+      "pt-BR": "Só datas depois de hoje podem ser escolhidas.",
+      "destinos": [
+        "web:goals"
+      ]
+    },
+    "datePicker.dayToday": {
+      "en-US": "{day}, today",
+      "pt-BR": "{day}, hoje",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "web:goals"
+      ],
+      "nota": "Rótulo acessível do dia atual na grade: day é a data por extenso."
     },
     "recipes.skeletonBody": {
       "en-US": "The family's recipes. (skeleton)",
@@ -9696,6 +9872,72 @@
         "web:goals",
         "android:goals",
         "ios:goals"
+      ]
+    },
+    "data.refresh": {
+      "en-US": "Refresh",
+      "pt-BR": "Atualizar",
+      "nota": "Botão da TopBar a partir de expanded no web-app e ação acessível de puxar para atualizar (RN-APP-DADOS-003).",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "data.refreshing": {
+      "en-US": "Refreshing",
+      "pt-BR": "Atualizando",
+      "nota": "Rótulo acessível do indicador de atualização.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "data.refreshed": {
+      "en-US": "Updated",
+      "pt-BR": "Atualizado",
+      "nota": "Anunciado ao leitor de tela quando a atualização termina.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "data.offlineShowing": {
+      "en-US": "Offline, showing data from {time}",
+      "pt-BR": "Sem conexão, mostrando dados de {time}",
+      "parametros": [
+        "time"
+      ],
+      "nota": "Banner sem conexão com dados guardados (RN-APP-DADOS-004).",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "data.offlinePull": {
+      "en-US": "Offline. Data is from {time}",
+      "pt-BR": "Sem conexão. Os dados são de {time}",
+      "parametros": [
+        "time"
+      ],
+      "nota": "Snackbar ao puxar para atualizar sem conexão.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "data.offlineAction": {
+      "en-US": "Offline. Try again when you're online",
+      "pt-BR": "Sem conexão. Tente quando estiver online",
+      "nota": "Ação que muda dados da família tocada sem conexão (RN-APP-DADOS-005).",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
       ]
     }
   }

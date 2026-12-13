@@ -21,7 +21,8 @@ A contraparte da [auditoria de requisitos](../../10-revisoes-de-requisitos/READM
 ├── README.md                       este arquivo
 ├── .gitignore                      ignora */_local/
 ├── _ferramentas/
-│   ├── auditoria_dev.py            pre-voo | testes | capturas | registrar-captura | importar-capturas | ligar | specs | auditar | gate [--fechamento] (só biblioteca padrão)
+│   ├── auditar-prototipo.cjs       testa o gabarito antes do código: cada tela × estado × tamanho (Playwright; sobe o próprio servidor)
+│   ├── auditoria_dev.py            pronto [--carimbar] | pacote | pre-voo | testes | capturas | registrar-captura | importar-capturas | ligar | specs | auditar | gate [--fechamento] (só biblioteca padrão)
 │   ├── comparar-design.cjs         aderência de cada captura ao protótipo aprovado (Playwright)
 │   ├── capturar-web.cjs            capturas do web-app com Playwright, pelo roteiro; recusa servidor que não é desta worktree
 │   └── capturar-dispositivo.sh     captura assistida (adb, simctl): só para o que ainda não tem teste
@@ -29,6 +30,9 @@ A contraparte da [auditoria de requisitos](../../10-revisoes-de-requisitos/READM
     ├── README.md                   histórico GERADO das auditorias
     ├── config.json                 suítes do módulo (comando, pasta, requisitos da máquina, pasta de capturas), aderencia_minima, telas_por_plataforma e adiamentos
     ├── roteiro-de-captura.json     o que capturar: tela, estado, RFs, critérios, rota e passos no web, como chegar nos apps
+    ├── auditoria-prototipo.json    GERADO por auditar-prototipo.cjs: achados por tela e textos fora do catálogo
+    ├── prontidao.json              GERADO por `pronto`: o que falta para o código começar
+    ├── pacote.json                 GERADO por `pronto --carimbar`: hash de cada input e as mudanças classificadas depois
     ├── aderencia-design.json       GERADO: nota de aderência de cada captura ao protótipo
     ├── capturas.json               manifesto GERADO do que foi capturado (arquivo, plataforma, tamanho, commit, dados)
     ├── historico.json              GERADO
@@ -100,6 +104,28 @@ Todas as verificações abaixo ok (verde). Amarelo é parcial, vermelho é falta
 | Design | `aderencia-design.json` | Cada captura do RF comparada ao protótipo, com aderência ≥ `aderencia_minima` e sem divergência localizada |
 
 Veredito: `completo` (tudo ok), `adiado (DEC-NNN)` (tudo ok menos as verificações que o responsável adiou), `não iniciado` (sem registro e sem teste executado) ou `parcial`. O adiado não conta como completo nem como parcial e não bloqueia o gate.
+
+## Antes do código: o pacote de implementação (`DEC-053` a `DEC-056`)
+
+O G0 compara o app com o protótipo. Se o protótipo tem defeito, as três plataformas o descobrem uma de cada vez, cada uma com uma rodada de reaprovação. Por isso o código de um módulo só começa com o pacote fechado (`AGENTS.md`, seção 7, regras 20 a 22):
+
+```sh
+node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditar-prototipo.cjs <modulo>
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo>              # sai com 1 se falta algo
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo> --carimbar   # grava pacote.json
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pacote <modulo>              # durante o código: algum input mudou sem classe?
+```
+
+| Seção do `pronto` | O que cobra | Onde se resolve |
+|---|---|---|
+| Requisitos | RFs prontos; nenhuma tela ou fluxo anterior a uma mudança do RF; nenhuma aprovação invalidada | `/revisar-requisito`, `/sincronizar-prototipo` |
+| Protótipos | `auditoria-prototipo.json` sem bloqueio, feita sobre os protótipos atuais e nos quatro tamanhos | protótipo; achado aceito vai em `auditoria_prototipo.aceitos` com `DEC` |
+| Textos | nenhum texto visível fora do catálogo; `catalogo_destinos` declarado | catálogo de textos ou dados de exemplo |
+| Matriz | cada cenário de RF com tela citado em `criterios` de um item do roteiro (ou em `cenarios_sem_estado`); cada estado do protótipo com item (ou em `estados_sem_captura`) | `roteiro-de-captura.json`, `config.json` |
+| Dados | `_artefatos/dados-de-exemplo/<modulo>.json` com uma resposta por consulta, válida contra `codigo/contratos` | arquivo de dados; se o contrato não tem o campo que a tela mostra, é divergência |
+| Specs | geradas e verificadas | `especificacao.py gerar` |
+| Configuração | suítes, roteiro, `contrato` e a tabela `nativos` | `config.json` |
+| Divergências | nenhuma linha `aberta` ou `decidida` do módulo | `08-governanca/backlog/divergencias.md` |
 
 ## Regras
 

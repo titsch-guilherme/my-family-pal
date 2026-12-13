@@ -346,12 +346,29 @@ Propostas da [análise do vai e volta nos módulos 01 e 06](../atas-e-decisoes/2
 | **BKL-026 — Decisões dentro da spec.** O gerador põe na seção "Interface" as `DEC` que citam uma tela do RF ou a plataforma da spec | 25 | P | revisão R9 | feito no gerador; as specs ganham o bloco na próxima geração. Falta passar o registro de decisões a `aprovado` |
 | **BKL-027 — Skills e documentação com as travas novas.** `/implementar-rf`, `/auditar-desenvolvimento`, `/sincronizar-prototipo` e o README da auditoria citam pré-voo, prova de origem, `ligar` e `--fechamento` | 26 | P | revisão R10 | feito. Os itens antigos seguem com o gatilho de cada um: BKL-008, 010 e 011 na próxima reaprovação; BKL-012 e 016 depois do PR 26 |
 | **BKL-028 — Prova de origem das capturas dos apps.** Antes dos fluxos Maestro, conferir que o build instalado no emulador e no simulador é o da worktree atual (commit no `BuildConfig`/`Info.plist`, lido pelo `adb`/`simctl`) e gravar no manifesto | 27 | M | revisão L1 | proposto |
+| **BKL-029 — Pronto é um comando que passa.** `auditoria_dev.py pronto <modulo>` (RFs, auditoria do protótipo, catálogo, matriz cenário → estado → roteiro, dados de exemplo contra o contrato, specs, `nativos`, divergências) e `--carimbar` (`pacote.json`) | 28 | G | DEC-053 | feito (ferramenta); falta fechar o pacote do módulo 02 |
+| **BKL-030 — Auditoria do protótipo.** `auditar-prototipo.cjs`: cada tela em cada estado e nos quatro tamanhos; controle nativo do navegador, ícone de tamanho zero, vazamento, classe inexistente, estado que não desenha, texto fora do catálogo | 29 | M | DEC-053 | feito. Nos protótipos do 03 de antes do código, acha 7 bloqueios, entre eles os campos de data e o rádio nativo que o iOS só achou depois da r11 (DIV-066, DIV-073) |
+| **BKL-031 — Correção mecânica sem rodada e pacote congelado.** `revisao_requisitos.py recarimbar`, `auditoria_dev.py pacote`, `correcoes-mecanicas.md`; o `gate` bloqueia input alterado sem classe | 30 | M | DEC-054 | feito |
+| **BKL-032 — Exceção de aderência por regra e tabela `nativos`.** Exceção com `regra` continua valendo depois da reaprovação do protótipo; `nativos` na config decide antes do código o que é controle do sistema | 31 | P | DEC-056 | feito (ferramenta). Falta o `comparar-design.cjs` mascarar sozinho as regiões dos componentes de `nativos` |
+| **BKL-033 — Protótipos leem os dados de exemplo do módulo.** Hoje o `pronto` valida o arquivo contra o contrato e avisa quando os protótipos não usam os valores; falta o runtime dos protótipos carregar `dados-de-exemplo/<modulo>.json` e os adaptadores simulados das três plataformas serem gerados dele | 32 | G | DEC-053 | proposto |
+| **BKL-034 — Um emulador e uma porta por thread.** AVD e simulador com nome da thread, porta do `web-app` derivada da worktree, para duas threads não disputarem o mesmo aparelho (aconteceu entre o 00 e o 03) | 33 | M | análise de 2026-12-12, causa C7 | proposto |
+| **BKL-035 — Checagens entre protótipos irmãos.** A auditoria do protótipo compara o mesmo dado entre telas do módulo (mesmo alimento, mesmo total) e a lista-detalhe contra a tela avulsa | 34 | M | análise de 2026-12-12, causa C2 | proposto |
 
 Em 2026-12-11 o responsável mandou seguir com as melhorias (iteração 29). Os sete primeiros itens feitos estão no mesmo PR da análise; BKL-007, 009, 013 e 014 vieram num PR para a branch de integração do módulo 01 (iteração 30). Os que seguem propostos mexem em ferramentas que só existem na branch de integração do módulo 01 (roteiro de captura, `comparar-design.cjs`, READMEs de tela aprovados): entram depois que ela chegar à `main` (ver o [log da iteração 29](../../09-memoria-multi-sessao/logs/2026-12-11-29-melhorias-ep-22.md)).
+
+BKL-029 a BKL-035 vêm da [análise do vai e volta do módulo 03](../atas-e-decisoes/2026-12-12-vai-e-volta-modulo-03-e-pacote-de-implementacao.md), aceita pelo responsável em 2026-12-12 (`DEC-053` a `DEC-056`).
 
 BKL-018 a BKL-028 vêm da [revisão crítica do EP-22](../atas-e-decisoes/2026-12-11-revisao-critica-ep-22-e-fechamento-modulo-01.md) (coluna "Seção": recomendação R1 a R10 ou lacuna L1 da revisão). O responsável aceitou todas em 2026-12-11 (`DEC-021`), e a iteração 31 implementou as que são trava de ferramenta: o EP-22 original era quase todo texto para o agente ler, e os problemas da rodada final do módulo 01 passaram por onde não havia trava.
 
 Prioridade = ordem sugerida na análise (impacto sobre esforço). Esforço: P pequeno, M médio, G grande (sem estimativa em horas, como o resto do backlog). Depende de: nada para BKL-015 e BKL-017; BKL-002 depende de BKL-013; BKL-003 depende de BKL-007 e BKL-008; BKL-014 depende de BKL-010. Afeta: `.claude/skills`, `.claude/settings.json`, `AGENTS.md`, `10-revisoes-de-requisitos/_ferramentas`, `11-especificacoes/_ferramentas`, `06-qualidade/auditorias-de-desenvolvimento`, `05-design/telas`.
+
+## Itens de produto para módulos aprovados
+
+Capacidades futuras pedidas numa revisão de outro módulo, para um módulo já aprovado. Ficam aqui até entrar numa rodada do módulo dono, onde viram `BL-` da capacidade ou RF.
+
+| ID | Capacidade futura | Módulo dono | Origem | Estado |
+|---|---|---|---|---|
+| BL-IDF-LIC-01 | **Área de licenças** no app: licenças de código aberto e atribuições de dados (Open Food Facts sob a ODbL, USDA FoodData Central) | `01-identidade-e-familia` | Revisão r01 do 02 (2026-12-12), feedback do ADR-0046 | proposto; precisa estar pronta antes de o catálogo com Open Food Facts ir para produção |
 
 ## Fases 1 e 2 (ainda sem backlog)
 

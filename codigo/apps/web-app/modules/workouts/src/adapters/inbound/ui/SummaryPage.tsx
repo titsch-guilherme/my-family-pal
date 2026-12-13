@@ -19,7 +19,7 @@ import { LoadError, Loading, withMember } from './SessionPages.tsx';
 import { useSessionData } from './session-state.ts';
 import { t } from './texts.ts';
 
-const EXERCISES_SHOWN = 3;
+const EXERCISES_SHOWN = 4;
 
 export function SummaryPage() {
   const { state, setSession, retry } = useSessionData();
