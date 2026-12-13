@@ -239,6 +239,7 @@ Depende de: EP-04, EP-05. Bloqueado por: região/inferência do Bedrock, modelo 
 | Redação de PII/saúde na telemetria; retenção e amostragem | ADR-0014, RNF-OBS-003, RNF-OBS-008 |
 | Monitoramento de apps (Firebase Crashlytics) e web (CloudWatch RUM) | ADR-0012, RNF-OBS-006 |
 | Feature toggles (AppConfig e Remote Config, OpenFeature) | ADR-0013, RNF-MANUT-009 |
+| Visibilidade dos módulos do web-app por ambiente controlada pelo AWS AppConfig, no lugar da lista `webApp.hiddenModules` do CDK, que hoje esconde no build alimentação, receitas, cardápio e assistente em prod. Pronto quando ligar ou desligar um módulo num ambiente for uma mudança de configuração no AppConfig, sem novo deploy do web-app, e o shell continuar sem mostrar destino nem seção de módulo desligado (RN-APP-NAV-002) | ADR-0013, ADR-0051 (decisão 6), DEC-167; pedido do responsável em 2026-12-13 |
 | Sintéticos de fumaça, SLOs, canal de alerta, runbooks | RNF-DISP-001, `07-devops/operacao` |
 
 Depende de: EP-02. Bloqueado por: canal de alerta/plantão, Firebase Analytics e consentimento, projetos Firebase.

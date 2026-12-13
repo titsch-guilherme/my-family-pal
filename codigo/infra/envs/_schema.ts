@@ -40,6 +40,12 @@ export interface EnvConfig {
     readonly webApp: boolean;
   };
   /**
+   * Web-app modules left out of this environment (ADR-0051 decision 6: a module whose service is not deployed does not
+   * show). A hidden module is not in `config.json` `remotes`, so the shell shows neither its destination nor its
+   * section (RN-APP-NAV-002), and its files are not published. Remove an id once its service is up in the environment.
+   */
+  readonly webApp?: { readonly hiddenModules: readonly WebAppModule[] };
+  /**
    * Apex zone of `mfp-shared` where prod writes its records (ADR-0003: prod lives on the apex) through the role
    * `mfp-dns-prod-writer`. The account id comes from `MFP_AWS_ACCOUNT_SHARED`.
    */
@@ -62,6 +68,14 @@ export interface EnvConfig {
   };
 }
 
+/** Remotes of the web-app, the same ids as MODULE_IDS of @mfp/web-navigation. */
+export const WEB_APP_MODULES = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'] as const;
+export type WebAppModule = (typeof WEB_APP_MODULES)[number];
+
+/** Modules of the web-app this environment publishes and lists in `config.json`. */
+export const launchedWebAppModules = (config: EnvConfig): readonly WebAppModule[] =>
+  WEB_APP_MODULES.filter((id) => !(config.webApp?.hiddenModules ?? []).includes(id));
+
 export const validate = (config: EnvConfig): EnvConfig => {
   if (config.region !== 'us-east-1') throw new Error('Only us-east-1 is allowed (ADR-0002).');
   if (!/^\d{12}$/.test(config.account)) throw new Error(`AWS account of ${config.name} missing: set MFP_AWS_ACCOUNT_${config.name.toUpperCase()}.`);
@@ -79,6 +93,13 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (config.name === 'prod' && !config.observability.dataProtection) throw new Error('prod keeps the log data protection policy (ADR-0014).');
   if (config.name === 'prod' && (!config.apexZone || !/^arn:aws:iam::\d{12}:role\//.test(config.apexZone.writerRoleArn))) {
     throw new Error('prod writes in the apex zone of mfp-shared: set MFP_AWS_ACCOUNT_SHARED.');
+  }
+  const hidden = config.webApp?.hiddenModules ?? [];
+  const unknown = hidden.filter((id) => !(WEB_APP_MODULES as readonly string[]).includes(id));
+  if (unknown.length) throw new Error(`Unknown web-app modules in webApp.hiddenModules: ${unknown.join(', ')}.`);
+  // The shell needs a session and a family to be usable at all.
+  if (hidden.some((id) => id === 'account' || id === 'family' || id === 'home')) {
+    throw new Error('account, family and home cannot be hidden: the web-app needs them.');
   }
   return config;
 };

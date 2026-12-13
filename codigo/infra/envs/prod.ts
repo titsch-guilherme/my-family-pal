@@ -31,6 +31,8 @@ export const prod: EnvConfig = {
   // Landing and web-app (my-family-pal.com/app), on the apex, from Amplify while CloudFront is blocked; deployed by
   // deploy-prod with the owner's approval (landing approved 2026-12-13, web-app DEC-166). Any Google account can sign in.
   preview: { inPipeline: true, webApp: true },
+  // No service in prod yet (ADR-0051 decision 6, DEC-167): out of the web-app until theirs is deployed here.
+  webApp: { hiddenModules: ['foods', 'recipes', 'menu', 'assistant'] },
   apexZone: {
     name: 'my-family-pal.com',
     writerRoleArn: `arn:aws:iam::${process.env.MFP_AWS_ACCOUNT_SHARED ?? ''}:role/mfp-dns-prod-writer`,
