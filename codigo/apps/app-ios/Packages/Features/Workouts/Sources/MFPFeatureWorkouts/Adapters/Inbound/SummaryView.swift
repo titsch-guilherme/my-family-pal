@@ -139,13 +139,15 @@ public struct SummaryView: View {
     }
 
     private func exercises(_ s: WorkoutSession, _ sum: SessionSummary) -> some View {
-        let shown = showAll ? sum.exercises : Array(sum.exercises.prefix(3))
+        // Os quatro primeiros, na ordem do treino; o resto atrás de "Ver os outros N exercícios" (r12).
+        let shown = showAll ? sum.exercises : Array(sum.exercises.prefix(4))
         return VStack(alignment: .leading, spacing: 10) {
-            // O título conta os exercícios do treino; a lista traz só os que têm série feita (RN-SAU-EXECUCAO-008).
-            Text(Fmt.exercises(s.exercises.count)).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+            // A lista traz só os que têm série feita (RN-SAU-EXECUCAO-008) e o título conta os da lista (r12, `incompleto`:
+            // "6 exercícios").
+            Text(Fmt.exercises(sum.exercises.count)).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
             ForEach(Array(shown.enumerated()), id: \.offset) { _, row in exerciseCard(row) }
-            if !showAll && sum.exercises.count > 3 {
-                Button(T.summaryViewOthers(sum.exercises.count - 3)) { showAll = true }.buttonStyle(.mfp(.text, fullWidth: false))
+            if !showAll && sum.exercises.count > 4 {
+                Button(T.summaryViewOthers(sum.exercises.count - 4)) { showAll = true }.buttonStyle(.mfp(.text, fullWidth: false))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -169,16 +171,17 @@ public struct SummaryView: View {
                     .padding(.top, 12).padding(.bottom, 4)
             }
             VStack(spacing: 0) {
-                HStack {
-                    Text(T.healthColSet).frame(width: 64, alignment: .leading)
+                HStack(spacing: 0) {
+                    // Colunas fixas como o SetRow (DIV-069): Série 44, 1RM 112, carga × repetições com o resto.
+                    Text(T.healthColSet).frame(width: 44, alignment: .leading)
                     Text(T.summaryColWeightReps).frame(maxWidth: .infinity, alignment: .leading)
-                    Text(T.summaryCol1rm)
+                    Text(T.summaryCol1rm).frame(width: 112, alignment: .trailing)
                 }
                 .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
                 .mfpLineHeight(1.3, size: 12).padding(.vertical, 4)  // .rs-sets th: 500 12/1.3, 4 de respiro
                 ForEach(Array(row.rows.enumerated()), id: \.offset) { i, r in
-                    HStack {
-                        Text("\(i + 1)").frame(width: 64, alignment: .leading)
+                    HStack(spacing: 0) {
+                        Text("\(i + 1)").frame(width: 44, alignment: .leading)
                         HStack(spacing: 6) {
                             Text(value(r.set.value, e.exercise))
                             if r.set.record {
@@ -188,10 +191,11 @@ public struct SummaryView: View {
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        Text(oneRm(r, e.exercise))
+                        Text(oneRm(r, e.exercise)).frame(width: 112, alignment: .trailing)
                     }
                     .font(MfpFont.sans(14, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                    .mfpLineHeight(1.3, size: 14).padding(.vertical, 6)  // .rs-sets td: 14/1.3, 6 de respiro
+                    // .rs-sets td: 14/1.3, 6 de respiro, mais o 1 da borda de cima (a sobreposição não ocupa lugar).
+                    .mfpLineHeight(1.3, size: 14).padding(.top, 7).padding(.bottom, 6)
                     .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
                 }
             }

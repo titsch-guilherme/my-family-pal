@@ -342,6 +342,8 @@ import UIKit
             s.exercises[4].skipped = true
             for i in s.exercises[4].sets.indices { s.exercises[4].sets[i].done = false }
             _ = SessionRules.logSet(&s, exercise: 5, set: 0, value: LoggedSet(loadKg: 25, reps: 12), at: w.clock.now)
+            // A primeira rodada do superset fechou: o Tríceps corda também tem 1 de 3 (lista lateral da r12).
+            _ = SessionRules.logSet(&s, exercise: 6, set: 0, value: LoggedSet(loadKg: 20, reps: 12), at: w.clock.now)
             s.currentIndex = 5
             s.rest = nil
             f.session = s
@@ -437,6 +439,7 @@ import UIKit
                     var v = s.exercises[e].sets[i].value
                     if e == 0 { v = LoggedSet(reps: [6, 5, 7][i]) }
                     if e == 1 { v = LoggedSet(loadKg: 50, reps: [10, 10, 9][i]) }
+                    if e == 2 { v = LoggedSet(loadKg: 22, reps: 10) }  // r12: 22 kg × 10 nas três, 1RM 29 kg
                     if e == 3 { v = LoggedSet(loadKg: 14, reps: [14, 12, 12][i]) }
                     _ = SessionRules.logSet(&s, exercise: e, set: i, value: v, at: w.clock.now)
                 }

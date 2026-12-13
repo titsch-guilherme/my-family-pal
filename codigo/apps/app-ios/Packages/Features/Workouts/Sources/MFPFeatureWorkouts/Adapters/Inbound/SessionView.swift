@@ -62,17 +62,19 @@ public struct SessionView: View {
             }
             ScrollView {
                 if wide {
-                    // `.ex-wrap`: a coluna principal já tem o respiro de 16 pt; a lista do treino encosta na borda.
+                    // `.ex-wrap`: a coluna principal já tem o respiro de 16 pt; a lista do treino fica a 24 pt da borda
+                    // direita (DIV-071, r12), na largura toda da área de conteúdo.
                     HStack(alignment: .top, spacing: MfpSpace.s6) {
                         main(s)
                         // Treino livre ainda vazio: a coluna da lista fica vazia (protótipo `livre`, r11).
                         if s.exercises.isEmpty { Color.clear.frame(width: 360, height: 1) } else { side(s).frame(width: 360) }
                     }
+                    .padding(.trailing, MfpSpace.s6)
                 } else {
                     main(s)
                 }
             }
-            .frame(maxWidth: wide ? 1100 : 720)
+            .frame(maxWidth: wide ? .infinity : 720)
             .frame(maxWidth: .infinity)
             bottom(s, regular: regular)
         }
@@ -254,7 +256,7 @@ public struct SessionView: View {
                         Text(e.exercise.name(Fmt.language)).font(MfpFont.sans(14, .subheadline, on ? .bold : .medium))
                             .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textPrimary)
                         Spacer(minLength: MfpSpace.s2)
-                        Text(T.sessionSetsDone(e.doneCount, e.sets.count)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                        Text(e.skipped ? T.sessionSideSkipped : T.sessionSetsDone(e.doneCount, e.sets.count)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                     }
                     .padding(.vertical, 8).padding(.horizontal, 10)
                     .background(on ? MfpColor.actionSecondaryBg : .clear, in: .rect(cornerRadius: MfpRadius.md))
@@ -266,7 +268,8 @@ public struct SessionView: View {
         // `.ex-side`: borda de 1 pt e `--mfp-radius-xl` (20 px no CSS dos protótipos).
         .background(MfpColor.bgSurface, in: .rect(cornerRadius: 20))
         .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(MfpColor.borderDefault, lineWidth: 1))
-        .padding(.top, MfpSpace.s2)
+        // 16 pt acima da lista (margin-top do `.ex-side`, r12), além dos 8 do topo da coluna.
+        .padding(.top, MfpSpace.s2 + MfpSpace.s4)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(T.sessionExercises)
     }
