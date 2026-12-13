@@ -4,7 +4,8 @@ import SwiftUI
 /// Composição do módulo: o app chama `makeRootView(section:sectionNav:onDepthChange:)` e injeta as portas.
 public struct GoalsModule: Sendable {
     public let useCases: GoalsUseCases
-    public init(gateway: any GoalsGateway = FakeGoalsGateway()) { self.useCases = GoalsUseCases(gateway: gateway) }
+    /// No default gateway: the app picks HTTP or the fake explicitly (the fake only with `MFPUseFakes`, DEC-082).
+    public init(gateway: any GoalsGateway) { self.useCases = GoalsUseCases(gateway: gateway) }
 
     /// Serviço em memória com os dados dos protótipos (dev sem back-end, E2E).
     public static func fake(viewer: String = FakeGoalsGateway.guilherme) -> GoalsModule { GoalsModule(gateway: FakeGoalsGateway(viewer: viewer)) }

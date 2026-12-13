@@ -26,8 +26,10 @@ public actor FakeGoalsGateway: GoalsGateway {
 
     public var members: [HealthMember]
     public var viewerId: String
-    /// Guilherme é o responsável pelo Theo; Marina não é.
-    public var guardianships: [String: [String]] = [guilherme: [theo]]
+    /// What the family service reports as `guardianOf`. DIV-015: every active adult is a guardian, so Marina is too.
+    public var guardianships: [String: [String]] = [guilherme: [theo], marina: [theo]]
+    /// Health profiles of the adults (RN-SAU-PROGRESSO-011): empty in the seed (RF-SAU-PROGRESSO-008 C02).
+    public var profiles: [String: HealthProfile] = [:]
     public var goals: [Goal] = []
     public var entries: [ProgressEntry] = []
     public var assessments: [BodyAssessment] = []
@@ -45,7 +47,7 @@ public actor FakeGoalsGateway: GoalsGateway {
         members = [
             HealthMember(memberId: Self.guilherme, displayName: "Guilherme", kind: .adult),
             HealthMember(memberId: Self.marina, displayName: "Marina", kind: .adult),
-            HealthMember(memberId: Self.theo, displayName: "Theo", kind: .dependent, hasLinkedAccount: true, sex: .male, birthDate: Day(2014, 5, 20)),
+            HealthMember(memberId: Self.theo, displayName: "Theo", kind: .dependent, hasLinkedAccount: true),
         ]
         var data = SeedData()
         Self.seed(seed, into: &data)
@@ -283,11 +285,48 @@ public actor FakeGoalsGateway: GoalsGateway {
         recompute()
     }
 
+    // MARK: Perfil de saúde
+
+    /// Profile of an adult the viewer can see; dependents have none (`dependent-no-health-profile`).
+    private func profileMember(_ memberId: String) throws -> HealthMember {
+        let m = try member(memberId)
+        guard HealthAccess.canView(viewerValue(), m) else { throw GoalsError.forbidden }
+        guard m.kind == .adult else { throw GoalsError.dependentNoHealthProfile }
+        return m
+    }
+
+    public func healthProfile(_ familyId: String, memberId: String) async throws -> HealthProfile {
+        _ = try profileMember(memberId)
+        return profiles[memberId] ?? HealthProfile(memberId: memberId)
+    }
+
+    public func updateHealthProfile(_ familyId: String, memberId: String, _ change: HealthProfileChange) async throws {
+        _ = try profileMember(memberId)
+        if case .some(.some(let b)) = change.birthDate, b > todayValue { throw GoalsError.futureDate }
+        var p = (profiles[memberId] ?? HealthProfile(memberId: memberId)).applying(change)
+        p.updatedAt = now()
+        profiles[memberId] = p
+    }
+
     // MARK: Avaliação corporal
 
     public func recordAssessment(_ familyId: String, _ draft: AssessmentDraft) async throws -> AssessmentRecorded {
         try requireManage(draft.memberId)
         guard AssessmentRules.issues(draft, catalog: catalog, today: todayValue).isEmpty else { throw GoalsError(.validation, "assessment-invalid") }
+        let target = try member(draft.memberId)
+        let skinfoldAdult = AssessmentRules.asksHealthProfile(draft, member: target)
+        // estimateInputs {sex, birthDate}: adult only on the assessment date, saved in the profile in the same "transaction".
+        if skinfoldAdult, let inputs = draft.estimateInputs {
+            if inputs.birthDate > todayValue { throw GoalsError.futureDate }
+            if AssessmentRules.isUnderage(inputs.birthDate, on: draft.date) { throw GoalsError.estimateAdultOnly }
+            var p = (profiles[draft.memberId] ?? HealthProfile(memberId: draft.memberId))
+                .applying(HealthProfileChange(sex: .some(inputs.sex), birthDate: .some(inputs.birthDate)))
+            p.updatedAt = now()
+            profiles[draft.memberId] = p
+        }
+        var used = draft
+        if draft.estimateInputs == nil { used.sex = nil; used.birthDate = nil }
+        let profile = profiles[draft.memberId]
         let id = nextId("a")
         let order = (draft.protocolId.flatMap { catalog.protocol($0)?.measures } ?? []) + catalog.measures.map(\.id)
         var ids: [String] = []
@@ -299,7 +338,7 @@ public actor FakeGoalsGateway: GoalsGateway {
                                          createdBy: viewerId, createdAt: now()))
             ids.append(eid)
         }
-        let fat = AssessmentRules.estimate(draft, member: try member(draft.memberId), catalog: catalog, today: todayValue)
+        let fat = AssessmentRules.estimate(used, member: target, profile: profile, catalog: catalog)
         if let fat {
             let eid = nextId("e")
             entries.append(ProgressEntry(entryId: eid, memberId: draft.memberId, measure: .bodyFat, value: fat, unit: "%", date: draft.date,
@@ -310,7 +349,8 @@ public actor FakeGoalsGateway: GoalsGateway {
         assessments.append(a)
         recompute()
         let measures = entries.filter { $0.assessmentId == id }.map(\.measure)
-        return AssessmentRecorded(a, reachedGoalIds: reached(draft.memberId, measures))
+        return AssessmentRecorded(a, reachedGoalIds: reached(draft.memberId, measures),
+                                  missingProfile: AssessmentRules.missingProfile(used, member: target, profile: profile))
     }
 
     public func deleteAssessment(_ familyId: String, assessmentId: String) async throws {

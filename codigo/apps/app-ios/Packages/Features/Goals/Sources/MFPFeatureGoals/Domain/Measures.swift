@@ -122,11 +122,18 @@ public struct AssessmentDraft: Equatable, Sendable {
     public var protocolId: String?
     public var date: Day
     public var values: [String: Double]
-    /// Sexo e idade só para a conta (RF-SAU-PROGRESSO-008 C02), quando o perfil não tem.
+    /// Sex and date of birth checked or entered on the "Before calculating" step (RF-SAU-PROGRESSO-008 C02/C03). When
+    /// both are present they go as `estimateInputs` and the service saves them in the health profile.
     public var sex: Sex?
-    public var ageYears: Int?
-    public init(memberId: String, protocolId: String?, date: Day, values: [String: Double], sex: Sex? = nil, ageYears: Int? = nil) {
-        self.memberId = memberId; self.protocolId = protocolId; self.date = date; self.values = values; self.sex = sex; self.ageYears = ageYears
+    public var birthDate: Day?
+    public init(memberId: String, protocolId: String?, date: Day, values: [String: Double], sex: Sex? = nil, birthDate: Day? = nil) {
+        self.memberId = memberId; self.protocolId = protocolId; self.date = date; self.values = values; self.sex = sex; self.birthDate = birthDate
+    }
+
+    /// `estimateInputs` of the command: only with both fields (the contract requires the pair).
+    public var estimateInputs: (sex: Sex, birthDate: Day)? {
+        guard let sex, let birthDate else { return nil }
+        return (sex, birthDate)
     }
 }
 
@@ -160,17 +167,38 @@ public enum AssessmentRules {
         return out
     }
 
-    /// Pede sexo e idade antes de salvar (C02): protocolo de dobras, adulto, perfil sem os dois e ainda não informados.
-    public static func needsEstimateInputs(_ draft: AssessmentDraft, member: HealthMember) -> Bool {
-        guard draft.protocolId.map({ $0.hasPrefix("jackson-pollock") }) == true, member.kind == .adult else { return false }
-        return (member.sex ?? draft.sex) == nil || (member.birthDate == nil && draft.ageYears == nil)
+    /// Adult age for the formulas (RN-SAU-PROGRESSO-010).
+    public static let adultAge = 18
+
+    /// Skinfold protocol (3 or 7 sites) of an adult: the app shows the "Before calculating" step with the health profile
+    /// (RF-SAU-PROGRESSO-008 C02/C03). Dependents never get it.
+    public static func asksHealthProfile(_ draft: AssessmentDraft, member: HealthMember) -> Bool {
+        draft.protocolId.map { $0.hasPrefix("jackson-pollock") } == true && member.kind == .adult
     }
 
-    /// Gordura estimada da avaliação, ou `nil` (dependente, avaliação sem dobras, sem sexo ou idade; RN-SAU-PROGRESSO-010).
-    public static func estimate(_ draft: AssessmentDraft, member: HealthMember, catalog: MeasureCatalog, today: Day) -> Double? {
+    /// Date of birth that gives less than 18 years on the assessment date (B10; service: `estimate-adult-only`).
+    public static func isUnderage(_ birthDate: Day, on date: Day) -> Bool { birthDate.years(until: date) < adultAge }
+
+    /// Sex and date of birth used by the formula: what the step sent, else the stored profile.
+    public static func inputs(_ draft: AssessmentDraft, profile: HealthProfile?) -> (sex: Sex?, birthDate: Day?) {
+        (draft.sex ?? profile?.sex, draft.birthDate ?? profile?.birthDate)
+    }
+
+    /// Profile fields still missing for the estimate (`missingProfile` of the result), in contract order.
+    public static func missingProfile(_ draft: AssessmentDraft, member: HealthMember, profile: HealthProfile?) -> [String] {
+        guard asksHealthProfile(draft, member: member) else { return [] }
+        let i = inputs(draft, profile: profile)
+        return (i.sex == nil ? ["sex"] : []) + (i.birthDate == nil ? ["birthDate"] : [])
+    }
+
+    /// Gordura estimada da avaliação, ou `nil` (dependente, avaliação sem dobras, sem sexo ou data de nascimento, menor de
+    /// 18 na data da avaliação; RN-SAU-PROGRESSO-010).
+    public static func estimate(_ draft: AssessmentDraft, member: HealthMember, profile: HealthProfile?, catalog: MeasureCatalog) -> Double? {
         guard member.kind == .adult, let pid = draft.protocolId, let p = catalog.protocol(pid), p.isSkinfold else { return nil }
-        guard let sex = member.sex ?? draft.sex else { return nil }
-        guard let age = member.birthDate.map({ $0.years(until: today) }) ?? draft.ageYears, age >= 18 else { return nil }
+        let i = inputs(draft, profile: profile)
+        guard let sex = i.sex, let birth = i.birthDate else { return nil }
+        let age = birth.years(until: draft.date)
+        guard age >= adultAge else { return nil }
         let values = p.measures.compactMap { draft.values[$0] }
         guard values.count == p.measures.count else { return nil }
         return BodyFat.estimate(protocolId: pid, sex: sex, age: age, sum: values.reduce(0, +))

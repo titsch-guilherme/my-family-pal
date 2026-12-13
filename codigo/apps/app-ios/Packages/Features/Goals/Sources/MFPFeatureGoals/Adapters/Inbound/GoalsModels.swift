@@ -390,8 +390,11 @@ public final class AssessmentModel: GoalsActionModel {
     public var freeMeasures: [String] = []
     public var texts: [String: String] = [:]
     public var date: Day = Day(2000, 1, 1)
+    /// "Before calculating" step: sex and date of birth, filled from the health profile (C03) or entered (C02).
     public var sex: Sex?
-    public var ageText = ""
+    public var birthDate: Day?
+    /// Health profile of the adult, fetched when a skinfold protocol is chosen (`nil`: dependent, or not loaded).
+    public private(set) var profile: HealthProfile?
     public var showMore = false
     public private(set) var saved: BodyAssessment?
 
@@ -410,7 +413,7 @@ public final class AssessmentModel: GoalsActionModel {
     public var protocolId: String? {
         guard let c = choice, c != Self.free else { return nil }
         if c == MeasureCatalog.jp3Male || c == MeasureCatalog.jp3Female {
-            let s = data?.member.sex ?? sex ?? .male
+            let s = profile?.sex ?? .male
             return s == .female ? MeasureCatalog.jp3Female : MeasureCatalog.jp3Male
         }
         return c
@@ -428,7 +431,9 @@ public final class AssessmentModel: GoalsActionModel {
     }
 
     public var draft: AssessmentDraft {
-        AssessmentDraft(memberId: data?.member.memberId ?? "", protocolId: protocolId, date: date, values: values, sex: sex, ageYears: Int(ageText))
+        let d = AssessmentDraft(memberId: data?.member.memberId ?? "", protocolId: protocolId, date: date, values: values)
+        guard let m = data?.member, AssessmentRules.asksHealthProfile(d, member: m) else { return d }
+        return AssessmentDraft(memberId: d.memberId, protocolId: d.protocolId, date: d.date, values: d.values, sex: sex, birthDate: birthDate)
     }
 
     /// Problema de cada medida com texto (vazias não são erro até salvar).
@@ -441,10 +446,33 @@ public final class AssessmentModel: GoalsActionModel {
 
     public var issues: [AssessmentIssue] { data.map { AssessmentRules.issues(draft, catalog: catalog, today: $0.today) } ?? [.empty] }
     public var canSave: Bool { issues.isEmpty }
-    public var needsProfile: Bool { data.map { AssessmentRules.needsEstimateInputs(draft, member: $0.member) } ?? false }
-    public var profileValid: Bool { sex != nil && (Int(ageText).map { (18...120).contains($0) } ?? false) }
+    /// Adult skinfold assessment: the "Before calculating" step always shows (C02/C03); dependents skip it.
+    public var needsProfile: Bool { data.map { AssessmentRules.asksHealthProfile(draft, member: $0.member) } ?? false }
 
-    public func chooseProtocol() { if choice != nil { step = .values } }
+    public enum ProfileIssue: Equatable, Sendable { case futureBirthDate, underage }
+    /// B10: a date of birth under 18 on the assessment date is refused on the screen (and a future one).
+    public var profileIssue: ProfileIssue? {
+        guard let b = birthDate else { return nil }
+        if let today = data?.today, b > today { return .futureBirthDate }
+        return AssessmentRules.isUnderage(b, on: date) ? .underage : nil
+    }
+    /// Nothing entered is allowed too: the skinfolds are saved without the estimate (C02).
+    public var profileValid: Bool { profileIssue == nil }
+
+    /// Goes to the values; for a skinfold protocol of an adult, first fetches the health profile (DEC-082 item 4).
+    public func chooseProtocol() async {
+        guard let c = choice else { return }
+        if c.hasPrefix("jackson-pollock"), data?.member.kind == .adult { await loadProfile() }
+        step = .values
+    }
+
+    /// QRY-GetHealthProfile: fills sex and date of birth for the step (to check or change). A failure leaves them empty.
+    public func loadProfile() async {
+        guard let d = data, let p = try? await useCases.healthProfile(d) else { return }
+        profile = p
+        if sex == nil { sex = p.sex }
+        if birthDate == nil { birthDate = p.birthDate }
+    }
 
     /// Só faltam medidas do protocolo (RF-SAU-PROGRESSO-007 C04): dá para salvar o que foi preenchido como avaliação livre.
     public var onlyMissing: Bool {
@@ -466,7 +494,8 @@ public final class AssessmentModel: GoalsActionModel {
     }
 
     public func save() async -> Bool {
-        let a = await act { try await useCases.recordAssessment($0, draft) }
+        let profile = self.profile
+        let a = await act { try await useCases.recordAssessment($0, draft, profile: profile) }
         if let a { saved = a.assessment; step = .result }
         return a != nil
     }
