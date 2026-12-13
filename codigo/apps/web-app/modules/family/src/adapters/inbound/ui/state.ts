@@ -3,7 +3,7 @@
 
 import { useSnackbar } from '@mfp/ui';
 import { isHttpError } from '@mfp/web-networking';
-import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query';
 import { useCallback, useEffect, useState } from 'react';
 import { InvalidNameError } from '../../../application/family-use-cases.ts';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
@@ -58,7 +58,7 @@ export function useMembers(familyId: string | undefined) {
     queryKey: familyKeys.members(familyId ?? ''),
     queryFn: ({ signal }) => queries.members(familyId as string, { signal }),
     enabled: !!familyId,
-    staleTime: FRESH,
+    staleTime: heldFresh,
   });
   const { data, dataUpdatedAt } = result;
   useEffect(() => {
@@ -86,7 +86,7 @@ export function useMemberProfile(familyId: string | undefined, memberId: string)
     queryFn: ({ signal }) => queries.memberProfile(familyId as string, memberId, { signal }),
     enabled: !!familyId,
     retry: false,
-    staleTime: FRESH,
+    staleTime: heldFresh,
   });
   const { data, dataUpdatedAt } = result;
   useEffect(() => {
@@ -100,6 +100,20 @@ export function useMemberProfile(familyId: string | undefined, memberId: string)
  * adult may have changed roles or names since (manual test of 2026-12-13, B9).
  */
 const FRESH = 0;
+
+/**
+ * Queries an optimistic write just filled, and until when they stay fresh. With `FRESH` (0), a screen mount or a window
+ * focus inside the settle window refetched the lagging projection and brought the old name back over the optimistic
+ * write (B4 undone by B9); the settle refetch of `useAction` invalidates them, so it still runs.
+ */
+const held = new WeakMap<object, number>();
+
+const heldFresh = (query: object): number => Math.max((held.get(query) ?? 0) - Date.now(), FRESH);
+
+const holdFresh = (client: QueryClient, queryKey: QueryKey): void => {
+  const query = client.getQueryCache().find({ queryKey, exact: true });
+  if (query) held.set(query, Date.now() + SETTLE_DELAYS_MS[SETTLE_DELAYS_MS.length - 1]!);
+};
 
 /**
  * A profile just read is newer than the cached member list: the list takes its role, name and status. When it is the
@@ -218,4 +232,6 @@ export const writeMemberName = (client: QueryClient, familyId: string, memberId:
   client.setQueryData<ReadonlyArray<MemberItem>>(familyKeys.members(familyId), (old) =>
     old ? old.map((m) => (m.memberId === memberId ? { ...m, displayName } : m)) : old,
   );
+  holdFresh(client, familyKeys.profile(familyId, memberId));
+  holdFresh(client, familyKeys.members(familyId));
 };

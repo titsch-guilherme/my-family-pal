@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { focusManager } from '@tanstack/react-query';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { button, dialog, member, renderFamily } from './harness.tsx';
 
@@ -133,6 +134,23 @@ describe('RF-IDF-MEMBRO-009 Editar nome de exibição', () => {
     expect(screen.queryByText('Guilherme (você)')).toBeNull();
     fireEvent.click(await button('Editar nome'));
     expect((await screen.findByLabelText<HTMLInputElement>('Nome')).value).toBe('Gui');
+  });
+
+  it('[RF-IDF-MEMBRO-009] C01 o nome novo não volta ao antigo quando a tela relê a projeção atrasada', async () => {
+    // The family queries have no fresh time (B9): a window focus or a screen mount right after the rename refetched
+    // the lagging projection and brought the old name back over the optimistic write.
+    await renderFamily('/family/members/m-guilherme', { gateway: { updateMemberProfile: async () => undefined } });
+    fireEvent.click(await button('Editar nome'));
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: 'Gui' } });
+    fireEvent.click(await button('Salvar'));
+    await waitFor(() => expect(screen.getAllByText('Gui (você)').length).toBeGreaterThanOrEqual(2));
+    act(() => {
+      focusManager.setFocused(false);
+      focusManager.setFocused(true);
+    });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(screen.queryByText('Guilherme (você)')).toBeNull();
+    act(() => focusManager.setFocused(undefined));
   });
 });
 
