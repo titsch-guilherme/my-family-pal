@@ -4,7 +4,7 @@ export class ConfigError extends Error {
   readonly issues: readonly string[];
 
   constructor(issues: readonly string[]) {
-    super(`config.json inválido: ${issues.join('; ')}`);
+    super(`invalid config.json: ${issues.join('; ')}`);
     this.name = 'ConfigError';
     this.issues = issues;
   }
@@ -14,7 +14,7 @@ type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isLocalHost = (url: URL) => ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
 
-/** `''`, caminho absoluto (`/x`) ou URL http(s). Em prod, só `''`, caminho ou https. */
+/** `''`, absolute path (`/x`) or http(s) URL. In prod, only `''`, a path or https. */
 function checkBaseUrl(value: unknown, field: string, prod: boolean, issues: string[]): string {
   if (typeof value !== 'string') {
     issues.push(`${field} deve ser string`);
@@ -24,21 +24,21 @@ function checkBaseUrl(value: unknown, field: string, prod: boolean, issues: stri
   try {
     const url = new URL(value);
     if (url.protocol !== 'https:' && !(url.protocol === 'http:' && !prod && isLocalHost(url))) {
-      issues.push(`${field} deve usar https (http só em localhost fora de prod)`);
+      issues.push(`${field} must use https (http only on localhost outside prod)`);
     }
   } catch {
-    issues.push(`${field} não é URL válida`);
+    issues.push(`${field} is not a valid URL`);
   }
   return value;
 }
 
-/** Valida e normaliza o objeto lido do config.json. Lança `ConfigError` com todos os problemas. */
+/** Validates and normalizes the object read from config.json. Throws `ConfigError` with all the problems. */
 export function parseRuntimeConfig(input: unknown): RuntimeConfig {
   const issues: string[] = [];
   if (!isObj(input)) throw new ConfigError(['raiz deve ser objeto']);
 
   const environment = input['environment'];
-  if (typeof environment !== 'string' || !/^[a-z][a-z0-9-]*$/.test(environment)) issues.push('environment inválido');
+  if (typeof environment !== 'string' || !/^[a-z][a-z0-9-]*$/.test(environment)) issues.push('invalid environment');
   const env = typeof environment === 'string' ? environment : '';
   const prod = env === 'prod';
 
@@ -52,9 +52,9 @@ export function parseRuntimeConfig(input: unknown): RuntimeConfig {
   if (!isObj(rawRemotes)) issues.push('remotes deve ser objeto');
   else
     for (const [id, url] of Object.entries(rawRemotes)) {
-      if (!/^[a-z][a-z0-9-]*$/.test(id)) issues.push(`remotes: id "${id}" inválido`);
+      if (!/^[a-z][a-z0-9-]*$/.test(id)) issues.push(`remotes: invalid id "${id}"`);
       if (typeof url !== 'string' || !/\.(json|js)(\?.*)?$/.test(url)) {
-        issues.push(`remotes.${id} deve apontar para mf-manifest.json (ou remoteEntry.js)`);
+        issues.push(`remotes.${id} must point to mf-manifest.json (or remoteEntry.js)`);
         continue;
       }
       checkBaseUrl(url, `remotes.${id}`, prod, issues);
@@ -67,7 +67,7 @@ export function parseRuntimeConfig(input: unknown): RuntimeConfig {
   else
     for (const [key, value] of Object.entries(rawFlags)) {
       if (typeof value === 'boolean' || typeof value === 'number' || typeof value === 'string') flags[key] = value;
-      else issues.push(`flags.${key} deve ser boolean, number ou string`);
+      else issues.push(`flags.${key} must be boolean, number or string`);
     }
 
   const telemetry = parseTelemetry(input['telemetry'], issues);
@@ -82,16 +82,16 @@ function parseAuth(raw: unknown, prod: boolean, issues: string[]): AuthConfig {
     return { mode: 'dev' };
   }
   if (raw['mode'] === 'dev') {
-    if (prod) issues.push('auth.mode "dev" é proibido em prod');
+    if (prod) issues.push('auth.mode "dev" is forbidden in prod');
     return { mode: 'dev' };
   }
   if (raw['mode'] !== 'cognito') {
-    issues.push('auth.mode deve ser "cognito" ou "dev"');
+    issues.push('auth.mode must be "cognito" or "dev"');
     return { mode: 'dev' };
   }
   const str = (key: string) => {
     const v = raw[key];
-    if (typeof v !== 'string' || v === '') issues.push(`auth.${key} obrigatório`);
+    if (typeof v !== 'string' || v === '') issues.push(`auth.${key} is required`);
     return typeof v === 'string' ? v : '';
   };
   const domain = str('domain');
@@ -104,10 +104,10 @@ function parseAuth(raw: unknown, prod: boolean, issues: string[]): AuthConfig {
     } catch {
       // invalid URL: reported below
     }
-    if (!local) issues.push('auth.domain deve usar https (http só em localhost fora de prod)');
+    if (!local) issues.push('auth.domain must use https (http only on localhost outside prod)');
   }
   const scopes = raw['scopes'];
-  if (!Array.isArray(scopes) || !scopes.every((s) => typeof s === 'string')) issues.push('auth.scopes deve ser lista de strings');
+  if (!Array.isArray(scopes) || !scopes.every((s) => typeof s === 'string')) issues.push('auth.scopes must be a list of strings');
   const identityProvider = raw['identityProvider'];
   return {
     mode: 'cognito',
@@ -132,7 +132,7 @@ function parseTelemetry(raw: unknown, issues: string[]): TelemetryConfig {
   if (typeof sampleRate !== 'number' || sampleRate < 0 || sampleRate > 1) issues.push('telemetry.sampleRate deve estar entre 0 e 1');
   const rum = raw['rum'];
   if (sink === 'rum' && (!isObj(rum) || typeof rum['applicationId'] !== 'string' || typeof rum['region'] !== 'string')) {
-    issues.push('telemetry.rum.applicationId e region são obrigatórios com sink "rum"');
+    issues.push('telemetry.rum.applicationId and region are required with sink "rum"');
   }
   return {
     sink: sink === 'console' || sink === 'rum' ? sink : 'none',

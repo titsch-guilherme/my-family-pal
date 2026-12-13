@@ -4,14 +4,14 @@ import { newIdempotencyKey } from './ids.ts';
 
 export interface CommandCall<TBody> {
   readonly service: ServiceSlug;
-  /** Major do contrato. Padrão 1. */
+  /** Major version of the contract. Default 1. */
   readonly major?: number;
   /** Nome do command, ex.: `CreateInvite`. */
   readonly name: string;
   readonly body: TBody;
   /**
-   * Uma chave por tentativa de ação do usuário (clique em "Salvar"), reutilizada nas retentativas
-   * automáticas. Se omitida, uma nova chave é gerada para esta chamada.
+   * One key per user action attempt (click on "Save"), reused in the automatic
+   * retries. If omitted, a new key is generated for this call.
    */
   readonly idempotencyKey?: string;
   readonly signal?: AbortSignal;

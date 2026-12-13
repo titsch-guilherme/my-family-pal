@@ -2,13 +2,13 @@ import { ConfigError, parseRuntimeConfig } from './parse.ts';
 import type { FlagValue, RuntimeConfig } from './runtime-config.ts';
 
 export interface LoadRuntimeConfigOptions {
-  /** URL absoluta ou caminho absoluto, ex.: `/app/config.json`. Não use relativo: depende da rota atual. */
+  /** Absolute URL or absolute path, e.g. `/app/config.json`. Do not use a relative one: it depends on the current route. */
   readonly url: string;
   readonly fetch?: typeof globalThis.fetch;
   readonly signal?: AbortSignal;
 }
 
-/** Busca o config.json sem cache (ele é `no-cache` no CloudFront e muda sem rebuild) e valida. */
+/** Fetches config.json without cache (it is `no-cache` on CloudFront and changes without a rebuild) and validates it. */
 export async function loadRuntimeConfig(options: LoadRuntimeConfigOptions): Promise<RuntimeConfig> {
   const doFetch = options.fetch ?? ((input: RequestInfo | URL, init?: RequestInit) => globalThis.fetch(input, init));
   const init: RequestInit = { cache: 'no-store', credentials: 'same-origin', headers: { accept: 'application/json' } };
@@ -19,7 +19,7 @@ export async function loadRuntimeConfig(options: LoadRuntimeConfigOptions): Prom
   try {
     json = await response.json();
   } catch {
-    throw new ConfigError([`${options.url} não é JSON`]);
+    throw new ConfigError([`${options.url} is not JSON`]);
   }
   return parseRuntimeConfig(json);
 }

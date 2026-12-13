@@ -10,7 +10,7 @@ import { createWebRuntime, type CreateWebRuntimeOptions, type WebRuntime } from 
 
 const WebRuntimeContext = createContext<WebRuntime | null>(null);
 
-/** Config + sessão + clientes HTTP + telemetria + QueryClient, na ordem em que dependem entre si. */
+/** Config + session + HTTP clients + telemetry + QueryClient, in the order they depend on each other. */
 export function WebRuntimeProvider(props: { readonly runtime: WebRuntime; readonly children?: ReactNode }) {
   const { runtime } = props;
   return (
@@ -30,25 +30,25 @@ export function WebRuntimeProvider(props: { readonly runtime: WebRuntime; readon
 
 export function useWebRuntime(): WebRuntime {
   const runtime = useContext(WebRuntimeContext);
-  if (!runtime) throw new Error('WebRuntime ausente: envolva a árvore com <WebRuntimeProvider>.');
+  if (!runtime) throw new Error('WebRuntime missing: wrap the tree with <WebRuntimeProvider>.');
   return runtime;
 }
 
 export interface StartWebAppOptions extends Omit<CreateWebRuntimeOptions, 'queryClient'> {
   /** Caminho absoluto do config.json, ex.: `/app/config.json`. */
   readonly configUrl: string;
-  /** Padrão `document.getElementById('root')`. */
+  /** Default `document.getElementById('root')`. */
   readonly rootElement?: HTMLElement;
   readonly render: (runtime: WebRuntime) => ReactNode;
 }
 
 /**
- * Bootstrap padrão de um frontend: carrega o config.json, cria o runtime, inicializa a sessão e
- * renderiza dentro de <WebRuntimeProvider>. Se o config falhar, mostra um erro simples (sem React Query).
+ * Default bootstrap of a frontend: loads config.json, creates the runtime, initializes the session and
+ * renders inside <WebRuntimeProvider>. If the config fails, shows a simple error (without React Query).
  */
 export async function startWebApp(options: StartWebAppOptions): Promise<WebRuntime | null> {
   const el = options.rootElement ?? document.getElementById('root');
-  if (!el) throw new Error('Elemento raiz #root não encontrado');
+  if (!el) throw new Error('Root element #root not found');
   const root = createRoot(el);
   try {
     const config = await loadRuntimeConfig({ url: options.configUrl, ...(options.fetch ? { fetch: options.fetch } : {}) });

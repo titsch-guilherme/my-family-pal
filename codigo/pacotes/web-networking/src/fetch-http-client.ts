@@ -4,15 +4,15 @@ import { HttpError, isProblemDetails } from './http-error.ts';
 import { defaultRequestIds } from './ids.ts';
 
 export interface FetchHttpClientOptions {
-  /** Origem/base das rotas. `''` = mesma origem (padrão do web-app: `/api` e `/agent` no mesmo domínio). */
+  /** Origin/base of the routes. `''` = same origin (web-app default: `/api` and `/agent` on the same domain). */
   readonly baseUrl: string;
   readonly session?: AccessTokenSource;
   readonly fetch?: typeof globalThis.fetch;
   readonly ids?: RequestIdGenerator;
-  /** Tempo limite por requisição. Padrão 15 s. */
+  /** Timeout per request. Default 15 s. */
   readonly timeoutMs?: number;
   readonly defaultHeaders?: Readonly<Record<string, string>>;
-  /** Chamado em respostas 401 (ex.: a sessão expirou e o app deve pedir login). */
+  /** Called on 401 responses (e.g. the session expired and the app must ask for login). */
   readonly onUnauthorized?: () => void;
 }
 

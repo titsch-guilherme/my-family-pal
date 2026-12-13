@@ -1,14 +1,14 @@
 import type { TelemetryAttributes, TelemetryValue } from './telemetry.ts';
 
-/** Chaves que nunca saem do dispositivo, mesmo que alguém as passe por engano. */
+/** Keys that never leave the device, even if someone passes them by mistake. */
 const FORBIDDEN_KEY = /(name|nome|email|e-mail|phone|telefone|cpf|token|password|senha|address|endereco|birth|nascimento|weight|peso|height|altura|health|saude|message|mensagem|texto|body|prompt)/i;
 const EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/;
 const JWT = /^ey[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\./;
 const MAX_STRING = 120;
 
 /**
- * Remove atributos com chave sensível ou valor com cara de e-mail/JWT e trunca strings longas.
- * Chaves seguras explícitas (ex.: `status`, `moduleId`, `route`) passam.
+ * Removes attributes with a sensitive key or a value that looks like an e-mail/JWT and truncates long strings.
+ * Explicit safe keys (e.g. `status`, `moduleId`, `route`) pass.
  */
 export function sanitizeAttributes(attributes: TelemetryAttributes | undefined): Record<string, TelemetryValue> {
   const out: Record<string, TelemetryValue> = {};
@@ -25,8 +25,8 @@ export function sanitizeAttributes(attributes: TelemetryAttributes | undefined):
 }
 
 /**
- * Remove query e hash e troca segmentos com cara de identificador/token por `:id`.
- * Use quando não houver template de rota (ex.: URL de recurso que falhou).
+ * Removes query and hash and replaces segments that look like an identifier/token with `:id`.
+ * Use when there is no route template (e.g. URL of a resource that failed).
  */
 export function sanitizeUrl(url: string): string {
   let path = url;
@@ -49,7 +49,7 @@ export interface ErrorDescription {
   readonly code?: string;
 }
 
-/** Só metadados do erro; a mensagem pode conter dados pessoais e não é enviada. */
+/** Error metadata only; the message may hold personal data and is not sent. */
 export function describeError(error: unknown): ErrorDescription {
   if (typeof error !== 'object' || error === null) return { name: typeof error };
   const e = error as { name?: unknown; kind?: unknown; status?: unknown; code?: unknown; problem?: { code?: unknown } };

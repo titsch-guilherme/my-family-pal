@@ -1,7 +1,7 @@
-/** Base do web-app no domínio (`my-family-pal.com/app/`). web-admin-app e landing usam `/`. */
+/** Base of the web-app on the domain (`my-family-pal.com/app/`). web-admin-app and landing use `/`. */
 export const DEFAULT_BASE_PATH = '/app/';
 
-/** Garante barra no início e no fim: `app` → `/app/`, `/` → `/`. */
+/** Ensures a slash at the start and at the end: `app` → `/app/`, `/` → `/`. */
 export function normalizeBasePath(basePath: string): string {
   const trimmed = basePath.replace(/^\/+|\/+$/g, '');
   return trimmed ? `/${trimmed}/` : '/';
@@ -14,7 +14,7 @@ export function withBasePath(path: string, basePath: string = DEFAULT_BASE_PATH)
   return rel ? `${base}${rel}` : base;
 }
 
-/** `/app/family` → `/family`; `null` se o caminho estiver fora da base. */
+/** `/app/family` → `/family`; `null` if the path is outside the base. */
 export function stripBasePath(pathname: string, basePath: string = DEFAULT_BASE_PATH): string | null {
   const base = normalizeBasePath(basePath);
   if (base === '/') return pathname.startsWith('/') ? pathname : `/${pathname}`;
@@ -30,7 +30,7 @@ export interface DeepLinkOptions {
 }
 
 /**
- * Converte um link recebido (universal link do apex ou URL do próprio app) em caminho do app.
+ * Converts a received link (apex universal link or URL of the app itself) into an app path.
  * `https://my-family-pal.com/invite/abc` → `/invite/abc` (ADR-0023);
  * `https://my-family-pal.com/app/family` → `/family`.
  */

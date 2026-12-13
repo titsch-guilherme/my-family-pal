@@ -1,4 +1,4 @@
-// PKCE (RFC 7636) com WebCrypto — funciona no navegador e no Node 26.
+// PKCE (RFC 7636) with WebCrypto; works in the browser and in Node 26.
 
 export interface PkcePair {
   readonly verifier: string;
@@ -22,7 +22,7 @@ export function base64UrlDecodeToString(value: string): string {
 
 const randomBytes = (length: number): Uint8Array => globalThis.crypto.getRandomValues(new Uint8Array(length));
 
-/** `code_verifier` com 32 bytes aleatórios → 43 caracteres base64url (RFC 7636 exige 43–128). */
+/** `code_verifier` with 32 random bytes → 43 base64url characters (RFC 7636 requires 43–128). */
 export function generateCodeVerifier(byteLength = 32): string {
   if (byteLength < 32 || byteLength > 96) throw new RangeError('byteLength deve estar entre 32 e 96');
   return base64UrlEncode(randomBytes(byteLength));
@@ -39,18 +39,18 @@ export async function createPkcePair(): Promise<PkcePair> {
   return { verifier, challenge: await computeCodeChallenge(verifier), method: 'S256' };
 }
 
-/** Valor opaco para o parâmetro `state` (proteção CSRF do redirect). */
+/** Opaque value for the `state` parameter (CSRF protection of the redirect). */
 export const generateState = (): string => base64UrlEncode(randomBytes(16));
 
 export interface AuthorizeUrlParams {
-  /** Ex.: `https://auth.dev.my-family-pal.com` (domínio do managed login do Cognito). */
+  /** E.g. `https://auth.dev.my-family-pal.com` (Cognito managed login domain). */
   readonly authority: string;
   readonly clientId: string;
   readonly redirectUri: string;
   readonly scopes: readonly string[];
   readonly state: string;
   readonly codeChallenge: string;
-  /** Cognito: `Google` pula a tela de escolha e vai direto ao Google. */
+  /** Cognito: `Google` skips the chooser screen and goes straight to Google. */
   readonly identityProvider?: string;
 }
 
@@ -67,7 +67,7 @@ export function buildAuthorizeUrl(params: AuthorizeUrlParams): string {
   return url.toString();
 }
 
-/** Lê o payload de um JWT **sem validar** a assinatura — só para exibição (nome/foto do ID token). */
+/** Reads the payload of a JWT **without validating** the signature; for display only (name/picture of the ID token). */
 export function decodeJwtPayload(token: string): Record<string, unknown> {
   const part = token.split('.')[1];
   if (!part) throw new Error('JWT malformado');
