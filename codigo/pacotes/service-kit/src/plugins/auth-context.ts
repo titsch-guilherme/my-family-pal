@@ -1,15 +1,12 @@
 import type { FastifyInstance } from 'fastify';
-import type { Actor, ActorType, FamilyRole } from '../context.ts';
+import type { Actor, ActorType, FamilyRole, LocalIdentity } from '../context.ts';
 
-/** Development header (JSON). Only exists outside prod; see `devAuth` in `createServiceApp`. */
-export const DEV_ACTOR_HEADER = 'x-dev-actor';
 export const FAMILY_HEADER = 'x-family-id';
 
 export const CLAIM_UID = 'mfp:uid';
 export const CLAIM_MEMBERSHIPS = 'mfp:memberships';
 
-const ROLES: ReadonlySet<string> = new Set<FamilyRole>(['admin', 'member', 'dependent']);
-const ACTOR_TYPES: ReadonlySet<string> = new Set<ActorType>(['user', 'assistant', 'admin', 'system']);
+export const ROLES: ReadonlySet<string> = new Set<FamilyRole>(['admin', 'member', 'dependent']);
 
 interface LambdaBinding {
   readonly event?: {
@@ -62,32 +59,15 @@ const fromClaims = (claims: Readonly<Record<string, unknown>> | undefined, famil
   return buildActor(uid, parseMemberships(claims?.[CLAIM_MEMBERSHIPS]), family);
 };
 
-const fromDevHeader = (raw: string, family: string | undefined): Actor | undefined => {
-  try {
-    const parsed = JSON.parse(raw) as { userId?: unknown; memberships?: unknown; type?: unknown };
-    if (typeof parsed.userId !== 'string' || parsed.userId.length === 0) return undefined;
-    const memberships: Record<string, FamilyRole> = {};
-    if (parsed.memberships && typeof parsed.memberships === 'object') {
-      for (const [id, role] of Object.entries(parsed.memberships)) {
-        if (typeof role === 'string' && ROLES.has(role)) memberships[id] = role as FamilyRole;
-      }
-    }
-    const type = typeof parsed.type === 'string' && ACTOR_TYPES.has(parsed.type) ? (parsed.type as ActorType) : 'user';
-    return buildActor(parsed.userId, memberships, family, type);
-  } catch {
-    return undefined;
-  }
-};
-
 export interface AuthContextOptions {
-  /** Accepts the `x-dev-actor` header. NEVER in prod (the factory refuses). */
-  readonly devAuth: boolean;
+  /** Identity outside the authorizer: only the local composition root passes one (the factory refuses it in AWS). */
+  readonly localIdentity: LocalIdentity | undefined;
 }
 
 /**
  * Fills `request.actor` from the claims of the API Gateway HTTP API JWT authorizer
  * (`requestContext.authorizer.jwt.claims`, exposed by `@fastify/aws-lambda` in `request.awsLambda`)
- * or, only in local/test runs, from the `x-dev-actor` header. Authentication is enforced
+ * or, only in local/test runs, from the `localIdentity` of `@mfp/service-kit/local`. Authentication is enforced
  * by the route helpers (`registerCommand`/`registerQuery`); routes such as `/health` stay public.
  */
 export const installAuthContext = (app: FastifyInstance, options: AuthContextOptions): void => {
@@ -95,10 +75,7 @@ export const installAuthContext = (app: FastifyInstance, options: AuthContextOpt
     const family = header(request.headers[FAMILY_HEADER]);
     const lambda = (request as unknown as { awsLambda?: LambdaBinding }).awsLambda;
     let actor = fromClaims(lambda?.event?.requestContext?.authorizer?.jwt?.claims, family);
-    if (!actor && options.devAuth) {
-      const raw = header(request.headers[DEV_ACTOR_HEADER]);
-      if (raw) actor = fromDevHeader(raw, family);
-    }
+    if (!actor && options.localIdentity) actor = options.localIdentity.actor(request, family);
     request.actor = actor;
     if (actor) {
       request.log = request.log.child({

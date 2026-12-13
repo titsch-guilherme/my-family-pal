@@ -19,15 +19,19 @@ forbidden='import (SwiftUI|UIKit|AppKit|SwiftData|MFPNetworking|MFPStorage|MFPDe
 for dir in Packages/Features/*/Sources/*/Domain Packages/Features/*/Sources/*/Application; do
   if grep -rnE "$forbidden" "$dir"; then echo "ERROR: forbidden import in $dir"; fail=1; fi
 done
-# 4) Adaptadores simulados só nos produtos *Fakes e no MFPTesting, que só os testes ligam (ADR-0051): nenhum Fake*/InMemorySessionProvider nas fontes
-#    principais dos pacotes nem no target MyFamilyPal (Dev e Prod).
-if grep -rnE '(struct|class|actor) (Fake[A-Za-z]*|InMemorySessionProvider)\b' Packages/Core/Sources Packages/Features/*/Sources MyFamilyPal \
+# 4) Adaptadores simulados e dublês só nos produtos *Fakes e no MFPTesting, que só os testes ligam (ADR-0051, ADR-0067):
+#    nenhum Fake*, InMemorySession*, Recording* ou Sample* nas fontes principais dos pacotes nem no target MyFamilyPal (Dev e Prod).
+if grep -rnE '(struct|class|actor|enum) (Fake[A-Za-z]*|InMemorySession[A-Za-z]*|Recording[A-Za-z]*|Sample[A-Za-z]*)\b' Packages/Core/Sources Packages/Features/*/Sources MyFamilyPal \
     | grep -vE '/Sources/([A-Za-z]+Fakes|MFPTesting)/'; then
   echo "ERRO: adaptador simulado fora de um produto *Fakes"; fail=1
 fi
 # 5) Nenhuma fonte principal nem o target MyFamilyPal importa um produto *Fakes; só MyFamilyPalMock e os testes.
 if grep -rnE '^import MFP[A-Za-z]*Fakes' Packages/Core/Sources Packages/Features/*/Sources MyFamilyPal | grep -vE '/Sources/[A-Za-z]+Fakes/'; then
   echo "ERRO: import de *Fakes fora de MyFamilyPalMock, dos testes ou de outro *Fakes"; fail=1
+fi
+# 6) O target MyFamilyPal (Dev e Prod) não liga nenhum produto *Fakes no project.yml (ADR-0067).
+if awk '/^  MyFamilyPal:/{t=1;next} /^  [A-Za-z]/{t=0} t' project.yml | grep -nE 'product: MFP[A-Za-z]*Fakes'; then
+  echo "ERRO: o target MyFamilyPal liga um produto *Fakes"; fail=1
 fi
 [ "$fail" -eq 0 ] || exit 1
 echo "OK"

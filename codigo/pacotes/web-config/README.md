@@ -34,7 +34,7 @@ Carrega e valida o `config.json` de runtime (gerado pelo IaC por ambiente, `no-c
 
 - `apiBaseUrl`/`agentBaseUrl`: `''` = mesma origem (padrão: `/api` e `/agent` no mesmo domínio, sem CORS).
 - `remotes`: só o web-app usa (id → URL do `mf-manifest.json`). Trocar a URL de um remote não exige rebuild do shell.
-- `flags`: valores iniciais/estáticos. O valor vivo das flags vem de `/api/flags` (ADR-0013); `dev.fakeAdapters` liga adaptadores fake (só local).
+- `flags`: valores iniciais/estáticos. O valor vivo das flags vem de `/api/flags` (ADR-0013); `dev.fakeAdapters` liga adaptadores fake e só existe no build local: em `dev` e `prod` o parser recusa qualquer flag `dev.*` e `auth.mode "dev"` (ADR-0067).
 - `auth.mode = "dev"` (sessão falsa) e URLs `http:` são **rejeitados em `prod`**; `http://localhost` só fora de prod.
 
 ## API — `@mfp/web-config`

@@ -9,6 +9,7 @@ import {
   registerQuery,
   type ServiceApp,
 } from '../src/index.ts';
+import { InMemoryIdempotencyStore, devHeaderIdentity, isLocalEnv } from '../src/local/index.ts';
 
 const FAMILY = '01JF8Y0000000000000000FAM1';
 const OTHER_FAMILY = '01JF8Y0000000000000000FAM2';
@@ -32,10 +33,13 @@ interface Harness {
 const build = (overrides: { env?: string } = {}): Harness => {
   const logs: Array<Record<string, unknown>> = [];
   const executed = { count: 0 };
+  const env = overrides.env ?? 'test';
   const app = createServiceApp({
     service: 'servico-demo',
     side: 'command',
-    env: overrides.env ?? 'test',
+    env,
+    idempotencyStore: new InMemoryIdempotencyStore(),
+    ...(isLocalEnv(env) ? { localIdentity: devHeaderIdentity } : {}),
     logStream: { write: (line) => void logs.push(JSON.parse(line) as Record<string, unknown>) },
     pseudonymSecret: 'test-secret',
   });
@@ -268,7 +272,7 @@ describe('authentication', () => {
     await app.close();
   });
 
-  it('development header is ignored when devAuth is off and the factory refuses prod', async () => {
+  it('the development header is ignored without the local identity, which the factory refuses outside local/test', async () => {
     const app = createServiceApp({ service: 's', side: 'query', env: 'dev', logLevel: 'silent' });
     registerQuery(app, {
       slug: 'demo',
@@ -280,9 +284,10 @@ describe('authentication', () => {
     const res = await app.inject({ method: 'GET', url: '/api/demo/v1/queries/Ping', headers: { 'x-dev-actor': devActor() } });
     expect(res.statusCode).toBe(401);
     await app.close();
-    expect(() => createServiceApp({ service: 's', side: 'query', env: 'prod', devAuth: true, pseudonymSecret: 'x' })).toThrow(
+    expect(() => createServiceApp({ service: 's', side: 'query', env: 'prod', localIdentity: devHeaderIdentity, pseudonymSecret: 'x' })).toThrow(
       /prod/,
     );
+    expect(() => createServiceApp({ service: 's', side: 'query', env: 'dev', localIdentity: devHeaderIdentity })).toThrow(/dev/);
     expect(() => createServiceApp({ service: 's', side: 'query', env: 'prod' })).toThrow(/pseudonymSecret/);
   });
 

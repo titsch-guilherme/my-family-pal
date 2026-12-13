@@ -7,7 +7,8 @@ import { DynamoWaitlistRepository } from '../src/adapters/outbound/dynamodb/dyna
 import { ConcurrentChangeError } from '../src/ports/waitlist.ts';
 import { createSesMailer } from '../src/adapters/outbound/ses/ses-mailer.ts';
 import { newEntry } from '../src/domain/waitlist-entry.ts';
-import { loadConfig, LOCAL_WAITLIST_SECRET } from '../src/main/config.ts';
+import { loadConfig } from '../src/main/config.ts';
+import { LOCAL_WAITLIST_SECRET } from '../src/main/local.ts';
 import { resolveSecrets } from '../src/main/secrets.ts';
 import { workerFor } from '../src/main/worker.ts';
 import { START, testConfig } from './helpers.ts';

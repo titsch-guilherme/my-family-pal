@@ -1,12 +1,12 @@
-// Module composition: picks the adapter (HTTP or fake, through the `dev.fakeAdapters` flag) and creates the use cases.
+// Module composition: picks the adapter (HTTP, or the local fake with the `dev.fakeAdapters` flag, ADR-0067) and creates
+// the use cases.
 
-import { useFlag } from '@mfp/web-config/react';
 import { useHttpClient } from '@mfp/web-networking/react';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { createFakeFamilyDirectory } from '../adapters/outbound/fake-family-directory.ts';
 import { createHttpFamilyDirectory } from '../adapters/outbound/http-family-directory.ts';
 import { createSearchFamilies, type SearchFamilies } from '../application/search-families.ts';
 import type { FamilyDirectory } from '../domain/family-directory.ts';
+import { useLocalDirectory } from './local-adapters.local.ts';
 
 export interface UsersFamiliesUseCases {
   readonly searchFamilies: SearchFamilies;
@@ -21,11 +21,11 @@ export function createUsersFamiliesUseCases(directory: FamilyDirectory): UsersFa
 /** `directory` allows injecting a fake in tests. */
 export function UsersFamiliesDependenciesProvider(props: { readonly directory?: FamilyDirectory; readonly children?: ReactNode }) {
   const http = useHttpClient('api');
-  const useFake = useFlag('dev.fakeAdapters', false);
+  const localDirectory = useLocalDirectory();
   const { directory } = props;
   const useCases = useMemo(
-    () => createUsersFamiliesUseCases(directory ?? (useFake ? createFakeFamilyDirectory() : createHttpFamilyDirectory(http))),
-    [directory, useFake, http],
+    () => createUsersFamiliesUseCases(directory ?? (localDirectory ? localDirectory() : createHttpFamilyDirectory(http))),
+    [directory, localDirectory, http],
   );
   return <Context.Provider value={useCases}>{props.children}</Context.Provider>;
 }

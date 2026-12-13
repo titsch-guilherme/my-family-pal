@@ -2,6 +2,7 @@ import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { releaseTwins } from '../scripts/vite-release.ts';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../..');
 
@@ -21,6 +22,7 @@ function inviteRewrite(target: string): Plugin['configureServer'] {
 export default defineConfig({
   plugins: [
     react(),
+    releaseTwins(),
     {
       name: 'mfp-invite-rewrite',
       configureServer: inviteRewrite('/'),

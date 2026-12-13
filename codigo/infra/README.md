@@ -56,8 +56,8 @@ codigo/infra/
 │                 org/ (estrutura, Identity Center, billing, serviços, guardrails, StackSets, gerenciamento)
 │                 baseline/ (template do StackSet, acesso de CI, eventos de segurança, template do cdk bootstrap)
 │                 platform/ (auditoria na mfp-security, DNS apex na mfp-shared)
-├── aspects/      tags obrigatórias
-├── scripts/      org-import-mapping.ts (mapeamento do cdk import, fora do repositório)
+├── aspects/      tags obrigatórias, observabilidade e NoLocalModeGuard (nenhuma Lambda em modo local, ADR-0067)
+├── scripts/      org-import-mapping.ts (mapeamento do cdk import, fora do repositório), verificar-sem-mock.ts (checagem de artefatos, ADR-0067)
 └── test/         asserções das apps org e platform (vitest)
 ```
 
@@ -71,6 +71,7 @@ Na CI: `ci-infra.yml` (typecheck, testes, synth com `cdk-nag`, `cdk diff` no PR 
 | Synth (com `cdk-nag` em org e platform) | `pnpm synth` · `pnpm synth:org` · `pnpm synth:platform` |
 | Diff da organização | `npx cdk diff -a "node bin/org.ts" --profile <admin da gerenciamento>` |
 | Mapeamento do import | `node scripts/org-import-mapping.ts --profile <admin da gerenciamento> --out <pasta fora do repositório>` |
+| Checar um artefato antes de publicar | `node scripts/verificar-sem-mock.ts [--env dev\|prod] <dist, cdk.out, .zip, .apk, .aab, .ipa ou .app>` |
 | Atualizar o template do bootstrap | `pnpm bootstrap-template` (ao subir a versão do `aws-cdk`) |
 
 ## Regras
@@ -83,3 +84,4 @@ Na CI: `ci-infra.yml` (typecheck, testes, synth com `cdk-nag`, `cdk diff` no PR 
 - Recursos com estado ficam em pilhas separadas, com retenção e proteção contra exclusão em `prod`.
 - Definições de tabela e de assinatura de eventos dos serviços são as mesmas lidas pelo [ambiente local](../ambiente-local/README.md) (ADR-0035), para não divergirem.
 - E-mails da allowlist de `dev` não entram aqui: o CDK cria o parâmetro SSM vazio.
+- Nenhum código simulado vai para uma conta ([ADR-0067](../../03-arquitetura/01-sistema/02-decisoes-adr/0067-nenhum-codigo-simulado-em-artefatos-de-dev-e-prod.md)): o synth recusa Lambda com `STORE=memory`, `TOKEN_CIPHER=local`, `MAILER=memory`, `SEED_SAMPLE_FAMILY` ou `SERVICE_ENV=local|test` (`aspects/no-local-mode-guard.ts`), e `lib/paths.ts` passa cada bundle de serviço e `dist/` web por `scripts/verificar-sem-mock.ts` antes de virar asset. `test/sem-mock.test.ts` sintetiza dev e prod e exige a montagem limpa.

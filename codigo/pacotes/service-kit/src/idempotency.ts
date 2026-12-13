@@ -42,30 +42,3 @@ export const stableStringify = (value: unknown): string => {
 
 export const fingerprintOf = (operation: string, body: unknown): string =>
   createHash('sha256').update(operation).update('\n').update(stableStringify(body)).digest('hex');
-
-/** In-memory implementation (tests and local runs). */
-export class InMemoryIdempotencyStore implements IdempotencyStore {
-  readonly mode = 'after-response' as const;
-  readonly #records = new Map<string, IdempotencyRecord>();
-  readonly #now: () => number;
-
-  constructor(now: () => number = () => Date.now()) {
-    this.#now = now;
-  }
-
-  find(scope: string, key: string): Promise<IdempotencyRecord | undefined> {
-    const id = `${scope}#${key}`;
-    const record = this.#records.get(id);
-    if (record && record.expiresAt * 1000 <= this.#now()) {
-      this.#records.delete(id);
-      return Promise.resolve(undefined);
-    }
-    return Promise.resolve(record);
-  }
-
-  save(record: IdempotencyRecord): Promise<void> {
-    const id = `${record.scope}#${record.key}`;
-    if (!this.#records.has(id)) this.#records.set(id, record);
-    return Promise.resolve();
-  }
-}

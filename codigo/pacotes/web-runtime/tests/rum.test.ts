@@ -7,7 +7,8 @@ import { createWebRuntime } from '../src/index.ts';
 
 const rumConfig = parseRuntimeConfig({
   environment: 'dev',
-  auth: { mode: 'dev' },
+  // dev is an AWS environment: Cognito only (ADR-0067).
+  auth: { mode: 'cognito', domain: 'https://auth.example.com', clientId: 'client', redirectPath: '/app/auth/callback', logoutPath: '/app/', scopes: ['openid'] },
   telemetry: { sink: 'rum', sampleRate: 0.5, rum: { applicationId: 'app-monitor-id', region: 'us-east-1' } },
 });
 
@@ -26,7 +27,7 @@ describe('RUM', () => {
     const { client, calls } = fakeClient();
     let options: RumClientOptions | undefined;
     const factory = vi.fn(async (o: RumClientOptions) => ((options = o), client));
-    const runtime = createWebRuntime(rumConfig, { app: 'web-app', version: '1.2.3', rumClientFactory: factory });
+    const runtime = createWebRuntime(rumConfig, { app: 'web-app', origin: 'https://dev.my-family-pal.com', version: '1.2.3', rumClientFactory: factory });
     runtime.telemetry.pageView('/invite/*');
     runtime.telemetry.event('remote.load_failed', { remote: 'family' });
     await vi.waitFor(() => expect(calls).toHaveLength(2));
@@ -36,7 +37,7 @@ describe('RUM', () => {
   });
 
   it('se o SDK não carregar, a telemetria vira no-op sem derrubar o app', async () => {
-    const runtime = createWebRuntime(rumConfig, { app: 'web-app', rumClientFactory: () => Promise.reject(new Error('blocked')) });
+    const runtime = createWebRuntime(rumConfig, { app: 'web-app', origin: 'https://dev.my-family-pal.com', rumClientFactory: () => Promise.reject(new Error('blocked')) });
     expect(() => runtime.telemetry.event('x')).not.toThrow();
     await new Promise((r) => setTimeout(r, 0));
     expect(() => runtime.telemetry.error(new Error('y'))).not.toThrow();

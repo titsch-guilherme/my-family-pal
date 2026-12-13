@@ -7,7 +7,7 @@ import { MemoryReadModel, MemoryWriteModelSource } from '../src/adapters/outboun
 import type { FamilyView, UserView } from '../src/domain/views.ts';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
-import { createContainer } from '../src/main/container.ts';
+import { createLocalContainer as createContainer } from '../src/main/local.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../src/service-info.ts';
 
 export { PEOPLE };
