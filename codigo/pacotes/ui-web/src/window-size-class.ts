@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-/** Classes de largura de janela do Material 3 (ADR-0028; tokens `breakpoint.*`). */
+/** Material 3 window width classes (ADR-0028; `breakpoint.*` tokens). */
 export type WindowSizeClass = 'compact' | 'medium' | 'expanded' | 'large' | 'xlarge';
 
 export const WINDOW_SIZE_BREAKPOINTS: Readonly<Record<WindowSizeClass, number>> = {
@@ -25,7 +25,7 @@ const subscribe = (onChange: () => void) => {
 };
 const current = (): WindowSizeClass => getWindowSizeClass(globalThis.innerWidth ?? 0);
 
-/** Classe de largura atual da janela; re-renderiza só quando a classe muda. */
+/** Current window width class; re-renders only when the class changes. */
 export function useWindowSizeClass(): WindowSizeClass {
   return useSyncExternalStore(subscribe, current, () => 'compact');
 }

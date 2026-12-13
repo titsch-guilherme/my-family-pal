@@ -25,7 +25,7 @@ import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-/** O módulo Família publica o selo de convites que falharam (00-compartilhado, RF-APP-NAV-006; o `:app` desenha). */
+/** The Family module publishes the badge of failed invites (00-compartilhado, RF-APP-NAV-006; `:app` draws it). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h844dp-port-notnight-xhdpi")
 class DestinationBadgeTest {
@@ -46,21 +46,21 @@ class DestinationBadgeTest {
     private fun invite(state: InviteState) = PendingInvite("i", InviteType.Join, "m", "A", state, "")
 
     @Test
-    fun `(RF-APP-NAV-006) C01 convite expirado acende o selo de Família com o número e o texto do leitor de tela`() {
+    fun `(RF-APP-NAV-006) C01 an expired invite lights up the Family badge with the number and the screen reader text`() {
         open(World())
         assertEquals(DestinationBadge(1, "1 convite falhou"), MfpDestinationBadges.badges.value[MfpDestination.Family])
         assertEquals(2, FamilyRules.failedInviteCount(listOf(invite(InviteState.Expired), invite(InviteState.Expired), invite(InviteState.Open)), isAdmin = true))
     }
 
     @Test
-    fun `(RF-APP-NAV-006) C02 convite em aberto e quem não é administrador não levam selo`() {
+    fun `(RF-APP-NAV-006) C02 an open invite and a non-admin get no badge`() {
         assertEquals(0, FamilyRules.failedInviteCount(listOf(invite(InviteState.Open)), isAdmin = true))
         open(World("u-marina"))
         assertNull(MfpDestinationBadges.badges.value[MfpDestination.Family])
     }
 
     @Test
-    fun `(RF-APP-NAV-006) C03 o selo some quando o convite é resolvido`() {
+    fun `(RF-APP-NAV-006) C03 the badge goes away when the invite is resolved`() {
         val w = World()
         val vm = open(w)
         assertEquals(1, MfpDestinationBadges.badges.value[MfpDestination.Family]?.count)

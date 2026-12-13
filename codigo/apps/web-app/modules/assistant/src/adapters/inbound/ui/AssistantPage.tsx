@@ -2,7 +2,7 @@ import { Card, EmptyState } from '@mfp/ui';
 import { useAssistantSuggestions } from './use-assistant-suggestions.ts';
 import { t } from './texts.ts';
 
-/** Página placeholder do módulo assistant. */
+/** Placeholder page of the assistant module. */
 export function AssistantPage() {
   const { data, isPending, isError } = useAssistantSuggestions();
   if (isPending) return <p role="status">{t.common.loading}</p>;

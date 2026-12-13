@@ -5,7 +5,7 @@ tags:
   - and
   - ios
 ---
-# Saúde com as seções Treinos, Objetivos e Medidas no topo · tela NavegacaoPrincipal · estado secoes
+# Health with the Workouts, Goals and Measurements sections at the top · screen NavegacaoPrincipal · state secoes
 - runFlow: ../../subflows/entrar.yaml
 - extendedWaitUntil:
     visible: "Saúde"

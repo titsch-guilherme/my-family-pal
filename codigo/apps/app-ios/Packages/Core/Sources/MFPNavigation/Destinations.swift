@@ -1,21 +1,21 @@
 import Foundation
 import Observation
 
-// Destinos da navegação principal (01-requisitos-funcionais/00-compartilhado, navegacao-principal, RF-APP-NAV-*).
-// Mesmas regras do web-app (`@mfp/web-navigation`) e do Android (`MfpDestination`): ordem padrão e do membro,
-// barra com "Mais", destino dono de uma rota e seções.
+// Main navigation destinations (01-requisitos-funcionais/00-compartilhado, navegacao-principal, RF-APP-NAV-*).
+// Same rules as the web-app (`@mfp/web-navigation`) and Android (`MfpDestination`): default and member order,
+// bar with "Mais", owning destination of a route and sections.
 
 extension Tab {
-    /// Ordem padrão (RN-APP-NAV-001); módulo novo entra no fim, na ordem de lançamento.
+    /// Default order (RN-APP-NAV-001); a new module goes at the end, in launch order.
     public static let defaultOrder: [Tab] = [.home, .nutrition, .health, .assistant, .family]
 
-    /// O Início fica fixo na primeira posição (APP-P-07).
+    /// Home stays fixed in the first position (APP-P-07).
     public static let fixedFirst: Tab = .home
 
-    /// A barra mostra no máximo cinco itens (RN-APP-NAV-002).
+    /// The bar shows at most five items (RN-APP-NAV-002).
     public static let maxBarItems = 5
 
-    /// Seções, na ordem do seletor (vazio: o destino é uma tela só). APP-P-03 para Alimentação.
+    /// Sections, in selector order (empty: the destination is a single screen). APP-P-03 for Food.
     public var sections: [Route] {
         switch self {
         case .nutrition: [.menu, .recipes, .foods]
@@ -24,7 +24,7 @@ extension Tab {
         }
     }
 
-    /// Tela raiz: a primeira seção, quando há seções.
+    /// Root screen: the first section, when there are sections.
     public var root: Route {
         switch self {
         case .home: .home
@@ -35,7 +35,7 @@ extension Tab {
         }
     }
 
-    /// Destino dono de uma rota; `nil` nos fluxos de entrada e no convite. Perfil, conta e preferências ficam em Família.
+    /// Destination that owns a route; `nil` in the entry flows and the invite. Profile, account and preferences live in Family.
     public static func of(_ route: Route) -> Tab? {
         switch route {
         case .home: .home
@@ -47,7 +47,7 @@ extension Tab {
         }
     }
 
-    /// Ordem do membro, válida: tira nomes desconhecidos ou repetidos, Início em primeiro, novos no fim.
+    /// Member order, validated: drops unknown or repeated names, Home first, new ones at the end.
     public static func normalize(_ saved: [String]?, available: [Tab] = defaultOrder) -> [Tab] {
         var out: [Tab] = []
         for name in saved ?? [] {
@@ -57,7 +57,7 @@ extension Tab {
         return available.contains(fixedFirst) ? [fixedFirst] + out : out
     }
 
-    /// Move uma posição (alternativa ao arrastar); o Início não sai do primeiro lugar.
+    /// Moves one position (alternative to dragging); Home does not leave the first place.
     public static func move(_ order: [Tab], _ tab: Tab, by delta: Int) -> [Tab] {
         guard let from = order.firstIndex(of: tab), tab != fixedFirst else { return order }
         let to = from + delta
@@ -68,19 +68,19 @@ extension Tab {
         return next
     }
 
-    /// RN-APP-NAV-002: até cinco itens mostram todos; com mais, os quatro primeiros e "Mais". A gaveta lista todos.
+    /// RN-APP-NAV-002: up to five items shows them all; with more, the first four and "Mais". The drawer lists all.
     public static func arrange<T>(_ ordered: [T], max: Int = maxBarItems) -> (bar: [T], more: [T], drawer: [T]) {
         ordered.count <= max ? (ordered, [], ordered) : (Array(ordered.prefix(max - 1)), Array(ordered.dropFirst(max - 1)), ordered)
     }
 
-    /// RF-APP-NAV-010 C05: destino aberto pelo "Mais" marca o "Mais" como atual na barra (`nil` = "Mais").
+    /// RF-APP-NAV-010 C05: a destination opened from "Mais" marks "Mais" as current in the bar (`nil` = "Mais").
     public static func barCurrent<T: Equatable>(_ current: T, in ordered: [T], max: Int = maxBarItems) -> T? {
         arrange(ordered, max: max).more.contains(current) ? nil : current
     }
 }
 
-/// Forma da navegação pela largura da janela (RF-APP-NAV-002, ADR-0028): barra abaixo de 600 pt, rail de 600 a 1199 e
-/// gaveta a partir de 1200. Só a largura decide, não o tipo de aparelho nem a altura.
+/// Navigation form by window width (RF-APP-NAV-002, ADR-0028): bar below 600 pt, rail from 600 to 1199 and
+/// drawer from 1200. Only the width decides, not the device type or the height.
 public enum NavigationForm: Sendable, Equatable {
     case bar, rail, drawer
     public static func forWidth(_ width: Double) -> NavigationForm {
@@ -88,14 +88,14 @@ public enum NavigationForm: Sendable, Equatable {
     }
 }
 
-/// Selo de atenção num destino (RF-APP-NAV-006): itens que falharam e exigem ação, com o texto do leitor de tela.
+/// Attention badge on a destination (RF-APP-NAV-006): items that failed and need action, with the screen reader text.
 public struct DestinationBadge: Sendable, Hashable {
     public let count: Int
     public let label: String
     public init(count: Int, label: String) { self.count = count; self.label = label }
 }
 
-/// Selos publicados pelos módulos donos e lidos pela navegação (RN-APP-NAV-007). `nil` apaga (resolvido).
+/// Badges published by the owning modules and read by the navigation (RN-APP-NAV-007). `nil` clears it (resolved).
 @MainActor @Observable
 public final class DestinationBadges {
     public static let shared = DestinationBadges()

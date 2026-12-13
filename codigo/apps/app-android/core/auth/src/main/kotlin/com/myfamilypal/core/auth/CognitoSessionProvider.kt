@@ -8,15 +8,15 @@ import kotlinx.coroutines.sync.withLock
 import java.net.URLDecoder
 import java.net.URLEncoder
 
-/** Abre a URL de login no navegador (Custom Tab); implementado pelo app, falso nos testes. */
+/** Opens the login URL in the browser (Custom Tab); implemented by the app, fake in tests. */
 fun interface BrowserLauncher {
     fun open(url: String)
 }
 
 /**
- * Sessão real (ADR-0015): managed login do Cognito direto no Google, Authorization Code + PKCE num Custom Tab,
- * tokens cifrados no Keystore e renovados com o refresh token. Conta não convidada em dev (gatilho pre sign-up,
- * PQ-073) vira [SignInOutcome.Restricted]; fechar a aba vira [SignInOutcome.Cancelled] (RF-IDF-AUTH-007).
+ * Real session (ADR-0015): Cognito managed login straight to Google, Authorization Code + PKCE in a Custom Tab,
+ * tokens encrypted with the Keystore and refreshed with the refresh token. An account not invited in dev (pre sign-up trigger,
+ * PQ-073) becomes [SignInOutcome.Restricted]; closing the tab becomes [SignInOutcome.Cancelled] (RF-IDF-AUTH-007).
  */
 class CognitoSessionProvider(
     private val config: CognitoConfig,
@@ -75,8 +75,8 @@ class CognitoSessionProvider(
         if (current.expiresAtMillis - now() > REFRESH_MARGIN_MS) return@withLock current.accessToken
         val refresh = current.refreshToken ?: return@withLock clear()
         val response = runCatching { endpoint.token(mapOf("grant_type" to "refresh_token", "refresh_token" to refresh)) }
-            .getOrElse { return@withLock null } // sem rede: mantém a sessão, a chamada falha e pode ser repetida
-            ?: return@withLock clear() // refresh recusado: sessão encerrada
+            .getOrElse { return@withLock null } // no network: keeps the session, the call fails and can be retried
+            ?: return@withLock clear() // refresh refused: session ended
         apply(response, previousRefresh = refresh).accessToken
     }
 

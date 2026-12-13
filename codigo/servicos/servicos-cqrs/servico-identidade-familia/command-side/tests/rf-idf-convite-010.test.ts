@@ -46,7 +46,7 @@ describe('RF-IDF-CONVITE-010 Aceitar convite', () => {
     expect(unknown.body.code).toBe('invite-unavailable');
   });
 
-  it('[RF-IDF-CONVITE-010] dois aceites simultâneos do mesmo link: só o primeiro vale', async () => {
+  it('[RF-IDF-CONVITE-010] two simultaneous acceptances of the same link: only the first counts', async () => {
     const h = await makeHarness();
     const { familyId } = await h.familyWithMembers();
     const invite = await h.ok<{ url: string; memberId: string; inviteId: string }>(PEOPLE.guilherme, 'CreateInvite', {

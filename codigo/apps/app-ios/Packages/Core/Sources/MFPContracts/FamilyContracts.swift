@@ -1,7 +1,7 @@
 import Foundation
 
-// Contratos do servico-identidade-familia (`codigo/contratos/family`, v1), escritos à mão a partir dos schemas até a
-// geração (ADR-0018). Enums ficam como String aberta: o servidor pode ganhar valores novos.
+// Contracts of servico-identidade-familia (`codigo/contratos/family`, v1), written by hand from the schemas until
+// generation (ADR-0018). Enums stay as open Strings: the server may gain new values.
 
 public struct MyContextFamilyDTO: Codable, Equatable, Sendable {
     public let familyId: String
@@ -63,14 +63,14 @@ public struct ListPendingInvitesResponse: Codable, Equatable, Sendable {
     public let items: [PendingInviteDTO]
 }
 
-/// Resultado de `QRY-GetInviteShareLink`: o mesmo link e a mesma validade (RF-IDF-CONVITE-006, ADR-0041).
+/// Result of `QRY-GetInviteShareLink`: the same link and the same validity (RF-IDF-CONVITE-006, ADR-0041).
 public struct InviteShareLinkDTO: Codable, Equatable, Sendable {
     public let inviteId: String
     public let url: String
     public let expiresAt: String
 }
 
-/// `state = valid` traz os demais campos; `unavailable` só o estado.
+/// `state = valid` brings the other fields; `unavailable` only the state.
 public struct InvitePreviewDTO: Codable, Equatable, Sendable {
     public let state: String
     public let type: String?

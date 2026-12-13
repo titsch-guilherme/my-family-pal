@@ -3,6 +3,7 @@ package com.myfamilypal.core.networking
 import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.common.IdGenerator
 import com.myfamilypal.core.common.RandomUuidGenerator
+import com.myfamilypal.core.common.TraceObserver
 import com.myfamilypal.core.contracts.ApiPaths
 import com.myfamilypal.core.contracts.MfpHeaders
 import io.ktor.client.plugins.api.createClientPlugin
@@ -16,6 +17,8 @@ import java.security.SecureRandom
 class MfpHeadersConfig {
     lateinit var session: SessionProvider
     var ids: IdGenerator = RandomUuidGenerator
+    /** Receives the trace id of every request (telemetry: `last_trace_id`). */
+    var traceObserver: TraceObserver = TraceObserver.None
 }
 
 private val IdempotencyKeyAttr = AttributeKey<String>("mfp.idempotencyKey")
@@ -35,6 +38,7 @@ fun HttpRequestBuilder.idempotencyKey(key: String) {
 val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
     val session = pluginConfig.session
     val ids = pluginConfig.ids
+    val traceObserver = pluginConfig.traceObserver
 
     onRequest { request, _ ->
         if (!request.headers.contains(HttpHeaders.Authorization)) {
@@ -45,6 +49,9 @@ val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
         }
         if (!request.headers.contains(MfpHeaders.TRACEPARENT)) {
             request.header(MfpHeaders.TRACEPARENT, Traceparent.generate())
+        }
+        Traceparent.traceIdOf(request.headers[MfpHeaders.TRACEPARENT])?.let { traceId ->
+            runCatching { traceObserver.onTrace(traceId) } // telemetry never breaks a request
         }
         val isCommand = request.method != HttpMethod.Get && ApiPaths.isCommandPath(request.url.build().encodedPath)
         if (isCommand && !request.headers.contains(MfpHeaders.IDEMPOTENCY_KEY)) {
@@ -60,6 +67,9 @@ object Traceparent {
     val FORMAT = Regex("^00-[0-9a-f]{32}-[0-9a-f]{16}-0[01]$")
 
     fun generate(): String = "00-${hex(16)}-${hex(8)}-01"
+
+    /** `trace-id` of a valid `traceparent`, or `null`. */
+    fun traceIdOf(traceparent: String?): String? = traceparent?.takeIf { FORMAT.matches(it) }?.substring(3, 35)
 
     private fun hex(bytes: Int): String {
         val buf = ByteArray(bytes)

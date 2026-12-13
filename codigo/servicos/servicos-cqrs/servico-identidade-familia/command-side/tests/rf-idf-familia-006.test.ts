@@ -47,7 +47,7 @@ describe('RF-IDF-FAMILIA-006 Remover membro adulto', () => {
     expect(accept.body.code).toBe('invite-unavailable');
   });
 
-  it('[RF-IDF-FAMILIA-006] membro sem papel de administrador não remove', async () => {
+  it('[RF-IDF-FAMILIA-006] member without the admin role does not remove', async () => {
     const h = await makeHarness();
     const { familyId, guilhermeId } = await h.familyWithMembers();
     const refused = await h.send(PEOPLE.marina, 'RemoveMember', { familyId, memberId: guilhermeId });

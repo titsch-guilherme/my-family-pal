@@ -1,16 +1,16 @@
 import Foundation
 
-/// Destinos de topo (mesmos 5 do ADR-0028).
+/// Top-level destinations (the same 5 as ADR-0028).
 public enum Tab: String, CaseIterable, Hashable, Sendable {
     case home, nutrition, health, assistant, family
 }
 
-/// Rotas tipadas: contrato entre módulos. Features emitem rotas; só o app as resolve em telas.
+/// Typed routes: contract between modules. Features emit routes; only the app resolves them into screens.
 public enum Route: Hashable, Sendable {
     case home
-    /// Introdução e login (RF-IDF-AUTH-002/-003), primeira tela sem sessão.
+    /// Intro and login (RF-IDF-AUTH-002/-003), first screen without a session.
     case intro
-    /// Destino após o login (RF-IDF-AUTH-005): decide termos, criar família ou início.
+    /// Destination after login (RF-IDF-AUTH-005): decides terms, create family or home.
     case accountStart
     case accountTerms
     case account
@@ -23,16 +23,16 @@ public enum Route: Hashable, Sendable {
     case menu
     case workouts
     case goals
-    /// Medidas, seção de Saúde (Treinos · Objetivos · Medidas, RN-APP-NAV-008).
+    /// Measurements, a Health section (Workouts · Goals · Measurements, RN-APP-NAV-008).
     case measurements
-    /// Personalizar navegação (RF-APP-NAV-010), junto das preferências do próprio perfil.
+    /// Customize navigation (RF-APP-NAV-010), next to the preferences of the own profile.
     case navigationSettings
     case assistant
     case invite(token: String)
 }
 
 extension Route {
-    /// Fluxos de entrada, sem a navegação do app (a pessoa ainda não tem família).
+    /// Entry flows, without the app navigation (the person has no family yet).
     public var isEntry: Bool {
         switch self {
         case .intro, .accountStart, .accountTerms, .familyCreate: true
@@ -42,7 +42,7 @@ extension Route {
 }
 
 public enum DeepLinkParser {
-    /// Reconhece `https://<host>/invite/{token}`. `allowedHosts` vem da configuração do ambiente.
+    /// Recognizes `https://<host>/invite/{token}`. `allowedHosts` comes from the environment configuration.
     public static func route(for url: URL, allowedHosts: Set<String>) -> Route? {
         guard url.scheme == "https", let host = url.host(), allowedHosts.contains(host) else { return nil }
         let parts = url.pathComponents.filter { $0 != "/" }
@@ -51,7 +51,7 @@ public enum DeepLinkParser {
     }
 }
 
-/// Porta para features pedirem navegação sem conhecer outras features.
+/// Port for features to request navigation without knowing other features.
 public protocol Navigator: Sendable {
     @MainActor func go(to route: Route)
     /// A rota existe nesta variante do app? Telas escondem atalhos para destinos que a variante não mostra (ADR-0051).

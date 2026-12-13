@@ -12,12 +12,12 @@ import {
   type DestinationId,
 } from '../src/index.ts';
 
-describe('RF-APP-NAV-001 destinos e ordem padrão', () => {
-  it('Início, Alimentação, Saúde, Assistente e Família, nessa ordem', () => {
+describe('RF-APP-NAV-001 destinations and default order', () => {
+  it('Home, Food, Health, Assistant and Family, in that order', () => {
     expect(DEFAULT_ORDER).toEqual(['home', 'nutrition', 'health', 'assistant', 'family']);
   });
 
-  it('módulo novo entra no fim e, na barra, vai para "Mais"', () => {
+  it('a new module goes at the end and, in the bar, into "More"', () => {
     const available = [...DEFAULT_ORDER, 'calendar'] as unknown as DestinationId[];
     const order = normalizeOrder(null, available);
     expect(order.at(-1)).toBe('calendar');
@@ -27,21 +27,21 @@ describe('RF-APP-NAV-001 destinos e ordem padrão', () => {
   });
 });
 
-describe('RF-APP-NAV-010 ordem do membro e "Mais"', () => {
+describe('RF-APP-NAV-010 member order and "More"', () => {
   it('reordenar: Assistente em segundo', () => {
     const order = placeDestination(DEFAULT_ORDER, 'assistant', 1);
     expect(order).toEqual(['home', 'assistant', 'nutrition', 'health', 'family']);
     expect(isDefaultOrder(order)).toBe(false);
   });
 
-  it('o Início fica fixo na primeira posição', () => {
+  it('Home stays fixed in the first position', () => {
     expect(placeDestination(DEFAULT_ORDER, 'family', 0)[0]).toBe('home');
     expect(moveDestination(DEFAULT_ORDER, 'nutrition', -1)).toEqual(DEFAULT_ORDER);
     expect(moveDestination(DEFAULT_ORDER, 'home', 1)).toEqual(DEFAULT_ORDER);
     expect(normalizeOrder(['family', 'home', 'health'])).toEqual(['home', 'family', 'health', 'nutrition', 'assistant']);
   });
 
-  it('ordem salva com destino que não existe mais ou repetido é corrigida', () => {
+  it('a saved order with a destination that no longer exists or is repeated gets corrected', () => {
     expect(normalizeOrder(['ghost', 'health', 'health'])).toEqual(['home', 'health', 'nutrition', 'assistant', 'family']);
   });
 
@@ -52,7 +52,7 @@ describe('RF-APP-NAV-010 ordem do membro e "Mais"', () => {
     expect(drawer).toEqual(DEFAULT_ORDER);
   });
 
-  it('sete destinos: quatro na barra + "Mais"; a gaveta mostra os sete', () => {
+  it('seven destinations: four in the bar + "More"; the drawer shows all seven', () => {
     const seven = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
     const { bar, more, drawer } = arrangeDestinations(seven);
     expect(bar).toEqual(['a', 'b', 'c', 'd']);
@@ -65,8 +65,8 @@ describe('RF-APP-NAV-010 ordem do membro e "Mais"', () => {
   });
 });
 
-describe('RF-APP-NAV-007/-009 destino dono, seções e endereços', () => {
-  it('cada destino abre a rota da primeira seção', () => {
+describe('RF-APP-NAV-007/-009 owning destination, sections and addresses', () => {
+  it('each destination opens the route of the first section', () => {
     const roots = DEFAULT_ORDER.map((id) => destinationOf(`/${id === 'nutrition' ? 'menu' : id === 'health' ? 'workouts' : id}`)?.root);
     expect(roots).toEqual(['/home', '/menu', '/workouts', '/assistant', '/family']);
   });
@@ -79,7 +79,7 @@ describe('RF-APP-NAV-007/-009 destino dono, seções e endereços', () => {
     expect(destinationOf('/recipes/r1')!.sections.map((s) => s.id)).toEqual(['menu', 'recipes', 'foods']);
   });
 
-  it('perfil, conta e preferências ficam em Família; entrada e convite ficam fora', () => {
+  it('profile, account and preferences live in Family; entry and invite stay outside', () => {
     expect(destinationOf('/family/members/m1')?.id).toBe('family');
     expect(destinationOf('/account/profile')?.id).toBe('family');
     expect(destinationOf('/settings/navigation')?.id).toBe('family');
@@ -87,7 +87,7 @@ describe('RF-APP-NAV-007/-009 destino dono, seções e endereços', () => {
     expect(destinationOf('/')).toBeNull();
   });
 
-  it('tela raiz de destino ou seção', () => {
+  it('root screen of a destination or section', () => {
     expect(isDestinationRoot('/goals')).toBe(true);
     expect(isDestinationRoot('/family/')).toBe(true);
     expect(isDestinationRoot('/family/members/m1')).toBe(false);

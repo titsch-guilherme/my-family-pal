@@ -1,5 +1,5 @@
 // swift-tools-version: 6.2
-// Feature `Account`: depende SÓ de Core. Nunca declare dependência de outra feature.
+// Feature `Account`: depends ONLY on Core. Never declare a dependency on another feature.
 import PackageDescription
 
 let package = Package(
@@ -12,7 +12,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../../Core"),
-        // Só nos testes: capturas de tela nativas da auditoria de desenvolvimento (ADR-0044)
+        // Tests only: native screenshots for the development audit (ADR-0044)
         .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7"),
     ],
     targets: [

@@ -3,7 +3,7 @@ import { Card, EmptyState } from '@mfp/ui';
 import { usePlannedMeals } from './use-planned-meals.ts';
 import { t } from './texts.ts';
 
-/** Página placeholder do módulo menu. */
+/** Placeholder page of the menu module. */
 export function MenuPage() {
   const { data, isPending, isError } = usePlannedMeals();
   if (isPending) return <p role="status">{t.common.loading}</p>;

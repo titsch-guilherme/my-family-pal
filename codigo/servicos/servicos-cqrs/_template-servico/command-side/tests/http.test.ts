@@ -14,11 +14,11 @@ const post = (app: Awaited<ReturnType<typeof makeApp>>['app'], payload: object, 
   });
 
 describe('POST commands/CreateItem (HTTP)', () => {
-  it('usa o formato de path do contrato', () => {
+  it('uses the contract path format', () => {
     expect(URL).toBe(commandPath(SERVICE_SLUG as 'family', API_MAJOR, 'CreateItem'));
   });
 
-  it('cria o item (200 CommandAccepted) e devolve cabeçalhos de correlação', async () => {
+  it('creates the item (200 CommandAccepted) and returns correlation headers', async () => {
     const { app, items } = await makeApp();
     const res = await post(app, { familyId: FAMILY, name: 'Leite', quantity: 2 }, { [Headers.correlationId]: 'corr-9' });
     expect(res.statusCode).toBe(200);
@@ -33,7 +33,7 @@ describe('POST commands/CreateItem (HTTP)', () => {
     await app.close();
   });
 
-  it('repetição idempotente não duplica estado nem evento', async () => {
+  it('idempotent retry does not duplicate state or event', async () => {
     const { app, items } = await makeApp();
     const a = await post(app, { familyId: FAMILY, name: 'Leite' });
     const b = await post(app, { familyId: FAMILY, name: 'Leite' });
@@ -56,7 +56,7 @@ describe('POST commands/CreateItem (HTTP)', () => {
     await app.close();
   });
 
-  it('corpo inválido -> 400 com errors[]; regra de domínio -> 422; outra família -> 403', async () => {
+  it('invalid body -> 400 with errors[]; domain rule -> 422; another family -> 403', async () => {
     const { app } = await makeApp();
     const invalid = await post(app, { familyId: FAMILY, name: '', surprise: true });
     expect(invalid.statusCode).toBe(400);
@@ -71,7 +71,7 @@ describe('POST commands/CreateItem (HTTP)', () => {
     await app.close();
   });
 
-  it('sem autenticação -> 401', async () => {
+  it('no authentication -> 401', async () => {
     const { app } = await makeApp();
     const res = await app.inject({
       method: 'POST',

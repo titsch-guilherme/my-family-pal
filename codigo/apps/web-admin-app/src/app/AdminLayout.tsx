@@ -3,7 +3,7 @@ import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { NavLink, Outlet } from 'react-router';
 import { adminNavEntries, type AdminModuleRegistration } from './admin-modules.ts';
 
-/** Casca desktop do backoffice (RNF-ADMIN-COMPAT-001): rail de navegação + conteúdo. */
+/** Desktop shell of the backoffice (RNF-ADMIN-COMPAT-001): navigation rail + content. */
 export function AdminLayout(props: { readonly modules?: readonly AdminModuleRegistration[] }) {
   const entries = adminNavEntries(props.modules);
   const { session } = useSession();

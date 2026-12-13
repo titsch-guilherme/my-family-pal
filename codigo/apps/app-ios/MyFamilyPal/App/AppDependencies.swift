@@ -73,11 +73,13 @@ final class AppDependencies {
         }
         self.config = config
         self.session = session
-        self.telemetry = NoopTelemetry()
+        // Redaction at the source before any adapter (ADR-0014); Firebase goes behind the port (PQ-088).
+        let telemetry: any Telemetry = SanitizingTelemetry(NoopTelemetry())
+        self.telemetry = telemetry
         self.cache = cache
         self.router = router
         self.launchLink = launchLink
-        let apiClient = APIClient(baseURL: config.baseURL, middlewares: .standard(session: session))
+        let apiClient = APIClient(baseURL: config.baseURL, middlewares: .standard(session: session) { telemetry.setLastTraceId($0) })
         self.apiClient = apiClient
 
         let connectivity: any ConnectivityMonitor = offline ? FixedConnectivity(online: false) : SystemConnectivity()

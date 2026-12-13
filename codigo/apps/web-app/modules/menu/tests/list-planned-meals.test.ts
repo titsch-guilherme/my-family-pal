@@ -5,7 +5,7 @@ import { createListPlannedMeals } from '../src/application/list-planned-meals.ts
 import featureModule from '../src/module.tsx';
 
 describe('remote menu', () => {
-  it('caso de uso listPlannedMeals ordena por título', async () => {
+  it('listPlannedMeals use case sorts by title', async () => {
     const listPlannedMeals = createListPlannedMeals({
       repository: createFakePlannedMealRepository([
         { id: '2', title: 'b' },

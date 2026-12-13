@@ -3,11 +3,11 @@
 
 import { useSnackbar } from '@mfp/ui';
 import { isHttpError } from '@mfp/web-networking';
-import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import { useCallback, useState } from 'react';
+import { useQuery, useQueryClient, type QueryClient, type QueryKey } from '@tanstack/react-query';
+import { useCallback, useEffect, useState } from 'react';
 import { InvalidNameError } from '../../../application/family-use-cases.ts';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
-import type { MyContext } from '../../../domain/family.ts';
+import type { MemberItem, MemberProfile, MyContext } from '../../../domain/family.ts';
 import { t } from './texts.ts';
 
 /** An action tried without connection: nothing was sent and nothing is queued (RN-APP-DADOS-005). */
@@ -38,7 +38,7 @@ export const httpStatus = (error: unknown): number | undefined => (isHttpError(e
 
 export function useMyContext(enabled = true) {
   const { queries } = useFamilyUseCases();
-  return useQuery({ queryKey: familyKeys.context, queryFn: ({ signal }) => queries.myContext({ signal }), retry: false, enabled });
+  return useQuery({ queryKey: familyKeys.context, queryFn: ({ signal }) => queries.myContext({ signal }), retry: false, enabled, staleTime: FRESH });
 }
 
 export function useFamilySummary(familyId: string | undefined) {
@@ -47,16 +47,24 @@ export function useFamilySummary(familyId: string | undefined) {
     queryKey: familyKeys.family(familyId ?? ''),
     queryFn: ({ signal }) => queries.family(familyId as string, { signal }),
     enabled: !!familyId,
+    staleTime: FRESH,
   });
 }
 
 export function useMembers(familyId: string | undefined) {
   const { queries } = useFamilyUseCases();
-  return useQuery({
+  const client = useQueryClient();
+  const result = useQuery({
     queryKey: familyKeys.members(familyId ?? ''),
     queryFn: ({ signal }) => queries.members(familyId as string, { signal }),
     enabled: !!familyId,
+    staleTime: heldFresh,
   });
+  const { data, dataUpdatedAt } = result;
+  useEffect(() => {
+    if (familyId && data) for (const member of data) syncViewerRole(client, familyId, member, dataUpdatedAt);
+  }, [client, familyId, data, dataUpdatedAt]);
+  return result;
 }
 
 /** Pending invites: admins only (ListPendingInvites answers 403 to others). */
@@ -66,18 +74,75 @@ export function usePendingInvites(familyId: string | undefined, isAdmin: boolean
     queryKey: familyKeys.invites(familyId ?? ''),
     queryFn: ({ signal }) => queries.pendingInvites(familyId as string, { signal }),
     enabled: !!familyId && isAdmin,
+    staleTime: FRESH,
   });
 }
 
 export function useMemberProfile(familyId: string | undefined, memberId: string) {
   const { queries } = useFamilyUseCases();
-  return useQuery({
+  const client = useQueryClient();
+  const result = useQuery({
     queryKey: familyKeys.profile(familyId ?? '', memberId),
     queryFn: ({ signal }) => queries.memberProfile(familyId as string, memberId, { signal }),
     enabled: !!familyId,
     retry: false,
+    staleTime: heldFresh,
   });
+  const { data, dataUpdatedAt } = result;
+  useEffect(() => {
+    if (familyId && data) syncMember(client, familyId, data, dataUpdatedAt);
+  }, [client, familyId, data, dataUpdatedAt]);
+  return result;
 }
+
+/**
+ * The family read models refetch whenever a screen opens (the cached data shows meanwhile, RN-APP-DADOS-002): another
+ * adult may have changed roles or names since (manual test of 2026-12-13, B9).
+ */
+const FRESH = 0;
+
+/**
+ * Queries an optimistic write just filled, and until when they stay fresh. With `FRESH` (0), a screen mount or a window
+ * focus inside the settle window refetched the lagging projection and brought the old name back over the optimistic
+ * write (B4 undone by B9); the settle refetch of `useAction` invalidates them, so it still runs.
+ */
+const held = new WeakMap<object, number>();
+
+const heldFresh = (query: object): number => Math.max((held.get(query) ?? 0) - Date.now(), FRESH);
+
+const holdFresh = (client: QueryClient, queryKey: QueryKey): void => {
+  const query = client.getQueryCache().find({ queryKey, exact: true });
+  if (query) held.set(query, Date.now() + SETTLE_DELAYS_MS[SETTLE_DELAYS_MS.length - 1]!);
+};
+
+/**
+ * A profile just read is newer than the cached member list: the list takes its role, name and status. When it is the
+ * viewer, the viewer's own role follows too (B9: promoted, the list said Admin but the admin actions were missing;
+ * demoted, the list kept saying Admin while the profile said Member).
+ */
+const syncMember = (client: QueryClient, familyId: string, fresh: MemberItem, at: number): void => {
+  const membersState = client.getQueryState(familyKeys.members(familyId));
+  if (!membersState || membersState.dataUpdatedAt <= at) {
+    client.setQueryData<ReadonlyArray<MemberItem>>(familyKeys.members(familyId), (old) =>
+      old?.some((m) => m.memberId === fresh.memberId && (m.role !== fresh.role || m.displayName !== fresh.displayName || m.status !== fresh.status))
+        ? old.map((m) => (m.memberId === fresh.memberId ? { ...m, role: fresh.role, displayName: fresh.displayName, status: fresh.status } : m))
+        : old,
+    );
+  }
+  syncViewerRole(client, familyId, fresh, at);
+};
+
+/** The viewer's role in the cached context follows a newer read of the viewer's own member. */
+const syncViewerRole = (client: QueryClient, familyId: string, fresh: MemberItem, at: number): void => {
+  const context = client.getQueryData<MyContext>(familyKeys.context);
+  const contextAt = client.getQueryState(familyKeys.context)?.dataUpdatedAt ?? 0;
+  const family = context?.family;
+  if (!family || family.familyId !== familyId || family.memberId !== fresh.memberId || family.role === fresh.role || contextAt > at) return;
+  client.setQueryData<MyContext>(familyKeys.context, { ...context, family: { ...family, role: fresh.role } });
+  // The summary (admins) and the invites (admins only) depend on the role.
+  void client.invalidateQueries({ queryKey: familyKeys.family(familyId) });
+  void client.invalidateQueries({ queryKey: familyKeys.invites(familyId) });
+};
 
 export function useInvitePreview(token: string) {
   const { queries } = useFamilyUseCases();
@@ -94,11 +159,24 @@ export interface Action<A extends unknown[], R> {
 }
 
 /** Runs a command; errors stay in `error` (the screen shows them) and in the outcome. */
+/** When the read model is refetched after a command: now, then while the projection catches up. */
+export const SETTLE_DELAYS_MS: readonly number[] = [800, 3000];
+
+export interface ActionOptions<A extends unknown[]> {
+  /**
+   * Writes the result the command already guarantees into the cache, so the screen shows it at once. The cache is then
+   * refetched only after the delays (an immediate refetch would bring back the old projection and undo it).
+   */
+  readonly optimistic?: (client: QueryClient, ...args: A) => void;
+}
+
 export function useAction<A extends unknown[], R>(
   perform: (...args: A) => Promise<R>,
   /** Runs right after success, before the cache is refreshed (e.g. to navigate away from a screen that is about to vanish). */
   onSuccess?: (result: R, client: QueryClient) => void,
+  options?: ActionOptions<A>,
 ): Action<A, R> {
+  const optimistic = options?.optimistic;
   const client = useQueryClient();
   const snackbar = useSnackbar();
   const [busy, setBusy] = useState(false);
@@ -115,8 +193,10 @@ export function useAction<A extends unknown[], R>(
       try {
         const result = await perform(...args);
         onSuccess?.(result, client);
-        await client.invalidateQueries({ queryKey: familyKeys.all });
-        setTimeout(() => void client.invalidateQueries({ queryKey: familyKeys.all }), 800);
+        if (optimistic) optimistic(client, ...args);
+        else await client.invalidateQueries({ queryKey: familyKeys.all });
+        // With an optimistic write, only the last refetch: an early one could still bring the old projection back.
+        for (const delay of optimistic ? SETTLE_DELAYS_MS.slice(-1) : SETTLE_DELAYS_MS) setTimeout(() => void client.invalidateQueries({ queryKey: familyKeys.all }), delay);
         return { ok: true, value: result };
       } catch (caught) {
         setError(caught);
@@ -125,7 +205,7 @@ export function useAction<A extends unknown[], R>(
         setBusy(false);
       }
     },
-    [perform, onSuccess, client, snackbar],
+    [perform, onSuccess, optimistic, client, snackbar],
   );
   return { run, busy, error, reset: () => setError(null) };
 }
@@ -142,3 +222,16 @@ export const forgetFamily = (client: QueryClient, leftFamilyName: string): void 
 };
 
 export const leftFamilyName = (client: QueryClient): string | undefined => client.getQueryData<string>(LEFT_FAMILY);
+
+/**
+ * A member's new display name, written into the profile and the member list right after CMD-UpdateMemberProfile
+ * answers (RF-IDF-MEMBRO-009): the projection may still hold the old name for a moment.
+ */
+export const writeMemberName = (client: QueryClient, familyId: string, memberId: string, displayName: string): void => {
+  client.setQueryData<MemberProfile>(familyKeys.profile(familyId, memberId), (old) => (old ? { ...old, displayName } : old));
+  client.setQueryData<ReadonlyArray<MemberItem>>(familyKeys.members(familyId), (old) =>
+    old ? old.map((m) => (m.memberId === memberId ? { ...m, displayName } : m)) : old,
+  );
+  holdFresh(client, familyKeys.profile(familyId, memberId));
+  holdFresh(client, familyKeys.members(familyId));
+};

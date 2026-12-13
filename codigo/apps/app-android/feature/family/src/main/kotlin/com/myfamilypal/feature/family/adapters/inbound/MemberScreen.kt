@@ -328,8 +328,16 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
     Header(c, if (c.own) stringResource(R.string.common_you, name) else name, stringResource(if (guardian) R.string.dependent_meta else R.string.dependent_meta_other), headerFacts) {
         MfpBadge(stringResource(R.string.badge_dependent), tone = MfpTone.Info)
     }
-    if (!guardian) return
-    // Atalhos para os módulos do dependente: em dev e prod só os implementados (ADR-0051); sem nenhum, o cartão some.
+    if (!guardian) {
+        // A dependent with a linked account signs out from their own profile (RF-IDF-AUTH-008). No "Delete account"
+        // (RN-IDF-AUTH-010) and no "Leave family" (RN-IDF-MEMBRO-007): only the guardian unlinks or removes.
+        if (c.own) {
+            val signOut = Confirm(stringResource(R.string.adult_sign_out_title), stringResource(R.string.common_sign_out), vm::signOut, body = stringResource(R.string.adult_sign_out_body))
+            Actions { MfpButton(stringResource(R.string.common_sign_out), { confirm.value = signOut }, actionWidth(), MfpButtonStyle.Text) }
+        }
+        return
+    }
+    // Shortcuts to the dependent's modules: in dev and prod only the implemented ones (ADR-0051); with none, the card is hidden.
     val available = LocalAvailableDestinations.current
     val controls = buildList<@Composable () -> Unit> {
         if (available.allows(MfpRoute.Goals)) add { MfpListItem(stringResource(R.string.dependent_goals), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.food, module = MfpModule.Alimentacao) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) }

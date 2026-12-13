@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MemoryItemViewRepository } from '../src/adapters/outbound/memory/memory-item-view-repository.ts';
+import { createWorker } from '@mfp/service-kit';
 import { createProjectorHandler } from '../src/adapters/inbound/sqs/projector-handler.ts';
 import { projectItemCreated } from '../src/application/project-item-created.ts';
 import { FAMILY, itemCreated } from './helpers.ts';
@@ -30,7 +31,7 @@ describe('projetor ItemCreated (idempotente)', () => {
   it('ignora tipos desconhecidos e rejeita dados inválidos de tipo conhecido', async () => {
     const { project } = setup();
     expect(await project({ ...itemCreated(), type: 'mfp.template.Outro.v1' })).toBe('ignored');
-    await expect(project({ ...itemCreated(), data: { nope: true } })).rejects.toThrow(/inválidos/);
+    await expect(project({ ...itemCreated(), data: { nope: true } })).rejects.toThrow(/invalid data/);
   });
 });
 
@@ -53,8 +54,9 @@ describe('adaptador SQS do projetor', () => {
 
   it('reporta só as mensagens com falha (ReportBatchItemFailures) sem derrubar o lote', async () => {
     const { items, project } = setup();
-    const errors: string[] = [];
-    const handler = createProjectorHandler(project, (id) => errors.push(id));
+    const lines: Array<Record<string, unknown>> = [];
+    const worker = createWorker({ service: 'servico-template-projector', side: 'query', env: 'test', stream: { write: (l) => void lines.push(JSON.parse(l) as Record<string, unknown>) } });
+    const handler = createProjectorHandler(project, worker);
     const res = await handler({
       Records: [
         { messageId: 'ok', body: JSON.stringify(itemCreated()) },
@@ -63,7 +65,7 @@ describe('adaptador SQS do projetor', () => {
       ],
     });
     expect(res.batchItemFailures).toEqual([{ itemIdentifier: 'lixo' }, { itemIdentifier: 'sem-familia' }]);
-    expect(errors).toEqual(['lixo', 'sem-familia']);
+    expect(lines.filter((l) => l.message === 'event failed').map((l) => l.message_id)).toEqual(['lixo', 'sem-familia']);
     expect((await items.list(FAMILY, { limit: 10 })).items).toHaveLength(1);
   });
 });

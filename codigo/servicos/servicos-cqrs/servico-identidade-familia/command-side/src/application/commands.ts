@@ -50,7 +50,7 @@ interface Plan<R> {
 const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R>): Promise<CommandOutput> => {
   const { actor } = envelope;
   if (actor.type !== 'user' && actor.type !== 'assistant') {
-    throw new ForbiddenError('Operação permitida só ao próprio usuário.', 'user-required');
+    throw new ForbiddenError('Operation allowed only to the user themself.', 'user-required');
   }
   for (let attempt = 1; ; attempt += 1) {
     const before = await load(deps.repo, actor.userId, plan.familyId);
@@ -74,7 +74,7 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
     } catch (error) {
       if (!(error instanceof ConcurrentUpdateError)) throw error;
       if (attempt >= MAX_ATTEMPTS) {
-        throw new ConflictError('Outra alteração foi feita ao mesmo tempo; tente de novo.', 'concurrent-update');
+        throw new ConflictError('Another change was made at the same time; try again.', 'concurrent-update');
       }
     }
   }
@@ -258,7 +258,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
 
     acceptInvite: async (envelope: CommandEnvelope, body: { inviteToken: string }) => {
       const location = await deps.repo.findInviteByTokenHash(deps.tokens.hash(body.inviteToken));
-      if (!location) throw new DomainError('invite-unavailable', 'Convite indisponível.');
+      if (!location) throw new DomainError('invite-unavailable', 'Invite unavailable.');
       return run(deps, envelope, {
         familyId: location.familyId,
         apply: (draft) => rules.acceptInvite(draft, envelope.actor.userId, location.inviteId),
@@ -272,10 +272,10 @@ export const createCommandHandlers = (deps: CommandDeps) => {
     /** Scheduler only (`system`): runs outside `run` because the actor is not a user. */
     expireInvite: async (envelope: CommandEnvelope, body: { inviteId: string }) => {
       if (envelope.actor.type !== 'system') {
-        throw new ForbiddenError('Operação reservada ao agendador.', 'system-only');
+        throw new ForbiddenError('Operation reserved to the scheduler.', 'system-only');
       }
       const location = await deps.repo.findInviteById(body.inviteId);
-      if (!location) throw new DomainError('invite-not-found', 'Convite não encontrado.', 404);
+      if (!location) throw new DomainError('invite-not-found', 'Invite not found.', 404);
       const family = await deps.repo.getFamily(location.familyId);
       const users = new Map<string, UserAccount>();
       const before: Snapshot = { family, users };

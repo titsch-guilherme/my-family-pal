@@ -2,43 +2,43 @@ package com.myfamilypal.core.config
 
 import java.util.Locale
 
-/** Ambientes conhecidos; ambiente é parâmetro (`test`/`performance-test` entram depois). */
+/** Known environments; the environment is a parameter (`test`/`performance-test` come later). */
 enum class Environment(val id: String) {
     Dev("dev"),
     Prod("prod"),
 }
 
 /**
- * Configuração de runtime por ambiente. Montada pelo `:app` (flavors dev/prod) e injetada
- * nos módulos; nenhum módulo lê `BuildConfig` diretamente.
+ * Runtime configuration per environment. Built by `:app` (dev/prod flavors) and injected
+ * into the modules; no module reads `BuildConfig` directly.
  */
 data class AppConfig(
     val environment: Environment,
-    /** Origem sem barra final, ex.: `https://dev.my-family-pal.com`. Rotas: `/api/...` e `/agent/...`. */
+    /** Origin without trailing slash, e.g. `https://dev.my-family-pal.com`. Routes: `/api/...` and `/agent/...`. */
     val baseUrl: String,
     val versionName: String,
     val debug: Boolean,
 ) {
     init {
-        require(!baseUrl.endsWith("/")) { "baseUrl não deve terminar com '/': $baseUrl" }
+        require(!baseUrl.endsWith("/")) { "baseUrl must not end with '/': $baseUrl" }
     }
 
     /**
-     * Página legal pública do mesmo ambiente (RN-LND-LEGAL-006) no idioma do app: en-US sem prefixo
-     * (`https://dev.my-family-pal.com/terms/`), pt-BR sob `/pt-br/`. `anchor` sem `#`, ex.: `dependents` (RN-LND-LEGAL-007).
+     * Public legal page of the same environment (RN-LND-LEGAL-006) in the app language: en-US without prefix
+     * (`https://dev.my-family-pal.com/terms/`), pt-BR under `/pt-br/`. `anchor` without `#`, e.g. `dependents` (RN-LND-LEGAL-007).
      */
     fun legalUrl(page: LegalPage, anchor: String? = null, locale: Locale = Locale.getDefault()): String =
         "$baseUrl${if (locale.language == "pt") "/pt-br" else ""}/${page.slug}/" + (anchor?.let { "#$it" } ?: "")
 }
 
-/** Páginas legais da landing, com o mesmo endereço nos dois idiomas. */
+/** Legal pages of the landing, with the same address in both languages. */
 enum class LegalPage(val slug: String) {
     Privacy("privacy"),
     Terms("terms"),
     DeleteAccount("delete-account"),
 }
 
-/** Feature flags (ADR-0013). Adaptador remoto (`/api/flags` e Remote Config) virá depois. */
+/** Feature flags (ADR-0013). The remote adapter (`/api/flags` and Remote Config) comes later. */
 interface FeatureFlags {
     fun isEnabled(flag: String, default: Boolean = false): Boolean
 }

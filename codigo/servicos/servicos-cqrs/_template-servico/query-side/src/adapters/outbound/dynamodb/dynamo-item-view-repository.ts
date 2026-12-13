@@ -23,8 +23,8 @@ const toView = ({ itemId, familyId, name, quantity, createdAt, version, lastEven
 });
 
 /**
- * Tabela `mfp-<env>-<servico>-read` (ADR-0020): `PK=FAMILY#<familyId>`, `SK=ITEM#<itemId>`.
- * Toda leitura é um `Query`/`Get` por partição de família; o cursor é validado contra a família da consulta.
+ * Table `mfp-<env>-<servico>-read` (ADR-0020): `PK=FAMILY#<familyId>`, `SK=ITEM#<itemId>`.
+ * Every read is a `Query`/`Get` on a family partition; the cursor is checked against the query's family.
  */
 export class DynamoItemViewRepository implements ItemViewRepository {
   readonly #client: DocumentClientLike;
@@ -46,9 +46,9 @@ export class DynamoItemViewRepository implements ItemViewRepository {
     let startKey: Record<string, unknown> | undefined;
     if (options.nextToken) {
       const key = decodePageToken(options.nextToken);
-      // O cursor é opaco para o cliente, mas forjável: nunca aceite uma chave de outra família.
+      // The cursor is opaque to the client, but forgeable: never accept a key from another family.
       if (!key || key.PK !== familyKey(familyId) || typeof key.SK !== 'string' || !key.SK.startsWith('ITEM#')) {
-        throw new ValidationError('nextToken inválido.');
+        throw new ValidationError('Invalid nextToken.');
       }
       startKey = { PK: key.PK, SK: key.SK };
     }
@@ -71,7 +71,7 @@ export class DynamoItemViewRepository implements ItemViewRepository {
         new PutCommand({
           TableName: this.#tableName,
           Item: { PK: familyKey(view.familyId), SK: `ITEM#${view.itemId}`, ...view },
-          // Idempotência/ordem: só grava se não existe ou se a versão do evento é maior.
+          // Idempotency/order: only writes if it does not exist or if the event version is higher.
           ConditionExpression: 'attribute_not_exists(PK) OR #version < :version',
           ExpressionAttributeNames: { '#version': 'version' },
           ExpressionAttributeValues: { ':version': view.version },

@@ -1,4 +1,4 @@
-// Adaptador fake. O HTTP entra quando a API de auditoria do assistente for definida.
+// Fake adapter. HTTP comes when the assistant audit API is defined.
 
 import type { AssistantActivitySummary, AssistantAuditGateway } from '../../domain/assistant-activity.ts';
 

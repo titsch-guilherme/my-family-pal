@@ -13,11 +13,11 @@ const isTransactionCanceled = (error: unknown): error is { CancellationReasons?:
   error instanceof Error && error.name === 'TransactionCanceledException';
 
 /**
- * Tabela `mfp-<env>-<servico>-write` (ADR-0020), uma única `TransactWriteItems`:
- *   0. estado do agregado   PK=FAMILY#<familyId>  SK=ITEM#<itemId>   (condição: não existe)
- *   1..n. outbox            PK=FAMILY#<familyId>  SK=EVENT#<ulid>    (TTL 90 dias)
- *   n+1. idempotência       PK=IDEMP#<userId>#<key> SK=IDEMP         (condição: não existe; TTL 24 h)
- * Se a chave de idempotência já existe, a transação inteira é cancelada (nada é duplicado).
+ * Table `mfp-<env>-<servico>-write` (ADR-0020), a single `TransactWriteItems`:
+ *   0. aggregate state      PK=FAMILY#<familyId>  SK=ITEM#<itemId>   (condition: does not exist)
+ *   1..n. outbox            PK=FAMILY#<familyId>  SK=EVENT#<ulid>    (TTL 90 days)
+ *   n+1. idempotency        PK=IDEMP#<userId>#<key> SK=IDEMP         (condition: does not exist; TTL 24 h)
+ * If the idempotency key already exists, the whole transaction is cancelled (nothing is duplicated).
  */
 export class DynamoItemRepository implements ItemRepository {
   readonly #client: DocumentClientLike;
@@ -64,7 +64,7 @@ export class DynamoItemRepository implements ItemRepository {
         const reasons = error.CancellationReasons ?? [];
         if (reasons[idempotencyIndex]?.Code === 'ConditionalCheckFailed') throw new DuplicateRequestError();
         if (reasons[0]?.Code === 'ConditionalCheckFailed') {
-          throw new ConflictError('O item já existe.', 'item-already-exists');
+          throw new ConflictError('The item already exists.', 'item-already-exists');
         }
       }
       throw error;
