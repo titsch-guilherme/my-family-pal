@@ -343,7 +343,7 @@ public struct MfpSectionNav: View {
                         .font(MfpFont.sans(14, .subheadline, section.selected ? .bold : .medium))
                         .foregroundStyle(section.selected ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
                         .lineLimit(1)
-                        .padding(.horizontal, MfpSpace.s4)
+                        .padding(.horizontal, MfpSpace.s2)
                         .frame(maxWidth: .infinity, minHeight: 40)
                         .background(section.selected ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
                         .contentShape(.capsule)
@@ -366,7 +366,7 @@ private struct SegmentRow: Layout {
     let spacing: CGFloat
 
     private func widths(_ width: CGFloat?, _ subviews: Subviews) -> [CGFloat] {
-        let ideal = subviews.map { $0.sizeThatFits(.unspecified).width }
+        let ideal = subviews.map { ceil($0.sizeThatFits(.unspecified).width) }
         guard let width, !subviews.isEmpty else { return ideal }
         let available = max(0, width - spacing * CGFloat(subviews.count - 1))
         let total = ideal.reduce(0, +)
