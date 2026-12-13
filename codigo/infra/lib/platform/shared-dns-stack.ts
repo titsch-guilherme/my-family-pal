@@ -36,6 +36,13 @@ export class SharedDnsStack extends Stack {
       ],
     });
 
+    // The domain sends no e-mail yet: a null MX (RFC 7505), an SPF that authorizes no one and a DMARC reject policy keep
+    // others from spoofing it. Replace them (here, in one PR) when a mail sender such as SES is set up; the apex TXT is a
+    // single record set, so any other apex TXT (site verification, for instance) goes into this same record.
+    new route53.MxRecord(this, 'NullMx', { zone, values: [{ priority: 0, hostName: '.' }] });
+    new route53.TxtRecord(this, 'Spf', { zone, values: ['v=spf1 -all'] });
+    new route53.TxtRecord(this, 'Dmarc', { zone, recordName: '_dmarc', values: ['v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s'] });
+
     const writer = new iam.Role(this, 'ProdDnsWriter', {
       roleName: 'mfp-dns-prod-writer',
       description: 'Lets the prod account write its records (apex, www, admin, auth) in the apex zone.',
