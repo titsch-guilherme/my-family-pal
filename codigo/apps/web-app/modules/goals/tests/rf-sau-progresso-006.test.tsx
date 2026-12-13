@@ -40,7 +40,7 @@ describe('RF-SAU-PROGRESSO-006 Registrar progresso de um dependente e do própri
 
   // Every active adult of the family is a guardian of its dependents (DIV-015): an adult without that relation is one
   // outside Pedro's family, who does not see him and is refused.
-  it('[RF-SAU-PROGRESSO-006] C04 Adulto sem relação', async () => {
+  it('[RF-SAU-PROGRESSO-006] C04 Quem não é da família', async () => {
     const { gateway } = await renderGoals('/goals?member=m-theo', { edit: (s) => (s.members = s.members.filter((m) => m.memberId !== THEO)) });
     expect(await screen.findByText('Chegar a 78 kg')).toBeTruthy();
     expect(screen.queryByRole('link', { name: /Theo/ })).toBeNull();

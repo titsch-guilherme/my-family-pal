@@ -16,14 +16,21 @@ import Testing
         #expect(overview.plan?.createdBy == World.g)
     }
 
-    @Test("[RF-SAU-TREINO-008] C02 Não responsável")
-    func notGuardian() async throws {
-        // DIV-015: every active adult is a guardian (admin or not), so Marina manages Theo's workouts...
+    @Test("[RF-SAU-TREINO-008] C02 Membro adulto também é responsável")
+    func adultMemberIsGuardian() async throws {
+        // DIV-015 (RN-IDF-MEMBRO-004): every active adult is a guardian (admin or not), so Marina manages Theo's workouts.
         let marina = await World(viewer: World.m)
         let theo = try await marina.member(World.t)
         #expect(WorkoutAccess.canManage(theo, viewer: try await marina.viewer()))
-        _ = try await marina.uc.overview(memberId: World.t)
-        // ...and only someone who is not an adult of the family is refused: a dependent with an account, for another dependent.
+        let created = try await marina.uc.createWorkout(name: "Corpo todo C", items: [WorkoutRules.newItem(id: "a", exercise: ex("goblet-squat"))],
+                                                        for: theo, viewer: marina.viewer())
+        #expect(created.memberId == World.t)
+        #expect(created.createdBy == World.m)
+    }
+
+    @Test("[RF-SAU-TREINO-008] C03 Quem não é responsável")
+    func notGuardian() async throws {
+        // Only someone who is not an adult of the family is refused: a dependent with an account, for another dependent.
         let w = await World(viewer: World.lia, withLia: true)
         let other = try await w.member(World.t)
         await #expect(throws: WorkoutsError(.forbidden)) {
