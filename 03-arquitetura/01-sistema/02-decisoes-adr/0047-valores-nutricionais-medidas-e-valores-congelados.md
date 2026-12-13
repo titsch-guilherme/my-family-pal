@@ -1,9 +1,10 @@
 ---
 id: ADR-0047
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/02-alimentacao (RN-ALI-ALIMENTO-004, -013, -014, -016, -018; RN-ALI-RECEITA-003, -006, -009, -010; RN-ALI-DIARIO-001; RN-ALI-MACRO-001, -012), 01-requisitos-funcionais/_artefatos/catalogo-de-medidas-de-porcao, 01-requisitos-funcionais/_artefatos/catalogo-de-nutrientes, PQ-147, ADR-0018, ADR-0020]
 afeta: [servico-alimentacao, codigo/contratos/nutrition, app-android, app-ios, web-app, api-agente]
-atualizado: 2026-12-13
+atualizado: 2026-12-12
+aprovado_em: 2026-12-12   # revisão holística (02-alimentacao)
 ---
 
 # ADR-0047 — Valores nutricionais por 100 g ou 100 mL, medidas convertidas no serviço e valores congelados no registro

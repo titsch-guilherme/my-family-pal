@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-12T20:45:22",
+  "atualizado": "2026-12-12T20:55:40",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -726,13 +726,21 @@
           "decisao": "rejeitado",
           "feedback": "adiar, remover qualquer dependencia de LLM",
           "hash": "82cd68d1abf617cc"
+        },
+        {
+          "rodada": "2026-12-12-r04",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "adiar, remover qualquer dependencia de LLM (decisão da r03 mantida)",
+          "hash": "82cd68d1abf617cc"
         }
       ],
       "decisao": "rejeitado",
-      "rodada": "2026-12-12-r03",
+      "rodada": "2026-12-12-r04",
       "data": "2026-12-13",
       "revisor": "Guilherme",
-      "feedback": "adiar, remover qualquer dependencia de LLM",
+      "feedback": "adiar, remover qualquer dependencia de LLM (decisão da r03 mantida)",
       "hash": "82cd68d1abf617cc"
     },
     "ADR:ADR-0046": {
@@ -2637,14 +2645,22 @@
           "decisao": "rejeitado",
           "feedback": "remover foto da receita",
           "hash": "78d17ec6f43b83e5"
+        },
+        {
+          "rodada": "2026-12-12-r04",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b1b8f5d62e73ec92"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-12-r03",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r04",
       "data": "2026-12-13",
       "revisor": "Guilherme",
-      "feedback": "remover foto da receita",
-      "hash": "78d17ec6f43b83e5"
+      "feedback": "",
+      "hash": "b1b8f5d62e73ec92"
     },
     "ADR:ADR-0048": {
       "tipo": "ADR",
@@ -3422,23 +3438,39 @@
       "rodada": "2026-12-12-r04",
       "gerada_em": "2026-12-12T20:44:57",
       "itens": 172,
-      "registrada_em": null
+      "registrada_em": "2026-12-12T20:55:40",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 1,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-12T20:55:40",
+        "confirmado_por": "Guilherme, thread do projeto, 2026-12-13 01:55 UTC: 'Aprovado o ADR 47'"
+      }
     },
     {
       "rodada": "2026-12-12-r04",
       "gerada_em": "2026-12-12T20:45:21",
       "itens": 172,
-      "registrada_em": null
+      "registrada_em": "2026-12-12T20:55:40",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 1,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-12T20:55:40",
+        "confirmado_por": "Guilherme, thread do projeto, 2026-12-13 01:55 UTC: 'Aprovado o ADR 47'"
+      }
     }
   ],
   "auditorias": [
     {
       "data": "2026-12-12",
-      "gerado_em": "2026-12-12T20:45:12",
+      "gerado_em": "2026-12-12T20:55:40",
       "total_rf": 71,
-      "prontos": 17,
-      "percentual": 23.9,
-      "bloqueios": 1,
+      "prontos": 71,
+      "percentual": 100.0,
+      "bloqueios": 0,
       "arquivo": "2026-12-12-auditoria.html",
       "aprovados": {
         "MOD": 1,
@@ -3449,7 +3481,7 @@
         "TELA": 7,
         "FLUXO": 3,
         "COMP": 28,
-        "ADR": 10
+        "ADR": 11
       }
     }
   ]

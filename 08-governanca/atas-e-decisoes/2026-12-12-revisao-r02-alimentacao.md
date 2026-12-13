@@ -46,3 +46,5 @@ O responsável respondeu no thread do projeto: "adr-47 remover foto da receita, 
 - ADR-0047: a decisão 7 (foto da receita) saiu; volta na r04.
 - ADR-0024: segue adiado (`ADI-001`); a coluna de plataformas da matriz deixou de citar `agente` nos RFs do módulo 02.
 - ADR-0049: a propagação o marcou como aprovado por engano (a r02 o aprovou como confirmação da rejeição); voltou para `rejeitado`.
+
+- ADR-0047 aprovado em 2026-12-13 na r04 ("Aprovado o ADR 47"); com ele, os 71 RFs do módulo ficaram prontos para desenvolvimento.

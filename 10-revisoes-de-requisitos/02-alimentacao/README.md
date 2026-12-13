@@ -16,37 +16,36 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-12T20:45:22. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-12T20:55:40. Não edite à mão._
 
 ## Prontidão atual (2026-12-12)
 
-**17 de 71 RFs prontos para desenvolvimento (23.9%)**; 1 artefatos bloqueando.
+**71 de 71 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 71 | 71 | 0 |
 | Pergunta em aberto | 36 | 11 | 0 |
-| ADR | 13 | 10 | 1 |
+| ADR | 13 | 11 | 1 |
 | Componente | 28 | 28 | 0 |
 | Tela | 7 | 7 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
 Principais bloqueios:
 
-- ADR-0047 — Valores nutricionais por 100 g ou 100 mL, medidas convertidas no serviço e valores congelados no registro — proposto (54 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-12 | 17 / 71 | 23.9% | 1 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
+| 2026-12-12 | 71 / 71 | 100.0% | 0 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
 
 ## Rodadas de revisão
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-12-r04](revisoes/2026-12-12-r04/) | 2026-12-12 | — | — | — | — | — |
-| [2026-12-12-r04](revisoes/2026-12-12-r04/) | 2026-12-12 | — | — | — | — | — |
+| [2026-12-12-r04](revisoes/2026-12-12-r04/) | 2026-12-12 | 2026-12-12 | Guilherme | 1 | 1 | 0 |
+| [2026-12-12-r04](revisoes/2026-12-12-r04/) | 2026-12-12 | 2026-12-12 | Guilherme | 1 | 1 | 0 |
 | [2026-12-12-r03](revisoes/2026-12-12-r03/) | 2026-12-12 | 2026-12-12 | Guilherme | 32 | 2 | 0 |
 | [2026-12-12-r02](revisoes/2026-12-12-r02/) | 2026-12-12 | 2026-12-12 | Guilherme | 99 | 7 | 2 |
 | [2026-12-12-r01](revisoes/2026-12-12-r01/) | 2026-12-12 | 2026-12-12 | Guilherme | 25 | 9 | 104 |

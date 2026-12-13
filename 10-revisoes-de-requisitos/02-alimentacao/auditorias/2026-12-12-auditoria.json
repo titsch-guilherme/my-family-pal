@@ -3,10 +3,10 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-12",
-  "gerado_em": "2026-12-12T20:45:12",
+  "gerado_em": "2026-12-12T20:55:40",
   "total_rf": 71,
-  "prontos": 17,
-  "percentual": 23.9,
+  "prontos": 71,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-ALI-CARDAPIO-001",
@@ -1408,8 +1408,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0020, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -1468,9 +1468,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-002",
@@ -1530,8 +1530,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0020, ADR-0046, ADR-0047, ADR-0048"
         },
         {
           "grupo": "Arquitetura",
@@ -1590,9 +1590,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-003",
@@ -1652,8 +1652,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0020, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -1712,9 +1712,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-004",
@@ -1774,8 +1774,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -1834,9 +1834,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-005",
@@ -1896,8 +1896,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -1956,9 +1956,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-006",
@@ -2018,8 +2018,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0019, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -2078,9 +2078,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-007",
@@ -2140,8 +2140,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0017, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -2200,9 +2200,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-008",
@@ -2262,8 +2262,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0020, ADR-0046, ADR-0047, ADR-0048"
         },
         {
           "grupo": "Arquitetura",
@@ -2322,9 +2322,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-009",
@@ -2384,8 +2384,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -2444,9 +2444,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-010",
@@ -2506,8 +2506,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -2566,9 +2566,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-011",
@@ -2628,8 +2628,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -2688,9 +2688,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-012",
@@ -2750,8 +2750,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -2810,9 +2810,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-013",
@@ -2872,8 +2872,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -2932,9 +2932,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-014",
@@ -2994,8 +2994,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -3054,9 +3054,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-015",
@@ -3116,8 +3116,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -3176,9 +3176,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-016",
@@ -3238,8 +3238,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -3298,9 +3298,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-ALIMENTO-017",
@@ -3360,8 +3360,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0046, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -3420,9 +3420,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-001",
@@ -3482,8 +3482,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0020, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -3542,9 +3542,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-002",
@@ -3604,8 +3604,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0020, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -3664,9 +3664,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-003",
@@ -3726,8 +3726,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0019, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -3786,9 +3786,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-004",
@@ -3848,8 +3848,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -3908,9 +3908,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-005",
@@ -3970,8 +3970,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0017, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -4030,9 +4030,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-006",
@@ -4092,8 +4092,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0020, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -4152,9 +4152,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-008",
@@ -4214,8 +4214,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -4274,9 +4274,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RECEITA-009",
@@ -4336,8 +4336,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -4396,9 +4396,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-001",
@@ -4458,8 +4458,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -4518,9 +4518,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-002",
@@ -4580,8 +4580,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -4640,9 +4640,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-003",
@@ -4702,8 +4702,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -4762,9 +4762,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-004",
@@ -4824,8 +4824,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047, ADR-0048"
         },
         {
           "grupo": "Arquitetura",
@@ -4884,9 +4884,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-005",
@@ -4946,8 +4946,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -5006,9 +5006,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-006",
@@ -5068,8 +5068,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -5128,9 +5128,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-007",
@@ -5190,8 +5190,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -5250,9 +5250,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-008",
@@ -5312,8 +5312,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -5372,9 +5372,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-009",
@@ -5434,8 +5434,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -5494,9 +5494,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-010",
@@ -5556,8 +5556,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -5616,9 +5616,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-011",
@@ -5678,8 +5678,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -5738,9 +5738,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-012",
@@ -5800,8 +5800,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -5860,9 +5860,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-013",
@@ -5922,8 +5922,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -5982,9 +5982,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-014",
@@ -6044,8 +6044,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -6104,9 +6104,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-015",
@@ -6166,8 +6166,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -6226,9 +6226,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-016",
@@ -6288,8 +6288,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -6348,9 +6348,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-DIARIO-017",
@@ -6410,8 +6410,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -6470,9 +6470,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-001",
@@ -6532,8 +6532,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -6592,9 +6592,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-002",
@@ -6654,8 +6654,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0017, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -6714,9 +6714,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-003",
@@ -6776,8 +6776,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0017, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -6836,9 +6836,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-004",
@@ -6898,8 +6898,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -6958,9 +6958,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-005",
@@ -7020,8 +7020,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0017, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -7080,9 +7080,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-006",
@@ -7142,8 +7142,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0017, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -7202,9 +7202,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-007",
@@ -7264,8 +7264,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0017, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -7324,9 +7324,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-008",
@@ -7386,8 +7386,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0020, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -7446,9 +7446,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-009",
@@ -7508,8 +7508,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -7568,9 +7568,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-010",
@@ -7630,8 +7630,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -7690,9 +7690,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-011",
@@ -7752,8 +7752,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -7812,9 +7812,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-MACRO-012",
@@ -7874,8 +7874,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0047 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0018, ADR-0047"
         },
         {
           "grupo": "Arquitetura",
@@ -7934,9 +7934,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-ALI-RESTRICAO-001",
@@ -8671,72 +8671,7 @@
       "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "ADR:ADR-0047",
-      "tipo": "ADR",
-      "rotulo": "ADR-0047 — Valores nutricionais por 100 g ou 100 mL, medidas convertidas no serviço e valores congelados no registro",
-      "situacao": "proposto",
-      "rfs": [
-        "RF-ALI-ALIMENTO-001",
-        "RF-ALI-ALIMENTO-002",
-        "RF-ALI-ALIMENTO-003",
-        "RF-ALI-ALIMENTO-004",
-        "RF-ALI-ALIMENTO-005",
-        "RF-ALI-ALIMENTO-006",
-        "RF-ALI-ALIMENTO-007",
-        "RF-ALI-ALIMENTO-008",
-        "RF-ALI-ALIMENTO-009",
-        "RF-ALI-ALIMENTO-010",
-        "RF-ALI-ALIMENTO-011",
-        "RF-ALI-ALIMENTO-012",
-        "RF-ALI-ALIMENTO-013",
-        "RF-ALI-ALIMENTO-014",
-        "RF-ALI-ALIMENTO-015",
-        "RF-ALI-ALIMENTO-016",
-        "RF-ALI-ALIMENTO-017",
-        "RF-ALI-RECEITA-001",
-        "RF-ALI-RECEITA-002",
-        "RF-ALI-RECEITA-003",
-        "RF-ALI-RECEITA-004",
-        "RF-ALI-RECEITA-005",
-        "RF-ALI-RECEITA-006",
-        "RF-ALI-RECEITA-008",
-        "RF-ALI-RECEITA-009",
-        "RF-ALI-DIARIO-001",
-        "RF-ALI-DIARIO-002",
-        "RF-ALI-DIARIO-003",
-        "RF-ALI-DIARIO-004",
-        "RF-ALI-DIARIO-005",
-        "RF-ALI-DIARIO-006",
-        "RF-ALI-DIARIO-007",
-        "RF-ALI-DIARIO-008",
-        "RF-ALI-DIARIO-009",
-        "RF-ALI-DIARIO-010",
-        "RF-ALI-DIARIO-011",
-        "RF-ALI-DIARIO-012",
-        "RF-ALI-DIARIO-013",
-        "RF-ALI-DIARIO-014",
-        "RF-ALI-DIARIO-015",
-        "RF-ALI-DIARIO-016",
-        "RF-ALI-DIARIO-017",
-        "RF-ALI-MACRO-001",
-        "RF-ALI-MACRO-002",
-        "RF-ALI-MACRO-003",
-        "RF-ALI-MACRO-004",
-        "RF-ALI-MACRO-005",
-        "RF-ALI-MACRO-006",
-        "RF-ALI-MACRO-007",
-        "RF-ALI-MACRO-008",
-        "RF-ALI-MACRO-009",
-        "RF-ALI-MACRO-010",
-        "RF-ALI-MACRO-011",
-        "RF-ALI-MACRO-012"
-      ],
-      "ausente": false,
-      "detalhes": []
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -8805,16 +8740,14 @@
     },
     "ADR": {
       "total": 13,
-      "aprovado": 10,
-      "em_revisao": 3,
+      "aprovado": 11,
+      "em_revisao": 2,
       "rascunho": 0,
       "rejeitado": 1,
-      "rev_aprovado": 10
+      "rev_aprovado": 11
     }
   },
-  "falhas_por_check": {
-    "ADRs aprovados": 54
-  },
+  "falhas_por_check": {},
   "pqs_abertas": [],
   "adiadas": [
     {
@@ -9132,15 +9065,6 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-12-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "ADR:ADR-0047",
-      "tipo": "ADR",
-      "id": "ADR-0047",
-      "titulo": "Valores nutricionais por 100 g ou 100 mL, medidas convertidas no serviço e valores congelados no registro",
-      "decisao": "rejeitado",
-      "rodada": "2026-12-12-r03",
-      "invalida_aprovacao": false
     }
   ],
   "telas_a_atualizar": [
@@ -9355,6 +9279,7 @@
     "ADR:ADR-0020": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
     "ADR:ADR-0042": "aprovado na rodada 2026-12-11-r04 de 00-compartilhado",
     "ADR:ADR-0046": "aprovado na rodada 2026-12-12-r03",
+    "ADR:ADR-0047": "aprovado na rodada 2026-12-12-r04",
     "ADR:ADR-0048": "aprovado na rodada 2026-12-12-r02",
     "ADR:ADR-0049": "aprovado na rodada 2026-12-12-r02; falta propagar o status",
     "ADR:ADR-0050": "aprovado na rodada 2026-12-12-r02"
