@@ -285,6 +285,18 @@ public struct ProgressDetailView: View {
         return (lo...hi, (0...3).map { hi - Double($0) * step })
     }
 
+    /// Eixo de tempo: x proporcional ao instante de cada registro (o dia mais a hora em que foi feito, para o registro
+    /// do mesmo dia ficar logo depois do outro). Sem intervalo (um dia só), espaça por índice.
+    static func timePositions(_ points: [ProgressEntry]) -> [Double]? {
+        let times = points.map { e -> Double in
+            let day = e.date.date.timeIntervalSince1970 - 12 * 3600  // meia-noite UTC do dia
+            let ofDay = e.createdAt.timeIntervalSince1970.truncatingRemainder(dividingBy: 86_400)
+            return day + (ofDay < 0 ? ofDay + 86_400 : ofDay)
+        }
+        guard let lo = times.min(), let hi = times.max(), hi - lo > 86_400 else { return nil }
+        return times.map { ($0 - lo) / (hi - lo) }
+    }
+
     private func xLabels(_ points: [ProgressEntry]) -> [String] {
         let n = points.count
         guard n > 1 else { return points.map { GFmt.day($0.date) } }
@@ -308,7 +320,8 @@ public struct ProgressDetailView: View {
             return target.map { T.progressChartLabel(measureName, a, GFmt.day(f.date), b, GFmt.day(l.date), GFmt.plain($0, unit)) }
                 ?? T.progressChartLabelNoTarget(measureName, a, GFmt.day(f.date), b, GFmt.day(l.date))
         }()
-        MfpProgressChart(title: measureName, trailing: periodLabel(points), values: values, xLabels: xLabels(points),
+        MfpProgressChart(title: measureName, trailing: periodLabel(points), values: values, positions: Self.timePositions(points),
+                         xLabels: xLabels(points),
                          yLabels: ys.map { GFmt.fixed($0, digits) }, yRange: range, target: target,
                          targetLabel: target.map { T.progressTargetLine(GFmt.entry($0, measure, unit)) }, label: label,
                          focus: model.focus, focusValue: model.focus.flatMap { points.indices.contains($0) ? GFmt.entry(points[$0].value, measure, unit) : nil },

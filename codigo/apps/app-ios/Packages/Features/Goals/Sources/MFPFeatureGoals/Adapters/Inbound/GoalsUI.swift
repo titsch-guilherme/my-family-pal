@@ -262,6 +262,9 @@ struct StepLabel: View {
         Text(text.uppercased(with: GFmt.locale))
             .font(MfpFont.sans(12, .caption, .bold)).tracking(0.72)
             .foregroundStyle(MfpColor.textSecondary)
+            // As maiúsculas do DM Sans a 12 saem 2 pt abaixo das do navegador na mesma caixa de 15,6 (medido em todos
+            // os passos de Objetivos e Avaliação corporal); só o desenho sobe, a caixa fica onde está.
+            .offset(y: -2)
     }
 }
 
@@ -510,7 +513,7 @@ struct DateFieldRow: View {
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
             .overlay {
                 RoundedRectangle(cornerRadius: MfpRadius.md)
-                    .strokeBorder(error == nil ? MfpColor.borderControl : MfpColor.dangerFg, lineWidth: error == nil ? 1 : 2)
+                    .strokeBorder(error == nil ? MfpColor.borderControl : MfpColor.dangerFg, lineWidth: 1)  // o erro só muda a cor
             }
             .contentShape(.rect)
             .onTapGesture { picking.toggle() }
