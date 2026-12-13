@@ -3,10 +3,10 @@
   "titulo": "01-identidade-e-familia",
   "sigla": "IDF",
   "data": "2026-12-13",
-  "gerado_em": "2026-12-13T08:21:19",
+  "gerado_em": "2026-12-13T08:38:09",
   "total_rf": 44,
-  "prontos": 44,
-  "percentual": 100.0,
+  "prontos": 43,
+  "percentual": 97.7,
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -1610,8 +1610,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "ok",
-          "detalhe": "status `aprovado`"
+          "status": "falha",
+          "detalhe": "aprovado em 2026-12-08-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
         },
         {
           "grupo": "Requisito",
@@ -1712,9 +1712,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 0,
+      "falhas": 1,
       "avisos": 1,
-      "pronto": true
+      "pronto": false
     },
     {
       "id": "RF-IDF-MEMBRO-004",
@@ -5377,7 +5377,19 @@
       "pronto": true
     }
   ],
-  "bloqueios": [],
+  "bloqueios": [
+    {
+      "chave": "RF:RF-IDF-MEMBRO-003",
+      "tipo": "RF",
+      "rotulo": "RF-IDF-MEMBRO-003 — Autonomia total do responsável sobre os dados do dependente",
+      "situacao": "alterado depois da aprovação",
+      "rfs": [
+        "RF-IDF-MEMBRO-003"
+      ],
+      "ausente": false,
+      "detalhes": []
+    }
+  ],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -5389,20 +5401,20 @@
     },
     "PQ": {
       "total": 18,
-      "aprovado": 16,
-      "em_revisao": 2,
-      "rascunho": 0,
-      "rejeitado": 0,
-      "rev_aprovado": 16,
-      "invalidado": 2
-    },
-    "RF": {
-      "total": 44,
-      "aprovado": 44,
+      "aprovado": 18,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 44
+      "rev_aprovado": 18
+    },
+    "RF": {
+      "total": 44,
+      "aprovado": 43,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 43,
+      "invalidado": 1
     },
     "CAP": {
       "total": 4,
@@ -5414,11 +5426,12 @@
     },
     "ART": {
       "total": 2,
-      "aprovado": 2,
-      "em_revisao": 0,
+      "aprovado": 0,
+      "em_revisao": 2,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 2
+      "rev_aprovado": 0,
+      "invalidado": 2
     },
     "TELA": {
       "total": 13,
@@ -5453,7 +5466,9 @@
       "rev_aprovado": 11
     }
   },
-  "falhas_por_check": {},
+  "falhas_por_check": {
+    "Requisito aprovado": 1
+  },
   "pqs_abertas": [],
   "adiadas": [
     {
@@ -5482,21 +5497,30 @@
   "revisao_adiada": false,
   "alterados_desde_decisao": [
     {
-      "chave": "PQ:IDF-P-07",
-      "tipo": "PQ",
-      "id": "IDF-P-07",
-      "titulo": "Quem é o responsável por um dependente: só quem o adicionou, todos os administradores ou adultos escolhidos? (ex.: mãe com papel Membro)",
+      "chave": "RF:RF-IDF-MEMBRO-003",
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-003",
+      "titulo": "Autonomia total do responsável sobre os dados do dependente",
       "decisao": "aprovado",
       "rodada": "2026-12-08-r02",
       "invalida_aprovacao": true
     },
     {
-      "chave": "PQ:IDF-P-08",
-      "tipo": "PQ",
-      "id": "IDF-P-08",
-      "titulo": "Um membro que não é administrador pode convidar adultos ou adicionar dependentes?",
+      "chave": "ART:catalogo-de-textos",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
+      "rodada": "2026-12-12-r13",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "ART:dados-de-exemplo",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r11",
       "invalida_aprovacao": true
     }
   ],
@@ -5521,6 +5545,13 @@
       "id": "identidade-e-familia/FamiliaAdaptativa",
       "rf": "RF-IDF-FAMILIA-002",
       "motivo": "RF alterado depois da aprovação da tela (aceee69b → a52c7f3a)"
+    },
+    {
+      "chave": "FLUXO:identidade-e-familia/02-adicionar-membro-e-convidar",
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/02-adicionar-membro-e-convidar",
+      "rf": "RF-IDF-MEMBRO-003",
+      "motivo": "RF alterado depois da aprovação da tela (3c484e31 → d09b0f3f)"
     },
     {
       "chave": "FLUXO:identidade-e-familia/03-aceitar-convite",
@@ -5564,7 +5595,6 @@
     "CAP:autenticacao-google": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-MEMBRO-001": "aprovado na rodada 2026-12-12-r11",
     "RF:RF-IDF-MEMBRO-002": "aprovado na rodada 2026-12-08-r02",
-    "RF:RF-IDF-MEMBRO-003": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-MEMBRO-004": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-MEMBRO-005": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-MEMBRO-006": "aprovado na rodada 2026-12-08-r02",
@@ -5598,8 +5628,6 @@
     "RF:RF-IDF-FAMILIA-007": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-FAMILIA-008": "aprovado na rodada 2026-12-08-r02",
     "CAP:gestao-de-familia": "aprovado na rodada 2026-12-12-r11",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-12-r13 de 03-saude-e-exercicios",
-    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-12-r11",
     "TELA:identidade-e-familia/AceitarConvite": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/Compartilhar": "aprovado na rodada 2026-12-11-r05",
     "TELA:identidade-e-familia/Convite": "aprovado na rodada 2026-12-12-r11",
