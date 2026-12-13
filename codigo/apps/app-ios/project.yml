@@ -151,6 +151,16 @@ targets:
       entitlementsPath: MyFamilyPalMock/MyFamilyPalMock.entitlements
       displayName: My Family Pal (mock)
     sources: [MyFamilyPal/App, MyFamilyPalMock]
+    preBuildScripts:
+      # O bundle id e o ambiente vêm da configuração, não do target: `-scheme MyFamilyPal-Mock -configuration Prod`
+      # (ou Dev) geraria um app com os adaptadores simulados no bundle e no ambiente de Prod/Dev (ADR-0051).
+      - name: Só na configuração Mock
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "${CONFIGURATION}" != "Mock" ]; then
+            echo "error: MyFamilyPalMock só compila na configuração Mock (recebeu ${CONFIGURATION}). Ver ADR-0051."
+            exit 1
+          fi
     dependencies:
       - { package: Core, product: MFPAuthFakes }
       - { package: Account, product: MFPFeatureAccountFakes }
