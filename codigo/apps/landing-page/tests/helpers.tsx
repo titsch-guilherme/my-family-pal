@@ -8,7 +8,8 @@ import { App } from '../src/app/App.tsx';
 import { Providers } from '../src/app/Providers.tsx';
 import type { LandingRuntime } from '../src/app/runtime.ts';
 import { DEFAULT_SETTINGS, type LandingSettings } from '../src/app/settings.ts';
-import { createFakeWaitlistGateway, type WaitlistGateway } from '../src/modules/waitlist/index.ts';
+import type { WaitlistGateway } from '../src/modules/waitlist/index.ts';
+import { createFakeWaitlistGateway } from '../src/modules/waitlist/local.ts';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
