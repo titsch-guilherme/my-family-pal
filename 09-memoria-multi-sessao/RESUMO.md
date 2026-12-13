@@ -49,6 +49,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Aguardando revisão:** ADRs 0031–0034 (iteração 06) e 0035–0036 (ambiente local; workflows e templates de PR), além das 20 escolhas técnicas da ata da iteração 06. ADR-0038 e ADR-0039 foram aprovados na revisão do módulo 03; ADR-0040 (privacidade do treino em segundo plano, it. 24) foi aprovado na r04. Próximo número livre: **ADR-0041**.
 - **Decisões delegadas da observabilidade (it. 39):** 16 escolhas de implementação em [`2026-12-13-implementacao-observabilidade.md`](../08-governanca/atas-e-decisoes/2026-12-13-implementacao-observabilidade.md), aguardando confirmação.
 - **Módulo 04 (assistente): aprovado em 2026-12-13** (rodadas r01 a r03, propagadas). Sem PR aberto na branch `claude/project-thread-mwb5p5`; o `pronto 04-assistente-ia` diz se o pacote está fechado para o código.
+- **Nenhum mock na AWS (it. 52):** ADR-0067 e DEC-240 a DEC-249 propostos no PR 91; relatório em `06-qualidade/sem-mock/levantamento-2026-12-13.html`.
 - **Adiados com gatilho:** ADR-0024 (provedor de LLM) e outros itens em `decisoes-adiadas.md`.
 
 ## Pendências abertas
@@ -127,3 +128,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 49 | 2026-12-13 | Design do backoffice v1: componentes DataTable e InlineConfirm, 9 telas web (62 estados), 3 fluxos, coluna Tela do 05 na matriz, rodada r02 do 05 aprovada | [log](logs/2026-12-13-49-backoffice-design.md) | ativo |
 | 50 | 2026-12-13 | Catálogo de contratos da API de gestão do backoffice: 45 commands, 34 queries e 8 eventos `Admin*` com schemas gerados por `admin_contracts.py`, coluna Contratos do 05 preenchida, auditoria do 05 com 57/57 RFs prontos (DEC-180) | [log](logs/2026-12-13-50-backoffice-contratos.md) | ativo |
 | 51 | 2026-12-13 | "Sobre o app" na tela Família: capacidade `sobre-o-app` no módulo 01 (`RF-IDF-SOBRE-001` a `-006`: FAQ, Termos e Política pela landing, licenças de código aberto e atribuições de dados), tela `SobreApp`, 33 textos no catálogo, rodada r13 ([log](logs/2026-12-13-39-sobre-o-app.md)) |
+| 52 | 2026-12-13 | Nenhum mock na AWS: ADR-0067 (proposto), DEC-240 a DEC-249, entrada da Lambda só AWS, gêmeos `*.local`/`*.release` no web, fase 2 da ADR-0051 concluída, `verificar-sem-mock` no synth e na CI, PR 91 | [log](logs/2026-12-13-52-sem-mock-na-aws.md) | ativo |

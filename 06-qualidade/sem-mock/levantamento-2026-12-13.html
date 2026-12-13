@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nenhum mock na AWS — levantamento e correção (2026-12-13)</title>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#22261f; --muted:#5d6358; --line:#e2ddd2; --ok:#2f6b3a; --ok-bg:#e5f0e4; --bad:#9b2c2c; --bad-bg:#f7e3e1; --warn:#8a5a00; --warn-bg:#fbf0d9; --accent:#4b5a3f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:1080px; margin:0 auto; padding:20px 16px 60px; }
+  h1 { font-size:24px; line-height:1.25; margin:8px 0 4px; }
+  h2 { font-size:19px; margin:32px 0 10px; padding-top:8px; border-top:1px solid var(--line); }
+  h3 { font-size:16px; margin:18px 0 6px; }
+  p.sub { color:var(--muted); margin:0 0 16px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .card b { display:block; font-size:13px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
+  .card span { display:block; margin-top:4px; }
+  .tbl { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  table { border-collapse:collapse; width:100%; min-width:720px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line); font-size:14px; }
+  th { background:#efece4; font-size:13px; }
+  tr:last-child td { border-bottom:0; }
+  code { font:12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background:#efece4; padding:1px 4px; border-radius:4px; word-break:break-word; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; padding:1px 8px; border-radius:999px; white-space:nowrap; }
+  .ok { background:var(--ok-bg); color:var(--ok); }
+  .bad { background:var(--bad-bg); color:var(--bad); }
+  .warn { background:var(--warn-bg); color:var(--warn); }
+  ul { padding-left:20px; margin:6px 0; }
+  li { margin:3px 0; }
+  .note { background:var(--warn-bg); border:1px solid #ecd9a8; border-radius:10px; padding:10px 12px; margin:10px 0; }
+  .muted { color:var(--muted); }
+  footer { margin-top:36px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Nenhum mock na AWS — levantamento e correção</h1>
+<p class="sub">13/12/2026 · branch <code>claude/sem-mock-na-aws</code> · <a href="https://github.com/titsch-guilherme/my-family-pal/pull/91">PR 91</a> · ADR-0067 <span class="tag warn">proposto</span> · DEC-240 a DEC-249 a confirmar</p>
+
+<div class="cards">
+  <div class="card"><b>Serviços (Lambdas)</b><span>Antes, os adaptadores em memória, a família de exemplo, a identidade local (<code>x-dev-actor</code>) e a cifra local iam no bundle. <span class="tag ok">Agora fora</span></span></div>
+  <div class="card"><b>Web (3 apps)</b><span>Antes, os fakes de todos os módulos e a sessão de desenvolvimento estavam em todos os bundles. <span class="tag ok">Agora fora</span></span></div>
+  <div class="card"><b>Apps nativos</b><span>A fase 1 da ADR-0051 já valia. Restavam 5 dublês no código de dev e prod. <span class="tag ok">Agora fora</span></span></div>
+  <div class="card"><b>Checagem antes de publicar</b><span>Não existia. Agora a CI inspeciona o artefato gerado, não a fonte. <span class="tag ok">Nova</span></span></div>
+</div>
+
+<div class="note"><b>Nada foi implantado.</b> Não houve deploy em dev nem em prod, e o CDK não foi aplicado. Tudo foi verificado com builds e testes locais no Mac. O que está nas contas hoje muda só quando o PR for mesclado e o <code>deploy-dev</code> rodar.</div>
+
+<h2>1. Levantamento por artefato publicado (na <code>main</code>, antes desta branch)</h2>
+<div class="tbl"><table>
+<thead><tr><th>Artefato</th><th>Para onde vai</th><th>O que havia de simulado</th><th>Situação</th></tr></thead>
+<tbody>
+<tr><td>Lambdas do <code>servico-identidade-familia</code> (command, query-api, projector, cognito-triggers)</td><td>dev e prod (CDK)</td><td><code>main/container.ts</code> importava o repositório em memória e o <code>InMemoryIdempotencyStore</code>; identidade pelo cabeçalho <code>x-dev-actor</code>; cifra local de tokens com a chave fixa de desenvolvimento. O modo vinha de <code>STORE</code> e <code>TOKEN_CIPHER</code>.</td><td><span class="tag bad">no bundle</span></td></tr>
+<tr><td>Lambdas do <code>servico-saude</code> (command, query-api, projector)</td><td>dev e prod</td><td>O mesmo, mais a família de exemplo (<code>SAMPLE_FAMILY</code>, <code>SEED_SAMPLE_FAMILY</code>) importada de forma estática.</td><td><span class="tag bad">no bundle</span></td></tr>
+<tr><td>Lambdas do <code>servico-lista-de-espera</code> (command, mailer, notifications)</td><td>dev e prod</td><td>Repositório, contador e mailer em memória; segredo local do HMAC como padrão.</td><td><span class="tag bad">no bundle</span></td></tr>
+<tr><td><code>web-app</code> (shell e 9 remotes)</td><td>dev (preview do Amplify, à mão) e edge</td><td>Fakes de account, family, goals e workouts, escolhidos pela flag <code>dev.fakeAdapters</code> do <code>config.json</code>. Home, foods, recipes, menu e assistant só tinham fake. <code>createDevSessionProvider</code> em todo bundle.</td><td><span class="tag bad">no bundle</span> <span class="muted">(desligado pelo config)</span></td></tr>
+<tr><td><code>landing-page</code></td><td>dev e prod (Amplify, apex em prod; build na CI)</td><td>Gateways fake da lista de espera e do convite; <code>config.json</code> local dentro do <code>dist/</code>.</td><td><span class="tag bad">no bundle</span> <span class="muted">(desligado pelo config)</span></td></tr>
+<tr><td><code>web-admin-app</code></td><td>ainda não é implantado</td><td>Fakes de users-families; catálogo e monitoramento do assistente só tinham fake.</td><td><span class="tag bad">no bundle</span></td></tr>
+<tr><td><code>config.json</code> dos apps web (S3/Amplify pelo CDK)</td><td>dev e prod</td><td>O CDK grava <code>flags: {}</code> e o login pelo Cognito, então o mock não ligava na AWS. Nada impedia um <code>dev.*</code> ou <code>auth.mode "dev"</code>.</td><td><span class="tag warn">sem trava</span></td></tr>
+<tr><td>AppConfig e Remote Config</td><td>—</td><td>Ainda não há AppConfig na <code>main</code>. Os interruptores do login de teste (ADR-0066) chegam com a branch daquela frente.</td><td><span class="tag ok">nada</span></td></tr>
+<tr><td>APK de dev (App Distribution) e AAB de prod (Play)</td><td>testadores e loja</td><td><code>InMemorySessionDrafts</code> em <code>feature/workouts/src/main</code>. O resto já estava nos módulos <code>:fake</code> (ADR-0051).</td><td><span class="tag bad">1 dublê</span></td></tr>
+<tr><td>App iOS Dev e Prod (Mac; TestFlight ainda sem CI)</td><td>Mac do responsável; loja depois</td><td><code>InMemorySessionStore</code>, <code>RecordingRestAlerts</code>, <code>RecordingActivityPresenter</code> e <code>RecordingNotifier</code> no código de produção.</td><td><span class="tag bad">4 dublês</span></td></tr>
+</tbody></table></div>
+
+<h2>2. O que mudou</h2>
+<h3>a) Exclusão no build</h3>
+<ul>
+  <li><b>Serviços:</b>
+    <ul>
+      <li><code>main/container.ts</code> (a entrada da Lambda) só monta adaptadores da AWS e recusa os modos locais;</li>
+      <li><code>main/local.ts</code> monta memória, semente e identidade local para o <code>pnpm local:up</code> e os testes;</li>
+      <li>as peças locais do kit foram para <code>@mfp/service-kit/local</code>;</li>
+      <li>o build de cada lado reprova o bundle que levar um módulo local (<code>lambda-guard.ts</code>).</li>
+    </ul></li>
+  <li><b>Web:</b>
+    <ul>
+      <li>cada arquivo só local (<code>*.local.ts</code>) tem um gêmeo <code>*.release.ts</code>;</li>
+      <li>o build de produção troca um pelo outro (webpack no web-app, plugin Vite na landing e no backoffice), e o dev server usa o local;</li>
+      <li>a flag <code>dev.fakeAdapters</code> só existe no build local;</li>
+      <li><code>@mfp/web-config</code> recusa <code>dev.*</code> e <code>auth.mode "dev"</code> em dev e prod;</li>
+      <li>módulos sem serviço mostram lista vazia (web-app) ou o estado de erro (backoffice).</li>
+    </ul></li>
+  <li><b>Apps (fim da fase 2 da ADR-0051):</b>
+    <ul>
+      <li>os 5 dublês foram para os testes, <code>MFPFeatureWorkoutsFakes</code> e <code>MFPTesting</code>;</li>
+      <li><code>verifyArchitecture</code> e <code>verify.sh</code> reprovam <code>InMemory*</code>, <code>Sample*</code> e <code>Recording*</code> fora do <code>fake</code>;</li>
+      <li><code>verify.sh</code> também reprova o target de Dev/Prod que ligar um <code>*Fakes</code>.</li>
+    </ul></li>
+</ul>
+<h3>b) Checagem do artefato gerado</h3>
+<ul>
+  <li><code>codigo/infra/scripts/verificar-sem-mock.ts</code> abre:
+    <ul>
+      <li>bundles das Lambdas, <code>dist/</code> web e o <code>cdk.out</code>;</li>
+      <li>APK e AAB (dex) e <code>.app</code>/<code>.ipa</code> (Mach-O).</li>
+    </ul>
+    Procura nomes de simulados e reprova Lambda em modo local. Em prod, também reprova os interruptores do login de teste da ADR-0066 ligados. O código desse login pode estar em prod com o interruptor desligado.</li>
+  <li><b>Onde roda:</b>
+    <ul>
+      <li>no synth: cada <code>dist/</code> antes de virar asset e o aspecto <code>NoLocalModeGuard</code>. Isso cobre também o deploy feito à mão do Mac;</li>
+      <li>no <code>deploy-dev</code>: <code>cdk.out</code> de dev e de prod, antes de cifrar;</li>
+      <li>no <code>_cdk-deploy</code>: antes do <code>cdk deploy</code>, inclusive em prod;</li>
+      <li>no <code>android-release</code>: no APK e no AAB, antes de distribuir.</li>
+    </ul></li>
+  <li>O teste <code>infra/test/sem-mock.test.ts</code> sintetiza dev e prod e exige:
+    <ul>
+      <li>nenhuma Lambda com <code>STORE=memory</code>, <code>TOKEN_CIPHER=local</code>, <code>MAILER=memory</code>, <code>SEED_SAMPLE_FAMILY</code> ou <code>SERVICE_ENV=local</code>;</li>
+      <li>todas com <code>STORE=dynamodb</code>;</li>
+      <li>a montagem inteira limpa.</li>
+    </ul></li>
+</ul>
+<h3>c) Regra</h3>
+<ul><li>Regra 23 no <code>AGENTS.md</code> e um item no checklist. READMEs de serviços, kit, apps web, infra, workflows e CI/CD atualizados.</li></ul>
+
+<h2>3. Resultado da checagem nos artefatos gerados no Mac</h2>
+<div class="tbl"><table>
+<thead><tr><th>Artefato (build local desta branch)</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td>7 bundles de serviço (<code>dist/</code> de template, identidade-familia, saude, lista-de-espera)</td><td><span class="tag ok">limpo</span></td></tr>
+<tr><td><code>landing-page</code>, <code>web-app</code> (shell e 9 remotes), <code>web-admin-app</code> (build de produção)</td><td><span class="tag ok">limpo</span></td></tr>
+<tr><td>Montagem do CDK de dev e de prod (templates, Lambdas e assets web), em <code>sem-mock.test.ts</code></td><td><span class="tag ok">limpo</span> · todas as Lambdas com <code>STORE=dynamodb</code></td></tr>
+<tr><td>APK <code>devRelease</code> (<code>--env dev</code>)</td><td><span class="tag ok">limpo</span></td></tr>
+<tr><td>AAB <code>prodRelease</code> (<code>--env prod</code>)</td><td><span class="tag ok">limpo</span></td></tr>
+<tr><td>iOS <code>My Family Pal Dev.app</code> e <code>My Family Pal.app</code> (Prod), build de simulador</td><td><span class="tag ok">limpo</span></td></tr>
+<tr><td><b>Controle positivo:</b> APK <code>mockDebug</code> e <code>My Family Pal Mock.app</code></td><td><span class="tag bad">reprovados</span>, como esperado (<code>FakeAccountGateway</code>, <code>FakeFoodRepository</code>, …)</td></tr>
+</tbody></table></div>
+
+<h3>Exceções nomeadas (DEC-246)</h3>
+<ul>
+  <li><code>InMemorySessionStore</code>, só nos bundles JS: o web-auth guarda os tokens em memória de propósito. No iOS o nome era de um fake e continua proibido.</li>
+  <li><code>InMemoryCacheStore</code>, só nos binários nativos: cache do iOS quando o disco falha.</li>
+  <li><code>FakeWeakRef</code> e <code>FakeFinalizationRegistry</code>: do <code>thread-stream</code> (pino), em toda Lambda.</li>
+  <li>Nomes só vistos sob pacote de terceiros: Kotlin <code>FakeKt</code>, Firebase <code>Logger$FakeLogger</code>, Google Utilities <code>InMemoryCache</code>, a camada <code>awscli</code> do BucketDeployment.</li>
+</ul>
+
+<h2>4. Outras verificações</h2>
+<div class="tbl"><table>
+<thead><tr><th>O quê</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td><code>pnpm -r typecheck</code> e <code>pnpm -r lint</code> (todo o workspace)</td><td><span class="tag ok">verde</span></td></tr>
+<tr><td><code>pnpm -r test</code></td><td><span class="tag warn">verde ao repetir</span>. Na primeira rodada, 3 testes de <code>family</code> estouraram o tempo com o Mac carregado (gradle e Xcode em paralelo). Os 93 passaram em duas rodadas seguidas depois.</td></tr>
+<tr><td>Testes do infra (65, mais os 16 novos de <code>sem-mock.test.ts</code>)</td><td><span class="tag ok">verde</span></td></tr>
+<tr><td>Android: <code>verifyArchitecture</code>, testes de workouts, <code>testDevDebugUnitTest</code>, <code>testMockDebugUnitTest</code>, <code>assembleDevRelease</code>, <code>bundleProdRelease</code>, <code>assembleMockDebug</code></td><td><span class="tag ok">verde</span></td></tr>
+<tr><td>iOS: <code>scripts/verify.sh</code> (regras, build e testes de todos os pacotes) e <code>xcodebuild</code> de Dev, Prod e Mock</td><td><span class="tag ok">verde</span></td></tr>
+<tr><td><code>pnpm local:up --profile memory</code></td><td><span class="tag ok">ok</span>: o web-app abre com a família simulada (sessão de desenvolvimento, fakes)</td></tr>
+<tr><td><code>pnpm local:up</code> (perfil completo: DynamoDB Local, gateway, OIDC local)</td><td><span class="tag ok">ok</span>: login com a persona <code>admin-a1</code>; a Família vem do serviço local (<code>Family A</code>)</td></tr>
+</tbody></table></div>
+
+<h2>5. Decisões para você confirmar no PR</h2>
+<ul>
+  <li><b>DEC-240:</b> no serviço, a entrada da Lambda é só AWS e o <code>main/local.ts</code> é o local. O build reprova o bundle com código local.</li>
+  <li><b>DEC-241:</b> <code>@mfp/service-kit/local</code>. <code>localIdentity</code> só em local e test; cifra só KMS.</li>
+  <li><b>DEC-242:</b> o segredo local da lista de espera e o <code>SEED_SAMPLE_FAMILY</code> só no servidor local.</li>
+  <li><b>DEC-243:</b> gêmeos <code>*.local</code>/<code>*.release</code> no web; sem gêmeo, o build falha.</li>
+  <li><b>DEC-244:</b> <code>dev.fakeAdapters</code> só no build local; o web-config recusa <code>dev.*</code> em dev e prod.</li>
+  <li><b>DEC-245:</b> módulo web sem serviço fica vazio ou indisponível em dev e prod (antes aparecia simulado quando a flag era ligada à mão).</li>
+  <li><b>DEC-246:</b> as exceções nomeadas acima.</li>
+  <li><b>DEC-247:</b> fim da fase 2 da ADR-0051 e as checagens de fonte ampliadas.</li>
+  <li><b>DEC-248:</b> onde a checagem roda. O iOS entra quando houver workflow de TestFlight.</li>
+  <li><b>DEC-249:</b> o login de teste da ADR-0066 pode ir para prod desligado; a checagem só olha os interruptores.</li>
+</ul>
+
+<h2>6. Pendências</h2>
+<ul>
+  <li><b>Aprovar a ADR-0067 e as DEC-240 a DEC-249.</b> Depois disso, o merge do PR 91.</li>
+  <li><b>iOS:</b> não há workflow de TestFlight. Quando houver, ele precisa chamar <code>verificar-sem-mock</code> no <code>.ipa</code> antes do envio.</li>
+  <li><b>Serviço de alimentação (PR 67):</b> foi montado com o template antigo. Ao mesclar com esta branch, o container dele precisa seguir o padrão <code>container.ts</code>/<code>local.ts</code>. Se não seguir, o synth e a checagem reprovam o bundle.</li>
+  <li><b>Frente E2E (ADR-0066):</b> quando o AppConfig e o Remote Config chegarem, a checagem de prod já cobre os nomes <code>auth.password-sign-in.enabled</code> e <code>auth_password_sign_in_ui_enabled</code>. Se os nomes mudarem lá, atualizar <code>PROD_OFF_TOGGLES</code>.</li>
+  <li><b>Fora do escopo, visto no caminho:</b> com <code>MFP_LOCAL_PORT_OFFSET</code>, os dev servers do web-app não seguem o deslocamento (ficam na 3000) e o gateway responde 502. É do ambiente local, igual na <code>main</code>.</li>
+</ul>
+
+<footer>Gerado pela thread "Garantir que nenhum mock chegue à AWS" no Mac do responsável. Artefatos verificados a partir dos builds locais de 13/12/2026, sem dados reais.</footer>
+</main>
+</body>
+</html>
