@@ -1,12 +1,12 @@
-// Ordem dos destinos escolhida pelo membro (RF-APP-NAV-010, RN-APP-NAV-013). Porta + adaptador local.
-// A regra pede a mesma ordem em todos os aparelhos do membro (preferência do próprio membro, ADR-0042: vale na hora
-// no aparelho e é enviada quando houver conexão; conflito, vale a mais recente). Enquanto não há endpoint de
-// preferências do membro, o adaptador guarda só neste navegador (localStorage: é preferência, não dado pessoal,
-// ADR-0038). O adaptador remoto entra no lugar deste sem mudar a UI.
+// Destination order chosen by the member (RF-APP-NAV-010, RN-APP-NAV-013). Port + local adapter.
+// The rule asks for the same order on all the member's devices (the member's own preference, ADR-0042: applies at once
+// on the device and is sent when there is a connection; on conflict, the latest wins). While there is no member
+// preferences endpoint, the adapter keeps it only in this browser (localStorage: it is a preference, not personal data,
+// ADR-0038). The remote adapter replaces this one without changing the UI.
 
 export interface StoredOrder {
   readonly order: readonly string[];
-  /** Epoch ms da mudança (para "vale a mais recente" entre aparelhos). */
+  /** Epoch ms of the change (for "the latest wins" across devices). */
   readonly updatedAt: number;
 }
 

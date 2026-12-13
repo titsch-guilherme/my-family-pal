@@ -1,4 +1,4 @@
-// Composição do módulo home. Enquanto não houver contrato HTTP, usa sempre o adaptador fake.
+// Composition of the home module. While there is no HTTP contract, it always uses the fake adapter.
 
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { createFakeDayHighlightRepository } from '../adapters/outbound/fake-day-highlight-repository.ts';
