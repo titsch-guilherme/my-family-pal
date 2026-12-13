@@ -37,13 +37,16 @@ public struct ProblemDetails: Codable, Equatable, Sendable {
     public let instance: String?
     public let code: String?
     public let correlationId: String?
+    /// Trace W3C da requisição que falhou: o código que o suporte pede (padroes-obrigatorios §2).
+    public let traceId: String?
     public let errors: [FieldError]?
 
     public init(type: String = "about:blank", title: String, status: Int, detail: String? = nil,
                 instance: String? = nil, code: String? = nil, correlationId: String? = nil,
-                errors: [FieldError]? = nil) {
+                traceId: String? = nil, errors: [FieldError]? = nil) {
         self.type = type; self.title = title; self.status = status; self.detail = detail
-        self.instance = instance; self.code = code; self.correlationId = correlationId; self.errors = errors
+        self.instance = instance; self.code = code; self.correlationId = correlationId
+        self.traceId = traceId; self.errors = errors
     }
 }
 

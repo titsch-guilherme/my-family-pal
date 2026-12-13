@@ -54,11 +54,13 @@ final class AppDependencies {
         }
         self.config = config
         self.session = session
-        self.telemetry = NoopTelemetry()
+        // Redação na origem antes de qualquer adaptador (ADR-0014); o Firebase entra atrás da porta (PQ-088).
+        let telemetry: any Telemetry = SanitizingTelemetry(NoopTelemetry())
+        self.telemetry = telemetry
         self.cache = cache
         self.router = router
         self.launchLink = launchLink
-        self.apiClient = APIClient(baseURL: config.baseURL, middlewares: .standard(session: session))
+        self.apiClient = APIClient(baseURL: config.baseURL, middlewares: .standard(session: session) { telemetry.setLastTraceId($0) })
 
         let environment = config.environment
         // `mfp.offline` (só com os adaptadores em memória): o app abre sem conexão, como no modo avião (RF-APP-DADOS-003/-004);
