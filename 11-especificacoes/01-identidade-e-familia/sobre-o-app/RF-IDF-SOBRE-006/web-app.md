@@ -47,7 +47,7 @@ Sem contrato próprio. Matriz: —.
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [SobreApp](../../../../05-design/telas/2-em-revisao/identidade-e-familia/SobreApp/README.md) | `inicio`, `faq`, `faqAberta`, `licencas`, `licencaDetalhe`, `semConexao` | compact, medium, expanded, large | [SobreApp.dc.html](../../../../05-design/telas/2-em-revisao/identidade-e-familia/SobreApp/SobreApp.dc.html) | 3-aprovado |
+| [SobreApp](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/README.md) | `inicio`, `faq`, `faqAberta`, `licencas`, `licencaDetalhe`, `semConexao` | compact, medium, expanded, large | [SobreApp.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 

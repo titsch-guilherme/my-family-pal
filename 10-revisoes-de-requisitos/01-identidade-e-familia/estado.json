@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T17:57:02",
+  "atualizado": "2026-12-13T18:01:51",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4196,13 +4196,21 @@
           "hash": "13f97b8aead9aff0",
           "confirmado_por": "Guilherme, cartão de decisão 'Sincronizar o protót. SobreApp' no chat do projeto, 2026-12-13 22:48 UTC",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-13-r13 (d06f43a6 → 13f97b8a)"
+        },
+        {
+          "rodada": "2026-12-13-r18",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "13f97b8aead9aff0"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-13-r13",
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r18",
       "data": "2026-12-13",
       "revisor": "Guilherme",
-      "feedback": "aprovação de 2026-12-13-r13 invalidada por alteração",
+      "feedback": "",
       "hash": "13f97b8aead9aff0"
     },
     "ADR:ADR-0043": {
@@ -4522,13 +4530,21 @@
           "hash": "65fa328c165cfe67",
           "confirmado_por": "Guilherme, cartão de decisão 'Sincronizar o protót. SobreApp' no chat do projeto, 2026-12-13 22:48 UTC",
           "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-13-r13 (e9acc76e → 65fa328c)"
+        },
+        {
+          "rodada": "2026-12-13-r18",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "65fa328c165cfe67"
         }
       ],
-      "decisao": "invalidado",
-      "rodada": "2026-12-13-r13",
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r18",
       "data": "2026-12-13",
       "revisor": "Guilherme",
-      "feedback": "aprovação de 2026-12-13-r13 invalidada por alteração",
+      "feedback": "",
       "hash": "65fa328c165cfe67",
       "rfs_hash": {
         "RF-IDF-SOBRE-001": "1251bf011d860e52",
@@ -4559,6 +4575,27 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "ceea928c8d42482f"
+    },
+    "ADR:ADR-0068": {
+      "tipo": "ADR",
+      "id": "ADR-0068",
+      "titulo": "Lista de licenças de código aberto gerada no build de cada app",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r18",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2299f420d98fc958"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r18",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2299f420d98fc958"
     }
   },
   "rodadas": [
@@ -4724,7 +4761,15 @@
       "rodada": "2026-12-13-r18",
       "gerada_em": "2026-12-13T17:57:02",
       "itens": 131,
-      "registrada_em": null
+      "registrada_em": "2026-12-13T18:01:51",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T18:01:51",
+        "confirmado_por": "Guilherme, \"Aprovado o r18\" no chat do projeto, 2026-12-13 23:01 UTC"
+      }
     }
   ],
   "auditorias": [

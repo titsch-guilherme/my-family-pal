@@ -208,7 +208,7 @@ class Component extends DCLogic {
       addHref: keep(isMember ? '../Convite/Convite.dc.html?state=membro' : '../Convite/Convite.dc.html'),
       addLabel: isMember ? 'Adicionar dependente' : 'Adicionar membro',
       helpText: isMember ? 'Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.' : 'Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.',
-      aboutHref: keep('../../../2-em-revisao/identidade-e-familia/SobreApp/SobreApp.dc.html'),
+      aboutHref: keep('../SobreApp/SobreApp.dc.html'),
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value, rename: undefined }),
       tbc: '',

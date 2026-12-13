@@ -1,9 +1,10 @@
 ---
 id: ADR-0068
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app (RF-IDF-SOBRE-004, RN-IDF-SOBRE-005), 08-governanca/atas-e-decisoes/decisoes-de-implementacao.md (DEC-150), ADR-0029, ADR-0031, ADR-0032, ADR-0034]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (01-identidade-e-familia)
 ---
 
 # ADR-0068 — Lista de licenças de código aberto gerada no build de cada app

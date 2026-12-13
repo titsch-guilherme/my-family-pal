@@ -40,7 +40,7 @@ Qualquer pessoa com acesso à tela Família: administrador, membro adulto e depe
 
 ## Relações
 
-- Design: `05-design/telas/2-em-revisao/identidade-e-familia/SobreApp/` (tela nova) e o link nas telas `Familia`, `FamiliaAdaptativa` e `InicioDependente` (estado `familia`). Componentes: `ListItem`, `TopBar`, `Accordion` (estendido aos apps para o FAQ).
+- Design: `05-design/telas/3-aprovado/identidade-e-familia/SobreApp/` (tela nova) e o link nas telas `Familia`, `FamiliaAdaptativa` e `InicioDependente` (estado `familia`). Componentes: `ListItem`, `TopBar`, `Accordion` (estendido aos apps para o FAQ).
 - Textos: grupo `about` do [catálogo de textos](../../../_artefatos/catalogo-de-textos/README.md); `terms.terms`, `terms.policy` e `common.back` reaproveitados.
 - Landing: `RF-LND-LEGAL-001` a `-003` e `-005` (páginas e endereços legais).
 - Alimentação: `RN-ALI-ALIMENTO-012`, `RN-ALI-ALIMENTO-019` e ADR-0046 (fontes do catálogo e obrigações da ODbL).

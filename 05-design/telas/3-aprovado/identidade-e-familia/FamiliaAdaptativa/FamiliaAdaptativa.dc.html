@@ -269,7 +269,7 @@ class Component extends DCLogic {
       theme, themes, tabs, members, states, d,
       // "Atualizar" na TopBar larga é do web-app (APP-P-09); nos apps o gesto de puxar atualiza. `?plataforma=and|ios` esconde.
       showRefresh: !['and', 'ios'].includes(q.get('plataforma')),
-      aboutHref: '../../../2-em-revisao/identidade-e-familia/SobreApp/SobreApp.dc.html?size=expanded&theme=' + theme,
+      aboutHref: '../SobreApp/SobreApp.dc.html?size=expanded&theme=' + theme,
       sel: renaming ? 'renomear' : (sel || 'nenhum'),
       familyName, renameValue,
       isRename: renaming,

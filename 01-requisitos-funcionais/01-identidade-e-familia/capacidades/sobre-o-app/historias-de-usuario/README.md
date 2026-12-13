@@ -8,7 +8,7 @@ atualizado: 2026-12-13
 
 # historias-de-usuario — sobre-o-app
 
-Tela: `05-design/telas/2-em-revisao/identidade-e-familia/SobreApp/` (estados `inicio`, `faq`, `licencas`, `licencaDetalhe`, `semConexao`). O link fica nas telas aprovadas `Familia`, `FamiliaAdaptativa` e `InicioDependente`. Os textos entre aspas são as chaves do grupo `about` do catálogo de textos, mostradas em pt-BR.
+Tela: `05-design/telas/3-aprovado/identidade-e-familia/SobreApp/` (estados `inicio`, `faq`, `licencas`, `licencaDetalhe`, `semConexao`). O link fica nas telas aprovadas `Familia`, `FamiliaAdaptativa` e `InicioDependente`. Os textos entre aspas são as chaves do grupo `about` do catálogo de textos, mostradas em pt-BR.
 
 ### RF-IDF-SOBRE-001 — Link "Sobre o app" na tela Família
 

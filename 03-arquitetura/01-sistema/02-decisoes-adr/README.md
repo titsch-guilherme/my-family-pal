@@ -157,7 +157,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0063](0063-limite-de-tentativas-e-de-passos-do-agente.md) | Limite de tentativas e de passos do agente por pedido, para conter custo | `aprovado` (2026-12-13, revisão holística) |
 | [ADR-0064](0064-ditado-por-voz-com-transcricao-no-aparelho.md) | Ditado por voz: a fala vira texto no aparelho; o servidor só recebe texto | `aprovado` (2026-12-13, revisão holística) |
 | [ADR-0065](0065-modo-treino-do-assistente-sobre-a-sessao-do-aparelho.md) | Modo treino do assistente: o painel é do app e a sessão é a do aparelho | `aprovado` (2026-12-13, revisão holística) |
-| [ADR-0068](0068-lista-de-licencas-gerada-no-build.md) | Lista de licenças de código aberto gerada no build de cada app (AboutLibraries no Android, gerador próprio no iOS e plugin próprio de webpack no web-app) | `proposto` |
+| [ADR-0068](0068-lista-de-licencas-gerada-no-build.md) | Lista de licenças de código aberto gerada no build de cada app (AboutLibraries no Android, gerador próprio no iOS e plugin próprio de webpack no web-app) | `aprovado` (2026-12-13, revisão holística) |
 
 ### Apps nativos (2026-12-13)
 

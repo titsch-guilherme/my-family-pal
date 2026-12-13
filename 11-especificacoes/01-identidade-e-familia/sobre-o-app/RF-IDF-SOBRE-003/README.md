@@ -32,4 +32,4 @@ Sem contrato: os componentes (`servico-identidade-familia`, `app-android`, `app-
 
 ## Design
 
-[SobreApp](../../../../05-design/telas/2-em-revisao/identidade-e-familia/SobreApp/README.md) · componentes do design system: Accordion, Button, Card, IconButton, ListItem, NavigationRail, Snackbar, TabBar, TopBar
+[SobreApp](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/README.md) · componentes do design system: Accordion, Button, Card, IconButton, ListItem, NavigationRail, Snackbar, TabBar, TopBar
