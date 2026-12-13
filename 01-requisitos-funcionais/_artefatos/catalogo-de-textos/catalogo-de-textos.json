@@ -9337,6 +9337,15 @@
         "web:goals"
       ]
     },
+    "assessment.errorUnder18": {
+      "en-US": "The estimate is only for people aged 18 or older on the assessment date.",
+      "pt-BR": "A estimativa é só para quem tem 18 anos ou mais na data da avaliação.",
+      "destinos": [
+        "android:goals",
+        "ios:goals",
+        "web:goals"
+      ]
+    },
     "assessment.ageUnit": {
       "en-US": "years",
       "pt-BR": "anos",

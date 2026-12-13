@@ -214,6 +214,7 @@ enum T {
     static var assessmentFemale: String { pick("Feminino", "Female") }
     static var assessmentAge: String { pick("Idade", "Age") }
     static var assessmentBirthDate: String { pick("Data de nascimento", "Date of birth") }
+    static var assessmentErrorUnder18: String { pick("A estimativa é só para quem tem 18 anos ou mais na data da avaliação.", "The estimate is only for people aged 18 or older on the assessment date.") }
     static var assessmentAgeUnit: String { pick("anos", "years") }
     static var assessmentCalcAndSave: String { pick("Calcular e salvar", "Calculate and save") }
     static func assessmentResultLabel(_ measure: String) -> String { pick("\(measure) · estimado", "\(measure) · estimated") }
