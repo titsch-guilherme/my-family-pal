@@ -151,7 +151,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         dependentNotice()
     }
 
-    @Test("(RF-IDF-MEMBRO-001) C03 papel Membro adiciona só dependente, sem a caixa (DIV-015)")
+    @Test("(RF-IDF-MEMBRO-001, RF-IDF-CONVITE-001) C03 papel Membro adiciona só dependente, sem a caixa (DIV-015)")
     func memberAddsDependent() async throws {
         let w = World("u-marina")
         let data = try await list(w)

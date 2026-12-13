@@ -7,7 +7,7 @@ rf: RF-IDF-CONVITE-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 031991b9b347db96
+base: 25939abb8d3d3a83
 atualizado: 2026-12-13
 ---
 
@@ -159,7 +159,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-CONVITE-001` | `da77a896575af413` |
 | RN | `RN-IDF-CONVITE-002` | `34749cc2e5d9d04e` |
 | RN | `RN-IDF-CONVITE-003` | `4d55e34b38dfcebe` |
-| Contrato | `codigo/contratos/family/commands/AddDependent.v1.json` | `ec0b850ec2956441` |
+| Contrato | `codigo/contratos/family/commands/AddDependent.v1.json` | `4798891ebf8fb207` |
 | Contrato | `codigo/contratos/family/commands/CreateInvite.v1.json` | `d0743132c43a4cd1` |
 | Tela | `identidade-e-familia/Convite` | `fdbc3a887738c487` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
@@ -196,3 +196,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/Convite` (f0778225→234aa23a) |
 | 2026-12-11 | status a atualizar → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Membro adiciona só dependente (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Membro sem permissão` (removido); Componente `NavigationRail` (1ef68b25→4feab192); Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` (85039378→4c52b2b7); RF `RF-IDF-CONVITE-001` (604ce60b→061f4efe); RN `RN-IDF-CONVITE-001` (33d4f34c→da77a896); Tela `identidade-e-familia/Convite` (234aa23a→fdbc3a88) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/family/commands/AddDependent.v1.json` (ec0b850e→4798891e) |

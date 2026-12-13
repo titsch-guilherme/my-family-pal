@@ -7,7 +7,7 @@ rf: RF-IDF-FAMILIA-007
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 2dd42000ca2ed59f
+base: cbe20c067f0a7841
 atualizado: 2026-12-13
 ---
 
@@ -82,7 +82,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Remover dependente` | `64a4c31970ce7224` |
 | RN | `RN-IDF-FAMILIA-006` | `25968bf7bc9dde0d` |
 | RN | `RN-IDF-FAMILIA-008` | `dcb6808bca47ef07` |
-| Contrato | `codigo/contratos/family/commands/RemoveMember.v1.json` | `294d5a832793b4b2` |
+| Contrato | `codigo/contratos/family/commands/RemoveMember.v1.json` | `4f1085ed8b7373c0` |
 | Contrato | `codigo/contratos/family/events/MemberRemoved.v1.json` | `c6c9f3e88a6daaef` |
 <!-- gerado:fim -->
 
@@ -100,3 +100,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | RN `RN-IDF-FAMILIA-006` (bc3896f4→25968bf7) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/family/commands/RemoveMember.v1.json` (294d5a83→4f1085ed) |

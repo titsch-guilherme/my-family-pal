@@ -17,7 +17,7 @@ Requisito: [RF-IDF-MEMBRO-003](../../../../01-requisitos-funcionais/01-identidad
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a atualizar | pronta |
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a atualizar | bloqueada |
 
 ## Contratos (costura entre componentes)
 

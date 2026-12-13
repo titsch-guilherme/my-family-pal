@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-IDF-MEMBRO-003-servico-identidade-familia
 status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-003
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 08405ced606fcaa8
+base: 6a83fa331dca4389
 atualizado: 2026-12-13
 ---
 
@@ -24,13 +24,13 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-08-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`). |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-identidade-familia family` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IDF-P-07 |
 
-**Pronta**, depois de tratar os avisos ⚠️ acima.
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -65,7 +65,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Editar dados do dependente em outro módulo | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-003.test.ts` |
 | C02 Autonomia mantida com conta vinculada | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-003.test.ts` |
-| C03 Adulto que não é responsável | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-003.test.ts` |
+| C03 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-003.test.ts` |
+| C04 Quem não é responsável | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-003.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-MEMBRO-003] <título do cenário>`, para `grep -r RF-IDF-MEMBRO-003 codigo/` achar todos.
 
@@ -81,9 +82,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-IDF-MEMBRO-003` | `c9b1007f6493f772` |
-| Cenário | `Adulto que não é responsável` | `13fa8cf37c678586` |
 | Cenário | `Autonomia mantida com conta vinculada` | `6433cf57d7766a15` |
 | Cenário | `Editar dados do dependente em outro módulo` | `3be2216ecb83463c` |
+| Cenário | `Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)` | `c059c89f18c67812` |
+| Cenário | `Quem não é responsável` | `bfb58b01193a8e67` |
 | RN | `RN-IDF-MEMBRO-004` | `e4bc9b62279472a6` |
 | RN | `RN-IDF-MEMBRO-005` | `5d7b906bb180b129` |
 | Contrato | `codigo/contratos/family/commands/UpdateMemberProfile.v1.json` | `7a060f738496c00f` |
@@ -103,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | RN `RN-IDF-MEMBRO-004` (cbedc6aa→e4bc9b62) |
+| 2026-12-13 | base alterada | Cenário `Adulto que não é responsável` (removido); Cenário `Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Quem não é responsável` (novo) |

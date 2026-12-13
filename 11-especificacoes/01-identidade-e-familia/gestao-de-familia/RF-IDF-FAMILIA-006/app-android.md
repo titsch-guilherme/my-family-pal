@@ -7,7 +7,7 @@ rf: RF-IDF-FAMILIA-006
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 4ad422342a33db8a
+base: 7fef794c12989800
 atualizado: 2026-12-13
 ---
 
@@ -155,7 +155,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-FAMILIA-006` | `25968bf7bc9dde0d` |
 | RN | `RN-IDF-FAMILIA-007` | `358f4b3baa26e9f3` |
 | RN | `RN-IDF-FAMILIA-011` | `0671181a6632a238` |
-| Contrato | `codigo/contratos/family/commands/RemoveMember.v1.json` | `294d5a832793b4b2` |
+| Contrato | `codigo/contratos/family/commands/RemoveMember.v1.json` | `4f1085ed8b7373c0` |
 | Contrato | `codigo/contratos/family/events/MemberRemoved.v1.json` | `c6c9f3e88a6daaef` |
 | Tela | `identidade-e-familia/PerfilAdulto` | `2efc7bd7710825a0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -189,3 +189,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/PerfilAdulto` (121f43eb→232bcbdb) |
 | 2026-12-11 | status a atualizar → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); RN `RN-IDF-FAMILIA-006` (bc3896f4→25968bf7); Tela `identidade-e-familia/PerfilAdulto` (232bcbdb→2efc7bd7) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/family/commands/RemoveMember.v1.json` (294d5a83→4f1085ed) |

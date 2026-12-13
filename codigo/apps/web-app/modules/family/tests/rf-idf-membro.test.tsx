@@ -122,7 +122,7 @@ describe('RF-IDF-MEMBRO-010 Ações conforme papel', () => {
 });
 
 describe('RF-IDF-MEMBRO-001 Sem permissão', () => {
-  it('[RF-IDF-MEMBRO-001] C03 Membro adulto adiciona dependente: só o nome, sem "É dependente" (DIV-015)', async () => {
+  it('[RF-IDF-MEMBRO-001, RF-IDF-CONVITE-001] C03 Membro adulto adiciona dependente: só o nome, sem "É dependente" (DIV-015)', async () => {
     const { state } = await renderFamily('/family/add', { as: 'u-marina' });
     expect(await screen.findByRole('heading', { name: 'Adicionar dependente' })).toBeTruthy();
     expect(screen.queryByRole('checkbox', { name: /É dependente/ })).toBeNull();

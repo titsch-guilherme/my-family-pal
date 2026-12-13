@@ -34,7 +34,7 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 | 13 | RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-008/servico-identidade-familia.md) | implementada | pronta |  |
 | 14 | RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "dependente", proposto) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-001/servico-identidade-familia.md) | a atualizar | pronta |  |
 | 15 | RF-IDF-MEMBRO-002 | Perfil do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-002/servico-identidade-familia.md) | implementada | pronta |  |
-| 16 | RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-003/servico-identidade-familia.md) | a atualizar | pronta |  |
+| 16 | RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-003/servico-identidade-familia.md) | a atualizar | bloqueada |  |
 | 17 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-004/servico-identidade-familia.md) | implementada | pronta |  |
 | 18 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-005/servico-identidade-familia.md) | implementada | pronta |  |
 | 19 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-006/servico-identidade-familia.md) | a atualizar | pronta |  |
@@ -43,11 +43,11 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 | 22 | RF-IDF-MEMBRO-009 | Editar nome de exibição | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-009/servico-identidade-familia.md) | a atualizar | pronta |  |
 | 23 | RF-IDF-MEMBRO-010 | Ações conforme papel, em todos os canais | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-010/servico-identidade-familia.md) | a atualizar | pronta |  |
 | 24 | RF-IDF-CONVITE-002 | Compartilhar convite pela folha nativa | [spec](../convites/RF-IDF-CONVITE-002/servico-identidade-familia.md) | implementada | pronta |  |
-| 25 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/servico-identidade-familia.md) | implementada | pronta |  |
+| 25 | RF-IDF-CONVITE-003 | Membro pendente após compartilhar | [spec](../convites/RF-IDF-CONVITE-003/servico-identidade-familia.md) | a atualizar | pronta |  |
 | 26 | RF-IDF-CONVITE-004 | Abertura do link (app instalado ou não) | [spec](../convites/RF-IDF-CONVITE-004/servico-identidade-familia.md) | implementada | pronta |  |
 | 27 | RF-IDF-CONVITE-005 | Validade e uso único do convite | [spec](../convites/RF-IDF-CONVITE-005/servico-identidade-familia.md) | implementada | pronta |  |
 | 28 | RF-IDF-CONVITE-007 | Cancelar convite pendente | [spec](../convites/RF-IDF-CONVITE-007/servico-identidade-familia.md) | implementada | pronta |  |
-| 29 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/servico-identidade-familia.md) | implementada | pronta |  |
+| 29 | RF-IDF-CONVITE-008 | Gerar novo convite após expirar | [spec](../convites/RF-IDF-CONVITE-008/servico-identidade-familia.md) | a atualizar | pronta |  |
 | 30 | RF-IDF-CONVITE-010 | Aceitar convite | [spec](../convites/RF-IDF-CONVITE-010/servico-identidade-familia.md) | implementada | pronta |  |
 | 31 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/servico-identidade-familia.md) | implementada | pronta |  |
 | 32 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/servico-identidade-familia.md) | implementada | pronta |  |
