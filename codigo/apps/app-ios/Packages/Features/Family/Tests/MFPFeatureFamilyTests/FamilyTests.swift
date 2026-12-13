@@ -200,6 +200,16 @@ struct World {
         #expect(await w.gateway.member("m-marina")?.displayName == "Mari")
     }
 
+    @Test("[RF-IDF-MEMBRO-009] C01 o nome novo aparece na hora, no perfil e na lista, sem esperar a projeção")
+    func renameShowsAtOnce() async {
+        // Manual test of 2026-12-13 (B4): the screen kept the old name until the read model caught up.
+        let w = World("u-marina")
+        let model = await w.loaded("m-marina")
+        #expect(await model.rename("  Mari  "))
+        #expect(model.state.value?.member.displayName == "Mari")
+        #expect(model.state.value?.data.members.first { $0.memberId == "m-marina" }?.displayName == "Mari")
+    }
+
     @Test("[RF-IDF-MEMBRO-010] C01 membro sem papel de administrador não muda outros adultos")
     func memberCannotChangeRoles() async {
         let w = World("u-marina")

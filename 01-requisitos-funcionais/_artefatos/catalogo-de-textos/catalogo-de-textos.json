@@ -812,6 +812,25 @@
         "ios:account"
       ]
     },
+    "intro.legalParts": {
+      "en-US": [
+        "By continuing, you agree to the ",
+        "Terms of Use",
+        " and the ",
+        "Privacy Policy",
+        "."
+      ],
+      "pt-BR": [
+        "Ao continuar, você concorda com os ",
+        "Termos de Uso",
+        " e a ",
+        "Política de Privacidade",
+        "."
+      ],
+      "destinos": [
+        "web:shell"
+      ]
+    },
     "intro.failed": {
       "en-US": "Couldn't sign in. Try again.",
       "pt-BR": "Não foi possível entrar. Tente de novo.",

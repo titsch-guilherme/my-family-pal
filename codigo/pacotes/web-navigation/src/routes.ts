@@ -3,6 +3,9 @@
 
 const seg = (value: string): string => encodeURIComponent(value);
 
+/** `?member=<id>`: the screen opens filtered to that member (a dependent's data, FL-IDF-MEMBRO-02). */
+const forMember = (path: string, memberId?: string): string => (memberId ? `${path}?member=${seg(memberId)}` : path);
+
 export const routes = {
   root: () => '/',
   auth: {
@@ -39,11 +42,11 @@ export const routes = {
     root: () => '/menu',
   },
   workouts: {
-    root: () => '/workouts',
+    root: (memberId?: string) => forMember('/workouts', memberId),
     workout: (workoutId: string) => `/workouts/${seg(workoutId)}`,
   },
   goals: {
-    root: () => '/goals',
+    root: (memberId?: string) => forMember('/goals', memberId),
   },
   /** Medidas (seção de Saúde, módulo 03; montada pelo módulo `goals`). */
   measurements: {
