@@ -1010,6 +1010,9 @@ def auditar_inv(inv: dict, est: dict) -> dict:
         tem_ui = bool(comps_mtz & UI_COMPONENTES) if mtz else True
         tela_txt = mtz.get("tela", "")
         padrao_so = bool(re.search(r"padr[ãa]o do sistema", tela_txt, re.I))
+        sem_tela = bool(re.search(r"\bsem tela\b", tela_txt, re.I))
+        if sem_tela and not telas_por_rf.get(rid):
+            tem_ui = False
         rf_telas = telas_por_rf.get(rid, [])
         rf["telas"] = rf_telas
         rf["fluxos"] = fluxos_por_rf.get(rid, [])

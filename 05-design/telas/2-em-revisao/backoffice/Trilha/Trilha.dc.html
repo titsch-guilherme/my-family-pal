@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backoffice — Trilha de auditoria</title>
+<script src="../../../_compartilhado/landing-size.js"></script>
+<script src="../../../_compartilhado/bko-proto.js"></script>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<link rel="stylesheet" href="../../../_compartilhado/bko-proto.css">
+
+</helmet>
+<div class="proto bko" data-theme="{{theme}}">
+  <div class="mfp-app bko-shell">
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded" aria-label="Navegação do backoffice">
+      <div class="mfp-nav-rail__header"><span class="bko-brand"><span class="bko-brand-text">My Family Pal</span><span class="mfp-badge mfp-badge--warning">Backoffice · dev</span></span></div>
+      <sc-for list="{{nav}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+      <div class="mfp-nav-rail__footer bko-op"><span class="{{op.avatar}}" aria-hidden="true">{{op.ini}}</span><span class="bko-op-text"><b>{{op.nome}}</b><br>{{op.papel}}</span></div>
+    </nav>
+    <main class="bko-main">
+      <sc-if value="{{narrow}}"><div class="mfp-banner mfp-banner--warning bko-narrow"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Tela estreita</p><p class="mfp-banner__body">O backoffice foi feito para telas a partir de 1024 px. Abaixo disso as tabelas rolam na horizontal.</p></div></div></sc-if>
+      <header class="bko-head"><div><p class="mfp-top-bar__overline">Auditoria de tudo que a equipe fez, pelo painel, pela API e pelo MCP</p><h1 class="mfp-text-h1">Trilha</h1></div>
+        <button type="button" class="mfp-button mfp-button--outline" onClick="{{toExp}}">Exportar</button></header>
+      <div class="bko-row" style="align-items:flex-end">
+        <div class="mfp-field" style="width:220px"><label class="mfp-field__label" for="t-op">Operador</label><select class="mfp-field__input" id="t-op"><option>Todos</option><option>Rafa</option><option>Bia</option><option>Caio</option></select></div>
+        <div class="mfp-field" style="width:280px"><label class="mfp-field__label" for="t-al">Alvo</label><input class="mfp-field__input" id="t-al" value="{{alvo}}" placeholder="Família, usuário, item ou lote"></div>
+        <div class="mfp-field" style="width:200px"><label class="mfp-field__label" for="t-pe">Período</label><select class="mfp-field__input" id="t-pe"><option>Últimos 7 dias</option><option>Hoje</option><option>Últimos 30 dias</option></select></div>
+      </div>
+      <div class="bko-row" role="group" aria-label="Canal"><button type="button" class="mfp-chip" aria-pressed="true">Todos os canais</button><button type="button" class="mfp-chip" aria-pressed="false">web</button><button type="button" class="mfp-chip" aria-pressed="false">api</button><button type="button" class="mfp-chip" aria-pressed="false">mcp</button><button type="button" class="mfp-chip" aria-pressed="false">Só ações</button></div>
+      <div class="bko-grid">
+        <div class="mfp-data-table__wrap"><table class="mfp-data-table mfp-data-table--compact">
+          <caption>{{cap}}</caption>
+          <thead><tr><th scope="col">Quando</th><th scope="col">Operador</th><th scope="col">Canal</th><th scope="col">O quê</th><th scope="col">Alvo</th><th scope="col">Motivo</th></tr></thead>
+          <tbody><sc-for list="{{rows}}" as="r"><tr aria-selected="{{r.sel}}"><td>{{r.q}}</td><td>{{r.o}}</td><td><span class="mfp-badge">{{r.c}}</span></td><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="padding:0;text-align:start" onClick="{{r.pick}}">{{r.a}}</button></td><td>{{r.t}}</td><td>{{r.m}}</td></tr></sc-for></tbody>
+        </table></div>
+        <section class="mfp-card"><h2 class="mfp-card__title">Remover Marina da família</h2>
+          <dl class="bko-facts" style="margin-top:8px"><dt>Quando</dt><dd>hoje, 11:14:03</dd><dt>Operador</dt><dd>Bia (Suporte), passkey confirmada</dd><dt>Canal</dt><dd>mcp · cliente Claude Code</dd><dt>Alvo</dt><dd>Família de Guilherme · usr_M4R1</dd><dt>Motivo</dt><dd>Pedido do administrador da família (caso 4830)</dd><dt>Antes</dt><dd>Membro</dd><dt>Depois</dt><dd>fora da família</dd><dt>Resultado</dt><dd>ok</dd><dt>Id</dt><dd>aud_01JF…9QX</dd></dl>
+          <p class="mfp-text-caption mfp-text-secondary" style="margin-top:12px">A trilha não pode ser editada nem apagada por ninguém da equipe. Fica guardada por 2 anos.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <sc-if value="{{s.exportar}}">
+    <div class="bko-overlay"><div class="mfp-scrim"></div>
+      <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="tx-t">
+        <h2 class="mfp-dialog__title" id="tx-t">Exportar a trilha</h2>
+        <p class="mfp-dialog__body">Gera um CSV com os 214 eventos do filtro atual (últimos 7 dias, todos os canais). A exportação também entra na trilha.</p>
+        <div class="mfp-field"><label class="mfp-field__label" for="tx-m">Motivo</label><input class="mfp-field__input" id="tx-m" value="Auditoria interna de dezembro"></div>
+        <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toLista}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toLista}}">Exportar CSV</button></div>
+      </section></div>
+  </sc-if>
+  <sc-if value="{{dockOpen}}">
+  <div class="proto-dock proto-dock--floating" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{hideDock}}">Ocultar</button></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{dockClosed}}"><button type="button" class="mfp-button mfp-button--outline mfp-button--sm" style="position:fixed;right:16px;bottom:16px;z-index:50" onClick="{{showDock}}">Protótipo</button></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const B = window.mfpBko;
+    const theme = st.theme || q.get('theme') || 'system';
+    const STATES = [["lista", "Eventos da semana"], ["filtrada", "Filtrada pela Família de Guilherme"], ["exportar", "Exportar com motivo"]];
+    const state = st.state || q.get('state') || STATES[0][0];
+    const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
+    const papel = st.papel || q.get('papel') || 'admin';
+    const set = (o) => this.setState(o);
+    const go = (id) => () => this.setState({ state: id });
+    const papelEf = q.get('papel') || 'admin';
+    const all = [
+      ['hoje, 11:14', 'Bia', 'mcp', 'Removeu membro', 'Família de Guilherme', 'caso 4830', true, true],
+      ['hoje, 11:02', 'Rafa', 'web', 'Bloqueou família', 'Família Souza', 'abuso', false, false],
+      ['hoje, 10:42', 'Bia', 'web', 'Abriu a ficha', 'Família de Guilherme', 'caso 4821', true, false],
+      ['hoje, 10:41', 'Bia', 'web', 'Revelou dados sensíveis', 'Marina', 'caso 4821', true, false],
+      ['hoje, 10:31', 'Caio', 'api', 'Aplicou lote L-0043', 'Catálogo base · 1.198 itens', 'revisão TACO', false, false],
+      ['hoje, 09:40', 'Bia', 'web', 'Buscou "guilherme"', '—', 'caso 4821', true, false]
+    ];
+    const rows = all.filter((r) => !s.filtrada || r[6]).map(([q2, o, c, a, t, m, , sel]) => ({ q: q2, o, c, a, t, m, sel: String(sel), pick: () => {} }));
+    const v = { rows, nav: B.nav('trilha', papelEf), op: B.op(papelEf), alvo: s.filtrada ? 'Família de Guilherme' : '',
+      cap: s.filtrada ? '4 eventos da Família de Guilherme' : '214 eventos nos últimos 7 dias', toExp: go('exportar'), toLista: go('lista') };
+    return Object.assign({
+      theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('trilha', papel), op: B.op(papel),
+      state, s, states: STATES.map(([id, label]) => ({ id, label })), onState: (e) => this.setState({ state: e.target.value }),
+      narrow: B.narrow(), dockOpen: !st.dockHidden, dockClosed: !!st.dockHidden,
+      hideDock: () => set({ dockHidden: true }), showDock: () => set({ dockHidden: false })
+    }, v);
+  }
+}
+</script>
+</body>
+</html>

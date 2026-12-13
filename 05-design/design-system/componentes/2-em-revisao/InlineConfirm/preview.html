@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InlineConfirm — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: minmax(0, 1fr); }
+.pv-theme { padding: 24px; background: var(--mfp-bg-app); color: var(--mfp-text-primary); }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 28px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-pad { min-height: 320px; }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>InlineConfirm (em revisão)</h1>
+  <p>Confirmação curta presa ao botão das ações de um clique, com motivo; passkey nas irreversíveis.</p>
+</header>
+<main class="pv">
+  <section class="pv-theme mfp-app" data-theme="light" aria-label="Tema claro">
+    <h2>Tema claro</h2>
+    <div class="pv-group pv-pad"><h3>Reversível: bloquear usuário (painel aberto)</h3>
+      <div class="mfp-inline-confirm">
+        <button type="button" class="mfp-button mfp-button--outline" aria-expanded="true" aria-controls="ic-1-l">Bloquear</button>
+        <section class="mfp-inline-confirm__panel" role="dialog" aria-labelledby="ic-1-l-t" id="ic-1-l">
+          <p class="mfp-inline-confirm__title" id="ic-1-l-t">Bloquear Marina?</p>
+          <p class="mfp-inline-confirm__body">Marina perde o acesso ao app e as sessões dela terminam. Os dados ficam guardados. Dá para desfazer.</p>
+          <div class="mfp-field"><label class="mfp-field__label" for="ic-m-l">Motivo</label><select class="mfp-field__input" id="ic-m-l"><option>Pedido do titular</option><option>Suspeita de acesso indevido</option><option>Abuso</option><option>Outro</option></select></div>
+          <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text">Cancelar</button><button type="button" class="mfp-button mfp-button--primary">Confirmar</button></div>
+        </section>
+      </div>
+    </div>
+    <div class="pv-group pv-pad"><h3>Irreversível (--danger, --end): excluir conta</h3>
+      <div style="display:flex;justify-content:flex-end">
+      <div class="mfp-inline-confirm mfp-inline-confirm--danger mfp-inline-confirm--end">
+        <button type="button" class="mfp-button mfp-button--danger" aria-expanded="true" aria-controls="ic-2-l">Excluir conta</button>
+        <section class="mfp-inline-confirm__panel" role="dialog" aria-labelledby="ic-2-l-t" id="ic-2-l">
+          <p class="mfp-inline-confirm__title" id="ic-2-l-t">Excluir a conta de Marina?</p>
+          <p class="mfp-inline-confirm__body">Pedido do titular. A conta e os dados pessoais são apagados em até 30 dias. Não dá para desfazer.</p>
+          <div class="mfp-field"><label class="mfp-field__label" for="ic-c-l">Caso de atendimento</label><input class="mfp-field__input" id="ic-c-l" value="4821"></div>
+          <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p>
+          <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text">Cancelar</button><button type="button" class="mfp-button mfp-button--danger">Confirmar</button></div>
+        </section>
+      </div>
+      </div>
+    </div>
+  </section>
+  <section class="pv-theme mfp-app" data-theme="dark" aria-label="Tema escuro">
+    <h2>Tema escuro</h2>
+    <div class="pv-group pv-pad"><h3>Reversível: bloquear usuário (painel aberto)</h3>
+      <div class="mfp-inline-confirm">
+        <button type="button" class="mfp-button mfp-button--outline" aria-expanded="true" aria-controls="ic-1-d">Bloquear</button>
+        <section class="mfp-inline-confirm__panel" role="dialog" aria-labelledby="ic-1-d-t" id="ic-1-d">
+          <p class="mfp-inline-confirm__title" id="ic-1-d-t">Bloquear Marina?</p>
+          <p class="mfp-inline-confirm__body">Marina perde o acesso ao app e as sessões dela terminam. Os dados ficam guardados. Dá para desfazer.</p>
+          <div class="mfp-field"><label class="mfp-field__label" for="ic-m-d">Motivo</label><select class="mfp-field__input" id="ic-m-d"><option>Pedido do titular</option><option>Suspeita de acesso indevido</option><option>Abuso</option><option>Outro</option></select></div>
+          <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text">Cancelar</button><button type="button" class="mfp-button mfp-button--primary">Confirmar</button></div>
+        </section>
+      </div>
+    </div>
+    <div class="pv-group pv-pad"><h3>Irreversível (--danger, --end): excluir conta</h3>
+      <div style="display:flex;justify-content:flex-end">
+      <div class="mfp-inline-confirm mfp-inline-confirm--danger mfp-inline-confirm--end">
+        <button type="button" class="mfp-button mfp-button--danger" aria-expanded="true" aria-controls="ic-2-d">Excluir conta</button>
+        <section class="mfp-inline-confirm__panel" role="dialog" aria-labelledby="ic-2-d-t" id="ic-2-d">
+          <p class="mfp-inline-confirm__title" id="ic-2-d-t">Excluir a conta de Marina?</p>
+          <p class="mfp-inline-confirm__body">Pedido do titular. A conta e os dados pessoais são apagados em até 30 dias. Não dá para desfazer.</p>
+          <div class="mfp-field"><label class="mfp-field__label" for="ic-c-d">Caso de atendimento</label><input class="mfp-field__input" id="ic-c-d" value="4821"></div>
+          <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p>
+          <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text">Cancelar</button><button type="button" class="mfp-button mfp-button--danger">Confirmar</button></div>
+        </section>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "modulo": "05-backoffice",
-  "atualizado": "2026-12-13T13:18:14",
+  "atualizado": "2026-12-13T13:36:47",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
@@ -1767,16 +1767,22 @@
         "em": "2026-12-13T13:16:03",
         "confirmado_por": "Guilherme, mensagem 'aprovado' na thread do projeto (cmsg_01BhvHafZXCXoX3zaoHyXggySDEyfDrTwkKZ5gL1PnTezH), 2026-12-13 18:15 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-13-r02",
+      "gerada_em": "2026-12-13T13:36:46",
+      "itens": 120,
+      "registrada_em": null
     }
   ],
   "auditorias": [
     {
       "data": "2026-12-13",
-      "gerado_em": "2026-12-13T13:18:14",
+      "gerado_em": "2026-12-13T13:36:47",
       "total_rf": 57,
       "prontos": 0,
       "percentual": 0.0,
-      "bloqueios": 9,
+      "bloqueios": 15,
       "arquivo": "2026-12-13-auditoria.html",
       "aprovados": {
         "MOD": 1,
@@ -1784,6 +1790,9 @@
         "RF": 57,
         "CAP": 8,
         "ART": 2,
+        "TELA": 0,
+        "FLUXO": 0,
+        "COMP": 14,
         "ADR": 11
       }
     }

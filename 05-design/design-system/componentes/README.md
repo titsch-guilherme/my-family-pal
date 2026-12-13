@@ -67,6 +67,8 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | DayStrip (seletor de dia da semana) | — | protótipo inicial (Cardápio) | planejado |
 | Skeleton | — | carregamento de listas | planejado |
 | BarcodeScanner (moldura da câmera) | — | protótipo inicial (Alimento) | planejado |
+| [DataTable](2-em-revisao/DataTable/README.md) | `mfp-data-table` + `--compact`; `__wrap`, `__num`, `__muted`, `__row-link`, `__diff-old`, `__diff-new`, `__footer` | backoffice v1 (busca, catálogo, lotes, trilha); só `web-admin-app` | em revisão |
+| [InlineConfirm](2-em-revisao/InlineConfirm/README.md) | `mfp-inline-confirm` + `--danger`, `--end`; `__panel`, `__title`, `__body`, `__actions`, `__passkey` | backoffice v1 (ações de um clique, BKO-P-22); só `web-admin-app` | em revisão |
 
 ### Navegação
 
