@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/DuplicateWeeklyMenu.v1.json",
+  "title": "DuplicateWeeklyMenu",
+  "description": "Replica um cardápio semanal anterior para outra semana, recalculando as porções pelas metas atuais.",
+  "x-contract": {
+    "id": "CMD-DuplicateWeeklyMenu",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/DuplicateWeeklyMenu",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-WeeklyMenuGenerated"
+    ],
+    "requirements": [
+      "RF-ALI-CARDAPIO-012"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "duplicate_weekly_menu",
+    "confirmation": "conditional",
+    "description": "Replica um cardápio semanal anterior para outra semana, recalculando as porções pelas metas atuais."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "sourceWeekStart": {
+      "type": "string",
+      "format": "date",
+      "description": "Segunda-feira da semana (AAAA-MM-DD)."
+    },
+    "targetWeekStart": {
+      "type": "string",
+      "format": "date",
+      "description": "Segunda-feira da semana (AAAA-MM-DD)."
+    },
+    "replaceExisting": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "familyId",
+    "sourceWeekStart",
+    "targetWeekStart"
+  ]
+}

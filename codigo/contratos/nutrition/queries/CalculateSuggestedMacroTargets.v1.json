@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/queries/CalculateSuggestedMacroTargets.v1.json",
+  "title": "CalculateSuggestedMacroTargets",
+  "description": "Calcula a meta sugerida de um adulto: gasto em repouso informado ou calculado (Mifflin-St Jeor) × atividade, ajuste pelo ritmo de 0,5% a 1% do peso por semana, piso por sexo; mostra a conta e não grava nada.",
+  "x-contract": {
+    "id": "QRY-CalculateSuggestedMacroTargets",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/CalculateSuggestedMacroTargets",
+    "authorization": "self; outro adulto da família; nunca para dependente",
+    "requirements": [
+      "RF-ALI-MACRO-010",
+      "RF-ALI-MACRO-012"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "calculate_suggested_macro_targets",
+    "confirmation": "none",
+    "description": "Calcula a meta sugerida de um adulto: gasto em repouso informado ou calculado (Mifflin-St Jeor) × atividade, ajuste pelo ritmo de 0,5% a 1% do peso por semana, piso por sexo; mostra a conta e não grava nada."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        },
+        "goal": {
+          "type": "string",
+          "enum": [
+            "lose",
+            "maintain",
+            "gain"
+          ]
+        },
+        "pacePercentPerWeek": {
+          "type": "number",
+          "enum": [
+            0.5,
+            0.75,
+            1.0
+          ],
+          "description": "Ritmo em % do peso atual por semana (ART-OBJETIVOS-NUTRICIONAIS, paceUnit). Obrigatório para perder ou ganhar."
+        },
+        "restingKcal": {
+          "type": "integer",
+          "minimum": 800,
+          "maximum": 4000,
+          "description": "Gasto em repouso informado pela pessoa (kcal por dia). Sem ele, o serviço calcula pela fórmula com o perfil de saúde."
+        },
+        "activityLevel": {
+          "type": "string",
+          "enum": [
+            "sedentary",
+            "light",
+            "moderate",
+            "active",
+            "very_active"
+          ]
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId",
+        "goal",
+        "activityLevel"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "suggested": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kcal": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 800,
+                  "maximum": 6000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "proteinG": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "carbsG": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fatG": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 400
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "grams",
+                "percent"
+              ]
+            },
+            "percent": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "carbs": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "protein": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "fat": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "carbs",
+                    "protein",
+                    "fat"
+                  ],
+                  "description": "% inteiros que somam 100 (RN-ALI-MACRO-012)."
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "origin": {
+              "type": "string",
+              "enum": [
+                "manual",
+                "suggested",
+                "default_split"
+              ]
+            }
+          },
+          "required": [
+            "proteinG",
+            "carbsG",
+            "fatG",
+            "mode"
+          ],
+          "description": "Meta diária (gramas guardados; % só como modo de edição)."
+        },
+        "explanation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "bmrKcal": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6000
+            },
+            "factor": {
+              "type": "number",
+              "maximum": 2,
+              "multipleOf": 0.001,
+              "minimum": 1
+            },
+            "adjustmentKcal": {
+              "type": "integer",
+              "minimum": -1100,
+              "maximum": 600
+            },
+            "floorApplied": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "bmrKcal",
+            "factor",
+            "adjustmentKcal",
+            "floorApplied"
+          ]
+        },
+        "missingProfile": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "height",
+              "weight",
+              "sex",
+              "birthDate"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "missingProfile"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

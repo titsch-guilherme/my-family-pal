@@ -9,7 +9,8 @@
     ".": "./src/index.ts",
     "./family/*": "./family/*",
     "./waitlist/*": "./waitlist/*",
-    "./legal/*": "./legal/*"
+    "./legal/*": "./legal/*",
+    "./nutrition/*": "./nutrition/*"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"

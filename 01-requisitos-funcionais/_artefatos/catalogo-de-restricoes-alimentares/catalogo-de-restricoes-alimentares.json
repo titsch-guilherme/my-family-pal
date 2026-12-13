@@ -1,0 +1,342 @@
+{
+  "$schema": "./catalogo-de-restricoes-alimentares.schema.json",
+  "id": "ART-RESTRICOES",
+  "version": "2026-12-12",
+  "locales": [
+    "pt-BR",
+    "en-US"
+  ],
+  "allergens": [
+    {
+      "id": "milk",
+      "name": {
+        "pt-BR": "Leite",
+        "en-US": "Milk"
+      },
+      "usMajor": true,
+      "status": "active"
+    },
+    {
+      "id": "egg",
+      "name": {
+        "pt-BR": "Ovo",
+        "en-US": "Egg"
+      },
+      "usMajor": true,
+      "status": "active"
+    },
+    {
+      "id": "fish",
+      "name": {
+        "pt-BR": "Peixe",
+        "en-US": "Fish"
+      },
+      "usMajor": true,
+      "status": "active"
+    },
+    {
+      "id": "crustacean-shellfish",
+      "name": {
+        "pt-BR": "Crustáceos",
+        "en-US": "Crustacean shellfish"
+      },
+      "usMajor": true,
+      "status": "active"
+    },
+    {
+      "id": "tree-nuts",
+      "name": {
+        "pt-BR": "Castanhas e nozes",
+        "en-US": "Tree nuts"
+      },
+      "usMajor": true,
+      "status": "active"
+    },
+    {
+      "id": "peanut",
+      "name": {
+        "pt-BR": "Amendoim",
+        "en-US": "Peanuts"
+      },
+      "usMajor": true,
+      "status": "active"
+    },
+    {
+      "id": "wheat",
+      "name": {
+        "pt-BR": "Trigo",
+        "en-US": "Wheat"
+      },
+      "usMajor": true,
+      "status": "active"
+    },
+    {
+      "id": "soy",
+      "name": {
+        "pt-BR": "Soja",
+        "en-US": "Soybeans"
+      },
+      "usMajor": true,
+      "status": "active"
+    },
+    {
+      "id": "sesame",
+      "name": {
+        "pt-BR": "Gergelim",
+        "en-US": "Sesame"
+      },
+      "usMajor": true,
+      "status": "active"
+    },
+    {
+      "id": "gluten-cereals",
+      "name": {
+        "pt-BR": "Cereais com glúten (centeio, cevada, aveia contaminada)",
+        "en-US": "Gluten-containing grains (rye, barley, cross-contact oats)"
+      },
+      "usMajor": false,
+      "status": "active"
+    },
+    {
+      "id": "mollusks",
+      "name": {
+        "pt-BR": "Moluscos",
+        "en-US": "Mollusks"
+      },
+      "usMajor": false,
+      "status": "active"
+    }
+  ],
+  "dietExclusions": [
+    {
+      "id": "meat",
+      "name": {
+        "pt-BR": "Carnes",
+        "en-US": "Meat"
+      }
+    },
+    {
+      "id": "poultry",
+      "name": {
+        "pt-BR": "Aves",
+        "en-US": "Poultry"
+      }
+    },
+    {
+      "id": "fish",
+      "name": {
+        "pt-BR": "Peixes",
+        "en-US": "Fish"
+      }
+    },
+    {
+      "id": "seafood",
+      "name": {
+        "pt-BR": "Frutos do mar",
+        "en-US": "Seafood"
+      }
+    },
+    {
+      "id": "dairy",
+      "name": {
+        "pt-BR": "Leite e derivados",
+        "en-US": "Dairy"
+      }
+    },
+    {
+      "id": "eggs",
+      "name": {
+        "pt-BR": "Ovos",
+        "en-US": "Eggs"
+      }
+    },
+    {
+      "id": "honey",
+      "name": {
+        "pt-BR": "Mel",
+        "en-US": "Honey"
+      }
+    }
+  ],
+  "diets": [
+    {
+      "id": "vegetarian",
+      "name": {
+        "pt-BR": "Vegetariana",
+        "en-US": "Vegetarian"
+      },
+      "excludes": [
+        "meat",
+        "poultry",
+        "fish",
+        "seafood"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "vegan",
+      "name": {
+        "pt-BR": "Vegana",
+        "en-US": "Vegan"
+      },
+      "excludes": [
+        "meat",
+        "poultry",
+        "fish",
+        "seafood",
+        "dairy",
+        "eggs",
+        "honey"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "pescatarian",
+      "name": {
+        "pt-BR": "Pescetariana",
+        "en-US": "Pescatarian"
+      },
+      "excludes": [
+        "meat",
+        "poultry"
+      ],
+      "status": "active"
+    }
+  ],
+  "restrictions": [
+    {
+      "id": "allergy-milk",
+      "kind": "allergy",
+      "name": {
+        "pt-BR": "Alergia ao leite",
+        "en-US": "Milk allergy"
+      },
+      "allergens": [
+        "milk"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "lactose-intolerance",
+      "kind": "intolerance",
+      "name": {
+        "pt-BR": "Intolerância à lactose",
+        "en-US": "Lactose intolerance"
+      },
+      "allergens": [
+        "milk"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "allergy-egg",
+      "kind": "allergy",
+      "name": {
+        "pt-BR": "Alergia a ovo",
+        "en-US": "Egg allergy"
+      },
+      "allergens": [
+        "egg"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "allergy-fish",
+      "kind": "allergy",
+      "name": {
+        "pt-BR": "Alergia a peixe",
+        "en-US": "Fish allergy"
+      },
+      "allergens": [
+        "fish"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "allergy-shellfish",
+      "kind": "allergy",
+      "name": {
+        "pt-BR": "Alergia a frutos do mar",
+        "en-US": "Shellfish allergy"
+      },
+      "allergens": [
+        "crustacean-shellfish",
+        "mollusks"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "allergy-tree-nuts",
+      "kind": "allergy",
+      "name": {
+        "pt-BR": "Alergia a castanhas e nozes",
+        "en-US": "Tree nut allergy"
+      },
+      "allergens": [
+        "tree-nuts"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "allergy-peanut",
+      "kind": "allergy",
+      "name": {
+        "pt-BR": "Alergia a amendoim",
+        "en-US": "Peanut allergy"
+      },
+      "allergens": [
+        "peanut"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "allergy-wheat",
+      "kind": "allergy",
+      "name": {
+        "pt-BR": "Alergia a trigo",
+        "en-US": "Wheat allergy"
+      },
+      "allergens": [
+        "wheat"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "gluten-intolerance",
+      "kind": "intolerance",
+      "name": {
+        "pt-BR": "Intolerância ao glúten ou doença celíaca",
+        "en-US": "Gluten intolerance or celiac disease"
+      },
+      "allergens": [
+        "wheat",
+        "gluten-cereals"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "allergy-soy",
+      "kind": "allergy",
+      "name": {
+        "pt-BR": "Alergia a soja",
+        "en-US": "Soy allergy"
+      },
+      "allergens": [
+        "soy"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "allergy-sesame",
+      "kind": "allergy",
+      "name": {
+        "pt-BR": "Alergia a gergelim",
+        "en-US": "Sesame allergy"
+      },
+      "allergens": [
+        "sesame"
+      ],
+      "status": "active"
+    }
+  ]
+}

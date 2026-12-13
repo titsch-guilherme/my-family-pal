@@ -353,6 +353,14 @@ BKL-018 a BKL-028 vêm da [revisão crítica do EP-22](../atas-e-decisoes/2026-1
 
 Prioridade = ordem sugerida na análise (impacto sobre esforço). Esforço: P pequeno, M médio, G grande (sem estimativa em horas, como o resto do backlog). Depende de: nada para BKL-015 e BKL-017; BKL-002 depende de BKL-013; BKL-003 depende de BKL-007 e BKL-008; BKL-014 depende de BKL-010. Afeta: `.claude/skills`, `.claude/settings.json`, `AGENTS.md`, `10-revisoes-de-requisitos/_ferramentas`, `11-especificacoes/_ferramentas`, `06-qualidade/auditorias-de-desenvolvimento`, `05-design/telas`.
 
+## Itens de produto para módulos aprovados
+
+Capacidades futuras pedidas numa revisão de outro módulo, para um módulo já aprovado. Ficam aqui até entrar numa rodada do módulo dono, onde viram `BL-` da capacidade ou RF.
+
+| ID | Capacidade futura | Módulo dono | Origem | Estado |
+|---|---|---|---|---|
+| BL-IDF-LIC-01 | **Área de licenças** no app: licenças de código aberto e atribuições de dados (Open Food Facts sob a ODbL, USDA FoodData Central) | `01-identidade-e-familia` | Revisão r01 do 02 (2026-12-12), feedback do ADR-0046 | proposto; precisa estar pronta antes de o catálogo com Open Food Facts ir para produção |
+
 ## Fases 1 e 2 (ainda sem backlog)
 
 As capacidades de `01-requisitos-funcionais/02-alimentacao` (`VIS-FASE-1`) e `01-requisitos-funcionais/03-saude-e-exercicios` (`VIS-FASE-2`), e a gestão do catálogo base em `05-backoffice`, já estão escritas em `rascunho`, mas dependem das perguntas PQ-107 a PQ-136 (e de PQ-018, PQ-019, PQ-028) do [registro](perguntas-em-aberto.md). Os épicos dessas fases entram aqui quando as sugestões forem confirmadas e os contratos dos serviços `servico-alimentacao` e `servico-saude` estiverem no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos`.

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/SetDietaryRestrictions.v1.json",
+  "title": "SetDietaryRestrictions",
+  "description": "Define a dieta e as alergias e intolerâncias do membro (substitui o conjunto).",
+  "x-contract": {
+    "id": "CMD-SetDietaryRestrictions",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/SetDietaryRestrictions",
+    "authorization": "self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (as próprias)",
+    "events": [
+      "EVT-DietaryRestrictionsSet"
+    ],
+    "requirements": [
+      "RF-ALI-RESTRICAO-001",
+      "RF-ALI-RESTRICAO-002",
+      "RF-ALI-RESTRICAO-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "set_dietary_restrictions",
+    "confirmation": "simple",
+    "description": "Define a dieta e as alergias e intolerâncias do membro (substitui o conjunto)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "diet": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Dieta do ART-RESTRICOES (`vegetarian`, `vegan`, `pescatarian`)."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "restrictions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40,
+        "description": "Alergia ou intolerância do ART-RESTRICOES."
+      },
+      "minItems": 0,
+      "maxItems": 11
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "restrictions"
+  ]
+}

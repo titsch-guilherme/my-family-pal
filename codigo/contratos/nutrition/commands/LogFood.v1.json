@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/LogFood.v1.json",
+  "title": "LogFood",
+  "description": "Registra um ou vários itens (até 20) numa refeição do diário de um dia (hoje ou passado), com os valores congelados.",
+  "x-contract": {
+    "id": "CMD-LogFood",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/LogFood",
+    "authorization": "self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-DiaryEntriesLogged"
+    ],
+    "requirements": [
+      "RF-ALI-DIARIO-003",
+      "RF-ALI-DIARIO-004",
+      "RF-ALI-DIARIO-005",
+      "RF-ALI-DIARIO-007",
+      "RF-ALI-DIARIO-015",
+      "RF-ALI-DIARIO-017"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "log_food",
+    "confirmation": "none",
+    "description": "Registra um ou vários itens (até 20) numa refeição do diário de um dia (hoje ou passado), com os valores congelados."
+  },
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "entryIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "minItems": 1,
+        "maxItems": 20
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 160 caracteres, sem espaços nas pontas."
+        },
+        "minItems": 0,
+        "maxItems": 20
+      }
+    },
+    "required": [
+      "entryIds",
+      "warnings"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    },
+    "meal": {
+      "type": "string",
+      "enum": [
+        "breakfast",
+        "lunch",
+        "afternoon_snack",
+        "dinner",
+        "late_snack"
+      ],
+      "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "food",
+              "recipe",
+              "quick"
+            ]
+          },
+          "foodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+          },
+          "recipeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Identificador opaco (ULID)."
+          },
+          "measureId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+          },
+          "quantity": {
+            "type": "number",
+            "maximum": 10000,
+            "multipleOf": 0.01,
+            "exclusiveMinimum": 0,
+            "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+          },
+          "quickName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "pattern": "^\\S(.*\\S)?$",
+            "description": "1 a 60 caracteres, sem espaços nas pontas."
+          },
+          "quick": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kcal": {
+                "type": "number",
+                "maximum": 10000,
+                "multipleOf": 0.1,
+                "minimum": 0,
+                "description": "Calorias (kcal)."
+              },
+              "proteinG": {
+                "type": "number",
+                "maximum": 1000,
+                "multipleOf": 0.1,
+                "minimum": 0,
+                "description": "Gramas."
+              },
+              "carbsG": {
+                "type": "number",
+                "maximum": 1000,
+                "multipleOf": 0.1,
+                "minimum": 0,
+                "description": "Gramas."
+              },
+              "fatG": {
+                "type": "number",
+                "maximum": 1000,
+                "multipleOf": 0.1,
+                "minimum": 0,
+                "description": "Gramas."
+              }
+            },
+            "required": [
+              "kcal",
+              "proteinG",
+              "carbsG",
+              "fatG"
+            ],
+            "description": "Calorias e macros."
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "description": "Item a registrar: alimento (com medida e quantidade), receita (porções) ou calorias rápidas (RN-ALI-DIARIO-011)."
+      },
+      "minItems": 1,
+      "maxItems": 20
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "date",
+    "meal",
+    "items"
+  ]
+}

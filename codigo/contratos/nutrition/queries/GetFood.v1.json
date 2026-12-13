@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/queries/GetFood.v1.json",
+  "title": "GetFood",
+  "description": "Alimento com valores por 100 g/mL, medidas, nutrientes, distribuição das calorias por macro, categoria, alérgenos e selo.",
+  "x-contract": {
+    "id": "QRY-GetFood",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/GetFood",
+    "authorization": "qualquer membro da família",
+    "requirements": [
+      "RF-ALI-ALIMENTO-003",
+      "RF-ALI-ALIMENTO-010",
+      "RF-ALI-ALIMENTO-011",
+      "RF-ALI-ALIMENTO-013",
+      "RF-ALI-ALIMENTO-014",
+      "RF-ALI-ALIMENTO-015"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_food",
+    "confirmation": "none",
+    "description": "Alimento com valores por 100 g/mL, medidas, nutrientes, distribuição das calorias por macro, categoria, alérgenos e selo."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "foodId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+        }
+      },
+      "required": [
+        "familyId",
+        "foodId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "foodId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "base",
+            "family"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 120 caracteres, sem espaços nas pontas."
+        },
+        "brand": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^\\S(.*\\S)?$",
+              "description": "1 a 80 caracteres, sem espaços nas pontas."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "solid",
+            "liquid"
+          ]
+        },
+        "category": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "description": "Categoria do ART-CATEGORIAS-ALIMENTOS."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "per100": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kcal": {
+              "type": "number",
+              "maximum": 10000,
+              "multipleOf": 0.1,
+              "minimum": 0,
+              "description": "Calorias (kcal)."
+            },
+            "proteinG": {
+              "type": "number",
+              "maximum": 1000,
+              "multipleOf": 0.1,
+              "minimum": 0,
+              "description": "Gramas."
+            },
+            "carbsG": {
+              "type": "number",
+              "maximum": 1000,
+              "multipleOf": 0.1,
+              "minimum": 0,
+              "description": "Gramas."
+            },
+            "fatG": {
+              "type": "number",
+              "maximum": 1000,
+              "multipleOf": 0.1,
+              "minimum": 0,
+              "description": "Gramas."
+            }
+          },
+          "required": [
+            "kcal",
+            "proteinG",
+            "carbsG",
+            "fatG"
+          ],
+          "description": "Calorias e macros."
+        },
+        "nutrientsPer100": {
+          "type": "object",
+          "description": "Nutrientes opcionais por id do ART-NUTRIENTES (ex.: `fiber`, `sodium`), na unidade do catálogo.",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "additionalProperties": {
+            "type": "number",
+            "maximum": 100000,
+            "multipleOf": 0.01,
+            "minimum": 0
+          },
+          "maxProperties": 20
+        },
+        "measures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "measureId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "serving",
+                  "unit",
+                  "slice",
+                  "piece",
+                  "small",
+                  "medium",
+                  "large",
+                  "custom"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 40 caracteres, sem espaços nas pontas."
+              },
+              "baseAmount": {
+                "type": "number",
+                "maximum": 5000,
+                "multipleOf": 0.01,
+                "exclusiveMinimum": 0,
+                "description": "Equivalência em g (sólido) ou mL (líquido)."
+              }
+            },
+            "required": [
+              "kind",
+              "baseAmount"
+            ],
+            "description": "Medida própria do alimento (RN-ALI-ALIMENTO-013)."
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "split": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "carbs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "protein": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "fat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "carbs",
+            "protein",
+            "fat"
+          ]
+        },
+        "allergens": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Alérgeno do ART-RESTRICOES."
+          },
+          "minItems": 0,
+          "maxItems": 11
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "barcode": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "foodId",
+        "source",
+        "name",
+        "state",
+        "per100",
+        "measures",
+        "split",
+        "verified"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

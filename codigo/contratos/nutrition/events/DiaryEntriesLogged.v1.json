@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/events/DiaryEntriesLogged.v1.json",
+  "title": "DiaryEntriesLogged",
+  "description": "Registros entraram no diário (sem valores nem nomes de alimentos). Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-DiaryEntriesLogged",
+    "service": "nutrition",
+    "type": "mfp.nutrition.DiaryEntriesLogged.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4)",
+    "consumers": [
+      "projeções",
+      "Início (07)"
+    ],
+    "requirements": [
+      "RF-ALI-DIARIO-003",
+      "RF-ALI-DIARIO-006",
+      "RF-ALI-DIARIO-010"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    },
+    "meal": {
+      "type": "string",
+      "enum": [
+        "breakfast",
+        "lunch",
+        "afternoon_snack",
+        "dinner",
+        "late_snack"
+      ],
+      "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+    },
+    "entryIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      },
+      "minItems": 1,
+      "maxItems": 20
+    }
+  },
+  "required": [
+    "memberId",
+    "date",
+    "meal",
+    "entryIds"
+  ]
+}

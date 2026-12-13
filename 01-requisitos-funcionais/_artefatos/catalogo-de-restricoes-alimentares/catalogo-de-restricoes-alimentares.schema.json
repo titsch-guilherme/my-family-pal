@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/schemas/catalogo-de-restricoes-alimentares.schema.json",
+  "title": "Dietary restrictions catalog (ART-RESTRICOES)",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "locales",
+    "allergens",
+    "dietExclusions",
+    "diets",
+    "restrictions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "const": "ART-RESTRICOES"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "pt-BR",
+          "en-US"
+        ]
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "allergens": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/allergen"
+      }
+    },
+    "dietExclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "$ref": "#/$defs/localizedText"
+          }
+        }
+      }
+    },
+    "diets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diet"
+      }
+    },
+    "restrictions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/restriction"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "localizedText": {
+      "type": "object",
+      "required": [
+        "pt-BR",
+        "en-US"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pt-BR": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "en-US": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "allergen": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "usMajor",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "usMajor": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "inactive"
+          ]
+        }
+      }
+    },
+    "diet": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "excludes",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "excludes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1
+        },
+        "status": {
+          "enum": [
+            "active",
+            "inactive"
+          ]
+        }
+      }
+    },
+    "restriction": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "allergens",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "allergy",
+            "intolerance"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "allergens": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1
+        },
+        "status": {
+          "enum": [
+            "active",
+            "inactive"
+          ]
+        }
+      }
+    }
+  }
+}

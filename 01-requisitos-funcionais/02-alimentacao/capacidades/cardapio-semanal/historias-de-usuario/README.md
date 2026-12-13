@@ -3,7 +3,7 @@ id: HU-ALI-CARDAPIO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal]
 afeta: [app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-07
+atualizado: 2026-12-12
 ---
 
 # historias-de-usuario — cardapio-semanal
@@ -18,7 +18,7 @@ atualizado: 2026-12-07
 Cenário: Ver um dia
   Dado que existe o cardápio da semana de 7 a 13 de dezembro
   Quando o usuário seleciona "Qua" (9)
-  Então vê as refeições do dia (café da manhã, almoço, lanche, jantar) com horário
+  Então vê as refeições do dia (café da manhã, almoço, lanche da tarde, jantar) com horário
   E cada refeição mostra a receita, as kcal por porção e as porções de cada membro com meta
   E vê o selo "Rascunho" ou "Aprovado"
 
@@ -38,7 +38,7 @@ Cenário: Geração
   Dado que a família tem receitas elegíveis e três membros com meta
   Quando o usuário escolhe "Gerar cardápio" para a semana de 7 a 13 de dezembro
   Então o app cria um cardápio em estado Rascunho
-  E usa somente receitas do catálogo da família, em refeições compatíveis com a categoria
+  E usa somente receitas do catálogo da família, em refeições em que cada receita se aplica
   E define as porções de cada membro com meta para aproximar as metas
   E mostra a cobertura de cada membro (RF-ALI-CARDAPIO-003)
 
@@ -56,7 +56,7 @@ Cenário: Sem receitas
 
 **Como** membro adulto, **quero** ver quanto das metas de cada pessoa o cardápio atende em cada dia, **para** saber se o plano é bom.
 
-- Origem: protótipo `Cardapio.dc.html` ("Metas atendidas no dia": Prot. 98% Carb. 97% Gord. 96% por membro); [sugestão ALI-P-03]; (decidido em 2026-12-07, PQ-028). Regras: `RN-ALI-CARDAPIO-005`, `RN-ALI-MACRO-006`.
+- Origem: protótipo `Cardapio.dc.html` ("Metas atendidas no dia": Prot. 98% Carb. 97% Gord. 96% por membro); (decidido em 2026-12-12, ALI-P-03); (decidido em 2026-12-07, PQ-028). Regras: `RN-ALI-CARDAPIO-005`, `RN-ALI-MACRO-006`.
 
 ```gherkin
 Cenário: Cobertura do dia
@@ -70,7 +70,7 @@ Cenário: Valores da meta não aparecem
   Então ele vê a cobertura % de Marina; os gramas da meta dela também são visíveis a adultos (PQ-028)
 
 Cenário: Membro sem meta
-  Dado que "Pedro" não tem meta
+  Dado que "Lia" não tem meta
   Então ele aparece como "sem meta" e sem cobertura
 ```
 
@@ -78,7 +78,7 @@ Cenário: Membro sem meta
 
 **Como** membro adulto, **quero** trocar a receita de uma refeição, remover ou ajustar porções, **para** adaptar o plano à semana.
 
-- Origem: protótipo `Cardapio.dc.html` (rascunho, depois aprovação); [sugestão ALI-P-05]. Regras: `RN-ALI-CARDAPIO-003`, `-004`, `-009`. Fluxo: `FL-ALI-CARDAPIO-02`.
+- Origem: protótipo `Cardapio.dc.html` (rascunho, depois aprovação); (decidido em 2026-12-12, ALI-P-05). Regras: `RN-ALI-CARDAPIO-003`, `-004`, `-009`. Fluxo: `FL-ALI-CARDAPIO-02`.
 
 ```gherkin
 Cenário: Trocar a receita
@@ -100,7 +100,7 @@ Cenário: Receita de categoria incompatível
 
 **Como** membro adulto, **quero** aprovar o cardápio, **para** que ele passe a ser o plano oficial da família.
 
-- Origem: protótipo `Cardapio.dc.html` ("Aprovar cardápio da semana"); [sugestão ALI-P-05]. Regras: `RN-ALI-CARDAPIO-002`, `-010`.
+- Origem: protótipo `Cardapio.dc.html` ("Aprovar cardápio da semana"); (decidido em 2026-12-12, ALI-P-05). Regras: `RN-ALI-CARDAPIO-002`, `-010`.
 
 ```gherkin
 Cenário: Aprovação
@@ -112,7 +112,7 @@ Cenário: Aprovação
 Cenário: Edição de cardápio aprovado
   Dado o cardápio Aprovado
   Quando o usuário ajusta uma refeição
-  Então o cardápio continua Aprovado e a alteração é registrada [sugestão ALI-P-05]
+  Então o cardápio continua Aprovado e a alteração é registrada (decidido em 2026-12-12, ALI-P-05)
 ```
 
 ### RF-ALI-CARDAPIO-006 — Gerar de novo, substituindo o cardápio existente
@@ -134,31 +134,11 @@ Cenário: Cancelar
   Então o cardápio atual permanece
 ```
 
-### RF-ALI-CARDAPIO-007 — Gerar com preferências pontuais
-
-**Como** membro adulto, **quero** pedir o cardápio com condições da semana (sem peixe, jantar de quarta mais leve), **para** que o plano reflita o que preciso agora.
-
-- Origem: protótipo `Assistente.dc.html` ("Monta o cardápio da semana que vem, sem peixe e com o jantar de quarta mais leve."); [sugestão ALI-P-06]. Regras: `RN-ALI-CARDAPIO-008`.
-
-```gherkin
-Cenário: Excluir um ingrediente
-  Quando o usuário gera o cardápio pedindo "sem peixe"
-  Então nenhuma receita que tenha ingrediente do grupo "peixe" entra no cardápio
-
-Cenário: Fixar uma receita
-  Quando o usuário pede "quarta à noite: sopa de legumes"
-  Então essa refeição usa a receita pedida e o restante é planejado em volta
-
-Cenário: Preferência que não pode ser atendida
-  Quando as condições eliminam todas as receitas de um tipo de refeição
-  Então o app gera o que for possível e avisa o que ficou de fora (RF-ALI-CARDAPIO-009)
-```
-
 ### RF-ALI-CARDAPIO-008 — Navegar entre semanas e consultar semanas passadas
 
 **Como** membro, **quero** ver outras semanas, **para** planejar adiante e consultar o que foi servido.
 
-- Origem: derivado; [sugestão ALI-P-20]. Regras: `RN-ALI-CARDAPIO-011`.
+- Origem: derivado; (decidido em 2026-12-12, ALI-P-20). Regras: `RN-ALI-CARDAPIO-011`.
 
 ```gherkin
 Cenário: Navegação
@@ -174,7 +154,7 @@ Cenário: Semana passada
 
 **Como** membro adulto, **quero** ser avisado quando o catálogo ou as metas não permitem um bom plano, **para** saber o que fazer.
 
-- Origem: derivado; [sugestão ALI-P-07]. Regras: `RN-ALI-CARDAPIO-007`.
+- Origem: derivado; (decidido em 2026-12-12, ALI-P-07). Regras: `RN-ALI-CARDAPIO-007`.
 
 ```gherkin
 Cenário: Cobertura baixa
@@ -234,7 +214,7 @@ Cenário: Replicar a semana passada
 ```gherkin
 Cenário: Hoje
   Dado que há cardápio para a semana atual
-  Quando o usuário abre "hoje" ou pergunta ao assistente "o que tem para o jantar?"
+  Quando o usuário abre "hoje"
   Então vê a receita do jantar de hoje e as porções dele (se tiver meta)
 
 Cenário: Cardápio em rascunho

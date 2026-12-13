@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-12-r04",
+  "gerado_em": "2026-12-12T20:45:21",
+  "exportado_em": "2026-12-13T01:55:32Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Decisão dada pelo responsável no thread do projeto em 2026-12-13 (\"Aprovado o ADR 47\"); ADR-0024 segue adiado como decidido na r03.",
+  "itens": {
+    "ADR:ADR-0024": {
+      "decisao": "rejeitado",
+      "feedback": "adiar, remover qualquer dependencia de LLM (decisão da r03 mantida)",
+      "hash": "82cd68d1abf617cc",
+      "tipo": "ADR",
+      "id": "ADR-0024",
+      "titulo": "Provedor de LLM: Amazon Bedrock (proposto)"
+    },
+    "ADR:ADR-0047": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b1b8f5d62e73ec92",
+      "tipo": "ADR",
+      "id": "ADR-0047",
+      "titulo": "Valores nutricionais por 100 g ou 100 mL, medidas convertidas no serviço e valores congelados no registro"
+    }
+  }
+}

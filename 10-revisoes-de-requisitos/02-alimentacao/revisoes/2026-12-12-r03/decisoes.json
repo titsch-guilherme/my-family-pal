@@ -1,0 +1,283 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-12-r03",
+  "gerado_em": "2026-12-12T15:50:41",
+  "exportado_em": "2026-12-13T00:48:08Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Decisões dadas pelo responsável no thread do projeto em 2026-12-13 (mensagem: \"adr-47 remover foto da receita, adr-0024 adiar, remover qualquer dependencia de LLM, fora isso todos os pontos estao aprovados\"); arquivo montado a partir de itens.json da rodada.",
+  "itens": {
+    "MOD:02-alimentacao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c9764a8362b75810",
+      "tipo": "MOD",
+      "id": "MOD-ALI",
+      "titulo": "02-alimentacao"
+    },
+    "RF:RF-ALI-CARDAPIO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d174b440ba1c9baa",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-002",
+      "titulo": "Gerar o cardápio da semana"
+    },
+    "RF:RF-ALI-CARDAPIO-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "66c2ba4701d245e9",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-011",
+      "titulo": "Consultar o cardápio de hoje"
+    },
+    "CAP:cardapio-semanal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ffb7d2a9f1e65f4b",
+      "tipo": "CAP",
+      "id": "CAP-ALI-CARDAPIO",
+      "titulo": "cardapio-semanal"
+    },
+    "RF:RF-ALI-ALIMENTO-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c153318fd5990276",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-012",
+      "titulo": "Categoria do alimento"
+    },
+    "RF:RF-ALI-ALIMENTO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8e20ab2178fea30b",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-017",
+      "titulo": "Gerar o catálogo inicial de alimentos (carga única)"
+    },
+    "CAP:catalogo-de-alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6c06705cf9fb4980",
+      "tipo": "CAP",
+      "id": "CAP-ALI-ALIMENTO",
+      "titulo": "catalogo-de-alimentos"
+    },
+    "RF:RF-ALI-RECEITA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "24feed9b2679167b",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-001",
+      "titulo": "Listar e buscar receitas da família"
+    },
+    "RF:RF-ALI-RECEITA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d259ba0ca3b85187",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-002",
+      "titulo": "Ver receita"
+    },
+    "RF:RF-ALI-RECEITA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f0e9daf1ccbe07e9",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-003",
+      "titulo": "Criar receita"
+    },
+    "CAP:catalogo-de-receitas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b74925c007e86940",
+      "tipo": "CAP",
+      "id": "CAP-ALI-RECEITA",
+      "titulo": "catalogo-de-receitas"
+    },
+    "RF:RF-ALI-DIARIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f7efca01c7cbd3d4",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-001",
+      "titulo": "Ver o diário do dia"
+    },
+    "RF:RF-ALI-DIARIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "81ebf5e07a2b9aa5",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-003",
+      "titulo": "Registrar um alimento numa refeição"
+    },
+    "RF:RF-ALI-DIARIO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ad1cad88f64f322c",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-005",
+      "titulo": "Registrar uma receita da família"
+    },
+    "RF:RF-ALI-DIARIO-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a6c426589df22b81",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-014",
+      "titulo": "Resumo do dia: consumido, restante e por macro"
+    },
+    "CAP:diario-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e6903a5223266c7a",
+      "tipo": "CAP",
+      "id": "CAP-ALI-DIARIO",
+      "titulo": "diario-alimentar"
+    },
+    "RF:RF-ALI-MACRO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7d678c3292c6768c",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-006",
+      "titulo": "Adulto vê e edita a meta de outro adulto (sem delegação)"
+    },
+    "CAP:macros-por-membro": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "375a4ff7c2d51bb7",
+      "tipo": "CAP",
+      "id": "CAP-ALI-MACRO",
+      "titulo": "macros-por-membro"
+    },
+    "RF:RF-ALI-RESTRICAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c4eb3203814ba8ae",
+      "tipo": "RF",
+      "id": "RF-ALI-RESTRICAO-004",
+      "titulo": "Cardápio respeita as restrições de quem come"
+    },
+    "CAP:preferencias-e-restricoes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9eb5fc82e31d8bfc",
+      "tipo": "CAP",
+      "id": "CAP-ALI-RESTRICAO",
+      "titulo": "preferencias-e-restricoes"
+    },
+    "TELA:alimentacao/AdicionarAlimento": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "67ff5eca4a0603cb",
+      "tipo": "TELA",
+      "id": "alimentacao/AdicionarAlimento",
+      "titulo": "Adicionar alimento"
+    },
+    "TELA:alimentacao/Alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a6cfd8656839caf5",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c06c94a4d387a4da",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "TELA:alimentacao/Diario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "17e9d37df2ee9c69",
+      "tipo": "TELA",
+      "id": "alimentacao/Diario",
+      "titulo": "Diário"
+    },
+    "TELA:alimentacao/MetaNutricional": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "315604a1e6cc2652",
+      "tipo": "TELA",
+      "id": "alimentacao/MetaNutricional",
+      "titulo": "Meta nutricional"
+    },
+    "TELA:alimentacao/Receitas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "40ee9cb1f7c7cd38",
+      "tipo": "TELA",
+      "id": "alimentacao/Receitas",
+      "titulo": "Receitas"
+    },
+    "TELA:alimentacao/Restricoes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b0b100c09eef6c26",
+      "tipo": "TELA",
+      "id": "alimentacao/Restricoes",
+      "titulo": "Dieta e alergias"
+    },
+    "FLUXO:alimentacao/02-planejar-a-semana": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "16f825fa588a75da",
+      "tipo": "FLUXO",
+      "id": "alimentacao/02-planejar-a-semana",
+      "titulo": "Fluxo 02. Planejar a semana da família"
+    },
+    "COMP:EnergySummary": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "78a26a322201cfa5",
+      "tipo": "COMP",
+      "id": "EnergySummary",
+      "titulo": "EnergySummary"
+    },
+    "COMP:EnergySummaryCompact": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b9fbf30b430c0ebe",
+      "tipo": "COMP",
+      "id": "EnergySummaryCompact",
+      "titulo": "EnergySummaryCompact"
+    },
+    "COMP:FoodItem": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5f00a26c7b5ea326",
+      "tipo": "COMP",
+      "id": "FoodItem",
+      "titulo": "FoodItem"
+    },
+    "ADR:ADR-0024": {
+      "decisao": "rejeitado",
+      "feedback": "adiar, remover qualquer dependencia de LLM",
+      "hash": "82cd68d1abf617cc",
+      "tipo": "ADR",
+      "id": "ADR-0024",
+      "titulo": "Provedor de LLM: Amazon Bedrock (proposto)"
+    },
+    "ADR:ADR-0046": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7762de22c1f0254f",
+      "tipo": "ADR",
+      "id": "ADR-0046",
+      "titulo": "Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central e Open Food Facts (banco separado sob ODbL)"
+    },
+    "ADR:ADR-0047": {
+      "decisao": "rejeitado",
+      "feedback": "remover foto da receita",
+      "hash": "78d17ec6f43b83e5",
+      "tipo": "ADR",
+      "id": "ADR-0047",
+      "titulo": "Valores nutricionais por 100 g ou 100 mL, medidas convertidas no serviço e valores congelados no registro"
+    }
+  }
+}

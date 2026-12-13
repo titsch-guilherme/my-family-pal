@@ -1,0 +1,283 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-12-r01",
+  "gerado_em": "2026-12-12T01:10:41",
+  "exportado_em": "2026-12-12T14:51:04.713Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "MOD:02-alimentacao": {
+      "decisao": "rejeitado",
+      "feedback": "Qualquer membro adulto da familia gerencia os dependentes, nao é apenas o admnistrador",
+      "hash": "7fabe3fe68922c08",
+      "tipo": "MOD",
+      "id": "MOD-ALI",
+      "titulo": "02-alimentacao"
+    },
+    "PQ:ALI-P-02": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "78a3bb45d2d636bf",
+      "tipo": "PQ",
+      "id": "ALI-P-02",
+      "titulo": "A meta é em gramas de macros, em calorias, ou ambos?"
+    },
+    "PQ:ALI-P-03": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "44abe2be2b091db7",
+      "tipo": "PQ",
+      "id": "ALI-P-03",
+      "titulo": "O que significa \"meta atendida\"? O protótipo mostra cobertura entre 93% e 102%"
+    },
+    "PQ:ALI-P-04": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c2a98356119ea4e1",
+      "tipo": "PQ",
+      "id": "ALI-P-04",
+      "titulo": "Como as porções por membro são definidas? O protótipo mostra porções diferentes por pessoa (ex.: 1,5 / 1 / 1,2)"
+    },
+    "PQ:ALI-P-05": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a45f738bd3d4e309",
+      "tipo": "PQ",
+      "id": "ALI-P-05",
+      "titulo": "Quem gera, ajusta e aprova o cardápio? Editar um cardápio aprovado o devolve a rascunho?"
+    },
+    "PQ:ALI-P-06": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5f74b7c5dd71c123",
+      "tipo": "PQ",
+      "id": "ALI-P-06",
+      "titulo": "Restrições e preferências: pedidos pontuais (\"sem peixe\") valem só para a geração? Existem restrições permanentes por membro (alergias, evitar ultraprocessados, açúcar adicionado)?"
+    },
+    "PQ:ALI-P-07": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "799379b98b95e7de",
+      "tipo": "PQ",
+      "id": "ALI-P-07",
+      "titulo": "O que fazer quando o catálogo de receitas não permite atingir as metas (poucas receitas, metas incompatíveis)?"
+    },
+    "PQ:ALI-P-08": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5392c99b31e4e52d",
+      "tipo": "PQ",
+      "id": "ALI-P-08",
+      "titulo": "Quantas vezes uma receita pode repetir na semana?"
+    },
+    "PQ:ALI-P-10": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c07b1b7fed13acad",
+      "tipo": "PQ",
+      "id": "ALI-P-10",
+      "titulo": "Quem edita e exclui receitas? A exclusão afeta cardápios já planejados?"
+    },
+    "PQ:ALI-P-11": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a1516d5df212c047",
+      "tipo": "PQ",
+      "id": "ALI-P-11",
+      "titulo": "Existe um catálogo de receitas pré-cadastradas pela plataforma?"
+    },
+    "PQ:ALI-P-13": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "db7bbd62815b1a6f",
+      "tipo": "PQ",
+      "id": "ALI-P-13",
+      "titulo": "Alimento do catálogo base pode ser alterado pela família? Alterações no base afetam receitas existentes?"
+    },
+    "PQ:ALI-P-14": {
+      "decisao": "rejeitado",
+      "feedback": "por enquanto a penas a visalizaçao desses micro nutrientes, mas sem efeito no cardapio",
+      "hash": "5ceb6ded208874a4",
+      "tipo": "PQ",
+      "id": "ALI-P-14",
+      "titulo": "Outros nutrientes (fibras, sódio, açúcar adicionado) entram? Famílias podem querer limitar açúcar adicionado e ultraprocessados (hipótese a validar)"
+    },
+    "PQ:ALI-P-15": {
+      "decisao": "rejeitado",
+      "feedback": "para perda de peso ou ganho de peso usar o range de variacao de 0.5% a 1% corporal baseado no consumo basal informado pelo usuário, ou calculado baseado em peso altura e nivel de atividade fisica semanal",
+      "hash": "68b3796e66543998",
+      "tipo": "PQ",
+      "id": "ALI-P-15",
+      "titulo": "O app sugere metas ou limites (ex.: para crianças)?"
+    },
+    "PQ:ALI-P-16": {
+      "decisao": "rejeitado",
+      "feedback": "por enquanto não manter uma meta unica para a semana, gasto calorio extra baseado em atividade fisica fica no backlog",
+      "hash": "985457a613ee7153",
+      "tipo": "PQ",
+      "id": "ALI-P-16",
+      "titulo": "A meta varia por dia da semana (treino/descanso)? Guarda-se histórico de alterações?"
+    },
+    "PQ:ALI-P-18": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d5b5021a2af0dcd9",
+      "tipo": "PQ",
+      "id": "ALI-P-18",
+      "titulo": "A lista de compras semanal (derivada do cardápio) entra neste módulo? Organizar as compras é parte da rotina de quem planeja (hipótese a validar)"
+    },
+    "PQ:ALI-P-20": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "528d4c0b46e759d8",
+      "tipo": "PQ",
+      "id": "ALI-P-20",
+      "titulo": "Cardápios de semanas passadas são guardados? Por quanto tempo?"
+    },
+    "PQ:ALI-P-21": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "22535c68528ae995",
+      "tipo": "PQ",
+      "id": "ALI-P-21",
+      "titulo": "O módulo ganha um **diário alimentar** (o que cada membro comeu), como no Lifesum? Hoje o módulo só planeja"
+    },
+    "PQ:ALI-P-22": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "001bf3360f215ee3",
+      "tipo": "PQ",
+      "id": "ALI-P-22",
+      "titulo": "Quem vê e registra o diário de outro membro?"
+    },
+    "PQ:ALI-P-23": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ed38adf6b1933107",
+      "tipo": "PQ",
+      "id": "ALI-P-23",
+      "titulo": "A meta pode ser definida por **calorias e distribuição em %**, além de gramas?"
+    },
+    "PQ:ALI-P-24": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "34a1671d9f84d26e",
+      "tipo": "PQ",
+      "id": "ALI-P-24",
+      "titulo": "O app **calcula uma meta sugerida** a partir do objetivo de peso (revê `ALI-P-15`)?"
+    },
+    "PQ:ALI-P-25": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a09b2c31b1307456",
+      "tipo": "PQ",
+      "id": "ALI-P-25",
+      "titulo": "Onde ficam altura, sexo, data de nascimento e nível de atividade? `RN-IDF-MEMBRO-009` diz que o app não coleta data de nascimento, mas `RF-SAU-PROGRESSO-008` já pede sexo e idade (`DIV-012`)"
+    },
+    "PQ:ALI-P-26": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "30e55c48e2f033be",
+      "tipo": "PQ",
+      "id": "ALI-P-26",
+      "titulo": "**Restrições permanentes** por membro (dieta e alergias) entram agora (revê `ALI-P-06`)?"
+    },
+    "PQ:ALI-P-27": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2a590dcbbf01a0c0",
+      "tipo": "PQ",
+      "id": "ALI-P-27",
+      "titulo": "**Nutrientes além dos macros** (fibras, açúcares, sódio…) entram (revê `ALI-P-14`)?"
+    },
+    "PQ:ALI-P-28": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "400abd8c6800abc7",
+      "tipo": "PQ",
+      "id": "ALI-P-28",
+      "titulo": "**Medidas caseiras e porções nomeadas** (fatia, colher, xícara) entram (revê parte de `ALI-P-09`)?"
+    },
+    "PQ:ALI-P-29": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "760b3bdee46f4a28",
+      "tipo": "PQ",
+      "id": "ALI-P-29",
+      "titulo": "O diário mostra uma **faixa recomendada de calorias por refeição**?"
+    },
+    "PQ:ALI-P-30": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "732862174aa20cd1",
+      "tipo": "PQ",
+      "id": "ALI-P-30",
+      "titulo": "Hábitos (água), programas prontos (ex.: \"Sugar Detox\"), comparar produtos no leitor e registro por foto entram?"
+    },
+    "PQ:ALI-P-31": {
+      "decisao": "rejeitado",
+      "feedback": "sim, o diario aceita as entradas com o planejamento do cardápio e ja fica calculado o consumo estimado caso o membro siga o planejamento",
+      "hash": "ef5a08bff86778bb",
+      "tipo": "PQ",
+      "id": "ALI-P-31",
+      "titulo": "O diário aceita **datas futuras**?"
+    },
+    "PQ:ALI-P-32": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8c0800ab0088012f",
+      "tipo": "PQ",
+      "id": "ALI-P-32",
+      "titulo": "Existe um selo de **alimento verificado**?"
+    },
+    "PQ:ALI-P-33": {
+      "decisao": "rejeitado",
+      "feedback": "Mover esses requisitos para o modulo do assistente, adiar essa decisao",
+      "hash": "a7f1abf7c805349d",
+      "tipo": "PQ",
+      "id": "ALI-P-33",
+      "titulo": "O assistente registra refeições a partir de uma **descrição livre** (\"comi dois ovos e um pão\")?"
+    },
+    "PQ:ALI-P-34": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d78d9b522c280d5a",
+      "tipo": "PQ",
+      "id": "ALI-P-34",
+      "titulo": "O diário mostra **calorias gastas em exercício** e as soma ao restante, como o Lifesum (\"Burned\")?"
+    },
+    "PQ:ALI-P-35": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "539325b0b59223b1",
+      "tipo": "PQ",
+      "id": "ALI-P-35",
+      "titulo": "Onde fica o **Diário** na navegação? `RN-APP-NAV-008` (aprovada) dá a Alimentação as seções Cardápio · Receitas · Alimentos (`DIV-014`)"
+    },
+    "PQ:ALI-P-36": {
+      "decisao": "rejeitado",
+      "feedback": "açoes são online first, offline first é apenas leitura",
+      "hash": "e467ce13ab943e53",
+      "tipo": "PQ",
+      "id": "ALI-P-36",
+      "titulo": "O diário aceita **registro sem conexão** (exceção ao ADR-0042)?"
+    },
+    "ADR:ADR-0024": {
+      "decisao": "rejeitado",
+      "feedback": "adiar para quando o modulo do assistente for desenvolvido",
+      "hash": "82cd68d1abf617cc",
+      "tipo": "ADR",
+      "id": "ADR-0024",
+      "titulo": "Provedor de LLM: Amazon Bedrock (proposto)"
+    },
+    "ADR:ADR-0046": {
+      "decisao": "rejeitado",
+      "feedback": "Incluir Open Food Facts  e add backlog para area de licenças no modulo 01",
+      "hash": "cc0af0707f44ddc8",
+      "tipo": "ADR",
+      "id": "ADR-0046",
+      "titulo": "Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central como fonte inicial e Open Food Facts só com a licença resolvida"
+    }
+  }
+}

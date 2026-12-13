@@ -1,0 +1,875 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-12-r02",
+  "gerado_em": "2026-12-12T10:49:20",
+  "exportado_em": "2026-12-12T20:29:43.683Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "MOD:02-alimentacao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bbef8734cd74c83d",
+      "tipo": "MOD",
+      "id": "MOD-ALI",
+      "titulo": "02-alimentacao"
+    },
+    "CAP:cardapio-semanal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fda14e10dd420eeb",
+      "tipo": "CAP",
+      "id": "CAP-ALI-CARDAPIO",
+      "titulo": "cardapio-semanal"
+    },
+    "RF:RF-ALI-CARDAPIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fdb6c1590a049124",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-001",
+      "titulo": "Ver o cardápio da semana"
+    },
+    "RF:RF-ALI-CARDAPIO-002": {
+      "decisao": "rejeitado",
+      "feedback": "Adicionar caso de uso, se o u",
+      "hash": "83d336733db95443",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-002",
+      "titulo": "Gerar o cardápio da semana"
+    },
+    "RF:RF-ALI-CARDAPIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "22fb949d1ad4e1fa",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-003",
+      "titulo": "Ver a cobertura das metas por membro e por dia"
+    },
+    "RF:RF-ALI-CARDAPIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a912a0c3949a24e2",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-004",
+      "titulo": "Ajustar uma refeição"
+    },
+    "RF:RF-ALI-CARDAPIO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2cbaeb7b2d9df0c9",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-005",
+      "titulo": "Aprovar o cardápio"
+    },
+    "RF:RF-ALI-CARDAPIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9e54b9eba1012a77",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-006",
+      "titulo": "Gerar de novo, substituindo o cardápio existente"
+    },
+    "RF:RF-ALI-CARDAPIO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "39632adf61d2757f",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-007",
+      "titulo": "Gerar com preferências pontuais"
+    },
+    "RF:RF-ALI-CARDAPIO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b4135e5b61663913",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-008",
+      "titulo": "Navegar entre semanas e consultar semanas passadas"
+    },
+    "RF:RF-ALI-CARDAPIO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c63f5ca25bbe3bb0",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-009",
+      "titulo": "Avisos quando não é possível atender as metas"
+    },
+    "RF:RF-ALI-CARDAPIO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ff09af9b76a6f551",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-010",
+      "titulo": "Replicar (duplicar) uma refeição de outro dia ou refeição"
+    },
+    "RF:RF-ALI-CARDAPIO-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "39258ff242110790",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-012",
+      "titulo": "Replicar (duplicar) um cardápio semanal anterior"
+    },
+    "RF:RF-ALI-CARDAPIO-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5154e463c57ceac9",
+      "tipo": "RF",
+      "id": "RF-ALI-CARDAPIO-011",
+      "titulo": "Consultar o cardápio de hoje"
+    },
+    "CAP:catalogo-de-alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "696a56957b8960df",
+      "tipo": "CAP",
+      "id": "CAP-ALI-ALIMENTO",
+      "titulo": "catalogo-de-alimentos"
+    },
+    "RF:RF-ALI-ALIMENTO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d1311f302fc5ded3",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-001",
+      "titulo": "Buscar alimento por nome"
+    },
+    "RF:RF-ALI-ALIMENTO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4b61272f9dc3a054",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-002",
+      "titulo": "Buscar alimento por código de barras"
+    },
+    "RF:RF-ALI-ALIMENTO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "aa2bf3132d41fe94",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-003",
+      "titulo": "Ver detalhes do alimento"
+    },
+    "RF:RF-ALI-ALIMENTO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5e338b93bcc44064",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-004",
+      "titulo": "Adicionar alimento do catálogo base ao catálogo da família"
+    },
+    "RF:RF-ALI-ALIMENTO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2c008965bd2c6d32",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-005",
+      "titulo": "Cadastrar alimento próprio"
+    },
+    "RF:RF-ALI-ALIMENTO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "46c5102579e87b87",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-006",
+      "titulo": "Editar alimento próprio"
+    },
+    "RF:RF-ALI-ALIMENTO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "347ee81368996cef",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-007",
+      "titulo": "Excluir alimento próprio"
+    },
+    "RF:RF-ALI-ALIMENTO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fbb5e0ed90090418",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-008",
+      "titulo": "Código de barras não encontrado"
+    },
+    "RF:RF-ALI-ALIMENTO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c1a8db69d71ce16d",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-009",
+      "titulo": "Catálogo base somente leitura para a família"
+    },
+    "RF:RF-ALI-ALIMENTO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "121f99655328665e",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-010",
+      "titulo": "Medidas do alimento (\"Quanto?\")"
+    },
+    "RF:RF-ALI-ALIMENTO-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "251a7de8f7823519",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-011",
+      "titulo": "Alimento líquido em mililitros"
+    },
+    "RF:RF-ALI-ALIMENTO-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c9f03b93b0aafd3d",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-012",
+      "titulo": "Categoria do alimento"
+    },
+    "RF:RF-ALI-ALIMENTO-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "20541a1cef7368b6",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-013",
+      "titulo": "Informação nutricional completa"
+    },
+    "RF:RF-ALI-ALIMENTO-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bd82afea6f7c9c45",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-014",
+      "titulo": "Distribuição das calorias por macro"
+    },
+    "RF:RF-ALI-ALIMENTO-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "124017682113bbdd",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-015",
+      "titulo": "Selo de alimento verificado"
+    },
+    "RF:RF-ALI-ALIMENTO-016": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "743df0736daf1c49",
+      "tipo": "RF",
+      "id": "RF-ALI-ALIMENTO-016",
+      "titulo": "Cadastrar alimento com os valores de uma porção do rótulo"
+    },
+    "CAP:catalogo-de-receitas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ed2d27dce0340df7",
+      "tipo": "CAP",
+      "id": "CAP-ALI-RECEITA",
+      "titulo": "catalogo-de-receitas"
+    },
+    "RF:RF-ALI-RECEITA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a2497f8966bea3f8",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-001",
+      "titulo": "Listar e buscar receitas da família"
+    },
+    "RF:RF-ALI-RECEITA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "14697a777367a6e7",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-002",
+      "titulo": "Ver receita"
+    },
+    "RF:RF-ALI-RECEITA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "707727a1db66acf4",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-003",
+      "titulo": "Criar receita"
+    },
+    "RF:RF-ALI-RECEITA-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c45496fb9c64ecd1",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-004",
+      "titulo": "Editar receita"
+    },
+    "RF:RF-ALI-RECEITA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "59e118b1ef5257a1",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-005",
+      "titulo": "Excluir receita"
+    },
+    "RF:RF-ALI-RECEITA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dafa37227a1616e6",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-006",
+      "titulo": "Macros calculados da receita"
+    },
+    "RF:RF-ALI-RECEITA-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cdd3d8bccd779a30",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-007",
+      "titulo": "Foto da receita"
+    },
+    "RF:RF-ALI-RECEITA-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "534e42cfe24c19ee",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-008",
+      "titulo": "Ingrediente numa medida do alimento"
+    },
+    "RF:RF-ALI-RECEITA-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c64a8e03c6d0fc0b",
+      "tipo": "RF",
+      "id": "RF-ALI-RECEITA-009",
+      "titulo": "Valores por ingrediente e nutrientes por porção"
+    },
+    "CAP:diario-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c61d6068f224db44",
+      "tipo": "CAP",
+      "id": "CAP-ALI-DIARIO",
+      "titulo": "diario-alimentar"
+    },
+    "RF:RF-ALI-DIARIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "527cde982b004b11",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-001",
+      "titulo": "Ver o diário do dia"
+    },
+    "RF:RF-ALI-DIARIO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c10565dad9ea540a",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-002",
+      "titulo": "Navegar entre dias (passado e planejado no futuro)"
+    },
+    "RF:RF-ALI-DIARIO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "12cfd2625da1b526",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-003",
+      "titulo": "Registrar um alimento numa refeição"
+    },
+    "RF:RF-ALI-DIARIO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8688572445d86a2f",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-004",
+      "titulo": "Registrar pelo leitor de código de barras"
+    },
+    "RF:RF-ALI-DIARIO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ee3ae19273f56d2c",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-005",
+      "titulo": "Registrar uma receita da família"
+    },
+    "RF:RF-ALI-DIARIO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b922998ad28bbe66",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-006",
+      "titulo": "Registrar a refeição planejada no cardápio (\"Comi o planejado\")"
+    },
+    "RF:RF-ALI-DIARIO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a2c5308881fb0baf",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-007",
+      "titulo": "Registrar calorias rápidas"
+    },
+    "RF:RF-ALI-DIARIO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5c5468f036fbae6a",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-008",
+      "titulo": "Editar e remover um registro"
+    },
+    "RF:RF-ALI-DIARIO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "53b848f2bb560a2a",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-009",
+      "titulo": "Favoritos e recentes"
+    },
+    "RF:RF-ALI-DIARIO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3aca8777c2475d20",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-010",
+      "titulo": "Copiar uma refeição de outro dia"
+    },
+    "RF:RF-ALI-DIARIO-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ba6a39ea256501c8",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-011",
+      "titulo": "Diário de outro membro (adulto e dependente)"
+    },
+    "RF:RF-ALI-DIARIO-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "821ba806e48836fc",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-012",
+      "titulo": "Nutrientes do dia"
+    },
+    "RF:RF-ALI-DIARIO-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6a9dfd9f863de394",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-013",
+      "titulo": "Faixa recomendada de calorias por refeição"
+    },
+    "RF:RF-ALI-DIARIO-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "999125e50227ed8c",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-014",
+      "titulo": "Resumo do dia: consumido, restante e por macro"
+    },
+    "RF:RF-ALI-DIARIO-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b3ec4c6cf2b46ddb",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-015",
+      "titulo": "Adicionar pelo botão principal, escolhendo a refeição"
+    },
+    "RF:RF-ALI-DIARIO-016": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2c570453ce98e981",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-016",
+      "titulo": "Detalhe da refeição registrada"
+    },
+    "RF:RF-ALI-DIARIO-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2b3e23f015f92417",
+      "tipo": "RF",
+      "id": "RF-ALI-DIARIO-017",
+      "titulo": "Adicionar vários alimentos de uma vez"
+    },
+    "CAP:macros-por-membro": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3b8602995545273a",
+      "tipo": "CAP",
+      "id": "CAP-ALI-MACRO",
+      "titulo": "macros-por-membro"
+    },
+    "RF:RF-ALI-MACRO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2f2537589afbeda6",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-001",
+      "titulo": "Definir a própria meta de macros"
+    },
+    "RF:RF-ALI-MACRO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7c7637a3e2d37e8d",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-002",
+      "titulo": "Definir a meta de macros de um dependente"
+    },
+    "RF:RF-ALI-MACRO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e625d82ee184e3a0",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-003",
+      "titulo": "Ver meta de macros"
+    },
+    "RF:RF-ALI-MACRO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0350c58547cbbf69",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-004",
+      "titulo": "Alterar meta de macros"
+    },
+    "RF:RF-ALI-MACRO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2acaf12bb346a0de",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-005",
+      "titulo": "Remover meta de macros"
+    },
+    "RF:RF-ALI-MACRO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3eec5418d3ce2182",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-006",
+      "titulo": "Adulto vê e edita a meta de outro adulto (sem delegação)"
+    },
+    "RF:RF-ALI-MACRO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0942f47a01dad69e",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-007",
+      "titulo": "Visibilidade da meta entre membros"
+    },
+    "RF:RF-ALI-MACRO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fbf053ec78e138a0",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-008",
+      "titulo": "Histórico de alterações da meta"
+    },
+    "RF:RF-ALI-MACRO-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "58e3f507a68abca8",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-009",
+      "titulo": "Definir a meta por calorias e distribuição em %"
+    },
+    "RF:RF-ALI-MACRO-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5eb49b9a1fc1f257",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-010",
+      "titulo": "Calcular uma meta sugerida a partir do objetivo de peso"
+    },
+    "RF:RF-ALI-MACRO-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "10afd5f720a29a76",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-011",
+      "titulo": "Restaurar a distribuição padrão"
+    },
+    "RF:RF-ALI-MACRO-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fe90d345e5ee40b5",
+      "tipo": "RF",
+      "id": "RF-ALI-MACRO-012",
+      "titulo": "Avisar quando a meta sugerida ficou antiga"
+    },
+    "CAP:preferencias-e-restricoes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "62615899217ce3ec",
+      "tipo": "CAP",
+      "id": "CAP-ALI-RESTRICAO",
+      "titulo": "preferencias-e-restricoes"
+    },
+    "RF:RF-ALI-RESTRICAO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e13c8377a22c9b7a",
+      "tipo": "RF",
+      "id": "RF-ALI-RESTRICAO-001",
+      "titulo": "Definir a dieta do membro"
+    },
+    "RF:RF-ALI-RESTRICAO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5dde5e5b8069fa20",
+      "tipo": "RF",
+      "id": "RF-ALI-RESTRICAO-002",
+      "titulo": "Definir alergias e intolerâncias do membro"
+    },
+    "RF:RF-ALI-RESTRICAO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b211fcff547996fd",
+      "tipo": "RF",
+      "id": "RF-ALI-RESTRICAO-003",
+      "titulo": "Restrições de um dependente"
+    },
+    "RF:RF-ALI-RESTRICAO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c31779f03d3be484",
+      "tipo": "RF",
+      "id": "RF-ALI-RESTRICAO-004",
+      "titulo": "Cardápio respeita as restrições de quem come"
+    },
+    "RF:RF-ALI-RESTRICAO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ff7c2d5a0d0359b0",
+      "tipo": "RF",
+      "id": "RF-ALI-RESTRICAO-005",
+      "titulo": "Avisos de restrição no alimento, na receita e no diário"
+    },
+    "RF:RF-ALI-RESTRICAO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "654c19d05924a970",
+      "tipo": "RF",
+      "id": "RF-ALI-RESTRICAO-006",
+      "titulo": "Marcar alérgenos e dietas de um alimento da família"
+    },
+    "ART:catalogo-de-categorias-de-alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "847b48ecc3c02e77",
+      "tipo": "ART",
+      "id": "ART-CATEGORIAS-ALIMENTOS",
+      "titulo": "Catálogo de categorias de alimentos"
+    },
+    "ART:catalogo-de-medidas-de-porcao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c159071ccc28da73",
+      "tipo": "ART",
+      "id": "ART-MEDIDAS-PORCAO",
+      "titulo": "Catálogo de medidas de porção"
+    },
+    "ART:catalogo-de-nutrientes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "42273cc6a99de9cf",
+      "tipo": "ART",
+      "id": "ART-NUTRIENTES",
+      "titulo": "Catálogo de nutrientes"
+    },
+    "ART:catalogo-de-objetivos-nutricionais": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bbb227480baa59fd",
+      "tipo": "ART",
+      "id": "ART-OBJETIVOS-NUTRICIONAIS",
+      "titulo": "Catálogo de objetivos nutricionais"
+    },
+    "ART:catalogo-de-restricoes-alimentares": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "416a7b3ab12c8f4c",
+      "tipo": "ART",
+      "id": "ART-RESTRICOES",
+      "titulo": "Catálogo de restrições alimentares"
+    },
+    "PQ:ALI-P-33": {
+      "decisao": "aprovado",
+      "feedback": "manter decisão de mover para o RF do assistente",
+      "hash": "3e06d97a569efc49",
+      "tipo": "PQ",
+      "id": "ALI-P-33",
+      "titulo": "O assistente registra refeições a partir de uma **descrição livre** (\"comi dois ovos e um pão\")?"
+    },
+    "ADR:ADR-0024": {
+      "decisao": "rejeitado",
+      "feedback": "adiar, remover usecases e requisitos que precisem de LLM",
+      "hash": "82cd68d1abf617cc",
+      "tipo": "ADR",
+      "id": "ADR-0024",
+      "titulo": "Provedor de LLM: Amazon Bedrock (proposto)"
+    },
+    "ADR:ADR-0046": {
+      "decisao": "aprovado",
+      "feedback": "Fazer um requisito 1-off para gerar um artefato com o catalogo inicial de alimentos na primeira implementação, a gestão posterior será no backoffice",
+      "hash": "0049d4047a0239d3",
+      "tipo": "ADR",
+      "id": "ADR-0046",
+      "titulo": "Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central e Open Food Facts (banco separado sob ODbL)"
+    },
+    "ADR:ADR-0047": {
+      "decisao": "rejeitado",
+      "feedback": "adiar impl do requisito de foto da receita, nao temos LLM por enquanto",
+      "hash": "78d17ec6f43b83e5",
+      "tipo": "ADR",
+      "id": "ADR-0047",
+      "titulo": "Valores nutricionais por 100 g ou 100 mL, medidas convertidas no serviço e valores congelados no registro"
+    },
+    "ADR:ADR-0048": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "77d411083a46ed43",
+      "tipo": "ADR",
+      "id": "ADR-0048",
+      "titulo": "Leitor de código de barras: no aparelho, sem enviar imagem, e digitação na web"
+    },
+    "ADR:ADR-0049": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0236ec92d4951448",
+      "tipo": "ADR",
+      "id": "ADR-0049",
+      "titulo": "Registro no próprio diário sem conexão (exceção ao ADR-0042)"
+    },
+    "ADR:ADR-0050": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "906d178b50c97406",
+      "tipo": "ADR",
+      "id": "ADR-0050",
+      "titulo": "Geração do cardápio por otimização determinística no serviço; o assistente só pede e explica"
+    },
+    "COMP:EnergySummary": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9c77057b56f6356a",
+      "tipo": "COMP",
+      "id": "EnergySummary",
+      "titulo": "EnergySummary"
+    },
+    "COMP:Fab": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "721c3d9673ee8979",
+      "tipo": "COMP",
+      "id": "Fab",
+      "titulo": "Fab"
+    },
+    "COMP:FoodItem": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f31f2579c0ec93e7",
+      "tipo": "COMP",
+      "id": "FoodItem",
+      "titulo": "FoodItem"
+    },
+    "COMP:MacroSplit": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "86205948271f3231",
+      "tipo": "COMP",
+      "id": "MacroSplit",
+      "titulo": "MacroSplit"
+    },
+    "COMP:MealLog": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "576660c6f405db86",
+      "tipo": "COMP",
+      "id": "MealLog",
+      "titulo": "MealLog"
+    },
+    "COMP:NutritionFacts": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6f65d6a0fe9b0872",
+      "tipo": "COMP",
+      "id": "NutritionFacts",
+      "titulo": "NutritionFacts"
+    },
+    "COMP:ScannerFrame": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b9f5c2dcf93fe1d5",
+      "tipo": "COMP",
+      "id": "ScannerFrame",
+      "titulo": "ScannerFrame"
+    },
+    "TELA:alimentacao/AdicionarAlimento": {
+      "decisao": "rejeitado",
+      "feedback": "Criar componente energy-summary-compact para exibir \nqual a tela alvo de cadastrar ? receita ou alimento?\nreceitas tambem podem aparecer na lista e serem adicionadas de forma rapida",
+      "hash": "aa0dc6d9bc6d4fcb",
+      "tipo": "TELA",
+      "id": "alimentacao/AdicionarAlimento",
+      "titulo": "Adicionar alimento"
+    },
+    "TELA:alimentacao/Alimentos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5e85cccab6dd75aa",
+      "tipo": "TELA",
+      "id": "alimentacao/Alimentos",
+      "titulo": "Alimentos"
+    },
+    "TELA:alimentacao/Cardapio": {
+      "decisao": "rejeitado",
+      "feedback": "no ajuste de refeiçao o label porçao está sobrepondo o valor no campo \nremover usecase de \"Pedidos para esta semana (opcional)\" as ADRs de LLM nao foram aprovadas e estão adiadas",
+      "hash": "2bf7d6bb038d00c9",
+      "tipo": "TELA",
+      "id": "alimentacao/Cardapio",
+      "titulo": "Cardápio"
+    },
+    "TELA:alimentacao/Diario": {
+      "decisao": "rejeitado",
+      "feedback": "acima da meta esta muito grande, trocar apenas 1 palavra e mostrar o nro como um + ao lado",
+      "hash": "2c7f61d5280034d8",
+      "tipo": "TELA",
+      "id": "alimentacao/Diario",
+      "titulo": "Diário"
+    },
+    "TELA:alimentacao/MetaNutricional": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0967e087a131cd00",
+      "tipo": "TELA",
+      "id": "alimentacao/MetaNutricional",
+      "titulo": "Meta nutricional"
+    },
+    "TELA:alimentacao/Receitas": {
+      "decisao": "rejeitado",
+      "feedback": "Na tela de Criar adicionar campo para definir quais refeicoes aquela receita se aplica, café da manha, almoco/janta, lanches\nO input com o label porçoes está sobrepondo o valor do campo",
+      "hash": "601ac4fe128b38b3",
+      "tipo": "TELA",
+      "id": "alimentacao/Receitas",
+      "titulo": "Receitas"
+    },
+    "TELA:alimentacao/Restricoes": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "16b76099308bd8ac",
+      "tipo": "TELA",
+      "id": "alimentacao/Restricoes",
+      "titulo": "Dieta e alergias"
+    },
+    "FLUXO:alimentacao/01-registrar-no-diario": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f461fee4e1de39d1",
+      "tipo": "FLUXO",
+      "id": "alimentacao/01-registrar-no-diario",
+      "titulo": "Fluxo 01. Registrar o que comeu"
+    },
+    "FLUXO:alimentacao/02-planejar-a-semana": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dc57f85eae71038a",
+      "tipo": "FLUXO",
+      "id": "alimentacao/02-planejar-a-semana",
+      "titulo": "Fluxo 02. Planejar a semana da família"
+    },
+    "FLUXO:alimentacao/03-meta-restricoes-e-catalogo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "87786323bf578564",
+      "tipo": "FLUXO",
+      "id": "alimentacao/03-meta-restricoes-e-catalogo",
+      "titulo": "Fluxo 03. Definir metas e restrições e cuidar dos alimentos da família"
+    }
+  }
+}

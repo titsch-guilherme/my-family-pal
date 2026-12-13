@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/schemas/catalogo-de-medidas-de-porcao.schema.json",
+  "title": "Portion measures catalog (ART-MEDIDAS-PORCAO)",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "locales",
+    "measures",
+    "foodSpecificKinds",
+    "rules"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "const": "ART-MEDIDAS-PORCAO"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "pt-BR",
+          "en-US"
+        ]
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "measures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/measure"
+      }
+    },
+    "foodSpecificKinds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "$ref": "#/$defs/localizedText"
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": [
+        "volumeOnSolidsRequiresDensity",
+        "customNameMaxLength"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "volumeOnSolidsRequiresDensity": {
+          "type": "boolean"
+        },
+        "customNameMaxLength": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "localizedText": {
+      "type": "object",
+      "required": [
+        "pt-BR",
+        "en-US"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pt-BR": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "en-US": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "measure": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "baseAmount",
+        "abbreviation",
+        "name",
+        "status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "mass",
+            "volume"
+          ]
+        },
+        "baseAmount": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Grams (mass) or milliliters (volume) in one unit of the measure"
+        },
+        "abbreviation": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "name": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "inactive"
+          ]
+        }
+      }
+    }
+  }
+}
