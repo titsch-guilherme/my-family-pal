@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/admin/events/SensitiveDataRevealed.v1.json",
+  "title": "SensitiveDataRevealed",
+  "description": "Revelação de dados sensíveis de um membro para um operador, com a validade; os outros serviços guardam a cópia até vencer (ADR-0061 item 4). Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-SensitiveDataRevealed",
+    "service": "family",
+    "type": "mfp.family.SensitiveDataRevealed.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4), com `actor.type = operator`",
+    "consumers": [
+      "servico-alimentacao",
+      "servico-saude"
+    ],
+    "requirements": [
+      "RF-BKO-VISAO-005"
+    ],
+    "status": "proposto"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "operatorId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "revealedUntil": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "operatorId",
+    "revealedUntil"
+  ]
+}

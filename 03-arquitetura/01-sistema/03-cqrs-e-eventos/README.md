@@ -3,7 +3,7 @@ id: ARQ-CQRS-EVENTOS
 status: proposto
 deriva_de: [AGENTS.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 02-requisitos-nao-funcionais/01-sistema/desempenho, 02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs]
 afeta: [servicos-cqrs, api-agente, web-app, app-android, app-ios, web-admin-app]
-atualizado: 2026-12-10
+atualizado: 2026-12-13
 ---
 
 # CQRS e eventos
@@ -20,6 +20,7 @@ Decisões relacionadas: [ADR-0018](../02-decisoes-adr/0018-contratos-cqrs-sobre-
 | [`catalogo-identidade-familia.md`](catalogo-identidade-familia.md) | Catálogo inicial de commands, queries e eventos do `servico-identidade-familia` |
 | [`catalogo-lista-de-espera.md`](catalogo-lista-de-espera.md) | Catálogo proposto do `servico-lista-de-espera` (lista de espera da landing; condicional à PQ-009, ADR-0037) |
 | [`catalogo-saude-exercicios.md`](catalogo-saude-exercicios.md) | Catálogo proposto do `servico-saude` (treinos, exercícios, execução guiada, objetivos e progresso) |
+| [`catalogo-administrativo.md`](catalogo-administrativo.md) | Catálogo proposto da API de gestão do backoffice (`Admin<Nome>` de todos os serviços; ADR-0061), gerado com os schemas |
 
 Os **schemas executáveis** (JSON Schema) ficam em `codigo/contratos/<servico>/{commands,queries,events}/`. O catálogo aqui é a referência legível; o schema é a fonte para geração de tipos, validação e definição das ferramentas do assistente. Divergência entre os dois é defeito.
 
@@ -87,7 +88,7 @@ Rotas usadas só pelo `web-admin-app` seguem o **mesmo formato** dos contratos p
 - o serviço reautoriza sempre (`actor.type = operator`, papel do operador, canal web/api/mcp; [ADR-0061](../02-decisoes-adr/0061-api-de-gestao-contrato-unico-espelho-administrativo-e-lotes.md)); ações sobre dados de famílias exigem motivo e são auditadas (`RN-BKO-*`);
 - no serviço, essas rotas são funções e `main/` próprios (`admin-*`), nunca expostas na API pública ([`02-por-componente/servicos-cqrs`](../../02-por-componente/servicos-cqrs/README.md)).
 
-Convenção proposta na fundação do `web-admin-app` (iteração 06); os contratos administrativos ainda não estão no catálogo nem em `codigo/contratos` (pendente: API do backoffice).
+Convenção proposta na fundação do `web-admin-app` (iteração 06). Os contratos administrativos estão em [`catalogo-administrativo.md`](catalogo-administrativo.md) (2026-12-13), uma seção por serviço, com schemas em `codigo/contratos/<servico>/admin/`; lá estão também o motivo (`reason`), a confirmação em duas etapas (`dryRun` e `confirmationId`), o dado sensível escondido e os códigos de erro próprios.
 
 ## 3. Queries
 
@@ -176,6 +177,7 @@ Verificação: testes de contrato no CI comparam o schema novo com o publicado e
 | `servico-identidade-familia` | [`catalogo-identidade-familia.md`](catalogo-identidade-familia.md) | Inicial (rascunho), derivado do protótipo `05-design/telas/identidade-e-familia.md` e dos RF do módulo 01; inclui a query do `api-agente` para a auditoria (`QRY-ListMyAssistantActions`) |
 | `servico-lista-de-espera` (slug `waitlist`) | [`catalogo-lista-de-espera.md`](catalogo-lista-de-espera.md) | **Proposto e condicional** ([ADR-0037](../02-decisoes-adr/0037-lista-de-espera-da-landing.md)): só existe se a PQ-009 escolher a landing com lista de espera; serviço temporário, retirado depois do aviso de lançamento. Commands públicos sem login (`CMD-JoinWaitlist`, `CMD-ConfirmWaitlistEmail`, `CMD-LeaveWaitlist`) e um de sistema (`CMD-StartWaitlistLaunchNotice`); nenhum exposto ao assistente |
 | `servico-alimentacao` (slug `nutrition`) | [`catalogo-alimentacao.md`](catalogo-alimentacao.md) | **Proposto** (2026-12-12): 23 commands, 11 queries e 16 eventos para cardápio, receitas, alimentos, metas, diário e restrições; schemas em `codigo/contratos/nutrition`. Os RFs do módulo 02 seguem em rascunho |
+| API de gestão do backoffice (todos os serviços, mais o slug `backoffice`) | [`catalogo-administrativo.md`](catalogo-administrativo.md) | **Proposto** (2026-12-13): 45 commands, 34 queries e 8 eventos `Admin*` para os 57 RFs do módulo 05 (aprovado), schemas e tabelas gerados por `codigo/contratos/_ferramentas/admin_contracts.py` |
 | `servico-saude` | [`catalogo-saude-exercicios.md`](catalogo-saude-exercicios.md) | **Proposto** (2026-12-10): 24 commands, 12 queries e 21 eventos para os 47 RFs do módulo 03 (aprovado), com schemas em `codigo/contratos/health/`. Eventos de progresso sem valores de medidas no payload (por referência) |
 
 ## Perguntas em aberto

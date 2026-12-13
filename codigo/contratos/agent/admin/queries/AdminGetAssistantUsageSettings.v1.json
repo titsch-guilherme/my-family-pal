@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/admin/queries/AdminGetAssistantUsageSettings.v1.json",
+  "title": "AdminGetAssistantUsageSettings",
+  "description": "Parâmetros em vigor: teto mensal padrão, exceções por família e limites por pedido, com quem mudou e quando.",
+  "x-contract": {
+    "id": "QRY-AdminGetAssistantUsageSettings",
+    "service": "agent",
+    "route": "GET /api/agent/v1/queries/AdminGetAssistantUsageSettings",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Leitura",
+    "requirements": [
+      "RF-BKO-USOIA-001"
+    ],
+    "status": "proposto"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "read-only"
+    ],
+    "reason": "none",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "get_assistant_usage_settings",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "monthlyCapUsd": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 20,
+          "description": "Dólares por família por mês (RN-BKO-USOIA-003)."
+        },
+        "requestLimits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "toolCalls": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "modelCalls": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "durationSeconds": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 120
+            },
+            "inputTokens": {
+              "type": "integer",
+              "minimum": 5000,
+              "maximum": 100000
+            },
+            "transientRetries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2
+            },
+            "corrections": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          },
+          "required": [
+            "toolCalls",
+            "modelCalls",
+            "durationSeconds",
+            "inputTokens",
+            "transientRetries",
+            "corrections"
+          ]
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "familyId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "familyName": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "monthlyCapUsd": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 20,
+                "description": "Dólares por família por mês (RN-BKO-USOIA-003)."
+              },
+              "until": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reasonCategory": {
+                "type": "string",
+                "enum": [
+                  "support",
+                  "privacy",
+                  "abuse",
+                  "data-correction",
+                  "other"
+                ],
+                "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+              },
+              "setBy": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "setAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "familyId",
+              "familyName",
+              "monthlyCapUsd",
+              "until",
+              "setBy",
+              "setAt"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      },
+      "required": [
+        "monthlyCapUsd",
+        "requestLimits",
+        "exceptions",
+        "updatedAt",
+        "updatedBy"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

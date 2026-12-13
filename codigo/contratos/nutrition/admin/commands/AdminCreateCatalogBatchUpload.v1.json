@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/admin/commands/AdminCreateCatalogBatchUpload.v1.json",
+  "title": "AdminCreateCatalogBatchUpload",
+  "description": "Pede um endereço de envio para um arquivo de lote grande (CSV UTF-8 do modelo oficial ou JSON Lines).",
+  "x-contract": {
+    "id": "CMD-AdminCreateCatalogBatchUpload",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/AdminCreateCatalogBatchUpload",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Curador",
+    "requirements": [
+      "RF-BKO-CATBASE-002"
+    ],
+    "status": "proposto",
+    "events": []
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "catalog-curator"
+    ],
+    "reason": "none",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "create_catalog_batch_upload",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "fileName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "contentType": {
+      "type": "string",
+      "enum": [
+        "text/csv",
+        "application/x-ndjson"
+      ]
+    },
+    "sizeBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20971520
+    }
+  },
+  "required": [
+    "fileName",
+    "contentType",
+    "sizeBytes"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "uploadId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      },
+      "uploadUrl": {
+        "type": "string",
+        "format": "uri"
+      },
+      "expiresAt": {
+        "type": "string",
+        "format": "date-time"
+      }
+    },
+    "required": [
+      "uploadId",
+      "uploadUrl",
+      "expiresAt"
+    ]
+  }
+}

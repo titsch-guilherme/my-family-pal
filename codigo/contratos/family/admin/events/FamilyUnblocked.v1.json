@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/admin/events/FamilyUnblocked.v1.json",
+  "title": "FamilyUnblocked",
+  "description": "Família desbloqueada. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-FamilyUnblocked",
+    "service": "family",
+    "type": "mfp.family.FamilyUnblocked.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4), com `actor.type = operator`",
+    "consumers": [
+      "servico-alimentacao",
+      "servico-saude",
+      "api-agente"
+    ],
+    "requirements": [
+      "RF-BKO-ACAO-002"
+    ],
+    "status": "proposto"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "familyId"
+  ]
+}

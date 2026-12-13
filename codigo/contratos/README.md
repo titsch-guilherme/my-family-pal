@@ -18,6 +18,8 @@ contratos/
 │   ├── commands/           <CommandName>.v<major>.json
 │   ├── queries/            <QueryName>.v<major>.json
 │   └── events/             <Evento>.v<major>.json (envelope CloudEvents 1.0)
+├── <servico>/admin/        contratos Admin<Nome> da API de gestão do backoffice (ADR-0061), gerados por _ferramentas/admin_contracts.py
+├── backoffice/admin/       operadores, clientes conectados e trilha de auditoria do backoffice
 ├── agent/                  commands, queries e fluxo de eventos do próprio api-agente (conversa, cartões, histórico, ações)
 └── flags/flags.yaml        catálogo de feature flags (ADR-0013)
 ```
@@ -26,6 +28,7 @@ contratos/
 - Versionamento: mudança aditiva na mesma major; quebra = nova major publicada em paralelo (`RNF-COMPAT-005`, `RNF-CQRS-MANUT-001`).
 - Validação: cada schema citado na coluna "Contratos" da matriz entra na base validada dos RFs ([`06-qualidade/validacoes`](../../06-qualidade/validacoes/README.md)). Alterar o schema marca esses RFs como **⚠ revalidar**: no PR, rode `validacao.py impacto` e revalide todos os critérios deles.
 - Schemas publicados: [`family/`](family/README.md) (`servico-identidade-familia`, 42 contratos, 2026-12-08) e [`health/`](health/README.md) (`servico-saude`, 57 contratos, 2026-12-10, proposto) e [`nutrition/`](nutrition/README.md) (`servico-alimentacao`, 50 contratos, 2026-12-12, proposto) e [`agent/`](agent/README.md) (`api-agente`, 11 contratos e o fluxo de eventos, 2026-12-13, proposto).
+- API de gestão do backoffice (módulo 05, proposto, 2026-12-13): `family/admin/`, `nutrition/admin/`, `health/admin/`, `agent/admin/` e `backoffice/admin/`, 87 schemas. Casa legível: [`catalogo-administrativo.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md). São gerados: mude [`_ferramentas/admin_contracts.py`](_ferramentas/admin_contracts.py) e rode `python3 -I codigo/contratos/_ferramentas/admin_contracts.py generate`; `check` falha quando um schema, a tabela do catálogo, a coluna da matriz ou um espelho de contrato público está desatualizado.
 - Lista de espera da landing (proposta, ADR-0037, depende de PQ-009 e PQ-232): `waitlist/` com `commands/{JoinWaitlist,ConfirmWaitlistEmail,LeaveWaitlist,StartWaitlistLaunchNotice}.v1.json` e `events/{WaitlistSignupRequested,WaitlistSignupConfirmed,WaitlistEntryRemoved,WaitlistLaunchNoticeStarted,WaitlistLaunchNoticeSent}.v1.json`; catálogo em [`catalogo-lista-de-espera.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md).
 
 ## Estado atual: pacote `@mfp/contracts` (iteração 06)

@@ -3,7 +3,7 @@ id: ARQ-COMP-WEB-ADMIN-APP
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/01-contexto-e-visao-geral, 03-arquitetura/01-sistema/09-modulos-e-camadas, 01-requisitos-funcionais/05-backoffice, ADR-0003, ADR-0004, ADR-0015, ADR-0021, ADR-0032]
 afeta: [web-admin-app]
-atualizado: 2026-12-07
+atualizado: 2026-12-13
 ---
 
 # Arquitetura — `web-admin-app`
@@ -56,8 +56,8 @@ codigo/apps/web-admin-app/
 ## Comunicação com o back-end
 
 - Somente **API administrativa**, na mesma origem do app: `https://admin.<domínio>/api/*` (HTTP API separada, autorizador do pool do backoffice; ADR-0003, `dominio-e-roteamento.md` §4). O `config.json` usa `apiBaseUrl: ""`. Nunca chama a API pública nem o `/agent`.
-- **Convenção de rotas administrativas** (proposta nesta iteração; casa: [`03-cqrs-e-eventos`, seção 2.2](../../01-sistema/03-cqrs-e-eventos/README.md#22-rotas-administrativas-backoffice)): as rotas administrativas de cada serviço seguem o mesmo formato dos contratos públicos de `03-arquitetura/01-sistema/03-cqrs-e-eventos` — `GET /api/<serviço>/v<major>/queries/<Nome>` e `POST /api/<serviço>/v<major>/commands/<Nome>` — publicadas no host `admin.`, com nomes de operação prefixados por `Admin` (ex.: `AdminSearchFamilies`) para não colidirem com as públicas. O token é do pool do backoffice; `actor.type=admin` e motivo obrigatório nas ações sobre dados de famílias.
-- Fluxo de exemplo: `users-families` → caso de uso `SearchFamilies` → porta `FamilyDirectory` → `http-family-directory` → `GET /api/family/v1/queries/AdminSearchFamilies?by=<email|id|name>&term=<valor>` (DTO e nome **provisórios** até os contratos administrativos entrarem em `codigo/contratos`). A resposta traz só metadados (RN-BKO-USUARIO-002); a busca e a abertura de ficha são auditadas no servidor (RN-BKO-USUARIO-003/007).
+- **Convenção de rotas administrativas** (proposta nesta iteração; casa: [`03-cqrs-e-eventos`, seção 2.2](../../01-sistema/03-cqrs-e-eventos/README.md#22-rotas-administrativas-backoffice)): as rotas administrativas de cada serviço seguem o mesmo formato dos contratos públicos de `03-arquitetura/01-sistema/03-cqrs-e-eventos` — `GET /api/<serviço>/v<major>/queries/<Nome>` e `POST /api/<serviço>/v<major>/commands/<Nome>` — publicadas no host `admin.`, com nomes de operação prefixados por `Admin` (ex.: `AdminSearchAccounts`) para não colidirem com as públicas. O token é do pool do backoffice; `actor.type=operator` (ADR-0061) e motivo obrigatório nas ações sobre dados de famílias. Contratos: [`catalogo-administrativo.md`](../../01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md).
+- Fluxo de exemplo: `users-families` → caso de uso `SearchFamilies` → porta `FamilyDirectory` → `http-family-directory` → `GET /api/family/v1/queries/AdminSearchAccounts?term=<valor>&kind=<all|user|family>` (contrato em `codigo/contratos/family/admin/queries/AdminSearchAccounts.v1.json`; substituiu o `AdminSearchFamilies` provisório em 2026-12-13). A resposta traz só metadados (RN-BKO-USUARIO-002); a busca e a abertura de ficha são auditadas no servidor (RN-BKO-USUARIO-003/007).
 - Commands administrativos seguem as convenções de CQRS com `Idempotency-Key` por tentativa de ação (`@mfp/web-networking`).
 
 ## Offline e cache
@@ -89,5 +89,5 @@ Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github
 2. Allowlist de IP para `admin.`?
 3. `NavItem.moduleId` e `NavIcon` de `@mfp/web-navigation` são fechados nos ids do web-app: generalizar para `FeatureModule<TId>` com `NavItem<TId>` (proposta ao pacote) ou manter o `navEntry` local do backoffice?
 4. Autorização por grupo do Cognito na UI (claim `cognito:groups`): onde ler (token de acesso ou de identidade) e como esconder rotas por papel antes da API administrativa existir?
-5. Contratos administrativos (`AdminSearchFamilies` e demais) e a rota de `assistant-monitoring` (API administrativa do `api-agente` ou serviço de auditoria próprio) — pergunta 4 de `09-modulos-e-camadas`.
+5. ~~Contratos administrativos~~ (resolvido em 2026-12-13: [`catalogo-administrativo.md`](../../01-sistema/03-cqrs-e-eventos/catalogo-administrativo.md); o uso do assistente ficou em rotas administrativas do `api-agente`, ADR-0061 item 8). Resta a rota de `assistant-monitoring` (API administrativa do `api-agente` ou serviço de auditoria próprio) — pergunta 4 de `09-modulos-e-camadas`.
 6. Dívida: `tooling/check-architecture.ts` é adaptação do script do web-app; extrair o núcleo comum quando houver um terceiro consumidor (landing-page).

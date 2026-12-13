@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/backoffice/admin/commands/AdminChangeOperatorRoles.v1.json",
+  "title": "AdminChangeOperatorRoles",
+  "description": "Troca os papéis de um operador; vale na próxima chamada em todos os canais. Sempre resta um administrador da plataforma ativo.",
+  "x-contract": {
+    "id": "CMD-AdminChangeOperatorRoles",
+    "service": "backoffice",
+    "route": "POST /api/backoffice/v1/commands/AdminChangeOperatorRoles",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-ACESSO-006",
+      "RF-BKO-ACESSO-007"
+    ],
+    "status": "proposto",
+    "events": []
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin"
+    ],
+    "reason": "required",
+    "confirmation": "two-step",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "change_operator_roles",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "operatorId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "roles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "platform-admin",
+          "support",
+          "catalog-curator",
+          "read-only"
+        ],
+        "description": "Papel do operador (RN-BKO-ACESSO-007)."
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "support",
+            "privacy",
+            "abuse",
+            "data-correction",
+            "other"
+          ],
+          "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+        }
+      },
+      "required": [
+        "category",
+        "text"
+      ]
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "true: não executa; devolve a prévia com `confirmationId` (RN-BKO-MCP-004)."
+    },
+    "confirmationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório para executar, em todos os canais (DEC-181)."
+    }
+  },
+  "required": [
+    "operatorId",
+    "roles",
+    "reason"
+  ],
+  "if": {
+    "properties": {
+      "dryRun": {
+        "const": true
+      }
+    },
+    "required": [
+      "dryRun"
+    ]
+  },
+  "then": {
+    "not": {
+      "required": [
+        "confirmationId"
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "confirmationId"
+    ]
+  },
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "previous": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "platform-admin",
+            "support",
+            "catalog-curator",
+            "read-only"
+          ],
+          "description": "Papel do operador (RN-BKO-ACESSO-007)."
+        },
+        "minItems": 0,
+        "maxItems": 4
+      },
+      "current": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "platform-admin",
+            "support",
+            "catalog-curator",
+            "read-only"
+          ],
+          "description": "Papel do operador (RN-BKO-ACESSO-007)."
+        },
+        "minItems": 0,
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "previous",
+      "current"
+    ]
+  }
+}

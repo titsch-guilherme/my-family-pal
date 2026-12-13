@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/admin/queries/AdminGetGoal.v1.json",
+  "title": "AdminGetGoal",
+  "description": "Espelho administrativo de `QRY-GetGoal`: Objetivo com andamento, prazo e os últimos registros.",
+  "x-contract": {
+    "id": "QRY-AdminGetGoal",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/AdminGetGoal",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Leitura; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-API-009"
+    ],
+    "status": "proposto",
+    "mirrorOf": "QRY-GetGoal"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "read-only"
+    ],
+    "reason": "required",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": true,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "admin_get_goal",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "goalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "reason": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "support",
+                "privacy",
+                "abuse",
+                "data-correction",
+                "other"
+              ],
+              "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+            }
+          },
+          "required": [
+            "category",
+            "text"
+          ]
+        }
+      },
+      "required": [
+        "familyId",
+        "goalId",
+        "reason"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "goalId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Identificador opaco (ULID)."
+            },
+            "memberId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Membro-alvo (ULID)."
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "body_weight",
+                "body_measure",
+                "performance"
+              ]
+            },
+            "measureId": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 64
+            },
+            "performanceName": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 60
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16,
+              "description": "Unidade: a da medida do catálogo, ou livre no desempenho (ex.: min, m)."
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^\\S(.*\\S)?$",
+              "description": "1 a 80 caracteres, sem espaços nas pontas."
+            },
+            "initialValue": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100000,
+              "multipleOf": 0.01,
+              "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+            },
+            "targetValue": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100000,
+              "multipleOf": 0.01,
+              "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+            },
+            "currentValue": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100000,
+              "multipleOf": 0.01,
+              "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "decrease",
+                "increase"
+              ]
+            },
+            "percentComplete": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "remaining": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "deadline": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "active",
+                "completed",
+                "archived"
+              ]
+            },
+            "targetReached": {
+              "type": "boolean",
+              "description": "Alvo atingido: o app oferece concluir (RN-SAU-OBJETIVO-005)."
+            },
+            "entryCount": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Instante UTC (ISO 8601) em que o objetivo foi criado."
+            },
+            "statusChangedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Instante UTC (ISO 8601) da última mudança de estado (concluir, arquivar, reativar); na criação, igual a `createdAt`."
+            }
+          },
+          "required": [
+            "goalId",
+            "memberId",
+            "type",
+            "unit",
+            "title",
+            "initialValue",
+            "targetValue",
+            "currentValue",
+            "direction",
+            "percentComplete",
+            "remaining",
+            "deadline",
+            "status",
+            "targetReached",
+            "entryCount",
+            "createdAt",
+            "statusChangedAt"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hidden": {
+              "const": true
+            },
+            "reveal": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "command": {
+                  "const": "CMD-AdminRevealSensitiveData"
+                },
+                "memberId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Identificador opaco (ULID)."
+                }
+              },
+              "required": [
+                "command",
+                "memberId"
+              ]
+            }
+          },
+          "required": [
+            "hidden"
+          ]
+        }
+      ],
+      "description": "Sem revelação ativa do operador para o membro, volta `{\"hidden\": true}` (RN-BKO-VISAO-005)."
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}
