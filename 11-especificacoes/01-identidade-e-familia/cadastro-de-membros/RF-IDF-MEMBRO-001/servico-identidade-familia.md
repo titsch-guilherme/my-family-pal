@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-MEMBRO-001-servico-identidade-familia
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-001
@@ -109,3 +109,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status implementada → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Dependente sem permissão` (novo); Cenário `Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Sem permissão` (removido); RF `RF-IDF-MEMBRO-001` (6695ebd3→38aad892); RN `RN-IDF-MEMBRO-003` (5428c7bd→627ab527); RN `RN-IDF-MEMBRO-004` (novo) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/family/commands/AddDependent.v1.json` (ec0b850e→4798891e) |
+| 2026-12-13 | status a atualizar → implementada |  |

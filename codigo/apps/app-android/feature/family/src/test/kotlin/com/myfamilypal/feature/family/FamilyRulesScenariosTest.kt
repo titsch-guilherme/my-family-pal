@@ -110,7 +110,7 @@ class FamilyRulesScenariosTest {
     }
 
     @Test
-    fun `(RF-IDF-MEMBRO-005) C02 o dependente altera o próprio perfil, mas não convida, adiciona, remove nem sai da família`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-MEMBRO-005, RF-IDF-MEMBRO-001) C02 o dependente altera o próprio perfil, mas não convida, adiciona, remove nem sai da família`() = runTest(main.dispatcher) {
         val w = liaSignedIn()
         val own = MemberViewModel(w.useCases, w.session, w.data).apply { load("m-lia1") }
         advanceUntilIdle()

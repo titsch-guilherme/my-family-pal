@@ -22,9 +22,9 @@
   },
   {
     "data": "2026-12-13",
-    "sha": "9721827b",
-    "completos": 0,
-    "adiados": 0,
+    "sha": "cc26f432",
+    "completos": 19,
+    "adiados": 1,
     "total": 44,
     "cenarios_ok": 118,
     "cenarios": 118,
