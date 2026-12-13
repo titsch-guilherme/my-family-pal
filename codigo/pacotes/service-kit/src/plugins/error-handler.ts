@@ -20,6 +20,9 @@ const TITLES: Readonly<Record<number, string>> = {
   429: 'Muitas requisições',
 };
 
+/** Stack frames without the first line (`Name: message`): the message may carry user data. */
+const stackFrames = (error: Error): string | undefined => error.stack?.split('\n').slice(1).join('\n') || undefined;
+
 const titleFor = (status: number): string => TITLES[status] ?? (status >= 500 ? 'Erro interno' : 'Erro');
 
 interface AjvIssue {
@@ -72,12 +75,14 @@ export const installErrorHandler = (app: FastifyInstance): void => {
     const operation = request.operation ?? 'unknown';
 
     if (error instanceof DomainError) {
+      request.errorCode = error.code;
       log.warn({ operation, outcome: 'rejected', error_code: error.code }, 'request rejected');
       return sendProblem(reply, buildProblem(request, error.status, error.code, error.message, error.errors));
     }
 
     const fe = error as FastifyError;
     if (fe.validation) {
+      request.errorCode = 'validation-failed';
       log.warn({ operation, outcome: 'rejected', error_code: 'validation-failed' }, 'request rejected');
       return sendProblem(
         reply,
@@ -88,11 +93,14 @@ export const installErrorHandler = (app: FastifyInstance): void => {
     const status = fe.statusCode ?? 500;
     if (status >= 400 && status < 500) {
       const code = (fe.code ?? 'bad-request').toLowerCase().replace(/^fst_err_/, '').replace(/_/g, '-');
+      request.errorCode = code;
       log.warn({ operation, outcome: 'rejected', error_code: code }, 'request rejected');
       return sendProblem(reply, buildProblem(request, status, code, fe.message));
     }
 
-    log.error({ operation, outcome: 'error', error_code: 'internal-error', err: error }, 'unhandled error');
+    request.errorCode = 'internal-error';
+    // Only the error type and stack go to the log: the message may carry user data (padroes-obrigatorios §5).
+    log.error({ operation, outcome: 'error', error_code: 'internal-error', error_type: error.name, stack: stackFrames(error) }, 'unhandled error');
     return sendProblem(reply, buildProblem(request, 500, 'internal-error', 'Erro interno. Informe o código de correlação ao suporte.'));
   });
 
