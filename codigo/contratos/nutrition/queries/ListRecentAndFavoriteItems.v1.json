@@ -130,6 +130,42 @@
               },
               "verified": {
                 "type": "boolean"
+              },
+              "measureName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 60 caracteres, sem espaços nas pontas."
+              },
+              "baseAmount": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 50000,
+                "multipleOf": 0.01,
+                "description": "Quantidade total em gramas (sólido) ou mililitros (líquido), para a linha \"2 fatias · 100 g\"."
+              },
+              "baseUnit": {
+                "type": "string",
+                "enum": [
+                  "g",
+                  "mL"
+                ],
+                "description": "Unidade de `baseAmount`."
+              },
+              "nutrients": {
+                "type": "object",
+                "description": "Nutrientes opcionais por id do ART-NUTRIENTES (ex.: `fiber`, `sodium`), na unidade do catálogo.",
+                "propertyNames": {
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "additionalProperties": {
+                  "type": "number",
+                  "maximum": 100000,
+                  "multipleOf": 0.01,
+                  "minimum": 0
+                },
+                "maxProperties": 20
               }
             },
             "required": [
@@ -211,6 +247,49 @@
               },
               "verified": {
                 "type": "boolean"
+              },
+              "lastQuantity": {
+                "type": "number",
+                "maximum": 10000,
+                "multipleOf": 0.01,
+                "exclusiveMinimum": 0,
+                "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+              },
+              "measureName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 60 caracteres, sem espaços nas pontas."
+              },
+              "baseAmount": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 50000,
+                "multipleOf": 0.01,
+                "description": "Quantidade total em gramas (sólido) ou mililitros (líquido), para a linha \"2 fatias · 100 g\"."
+              },
+              "baseUnit": {
+                "type": "string",
+                "enum": [
+                  "g",
+                  "mL"
+                ],
+                "description": "Unidade de `baseAmount`."
+              },
+              "nutrients": {
+                "type": "object",
+                "description": "Nutrientes opcionais por id do ART-NUTRIENTES (ex.: `fiber`, `sodium`), na unidade do catálogo.",
+                "propertyNames": {
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                },
+                "additionalProperties": {
+                  "type": "number",
+                  "maximum": 100000,
+                  "multipleOf": 0.01,
+                  "minimum": 0
+                },
+                "maxProperties": 20
               }
             },
             "required": [

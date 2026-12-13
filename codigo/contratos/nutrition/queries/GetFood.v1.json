@@ -259,6 +259,29 @@
               "type": "null"
             }
           ]
+        },
+        "notForDiets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Dieta do ART-RESTRICOES."
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "description": "Dietas com que o item não é compatível (RN-ALI-RESTRICAO-003)."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro que cadastrou (ULID)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Quando foi cadastrado."
         }
       },
       "required": [

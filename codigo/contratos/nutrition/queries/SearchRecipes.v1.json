@@ -121,6 +121,30 @@
                   "fatG"
                 ],
                 "description": "Calorias e macros."
+              },
+              "servings": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50,
+                "description": "Rendimento em porções."
+              },
+              "prepMinutes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 600,
+                "description": "Tempo de preparo em minutos (RN-ALI-RECEITA-002)."
+              },
+              "allergens": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40,
+                  "description": "Alérgeno do ART-RESTRICOES."
+                },
+                "minItems": 0,
+                "maxItems": 11,
+                "description": "Alérgenos herdados dos ingredientes (RN-ALI-RESTRICAO-003)."
               }
             },
             "required": [
