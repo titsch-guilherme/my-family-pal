@@ -46,3 +46,9 @@ Publicar a landing em `my-family-pal.com` com a mesma ponte do Amplify usada em 
 - `remove()` só apaga o lookup do e-mail quando ele é da própria inscrição; transação cancelada vira conflito.
 - `MFP_AWS_ACCOUNT_SHARED` existe no `MFP_DOTENV`: o job `diff (shared)` do PR assume a role na conta lida dessa chave e passou.
 - Fica para depois: teste do repositório contra DynamoDB Local e o build dos bundles no script de teste da infra.
+
+## Primeiro deploy de prod (DEC-163)
+
+- O run 49131446401 subiu todas as pilhas de prod menos `mfp-prod-preview`. A associação do domínio terminou FAILED porque faltava `route53:ListHostedZones` à função que cria a associação, e a pilha voltou atrás (ROLLBACK_COMPLETE; o CDK a apaga e recria no próximo deploy).
+- Reproduzido no dev com uma associação descartável (`mfp-probe.my-family-pal.com`) no app `d3gddjzca9fp6i`, feita com uma role de teste. Só com `route53:ListHostedZones` a associação chega a PENDING_VERIFICATION; ACM não é necessário. A associação e a role de teste foram removidas.
+- A conta de prod não tem zona hospedada, então a Amplify segue para a verificação manual, e os registros são escritos pela role `mfp-dns-prod-writer`.
