@@ -20,7 +20,7 @@ Pré-requisitos: `aws sso login --profile mfp-dev`; `MFP_AWS_ACCOUNT_DEV` no `.e
 | Deploy de backend | `npx cdk deploy -c env=dev --profile mfp-dev --all` |
 | Deploy com a borda | `npx cdk deploy -c env=dev -c edge=true --profile mfp-dev --all` (exige `dev.my-family-pal.com` delegado: 4 registros NS do host `dev` no GoDaddy, saída `NameServers` de `mfp-dev-dns`) |
 
-Pilhas: `mfp-dev-dns` (zona do subdomínio), `-data` (chave KMS), `-messaging` (barramento e arquivo), `-svc-identidade-familia-data` (tabelas), `-identity` (Cognito, Google, app clients, gatilhos), `-api` (HTTP API + autorizador JWT), `-svc-identidade-familia` (Lambdas, rotas, Pipe do outbox, SQS + DLQ do projetor), `-edge` (CloudFront + S3, `config.json`). Feitos fora do CDK, de propósito: segredo `mfp/dev/identity/google-client-secret` e parâmetro `/mfp/dev/auth/allowed-emails` (dados pessoais; valor editado à mão).
+Pilhas: `mfp-dev-dns` (zona do subdomínio), `-data` (chave KMS), `-messaging` (barramento e arquivo), `-svc-identidade-familia-data` (tabelas), `-identity` (Cognito, Google, app clients, gatilhos), `-api` (HTTP API + autorizador JWT), `-svc-identidade-familia` (Lambdas, rotas, Pipe do outbox, SQS + DLQ do projetor), `-edge` (CloudFront + S3, `config.json`), `-preview` (provisória: Amplify Hosting com os mesmos arquivos e proxy de `/api/*`, enquanto a conta não pode usar CloudFront; deploy à mão com `pnpm build` dos apps web e `cdk deploy -c env=dev -c preview=true -c version=<sha> mfp-dev-preview`; remover quando o edge subir). Feitos fora do CDK, de propósito: segredo `mfp/dev/identity/google-client-secret` e parâmetro `/mfp/dev/auth/allowed-emails` (dados pessoais; valor editado à mão).
 
 | Parâmetro | Valor |
 |---|---|
