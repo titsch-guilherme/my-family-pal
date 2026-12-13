@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import MFPFeatureWorkouts
+@testable import MFPFeatureWorkoutsFakes
 
 @Suite struct RfSauTreino014Tests {
     @Test("[RF-SAU-TREINO-014] C01 Sugestões de troca")

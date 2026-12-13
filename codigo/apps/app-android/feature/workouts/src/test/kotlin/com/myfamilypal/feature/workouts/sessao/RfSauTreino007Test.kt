@@ -1,8 +1,8 @@
 package com.myfamilypal.feature.workouts.sessao
 
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULL1
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.THEO
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
 import kotlinx.coroutines.test.runTest
 import java.time.LocalDate
 import kotlin.test.Test

@@ -1,4 +1,4 @@
-// Monitoramento do assistente (RF-BKO-ASSIST-*): só agregados e metadados de auditoria, nunca conteúdo de conversa.
+// Assistant monitoring (RF-BKO-ASSIST-*): only aggregates and audit metadata, never conversation content.
 
 export interface AssistantActivitySummary {
   /** Janela de 24 h. */
@@ -7,7 +7,7 @@ export interface AssistantActivitySummary {
   readonly confirmationsPendingCount: number;
 }
 
-/** Porta de saída: auditoria do `api-agente` (rota ainda a definir — pergunta aberta em 09-modulos-e-camadas). */
+/** Outbound port: audit of `api-agente` (route still to be defined; open question in 09-modulos-e-camadas). */
 export interface AssistantAuditGateway {
   getActivitySummary(options?: { readonly signal?: AbortSignal }): Promise<AssistantActivitySummary>;
 }

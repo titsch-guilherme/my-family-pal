@@ -7,8 +7,8 @@ import { NOW, button, dialog, member, renderFamily } from './harness.tsx';
 afterEach(cleanup);
 const TOKEN = 'token-pedro-0000000000000';
 
-describe('RF-IDF-CONVITE-009/-010 Tela de aceite e aceitar', () => {
-  it('[RF-IDF-CONVITE-009] C01 sem sessão mostra quem convidou, o nome e "Entrar com Google e aceitar"', async () => {
+describe('RF-IDF-CONVITE-009/-010 acceptance screen and accepting', () => {
+  it('[RF-IDF-CONVITE-009] C01 without a session shows who invited, the name and "Entrar com Google e aceitar"', async () => {
     await renderFamily(`/invite/${TOKEN}`, { signedIn: false });
     expect(await screen.findByRole('heading', { name: 'Entre na família de Guilherme' })).toBeTruthy();
     expect(screen.getByText('Pedro')).toBeTruthy();
@@ -16,20 +16,20 @@ describe('RF-IDF-CONVITE-009/-010 Tela de aceite e aceitar', () => {
     expect(screen.getByRole('link', { name: 'Termos de Uso' })).toBeTruthy();
   });
 
-  it('[RF-IDF-CONVITE-010] C01 com sessão e sem família aceita e entra', async () => {
+  it('[RF-IDF-CONVITE-010] C01 with a session and no family accepts and enters', async () => {
     const { state } = await renderFamily(`/invite/${TOKEN}`, { as: 'u-pedro' });
     fireEvent.click(await button('Aceitar convite'));
     expect(await screen.findByText('Início')).toBeTruthy();
     expect(member(state, 'm-pedro2')?.status).toBe('active');
   });
 
-  it('[RF-IDF-CONVITE-010] C02 volta do login com ?accept=1 e aceita sem segundo clique', async () => {
+  it('[RF-IDF-CONVITE-010] C02 returns from login with ?accept=1 and accepts without a second click', async () => {
     const { state } = await renderFamily(`/invite/${TOKEN}?accept=1`, { as: 'u-pedro' });
     expect(await screen.findByText('Início')).toBeTruthy();
     expect(member(state, 'm-pedro2')?.status).toBe('active');
   });
 
-  it('[RF-IDF-AUTH-011] C01 pessoa nova aceita os termos ao aceitar o convite (conta criada antes)', async () => {
+  it('[RF-IDF-AUTH-011] C01 a new person accepts the terms when accepting the invite (account created first)', async () => {
     const state = createFakeState(() => NOW);
     state.currentUserId = 'u-new';
     await renderFamily(`/invite/${TOKEN}`, { state });
@@ -40,7 +40,7 @@ describe('RF-IDF-CONVITE-009/-010 Tela de aceite e aceitar', () => {
 });
 
 describe('RF-IDF-CONVITE-011 Convite indisponível', () => {
-  it('[RF-IDF-CONVITE-011] C01 expirado e inexistente mostram a mesma tela', async () => {
+  it('[RF-IDF-CONVITE-011] C01 expired and unknown show the same screen', async () => {
     await renderFamily('/invite/token-ana-00000000000000000', { signedIn: false });
     expect(await screen.findByText('Este convite não está mais disponível')).toBeTruthy();
     cleanup();
@@ -49,15 +49,15 @@ describe('RF-IDF-CONVITE-011 Convite indisponível', () => {
   });
 });
 
-describe('RF-IDF-CONVITE-012 Já é membro desta família', () => {
-  it('[RF-IDF-CONVITE-012] C01 mostra "Você já faz parte desta família"', async () => {
+describe('RF-IDF-CONVITE-012 already a member of this family', () => {
+  it('[RF-IDF-CONVITE-012] C01 shows "Você já faz parte desta família"', async () => {
     await renderFamily(`/invite/${TOKEN}`, { as: 'u-marina' });
     fireEvent.click(await button('Aceitar convite'));
     expect(await screen.findByText('Você já faz parte desta família')).toBeTruthy();
   });
 });
 
-describe('RF-IDF-CONVITE-013 Já é membro de outra família', () => {
+describe('RF-IDF-CONVITE-013 already a member of another family', () => {
   const withOtherFamily = () => {
     const state = createFakeState(() => NOW);
     state.users.get('u-pedro')!.familyId = 'f-2';
@@ -74,13 +74,13 @@ describe('RF-IDF-CONVITE-013 Já é membro de outra família', () => {
     return state;
   };
 
-  it('[RF-IDF-CONVITE-013] C03 único administrador com outros adultos é bloqueado', async () => {
+  it('[RF-IDF-CONVITE-013] C03 the only admin with other adults is blocked', async () => {
     await renderFamily(`/invite/${TOKEN}`, { state: withOtherFamily(), as: 'u-pedro' });
     expect(await screen.findByText('Antes de sair, escolha outro administrador')).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Abrir a lista de membros' })).toBeTruthy();
   });
 
-  it('[RF-IDF-CONVITE-013] C01 sai da família atual e aceita após confirmação', async () => {
+  it('[RF-IDF-CONVITE-013] C01 leaves the current family and accepts after confirmation', async () => {
     const state = withOtherFamily();
     state.families.get('f-2')!.members[1]!.role = 'admin';
     await renderFamily(`/invite/${TOKEN}`, { state, as: 'u-pedro' });
@@ -95,7 +95,7 @@ describe('RF-IDF-CONVITE-013 Já é membro de outra família', () => {
 });
 
 describe('RF-IDF-CONVITE-010 Convite expira entre a abertura e o aceite', () => {
-  it('[RF-IDF-CONVITE-010] C03 Convite cancelado depois de aberto: ao concluir, mostra "convite indisponível" e não entra na família', async () => {
+  it('[RF-IDF-CONVITE-010] C03 Convite cancelado depois de aberto: on completion, shows "convite indisponível" and does not join the family', async () => {
     const state = createFakeState(() => NOW);
     await renderFamily(`/invite/${TOKEN}`, { state, as: 'u-pedro' });
     const accept = await button('Aceitar convite');

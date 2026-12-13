@@ -11,13 +11,13 @@ import androidx.compose.ui.graphics.Color
 
 internal val LocalMfpColors = staticCompositionLocalOf { lightTokens }
 
-/** Acesso aos papéis do design system que o Material 3 não tem (`success-*`, `warning-*`, `module-*`, `macro-*`...). */
+/** Access to the design system roles Material 3 does not have (`success-*`, `warning-*`, `module-*`, `macro-*`...). */
 object MfpTheme {
     val colors: MfpColors
         @Composable @ReadOnlyComposable get() = LocalMfpColors.current
 }
 
-// Mapeamento dos papéis M3 conforme 05-design/design-system/plataformas.md §2.2 (sem cor dinâmica, ADR-0027).
+// Mapping of the M3 roles per 05-design/design-system/plataformas.md §2.2 (no dynamic color, ADR-0027).
 private fun MfpColors.toColorScheme(dark: Boolean): ColorScheme {
     val base = if (dark) androidx.compose.material3.darkColorScheme() else androidx.compose.material3.lightColorScheme()
     return base.copy(
@@ -54,7 +54,7 @@ private fun MfpColors.toColorScheme(dark: Boolean): ColorScheme {
     )
 }
 
-/** Tema do My Family Pal: Material 3 com a paleta sálvia/abeto (rosé como acento), claro/escuro conforme o sistema. */
+/** My Family Pal theme: Material 3 with the sage/fir palette (rosé as accent), light/dark following the system. */
 @Composable
 fun MfpTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

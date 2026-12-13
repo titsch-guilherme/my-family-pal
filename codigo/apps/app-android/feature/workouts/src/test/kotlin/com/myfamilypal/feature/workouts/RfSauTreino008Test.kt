@@ -1,8 +1,8 @@
 package com.myfamilypal.feature.workouts
 
 import com.myfamilypal.core.common.MfpError
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.MARINA
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.THEO
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.MARINA
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

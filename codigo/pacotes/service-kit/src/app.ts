@@ -2,6 +2,7 @@ import Fastify, { LogController, type FastifyInstance } from 'fastify';
 import type { ServiceSide } from './context.ts';
 import { InMemoryIdempotencyStore, type IdempotencyStore } from './idempotency.ts';
 import { buildLoggerOptions, createPseudonymizer } from './logging.ts';
+import { createMetrics, type Metrics } from './metrics.ts';
 import { installAuthContext } from './plugins/auth-context.ts';
 import { installErrorHandler } from './plugins/error-handler.ts';
 import { installRequestContext } from './plugins/request-context.ts';
@@ -23,6 +24,13 @@ export interface ServiceAppOptions {
   readonly pseudonymSecret?: string;
   readonly idempotencyStore?: IdempotencyStore;
   readonly bodyLimit?: number;
+  /** EMF metrics (ADR-0011). Default: EMF on stdout inside Lambda, or on `logStream` when given; off elsewhere. */
+  readonly metrics?: Metrics;
+  /**
+   * Service name of the metrics (namespace `MyFamilyPal/<name>` and `service` dimension). Default: `service` without the
+   * `-command`/`-query` suffix, so both sides and the projector publish to the namespace the dashboards read.
+   */
+  readonly metricsService?: string;
 }
 
 /**
@@ -68,6 +76,9 @@ export const createServiceApp = (options: ServiceAppOptions): FastifyInstance =>
     version,
     idempotencyStore: options.idempotencyStore ?? new InMemoryIdempotencyStore(),
     pseudonymize: createPseudonymizer(options.pseudonymSecret ?? 'local-dev-secret'),
+    metrics:
+      options.metrics ??
+      createMetrics({ service: options.metricsService ?? options.service.replace(/-(command|query)$/, ''), env: options.env, ...(options.logStream ? { stream: options.logStream } : {}) }),
   });
 
   installRequestContext(app);

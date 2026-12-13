@@ -35,6 +35,7 @@ export class IdentityStack extends Stack {
         functionName: `mfp-${config.name}-identidade-familia-${name.toLowerCase()}`,
         runtime: lambda.Runtime.NODEJS_26_X,
         architecture: lambda.Architecture.ARM_64,
+        tracing: lambda.Tracing.ACTIVE,
         code: lambda.Code.fromAsset(serviceDist('identidade-familia', 'query-side', 'cognito-triggers')),
         handler,
         memorySize: 256,

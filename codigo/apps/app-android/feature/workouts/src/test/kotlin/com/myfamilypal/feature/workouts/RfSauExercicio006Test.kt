@@ -1,7 +1,7 @@
 package com.myfamilypal.feature.workouts
 
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULLOVER
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
 import com.myfamilypal.feature.workouts.domain.ExerciseSession
 import com.myfamilypal.feature.workouts.domain.LogType
 import com.myfamilypal.feature.workouts.domain.LoggedSet

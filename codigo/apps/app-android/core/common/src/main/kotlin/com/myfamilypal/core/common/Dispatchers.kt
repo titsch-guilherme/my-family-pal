@@ -3,7 +3,7 @@ package com.myfamilypal.core.common
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 
-/** Dispatchers abstraídos para permitir testes determinísticos (ver `:core:testing`). */
+/** Abstracted dispatchers to allow deterministic tests (see `:core:testing`). */
 interface DispatcherProvider {
     val main: CoroutineDispatcher
     val io: CoroutineDispatcher

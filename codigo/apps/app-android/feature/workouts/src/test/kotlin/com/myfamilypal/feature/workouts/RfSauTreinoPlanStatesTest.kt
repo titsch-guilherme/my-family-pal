@@ -8,10 +8,10 @@ import com.myfamilypal.feature.workouts.adapters.inbound.PlanOverlay
 import com.myfamilypal.feature.workouts.adapters.inbound.PlanUi
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutEditViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.LEGS1
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.MARINA
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.THEO
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.LEGS1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.MARINA
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
 import com.myfamilypal.feature.workouts.domain.PlanModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.advanceUntilIdle

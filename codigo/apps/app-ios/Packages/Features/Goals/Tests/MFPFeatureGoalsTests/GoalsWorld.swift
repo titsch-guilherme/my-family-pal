@@ -1,5 +1,6 @@
 import Foundation
 @testable import MFPFeatureGoals
+@testable import MFPFeatureGoalsFakes
 
 /// Família dos protótipos de Saúde no serviço em memória: Guilherme (quem olha, responsável pelo Theo), Marina e Theo.
 struct World {

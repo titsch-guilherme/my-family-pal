@@ -5,6 +5,7 @@ import MFPNavigation
 import MFPTesting
 import Testing
 @testable import MFPFeatureFamily
+import MFPFeatureFamilyFakes
 
 // Cenários Gherkin do módulo 01 (identidade e família) no iOS, com a família semente de Guilherme no serviço em
 // memória. O que a tela mostra vem do estado do modelo (`MemberModel.Content.actions`, `dependentLink`...) e do
@@ -151,7 +152,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         dependentNotice()
     }
 
-    @Test("(RF-IDF-MEMBRO-001, RF-IDF-CONVITE-001) C03 papel Membro adiciona só dependente, sem a caixa (DIV-015)")
+    @Test("(RF-IDF-MEMBRO-001, RF-IDF-CONVITE-001) C03 the Member role adds only dependents, without the checkbox (DIV-015)")
     func memberAddsDependent() async throws {
         let w = World("u-marina")
         let data = try await list(w)
@@ -365,7 +366,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         #expect(LegalLinks(environment: .prod, language: "pt-BR").dependents.absoluteString == "https://my-family-pal.com/pt-br/privacy/#dependents")
     }
 
-    @Test("(RF-IDF-CONVITE-001) C06 papel Membro não convida adultos")
+    @Test("(RF-IDF-CONVITE-001) C06 the Member role does not invite adults")
     func memberInvitesNoAdult() async throws {
         let w = World("u-marina")
         let data = try await list(w)

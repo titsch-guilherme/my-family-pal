@@ -5,7 +5,7 @@ import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.goals.adapters.inbound.AssessmentChoice
 import com.myfamilypal.feature.goals.adapters.inbound.AssessmentStep
 import com.myfamilypal.feature.goals.adapters.inbound.AssessmentViewModel
-import com.myfamilypal.feature.goals.adapters.outbound.FakeHealthGateway.FakeState
+import com.myfamilypal.feature.goals.fake.FakeHealthGateway.FakeState
 import com.myfamilypal.feature.goals.domain.BodyAssessmentRules
 import com.myfamilypal.feature.goals.domain.CatalogMetric
 import com.myfamilypal.feature.goals.domain.EntrySource

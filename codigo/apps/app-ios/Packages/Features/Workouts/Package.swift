@@ -5,7 +5,11 @@ import PackageDescription
 let package = Package(
     name: "MFPFeatureWorkouts",
     platforms: [.iOS(.v26), .macOS(.v26)],
-    products: [.library(name: "MFPFeatureWorkouts", targets: ["MFPFeatureWorkouts"])],
+    products: [
+        .library(name: "MFPFeatureWorkouts", targets: ["MFPFeatureWorkouts"]),
+        // Simulated code (ADR-0051): only the MyFamilyPalMock app and the tests link this product.
+        .library(name: "MFPFeatureWorkoutsFakes", targets: ["MFPFeatureWorkoutsFakes"]),
+    ],
     dependencies: [
         .package(path: "../../Core"),
         // Só nos testes: capturas de tela nativas da auditoria de desenvolvimento (ADR-0044)
@@ -23,10 +27,17 @@ let package = Package(
                 .product(name: "MFPNotifications", package: "Core"),
             ]
         ),
+        .target(
+            name: "MFPFeatureWorkoutsFakes",
+            dependencies: [
+                "MFPFeatureWorkouts",
+                .product(name: "MFPCommon", package: "Core"),
+            ]
+        ),
         .testTarget(
             name: "MFPFeatureWorkoutsTests",
             dependencies: [
-                "MFPFeatureWorkouts",
+                "MFPFeatureWorkouts", "MFPFeatureWorkoutsFakes",
                 .product(name: "MFPTesting", package: "Core"),
                 .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
             ]

@@ -1,6 +1,7 @@
 import Foundation
 import MFPCommon
 @testable import MFPFeatureWorkouts
+@testable import MFPFeatureWorkoutsFakes
 
 // Mundo dos cenários do módulo 03 (treinos) no iOS: a família semente dos protótipos (Guilherme, Marina e o dependente
 // Theo) no serviço em memória, com "hoje" = terça, 8 de dezembro de 2026.

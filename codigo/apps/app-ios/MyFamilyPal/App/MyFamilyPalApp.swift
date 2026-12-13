@@ -4,10 +4,10 @@ import SwiftUI
 
 @main
 struct MyFamilyPalApp: App {
-    @State private var dependencies = AppDependencies.live()
+    @State private var dependencies = AppDependencies.variant()
     @Environment(\.scenePhase) private var scenePhase
 
-    /// Atualização em segundo plano que envia os treinos salvos sem rede (ADR-0039).
+    /// Background refresh that sends the workouts saved without network (ADR-0039).
     static let workoutsSync = "com.myfamilypal.workouts-sync"
 
     var body: some Scene {

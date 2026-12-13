@@ -381,8 +381,8 @@ extension MemberModel.Content {
             return (invite.map { [$0.state == .expired ? .renewInvite : .shareInvite] } ?? []) + [.fixName] + (invite == nil ? [] : [.cancelInvite])
         }
         if member.kind == .dependent {
-            // Todo adulto ativo é responsável pelo dependente (RN-IDF-MEMBRO-004, DIV-015). O dependente com conta
-            // vinculada, no próprio perfil, só sai da conta (RF-IDF-AUTH-008, RN-IDF-AUTH-010, RN-IDF-MEMBRO-007).
+            // Every active adult is a guardian of the dependent (RN-IDF-MEMBRO-004, DIV-015). The dependent with a linked
+            // account, on their own profile, can only sign out (RF-IDF-AUTH-008, RN-IDF-AUTH-010, RN-IDF-MEMBRO-007).
             guard data.viewer.isGuardian else { return own ? [.signOut] : [] }
             let account: [ProfileAction] = switch dependentLink {
             case .none: [.shareLink]
@@ -422,12 +422,12 @@ public final class AddMemberModel: FamilyActionModel {
 
     public var name = ""
     public var dependent = false
-    /// Membro sem papel de administrador: adiciona só dependente, sem a caixa "É dependente" (Convite `membro`, DIV-015).
+    /// A member without the admin role adds only dependents, without the "É dependente" checkbox (Convite `membro`, DIV-015).
     public private(set) var onlyDependent = false
     public var addsDependent: Bool { onlyDependent || dependent }
     public var valid: Bool { FamilyRules.isValidName(name) }
 
-    /// Lê o papel de quem abre o formulário (o servidor decide; a tela só esconde a caixa).
+    /// Reads the role of whoever opens the form (the server decides; the screen only hides the checkbox).
     public func prepare() async {
         guard let context = try? await useCases.gateway.getMyContext(), let viewer = FamilyRules.viewer(of: context) else { return }
         onlyDependent = !viewer.isAdmin

@@ -4,8 +4,8 @@ tags:
   - compartilhado
   - ios
 ---
-# Sem conexão no iOS: a Família abre com o que ficou guardado e o aviso com a hora dos dados · tela DadosEConexao · estado semConexao
-# O simulador não corta a rede pelo Maestro: o app reabre (sem limpar) com `mfp.offline` (só nos adaptadores simulados).
+# Offline on iOS: Family opens with what was stored and the notice with the data time · screen DadosEConexao · state semConexao
+# The simulator does not cut the network through Maestro: the app reopens (without clearing) with `mfp.offline` (simulated adapters only).
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - stopApp

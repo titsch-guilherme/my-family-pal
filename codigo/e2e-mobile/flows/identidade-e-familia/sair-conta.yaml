@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Confirmação de sair da conta
-# Tela PerfilAdulto · estado confirmarSairConta · como chegar: Seu perfil → Sair da conta
+# Sign out confirmation
+# Screen PerfilAdulto · state confirmarSairConta · how to get there: Your profile → Sign out
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Guilherme \\(você\\)"

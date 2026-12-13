@@ -1,7 +1,8 @@
 // Building blocks shared by the stacks of the CQRS services (ADR-0033, 03-cqrs-e-eventos): the service Lambdas, the
 // projector queue (+ DLQ) and its subscriptions on the environment bus, the outbox relay (write table Stream ->
 // EventBridge Pipe -> bus) and the command/query routes (ADR-0018). Every resource is created directly in the given
-// stack, under the construct ids the identity stack always used, so moving code here changes no logical id.
+// stack, under the construct ids the identity stack always used, so moving code here changes no logical id. Every
+// function has X-Ray active tracing and every service gets the same minimum alarms (ADR-0011, alertas-e-slos §2).
 import { Duration, RemovalPolicy, type Stack } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
@@ -17,6 +18,7 @@ import * as logs from 'aws-cdk-lib/aws-logs';
 import * as pipes from 'aws-cdk-lib/aws-pipes';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { EnvConfig } from '../../envs/_schema.ts';
+import { dlqAlarm, lambdaAlarms, queueAgeAlarm, ruleAlarm, tableAlarms, type AlarmTarget } from '../observability/alarms.ts';
 import { infraFunction } from '../paths.ts';
 
 /** `source` of the events a service publishes on the bus (the Pipe sets it; the CloudEvent carries the same value). */
@@ -30,7 +32,10 @@ export type ServiceFunctionFactory = (
   timeout?: number,
 ) => lambda.Function;
 
-/** Node 26 arm64 functions named `<prefix>-<name>`, each with its own log group and the environment's retention. */
+/**
+ * Node 26 arm64 functions named `<prefix>-<name>`, with X-Ray active tracing, each with its own log group and the
+ * environment's retention.
+ */
 export const serviceFunctions =
   (scope: Stack, prefix: string, config: EnvConfig, common: Record<string, string>): ServiceFunctionFactory =>
   (name, code, handler, environment, timeout = 10) =>
@@ -38,6 +43,7 @@ export const serviceFunctions =
       functionName: `${prefix}-${name.toLowerCase()}`,
       runtime: lambda.Runtime.NODEJS_26_X,
       architecture: lambda.Architecture.ARM_64,
+      tracing: lambda.Tracing.ACTIVE,
       code: lambda.Code.fromAsset(code),
       handler,
       memorySize: 512,
@@ -51,7 +57,7 @@ export const serviceFunctions =
     });
 
 /** Projector queue with its DLQ (5 receives, 14 days) feeding the projector function with partial batch failures. */
-export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.Function): sqs.Queue => {
+export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.Function): { queue: sqs.Queue; dlq: sqs.Queue } => {
   const dlq = new sqs.Queue(scope, 'ProjectorDlq', {
     queueName: `${prefix}-projector-dlq`,
     retentionPeriod: Duration.days(14),
@@ -64,7 +70,7 @@ export const projectorQueue = (scope: Stack, prefix: string, projector: lambda.F
     deadLetterQueue: { queue: dlq, maxReceiveCount: 5 },
   });
   projector.addEventSource(new SqsEventSource(queue, { batchSize: 10, reportBatchItemFailures: true }));
-  return queue;
+  return { queue, dlq };
 };
 
 /** Rule on the environment bus: events of `source` whose type starts with `mfp.<slug>.` go to the queue (ADR-0019). */
@@ -89,11 +95,12 @@ export const outboxRelay = (
   prefix: string,
   config: EnvConfig,
   props: { writeTable: dynamodb.ITableV2; key: kms.IKey; bus: events.IEventBus; source: string },
-): pipes.CfnPipe => {
+): { pipe: pipes.CfnPipe; enricher: lambda.Function; outboxDlq: sqs.Queue } => {
   const enricher = new lambda.Function(scope, 'OutboxEnricher', {
     functionName: `${prefix}-outbox-enricher`,
     runtime: lambda.Runtime.NODEJS_26_X,
     architecture: lambda.Architecture.ARM_64,
+    tracing: lambda.Tracing.ACTIVE,
     code: lambda.Code.fromAsset(infraFunction('outbox-enricher')),
     handler: 'index.handler',
     memorySize: 128,
@@ -142,7 +149,46 @@ export const outboxRelay = (
   // Pipes checks the dead-letter queue by sending to it while the pipe stabilizes: the role's policy and the queue
   // (with its policy) must exist first, or the create/update fails with "Error occurred while sending message to SQS".
   pipe.node.addDependency(pipeRole, outboxDlq);
-  return pipe;
+  return { pipe, enricher, outboxDlq };
+};
+
+/**
+ * Minimum alarms of a CQRS service (ADR-0011; alertas-e-slos §2): errors and throttles of each function, messages in
+ * either DLQ, age of the projector queue, failed deliveries of each subscription rule and DynamoDB throttling or system
+ * errors of both tables. `rules` maps the construct id of each rule alarm to the rule.
+ */
+export const serviceAlarms = (
+  scope: Stack,
+  target: AlarmTarget,
+  service: string,
+  props: {
+    command: lambda.IFunction;
+    query: lambda.IFunction;
+    projector: lambda.IFunction;
+    enricher: lambda.IFunction;
+    queue: sqs.IQueue;
+    dlq: sqs.IQueue;
+    outboxDlq: sqs.IQueue;
+    rules: Record<string, events.Rule>;
+    bus: events.IEventBus;
+    writeTable: dynamodb.ITableV2;
+    readTable: dynamodb.ITableV2;
+  },
+): void => {
+  for (const [id, f, name] of [
+    ['Command', props.command, 'command'],
+    ['Query', props.query, 'query'],
+    ['Projector', props.projector, 'projector'],
+    ['OutboxEnricher', props.enricher, 'outbox-enricher'],
+  ] as const) {
+    lambdaAlarms(scope, target, `${id}Alarms`, f, `${service}-${name}`);
+  }
+  dlqAlarm(scope, target, 'ProjectorDlqAlarm', props.dlq, `${service}-projector`);
+  dlqAlarm(scope, target, 'OutboxDlqAlarm', props.outboxDlq, `${service}-outbox`);
+  queueAgeAlarm(scope, target, 'ProjectorQueueAge', props.queue, `${service}-projector`);
+  for (const [id, rule] of Object.entries(props.rules)) ruleAlarm(scope, target, id, rule.ruleName, props.bus.eventBusName);
+  tableAlarms(scope, target, 'WriteTableAlarms', props.writeTable, `${service}-write`);
+  tableAlarms(scope, target, 'ReadTableAlarms', props.readTable, `${service}-read`);
 };
 
 /**

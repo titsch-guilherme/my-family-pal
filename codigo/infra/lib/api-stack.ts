@@ -26,7 +26,7 @@ export class ApiStack extends Stack {
         allowMethods: [apigw.CorsHttpMethod.GET, apigw.CorsHttpMethod.POST, apigw.CorsHttpMethod.OPTIONS],
         // `x-time-zone`: the device's IANA zone every `/api/health` call carries (the service's local date, DEC-081).
         allowHeaders: ['authorization', 'content-type', 'idempotency-key', 'x-family-id', 'x-correlation-id', 'traceparent', 'x-time-zone'],
-        exposeHeaders: ['x-correlation-id', 'retry-after'],
+        exposeHeaders: ['x-correlation-id', 'traceparent', 'retry-after'],
       },
     });
     const accessLogs = new logs.LogGroup(this, 'AccessLogs', {
@@ -42,6 +42,9 @@ export class ApiStack extends Stack {
         routeKey: '$context.routeKey',
         status: '$context.status',
         latencyMs: '$context.responseLatency',
+        // Lambda request id: the `request_id` of the service log lines of the same request (padroes-obrigatorios §1).
+        integrationRequestId: '$context.integration.requestId',
+        integrationLatencyMs: '$context.integrationLatency',
         integrationError: '$context.integrationErrorMessage',
         authorizerError: '$context.authorizer.error',
       }),

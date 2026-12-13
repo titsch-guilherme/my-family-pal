@@ -4,8 +4,8 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.workouts.adapters.inbound.HealthEffect
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.domain.PlanModel
 import com.myfamilypal.feature.workouts.domain.Plans
 import com.myfamilypal.feature.workouts.domain.WorkoutPlan

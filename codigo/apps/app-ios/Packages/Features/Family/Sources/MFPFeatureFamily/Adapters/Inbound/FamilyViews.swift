@@ -3,15 +3,15 @@ import MFPDesignSystem
 import MFPNavigation
 import SwiftUI
 
-/// Tela Família (RF-IDF-FAMILIA-002/-003, RF-IDF-CONVITE-003, RF-IDF-MEMBRO-010). Lista com "você" primeiro;
-/// administradores renomeiam e adicionam membros.
+/// Family screen (RF-IDF-FAMILIA-002/-003, RF-IDF-CONVITE-003, RF-IDF-MEMBRO-010). List with "you" first;
+/// admins rename and add members.
 struct FamilyListView: View {
     @State var model: FamilyListModel
     let navigator: any Navigator
-    /// Diálogo "Nome da família" aberto (testes de captura podem abrir já aberto).
+    /// "Nome da família" dialog open (capture tests can open it already open).
     @State var renaming = false
 
-    /// "Adicionar membro" para o administrador; "Adicionar dependente" para o membro (Familia `membro`, DIV-015).
+    /// "Adicionar membro" for the admin; "Adicionar dependente" for the member (Familia `membro`, DIV-015).
     private var addLabel: some View {
         HStack(spacing: MfpSpace.s2) {
             StrokeGlyph(MfpGlyph.add, lineWidth: 2.2).frame(width: 20, height: 20).accessibilityHidden(true)
@@ -53,7 +53,7 @@ struct FamilyListView: View {
                                 NavigationLink(value: Route.familyAdd) { addLabel }
                                     .buttonStyle(.mfp(.primary, large: true))
                             } else {
-                                // RF-APP-DADOS-004 C01: indisponível sem conexão; tocar explica.
+                                // RF-APP-DADOS-004 C01: unavailable offline; tapping explains.
                                 Button { model.requireOnline() } label: { addLabel }
                                     .buttonStyle(.mfp(.primary, large: true))
                                     .opacity(0.4)
@@ -70,7 +70,7 @@ struct FamilyListView: View {
             }
         }
         .background(MfpColor.bgApp)
-        // TopBar grande da tela raiz: o nome da família como sobrelinha e "Renomear" (lápis) para administradores.
+        // Large TopBar of the root screen: the family name as overline and "Renomear" (pencil) for admins.
         .mfpTopBar(T.familyTitle, overline: model.state.value?.family.name, large: true, back: false) {
             if model.state.value?.viewer.isAdmin == true {
                 MfpIconButton(T.familyRename, glyph: MfpGlyph.edit) { if model.requireOnline() { renaming = true } }
@@ -84,25 +84,25 @@ struct FamilyListView: View {
     }
 }
 
-/// Adicionar membro (RF-IDF-CONVITE-001/-002, RF-IDF-MEMBRO-001).
+/// Add member (RF-IDF-CONVITE-001/-002, RF-IDF-MEMBRO-001).
 struct AddMemberView: View {
     @State var model: AddMemberModel
     let legal: LegalLinks
     let onDependentCreated: (String) -> Void
-    /// No painel da lista-detalhe (≥ 840 pt): sem o botão de voltar; fechar o compartilhamento volta para a lista.
+    /// In the list-detail pane (≥ 840 pt): without the back button; closing the share goes back to the list.
     var onClose: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var share: ShareRequest?
 
     var body: some View {
-        // mfp-screen__body--form: 560 de largura máxima contando o recuo de 24 dos dois lados, centrado (512 de conteúdo).
+        // mfp-screen__body--form: 560 max width counting the 24 inset on both sides, centered (512 of content).
         MfpScreen(maxWidth: 512, spacing: MfpSpace.s5) {
             if model.actionError != nil {
                 MfpBanner(model.addsDependent ? T.addErrorDependent : T.addErrorAdult, tone: .danger)
             }
             MfpField(T.commonName, text: $model.name, help: T.commonNameHelp, placeholder: T.addPlaceholder, kind: .name,
                      maxLength: nameMaxLength, onSubmit: { submit() })
-            // O membro sem papel de administrador adiciona só dependente: sem a caixa (Convite `membro`, DIV-015).
+            // A member without the admin role adds only dependents: no checkbox (Convite `membro`, DIV-015).
             if model.onlyDependent {
                 Text(T.addAdultsByAdmin).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
             } else {
@@ -110,7 +110,7 @@ struct AddMemberView: View {
             }
             if model.addsDependent {
                 MfpBanner(T.addDependentNoteBody, title: T.addDependentNoteTitle, glyph: MfpGlyph.shield)
-                // "Política de privacidade" é link dentro do texto do aviso, como no protótipo.
+                // "Política de privacidade" is a link inside the notice text, as in the prototype.
                 MfpBanner(T.addDependentWarningBody, title: T.addDependentWarningTitle, tone: .warning, glyph: MfpGlyph.warning,
                           link: (T.addPrivacyPolicy, legal.dependents))
             } else {
@@ -142,9 +142,9 @@ struct AddMemberView: View {
     }
 }
 
-/// Criar sua família (RF-IDF-FAMILIA-001, RF-IDF-AUTH-005/-008). Tela de entrada, sem a navegação do app, como o
-/// protótipo: logotipo e o avatar (Seu perfil) em cima; saudação, título, texto, o Field do nome e o aviso do convite
-/// no meio; "Criar família" e "Sair da conta" ancorados embaixo.
+/// Create your family (RF-IDF-FAMILIA-001, RF-IDF-AUTH-005/-008). Entry screen, without the app navigation, like the
+/// prototype: logo and avatar (Seu perfil) on top; greeting, title, text, the name Field and the invite notice
+/// in the middle; "Criar família" and "Sair da conta" anchored at the bottom.
 struct CreateFamilyView: View {
     @State var model: CreateFamilyModel
     let navigator: any Navigator
@@ -175,7 +175,7 @@ struct CreateFamilyView: View {
                     if let left = model.leftFamily { MfpBanner(T.createLeft(left), tone: .warning, glyph: MfpGlyph.none) }
                     VStack(alignment: .leading, spacing: 0) {
                         Text(T.createHello(first)).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
-                        // mfp-text-h1 28/1.15 (6 pt abaixo da sobrelinha) e mfp-text-body 16/1.5 (10 pt abaixo).
+                        // mfp-text-h1 28/1.15 (6 pt below the overline) and mfp-text-body 16/1.5 (10 pt below).
                         Text(T.createTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary)
                             .mfpLineHeight(1.15, size: 28, serif: true).padding(.top, 6)
                             .accessibilityAddTraits(.isHeader)

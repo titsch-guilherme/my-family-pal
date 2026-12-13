@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import MFPFeatureGoals
+@testable import MFPFeatureGoalsFakes
 
 // Cenários Gherkin da capacidade `objetivos` (RF-SAU-OBJETIVO-001 a -007) no iOS, com a família dos protótipos no
 // serviço em memória. As regras vêm do domínio; o que o serviço recusa vem do `FakeGoalsGateway`.

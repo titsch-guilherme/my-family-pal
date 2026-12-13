@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import MFPFeatureGoals
+@testable import MFPFeatureGoalsFakes
 
 // Cenários Gherkin da capacidade `progresso` (RF-SAU-PROGRESSO-001 a -008) no iOS, com a família dos protótipos no
 // serviço em memória ("hoje" = 8 dez 2026).

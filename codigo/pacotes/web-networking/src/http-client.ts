@@ -1,5 +1,5 @@
-// Porta HttpClient: o que os adaptadores de saída (outbound/http) dos módulos usam.
-// Não conhece React nem a origem do token: recebe uma AccessTokenSource (porta de sessão).
+// HttpClient port: what the modules' outbound adapters (outbound/http) use.
+// Knows neither React nor where the token comes from: it receives an AccessTokenSource (session port).
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -8,16 +8,16 @@ export type QueryParams = Readonly<Record<string, QueryParamValue | ReadonlyArra
 
 export interface HttpRequest {
   readonly method: HttpMethod;
-  /** Caminho absoluto a partir da base do cliente, ex.: `/api/family/v1/queries/ListFamilyMembers`. */
+  /** Absolute path from the client base, e.g. `/api/family/v1/queries/ListFamilyMembers`. */
   readonly path: string;
   readonly query?: QueryParams;
-  /** Serializado como JSON quando presente. */
+  /** Serialized as JSON when present. */
   readonly body?: unknown;
   readonly headers?: Readonly<Record<string, string>>;
-  /** Enviado em `Idempotency-Key`. Commands devem sempre ter um (ver `command()`). */
+  /** Sent in `Idempotency-Key`. Commands must always have one (see `command()`). */
   readonly idempotencyKey?: string;
   readonly signal?: AbortSignal;
-  /** Padrão `true`: injeta `Authorization: Bearer <token>` se houver sessão. */
+  /** Default `true`: injects `Authorization: Bearer <token>` if there is a session. */
   readonly authenticated?: boolean;
 }
 
@@ -25,7 +25,7 @@ export interface HttpResponse<T> {
   readonly status: number;
   readonly headers: Headers;
   readonly data: T;
-  /** `X-Correlation-Id` enviado na requisição (para logs e suporte). */
+  /** `X-Correlation-Id` sent in the request (for logs and support). */
   readonly correlationId: string;
 }
 
@@ -33,12 +33,12 @@ export interface HttpClient {
   request<T = unknown>(request: HttpRequest): Promise<HttpResponse<T>>;
 }
 
-/** Porta de sessão mínima de que o cliente precisa. `SessionProvider` de `@mfp/web-auth` a satisfaz. */
+/** Minimal session port the client needs. `SessionProvider` from `@mfp/web-auth` satisfies it. */
 export interface AccessTokenSource {
   getAccessToken(): Promise<string | null>;
 }
 
-/** Geradores de identificadores por requisição (injetáveis nos testes). */
+/** Per-request identifier generators (injectable in tests). */
 export interface RequestIdGenerator {
   correlationId(): string;
   traceparent(): string;

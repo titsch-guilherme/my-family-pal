@@ -2,8 +2,8 @@ import { buildApp } from './app.ts';
 import { loadConfig } from './config.ts';
 import { createContainer } from './container.ts';
 
-// Execução local: `node --watch src/main/server.ts` (Node 26 remove os tipos sozinho).
-// Adaptadores em memória por padrão; autenticação por header `x-dev-actor` (só fora de prod).
+// Local run: `node --watch src/main/server.ts` (Node 26 strips the types on its own).
+// In-memory adapters by default; authentication through the `x-dev-actor` header (only outside prod).
 const config = loadConfig(process.env);
 const app = buildApp(await createContainer(config));
 

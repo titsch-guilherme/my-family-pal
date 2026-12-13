@@ -10,8 +10,8 @@ import com.myfamilypal.feature.family.domain.FamilySnapshot
 import com.myfamilypal.feature.family.domain.FamilySnapshots
 import com.myfamilypal.feature.family.adapters.inbound.FamilyEffect
 import com.myfamilypal.feature.family.adapters.inbound.LeftFamily
-import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway
-import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeState
+import com.myfamilypal.feature.family.fake.FakeFamilyGateway
+import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch

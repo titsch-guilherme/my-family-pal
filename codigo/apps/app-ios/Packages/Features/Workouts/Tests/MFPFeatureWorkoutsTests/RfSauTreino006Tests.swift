@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import MFPFeatureWorkouts
+@testable import MFPFeatureWorkoutsFakes
 
 @Suite struct RfSauTreino006Tests {
     static let days = PlanRules.weekly([.mon: "A", .wed: "B", .fri: "C"], times: [.wed: "18:00"])

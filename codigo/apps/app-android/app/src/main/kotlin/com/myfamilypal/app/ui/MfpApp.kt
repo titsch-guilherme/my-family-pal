@@ -30,7 +30,9 @@ import com.myfamilypal.core.designsystem.components.MfpNavSection
 import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
+import com.myfamilypal.core.navigation.AvailableDestinations
 import com.myfamilypal.core.navigation.DestinationSections
+import com.myfamilypal.core.navigation.LocalAvailableDestinations
 import com.myfamilypal.core.navigation.LocalDestinationReselections
 import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -62,6 +64,8 @@ fun MfpApp(
     deepLink: MfpRoute?,
     onDeepLinkConsumed: () -> Unit,
     navigationOrderStore: NavigationOrderStore? = null,
+    /** Destinos da variante (ADR-0051): em dev e prod só os implementados. */
+    available: AvailableDestinations = AvailableDestinations.All,
     onExit: () -> Unit = {},
 ) {
     // Introdução, "AccountStart" ou a tela do convite (MfpLaunch; RF-IDF-AUTH-001/-005/-006, RF-IDF-CONVITE-009).
@@ -95,7 +99,7 @@ fun MfpApp(
 
     val defaultOrder = remember { MutableStateFlow<List<String>?>(null) }
     val savedOrder by (navigationOrderStore?.order ?: defaultOrder).collectAsStateWithLifecycle()
-    val order = MfpDestination.normalize(savedOrder)
+    val order = MfpDestination.normalize(savedOrder, available.ordered)
     val arranged = MfpDestination.arrange(order)
     val badges by MfpDestinationBadges.badges.collectAsStateWithLifecycle()
     var moreOpen by remember { mutableStateOf(false) }
@@ -132,7 +136,7 @@ fun MfpApp(
 
     val provider = entryProvider<NavKey> {
         entryInstallers.forEach { it.install(this) }
-        entry<MfpRoute.NavigationSettings> { CustomizeNavigationScreen(navigationOrderStore, onBack = navigator::back) }
+        entry<MfpRoute.NavigationSettings> { CustomizeNavigationScreen(navigationOrderStore, available, onBack = navigator::back) }
     }
 
     // RN-APP-NAV-006: fluxos de entrada sem navegação; barra só nas telas raiz e escondida com o teclado aberto.
@@ -155,6 +159,7 @@ fun MfpApp(
             LocalDestinationSections provides sections,
             LocalDestinationReselections provides nav.reselections,
             LocalNavigationOrderStore provides navigationOrderStore,
+            LocalAvailableDestinations provides available,
         ) {
             // Edge-to-edge: o conteúdo respeita a status bar e o recorte de câmera.
             Box(Modifier.windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.displayCutout))) {

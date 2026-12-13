@@ -1,7 +1,7 @@
 package com.myfamilypal.feature.workouts
 
 import com.myfamilypal.core.common.MfpResult
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
 import com.myfamilypal.feature.workouts.application.WorkoutUseCases
 import com.myfamilypal.feature.workouts.domain.Exercise

@@ -1,6 +1,6 @@
 package com.myfamilypal.feature.workouts
 
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.Workouts
 import kotlinx.coroutines.test.runTest

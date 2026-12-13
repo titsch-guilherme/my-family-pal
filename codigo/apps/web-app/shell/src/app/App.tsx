@@ -16,7 +16,7 @@ import { t } from '../texts.ts';
 
 const MOUNTS = MODULE_IDS.flatMap((moduleId) => MODULE_MOUNTS[moduleId].map((mount) => ({ moduleId, mount })));
 
-/** Rotas do shell: as próprias (login/callback) + uma rota `<montagem>/*` por módulo. */
+/** Shell routes: its own (login/callback) + one `<mount>/*` route per module. */
 export function AppRoutes() {
   return (
     <Routes>
@@ -25,7 +25,7 @@ export function AppRoutes() {
       <Route element={<AppLayout />}>
         {/* RF-IDF-AUTH-005: the entry goes through `/account/start`, which routes by the person's context. */}
         <Route index element={<Navigate to={routes.account.start()} replace />} />
-        {/* RF-APP-NAV-010: Personalizar navegação, tela do shell (fica em Família, junto das preferências do perfil). */}
+        {/* RF-APP-NAV-010: Customize navigation, a shell screen (lives in Family, next to the profile preferences). */}
         <Route
           path="settings/navigation"
           element={
@@ -50,7 +50,7 @@ export function AppRoutes() {
   );
 }
 
-/** Page view com rota normalizada (sem token/ids — ADR-0014). */
+/** Page view with a normalized route (no token/ids; ADR-0014). */
 function PageViewTracker() {
   const telemetry = useTelemetry();
   const { pathname } = useLocation();

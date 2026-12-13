@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import MFPFeatureGoals
+@testable import MFPFeatureGoalsFakes
 
 // RF-SAU-PROGRESSO-008 scenarios on iOS, with the prototype family in the in-memory service ("today" = 8 Dec 2026).
 // Health profile (RN-SAU-PROGRESSO-011, DEC-082): sex and date of birth checked or entered before calculating.

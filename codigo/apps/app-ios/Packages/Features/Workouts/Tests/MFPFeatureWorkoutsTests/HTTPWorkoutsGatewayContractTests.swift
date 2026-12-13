@@ -4,6 +4,7 @@ import MFPNetworking
 import MFPTesting
 import Testing
 @testable import MFPFeatureWorkouts
+@testable import MFPFeatureWorkoutsFakes
 
 /// Requests of the HTTP gateway against `codigo/contratos/health` (PR 68 review, strategy 1) and the X-Time-Zone header
 /// (DEC-081). The domain objects come from the prototype family of the in-memory service.

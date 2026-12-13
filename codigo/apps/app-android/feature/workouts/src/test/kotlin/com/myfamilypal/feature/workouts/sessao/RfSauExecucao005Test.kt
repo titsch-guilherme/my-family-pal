@@ -1,6 +1,6 @@
 package com.myfamilypal.feature.workouts.sessao
 
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

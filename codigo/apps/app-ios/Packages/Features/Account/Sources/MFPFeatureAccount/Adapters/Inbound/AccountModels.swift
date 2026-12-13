@@ -3,20 +3,20 @@ import MFPAuth
 import MFPNavigation
 import Observation
 
-/// Abertura do app (RF-IDF-AUTH-001/-006). A splash é a padrão do sistema (`UILaunchScreen` vazio no Info.plist, com o
-/// ícone do app); quando ela termina, sem sessão válida vem a introdução, e com sessão (guardada entre aberturas e
-/// renovada pelo provedor) o destino da conta, sem passar pela introdução. Sessão expirada ou revogada = sem sessão.
+/// App launch (RF-IDF-AUTH-001/-006). The splash is the system default (empty `UILaunchScreen` in Info.plist, with the
+/// app icon); when it ends, without a valid session comes the intro, and with a session (kept between launches and
+/// refreshed by the provider) the account destination, skipping the intro. An expired or revoked session = no session.
 public enum AppLaunch {
     public static func route(_ session: any SessionProvider) async -> Route {
         await session.currentSession() == nil ? .intro : .accountStart
     }
 }
 
-/// Introdução e login (RF-IDF-AUTH-002/-003/-007/-009). Cancelar volta para cá sem mensagem de erro.
+/// Intro and login (RF-IDF-AUTH-002/-003/-007/-009). Cancelling comes back here without an error message.
 @Observable @MainActor
 public final class IntroModel {
     public private(set) var busy = false
-    /// Último resultado com aviso (`failed` ou `restricted`); `nil` sem aviso.
+    /// Last result with a notice (`failed` or `restricted`); `nil` without a notice.
     public private(set) var outcome: SignInOutcome?
     public private(set) var next: Route?
     private let session: any SessionProvider
@@ -37,7 +37,7 @@ public final class IntroModel {
     }
 }
 
-/// Destino depois do login (RF-IDF-AUTH-005): termos, criar família ou início.
+/// Destination after login (RF-IDF-AUTH-005): terms, create family or home.
 @Observable @MainActor
 public final class AccountStartModel {
     public private(set) var failed = false
@@ -60,14 +60,14 @@ public final class AccountStartModel {
     }
 }
 
-/// Termos de Uso e Política de Privacidade no primeiro acesso (RF-IDF-AUTH-011).
+/// Terms of Use and Privacy Policy on first access (RF-IDF-AUTH-011).
 @Observable @MainActor
 public final class TermsModel {
     public private(set) var busy = false
     public private(set) var error = false
     public var refused = false
     public private(set) var next: Route?
-    /// Primeiro nome da conta Google, para a saudação ("Olá, Guilherme"); sem nome, a saudação não aparece.
+    /// First name of the Google account, for the greeting ("Olá, Guilherme"); without a name, the greeting does not show.
     public private(set) var firstName: String?
     private let useCases: AccountUseCases
     private let session: any SessionProvider
@@ -91,14 +91,14 @@ public final class TermsModel {
         }
     }
 
-    /// Recusar não cria conta; a sessão termina e a pessoa volta à introdução.
+    /// Refusing does not create an account; the session ends and the person goes back to the intro.
     public func backToStart() async {
         await session.signOut()
         next = .intro
     }
 }
 
-/// Perfil da conta (RF-IDF-AUTH-008 e -010). Com família, o perfil é o de membro (módulo família).
+/// Account profile (RF-IDF-AUTH-008 and -010). With a family, the profile is the member one (family module).
 @Observable @MainActor
 public final class ProfileModel {
     public enum State: Equatable, Sendable { case loading, failed, ready(AccountContext) }
@@ -107,7 +107,7 @@ public final class ProfileModel {
     public private(set) var error = false
     public var needsReauth = false
     public private(set) var next: Route?
-    /// E-mail da conta Google (do ID token), na linha "E-mail" do cartão.
+    /// E-mail of the Google account (from the ID token), on the card's "E-mail" row.
     public private(set) var email: String?
     private let useCases: AccountUseCases
     private let session: any SessionProvider

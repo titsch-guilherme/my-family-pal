@@ -5,7 +5,7 @@ import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.goals.adapters.inbound.GoalDialog
 import com.myfamilypal.feature.goals.adapters.inbound.GoalsViewModel
 import com.myfamilypal.feature.goals.adapters.inbound.HealthEffect
-import com.myfamilypal.feature.goals.adapters.outbound.FakeHealthGateway.FakeState
+import com.myfamilypal.feature.goals.fake.FakeHealthGateway.FakeState
 import com.myfamilypal.feature.goals.domain.CatalogMetric
 import com.myfamilypal.feature.goals.domain.CreateGoalCommand
 import com.myfamilypal.feature.goals.domain.GoalRules

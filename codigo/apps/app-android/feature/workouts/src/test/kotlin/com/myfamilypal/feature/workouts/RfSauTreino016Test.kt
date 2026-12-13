@@ -5,9 +5,9 @@ import com.myfamilypal.feature.workouts.adapters.inbound.Load
 import com.myfamilypal.feature.workouts.adapters.inbound.PlanNotice
 import com.myfamilypal.feature.workouts.adapters.inbound.PlanUi
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.MARINA
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.THEO
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.MARINA
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
 import com.myfamilypal.feature.workouts.domain.CopyScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.advanceUntilIdle

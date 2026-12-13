@@ -1,7 +1,7 @@
 package com.myfamilypal.feature.workouts
 
 import com.myfamilypal.core.common.MfpError
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.MARINA
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.MARINA
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.ExerciseDraft

@@ -24,6 +24,16 @@ import MFPTesting
         #expect(request.url?.path == "/api/family/v1/queries/ListFamilyMembers")
     }
 
+    @Test func eachRequestReportsTheTraceIdItSent() async throws {
+        let transport = StubTransport()
+        let traces = TraceBox()
+        let client = APIClient(baseURL: URL(string: "https://dev.my-family-pal.com")!, transport: transport,
+                               middlewares: .standard(session: FixedSession(token: "tok"), ids: SequentialIDGenerator()) { traces.append($0) })
+        _ = try await client.sendRaw(.query("/x"))
+        let traceparent = try #require(transport.requests.first?.value(forHTTPHeaderField: "traceparent"))
+        #expect(traces.values == [String(traceparent.split(separator: "-")[1])])
+    }
+
     @Test func commandUsesProvidedIdempotencyKey() async throws {
         let transport = StubTransport()
         _ = try await client(transport).sendRaw(.command("/api/family/v1/commands/CreateInvite", body: Data("{}".utf8), idempotencyKey: "key-1"))
@@ -78,4 +88,12 @@ import MFPTesting
         #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer tok")
         #expect(request.value(forHTTPHeaderField: "X-Time-Zone") == "Asia/Tokyo")
     }
+}
+
+/// Coleta os trace-ids informados pelo middleware (last_trace_id, ADR-0012).
+final class TraceBox: @unchecked Sendable {
+    private let lock = NSLock()
+    private var stored: [String] = []
+    func append(_ value: String) { lock.withLock { stored.append(value) } }
+    var values: [String] { lock.withLock { stored } }
 }

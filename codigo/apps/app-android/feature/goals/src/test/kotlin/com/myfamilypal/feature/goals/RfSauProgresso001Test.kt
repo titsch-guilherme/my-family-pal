@@ -10,7 +10,7 @@ import com.myfamilypal.feature.goals.adapters.inbound.GoalDialog
 import com.myfamilypal.feature.goals.adapters.inbound.GoalsViewModel
 import com.myfamilypal.feature.goals.adapters.inbound.ProgressSheet
 import com.myfamilypal.feature.goals.adapters.inbound.ProgressViewModel
-import com.myfamilypal.feature.goals.adapters.outbound.FakeHealthGateway.FakeState
+import com.myfamilypal.feature.goals.fake.FakeHealthGateway.FakeState
 import com.myfamilypal.feature.goals.domain.BodyAssessmentRules
 import com.myfamilypal.feature.goals.domain.CatalogMetric
 import com.myfamilypal.feature.goals.domain.CreateGoalCommand

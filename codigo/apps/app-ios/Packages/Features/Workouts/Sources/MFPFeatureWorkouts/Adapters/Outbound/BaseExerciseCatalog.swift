@@ -1,9 +1,9 @@
 // Dados do catálogo base de exercícios (01-requisitos-funcionais/_artefatos/catalogo-de-exercicios, ART-EXERCICIOS),
 // transcritos para o serviço em memória do app (sem serviço de saúde publicado). Nomes e passos em pt-BR e en-US.
-// Ajustes para os dados de exemplo dos protótipos aprovados ficam em FakeWorkoutsGateway (ver relatório do módulo 03).
+// Adjustments for the sample data of the approved prototypes live in FakeWorkoutsGateway (MFPFeatureWorkoutsFakes; see the module 03 report).
 import Foundation
 
-enum BaseExerciseCatalog {
+public enum BaseExerciseCatalog {
     static let muscleNames: [MuscleGroup: Localized<String>] = [
         .chest: .init(pt: "Peito", en: "Chest"),
         .back: .init(pt: "Costas", en: "Back"),
@@ -38,7 +38,7 @@ enum BaseExerciseCatalog {
         .distanceDuration: .init(pt: "Distância e duração", en: "Distance and duration"),
     ]
 
-    static let all: [Exercise] = [
+    public static let all: [Exercise] = [
         Exercise(id: "barbell-bench-press", names: .init(pt: "Supino reto com barra", en: "Barbell bench press"),
                  synonyms: .init(pt: ["supino"], en: ["bench press"]),
                  primary: [.chest], secondary: [.triceps, .shoulders],

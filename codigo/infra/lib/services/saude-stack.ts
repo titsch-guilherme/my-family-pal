@@ -12,8 +12,9 @@ import type * as kms from 'aws-cdk-lib/aws-kms';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { pseudonymSecretName } from '../data-stack.ts';
+import type { AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
-import { eventSource, outboxRelay, projectorQueue, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
+import { eventSource, outboxRelay, projectorQueue, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
 import { SERVICE as FAMILY_SERVICE } from './identidade-familia-data-stack.ts';
 import { SLUG as FAMILY_SLUG } from './identidade-familia-stack.ts';
 import { SERVICE } from './saude-data-stack.ts';
@@ -26,6 +27,8 @@ export interface SaudeStackProps extends StackProps {
   readonly api: apigw.HttpApi;
   readonly authorizer: HttpJwtAuthorizer;
   readonly version: string;
+  /** Alarm topic of the environment (`mfp-<env>-observability`). */
+  readonly alarms: AlarmTarget;
 }
 
 /** Route slug and event type prefix of the service (`/api/health/...`, `mfp.health.*`). */
@@ -77,9 +80,9 @@ export class SaudeStack extends Stack {
     props.writeTable.grantReadData(projector);
 
     // One queue, two subscriptions (as in ambiente-local/config/services.json).
-    const queue = projectorQueue(this, prefix, projector);
-    subscribe(this, 'HealthEvents', { ruleName: `${prefix}-projector`, bus: props.bus, source: SOURCE, slug: SLUG, queue });
-    subscribe(this, 'FamilyEvents', {
+    const { queue, dlq } = projectorQueue(this, prefix, projector);
+    const healthRule = subscribe(this, 'HealthEvents', { ruleName: `${prefix}-projector`, bus: props.bus, source: SOURCE, slug: SLUG, queue });
+    const familyRule = subscribe(this, 'FamilyEvents', {
       ruleName: `${prefix}-projector-family`,
       bus: props.bus,
       source: eventSource(FAMILY_SERVICE),
@@ -87,7 +90,22 @@ export class SaudeStack extends Stack {
       queue,
     });
 
-    outboxRelay(this, prefix, config, { writeTable: props.writeTable, key: props.key, bus: props.bus, source: SOURCE });
+    const { enricher, outboxDlq } = outboxRelay(this, prefix, config, { writeTable: props.writeTable, key: props.key, bus: props.bus, source: SOURCE });
+
+    // Minimum alarms of the service (ADR-0011; alertas-e-slos §2), the same as the identity service's.
+    serviceAlarms(this, props.alarms, SERVICE, {
+      command,
+      query,
+      projector,
+      enricher,
+      queue,
+      dlq,
+      outboxDlq,
+      rules: { ProjectorRuleAlarm: healthRule, ProjectorFamilyRuleAlarm: familyRule },
+      bus: props.bus,
+      writeTable: props.writeTable,
+      readTable: props.readTable,
+    });
 
     // Routes (ADR-0018 paths); every health query needs a session.
     serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });

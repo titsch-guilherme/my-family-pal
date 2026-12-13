@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.map
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "mfp_preferences")
 
-/** Preferências simples do usuário (DataStore). Nada sensível aqui. */
+/** Simple user preferences (DataStore). Nothing sensitive here. */
 class UserPreferences(context: Context) {
     private val store = context.applicationContext.dataStore
 
@@ -23,9 +23,9 @@ class UserPreferences(context: Context) {
     }
 
     /**
-     * Ordem dos destinos da navegação escolhida pelo membro (RF-APP-NAV-010), nomes separados por vírgula; `null` é a
-     * ordem padrão. Preferência do próprio membro (ADR-0042): vale na hora; a sincronização entre aparelhos depende do
-     * endpoint de preferências do membro.
+     * Navigation destination order chosen by the member (RF-APP-NAV-010), comma-separated names; `null` is the
+     * default order. The member's own preference (ADR-0042): applies at once; syncing across devices depends on the
+     * member preferences endpoint.
      */
     val navigationOrder: Flow<List<String>?> = store.data.map { prefs -> prefs[NAVIGATION_ORDER]?.split(',')?.filter { it.isNotBlank() } }
 

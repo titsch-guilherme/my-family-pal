@@ -43,6 +43,11 @@ class FakeTelemetry : Telemetry {
     override fun recordError(throwable: Throwable, correlationId: String?) {
         errors += throwable
     }
+
+    val traceIds = mutableListOf<String>()
+    override fun setLastTraceId(traceId: String) {
+        traceIds += traceId
+    }
 }
 
 /** Gera `id-1`, `id-2`, ... (determinístico). */

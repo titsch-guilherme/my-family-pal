@@ -4,11 +4,9 @@ import SwiftUI
 /// Composição do módulo: o app chama `makeRootView(section:sectionNav:onDepthChange:)` e injeta as portas.
 public struct GoalsModule: Sendable {
     public let useCases: GoalsUseCases
-    /// No default gateway: the app picks HTTP or the fake explicitly (the fake only with `MFPUseFakes`, DEC-082).
+    /// No default gateway: each app variant picks it (ADR-0051): HTTP in Dev and Prod, the in-memory one of
+    /// `MFPFeatureGoalsFakes` only in Mock.
     public init(gateway: any GoalsGateway) { self.useCases = GoalsUseCases(gateway: gateway) }
-
-    /// Serviço em memória com os dados dos protótipos (dev sem back-end, E2E).
-    public static func fake(viewer: String = FakeGoalsGateway.guilherme) -> GoalsModule { GoalsModule(gateway: FakeGoalsGateway(viewer: viewer)) }
 
     /// Serviço real (contratos de Saúde).
     public static func live(client: APIClient) -> GoalsModule { GoalsModule(gateway: HTTPGoalsGateway(client: client)) }

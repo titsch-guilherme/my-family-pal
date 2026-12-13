@@ -2,8 +2,8 @@ package com.myfamilypal.feature.workouts
 
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.LEGS1
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.LEGS1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.domain.Workouts
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest

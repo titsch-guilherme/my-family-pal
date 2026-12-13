@@ -1,4 +1,4 @@
-// Composição do módulo assistant. Enquanto não houver contrato HTTP, usa sempre o adaptador fake.
+// Composition of the assistant module. While there is no HTTP contract, it always uses the fake adapter.
 
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { createFakeAssistantSuggestionRepository } from '../adapters/outbound/fake-assistant-suggestion-repository.ts';

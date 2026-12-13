@@ -1,4 +1,4 @@
 package com.myfamilypal.feature.assistant.domain
 
-/** PLACEHOLDER da fundação: entidade mínima do módulo `assistant`; o modelo real vem do RF correspondente. */
+/** Foundation PLACEHOLDER: minimal entity of the `assistant` module; the real model comes from the matching RF. */
 data class AssistantMessage(val id: String, val title: String, val subtitle: String)

@@ -29,7 +29,7 @@ public struct AppConfig: Sendable, Equatable {
         self.apiBaseOverride = environment == .prod ? nil : apiBaseOverride
     }
 
-    /// Lê `MFPEnvironment` e `MFPApiBaseURL` (vazio = sem troca) do Info.plist do app.
+    /// Reads `MFPEnvironment` and `MFPApiBaseURL` (empty = no override) from the app's Info.plist.
     public static func fromBundle(_ bundle: Bundle = .main) -> AppConfig {
         let raw = bundle.object(forInfoDictionaryKey: "MFPEnvironment") as? String
         let api = (bundle.object(forInfoDictionaryKey: "MFPApiBaseURL") as? String)
@@ -38,7 +38,7 @@ public struct AppConfig: Sendable, Equatable {
     }
 }
 
-/// Feature flags (ADR-0013): porta; o adaptador real (Remote Config) entra depois.
+/// Feature flags (ADR-0013): port; the real adapter (Remote Config) comes later.
 public protocol FeatureFlags: Sendable {
     func isEnabled(_ flag: String) -> Bool
 }
@@ -49,18 +49,18 @@ public struct StaticFeatureFlags: FeatureFlags {
     public func isEnabled(_ flag: String) -> Bool { enabled.contains(flag) }
 }
 
-/// Páginas legais públicas da landing, com o mesmo endereço nos dois idiomas (RN-LND-LEGAL-006).
+/// Public legal pages of the landing, with the same address in both languages (RN-LND-LEGAL-006).
 public enum LegalPage: String, Sendable {
     case privacy, terms
     case deleteAccount = "delete-account"
 }
 
-/// Links legais do mesmo ambiente no idioma do app (RF-LND-LEGAL-001/-002): en-US sem prefixo
-/// (`https://dev.my-family-pal.com/terms/`), pt-BR sob `/pt-br/`.
+/// Legal links of the same environment in the app language (RF-LND-LEGAL-001/-002): en-US without prefix
+/// (`https://dev.my-family-pal.com/terms/`), pt-BR under `/pt-br/`.
 public struct LegalLinks: Sendable, Equatable {
     public let terms: URL
     public let privacy: URL
-    /// Seção sobre dados de dependentes, alvo do aviso ao marcar "É dependente" (RN-LND-LEGAL-007).
+    /// Section about dependents' data, target of the notice when ticking "É dependente" (RN-LND-LEGAL-007).
     public let dependents: URL
 
     public init(environment: AppEnvironment, language: String = Locale.preferredLanguages.first ?? "en") {
@@ -73,23 +73,5 @@ public struct LegalLinks: Sendable, Equatable {
                            language: String = Locale.preferredLanguages.first ?? "en") -> URL {
         let prefix = language.hasPrefix("pt") ? "/pt-br" : ""
         return URL(string: "\(environment.baseURL.absoluteString)\(prefix)/\(page.rawValue)/" + (anchor.map { "#\($0)" } ?? ""))!
-    }
-}
-
-/// Which adapters the composition root wires (ADR-0051; PR 68 review B1 and DEC-082 item 5).
-/// - `accountFakes`: Account and Family in memory with the fake session. On with `MFPUseFakes = YES`, and also when the
-///   build has no Cognito domain (the in-memory session is the only one it can open).
-/// - `healthFakes`: Workouts and Goals in memory. On **only** with `MFPUseFakes = YES`: a build without the flag talks to
-///   the health service even when it has no Cognito domain, so it never shows the sample family as real data.
-public struct AdapterMode: Equatable, Sendable {
-    public let accountFakes: Bool
-    public let healthFakes: Bool
-    public init(accountFakes: Bool, healthFakes: Bool) { self.accountFakes = accountFakes; self.healthFakes = healthFakes }
-
-    /// `useFakes`: the `MFPUseFakes` Info.plist value (from `MFP_USE_FAKES`); `authDomain`: `MFPAuthDomain`.
-    public static func resolve(useFakes: String?, authDomain: String?) -> AdapterMode {
-        let flag = useFakes == "YES"
-        let hasAuth = authDomain.flatMap { URL(string: $0) }?.host() != nil
-        return AdapterMode(accountFakes: flag || !hasAuth, healthFakes: flag)
     }
 }

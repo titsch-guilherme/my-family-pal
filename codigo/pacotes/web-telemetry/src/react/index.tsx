@@ -7,7 +7,7 @@ export function TelemetryProvider(props: { readonly telemetry: Telemetry; readon
   return <TelemetryContext.Provider value={props.telemetry}>{props.children}</TelemetryContext.Provider>;
 }
 
-/** Sem provider, devolve o no-op (telemetria é opcional; nunca quebra a tela). */
+/** Without a provider, returns the no-op (telemetry is optional; it never breaks the screen). */
 export function useTelemetry(): Telemetry {
   return useContext(TelemetryContext);
 }

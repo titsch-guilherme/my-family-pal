@@ -35,8 +35,8 @@ import com.myfamilypal.feature.family.adapters.inbound.InviteRoute
 import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel
 import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
-import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway
-import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeState
+import com.myfamilypal.feature.family.fake.FakeFamilyGateway
+import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState
 import com.myfamilypal.feature.family.testConfig
 import org.junit.Rule
 import org.junit.Test

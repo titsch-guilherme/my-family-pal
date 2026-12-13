@@ -8,7 +8,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.core.app.ApplicationProvider
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionScreen
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule

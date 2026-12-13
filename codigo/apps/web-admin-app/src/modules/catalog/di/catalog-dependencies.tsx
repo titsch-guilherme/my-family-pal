@@ -9,7 +9,7 @@ export interface CatalogUseCases {
 
 const Context = createContext<CatalogUseCases | null>(null);
 
-/** Placeholder: sem adaptador HTTP ainda, usa o fake. `gateway` permite injetar outro em testes. */
+/** Placeholder: no HTTP adapter yet, uses the fake. `gateway` allows injecting another one in tests. */
 export function CatalogDependenciesProvider(props: { readonly gateway?: CatalogGateway; readonly children?: ReactNode }) {
   const { gateway } = props;
   const useCases = useMemo<CatalogUseCases>(

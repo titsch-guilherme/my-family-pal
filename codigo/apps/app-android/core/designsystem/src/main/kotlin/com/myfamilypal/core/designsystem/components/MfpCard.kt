@@ -26,14 +26,14 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 // Card (05-design/design-system/componentes/3-aprovado/Card).
 
 /**
- * Variantes do Card: contorno (padrão), preenchido (grupos secundários), elevado (o item em foco, um por vista) e marca
- * (destaque da semana, um por tela).
+ * Card variants: outlined (default), filled (secondary groups), elevated (the item in focus, one per view) and brand
+ * (highlight of the week, one per screen).
  */
 enum class MfpCardVariant { Outlined, Filled, Elevated, Brand }
 
 /**
- * Cartão do design system. Com `onClick` o cartão inteiro é o alvo (cartão interativo: sem botões dentro dele; se o
- * cartão tem ações próprias, passe `onClick = null`). No escuro a elevação vem da cor (`bg-surface-raised`), não da sombra.
+ * Design system card. With `onClick` the whole card is the target (interactive card: no buttons inside it; if the
+ * card has its own actions, pass `onClick = null`). In dark mode elevation comes from color (`bg-surface-raised`), not from shadow.
  */
 @Composable
 fun MfpCard(
@@ -75,7 +75,7 @@ fun MfpCard(
     }
 }
 
-/** Overline do cartão: 12 sp 700, caixa alta, `text-secondary` ("Objetivo de Guilherme", "Jantar · 19:30"). */
+/** Card overline: 12 sp 700, uppercase, `text-secondary` ("Objetivo de Guilherme", "Jantar · 19:30"). */
 @Composable
 fun MfpCardOverline(text: String, modifier: Modifier = Modifier) {
     Text(
@@ -86,7 +86,7 @@ fun MfpCardOverline(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-/** Título do cartão: DM Sans 17/700 ou, em destaques (`display`), Fraunces como cabeçalho. */
+/** Card title: DM Sans 17/700 or, in highlights (`display`), Fraunces as a heading. */
 @Composable
 fun MfpCardTitle(text: String, modifier: Modifier = Modifier, display: Boolean = false) {
     Text(
@@ -96,15 +96,15 @@ fun MfpCardTitle(text: String, modifier: Modifier = Modifier, display: Boolean =
     )
 }
 
-/** Corpo do cartão (mfp-card__body): 14/1,45 em `text-secondary`, 6 dp abaixo do título (4 do cartão + 2). */
+/** Card body (mfp-card__body): 14/1.45 in `text-secondary`, 6 dp below the title (4 from the card + 2). */
 @Composable
 fun MfpCardBody(text: String, modifier: Modifier = Modifier) {
     Text(text, modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
 }
 
 /**
- * Ações do cartão (mfp-card__actions): 16 dp acima (4 do cartão + 12), 8 entre os botões; até dois botões, no máximo um
- * primário por vista. `stacked` empilha os botões na largura do cartão (Conta Google do dependente).
+ * Card actions (mfp-card__actions): 16 dp above (4 from the card + 12), 8 between buttons; up to two buttons, at most one
+ * primary per view. `stacked` stacks the buttons at the card width (dependent's Google account).
  */
 @Composable
 fun MfpCardActions(modifier: Modifier = Modifier, stacked: Boolean = false, content: @Composable () -> Unit) {

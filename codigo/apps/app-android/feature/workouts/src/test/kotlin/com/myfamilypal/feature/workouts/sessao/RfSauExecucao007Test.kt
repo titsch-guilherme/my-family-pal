@@ -4,7 +4,7 @@ import com.myfamilypal.core.designsystem.components.MfpMuscle
 import com.myfamilypal.core.designsystem.components.MfpMuscleLevel
 import com.myfamilypal.feature.workouts.adapters.inbound.session.SummaryDialog
 import com.myfamilypal.feature.workouts.adapters.inbound.session.muscleMap
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
 import com.myfamilypal.feature.workouts.domain.session.SessionRules
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -37,7 +37,7 @@ class RfSauExecucao007Test {
         s = w.sessions.log(s, 0, 0)
         s = w.sessions.goTo(s, 3)
         s = w.sessions.edit(s, 3, 0, 14, 14.0) // pullover: 14 reps > 12 (with the 2 December history)
-        w.store.history[com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.GUILHERME to "dumbbell-pullover"]?.removeAll { it.date.dayOfMonth == 7 }
+        w.store.history[com.myfamilypal.feature.workouts.fake.FakeHealthStore.GUILHERME to "dumbbell-pullover"]?.removeAll { it.date.dayOfMonth == 7 }
         s = w.sessions.log(s, 3, 0)
         val sum = SessionRules.summary(s, w.clock.instant())
         assertEquals(2, sum.records, "\"2 recordes\"")

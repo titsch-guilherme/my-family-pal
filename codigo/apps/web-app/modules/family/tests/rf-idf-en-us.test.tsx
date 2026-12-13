@@ -12,8 +12,8 @@ afterEach(() => {
   document.documentElement.lang = 'pt-BR';
 });
 
-describe('Família em en-US', () => {
-  it('lista de membros e membro pendente em inglês, com a data no formato en-US', async () => {
+describe('Family in en-US', () => {
+  it('member list and pending member in English, with the date in en-US format', async () => {
     await renderFamily('/family');
     const list = await screen.findByRole('list', { name: 'Family members' });
     await waitFor(() => expect(list.textContent).toContain('Guilherme (you)'));
@@ -30,7 +30,7 @@ describe('Família em en-US', () => {
     expect(screen.getByRole('link', { name: 'Privacy Policy' }).getAttribute('href')).toBe('/privacy/#dependents');
   });
 
-  it('[RF-LND-LEGAL-002] o aceite do convite liga /terms/ e /privacy/', async () => {
+  it('[RF-LND-LEGAL-002] the invite acceptance links /terms/ and /privacy/', async () => {
     await renderFamily('/invite/token-pedro-0000000000000', { signedIn: false });
     expect(await screen.findByRole('heading', { name: "Join Guilherme's family" })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Sign in with Google and accept' })).toBeTruthy();

@@ -5,7 +5,7 @@ public enum HTTPMethod: String, Sendable {
     case get = "GET", post = "POST", put = "PUT", patch = "PATCH", delete = "DELETE"
 }
 
-/// Queries são idempotentes por natureza; commands recebem `Idempotency-Key`.
+/// Queries are idempotent by nature; commands get an `Idempotency-Key`.
 public enum RequestKind: Sendable { case query, command }
 
 public struct APIRequest: Sendable {
@@ -14,7 +14,7 @@ public struct APIRequest: Sendable {
     public let queryItems: [URLQueryItem]
     public let body: Data?
     public let kind: RequestKind
-    /// Chave por tentativa de ação do usuário: o chamador a reutiliza ao repetir o mesmo command.
+    /// Key per user action attempt: the caller reuses it when repeating the same command.
     public let idempotencyKey: String?
 
     public init(method: HTTPMethod, path: String, queryItems: [URLQueryItem] = [], body: Data? = nil,
@@ -32,7 +32,7 @@ public struct APIRequest: Sendable {
     }
 }
 
-/// Erro tipado do cliente. `problem` carrega o corpo RFC 9457 decodificado.
+/// Typed client error. `problem` carries the decoded RFC 9457 body.
 public enum APIError: Error, Equatable, Sendable {
     case problem(ProblemDetails)
     case unexpectedStatus(Int)
@@ -41,7 +41,7 @@ public enum APIError: Error, Equatable, Sendable {
     case invalidURL
 }
 
-/// Abstração do transporte (URLSession em produção, stub em testes).
+/// Transport abstraction (URLSession in production, stub in tests).
 public protocol HTTPTransport: Sendable {
     func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse)
 }

@@ -15,38 +15,38 @@ import { containerName } from '../src/remotes/container-name.ts';
 const WEB_APP_DIR = path.resolve(import.meta.dirname, '../..');
 const PACOTES_DIR = path.resolve(WEB_APP_DIR, '../../pacotes');
 
-describe('regras de dependência do web-app (código real)', () => {
-  it('nenhuma violação em shell, remotes e pacotes técnicos', () => {
+describe('web-app dependency rules (real code)', () => {
+  it('no violation in shell, remotes and technical packages', () => {
     const files = collectSources(WEB_APP_DIR, PACOTES_DIR);
     expect(files.length).toBeGreaterThan(50);
     expect(checkSources(files)).toEqual([]);
   });
 
-  it('nenhum package.json do web-app depende de remote', () => {
+  it('no web-app package.json depends on a remote', () => {
     expect(checkManifests(collectManifests(WEB_APP_DIR))).toEqual([]);
   });
 
-  it('pastas de modules/, MODULE_IDS e portas de dev coincidem', () => {
+  it('modules/ folders, MODULE_IDS and dev ports match', () => {
     expect(listModuleDirs(WEB_APP_DIR)).toEqual([...MODULE_IDS].sort());
     expect(Object.keys(REMOTE_DEV_PORTS).sort()).toEqual([...MODULE_IDS].sort());
     for (const id of MODULE_IDS) expect(containerName(id)).toBe(toolingContainerName(id));
   });
 });
 
-describe('o checador detecta violações', () => {
+describe('the checker detects violations', () => {
   const check = (filePath: string, content: string) => checkSources([{ path: filePath, content }]).map((v) => v.rule);
 
-  it('extrai imports estáticos, dinâmicos, re-exports e side-effect', () => {
+  it('extracts static, dynamic, re-export and side-effect imports', () => {
     const code = `import a from 'a';\nimport type { B } from "./b.ts";\nexport { c } from '../c.ts';\nimport './x.css';\nconst m = import('lazy');\n// import 'comentado';`;
     expect(extractImports(code).sort()).toEqual(['../c.ts', './b.ts', './x.css', 'a', 'lazy']);
   });
 
-  it('R1: módulo importando outro módulo', () => {
+  it('R1: module importing another module', () => {
     expect(check('modules/menu/src/adapters/inbound/ui/Page.tsx', `import { x } from '@mfp/web-app-recipes';`)).toEqual(['R1']);
     expect(check('modules/menu/src/di/x.ts', `import { x } from '../../../recipes/src/domain/recipe.ts';`)).toEqual(['R1']);
   });
 
-  it('R2: domain com React, adapter ou fetch', () => {
+  it('R2: domain with React, adapter or fetch', () => {
     expect(check('modules/family/src/domain/m.ts', `import { useState } from 'react';`)).toEqual(['R2']);
     expect(check('modules/family/src/domain/m.ts', `import { x } from '../adapters/outbound/http.ts';`)).toEqual(['R2']);
     expect(check('modules/family/src/domain/m.ts', `export const f = () => fetch('/api');`)).toEqual(['R2']);

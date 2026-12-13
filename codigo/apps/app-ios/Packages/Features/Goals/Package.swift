@@ -5,7 +5,11 @@ import PackageDescription
 let package = Package(
     name: "MFPFeatureGoals",
     platforms: [.iOS(.v26), .macOS(.v26)],
-    products: [.library(name: "MFPFeatureGoals", targets: ["MFPFeatureGoals"])],
+    products: [
+        .library(name: "MFPFeatureGoals", targets: ["MFPFeatureGoals"]),
+        // Simulated code (ADR-0051): only the MyFamilyPalMock app and the tests link this product.
+        .library(name: "MFPFeatureGoalsFakes", targets: ["MFPFeatureGoalsFakes"]),
+    ],
     dependencies: [
         .package(path: "../../Core"),
         // Só nos testes: capturas de tela nativas da auditoria de desenvolvimento (ADR-0044)
@@ -24,10 +28,17 @@ let package = Package(
             // Cópia do catálogo de medidas (ART-MEDIDAS); um teste confere que é igual ao artefato.
             resources: [.copy("Resources/catalogo-de-medidas.json")]
         ),
+        .target(
+            name: "MFPFeatureGoalsFakes",
+            dependencies: [
+                "MFPFeatureGoals",
+                .product(name: "MFPCommon", package: "Core"),
+            ]
+        ),
         .testTarget(
             name: "MFPFeatureGoalsTests",
             dependencies: [
-                "MFPFeatureGoals",
+                "MFPFeatureGoals", "MFPFeatureGoalsFakes",
                 .product(name: "MFPTesting", package: "Core"),
                 .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
             ]

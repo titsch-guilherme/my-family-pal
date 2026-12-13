@@ -29,8 +29,8 @@ import com.myfamilypal.feature.goals.adapters.inbound.MeasureDetailRoute
 import com.myfamilypal.feature.goals.adapters.inbound.MeasurementsRoute
 import com.myfamilypal.feature.goals.adapters.inbound.MeasurementsViewModel
 import com.myfamilypal.feature.goals.adapters.inbound.ProgressViewModel
-import com.myfamilypal.feature.goals.adapters.outbound.FakeHealthGateway
-import com.myfamilypal.feature.goals.adapters.outbound.FakeHealthGateway.FakeState
+import com.myfamilypal.feature.goals.fake.FakeHealthGateway
+import com.myfamilypal.feature.goals.fake.FakeHealthGateway.FakeState
 import com.myfamilypal.feature.goals.application.HealthUseCases
 import com.myfamilypal.feature.goals.domain.GoalStatus
 import com.myfamilypal.feature.goals.domain.GoalType
