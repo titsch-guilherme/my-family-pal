@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "02-alimentacao",
+  "rodada": "2026-12-12-r05",
+  "gerado_em": "2026-12-12T21:02:47",
+  "exportado_em": "2026-12-13T02:36:55Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Decisão dada pelo responsável no thread do projeto em 2026-12-13 (\"aprovado\"); ADR-0024 segue adiado como decidido na r03.",
+  "itens": {
+    "MOD:02-alimentacao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4fde5441da34550d",
+      "tipo": "MOD",
+      "id": "MOD-ALI",
+      "titulo": "02-alimentacao"
+    },
+    "ADR:ADR-0024": {
+      "decisao": "rejeitado",
+      "feedback": "adiar, remover qualquer dependencia de LLM (decisão da r03 mantida)",
+      "hash": "82cd68d1abf617cc",
+      "tipo": "ADR",
+      "id": "ADR-0024",
+      "titulo": "Provedor de LLM: Amazon Bedrock (proposto)"
+    }
+  }
+}

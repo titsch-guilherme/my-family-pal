@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-12T21:23:04",
+  "atualizado": "2026-12-12T21:37:09",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -30,14 +30,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c9764a8362b75810"
+        },
+        {
+          "rodada": "2026-12-12-r05",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4fde5441da34550d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r03",
+      "rodada": "2026-12-12-r05",
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c9764a8362b75810"
+      "hash": "4fde5441da34550d"
     },
     "PQ:ALI-P-02": {
       "tipo": "PQ",
@@ -734,10 +742,18 @@
           "decisao": "rejeitado",
           "feedback": "adiar, remover qualquer dependencia de LLM (decisão da r03 mantida)",
           "hash": "82cd68d1abf617cc"
+        },
+        {
+          "rodada": "2026-12-12-r05",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "adiar, remover qualquer dependencia de LLM (decisão da r03 mantida)",
+          "hash": "82cd68d1abf617cc"
         }
       ],
       "decisao": "rejeitado",
-      "rodada": "2026-12-12-r04",
+      "rodada": "2026-12-12-r05",
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "adiar, remover qualquer dependencia de LLM (decisão da r03 mantida)",
@@ -3466,20 +3482,28 @@
       "rodada": "2026-12-12-r05",
       "gerada_em": "2026-12-12T21:02:47",
       "itens": 172,
-      "registrada_em": null
+      "registrada_em": "2026-12-12T21:37:07",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 1,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-12T21:37:07",
+        "confirmado_por": "Guilherme, thread do projeto, 2026-12-13 02:36 UTC: 'aprovado'"
+      }
     }
   ],
   "auditorias": [
     {
       "data": "2026-12-12",
-      "gerado_em": "2026-12-12T21:23:04",
+      "gerado_em": "2026-12-12T21:37:09",
       "total_rf": 71,
       "prontos": 71,
       "percentual": 100.0,
       "bloqueios": 0,
       "arquivo": "2026-12-12-auditoria.html",
       "aprovados": {
-        "MOD": 0,
+        "MOD": 1,
         "PQ": 11,
         "RF": 71,
         "CAP": 6,
