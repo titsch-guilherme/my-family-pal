@@ -107,8 +107,12 @@ describe('verificar-sem-mock', () => {
       'createFakeFoods',
       'InMemoryWorkoutRepository',
     ]);
-    expect(markersIn('$s17MFPFeatureWorkouts20InMemorySessionDraftsC').map((m) => m.match)).toEqual(['InMemorySessionDraftsC']);
-    expect(markersIn('Lcom/myfamilypal/feature/goals/fake/FakeGoalsRepository;').map((m) => m.match)).toContain('FakeGoalsRepository');
+    expect(markersIn('$s17MFPFeatureWorkouts21InMemorySessionDraftsC5valueSSvg', 'binary').map((m) => m.match)).toEqual(['InMemorySessionDrafts']);
+    expect(markersIn('$s7MFPCore18InMemoryCacheStoreCAA0dE0A2aDP3set', 'binary')).toEqual([]);
+    expect(markersIn('Lcom/myfamilypal/feature/goals/fake/FakeGoalsRepository;', 'dex').map((m) => m.match)).toContain('FakeGoalsRepository');
+    expect(markersIn('Lkotlin/jvm/internal/FakeKt;\nLcom/google/firebase/logger/Logger$FakeLogger;', 'dex')).toEqual([]);
+    expect(markersIn('com.gul.KeychainStorage.InMemoryCache\n_TtC10MFPStorage18InMemoryCacheStore\n8InMemoryCacheStoreCfD', 'binary')).toEqual([]);
+    expect(markersIn('_TtC17MFPFeatureWorkouts20InMemorySessionStore', 'binary').map((m) => m.match)).toEqual(['InMemorySessionStore']);
     expect(markersIn('useFlag("dev.fakeAdapters") headers["x-dev-actor"] sample-family').map((m) => m.id)).toEqual([
       'sample-family',
       'dev.fakeAdapters',
@@ -117,7 +121,8 @@ describe('verificar-sem-mock', () => {
   });
 
   it('ignores look-alikes and the allowed real code', () => {
-    expect(markersIn('beginFakeDrag personal persona InMemorySessionStore 18InMemoryCacheStoreC FakeWeakRef')).toEqual([]);
+    expect(markersIn('beginFakeDrag personal persona InMemorySessionStore FakeWeakRef')).toEqual([]);
+    expect(markersIn('InMemoryCacheStore')).toHaveLength(1);
     expect(markersIn("sessionStorage.getItem('mfp.dev-fake.persona')").map((m) => m.id)).toEqual(['dev persona']);
   });
 

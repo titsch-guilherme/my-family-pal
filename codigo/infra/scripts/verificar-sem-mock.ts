@@ -44,8 +44,14 @@ export const MARKERS: ReadonlyArray<{ readonly id: string; readonly pattern: Reg
 
 /** Real code whose name looks like a marker (DEC-246): the web token store kept in memory by design (web-auth), the
  * iOS cache fallback when the disk is unavailable, and the WeakRef stand-ins of `thread-stream` (pino, in every
- * Lambda bundle). */
-export const ALLOWED = new Set(['InMemorySessionStore', 'InMemoryCacheStore', 'FakeWeakRef', 'FakeFinalizationRegistry']);
+ * Lambda bundle). In binaries, a name qualified by a package or module that is not ours is third-party (Kotlin's `FakeKt`,
+ * Firebase's `Logger$FakeLogger`, Google Utilities' `com.gul.KeychainStorage.InMemoryCache`). */
+export const ALLOWED: Readonly<Record<'text' | 'binary', ReadonlySet<string>>> = {
+  // JS bundles (web, Lambdas): the web-auth token store and thread-stream's stand-ins.
+  text: new Set(['InMemorySessionStore', 'FakeWeakRef', 'FakeFinalizationRegistry']),
+  // Native binaries: the iOS cache fallback. The iOS `InMemorySessionStore` was a fake and is not allowed here.
+  binary: new Set(['InMemoryCacheStore']),
+};
 
 /** Modules that exist only for the local build and the tests (ADR-0067 §a), as a source map or a metafile names them. */
 export const LOCAL_ONLY_SOURCE = /(\.local\.tsx?$|\/adapters\/outbound\/memory\/|\/src\/main\/(local|server)\.ts$|sample-family|\/seed\/|service-kit\/src\/local\/|\/fakes?\/|(^|\/)fake[^/]*\.tsx?$)/i;
@@ -90,18 +96,57 @@ export const printable = (bytes: Uint8Array): string => {
   return out.join('\n');
 };
 
-// A Swift mangled name ends the type with a kind letter (`...InMemoryCacheStoreC`): the allowance covers it.
-const allowed = (match: string): boolean => [...ALLOWED].some((name) => match === name || (match.startsWith(name) && /^[A-Z]$/.test(match.slice(name.length))));
+// A Swift mangled name appends a kind letter and more to the type (`InMemoryCacheStoreCAA0d...`, `...StoreCfD`).
+const allowed = (name: string, kind: Kind): boolean => {
+  const names = ALLOWED[kind === 'text' ? 'text' : 'binary'];
+  return names.has(name) || (kind === 'binary' && [...names].some((a) => name.startsWith(a) && /^[CVOP]/.test(name.slice(a.length))));
+};
 
-export const markersIn = (text: string): Array<{ id: string; match: string }> => {
-  const found = new Map<string, { id: string; match: string }>();
+/** A Swift mangled name carries its length before it (`18InMemoryCacheStoreC...`): cut the match there, when the cut
+ * still is a marker. */
+const swiftName = (text: string, index: number, match: string, pattern: RegExp): string => {
+  const digits = /(\d+)$/.exec(text.slice(Math.max(0, index - 4), index))?.[1];
+  const length = digits ? Number(digits) : 0;
+  if (length <= 0 || length > match.length) return match;
+  const cut = match.slice(0, length);
+  return new RegExp(`^(?:${pattern.source})$`).test(cut) ? cut : match;
+};
+
+/** The qualified name around a match in a binary (`Lkotlin/jvm/internal/FakeKt`, `com.gul.KeychainStorage.InMemoryCache`). */
+const qualifiedAround = (text: string, index: number): string => {
+  let start = index;
+  while (start > 0 && /[A-Za-z0-9_/$.]/.test(text[start - 1]!)) start--;
+  return text.slice(start, index);
+};
+type Origin = 'ours' | 'third-party' | 'unknown';
+/** Java/ObjC qualifiers (`a/b/`, `a.b.`) name the package; ours is com.myfamilypal (Swift modules MFP*). */
+const originOf = (qualifier: string): Origin => {
+  if (/myfamilypal|(^|[/.$\d])MFP[A-Z]/.test(qualifier)) return 'ours';
+  return /[/.]/.test(qualifier) ? 'third-party' : 'unknown';
+};
+
+type Kind = 'text' | 'dex' | 'binary';
+
+/**
+ * Markers in a text. In binaries a name only seen under a third-party package is skipped, also where the binary
+ * repeats it unqualified (a dex keeps an inner class's simple name, as Firebase's `FakeLogger`); a name seen under our
+ * package, or never qualified, is reported.
+ */
+export const markersIn = (text: string, kind: Kind = 'text'): Array<{ id: string; match: string }> => {
+  const found = new Map<string, { id: string; match: string; origins: Set<Origin> }>();
   for (const { id, pattern } of MARKERS) {
     for (const m of text.matchAll(pattern)) {
-      if (allowed(m[0])) continue;
-      found.set(`${id}:${m[0]}`, { id, match: m[0] });
+      const name = kind === 'binary' ? swiftName(text, m.index, m[0], pattern) : m[0];
+      if (allowed(name, kind)) continue;
+      const key = `${id}:${name}`;
+      const entry = found.get(key) ?? { id, match: name, origins: new Set<Origin>() };
+      entry.origins.add(kind === 'text' ? 'unknown' : originOf(qualifiedAround(text, m.index)));
+      found.set(key, entry);
     }
   }
-  return [...found.values()];
+  return [...found.values()]
+    .filter((e) => e.origins.has('ours') || !e.origins.has('third-party'))
+    .map(({ id, match }) => ({ id, match }));
 };
 
 /** Parses JSON values that a template or config embeds as strings (AppConfig hosted content, deployment data). */
@@ -177,7 +222,8 @@ const scanFile = (path: string, shown: string, options: ScanOptions, findings: F
   }
   const bytes = readFileSync(path);
   const text = TEXT.has(ext) ? bytes.toString('utf8') : printable(bytes);
-  for (const { id, match } of markersIn(text)) findings.push({ file: shown, rule: `marker ${id}`, detail: match });
+  const kind: Kind = TEXT.has(ext) ? 'text' : ext === '.dex' ? 'dex' : 'binary';
+  for (const { id, match } of markersIn(text, kind)) findings.push({ file: shown, rule: `marker ${id}`, detail: match });
   if (ext !== '.json') return;
   let json: unknown;
   try {
