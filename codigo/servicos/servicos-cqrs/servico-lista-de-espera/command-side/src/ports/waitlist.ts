@@ -62,6 +62,16 @@ export interface TokenKeys {
   confirmToken(entryId: string, nonce: string): string;
   leaveToken(entryId: string, nonce: string): string;
   hashToken(token: string): string;
+  /** Keyed hash of the caller's network address, so the request counters never store the address itself. */
+  hashSource(address: string): string;
+}
+
+/**
+ * Fixed-window request counter per caller (ADR-0037 §6, until a WAF rule at the edge does it): adds one hit to the
+ * window of `key` that starts at `windowStart` and returns the hits counted in that window so far.
+ */
+export interface RequestCounter {
+  hit(key: string, windowStart: Date, windowMs: number): Promise<number>;
 }
 
 export interface OutgoingEmail {

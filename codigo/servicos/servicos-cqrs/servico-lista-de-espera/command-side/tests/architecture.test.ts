@@ -43,10 +43,10 @@ describe('dependency rules (hexagonal)', () => {
     }
   });
 
-  it('only adapters/outbound/dynamodb and adapters/outbound/ses import the AWS SDK', () => {
+  it('only adapters/outbound/dynamodb, ses and secrets import the AWS SDK', () => {
     for (const file of files(SRC)) {
       const usesSdk = imports(file).some((s) => s.includes('@aws-sdk/'));
-      expect(usesSdk, file).toBe(file.includes('adapters/outbound/dynamodb/') || file.includes('adapters/outbound/ses/'));
+      expect(usesSdk, file).toBe(['dynamodb', 'ses', 'secrets'].some((dir) => file.includes(`adapters/outbound/${dir}/`)));
     }
   });
 });

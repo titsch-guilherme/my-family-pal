@@ -106,25 +106,38 @@ export class DynamoWaitlistRepository implements WaitlistRepository {
     const { entry } = removal;
     const table = this.#table;
     const outbox = removal.events.map((event) => toOutboxItem(toCloudEvent(event, removal.meta), new Date()));
-    await this.#client.send(
+    // Only the lookup of this entry: a newer entry may already hold the address, and then its lookup stays untouched
+    // (a conditional delete there would cancel the whole removal). The condition still guards a lookup taken over
+    // between this read and the write; that race cancels and the caller retries.
+    const lookup = await this.#get(emailKey(entry.emailHash));
+    const ownsLookup = lookup?.entryId === entry.entryId;
+    try {
+      await this.#client.send(
       new TransactWriteCommand({
         TransactItems: [
           { Delete: { TableName: table, Key: entryKey(entry.entryId) } },
-          // Only the lookup of this entry: a newer entry may already hold the address.
-          {
-            Delete: {
-              TableName: table,
-              Key: emailKey(entry.emailHash),
-              ConditionExpression: 'attribute_not_exists(PK) OR entryId = :id',
-              ExpressionAttributeValues: { ':id': entry.entryId },
-            },
-          },
+          ...(ownsLookup
+            ? [
+                {
+                  Delete: {
+                    TableName: table,
+                    Key: emailKey(entry.emailHash),
+                    ConditionExpression: 'entryId = :id',
+                    ExpressionAttributeValues: { ':id': entry.entryId },
+                  },
+                },
+              ]
+            : []),
           { Delete: { TableName: table, Key: tokenKey(entry.confirmTokenHash) } },
           { Delete: { TableName: table, Key: tokenKey(entry.leaveTokenHash) } },
           ...outbox.map((Item) => ({ Put: { TableName: table, Item } })),
         ],
       }),
-    );
+      );
+    } catch (error) {
+      if (isTransactionCanceled(error)) throw new ConcurrentChangeError();
+      throw error;
+    }
   }
 }
 

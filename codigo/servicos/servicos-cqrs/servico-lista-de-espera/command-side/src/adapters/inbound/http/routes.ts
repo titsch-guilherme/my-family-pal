@@ -13,6 +13,28 @@ export interface HttpHandlers {
   readonly join: (cmd: JoinCommand) => Promise<JoinOutcome>;
   readonly confirm: (cmd: { token: string; meta: EventMetadata }) => Promise<ConfirmOutcome>;
   readonly leave: (cmd: { token: string; meta: EventMetadata }) => Promise<LeaveOutcome>;
+  /** Counts the request of the caller address and throws a 429 past the ceiling (ADR-0037 §6). */
+  readonly admit: (address: string | undefined) => Promise<void>;
+}
+
+interface LambdaBinding {
+  readonly event?: { readonly requestContext?: { readonly http?: { readonly sourceIp?: string } } };
+}
+
+/**
+ * Address of the caller. Through the landing, the request arrives from the Amplify CDN, which appends the viewer address
+ * as the last `X-Forwarded-For` hop; hops equal to the API Gateway source (the CDN itself) are skipped. A direct caller
+ * can forge the header, so this is a mitigation against casual abuse, not a guarantee: the stage throttling stays as
+ * the global cap until the edge WAF (ADR-0037 §6).
+ */
+export const clientAddress = (request: FastifyRequest): string | undefined => {
+  const source = (request as unknown as { awsLambda?: LambdaBinding }).awsLambda?.event?.requestContext?.http?.sourceIp;
+  const header = request.headers['x-forwarded-for'];
+  const hops = (Array.isArray(header) ? header.join(',') : (header ?? ''))
+    .split(',')
+    .map((hop) => hop.trim())
+    .filter((hop) => hop.length > 0 && hop !== source);
+  return hops.at(-1) ?? source;
 }
 
 /** Body schema from the published contract (ADR-0018): identification keywords and `x-contract` dropped. */
@@ -57,6 +79,7 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: HttpHandlers): 
         request.operation = name;
         done();
       },
+      preValidation: async (request) => handlers.admit(clientAddress(request)),
       handler: async (request: FastifyRequest, reply: FastifyReply) => {
         const id = commandId(request);
         const outcome = await handle(request.body as B, request, id);
@@ -85,6 +108,7 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: HttpHandlers): 
       request.operation = 'LeaveWaitlist';
       done();
     },
+    preValidation: async (request) => handlers.admit(clientAddress(request)),
     handler: async (request: FastifyRequest, reply: FastifyReply) => {
       const token = (request.query as { t?: unknown }).t;
       if (typeof token === 'string' && TOKEN_FORMAT.test(token)) {

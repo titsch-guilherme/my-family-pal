@@ -188,8 +188,16 @@ export class PreviewStack extends Stack {
       fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['amplify:GetDomainAssociation', 'amplify:CreateDomainAssociation', 'amplify:UpdateDomainAssociation', 'amplify:DeleteDomainAssociation'], resources: [app.attrArn, domainArn] }));
       fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['sts:AssumeRole'], resources: [zone.writerRoleArn] }));
     }
-    // The Amplify-managed certificate is requested by Amplify with the caller's permissions.
-    onEvent.addToRolePolicy(new iam.PolicyStatement({ actions: ['acm:RequestCertificate', 'acm:DescribeCertificate', 'acm:DeleteCertificate'], resources: ['*'] }));
+    // Amplify-managed certificate: no ACM delete, and a certificate request only for the names of this domain (in case
+    // Amplify requests it with the caller's permissions). If the first deploy shows Amplify needs none of it, drop it.
+    onEvent.addToRolePolicy(
+      new iam.PolicyStatement({
+        actions: ['acm:RequestCertificate'],
+        resources: ['*'],
+        conditions: { 'ForAllValues:StringEquals': { 'acm:DomainNames': [zone.name, `www.${zone.name}`, `*.${zone.name}`] } },
+      }),
+    );
+    onEvent.addToRolePolicy(new iam.PolicyStatement({ actions: ['acm:DescribeCertificate'], resources: [`arn:aws:acm:${this.region}:${this.account}:certificate/*`] }));
     // `CustomResourceProvider` prefix: the framework functions of the provider are CDK's own (ObservabilityGuard scope).
     const provider = new cr.Provider(this, 'CustomResourceProviderApexDomain', {
       onEventHandler: onEvent,

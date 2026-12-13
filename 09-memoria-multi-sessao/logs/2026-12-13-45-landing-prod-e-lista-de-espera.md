@@ -36,3 +36,13 @@ Publicar a landing em `my-family-pal.com` com a mesma ponte do Amplify usada em 
 - SES de dev e prod estão no sandbox: só endereços verificados recebem o e-mail de confirmação. O acesso de produção do SES em prod é um pedido à AWS feito pelo responsável.
 - Deploy: `mfp-shared-dns` (plataforma) antes do primeiro deploy de prod, depois `deploy-dev` (automático no merge) e `deploy-prod` com o SHA, com aprovação; o `mfp-dev-preview` é refeito à mão.
 - `RNF-PRIV-001` (inventário), `RNF-PRIV-007` (retenção) e `RNF-LANDING-ESCAL-001` ainda não citam a lista de espera (consequências do ADR-0037).
+
+## Riscos do review do PR 76 (DEC-092)
+
+- Puxada a correção do review (f1343ae9: lookup de e-mail vencido não bloqueia mais nova inscrição).
+- Segredos lidos do Secrets Manager na partida a frio (`src/main/secrets.ts`, adaptador `adapters/outbound/secrets`); teste de infra recusa valor de segredo nas variáveis das funções.
+- `acm:DeleteCertificate` removido da função do domínio do Amplify; `acm:RequestCertificate` restrito aos nomes do apex.
+- Contador por endereço de origem (20 por 10 minutos, `429`), estágio a 10/s rajada 20; gatilho do WAF no ADR-0037 §6.
+- `remove()` só apaga o lookup do e-mail quando ele é da própria inscrição; transação cancelada vira conflito.
+- `MFP_AWS_ACCOUNT_SHARED` existe no `MFP_DOTENV`: o job `diff (shared)` do PR assume a role na conta lida dessa chave e passou.
+- Fica para depois: teste do repositório contra DynamoDB Local e o build dos bundles no script de teste da infra.

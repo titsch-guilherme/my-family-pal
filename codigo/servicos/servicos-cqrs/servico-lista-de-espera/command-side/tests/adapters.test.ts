@@ -2,10 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { createConfirmationEmailHandler, parseWaitlistEvent } from '../src/adapters/inbound/sqs/confirmation-email-handler.ts';
 import { createSesNotificationHandler, rejectionsOf } from '../src/adapters/inbound/sqs/ses-notification-handler.ts';
 import { createHmacTokenKeys } from '../src/adapters/outbound/crypto/hmac-token-keys.ts';
+import { DynamoRequestCounter } from '../src/adapters/outbound/dynamodb/dynamo-request-counter.ts';
 import { DynamoWaitlistRepository } from '../src/adapters/outbound/dynamodb/dynamo-waitlist-repository.ts';
+import { ConcurrentChangeError } from '../src/ports/waitlist.ts';
 import { createSesMailer } from '../src/adapters/outbound/ses/ses-mailer.ts';
 import { newEntry } from '../src/domain/waitlist-entry.ts';
 import { loadConfig, LOCAL_WAITLIST_SECRET } from '../src/main/config.ts';
+import { resolveSecrets } from '../src/main/secrets.ts';
 import { workerFor } from '../src/main/worker.ts';
 import { START, testConfig } from './helpers.ts';
 
@@ -47,6 +50,15 @@ const entry = () =>
     now: START,
   });
 
+/** Document client double: the email lookup belongs to `entryId`; transactions are recorded in `sent`. */
+const lookupOwnedBy = (entryId: string, sent: unknown[]) => ({
+  send: (command: unknown) => {
+    const input = (command as { input: { TransactItems?: unknown; Key?: { PK: string } } }).input;
+    if (input.TransactItems) return (sent.push(command), Promise.resolve({}));
+    return Promise.resolve(input.Key?.PK.startsWith('EMAIL#') ? { Item: { entryId } } : {});
+  },
+});
+
 describe('DynamoDB repository (ADR-0020)', () => {
   it('writes entry, lookups and outbox in one transaction, with the TTL only while pending', async () => {
     const sent: Array<{ input: { TransactItems: Array<{ Put?: { Item: Record<string, unknown> }; Delete?: { Key: Record<string, unknown> } }> } }> = [];
@@ -73,8 +85,27 @@ describe('DynamoDB repository (ADR-0020)', () => {
     expect(confirmed[2]?.expiresAt).toBe(expiresAt);
     expect(confirmed[3]?.expiresAt).toBeUndefined();
 
-    await repo.remove({ entry: pending, events: [], meta: { correlationId: 'c', actorType: 'user' } });
+    const owned = new DynamoWaitlistRepository(lookupOwnedBy(pending.entryId, sent), 'table');
+    await owned.remove({ entry: pending, events: [], meta: { correlationId: 'c', actorType: 'user' } });
     expect(sent[2]?.input.TransactItems.map((i) => i.Delete?.Key.PK)).toEqual(['ENTRY#01JF8Y00000000000000000001', 'EMAIL#EH', 'TOKEN#CT', 'TOKEN#LT']);
+  });
+
+  it('removing an entry leaves alone an email lookup that a newer entry holds (no cancelled transaction)', async () => {
+    const sent: Array<{ input: { TransactItems: Array<{ Delete?: { Key: Record<string, unknown> } }> } }> = [];
+    const { entry: pending } = entry();
+    const repo = new DynamoWaitlistRepository(lookupOwnedBy('01JF8Y0000000000000000000N', sent), 'table');
+    await repo.remove({ entry: pending, events: [], meta: { correlationId: 'c', actorType: 'user' } });
+    expect(sent[0]?.input.TransactItems.map((i) => i.Delete?.Key.PK)).toEqual(['ENTRY#01JF8Y00000000000000000001', 'TOKEN#CT', 'TOKEN#LT']);
+  });
+
+  it('a cancelled removal becomes a concurrent change', async () => {
+    const { entry: pending } = entry();
+    const cancelled = Object.assign(new Error('cancelled'), { name: 'TransactionCanceledException' });
+    const repo = new DynamoWaitlistRepository(
+      { send: (command) => ((command as { input: { TransactItems?: unknown } }).input.TransactItems ? Promise.reject(cancelled) : Promise.resolve({})) },
+      'table',
+    );
+    await expect(repo.remove({ entry: pending, events: [], meta: { correlationId: 'c', actorType: 'user' } })).rejects.toBeInstanceOf(ConcurrentChangeError);
   });
 
   it('a new entry may take an address whose lookup outlived its expired entry (TTL deletes them apart)', async () => {
@@ -143,5 +174,29 @@ describe('confirmation email reaction', () => {
     expect(calls).toEqual(['E1']);
     expect(result.batchItemFailures).toEqual([{ itemIdentifier: '3' }]);
     expect(() => parseWaitlistEvent('{}')).toThrow();
+  });
+});
+
+describe('request counter (ADR-0037 §6)', () => {
+  it('adds one hit atomically to the window of a hashed source, expiring one window after it closes', async () => {
+    const sent: Array<{ input: { Key: { PK: string }; UpdateExpression: string; ExpressionAttributeValues: Record<string, number> } }> = [];
+    const counter = new DynamoRequestCounter({ send: (command) => (sent.push(command as never), Promise.resolve({ Attributes: { hits: 3 } })) }, 'table');
+    const source = keys.hashSource('203.0.113.7');
+    expect(source).not.toContain('203.0.113.7');
+    expect(await counter.hit(source, START, 600_000)).toBe(3);
+    expect(sent[0]?.input.Key.PK).toBe(`RATE#${source}#${START.getTime()}`);
+    expect(sent[0]?.input.UpdateExpression).toContain('ADD hits :one');
+    expect(sent[0]?.input.ExpressionAttributeValues[':ttl']).toBe(START.getTime() / 1000 + 1200);
+  });
+});
+
+describe('secrets at cold start', () => {
+  it('reads the secrets named by <NAME>_ID and keeps a value already given', async () => {
+    const read = (id: string) => Promise.resolve(`value-of-${id}`);
+    expect(await resolveSecrets({ WAITLIST_SECRET_ID: 'mfp/dev/waitlist/hmac-secret', PSEUDONYM_SECRET_ID: 'p' }, read)).toMatchObject({
+      WAITLIST_SECRET: 'value-of-mfp/dev/waitlist/hmac-secret',
+      PSEUDONYM_SECRET: 'value-of-p',
+    });
+    expect(await resolveSecrets({ WAITLIST_SECRET: 'given', WAITLIST_SECRET_ID: 'x' }, () => Promise.reject(new Error('not read')))).toMatchObject({ WAITLIST_SECRET: 'given' });
   });
 });

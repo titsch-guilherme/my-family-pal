@@ -3,7 +3,7 @@
 // (rule `mfp.waitlist.WaitlistSignupRequested.*` -> SQS -> SES) and the SES bounces and complaints
 // (configuration set -> SNS -> SQS -> delete the entry). SES domain identity with Easy DKIM: the records go in the
 // environment zone (dev) or, through `mfp-dns-prod-writer`, in the apex zone of mfp-shared (prod).
-import { CfnOutput, Duration, RemovalPolicy, SecretValue, Stack, type StackProps } from 'aws-cdk-lib';
+import { CfnOutput, Duration, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
@@ -17,6 +17,7 @@ import * as logs from 'aws-cdk-lib/aws-logs';
 import * as pipes from 'aws-cdk-lib/aws-pipes';
 import type * as route53 from 'aws-cdk-lib/aws-route53';
 import * as ses from 'aws-cdk-lib/aws-ses';
+import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import * as sns from 'aws-cdk-lib/aws-sns';
 import * as subscriptions from 'aws-cdk-lib/aws-sns-subscriptions';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
@@ -79,9 +80,10 @@ export class ListaDeEsperaStack extends Stack {
       TABLE_NAME: props.writeTable.tableName,
       SITE_ORIGIN: config.domain.origin,
       NODE_OPTIONS: '--enable-source-maps',
-      // Resolved by CloudFormation at deploy (same pattern as the pseudonymization secret of the other services).
-      WAITLIST_SECRET: SecretValue.secretsManager(waitlistSecretName(config.name)).unsafeUnwrap(),
-      PSEUDONYM_SECRET: SecretValue.secretsManager(pseudonymSecretName(config.name)).unsafeUnwrap(),
+      // Only the secret names: the functions read the values from Secrets Manager at cold start, so they never sit in
+      // the Lambda configuration (`lambda:GetFunctionConfiguration` would expose them and let anyone forge links).
+      WAITLIST_SECRET_ID: waitlistSecretName(config.name),
+      PSEUDONYM_SECRET_ID: pseudonymSecretName(config.name),
       MAILER: 'ses',
       MAIL_FROM: config.mail.from,
       SES_CONFIGURATION_SET: configurationSet.configurationSetName,
@@ -104,12 +106,30 @@ export class ListaDeEsperaStack extends Stack {
         }),
       });
 
-    // Public commands: write the entry, its lookups and the outbox.
+    const secrets = [
+      secretsmanager.Secret.fromSecretNameV2(this, 'WaitlistSecret', waitlistSecretName(config.name)),
+      secretsmanager.Secret.fromSecretNameV2(this, 'PseudonymSecret', pseudonymSecretName(config.name)),
+    ];
+    const readSecrets = (fn: lambda.IFunction) => {
+      for (const secret of secrets) secret.grantRead(fn);
+      // Both secrets are encrypted with the environment key; decrypt only through Secrets Manager.
+      fn.addToRolePolicy(
+        new iam.PolicyStatement({
+          actions: ['kms:Decrypt'],
+          resources: [props.key.keyArn],
+          conditions: { StringEquals: { 'kms:ViaService': `secretsmanager.${this.region}.amazonaws.com` } },
+        }),
+      );
+    };
+
+    // Public commands: write the entry, its lookups, the request counters and the outbox.
     const command = fn('Command', 'lambda');
+    readSecrets(command);
     props.writeTable.grantReadWriteData(command);
 
     // Confirmation email reaction: reads the entry, sends through SES.
     const mailer = fn('Mailer', 'mailer', 30);
+    readSecrets(mailer);
     props.writeTable.grantReadData(mailer);
     const sendEmail = new iam.PolicyStatement({
       actions: ['ses:SendEmail'],
@@ -135,6 +155,7 @@ export class ListaDeEsperaStack extends Stack {
 
     // Bounces and complaints: delete the entry (same effect as leaving, actortype system).
     const remover = fn('Notifications', 'notifications', 30);
+    readSecrets(remover);
     props.writeTable.grantReadWriteData(remover);
     const notificationsDlq = new sqs.Queue(this, 'NotificationsDlq', {
       queueName: `${prefix}-notifications-dlq`,
@@ -209,7 +230,8 @@ export class ListaDeEsperaStack extends Stack {
     tableAlarms(this, target, 'WriteTableAlarms', props.writeTable, `${SERVICE}-write`);
 
     // Public routes (ADR-0037 §1: no JWT authorizer). The per-IP WAF rule of §6 needs the edge (CloudFront); until it
-    // exists, the stage throttles these routes as a whole and the service limits emails per address.
+    // exists, the service counts requests per caller address (20 every 10 minutes) and emails per email address, and
+    // the stage throttles these routes as a whole as the global cap.
     const integration = new HttpLambdaIntegration('CommandIntegration', command);
     const routes = [
       ...props.api.addRoutes({ path: `/api/${SLUG}/v1/commands/{name}`, methods: [apigw.HttpMethod.POST], integration }),
@@ -220,8 +242,8 @@ export class ListaDeEsperaStack extends Stack {
       // `RouteSettings` is a free-form map in the L1: CloudFormation's own (PascalCase) keys.
       stage.routeSettings = {
         ...((stage.routeSettings as Record<string, unknown> | undefined) ?? {}),
-        [`POST /api/${SLUG}/v1/commands/{name}`]: { ThrottlingBurstLimit: 10, ThrottlingRateLimit: 5 },
-        [`POST /api/${SLUG}/v1/unsubscribe`]: { ThrottlingBurstLimit: 10, ThrottlingRateLimit: 5 },
+        [`POST /api/${SLUG}/v1/commands/{name}`]: { ThrottlingBurstLimit: 20, ThrottlingRateLimit: 10 },
+        [`POST /api/${SLUG}/v1/unsubscribe`]: { ThrottlingBurstLimit: 20, ThrottlingRateLimit: 10 },
       };
       for (const route of routes) stage.node.addDependency(route);
     }

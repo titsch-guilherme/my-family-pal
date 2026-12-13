@@ -12,6 +12,7 @@ export const createHmacTokenKeys = (secret: string): TokenKeys => {
   const emailKey = key('waitlist/email-hash/v1');
   const confirmKey = key('waitlist/confirm-token/v1');
   const leaveKey = key('waitlist/leave-token/v1');
+  const sourceKey = key('waitlist/request-source/v1');
   const mac = (k: Buffer, value: string) => createHmac('sha256', k).update(value).digest('base64url');
   return {
     hashEmail: (email) => mac(emailKey, email),
@@ -20,5 +21,6 @@ export const createHmacTokenKeys = (secret: string): TokenKeys => {
     confirmToken: (entryId, nonce) => mac(confirmKey, `${entryId}.${nonce}`),
     leaveToken: (entryId, nonce) => mac(leaveKey, `${entryId}.${nonce}`),
     hashToken: (token) => createHash('sha256').update(token).digest('base64url'),
+    hashSource: (address) => mac(sourceKey, address),
   };
 };

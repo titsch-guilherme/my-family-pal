@@ -56,7 +56,7 @@ describe('servico-lista-de-espera (ADR-0037)', () => {
       apiTemplate.hasResourceProperties('AWS::ApiGatewayV2::Route', { RouteKey: key, AuthorizationType: 'NONE' });
     }
     apiTemplate.hasResourceProperties('AWS::ApiGatewayV2::Stage', {
-      RouteSettings: { 'POST /api/waitlist/v1/commands/{name}': { ThrottlingBurstLimit: 10, ThrottlingRateLimit: 5 } },
+      RouteSettings: { 'POST /api/waitlist/v1/commands/{name}': { ThrottlingBurstLimit: 20, ThrottlingRateLimit: 10 } },
     });
   });
 
@@ -97,6 +97,23 @@ describe('servico-lista-de-espera (ADR-0037)', () => {
     const json = JSON.stringify(template.toJSON());
     expect(json).toContain('arn:aws:iam::210987654321:role/mfp-dns-prod-writer');
     expect(json).toContain('changeResourceRecordSets');
+  });
+
+  it('no secret value in the Lambda configuration: only the names, read at cold start through Secrets Manager', () => {
+    const { template } = build('prod');
+    const functions = Object.values(template.findResources('AWS::Lambda::Function')) as Array<{ Properties: { Environment?: { Variables?: Record<string, unknown> } } }>;
+    for (const fn of functions) {
+      const variables = JSON.stringify(fn.Properties.Environment?.Variables ?? {});
+      expect(variables).not.toContain('resolve:secretsmanager');
+      expect(variables).not.toMatch(/"(WAITLIST|PSEUDONYM)_SECRET"/);
+    }
+    template.hasResourceProperties('AWS::Lambda::Function', {
+      FunctionName: 'mfp-prod-lista-de-espera-command',
+      Environment: { Variables: Match.objectLike({ WAITLIST_SECRET_ID: 'mfp/prod/waitlist/hmac-secret', PSEUDONYM_SECRET_ID: 'mfp/prod/observability/pseudonym-secret' }) },
+    });
+    const policies = JSON.stringify(template.findResources('AWS::IAM::Policy'));
+    expect(policies).toContain('secretsmanager:GetSecretValue');
+    expect(policies).toContain('kms:ViaService');
   });
 
   it('every function traces and has its own log group (ObservabilityGuard)', () => {

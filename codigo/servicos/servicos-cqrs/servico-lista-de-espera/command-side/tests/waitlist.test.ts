@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONFIRMATION_TTL_MS, RESEND_INTERVAL_MS } from '../src/domain/waitlist-entry.ts';
+import { clientAddress } from '../src/adapters/inbound/http/routes.ts';
+import { MAX_REQUESTS_PER_WINDOW, REQUEST_WINDOW_MS } from '../src/application/request-limit.ts';
 import { JOIN, makeApp, tokenFrom } from './helpers.ts';
 
 describe('RF-LND-ESPERA-002 join the waitlist', () => {
@@ -202,5 +204,32 @@ describe('RF-LND-ESPERA-006 retention', () => {
     expect(entries.entries.size).toBe(0);
     expect(entries.outbox.at(-1)?.data).toMatchObject({ reason: 'bounced' });
     expect(await container.handlers.removeRejected({ email: 'ana@example.com', reason: 'complained', meta })).toBe('unknown');
+  });
+});
+
+describe('ADR-0037 §6 limit per caller address (interim, until the edge WAF)', () => {
+  const from = (address: string) => ({ 'x-forwarded-for': `198.51.100.1, ${address}` });
+
+  it('past 20 public requests in 10 minutes one address gets 429; other addresses and the next window go through', async () => {
+    const { post, clock } = await makeApp();
+    for (let i = 0; i < MAX_REQUESTS_PER_WINDOW; i++) {
+      expect((await post('JoinWaitlist', { ...JOIN, email: `user${i}@example.com` }, from('203.0.113.7'))).statusCode).toBe(200);
+    }
+    const refused = await post('JoinWaitlist', JOIN, from('203.0.113.7'));
+    expect(refused.statusCode).toBe(429);
+    expect(refused.json()).toMatchObject({ code: 'waitlist-too-many-requests' });
+    expect((await post('LeaveWaitlist', { token: 'x'.repeat(43) }, from('203.0.113.7'))).statusCode).toBe(429);
+    expect((await post('JoinWaitlist', JOIN, from('203.0.113.8'))).statusCode).toBe(200);
+    clock.advance(REQUEST_WINDOW_MS);
+    expect((await post('JoinWaitlist', JOIN, from('203.0.113.7'))).statusCode).toBe(200);
+  });
+
+  it('the address is the last X-Forwarded-For hop, skipping the hop of the CDN that called the API', () => {
+    const request = (header: string | undefined, sourceIp?: string) =>
+      ({ headers: header ? { 'x-forwarded-for': header } : {}, awsLambda: sourceIp ? { event: { requestContext: { http: { sourceIp } } } } : undefined }) as never;
+    expect(clientAddress(request('10.0.0.1, 203.0.113.7'))).toBe('203.0.113.7');
+    expect(clientAddress(request('203.0.113.7, 130.176.1.1', '130.176.1.1'))).toBe('203.0.113.7');
+    expect(clientAddress(request(undefined, '203.0.113.9'))).toBe('203.0.113.9');
+    expect(clientAddress(request(undefined))).toBeUndefined();
   });
 });
