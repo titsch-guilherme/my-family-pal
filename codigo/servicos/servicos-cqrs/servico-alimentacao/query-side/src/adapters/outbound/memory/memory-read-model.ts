@@ -1,10 +1,11 @@
 import type { BaseFoodView, FamilyFoodView } from '../../../domain/food-view.ts';
-import type { BaseCatalogSource, FoodReadModel, WriteModelSource } from '../../../ports/read-model.ts';
+import type { BaseCatalogSource, FoodReadModel, MirroredKind, MirroredRecord, ReadModel, WriteModelSource } from '../../../ports/read-model.ts';
+import { MemoryMirror } from './memory-mirror.ts';
 
 const key = (familyId: string, foodId: string) => `${familyId}#${foodId}`;
 
-/** In-memory read model (local and tests). */
-export class MemoryReadModel implements FoodReadModel {
+/** In-memory read model (local and tests): family foods, the mirrored records and the family directory. */
+export class MemoryReadModel extends MemoryMirror implements FoodReadModel, ReadModel {
   readonly foods = new Map<string, FamilyFoodView>();
 
   async getFamilyFood(familyId: string, foodId: string) {
@@ -31,6 +32,20 @@ export class MemoryReadModel implements FoodReadModel {
 /** Write model stand-in for tests: the command side's records, by family and food. */
 export class MemoryWriteModelSource implements WriteModelSource {
   readonly foods = new Map<string, FamilyFoodView>();
+  readonly records = new Map<string, MirroredRecord>();
+
+  putRecord(record: MirroredRecord) {
+    this.records.set(`${record.familyId}#${record.kind}#${record.id}`, record);
+  }
+
+  removeRecord(familyId: string, kind: MirroredKind, id: string) {
+    this.records.delete(`${familyId}#${kind}#${id}`);
+  }
+
+  async listRecords(familyId: string, kind: MirroredKind, idPrefix: string) {
+    const prefix = `${familyId}#${kind}#${idPrefix}`;
+    return [...this.records.entries()].filter(([k]) => k.startsWith(prefix)).sort(([a], [b]) => a.localeCompare(b)).map(([, r]) => r);
+  }
 
   put(view: FamilyFoodView) {
     this.foods.set(key(view.familyId, view.foodId), view);

@@ -1,8 +1,12 @@
+import getDietaryRestrictions from '@mfp/contracts/nutrition/queries/GetDietaryRestrictions.v1.json' with { type: 'json' };
+import getFoodDiary from '@mfp/contracts/nutrition/queries/GetFoodDiary.v1.json' with { type: 'json' };
+import getMemberMacroTargets from '@mfp/contracts/nutrition/queries/GetMemberMacroTargets.v1.json' with { type: 'json' };
+import listRecentAndFavoriteItems from '@mfp/contracts/nutrition/queries/ListRecentAndFavoriteItems.v1.json' with { type: 'json' };
 import getFood from '@mfp/contracts/nutrition/queries/GetFood.v1.json' with { type: 'json' };
 import lookupFoodByBarcode from '@mfp/contracts/nutrition/queries/LookupFoodByBarcode.v1.json' with { type: 'json' };
 import searchFoods from '@mfp/contracts/nutrition/queries/SearchFoods.v1.json' with { type: 'json' };
 import { registerQuery, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
-import type { QueryHandlers } from '../../../application/queries.ts';
+import type { QueryHandlers } from '../../../main/container.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 
 /** Query string schema of a query contract (`properties.params`). */
@@ -35,5 +39,29 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     name: 'LookupFoodByBarcode',
     querySchema: params(lookupFoodByBarcode),
     handler: ({ actor, query }) => handlers.lookupFoodByBarcode({ actor, ...query }),
+  });
+  registerQuery<{ familyId: string; memberId: string; date: string }, unknown>(app, {
+    ...base,
+    name: 'GetFoodDiary',
+    querySchema: params(getFoodDiary),
+    handler: ({ actor, query }) => handlers.getFoodDiary({ actor, ...query }),
+  });
+  registerQuery<{ familyId: string; memberId: string }, unknown>(app, {
+    ...base,
+    name: 'ListRecentAndFavoriteItems',
+    querySchema: params(listRecentAndFavoriteItems),
+    handler: ({ actor, query }) => handlers.listRecentAndFavoriteItems({ actor, ...query }),
+  });
+  registerQuery<{ familyId: string; memberId: string; includeHistory?: boolean }, unknown>(app, {
+    ...base,
+    name: 'GetMemberMacroTargets',
+    querySchema: params(getMemberMacroTargets),
+    handler: ({ actor, query }) => handlers.getMemberMacroTargets({ actor, ...query }),
+  });
+  registerQuery<{ familyId: string; memberId: string }, unknown>(app, {
+    ...base,
+    name: 'GetDietaryRestrictions',
+    querySchema: params(getDietaryRestrictions),
+    handler: ({ actor, query }) => handlers.getDietaryRestrictions({ actor, ...query }),
   });
 };

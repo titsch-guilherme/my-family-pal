@@ -10,6 +10,8 @@ export interface Config {
   readonly version: string;
   readonly logLevel: string | undefined;
   readonly pseudonymSecret: string | undefined;
+  /** Query side's table, where its projector keeps the family directory (`READ_TABLE_NAME`). */
+  readonly readTableName: string | undefined;
 }
 
 /** Lê a configuração do ambiente (variáveis do Lambda definidas no IaC) e valida combinações perigosas. */
@@ -29,5 +31,6 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     version: vars.SERVICE_VERSION ?? 'dev',
     logLevel: vars.LOG_LEVEL,
     pseudonymSecret: vars.PSEUDONYM_SECRET,
+    readTableName: vars.READ_TABLE_NAME ?? tableName?.replace(/-write$/, '-read'),
   };
 };

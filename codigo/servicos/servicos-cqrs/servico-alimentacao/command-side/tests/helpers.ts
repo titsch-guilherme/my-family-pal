@@ -1,5 +1,7 @@
 import { Headers, type ProblemDetails } from '@mfp/contracts';
+import { MemoryDirectory } from '../src/adapters/outbound/memory/memory-directory.ts';
 import { MemoryBaseCatalog, MemoryWriteStore } from '../src/adapters/outbound/memory/memory-write-store.ts';
+import type { DirectoryMember, FamilyDirectory } from '../src/ports/directory.ts';
 import type { BaseFood } from '../src/domain/food.ts';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
@@ -19,6 +21,7 @@ export const testConfig: Config = {
   version: 'test',
   logLevel: 'silent',
   pseudonymSecret: 'test-secret',
+  readTableName: undefined,
 };
 
 /** Synthetic people of the example family (ART-DADOS-EXEMPLO): two adults and a dependent with an account. */
@@ -29,6 +32,29 @@ export const PEOPLE = {
   outsider: { userId: 'U-OUTSIDER', role: null },
 } as const;
 export type Person = (typeof PEOPLE)[keyof typeof PEOPLE];
+
+/** Members of the example family in the service's directory (projection of the identity events). */
+export const MEMBERS = { guilherme: 'M-GUILHERME', marina: 'M-MARINA', lia: 'M-LIA', theo: 'M-THEO' } as const;
+
+const member = (memberId: string, kind: 'adult' | 'dependent', role: 'admin' | 'member' | null, userId: string | null): DirectoryMember => ({
+  memberId,
+  kind,
+  role,
+  userId,
+  status: 'active',
+  updatedAt: '2026-12-01T00:00:00.000Z',
+});
+
+/** Guilherme (admin) and Marina (adult), Lia (dependent with an account) and Theo (dependent without one). */
+export const exampleDirectory = (): FamilyDirectory => ({
+  familyId: FAMILY,
+  members: [
+    member(MEMBERS.guilherme, 'adult', 'admin', PEOPLE.guilherme.userId),
+    member(MEMBERS.marina, 'adult', 'member', PEOPLE.marina.userId),
+    member(MEMBERS.lia, 'dependent', null, PEOPLE.lia.userId),
+    member(MEMBERS.theo, 'dependent', null, null),
+  ],
+});
 
 export const devActor = (userId = 'user-1', memberships: Record<string, string> = { [FAMILY]: 'admin' }): string =>
   JSON.stringify({ userId, memberships });
@@ -43,11 +69,13 @@ export interface Reply<T = Record<string, unknown>> {
 /** Command-side app over the memory store, the synthetic base catalog and deterministic ids. */
 export const makeHarness = async (baseFoods: BaseFood[] = seedBaseFoods()) => {
   const store = new MemoryWriteStore();
+  const directory = new MemoryDirectory([exampleDirectory()]);
   let seq = 0;
   let keySeq = 0;
   const container = await createContainer(testConfig, {
     store,
     baseCatalog: new MemoryBaseCatalog(baseFoods),
+    directory,
     clock: { now: () => new Date(NOW) },
     ids: { next: () => `ID${String(++seq).padStart(24, '0')}` },
   });
@@ -68,7 +96,7 @@ export const makeHarness = async (baseFoods: BaseFood[] = seedBaseFoods()) => {
   };
   const food = (foodId: string) => store.records.get(`${FAMILY}#food#${foodId}`)?.data as Record<string, unknown> | undefined;
   const eventTypes = () => store.outbox.map((e) => e.type.replace(/^mfp\.nutrition\.|\.v1$/g, ''));
-  return { app, store, send, ok, food, eventTypes };
+  return { app, store, directory, send, ok, food, eventTypes };
 };
 
 export const BOLO = {

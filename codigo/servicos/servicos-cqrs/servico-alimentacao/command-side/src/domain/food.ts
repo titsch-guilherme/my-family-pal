@@ -71,8 +71,8 @@ export const NAME_MAX = 80;
 export const BRAND_MAX = 60;
 export const MEASURES_MAX = 20;
 
-const round1 = (n: number) => Math.round(n * 10) / 10;
-const round2 = (n: number) => Math.round(n * 100) / 100;
+export const round1 = (n: number) => Math.round(n * 10) / 10;
+export const round2 = (n: number) => Math.round(n * 100) / 100;
 
 const fail = (code: string, message: string): never => {
   throw new DomainError(code, message);

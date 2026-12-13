@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 72974db76d9debe6
-atualizado: 2026-12-12
+base: 15afb2972e055f7a
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-MACRO-001 · app-android — Definir a própria meta de macros
@@ -190,7 +190,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-MACRO-002` | `fc63a96c93ce5d56` |
 | RN | `RN-ALI-MACRO-003` | `99e072aa8f789c9b` |
 | RN | `RN-ALI-MACRO-004` | `b4d3843b8172995b` |
-| Contrato | `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` | `b4d8d4a6db6bbc96` |
+| Contrato | `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` | `b1c6ed0f0d3cc5ba` |
 | Contrato | `codigo/contratos/nutrition/events/MacroTargetsSet.v1.json` | `8e40950a16d0fe7f` |
 | Tela | `alimentacao/MetaNutricional` | `e807c5f860c0e0c5` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
@@ -223,3 +223,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Tela `alimentacao/MetaNutricional` (315604a1→e807c5f8) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` (b4d8d4a6→b1c6ed0f) |

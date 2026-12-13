@@ -18,7 +18,7 @@ import {
   type MeasureInput,
 } from '../domain/food.ts';
 import type { BaseCatalog, StoredRecord } from '../ports/write-store.ts';
-import { assertAdult, run, type CommandEnvelope, type RunDeps } from './run.ts';
+import { adultMember, run, type CommandEnvelope, type RunDeps } from './run.ts';
 
 export interface FoodDeps extends RunDeps {
   readonly baseCatalog: BaseCatalog<BaseFood>;
@@ -125,9 +125,9 @@ export function foodCommands(deps: FoodDeps) {
   return {
     /** CMD-CreateFood. */
     createFood: (env: CommandEnvelope, body: CreateFoodBody): Promise<CommandOutput> => {
-      assertAdult(env.actor, body.familyId);
       return run(deps, env, async () => {
-        const food = newFamilyFood({ ...body, foodId: nextId(), createdBy: env.actor.userId, now: deps.clock.now(), nextId });
+        const member = await adultMember(deps, env.actor, body.familyId);
+        const food = newFamilyFood({ ...body, foodId: nextId(), createdBy: member.memberId, now: deps.clock.now(), nextId });
         assertBarcodeFree(await listFoods(deps, body.familyId), food.barcode);
         return {
           puts: [put(food, 0), ...guardsOf(food).map((g) => putGuard(food.familyId, g, food.foodId))],
@@ -140,14 +140,14 @@ export function foodCommands(deps: FoodDeps) {
 
     /** CMD-AddFoodToFamilyCatalog (RN-ALI-ALIMENTO-003: one copy per base item and family). */
     addFoodToFamilyCatalog: (env: CommandEnvelope, body: AddFoodToFamilyCatalogBody): Promise<CommandOutput> => {
-      assertAdult(env.actor, body.familyId);
       return run(deps, env, async () => {
+        const member = await adultMember(deps, env.actor, body.familyId);
         const base = await deps.baseCatalog.get(body.baseFoodId);
         if (!base) throw new NotFoundError('Base food not found.', 'base-food-not-found');
         const foods = await listFoods(deps, body.familyId);
         const existing = foods.find((f) => f.fromBaseFoodId === base.foodId);
         if (existing) throw new ConflictError('This base food is already in the family catalog.', 'already-in-family');
-        const food = copyBaseFood({ base, foodId: nextId(), familyId: body.familyId, defaultMeasure: body.defaultMeasure, createdBy: env.actor.userId, now: deps.clock.now(), nextId });
+        const food = copyBaseFood({ base, foodId: nextId(), familyId: body.familyId, defaultMeasure: body.defaultMeasure, createdBy: member.memberId, now: deps.clock.now(), nextId });
         assertBarcodeFree(foods, food.barcode);
         return {
           puts: [put(food, 0), ...guardsOf(food).map((g) => putGuard(food.familyId, g, food.foodId))],
@@ -160,8 +160,8 @@ export function foodCommands(deps: FoodDeps) {
 
     /** CMD-UpdateFood (never the base catalog: only records of the family exist in the write model). */
     updateFood: (env: CommandEnvelope, body: UpdateFoodBody): Promise<CommandOutput> => {
-      assertAdult(env.actor, body.familyId);
       return run(deps, env, async () => {
+        await adultMember(deps, env.actor, body.familyId);
         const found = await loadFood(deps, body);
         const food = updateFamilyFood(found.data, body, deps.clock.now(), nextId);
         // The barcode and the base item never change after creation (CMD-UpdateFood has neither), so the guards stay.
@@ -174,8 +174,8 @@ export function foodCommands(deps: FoodDeps) {
      * used by a recipe cannot be deleted) is checked here once recipes exist in the write model.
      */
     deleteFood: (env: CommandEnvelope, body: FoodRef): Promise<CommandOutput> => {
-      assertAdult(env.actor, body.familyId);
       return run(deps, env, async () => {
+        await adultMember(deps, env.actor, body.familyId);
         const found = await loadFood(deps, body);
         return {
           deletes: [
@@ -192,8 +192,8 @@ export function foodCommands(deps: FoodDeps) {
 
     /** CMD-AddFoodMeasure. */
     addFoodMeasure: (env: CommandEnvelope, body: AddFoodMeasureBody): Promise<CommandOutput> => {
-      assertAdult(env.actor, body.familyId);
       return run(deps, env, async () => {
+        await adultMember(deps, env.actor, body.familyId);
         const found = await loadFood(deps, body);
         const food = addMeasure(found.data, body.measure, deps.clock.now(), nextId);
         return { puts: [put(food, found.version)], events: [changed(deps, food, 'FoodUpdated')], aggregateId: food.foodId };
@@ -202,8 +202,8 @@ export function foodCommands(deps: FoodDeps) {
 
     /** CMD-SetFoodAllergens. */
     setFoodAllergens: (env: CommandEnvelope, body: SetFoodAllergensBody): Promise<CommandOutput> => {
-      assertAdult(env.actor, body.familyId);
       return run(deps, env, async () => {
+        await adultMember(deps, env.actor, body.familyId);
         const found = await loadFood(deps, body);
         const food = setAllergens(found.data, body.allergens, body.notForDiets, deps.clock.now());
         return { puts: [put(food, found.version)], events: [changed(deps, food, 'FoodUpdated')], aggregateId: food.foodId };

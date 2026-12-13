@@ -1,0 +1,90 @@
+import type { CloudEvent } from '@mfp/contracts';
+import { describe, expect, it } from 'vitest';
+import { MemoryReadModel, MemoryWriteModelSource } from '../src/adapters/outbound/memory/memory-read-model.ts';
+import { createProjector } from '../src/application/projector.ts';
+import { entry } from './diary-helpers.ts';
+import { FAMILY, MEMBERS } from './helpers.ts';
+
+const setup = () => {
+  const views = new MemoryReadModel();
+  const source = new MemoryWriteModelSource();
+  return { views, source, project: createProjector(source, views) };
+};
+
+const event = (type: string, data: object, time = '2026-12-08T12:00:00.000Z', id = 'EVT'): CloudEvent => ({
+  specversion: '1.0',
+  id,
+  source: 'test',
+  type,
+  time,
+  datacontenttype: 'application/json',
+  subject: 'x',
+  familyid: FAMILY,
+  aggregateid: 'x',
+  correlationid: 'c',
+  actortype: 'user',
+  data,
+});
+
+describe('projector: a member\'s data mirrors the write table', () => {
+  it('copies the day on DiaryEntriesLogged and leaves a tombstone for a removed entry', async () => {
+    const { views, source, project } = setup();
+    const a = entry({ entryId: 'A' });
+    const b = entry({ entryId: 'B' });
+    for (const e of [a, b]) source.putRecord({ familyId: FAMILY, kind: 'entry', id: `${e.memberId}#${e.date}#${e.entryId}`, version: 1, data: e });
+    const logged = event('mfp.nutrition.DiaryEntriesLogged.v1', { memberId: MEMBERS.marina, date: a.date, meal: 'breakfast', entryIds: ['A', 'B'] });
+    expect(await project(logged)).toBe('applied');
+    expect(await views.listRecords(FAMILY, 'entry', `${MEMBERS.marina}#`)).toHaveLength(2);
+    // Redelivery changes nothing.
+    expect(await project(logged)).toBe('skipped');
+
+    source.removeRecord(FAMILY, 'entry', `${MEMBERS.marina}#${a.date}#A`);
+    await project(event('mfp.nutrition.DiaryEntryDeleted.v1', { memberId: MEMBERS.marina, date: a.date, entryId: 'A' }));
+    expect((await views.listRecords<{ entryId: string }>(FAMILY, 'entry', `${MEMBERS.marina}#`)).map((e) => e.entryId)).toEqual(['B']);
+    // A late copy of the removed version does not bring it back.
+    await views.putRecordIfNewer({ familyId: FAMILY, kind: 'entry', id: `${MEMBERS.marina}#${a.date}#A`, version: 1, data: a });
+    expect(await views.listRecords(FAMILY, 'entry', `${MEMBERS.marina}#`)).toHaveLength(1);
+  });
+
+  it('targets: a newer version wins and an old copy never regresses it', async () => {
+    const { views, source, project } = setup();
+    source.putRecord({ familyId: FAMILY, kind: 'targets', id: MEMBERS.marina, version: 2, data: { memberId: MEMBERS.marina, targets: null } });
+    await project(event('mfp.nutrition.MacroTargetsDeleted.v1', { memberId: MEMBERS.marina }));
+    expect(await views.putRecordIfNewer({ familyId: FAMILY, kind: 'targets', id: MEMBERS.marina, version: 1, data: { targets: { proteinG: 1 } } })).toBe('skipped');
+    expect(await views.getRecord(FAMILY, 'targets', MEMBERS.marina)).toEqual({ memberId: MEMBERS.marina, targets: null });
+  });
+
+  it('ignores events of other services and nutrition events without a member', async () => {
+    const { project } = setup();
+    expect(await project(event('mfp.health.WorkoutCreated.v1', { workoutId: 'W' }))).toBe('ignored');
+    expect(await project(event('mfp.nutrition.MacroTargetsSet.v1', {}))).toBe('ignored');
+  });
+});
+
+describe('projector: family directory from the identity events (DEC-070 item 5)', () => {
+  it('builds the directory and follows role, account and removal', async () => {
+    const { views, project } = setup();
+    await project(event('mfp.family.MemberJoined.v1', { memberId: 'M1', kind: 'adult', role: 'admin', userId: 'U1' }, '2026-12-01T10:00:00.000Z', 'E1'));
+    await project(event('mfp.family.MemberJoined.v1', { memberId: 'M2', kind: 'dependent' }, '2026-12-01T11:00:00.000Z', 'E2'));
+    await project(event('mfp.family.AccountLinkedToMember.v1', { memberId: 'M2', userId: 'U2' }, '2026-12-02T10:00:00.000Z', 'E3'));
+    await project(event('mfp.family.DependentConvertedToAdult.v1', { memberId: 'M2' }, '2026-12-03T10:00:00.000Z', 'E4'));
+    const members = (await views.getDirectory(FAMILY))?.directory.members;
+    expect(members).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ memberId: 'M1', kind: 'adult', role: 'admin', userId: 'U1', status: 'active' }),
+        expect.objectContaining({ memberId: 'M2', kind: 'adult', role: 'member', userId: 'U2', status: 'active' }),
+      ]),
+    );
+    await project(event('mfp.family.MemberRemoved.v1', { memberId: 'M2' }, '2026-12-04T10:00:00.000Z', 'E5'));
+    expect((await views.getDirectory(FAMILY))?.directory.members.find((m) => m.memberId === 'M2')).toMatchObject({ status: 'removed', userId: null });
+  });
+
+  it('an old event delivered late does not undo a newer one, and a removal before the join keeps the member out', async () => {
+    const { views, project } = setup();
+    await project(event('mfp.family.MemberRemoved.v1', { memberId: 'M3', kind: 'adult' }, '2026-12-05T10:00:00.000Z', 'E1'));
+    expect(await project(event('mfp.family.MemberJoined.v1', { memberId: 'M3', kind: 'adult', userId: 'U3' }, '2026-12-01T10:00:00.000Z', 'E0'))).toBe('ignored');
+    expect((await views.getDirectory(FAMILY))?.directory.members).toEqual([expect.objectContaining({ memberId: 'M3', status: 'removed' })]);
+    await project(event('mfp.family.FamilyDeleted.v1', {}, '2026-12-06T10:00:00.000Z', 'E9'));
+    expect(await views.getDirectory(FAMILY)).toBeUndefined();
+  });
+});

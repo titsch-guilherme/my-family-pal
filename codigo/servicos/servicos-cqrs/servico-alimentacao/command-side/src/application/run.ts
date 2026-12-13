@@ -1,6 +1,7 @@
 import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
-import { assertFamilyMember } from '@mfp/service-kit/authz';
 import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
+import { actingMember, assertAdult as assertAdultMember, assertMemberAccess } from '../domain/access.ts';
+import type { DirectoryMember, FamilyDirectory, MemberDirectory } from '../ports/directory.ts';
 import type { DomainEvent } from '../domain/events.ts';
 import { ConcurrentUpdateError, type Clock, type Delete, type IdGenerator, type Put, type WriteStore } from '../ports/write-store.ts';
 
@@ -16,6 +17,8 @@ export interface RunDeps {
   readonly store: WriteStore;
   readonly clock: Clock;
   readonly ids: IdGenerator;
+  /** The service's own projection of the family (DEC-070 item 5): the authority on who is a member and of which kind. */
+  readonly directory: MemberDirectory;
 }
 
 /** What a use case decides from fresh state: records to write or delete, events and the result. */
@@ -29,15 +32,33 @@ export interface Plan {
 
 const MAX_ATTEMPTS = 3;
 
-/**
- * Adult of the family (RN-ALI-ALIMENTO-002 and the module's permission table): the claims say the family and
- * the role; a dependent never changes the shared catalogs. The assistant acts with the user's capabilities.
- */
-export function assertAdult(actor: Actor, familyId: string): void {
+const assertPerson = (actor: Actor) => {
   if (actor.type !== 'user' && actor.type !== 'assistant') throw new ForbiddenError('Only a family member can do this.', 'user-required');
-  if (assertFamilyMember(actor, familyId) === 'dependent') {
-    throw new ForbiddenError('Only an adult of the family can do this.', 'adult-required');
-  }
+};
+
+/**
+ * Adult of the family (RN-ALI-ALIMENTO-002 and the module's permission table), decided on the service's projection of
+ * the family: a removed member or one who became a dependent loses access at once, not when the token expires. The
+ * assistant acts with the user's capabilities.
+ */
+export async function adultMember(deps: RunDeps, actor: Actor, familyId: string): Promise<DirectoryMember> {
+  assertPerson(actor);
+  const member = actingMember(await deps.directory.get(familyId), actor.userId);
+  assertAdultMember(member);
+  return member;
+}
+
+/** Acting member and target member for a member's own data (diary, targets, restrictions, favorites). */
+export async function memberAccess(
+  deps: RunDeps,
+  actor: Actor,
+  familyId: string,
+  targetMemberId: string,
+): Promise<{ readonly actor: DirectoryMember; readonly target: DirectoryMember; readonly directory: FamilyDirectory }> {
+  assertPerson(actor);
+  const directory = await deps.directory.get(familyId);
+  const acting = actingMember(directory, actor.userId);
+  return { actor: acting, target: assertMemberAccess(directory as FamilyDirectory, acting, targetMemberId), directory: directory as FamilyDirectory };
 }
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BOLO, FAMILY, PEOPLE, makeHarness } from './helpers.ts';
+import { BOLO, FAMILY, MEMBERS, PEOPLE, makeHarness } from './helpers.ts';
 
 describe('RF-ALI-ALIMENTO-005 Cadastrar alimento próprio', () => {
   it('[RF-ALI-ALIMENTO-005] C01 Cadastro válido', async () => {
@@ -11,7 +11,7 @@ describe('RF-ALI-ALIMENTO-005 Cadastrar alimento próprio', () => {
       per100: { kcal: 259, proteinG: 8, carbsG: 50, fatG: 3 },
       fromBaseFoodId: null,
       verified: false,
-      createdBy: PEOPLE.marina.userId,
+      createdBy: MEMBERS.marina,
       version: 1,
     });
   });

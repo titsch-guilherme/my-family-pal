@@ -1,22 +1,27 @@
 import baseSeed from '../../../seed/base-catalog.json' with { type: 'json' };
 import { createProjector, type Projector } from '../application/projector.ts';
-import { createQueryHandlers, type QueryHandlers } from '../application/queries.ts';
+import { createMemberQueries, type Clock } from '../application/member-queries.ts';
+import { createQueryHandlers } from '../application/queries.ts';
 import { MemoryBaseCatalog, MemoryReadModel, MemoryWriteModelSource } from '../adapters/outbound/memory/memory-read-model.ts';
 import type { BaseFoodView } from '../domain/food-view.ts';
-import type { BaseCatalogSource, FoodReadModel, WriteModelSource } from '../ports/read-model.ts';
+import type { BaseCatalogSource, ReadModel, WriteModelSource } from '../ports/read-model.ts';
 import type { Config } from './config.ts';
 
 export interface Container {
   readonly config: Config;
   readonly handlers: QueryHandlers;
+  readonly views: ReadModel;
   readonly project: Projector;
 }
 
 export interface Overrides {
-  readonly views?: FoodReadModel;
+  readonly views?: ReadModel;
   readonly source?: WriteModelSource;
   readonly baseCatalog?: BaseCatalogSource;
+  readonly clock?: Clock;
 }
+
+export type QueryHandlers = ReturnType<typeof createQueryHandlers> & ReturnType<typeof createMemberQueries>;
 
 /** Synthetic base catalog of the local environment and the tests (seed/base-catalog.json). */
 export const seedBaseFoods = (): BaseFoodView[] => baseSeed.items as unknown as BaseFoodView[];
@@ -42,5 +47,11 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
       baseCatalog ??= new MemoryBaseCatalog(seedBaseFoods());
     }
   }
-  return { config, handlers: createQueryHandlers(views, baseCatalog), project: createProjector(source, views) };
+  const clock = overrides.clock ?? { now: () => new Date() };
+  return {
+    config,
+    views,
+    handlers: { ...createQueryHandlers(views, baseCatalog), ...createMemberQueries(views, baseCatalog, clock) },
+    project: createProjector(source, views),
+  };
 };

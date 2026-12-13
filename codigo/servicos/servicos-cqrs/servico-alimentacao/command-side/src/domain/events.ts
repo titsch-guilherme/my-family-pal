@@ -7,7 +7,23 @@
  * `food` is an aggregate; `guard` is a uniqueness marker written in the same transaction as the record it protects
  * (`barcode:<code>`, `base:<baseFoodId>`), so two concurrent commands cannot both pass a list-then-put check.
  */
-export type RecordKind = 'food' | 'guard';
+export type RecordKind =
+  | 'food'
+  | 'guard'
+  /** Diary entry, id `<memberId>#<date>#<entryId>` (a member's day is a prefix). */
+  | 'entry'
+  /** Pointer `entryId` -> member and day, for the commands that only carry the entry id. */
+  | 'entryref'
+  /** Current macro target of a member, id `<memberId>`. */
+  | 'targets'
+  /** One version of the target history, id `<memberId>#<changedAt>#<eventId>`. */
+  | 'targetsversion'
+  /** Diet and allergies of a member, id `<memberId>`. */
+  | 'restrictions'
+  /** Favorite of a member, id `<memberId>#<itemKind>#<itemId>`. */
+  | 'favorite'
+  | 'recipe'
+  | 'menu';
 
 export interface DomainEvent {
   /** Contract name, e.g. `FoodCreated` (`mfp.nutrition.FoodCreated.v1`). */

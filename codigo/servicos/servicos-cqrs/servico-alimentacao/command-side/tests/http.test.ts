@@ -11,7 +11,7 @@ describe('commands over HTTP', () => {
   it('an idempotent retry duplicates neither state nor event', async () => {
     const { app, store } = await makeHarness();
     const post = () =>
-      app.inject({ method: 'POST', url: commandUrl('CreateFood'), headers: { 'x-dev-actor': devActor(), [Headers.idempotencyKey]: KEY }, payload: BOLO });
+      app.inject({ method: 'POST', url: commandUrl('CreateFood'), headers: { 'x-dev-actor': devActor(PEOPLE.guilherme.userId), [Headers.idempotencyKey]: KEY }, payload: BOLO });
     const a = await post();
     const b = await post();
     expect(a.statusCode).toBe(200);

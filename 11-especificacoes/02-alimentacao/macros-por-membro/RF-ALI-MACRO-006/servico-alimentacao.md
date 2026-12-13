@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-MACRO-006-servico-alimentacao
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-MACRO-006
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 7a11d096de62b811
-atualizado: 2026-12-12
+base: 84b99ae8f0c68723
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-MACRO-006 · servico-alimentacao — Adulto vê e edita a meta de outro adulto (sem delegação)
@@ -80,7 +80,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-ALI-MACRO-006` | `7b24e4fd8797ad36` |
 | Cenário | `Adulto edita a meta de outro adulto` | `ece1e932ea4ed3b1` |
 | RN | `RN-ALI-MACRO-007` | `a2bf36e48c437cf4` |
-| Contrato | `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` | `b4d8d4a6db6bbc96` |
+| Contrato | `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` | `b1c6ed0f0d3cc5ba` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -94,3 +94,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
+| 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` (b4d8d4a6→b1c6ed0f) |
+| 2026-12-13 | status a atualizar → em implementação | thread Implementar módulo de alimentação |

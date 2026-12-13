@@ -1,6 +1,7 @@
 import type { CloudEvent } from '@mfp/contracts';
 import { MemoryReadModel, MemoryWriteModelSource } from '../src/adapters/outbound/memory/memory-read-model.ts';
 import type { FamilyFoodView } from '../src/domain/food-view.ts';
+import type { DirectoryMember, FamilyDirectory } from '../src/domain/members.ts';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
 import { createContainer } from '../src/main/container.ts';
@@ -73,11 +74,36 @@ export const queryUrl = (name: string, params: Record<string, string>) =>
   `/api/${SERVICE_SLUG}/v${API_MAJOR}/queries/${name}?${new URLSearchParams(params).toString()}`;
 
 /** Query app over memory adapters with the synthetic base catalog; `seed` puts family foods in the read model. */
+/** Members of the example family as the directory keeps them (projection of the identity events). */
+export const MEMBERS = { guilherme: 'M-GUILHERME', marina: 'M-MARINA', lia: 'M-LIA', theo: 'M-THEO' } as const;
+
+const member = (memberId: string, kind: 'adult' | 'dependent', role: 'admin' | 'member' | null, userId: string | null): DirectoryMember => ({
+  memberId,
+  kind,
+  role,
+  userId,
+  status: 'active',
+  updatedAt: '2026-12-01T00:00:00.000Z',
+});
+
+export const exampleDirectory = (): FamilyDirectory => ({
+  familyId: FAMILY,
+  members: [
+    member(MEMBERS.guilherme, 'adult', 'admin', PEOPLE.guilherme.userId),
+    member(MEMBERS.marina, 'adult', 'member', PEOPLE.marina.userId),
+    member(MEMBERS.lia, 'dependent', null, PEOPLE.lia.userId),
+    member(MEMBERS.theo, 'dependent', null, null),
+  ],
+});
+
+export const NOW = new Date('2026-12-08T12:00:00.000Z');
+
 export const makeHarness = async (seed: FamilyFoodView[] = []) => {
   const views = new MemoryReadModel();
   const source = new MemoryWriteModelSource();
   for (const f of seed) await views.putFamilyFoodIfNewer(f);
-  const container = await createContainer(testConfig, { views, source });
+  await views.putDirectory(exampleDirectory(), undefined);
+  const container = await createContainer(testConfig, { views, source, clock: { now: () => new Date(NOW) } });
   const app = buildApp(container);
   const get = async <T = Record<string, unknown>>(who: Person, name: string, params: Record<string, string>) => {
     const res = await app.inject({

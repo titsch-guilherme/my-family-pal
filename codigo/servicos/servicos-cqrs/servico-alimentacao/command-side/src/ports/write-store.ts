@@ -46,7 +46,8 @@ export interface Commit {
  */
 export interface WriteStore {
   get<T>(familyId: string, kind: RecordKind, id: string): Promise<StoredRecord<T> | undefined>;
-  list<T>(familyId: string, kind: RecordKind): Promise<ReadonlyArray<StoredRecord<T>>>;
+  /** Records of a kind; with `idPrefix`, only the ids that start with it (a member's day, a member's favorites). */
+  list<T>(familyId: string, kind: RecordKind, idPrefix?: string): Promise<ReadonlyArray<StoredRecord<T>>>;
   /**
    * @throws DuplicateRequestError if the Idempotency-Key was written by another request.
    * @throws ConcurrentUpdateError if a record changed since it was read.

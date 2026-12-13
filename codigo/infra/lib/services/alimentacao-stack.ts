@@ -36,6 +36,8 @@ export interface AlimentacaoStackProps extends StackProps {
 
 const SLUG = 'nutrition';
 const SOURCE = `mfp/servico-${SERVICE}`;
+/** Identity events: the projector keeps the family directory the service authorizes on (DEC-070 item 5). */
+const IDENTITY_SOURCE = 'mfp/servico-identidade-familia';
 
 export class AlimentacaoStack extends Stack {
   constructor(scope: Construct, id: string, config: EnvConfig, props: AlimentacaoStackProps) {
@@ -73,9 +75,12 @@ export class AlimentacaoStack extends Stack {
     const pseudonym = { PSEUDONYM_SECRET: SecretValue.secretsManager(pseudonymSecretName(config.name)).unsafeUnwrap() };
     const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
       TABLE_NAME: props.writeTable.tableName,
+      // The family directory (`FAMILY#<id>`/`DIRECTORY`) the projector keeps in the read table, read with ConsistentRead.
+      READ_TABLE_NAME: props.readTable.tableName,
       ...pseudonym,
     });
     props.writeTable.grantReadWriteData(command);
+    props.readTable.grantReadData(command);
 
     // Query side: reads its projections and the base catalog, which lives in the write table (`CATALOG#base`).
     const query = fn('Query', serviceDist(SERVICE, 'query-side', 'query-api'), 'index.handler', {
@@ -113,7 +118,7 @@ export class AlimentacaoStack extends Stack {
     const projectorRule = new events.Rule(this, 'NutritionEvents', {
       ruleName: `${prefix}-projector`,
       eventBus: props.bus,
-      eventPattern: { source: [SOURCE], detailType: [{ prefix: `mfp.${SLUG}.` }] as unknown as string[] },
+      eventPattern: { source: [SOURCE, IDENTITY_SOURCE], detailType: [{ prefix: `mfp.${SLUG}.` }, { prefix: 'mfp.family.' }] as unknown as string[] },
       targets: [new targets.SqsQueue(queue)],
     });
 

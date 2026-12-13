@@ -1,3 +1,11 @@
+import CopyDiaryMeal from '@mfp/contracts/nutrition/commands/CopyDiaryMeal.v1.json' with { type: 'json' };
+import DeleteDiaryEntry from '@mfp/contracts/nutrition/commands/DeleteDiaryEntry.v1.json' with { type: 'json' };
+import DeleteMemberMacroTargets from '@mfp/contracts/nutrition/commands/DeleteMemberMacroTargets.v1.json' with { type: 'json' };
+import LogFood from '@mfp/contracts/nutrition/commands/LogFood.v1.json' with { type: 'json' };
+import SetDietaryRestrictions from '@mfp/contracts/nutrition/commands/SetDietaryRestrictions.v1.json' with { type: 'json' };
+import SetFavoriteItem from '@mfp/contracts/nutrition/commands/SetFavoriteItem.v1.json' with { type: 'json' };
+import SetMemberMacroTargets from '@mfp/contracts/nutrition/commands/SetMemberMacroTargets.v1.json' with { type: 'json' };
+import UpdateDiaryEntry from '@mfp/contracts/nutrition/commands/UpdateDiaryEntry.v1.json' with { type: 'json' };
 import AddFoodMeasure from '@mfp/contracts/nutrition/commands/AddFoodMeasure.v1.json' with { type: 'json' };
 import AddFoodToFamilyCatalog from '@mfp/contracts/nutrition/commands/AddFoodToFamilyCatalog.v1.json' with { type: 'json' };
 import CreateFood from '@mfp/contracts/nutrition/commands/CreateFood.v1.json' with { type: 'json' };
@@ -14,11 +22,13 @@ import type {
   SetFoodAllergensBody,
   UpdateFoodBody,
 } from '../../../application/food-commands.ts';
+import type { CopyDiaryMealBody, DiaryCommands, EntryRef, LogFoodBody, SetFavoriteItemBody, UpdateDiaryEntryBody } from '../../../application/diary-commands.ts';
+import type { MemberCommands, MemberRef, SetDietaryRestrictionsBody, SetMemberMacroTargetsBody } from '../../../application/member-commands.ts';
 import type { CommandEnvelope } from '../../../application/run.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 import { routeSchema } from './contract-schema.ts';
 
-export type CommandHandlers = FoodCommands;
+export type CommandHandlers = FoodCommands & DiaryCommands & MemberCommands;
 
 const envelope = ({ actor, ctx, idempotency }: CommandContext<unknown>): CommandEnvelope => ({
   actor,
@@ -44,4 +54,12 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<FoodRef>('DeleteFood', DeleteFood, handlers.deleteFood);
   command<AddFoodMeasureBody>('AddFoodMeasure', AddFoodMeasure, handlers.addFoodMeasure);
   command<SetFoodAllergensBody>('SetFoodAllergens', SetFoodAllergens, handlers.setFoodAllergens);
+  command<LogFoodBody>('LogFood', LogFood, handlers.logFood);
+  command<UpdateDiaryEntryBody>('UpdateDiaryEntry', UpdateDiaryEntry, handlers.updateDiaryEntry);
+  command<EntryRef>('DeleteDiaryEntry', DeleteDiaryEntry, handlers.deleteDiaryEntry);
+  command<CopyDiaryMealBody>('CopyDiaryMeal', CopyDiaryMeal, handlers.copyDiaryMeal);
+  command<SetFavoriteItemBody>('SetFavoriteItem', SetFavoriteItem, handlers.setFavoriteItem);
+  command<SetMemberMacroTargetsBody>('SetMemberMacroTargets', SetMemberMacroTargets, handlers.setMemberMacroTargets);
+  command<MemberRef>('DeleteMemberMacroTargets', DeleteMemberMacroTargets, handlers.deleteMemberMacroTargets);
+  command<SetDietaryRestrictionsBody>('SetDietaryRestrictions', SetDietaryRestrictions, handlers.setDietaryRestrictions);
 };

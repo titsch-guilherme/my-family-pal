@@ -14,8 +14,8 @@ export class MemoryWriteStore implements WriteStore {
     return Promise.resolve(structuredClone(this.records.get(key(familyId, kind, id))) as StoredRecord<T> | undefined);
   }
 
-  list<T>(familyId: string, kind: RecordKind): Promise<ReadonlyArray<StoredRecord<T>>> {
-    const prefix = `${familyId}#${kind}#`;
+  list<T>(familyId: string, kind: RecordKind, idPrefix = ''): Promise<ReadonlyArray<StoredRecord<T>>> {
+    const prefix = `${familyId}#${kind}#${idPrefix}`;
     return Promise.resolve([...this.records.entries()].filter(([k]) => k.startsWith(prefix)).map(([, r]) => structuredClone(r) as StoredRecord<T>));
   }
 

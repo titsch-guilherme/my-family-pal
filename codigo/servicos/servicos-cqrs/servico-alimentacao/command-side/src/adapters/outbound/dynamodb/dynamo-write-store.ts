@@ -53,7 +53,7 @@ export class DynamoWriteStore implements WriteStore {
     return out?.Item ? toRecord<T>(out.Item) : undefined;
   }
 
-  async list<T>(familyId: string, kind: RecordKind): Promise<ReadonlyArray<StoredRecord<T>>> {
+  async list<T>(familyId: string, kind: RecordKind, idPrefix = ''): Promise<ReadonlyArray<StoredRecord<T>>> {
     const items: Item[] = [];
     let start: Record<string, unknown> | undefined;
     do {
@@ -61,7 +61,7 @@ export class DynamoWriteStore implements WriteStore {
         new QueryCommand({
           TableName: this.#table,
           KeyConditionExpression: 'PK = :pk AND begins_with(SK, :sk)',
-          ExpressionAttributeValues: { ':pk': `FAMILY#${familyId}`, ':sk': `${kind.toUpperCase()}#` },
+          ExpressionAttributeValues: { ':pk': `FAMILY#${familyId}`, ':sk': `${kind.toUpperCase()}#${idPrefix}` },
           ConsistentRead: true,
           ...(start ? { ExclusiveStartKey: start } : {}),
         }),

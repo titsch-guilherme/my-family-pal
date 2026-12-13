@@ -13,7 +13,10 @@
       "slug": "nutrition",
       "commandPort": 4120,
       "queryPort": 4121,
-      "subscriptions": [{ "eventTypePrefix": "mfp.nutrition.", "consumer": "servico-alimentacao" }]
+      "subscriptions": [
+        { "eventTypePrefix": "mfp.nutrition.", "consumer": "servico-alimentacao" },
+        { "eventTypePrefix": "mfp.family.", "consumer": "servico-alimentacao" }
+      ]
     }
   ]
 }
