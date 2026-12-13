@@ -1,0 +1,19 @@
+# Local signing with a free Apple ID (Personal Team), to run the Dev variant on the developer's own Mac ("My Mac
+# (Designed for iPad)") or iPhone. Included only when scripts/generate-project.sh gets MFP_DEVELOPMENT_TEAM; CI and
+# the regular builds never see it. A Personal Team rejects the Associated Domains capability, so the app target signed
+# here has no entitlements and invite links open the browser instead of the app. Runbook:
+# 07-devops/ci-cd/app-ios-no-mac-com-apple-id-gratuito.md (DEC-200).
+targets:
+  MyFamilyPal:
+    entitlements:
+      path: MyFamilyPal/MyFamilyPal.entitlements
+      properties:REPLACE: {}
+    settings:
+      base:
+        DEVELOPMENT_TEAM: ${MFP_DEVELOPMENT_TEAM}
+        CODE_SIGN_STYLE: Automatic
+  MyFamilyPalWidgets:
+    settings:
+      base:
+        DEVELOPMENT_TEAM: ${MFP_DEVELOPMENT_TEAM}
+        CODE_SIGN_STYLE: Automatic
