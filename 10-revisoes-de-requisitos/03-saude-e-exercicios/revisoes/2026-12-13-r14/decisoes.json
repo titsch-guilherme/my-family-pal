@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-13-r14",
+  "gerado_em": "2026-12-13T08:23:30",
+  "exportado_em": "2026-12-13T13:54:33.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Aplicar DIV-012 e DIV-015\": \"Aprovado\" (2026-12-13 13:54 UTC), em resposta às rodadas r12 do 01 e r14 do 03. Arquivo montado a partir de itens.json porque a aprovação veio por mensagem.",
+  "itens": {
+    "RF:RF-SAU-PROGRESSO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "66e641056a0f013e",
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-006",
+      "titulo": "Registrar progresso de um dependente e do próprio dependente com conta"
+    }
+  }
+}

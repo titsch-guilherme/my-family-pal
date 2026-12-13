@@ -90,6 +90,6 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 41 | RF-SAU-PROGRESSO-003 | Editar registro | [spec](../progresso/RF-SAU-PROGRESSO-003/app-ios.md) | implementada | pronta |  |
 | 42 | RF-SAU-PROGRESSO-004 | Excluir registro | [spec](../progresso/RF-SAU-PROGRESSO-004/app-ios.md) | implementada | pronta |  |
 | 43 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | [spec](../progresso/RF-SAU-PROGRESSO-005/app-ios.md) | implementada | pronta |  |
-| 44 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | [spec](../progresso/RF-SAU-PROGRESSO-006/app-ios.md) | a atualizar | bloqueada |  |
+| 44 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | [spec](../progresso/RF-SAU-PROGRESSO-006/app-ios.md) | a atualizar | pronta |  |
 | 45 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/app-ios.md) | a fazer | pronta |  |
 | 46 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | [spec](../progresso/RF-SAU-PROGRESSO-008/app-ios.md) | a fazer | pronta |  |

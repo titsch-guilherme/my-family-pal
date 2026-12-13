@@ -3,10 +3,10 @@
   "titulo": "01-identidade-e-familia",
   "sigla": "IDF",
   "data": "2026-12-13",
-  "gerado_em": "2026-12-13T08:38:09",
+  "gerado_em": "2026-12-13T08:57:05",
   "total_rf": 44,
-  "prontos": 43,
-  "percentual": 97.7,
+  "prontos": 44,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-IDF-AUTH-001",
@@ -1610,8 +1610,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-08-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1712,9 +1712,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-IDF-MEMBRO-004",
@@ -5377,19 +5377,7 @@
       "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "RF:RF-IDF-MEMBRO-003",
-      "tipo": "RF",
-      "rotulo": "RF-IDF-MEMBRO-003 — Autonomia total do responsável sobre os dados do dependente",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-IDF-MEMBRO-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -5409,12 +5397,11 @@
     },
     "RF": {
       "total": 44,
-      "aprovado": 43,
-      "em_revisao": 1,
+      "aprovado": 44,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 43,
-      "invalidado": 1
+      "rev_aprovado": 44
     },
     "CAP": {
       "total": 4,
@@ -5466,9 +5453,7 @@
       "rev_aprovado": 11
     }
   },
-  "falhas_por_check": {
-    "Requisito aprovado": 1
-  },
+  "falhas_por_check": {},
   "pqs_abertas": [],
   "adiadas": [
     {
@@ -5496,15 +5481,6 @@
   "avisos": [],
   "revisao_adiada": false,
   "alterados_desde_decisao": [
-    {
-      "chave": "RF:RF-IDF-MEMBRO-003",
-      "tipo": "RF",
-      "id": "RF-IDF-MEMBRO-003",
-      "titulo": "Autonomia total do responsável sobre os dados do dependente",
-      "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "invalida_aprovacao": true
-    },
     {
       "chave": "ART:catalogo-de-textos",
       "tipo": "ART",
@@ -5538,6 +5514,13 @@
       "id": "identidade-e-familia/Dependente",
       "rf": "RF-IDF-MEMBRO-001",
       "motivo": "RF aprovado em 2026-12-12-r11, depois da tela (2026-12-08-r02)"
+    },
+    {
+      "chave": "TELA:identidade-e-familia/Dependente",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Dependente",
+      "rf": "RF-IDF-MEMBRO-003",
+      "motivo": "RF aprovado em 2026-12-13-r12, depois da tela (2026-12-08-r02)"
     },
     {
       "chave": "TELA:identidade-e-familia/FamiliaAdaptativa",
@@ -5595,6 +5578,7 @@
     "CAP:autenticacao-google": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-MEMBRO-001": "aprovado na rodada 2026-12-12-r11",
     "RF:RF-IDF-MEMBRO-002": "aprovado na rodada 2026-12-08-r02",
+    "RF:RF-IDF-MEMBRO-003": "aprovado na rodada 2026-12-13-r12",
     "RF:RF-IDF-MEMBRO-004": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-MEMBRO-005": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-MEMBRO-006": "aprovado na rodada 2026-12-08-r02",

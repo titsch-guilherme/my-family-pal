@@ -34,7 +34,7 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 | 13 | RF-IDF-FAMILIA-008 | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-008/servico-identidade-familia.md) | implementada | pronta |  |
 | 14 | RF-IDF-MEMBRO-001 | Adicionar dependente (com aviso ao marcar "dependente", proposto) | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-001/servico-identidade-familia.md) | a atualizar | pronta |  |
 | 15 | RF-IDF-MEMBRO-002 | Perfil do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-002/servico-identidade-familia.md) | implementada | pronta |  |
-| 16 | RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-003/servico-identidade-familia.md) | a atualizar | bloqueada |  |
+| 16 | RF-IDF-MEMBRO-003 | Autonomia total do responsável sobre os dados do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-003/servico-identidade-familia.md) | a atualizar | pronta |  |
 | 17 | RF-IDF-MEMBRO-004 | Conta Google opcional do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-004/servico-identidade-familia.md) | implementada | pronta |  |
 | 18 | RF-IDF-MEMBRO-005 | Uso do app pelo dependente com conta vinculada | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-005/servico-identidade-familia.md) | implementada | pronta |  |
 | 19 | RF-IDF-MEMBRO-006 | Desvincular conta Google do dependente | [spec](../cadastro-de-membros/RF-IDF-MEMBRO-006/servico-identidade-familia.md) | a atualizar | pronta |  |

@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 01-identidade-e-familia`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**145 specs** em 44 RFs, **144 prontas** para implementar (110 a atualizar, 35 implementada).
+**145 specs** em 44 RFs, **145 prontas** para implementar (110 a atualizar, 35 implementada).
 
 **Filas por componente:** [`servico-identidade-familia`](_por-componente/servico-identidade-familia.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · [`landing-page`](_por-componente/landing-page.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -39,7 +39,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-IDF-FAMILIA-008](gestao-de-familia/RF-IDF-FAMILIA-008/README.md) | Sair da família (item no perfil, ao lado de "Excluir conta", `RF-IDF-AUTH-010`) | [OK](gestao-de-familia/RF-IDF-FAMILIA-008/servico-identidade-familia.md) | [AT](gestao-de-familia/RF-IDF-FAMILIA-008/app-android.md) | [AT](gestao-de-familia/RF-IDF-FAMILIA-008/app-ios.md) | [AT](gestao-de-familia/RF-IDF-FAMILIA-008/web-app.md) |  |
 | [RF-IDF-MEMBRO-001](cadastro-de-membros/RF-IDF-MEMBRO-001/README.md) | Adicionar dependente (com aviso ao marcar "dependente", proposto) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-001/servico-identidade-familia.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-001/app-android.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-001/app-ios.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-001/web-app.md) |  |
 | [RF-IDF-MEMBRO-002](cadastro-de-membros/RF-IDF-MEMBRO-002/README.md) | Perfil do dependente | [OK](cadastro-de-membros/RF-IDF-MEMBRO-002/servico-identidade-familia.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-002/app-android.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-002/app-ios.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-002/web-app.md) |  |
-| [RF-IDF-MEMBRO-003](cadastro-de-membros/RF-IDF-MEMBRO-003/README.md) | Autonomia total do responsável sobre os dados do dependente | [AT ⛔](cadastro-de-membros/RF-IDF-MEMBRO-003/servico-identidade-familia.md) |  |  |  |  |
+| [RF-IDF-MEMBRO-003](cadastro-de-membros/RF-IDF-MEMBRO-003/README.md) | Autonomia total do responsável sobre os dados do dependente | [AT](cadastro-de-membros/RF-IDF-MEMBRO-003/servico-identidade-familia.md) |  |  |  |  |
 | [RF-IDF-MEMBRO-004](cadastro-de-membros/RF-IDF-MEMBRO-004/README.md) | Conta Google opcional do dependente | [OK](cadastro-de-membros/RF-IDF-MEMBRO-004/servico-identidade-familia.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-004/app-android.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-004/app-ios.md) |  |  |
 | [RF-IDF-MEMBRO-005](cadastro-de-membros/RF-IDF-MEMBRO-005/README.md) | Uso do app pelo dependente com conta vinculada | [OK](cadastro-de-membros/RF-IDF-MEMBRO-005/servico-identidade-familia.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-005/app-android.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-005/app-ios.md) |  |  |
 | [RF-IDF-MEMBRO-006](cadastro-de-membros/RF-IDF-MEMBRO-006/README.md) | Desvincular conta Google do dependente | [AT](cadastro-de-membros/RF-IDF-MEMBRO-006/servico-identidade-familia.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-006/app-android.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-006/app-ios.md) | [AT](cadastro-de-membros/RF-IDF-MEMBRO-006/web-app.md) |  |

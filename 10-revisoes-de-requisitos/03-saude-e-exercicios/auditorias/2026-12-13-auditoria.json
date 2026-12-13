@@ -3,10 +3,10 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-13",
-  "gerado_em": "2026-12-13T08:38:10",
+  "gerado_em": "2026-12-13T08:57:09",
   "total_rf": 47,
-  "prontos": 46,
-  "percentual": 97.9,
+  "prontos": 47,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-SAU-EXECUCAO-001",
@@ -3440,8 +3440,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "aprovado em 2026-12-09-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`)."
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -3542,9 +3542,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-SAU-PROGRESSO-007",
@@ -5743,19 +5743,7 @@
       "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "RF:RF-SAU-PROGRESSO-006",
-      "tipo": "RF",
-      "rotulo": "RF-SAU-PROGRESSO-006 — Registrar progresso de um dependente e do próprio dependente com conta",
-      "situacao": "alterado depois da aprovação",
-      "rfs": [
-        "RF-SAU-PROGRESSO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -5776,12 +5764,11 @@
     },
     "RF": {
       "total": 47,
-      "aprovado": 46,
-      "em_revisao": 1,
+      "aprovado": 47,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 46,
-      "invalidado": 1
+      "rev_aprovado": 47
     },
     "CAP": {
       "total": 5,
@@ -5833,9 +5820,7 @@
       "rev_aprovado": 8
     }
   },
-  "falhas_por_check": {
-    "Requisito aprovado": 1
-  },
+  "falhas_por_check": {},
   "pqs_abertas": [],
   "adiadas": [
     {
@@ -5882,15 +5867,6 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-09-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "RF:RF-SAU-PROGRESSO-006",
-      "tipo": "RF",
-      "id": "RF-SAU-PROGRESSO-006",
-      "titulo": "Registrar progresso de um dependente e do próprio dependente com conta",
-      "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "invalida_aprovacao": true
     },
     {
       "chave": "ART:catalogo-de-textos",
@@ -5969,6 +5945,7 @@
     "RF:RF-SAU-PROGRESSO-003": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-PROGRESSO-004": "aprovado na rodada 2026-12-09-r02",
     "RF:RF-SAU-PROGRESSO-005": "aprovado na rodada 2026-12-09-r02",
+    "RF:RF-SAU-PROGRESSO-006": "aprovado na rodada 2026-12-13-r14",
     "RF:RF-SAU-PROGRESSO-007": "aprovado na rodada 2026-12-10-r03",
     "RF:RF-SAU-PROGRESSO-008": "aprovado na rodada 2026-12-12-r13",
     "CAP:progresso": "aprovado na rodada 2026-12-12-r13",

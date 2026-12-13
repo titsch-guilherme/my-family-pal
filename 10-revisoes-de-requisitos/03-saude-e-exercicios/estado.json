@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-13T08:38:10",
+  "atualizado": "2026-12-13T08:57:09",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -1880,14 +1880,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b7454609ecf49e84"
+        },
+        {
+          "rodada": "2026-12-13-r14",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "66e641056a0f013e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-09-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-13-r14",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b7454609ecf49e84"
+      "hash": "66e641056a0f013e"
     },
     "CAP:progresso": {
       "tipo": "CAP",
@@ -3162,7 +3170,15 @@
       "rodada": "2026-12-13-r14",
       "gerada_em": "2026-12-13T08:23:30",
       "itens": 124,
-      "registrada_em": null
+      "registrada_em": "2026-12-13T08:55:08",
+      "revisor": "Guilherme",
+      "aprovados": 1,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T08:55:08",
+        "confirmado_por": "Guilherme, thread \"Aplicar DIV-012 e DIV-015\", 2026-12-13 13:54 UTC (\"Aprovado\")"
+      }
     }
   ],
   "auditorias": [
@@ -3248,16 +3264,16 @@
     },
     {
       "data": "2026-12-13",
-      "gerado_em": "2026-12-13T08:38:10",
+      "gerado_em": "2026-12-13T08:57:09",
       "total_rf": 47,
-      "prontos": 46,
-      "percentual": 97.9,
-      "bloqueios": 1,
+      "prontos": 47,
+      "percentual": 100.0,
+      "bloqueios": 0,
       "arquivo": "2026-12-13-auditoria.html",
       "aprovados": {
         "MOD": 1,
         "PQ": 6,
-        "RF": 46,
+        "RF": 47,
         "CAP": 5,
         "ART": 3,
         "TELA": 7,
