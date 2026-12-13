@@ -77,6 +77,17 @@ describe('DynamoDB repository (ADR-0020)', () => {
     expect(sent[2]?.input.TransactItems.map((i) => i.Delete?.Key.PK)).toEqual(['ENTRY#01JF8Y00000000000000000001', 'EMAIL#EH', 'TOKEN#CT', 'TOKEN#LT']);
   });
 
+  it('a new entry may take an address whose lookup outlived its expired entry (TTL deletes them apart)', async () => {
+    const sent: Array<{ input: { TransactItems: Array<{ Put?: { Item: Record<string, unknown>; ConditionExpression?: string; ExpressionAttributeValues?: Record<string, unknown> } }> } }> = [];
+    const repo = new DynamoWaitlistRepository({ send: (command) => (sent.push(command as never), Promise.resolve({})) }, 'table');
+    const { entry: pending, events } = entry();
+    await repo.save({ entry: pending, expectedVersion: null, events, meta: { correlationId: 'c', actorType: 'user' } });
+    const lookup = sent[0]?.input.TransactItems[1]?.Put;
+    expect(lookup?.Item.PK).toBe('EMAIL#EH');
+    expect(lookup?.ConditionExpression).toBe('attribute_not_exists(PK) OR entryId = :id OR expiresAt <= :now');
+    expect(lookup?.ExpressionAttributeValues?.[':now']).toBe(Math.floor(Date.parse(pending.requestedAt) / 1000));
+  });
+
   it('a token lookup that no longer matches its entry is ignored', async () => {
     const { entry: stored } = entry();
     const get = (key: { PK: string }) =>

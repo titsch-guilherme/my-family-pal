@@ -78,9 +78,14 @@ export class DynamoWaitlistRepository implements WaitlistRepository {
         Put: {
           TableName: table,
           Item: { ...emailKey(entry.emailHash), entity: 'EmailLookup', entryId: entry.entryId, ...ttl },
-          // A new entry must not take an address another live entry holds (two signups at the same time).
+          // A new entry must not take an address another live entry holds (two signups at the same time). An expired
+          // lookup does not count: the TTL deletes the entry and its lookup separately (up to days apart), and an
+          // orphan lookup left behind must not block the address from signing up again.
           ...(commit.expectedVersion === null
-            ? { ConditionExpression: 'attribute_not_exists(PK) OR entryId = :id', ExpressionAttributeValues: { ':id': entry.entryId } }
+            ? {
+                ConditionExpression: 'attribute_not_exists(PK) OR entryId = :id OR expiresAt <= :now',
+                ExpressionAttributeValues: { ':id': entry.entryId, ':now': seconds(entry.requestedAt) },
+              }
             : {}),
         },
       },
