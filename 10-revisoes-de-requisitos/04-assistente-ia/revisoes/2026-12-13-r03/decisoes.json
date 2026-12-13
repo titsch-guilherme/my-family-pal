@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-13-r03",
+  "gerado_em": "2026-12-13T09:32:25",
+  "exportado_em": "2026-12-13T14:34:23.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Decisão dada por mensagem na thread do projeto em 2026-12-13T14:34Z (cmsg_01BhvHafZXCXoX3zaoHyXggy39Pipak5gWzZEFzUbMHN69): \"Aprovado\". Arquivo montado pelo agente a partir da mensagem.",
+  "itens": {
+    "TELA:assistente-ia/Assistente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0bc9a1af310e1def",
+      "tipo": "TELA",
+      "id": "assistente-ia/Assistente",
+      "titulo": "Assistente"
+    },
+    "COMP:WorkoutCoach": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9185ee181e1e1f1e",
+      "tipo": "COMP",
+      "id": "WorkoutCoach",
+      "titulo": "WorkoutCoach"
+    }
+  }
+}

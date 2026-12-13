@@ -7,7 +7,7 @@ rf: RF-ALI-RECEITA-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: a202426bd47a45d7
+base: 1f937b9d7458ed3c
 atualizado: 2026-12-13
 ---
 
@@ -149,7 +149,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
-- **DEC-089** (2026-12-13): **Receitas da família no serviço e no web (módulo 02).** (1) Contrato, mudanças aditivas na v1: os ingredientes do `QRY-GetRecipe` ganham `measureId` (medida usada, para editar a receita) e `allergens` (do alimento, para o aviso citar o ingrediente); os itens do `QRY-SearchRecipes` ganham `meals`. (2) Os valores de… _(vigente; a confirmar com o responsável)_
+- **DEC-103** (2026-12-13): **Receitas da família no serviço e no web (módulo 02).** (1) Contrato, mudanças aditivas na v1: os ingredientes do `QRY-GetRecipe` ganham `measureId` (medida usada, para editar a receita) e `allergens` (do alimento, para o aviso citar o ingrediente); os itens do `QRY-SearchRecipes` ganham `meals`. (2) Os valores de… _(vigente; a confirmar com o responsável)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -194,7 +194,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Lista com filtro` | `c1999485dc7c8e6e` |
 | RN | `RN-ALI-RECEITA-001` | `8cb1187259ac99f1` |
 | RN | `RN-ALI-RECEITA-008` | `b1d633e6e50f8b91` |
-| Contrato | `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` | `30e7b7d91cbfb24e` |
+| Contrato | `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` | `c9e454dd76189e61` |
 | Tela | `alimentacao/Receitas` | `ad599d63540f9a21` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -233,3 +233,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (c4dcfe33→79685563); Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (79685563→30e7b7d9) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (30e7b7d9→c9e454dd) |

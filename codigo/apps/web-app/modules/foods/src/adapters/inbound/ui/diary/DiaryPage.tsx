@@ -41,7 +41,7 @@ const NextIcon = () => (
   </svg>
 );
 
-/** The entry as RF-ALI-DIARIO-008 "Desfazer" logs it again (values recomputed from the source, DEC-088). */
+/** The entry as RF-ALI-DIARIO-008 "Desfazer" logs it again (values recomputed from the source, DEC-102). */
 export function relogItem(e: DiaryEntry): LogItem | null {
   if (e.kind === 'quick') return { kind: 'quick', quickName: e.name, quick: e.values };
   if (!e.sourceId) return null;

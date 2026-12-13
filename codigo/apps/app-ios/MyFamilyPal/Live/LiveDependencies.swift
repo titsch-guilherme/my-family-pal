@@ -1,3 +1,4 @@
+import FirebaseCore
 import Foundation
 import MFPAuth
 import MFPConfig
@@ -20,6 +21,10 @@ extension AppDependencies {
     static let liveDestinations: [MFPNavigation.Tab] = [.home, .family]
 
     static func variant(bundle: Bundle = .main) -> AppDependencies {
+        // Firebase do ambiente (Crashlytics; ADR-0012, ADR-0057). O plist vem de Firebase/<Dev|Prod> no build.
+        if FirebaseApp.app() == nil, bundle.path(forResource: "GoogleService-Info", ofType: "plist") != nil {
+            FirebaseApp.configure()
+        }
         let config = AppConfig.fromBundle(bundle)
         let info = { (key: String) in (bundle.object(forInfoDictionaryKey: key) as? String) ?? "" }
         let session: any SessionProvider

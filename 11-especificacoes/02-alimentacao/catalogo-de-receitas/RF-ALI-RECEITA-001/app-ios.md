@@ -7,7 +7,7 @@ rf: RF-ALI-RECEITA-001
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: a202426bd47a45d7
+base: 1f937b9d7458ed3c
 atualizado: 2026-12-13
 ---
 
@@ -194,7 +194,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Lista com filtro` | `c1999485dc7c8e6e` |
 | RN | `RN-ALI-RECEITA-001` | `8cb1187259ac99f1` |
 | RN | `RN-ALI-RECEITA-008` | `b1d633e6e50f8b91` |
-| Contrato | `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` | `30e7b7d91cbfb24e` |
+| Contrato | `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` | `c9e454dd76189e61` |
 | Tela | `alimentacao/Receitas` | `ad599d63540f9a21` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -232,3 +232,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (c4dcfe33→79685563); Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (79685563→30e7b7d9) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (30e7b7d9→c9e454dd) |

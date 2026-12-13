@@ -107,7 +107,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 64,
-                "description": "Alimento (kind food) ou receita (kind recipe ou planned) de origem; ausente em calorias rápidas. Abre o alimento, marca favorito e lista as medidas ao editar (DEC-088)."
+                "description": "Alimento (kind food) ou receita (kind recipe ou planned) de origem; ausente em calorias rápidas. Abre o alimento, marca favorito e lista as medidas ao editar (DEC-102)."
               },
               "quantity": {
                 "type": "number",
@@ -127,7 +127,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 64,
-                "description": "Medida do alimento usada no registro; ausente em gramas ou mililitros, receita e calorias rápidas (DEC-088)."
+                "description": "Medida do alimento usada no registro; ausente em gramas ou mililitros, receita e calorias rápidas (DEC-102)."
               },
               "values": {
                 "type": "object",

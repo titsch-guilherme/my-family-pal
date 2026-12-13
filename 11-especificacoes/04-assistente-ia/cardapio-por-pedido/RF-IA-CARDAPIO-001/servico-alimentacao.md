@@ -1,0 +1,124 @@
+---
+id: ESP-RF-IA-CARDAPIO-001-servico-alimentacao
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-IA-CARDAPIO-001
+componente: servico-alimentacao
+deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/cardapio-por-pedido/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
+afeta: [servico-alimentacao]
+base: 8825b1855a8a3ea3
+atualizado: 2026-12-13
+---
+
+# RF-IA-CARDAPIO-001 · servico-alimentacao — Gerar o cardápio da semana com pedidos
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-IA-CARDAPIO-001](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/cardapio-por-pedido/historias-de-usuario/README.md#rf-ia-cardapio-001--gerar-o-cardápio-da-semana-com-pedidos) · capacidade `cardapio-por-pedido` · visão do RF: [README](README.md) · fila: [_por-componente/servico-alimentacao.md](../../_por-componente/servico-alimentacao.md)
+
+> Como membro adulto, quero pedir o cardápio com as condições da semana, para que o plano reflita o que preciso agora.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r02 (2026-12-13) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-15 |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Serviço:** `codigo/servicos/servicos-cqrs/servico-alimentacao/` (ainda não gerado: `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033)); rota base `/api/nutrition`.
+- **Camadas (cada lado):** `src/domain` (agregados, regras RN, eventos), `src/application` (handlers de command ou query), `src/ports`, `src/adapters` (http Fastify, dynamodb, outbox), `src/main` (composição).
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.2 e §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#32-serviços-command-side-e-query-side-e-api-agente); autorização por papel em todo command e query (`RN-IDF-MEMBRO-012`).
+- **Arquitetura e ficha:** [03-arquitetura/02-por-componente/servicos-cqrs](../../../../03-arquitetura/02-por-componente/servicos-cqrs/README.md) · [04-componentes/servicos-cqrs/servico-alimentacao](../../../../04-componentes/servicos-cqrs/servico-alimentacao/README.md) · [modelo de dados](../../../../03-arquitetura/01-sistema/04-dados/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `QRY-GetConversation` | responde no `query-side` (projeção) | [GetConversation.v1.json](../../../../codigo/contratos/agent/queries/GetConversation.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md) |
+| `CMD-GenerateWeeklyMenu` | trata no `command-side` (handler + agregado + outbox) | [GenerateWeeklyMenu.v1.json](../../../../codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+
+## 4. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-IA-CARDAPIO-001` | **Tipos de pedido aceitos** (tabela abaixo). O assistente traduz a frase em um ou mais pedidos estruturados e os envia em `options.constraints` de `generate_weekly_menu`. Até 10 pedidos por geração. |
+| `RN-IA-CARDAPIO-002` | **Quem gera é o serviço:** o assistente não escolhe receitas nem porções (ADR-0050). Os pedidos valem só para aquela geração; não mudam as restrições permanentes de ninguém. |
+| `RN-IA-CARDAPIO-003` | **Pedido impossível:** o cardápio é gerado com o melhor possível e o serviço devolve um aviso por pedido não atendido (`RN-ALI-CARDAPIO-007`). O cartão mostra os avisos. |
+| `RN-IA-CARDAPIO-004` | **Pedido que não cabe nos tipos aceitos** (por exemplo "mais leve", "mais barato", "comida de inverno"): o assistente diz que não sabe aplicar e oferece os tipos que existem. Nunca afirma ter aplicado um pedido que não enviou. Receita pedida que não existe na família: avisa e pergunta; nunca cria receita. |
+| `RN-IA-CARDAPIO-005` | **Permissão e confirmação:** as de `generate_weekly_menu` (adulto da família; confirmação simples quando substitui um cardápio existente). As restrições permanentes de quem come continuam sendo aplicadas pelo serviço (`RN-ALI-RESTRICAO-004`), e nenhum pedido as desliga. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/cardapio-por-pedido/regras-de-negocio/README.md).
+
+## 5. Qualidade exigida
+
+- **RNF:** [RNF-AGENTE-QUAL-001](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0050](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0050-geracao-do-cardapio-por-otimizacao-no-servico.md) (aprovado), [ADR-0056](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema.md) (aprovado).
+
+## 6. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Excluir um ingrediente ou uma categoria | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-cardapio-001.test.ts` |
+| C02 Fixar uma receita | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-cardapio-001.test.ts` |
+| C03 Limitar o tempo de preparo | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-cardapio-001.test.ts` |
+| C04 Cartão do cardápio | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-cardapio-001.test.ts` |
+| C05 Pedido que não pode ser atendido | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-cardapio-001.test.ts` |
+| C06 Receita pedida não existe | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-cardapio-001.test.ts` |
+| C07 Pedido que o app não sabe aplicar | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-cardapio-001.test.ts` |
+| C08 Substituir um cardápio existente | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-cardapio-001.test.ts` |
+| C09 Restrições permanentes continuam valendo | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ia-cardapio-001.test.ts` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-CARDAPIO-001] <título do cenário>`, para `grep -r RF-IA-CARDAPIO-001 codigo/` achar todos.
+
+- **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/cardapio-por-pedido/RF-IA-CARDAPIO-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-CARDAPIO-001 --componentes ali,agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ali`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 7. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-IA-CARDAPIO-001` | `37cf93257b2935d6` |
+| Cenário | `Cartão do cardápio` | `c3a819b575362991` |
+| Cenário | `Excluir um ingrediente ou uma categoria` | `9bfa5c7c042147ed` |
+| Cenário | `Fixar uma receita` | `783d3e691ae297fd` |
+| Cenário | `Limitar o tempo de preparo` | `eff15fc0d568d6bd` |
+| Cenário | `Pedido que não pode ser atendido` | `644b5a823986e959` |
+| Cenário | `Pedido que o app não sabe aplicar` | `3892971a8f5ab5fa` |
+| Cenário | `Receita pedida não existe` | `1651e371cb3a8787` |
+| Cenário | `Restrições permanentes continuam valendo` | `4024ccc8f7f7b86c` |
+| Cenário | `Substituir um cardápio existente` | `b35306ee1f069313` |
+| RN | `RN-IA-CARDAPIO-001` | `46ddd9de6f2e7648` |
+| RN | `RN-IA-CARDAPIO-002` | `542f11ebc2976ef3` |
+| RN | `RN-IA-CARDAPIO-003` | `fa476d2d790bf867` |
+| RN | `RN-IA-CARDAPIO-004` | `44d0d2598c48c901` |
+| RN | `RN-IA-CARDAPIO-005` | `6c21af7fd68e9e5e` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ba89d172a80a8619` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-CARDAPIO-001` (2920c2b6→de2dc3b9) |
+| 2026-12-13 | base alterada | RF `RF-IA-CARDAPIO-001` (de2dc3b9→37cf9325) |

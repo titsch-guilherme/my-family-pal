@@ -7,7 +7,7 @@ rf: RF-ALI-DIARIO-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: f938a6eadd140da4
+base: 94b898c6d0ce321c
 atualizado: 2026-12-13
 ---
 
@@ -152,7 +152,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
 - **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
-- **DEC-088** (2026-12-13): **Diário alimentar no web (módulo 02).** (1) Contrato: as entradas do `QRY-GetFoodDiary` ganham `sourceId` (alimento ou receita de origem) e `measureId` (medida usada), opcionais, para que as ações do item (ver o alimento, favoritar, trocar a medida, desfazer a remoção) funcionem sem nova consulta. (2) Remover (RF-A… _(vigente; a confirmar com o responsável)_
+- **DEC-102** (2026-12-13): **Diário alimentar no web (módulo 02).** (1) Contrato: as entradas do `QRY-GetFoodDiary` ganham `sourceId` (alimento ou receita de origem) e `measureId` (medida usada), opcionais, para que as ações do item (ver o alimento, favoritar, trocar a medida, desfazer a remoção) funcionem sem nova consulta. (2) Remover (RF-A… _(vigente; a confirmar com o responsável)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -203,7 +203,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-DIARIO-002` | `7211a3cb5d688ebe` |
 | RN | `RN-ALI-DIARIO-003` | `e4dc7efe030b94d2` |
 | RN | `RN-ALI-DIARIO-014` | `3e4a4864c759ef7a` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `422c24fbb167e13d` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `bc16b9b0f4eb3b42` |
 | Tela | `alimentacao/Diario` | `c656e297b6f462f2` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -243,3 +243,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (2cc213c7→22bc1211); Tela `alimentacao/Diario` (17e9d37d→c656e297) |
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (22bc1211→422c24fb) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (422c24fb→bc16b9b0) |

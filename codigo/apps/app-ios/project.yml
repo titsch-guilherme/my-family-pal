@@ -51,8 +51,9 @@ settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app
       MFP_ENVIRONMENT: prod
       MFP_APPLINKS_HOST: my-family-pal.com
-      MFP_AUTH_DOMAIN: ""
-      MFP_AUTH_CLIENT_ID: ""
+      # Cognito de prod (pilha mfp-prod-identity, saída iosClientId): ids públicos, app client público + PKCE.
+      MFP_AUTH_DOMAIN: "https://mfp-prod-auth.auth.us-east-1.amazoncognito.com"
+      MFP_AUTH_CLIENT_ID: 47n3prfddar9i94crnk8lq0elc
       MFP_AUTH_REDIRECT_URI: "com.myfamilypal.app:/oauth2redirect"
       MFP_API_BASE_URL: ""
       PRODUCT_NAME: "My Family Pal"
@@ -69,6 +70,10 @@ packages:
   Workouts: { path: Packages/Features/Workouts }
   Goals: { path: Packages/Features/Goals }
   Assistant: { path: Packages/Features/Assistant }
+  # Firebase (ADR-0012, ADR-0057): só o target MyFamilyPal (Dev e Prod) liga; o Mock não fala com o Firebase.
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    exactVersion: "13.3.0"
 
 # Partes comuns aos dois apps (Info.plist, entitlements e módulos). Cada target diz suas fontes e o caminho dos gerados.
 targetTemplates:
@@ -127,11 +132,52 @@ targets:
   # Dev e Prod: adaptadores reais (MyFamilyPal/Live). Nenhum produto *Fakes.
   MyFamilyPal:
     templates: [MFPApp]
+    settings:
+      base:
+        DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
     templateAttributes:
       infoPath: MyFamilyPal/Info.plist
       entitlementsPath: MyFamilyPal/MyFamilyPal.entitlements
       displayName: My Family Pal
     sources: [MyFamilyPal]
+    dependencies:
+      - { package: Firebase, product: FirebaseCrashlytics }
+    postBuildScripts:
+      # Um GoogleService-Info.plist por ambiente (Firebase/Dev e Firebase/Prod, fora do git, gerados por
+      # codigo/apps/scripts/firebase-config.sh dev|prod): copia o da configuração para o pacote do app.
+      - name: GoogleService-Info do ambiente
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(SRCROOT)/Firebase/$(CONFIGURATION)/GoogleService-Info.plist
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist
+        script: |
+          # Not versioned, so a fresh worktree has none: simulator builds go on without Firebase (the app only
+          # configures it when the plist is bundled); device builds and archives must carry it.
+          if [ ! -f "${SCRIPT_INPUT_FILE_0}" ]; then
+            msg="${SCRIPT_INPUT_FILE_0} is missing. It is not versioned: run codigo/apps/scripts/firebase-config.sh dev|prod (ADR-0057)."
+            if [ "${PLATFORM_NAME}" = "iphoneos" ]; then
+              echo "error: ${msg}"
+              exit 1
+            fi
+            echo "warning: ${msg} Building without Firebase."
+            rm -f "${SCRIPT_OUTPUT_FILE_0}"
+            exit 0
+          fi
+          cp "${SCRIPT_INPUT_FILE_0}" "${SCRIPT_OUTPUT_FILE_0}"
+      # Símbolos (dSYM) para o Crashlytics. Só no Prod (Release, com dSYM); no Dev só sobe quando houver dSYM.
+      - name: Crashlytics dSYM
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}
+          - ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}
+          - ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist
+          - $(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)
+        script: |
+          if [ "${PLATFORM_NAME}" = "iphoneos" ] && [ -d "${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}" ]; then
+            "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run"
+          fi
     preBuildScripts:
       # Falha fechada (ADR-0051): build de Prod para aparelho ou arquivo sem Cognito não sai. No simulador o build passa
       # e o login responde com erro (UnconfiguredSessionProvider), nunca com a sessão simulada.

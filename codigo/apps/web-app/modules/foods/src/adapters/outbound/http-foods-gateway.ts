@@ -43,7 +43,7 @@ export function createHttpFoodsGateway(http: HttpClient): FoodsGateway {
       try {
         const page = await get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100' }, call);
         memberNames = Object.fromEntries(page.items.flatMap((m) => [[m.memberId, m.displayName], ...(m.userId ? [[m.userId, m.displayName]] : [])]));
-        // A dependent opens only their own diary (DEC-087); an adult, every active member.
+        // A dependent opens only their own diary (DEC-101); an adult, every active member.
         members = page.items
           .filter((m) => (m.status ?? 'active') === 'active' && (kind !== 'dependent' || m.memberId === memberId))
           .map((m) => ({ memberId: m.memberId, displayName: m.displayName, kind: m.kind }));

@@ -99,7 +99,7 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 64,
-                "description": "Medida do alimento em que o ingrediente foi informado (id de uma medida do alimento ou universal, como `gram` ou `tablespoon`); o formulário de edição a mantém (DEC-089)."
+                "description": "Medida do alimento em que o ingrediente foi informado (id de uma medida do alimento ou universal, como `gram` ou `tablespoon`); o formulário de edição a mantém (DEC-103)."
               },
               "name": {
                 "type": "string",
@@ -188,7 +188,7 @@
                 },
                 "minItems": 0,
                 "maxItems": 11,
-                "description": "Alérgenos do alimento do ingrediente (catálogo de restrições), para o aviso que cita o ingrediente (RF-ALI-RESTRICAO-005 C02; DEC-089)."
+                "description": "Alérgenos do alimento do ingrediente (catálogo de restrições), para o aviso que cita o ingrediente (RF-ALI-RESTRICAO-005 C02; DEC-103)."
               }
             },
             "required": [

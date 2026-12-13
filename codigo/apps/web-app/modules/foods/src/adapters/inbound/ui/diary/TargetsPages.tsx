@@ -1,7 +1,7 @@
 // Meta nutricional (RF-ALI-MACRO-001 to -005, -008, -009, -011): see the member's daily target, change it in grams
 // or by calories and %, restore the goal's split, see the history and remove it. Prototype MetaNutricional, states
 // `ver`, `vazio`, `editarGramas`, `editarPercent`, `lia`, `marina` and `historico`.
-// "Calcular uma meta sugerida" (RF-ALI-MACRO-010, -012) needs the weight goal of module 03: not offered yet (DEC-088).
+// "Calcular uma meta sugerida" (RF-ALI-MACRO-010, -012) needs the weight goal of module 03: not offered yet (DEC-102).
 
 import { ActionDock, Banner, Button, Dialog, EmptyState, Field, ListItem, MacroSplit, Screen, SegmentedControl, useSnackbar } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
