@@ -58,7 +58,7 @@ Lembrete: o login em `dev` só aceita contas Google na allowlist `/mfp/dev/auth/
 
 ## 5. Tela de consentimento OAuth de prod
 
-Projeto `my-family-pal`, Google Auth Platform: nome "My Family Pal", página inicial `https://my-family-pal.com/`, privacidade `https://my-family-pal.com/privacy/`, termos `https://my-family-pal.com/terms/`, domínios autorizados `mfp-prod-auth.auth.us-east-1.amazoncognito.com` e `my-family-pal.com`, sem logo e só escopos básicos (`openid`, `email`, `profile`), então a publicação não pede verificação do Google. Publicar em Audience → "Publish app". Enquanto a landing de prod não estiver no ar, as URLs acima não respondem; isso não bloqueia a publicação, mas bloqueia uma eventual verificação de marca.
+Projeto `my-family-pal`, Google Auth Platform: nome "My Family Pal", página inicial `https://my-family-pal.com/`, privacidade `https://my-family-pal.com/privacy/`, termos `https://my-family-pal.com/terms/`, domínios autorizados `mfp-prod-auth.auth.us-east-1.amazoncognito.com` e `my-family-pal.com`, sem logo e só escopos básicos (`openid`, `email`, `profile`), então a publicação não pede verificação do Google. Publicada em produção em 2026-12-13 (Audience → "In production"), com o ok do responsável. Enquanto a landing de prod não estiver no ar, as URLs acima não respondem; isso não bloqueia a publicação, mas bloqueia uma eventual verificação de marca.
 
 ## 6. Pendências (backlog EP-23)
 

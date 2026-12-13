@@ -23,7 +23,7 @@ Distribuir a variante dev (backend AWS de dev, login Google pelo Cognito) pelo F
 | Android | plugins google-services e Crashlytics; Crashlytics só em dev/prod; `google-services.json` em `src/dev` e `src/prod`; signing por ambiente lido de `MFP_<ENV>_SIGNING_*`; `versionCode` por `-Pmfp.versionCode`; Cognito de prod (`17bs8upniqnmpcl98ia0trp7uj`) no flavor prod |
 | iOS | Firebase iOS SDK 13.3.0 (FirebaseCrashlytics) só no target `MyFamilyPal`; plist por configuração copiado no build; `FirebaseApp.configure()` em `LiveDependencies`; envio de dSYM; Cognito de prod (`47n3prfddar9i94crnk8lq0elc`) na configuração Prod |
 | CI | `.github/workflows/android-release.yml`; segredos e variáveis nos Environments `dev` e `prod`; Workload Identity Federation (pool `github`) e conta de serviço `mfp-ci-app-distribution` no projeto de dev |
-| Google (prod) | SHA-1 do cliente OAuth Android trocado pela chave de upload de prod; branding da tela de consentimento preenchido (página inicial, privacidade, termos, domínio `my-family-pal.com`) |
+| Google (prod) | SHA-1 do cliente OAuth Android trocado pela chave de upload de prod; branding da tela de consentimento preenchido (página inicial, privacidade, termos, domínio `my-family-pal.com`) e app publicado em produção com o ok do responsável |
 | Docs | runbook [`distribuicao-dos-apps`](../../07-devops/ci-cd/distribuicao-dos-apps.md); `07-devops/ci-cd` §3.4; `07-devops/ambientes` (pergunta 4 respondida); versões em `09-modulos-e-camadas` §7; backlog EP-27 |
 
 ## Verificação
@@ -35,6 +35,4 @@ Distribuir a variante dev (backend AWS de dev, login Google pelo Cognito) pelo F
 
 ## Pendências
 
-- Publicar a tela de consentimento OAuth de prod (Audience → Publish app): bloqueada pelo modo automático do agente, depende do ok do responsável.
-- Adicionar testadores ao grupo `dev-testers` e à allowlist de dev.
 - EP-27: conta Apple, Play Console, `assetlinks.json`, R8.
