@@ -38,3 +38,11 @@ O responsável decidiu os 108 itens da [rodada r02](../../10-revisoes-de-requisi
 
 - Os componentes EnergySummary e FoodItem foram aprovados na r02 e mudaram por causa das telas rejeitadas: voltam na r03 junto com o EnergySummaryCompact.
 - Ficou pendente o resto do pedido em `RF-ALI-CARDAPIO-002`.
+
+## 5. Rodada r03 (decidida em 2026-12-13)
+
+O responsável respondeu no thread do projeto: "adr-47 remover foto da receita, adr-0024 adiar, remover qualquer dependencia de LLM, fora isso todos os pontos estao aprovados". O `decisoes.json` da r03 foi montado a partir do `itens.json` da rodada com essas decisões: 32 aprovados, ADR-0024 e ADR-0047 rejeitados. As rodadas r01 a r03 foram propagadas com a confirmação registrada no `estado.json`: módulo, capacidades, 71 RFs, artefatos, telas, componentes e fluxos aprovados.
+
+- ADR-0047: a decisão 7 (foto da receita) saiu; volta na r04.
+- ADR-0024: segue adiado (`ADI-001`); a coluna de plataformas da matriz deixou de citar `agente` nos RFs do módulo 02.
+- ADR-0049: a propagação o marcou como aprovado por engano (a r02 o aprovou como confirmação da rejeição); voltou para `rejeitado`.

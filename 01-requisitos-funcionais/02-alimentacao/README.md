@@ -1,9 +1,9 @@
 ---
 id: MOD-ALI
-status: rascunho
+status: aprovado   # aprovado na r03 (2026-12-13)
 deriva_de: [98-prompt/2026-12-12-001-alimentacao-lifesum.md, 00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao, web-admin-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # 02-alimentacao

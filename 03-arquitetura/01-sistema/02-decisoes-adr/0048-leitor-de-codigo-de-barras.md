@@ -1,9 +1,10 @@
 ---
 id: ADR-0048
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/02-alimentacao (RF-ALI-ALIMENTO-002, -008; RF-ALI-DIARIO-004; RN-ALI-ALIMENTO-006, -008), ADR-0022, ADR-0031, ADR-0040, ADR-0046]
 afeta: [app-android, app-ios, web-app, codigo/apps/app-android, codigo/apps/app-ios]
 atualizado: 2026-12-12
+aprovado_em: 2026-12-12   # revisão holística (02-alimentacao)
 ---
 
 # ADR-0048 — Leitor de código de barras: no aparelho, sem enviar imagem, e digitação na web

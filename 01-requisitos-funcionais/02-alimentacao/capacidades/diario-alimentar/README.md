@@ -1,9 +1,9 @@
 ---
 id: CAP-ALI-DIARIO
-status: rascunho
+status: aprovado   # aprovado na r03 (2026-12-13)
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/07-inicio/capacidades/resumo-do-dia, 98-prompt/2026-12-12-001-alimentacao-lifesum.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # diario-alimentar
@@ -24,23 +24,23 @@ Membro adulto (o próprio diário e, pela regra de adultos, o de outro adulto (d
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-ALI-DIARIO-001 | Ver o diário do dia | referência Lifesum (diário); (decidido em 2026-12-12, ALI-P-21) | rascunho |
-| RF-ALI-DIARIO-002 | Navegar entre dias (passado e planejado no futuro) | referência Lifesum (seletor de data); (decidido em 2026-12-12, revisão r01 do 02), ALI-P-31 | rascunho |
-| RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | referência Lifesum ("Track"); (decidido em 2026-12-12, ALI-P-21) | rascunho |
-| RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | referência Lifesum (leitor); `RF-ALI-ALIMENTO-002` | rascunho |
-| RF-ALI-DIARIO-005 | Registrar uma receita da família | referência Lifesum (refeição salva) | rascunho |
-| RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | derivado do cardápio único da família | rascunho |
-| RF-ALI-DIARIO-007 | Registrar calorias rápidas | derivado | rascunho |
-| RF-ALI-DIARIO-008 | Editar e remover um registro | referência Lifesum | rascunho |
-| RF-ALI-DIARIO-009 | Favoritos e recentes | referência Lifesum (coração no alimento) | rascunho |
-| RF-ALI-DIARIO-010 | Copiar uma refeição de outro dia | derivado | rascunho |
-| RF-ALI-DIARIO-011 | Diário de outro membro (adulto e dependente) | contexto familiar; (decidido em 2026-12-12, ALI-P-22) | rascunho |
-| RF-ALI-DIARIO-012 | Nutrientes do dia | referência Lifesum (informação nutricional); (decidido em 2026-12-12, ALI-P-27) | rascunho |
-| RF-ALI-DIARIO-013 | Faixa recomendada de calorias por refeição | referência Lifesum ("Recommended … kcal"); (decidido em 2026-12-12, ALI-P-29) | rascunho |
-| RF-ALI-DIARIO-014 | Resumo do dia: consumido, restante e por macro | referência Lifesum (topo do diário); (decidido em 2026-12-12, ALI-P-34) | rascunho |
-| RF-ALI-DIARIO-015 | Adicionar pelo botão principal, escolhendo a refeição | referência Lifesum (botão "+") | rascunho |
-| RF-ALI-DIARIO-016 | Detalhe da refeição registrada | referência Lifesum (detalhe da refeição) | rascunho |
-| RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | referência Lifesum (itens escolhidos) | rascunho |
+| RF-ALI-DIARIO-001 | Ver o diário do dia | referência Lifesum (diário); (decidido em 2026-12-12, ALI-P-21) | aprovado |
+| RF-ALI-DIARIO-002 | Navegar entre dias (passado e planejado no futuro) | referência Lifesum (seletor de data); (decidido em 2026-12-12, revisão r01 do 02), ALI-P-31 | aprovado |
+| RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | referência Lifesum ("Track"); (decidido em 2026-12-12, ALI-P-21) | aprovado |
+| RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | referência Lifesum (leitor); `RF-ALI-ALIMENTO-002` | aprovado |
+| RF-ALI-DIARIO-005 | Registrar uma receita da família | referência Lifesum (refeição salva) | aprovado |
+| RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | derivado do cardápio único da família | aprovado |
+| RF-ALI-DIARIO-007 | Registrar calorias rápidas | derivado | aprovado |
+| RF-ALI-DIARIO-008 | Editar e remover um registro | referência Lifesum | aprovado |
+| RF-ALI-DIARIO-009 | Favoritos e recentes | referência Lifesum (coração no alimento) | aprovado |
+| RF-ALI-DIARIO-010 | Copiar uma refeição de outro dia | derivado | aprovado |
+| RF-ALI-DIARIO-011 | Diário de outro membro (adulto e dependente) | contexto familiar; (decidido em 2026-12-12, ALI-P-22) | aprovado |
+| RF-ALI-DIARIO-012 | Nutrientes do dia | referência Lifesum (informação nutricional); (decidido em 2026-12-12, ALI-P-27) | aprovado |
+| RF-ALI-DIARIO-013 | Faixa recomendada de calorias por refeição | referência Lifesum ("Recommended … kcal"); (decidido em 2026-12-12, ALI-P-29) | aprovado |
+| RF-ALI-DIARIO-014 | Resumo do dia: consumido, restante e por macro | referência Lifesum (topo do diário); (decidido em 2026-12-12, ALI-P-34) | aprovado |
+| RF-ALI-DIARIO-015 | Adicionar pelo botão principal, escolhendo a refeição | referência Lifesum (botão "+") | aprovado |
+| RF-ALI-DIARIO-016 | Detalhe da refeição registrada | referência Lifesum (detalhe da refeição) | aprovado |
+| RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | referência Lifesum (itens escolhidos) | aprovado |
 
 ## Backlog
 

@@ -8,4 +8,4 @@ Em elaboração (treinos, 2026-12-09): [`../3-aprovado/saude-e-exercicios/01-mon
 
 Em elaboração: [`../3-aprovado/landing-page/01-visitante-ate-o-app`](../3-aprovado/landing-page/01-visitante-ate-o-app/README.md), [`../3-aprovado/landing-page/02-cookies-e-idioma`](../3-aprovado/landing-page/02-cookies-e-idioma/README.md) e [`../3-aprovado/landing-page/03-lista-de-espera`](../3-aprovado/landing-page/03-lista-de-espera/README.md).
 
-Em elaboração (alimentação, 2026-12-12): [`alimentacao/01-registrar-no-diario`](alimentacao/01-registrar-no-diario/README.md), [`alimentacao/02-planejar-a-semana`](alimentacao/02-planejar-a-semana/README.md) e [`alimentacao/03-meta-restricoes-e-catalogo`](alimentacao/03-meta-restricoes-e-catalogo/README.md).
+Em elaboração (alimentação, 2026-12-12): [`../3-aprovado/alimentacao/01-registrar-no-diario`](../3-aprovado/alimentacao/01-registrar-no-diario/README.md), [`../3-aprovado/alimentacao/02-planejar-a-semana`](../3-aprovado/alimentacao/02-planejar-a-semana/README.md) e [`../3-aprovado/alimentacao/03-meta-restricoes-e-catalogo`](../3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).

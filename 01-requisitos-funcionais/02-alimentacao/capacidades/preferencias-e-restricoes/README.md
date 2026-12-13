@@ -1,9 +1,9 @@
 ---
 id: CAP-ALI-RESTRICAO
-status: rascunho
+status: aprovado   # aprovado na r03 (2026-12-13)
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 98-prompt/2026-12-12-001-alimentacao-lifesum.md]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # preferencias-e-restricoes
@@ -24,12 +24,12 @@ Membro adulto (as próprias e, pela regra de adultos, as de outro adulto); respo
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-ALI-RESTRICAO-001 | Definir a dieta do membro | referência Lifesum ("Food preferences"); (decidido em 2026-12-12, ALI-P-26) | rascunho |
-| RF-ALI-RESTRICAO-002 | Definir alergias e intolerâncias do membro | referência Lifesum ("Allergies"); (decidido em 2026-12-12, ALI-P-26) | rascunho |
-| RF-ALI-RESTRICAO-003 | Restrições de um dependente | contexto familiar; `RN-IDF-MEMBRO-005` | rascunho |
-| RF-ALI-RESTRICAO-004 | Cardápio respeita as restrições de quem come | derivado do cardápio único da família; (decidido em 2026-12-12, ALI-P-26) | rascunho |
-| RF-ALI-RESTRICAO-005 | Avisos de restrição no alimento, na receita e no diário | derivado | rascunho |
-| RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | derivado | rascunho |
+| RF-ALI-RESTRICAO-001 | Definir a dieta do membro | referência Lifesum ("Food preferences"); (decidido em 2026-12-12, ALI-P-26) | aprovado |
+| RF-ALI-RESTRICAO-002 | Definir alergias e intolerâncias do membro | referência Lifesum ("Allergies"); (decidido em 2026-12-12, ALI-P-26) | aprovado |
+| RF-ALI-RESTRICAO-003 | Restrições de um dependente | contexto familiar; `RN-IDF-MEMBRO-005` | aprovado |
+| RF-ALI-RESTRICAO-004 | Cardápio respeita as restrições de quem come | derivado do cardápio único da família; (decidido em 2026-12-12, ALI-P-26) | aprovado |
+| RF-ALI-RESTRICAO-005 | Avisos de restrição no alimento, na receita e no diário | derivado | aprovado |
+| RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | derivado | aprovado |
 
 ## Documentos
 

@@ -1,12 +1,13 @@
 ---
 id: ART-RESTRICOES
-status: rascunho
+status: aprovado
 titulo: Catálogo de restrições alimentares
 modulos: [02-alimentacao]
 requisitos: [RF-ALI-RESTRICAO-*, RF-ALI-DIARIO-003, RF-ALI-ALIMENTO-003]
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 98-prompt/2026-12-12-001-alimentacao-lifesum.md]
 afeta: [servico-alimentacao, app-android, app-ios, web-app, api-agente, web-admin-app]
 atualizado: 2026-12-12
+aprovado_em: 2026-12-12   # revisão holística (02-alimentacao)
 ---
 
 # Catálogo de restrições alimentares

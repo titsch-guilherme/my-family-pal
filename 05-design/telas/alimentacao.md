@@ -25,15 +25,15 @@ Abra `http://localhost:8000/telas/1-rascunho/alimentacao/Diario/Diario.dc.html`.
 
 | # | Tela | O que mostra | Estados | Requisitos |
 |---|---|---|---|---|
-| 1 | [Diario](1-rascunho/alimentacao/Diario/README.md) | Resumo do dia, refeições com faixa e situação, Comi o planejado, detalhe da refeição, editar, remover, copiar, outros dias, nutrientes, outro adulto, dependente, sem conexão | 17 | RF-ALI-DIARIO-001, -002, -006, -008, -010 a -016; RF-ALI-RESTRICAO-005 |
-| 2 | [AdicionarAlimento](1-rascunho/alimentacao/AdicionarAlimento/README.md) | Busca com consumo do dia, recentes, favoritos, escolhidos, detalhe com Quanto?, líquido, receita, aviso de restrição, leitor e código não encontrado, calorias rápidas | 15 | RF-ALI-DIARIO-003, -004, -005, -007, -009, -017; RF-ALI-ALIMENTO-001, -002, -003, -008, -010, -011, -013 a -015; RF-ALI-RESTRICAO-005 |
-| 3 | [Alimentos](1-rascunho/alimentacao/Alimentos/README.md) | Catálogo da família e base, categorias, detalhe base (só leitura) e da família, cadastrar por 100 g ou porção do rótulo, medidas, alérgenos, excluir | 11 | RF-ALI-ALIMENTO-001, -003 a -007, -009 a -016; RF-ALI-RESTRICAO-006 |
-| 4 | [Receitas](1-rascunho/alimentacao/Receitas/README.md) | Lista com aviso de restrição, detalhe com valores por ingrediente e nutrientes por porção, criar com as refeições em que se aplica, ingrediente na medida, editar, excluir | 9 | RF-ALI-RECEITA-001 a -005, -007 a -009; RF-ALI-RESTRICAO-005 |
-| 5 | [Cardapio](1-rascunho/alimentacao/Cardapio/README.md) | Semana com cobertura das metas, gerar, rascunho, avisos, aprovar, ajustar refeição, repetir refeição e semana, semana passada, hoje | 13 | RF-ALI-CARDAPIO-001 a -006, -008 a -012; RF-ALI-RESTRICAO-004; RF-ALI-MACRO-007 |
-| 6 | [MetaNutricional](1-rascunho/alimentacao/MetaNutricional/README.md) | Meta em gramas ou calorias e %, restaurar padrão, sugerida pelo objetivo de peso, meta antiga, dependente, outro adulto, histórico, remover | 10 | RF-ALI-MACRO-001 a -012 |
-| 7 | [Restricoes](1-rascunho/alimentacao/Restricoes/README.md) | Dieta, alergias e intolerâncias do catálogo, dependente | 5 | RF-ALI-RESTRICAO-001 a -003 |
+| 1 | [Diario](3-aprovado/alimentacao/Diario/README.md) | Resumo do dia, refeições com faixa e situação, Comi o planejado, detalhe da refeição, editar, remover, copiar, outros dias, nutrientes, outro adulto, dependente, sem conexão | 17 | RF-ALI-DIARIO-001, -002, -006, -008, -010 a -016; RF-ALI-RESTRICAO-005 |
+| 2 | [AdicionarAlimento](3-aprovado/alimentacao/AdicionarAlimento/README.md) | Busca com consumo do dia, recentes, favoritos, escolhidos, detalhe com Quanto?, líquido, receita, aviso de restrição, leitor e código não encontrado, calorias rápidas | 15 | RF-ALI-DIARIO-003, -004, -005, -007, -009, -017; RF-ALI-ALIMENTO-001, -002, -003, -008, -010, -011, -013 a -015; RF-ALI-RESTRICAO-005 |
+| 3 | [Alimentos](3-aprovado/alimentacao/Alimentos/README.md) | Catálogo da família e base, categorias, detalhe base (só leitura) e da família, cadastrar por 100 g ou porção do rótulo, medidas, alérgenos, excluir | 11 | RF-ALI-ALIMENTO-001, -003 a -007, -009 a -016; RF-ALI-RESTRICAO-006 |
+| 4 | [Receitas](3-aprovado/alimentacao/Receitas/README.md) | Lista com aviso de restrição, detalhe com valores por ingrediente e nutrientes por porção, criar com as refeições em que se aplica, ingrediente na medida, editar, excluir | 9 | RF-ALI-RECEITA-001 a -005, -007 a -009; RF-ALI-RESTRICAO-005 |
+| 5 | [Cardapio](3-aprovado/alimentacao/Cardapio/README.md) | Semana com cobertura das metas, gerar, rascunho, avisos, aprovar, ajustar refeição, repetir refeição e semana, semana passada, hoje | 13 | RF-ALI-CARDAPIO-001 a -006, -008 a -012; RF-ALI-RESTRICAO-004; RF-ALI-MACRO-007 |
+| 6 | [MetaNutricional](3-aprovado/alimentacao/MetaNutricional/README.md) | Meta em gramas ou calorias e %, restaurar padrão, sugerida pelo objetivo de peso, meta antiga, dependente, outro adulto, histórico, remover | 10 | RF-ALI-MACRO-001 a -012 |
+| 7 | [Restricoes](3-aprovado/alimentacao/Restricoes/README.md) | Dieta, alergias e intolerâncias do catálogo, dependente | 5 | RF-ALI-RESTRICAO-001 a -003 |
 
-`RF-ALI-ALIMENTO-009` (catálogo base só leitura) aparece em Alimentos `detalheBase`; `RF-ALI-RECEITA-006` (macros calculados) em Receitas `detalhe` e `criar`. Fluxos: [01. Registrar o que comeu](../fluxos/1-rascunho/alimentacao/01-registrar-no-diario/README.md), [02. Planejar a semana](../fluxos/1-rascunho/alimentacao/02-planejar-a-semana/README.md) e [03. Metas, restrições e alimentos](../fluxos/1-rascunho/alimentacao/03-meta-restricoes-e-catalogo/README.md).
+`RF-ALI-ALIMENTO-009` (catálogo base só leitura) aparece em Alimentos `detalheBase`; `RF-ALI-RECEITA-006` (macros calculados) em Receitas `detalhe` e `criar`. Fluxos: [01. Registrar o que comeu](../fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md), [02. Planejar a semana](../fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md) e [03. Metas, restrições e alimentos](../fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
 ## Decisões de design system
 
@@ -41,12 +41,12 @@ Componentes novos, em [`componentes/1-rascunho/`](../design-system/componentes/1
 
 | Componente | Para quê | Por que não um existente |
 |---|---|---|
-| [EnergySummary](../design-system/componentes/1-rascunho/EnergySummary/README.md) | Resumo do dia: anel com o restante, consumido e meta, barra por macro | StatGroup não tem anel nem "feito / meta"; ProgressBar é uma parte dele |
-| [MealLog](../design-system/componentes/1-rascunho/MealLog/README.md) | Refeição do diário: faixa, situação, itens, Comi o planejado | MealCard é do cardápio (receita e porções por membro), não de registros |
-| [FoodItem](../design-system/componentes/1-rascunho/FoodItem/README.md) | Alimento ou receita em lista: macros, selos e escolher | ListItem não tem macros nem estado "escolhido" |
-| [NutritionFacts](../design-system/componentes/1-rascunho/NutritionFacts/README.md) | Tabela de nutrientes do catálogo, com pai e filhos e parcial | Não havia tabela de nutrientes |
-| [MacroSplit](../design-system/componentes/1-rascunho/MacroSplit/README.md) | Distribuição das calorias em % e gramas | A MacroBar do MealCard não traz % nem gramas e continua no cardápio |
-| [ScannerFrame](../design-system/componentes/1-rascunho/ScannerFrame/README.md) | Moldura do leitor de código de barras | Não havia (ADR-0048) |
+| [EnergySummary](../design-system/componentes/3-aprovado/EnergySummary/README.md) | Resumo do dia: anel com o restante, consumido e meta, barra por macro | StatGroup não tem anel nem "feito / meta"; ProgressBar é uma parte dele |
+| [MealLog](../design-system/componentes/3-aprovado/MealLog/README.md) | Refeição do diário: faixa, situação, itens, Comi o planejado | MealCard é do cardápio (receita e porções por membro), não de registros |
+| [FoodItem](../design-system/componentes/3-aprovado/FoodItem/README.md) | Alimento ou receita em lista: macros, selos e escolher | ListItem não tem macros nem estado "escolhido" |
+| [NutritionFacts](../design-system/componentes/3-aprovado/NutritionFacts/README.md) | Tabela de nutrientes do catálogo, com pai e filhos e parcial | Não havia tabela de nutrientes |
+| [MacroSplit](../design-system/componentes/3-aprovado/MacroSplit/README.md) | Distribuição das calorias em % e gramas | A MacroBar do MealCard não traz % nem gramas e continua no cardápio |
+| [ScannerFrame](../design-system/componentes/3-aprovado/ScannerFrame/README.md) | Moldura do leitor de código de barras | Não havia (ADR-0048) |
 
 Regras aplicadas: as cores dos macros são só os tokens `--mfp-macro-proteina` (sálvia), `--mfp-macro-carboidrato` (nogueira) e `--mfp-macro-gordura` (porcelana), sempre com o texto ao lado; o fundo do resumo é `module-alimentacao-bg`; acima da meta ou fora da faixa **não** usa vermelho; alérgenos e avisos de restrição são `warning` (latão). Nenhum token novo foi criado.
 

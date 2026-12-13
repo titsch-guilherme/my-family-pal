@@ -1,9 +1,10 @@
 ---
 id: ADR-0050
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/02-alimentacao (RF-ALI-CARDAPIO-002, -006, -007, -009, -012; RN-ALI-CARDAPIO-004 a -008; RF-ALI-RESTRICAO-004; RN-ALI-RESTRICAO-004), ADR-0017, ADR-0024, ADR-0006]
 afeta: [servico-alimentacao, api-agente, codigo/contratos/nutrition]
 atualizado: 2026-12-12
+aprovado_em: 2026-12-12   # revisão holística (02-alimentacao)
 ---
 
 # ADR-0050 — Geração do cardápio por otimização determinística no serviço; o assistente só pede e explica

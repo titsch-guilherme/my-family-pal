@@ -3,10 +3,12 @@ id: ADR-0047
 status: proposto
 deriva_de: [01-requisitos-funcionais/02-alimentacao (RN-ALI-ALIMENTO-004, -013, -014, -016, -018; RN-ALI-RECEITA-003, -006, -009, -010; RN-ALI-DIARIO-001; RN-ALI-MACRO-001, -012), 01-requisitos-funcionais/_artefatos/catalogo-de-medidas-de-porcao, 01-requisitos-funcionais/_artefatos/catalogo-de-nutrientes, PQ-147, ADR-0018, ADR-0020]
 afeta: [servico-alimentacao, codigo/contratos/nutrition, app-android, app-ios, web-app, api-agente]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # ADR-0047 — Valores nutricionais por 100 g ou 100 mL, medidas convertidas no serviço e valores congelados no registro
+
+> **Revisão r03 do módulo 02 (2026-12-13):** a foto da receita saiu deste ADR, a pedido do responsável ("adr-47 remover foto da receita"); a foto está no backlog (`BL-ALI-RECEITA-01`).
 
 ## Contexto
 
@@ -22,14 +24,13 @@ atualizado: 2026-12-12
 4. **Arredondamento só na exibição:** kcal inteiro, gramas com uma casa abaixo de 10 g e inteiras acima, mg inteiro. Totais somam os valores sem arredondar e arredondam no fim.
 5. **Energia:** a distribuição em % e a meta em gramas usam 4/4/9 kcal por g (`ART-NUTRIENTES.energyFactors`). As calorias do rótulo prevalecem sobre a soma dos macros quando divergem; a tela mostra a das calorias informadas.
 6. **Meta:** guardada em gramas; o modo "calorias e %" é só forma de edição, convertida com % inteiros que somam 100 e gramas arredondados para inteiro (`RN-ALI-MACRO-012`).
-7. **Foto da receita:** upload direto do aparelho para o S3 por URL assinada de curta duração emitida pelo serviço (`photoUploadId` no command), redimensionada para 1280 px e sem metadados EXIF; servida por URL assinada (dado da família).
-8. **Unidade preferida** (métrico ou americano) é preferência do membro e só muda a exibição.
+7. **Unidade preferida** (métrico ou americano) é preferência do membro e só muda a exibição.
 
 ## Alternativas consideradas
 
 - **Valores por porção:** espelha o rótulo, mas toda soma passa a depender de converter entre porções diferentes.
 - **Recalcular o passado ao editar o alimento:** corrige erros de cadastro, mas muda dias já vividos sem aviso.
-- **Conversão só no cliente:** prévia instantânea, mas o assistente e o serviço calculariam de jeitos diferentes.
+- **Conversão só no cliente:** prévia instantânea, mas cada cliente e o serviço calculariam de jeitos diferentes.
 
 ## Consequências
 

@@ -8,7 +8,7 @@ atualizado: 2026-12-12
 
 # Rodada 2026-12-12-r01 — 02-alimentacao
 
-Revisor: **Guilherme** · exportado em 2026-12-12T14:51:04.713Z · registrado em 2026-12-12T10:40:49
+Revisor: **Guilherme** · exportado em 2026-12-12T14:51:04.713Z · registrado em 2026-12-12T20:42:58
 
 Resultado: **25 aprovados**, **9 rejeitados (retrabalho)**, 104 sem decisão, de 138 itens.
 
@@ -24,7 +24,7 @@ Resultado: **25 aprovados**, **9 rejeitados (retrabalho)**, 104 sem decisão, de
 | Pergunta em aberto | ALI-P-33 | O assistente registra refeições a partir de uma **descrição livre** ("comi dois ovos e um pão")? | Mover esses requisitos para o modulo do assistente, adiar essa decisao |
 | Pergunta em aberto | ALI-P-36 | O diário aceita **registro sem conexão** (exceção ao ADR-0042)? | açoes são online first, offline first é apenas leitura |
 | ADR | ADR-0024 | Provedor de LLM: Amazon Bedrock (proposto) | adiar para quando o modulo do assistente for desenvolvido |
-| ADR | ADR-0046 | Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central como fonte inicial e Open Food Facts só com a licença resolvida | Incluir Open Food Facts  e add backlog para area de licenças no modulo 01 |
+| ADR | ADR-0046 | Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central e Open Food Facts (banco separado sob ODbL) | Incluir Open Food Facts  e add backlog para area de licenças no modulo 01 |
 
 ## Aprovados
 
@@ -55,4 +55,42 @@ Resultado: **25 aprovados**, **9 rejeitados (retrabalho)**, 104 sem decisão, de
 | Pergunta em aberto | ALI-P-32 | Existe um selo de **alimento verificado**? | — |
 | Pergunta em aberto | ALI-P-34 | O diário mostra **calorias gastas em exercício** e as soma ao restante, como o Lifesum ("Burned")? | — |
 | Pergunta em aberto | ALI-P-35 | Onde fica o **Diário** na navegação? `RN-APP-NAV-008` (aprovada) dá a Alimentação as seções Cardápio · Receitas · Alimentos (`DIV-014`) | — |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- MOD:02-alimentacao
+- PQ:ALI-P-02
+- PQ:ALI-P-03
+- PQ:ALI-P-04
+- PQ:ALI-P-05
+- PQ:ALI-P-06
+- PQ:ALI-P-07
+- PQ:ALI-P-08
+- PQ:ALI-P-10
+- PQ:ALI-P-11
+- PQ:ALI-P-13
+- PQ:ALI-P-14
+- PQ:ALI-P-15
+- PQ:ALI-P-16
+- PQ:ALI-P-18
+- PQ:ALI-P-20
+- PQ:ALI-P-21
+- PQ:ALI-P-22
+- PQ:ALI-P-23
+- PQ:ALI-P-24
+- PQ:ALI-P-25
+- PQ:ALI-P-26
+- PQ:ALI-P-27
+- PQ:ALI-P-28
+- PQ:ALI-P-29
+- PQ:ALI-P-30
+- PQ:ALI-P-31
+- PQ:ALI-P-32
+- PQ:ALI-P-33
+- PQ:ALI-P-34
+- PQ:ALI-P-35
+- PQ:ALI-P-36
+- ADR:ADR-0046
 

@@ -1,9 +1,9 @@
 ---
 id: CAP-ALI-MACRO
-status: rascunho
+status: aprovado   # aprovado na r03 (2026-12-13)
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # macros-por-membro
@@ -20,18 +20,18 @@ Membro adulto (própria meta e meta de outros adultos, PQ-028), responsável, qu
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-ALI-MACRO-001 | Definir a própria meta de macros | pedido (iteração 1) | rascunho |
-| RF-ALI-MACRO-002 | Definir a meta de macros de um dependente | pedido (iterações 1 e 3) | rascunho |
-| RF-ALI-MACRO-003 | Ver meta de macros | pedido (iteração 1) | rascunho |
-| RF-ALI-MACRO-004 | Alterar meta de macros | derivado; (decidido em 2026-12-12, ALI-P-16) | rascunho |
-| RF-ALI-MACRO-005 | Remover meta de macros | derivado | rascunho |
-| RF-ALI-MACRO-006 | Adulto vê e edita a meta de outro adulto (sem delegação) | (decidido em 2026-12-07, PQ-028 e PQ-144) | rascunho |
-| RF-ALI-MACRO-007 | Visibilidade da meta entre membros | (decidido em 2026-12-07, PQ-028 e PQ-144) | rascunho |
-| RF-ALI-MACRO-008 | Histórico de alterações da meta | (decidido em 2026-12-12, ALI-P-16) | rascunho |
-| RF-ALI-MACRO-009 | Definir a meta por calorias e distribuição em % | referência Lifesum ("Adjust calories", "Adjust macronutrients"); (decidido em 2026-12-12, ALI-P-23) | rascunho |
-| RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | referência Lifesum ("My goal", ritmo por semana); (decidido em 2026-12-12, ALI-P-24), (decidido em 2026-12-12, ALI-P-25) | rascunho |
-| RF-ALI-MACRO-011 | Restaurar a distribuição padrão | referência Lifesum ("Set to original", "Reset to default"); (decidido em 2026-12-12, ALI-P-23) | rascunho |
-| RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | derivado; (decidido em 2026-12-12, ALI-P-24) | rascunho |
+| RF-ALI-MACRO-001 | Definir a própria meta de macros | pedido (iteração 1) | aprovado |
+| RF-ALI-MACRO-002 | Definir a meta de macros de um dependente | pedido (iterações 1 e 3) | aprovado |
+| RF-ALI-MACRO-003 | Ver meta de macros | pedido (iteração 1) | aprovado |
+| RF-ALI-MACRO-004 | Alterar meta de macros | derivado; (decidido em 2026-12-12, ALI-P-16) | aprovado |
+| RF-ALI-MACRO-005 | Remover meta de macros | derivado | aprovado |
+| RF-ALI-MACRO-006 | Adulto vê e edita a meta de outro adulto (sem delegação) | (decidido em 2026-12-07, PQ-028 e PQ-144) | aprovado |
+| RF-ALI-MACRO-007 | Visibilidade da meta entre membros | (decidido em 2026-12-07, PQ-028 e PQ-144) | aprovado |
+| RF-ALI-MACRO-008 | Histórico de alterações da meta | (decidido em 2026-12-12, ALI-P-16) | aprovado |
+| RF-ALI-MACRO-009 | Definir a meta por calorias e distribuição em % | referência Lifesum ("Adjust calories", "Adjust macronutrients"); (decidido em 2026-12-12, ALI-P-23) | aprovado |
+| RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | referência Lifesum ("My goal", ritmo por semana); (decidido em 2026-12-12, ALI-P-24), (decidido em 2026-12-12, ALI-P-25) | aprovado |
+| RF-ALI-MACRO-011 | Restaurar a distribuição padrão | referência Lifesum ("Set to original", "Reset to default"); (decidido em 2026-12-12, ALI-P-23) | aprovado |
+| RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | derivado; (decidido em 2026-12-12, ALI-P-24) | aprovado |
 
 
 ## Backlog

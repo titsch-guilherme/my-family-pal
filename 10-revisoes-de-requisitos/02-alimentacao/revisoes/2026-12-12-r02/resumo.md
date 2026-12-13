@@ -8,7 +8,7 @@ atualizado: 2026-12-12
 
 # Rodada 2026-12-12-r02 — 02-alimentacao
 
-Revisor: **Guilherme** · exportado em 2026-12-12T20:29:43.683Z · registrado em 2026-12-12T15:50:39
+Revisor: **Guilherme** · exportado em 2026-12-12T20:29:43.683Z · registrado em 2026-12-12T20:43:41
 
 Resultado: **99 aprovados**, **7 rejeitados (retrabalho)**, 2 sem decisão, de 108 itens.
 

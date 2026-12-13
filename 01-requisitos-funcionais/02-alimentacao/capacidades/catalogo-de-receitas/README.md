@@ -1,9 +1,9 @@
 ---
 id: CAP-ALI-RECEITA
-status: rascunho
+status: aprovado   # aprovado na r03 (2026-12-13)
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 05-design/_arquivo/0-prototipo-inicial]
 afeta: [app-android, app-ios, web-app, api-agente, servico-alimentacao]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # catalogo-de-receitas
@@ -20,14 +20,14 @@ Administrador e membro adulto (criam, editam, excluem), dependente com conta vin
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-ALI-RECEITA-001 | Listar e buscar receitas da família | protótipo `Receitas` | rascunho |
-| RF-ALI-RECEITA-002 | Ver receita | protótipo `Receitas` | rascunho |
-| RF-ALI-RECEITA-003 | Criar receita | pedido (iteração 1) | rascunho |
-| RF-ALI-RECEITA-004 | Editar receita | derivado; (decidido em 2026-12-12, ALI-P-10) | rascunho |
-| RF-ALI-RECEITA-005 | Excluir receita | derivado; (decidido em 2026-12-12, ALI-P-10) | rascunho |
-| RF-ALI-RECEITA-006 | Macros calculados da receita | pedido (iteração 1), protótipo `Receitas` | rascunho |
-| RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | referência Lifesum ("0.5 tablespoon (15 ml)"); (decidido em 2026-12-12, ALI-P-28) | rascunho |
-| RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | referência Lifesum ("Meal content (per serving)", "Nutritional information (per serving)"); (decidido em 2026-12-12, ALI-P-27) | rascunho |
+| RF-ALI-RECEITA-001 | Listar e buscar receitas da família | protótipo `Receitas` | aprovado |
+| RF-ALI-RECEITA-002 | Ver receita | protótipo `Receitas` | aprovado |
+| RF-ALI-RECEITA-003 | Criar receita | pedido (iteração 1) | aprovado |
+| RF-ALI-RECEITA-004 | Editar receita | derivado; (decidido em 2026-12-12, ALI-P-10) | aprovado |
+| RF-ALI-RECEITA-005 | Excluir receita | derivado; (decidido em 2026-12-12, ALI-P-10) | aprovado |
+| RF-ALI-RECEITA-006 | Macros calculados da receita | pedido (iteração 1), protótipo `Receitas` | aprovado |
+| RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | referência Lifesum ("0.5 tablespoon (15 ml)"); (decidido em 2026-12-12, ALI-P-28) | aprovado |
+| RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | referência Lifesum ("Meal content (per serving)", "Nutritional information (per serving)"); (decidido em 2026-12-12, ALI-P-27) | aprovado |
 
 ## Backlog
 

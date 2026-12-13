@@ -141,11 +141,11 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 | ADR | Título | Status |
 |---|---|---|
-| [ADR-0046](0046-catalogo-base-de-alimentos-fontes-e-licencas.md) | Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central e Open Food Facts (banco separado sob ODbL) | `proposto` (revisto em 2026-12-12) |
+| [ADR-0046](0046-catalogo-base-de-alimentos-fontes-e-licencas.md) | Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central e Open Food Facts (banco separado sob ODbL) | `aprovado` (2026-12-12, revisão holística) |
 | [ADR-0047](0047-valores-nutricionais-medidas-e-valores-congelados.md) | Valores nutricionais por 100 g ou 100 mL, medidas convertidas no serviço e valores congelados no registro | `proposto` |
-| [ADR-0048](0048-leitor-de-codigo-de-barras.md) | Leitor de código de barras no aparelho, sem enviar imagem, e digitação na web | `proposto` |
+| [ADR-0048](0048-leitor-de-codigo-de-barras.md) | Leitor de código de barras no aparelho, sem enviar imagem, e digitação na web | `aprovado` (2026-12-12, revisão holística) |
 | [ADR-0049](0049-registro-do-diario-sem-conexao.md) | Registro no próprio diário sem conexão (exceção ao ADR-0042) | `rejeitado` (2026-12-12, ALI-P-36: ações online first, offline só leitura) |
-| [ADR-0050](0050-geracao-do-cardapio-por-otimizacao-no-servico.md) | Geração do cardápio por otimização determinística no serviço; o assistente só pede e explica | `proposto` |
+| [ADR-0050](0050-geracao-do-cardapio-por-otimizacao-no-servico.md) | Geração do cardápio por otimização determinística no serviço; o assistente só pede e explica | `aprovado` (2026-12-12, revisão holística) |
 
 ## Relações importantes entre ADRs
 

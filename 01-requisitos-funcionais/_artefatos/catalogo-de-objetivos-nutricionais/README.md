@@ -1,12 +1,13 @@
 ---
 id: ART-OBJETIVOS-NUTRICIONAIS
-status: rascunho
+status: aprovado
 titulo: Catálogo de objetivos nutricionais
 modulos: [02-alimentacao]
 requisitos: [RF-ALI-MACRO-009, RF-ALI-MACRO-010, RF-ALI-MACRO-011, RF-ALI-MACRO-012, RF-ALI-DIARIO-013]
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 98-prompt/2026-12-12-001-alimentacao-lifesum.md]
 afeta: [servico-alimentacao, app-android, app-ios, web-app, api-agente, web-admin-app]
 atualizado: 2026-12-12
+aprovado_em: 2026-12-12   # revisão holística (02-alimentacao)
 ---
 
 # Catálogo de objetivos nutricionais

@@ -1,9 +1,10 @@
 ---
 id: ADR-0046
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/02-alimentacao (ALI-P-12, ALI-P-32; RF-ALI-ALIMENTO-001, -002, -009, -015, -017), 01-requisitos-funcionais/05-backoffice (RF-BKO-CATBASE-*), 08-governanca/backlog/perguntas-em-aberto.md (PQ-147), ADR-0018, ADR-0020]
 afeta: [servico-alimentacao, web-admin-app, codigo/contratos/nutrition, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md]
 atualizado: 2026-12-12
+aprovado_em: 2026-12-12   # revisão holística (02-alimentacao)
 ---
 
 # ADR-0046 — Catálogo base de alimentos: cópia própria e versionada, USDA FoodData Central e Open Food Facts (banco separado sob ODbL)
