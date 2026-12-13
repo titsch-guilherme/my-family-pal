@@ -19,8 +19,8 @@ const H1: Record<string, string> = {
   '/invite/': 'Invite to My Family Pal',
 };
 
-describe('renderização estática das páginas', () => {
-  it('cada página tem conteúdo no HTML sem executar JS', () => {
+describe('static rendering of the pages', () => {
+  it('each page has content in the HTML without running JS', () => {
     for (const page of PAGES) {
       const html = renderPage(page);
       if (page.prerender === null) expect(html).toContain(page.locale === 'pt-BR' ? 'Esta página não está aqui.' : 'This page isn’t here.');
@@ -28,7 +28,7 @@ describe('renderização estática das páginas', () => {
     }
   });
 
-  it('o shell do convite é o estado de carregamento, sem token nem chamada à API', () => {
+  it('the invite shell is the loading state, with no token or API call', () => {
     const html = renderPage(PAGES.find((page) => page.prerender === '/invite/')!);
     expect(html).toContain('Loading the invite');
   });
@@ -41,7 +41,7 @@ describe('renderização estática das páginas', () => {
     expect(pt).toEqual(en.map((route) => `/pt-br${route}`));
   });
 
-  it('títulos únicos por idioma e um arquivo por página', () => {
+  it('unique titles per language and one file per page', () => {
     for (const locale of ['en-US', 'pt-BR'] as const) {
       const titles = PAGES.filter((p) => p.locale === locale && p.id !== 'invite').map((p) => p.title);
       expect(new Set(titles).size).toBe(titles.length);

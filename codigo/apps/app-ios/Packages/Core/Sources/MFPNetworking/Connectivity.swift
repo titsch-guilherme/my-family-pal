@@ -2,17 +2,17 @@ import Foundation
 import Network
 import Observation
 
-/// Há conexão agora? (00-compartilhado, dados e conexão, RF-APP-DADOS-003/-004; ADR-0042). As telas mostram o que está
-/// guardado com o aviso "Sem conexão" e bloqueiam as ações que mudam dados da família enquanto `isOnline` é falso;
-/// quando volta, atualizam sozinhas (`onReconnect`).
+/// Is there a connection now? (00-compartilhado, data and connection, RF-APP-DADOS-003/-004; ADR-0042). Screens show what is
+/// stored with the "Sem conexão" notice and block the actions that change family data while `isOnline` is false;
+/// when it comes back, they refresh on their own (`onReconnect`).
 @MainActor
 public protocol ConnectivityMonitor: AnyObject {
     var isOnline: Bool { get }
-    /// Chamado cada vez que a conexão volta.
+    /// Called each time the connection comes back.
     func onReconnect(_ action: @escaping @MainActor () -> Void)
 }
 
-/// Conexão fixa, para testes e previews; `set(_:)` simula cair e voltar.
+/// Fixed connection, for tests and previews; `set(_:)` simulates dropping and coming back.
 @Observable @MainActor
 public final class FixedConnectivity: ConnectivityMonitor {
     public private(set) var isOnline: Bool
@@ -26,7 +26,7 @@ public final class FixedConnectivity: ConnectivityMonitor {
     }
 }
 
-/// Rede do sistema (`NWPathMonitor`): conectado quando o caminho está satisfeito.
+/// System network (`NWPathMonitor`): connected when the path is satisfied.
 @Observable @MainActor
 public final class SystemConnectivity: ConnectivityMonitor {
     public private(set) var isOnline = true

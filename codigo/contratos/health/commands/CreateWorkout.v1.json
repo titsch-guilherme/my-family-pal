@@ -11,6 +11,7 @@
     "events": [
       "EVT-WorkoutCreated"
     ],
+    "aggregateId": "workoutId",
     "requirements": [
       "RF-SAU-TREINO-003",
       "RF-SAU-TREINO-008",

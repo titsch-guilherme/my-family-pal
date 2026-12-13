@@ -8,7 +8,7 @@ import { moduleLabel } from './module-labels.ts';
 import { useRemoteRegistry, useRemoteState } from './remote-context.tsx';
 import { t } from '../texts.ts';
 
-/** Monta as rotas de uma montagem de um remote, carregando-o sob demanda e isolando falhas. */
+/** Mounts the routes of one mount of a remote, loading it on demand and isolating failures. */
 export function RemoteRoutes(props: { readonly moduleId: ModuleId; readonly mount: string }) {
   const { moduleId, mount } = props;
   const registry = useRemoteRegistry();
@@ -60,7 +60,7 @@ interface BoundaryProps {
   readonly children?: ReactNode;
 }
 
-/** Erro de render dentro de um remote não derruba o shell; reseta ao navegar. */
+/** A render error inside a remote does not bring down the shell; resets on navigation. */
 export function RemoteErrorBoundary(props: BoundaryProps) {
   const telemetry = useTelemetry();
   return (

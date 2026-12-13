@@ -18,8 +18,8 @@ export interface Overrides {
 }
 
 /**
- * Composition root do lado query. Escolhe memória x DynamoDB por configuração; o AWS SDK só é
- * carregado no modo `dynamodb` (import dinâmico). `overrides` serve a testes.
+ * Query-side composition root. Picks memory or DynamoDB by configuration; the AWS SDK is only
+ * loaded in `dynamodb` mode (dynamic import). `overrides` is for tests.
  */
 export const createContainer = async (config: Config, overrides: Overrides = {}): Promise<Container> => {
   let items = overrides.items;

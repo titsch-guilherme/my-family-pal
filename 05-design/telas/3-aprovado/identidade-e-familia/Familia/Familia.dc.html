@@ -55,7 +55,7 @@
 
       <main class="mfp-screen__body proto-shell__body"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-3)">
         <sc-if value="{{isAdmin}}">
-          <p class="mfp-text-body-sm mfp-text-secondary">Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.</p>
+          <p class="mfp-text-body-sm mfp-text-secondary">{{helpText}}</p>
         </sc-if>
         <ul class="mfp-list" aria-label="Membros da família">
           <sc-for list="{{members}}" as="m" hint-placeholder-count="5">
@@ -78,14 +78,12 @@
           </sc-for>
         </ul>
       </div></main>
-      <sc-if value="{{isAdmin}}">
-        <div class="mfp-action-dock mfp-action-dock--with-tabbar" role="group" aria-label="Ação principal">
-          <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{addHref}}">
-            <svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            Adicionar membro
-          </a>
-        </div>
-      </sc-if>
+      <div class="mfp-action-dock mfp-action-dock--with-tabbar" role="group" aria-label="Ação principal">
+        <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{addHref}}">
+          <svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          {{addLabel}}
+        </a>
+      </div>
       <nav class="mfp-tab-bar" aria-label="Navegação principal">
         <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
           <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
@@ -160,7 +158,7 @@ class Component extends DCLogic {
     const state = st.state || q.get('state') || 'admin';
     const defs = [
       ['admin', 'Visto por administrador (Guilherme)'],
-      ['membro', 'Visto por membro sem papel de administrador (Marina)'],
+      ['membro', 'Visto por membro sem papel de administrador (Marina): responsável pelos dependentes (DIV-015)'],
       ['carregando', 'Carregando a lista'],
       ['aposCompartilhar', 'Volta do compartilhamento (Snackbar)'],
       ['renomear', 'Renomear a família']
@@ -190,14 +188,16 @@ class Component extends DCLogic {
     const memberList = [
       { init: 'M', avatar: av(2), name: 'Marina (você)', meta: 'Conta Google · Membro', href: keep('../PerfilAdulto/PerfilAdulto.dc.html?state=proprioMembro'), ...ok },
       { init: 'G', avatar: av(1), name: 'Guilherme', meta: 'Conta Google · Administrador', href: keep('../PerfilAdulto/PerfilAdulto.dc.html?state=membroVeOutro'), ...ok },
-      { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade', href: '', ...kid }
+      { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você', href: keep('../Dependente/Dependente.dc.html?state=semConta'), ...kid }
     ];
     const members = (isMember ? memberList : adminList).map((m) => ({ ...m, link: !!m.href, static: !m.href }));
 
     const renameValue = st.rename !== undefined ? st.rename : (st.familyName || 'Família de Guilherme');
     return {
       theme, themes, size, sizes, state,
-      addHref: keep('../Convite/Convite.dc.html'),
+      addHref: keep(isMember ? '../Convite/Convite.dc.html?state=membro' : '../Convite/Convite.dc.html'),
+      addLabel: isMember ? 'Adicionar dependente' : 'Adicionar membro',
+      helpText: isMember ? 'Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.' : 'Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.',
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value, rename: undefined }),
       tbc: '',

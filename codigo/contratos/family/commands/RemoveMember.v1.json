@@ -7,7 +7,7 @@
     "id": "CMD-RemoveMember",
     "service": "family",
     "route": "POST /api/family/v1/commands/RemoveMember",
-    "authorization": "admin (dependente: guardian); não remove o último admin nem a si mesmo",
+    "authorization": "admin (dependente: guardian, isto é, qualquer adulto ativo, DIV-015); não remove o último admin nem a si mesmo",
     "events": [
       "EVT-MemberRemoved"
     ],

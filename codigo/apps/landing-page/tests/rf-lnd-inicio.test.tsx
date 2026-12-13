@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Página inicial (RF-LND-INICIO-001..011): cabeçalho, seções, chamada final e rodapé.
+// Home page (RF-LND-INICIO-001..011): header, sections, final call and footer.
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GET_APP, detectPlatform, planGetApp } from '../src/modules/marketing/domain/get-app.ts';
@@ -18,7 +18,7 @@ afterEach(() => {
 const header = () => document.querySelector('header.mfp-site-header') as HTMLElement;
 const main = () => document.getElementById('content')!;
 
-describe('RF-LND-INICIO-001 cabeçalho', () => {
+describe('RF-LND-INICIO-001 header', () => {
   it('[RF-LND-INICIO-001] Itens do cabeçalho', async () => {
     await renderSite('/');
     const nav = within(header()).getAllByRole('navigation', { name: 'Main' })[0]!;
@@ -125,7 +125,7 @@ describe('RF-LND-INICIO-003 baixar o app por dispositivo', () => {
   });
 });
 
-describe('RF-LND-INICIO-004..009 seções', () => {
+describe('RF-LND-INICIO-004..009 sections', () => {
   it('[RF-LND-INICIO-004] Os três passos', async () => {
     await renderSite('/');
     const steps = document.querySelectorAll('#how-it-works .lp-step');
@@ -146,7 +146,7 @@ describe('RF-LND-INICIO-004..009 seções', () => {
   });
 
   it('[RF-LND-INICIO-005] Módulo ainda não lançado', async () => {
-    // Exemplos são figuras (aria-hidden) e nada promete data: o cartão descreve, não oferece ação no app.
+    // Examples are figures (aria-hidden) and nothing promises a date: the card describes, it offers no action in the app.
     await renderSite('/');
     for (const sample of document.querySelectorAll('#modules .lp-module__sample')) {
       expect(sample.getAttribute('aria-hidden')).toBe('true');
@@ -163,7 +163,7 @@ describe('RF-LND-INICIO-004..009 seções', () => {
   });
 
   it('[RF-LND-INICIO-006] Exemplos fiéis à fase', async () => {
-    // O cartão de confirmação é figura: os botões não são interativos (nada é feito na landing).
+    // The confirmation card is a figure: the buttons are not interactive (nothing is done on the landing).
     await renderSite('/');
     const actions = document.querySelector('#assistant .mfp-confirm-card__actions')!;
     expect(actions.getAttribute('aria-hidden')).toBe('true');

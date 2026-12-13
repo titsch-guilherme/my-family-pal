@@ -1,5 +1,5 @@
 {
-  "descricao": "O que capturar para provar visualmente o módulo 03. Mesmo formato do roteiro do módulo 01 (06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json): um item por estado aprovado de cada tela, na ordem de implementação por capacidade (DEC-030). As rotas `web.rota` são as previstas sob `health` e se confirmam na implementação; `como_chegar` orienta a captura no Android e no iOS. `segundoPlano` (Live Activity no iOS, notificação fixa no Android) só existe nos apps mobile (DEC-026, ADR-0039). Dados sempre sintéticos. Gerado na rodada r07 (2026-12-12).",
+  "descricao": "O que capturar para provar visualmente o módulo 03. Mesmo formato do roteiro do módulo 01 (06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json): um item por estado aprovado de cada tela, na ordem de implementação por capacidade (DEC-030). As rotas `web.rota` são as do web-app (rota + `?state=`, rodada r09); `como_chegar` orienta a captura no Android e no iOS. `segundoPlano` (Live Activity no iOS, notificação fixa no Android) só existe nos apps mobile (DEC-026, ADR-0039). Dados sempre sintéticos. Gerado na rodada r07 (2026-12-12); estados novos e rotas reais na rodada r09 (2026-12-12).",
   "capturas": [
     {
       "id": "biblioteca-exercicios-lista",
@@ -17,7 +17,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/exercises",
+        "rota": "workouts/exercises?state=lista",
         "tamanhos": [
           "compact",
           "medium",
@@ -42,7 +42,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/exercises",
+        "rota": "workouts/exercises?state=filtro",
         "tamanhos": [
           "compact"
         ]
@@ -64,7 +64,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/exercises",
+        "rota": "workouts/exercises?state=trocar",
         "tamanhos": [
           "compact"
         ]
@@ -87,7 +87,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/exercises",
+        "rota": "workouts/exercises?state=vazio",
         "tamanhos": [
           "compact"
         ]
@@ -109,7 +109,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/exercises",
+        "rota": "workouts/exercises/new?state=criar",
         "tamanhos": [
           "compact"
         ]
@@ -132,7 +132,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/exercises",
+        "rota": "workouts/exercises/dumbbell-pullover?state=detalhe",
         "tamanhos": [
           "compact"
         ]
@@ -155,7 +155,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/exercises",
+        "rota": "workouts/exercises/dumbbell-pullover/history?state=historico",
         "tamanhos": [
           "compact"
         ]
@@ -171,7 +171,8 @@
         "RF-SAU-TREINO-002",
         "RF-SAU-TREINO-004",
         "RF-SAU-TREINO-005",
-        "RF-SAU-TREINO-006"
+        "RF-SAU-TREINO-006",
+        "RF-APP-NAV-007"
       ],
       "criterios": [],
       "descricao": "Plano: visão geral dos dias",
@@ -181,7 +182,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts",
+        "rota": "workouts?state=visaoGeral",
         "tamanhos": [
           "compact",
           "medium",
@@ -207,7 +208,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts",
+        "rota": "workouts?state=dia",
         "tamanhos": [
           "compact"
         ]
@@ -230,7 +231,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts",
+        "rota": "workouts?state=acoes",
         "tamanhos": [
           "compact"
         ]
@@ -253,7 +254,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts",
+        "rota": "workouts?state=series",
         "tamanhos": [
           "compact"
         ]
@@ -275,7 +276,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts",
+        "rota": "workouts?state=trocar",
         "tamanhos": [
           "compact"
         ]
@@ -297,7 +298,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts",
+        "rota": "workouts?state=removido",
         "tamanhos": [
           "compact"
         ]
@@ -319,7 +320,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts",
+        "rota": "workouts?state=copiar",
         "tamanhos": [
           "compact"
         ]
@@ -341,7 +342,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts",
+        "rota": "workouts?state=copiado",
         "tamanhos": [
           "compact"
         ]
@@ -363,7 +364,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts",
+        "rota": "workouts?state=emAndamento",
         "tamanhos": [
           "compact"
         ]
@@ -385,7 +386,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts",
+        "rota": "workouts?state=dependente",
         "tamanhos": [
           "compact"
         ]
@@ -407,7 +408,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts",
+        "rota": "workouts?state=sessaoAberta",
         "tamanhos": [
           "compact"
         ]
@@ -431,12 +432,148 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts",
+        "rota": "workouts?state=vazio",
         "tamanhos": [
           "compact"
         ]
       },
       "como_chegar": "Saúde → TreinosPlano, estado \"vazio\" do protótipo: Sem treinos ainda: Novo treino, plano ou treino livre"
+    },
+    {
+      "id": "treinos-plano-acoes-treino",
+      "tela": "TreinosPlano",
+      "estado": "acoesTreino",
+      "rfs": [
+        "RF-SAU-TREINO-002",
+        "RF-SAU-TREINO-004",
+        "RF-SAU-TREINO-005"
+      ],
+      "criterios": [],
+      "descricao": "Ações do treino: editar, copiar, excluir",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts?state=acoesTreino",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"acoesTreino\" do protótipo: Ações do treino: editar, copiar, excluir"
+    },
+    {
+      "id": "treinos-plano-editar-treino",
+      "tela": "TreinosPlano",
+      "estado": "editarTreino",
+      "rfs": [
+        "RF-SAU-TREINO-003",
+        "RF-SAU-TREINO-004"
+      ],
+      "criterios": [],
+      "descricao": "Editar treino: nome, exercícios e séries",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/w-legs-1/edit?state=editarTreino",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"editarTreino\" do protótipo: Editar treino: nome, exercícios e séries"
+    },
+    {
+      "id": "treinos-plano-excluir-treino",
+      "tela": "TreinosPlano",
+      "estado": "excluirTreino",
+      "rfs": [
+        "RF-SAU-TREINO-005"
+      ],
+      "criterios": [],
+      "descricao": "Excluir treino: sai do plano, sessões ficam",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/w-legs-1/edit?state=excluirTreino",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"excluirTreino\" do protótipo: Excluir treino: sai do plano, sessões ficam"
+    },
+    {
+      "id": "treinos-plano-plano-semanal",
+      "tela": "TreinosPlano",
+      "estado": "planoSemanal",
+      "rfs": [
+        "RF-SAU-TREINO-006"
+      ],
+      "criterios": [],
+      "descricao": "Plano por dia da semana com horário (Marina)",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts?state=planoSemanal&member=m-marina",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"planoSemanal\" do protótipo: Plano por dia da semana com horário (Marina)"
+    },
+    {
+      "id": "treinos-plano-criar-plano",
+      "tela": "TreinosPlano",
+      "estado": "criarPlano",
+      "rfs": [
+        "RF-SAU-TREINO-006",
+        "RF-SAU-TREINO-010"
+      ],
+      "criterios": [],
+      "descricao": "Criar plano: nome e modelo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts?state=criarPlano",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"criarPlano\" do protótipo: Criar plano: nome e modelo"
+    },
+    {
+      "id": "treinos-plano-copiar-de",
+      "tela": "TreinosPlano",
+      "estado": "copiarDe",
+      "rfs": [
+        "RF-SAU-TREINO-016"
+      ],
+      "criterios": [],
+      "descricao": "Copiar o plano de alguém da família",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts?state=copiarDe",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → TreinosPlano, estado \"copiarDe\" do protótipo: Copiar o plano de alguém da família"
     },
     {
       "id": "execucao-treino-serie",
@@ -455,7 +592,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session",
+        "rota": "workouts/session?state=serie",
         "tamanhos": [
           "compact",
           "medium",
@@ -480,7 +617,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session",
+        "rota": "workouts/session?state=permissao",
         "tamanhos": [
           "compact"
         ]
@@ -502,7 +639,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session",
+        "rota": "workouts/session?state=descanso",
         "tamanhos": [
           "compact"
         ]
@@ -524,7 +661,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session",
+        "rota": "workouts/session?state=descansoFim",
         "tamanhos": [
           "compact"
         ]
@@ -546,7 +683,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session",
+        "rota": "workouts/session?state=pesoCorporal",
         "tamanhos": [
           "compact"
         ]
@@ -569,7 +706,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session",
+        "rota": "workouts/session?state=superset",
         "tamanhos": [
           "compact"
         ]
@@ -591,7 +728,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session",
+        "rota": "workouts/session?state=menu",
         "tamanhos": [
           "compact"
         ]
@@ -613,7 +750,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session",
+        "rota": "workouts/session?state=historico",
         "tamanhos": [
           "compact"
         ]
@@ -635,7 +772,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session",
+        "rota": "workouts/session?state=dependente&member=m-theo",
         "tamanhos": [
           "compact"
         ]
@@ -657,7 +794,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session",
+        "rota": "workouts/session?state=retomar",
         "tamanhos": [
           "compact"
         ]
@@ -677,7 +814,11 @@
         "and",
         "ios"
       ],
-      "como_chegar": "Treino em andamento, registrar uma série e sair do app durante o descanso (tela bloqueada e central de notificações)"
+      "como_chegar": "Treino em andamento, registrar uma série e sair do app durante o descanso (tela bloqueada e central de notificações)",
+      "so_evidencia": [
+        "and",
+        "ios"
+      ]
     },
     {
       "id": "execucao-treino-livre",
@@ -694,12 +835,78 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session",
+        "rota": "workouts/session?state=livre",
         "tamanhos": [
           "compact"
         ]
       },
       "como_chegar": "Saúde → ExecucaoTreino, estado \"livre\" do protótipo: Treino livre: começa vazio"
+    },
+    {
+      "id": "execucao-treino-trocar-na-hora",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarNaHora",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [],
+      "descricao": "Trocar só hoje: folha com os mesmos músculos",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=trocarNaHora",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"trocarNaHora\" do protótipo: Trocar só hoje: folha com os mesmos músculos"
+    },
+    {
+      "id": "execucao-treino-adicionar-na-hora",
+      "tela": "ExecucaoTreino",
+      "estado": "adicionarNaHora",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [],
+      "descricao": "Adicionar exercício depois deste: folha com busca",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=adicionarNaHora",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"adicionarNaHora\" do protótipo: Adicionar exercício depois deste: folha com busca"
+    },
+    {
+      "id": "execucao-treino-trocar-busca",
+      "tela": "ExecucaoTreino",
+      "estado": "trocarBusca",
+      "rfs": [
+        "RF-SAU-EXECUCAO-005"
+      ],
+      "criterios": [],
+      "descricao": "Trocar só hoje: buscar outro exercício na própria folha",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session?state=trocarBusca",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ExecucaoTreino, estado \"trocarBusca\" do protótipo: Trocar só hoje: buscar outro exercício na própria folha"
     },
     {
       "id": "resumo-treino-resumo",
@@ -718,7 +925,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session/summary",
+        "rota": "workouts/session/summary?state=resumo",
         "tamanhos": [
           "compact",
           "medium",
@@ -743,7 +950,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session/summary",
+        "rota": "workouts/session/summary?state=incompleto",
         "tamanhos": [
           "compact"
         ]
@@ -765,7 +972,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session/summary",
+        "rota": "workouts/session/summary?state=descartar",
         "tamanhos": [
           "compact"
         ]
@@ -787,7 +994,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session/summary",
+        "rota": "workouts/session/summary?state=salvo",
         "tamanhos": [
           "compact"
         ]
@@ -809,7 +1016,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session/summary",
+        "rota": "workouts/session/summary?state=semRede",
         "tamanhos": [
           "compact"
         ]
@@ -831,12 +1038,34 @@
         "ios"
       ],
       "web": {
-        "rota": "health/workouts/session/summary",
+        "rota": "workouts/session/summary?state=semRecorde",
         "tamanhos": [
           "compact"
         ]
       },
       "como_chegar": "Saúde → ResumoTreino, estado \"semRecorde\" do protótipo: Sem recordes e sem séries: só descartar"
+    },
+    {
+      "id": "resumo-treino-livre",
+      "tela": "ResumoTreino",
+      "estado": "livre",
+      "rfs": [
+        "RF-SAU-EXECUCAO-008"
+      ],
+      "criterios": [],
+      "descricao": "Treino livre: salvar como treino novo, com o nome (RN-SAU-EXECUCAO-006)",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "workouts/session/summary?state=livre",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → ResumoTreino, estado \"livre\" do protótipo: Treino livre: salvar como treino novo, com o nome (RN-SAU-EXECUCAO-006)"
     },
     {
       "id": "objetivos-lista",
@@ -853,7 +1082,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals",
         "tamanhos": [
           "compact",
           "medium",
@@ -878,7 +1107,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals?state=vazio",
         "tamanhos": [
           "compact"
         ]
@@ -900,7 +1129,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals/new?state=criarTipo",
         "tamanhos": [
           "compact"
         ]
@@ -922,7 +1151,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals/new?state=criarMedida",
         "tamanhos": [
           "compact"
         ]
@@ -944,7 +1173,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals/new?state=criarValores",
         "tamanhos": [
           "compact"
         ]
@@ -966,7 +1195,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals?state=criado",
         "tamanhos": [
           "compact"
         ]
@@ -988,7 +1217,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals?state=alvoAtingido",
         "tamanhos": [
           "compact"
         ]
@@ -1010,7 +1239,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals?state=acoes",
         "tamanhos": [
           "compact"
         ]
@@ -1032,7 +1261,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals/g-weight/edit?state=editar",
         "tamanhos": [
           "compact"
         ]
@@ -1055,7 +1284,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals?state=concluidos",
         "tamanhos": [
           "compact"
         ]
@@ -1077,7 +1306,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals?state=arquivados",
         "tamanhos": [
           "compact"
         ]
@@ -1099,7 +1328,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals?state=excluir",
         "tamanhos": [
           "compact"
         ]
@@ -1121,7 +1350,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals?state=excluirSimples",
         "tamanhos": [
           "compact"
         ]
@@ -1143,7 +1372,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals?state=dependente",
         "tamanhos": [
           "compact"
         ]
@@ -1165,7 +1394,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/goals",
+        "rota": "goals?state=avisoDependente",
         "tamanhos": [
           "compact"
         ]
@@ -1188,7 +1417,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "measurements",
         "tamanhos": [
           "compact",
           "medium",
@@ -1214,7 +1443,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "goals/g-weight",
         "tamanhos": [
           "compact"
         ]
@@ -1237,7 +1466,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "goals/g-weight?state=foco",
         "tamanhos": [
           "compact"
         ]
@@ -1260,7 +1489,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "goals/g-weight?state=tabela",
         "tamanhos": [
           "compact"
         ]
@@ -1282,7 +1511,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "goals/g-weight?state=umRegistro",
         "tamanhos": [
           "compact"
         ]
@@ -1304,7 +1533,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "goals/g-weight?state=registrar",
         "tamanhos": [
           "compact"
         ]
@@ -1326,7 +1555,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "goals/g-weight?state=registrado",
         "tamanhos": [
           "compact"
         ]
@@ -1348,7 +1577,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "goals/g-weight?state=erro",
         "tamanhos": [
           "compact"
         ]
@@ -1370,7 +1599,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "goals/g-weight?state=registro",
         "tamanhos": [
           "compact"
         ]
@@ -1392,7 +1621,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "goals/g-weight?state=partida",
         "tamanhos": [
           "compact"
         ]
@@ -1414,7 +1643,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "goals/g-weight?state=excluir",
         "tamanhos": [
           "compact"
         ]
@@ -1436,7 +1665,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "measurements/circumference-waist?state=semObjetivo",
         "tamanhos": [
           "compact"
         ]
@@ -1458,7 +1687,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "goals/g-theo-swim?state=dependente",
         "tamanhos": [
           "compact"
         ]
@@ -1480,12 +1709,34 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures",
+        "rota": "goals/g-theo-swim?state=dependenteConta",
         "tamanhos": [
           "compact"
         ]
       },
       "como_chegar": "Saúde → Progresso, estado \"dependenteConta\" do protótipo: Theo, com conta, vê o próprio progresso"
+    },
+    {
+      "id": "progresso-acoes-dependente",
+      "tela": "Progresso",
+      "estado": "acoesDependente",
+      "rfs": [
+        "RF-SAU-OBJETIVO-007"
+      ],
+      "criterios": [],
+      "descricao": "Responsável: ações do objetivo do Theo",
+      "plataformas": [
+        "web",
+        "and",
+        "ios"
+      ],
+      "web": {
+        "rota": "goals/g-theo-swim?state=acoesDependente",
+        "tamanhos": [
+          "compact"
+        ]
+      },
+      "como_chegar": "Saúde → Progresso, estado \"acoesDependente\" do protótipo: Responsável: ações do objetivo do Theo"
     },
     {
       "id": "avaliacao-corporal-protocolo",
@@ -1502,7 +1753,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures/assessment",
+        "rota": "measurements/assessment?state=protocolo",
         "tamanhos": [
           "compact",
           "medium",
@@ -1527,7 +1778,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures/assessment",
+        "rota": "measurements/assessment?state=dobras3",
         "tamanhos": [
           "compact"
         ]
@@ -1549,7 +1800,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures/assessment",
+        "rota": "measurements/assessment?state=erroFaixa",
         "tamanhos": [
           "compact"
         ]
@@ -1571,7 +1822,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures/assessment",
+        "rota": "measurements/assessment?state=perfil",
         "tamanhos": [
           "compact"
         ]
@@ -1593,7 +1844,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures/assessment",
+        "rota": "measurements/assessment?state=confirmar",
         "tamanhos": [
           "compact"
         ]
@@ -1615,7 +1866,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures/assessment",
+        "rota": "measurements/assessment/a-1?state=resultado",
         "tamanhos": [
           "compact"
         ]
@@ -1637,7 +1888,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures/assessment",
+        "rota": "measurements/assessment?state=circunferencias",
         "tamanhos": [
           "compact"
         ]
@@ -1660,7 +1911,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures/assessment",
+        "rota": "measurements/assessment?state=dependente",
         "tamanhos": [
           "compact"
         ]
@@ -1682,7 +1933,7 @@
         "ios"
       ],
       "web": {
-        "rota": "health/measures/assessment",
+        "rota": "measurements/assessment/a-1?state=excluir",
         "tamanhos": [
           "compact"
         ]

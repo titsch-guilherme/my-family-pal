@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { focusManager } from '@tanstack/react-query';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { button, dialog, member, renderFamily } from './harness.tsx';
 
@@ -35,10 +36,19 @@ describe('RF-IDF-MEMBRO-002 Perfil do dependente', () => {
     expect(screen.getByRole('button', { name: /Compartilhar convite de vínculo/ })).toBeTruthy();
   });
 
-  it('[RF-IDF-MEMBRO-002] C02 adulto sem papel de administrador não vê ações do dependente', async () => {
+  it('[RF-IDF-MEMBRO-002] C01 os atalhos abrem a tela do módulo, sem recarregar, filtrada para o dependente (FL-IDF-MEMBRO-02)', async () => {
+    // Teste manual de 2026-12-13 (B3): eram <a href="/app/goals"> comuns, que recarregavam a página e derrubavam a sessão.
+    await renderFamily('/family/members/m-lia1');
+    const list = await screen.findByRole('list', { name: 'O que você gerencia' });
+    const href = (name: string) => within(list).getByRole('link', { name }).getAttribute('href');
+    expect(href('Metas diárias de macros')).toBe('/goals?member=m-lia1');
+    expect(href('Objetivos e progresso')).toBe('/goals?member=m-lia1');
+    expect(href('Treinos')).toBe('/workouts?member=m-lia1');
+  });
+
+  it('[RF-IDF-MEMBRO-002] C02 membro adulto também é responsável e vê as ações do dependente (DIV-015)', async () => {
     await renderFamily('/family/members/m-lia1', { as: 'u-marina' });
-    await screen.findAllByText('Menor de idade');
-    expect(screen.queryByRole('button', { name: 'Remover da família' })).toBeNull();
+    expect(await button('Remover da família')).toBeTruthy();
   });
 });
 
@@ -111,6 +121,36 @@ describe('RF-IDF-MEMBRO-009 Editar nome de exibição', () => {
     fireEvent.click(await button('Salvar'));
     await waitFor(() => expect(member(state, 'm-guilherme')?.displayName).toBe('Gui'));
   });
+
+  it('[RF-IDF-MEMBRO-009] C01 o nome novo aparece na hora, mesmo com a projeção atrasada', async () => {
+    // Teste manual de 2026-12-13 (B4): o comando respondia 200 e a tela seguia com o nome antigo até a projeção alcançar.
+    await renderFamily('/family/members/m-guilherme', { gateway: { updateMemberProfile: async () => undefined } });
+    fireEvent.click(await button('Editar nome'));
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: '  Gui  ' } });
+    fireEvent.click(await button('Salvar'));
+    // In the list and in the profile, with no trace of the old name.
+    await waitFor(() => expect(screen.getAllByText('Gui (você)').length).toBeGreaterThanOrEqual(2));
+    expect(screen.queryByText('Guilherme (você)')).toBeNull();
+    fireEvent.click(await button('Editar nome'));
+    expect((await screen.findByLabelText<HTMLInputElement>('Nome')).value).toBe('Gui');
+  });
+
+  it('[RF-IDF-MEMBRO-009] C01 o nome novo não volta ao antigo quando a tela relê a projeção atrasada', async () => {
+    // The family queries have no fresh time (B9): a window focus or a screen mount right after the rename refetched
+    // the lagging projection and brought the old name back over the optimistic write.
+    await renderFamily('/family/members/m-guilherme', { gateway: { updateMemberProfile: async () => undefined } });
+    fireEvent.click(await button('Editar nome'));
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: 'Gui' } });
+    fireEvent.click(await button('Salvar'));
+    await waitFor(() => expect(screen.getAllByText('Gui (você)').length).toBeGreaterThanOrEqual(2));
+    act(() => {
+      focusManager.setFocused(false);
+      focusManager.setFocused(true);
+    });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(screen.queryByText('Guilherme (você)')).toBeNull();
+    act(() => focusManager.setFocused(undefined));
+  });
 });
 
 describe('RF-IDF-MEMBRO-010 Ações conforme papel', () => {
@@ -123,15 +163,23 @@ describe('RF-IDF-MEMBRO-010 Ações conforme papel', () => {
 });
 
 describe('RF-IDF-MEMBRO-001 Sem permissão', () => {
-  it('[RF-IDF-MEMBRO-001] C03 Sem permissão: Membro não tem acesso a "Adicionar"', async () => {
-    await renderFamily('/family', { as: 'u-marina' });
-    await screen.findByRole('list', { name: 'Membros da família' });
-    expect(screen.queryByRole('link', { name: /Adicionar membro/ })).toBeNull();
-    cleanup();
-    // Not even by the address: /family/add goes back to the list.
-    await renderFamily('/family/add', { as: 'u-marina' });
-    expect(await screen.findByRole('list', { name: 'Membros da família' })).toBeTruthy();
+  it('[RF-IDF-MEMBRO-001, RF-IDF-CONVITE-001] C03 Membro adulto adiciona dependente: só o nome, sem "É dependente" (DIV-015)', async () => {
+    const { state } = await renderFamily('/family/add', { as: 'u-marina' });
+    expect(await screen.findByRole('heading', { name: 'Adicionar dependente' })).toBeTruthy();
     expect(screen.queryByRole('checkbox', { name: /É dependente/ })).toBeNull();
+    expect(screen.getByText('Para convidar um adulto, peça a um administrador.')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Nome'), { target: { value: 'Theo' } });
+    fireEvent.click(await button('Adicionar à família'));
+    await waitFor(() => expect([...state.families.get('f-1')!.members].find((m) => m.displayName === 'Theo')?.kind).toBe('dependent'));
+  });
+
+  it('[RF-IDF-MEMBRO-001] C04 Dependente sem permissão: /family/add volta à lista', async () => {
+    const { createFakeStateFor } = await import('../src/adapters/outbound/fake-family-gateway.ts');
+    const { NOW } = await import('./harness.tsx');
+    const state = createFakeStateFor('dependente', () => NOW);
+    await renderFamily('/family/add', { state, as: state.currentUserId });
+    expect(await screen.findByRole('list', { name: 'Membros da família' })).toBeTruthy();
+    expect(screen.queryByLabelText('Nome')).toBeNull();
   });
 });
 
@@ -190,10 +238,10 @@ describe('RF-IDF-MEMBRO-010 Recusa no servidor e no assistente', () => {
     const state = createFakeState(() => NOW);
     state.currentUserId = 'u-marina';
     const direct = createFakeFamilyGateway(state);
-    await expect(direct.removeMember('f-1', 'm-lia1')).rejects.toMatchObject({ status: 403, problem: { code: 'admin-required' } });
+    await expect(direct.removeMember('f-1', 'm-guilherme')).rejects.toMatchObject({ status: 403, problem: { code: 'admin-required' } });
     await expect(direct.changeMemberRole('f-1', 'm-marina1', 'admin')).rejects.toMatchObject({ status: 403 });
     await expect(direct.renameFamily('f-1', 'Casa')).rejects.toMatchObject({ status: 403 });
-    expect(member(state, 'm-lia1')).toBeTruthy();
+    expect(member(state, 'm-guilherme')).toBeTruthy();
     expect(member(state, 'm-marina1')?.role).toBe('member');
     expect(state.families.get('f-1')?.name).toBe('Família de Guilherme');
 

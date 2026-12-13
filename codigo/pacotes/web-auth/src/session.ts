@@ -1,7 +1,7 @@
-// Porta de sessão consumida pelos apps (e, estruturalmente, por @mfp/web-networking como AccessTokenSource).
+// Session port consumed by the apps (and, structurally, by @mfp/web-networking as AccessTokenSource).
 
 export interface SessionUser {
-  /** `sub` do Cognito (identidade técnica). Não é enviado à telemetria. */
+  /** Cognito `sub` (technical identity). Not sent to telemetry. */
   readonly subject: string;
   readonly name?: string;
   readonly email?: string;
@@ -9,14 +9,14 @@ export interface SessionUser {
 }
 
 export interface Session {
-  /** Access token (JWT). Só em memória (ver 03-arquitetura/01-sistema/05-seguranca-e-autenticacao). */
+  /** Access token (JWT). In memory only (see 03-arquitetura/01-sistema/05-seguranca-e-autenticacao). */
   readonly accessToken: string;
-  /** Instante de expiração do access token (epoch ms). */
+  /** Expiry instant of the access token (epoch ms). */
   readonly expiresAt: number;
   readonly user: SessionUser;
 }
 
-/** `unknown` até `initialize()` terminar (ex.: tentando restaurar a sessão). */
+/** `unknown` until `initialize()` finishes (e.g. trying to restore the session). */
 export type SessionStatus = 'unknown' | 'anonymous' | 'authenticated';
 
 export interface SessionSnapshot {
@@ -25,21 +25,21 @@ export interface SessionSnapshot {
 }
 
 export interface SignInOptions {
-  /** Caminho do app para onde voltar após o login (relativo à base, ex.: `/invite/abc`). */
+  /** App path to return to after login (relative to the base, e.g. `/invite/abc`). */
   readonly returnTo?: string;
 }
 
 export interface SessionProvider {
-  /** Estado atual (estável entre chamadas enquanto nada mudar — compatível com useSyncExternalStore). */
+  /** Current state (stable across calls while nothing changes; compatible with useSyncExternalStore). */
   getSnapshot(): SessionSnapshot;
   subscribe(listener: () => void): () => void;
-  /** Restaura a sessão, se possível. Idempotente. */
+  /** Restores the session, if possible. Idempotent. */
   initialize(): Promise<void>;
-  /** Token válido para `Authorization: Bearer`, renovando se estiver perto de expirar; `null` se anônimo. */
+  /** Valid token for `Authorization: Bearer`, refreshing it if close to expiry; `null` if anonymous. */
   getAccessToken(): Promise<string | null>;
-  /** Inicia o login (no Cognito: redireciona para o managed login com Google). */
+  /** Starts the login (with Cognito: redirects to the managed login with Google). */
   signIn(options?: SignInOptions): Promise<void>;
-  /** Conclui o login a partir da URL de callback (`/app/auth/callback?code&state`). */
+  /** Completes the login from the callback URL (`/app/auth/callback?code&state`). */
   handleRedirectCallback(url: string): Promise<{ readonly returnTo: string }>;
   signOut(): Promise<void>;
 }

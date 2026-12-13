@@ -14,7 +14,7 @@ App nativo para iPhone e **iPad**. Ficha operacional: `04-componentes/app-ios/RE
 |---|---|
 | Linguagem / UI | **Swift 6.4.3** (language mode 6, checagem estrita de concorrência) + SwiftUI + Swift Concurrency, tematizado pelos tokens do design system; Liquid Glass só na moldura do sistema (ADR-0026, ADR-0027) |
 | Versão mínima | iOS / iPadOS **26** |
-| Identificador | `com.myfamilypal.app` (prod), `com.myfamilypal.app.dev` (dev) — proposta |
+| Identificador | `com.myfamilypal.app` (prod), `com.myfamilypal.app.dev` (dev, login real), `com.myfamilypal.app.mock` (mock, em memória; ADR-0051) |
 | Código | `codigo/apps/app-ios` |
 
 ## Camadas e módulos (Swift Package Manager local)
@@ -49,7 +49,7 @@ codigo/apps/app-ios/
 | Plataformas | `.iOS(.v26)`; `.macOS(.v26)` apenas para `swift build/test` local dos pacotes |
 | Projeto Xcode | XcodeGen 2.49 (`project.yml` versionado; `.xcodeproj` gerado e não commitado) |
 | Testes | Swift Testing (`import Testing`) |
-| Config | `Dev` (`com.myfamilypal.app.dev`, `dev.my-family-pal.com`) e `Prod` (`com.myfamilypal.app`, `my-family-pal.com`) |
+| Config | `Mock` (target `MyFamilyPalMock`, `com.myfamilypal.app.mock`, em memória), `Dev` (`com.myfamilypal.app.dev`, `dev.my-family-pal.com`, login real) e `Prod` (`com.myfamilypal.app`, `my-family-pal.com`); ADR-0051 |
 
 ### Fluxo de exemplo: Family
 

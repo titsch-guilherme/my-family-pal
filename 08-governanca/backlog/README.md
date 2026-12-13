@@ -1,9 +1,9 @@
 ---
 id: GOV-BACKLOG
 status: rascunho
-deriva_de: [00-visao/roadmap/README.md, 03-arquitetura/01-sistema/02-decisoes-adr/README.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 07-devops]
+deriva_de: [00-visao/roadmap/README.md, 08-governanca/backlog/revisoes/2026-12-13-situacao-dos-requisitos.md, 03-arquitetura/01-sistema/02-decisoes-adr/README.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/05-backoffice, 07-devops]
 afeta: [08-governanca/riscos, 06-qualidade/rastreabilidade, 09-memoria-multi-sessao/decisoes-adiadas.md, 10-revisoes-de-requisitos]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # Backlog
@@ -32,6 +32,55 @@ O backlog não é um arquivo só: são cinco registros com papéis diferentes, t
 | [`revisoes/`](revisoes/README.md) | **Revisão do backlog**: fotografia datada de tudo o que está em aberto (decisões, ADRs `proposto`, rodadas de revisão, auditorias e PRs abertos), agrupada para o responsável | data | Gerada a cada revisão do backlog |
 
 Regra prática: uma decisão pendente vira `PQ` (ou `ADI`, se adiada); um trabalho a fazer vira item de épico; a revisão do backlog cruza os registros e aponta inconsistências, sem decidir nada.
+
+## Situação da implementação (2026-12-13)
+
+Revisão geral de todos os RFs, RNFs e ADRs contra o código da `main`, os PRs abertos (62, 64 a 68), as auditorias de desenvolvimento e os registros de validação: [revisão completa, item a item](revisoes/2026-12-13-situacao-dos-requisitos.md) (e a [versão HTML](revisoes/2026-12-13-situacao-dos-requisitos.html) para ler no celular). Os critérios de cada situação estão na revisão; o RF só conta como implementado com veredito `completo` na auditoria do módulo.
+
+| | Total | Implementado | Em progresso | A fazer |
+|---|---:|---:|---:|---:|
+| RF | 286 | 103 (47 deles no PR 68) | 63 | 120 |
+| RNF | 219 | 60 | 89 | 70 |
+| ADR | 50 | 26 | 16 | 7 (+1 rejeitado) |
+
+| Módulo | RFs | Implementado | Em progresso | A fazer | Épico |
+|---|---:|---:|---:|---:|---|
+| 00 Compartilhado | 15 | 13 | 2 (adiados: DEC-034, DEC-035) | 0 | EP-07, EP-26 |
+| 01 Identidade e família | 44 | 43 | 0 | 1 (adiado: DEC-020) | EP-04 a EP-07, EP-26 |
+| 02 Alimentação | 71 | 0 | 17 (catálogo de alimentos, PR 67) | 54 | EP-23 |
+| 03 Saúde e exercícios | 47 | 47 (PR 68, aguarda merge) | 0 | 0 | EP-24 |
+| 04 Assistente | 30 | 0 | 0 | 30 | EP-09 |
+| 05 Backoffice | 57 | 0 | 0 (esqueleto da versão anterior) | 57 | EP-11 |
+| 06 Landing page | 42 | 0 | 42 (revalidação) | 0 | EP-08, EP-26 |
+| 07 Início | 14 | 0 | 0 | 14 | EP-25 |
+
+### Situação por épico
+
+| Épico | Situação | O que falta |
+|---|---|---|
+| EP-01 Contas AWS | em progresso | SCPs e RCPs saem de `detached`; Security Hub e Config com o primeiro workload de `prod` |
+| EP-02 IaC e pipeline | em progresso | CI por componente (apps e serviços), testes de contrato e gitleaks no CI |
+| EP-03 Borda e hospedagem | em progresso | WAF e limite de taxa na rota de convite; apex de `prod` |
+| EP-04 Identidade | feito em `dev` | segundo IdP (EP-14); pool do backoffice com MFA (EP-11) |
+| EP-05 Serviço identidade-família | feito | exportação de dados do titular; exclusão propagada aos outros serviços (EP-12) |
+| EP-06 Convites | feito | WAF na rota pública; deferred deep link e ids das lojas |
+| EP-07 App shells | feito para 00 e 01 | itens da revisão de 2026-12-11 abaixo; revalidações no EP-26 |
+| EP-08 Landing | em progresso | revalidar 40 registros (EP-26) e criar o `servico-lista-de-espera` (ADR-0037) |
+| EP-09 Assistente | a fazer | requisitos do módulo 04 em rascunho (rodada r01 aguardando) |
+| EP-10 Observabilidade | em progresso | PR 64; feature toggles (ADR-0013) não começaram |
+| EP-11 Backoffice | a fazer | requisitos da v1 aprovados em 2026-12-13 (57 RFs); só o esqueleto do `web-admin-app` |
+| EP-12 Privacidade | em progresso | exportação, exclusão propagada, consentimento de saúde e do assistente, privacy manifest do iOS, COPPA |
+| EP-13 Pesquisa | ver [`pesquisas`](../pesquisas/README.md) | — |
+| EP-14 E-mail e senha | a fazer | — |
+| EP-15 Custos | em progresso | Budgets e anomalia feitos; dashboard de custos a fazer |
+| EP-16 i18n e unidades | em progresso | unidade configurável geral; catálogo dos EUA no PR 67 |
+| EP-17 Perfil e termos | em progresso | "Sair da família", "Excluir conta" e aviso de dependente feitos no 01; textos legais finais (PQ-179, PQ-205) |
+| EP-18 Replicar refeição | a fazer | entra no EP-23 (`RF-ALI-DIARIO`/cardápio) |
+| EP-19 Ambiente local e workflows | em progresso | workflows `ci-<componente>.yml` (ADR-0036 ainda `proposto`) |
+| EP-20 GA4 | em progresso | landing feita; `web-app` e `web-admin-app` sem GA4 e consentimento |
+| EP-21 Ferramentas | em progresso | ver itens; status dos RNF a partir de `validacoes/rnf/` continua sem registro |
+| EP-22 Fluxo de implementação | quase todo feito | BKL-033 a BKL-035 propostos |
+| EP-23 a EP-26 | novos | ver abaixo |
 
 ## Backlog inicial — Fase 0 (`VIS-FASE-0`)
 
@@ -62,6 +111,14 @@ Região primária (`us-east-1`) e orçamento (dev US$ 20, prod US$ 50) decididos
 
 Depende de: EP-01. Bloqueado por: aprovação do ADR-0008 (CDK) e do ADR-0016 (TypeScript).
 
+Atualização (revisão geral, 2026-12-13): CDK, OIDC por conta e deploy de infraestrutura (`deploy-dev`, `deploy-prod`, `deploy-platform`) feitos. Faltam:
+
+| Item | Origem |
+|---|---|
+| Workflows de CI por componente (apps, serviços, `web-app`, landing) rodando testes e checagens de arquitetura | ADR-0036, RNF-MANUT-004/005 |
+| Testes de contrato e de retrocompatibilidade no CI | RNF-MANUT-006, RNF-COMPAT-005, RNF-CQRS-MANUT-001 |
+| Varredura de segredos (gitleaks) e de dependências (Dependabot ou Renovate) | RNF-SEG-012, RNF-MANUT-007 |
+
 ### EP-03 — Borda, domínio e hospedagem dos frontends
 
 | Item | Origem |
@@ -72,6 +129,8 @@ Depende de: EP-01. Bloqueado por: aprovação do ADR-0008 (CDK) e do ADR-0016 (T
 | Domínio `auth.` do Cognito | ADR-0003, ADR-0015 |
 
 Depende de: EP-01, EP-02. Bloqueado por: `dev` aberto ou restrito.
+
+Atualização (revisão geral, 2026-12-13): CloudFront por path, cabeçalhos de segurança, `.well-known` e domínio `auth.` feitos em `dev`. **WAF não existe** em nenhuma distribuição: a rota pública de convite não tem limite de taxa (RNF-SEG-010, RNF-SEG-014, RNF-ESCAL-005; só há o throttling geral do API Gateway). O apex de `prod` espera a troca dos servidores de nome.
 
 ### EP-04 — Identidade (Cognito) e autenticação
 
@@ -184,9 +243,11 @@ Depende de: EP-04, EP-05. Bloqueado por: região/inferência do Bedrock, modelo 
 
 Depende de: EP-02. Bloqueado por: canal de alerta/plantão, Firebase Analytics e consentimento, projetos Firebase.
 
+Atualização (revisão geral, 2026-12-13): logs, tracing, métricas, alarmes, Crashlytics e RUM estão no PR 64 (ADRs 0010, 0011, 0012 e 0014); sem ele a `main` não tem nada disso. Feature toggles (ADR-0013, RNF-MANUT-009) não começaram.
+
 ### EP-11 — Backoffice v1
 
-Reescrito em 2026-12-13 com a nova estratégia do módulo 05 (aguarda a revisão r01).
+Reescrito em 2026-12-13 com a nova estratégia do módulo 05 (aprovado na rodada r01 do 05, 2026-12-13).
 
 | Item | Origem |
 |---|---|
@@ -201,7 +262,7 @@ Reescrito em 2026-12-13 com a nova estratégia do módulo 05 (aguarda a revisão
 
 Fora da v1: painel de monitoramento do assistente com os 16 sinais e dashboard de custos (`BL-BKO-01`, `BL-BKO-02`).
 
-Depende de: EP-04, EP-05. Bloqueado por: decisões da rodada r01 do 05 (PQ-300 a PQ-309, PQ-330, PQ-331), restrição de rede (PQ-064) e RF da tela de conta bloqueada no módulo 01 (PQ-309).
+Depende de: EP-04, EP-05. Bloqueado por: restrição de rede (PQ-064) e RF da tela de conta bloqueada no módulo 01 (PQ-309).
 
 ### EP-12 — Privacidade e conformidade (transversal)
 
@@ -214,6 +275,16 @@ Depende de: EP-04, EP-05. Bloqueado por: decisões da rodada r01 do 05 (PQ-300 a
 | DPO e canal do titular; plano de resposta a incidentes | RNF-PRIV-010/012 |
 
 Bloqueado por: validação jurídica de LGPD, consentimento, retenção, políticas de público infantil.
+
+Atualização (revisão geral, 2026-12-13): o módulo 01 já tem "Sair da família", "Excluir conta" e o aviso ao marcar dependente. Faltam:
+
+| Item | Origem |
+|---|---|
+| Exportação dos dados do titular (não há contrato nem código) | RNF-PRIV-005, RNF-CQRS-PRIV-001 |
+| Exclusão de conta propagada ao `servico-alimentacao` e ao `servico-saude` | RNF-PRIV-006, RNF-SEG-017, RNF-CQRS-PRIV-001 |
+| Privacy manifest e rótulos de privacidade do iOS | RNF-IOS-PRIV-001 |
+| Checklist COPPA e leis estaduais dos EUA | RNF-PRIV-016 |
+| Plano de resposta a incidentes e encarregado (DPO) | RNF-PRIV-010, RNF-PRIV-012 |
 
 ### EP-13 — Pesquisa e validação de hipóteses (paralelo)
 
@@ -271,7 +342,7 @@ Depende de: EP-05, EP-12. Relacionado: página pública de exclusão de conta (P
 |---|---|
 | Feature "replicar/duplicar" refeição ou cardápio anterior (ex.: a janta de ontem como almoço de hoje) | PQ-145 |
 
-Fase 1 (alimentação); sem tipo especial "sobra". Depende de: módulo de alimentação (revisão adiada).
+Fase 1 (alimentação); sem tipo especial "sobra". Depende de: módulo de alimentação (revisão adiada). **Absorvido pelo EP-23 em 2026-12-13** (o módulo 02 aprovado tem os contratos `DuplicateMeal`, `CopyDiaryMeal` e `DuplicateWeeklyMenu`).
 
 ### EP-19 — Ambiente local completo e workflows do GitHub
 
@@ -302,6 +373,8 @@ Melhorias nas ferramentas que o responsável usa para revisar e acompanhar o pro
 | **BKL-001 — Delta no relatório de revisão.** Quando um requisito ou artefato volta à revisão como "atualizado" (aprovado ou rejeitado numa rodada e alterado depois), a página de revisão mostra **o que mudou** desde a última decisão. Detalhe abaixo | Pedido do responsável, 2026-12-11 |
 | Ligar `validacao.py verificar` no `ci-docs` e gerar o status dos RNF a partir de `validacoes/rnf/` | `RESUMO.md` (iteração 13) |
 | Armazenamento de longo prazo das evidências da auditoria (pilha CDK e comandos `arquivar`, `recuperar`, `promover`, `referencias`) depois da decisão do ADR-0045 | PR 20; ADI-012 (adiada) |
+| Rodada só de ADRs para os que estão `proposto` mas já são a base do código: 0031, 0033 e 0034 (e 0035, 0036, parcialmente implementados) | [revisão geral de 2026-12-13](revisoes/2026-12-13-situacao-dos-requisitos.md) |
+| Registros de validação dos RNFs (`validacoes/rnf/` está vazio; a situação dos RNFs hoje é leitura do código) | revisão geral de 2026-12-13 |
 
 #### BKL-001 — Delta no relatório de revisão
 
@@ -361,6 +434,7 @@ Propostas da [análise do vai e volta nos módulos 01 e 06](../atas-e-decisoes/2
 | **BKL-033 — Protótipos leem os dados de exemplo do módulo.** Hoje o `pronto` valida o arquivo contra o contrato e avisa quando os protótipos não usam os valores; falta o runtime dos protótipos carregar `dados-de-exemplo/<modulo>.json` e os adaptadores simulados das três plataformas serem gerados dele | 32 | G | DEC-053 | proposto |
 | **BKL-034 — Um emulador e uma porta por thread.** AVD e simulador com nome da thread, porta do `web-app` derivada da worktree, para duas threads não disputarem o mesmo aparelho (aconteceu entre o 00 e o 03) | 33 | M | análise de 2026-12-12, causa C7 | proposto |
 | **BKL-035 — Checagens entre protótipos irmãos.** A auditoria do protótipo compara o mesmo dado entre telas do módulo (mesmo alimento, mesmo total) e a lista-detalhe contra a tela avulsa | 34 | M | análise de 2026-12-12, causa C2 | proposto |
+| **BKL-036 — Avaliação automatizada do assistente.** Esteira que roda casos escritos contra o modelo real, com checagens determinísticas, rubricas e um modelo juiz, e portão antes da promoção. O material já escrito (casos, critérios, ferramenta) está em [`06-qualidade/avaliacao-do-assistente/automacao-adiada`](../../06-qualidade/avaliacao-do-assistente/automacao-adiada/README.md). Até lá a qualidade do modelo é acompanhada por telemetria (ADR-0053). Reabrir quando o custo por rodada couber no orçamento ou quando os sinais mostrarem regressões que a leitura semanal não pega a tempo | 43 | G | retorno do responsável na rodada r01 do módulo 04, 2026-12-13 | adiado |
 
 Em 2026-12-11 o responsável mandou seguir com as melhorias (iteração 29). Os sete primeiros itens feitos estão no mesmo PR da análise; BKL-007, 009, 013 e 014 vieram num PR para a branch de integração do módulo 01 (iteração 30). Os que seguem propostos mexem em ferramentas que só existem na branch de integração do módulo 01 (roteiro de captura, `comparar-design.cjs`, READMEs de tela aprovados): entram depois que ela chegar à `main` (ver o [log da iteração 29](../../09-memoria-multi-sessao/logs/2026-12-11-29-melhorias-ep-22.md)).
 
@@ -378,9 +452,47 @@ Capacidades futuras pedidas numa revisão de outro módulo, para um módulo já 
 |---|---|---|---|---|
 | BL-IDF-LIC-01 | **Área de licenças** no app: licenças de código aberto e atribuições de dados (Open Food Facts sob a ODbL, USDA FoodData Central) | `01-identidade-e-familia` | Revisão r01 do 02 (2026-12-12), feedback do ADR-0046 | proposto; precisa estar pronta antes de o catálogo com Open Food Facts ir para produção |
 
-## Fases 1 e 2 (ainda sem backlog)
+## Módulos aprovados depois da Fase 0 (revisão geral, 2026-12-13)
 
-As capacidades de `01-requisitos-funcionais/02-alimentacao` (`VIS-FASE-1`) e `01-requisitos-funcionais/03-saude-e-exercicios` (`VIS-FASE-2`), e a gestão do catálogo base em `05-backoffice`, já estão escritas em `rascunho`, mas dependem das perguntas PQ-107 a PQ-136 (e de PQ-018, PQ-019, PQ-028) do [registro](perguntas-em-aberto.md). Os épicos dessas fases entram aqui quando as sugestões forem confirmadas e os contratos dos serviços `servico-alimentacao` e `servico-saude` estiverem no catálogo de `03-arquitetura/01-sistema/03-cqrs-e-eventos`.
+Os módulos 02, 03 e 07 foram aprovados e têm contratos no catálogo; os épicos abaixo substituem a antiga seção "Fases 1 e 2 (ainda sem backlog)". A situação de cada RF está na [revisão de 2026-12-13](revisoes/2026-12-13-situacao-dos-requisitos.md).
+
+### EP-23 — Módulo 02: alimentação
+
+| Item | Origem | Situação |
+|---|---|---|
+| Catálogo de alimentos: `servico-alimentacao` e `web-app` Alimentos (`RF-ALI-ALIMENTO-001` a `-016`, `RF-ALI-RESTRICAO-006`) | PR 67 (rascunho); ADR-0046, ADR-0047 | em progresso (17 RFs, gate bloqueado) |
+| Catálogo de alimentos no Android e no iOS, depois do web no G0 | regra 22 (`DEC-055`) | a fazer |
+| Diário, macros e metas, cardápio semanal, preferências e restrições (52 RFs) | `01-requisitos-funcionais/02-alimentacao`; ADR-0050 | a fazer |
+| Leitor de código de barras no aparelho | ADR-0048, RNF-DESEMP-009 | a fazer |
+| Replicar refeição ou cardápio (antigo EP-18) | PQ-145 | a fazer |
+| Meta sugerida e aviso de meta antiga (`RF-ALI-MACRO-010`, `-012`) | DEC-070, gatilho: `servico-saude` na `main` | adiado |
+
+Depende de: pacote carimbado (`pronto 02`, DEC-053), merge do PR 68 para os dois RFs adiados.
+
+### EP-24 — Módulo 03: saúde e exercícios
+
+| Item | Origem | Situação |
+|---|---|---|
+| Serviço, web, Android e iOS dos 47 RFs; gate de fechamento 47/47 | PR 68 | feito no PR, aguarda merge (`DEC-021`: módulo fechado vai para a `main` antes do próximo) |
+| Treino em segundo plano (Live Activity, notificação fixa) e privacidade | ADR-0039, ADR-0040 | no PR 68 |
+
+### EP-25 — Módulo 07: início
+
+| Item | Origem | Situação |
+|---|---|---|
+| `RF-INI-*` (14 RFs: primeiros passos, resumo, atalhos) e `RF-IDF-MEMBRO-005` (início do dependente) | `01-requisitos-funcionais/07-inicio`; DEC-020 | a fazer; gatilho: módulos 02 e 03 com os dados que a tela resume |
+
+### EP-26 — Revalidação dos módulos entregues
+
+Módulos que passaram (ou quase) no gate e ficaram com registros "a revalidar" depois de mudanças em telas, componentes ou RFs. Sem revalidação o próximo `gate --fechamento` bloqueia.
+
+| Item | Origem |
+|---|---|
+| Landing (06): revalidar 40 registros (telas alteradas no PR 22), corrigir o SHA ausente da E2 de `RF-LND-LEGAL-003`, capturar `Landing404` e `LandingListaDeEspera`/`EmailListaDeEspera` e rodar o `gate 06 --fechamento` | auditoria de 2026-12-11; REV-007 |
+| `servico-lista-de-espera`: o formulário da landing ainda não grava em lugar nenhum | ADR-0037, `RF-LND-ESPERA-*` |
+| Compartilhado (00): 10 registros "a revalidar" na `main` depois do fechamento de 2026-12-12 | `validacao.py verificar` |
+| Identidade e família (01): revalidar o que o PR 62 tocar (correções do teste manual em `dev`) | PR 62 |
+| Teste de fonte grande no web (`RF-APP-NAV-004` C04) | DEC-035 |
 
 ## Ordem de dependência (resumo)
 
@@ -392,7 +504,26 @@ EP-01 ─► EP-02 ─► EP-03 ─► EP-04 ─► EP-05 ─► EP-06
                                     EP-14 a EP-20 (iteração 07): ver a seção própria
                                     EP-21 (ferramentas) sem dependência
                                     EP-22 (fluxo de implementação) sem dependência
+                                    EP-24 (03, PR 68) ─► EP-23 (02) ─► EP-25 (07)
+                                    EP-26 (revalidação) sem dependência
 ```
+
+### EP-27 — Publicação dos apps nas lojas e distribuição do iOS
+
+Origem: [ADR-0057](../../03-arquitetura/01-sistema/02-decisoes-adr/0057-distribuicao-e-assinatura-dos-apps.md) (2026-12-13). O Android já gera `devRelease` e `prodRelease` assinados na CI; o que falta depende de contas de loja.
+
+| Item | Bloqueado por |
+|---|---|
+| iOS: conta Apple Developer (Program, US$ 99/ano); registrar os App IDs `com.myfamilypal.app` e `com.myfamilypal.app.dev` com Associated Domains | Decisão e pagamento do responsável |
+| iOS: certificado de distribuição e perfis (ad hoc para o App Distribution de dev; App Store para prod), guardados como segredo da CI ou na Keychain do Mac; `DEVELOPMENT_TEAM` no `project.yml` | Conta Apple |
+| iOS: envio da variante Dev ao Firebase App Distribution (ad hoc, registrando os UDIDs dos testadores) ou TestFlight interno; workflow `ios-release.yml` num runner macOS ou envio local | Conta Apple |
+| iOS: chave de API do App Store Connect (papel mínimo) e app no App Store Connect; `apple-app-site-association` com o Team ID | Conta Apple |
+| iOS: chave APNs no Firebase (para avisos do App Tester e, no futuro, notificações) | Conta Apple |
+| Android: criar o app na Play Console, ativar o Play App Signing com a chave de upload de prod, subir o primeiro AAB (artefato do `android-release.yml`) na faixa interna | Conta Google Play Console (US$ 25) |
+| Android: registrar o certificado de app signing do Play no Firebase de prod, num segundo cliente OAuth Android e no `assetlinks.json` de prod | App na Play Console |
+| `assetlinks.json` de dev e prod com as impressões das chaves de upload (`07-devops/ci-cd/distribuicao-dos-apps.md` §2) | Pipeline da landing publicar o `.well-known` |
+| R8 (minify) no release Android, com regras e envio do mapping ao Crashlytics | — |
+| `last_trace_id` como chave do Crashlytics e Performance Monitoring (ADR-0012) | — |
 
 ## Perguntas em aberto
 

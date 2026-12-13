@@ -80,5 +80,25 @@
     "sessionId",
     "exerciseIndex",
     "setIndex"
-  ]
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "revision": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Revisão da sessão depois desta série; o próximo CMD-UpdateWorkoutSessionDraft envia uma maior."
+      },
+      "restSeconds": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Descanso a cronometrar depois desta série (no superset, só ao fim da rodada; ADR-0039)."
+      }
+    },
+    "required": [
+      "revision",
+      "restSeconds"
+    ]
+  }
 }

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/commands/UndoAssistantAction.v1.json",
+  "title": "UndoAssistantAction",
+  "description": "Desfaz um registro simples feito pelo assistente, dentro do prazo, chamando o command de exclusão correspondente com a permissão do usuário (RN-IA-CONVERSA-006).",
+  "x-contract": {
+    "id": "CMD-UndoAssistantAction",
+    "service": "agent",
+    "route": "POST /agent/v1/commands/UndoAssistantAction",
+    "authorization": "self",
+    "requirements": [
+      "RF-IA-CONVERSA-005"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "actionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "actionId"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "ok": {
+        "const": true
+      }
+    },
+    "required": [
+      "ok"
+    ]
+  }
+}

@@ -38,7 +38,7 @@ A partir de `codigo/apps/app-ios`, com Xcode 26+ e o binário do XcodeGen 2.49+:
 ```bash
 scripts/verify.sh                                   # regras de módulos/camadas + swift build/test de Core e das 9 features
 XCODEGEN=/caminho/xcodegen scripts/generate-project.sh   # gera MyFamilyPal.xcodeproj (não versionado)
-xcodebuild -project MyFamilyPal.xcodeproj -scheme MyFamilyPal-Dev \
+xcodebuild -project MyFamilyPal.xcodeproj -scheme MyFamilyPal-Mock \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 

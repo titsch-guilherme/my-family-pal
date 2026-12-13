@@ -29,14 +29,14 @@ describe('parseSearchTerm (domain)', () => {
 });
 
 describe('searchFamilies (application)', () => {
-  it('busca por e-mail via porta e respeita o limite de 50', async () => {
+  it('searches by e-mail through the port and respects the limit of 50', async () => {
     const many = Array.from({ length: 80 }, (_, i) => ({ ...SAMPLE_FAMILIES[0]!, id: `fam_x${i}` }));
     const directory: FamilyDirectory = { search: async () => many };
     const result = await createSearchFamilies({ directory })('a@b.co');
     expect(result.status === 'done' && result.families.length).toBe(50);
   });
 
-  it('não chama a porta com termo inválido', async () => {
+  it('does not call the port with an invalid term', async () => {
     let calls = 0;
     const directory: FamilyDirectory = { search: async () => (calls++, []) };
     expect(await createSearchFamilies({ directory })('')).toEqual({ status: 'invalid', error: 'empty' });
@@ -57,12 +57,12 @@ const search = async (term: string) => {
   await user.click(screen.getByRole('button', { name: 'Buscar' }));
 };
 
-describe('módulo users-families', () => {
-  it('cumpre o contrato FeatureModule com montagem explícita', () => {
+describe('users-families module', () => {
+  it('fulfills the FeatureModule contract with an explicit mount', () => {
     expect(assertFeatureModule(usersFamiliesModule, { id: 'users-families', mounts: [USERS_FAMILIES_MOUNT] })).toBe(usersFamiliesModule);
   });
 
-  it('fluxo completo com fake (flag dev.fakeAdapters): porta → caso de uso → página', async () => {
+  it('full flow with the fake (dev.fakeAdapters flag): port → use case → page', async () => {
     const wrap = setup({ 'dev.fakeAdapters': true });
     render(wrap(<UsersFamiliesDependenciesProvider><FamiliesPage /></UsersFamiliesDependenciesProvider>));
     await search('marina@example.com');
@@ -72,7 +72,7 @@ describe('módulo users-families', () => {
     expect(list.textContent).toContain('Ativa');
   });
 
-  it('usa o adaptador HTTP administrativo quando a flag está desligada', async () => {
+  it('uses the administrative HTTP adapter when the flag is off', async () => {
     const calls: string[] = [];
     const wrap = setup({}, async (input) => {
       calls.push(String(input));
@@ -87,7 +87,7 @@ describe('módulo users-families', () => {
     expect(calls).toEqual(['/api/family/v1/queries/AdminSearchFamilies?by=id&term=fam_abc123']);
   });
 
-  it('mostra validação, vazio e erro de permissão', async () => {
+  it('shows validation, empty and permission error', async () => {
     const wrap = setup({});
     const view = render(wrap(<UsersFamiliesDependenciesProvider directory={createFakeFamilyDirectory([], 0)}><FamiliesPage /></UsersFamiliesDependenciesProvider>));
     await search('ab');

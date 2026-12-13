@@ -3,7 +3,7 @@ import { isGuardianOf } from '../src/domain/rules.ts';
 import { PEOPLE, makeHarness } from './helpers.ts';
 
 // The data of the other modules (macros, goals, workouts) lives in servico-alimentacao and servico-saude; this
-// service owns who is guardian of whom (RN-IDF-MEMBRO-004/-005): every admin, of every dependent.
+// service owns who is guardian of whom (RN-IDF-MEMBRO-004/-005): every active adult, of every dependent (DIV-015).
 describe('RF-IDF-MEMBRO-003 Autonomia total do responsável sobre os dados do dependente', () => {
   it('[RF-IDF-MEMBRO-003] Editar dados do dependente em outro módulo', async () => {
     const h = await makeHarness();
@@ -24,13 +24,26 @@ describe('RF-IDF-MEMBRO-003 Autonomia total do responsável sobre os dados do de
     expect(h.member(familyId, liaId)).toMatchObject({ displayName: 'Lia Silva', accountLink: 'linked' });
   });
 
-  it('[RF-IDF-MEMBRO-003] Adulto que não é responsável', async () => {
+  it('[RF-IDF-MEMBRO-003] Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)', async () => {
     const h = await makeHarness();
     const { familyId, marinaId, liaId } = await h.familyWithMembers();
     const marina = h.member(familyId, marinaId);
     const lia = h.member(familyId, liaId);
-    expect(marina && lia && isGuardianOf(marina, lia)).toBe(false);
-    const denied = await h.send(PEOPLE.marina, 'UpdateMemberProfile', { familyId, memberId: liaId, displayName: 'Lia M.' });
+    expect(marina && lia && isGuardianOf(marina, lia)).toBe(true);
+    await h.ok(PEOPLE.marina, 'UpdateMemberProfile', { familyId, memberId: liaId, displayName: 'Lia M.' });
+    expect(h.member(familyId, liaId)?.displayName).toBe('Lia M.');
+  });
+
+  it('[RF-IDF-MEMBRO-003] Quem não é responsável', async () => {
+    const h = await makeHarness();
+    const { familyId, liaId } = await h.familyWithMembers();
+    const theo = await h.ok<{ memberId: string }>(PEOPLE.guilherme, 'AddDependent', { familyId, displayName: 'Theo' });
+    const link = await h.ok<{ url: string }>(PEOPLE.guilherme, 'CreateAccountLinkInvite', { familyId, memberId: liaId });
+    await h.ok(PEOPLE.lia, 'AcceptInvite', { inviteToken: h.tokenOf(link.url) });
+    const lia = h.member(familyId, liaId);
+    const theoMember = h.member(familyId, theo.memberId);
+    expect(lia && theoMember && isGuardianOf(lia, theoMember)).toBe(false);
+    const denied = await h.send(PEOPLE.lia, 'UpdateMemberProfile', { familyId, memberId: theo.memberId, displayName: 'Theo L.' });
     expect(denied.status).toBe(403);
   });
 });

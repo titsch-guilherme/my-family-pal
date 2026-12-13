@@ -131,7 +131,7 @@ myfamilypal/
 
 Design system no código: `@mfp/ui` (web), `:core:designsystem` (Android) e target `MFPDesignSystem` de `Packages/Core` (iOS); tokens vêm de `05-design/design-system/tokens/tokens.json`.
 
-Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page`, `api-agente`, `mcp-backoffice` (servidor MCP do backoffice, proposto no ADR-0062) e `servicos-cqrs` (`servico-identidade-familia`, `servico-alimentacao`, `servico-saude`). O mesmo nome é usado em `02/02-por-componente`, `03/02-por-componente`, `04-componentes` e `codigo/`.
+Componentes: `app-android`, `app-ios`, `web-app`, `web-admin-app`, `landing-page`, `api-agente`, `mcp-backoffice` (servidor MCP do backoffice, ADR-0062) e `servicos-cqrs` (`servico-identidade-familia`, `servico-alimentacao`, `servico-saude`, `servico-lista-de-espera`). O mesmo nome é usado em `02/02-por-componente`, `03/02-por-componente`, `04-componentes` e `codigo/`.
 
 `99-temp/` é rascunho local, ignorado pelo git. Nada lá é fonte de verdade.
 

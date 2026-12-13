@@ -17,7 +17,9 @@
     <string name="family_title">Família</string>
     <string name="family_loading">Carregando membros</string>
     <string name="family_admin_help">Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.</string>
+    <string name="family_member_help">Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.</string>
     <string name="family_add">Adicionar membro</string>
+    <string name="family_add_dependent">Adicionar dependente</string>
     <string name="family_rename">Renomear a família</string>
     <string name="family_rename_title">Nome da família</string>
     <string name="family_rename_help">Aparece para todos os membros e nos próximos convites.</string>
@@ -33,8 +35,9 @@
     <string name="family_badge_invite_failed_many">%1$s convites falharam</string>
     <string name="family_meta_dependent_guardian">Menor de idade · gerenciado por você</string>
     <string name="family_meta_dependent">Menor de idade</string>
-    <string name="family_dependent_view_intro">Quem gerencia a família são os administradores. Você vê só os nomes dos membros.</string>
+    <string name="family_dependent_view_intro">Os adultos da família cuidam do seu perfil. Você vê só os nomes dos membros.</string>
     <string name="family_meta_your_guardian">Administrador · seu responsável</string>
+    <string name="family_meta_member_guardian">Membro · seu responsável</string>
     <string name="family_meta_dependent_linked_self">Dependente · conta vinculada</string>
     <string name="family_after_share">Convite pronto para %1$s. Aparece como Pendente até aceitar.</string>
     <string name="family_list_label">Membros da família</string>
@@ -65,6 +68,8 @@
     <string name="member_not_found">Membro não encontrado</string>
 
     <string name="add_title">Adicionar membro</string>
+    <string name="add_dependent_title">Adicionar dependente</string>
+    <string name="add_adults_by_admin">Para convidar um adulto, peça a um administrador.</string>
     <string name="add_list_new_title">Novo membro</string>
     <string name="add_list_new_meta">Preenchendo à direita</string>
     <string name="add_placeholder">Como a família vai ver</string>
@@ -127,7 +132,7 @@
     <string name="adult_leave">Sair da família</string>
     <string name="adult_delete_account">Excluir conta</string>
     <string name="adult_promote_title">Tornar %1$s administrador?</string>
-    <string name="adult_promote_body">%1$s poderá convidar e remover membros, adicionar e gerenciar dependentes, mudar papéis e renomear a família.</string>
+    <string name="adult_promote_body">%1$s poderá convidar e remover adultos, mudar papéis e renomear a família.</string>
     <string name="adult_demote_title">Remover o papel de administrador de %1$s?</string>
     <string name="adult_demote_body">%1$s continua na família como Membro.</string>
     <string name="adult_demote_confirm">Remover papel</string>

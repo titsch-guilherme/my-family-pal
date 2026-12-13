@@ -5,7 +5,7 @@ import { createListAssistantSuggestions } from '../src/application/list-assistan
 import featureModule from '../src/module.tsx';
 
 describe('remote assistant', () => {
-  it('caso de uso listAssistantSuggestions ordena por título', async () => {
+  it('listAssistantSuggestions use case sorts by title', async () => {
     const listAssistantSuggestions = createListAssistantSuggestions({
       repository: createFakeAssistantSuggestionRepository([
         { id: '2', title: 'b' },

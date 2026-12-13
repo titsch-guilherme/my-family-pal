@@ -1,11 +1,15 @@
 // swift-tools-version: 6.2
-// Feature `Assistant`: depende SÓ de Core. Nunca declare dependência de outra feature.
+// Feature `Assistant`: depends ONLY on Core. Never declare a dependency on another feature.
 import PackageDescription
 
 let package = Package(
     name: "MFPFeatureAssistant",
     platforms: [.iOS(.v26), .macOS(.v26)],
-    products: [.library(name: "MFPFeatureAssistant", targets: ["MFPFeatureAssistant"])],
+    products: [
+        .library(name: "MFPFeatureAssistant", targets: ["MFPFeatureAssistant"]),
+        // Código simulado (ADR-0051): só o app MyFamilyPalMock e os testes ligam este produto.
+        .library(name: "MFPFeatureAssistantFakes", targets: ["MFPFeatureAssistantFakes"]),
+    ],
     dependencies: [.package(path: "../../Core")],
     targets: [
         .target(
@@ -16,9 +20,16 @@ let package = Package(
                 .product(name: "MFPNavigation", package: "Core"),
             ]
         ),
+        .target(
+            name: "MFPFeatureAssistantFakes",
+            dependencies: [
+                "MFPFeatureAssistant",
+                .product(name: "MFPCommon", package: "Core"),
+            ]
+        ),
         .testTarget(
             name: "MFPFeatureAssistantTests",
-            dependencies: ["MFPFeatureAssistant", .product(name: "MFPTesting", package: "Core")]
+            dependencies: ["MFPFeatureAssistant", "MFPFeatureAssistantFakes", .product(name: "MFPTesting", package: "Core")]
         ),
     ],
     swiftLanguageModes: [.v6]

@@ -16,7 +16,7 @@ Status possíveis: `proposto` → `aprovado` → (`substituido` | `obsoleto`).
 
 ## Faixas reservadas (iteração 4)
 
-Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. O módulo 02 (alimentação, 2026-12-12) usou ADR-0046 a ADR-0050 (ADR-0045 está reservado na branch da auditoria de desenvolvimento). **Próximo número livre: ADR-0051.**
+Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. O módulo 02 (alimentação, 2026-12-12) usou ADR-0046 a ADR-0050 (ADR-0045 está reservado na branch da auditoria de desenvolvimento). As variantes dos apps nativos (2026-12-13) usaram ADR-0051. O módulo 04 (assistente, 2026-12-13) usou ADR-0052 a ADR-0056 e ADR-0063 a ADR-0065; a distribuição e a assinatura dos apps (2026-12-13) usou ADR-0057; ADR-0058 a ADR-0062 estão em uso por outras frentes ainda não mescladas (ADR-0060 a ADR-0062 são do backoffice). **Próximo número livre: ADR-0066.**
 
 | Faixa | Tema | Onde o detalhe mora |
 |---|---|---|
@@ -71,7 +71,7 @@ Para permitir escrita em paralelo, os números foram reservados por tema. Novos 
 | [ADR-0021](0021-frontends-web-em-react-com-vite.md) | Frontends web em React + Vite: SPAs e landing pré-renderizada (linha do `web-app` substituída pelo ADR-0032) | `aprovado` |
 | [ADR-0022](0022-mobile-nativo-versoes-minimas-e-layout-adaptativo.md) | Apps mobile nativos: Kotlin/Compose (minSdk 30) e Swift/SwiftUI (iOS 26), adaptativos | `aprovado` |
 | [ADR-0023](0023-convites-por-link-universal-e-deferred-deep-link.md) | Convites por link universal, share nativo e deferred deep link sem terceiros | `aprovado` |
-| [ADR-0024](0024-provedor-llm-amazon-bedrock.md) | Provedor de LLM: Amazon Bedrock (proposto) | `proposto` — **decisão adiada** (2026-12-07, reafirmado em 2026-12-12 na revisão r01 do 02; retomar ao implementar o `api-agente`) |
+| [ADR-0024](0024-provedor-llm-amazon-bedrock.md) | Provedor de LLM: Amazon Bedrock (proposto) | `proposto` — decisão adiada em 2026-12-07; **volta para decisão com o módulo 04** (atualização de 2026-12-13, `IA-P-12`) |
 
 ### Design system e plataformas visuais
 
@@ -149,6 +149,21 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0060](0060-identidade-dos-operadores-sso-passkey-e-mfa.md) | Identidade dos operadores: pool do backoffice com SSO entre frontend, API e MCP, passkey preferida e MFA obrigatório | `aprovado` (2026-12-13, revisão holística) |
 | [ADR-0061](0061-api-de-gestao-contrato-unico-espelho-administrativo-e-lotes.md) | API de gestão: contrato administrativo único, espelho dos comandos do app e lotes assíncronos | `aprovado` (2026-12-13, revisão holística) |
 | [ADR-0062](0062-servidor-mcp-do-backoffice.md) | Servidor MCP do backoffice: componente próprio, recurso OAuth do pool do backoffice e ferramentas geradas do contrato administrativo | `aprovado` (2026-12-13, revisão holística) |
+| [ADR-0052](0052-laco-proprio-do-agente-sobre-a-api-converse.md) | Laço do agente próprio, em TypeScript, sobre a API Converse (responde PQ-046) | `aprovado` (2026-12-13, revisão holística) |
+| [ADR-0053](0053-qualidade-do-assistente-por-telemetria-e-observabilidade.md) | Qualidade do assistente: testes determinísticos para o sistema, telemetria e observabilidade para o modelo (reescrito depois da rodada r01; a avaliação automatizada foi para o backlog) | `aprovado` (2026-12-13, revisão holística) |
+| [ADR-0054](0054-propostas-do-assistente-com-salvamento-atomico.md) | Propostas do assistente: validadas pelo sistema e salvas de uma vez | `aprovado` (2026-12-13, revisão holística) |
+| [ADR-0055](0055-fotos-enviadas-ao-assistente-com-processamento-efemero.md) | Fotos enviadas ao assistente: envio direto, leitura única e descarte | `aprovado` (2026-12-13, revisão holística) |
+| [ADR-0056](0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema.md) | Conversa por fluxo de eventos tipados; cartões são do sistema, não do modelo | `aprovado` (2026-12-13, revisão holística) |
+| [ADR-0063](0063-limite-de-tentativas-e-de-passos-do-agente.md) | Limite de tentativas e de passos do agente por pedido, para conter custo | `aprovado` (2026-12-13, revisão holística) |
+| [ADR-0064](0064-ditado-por-voz-com-transcricao-no-aparelho.md) | Ditado por voz: a fala vira texto no aparelho; o servidor só recebe texto | `aprovado` (2026-12-13, revisão holística) |
+| [ADR-0065](0065-modo-treino-do-assistente-sobre-a-sessao-do-aparelho.md) | Modo treino do assistente: o painel é do app e a sessão é a do aparelho | `aprovado` (2026-12-13, revisão holística) |
+
+### Apps nativos (2026-12-13)
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0051](0051-variantes-mock-dev-prod-dos-apps-nativos.md) | Variantes `mock`, `dev` e `prod` nos apps nativos: adaptadores simulados fora do binário de dev e prod | `aprovado` (2026-12-13) |
+| [ADR-0057](0057-distribuicao-e-assinatura-dos-apps.md) | Distribuição da variante dev pelo Firebase App Distribution e assinatura de release na CI | `aprovado` (2026-12-13) |
 
 ## Relações importantes entre ADRs
 
@@ -183,6 +198,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0066**; ADR-0051 a ADR-0059 e ADR-0063 a ADR-0065 estão em branches abertas de outras frentes, e ADR-0060 a ADR-0062 foram reservados pelo backoffice v1).
+1. Pegue o próximo número livre (hoje **ADR-0066**; o ADR-0045 segue reservado, e os números ADR-0058 e ADR-0059 estão em uso ou reservados por outras frentes ainda não mescladas).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

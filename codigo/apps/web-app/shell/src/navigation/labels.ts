@@ -1,7 +1,7 @@
 import type { DestinationId } from '@mfp/web-navigation';
 import { t } from '../texts.ts';
 
-/** Nome do destino: o mesmo em todas as plataformas e formas da navegação (RN-APP-NAV-001). */
+/** Destination name: the same on every platform and navigation form (RN-APP-NAV-001). */
 export function destinationLabel(id: DestinationId): string {
   switch (id) {
     case 'home':

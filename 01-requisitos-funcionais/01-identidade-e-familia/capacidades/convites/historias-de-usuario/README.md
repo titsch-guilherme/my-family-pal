@@ -12,7 +12,7 @@ atualizado: 2026-12-07
 
 ### RF-IDF-CONVITE-001 — Adicionar membro: nome e "É dependente"
 
-**Como** administrador, **quero** adicionar um membro informando só o nome e se é dependente (menor de idade), **para** trazer alguém para a família sem preencher cadastro.
+**Como** administrador, **quero** adicionar um membro informando só o nome e se é dependente (menor de idade), **para** trazer alguém para a família sem preencher cadastro. **Como** membro adulto sem papel de administrador, **quero** adicionar um dependente da mesma forma (revisto em 2026-12-13, DIV-015).
 
 - Origem: pedido (iteração 3), protótipo `Convite.dc.html`. Regras: `RN-IDF-CONVITE-001`, `RN-IDF-CONVITE-002`. Fluxo: `FL-IDF-CONVITE-01`.
 
@@ -44,9 +44,12 @@ Cenário: Nome obrigatório
   Dado que o campo "Nome" está vazio ou só tem espaços
   Então o botão principal fica desabilitado
 
-Cenário: Membro sem permissão
+Cenário: Membro adiciona só dependente (revisto em 2026-12-13, DIV-015)
   Dado que o usuário tem papel Membro
-  Então a tela Família não mostra "Adicionar" (decidido em 2026-12-07, PQ-024)
+  Quando ele toca em "Adicionar dependente" na tela Família
+  Então ele vê o formulário "Adicionar dependente" só com o campo "Nome", sem a caixa "É dependente"
+  E o botão principal é "Adicionar à família"
+  E uma nota diz que convidar adultos é com um administrador (decidido em 2026-12-07, PQ-024)
 ```
 
 ### RF-IDF-CONVITE-002 — Compartilhar convite pela folha nativa

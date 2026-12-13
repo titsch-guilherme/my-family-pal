@@ -1,4 +1,4 @@
-// API pública do módulo: só o app (src/app) importa daqui.
+// Public API of the module: only the app (src/app) imports from here.
 export {
   ASSISTANT_MONITORING_ID,
   ASSISTANT_MONITORING_MOUNT,

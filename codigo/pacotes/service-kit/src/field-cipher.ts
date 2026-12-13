@@ -27,7 +27,7 @@ const aad = (context: CipherContext): Buffer =>
 /** AES-256-GCM with a 32-byte key (base64). Only for `local` and `test`. */
 export function createLocalFieldCipher(keyBase64: string): FieldCipher {
   const key = Buffer.from(keyBase64, 'base64');
-  if (key.length !== 32) throw new CipherError('A chave local precisa ter 32 bytes (base64).');
+  if (key.length !== 32) throw new CipherError('The local key must be 32 bytes (base64).');
   return {
     async encrypt(plaintext, context) {
       const iv = randomBytes(12);
@@ -46,7 +46,7 @@ export function createLocalFieldCipher(keyBase64: string): FieldCipher {
         decipher.setAuthTag(tag);
         return Buffer.concat([decipher.update(body), decipher.final()]).toString('utf8');
       } catch {
-        throw new CipherError('Não foi possível decifrar (chave ou contexto diferente).');
+        throw new CipherError('Could not decrypt (different key or context).');
       }
     },
   };
@@ -63,14 +63,14 @@ export function createKmsFieldCipher(kms: KmsLike, keyId: string): FieldCipher {
   return {
     async encrypt(plaintext, context) {
       const out = await kms.encrypt({ KeyId: keyId, Plaintext: Buffer.from(plaintext, 'utf8'), EncryptionContext: { ...context } });
-      if (!out.CiphertextBlob) throw new CipherError('KMS não devolveu a cifra.');
+      if (!out.CiphertextBlob) throw new CipherError('KMS did not return the ciphertext.');
       return KMS_PREFIX + Buffer.from(out.CiphertextBlob).toString('base64url');
     },
     async decrypt(ciphertext, context) {
       if (!ciphertext.startsWith(KMS_PREFIX)) throw new CipherError('Formato de cifra desconhecido.');
       const blob = Buffer.from(ciphertext.slice(KMS_PREFIX.length), 'base64url');
       const out = await kms.decrypt({ KeyId: keyId, CiphertextBlob: blob, EncryptionContext: { ...context } });
-      if (!out.Plaintext) throw new CipherError('KMS não devolveu o texto.');
+      if (!out.Plaintext) throw new CipherError('KMS did not return the plaintext.');
       return Buffer.from(out.Plaintext).toString('utf8');
     },
   };
@@ -103,9 +103,9 @@ export async function createFieldCipher(options: {
 }): Promise<FieldCipher> {
   const local = options.env === 'local' || options.env === 'test';
   if (options.mode === 'local') {
-    if (!local) throw new CipherError(`Cifra local só é permitida em local/test (env=${options.env}).`);
+    if (!local) throw new CipherError(`Local cipher is only allowed in local/test (env=${options.env}).`);
     return createLocalFieldCipher(options.localKey ?? LOCAL_DEVELOPMENT_KEY);
   }
-  if (!options.kmsKeyId) throw new CipherError('INVITE_TOKEN_KMS_KEY_ID é obrigatório com a cifra kms.');
+  if (!options.kmsKeyId) throw new CipherError('INVITE_TOKEN_KMS_KEY_ID is required with the kms cipher.');
   return createAwsKmsFieldCipher(options.kmsKeyId);
 }

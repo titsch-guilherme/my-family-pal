@@ -1,0 +1,249 @@
+---
+id: ESP-RF-IA-TREINO-003-app-android
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-IA-TREINO-003
+componente: app-android
+deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
+afeta: [app-android]
+base: 455b3842959b463b
+atualizado: 2026-12-13
+---
+
+# RF-IA-TREINO-003 · app-android — Registrar a série por toque, por fala ou por texto
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-IA-TREINO-003](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario/README.md#rf-ia-treino-003--registrar-a-série-por-toque-por-fala-ou-por-texto) · capacidade `acompanhamento-de-treino` · visão do RF: [README](README.md) · fila: [_por-componente/app-android.md](../../_por-componente/app-android.md)
+
+> Como membro, quero registrar a série do jeito mais rápido no momento, para não perder o ritmo do treino.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r02 (2026-12-13) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Assistente |
+| Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-22 |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `:feature:acompanhamento-de-treino` em `codigo/apps/app-android/feature/acompanhamento-de-treino/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/acompanhamento-de-treino/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-android](../../../../03-arquitetura/02-por-componente/app-android/README.md) · ficha [04-componentes/app-android](../../../../04-componentes/app-android/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-SendMessage` | envia (`POST`, com `Idempotency-Key` por tentativa) | [SendMessage.v1.json](../../../../codigo/contratos/agent/commands/SendMessage.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md) |
+| `QRY-GetConversation` | consulta (`GET`); respeita a consistência eventual | [GetConversation.v1.json](../../../../codigo/contratos/agent/queries/GetConversation.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `:core:contracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Assistente](../../../../05-design/telas/3-aprovado/assistente-ia/Assistente/README.md) | `inicio`, `inicio-membro`, `inicio-dependente`, `pensando`, `respondendo`, `interrompida`, `resultado`, `desfeito`, `escolha`, `confirmacao`, `reforcada`, `confirmada`, `cancelada`, `expirada`, `lote`, `so-na-tela`, `sem-permissao`, `convite`, `leitor`, `erro`, `falha-parcial`, `nao-enviada`, `sem-conexao`, `limite`, `muitos-pedidos`, `indisponivel`, `longa`, `saude`, `acoes-do-dia`, `plano`, `ajustar`, `plano-ajustado`, `plano-salvo`, `plano-dependente`, `plano-expirado`, `plano-descartado`, `plano-falha`, `plano-recusado`, `refeicao`, `refeicao-marcas`, `refeicao-dependente`, `refeicao-registrada`, `refeicao-falha`, `planejado`, `receita-foto`, `receita`, `receita-pronta`, `receita-salva`, `foto-ilegivel`, `foto-recusada`, `cardapio`, `cardapio-avisos`, `cardapio-recusado`, `retomada`, `cartao-dia`, `cartao-dia-vazio`, `cartao-dia-dependente`, `cartao-cardapio`, `cartao-medida`, `treino-hoje`, `foto-anexada`, `foto-prato`, `foto-embalagem`, `foto-equipamento`, `foto-saude`, `ditando`, `microfone-negado`, `avaliada`, `nao-ajudou`, `limite-tentativas`, `proposta-nao-fechou`, `treino-em-andamento`, `treino-sem-plano`, `treino-inicio`, `treino-serie`, `treino-descanso`, `treino-serie-voz`, `treino-serie-desfeita`, `treino-desatualizado`, `treino-fora-do-limite`, `treino-duvida`, `treino-dor`, `treino-quanto-falta`, `treino-troca`, `treino-recolhido`, `treino-ultima`, `treino-confirmar-fim`, `treino-descartar`, `treino-concluido`, `treino-nao-sincronizado`, `treino-sem-conexao`, `treino-parado`, `treino-recolhido-saida`, `treino-dependente` | compact, medium, expanded, large | [Assistente.dc.html](../../../../05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Avatar | [Avatar/app-android.md](../../../00-design-system/Avatar/app-android.md) | 3-aprovado |
+| Badge | [Badge/app-android.md](../../../00-design-system/Badge/app-android.md) | 3-aprovado |
+| Banner | [Banner/app-android.md](../../../00-design-system/Banner/app-android.md) | 3-aprovado |
+| Button | [Button/app-android.md](../../../00-design-system/Button/app-android.md) | 3-aprovado |
+| ChatBubble | [ChatBubble/app-android.md](../../../00-design-system/ChatBubble/app-android.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-android.md](../../../00-design-system/Checkbox/app-android.md) | 3-aprovado |
+| Chip | [Chip/app-android.md](../../../00-design-system/Chip/app-android.md) | 3-aprovado |
+| Composer | [Composer/app-android.md](../../../00-design-system/Composer/app-android.md) | 3-aprovado |
+| ConfirmCard | [ConfirmCard/app-android.md](../../../00-design-system/ConfirmCard/app-android.md) | 3-aprovado |
+| EmptyState | [EmptyState/app-android.md](../../../00-design-system/EmptyState/app-android.md) | 3-aprovado |
+| IconButton | [IconButton/app-android.md](../../../00-design-system/IconButton/app-android.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-android.md](../../../00-design-system/NavigationRail/app-android.md) | 3-aprovado |
+| ProposalCard | [ProposalCard/app-android.md](../../../00-design-system/ProposalCard/app-android.md) | 3-aprovado |
+| RestTimer | [RestTimer/app-android.md](../../../00-design-system/RestTimer/app-android.md) | 3-aprovado |
+| StatGroup | [StatGroup/app-android.md](../../../00-design-system/StatGroup/app-android.md) | 3-aprovado |
+| StepProgress | [StepProgress/app-android.md](../../../00-design-system/StepProgress/app-android.md) | 3-aprovado |
+| TabBar | [TabBar/app-android.md](../../../00-design-system/TabBar/app-android.md) | 3-aprovado |
+| TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
+| ViewCard | [ViewCard/app-android.md](../../../00-design-system/ViewCard/app-android.md) | 3-aprovado |
+| WorkoutCoach | [WorkoutCoach/app-android.md](../../../00-design-system/WorkoutCoach/app-android.md) | 3-aprovado |
+
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Assistente | `mfp-avatar` | `tone-1`, `tone-2`, `tone-4` | `MfpAvatar` | ✓ |
+| Assistente | `mfp-badge` | `module-saude`, `success`, `warning` | `MfpBadge` | ✓ |
+| Assistente | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
+| Assistente | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
+| Assistente | `mfp-chat` | — | `MfpChat` | falta |
+| Assistente | `mfp-chat-bubble` | `assistant`, `error`, `streaming`, `user` | `MfpChatBubble` | falta |
+| Assistente | `mfp-chat-feedback` | — | `MfpChatFeedback` | falta |
+| Assistente | `mfp-chat-result` | — | `MfpChatResult` | falta |
+| Assistente | `mfp-chat-status` | — | `MfpChatStatus` | falta |
+| Assistente | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| Assistente | `mfp-chip` | `suggestion` | `MfpChip` | ✓ |
+| Assistente | `mfp-composer` | — | `MfpComposer` | falta |
+| Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `MfpConfirmCard` | falta |
+| Assistente | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| Assistente | `mfp-icon-button` | `filled`, `outline`, `tonal` | `MfpIconButton` | ✓ |
+| Assistente | `mfp-list-item` | — | `MfpListItem` | ✓ |
+| Assistente | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| Assistente | `mfp-proposal-card` | `resolved` | `MfpProposalCard` | falta |
+| Assistente | `mfp-rest-timer` | — | `MfpRestTimer` | ✓ |
+| Assistente | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
+| Assistente | `mfp-stat` | `accent` | `MfpStat` | falta |
+| Assistente | `mfp-stat-group` | — | `MfpStatGroup` | ✓ |
+| Assistente | `mfp-step-progress` | — | `MfpStepProgress` | ✓ |
+| Assistente | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
+| Assistente | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
+| Assistente | `mfp-typing` | — | `MfpTyping` | falta |
+| Assistente | `mfp-view-card` | `day-summary`, `exercise-guide`, `measure-trend`, `todays-workout`, `week-menu`, `workout-summary` | `MfpViewCard` | falta |
+| Assistente | `mfp-workout-coach` | `collapsed`, `finish`, `idle`, `rest`, `set`, `strip` | `MfpWorkoutCoach` | falta |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Assistente: `.sx-card-actions`: gap 8px · margin-top 8px
+- Assistente: `.sx-card-actions--end`: margin-top 0
+- Assistente: `.sx-choices`: gap 8px · max-width 88%
+- Assistente: `.sx-changes`: margin 0 · padding-left 20px · gap 4px · font 400 14px/1.45 "DM Sans"
+- Assistente: `.sx-consequence`: margin 0 · font 500 14px/1.45 "DM Sans"
+- Assistente: `.sx-resolved`: font 500 13px/1.4 "DM Sans"
+- Assistente: `.sx-thumb`: width 112px · height 84px · margin-bottom 8px · border-radius 12px
+- Assistente: `.sx-thumb svg`: width 28px · height 28px
+- Assistente: `.sx-counter`: margin 0 · padding-inline 8px · font 500 12px/1.3 "DM Sans"
+- Assistente: `.sx-note`: margin 0 · font 400 13px/1.45 "DM Sans"
+- Assistente: `.sx-stack`: gap 12px · min-width 0
+- Assistente: `.sx-list`: margin 0 · padding 0 · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Assistente: `.sx-row > .mfp-list-item`: min-width 0
+- Assistente: `.mfp-empty-state`: margin-block auto
+- Assistente: `.sx-thumb--sm`: width 56px · height 44px · margin 0
+- Assistente: `.sx-attach`: gap 8px · padding-inline 8px
+- Assistente: `.sx-mic`: width 14px · height 14px
+
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `assistente-treino-serie` | Assistente `treino-serie` | compact | — |
+| `assistente-treino-serie-voz` | Assistente `treino-serie-voz` | compact | — |
+| `assistente-treino-serie-desfeita` | Assistente `treino-serie-desfeita` | compact | — |
+| `assistente-treino-desatualizado` | Assistente `treino-desatualizado` | compact | — |
+| `assistente-treino-fora-do-limite` | Assistente `treino-fora-do-limite` | compact | — |
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
+- **DEC-034** (2026-12-12): Fechamento das lacunas de teste do 00. (1) **RF-APP-DADOS-005 adiado**: preferências do próprio membro enviadas quando a conexão volta e "vale a mais recente" dependem do endpoint de preferências do membro, que ainda não existe no contrato; o C03 (séries do treino em andamento) é do módulo de Saúde (RN-SAU-EXECUCAO-…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-IA-TREINO-005` | **Registrar pelo painel** é ação do app sobre a sessão, com as regras do módulo 03 (`RN-SAU-EXECUCAO-003`, `-004`). Não envia pedido ao assistente, funciona sem conexão nos apps e não conta no limite de uso. |
+| `RN-IA-TREINO-006` | **Registrar pela conversa** (fala ou texto): o assistente registra na série atual do exercício atual, a não ser que a pessoa diga outra. Valor que a pessoa não disse vem do painel, e a resposta mostra os valores usados. Sem sessão em andamento, não registra e pergunta. Valores fora dos limites do módulo 03 (`RN-SAU-TREINO-003`) são recusados com a mensagem da regra. Toda série registrada pela conversa traz "Desfazer" por 10 minutos (`RN-IA-CONVERSA-006`). |
+| `RN-IA-TREINO-007` | **Sessão que mudou no meio:** se a sessão foi alterada pelo painel entre o envio do pedido e a resposta, o pedido da conversa não é aplicado e a pessoa é avisada. Nunca são registradas duas séries por um pedido só. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-AGENTE-USAB-001](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md), [RNF-AGENTE-DESEMP-002](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0056](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema.md) (aprovado), [ADR-0065](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0065-modo-treino-do-assistente-sobre-a-sessao-do-aparelho.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Um toque | cobre | unidade + UI | `codigo/apps/app-android/feature/acompanhamento-de-treino/src/test/kotlin/com/myfamilypal/feature/acompanhamento-de-treino/RfIaTreino003Test.kt` |
+| C02 Ajustar antes de registrar | cobre | unidade + UI | `codigo/apps/app-android/feature/acompanhamento-de-treino/src/test/kotlin/com/myfamilypal/feature/acompanhamento-de-treino/RfIaTreino003Test.kt` |
+| C03 Por fala ou texto | cobre | unidade + UI | `codigo/apps/app-android/feature/acompanhamento-de-treino/src/test/kotlin/com/myfamilypal/feature/acompanhamento-de-treino/RfIaTreino003Test.kt` |
+| C04 Valor que falta | provável N/A | unidade + UI | `codigo/apps/app-android/feature/acompanhamento-de-treino/src/test/kotlin/com/myfamilypal/feature/acompanhamento-de-treino/RfIaTreino003Test.kt` |
+| C05 Sem sessão em andamento | provável N/A | unidade + UI | `codigo/apps/app-android/feature/acompanhamento-de-treino/src/test/kotlin/com/myfamilypal/feature/acompanhamento-de-treino/RfIaTreino003Test.kt` |
+| C06 Fora dos limites | cobre | unidade + UI | `codigo/apps/app-android/feature/acompanhamento-de-treino/src/test/kotlin/com/myfamilypal/feature/acompanhamento-de-treino/RfIaTreino003Test.kt` |
+| C07 Desfazer | cobre | unidade + UI | `codigo/apps/app-android/feature/acompanhamento-de-treino/src/test/kotlin/com/myfamilypal/feature/acompanhamento-de-treino/RfIaTreino003Test.kt` |
+| C08 O toque não chama o modelo | cobre | unidade + UI | `codigo/apps/app-android/feature/acompanhamento-de-treino/src/test/kotlin/com/myfamilypal/feature/acompanhamento-de-treino/RfIaTreino003Test.kt` |
+| C09 O treino mudou enquanto o assistente respondia | cobre | unidade + UI | `codigo/apps/app-android/feature/acompanhamento-de-treino/src/test/kotlin/com/myfamilypal/feature/acompanhamento-de-treino/RfIaTreino003Test.kt` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-TREINO-003] <título do cenário>`, para `grep -r RF-IA-TREINO-003 codigo/` achar todos.
+
+- **Níveis:** unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR). Onde roda: CI ci-app-android (unidade) · Local emulador (instrumentado) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/acompanhamento-de-treino/RF-IA-TREINO-003.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-TREINO-003 --componentes sau,agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-android.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-IA-TREINO-003` | `9689a16704e1b017` |
+| Cenário | `Ajustar antes de registrar` | `1593aae836927b96` |
+| Cenário | `Desfazer` | `878bcc6bf3178e2f` |
+| Cenário | `Fora dos limites` | `944323c2230f001f` |
+| Cenário | `O toque não chama o modelo` | `2c864bde37f0b21d` |
+| Cenário | `O treino mudou enquanto o assistente respondia` | `67525d060bd1c468` |
+| Cenário | `Por fala ou texto` | `59ea2f2c573a1efa` |
+| Cenário | `Sem sessão em andamento` | `97ead07d6b5e20d2` |
+| Cenário | `Um toque` | `ab06e52b2066e87e` |
+| Cenário | `Valor que falta` | `f29a0ab50e693cc7` |
+| RN | `RN-IA-TREINO-005` | `41cb8111ddbe8578` |
+| RN | `RN-IA-TREINO-006` | `af290976049f3be6` |
+| RN | `RN-IA-TREINO-007` | `88626607f9a60039` |
+| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `2a13c60899a433ea` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
+| Tela | `assistente-ia/Assistente` | `0bc9a1af310e1def` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `ChatBubble` | `67acb76a2d00f116` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `Composer` | `87b07821f778a31d` |
+| Componente | `ConfirmCard` | `ea39d622ca63897c` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `ProposalCard` | `13e998fd1685dcf7` |
+| Componente | `RestTimer` | `14d6d0372f28a999` |
+| Componente | `StatGroup` | `cc5cce7564c42049` |
+| Componente | `StepProgress` | `84ba4408cd950179` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Componente | `ViewCard` | `afaced133da0ed21` |
+| Componente | `WorkoutCoach` | `9185ee181e1e1f1e` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |

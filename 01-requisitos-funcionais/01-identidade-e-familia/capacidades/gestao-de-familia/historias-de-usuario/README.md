@@ -57,8 +57,10 @@ Cenário: Lista vista por um administrador
 Cenário: Lista vista por um membro sem papel de administrador
   Dado que o usuário tem papel Membro
   Quando ele abre a aba Família
-  Então vê a lista de membros ativos e dependentes
-  E não vê o botão "Adicionar", membros pendentes nem ações de gestão (decidido em 2026-12-07, PQ-024)
+  Então vê a lista de membros ativos e dependentes, com os dependentes como "Menor de idade · gerenciado por você"
+  E vê a orientação "Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google."
+  E vê o botão "Adicionar dependente" (revisto em 2026-12-13, DIV-015)
+  E não vê membros pendentes nem ações de gestão sobre adultos (decidido em 2026-12-07, PQ-024)
 
 Cenário: Abrir um membro
   Dado que o administrador está na tela Família

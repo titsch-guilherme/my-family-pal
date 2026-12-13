@@ -5,7 +5,7 @@ import { createListRecipes } from '../src/application/list-recipes.ts';
 import featureModule from '../src/module.tsx';
 
 describe('remote recipes', () => {
-  it('caso de uso listRecipes ordena por título', async () => {
+  it('listRecipes use case sorts by title', async () => {
     const listRecipes = createListRecipes({
       repository: createFakeRecipeRepository([
         { id: '2', title: 'b' },

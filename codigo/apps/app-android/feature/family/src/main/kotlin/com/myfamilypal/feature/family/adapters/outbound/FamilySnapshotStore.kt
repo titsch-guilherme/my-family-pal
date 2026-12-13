@@ -19,8 +19,8 @@ import kotlinx.serialization.json.Json
 import javax.inject.Inject
 
 /**
- * O último estado conhecido da família, guardado no aparelho (Room via [LocalCache], ADR-0038) para a tela abrir com
- * ele e atualizar em segundo plano (RF-APP-DADOS-001; RN-APP-DADOS-001). Apagado no logout com o resto do cache.
+ * The last known family state, stored on the device (Room through [LocalCache], ADR-0038) so the screen opens with
+ * it and refreshes in the background (RF-APP-DADOS-001; RN-APP-DADOS-001). Deleted on logout with the rest of the cache.
  */
 class FamilySnapshotStore @Inject constructor(private val cache: LocalCache) : FamilySnapshots {
 

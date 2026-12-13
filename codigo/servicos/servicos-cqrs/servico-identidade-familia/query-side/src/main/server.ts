@@ -2,10 +2,10 @@ import { buildApp } from './app.ts';
 import { loadConfig } from './config.ts';
 import { createContainer } from './container.ts';
 
-// Execução local: `node --watch src/main/server.ts` (Node 26 remove os tipos sozinho).
-// Adaptadores em memória por padrão; autenticação por header `x-dev-actor` (só fora de prod).
-// Em memória o query-side não recebe eventos do command-side (processos separados); para exercitar
-// consultas com dados, use os testes ou aponte STORE=dynamodb para uma tabela de leitura alimentada.
+// Local run: `node --watch src/main/server.ts` (Node 26 strips the types on its own).
+// In-memory adapters by default; authentication through the `x-dev-actor` header (only outside prod).
+// In memory the query-side does not receive events from the command-side (separate processes); to exercise
+// queries with data, use the tests or point STORE=dynamodb to a populated read table.
 const config = loadConfig(process.env);
 const app = buildApp(await createContainer(config));
 

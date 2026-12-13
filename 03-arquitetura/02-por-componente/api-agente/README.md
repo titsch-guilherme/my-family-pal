@@ -3,7 +3,7 @@ id: ARQ-COMP-API-AGENTE
 status: proposto
 deriva_de: [AGENTS.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 03-arquitetura/01-sistema/09-modulos-e-camadas, ADR-0007, ADR-0016, ADR-0017, ADR-0024, ADR-0033]
 afeta: [api-agente]
-atualizado: 2026-12-07
+atualizado: 2026-12-13
 ---
 
 # Arquitetura — `api-agente`
@@ -49,16 +49,33 @@ codigo/servicos/api-agente/src/
 └── quotas/        limites por usuário/família (mensagens, tokens, ferramentas por turno)
 ```
 
-Orquestração (proposta): laço próprio e enxuto sobre a API Converse do Bedrock (o modelo propõe, o executor decide e executa). Frameworks de agente (ex.: Strands Agents, LangGraph) podem ser usados para o laço, desde que o executor, a política e a confirmação continuem sendo código nosso e testável. A escolha laço próprio × framework (PQ-046) foi **adiada** junto com o ADR-0024 (pergunta 1). As portas `LLM` e `ports/` isolam essa escolha do domínio.
+Orquestração: **laço próprio e enxuto sobre a API Converse do Bedrock** ([ADR-0052](../../01-sistema/02-decisoes-adr/0052-laco-proprio-do-agente-sobre-a-api-converse.md), `proposto`, responde à PQ-046): o modelo propõe, o executor decide e executa. O executor, a política e a confirmação são código nosso e testável; as portas `LLM` e `ports/` isolam o provedor do domínio.
+
+Decisões do módulo 04 (2026-12-13, todas `proposto` até a revisão do responsável):
+
+| ADR | O que decide |
+|---|---|
+| [ADR-0056](../../01-sistema/02-decisoes-adr/0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema.md) | A resposta é um fluxo de eventos tipados; a mensagem é uma lista de partes; os cartões são montados pelo sistema |
+| [ADR-0052](../../01-sistema/02-decisoes-adr/0052-laco-proprio-do-agente-sobre-a-api-converse.md) | Laço próprio sobre a API Converse, sem framework de agentes |
+| [ADR-0053](../../01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade.md) | Avaliação do modelo como contexto de qualidade próprio, com portão GA |
+| [ADR-0054](../../01-sistema/02-decisoes-adr/0054-propostas-do-assistente-com-salvamento-atomico.md) | Propostas (plano, refeição, receita) como ação pendente, salvas de uma vez com compensação |
+| [ADR-0055](../../01-sistema/02-decisoes-adr/0055-fotos-enviadas-ao-assistente-com-processamento-efemero.md) | Foto enviada direto ao armazenamento, lida uma vez e apagada |
 
 ## Ações lógicas (API do agente)
 
-| Ação | Descrição |
+Os contratos estão em [`codigo/contratos/agent/`](../../../codigo/contratos/agent/README.md) e no [catálogo do assistente](../../01-sistema/03-cqrs-e-eventos/catalogo-assistente.md). Seguem a mesma convenção dos serviços: `POST /agent/v1/commands/<Nome>` e `GET /agent/v1/queries/<Nome>`.
+
+| Contrato | Descrição |
 |---|---|
-| `POST /agent/v1/conversations` | Cria conversa (sessão) |
-| `POST /agent/v1/conversations/{id}/messages` | Envia mensagem; resposta em streaming (texto, chamadas de ferramenta em andamento, cartões de confirmação) |
-| `POST /agent/v1/pending-actions/{id}/confirm` · `/reject` | Confirmação estruturada da UI |
-| `GET /agent/v1/conversations/{id}` · `DELETE` | Histórico e exclusão pelo usuário |
+| `QRY-GetAssistantStart` | O que a tela inicial precisa: em nome de quem, sugestões pelo papel, limite e disponibilidade |
+| `CMD-SendMessage` | Envia a mensagem; a resposta é o fluxo de eventos `MessageStreamEvent` (texto, andamento de ferramenta, cartões) |
+| `CMD-StopResponse` | Interrompe a resposta em andamento |
+| `CMD-ResolvePendingAction` | Decisão da pessoa num cartão de confirmação ou de proposta (confirmar, cancelar, salvar, descartar) |
+| `CMD-UndoAssistantAction` | Desfaz um registro simples recém-feito |
+| `QRY-ListConversations` · `QRY-GetConversation` | Histórico do próprio usuário |
+| `CMD-DeleteConversation` · `CMD-DeleteAllConversations` | Exclusão pelo usuário |
+| `QRY-ListMyAssistantActions` | O que o assistente fez em nome da pessoa (e sobre os dependentes dela) |
+| `CMD-CreateAttachmentUpload` | Endereço assinado para enviar uma foto (ADR-0055) |
 
 No AgentCore Runtime todas chegam em `/invocations` (reescrita de path no CloudFront) e o servidor roteia pelo campo `action` do corpo; o `conversationId` é o identificador de sessão do runtime.
 
@@ -89,7 +106,7 @@ Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github
 | Item | Definição |
 |---|---|
 | Workflow | `.github/workflows/ci-api-agente.yml`, filtro de caminho `codigo/servicos/api-agente/**`, `codigo/contratos/**` (o registro de ferramentas é gerado dos contratos) e pacotes `@mfp/*` de que depende; usa `_node.yml` |
-| Na CI | Tudo: checagem de arquitetura, `typecheck`, testes de política/confirmação/cotas/executor com LLM e serviços falsos (sem chamar o modelo real), build da imagem do container. A avaliação do assistente contra o modelo real (`06-qualidade/avaliacao-do-assistente`) roda fora do caminho obrigatório do PR, conforme o [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) |
+| Na CI | Tudo: checagem de arquitetura, `typecheck`, testes de política/confirmação/cotas/executor com LLM e serviços falsos (sem chamar o modelo real), build da imagem do container. O comportamento do modelo real não é testado na CI: é observado em uso, por telemetria (`06-qualidade/avaliacao-do-assistente`, [ADR-0053](../../01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade.md)); a esteira automatizada ficou no backlog (`BKL-036`). Fluxos conforme o [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) |
 | Só local | Conversas exploratórias contra o modelo real em `dev`, se úteis, com o resultado anexado ao PR |
 | Template de PR | `.github/PULL_REQUEST_TEMPLATE/api-agente.md` (Definition of Done: ferramenta só via contrato, confirmação de ações sensíveis, logs sem conteúdo de mensagens) |
 | Deploy | `deploy-dev.yml` após merge (só se o agente mudou) e `deploy-prod.yml` com aprovação manual, via `_cdk-deploy.yml` |
@@ -97,6 +114,6 @@ Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github
 
 ## Perguntas em aberto
 
-1. Adiada (2026-12-07, PQ-046): laço próprio sobre Converse ou framework de agentes? Se o melhor framework for Python, abrir exceção ao ADR-0016. Retomar com o ADR-0024 ao iniciar a implementação.
+1. Proposta em 2026-12-13 (PQ-046, ADR-0052): laço próprio sobre Converse, em TypeScript, sem exceção ao ADR-0016. Aguarda a decisão do responsável na revisão do módulo 04.
 2. Adiada com o ADR-0024: provedor e modelo(s) iniciais. O orçamento por família já está aceito (PQ-038: meta US$ 1, teto US$ 3/família/mês) e entra no dashboard de custos (`03-arquitetura/01-sistema/08-observabilidade-e-feature-toggles`).
 3. Conversas: a retenção padrão de 90 dias já está proposta em `RNF-PRIV-007` (`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`) e no modelo de dados (`03-arquitetura/01-sistema/04-dados`, seção 5), aguardando validação; segue em aberto só se o usuário pode desativar o histórico.

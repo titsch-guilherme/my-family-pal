@@ -56,7 +56,7 @@ export class Draft {
   /** The acting account; every command but registration needs it. */
   requireUser(userId: string): UserAccount {
     const user = this.user(userId);
-    if (!user) throw new ConflictError('A conta ainda não foi criada (aceite os termos no primeiro acesso).', 'account-not-registered');
+    if (!user) throw new ConflictError('The account has not been created yet (accept the terms on first access).', 'account-not-registered');
     return user;
   }
 

@@ -2,7 +2,7 @@
 id: ESP-FILA-AND-IDF
 status: gerado
 afeta: [app-android]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # Fila de `app-android` — 01-identidade-e-familia
@@ -28,9 +28,9 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Field | [Field/app-android.md](../../00-design-system/Field/app-android.md) | em implementação | pronta |
 | IconButton | [IconButton/app-android.md](../../00-design-system/IconButton/app-android.md) | em implementação | pronta |
 | ListItem | [ListItem/app-android.md](../../00-design-system/ListItem/app-android.md) | em implementação | pronta |
-| NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | a atualizar | pronta |
 | ProgressBar | [ProgressBar/app-android.md](../../00-design-system/ProgressBar/app-android.md) | em implementação | pronta |
-| Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | em implementação | pronta |
+| Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | em implementação | pronta |
 | TabBar | [TabBar/app-android.md](../../00-design-system/TabBar/app-android.md) | em implementação | pronta |
 | TopBar | [TopBar/app-android.md](../../00-design-system/TopBar/app-android.md) | em implementação | pronta |

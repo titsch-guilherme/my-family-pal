@@ -25,7 +25,7 @@ import com.myfamilypal.feature.family.adapters.inbound.InviteRoute
 import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel
 import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
-import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
+import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
 import com.myfamilypal.feature.family.domain.MemberRole
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -130,16 +130,30 @@ class FamilyScreenContentTest {
     }
 
     @Test
-    fun `(RF-IDF-MEMBRO-001) C03 papel Membro não tem acesso a "Adicionar"`() {
+    fun `(RF-IDF-MEMBRO-001) C03 the Member role adds only dependents (DIV-015)`() {
         familyAsMember()
         absent("Adicionar membro")
+        exists("Adicionar dependente")
+        exists("Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.")
+        exists("Menor de idade · gerenciado por você")
     }
 
     @Test
-    fun `(RF-IDF-CONVITE-001) C06 a tela Família do papel Membro não mostra "Adicionar"`() {
+    fun `(RF-IDF-CONVITE-001) a member adds a dependent without the "É dependente" checkbox (DIV-015)`() {
+        val w = World("u-marina")
+        show { AddMemberRoute(AddMemberViewModel(w.useCases, testConfig)) }
+        compose.waitForIdle()
+        exists("Adicionar dependente")
+        exists("Para convidar um adulto, peça a um administrador.")
+        absent("É dependente")
+        exists("Adicionar à família")
+    }
+
+    @Test
+    fun `(RF-IDF-CONVITE-001) C06 the Family screen of the Member role does not invite adults`() {
         familyAsMember()
         absent("Adicionar membro")
-        absent("Adicionar", substring = true)
+        absent("Convidar", substring = true)
     }
 
     @Test
@@ -163,9 +177,9 @@ class FamilyScreenContentTest {
         linkLia(w)
         w.state.currentUserId = "u-pedro"
         show { FamilyRoute(FamilyViewModel(w.useCases, w.data)) }
-        exists("Quem gerencia a família são os administradores. Você vê só os nomes dos membros.")
+        exists("Os adultos da família cuidam do seu perfil. Você vê só os nomes dos membros.")
         exists("Administrador · seu responsável")
-        exists("Membro")
+        exists("Membro · seu responsável")
         exists("Dependente · conta vinculada")
         // Sem convites pendentes nem a situação dos outros membros.
         absent("Pedro")
@@ -177,6 +191,21 @@ class FamilyScreenContentTest {
     }
 
     // ---------------------------------------------------------------- Perfil do dependente
+
+    @Test
+    fun `(RF-IDF-AUTH-008) C01 a Lia sai da conta pelo próprio perfil, sem excluir a conta nem sair da família`() {
+        // RN-IDF-AUTH-010: dependente com conta vinculada não exclui a conta; RN-IDF-MEMBRO-007: não sai da família.
+        val w = World()
+        linkLia(w)
+        w.state.currentUserId = "u-pedro"
+        member(w, "m-lia1")
+        exists("Lia (você)")
+        exists("Sair da conta")
+        absent("Excluir conta")
+        absent("Sair da família")
+        absent("Editar nome")
+        absent("Remover da família")
+    }
 
     @Test
     fun `(RF-IDF-MEMBRO-002) C01 conteúdo do perfil do dependente para o responsável`() {

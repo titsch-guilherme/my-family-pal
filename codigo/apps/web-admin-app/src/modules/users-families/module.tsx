@@ -12,7 +12,7 @@ const layout = (
   </UsersFamiliesDependenciesProvider>
 );
 
-/** `navItems` fica vazio: `NavItem.moduleId` é restrito aos ids do web-app; o menu do backoffice usa `navEntry`. */
+/** `navItems` stays empty: `NavItem.moduleId` is restricted to the web-app ids; the backoffice menu uses `navEntry`. */
 export const usersFamiliesModule: FeatureModule<typeof USERS_FAMILIES_ID> = {
   id: USERS_FAMILIES_ID,
   title: 'Usuários e famílias',

@@ -57,5 +57,25 @@
   "required": [
     "familyId",
     "entryId"
-  ]
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "reachedGoalIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "minItems": 0,
+        "description": "Objetivos cujo alvo o novo valor atingiu: o app avisa e oferece concluir (RN-SAU-OBJETIVO-005)."
+      }
+    },
+    "required": [
+      "reachedGoalIds"
+    ]
+  }
 }

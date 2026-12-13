@@ -1,4 +1,4 @@
-// Adaptador fake (dev local, standalone e testes). Dados fictícios.
+// Fake adapter (local dev, standalone and tests). Fictitious data.
 
 import type { Food } from '../../domain/food.ts';
 import type { FoodRepository } from '../../domain/food-repository.ts';

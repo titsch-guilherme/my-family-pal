@@ -37,7 +37,7 @@ describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
     return h;
   };
 
-  it('[RF-IDF-AUTH-011] C03 Nova versão dos termos: aceitar a versão vigente registra a nova versão e a data', async () => {
+  it('[RF-IDF-AUTH-011] C03 Nova versão dos termos: accepting the current version records the new version and the date', async () => {
     const h = await withOlderAcceptance();
     const before = h.repo.outbox.length;
     const result = await h.ok(PEOPLE.guilherme, 'RegisterUserAccount', { termsVersion: TERMS });
@@ -53,7 +53,7 @@ describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
     expect(events[0]?.data).toEqual({ userId: PEOPLE.guilherme.userId, termsVersion: TERMS });
   });
 
-  it('[RF-IDF-AUTH-011] C03 Nova versão dos termos: sem aceitar a versão vigente nada muda', async () => {
+  it('[RF-IDF-AUTH-011] C03 Nova versão dos termos: without accepting the current version nothing changes', async () => {
     const h = await withOlderAcceptance();
     const outdated = await h.send(PEOPLE.guilherme, 'RegisterUserAccount', { termsVersion: 'terms-0.0+privacy-0.0' });
     expect(outdated.status).toBe(422);
@@ -62,7 +62,7 @@ describe('RF-IDF-AUTH-011 Nova versão dos termos', () => {
     expect(h.repo.outbox.some((e) => e.type === 'mfp.family.UserTermsAccepted.v1')).toBe(false);
   });
 
-  it('[RF-IDF-AUTH-011] C03 conta que já aceitou a versão vigente: repetir o aceite não muda nada', async () => {
+  it('[RF-IDF-AUTH-011] C03 account that already accepted the current version: accepting again changes nothing', async () => {
     const h = await makeHarness();
     await h.register(PEOPLE.guilherme);
     const before = h.repo.outbox.length;

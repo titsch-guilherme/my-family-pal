@@ -10,14 +10,20 @@ describe('RF-IDF-CONVITE-003 Membro pendente na lista', () => {
       invitedName: 'Pedro',
     });
     await h.sync();
-    const page = await h.read<{ items: Array<{ memberId: string; status: string }> }>(PEOPLE.guilherme, 'ListFamilyMembers', { familyId });
+    const page = await h.read<{ items: Array<{ memberId: string; status: string; kind: string }> }>(PEOPLE.guilherme, 'ListFamilyMembers', { familyId });
     expect(page.items.find((m) => m.memberId === invite.memberId)?.status).toBe('pending');
     expect(await h.read(PEOPLE.guilherme, 'ListPendingInvites', { familyId })).toEqual({
       items: [
         { inviteId: invite.inviteId, type: 'join', targetMemberId: invite.memberId, invitedName: 'Pedro', state: 'open', expiresAt: invite.expiresAt },
       ],
     });
-    expect((await h.get(PEOPLE.marina, 'ListPendingInvites', { familyId })).status).toBe(403);
+    // A member without the admin role does not see adult invites, only the dependents' link invites (DIV-015).
+    expect(await h.read(PEOPLE.marina, 'ListPendingInvites', { familyId })).toEqual({ items: [] });
+    const liaId = page.items.find((m) => m.kind === 'dependent')?.memberId ?? '';
+    const link = await h.commands.ok<{ inviteId: string }>(PEOPLE.marina, 'CreateAccountLinkInvite', { familyId, memberId: liaId });
+    await h.sync();
+    const byMember = await h.read<{ items: Array<{ inviteId: string; type: string }> }>(PEOPLE.marina, 'ListPendingInvites', { familyId });
+    expect(byMember.items.map((i) => [i.inviteId, i.type])).toEqual([[link.inviteId, 'link']]);
   });
 
   it('[RF-IDF-CONVITE-003] Folha de compartilhamento fechada sem enviar', async () => {
@@ -30,7 +36,7 @@ describe('RF-IDF-CONVITE-003 Membro pendente na lista', () => {
     expect(pending.items).toEqual([expect.objectContaining({ targetMemberId: invite.memberId, state: 'open' })]);
   });
 
-  it('[RF-IDF-CONVITE-003] convite expirado aparece como expirado (RN-IDF-CONVITE-012)', async () => {
+  it('[RF-IDF-CONVITE-003] an expired invite shows as expired (RN-IDF-CONVITE-012)', async () => {
     const h = await makeHarness();
     const { familyId } = await h.commands.familyWithMembers();
     await h.commands.ok(PEOPLE.guilherme, 'CreateInvite', { familyId, invitedName: 'Pedro' });

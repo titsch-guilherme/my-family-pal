@@ -1,13 +1,13 @@
 import SwiftUI
 
-// Brand pieces of the entry screens (Login, Termos, Criar sua família, Aceitar convite), as the approved prototypes
+// Brand pieces of the entry screens (Login, Terms, Create your family, Accept invite), as the approved prototypes
 // draw them (05-design/marca): the K3 symbol on the brand tile with the name, and the block illustration of the cover.
 
 private extension Color {
     init(rgb: UInt32) { self.init(red: Double((rgb >> 16) & 0xFF) / 255, green: Double((rgb >> 8) & 0xFF) / 255, blue: Double(rgb & 0xFF) / 255) }
 }
 
-/// K3 symbol ("F na bola rosé"); decorative, the name beside it is the accessible text.
+/// K3 symbol ("F on the rosé ball"); decorative, the name beside it is the accessible text.
 public struct MfpBrandSymbol: View {
     static let letter = "M27.16 14.7Q27.66 14.7 27.98 14.57Q28.31 14.44 28.57 14.33Q28.83 14.21 29.1 14.21Q29.49 14.21 29.7 14.41Q29.9 14.61 30.03 15.11L31.14 19.13Q31.24 19.43 31.08 19.62Q30.92 19.82 30.63 19.87Q30.37 19.91 30.14 19.82Q29.91 19.72 29.76 19.4Q29.08 17.97 28.48 17.23Q27.89 16.5 27.25 16.23Q26.61 15.97 25.74 15.97H22.81V31.47Q22.81 31.75 22.97 31.95Q23.14 32.14 23.49 32.21L24.7 32.37Q25.03 32.43 25.16 32.58Q25.3 32.74 25.3 33.02Q25.3 33.28 25.11 33.44Q24.93 33.6 24.54 33.6H17.43Q17.03 33.6 16.85 33.44Q16.67 33.28 16.67 33.02Q16.67 32.55 17.2 32.37L17.99 32.21Q18.33 32.12 18.49 31.93Q18.65 31.75 18.65 31.47V16.83Q18.65 16.55 18.49 16.37Q18.33 16.19 17.99 16.09L17.2 15.93Q16.67 15.75 16.67 15.28Q16.67 15.01 16.85 14.86Q17.03 14.7 17.43 14.7ZM21.2 23.92H25.47Q26.35 23.92 26.72 23.58Q27.09 23.23 27.28 22.23Q27.36 21.95 27.51 21.82Q27.66 21.69 27.89 21.68Q28.41 21.64 28.55 22.19L29.56 26.28Q29.64 26.59 29.55 26.78Q29.45 26.97 29.21 27.05Q28.95 27.13 28.74 27.05Q28.52 26.96 28.33 26.7Q27.95 26.09 27.64 25.76Q27.32 25.43 26.93 25.3Q26.54 25.18 25.92 25.18H21.2Z"
     public init() {}
@@ -46,7 +46,7 @@ public struct MfpBrandLogo: View {
     }
 }
 
-/// Block illustration of the cover (sálvia, rosé, abeto, nogueira), covering its frame.
+/// Block illustration of the cover (sage, rosé, fir, walnut), covering its frame.
 public struct MfpBrandArt: View {
     public init() {}
     public var body: some View {
@@ -85,8 +85,8 @@ public struct MfpBrandLockup: View {
             MfpBrandSymbol().frame(width: 27, height: 27)
                 .frame(width: 44, height: 44)
                 .background(MfpColor.bgBrand, in: .rect(cornerRadius: MfpRadius.md))
-            // proto-wordmark tem altura de linha 0,95: a caixa do texto é mais baixa que a linha natural da Fraunces
-            // (sobra em cima e embaixo), e o que vem depois fica mais perto.
+            // proto-wordmark has a line height of 0.95: the text box is shorter than the natural Fraunces line
+            // (extra space above and below), and what comes next sits closer.
             Text(name).font(MfpFont.serif(wide ? 56 : 44, .largeTitle)).foregroundStyle(MfpColor.textPrimary)
                 .mfpLineHeight(0.95, size: wide ? 56 : 44, serif: true)
                 .accessibilityAddTraits(.isHeader)
@@ -119,9 +119,9 @@ public struct MfpLegalNotice: View {
 
     public var body: some View {
         Text(attributed)
-            // mfp-text-caption é 12 pt peso 500 (medium), como MfpFont.caption.
+            // mfp-text-caption is 12 pt weight 500 (medium), like MfpFont.caption.
             .font(small ? MfpFont.caption : MfpFont.bodySm)
-            // mfp-text-caption / body-sm com altura de linha 1,5 (12 → 18 pt; 14 → 21 pt).
+            // mfp-text-caption / body-sm with line height 1.5 (12 → 18 pt; 14 → 21 pt).
             .mfpLineHeight(1.5, size: small ? 12 : 14)
             .foregroundStyle(MfpColor.textSecondary)
             .tint(MfpColor.textLink)
@@ -134,7 +134,7 @@ public struct MfpLegalNotice: View {
 /// - below 600 pt: one column, 36/24/32 pt padding, groups 16 pt apart and spread over the height (justify-content:
 ///   space-between): `top` at the top, `middle` centered, `bottom` anchored at the bottom; `inlineArt` puts the cover
 ///   (220 pt) above `top`; the 36/32 pt count from the safe area (below the status bar and above the home indicator:
-///   decisão do responsável em 2026-12-11; the prototype frame is the app area);
+///   owner decision on 2026-12-11; the prototype frame is the app area);
 /// - from 600 pt: the groups centered as one column of 560 pt, 40 pt apart, 48/32 pt padding (cover 260 pt);
 /// - from 840 pt: the cover fills a panel on the left (1.1 : 1; 1.4 : 1 from 1200 pt) and the column narrows to 480
 ///   (520) pt.
@@ -163,7 +163,7 @@ public struct MfpEntryScreen<Top: View, Middle: View, Bottom: View>: View {
                 }
                 GeometryReader { pane in
                     ScrollView {
-                        // gap: var(--mfp-space-8) a partir de 600 pt (32; o 40 do CSS é só o valor reserva).
+                        // gap: var(--mfp-space-8) from 600 pt (32; the CSS 40 is only the fallback value).
                         VStack(alignment: .leading, spacing: regular ? MfpSpace.s8 : MfpSpace.s4) {
                             VStack(alignment: .leading, spacing: MfpSpace.s4) {
                                 if inlineArt && !wide { MfpBrandArt().frame(height: regular ? 260 : 220) }
@@ -180,7 +180,7 @@ public struct MfpEntryScreen<Top: View, Middle: View, Bottom: View>: View {
                         // The pane's max width includes its side padding (box-sizing: border-box in the prototype).
                         .padding(.horizontal, regular ? MfpSpace.s8 : MfpSpace.s6)
                         .frame(maxWidth: wide ? (large ? 520 : 480) : (regular ? 560 : .infinity))
-                        // A partir da área segura (o ScrollView já fica dentro dela).
+                        // From the safe area (the ScrollView is already inside it).
                         .padding(.top, regular ? 48 : 36)
                         .padding(.bottom, regular ? 48 : MfpSpace.s8)
                         // Phone: the column fills the height (space-between); wider: centered on both axes.

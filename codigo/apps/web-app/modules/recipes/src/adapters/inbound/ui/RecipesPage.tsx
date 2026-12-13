@@ -3,7 +3,7 @@ import { Card, EmptyState } from '@mfp/ui';
 import { useRecipes } from './use-recipes.ts';
 import { t } from './texts.ts';
 
-/** Página placeholder do módulo recipes. */
+/** Placeholder page of the recipes module. */
 export function RecipesPage() {
   const { data, isPending, isError } = useRecipes();
   if (isPending) return <p role="status">{t.common.loading}</p>;

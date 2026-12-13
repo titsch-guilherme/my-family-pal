@@ -1,4 +1,4 @@
-/** Cursor opaco (`nextToken`): JSON em base64url. Os adaptadores validam que o cursor pertence à família da consulta. */
+/** Opaque cursor (`nextToken`): base64url JSON. The adapters check that the cursor belongs to the query's family. */
 export const encodePageToken = (key: Readonly<Record<string, unknown>>): string =>
   Buffer.from(JSON.stringify(key), 'utf8').toString('base64url');
 

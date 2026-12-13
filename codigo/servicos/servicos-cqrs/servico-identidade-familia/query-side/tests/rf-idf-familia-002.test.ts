@@ -37,9 +37,9 @@ describe('RF-IDF-FAMILIA-002 Tela Família (gerenciar membros)', () => {
   it('[RF-IDF-FAMILIA-002] Lista vista por um membro sem papel de administrador', async () => {
     const { h, familyId, marinaId, guilhermeId, liaId } = await withPending();
     const page = await h.read<Page>(PEOPLE.marina, 'ListFamilyMembers', { familyId });
-    // Herself first; active members and dependents; no pending; she is nobody's guardian.
+    // Herself first; active members and dependents; no pending; she is guardian of the dependents (DIV-015).
     expect(page.items.map((m) => m.memberId)).toEqual([marinaId, guilhermeId, liaId]);
-    expect(page.items.every((m) => !m.isGuardianOf)).toBe(true);
+    expect(page.items.map((m) => m.isGuardianOf)).toEqual([false, false, true]);
     const outsider = await h.get(PEOPLE.outsider, 'ListFamilyMembers', { familyId });
     expect(outsider.status).toBe(403);
   });
