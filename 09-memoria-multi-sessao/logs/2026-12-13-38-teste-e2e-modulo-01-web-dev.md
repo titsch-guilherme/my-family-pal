@@ -8,7 +8,17 @@ atualizado: 2026-12-13
 
 Prompt: [`98-prompt/2026-12-13-003-teste-e2e-modulo-01-web-dev.md`](../../98-prompt/2026-12-13-003-teste-e2e-modulo-01-web-dev.md).
 
-Resultado: 6 fluxos passaram, 7 parciais, 4 falharam, 3 não testados (precisam de uma segunda conta Google convidada). O backend real responde a todos os comandos e consultas usados.
+Resultado da primeira rodada (só a conta do Guilherme): 6 fluxos passaram, 7 parciais, 4 falharam, 3 não testados. Resultado final, com a segunda rodada usando a conta gcastro@ciandt.com: 12 passaram, 4 parciais, 4 falharam, nenhum sem teste. O backend real responde a todos os comandos e consultas usados.
+
+## Segunda rodada (conta gcastro@ciandt.com)
+
+A pedido do Guilherme, para ter uma segunda conta convidada:
+
+- gcastro@ciandt.com foi adicionado como usuário de teste da tela de consentimento OAuth do projeto GCP `my-family-pal-dev` (que estava em Testing com 0 usuários de teste).
+- gcastro@ciandt.com foi adicionado ao parâmetro SSM `/mfp/dev/auth/allowed-emails` (perfil `mfp-dev`, us-east-1), que passou de 3 para 4 e-mails. Sem isso o gatilho PreSignUp do Cognito recusa o cadastro.
+- Os dois ficam para testes futuros. A conta gcastro existe no dev, sem família, e não foi excluída: ela também é do Guilherme, então o AUTH-05 parou na confirmação.
+
+Passaram com o gcastro: AUTH-01 (com B8), FAMILIA-01, CONVITE-03 (aceite real com A3), FAMILIA-02 (com B9), FAMILIA-04, CONVITE-05 (com B10) e MEMBRO-03. A família do Guilherme ficou como antes; "Dependente QA2" foi removido e "Familia QA gcastro" foi excluída no aceite.
 
 ## Bugs
 
@@ -20,9 +30,12 @@ Resultado: 6 fluxos passaram, 7 parciais, 4 falharam, 3 não testados (precisam 
 | B4 | Média | Editar o próprio nome grava, mas lista, painel e diálogo continuam com o nome antigo | módulo family do web-app (cache do perfil próprio) |
 | B5 | Baixa | Textos pt-BR na interface en-US: termos na tela de login e `closeLabel` "Fechar" do snackbar | `shell/src/auth/auth-pages.tsx:73`, `pacotes/ui-web/src/overlays.tsx:188` |
 | B6 | Baixa | Banner de cookies reapareceu depois do login apesar do "Decline" (visto uma vez) | consentimento web |
+| B8 | Média | Primeiro clique em "Accept and create account" grava (200) mas fica nos termos: o GetMyContext seguinte dá 404 (leitura ainda não atualizada); a nota "(PQ-051)" aparece ao usuário | tela de termos do shell do web-app |
+| B9 | Média | Promovido, o outro adulto vê Admin na lista sem ações de admin até renovar o token; rebaixado, a lista continua dizendo Admin | papel no token e na leitura em cache do web-app |
+| B10 | Média | Dependente com conta vinculada não tem Sign out, Delete account nem Leave no próprio perfil | `MemberPage.tsx`, caso próprio perfil + dependente |
 | B7 | Conhecido | Recarregar a página exige novo login (refresh token em memória, PQ-062 aberta) | `03-arquitetura/02-por-componente/web-app` |
 
 ## Pendências
 
-- Testar com uma segunda conta convidada: AUTH-01, FAMILIA-01, CONVITE-03 (aceite real), CONVITE-05, MEMBRO-03.
-- Retestar B1, B2 e B3 depois da correção.
+- AUTH-05 até o fim com uma conta descartável e A1 (convite expirado).
+- Retestar B1, B2, B3, B8, B9 e B10 depois da correção.
