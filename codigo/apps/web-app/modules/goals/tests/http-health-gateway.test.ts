@@ -2,6 +2,7 @@
 // assessments come from QRY-ListBodyAssessments, and goals and entries carry UTC instants (createdAt, statusChangedAt,
 // editedAt) that the screens show in local time.
 import type { HttpClient, HttpRequest } from '@mfp/web-networking';
+import RecordBodyAssessment from '@mfp/contracts/health/commands/RecordBodyAssessment.v1.json' with { type: 'json' };
 import { describe, expect, it } from 'vitest';
 import { createHttpHealthGateway } from '../src/adapters/outbound/http-health-gateway.ts';
 import { formatTimeOf, localDateOf } from '../src/adapters/inbound/ui/format.ts';
@@ -44,6 +45,17 @@ describe('HTTP health gateway (DEC-050)', () => {
     await gateway.getHousehold();
     expect(await gateway.listBodyAssessments('m-1')).toEqual(items);
     expect(calls.at(-1)).toMatchObject({ method: 'GET', path: '/api/health/v1/queries/ListBodyAssessments', query: { familyId: 'f-1', memberId: 'm-1' } });
+  });
+
+  it('a free assessment goes out with protocolId null, a value of the contract enum (RF-SAU-PROGRESSO-007)', async () => {
+    const allowed = RecordBodyAssessment.properties.protocolId.enum as ReadonlyArray<string | null>;
+    const { http, calls } = fakeHttp({ ...context, RecordBodyAssessment: { status: 'completed', aggregateId: 'a-1', result: { entryIds: ['e-1'], estimatedBodyFatPercent: null, reachedGoalIds: [] } } });
+    const gateway = createHttpHealthGateway(http);
+    await gateway.getHousehold();
+    await gateway.recordBodyAssessment({ assessmentId: 'a-1', memberId: 'm-1', protocolId: 'custom', date: '2026-12-08', measures: [{ measureId: 'circumference-waist', value: 80 }] });
+    const sent = (calls.at(-1)?.body as { protocolId: string | null }).protocolId;
+    expect(sent).toBeNull();
+    expect(allowed).toContain(sent);
   });
 
   it('shows createdAt and statusChangedAt in local date and time', () => {
