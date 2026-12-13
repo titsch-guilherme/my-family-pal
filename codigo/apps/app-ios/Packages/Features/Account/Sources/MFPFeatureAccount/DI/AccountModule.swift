@@ -4,7 +4,7 @@ import MFPNavigation
 import MFPNetworking
 import SwiftUI
 
-/// Composition of the Account module: intro and login, destination after login, terms and account profile.
+/// Composição do módulo Account: introdução e login, destino após o login, termos e perfil da conta.
 @MainActor
 public final class AccountModule {
     public let useCases: AccountUseCases
@@ -19,12 +19,6 @@ public final class AccountModule {
 
     public convenience init(client: APIClient, session: any SessionProvider, environment: AppEnvironment) {
         self.init(gateway: HTTPAccountGateway(client: client), session: session, environment: environment)
-    }
-
-    /// In-memory account, the same as the family module seed (dev without a service). `persona` (E2E tests, ADR-0044):
-    /// `admin` (default) or `nova` (account without accepted terms and without family).
-    public static func fake(session: any SessionProvider, environment: AppEnvironment, persona: String = "admin") -> AccountModule {
-        AccountModule(gateway: persona == "nova" ? FakeAccountGateway(context: nil) : FakeAccountGateway(), session: session, environment: environment)
     }
 
     public func makeIntroView(navigator: any Navigator) -> some View { IntroView(model: IntroModel(session: session), legal: legal, navigator: navigator) }

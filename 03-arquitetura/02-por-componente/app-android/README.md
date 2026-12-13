@@ -14,7 +14,7 @@ App nativo Android para telefones, **foldables** e **tablets**. Ficha operaciona
 |---|---|
 | Linguagem / UI | Kotlin + Jetpack Compose (Material 3), tematizado pelos tokens do design system (ADR-0025, ADR-0026, ADR-0027) |
 | Versões | `minSdk 30` (Android 11); `targetSdk` 37 e `compileSdk` 37.1 (exigido pelos AARs atuais do AndroidX; `targetSdk` deve seguir o exigido pela Play Store); Kotlin 2.5, JDK 17+. Demais versões: [`09-modulos-e-camadas` §7.1](../../01-sistema/09-modulos-e-camadas/README.md#71-android-codigoappsapp-android) |
-| Identificador | `com.myfamilypal.app` (prod), `com.myfamilypal.app.dev` (dev) — proposta |
+| Identificador | `com.myfamilypal.app` (prod), `com.myfamilypal.app.dev` (dev, login real), `com.myfamilypal.app.mock` (mock, em memória; ADR-0051) |
 | Código | `codigo/apps/app-android` |
 
 ## Módulos e camadas (Gradle)

@@ -8,6 +8,7 @@ import SwiftUI
 import Testing
 import UIKit
 @testable import MFPFeatureFamily
+import MFPFeatureFamilyFakes
 
 /// Native capture tests of module 01 on iOS (ADR-0044): each screen state of `roteiro-de-captura.json`
 /// (`ios` platform) with the simulated adapters (Guilherme's seed family, fixed date), in the compact,

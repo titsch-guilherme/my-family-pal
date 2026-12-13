@@ -5,7 +5,11 @@ import PackageDescription
 let package = Package(
     name: "MFPFeatureHome",
     platforms: [.iOS(.v26), .macOS(.v26)],
-    products: [.library(name: "MFPFeatureHome", targets: ["MFPFeatureHome"])],
+    products: [
+        .library(name: "MFPFeatureHome", targets: ["MFPFeatureHome"]),
+        // Código simulado (ADR-0051): só o app MyFamilyPalMock e os testes ligam este produto.
+        .library(name: "MFPFeatureHomeFakes", targets: ["MFPFeatureHomeFakes"]),
+    ],
     dependencies: [.package(path: "../../Core")],
     targets: [
         .target(
@@ -16,9 +20,16 @@ let package = Package(
                 .product(name: "MFPNavigation", package: "Core"),
             ]
         ),
+        .target(
+            name: "MFPFeatureHomeFakes",
+            dependencies: [
+                "MFPFeatureHome",
+                .product(name: "MFPCommon", package: "Core"),
+            ]
+        ),
         .testTarget(
             name: "MFPFeatureHomeTests",
-            dependencies: ["MFPFeatureHome", .product(name: "MFPTesting", package: "Core")]
+            dependencies: ["MFPFeatureHome", "MFPFeatureHomeFakes", .product(name: "MFPTesting", package: "Core")]
         ),
     ],
     swiftLanguageModes: [.v6]

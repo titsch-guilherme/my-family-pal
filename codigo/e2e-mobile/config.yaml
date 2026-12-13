@@ -1,6 +1,6 @@
-# Maestro workspace configuration (ADR-0044). Run from codigo/e2e-mobile, with the workspace = module folder
-# (e.g. flows/identidade-e-familia); the patterns below are relative to it.
-# Variables passed with -e: APP_ID (com.myfamilypal.app.dev), PLAT (and|ios). Captures and videos go to
-# --test-output-dir (<folder>/<date>/<flow name>/takeScreenshot|startRecording/<PLAT>-<id>-compact.*).
+# Configuração do workspace Maestro (ADR-0044). Rodar a partir de codigo/e2e-mobile, com o workspace = pasta do módulo
+# (ex.: flows/identidade-e-familia); os padrões abaixo são relativos a ela.
+# Variáveis passadas com -e: APP_ID (com.myfamilypal.app.mock, variante mock; ADR-0051), PLAT (and|ios). As capturas e os vídeos vão para
+# --test-output-dir (<pasta>/<data>/<nome do fluxo>/takeScreenshot|startRecording/<PLAT>-<id>-compact.*).
 flows:
   - "*"

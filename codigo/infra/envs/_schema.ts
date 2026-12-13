@@ -25,7 +25,21 @@ export interface EnvConfig {
   };
   readonly api: { readonly corsOrigins: readonly string[] };
   readonly data: { readonly retainOnDelete: boolean; readonly pointInTimeRecovery: boolean; readonly deletionProtection: boolean };
-  readonly observability: { readonly logRetentionDays: 14 | 30 };
+  /** ADR-0010, ADR-0011, ADR-0012, ADR-0014 and 03-arquitetura/.../08-observabilidade-e-feature-toggles. */
+  readonly observability: {
+    /** Application log groups (RNF-CUSTOS-007): 14 days in dev, 30 in prod. */
+    readonly logRetentionDays: 14 | 30;
+    /** X-Ray sampling rule (ADR-0014 §3): dev 100%; prod 1 req/s reserved + 10% of the rest. */
+    readonly traceSampling: { readonly reservoirPerSecond: number; readonly fixedRate: number };
+    /** E-mail of the alarm topic (personal data: from `MFP_ALARM_EMAIL_<ENV>`, never committed). Empty = no subscription. */
+    readonly alarmEmail: string;
+    /** CloudWatch Logs data protection policy of the account, the second barrier after redaction at the source (prod). */
+    readonly dataProtection: boolean;
+    /** Share of web sessions recorded by CloudWatch RUM (ADR-0014 §3: 10-100%). */
+    readonly rumSessionSampleRate: number;
+    /** Availability canaries (ADR-0011: prod only, needs the edge). */
+    readonly synthetics: boolean;
+  };
 }
 
 export const validate = (config: EnvConfig): EnvConfig => {
@@ -38,5 +52,10 @@ export const validate = (config: EnvConfig): EnvConfig => {
   if (!config.auth.googleClientId) {
     throw new Error(`Google OAuth client of ${config.name} missing: set MFP_GOOGLE_CLIENT_ID_${config.name.toUpperCase()} or envs/${config.name}.ts.`);
   }
+  const { traceSampling, rumSessionSampleRate } = config.observability;
+  if (traceSampling.fixedRate < 0 || traceSampling.fixedRate > 1 || rumSessionSampleRate < 0 || rumSessionSampleRate > 1) {
+    throw new Error('Sampling rates must be between 0 and 1.');
+  }
+  if (config.name === 'prod' && !config.observability.dataProtection) throw new Error('prod keeps the log data protection policy (ADR-0014).');
   return config;
 };

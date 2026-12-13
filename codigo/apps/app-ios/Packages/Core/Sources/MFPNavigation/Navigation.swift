@@ -54,4 +54,10 @@ public enum DeepLinkParser {
 /// Port for features to request navigation without knowing other features.
 public protocol Navigator: Sendable {
     @MainActor func go(to route: Route)
+    /// A rota existe nesta variante do app? Telas escondem atalhos para destinos que a variante não mostra (ADR-0051).
+    @MainActor func allows(_ route: Route) -> Bool
+}
+
+extension Navigator {
+    @MainActor public func allows(_ route: Route) -> Bool { true }
 }

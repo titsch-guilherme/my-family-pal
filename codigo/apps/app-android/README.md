@@ -23,10 +23,20 @@ Cada `feature` tem os pacotes `domain`, `application`, `adapters/outbound`, `ada
 ## Comandos (a partir desta pasta)
 
 ```
-./gradlew assembleDevDebug assembleProdDebug   # APKs
-./gradlew testDevDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test   # testes unitários
+./gradlew assembleMockDebug assembleDevDebug   # APKs: mock (tudo em memória) e dev (login real, dev.my-family-pal.com)
+./gradlew testMockDebugUnitTest testDevDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test   # testes unitários
 ./gradlew verifyArchitecture                   # regras de módulos/camadas (também roda em `check`)
 ```
+
+## Variantes (ADR-0051)
+
+| Flavor | `applicationId` | Login e dados | Destinos |
+|---|---|---|---|
+| `mock` (só `debug`) | `com.myfamilypal.app.mock` | sessão simulada e adaptadores em memória (módulos `:fake`); aceita `mfp.persona` | todos |
+| `dev` | `com.myfamilypal.app.dev` | Cognito de dev (Google) e `https://dev.my-family-pal.com` (`-Pmfp.apiBaseUrl=` troca a API) | só os que têm serviço: Início e Família |
+| `prod` | `com.myfamilypal.app` | Cognito de prod; `prodRelease` não compila sem ele configurado | só os que têm serviço |
+
+Os adaptadores simulados ficam em módulos `<dono>:fake` (`:core:auth:fake`, `:feature:<x>:fake`), ligados só por `mockImplementation` e `testImplementation`; o `verifyArchitecture` recusa outro uso. A injeção de cada variante está em `app/src/mock` e `app/src/live` (dev e prod). Treinos e Objetivos ainda trazem o fake no próprio módulo até o merge do módulo 03 (fase 2).
 
 Pré-requisitos: JDK 17+ e Android SDK (`ANDROID_HOME` ou `local.properties` com `sdk.dir`, ignorado pelo git). Mais detalhes no [runbook](../../../04-componentes/app-android/docs/runbook/README.md).
 

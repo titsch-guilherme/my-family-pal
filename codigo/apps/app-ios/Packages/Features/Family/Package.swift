@@ -5,7 +5,11 @@ import PackageDescription
 let package = Package(
     name: "MFPFeatureFamily",
     platforms: [.iOS(.v26), .macOS(.v26)],
-    products: [.library(name: "MFPFeatureFamily", targets: ["MFPFeatureFamily"])],
+    products: [
+        .library(name: "MFPFeatureFamily", targets: ["MFPFeatureFamily"]),
+        // Código simulado (ADR-0051): só o app MyFamilyPalMock e os testes ligam este produto.
+        .library(name: "MFPFeatureFamilyFakes", targets: ["MFPFeatureFamilyFakes"]),
+    ],
     dependencies: [
         .package(path: "../../Core"),
         // Tests only: native screenshots for the development audit (ADR-0044)
@@ -25,10 +29,20 @@ let package = Package(
                 .product(name: "MFPConfig", package: "Core"),
             ]
         ),
+        .target(
+            name: "MFPFeatureFamilyFakes",
+            dependencies: [
+                "MFPFeatureFamily",
+                .product(name: "MFPCommon", package: "Core"),
+                .product(name: "MFPAuth", package: "Core"),
+                .product(name: "MFPConfig", package: "Core"),
+                .product(name: "MFPStorage", package: "Core"),
+            ]
+        ),
         .testTarget(
             name: "MFPFeatureFamilyTests",
             dependencies: [
-                "MFPFeatureFamily",
+                "MFPFeatureFamily", "MFPFeatureFamilyFakes",
                 .product(name: "MFPTesting", package: "Core"),
                 .product(name: "MFPNetworking", package: "Core"),
                 .product(name: "MFPStorage", package: "Core"),

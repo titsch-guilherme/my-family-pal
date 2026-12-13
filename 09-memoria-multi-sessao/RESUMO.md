@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Resumo do estado do projeto
@@ -46,6 +46,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 ## Propostas aguardando aprovação
 
 - **Aguardando revisão:** ADRs 0031–0034 (iteração 06) e 0035–0036 (ambiente local; workflows e templates de PR), além das 20 escolhas técnicas da ata da iteração 06. ADR-0038 e ADR-0039 foram aprovados na revisão do módulo 03; ADR-0040 (privacidade do treino em segundo plano, it. 24) foi aprovado na r04. Próximo número livre: **ADR-0041**.
+- **Decisões delegadas da observabilidade (it. 39):** 16 escolhas de implementação em [`2026-12-13-implementacao-observabilidade.md`](../08-governanca/atas-e-decisoes/2026-12-13-implementacao-observabilidade.md), aguardando confirmação.
 - **Adiados com gatilho:** ADR-0024 (provedor de LLM) e outros itens em `decisoes-adiadas.md`.
 
 ## Pendências abertas
@@ -108,4 +109,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 36 | 2026-12-12 | Pacote de implementação fechado implementado (`DEC-053` a `DEC-056`): `auditar-prototipo.cjs`, `auditoria_dev.py pronto` e `pacote`, `revisao_requisitos.py recarimbar`, regras 20 a 22 do `AGENTS.md`. Revisão do módulo 02: protótipos sem bloqueio, 24 bloqueios no resto do pacote | [log](logs/2026-12-12-36-pacote-de-implementacao-e-revisao-do-02.md) |
 | 37 | 2026-12-13 | Code review retroativo dos 53 PRs mergeados: 10 achados corrigidos num PR (segredo de pseudonimização que faltava e derrubaria o serviço em prod, DLQ do outbox, config da landing em prod, papel de DNS de prod, deploy fora da main, injeção no input `stacks`) e 7 registrados (código em português, logs faltando) | [log](logs/2026-12-13-37-code-review-retroativo.md) |
 | 38 | 2026-12-13 | Pacote de implementação do módulo 02: specs, dados de exemplo no formato do contrato, 9 schemas completados, 7 protótipos corrigidos como mecânica, 322 textos no catálogo, roteiro e configuração da auditoria; `pronto` passa em 6 de 8 seções; `DEC-057` a `DEC-059`; faltam DIV-081 e as regras do 00, 01 e 03 | [log](logs/2026-12-13-38-fechar-o-pacote-do-modulo-02.md) |
+| 39 | 2026-12-13 | Correção dos bugs do teste manual do módulo 01 no web-app de dev: Família voltando ao Início, link de convite indisponível na landing de dev, atalhos do dependente recarregando a página, nome próprio que não atualizava (também no Android e no iOS) e textos pt-BR na interface en-US; na segunda rodada, aceite dos termos em dois cliques, papel antigo depois de promover ou rebaixar e "Sair da conta" para o dependente vinculado; três escolhas a confirmar na [ata](../08-governanca/atas-e-decisoes/2026-12-13-correcao-bugs-teste-modulo-01.md) | [log](logs/2026-12-13-39-corrigir-bugs-teste-modulo-01.md) |
+| 39 | 2026-12-13 | Variantes `mock`/`dev`/`prod` nos apps nativos (ADR-0051 aprovado): plano e fase 1 nos dois apps. Simulados só em módulos `:fake` (Android) e produtos `*Fakes` (iOS), ligados só pela variante mock; dev com login real; falha fechada sem Cognito; dev e prod só com Início e Família; auditorias e Maestro na variante mock. Fase 2 (Treinos e Objetivos) depois do módulo 03 | [log](logs/2026-12-13-39-variantes-mock-dev-prod.md) |
+| 39 | 2026-12-13 | Logs, tracing e observabilidade (ADRs 0010, 0011, 0012, 0014): métricas EMF e consumidor de projeções no `service-kit`, pilhas `observability` e `monitoring` com alarmes, amostragem X-Ray, proteção de dados dos logs em prod e RUM; redação na origem e `last_trace_id` no Android e iOS; 16 decisões delegadas aguardando confirmação | [log](logs/2026-12-13-39-observabilidade.md) |
 | 40 | 2026-12-13 | Tradução do código para inglês, primeira leva (`RNF-MANUT-015`, achado 11 do code review): 466 arquivos de serviços, web, Android, iOS e Maestro; textos de interface, títulos de cenário e dados de exemplo ficam; 142 arquivos das branches ativas adiados para uma segunda leva | [log](logs/2026-12-13-40-traduzir-codigo-para-ingles.md) |

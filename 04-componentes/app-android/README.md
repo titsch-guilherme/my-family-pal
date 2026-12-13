@@ -36,12 +36,13 @@ Experiência nativa do My Family Pal no Android (celulares, tablets e foldables)
 A partir de `codigo/apps/app-android`, com JDK 17+ e Android SDK (`ANDROID_HOME` ou `local.properties`):
 
 ```
-./gradlew assembleDevDebug                     # APK dev (com.myfamilypal.app.dev → dev.my-family-pal.com)
-./gradlew testDevDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test
+./gradlew assembleMockDebug                    # APK mock (com.myfamilypal.app.mock, tudo em memória)
+./gradlew assembleDevDebug                     # APK dev (com.myfamilypal.app.dev → dev.my-family-pal.com, login real)
+./gradlew testMockDebugUnitTest testDevDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test
 ./gradlew verifyArchitecture                   # regras de módulos e camadas (também em `check`)
 ```
 
-Verificação de PR: `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture`. Passo a passo (SDK, flavors, deep link, troubleshooting) no [runbook](docs/runbook/README.md).
+Verificação de PR: `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (mais `assembleMockDebug testMockDebugUnitTest` quando a mudança toca a variante mock). Variantes mock, dev e prod: [ADR-0051](../../03-arquitetura/01-sistema/02-decisoes-adr/0051-variantes-mock-dev-prod-dos-apps-nativos.md). Passo a passo (SDK, flavors, deep link, troubleshooting) no [runbook](docs/runbook/README.md).
 
 ## Qualidade, CI e ambiente local
 

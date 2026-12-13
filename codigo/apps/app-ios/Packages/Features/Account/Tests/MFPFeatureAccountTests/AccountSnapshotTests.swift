@@ -9,6 +9,7 @@ import SwiftUI
 import Testing
 import UIKit
 @testable import MFPFeatureAccount
+import MFPFeatureAccountFakes
 
 /// Native capture tests of the account (module 01, ADR-0044): intro without a session and Terms on first access, with
 /// the simulated adapters, in the compact, medium and expanded sizes, light and dark. Writes

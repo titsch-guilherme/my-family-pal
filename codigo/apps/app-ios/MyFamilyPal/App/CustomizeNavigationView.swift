@@ -29,10 +29,10 @@ struct CustomizeNavigationView: View {
                 row(d, index: index, inBar: split.bar.contains(d), showsPlace: !split.more.isEmpty)
             }
             MfpButton(AppText.navigationRestore, variant: .outline, fullWidth: false) { confirmingRestore = true }
-                .disabled(order == Destination.defaultOrder)
+                .disabled(order == router.defaultOrder)
         } dock: {
             MfpButton(AppText.commonSave) {
-                router.saveNavigationOrder(order == Destination.defaultOrder ? nil : order)
+                router.saveNavigationOrder(order == router.defaultOrder ? nil : order)
                 dismiss()
             }
             .disabled(order == router.navigationOrder)
@@ -43,7 +43,7 @@ struct CustomizeNavigationView: View {
         .alert(AppText.navigationRestoreTitle, isPresented: $confirmingRestore) {
             Button(AppText.commonCancel, role: .cancel) {}
             Button(AppText.navigationRestoreConfirm) {
-                order = Destination.defaultOrder
+                order = router.defaultOrder
                 announce(AppText.navigationRestore)
             }
         } message: {
