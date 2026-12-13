@@ -50,6 +50,8 @@ const touched = (name: string, data: Data): { refs: Ref[]; memberKinds: DocKind[
       return { refs: ids('ENTRY', str(data, 'entryId')), memberKinds: [] };
     case 'ProgressEntryDeleted':
       return { refs: ids('ENTRY', str(data, 'entryId')), memberKinds: ['ASSESSMENT'] };
+    case 'HealthProfileUpdated':
+      return { refs: ids('PROFILE', str(data, 'memberId')), memberKinds: [] };
     case 'BodyAssessmentRecorded':
     case 'BodyAssessmentDeleted':
       return {
@@ -93,7 +95,9 @@ const applyFamilyEvent = (directory: FamilyDirectory, name: string, data: Data, 
       return current ? upsert({ role: str(data, 'role') === 'admin' ? 'admin' : 'member' }) : 'unchanged';
     case 'MemberRemoved':
     case 'MemberLeft':
-      return current ? upsert({ status: 'removed', userId: null }) : 'unchanged';
+      // Without the member yet (out-of-order delivery), a tombstone with the event time keeps an older MemberJoined
+      // from bringing the member back as active (B8).
+      return upsert({ ...(current ? {} : { kind: str(data, 'kind') === 'dependent' ? 'dependent' : 'adult' }), status: 'removed', userId: null });
     default:
       return 'unchanged';
   }
@@ -128,10 +132,14 @@ export const createProjector = (read: ReadModelRepository, source: WriteModelSou
     }
     for (let attempt = 1; ; attempt += 1) {
       const stored = await read.getDirectory(familyId);
-      const next = applyFamilyEvent(stored?.directory ?? { familyId, members: [] }, name, (event.data ?? {}) as Data, event.time ?? new Date(0).toISOString());
+      const data = (event.data ?? {}) as Data;
+      const next = applyFamilyEvent(stored?.directory ?? { familyId, members: [] }, name, data, event.time ?? new Date(0).toISOString());
       if (next === 'unchanged') return 'ignored';
       try {
         await read.putDirectory(next, stored?.version);
+        // The health profile leaves with the member (RN-SAU-PROGRESSO-011): its copy is removed from the read model.
+        const memberId = str(data, 'memberId');
+        if ((name === 'MemberRemoved' || name === 'MemberLeft') && memberId) await read.remove(familyId, 'PROFILE', memberId);
         return 'applied';
       } catch (error) {
         if (!(error instanceof DirectoryConflictError) || attempt >= MAX_ATTEMPTS) throw error;
