@@ -1514,9 +1514,27 @@
         "web:family"
       ]
     },
+    "family.memberHelp": {
+      "en-US": "You manage the dependents' profiles. Dependents don't need a Google account.",
+      "pt-BR": "Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
     "family.add": {
       "en-US": "Add member",
       "pt-BR": "Adicionar membro",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.addDependent": {
+      "en-US": "Add dependent",
+      "pt-BR": "Adicionar dependente",
       "destinos": [
         "android:family",
         "ios:family",
@@ -1667,8 +1685,8 @@
       ]
     },
     "family.dependentViewIntro": {
-      "en-US": "The admins manage the family. You only see the members' names.",
-      "pt-BR": "Quem gerencia a família são os administradores. Você vê só os nomes dos membros.",
+      "en-US": "The adults in your family manage your profile. You only see the members' names.",
+      "pt-BR": "Os adultos da família cuidam do seu perfil. Você vê só os nomes dos membros.",
       "destinos": [
         "android:family",
         "ios:family",
@@ -1678,6 +1696,15 @@
     "family.metaYourGuardian": {
       "en-US": "Admin · your guardian",
       "pt-BR": "Administrador · seu responsável",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "family.metaMemberGuardian": {
+      "en-US": "Member · your guardian",
+      "pt-BR": "Membro · seu responsável",
       "destinos": [
         "android:family",
         "ios:family",
@@ -1941,6 +1968,24 @@
     "add.title": {
       "en-US": "Add member",
       "pt-BR": "Adicionar membro",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.dependentTitle": {
+      "en-US": "Add dependent",
+      "pt-BR": "Adicionar dependente",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "add.adultsByAdmin": {
+      "en-US": "To invite an adult, ask an admin.",
+      "pt-BR": "Para convidar um adulto, peça a um administrador.",
       "destinos": [
         "android:family",
         "ios:family",
@@ -2631,8 +2676,8 @@
       ]
     },
     "adult.promoteBody": {
-      "en-US": "{name} will be able to invite and remove members, add and manage dependents, change roles and rename the family.",
-      "pt-BR": "{name} poderá convidar e remover membros, adicionar e gerenciar dependentes, mudar papéis e renomear a família.",
+      "en-US": "{name} will be able to invite and remove adults, change roles and rename the family.",
+      "pt-BR": "{name} poderá convidar e remover adultos, mudar papéis e renomear a família.",
       "parametros": [
         "name"
       ],

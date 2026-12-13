@@ -45,7 +45,7 @@ sequenceDiagram
 7. Ao voltar, o administrador vê o membro com o selo "Pendente" na tela Família.
 
 **Caminhos alternativos**
-- A1 — no passo 2, o administrador marca "É dependente": o botão vira "Adicionar à família" e o fluxo segue `FL-IDF-MEMBRO-01`.
+- A1 — no passo 2, o administrador marca "É dependente": o botão vira "Adicionar à família" e o fluxo segue `FL-IDF-MEMBRO-01`. Um membro sem papel de administrador só tem o caminho de dependente ("Adicionar dependente", sem a caixa) (revisto em 2026-12-13, DIV-015).
 - A2 — no passo 6, o administrador fecha a folha sem enviar: o membro continua "Pendente"; o convite pode ser compartilhado de novo (`FL-IDF-CONVITE-04`).
 - A3 — no web-app sem compartilhamento do sistema: no passo 5, o app mostra o link com "Copiar link" (decidido em 2026-12-08, PQ-035).
 
