@@ -2,17 +2,23 @@
 """Generates the screen navigation map from the approved flows.
 
     python3 -I 05-design/_ferramentas/navigation_map.py                    writes 05-design/fluxos/mapa-geral.html
+    python3 -I 05-design/_ferramentas/navigation_map.py verificar          read-only, used by ci-docs: fails when a screen of an
+                                                                          approved flow is missing from the map, a node points
+                                                                          to no screen, or the committed page is stale
     python3 -I 05-design/_ferramentas/navigation_map.py --previews DIR     also writes design system preview pages
 
 The graph below is transcribed from 05-design/fluxos/3-aprovado/*/*/README.md and RF-APP-NAV; the assistant has no flow yet
 and comes from 05-design/telas/assistente-ia.md. When a flow changes, change it here and run again. Text shown to readers is Portuguese, like the rest of the design documentation.
 """
 import html
+import re
 import sys
 from pathlib import Path
 
 DESIGN = Path(__file__).resolve().parents[1]
 SCREENS = DESIGN / "telas/3-aprovado"
+FLOWS = DESIGN / "fluxos/3-aprovado"
+PAGE = DESIGN / "fluxos/mapa-geral.html"
 IDF, ALI, SAU, LND, APP = "identidade-e-familia", "alimentacao", "saude-e-exercicios", "landing-page", "compartilhado"
 IA, BKO = "assistente-ia", "backoffice"
 
@@ -63,12 +69,14 @@ DIAGRAMS = [
     ("Identidade", "02. Adicionar membro e convidar", "Convidar adulto: só administradores (PQ-024). Adicionar dependente: qualquer adulto da família (PQ-025).", [
         S("family", 0, 0, "Família", "lista de membros", f"{IDF}/Familia"),
         S("add", 1, 0, "Adicionar membro", "nome, é dependente?", f"{IDF}/Convite"),
-        X("share", 2, 0, "Folha nativa", "compartilhar link"),
+        S("share", 2, 0, "Folha nativa", "compartilhar link", f"{IDF}/Compartilhar"),
         S("pending", 3, 0, "Membro pendente", "reenviar, cancelar", f"{IDF}/MembroPendente"),
         S("dependent", 2, 1, "Perfil do dependente", "", f"{IDF}/Dependente"),
+        S("wide", 0, 1, "Lista-detalhe", "tablet e web", f"{IDF}/FamiliaAdaptativa"),
     ], [
         ("family", "add", "adicionar"), ("add", "share", "adulto"), ("add", "dependent", "dependente"),
         ("share", "pending", "enviou"), ("pending", "family", "voltar"), ("dependent", "share", "vincular"),
+        ("family", "wide", "≥ 840 px"),
     ]),
     ("Identidade", "03. Aceitar convite", "O convite vale 7 dias e é de uso único.", [
         X("link", 0, 1, "Link de convite"), S("web", 1, 0, "Convite na web", "lojas ou navegador", f"{IDF}/ConviteWeb"),
@@ -143,14 +151,15 @@ DIAGRAMS = [
     ]),
     ("Saúde", "01. Montar o plano de treino", "", [
         S("plan", 0, 1, "Treinos", "plano por pessoa", f"{SAU}/TreinosPlano"),
-        S("goals", 1, 0, "Objetivos · Medidas", "seções de Saúde", f"{SAU}/Objetivos"),
+        S("goals", 1, 0, "Objetivos", "seção de Saúde", f"{SAU}/Objetivos"),
+        S("measures", 2, 0, "Medidas", "progresso", f"{SAU}/Progresso"),
         S("day", 1, 1, "Dia de treino", "exercícios e séries", f"{SAU}/TreinosPlano"),
         S("copy", 1, 2, "Copiar o plano", "para alguém", f"{SAU}/TreinosPlano"),
-        S("library", 2, 0, "Biblioteca", "buscar, criar, trocar", f"{SAU}/BibliotecaExercicios"),
-        S("series", 2, 1, "Séries e descanso", "", f"{SAU}/TreinosPlano"),
-        S("run", 2, 2, "Treino guiado", "fluxo 02", f"{SAU}/ExecucaoTreino"),
+        S("library", 2, 1, "Biblioteca", "buscar, criar, trocar", f"{SAU}/BibliotecaExercicios"),
+        S("series", 2, 2, "Séries e descanso", "", f"{SAU}/TreinosPlano"),
+        S("run", 2, 3, "Treino guiado", "fluxo 02", f"{SAU}/ExecucaoTreino"),
     ], [
-        ("plan", "goals", "seção"), ("plan", "day", "dia"), ("plan", "copy", "…"), ("day", "library", "adicionar"),
+        ("plan", "goals", "seção"), ("plan", "measures", "seção"), ("plan", "day", "dia"), ("plan", "copy", "…"), ("day", "library", "adicionar"),
         ("day", "series", "…"), ("day", "run", "iniciar"),
     ]),
     ("Saúde", "02. Fazer um treino guiado", "", [
@@ -288,7 +297,6 @@ def draw(nodes, edges, linked):
                 + (f'<text class="detail" x="{x + NODE_W / 2:.0f}" y="{y + 40}">{esc(detail)}</text>' if detail else ""))
         if screen and linked:
             name = screen.split("/")[1]
-            assert (SCREENS / screen / f"{name}.dc.html").exists(), screen
             body = f'<a href="../telas/3-aprovado/{screen}/{name}.dc.html" aria-label="Protótipo {esc(title)}">{body}</a>'
         boxes.append(body)
     return (f'<svg viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img">'
@@ -329,14 +337,56 @@ def sections(group, linked):
     return "\n".join(out)
 
 
-def main():
-    page = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+def render():
+    """The committed page. Depends only on DIAGRAMS, so two runs give the same bytes."""
+    return ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             "<title>Mapa de navegação — My Family Pal</title>"
             '<link rel="stylesheet" href="../design-system/tokens/tokens.css">'
             f"<style>{STYLE}</style></head><body><h1>Mapa de navegação</h1>"
             f"<p>{LEGEND} Cada tela abre o seu protótipo (por um servidor local). Gerado por _ferramentas/navigation_map.py.</p>"
             f"{sections(None, True)}</body></html>\n")
-    (DESIGN / "fluxos/mapa-geral.html").write_text(page, encoding="utf-8")
+
+
+def flow_screens():
+    """(screen, flow folder) for every `telas:` entry in the front matter of an approved flow."""
+    for readme in sorted(FLOWS.glob("*/*/README.md")):
+        front = readme.read_text(encoding="utf-8").split("\n---", 1)[0]
+        found = re.search(r"^telas:\s*\[(.*?)\]", front, re.MULTILINE)
+        flow = readme.parent.relative_to(FLOWS).as_posix()
+        if not found:
+            yield None, flow
+            continue
+        for screen in found.group(1).split(","):
+            if screen.strip():
+                yield screen.strip(), flow
+
+
+def check():
+    """Problems that make the map untrustworthy, as messages for the reader of the CI log."""
+    errors = []
+    mapped = {node[5] for *_, nodes, _ in DIAGRAMS for node in nodes if node[5]}
+    for screen, flow in flow_screens():
+        if screen is None:
+            errors.append(f"fluxo {flow}: front matter sem a lista `telas:`")
+        elif screen not in mapped:
+            errors.append(f"fluxo {flow}: a tela {screen} não aparece em nenhum nó do mapa")
+    for screen in sorted(mapped):
+        if not (SCREENS / screen / f"{screen.split('/')[-1]}.dc.html").is_file():
+            errors.append(f"nó do mapa aponta para uma tela que não existe em telas/3-aprovado: {screen}")
+    if not PAGE.is_file() or PAGE.read_bytes() != render().encode("utf-8"):
+        errors.append("fluxos/mapa-geral.html difere do que o script gera: rode navigation_map.py e faça o commit")
+    return errors
+
+
+def main():
+    if sys.argv[1:] == ["verificar"]:
+        errors = check()
+        for error in errors:
+            print(f"ERROR {error}")
+        if not errors:
+            print("ok    navigation map matches the approved flows and screens")
+        sys.exit(1 if errors else 0)
+    PAGE.write_text(render(), encoding="utf-8")
 
     if "--previews" in sys.argv:
         out = Path(sys.argv[sys.argv.index("--previews") + 1])

@@ -29,6 +29,8 @@ O `README.md` de cada fluxo lista, no front matter, as telas de que depende (`te
 
 [`mapa-geral.html`](mapa-geral.html) mostra a navegação entre as telas de todos os fluxos aprovados (e das telas do Assistente, que ainda não tem fluxo), com cada tela ligada ao seu protótipo. É gerado por [`../_ferramentas/navigation_map.py`](../_ferramentas/navigation_map.py): ao mudar um fluxo, atualize o grafo no script e rode `python3 -I 05-design/_ferramentas/navigation_map.py`.
 
+O `ci-docs` roda `navigation_map.py verificar` e falha quando uma tela da lista `telas:` de um fluxo aprovado não está no mapa, quando um nó aponta para uma tela que não existe ou quando o `mapa-geral.html` versionado difere do gerado. O teste que prova essas falhas é [`../_ferramentas/test_navigation_map.py`](../_ferramentas/test_navigation_map.py).
+
 ## Fluxos
 
 | Fluxo | Módulo |

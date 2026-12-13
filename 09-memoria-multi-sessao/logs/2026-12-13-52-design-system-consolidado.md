@@ -19,6 +19,8 @@ atualizado: 2026-12-13
 | Navegação | `05-design/fluxos/mapa-geral.html`, gerado por `05-design/_ferramentas/navigation_map.py`: grafo transcrito dos 15 fluxos aprovados e das telas do Assistente, que ainda não tem fluxo |
 | Conferência | Papéis de cor de Android e iOS comparados com `tokens.json`; só cores |
 
+Pedido do review do PR 85 (2026-12-13): o `ci-docs` passou a conferir o mapa contra os fluxos e telas (`navigation_map.py verificar` e `test_navigation_map.py`). A checagem achou três telas de fluxo fora do mapa (Compartilhar, FamiliaAdaptativa e Progresso), incluídas na mesma mudança.
+
 ## Pendências
 
 - Ícone do app Android ainda é o placeholder (`ic_launcher_foreground.xml`).
