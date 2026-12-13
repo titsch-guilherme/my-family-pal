@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-PROGRESSO-007-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-PROGRESSO-007
@@ -131,8 +131,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
 - **DEC-052** (2026-12-12): Rodada r12 do módulo 03 aprovada (6 telas e catálogo de textos; DIV-066..076): datas no formato do DatePicker ("Hoje · 8 dez 2026"), Objetivos em 2 colunas a partir de medium (inclusive large), espaço da dica de AvaliacaoCorporal corrigido no iOS, e aprovações propagadas.
-- **DEC-081** (2026-12-13): (DEC-068 a DEC-080 estão em outras branches.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana…
-- **DEC-082** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -220,3 +220,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/AvaliacaoCorporal` (0cb9dd17→265e760e) |
 | 2026-12-13 | base alterada | Tela `saude-e-exercicios/AvaliacaoCorporal` (265e760e→87f0e6b7) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` (29744d43→5cb28cdf) |
+| 2026-12-13 | status a atualizar → implementada |  |

@@ -4,7 +4,7 @@ import type { Plan, PlanDay, ProgressEntry, Session } from '../src/domain/model.
 import { nextWorkoutId } from '../src/domain/summary.ts';
 import { EX, PEOPLE, makeHarness, minutes, type Harness } from './helpers.ts';
 
-// The client's local calendar (DEC-081): "today", the weekday and the clock of PlanDay.time come from `X-Time-Zone`
+// The client's local calendar (DEC-120): "today", the weekday and the clock of PlanDay.time come from `X-Time-Zone`
 // (default America/Sao_Paulo), never from UTC. Regression tests of B3 and B4 (code review of PR 68) and of B9.
 
 /** 22:00 on Tuesday 8 December in Sao Paulo (UTC-3) = 01:00 UTC on Wednesday 9 December. */

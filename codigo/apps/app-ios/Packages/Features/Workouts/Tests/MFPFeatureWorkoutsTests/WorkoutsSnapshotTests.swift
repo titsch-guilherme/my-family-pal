@@ -6,6 +6,7 @@ import SwiftUI
 import Testing
 import UIKit
 @testable import MFPFeatureWorkouts
+@testable import MFPFeatureWorkoutsFakes
 
 /// Testes de captura nativos de Treinos no iOS (ADR-0044): cada estado de BibliotecaExercicios, TreinosPlano,
 /// ExecucaoTreino e ResumoTreino do `roteiro-de-captura.json` (plataforma `ios`) com o serviço em memória semeado como os

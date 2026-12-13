@@ -5,7 +5,7 @@ tags:
   - and
   - ios
 ---
-# Personalizar navegação nas preferências do próprio perfil · tela NavegacaoPrincipal · estado perfilPreferencias
+# Customize navigation in the preferences of the own profile · screen NavegacaoPrincipal · state perfilPreferencias
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Guilherme \\(você\\)"

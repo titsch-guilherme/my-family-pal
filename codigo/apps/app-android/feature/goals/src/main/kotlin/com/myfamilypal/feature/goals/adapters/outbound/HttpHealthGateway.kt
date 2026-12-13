@@ -57,7 +57,7 @@ import javax.inject.Inject
 /**
  * HTTP adapter of [HealthGateway]: the health service (`codigo/contratos/health`, `/api/health/v1`) for goals, entries,
  * assessments and the health profile, and the identity service (QRY-GetMyContext, QRY-ListFamilyMembers) for who is
- * looking and the family. Every health call carries `X-Time-Zone` (added by the networking plugin, DEC-081); "today" is
+ * looking and the family. Every health call carries `X-Time-Zone` (added by the networking plugin, DEC-120); "today" is
  * the device clock. Command bodies are JSON objects so a required `null` (`protocolId` of a free assessment, a cleared
  * profile field) is sent as `null`.
  */

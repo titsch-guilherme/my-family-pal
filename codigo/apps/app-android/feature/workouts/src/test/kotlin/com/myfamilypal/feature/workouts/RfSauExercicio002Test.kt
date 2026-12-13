@@ -4,8 +4,8 @@ import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.workouts.adapters.inbound.ExerciseDetailViewModel
 import com.myfamilypal.feature.workouts.adapters.inbound.HealthEffect
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULLOVER
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
 import com.myfamilypal.feature.workouts.domain.Muscles
 import com.myfamilypal.feature.workouts.domain.Strength
 import kotlinx.coroutines.flow.first

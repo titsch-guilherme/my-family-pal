@@ -1,6 +1,6 @@
 /**
- * Prévia pública do convite (QRY-GetInvitePreview). `unavailable` é a MESMA resposta para token expirado,
- * usado, cancelado ou inexistente (RN-IDF-CONVITE-015): a tela não distingue os casos.
+ * Public invite preview (QRY-GetInvitePreview). `unavailable` is the SAME answer for an expired,
+ * used, cancelled or unknown token (RN-IDF-CONVITE-015): the screen does not tell the cases apart.
  */
 export type InvitePreview =
   | {

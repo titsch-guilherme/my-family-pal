@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { TERMS, commandUrl, makeHarness } from './helpers.ts';
 
 describe('entrada Lambda (API Gateway HTTP API v2 + autorizador JWT)', () => {
-  it('lê o usuário e o perfil Google das claims do autorizador', async () => {
+  it('reads the user and the Google profile from the authorizer claims', async () => {
     const { app, repo } = await makeHarness();
     const handler = awsLambdaFastify(app);
     const path = commandUrl('RegisterUserAccount');

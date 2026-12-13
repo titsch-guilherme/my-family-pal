@@ -459,7 +459,7 @@ public final class AssessmentModel: GoalsActionModel {
     /// Nothing entered is allowed too: the skinfolds are saved without the estimate (C02).
     public var profileValid: Bool { profileIssue == nil }
 
-    /// Goes to the values; for a skinfold protocol of an adult, first fetches the health profile (DEC-082 item 4).
+    /// Goes to the values; for a skinfold protocol of an adult, first fetches the health profile (DEC-121 item 4).
     public func chooseProtocol() async {
         guard let c = choice else { return }
         if c.hasPrefix("jackson-pollock"), data?.member.kind == .adult { await loadProfile() }

@@ -10,7 +10,7 @@ export function ConfigProvider(props: { readonly config: RuntimeConfig; readonly
 
 export function useConfig(): RuntimeConfig {
   const config = useContext(ConfigContext);
-  if (!config) throw new Error('RuntimeConfig ausente: envolva a árvore com <ConfigProvider>.');
+  if (!config) throw new Error('RuntimeConfig missing: wrap the tree with <ConfigProvider>.');
   return config;
 }
 

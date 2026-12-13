@@ -31,15 +31,23 @@ public struct CorrelationIdMiddleware: RequestMiddleware {
     }
 }
 
+/// Receives the `trace-id` of every request sent (telemetry: `last_trace_id`, ADR-0012).
+public typealias TraceObserver = @Sendable (String) -> Void
+
 /// W3C Trace Context: `00-<trace-id 32 hex>-<parent-id 16 hex>-01`.
 public struct TraceparentMiddleware: RequestMiddleware {
     private let ids: any IDGenerator
-    public init(ids: any IDGenerator = SystemIDGenerator()) { self.ids = ids }
+    private let onTrace: TraceObserver
+    public init(ids: any IDGenerator = SystemIDGenerator(), onTrace: @escaping TraceObserver = { _ in }) {
+        self.ids = ids
+        self.onTrace = onTrace
+    }
 
     public func adapt(_ request: URLRequest, for api: APIRequest) async -> URLRequest {
         var request = request
-        let value = "00-\(ids.randomHex(byteCount: 16))-\(ids.randomHex(byteCount: 8))-01"
-        request.setValue(value, forHTTPHeaderField: ContractHeader.traceparent)
+        let traceId = ids.randomHex(byteCount: 16)
+        request.setValue("00-\(traceId)-\(ids.randomHex(byteCount: 8))-01", forHTTPHeaderField: ContractHeader.traceparent)
+        onTrace(traceId)
         return request
     }
 }
@@ -57,7 +65,7 @@ public struct IdempotencyKeyMiddleware: RequestMiddleware {
     }
 }
 
-/// DEC-081: every call to the health service (`/api/health/...`) carries the device's IANA time zone, so the service
+/// DEC-120: every call to the health service (`/api/health/...`) carries the device's IANA time zone, so the service
 /// computes "today", the weekday and the local time of a plan day in the member's zone. Other services don't get it.
 public struct TimeZoneMiddleware: RequestMiddleware {
     public static let healthPathPrefix = "/api/\(ServiceSlug.health.rawValue)/"
@@ -74,8 +82,12 @@ public struct TimeZoneMiddleware: RequestMiddleware {
 
 extension Array where Element == any RequestMiddleware {
     /// Cadeia padrão do app.
-    public static func standard(session: any SessionProvider, ids: any IDGenerator = SystemIDGenerator()) -> [any RequestMiddleware] {
+    public static func standard(
+        session: any SessionProvider,
+        ids: any IDGenerator = SystemIDGenerator(),
+        onTrace: @escaping TraceObserver = { _ in }
+    ) -> [any RequestMiddleware] {
         [AuthorizationMiddleware(session: session), CorrelationIdMiddleware(ids: ids),
-         TraceparentMiddleware(ids: ids), IdempotencyKeyMiddleware(ids: ids), TimeZoneMiddleware()]
+         TraceparentMiddleware(ids: ids, onTrace: onTrace), IdempotencyKeyMiddleware(ids: ids), TimeZoneMiddleware()]
     }
 }

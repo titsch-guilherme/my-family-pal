@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-TREINO-008-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-008
@@ -105,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (a3a2fd22→defd01bc) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Não responsável` (removido); Cenário `Quem não é responsável` (novo) |
+| 2026-12-13 | status a atualizar → implementada |  |

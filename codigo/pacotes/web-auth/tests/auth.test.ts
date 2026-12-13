@@ -14,7 +14,7 @@ import {
 } from '../src/index.ts';
 
 describe('PKCE', () => {
-  it('calcula o code_challenge S256 do vetor de teste da RFC 7636 (apêndice B)', async () => {
+  it('computes the S256 code_challenge of the RFC 7636 test vector (appendix B)', async () => {
     const challenge = await computeCodeChallenge('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk');
     expect(challenge).toBe('E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM');
   });
@@ -49,8 +49,8 @@ describe('PKCE', () => {
   });
 });
 
-describe('sessão em memória', () => {
-  it('notifica assinantes e mantém snapshot estável', () => {
+describe('in-memory session', () => {
+  it('notifies subscribers and keeps a stable snapshot', () => {
     const store = createInMemorySessionStore();
     const listener = vi.fn();
     const unsubscribe = store.subscribe(listener);
@@ -64,7 +64,7 @@ describe('sessão em memória', () => {
     expect(store.getSnapshot().status).toBe('anonymous');
   });
 
-  it('dev provider fica autenticado após initialize e sai no signOut', async () => {
+  it('dev provider is authenticated after initialize and signs out on signOut', async () => {
     const provider = createDevSessionProvider({ accessToken: 'dev' });
     await provider.initialize();
     expect(await provider.getAccessToken()).toBe('dev');
@@ -94,7 +94,7 @@ describe('adaptador Cognito', () => {
     scopes: ['openid'],
   };
 
-  it('redireciona com PKCE e troca o code pelo token no callback', async () => {
+  it('redirects with PKCE and exchanges the code for the token in the callback', async () => {
     const storage = memoryStorage();
     const navigate = vi.fn<(url: string) => void>();
     let now = 1_000_000;
@@ -121,7 +121,7 @@ describe('adaptador Cognito', () => {
     expect(body.get('code_verifier')).toMatch(/^[A-Za-z0-9_-]{43}$/);
     expect(provider.getSnapshot().session?.user.name).toBe('Ana');
 
-    // Perto de expirar: renova com o refresh token (em memória).
+    // Close to expiry: refreshes with the refresh token (in memory).
     now += 899_000;
     await provider.getAccessToken();
     const refreshBody = new URLSearchParams(String(fetchMock.mock.calls[1]![1]?.body));

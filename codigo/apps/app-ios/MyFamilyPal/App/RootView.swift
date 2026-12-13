@@ -106,7 +106,7 @@ struct RootView: View {
                     // TabView só como contêiner que mantém cada destino montado e tira os outros do VoiceOver e do toque;
                     // a barra do sistema fica escondida e a navegação é a TabBar/rail próprios do protótipo.
                     TabView(selection: $router.selectedTab) {
-                        ForEach(Destination.defaultOrder, id: \.self) { d in
+                        ForEach(router.available, id: \.self) { d in
                             destination(d)
                                 .tag(d)
                                 .toolbar(.hidden, for: .tabBar)

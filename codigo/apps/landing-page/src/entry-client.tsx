@@ -20,6 +20,6 @@ const tree = (
   </StrictMode>
 );
 
-// Hidratação mínima do HTML pré-renderizado; em dev (sem pré-render) renderiza do zero.
+// Minimal hydration of the prerendered HTML; in dev (no prerender) renders from scratch.
 if (root.hasChildNodes()) hydrateRoot(root, tree);
 else createRoot(root).render(tree);

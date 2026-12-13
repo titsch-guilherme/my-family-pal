@@ -3,16 +3,16 @@ import MFPDesignSystem
 import MFPNavigation
 import SwiftUI
 
-/// Aba Família adaptativa (FamiliaAdaptativa, RF-IDF-FAMILIA-002, decisão de 2026-12-11): pilha de telas no celular e
-/// no foldable; a partir de 840 pt de janela (760 pt de conteúdo ao lado do rail de 80), lista-detalhe. A mesma `path`
-/// serve aos dois: o último destino é o membro aberto ou "Adicionar membro".
+/// Adaptive Family tab (FamiliaAdaptativa, RF-IDF-FAMILIA-002, decision of 2026-12-11): screen stack on the phone and
+/// on the foldable; from 840 pt of window (760 pt of content next to the 80 rail), list-detail. The same `path`
+/// serves both: the last destination is the open member or "Adicionar membro".
 struct FamilyRootView: View {
     let module: FamilyModule
     @Binding var path: [Route]
     let navigator: any Navigator
     @State private var wide = false
 
-    /// Largura de conteúdo a partir da qual a lista-detalhe aparece (840 pt da janela menos o rail de 80).
+    /// Content width from which the list-detail shows (840 pt of window minus the 80 rail).
     static let wideWidth: CGFloat = 760
 
     var body: some View {
@@ -40,9 +40,9 @@ struct FamilyRootView: View {
     }
 }
 
-/// Lista-detalhe: TopBar grande sobre os dois painéis, a lista de 360 pt à esquerda e o perfil à direita (ou "Escolha um
-/// membro"), 24 pt entre eles; "Adicionar membro" no ActionDock. Adicionando: a família à esquerda com "Novo membro"
-/// selecionado e o formulário, com a própria TopBar, à direita (Convite em expanded).
+/// List-detail: large TopBar over the two panes, the 360 pt list on the left and the profile on the right (or "Escolha um
+/// membro"), 24 pt between them; "Adicionar membro" in the ActionDock. While adding: the family on the left with "Novo membro"
+/// selected and the form, with its own TopBar, on the right (Invite in expanded).
 struct FamilyWideView: View {
     @State var list: FamilyListModel
     @Binding var path: [Route]
@@ -50,12 +50,12 @@ struct FamilyWideView: View {
     let makeAdd: () -> AddMemberModel
     let legal: LegalLinks
     let navigator: any Navigator
-    /// Modelos já carregados (testes de captura); no app são criados ao escolher.
+    /// Models already loaded (capture tests); in the app they are created on selection.
     var member: MemberModel? = nil
     var add: AddMemberModel? = nil
-    /// Diálogo "Nome da família" aberto (testes de captura podem abrir já aberto).
+    /// "Nome da família" dialog open (capture tests can open it already open).
     @State var renaming = false
-    /// Modelo do membro aberto e do formulário em uso (um por vez; o formulário recomeça a cada "Adicionar membro").
+    /// Model of the open member and of the form in use (one at a time; the form starts over at each "Adicionar membro").
     @State private var cache = Models()
     final class Models { var member: MemberModel?; var add: AddMemberModel? }
 
@@ -74,12 +74,12 @@ struct FamilyWideView: View {
         .modifier(ToastOverlay(flash: list.flash))
         .task { await list.load() }
         .onChange(of: list.noFamily) { _, none in if none { navigator.go(to: .familyCreate) } }
-        // Uma ação no perfil (papel, nome, convite) muda a lista ao lado.
+        // An action on the profile (role, name, invite) changes the list beside it.
         .onChange(of: selected.flatMap { _ in cache.member?.state }) { _, _ in Task { await list.refresh() } }
         .onChange(of: isAdding) { _, now in if !now { cache.add = nil } }
     }
 
-    // MARK: Lista e perfil
+    // MARK: List and profile
 
     private var listDetail: some View {
         HStack(alignment: .top, spacing: MfpSpace.s6) {
@@ -119,7 +119,7 @@ struct FamilyWideView: View {
                 }
             }
         }
-        // Lápis "Renomear a família" como na Família em coluna (FamiliaAdaptativa, estado `renomear`, 2026-12-11).
+        // "Renomear a família" pencil as in the column Family (FamiliaAdaptativa, `renomear` state, 2026-12-11).
         .mfpTopBar(T.familyTitle, overline: list.state.value?.family.name, large: true, back: false) {
             if list.state.value?.viewer.isAdmin == true {
                 MfpIconButton(T.familyRename, glyph: MfpGlyph.edit) { if list.requireOnline() { renaming = true } }
@@ -131,7 +131,7 @@ struct FamilyWideView: View {
         }
     }
 
-    // MARK: Adicionar membro
+    // MARK: Add member
 
     private var addLayout: some View {
         HStack(spacing: 0) {
@@ -154,9 +154,9 @@ struct FamilyWideView: View {
         }
     }
 
-    // MARK: Peças
+    // MARK: Pieces
 
-    /// Linhas da família (você primeiro); a do membro aberto fica selecionada. Adicionando, "Novo membro" no fim.
+    /// Family rows (you first); the open member's is selected. While adding, "Novo membro" at the end.
     @ViewBuilder private func rows(newMember: Bool) -> some View {
         if let data = list.state.value {
             VStack(spacing: MfpSpace.s2) {

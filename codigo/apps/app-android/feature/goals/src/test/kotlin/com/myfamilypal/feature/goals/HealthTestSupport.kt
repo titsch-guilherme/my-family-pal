@@ -5,8 +5,8 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.goals.adapters.inbound.HealthEffect
 import com.myfamilypal.feature.goals.adapters.inbound.HealthViewModel
 import com.myfamilypal.feature.goals.adapters.inbound.Load
-import com.myfamilypal.feature.goals.adapters.outbound.FakeHealthGateway
-import com.myfamilypal.feature.goals.adapters.outbound.FakeHealthGateway.FakeState
+import com.myfamilypal.feature.goals.fake.FakeHealthGateway
+import com.myfamilypal.feature.goals.fake.FakeHealthGateway.FakeState
 import com.myfamilypal.feature.goals.application.HealthUseCases
 import com.myfamilypal.feature.goals.domain.HealthSnapshot
 import kotlinx.coroutines.ExperimentalCoroutinesApi

@@ -37,7 +37,7 @@ export interface CommandEnvelope {
   readonly idempotency: IdempotencyContext;
   /** Language of the names in the answer (base exercises in a session summary). */
   readonly locale: Locale;
-  /** IANA time zone of the client (`X-Time-Zone`, DEC-081): "today" and the plan's local clock. */
+  /** IANA time zone of the client (`X-Time-Zone`, DEC-120): "today" and the plan's local clock. */
   readonly timeZone: string;
 }
 

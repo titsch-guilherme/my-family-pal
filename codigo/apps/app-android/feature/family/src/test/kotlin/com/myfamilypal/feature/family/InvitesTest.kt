@@ -13,8 +13,8 @@ import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel.State
 import com.myfamilypal.feature.family.adapters.inbound.Load
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
 import com.myfamilypal.feature.family.adapters.inbound.Message
-import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeState.Companion.ANA_TOKEN
-import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
+import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState.Companion.ANA_TOKEN
+import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
 import com.myfamilypal.feature.family.domain.FamilyRules
 import com.myfamilypal.feature.family.domain.InviteState
 import com.myfamilypal.feature.family.domain.InviteType

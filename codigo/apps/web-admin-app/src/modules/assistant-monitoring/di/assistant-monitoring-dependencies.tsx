@@ -9,7 +9,7 @@ export interface AssistantMonitoringUseCases {
 
 const Context = createContext<AssistantMonitoringUseCases | null>(null);
 
-/** Placeholder: sem adaptador HTTP ainda, usa o fake. `gateway` permite injetar outro em testes. */
+/** Placeholder: no HTTP adapter yet, uses the fake. `gateway` allows injecting another one in tests. */
 export function AssistantMonitoringDependenciesProvider(props: { readonly gateway?: AssistantAuditGateway; readonly children?: ReactNode }) {
   const { gateway } = props;
   const useCases = useMemo<AssistantMonitoringUseCases>(

@@ -1,12 +1,12 @@
-// Scaffolding de serviço CQRS a partir de `_template-servico` (ADR-0033).
+// CQRS service scaffolding from `_template-servico` (ADR-0033).
 //
-// Uso (a partir de codigo/servicos/servicos-cqrs):
-//   node scripts/new-service.ts <servico-nome> <slug>
-//   ex.: node scripts/new-service.ts servico-saude health
+// Usage (from codigo/servicos/servicos-cqrs):
+//   node scripts/new-service.ts <service-name> <slug>
+//   e.g. node scripts/new-service.ts servico-saude health
 //
-// Copia o template para `<servico-nome>/` renomeando pacotes (`@mfp/<servico-nome>-command|query`),
-// o nome do serviço (logs, `source` dos eventos, tabelas) e o slug da rota (`/api/<slug>/v1/...`).
-// Nunca sobrescreve arquivos: README.md já existente é preservado; qualquer outro conflito aborta.
+// Copies the template to `<service-name>/` renaming packages (`@mfp/<service-name>-command|query`),
+// the service name (logs, event `source`, tables) and the route slug (`/api/<slug>/v1/...`).
+// Never overwrites files: an existing README.md is preserved; any other conflict aborts.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
@@ -18,22 +18,22 @@ const SKIP_DIRS = new Set(['node_modules', 'dist', 'coverage', '.vite']);
 const TEXT_EXTENSIONS = new Set(['.ts', '.json', '.md', '.mjs']);
 
 const fail = (message: string): never => {
-  console.error(`erro: ${message}`);
+  console.error(`error: ${message}`);
   process.exit(1);
 };
 
 const [name, slug, ...rest] = process.argv.slice(2);
 if (!name || !slug || rest.length > 0) {
-  fail('uso: node scripts/new-service.ts <servico-nome> <slug>   (ex.: servico-saude health)');
+  fail('usage: node scripts/new-service.ts <service-name> <slug>   (e.g. servico-saude health)');
 }
 const serviceName = name as string;
 const serviceSlug = slug as string;
 
 if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(serviceName) || serviceName === 'template-servico') {
-  fail(`nome de serviço inválido: "${serviceName}" (use kebab-case, ex.: servico-saude)`);
+  fail(`invalid service name: "${serviceName}" (use kebab-case, e.g. servico-saude)`);
 }
 if (!/^[a-z][a-z0-9]*$/.test(serviceSlug) || serviceSlug === 'template') {
-  fail(`slug inválido: "${serviceSlug}" (letras minúsculas e dígitos, ex.: health)`);
+  fail(`invalid slug: "${serviceSlug}" (lowercase letters and digits, e.g. health)`);
 }
 
 const source = join(root, TEMPLATE_NAME);
@@ -46,7 +46,7 @@ const listFiles = (dir: string): string[] =>
     return statSync(full).isDirectory() ? listFiles(full) : [full];
   });
 
-/** `template-servico` (sem `_` antes) -> nome; slug da rota, do evento e da constante -> slug. */
+/** `template-servico` (without a leading `_`) -> name; route, event and constant slug -> slug. */
 const rewrite = (text: string): string =>
   text
     .replace(/(?<![_\w])template-servico/g, serviceName)
@@ -55,17 +55,17 @@ const rewrite = (text: string): string =>
     .replace(/\/api\/template\//g, `/api/${serviceSlug}/`)
     .replace(/\bmfp\.template\b/g, `mfp.${serviceSlug}`);
 
-// O README da raiz do template descreve o template; o serviço novo recebe um README próprio (abaixo).
+// The template root README describes the template; the new service gets its own README (below).
 const files = listFiles(source).filter((file) => file !== join(source, 'README.md'));
 
-// Pré-checagem: nada é escrito se houver conflito (README.md existente é preservado).
+// Pre-check: nothing is written if there is a conflict (an existing README.md is preserved).
 const conflicts = files
   .map((file) => join(target, relative(source, file)))
   .filter((dest) => existsSync(dest) && basename(dest) !== 'README.md');
 if (conflicts.length > 0) {
   const shown = conflicts.slice(0, 5).map((file) => relative(root, file));
   fail(
-    `destino já contém ${conflicts.length} arquivos do template (nada foi alterado), ex.:\n  ${shown.join('\n  ')}`,
+    `target already contains ${conflicts.length} template files (nothing was changed), e.g.:\n  ${shown.join('\n  ')}`,
   );
 }
 
@@ -107,10 +107,10 @@ Criado de \`_template-servico\` por \`node scripts/new-service.ts ${serviceName}
   );
 }
 
-console.log(`Serviço "${serviceName}" (slug "${serviceSlug}") criado em ${relative(process.cwd(), target) || target}`);
-console.log(`  ${created} arquivos criados, ${kept} preservados (README.md já existente).`);
-console.log('Próximos passos (em codigo/):');
+console.log(`Service "${serviceName}" (slug "${serviceSlug}") created in ${relative(process.cwd(), target) || target}`);
+console.log(`  ${created} files created, ${kept} preserved (existing README.md).`);
+console.log('Next steps (in codigo/):');
 console.log('  pnpm install');
 console.log(`  pnpm --filter @mfp/${serviceName}-command --filter @mfp/${serviceName}-query test`);
 console.log(`  pnpm --filter @mfp/${serviceName}-command dev   # servidor local em :3000`);
-console.log('Depois: troque o domínio de exemplo ("Item") pelo do serviço e publique os schemas em codigo/contratos.');
+console.log('Then: replace the sample domain ("Item") with the service one and publish the schemas in codigo/contratos.');

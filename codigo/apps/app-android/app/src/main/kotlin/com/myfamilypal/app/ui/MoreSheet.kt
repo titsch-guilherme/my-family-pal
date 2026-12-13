@@ -15,8 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
 
 /**
- * "Mais" (RN-APP-NAV-002): os destinos que não cabem na barra, na ordem do membro, e "Personalizar navegação".
- * Sem protótipo aprovado ainda: Sheet e ListItem do design system.
+ * "Mais" (RN-APP-NAV-002): the destinations that do not fit in the bar, in member order, and "Personalizar navegação".
+ * No approved prototype yet: Sheet and ListItem from the design system.
  */
 @Composable
 internal fun MoreSheet(

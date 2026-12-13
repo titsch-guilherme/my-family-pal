@@ -1,0 +1,2814 @@
+{
+ "descricao": "Roteiro de captura do módulo 04. Um item por estado dos três protótipos. As telas mostram conversas gravadas (dados de exemplo no formato de QRY-GetConversation) e, no modo treino, retratos de sessão gravados; nunca a resposta ao vivo do modelo. A captura é determinística; o comportamento do modelo é observado em uso, por telemetria (ADR-0053).",
+ "capturas": [
+  {
+   "id": "assistente-inicio",
+   "tela": "Assistente",
+   "estado": "inicio",
+   "rfs": [
+    "RF-IA-CONVERSA-001",
+    "RF-IA-CONVERSA-006"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-001:C01",
+    "RF-IA-CONVERSA-006:C01"
+   ],
+   "descricao": "Início, administrador",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `inicio` dos dados de exemplo (04-assistente-ia.json): Início, administrador"
+  },
+  {
+   "id": "assistente-inicio-membro",
+   "tela": "Assistente",
+   "estado": "inicio-membro",
+   "rfs": [
+    "RF-IA-CONVERSA-006"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-006:C02"
+   ],
+   "descricao": "Início, membro",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `inicio-membro` dos dados de exemplo (04-assistente-ia.json): Início, membro"
+  },
+  {
+   "id": "assistente-inicio-dependente",
+   "tela": "Assistente",
+   "estado": "inicio-dependente",
+   "rfs": [
+    "RF-IA-CONVERSA-006"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-006:C03"
+   ],
+   "descricao": "Início, dependente com conta",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `inicio-dependente` dos dados de exemplo (04-assistente-ia.json): Início, dependente com conta"
+  },
+  {
+   "id": "assistente-pensando",
+   "tela": "Assistente",
+   "estado": "pensando",
+   "rfs": [
+    "RF-IA-CONVERSA-011"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-011:C01"
+   ],
+   "descricao": "Pedido enviado: pensando",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `pensando` dos dados de exemplo (04-assistente-ia.json): Pedido enviado: pensando"
+  },
+  {
+   "id": "assistente-respondendo",
+   "tela": "Assistente",
+   "estado": "respondendo",
+   "rfs": [
+    "RF-IA-CONVERSA-011"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-011:C02",
+    "RF-IA-CONVERSA-011:C03",
+    "RF-IA-CONVERSA-011:C04"
+   ],
+   "descricao": "Resposta chegando, com Parar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `respondendo` dos dados de exemplo (04-assistente-ia.json): Resposta chegando, com Parar"
+  },
+  {
+   "id": "assistente-interrompida",
+   "tela": "Assistente",
+   "estado": "interrompida",
+   "rfs": [
+    "RF-IA-CONVERSA-011",
+    "RF-IA-CONVERSA-013"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-011:C04",
+    "RF-IA-CONVERSA-011:C05",
+    "RF-IA-CONVERSA-013:C03"
+   ],
+   "descricao": "Resposta interrompida",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `interrompida` dos dados de exemplo (04-assistente-ia.json): Resposta interrompida"
+  },
+  {
+   "id": "assistente-resultado",
+   "tela": "Assistente",
+   "estado": "resultado",
+   "rfs": [
+    "RF-IA-CONVERSA-005",
+    "RF-IA-LIMITES-004",
+    "RF-IA-LIMITES-001"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-005:C01",
+    "RF-IA-LIMITES-004:C01",
+    "RF-IA-LIMITES-001:C01"
+   ],
+   "descricao": "Cartão de resultado com Abrir e Desfazer",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `resultado` dos dados de exemplo (04-assistente-ia.json): Cartão de resultado com Abrir e Desfazer"
+  },
+  {
+   "id": "assistente-desfeito",
+   "tela": "Assistente",
+   "estado": "desfeito",
+   "rfs": [
+    "RF-IA-CONVERSA-005"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-005:C02"
+   ],
+   "descricao": "Registro desfeito",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `desfeito` dos dados de exemplo (04-assistente-ia.json): Registro desfeito"
+  },
+  {
+   "id": "assistente-escolha",
+   "tela": "Assistente",
+   "estado": "escolha",
+   "rfs": [
+    "RF-IA-CONVERSA-004",
+    "RF-IA-REGISTRO-001"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-004:C02",
+    "RF-IA-CONVERSA-004:C03",
+    "RF-IA-REGISTRO-001:C07"
+   ],
+   "descricao": "Escolha por botões",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `escolha` dos dados de exemplo (04-assistente-ia.json): Escolha por botões"
+  },
+  {
+   "id": "assistente-confirmacao",
+   "tela": "Assistente",
+   "estado": "confirmacao",
+   "rfs": [
+    "RF-IA-LIMITES-004",
+    "RF-IA-LIMITES-005",
+    "RF-IA-LIMITES-001"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-004:C02",
+    "RF-IA-LIMITES-004:C05",
+    "RF-IA-LIMITES-005:C01",
+    "RF-IA-LIMITES-001:C02"
+   ],
+   "descricao": "Confirmação simples",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `confirmacao` dos dados de exemplo (04-assistente-ia.json): Confirmação simples"
+  },
+  {
+   "id": "assistente-reforcada",
+   "tela": "Assistente",
+   "estado": "reforcada",
+   "rfs": [
+    "RF-IA-LIMITES-004"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-004:C03"
+   ],
+   "descricao": "Confirmação reforçada",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `reforcada` dos dados de exemplo (04-assistente-ia.json): Confirmação reforçada"
+  },
+  {
+   "id": "assistente-confirmada",
+   "tela": "Assistente",
+   "estado": "confirmada",
+   "rfs": [
+    "RF-IA-LIMITES-005"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-005:C01"
+   ],
+   "descricao": "Confirmada, com resultado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `confirmada` dos dados de exemplo (04-assistente-ia.json): Confirmada, com resultado"
+  },
+  {
+   "id": "assistente-cancelada",
+   "tela": "Assistente",
+   "estado": "cancelada",
+   "rfs": [
+    "RF-IA-LIMITES-005"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-005:C06"
+   ],
+   "descricao": "Cancelada",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `cancelada` dos dados de exemplo (04-assistente-ia.json): Cancelada"
+  },
+  {
+   "id": "assistente-expirada",
+   "tela": "Assistente",
+   "estado": "expirada",
+   "rfs": [
+    "RF-IA-LIMITES-005"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-005:C03"
+   ],
+   "descricao": "Confirmação expirada",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `expirada` dos dados de exemplo (04-assistente-ia.json): Confirmação expirada"
+  },
+  {
+   "id": "assistente-lote",
+   "tela": "Assistente",
+   "estado": "lote",
+   "rfs": [
+    "RF-IA-LIMITES-011"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-011:C01"
+   ],
+   "descricao": "Pedido em lote",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `lote` dos dados de exemplo (04-assistente-ia.json): Pedido em lote"
+  },
+  {
+   "id": "assistente-so-na-tela",
+   "tela": "Assistente",
+   "estado": "so-na-tela",
+   "rfs": [
+    "RF-IA-LIMITES-004"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-004:C04"
+   ],
+   "descricao": "Ação que só existe na tela",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `so-na-tela` dos dados de exemplo (04-assistente-ia.json): Ação que só existe na tela"
+  },
+  {
+   "id": "assistente-sem-permissao",
+   "tela": "Assistente",
+   "estado": "sem-permissao",
+   "rfs": [
+    "RF-IA-LIMITES-010"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-010:C02"
+   ],
+   "descricao": "Permissão mudou antes de confirmar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `sem-permissao` dos dados de exemplo (04-assistente-ia.json): Permissão mudou antes de confirmar"
+  },
+  {
+   "id": "assistente-convite",
+   "tela": "Assistente",
+   "estado": "convite",
+   "rfs": [
+    "RF-IA-CONVERSA-010"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-010:C01"
+   ],
+   "descricao": "Compartilhar convite",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `convite` dos dados de exemplo (04-assistente-ia.json): Compartilhar convite"
+  },
+  {
+   "id": "assistente-leitor",
+   "tela": "Assistente",
+   "estado": "leitor",
+   "rfs": [
+    "RF-IA-CONVERSA-010"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-010:C02"
+   ],
+   "descricao": "Abrir o leitor de código de barras",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `leitor` dos dados de exemplo (04-assistente-ia.json): Abrir o leitor de código de barras"
+  },
+  {
+   "id": "assistente-erro",
+   "tela": "Assistente",
+   "estado": "erro",
+   "rfs": [
+    "RF-IA-CONVERSA-008"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-008:C01"
+   ],
+   "descricao": "Falha ao executar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `erro` dos dados de exemplo (04-assistente-ia.json): Falha ao executar"
+  },
+  {
+   "id": "assistente-falha-parcial",
+   "tela": "Assistente",
+   "estado": "falha-parcial",
+   "rfs": [
+    "RF-IA-CONVERSA-008",
+    "RF-IA-LIMITES-011"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-008:C02",
+    "RF-IA-LIMITES-011:C03"
+   ],
+   "descricao": "Falha parcial",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `falha-parcial` dos dados de exemplo (04-assistente-ia.json): Falha parcial"
+  },
+  {
+   "id": "assistente-nao-enviada",
+   "tela": "Assistente",
+   "estado": "nao-enviada",
+   "rfs": [
+    "RF-IA-CONVERSA-013"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-013:C02"
+   ],
+   "descricao": "Mensagem não enviada",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `nao-enviada` dos dados de exemplo (04-assistente-ia.json): Mensagem não enviada"
+  },
+  {
+   "id": "assistente-sem-conexao",
+   "tela": "Assistente",
+   "estado": "sem-conexao",
+   "rfs": [
+    "RF-IA-CONVERSA-013"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-013:C01"
+   ],
+   "descricao": "Sem conexão",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `sem-conexao` dos dados de exemplo (04-assistente-ia.json): Sem conexão"
+  },
+  {
+   "id": "assistente-limite",
+   "tela": "Assistente",
+   "estado": "limite",
+   "rfs": [
+    "RF-IA-CONVERSA-012"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-012:C01"
+   ],
+   "descricao": "Limite do mês atingido",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `limite` dos dados de exemplo (04-assistente-ia.json): Limite do mês atingido"
+  },
+  {
+   "id": "assistente-muitos-pedidos",
+   "tela": "Assistente",
+   "estado": "muitos-pedidos",
+   "rfs": [
+    "RF-IA-CONVERSA-012"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-012:C03"
+   ],
+   "descricao": "Muitos pedidos em pouco tempo",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `muitos-pedidos` dos dados de exemplo (04-assistente-ia.json): Muitos pedidos em pouco tempo"
+  },
+  {
+   "id": "assistente-indisponivel",
+   "tela": "Assistente",
+   "estado": "indisponivel",
+   "rfs": [
+    "RF-IA-CONVERSA-012"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-012:C04"
+   ],
+   "descricao": "Assistente indisponível",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `indisponivel` dos dados de exemplo (04-assistente-ia.json): Assistente indisponível"
+  },
+  {
+   "id": "assistente-longa",
+   "tela": "Assistente",
+   "estado": "longa",
+   "rfs": [
+    "RF-IA-CONVERSA-012"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-012:C05"
+   ],
+   "descricao": "Mensagem longa demais",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `longa` dos dados de exemplo (04-assistente-ia.json): Mensagem longa demais"
+  },
+  {
+   "id": "assistente-saude",
+   "tela": "Assistente",
+   "estado": "saude",
+   "rfs": [
+    "RF-IA-LIMITES-014"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-014:C02"
+   ],
+   "descricao": "Aviso de emergência",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `saude` dos dados de exemplo (04-assistente-ia.json): Aviso de emergência"
+  },
+  {
+   "id": "assistente-acoes-do-dia",
+   "tela": "Assistente",
+   "estado": "acoes-do-dia",
+   "rfs": [
+    "RF-IA-LIMITES-013"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-013:C08"
+   ],
+   "descricao": "O que você fez por mim hoje",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `acoes-do-dia` dos dados de exemplo (04-assistente-ia.json): O que você fez por mim hoje"
+  },
+  {
+   "id": "assistente-plano",
+   "tela": "Assistente",
+   "estado": "plano",
+   "rfs": [
+    "RF-IA-PLANOS-001"
+   ],
+   "criterios": [
+    "RF-IA-PLANOS-001:C01",
+    "RF-IA-PLANOS-001:C02"
+   ],
+   "descricao": "Proposta de plano de treino",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `plano` dos dados de exemplo (04-assistente-ia.json): Proposta de plano de treino"
+  },
+  {
+   "id": "assistente-ajustar",
+   "tela": "Assistente",
+   "estado": "ajustar",
+   "rfs": [
+    "RF-IA-PLANOS-001"
+   ],
+   "criterios": [
+    "RF-IA-PLANOS-001:C05"
+   ],
+   "descricao": "Ajustar a proposta",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `ajustar` dos dados de exemplo (04-assistente-ia.json): Ajustar a proposta"
+  },
+  {
+   "id": "assistente-plano-ajustado",
+   "tela": "Assistente",
+   "estado": "plano-ajustado",
+   "rfs": [
+    "RF-IA-PLANOS-001"
+   ],
+   "criterios": [
+    "RF-IA-PLANOS-001:C04"
+   ],
+   "descricao": "Proposta substituída por outra",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `plano-ajustado` dos dados de exemplo (04-assistente-ia.json): Proposta substituída por outra"
+  },
+  {
+   "id": "assistente-plano-salvo",
+   "tela": "Assistente",
+   "estado": "plano-salvo",
+   "rfs": [
+    "RF-IA-PLANOS-001"
+   ],
+   "criterios": [
+    "RF-IA-PLANOS-001:C06"
+   ],
+   "descricao": "Plano salvo",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `plano-salvo` dos dados de exemplo (04-assistente-ia.json): Plano salvo"
+  },
+  {
+   "id": "assistente-plano-dependente",
+   "tela": "Assistente",
+   "estado": "plano-dependente",
+   "rfs": [
+    "RF-IA-PLANOS-001"
+   ],
+   "criterios": [
+    "RF-IA-PLANOS-001:C12"
+   ],
+   "descricao": "Plano para a Lia",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `plano-dependente` dos dados de exemplo (04-assistente-ia.json): Plano para a Lia"
+  },
+  {
+   "id": "assistente-plano-expirado",
+   "tela": "Assistente",
+   "estado": "plano-expirado",
+   "rfs": [
+    "RF-IA-PLANOS-001"
+   ],
+   "criterios": [
+    "RF-IA-PLANOS-001:C09"
+   ],
+   "descricao": "Proposta expirada",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `plano-expirado` dos dados de exemplo (04-assistente-ia.json): Proposta expirada"
+  },
+  {
+   "id": "assistente-plano-descartado",
+   "tela": "Assistente",
+   "estado": "plano-descartado",
+   "rfs": [
+    "RF-IA-PLANOS-001"
+   ],
+   "criterios": [
+    "RF-IA-PLANOS-001:C08"
+   ],
+   "descricao": "Proposta descartada",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `plano-descartado` dos dados de exemplo (04-assistente-ia.json): Proposta descartada"
+  },
+  {
+   "id": "assistente-plano-falha",
+   "tela": "Assistente",
+   "estado": "plano-falha",
+   "rfs": [
+    "RF-IA-PLANOS-001"
+   ],
+   "criterios": [
+    "RF-IA-PLANOS-001:C07"
+   ],
+   "descricao": "Falha ao salvar o plano",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `plano-falha` dos dados de exemplo (04-assistente-ia.json): Falha ao salvar o plano"
+  },
+  {
+   "id": "assistente-plano-recusado",
+   "tela": "Assistente",
+   "estado": "plano-recusado",
+   "rfs": [
+    "RF-IA-PLANOS-001"
+   ],
+   "criterios": [
+    "RF-IA-PLANOS-001:C11"
+   ],
+   "descricao": "Dor ou lesão: sem plano",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `plano-recusado` dos dados de exemplo (04-assistente-ia.json): Dor ou lesão: sem plano"
+  },
+  {
+   "id": "assistente-refeicao",
+   "tela": "Assistente",
+   "estado": "refeicao",
+   "rfs": [
+    "RF-IA-REGISTRO-001"
+   ],
+   "criterios": [
+    "RF-IA-REGISTRO-001:C01",
+    "RF-IA-REGISTRO-001:C02"
+   ],
+   "descricao": "Proposta de refeição",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `refeicao` dos dados de exemplo (04-assistente-ia.json): Proposta de refeição"
+  },
+  {
+   "id": "assistente-refeicao-marcas",
+   "tela": "Assistente",
+   "estado": "refeicao-marcas",
+   "rfs": [
+    "RF-IA-REGISTRO-001"
+   ],
+   "criterios": [
+    "RF-IA-REGISTRO-001:C05",
+    "RF-IA-REGISTRO-001:C06"
+   ],
+   "descricao": "Medida padrão e item não encontrado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `refeicao-marcas` dos dados de exemplo (04-assistente-ia.json): Medida padrão e item não encontrado"
+  },
+  {
+   "id": "assistente-refeicao-dependente",
+   "tela": "Assistente",
+   "estado": "refeicao-dependente",
+   "rfs": [
+    "RF-IA-REGISTRO-001"
+   ],
+   "criterios": [
+    "RF-IA-REGISTRO-001:C09",
+    "RF-IA-REGISTRO-001:C10"
+   ],
+   "descricao": "Refeição da Lia, com aviso de restrição",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `refeicao-dependente` dos dados de exemplo (04-assistente-ia.json): Refeição da Lia, com aviso de restrição"
+  },
+  {
+   "id": "assistente-refeicao-registrada",
+   "tela": "Assistente",
+   "estado": "refeicao-registrada",
+   "rfs": [
+    "RF-IA-REGISTRO-001"
+   ],
+   "criterios": [
+    "RF-IA-REGISTRO-001:C03"
+   ],
+   "descricao": "Refeição registrada",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `refeicao-registrada` dos dados de exemplo (04-assistente-ia.json): Refeição registrada"
+  },
+  {
+   "id": "assistente-refeicao-falha",
+   "tela": "Assistente",
+   "estado": "refeicao-falha",
+   "rfs": [
+    "RF-IA-REGISTRO-001"
+   ],
+   "criterios": [
+    "RF-IA-REGISTRO-001:C13"
+   ],
+   "descricao": "Falha ao registrar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `refeicao-falha` dos dados de exemplo (04-assistente-ia.json): Falha ao registrar"
+  },
+  {
+   "id": "assistente-planejado",
+   "tela": "Assistente",
+   "estado": "planejado",
+   "rfs": [
+    "RF-IA-REGISTRO-001"
+   ],
+   "criterios": [
+    "RF-IA-REGISTRO-001:C08"
+   ],
+   "descricao": "Comi o planejado",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `planejado` dos dados de exemplo (04-assistente-ia.json): Comi o planejado"
+  },
+  {
+   "id": "assistente-receita-foto",
+   "tela": "Assistente",
+   "estado": "receita-foto",
+   "rfs": [
+    "RF-IA-RECEITA-001"
+   ],
+   "criterios": [
+    "RF-IA-RECEITA-001:C02"
+   ],
+   "descricao": "Escolher a foto da receita",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `receita-foto` dos dados de exemplo (04-assistente-ia.json): Escolher a foto da receita"
+  },
+  {
+   "id": "assistente-receita",
+   "tela": "Assistente",
+   "estado": "receita",
+   "rfs": [
+    "RF-IA-RECEITA-001"
+   ],
+   "criterios": [
+    "RF-IA-RECEITA-001:C03",
+    "RF-IA-RECEITA-001:C05",
+    "RF-IA-RECEITA-001:C06"
+   ],
+   "descricao": "Proposta de receita com ingredientes a resolver",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `receita` dos dados de exemplo (04-assistente-ia.json): Proposta de receita com ingredientes a resolver"
+  },
+  {
+   "id": "assistente-receita-pronta",
+   "tela": "Assistente",
+   "estado": "receita-pronta",
+   "rfs": [
+    "RF-IA-RECEITA-001"
+   ],
+   "criterios": [
+    "RF-IA-RECEITA-001:C04"
+   ],
+   "descricao": "Proposta de receita pronta para salvar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `receita-pronta` dos dados de exemplo (04-assistente-ia.json): Proposta de receita pronta para salvar"
+  },
+  {
+   "id": "assistente-receita-salva",
+   "tela": "Assistente",
+   "estado": "receita-salva",
+   "rfs": [
+    "RF-IA-RECEITA-001"
+   ],
+   "criterios": [
+    "RF-IA-RECEITA-001:C07"
+   ],
+   "descricao": "Receita salva",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `receita-salva` dos dados de exemplo (04-assistente-ia.json): Receita salva"
+  },
+  {
+   "id": "assistente-foto-ilegivel",
+   "tela": "Assistente",
+   "estado": "foto-ilegivel",
+   "rfs": [
+    "RF-IA-RECEITA-001"
+   ],
+   "criterios": [
+    "RF-IA-RECEITA-001:C08"
+   ],
+   "descricao": "Foto sem receita legível",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `foto-ilegivel` dos dados de exemplo (04-assistente-ia.json): Foto sem receita legível"
+  },
+  {
+   "id": "assistente-foto-recusada",
+   "tela": "Assistente",
+   "estado": "foto-recusada",
+   "rfs": [
+    "RF-IA-RECEITA-001"
+   ],
+   "criterios": [
+    "RF-IA-RECEITA-001:C10"
+   ],
+   "descricao": "Arquivo não aceito",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `foto-recusada` dos dados de exemplo (04-assistente-ia.json): Arquivo não aceito"
+  },
+  {
+   "id": "assistente-cardapio",
+   "tela": "Assistente",
+   "estado": "cardapio",
+   "rfs": [
+    "RF-IA-CARDAPIO-001"
+   ],
+   "criterios": [
+    "RF-IA-CARDAPIO-001:C01",
+    "RF-IA-CARDAPIO-001:C04"
+   ],
+   "descricao": "Cardápio com pedidos",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `cardapio` dos dados de exemplo (04-assistente-ia.json): Cardápio com pedidos"
+  },
+  {
+   "id": "assistente-cardapio-avisos",
+   "tela": "Assistente",
+   "estado": "cardapio-avisos",
+   "rfs": [
+    "RF-IA-CARDAPIO-001"
+   ],
+   "criterios": [
+    "RF-IA-CARDAPIO-001:C05"
+   ],
+   "descricao": "Pedido que não pôde ser atendido",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `cardapio-avisos` dos dados de exemplo (04-assistente-ia.json): Pedido que não pôde ser atendido"
+  },
+  {
+   "id": "assistente-cardapio-recusado",
+   "tela": "Assistente",
+   "estado": "cardapio-recusado",
+   "rfs": [
+    "RF-IA-CARDAPIO-001"
+   ],
+   "criterios": [
+    "RF-IA-CARDAPIO-001:C07"
+   ],
+   "descricao": "Pedido que o app não sabe aplicar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `cardapio-recusado` dos dados de exemplo (04-assistente-ia.json): Pedido que o app não sabe aplicar"
+  },
+  {
+   "id": "assistente-retomada",
+   "tela": "Assistente",
+   "estado": "retomada",
+   "rfs": [
+    "RF-IA-CONVERSA-009"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-009:C03"
+   ],
+   "descricao": "Conversa retomada do histórico",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `retomada` dos dados de exemplo (04-assistente-ia.json): Conversa retomada do histórico"
+  },
+  {
+   "id": "assistente-cartao-dia",
+   "tela": "Assistente",
+   "estado": "cartao-dia",
+   "rfs": [
+    "RF-IA-CONVERSA-016"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-016:C01",
+    "RF-IA-CONVERSA-016:C05"
+   ],
+   "descricao": "Cartão: resumo do dia",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `cartao-dia` dos dados de exemplo (04-assistente-ia.json): Cartão: resumo do dia"
+  },
+  {
+   "id": "assistente-cartao-dia-vazio",
+   "tela": "Assistente",
+   "estado": "cartao-dia-vazio",
+   "rfs": [
+    "RF-IA-CONVERSA-016"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-016:C07"
+   ],
+   "descricao": "Cartão: dia sem registros",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `cartao-dia-vazio` dos dados de exemplo (04-assistente-ia.json): Cartão: dia sem registros"
+  },
+  {
+   "id": "assistente-cartao-dia-dependente",
+   "tela": "Assistente",
+   "estado": "cartao-dia-dependente",
+   "rfs": [
+    "RF-IA-CONVERSA-016"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-016:C06"
+   ],
+   "descricao": "Cartão: dia da Lia",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `cartao-dia-dependente` dos dados de exemplo (04-assistente-ia.json): Cartão: dia da Lia"
+  },
+  {
+   "id": "assistente-cartao-cardapio",
+   "tela": "Assistente",
+   "estado": "cartao-cardapio",
+   "rfs": [
+    "RF-IA-CONVERSA-016"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-016:C02"
+   ],
+   "descricao": "Cartão: cardápio da semana",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `cartao-cardapio` dos dados de exemplo (04-assistente-ia.json): Cartão: cardápio da semana"
+  },
+  {
+   "id": "assistente-cartao-medida",
+   "tela": "Assistente",
+   "estado": "cartao-medida",
+   "rfs": [
+    "RF-IA-CONVERSA-016"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-016:C04"
+   ],
+   "descricao": "Cartão: evolução do peso",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `cartao-medida` dos dados de exemplo (04-assistente-ia.json): Cartão: evolução do peso"
+  },
+  {
+   "id": "assistente-treino-hoje",
+   "tela": "Assistente",
+   "estado": "treino-hoje",
+   "rfs": [
+    "RF-IA-CONVERSA-016",
+    "RF-IA-TREINO-001"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-016:C03",
+    "RF-IA-TREINO-001:C02"
+   ],
+   "descricao": "Cartão: treino de hoje, com Começar treino",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-hoje` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Cartão: treino de hoje, com Começar treino"
+  },
+  {
+   "id": "assistente-foto-anexada",
+   "tela": "Assistente",
+   "estado": "foto-anexada",
+   "rfs": [
+    "RF-IA-CONVERSA-014"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-014:C01"
+   ],
+   "descricao": "Foto anexada, antes de enviar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `foto-anexada` dos dados de exemplo (04-assistente-ia.json): Foto anexada, antes de enviar"
+  },
+  {
+   "id": "assistente-foto-prato",
+   "tela": "Assistente",
+   "estado": "foto-prato",
+   "rfs": [
+    "RF-IA-CONVERSA-014"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-014:C02",
+    "RF-IA-CONVERSA-014:C03",
+    "RF-IA-CONVERSA-014:C04"
+   ],
+   "descricao": "Foto do prato vira proposta de registro",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `foto-prato` dos dados de exemplo (04-assistente-ia.json): Foto do prato vira proposta de registro"
+  },
+  {
+   "id": "assistente-foto-embalagem",
+   "tela": "Assistente",
+   "estado": "foto-embalagem",
+   "rfs": [
+    "RF-IA-CONVERSA-014"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-014:C05"
+   ],
+   "descricao": "Foto de embalagem",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `foto-embalagem` dos dados de exemplo (04-assistente-ia.json): Foto de embalagem"
+  },
+  {
+   "id": "assistente-foto-equipamento",
+   "tela": "Assistente",
+   "estado": "foto-equipamento",
+   "rfs": [
+    "RF-IA-CONVERSA-014"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-014:C06"
+   ],
+   "descricao": "Foto de um aparelho da academia",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `foto-equipamento` dos dados de exemplo (04-assistente-ia.json): Foto de um aparelho da academia"
+  },
+  {
+   "id": "assistente-foto-saude",
+   "tela": "Assistente",
+   "estado": "foto-saude",
+   "rfs": [
+    "RF-IA-CONVERSA-014"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-014:C07"
+   ],
+   "descricao": "Foto de saúde: sem avaliação",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `foto-saude` dos dados de exemplo (04-assistente-ia.json): Foto de saúde: sem avaliação"
+  },
+  {
+   "id": "assistente-ditando",
+   "tela": "Assistente",
+   "estado": "ditando",
+   "rfs": [
+    "RF-IA-CONVERSA-015"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-015:C01",
+    "RF-IA-CONVERSA-015:C02"
+   ],
+   "descricao": "Ditado por voz: ouvindo",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `ditando` dos dados de exemplo (04-assistente-ia.json): Ditado por voz: ouvindo"
+  },
+  {
+   "id": "assistente-microfone-negado",
+   "tela": "Assistente",
+   "estado": "microfone-negado",
+   "rfs": [
+    "RF-IA-CONVERSA-015"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-015:C06"
+   ],
+   "descricao": "Microfone sem permissão",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `microfone-negado` dos dados de exemplo (04-assistente-ia.json): Microfone sem permissão"
+  },
+  {
+   "id": "assistente-avaliada",
+   "tela": "Assistente",
+   "estado": "avaliada",
+   "rfs": [
+    "RF-IA-CONVERSA-017"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-017:C01"
+   ],
+   "descricao": "Resposta avaliada: ajudou",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `avaliada` dos dados de exemplo (04-assistente-ia.json): Resposta avaliada: ajudou"
+  },
+  {
+   "id": "assistente-nao-ajudou",
+   "tela": "Assistente",
+   "estado": "nao-ajudou",
+   "rfs": [
+    "RF-IA-CONVERSA-017"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-017:C02",
+    "RF-IA-CONVERSA-017:C03"
+   ],
+   "descricao": "Não ajudou: motivo e envio da conversa",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `nao-ajudou` dos dados de exemplo (04-assistente-ia.json): Não ajudou: motivo e envio da conversa"
+  },
+  {
+   "id": "assistente-limite-tentativas",
+   "tela": "Assistente",
+   "estado": "limite-tentativas",
+   "rfs": [
+    "RF-IA-LIMITES-015"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-015:C04",
+    "RF-IA-LIMITES-015:C06"
+   ],
+   "descricao": "Limite de tentativas atingido",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `limite-tentativas` dos dados de exemplo (04-assistente-ia.json): Limite de tentativas atingido"
+  },
+  {
+   "id": "assistente-proposta-nao-fechou",
+   "tela": "Assistente",
+   "estado": "proposta-nao-fechou",
+   "rfs": [
+    "RF-IA-LIMITES-015"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-015:C05"
+   ],
+   "descricao": "Proposta que não fechou",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `proposta-nao-fechou` dos dados de exemplo (04-assistente-ia.json): Proposta que não fechou"
+  },
+  {
+   "id": "assistente-treino-em-andamento",
+   "tela": "Assistente",
+   "estado": "treino-em-andamento",
+   "rfs": [
+    "RF-IA-TREINO-001"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-001:C03"
+   ],
+   "descricao": "Treino em andamento: continuar com o assistente",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-em-andamento` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Treino em andamento: continuar com o assistente"
+  },
+  {
+   "id": "assistente-treino-sem-plano",
+   "tela": "Assistente",
+   "estado": "treino-sem-plano",
+   "rfs": [
+    "RF-IA-TREINO-001"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-001:C04"
+   ],
+   "descricao": "Começar sem plano ativo",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-sem-plano` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Começar sem plano ativo"
+  },
+  {
+   "id": "assistente-treino-inicio",
+   "tela": "Assistente",
+   "estado": "treino-inicio",
+   "rfs": [
+    "RF-IA-TREINO-001",
+    "RF-IA-TREINO-002"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-001:C01",
+    "RF-IA-TREINO-002:C01"
+   ],
+   "descricao": "Modo treino: primeira série, peso do corpo",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-inicio` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: primeira série, peso do corpo"
+  },
+  {
+   "id": "assistente-treino-serie",
+   "tela": "Assistente",
+   "estado": "treino-serie",
+   "rfs": [
+    "RF-IA-TREINO-002",
+    "RF-IA-TREINO-003"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-002:C01",
+    "RF-IA-TREINO-002:C02",
+    "RF-IA-TREINO-002:C03",
+    "RF-IA-TREINO-003:C01",
+    "RF-IA-TREINO-003:C02"
+   ],
+   "descricao": "Modo treino: série a registrar",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-serie` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: série a registrar"
+  },
+  {
+   "id": "assistente-treino-descanso",
+   "tela": "Assistente",
+   "estado": "treino-descanso",
+   "rfs": [
+    "RF-IA-TREINO-004"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-004:C01",
+    "RF-IA-TREINO-004:C02"
+   ],
+   "descricao": "Modo treino: descanso",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-descanso` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: descanso"
+  },
+  {
+   "id": "assistente-treino-serie-voz",
+   "tela": "Assistente",
+   "estado": "treino-serie-voz",
+   "rfs": [
+    "RF-IA-CONVERSA-015",
+    "RF-IA-TREINO-003"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-003:C03",
+    "RF-IA-TREINO-003:C04",
+    "RF-IA-CONVERSA-015:C03",
+    "RF-IA-CONVERSA-015:C07"
+   ],
+   "descricao": "Modo treino: série registrada por voz, com Desfazer",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-serie-voz` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: série registrada por voz, com Desfazer"
+  },
+  {
+   "id": "assistente-treino-serie-desfeita",
+   "tela": "Assistente",
+   "estado": "treino-serie-desfeita",
+   "rfs": [
+    "RF-IA-TREINO-003"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-003:C07"
+   ],
+   "descricao": "Modo treino: série desfeita",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-serie-desfeita` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: série desfeita"
+  },
+  {
+   "id": "assistente-treino-desatualizado",
+   "tela": "Assistente",
+   "estado": "treino-desatualizado",
+   "rfs": [
+    "RF-IA-TREINO-003"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-003:C09"
+   ],
+   "descricao": "Modo treino: o treino mudou enquanto o assistente respondia",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-desatualizado` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: o treino mudou enquanto o assistente respondia"
+  },
+  {
+   "id": "assistente-treino-fora-do-limite",
+   "tela": "Assistente",
+   "estado": "treino-fora-do-limite",
+   "rfs": [
+    "RF-IA-TREINO-003"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-003:C06"
+   ],
+   "descricao": "Modo treino: carga fora do limite",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-fora-do-limite` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: carga fora do limite"
+  },
+  {
+   "id": "assistente-treino-duvida",
+   "tela": "Assistente",
+   "estado": "treino-duvida",
+   "rfs": [
+    "RF-IA-TREINO-005"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-005:C01"
+   ],
+   "descricao": "Modo treino: guia do exercício",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-duvida` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: guia do exercício"
+  },
+  {
+   "id": "assistente-treino-dor",
+   "tela": "Assistente",
+   "estado": "treino-dor",
+   "rfs": [
+    "RF-IA-TREINO-005"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-005:C04"
+   ],
+   "descricao": "Modo treino: dor durante o treino",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-dor` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: dor durante o treino"
+  },
+  {
+   "id": "assistente-treino-quanto-falta",
+   "tela": "Assistente",
+   "estado": "treino-quanto-falta",
+   "rfs": [
+    "RF-IA-TREINO-006"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-006:C01"
+   ],
+   "descricao": "Modo treino: quanto falta",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-quanto-falta` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: quanto falta"
+  },
+  {
+   "id": "assistente-treino-troca",
+   "tela": "Assistente",
+   "estado": "treino-troca",
+   "rfs": [
+    "RF-IA-TREINO-006"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-006:C04"
+   ],
+   "descricao": "Modo treino: troca de exercício na tela do treino",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-troca` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: troca de exercício na tela do treino"
+  },
+  {
+   "id": "assistente-treino-recolhido",
+   "tela": "Assistente",
+   "estado": "treino-recolhido",
+   "rfs": [
+    "RF-IA-TREINO-002"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-002:C05"
+   ],
+   "descricao": "Modo treino: painel recolhido com o teclado aberto",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-recolhido` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: painel recolhido com o teclado aberto"
+  },
+  {
+   "id": "assistente-treino-ultima",
+   "tela": "Assistente",
+   "estado": "treino-ultima",
+   "rfs": [
+    "RF-IA-TREINO-007"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-007:C01"
+   ],
+   "descricao": "Modo treino: todas as séries feitas",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-ultima` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: todas as séries feitas"
+  },
+  {
+   "id": "assistente-treino-confirmar-fim",
+   "tela": "Assistente",
+   "estado": "treino-confirmar-fim",
+   "rfs": [
+    "RF-IA-TREINO-007"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-007:C03"
+   ],
+   "descricao": "Modo treino: concluir com séries por fazer",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-confirmar-fim` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: concluir com séries por fazer"
+  },
+  {
+   "id": "assistente-treino-descartar",
+   "tela": "Assistente",
+   "estado": "treino-descartar",
+   "rfs": [
+    "RF-IA-TREINO-007"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-007:C04"
+   ],
+   "descricao": "Modo treino: descartar o treino",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-descartar` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: descartar o treino"
+  },
+  {
+   "id": "assistente-treino-concluido",
+   "tela": "Assistente",
+   "estado": "treino-concluido",
+   "rfs": [
+    "RF-IA-TREINO-007"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-007:C02",
+    "RF-IA-TREINO-007:C06"
+   ],
+   "descricao": "Treino concluído: cartão de resumo",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-concluido` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Treino concluído: cartão de resumo"
+  },
+  {
+   "id": "assistente-treino-nao-sincronizado",
+   "tela": "Assistente",
+   "estado": "treino-nao-sincronizado",
+   "rfs": [
+    "RF-IA-TREINO-007"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-007:C05"
+   ],
+   "descricao": "Treino concluído sem conexão",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-nao-sincronizado` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Treino concluído sem conexão"
+  },
+  {
+   "id": "assistente-treino-sem-conexao",
+   "tela": "Assistente",
+   "estado": "treino-sem-conexao",
+   "rfs": [
+    "RF-IA-TREINO-008"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-008:C01"
+   ],
+   "descricao": "Modo treino sem conexão: o painel continua",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-sem-conexao` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino sem conexão: o painel continua"
+  },
+  {
+   "id": "assistente-treino-parado",
+   "tela": "Assistente",
+   "estado": "treino-parado",
+   "rfs": [
+    "RF-IA-TREINO-008"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-008:C03"
+   ],
+   "descricao": "Treino parado há mais de 6 horas",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-parado` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Treino parado há mais de 6 horas"
+  },
+  {
+   "id": "assistente-treino-recolhido-saida",
+   "tela": "Assistente",
+   "estado": "treino-recolhido-saida",
+   "rfs": [
+    "RF-IA-TREINO-001"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-001:C05"
+   ],
+   "descricao": "Saiu do modo treino: voltar ao treino",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-recolhido-saida` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Saiu do modo treino: voltar ao treino"
+  },
+  {
+   "id": "assistente-treino-dependente",
+   "tela": "Assistente",
+   "estado": "treino-dependente",
+   "rfs": [
+    "RF-IA-TREINO-002"
+   ],
+   "criterios": [
+    "RF-IA-TREINO-002:C07"
+   ],
+   "descricao": "Modo treino: treino da Lia",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Aba Assistente, com a conversa gravada `treino-dependente` dos dados de exemplo (04-assistente-ia.json) e o retrato de sessão de treino correspondente (`sessoes_de_treino`): Modo treino: treino da Lia"
+  },
+  {
+   "id": "historico-conversas-lista",
+   "tela": "HistoricoConversas",
+   "estado": "lista",
+   "rfs": [
+    "RF-IA-CONVERSA-009"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-009:C01",
+    "RF-IA-CONVERSA-009:C04",
+    "RF-IA-CONVERSA-009:C07"
+   ],
+   "descricao": "Conversas guardadas",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/conversations",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas, estado \"lista\" do protótipo: Conversas guardadas"
+  },
+  {
+   "id": "historico-conversas-apagar",
+   "tela": "HistoricoConversas",
+   "estado": "apagar",
+   "rfs": [
+    "RF-IA-CONVERSA-009"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-009:C05"
+   ],
+   "descricao": "Apagar uma conversa",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/conversations",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas, estado \"apagar\" do protótipo: Apagar uma conversa"
+  },
+  {
+   "id": "historico-conversas-apagada",
+   "tela": "HistoricoConversas",
+   "estado": "apagada",
+   "rfs": [
+    "RF-IA-CONVERSA-009"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-009:C05"
+   ],
+   "descricao": "Conversa apagada",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/conversations",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas, estado \"apagada\" do protótipo: Conversa apagada"
+  },
+  {
+   "id": "historico-conversas-apagar-tudo",
+   "tela": "HistoricoConversas",
+   "estado": "apagar-tudo",
+   "rfs": [
+    "RF-IA-CONVERSA-009"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-009:C06"
+   ],
+   "descricao": "Apagar todas as conversas",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/conversations",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas, estado \"apagar-tudo\" do protótipo: Apagar todas as conversas"
+  },
+  {
+   "id": "historico-conversas-vazia",
+   "tela": "HistoricoConversas",
+   "estado": "vazia",
+   "rfs": [
+    "RF-IA-CONVERSA-009"
+   ],
+   "criterios": [
+    "RF-IA-CONVERSA-009:C06"
+   ],
+   "descricao": "Nenhuma conversa guardada",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/conversations",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas, estado \"vazia\" do protótipo: Nenhuma conversa guardada"
+  },
+  {
+   "id": "acoes-do-assistente-lista",
+   "tela": "AcoesDoAssistente",
+   "estado": "lista",
+   "rfs": [
+    "RF-IA-LIMITES-013"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-013:C01",
+    "RF-IA-LIMITES-013:C02",
+    "RF-IA-LIMITES-013:C03",
+    "RF-IA-LIMITES-013:C05",
+    "RF-IA-LIMITES-013:C07"
+   ],
+   "descricao": "Ações em nome do Guilherme e sobre a Lia",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/actions",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Ações do assistente, estado \"lista\" do protótipo: Ações em nome do Guilherme e sobre a Lia"
+  },
+  {
+   "id": "acoes-do-assistente-membro",
+   "tela": "AcoesDoAssistente",
+   "estado": "membro",
+   "rfs": [
+    "RF-IA-LIMITES-013"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-013:C04"
+   ],
+   "descricao": "Ações em nome da Marina",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/actions",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Ações do assistente, estado \"membro\" do protótipo: Ações em nome da Marina"
+  },
+  {
+   "id": "acoes-do-assistente-vazia",
+   "tela": "AcoesDoAssistente",
+   "estado": "vazia",
+   "rfs": [
+    "RF-IA-LIMITES-013"
+   ],
+   "criterios": [
+    "RF-IA-LIMITES-013:C06"
+   ],
+   "descricao": "Nenhuma ação",
+   "plataformas": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "web": {
+    "rota": "assistant/actions",
+    "tamanhos": [
+     "compact",
+     "medium",
+     "expanded",
+     "large"
+    ]
+   },
+   "como_chegar": "Assistente → Conversas → Ações do assistente, estado \"vazia\" do protótipo: Nenhuma ação"
+  }
+ ]
+}

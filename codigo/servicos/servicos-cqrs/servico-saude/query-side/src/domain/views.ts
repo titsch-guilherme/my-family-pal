@@ -299,7 +299,7 @@ export interface NextWorkout {
 /**
  * Next workout of the active plan (RN-SAU-TREINO-005, -010). Cycle: the first workout position after the last one
  * done, wrapping; the rest days in between are suggested before it. Weekly: the next day with a workout from today on,
- * on the client's local calendar (B4, DEC-081): today included while its time, if any, has not passed and the member
+ * on the client's local calendar (B4, DEC-120): today included while its time, if any, has not passed and the member
  * has not completed that workout today (B9).
  */
 export const nextWorkout = (plan: Plan, local: LocalNow, doneToday: ReadonlySet<string> = new Set()): NextWorkout | null => {

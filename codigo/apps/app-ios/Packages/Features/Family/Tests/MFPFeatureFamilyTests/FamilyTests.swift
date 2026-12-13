@@ -3,6 +3,7 @@ import Foundation
 import MFPTesting
 import Testing
 @testable import MFPFeatureFamily
+import MFPFeatureFamilyFakes
 
 /// Mesma família semente do web-app e do Android.
 @MainActor
@@ -148,7 +149,7 @@ struct World {
         #expect(created.kind == .dependent && created.status == .active)
     }
 
-    @Test("[RF-IDF-MEMBRO-002] C02 membro adulto também é responsável e gerencia o dependente (DIV-015)")
+    @Test("[RF-IDF-MEMBRO-002] C02 an adult member is also a guardian and manages the dependent (DIV-015)")
     func memberManagesDependent() async {
         let w = World("u-marina")
         let model = await w.loaded("m-lia")

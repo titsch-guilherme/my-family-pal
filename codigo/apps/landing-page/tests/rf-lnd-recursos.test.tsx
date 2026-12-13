@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Página de recursos (RF-LND-RECURSOS-001..006).
+// Features page (RF-LND-RECURSOS-001..006).
 import { cleanup, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { FEATURES } from '../src/modules/marketing/domain/features.ts';

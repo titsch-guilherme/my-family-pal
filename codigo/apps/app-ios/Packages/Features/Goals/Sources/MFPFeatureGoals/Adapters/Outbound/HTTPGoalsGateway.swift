@@ -75,7 +75,7 @@ struct ReachedGoalsResult: Codable, Sendable { let reachedGoalIds: [String] }
 struct CreateGoalResult: Codable, Sendable { let goalId: String; let initialEntryId: String?; let status: String? }
 struct RecordAssessmentResult: Codable, Sendable {
     let entryIds: [String]; let estimatedBodyFatPercent: Double?; let reachedGoalIds: [String]?
-    /// Health profile fields the estimate lacked (DEC-082): `sex`, `birthDate`.
+    /// Health profile fields the estimate lacked (DEC-121): `sex`, `birthDate`.
     let missingProfile: [String]?
 }
 
@@ -115,7 +115,7 @@ public actor HTTPGoalsGateway: GoalsGateway {
     private let encoder = JSONEncoder()
     private let now: @Sendable () -> Date
 
-    /// `timeZone`: the device zone sent in `X-Time-Zone` on every health call (DEC-081), whatever chain the client has.
+    /// `timeZone`: the device zone sent in `X-Time-Zone` on every health call (DEC-120), whatever chain the client has.
     public init(client: APIClient, now: @escaping @Sendable () -> Date = { Date() },
                 timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
         self.client = client.adding([TimeZoneMiddleware(timeZone: timeZone)])

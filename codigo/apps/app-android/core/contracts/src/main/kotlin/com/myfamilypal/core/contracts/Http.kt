@@ -8,7 +8,7 @@ object MfpHeaders {
     const val CORRELATION_ID = "X-Correlation-Id"
     const val TRACEPARENT = "traceparent"
 
-    /** IANA time zone of the device (e.g. `America/Sao_Paulo`) on every `/api/health` call: "today", the weekday and the local time of the plan (DEC-081). */
+    /** IANA time zone of the device (e.g. `America/Sao_Paulo`) on every `/api/health` call: "today", the weekday and the local time of the plan (DEC-120). */
     const val TIME_ZONE = "X-Time-Zone"
 }
 
@@ -32,7 +32,7 @@ object ApiPaths {
     /** Commands são sempre `POST .../commands/<Nome>`; usado para decidir o `Idempotency-Key`. */
     fun isCommandPath(path: String): Boolean = "/commands/" in path
 
-    /** Calls to the health service carry the device time zone ([MfpHeaders.TIME_ZONE], DEC-081). */
+    /** Calls to the health service carry the device time zone ([MfpHeaders.TIME_ZONE], DEC-120). */
     fun isHealthPath(path: String): Boolean = path.startsWith("/api/${ServiceSlug.Health.slug}/")
 }
 
@@ -46,6 +46,8 @@ data class ProblemDetails(
     val instance: String? = null,
     val code: String? = null,
     val correlationId: String? = null,
+    /** W3C trace of the failed request: the code support asks for (padroes-obrigatorios §2). */
+    val traceId: String? = null,
     val errors: List<ProblemFieldError> = emptyList(),
 )
 

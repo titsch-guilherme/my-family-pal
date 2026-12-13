@@ -5,7 +5,7 @@ import com.myfamilypal.feature.workouts.adapters.inbound.Load
 import com.myfamilypal.feature.workouts.adapters.inbound.PlanOverlay
 import com.myfamilypal.feature.workouts.adapters.inbound.PlanUi
 import com.myfamilypal.feature.workouts.adapters.inbound.WorkoutsPlanViewModel
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.LEGS1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.LEGS1
 import com.myfamilypal.feature.workouts.domain.SetTarget
 import com.myfamilypal.feature.workouts.domain.TargetSummary
 import com.myfamilypal.feature.workouts.domain.Workouts

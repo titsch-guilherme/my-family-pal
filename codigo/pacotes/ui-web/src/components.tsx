@@ -1,5 +1,5 @@
-// Componentes React finos sobre as classes `mfp-*` de 05-design/design-system/componentes/mfp-components.css.
-// Contrato visual e de acessibilidade: README de cada componente em 05-design/design-system/componentes/<etapa>/<Nome>/ (só implementar os de 3-aprovado).
+// Thin React components over the `mfp-*` classes of 05-design/design-system/componentes/mfp-components.css.
+// Visual and accessibility contract: README of each component in 05-design/design-system/componentes/<etapa>/<Nome>/ (only implement the ones in 3-aprovado).
 
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 
@@ -12,7 +12,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   readonly variant?: ButtonVariant;
   readonly size?: ButtonSize;
   readonly block?: boolean;
-  /** Ação em andamento: `aria-busy`, indicador no lugar do ícone e bloqueia cliques repetidos. */
+  /** Action in progress: `aria-busy`, indicator in place of the icon, and blocks repeated clicks. */
   readonly busy?: boolean;
   readonly icon?: ReactNode;
 }
@@ -39,7 +39,7 @@ export function Button({ variant = 'primary', size = 'md', block, busy, icon, cl
   );
 }
 
-/** "G" colorido do Google (regras de marca do botão de login: logotipo oficial sobre fundo neutro). */
+/** Colored Google "G" (brand rules of the login button: official logo on a neutral background). */
 function GoogleLogo() {
   return (
     <svg className="mfp-button__google-logo" viewBox="0 0 48 48" aria-hidden="true">
@@ -58,20 +58,20 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   readonly overline?: ReactNode;
   readonly title?: ReactNode;
   readonly actions?: ReactNode;
-  /** Elemento raiz (padrão `section`; use `article` para itens de lista). */
+  /** Root element (default `section`; use `article` for list items). */
   readonly as?: 'section' | 'article' | 'div';
-  /** Título em Fraunces (`mfp-card__title--display`), para cartões de destaque. */
+  /** Title in Fraunces (`mfp-card__title--display`), for highlight cards. */
   readonly displayTitle?: boolean;
-  /** Cabeçalho com avatar/ícone ao lado do título (`mfp-card__header`). */
+  /** Header with avatar/icon next to the title (`mfp-card__header`). */
   readonly leading?: ReactNode;
   /**
-   * Cartão inteiro clicável (`mfp-card--interactive`). Prefira um único link dentro do cartão; use isto só quando o
-   * cartão todo leva a um destino e não há outras ações dentro dele.
+   * Whole card clickable (`mfp-card--interactive`). Prefer a single link inside the card; use this only when the
+   * whole card leads to one destination and there are no other actions inside it.
    */
   readonly interactive?: boolean;
-  /** Texto de apoio do cartão (`mfp-card__body`: body-sm, cor secundária). Conteúdo rico vai em `children`, direto no cartão. */
+  /** Supporting text of the card (`mfp-card__body`: body-sm, secondary color). Rich content goes in `children`, straight in the card. */
   readonly body?: ReactNode;
-  /** Nível do título (`h2` nas telas, como os protótipos; `h3` dentro de seções). */
+  /** Title level (`h2` on screens, as in the prototypes; `h3` inside sections). */
   readonly titleAs?: 'h2' | 'h3';
 }
 
@@ -100,7 +100,7 @@ export type EmptyStateTone = 'alimentacao' | 'saude' | 'assistente' | 'success' 
 export interface EmptyStateProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   readonly title: ReactNode;
   readonly body?: ReactNode;
-  /** Ícone/ilustração decorativa (SVG). */
+  /** Decorative icon/illustration (SVG). */
   readonly illustration?: ReactNode;
   readonly tone?: EmptyStateTone;
   readonly actions?: ReactNode;

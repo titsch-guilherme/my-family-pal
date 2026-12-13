@@ -50,6 +50,28 @@ class MfpHttpClientTest {
         )
 
     @Test
+    fun `cada requisicao informa o trace-id do traceparent enviado (last_trace_id, ADR-0012)`() = runTest {
+        val captured = mutableListOf<HttpRequestData>()
+        val traces = mutableListOf<String>()
+        val api = ApiClient(
+            MfpHttpClient.create(
+                config,
+                FakeSessionProvider(),
+                MockEngine { request ->
+                    captured += request
+                    respond("""{"members":[]}""", HttpStatusCode.OK, json)
+                },
+                traceObserver = { traces += it },
+            ),
+        )
+
+        api.query<ListFamilyMembersResponse>(FamilyContracts.listFamilyMembersPath)
+
+        val sent = captured.single().headers[MfpHeaders.TRACEPARENT].orEmpty()
+        assertEquals(listOf(sent.substring(3, 35)), traces)
+    }
+
+    @Test
     fun `query envia Authorization, correlacao e traceparent mas nao Idempotency-Key`() = runTest {
         val captured = mutableListOf<HttpRequestData>()
         val api = apiClient(captured) { Triple("""{"members":[]}""", HttpStatusCode.OK, json) }

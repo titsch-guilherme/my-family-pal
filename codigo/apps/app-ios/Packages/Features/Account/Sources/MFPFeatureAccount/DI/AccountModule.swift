@@ -21,12 +21,6 @@ public final class AccountModule {
         self.init(gateway: HTTPAccountGateway(client: client), session: session, environment: environment)
     }
 
-    /// Conta em memória, igual à semente do módulo família (dev sem serviço). `persona` (testes E2E, ADR-0044):
-    /// `admin` (padrão) ou `nova` (conta sem termos aceitos e sem família).
-    public static func fake(session: any SessionProvider, environment: AppEnvironment, persona: String = "admin") -> AccountModule {
-        AccountModule(gateway: persona == "nova" ? FakeAccountGateway(context: nil) : FakeAccountGateway(), session: session, environment: environment)
-    }
-
     public func makeIntroView(navigator: any Navigator) -> some View { IntroView(model: IntroModel(session: session), legal: legal, navigator: navigator) }
     public func makeStartView(navigator: any Navigator) -> some View { AccountStartView(model: AccountStartModel(useCases: useCases), navigator: navigator) }
     public func makeTermsView(navigator: any Navigator) -> some View { TermsView(model: TermsModel(useCases: useCases, session: session), legal: legal, navigator: navigator) }

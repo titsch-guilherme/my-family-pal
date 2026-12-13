@@ -6,6 +6,7 @@ import SwiftUI
 import Testing
 import UIKit
 @testable import MFPFeatureGoals
+@testable import MFPFeatureGoalsFakes
 
 /// Testes de captura nativos de Objetivos, Progresso (Medidas) e Avaliação corporal no iOS (ADR-0044): cada estado do
 /// `roteiro-de-captura.json` (plataforma `ios`) com o serviço em memória semeado como os protótipos (Guilherme, Marina e

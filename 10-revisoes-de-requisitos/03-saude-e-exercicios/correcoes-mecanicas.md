@@ -12,4 +12,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 
 | Data | Item | Divergência | Regra que já decidia | O que mudou | Hash |
 |---|---|---|---|---|---|
-| 2026-12-13 | Artefato ART-TEXTOS | DIV-083 | DEC-083: mudanças do catálogo e dos dados de exemplo já decididas (PR 62, r07 do 02 e DEC-061, RN-SAU-PROGRESSO-010, r13 do 03) | Catálogo com chaves do 01 da main, assessment.errorUnder18 e sem assessment.age/ageUnit; dados de exemplo do 02 da r07 | `0c97799e` → `f9dafa35` |
+| 2026-12-13 | Artefato ART-TEXTOS | DIV-083 | DEC-122: mudanças do catálogo e dos dados de exemplo já decididas (PR 62, r07 do 02 e DEC-061, RN-SAU-PROGRESSO-010, r13 do 03) | Catálogo com chaves do 01 da main, assessment.errorUnder18 e sem assessment.age/ageUnit; dados de exemplo do 02 da r07 | `0c97799e` → `f9dafa35` |

@@ -1,14 +1,18 @@
 // swift-tools-version: 6.2
-// Feature `Family`: depende SÓ de Core. Nunca declare dependência de outra feature.
+// Feature `Family`: depends ONLY on Core. Never declare a dependency on another feature.
 import PackageDescription
 
 let package = Package(
     name: "MFPFeatureFamily",
     platforms: [.iOS(.v26), .macOS(.v26)],
-    products: [.library(name: "MFPFeatureFamily", targets: ["MFPFeatureFamily"])],
+    products: [
+        .library(name: "MFPFeatureFamily", targets: ["MFPFeatureFamily"]),
+        // Código simulado (ADR-0051): só o app MyFamilyPalMock e os testes ligam este produto.
+        .library(name: "MFPFeatureFamilyFakes", targets: ["MFPFeatureFamilyFakes"]),
+    ],
     dependencies: [
         .package(path: "../../Core"),
-        // Só nos testes: capturas de tela nativas da auditoria de desenvolvimento (ADR-0044)
+        // Tests only: native screenshots for the development audit (ADR-0044)
         .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7"),
     ],
     targets: [
@@ -25,10 +29,20 @@ let package = Package(
                 .product(name: "MFPConfig", package: "Core"),
             ]
         ),
+        .target(
+            name: "MFPFeatureFamilyFakes",
+            dependencies: [
+                "MFPFeatureFamily",
+                .product(name: "MFPCommon", package: "Core"),
+                .product(name: "MFPAuth", package: "Core"),
+                .product(name: "MFPConfig", package: "Core"),
+                .product(name: "MFPStorage", package: "Core"),
+            ]
+        ),
         .testTarget(
             name: "MFPFeatureFamilyTests",
             dependencies: [
-                "MFPFeatureFamily",
+                "MFPFeatureFamily", "MFPFeatureFamilyFakes",
                 .product(name: "MFPTesting", package: "Core"),
                 .product(name: "MFPNetworking", package: "Core"),
                 .product(name: "MFPStorage", package: "Core"),

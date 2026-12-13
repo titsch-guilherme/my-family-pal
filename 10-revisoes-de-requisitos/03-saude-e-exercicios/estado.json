@@ -2966,13 +2966,13 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-083: mudanças do catálogo e dos dados de exemplo já decididas (PR 62, r07 do 02 e DEC-061, RN-SAU-PROGRESSO-010, r13 do 03)",
+          "regra": "DEC-122: mudanças do catálogo e dos dados de exemplo já decididas (PR 62, r07 do 02 e DEC-061, RN-SAU-PROGRESSO-010, r13 do 03)",
           "divergencias": [
             "DIV-083"
           ],
           "hash": "f9dafa35dbb888d1",
           "hash_anterior": "0c97799e2984b3e7",
-          "feedback": "correção mecânica (DEC-083: mudanças do catálogo e dos dados de exemplo já decididas (PR 62, r07 do 02 e DEC-061, RN-SAU-PROGRESSO-010, r13 do 03)); DIV-083"
+          "feedback": "correção mecânica (DEC-122: mudanças do catálogo e dos dados de exemplo já decididas (PR 62, r07 do 02 e DEC-061, RN-SAU-PROGRESSO-010, r13 do 03)); DIV-083"
         }
       ],
       "decisao": "aprovado",

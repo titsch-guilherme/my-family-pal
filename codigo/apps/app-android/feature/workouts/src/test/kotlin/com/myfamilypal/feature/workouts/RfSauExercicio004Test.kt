@@ -1,11 +1,11 @@
 package com.myfamilypal.feature.workouts
 
 import com.myfamilypal.core.common.MfpError
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.INVERTED_ROW
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.LEGS1
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULL1
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULLOVER
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.INVERTED_ROW
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.LEGS1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULLOVER
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
 import com.myfamilypal.feature.workouts.application.ExerciseUseCases
 import com.myfamilypal.feature.workouts.domain.ExerciseDraft
 import kotlinx.coroutines.test.runTest

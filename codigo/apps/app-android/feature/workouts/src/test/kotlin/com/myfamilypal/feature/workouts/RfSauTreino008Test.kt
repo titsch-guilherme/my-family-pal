@@ -1,8 +1,8 @@
 package com.myfamilypal.feature.workouts
 
 import com.myfamilypal.core.common.MfpError
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.MARINA
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.THEO
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.MARINA
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.THEO
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -20,8 +20,18 @@ class RfSauTreino008Test {
         assertTrue(world.workouts.overview(THEO).ok().member.dependent)
     }
 
+    /** DIV-015 (RN-IDF-MEMBRO-004): every active adult guards the family's dependents, admin or not. */
     @Test
-    fun `(RF-SAU-TREINO-008) C02 Nao responsavel`() = runTest {
+    fun `(RF-SAU-TREINO-008) C02 Membro adulto tambem e responsavel`() = runTest {
+        val world = HealthWorld().signInAs(MARINA)
+        val w = world.workouts.create(THEO, "Corpo todo C", listOf("push-up")).ok()
+        assertEquals(THEO, w.memberId, "Marina, an adult member without the admin role, creates Theo's workout")
+        assertTrue(world.workouts.overview(null).ok().members.any { it.id == THEO }, "chip for Theo")
+    }
+
+    /** Whoever the server does not mark as Theo's guardian (another dependent with a linked account) does not reach him. */
+    @Test
+    fun `(RF-SAU-TREINO-008) C03 Quem nao e responsavel`() = runTest {
         val world = HealthWorld().signInAs(MARINA)
         world.store.members.replaceAll { if (it.id == THEO) it.copy(guardedByViewer = false) else it }
         assertIs<MfpError.Forbidden>(world.workouts.overview(THEO).failed())

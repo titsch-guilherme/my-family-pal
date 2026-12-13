@@ -25,7 +25,7 @@ import com.myfamilypal.feature.family.adapters.inbound.InviteRoute
 import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel
 import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
-import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
+import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
 import com.myfamilypal.feature.family.domain.MemberRole
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -130,7 +130,7 @@ class FamilyScreenContentTest {
     }
 
     @Test
-    fun `(RF-IDF-MEMBRO-001) C03 papel Membro adiciona só dependente (DIV-015)`() {
+    fun `(RF-IDF-MEMBRO-001) C03 the Member role adds only dependents (DIV-015)`() {
         familyAsMember()
         absent("Adicionar membro")
         exists("Adicionar dependente")
@@ -139,7 +139,7 @@ class FamilyScreenContentTest {
     }
 
     @Test
-    fun `(RF-IDF-CONVITE-001) membro adiciona dependente sem a caixa "É dependente" (DIV-015)`() {
+    fun `(RF-IDF-CONVITE-001) a member adds a dependent without the "É dependente" checkbox (DIV-015)`() {
         val w = World("u-marina")
         show { AddMemberRoute(AddMemberViewModel(w.useCases, testConfig)) }
         compose.waitForIdle()
@@ -150,7 +150,7 @@ class FamilyScreenContentTest {
     }
 
     @Test
-    fun `(RF-IDF-CONVITE-001) C06 a tela Família do papel Membro não convida adultos`() {
+    fun `(RF-IDF-CONVITE-001) C06 the Family screen of the Member role does not invite adults`() {
         familyAsMember()
         absent("Adicionar membro")
         absent("Convidar", substring = true)

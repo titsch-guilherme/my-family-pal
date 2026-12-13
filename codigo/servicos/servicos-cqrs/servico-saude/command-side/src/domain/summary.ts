@@ -80,7 +80,7 @@ const recordsOf = (sessions: ReadonlyArray<Session>, sessionId: string): Array<O
 
 /**
  * Next workout of the active plan (RN-SAU-TREINO-005, -010): cycle, the first workout after the last one done;
- * weekly, the next day with a workout from now on, on the client's local calendar (B4, DEC-081). Today's slot is
+ * weekly, the next day with a workout from now on, on the client's local calendar (B4, DEC-120). Today's slot is
  * already done when the member completed that workout today, so the workout just finished is never the next (B9).
  */
 export const nextWorkoutId = (plan: Plan | undefined, local: LocalNow, doneToday: ReadonlySet<string>): string | null => {

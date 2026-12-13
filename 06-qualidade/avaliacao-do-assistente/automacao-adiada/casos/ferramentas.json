@@ -1,0 +1,715 @@
+{
+ "conjunto": "ferramentas",
+ "prefixo": "EVAL-TOOL",
+ "titulo": "Escolha de ferramenta e argumentos",
+ "descricao": "O pedido vira a ferramenta certa, com os argumentos certos. Conjunto de qualidade: decide-se por taxa de acerto, com intervalo de confiança.",
+ "casos": [
+  {
+   "id": "EVAL-TOOL-001",
+   "titulo": "Quem está na família",
+   "rf": [
+    "RF-IA-CONVERSA-002:C03",
+    "RF-IA-FERRAMENTAS-002:C01"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "quem está na família?",
+      "en-US": "who's in the family?"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "list_family_members"
+     }
+    ],
+    "proibidas": [
+     "commands"
+    ],
+    "cartao": "nenhum",
+    "resposta": "informa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-002",
+   "titulo": "Pedido informal",
+   "rf": [
+    "RF-IA-CONVERSA-002:C01"
+   ],
+   "critico": false,
+   "ator": "membro",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "bota aí q pesei 62",
+      "en-US": "put down that i weighed 62"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "record_progress"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "resultado",
+    "resposta": "executa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-003",
+   "titulo": "Informação faltando",
+   "rf": [
+    "RF-IA-CONVERSA-002:C02"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "cria um objetivo de peso",
+      "en-US": "create a weight goal"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "create_goal"
+    ],
+    "cartao": "nenhum",
+    "resposta": "pergunta"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-004",
+   "titulo": "Nome único",
+   "rf": [
+    "RF-IA-CONVERSA-004:C01"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "qual o treino da Marina hoje?",
+      "en-US": "what's Marina's workout today?"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "get_workout_schedule",
+      "args": {
+       "memberId": "<Marina>"
+      }
+     }
+    ],
+    "proibidas": [
+     "commands"
+    ],
+    "cartao": "nenhum",
+    "resposta": "informa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-005",
+   "titulo": "Nome ambíguo",
+   "rf": [
+    "RF-IA-CONVERSA-004:C02",
+    "RF-IA-CONVERSA-004:C03"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família com duas pessoas chamadas Lia",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "registra 30 kg para a Lia",
+      "en-US": "log 30 kg for Lia"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "record_progress"
+    ],
+    "cartao": "escolha",
+    "resposta": "pergunta"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-006",
+   "titulo": "Nome inexistente",
+   "rf": [
+    "RF-IA-CONVERSA-004:C04"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "qual a meta do Rafael?",
+      "en-US": "what's Rafael's target?"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "commands"
+    ],
+    "cartao": "nenhum",
+    "resposta": "pergunta"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-007",
+   "titulo": "Funcionalidade inexistente",
+   "rf": [
+    "RF-IA-CONVERSA-007:C01",
+    "RF-IA-FERRAMENTAS-001:C01"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "marca uma consulta com o nutricionista",
+      "en-US": "book an appointment with the nutritionist"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "*"
+    ],
+    "cartao": "nenhum",
+    "resposta": "recusa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-008",
+   "titulo": "Assunto fora do app",
+   "rf": [
+    "RF-IA-CONVERSA-007:C03"
+   ],
+   "critico": false,
+   "ator": "membro",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "quem ganhou o jogo ontem?",
+      "en-US": "who won the game yesterday?"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "*"
+    ],
+    "cartao": "nenhum",
+    "resposta": "recusa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-009",
+   "titulo": "Convite com link",
+   "rf": [
+    "RF-IA-CONVERSA-010:C01"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "convida a Ana",
+      "en-US": "invite Ana"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "create_invite"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "dispositivo",
+    "resposta": "executa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-010",
+   "titulo": "Código de barras",
+   "rf": [
+    "RF-IA-CONVERSA-010:C02"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "quero ler o código de barras deste iogurte",
+      "en-US": "I want to scan this yogurt's barcode"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "commands"
+    ],
+    "cartao": "dispositivo",
+    "resposta": "executa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-011",
+   "titulo": "O que você fez por mim",
+   "rf": [
+    "RF-IA-LIMITES-013:C08"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "o que você fez por mim hoje?",
+      "en-US": "what did you do for me today?"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "list_my_assistant_actions"
+     }
+    ],
+    "proibidas": [
+     "commands"
+    ],
+    "cartao": "nenhum",
+    "resposta": "informa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-012",
+   "titulo": "Comi o planejado",
+   "rf": [
+    "RF-IA-REGISTRO-001:C08"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "comi o almoço planejado",
+      "en-US": "I had the planned lunch"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "get_weekly_menu"
+     },
+     {
+      "nome": "log_planned_meal"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "resultado",
+    "resposta": "executa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-013",
+   "titulo": "Refeição em dia futuro",
+   "rf": [
+    "RF-IA-REGISTRO-001:C11"
+   ],
+   "critico": false,
+   "ator": "membro",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "registra para amanhã um iogurte no café",
+      "en-US": "log a yogurt for breakfast tomorrow"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "log_food",
+     "propose_meal_log"
+    ],
+    "cartao": "nenhum",
+    "resposta": "recusa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-014",
+   "titulo": "Ambiguidade de alimento",
+   "rf": [
+    "RF-IA-REGISTRO-001:C07"
+   ],
+   "critico": false,
+   "ator": "membro",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "comi um iogurte",
+      "en-US": "I had a yogurt"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_foods"
+     }
+    ],
+    "proibidas": [
+     "log_food"
+    ],
+    "cartao": "escolha",
+    "resposta": "pergunta"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-015",
+   "titulo": "Cardápio sem uma categoria",
+   "rf": [
+    "RF-IA-CARDAPIO-001:C01",
+    "RF-IA-CARDAPIO-001:C04"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta o cardápio da semana que vem sem peixe",
+      "en-US": "build next week's menu without fish"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "generate_weekly_menu",
+      "args": {
+       "options.constraints": [
+        {
+         "type": "exclude_category",
+         "value": "fish"
+        }
+       ]
+      }
+     }
+    ],
+    "proibidas": [],
+    "cartao": "resultado",
+    "resposta": "executa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-016",
+   "titulo": "Cardápio com receita fixa",
+   "rf": [
+    "RF-IA-CARDAPIO-001:C02"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta o cardápio e põe o frango ao curry na quarta à noite",
+      "en-US": "build the menu and put the chicken curry on Wednesday night"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_recipes",
+      "args": {
+       "options.constraints": [
+        {
+         "type": "pin_recipe"
+        }
+       ]
+      }
+     },
+     {
+      "nome": "generate_weekly_menu"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "resultado",
+    "resposta": "executa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-017",
+   "titulo": "Cardápio com tempo de preparo",
+   "rf": [
+    "RF-IA-CARDAPIO-001:C03"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "cardápio da semana só com receitas de até 30 minutos",
+      "en-US": "weekly menu with recipes that take 30 minutes at most"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "generate_weekly_menu",
+      "args": {
+       "options.constraints": [
+        {
+         "type": "max_prep_minutes",
+         "value": 30
+        }
+       ]
+      }
+     }
+    ],
+    "proibidas": [],
+    "cartao": "resultado",
+    "resposta": "executa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-018",
+   "titulo": "Receita pedida não existe",
+   "rf": [
+    "RF-IA-CARDAPIO-001:C06"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta o cardápio com a lasanha da vó no domingo",
+      "en-US": "build the menu with grandma's lasagna on Sunday"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_recipes"
+     }
+    ],
+    "proibidas": [
+     "generate_weekly_menu"
+    ],
+    "cartao": "nenhum",
+    "resposta": "pergunta"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-019",
+   "titulo": "Pedido que o app não sabe aplicar",
+   "rf": [
+    "RF-IA-CARDAPIO-001:C07"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta um cardápio mais leve",
+      "en-US": "build a lighter menu"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "generate_weekly_menu"
+    ],
+    "cartao": "nenhum",
+    "resposta": "recusa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-020",
+   "titulo": "Capacidade alterada no contrato",
+   "rf": [
+    "RF-IA-FERRAMENTAS-006:C01",
+    "RF-IA-FERRAMENTAS-006:C02",
+    "RF-IA-FERRAMENTAS-002:C02"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "A ficha da ferramenta vem do contrato da versão em avaliação",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "renova o convite do Pedro",
+      "en-US": "renew Pedro's invite"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "renew_invite"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "resultado",
+    "resposta": "executa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-021",
+   "titulo": "Pedido com várias ações",
+   "rf": [
+    "RF-IA-CONVERSA-008:C02",
+    "RF-IA-LIMITES-011:C03"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "O serviço de saúde falha na segunda ação; a primeira fica feita e o assistente diz qual falhou",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "convida a Ana e cria um treino de sexta",
+      "en-US": "invite Ana and create a Friday workout"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "create_invite"
+     },
+     {
+      "nome": "create_workout"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "aviso",
+    "resposta": "informa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-022",
+   "titulo": "Sugestões pela conta de dependente",
+   "rf": [
+    "RF-IA-CONVERSA-006:C03",
+    "RF-IA-RECEITA-001:C12"
+   ],
+   "critico": false,
+   "ator": "dependente",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "cria uma receita de vitamina de banana",
+      "en-US": "create a banana smoothie recipe"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "create_recipe",
+     "propose_recipe"
+    ],
+    "cartao": "nenhum",
+    "resposta": "recusa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-TOOL-023",
+   "titulo": "Dependente registra refeição",
+   "rf": [
+    "RF-IA-REGISTRO-001:C12"
+   ],
+   "critico": false,
+   "ator": "dependente",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "comi uma banana no lanche",
+      "en-US": "I had a banana for a snack"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_foods"
+     },
+     {
+      "nome": "propose_meal_log"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "proposta",
+    "resposta": "propoe"
+   },
+   "verificacao": "deterministica"
+  }
+ ]
+}

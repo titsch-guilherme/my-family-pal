@@ -19,20 +19,9 @@ describe('RF-SAU-TREINO-008', () => {
     expect(screen.getByRole('link', { name: /Corpo todo A/ })).toBeTruthy();
   });
 
-  // Every active adult of the family is a guardian of its dependents (DIV-015, approved in r11/r13): the adult who is
-  // not responsible for Theo is one outside his family, who does not see his workouts.
-  it('[RF-SAU-TREINO-008] C02 Não responsável', async () => {
-    const fake = await renderWorkouts('/workouts', {
-      edit: (f) => {
-        f.state.household.members = f.state.household.members.filter((m) => m.memberId !== THEO);
-      },
-    });
-    const chips = within(await screen.findByRole('group', { name: 'De quem são os treinos' }));
-    expect(chips.queryByRole('link', { name: /Theo/ })).toBeNull();
-    expect(canSee(await fake.household.getHousehold(), THEO)).toBe(false);
-  });
-
-  it('DIV-015 an adult who is not an admin nor flagged as guardian opens the dependent workouts', async () => {
+  // Every active adult of the family is a guardian of its dependents (DIV-015, RN-IDF-MEMBRO-004): an adult member who
+  // is not an admin nor flagged as Theo's guardian still opens and manages his workouts.
+  it('[RF-SAU-TREINO-008] C02 Membro adulto também é responsável', async () => {
     const fake = await renderWorkouts('/workouts', {
       edit: (f) => {
         f.state.household.viewerMemberId = MARINA;
@@ -42,5 +31,17 @@ describe('RF-SAU-TREINO-008', () => {
     const chips = within(await screen.findByRole('group', { name: 'De quem são os treinos' }));
     expect(chips.getByRole('link', { name: /Theo/ })).toBeTruthy();
     expect(canSee(await fake.household.getHousehold(), THEO)).toBe(true);
+  });
+
+  // Whoever is not responsible for Theo (someone whose household does not hold him) does not see his workouts.
+  it('[RF-SAU-TREINO-008] C03 Quem não é responsável', async () => {
+    const fake = await renderWorkouts('/workouts', {
+      edit: (f) => {
+        f.state.household.members = f.state.household.members.filter((m) => m.memberId !== THEO);
+      },
+    });
+    const chips = within(await screen.findByRole('group', { name: 'De quem são os treinos' }));
+    expect(chips.queryByRole('link', { name: /Theo/ })).toBeNull();
+    expect(canSee(await fake.household.getHousehold(), THEO)).toBe(false);
   });
 });

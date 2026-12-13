@@ -9,7 +9,7 @@ import com.myfamilypal.feature.workouts.adapters.inbound.LibraryUi
 import com.myfamilypal.feature.workouts.adapters.inbound.Load
 import com.myfamilypal.feature.workouts.adapters.inbound.MuscleChip
 import com.myfamilypal.feature.workouts.adapters.outbound.ExerciseCatalogSource
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore
 import com.myfamilypal.feature.workouts.domain.Equipment
 import com.myfamilypal.feature.workouts.domain.ExerciseOrigin
 import com.myfamilypal.feature.workouts.domain.ExerciseQuery

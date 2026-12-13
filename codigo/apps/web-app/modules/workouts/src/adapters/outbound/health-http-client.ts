@@ -1,4 +1,4 @@
-// Every call to the health service (`/api/health`) carries `X-Time-Zone` with the device's IANA time zone (DEC-081);
+// Every call to the health service (`/api/health`) carries `X-Time-Zone` with the device's IANA time zone (DEC-120);
 // calls to other services go out unchanged.
 
 import type { HttpClient, HttpRequest } from '@mfp/web-networking';

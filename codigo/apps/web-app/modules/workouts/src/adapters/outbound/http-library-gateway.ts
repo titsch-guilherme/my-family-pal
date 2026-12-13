@@ -14,7 +14,7 @@ const params = (o: Record<string, unknown>): Record<string, string> =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '').map(([k, v]) => [k, String(v)]));
 
 export function createHttpLibraryGateway(client: HttpClient, household: HttpHousehold): LibraryGateway {
-  // X-Time-Zone on every health call (DEC-081): "today", the weekday and the plan's local time are the device's.
+  // X-Time-Zone on every health call (DEC-120): "today", the weekday and the plan's local time are the device's.
   const http = withTimeZone(client);
   const get = async <T>(name: string, p: Record<string, unknown>, call?: Call) =>
     query<T>(http, { service: 'health', name, params: params({ familyId: await household.familyId(call), ...p }), ...(call?.signal ? { signal: call.signal } : {}) });

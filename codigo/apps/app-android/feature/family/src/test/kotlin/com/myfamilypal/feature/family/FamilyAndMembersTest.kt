@@ -205,7 +205,7 @@ class FamilyAndMembersTest {
     }
 
     @Test
-    fun `(RF-IDF-MEMBRO-002) C02 membro adulto também é responsável e gerencia o dependente (DIV-015)`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-MEMBRO-002) C02 an adult member is also a guardian and manages the dependent (DIV-015)`() = runTest(main.dispatcher) {
         val w = World("u-marina")
         val vm = MemberViewModel(w.useCases, w.session, w.data)
         vm.load("m-lia1")
@@ -219,7 +219,7 @@ class FamilyAndMembersTest {
     }
 
     @Test
-    fun `(RF-IDF-MEMBRO-001) membro adulto adiciona dependente só com o nome (DIV-015)`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-MEMBRO-001) an adult member adds a dependent with only the name (DIV-015)`() = runTest(main.dispatcher) {
         val w = World("u-marina")
         val vm = AddMemberViewModel(w.useCases, testConfig)
         val effects = effectsOf(vm)

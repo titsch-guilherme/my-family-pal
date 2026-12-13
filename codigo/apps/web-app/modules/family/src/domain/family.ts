@@ -55,8 +55,8 @@ export interface PendingInvite {
 }
 
 /**
- * Convites que falharam e exigem ação do administrador (RF-APP-NAV-006, RN-APP-NAV-007): os expirados, que ele
- * precisa gerar de novo. Quem não é administrador não resolve convite, então não vê selo.
+ * Invites that failed and need the admin's action (RF-APP-NAV-006, RN-APP-NAV-007): the expired ones, which they
+ * have to create again. A non-admin does not handle invites, so they see no badge.
  */
 export const failedInviteCount = (invites: ReadonlyArray<PendingInvite>, isAdmin: boolean): number =>
   isAdmin ? invites.filter((i) => i.state === 'expired').length : 0;

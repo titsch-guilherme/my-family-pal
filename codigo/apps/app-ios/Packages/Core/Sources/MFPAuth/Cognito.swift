@@ -2,9 +2,9 @@ import CryptoKit
 import Foundation
 import Security
 
-/// App client público do Cognito para o app (ADR-0015): managed login direto no Google, Authorization Code + PKCE.
+/// Public Cognito app client for the app (ADR-0015): managed login straight to Google, Authorization Code + PKCE.
 public struct CognitoConfig: Sendable, Equatable {
-    /// Origem do managed login, ex.: `https://mfp-dev-auth.auth.us-east-1.amazoncognito.com`.
+    /// Managed login origin, e.g. `https://mfp-dev-auth.auth.us-east-1.amazoncognito.com`.
     public let domain: URL
     public let clientId: String
     /// `com.myfamilypal.app.dev:/oauth2redirect`.
@@ -21,7 +21,7 @@ public struct CognitoConfig: Sendable, Equatable {
     public var callbackScheme: String { String(redirectURI.prefix { $0 != ":" }) }
 }
 
-/// Tokens da sessão; o refresh token mantém a sessão entre aberturas (RF-IDF-AUTH-006).
+/// Session tokens; the refresh token keeps the session between launches (RF-IDF-AUTH-006).
 public struct Tokens: Sendable, Equatable, Codable {
     public let accessToken: String
     public let idToken: String?
@@ -56,13 +56,13 @@ public struct TokenResponse: Sendable, Equatable {
 
 public struct TokenEndpointUnavailable: Error {}
 
-/// `/oauth2/token` e `/oauth2/revoke`. `token` devolve `nil` quando o Cognito recusa; lança sem rede.
+/// `/oauth2/token` and `/oauth2/revoke`. `token` returns `nil` when Cognito refuses; throws without network.
 public protocol TokenEndpoint: Sendable {
     func token(_ form: [String: String]) async throws -> TokenResponse?
     func revoke(refreshToken: String) async
 }
 
-/// Abre o login no navegador do sistema e devolve a URL de volta; `nil` quando a pessoa cancela.
+/// Opens the login in the system browser and returns the callback URL; `nil` when the person cancels.
 public protocol WebAuthenticator: Sendable {
     func authenticate(url: URL, callbackScheme: String) async throws -> URL?
 }
@@ -82,7 +82,7 @@ enum PKCE {
     }
 }
 
-/// Leitura (sem verificação: quem verifica é a API) das claims do access token.
+/// Reads (without verification: the API verifies) the claims of the access token.
 enum Claims {
     static func of(_ jwt: String) -> [String: Any] {
         let parts = jwt.split(separator: ".")
@@ -113,9 +113,9 @@ enum Claims {
     static func expiry(_ jwt: String) -> Date? { (of(jwt)["exp"] as? NSNumber).map { Date(timeIntervalSince1970: $0.doubleValue) } }
 }
 
-/// Sessão real (ADR-0015): managed login do Cognito com Google via `WebAuthenticator`, tokens no `TokenStore`
-/// (Keychain) e renovados com o refresh token. Conta não convidada em dev (PQ-073) vira `.restricted`; fechar a
-/// folha vira `.cancelled` (RF-IDF-AUTH-007).
+/// Real session (ADR-0015): Cognito managed login with Google through `WebAuthenticator`, tokens in the `TokenStore`
+/// (Keychain) and refreshed with the refresh token. An account not invited in dev (PQ-073) becomes `.restricted`; closing the
+/// sheet becomes `.cancelled` (RF-IDF-AUTH-007).
 public actor CognitoSessionProvider: SessionProvider {
     private let config: CognitoConfig
     private let endpoint: any TokenEndpoint
@@ -240,7 +240,7 @@ public struct HTTPTokenEndpoint: TokenEndpoint {
     }
 }
 
-/// Tokens no Keychain (só neste aparelho, após o primeiro desbloqueio).
+/// Tokens in the Keychain (this device only, after the first unlock).
 public struct KeychainTokenStore: TokenStore {
     private let service: String
     public init(service: String) { self.service = service }

@@ -4134,13 +4134,13 @@
           "revisor": "Guilherme",
           "decisao": "aprovado",
           "classe": "mecanica",
-          "regra": "DEC-083: dados de exemplo do 02 aprovados na r07 do 02 (DEC-061)",
+          "regra": "DEC-122: dados de exemplo do 02 aprovados na r07 do 02 (DEC-061)",
           "divergencias": [
             "DIV-083"
           ],
           "hash": "69e6919910aa7757",
           "hash_anterior": "af9413364c532e67",
-          "feedback": "correção mecânica (DEC-083: dados de exemplo do 02 aprovados na r07 do 02 (DEC-061)); DIV-083"
+          "feedback": "correção mecânica (DEC-122: dados de exemplo do 02 aprovados na r07 do 02 (DEC-061)); DIV-083"
         }
       ],
       "decisao": "aprovado",

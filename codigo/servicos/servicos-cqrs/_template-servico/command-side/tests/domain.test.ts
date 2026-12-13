@@ -10,8 +10,8 @@ const base = {
   now: new Date('2026-12-07T12:00:00.000Z'),
 };
 
-describe('Item (domínio)', () => {
-  it('cria o item na versão 1 e emite ItemCreated com a chave da família', () => {
+describe('Item (domain)', () => {
+  it('creates the item at version 1 and emits ItemCreated with the family key', () => {
     const { item, events } = newItem({ ...base, name: '  Arroz  ' });
     expect(item).toMatchObject({ name: 'Arroz', quantity: 1, version: 1, familyId: 'fam-1' });
     expect(events).toEqual([
@@ -27,9 +27,9 @@ describe('Item (domínio)', () => {
     ]);
   });
 
-  it('rejeita nome vazio ou grande demais e quantidade inválida', () => {
+  it('rejects an empty or too long name and an invalid quantity', () => {
     expect(() => newItem({ ...base, name: '   ' })).toThrow(DomainError);
-    expect(() => newItem({ ...base, name: 'x'.repeat(81) })).toThrow(/1 a 80/);
+    expect(() => newItem({ ...base, name: 'x'.repeat(81) })).toThrow(/1 to 80/);
     expect(() => newItem({ ...base, name: 'a', quantity: 0 })).toThrow(DomainError);
     expect(() => newItem({ ...base, name: 'a', quantity: 1.5 })).toThrow(DomainError);
   });

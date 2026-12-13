@@ -43,7 +43,7 @@ const envelope = ({ actor, ctx, idempotency, request }: CommandContext<unknown>)
   traceparent: ctx.traceparent,
   idempotency,
   locale: localeOf(request.headers['accept-language']),
-  // Client's IANA time zone (DEC-081): default America/Sao_Paulo, 400 `invalid-time-zone` when unknown.
+  // Client's IANA time zone (DEC-120): default America/Sao_Paulo, 400 `invalid-time-zone` when unknown.
   timeZone: timeZoneOf(request.headers['x-time-zone']),
 });
 

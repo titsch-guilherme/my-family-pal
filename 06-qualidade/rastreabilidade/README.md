@@ -28,7 +28,7 @@ Fluxo de uso: ao implementar um RF, **não edite a coluna "Teste" à mão**. Cri
 | Testes da CI (unidade, componente, arquitetura, contrato, build, IaC, docs) | Execução do workflow `ci-<componente>.yml` do PR (job `resultado`, relatórios como artefato do run); histórico do GitHub Actions | Proteção de `main` (check obrigatório) |
 | Testes locais com dispositivo (emulador Android, simulador iOS), tudo que exige Mac/Xcode, acessibilidade manual, dark mode e tablet | **Anexos da seção "Evidências" do PR**, no formato do template da aplicação ([`.github/PULL_REQUEST_TEMPLATE/`](../../.github/PULL_REQUEST_TEMPLATE/)): SHA testado, versões, dispositivos, relatório e capturas | Revisor do PR (Definition of Done; portão G1L de [`estrategia-de-testes`](../estrategia-de-testes/README.md#4-portões-de-qualidade)) |
 | Fluxos transversais no ambiente local ([ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)) | Anexos do PR (perfil, componentes, saída do fluxo) | Revisor do PR |
-| Pós-deploy em `dev` (fumaça, integração, E2E, avaliação do assistente) | Execução do `deploy-dev.yml` do SHA (relatórios no resumo do run) | Portão G2; aprovador de `prod` |
+| Pós-deploy em `dev` (fumaça, integração, E2E) | Execução do `deploy-dev.yml` do SHA (relatórios no resumo do run) | Portão G2; aprovador de `prod` |
 | Release de loja | Anexos do PR de release (versão/build, faixa interna/TestFlight, relatórios) | Responsável, antes da produção nas lojas (G5) |
 
 Os binários de evidência **não** são versionados no repositório (binários, risco de dado pessoal, desatualização; [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#7-evidências-no-pr)). O que é versionado é o **registro de validação** de cada requisito ([`../validacoes/`](../validacoes/README.md)): critérios, testes, execuções com SHA e resumo do resultado, e o link para o run ou PR. A matriz aponta para o registro.
@@ -127,51 +127,97 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 
 ### 1.2 Assistente (`RF-IA-*`)
 
-Telas: o assistente não está no protótipo 1; há só o esboço `05-design/_arquivo/0-prototipo-inicial/Assistente.dc.html` (protótipo inicial) e as diretrizes de [`05-design/conversa-com-assistente`](../../05-design/conversa-com-assistente/README.md). Por isso `n/p` abaixo.
+Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md) (proposto em 2026-12-13) e schemas em [`codigo/contratos/agent`](../../codigo/contratos/agent/README.md). As ferramentas são os contratos dos outros serviços (catálogo de ferramentas, gerado). Telas em rascunho (R1): `Assistente`, `HistoricoConversas`, `AcoesDoAssistente`. Requisitos só de `agente` não têm tela própria. O que depende do modelo é observado em uso, por telemetria ([`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md)), e não entra na coluna Teste.
 
 #### Catálogo de ferramentas (`catalogo-de-ferramentas`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IA-FERRAMENTAS-001 | Cobertura total das funcionalidades | agente | todos os CMD/QRY expostos | RNF-AGENTE-QUAL-001 | ADR-0017, ADR-0018 | — | NI |
-| RF-IA-FERRAMENTAS-002 | Ficha obrigatória de cada ferramenta | agente | — | RNF-MANUT-008 | ADR-0017 | — | NI |
-| RF-IA-FERRAMENTAS-003 | Ferramentas espelham commands e queries | agente | todos os CMD/QRY (coluna "Assistente" do catálogo) | RNF-AGENTE-SEG-005, RNF-MANUT-006 | ADR-0018 | — | NI |
-| RF-IA-FERRAMENTAS-004 | Ferramentas visíveis conforme o papel | agente | `QRY-GetMyContext` | RNF-AGENTE-SEG-004 | ADR-0017 | — | NI |
-| RF-IA-FERRAMENTAS-005 | Membro-alvo nas ferramentas | agente, id-fam | CMD/QRY com `memberId` | RNF-AGENTE-SEG-009 | ADR-0017 | — | NI |
+| RF-IA-FERRAMENTAS-001 | Cobertura total das funcionalidades | agente | todos os contratos expostos (`x-assistant`) | RNF-AGENTE-QUAL-001 | ADR-0017, ADR-0018 | — | NI |
+| RF-IA-FERRAMENTAS-002 | Ficha obrigatória de cada ferramenta | agente | — | RNF-MANUT-008 | ADR-0017, ADR-0018 | — | NI |
+| RF-IA-FERRAMENTAS-003 | Ferramentas espelham commands e queries | agente | todos os contratos expostos (`x-assistant`) | RNF-AGENTE-SEG-005, RNF-MANUT-006 | ADR-0018, ADR-0052, ADR-0054 | — | NI |
+| RF-IA-FERRAMENTAS-004 | Ferramentas visíveis conforme o papel do usuário | agente | QRY-GetMyContext | RNF-AGENTE-SEG-004 | ADR-0017, ADR-0052 | — | NI |
+| RF-IA-FERRAMENTAS-005 | Membro-alvo nas ferramentas | agente, id-fam | QRY-ListFamilyMembers | RNF-AGENTE-SEG-009 | ADR-0017 | — | NI |
 | RF-IA-FERRAMENTAS-006 | Catálogo atualizado junto com a capacidade | doc/CI | — | RNF-MANUT-008 | ADR-0030 | — | NI |
 
 #### Confirmações e limites (`confirmacoes-e-limites`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IA-LIMITES-001 | Agir com as capacidades do usuário | agente, id-fam | token do usuário em todo CMD/QRY | RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-003 | ADR-0017, ADR-0015 | — | NI |
-| RF-IA-LIMITES-002 | Paridade com a interface | agente, apps | todos | RNF-AGENTE-SEG-001 | ADR-0017 | — | NI |
-| RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | id-fam | autorização no serviço | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-004 | ADR-0017 | — | NI |
-| RF-IA-LIMITES-004 | Níveis de confirmação | agente, apps | colunas "Assistente/Confirmação" do catálogo | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
-| RF-IA-LIMITES-005 | Como a confirmação acontece | agente, apps | evento estruturado da UI | RNF-AGENTE-SEG-007 | ADR-0017 | n/p | NI |
-| RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | agente, id-fam | CMD com `guardian` | RNF-AGENTE-SEG-009, RNF-PRIV-003 | ADR-0017 | — | NI |
-| RF-IA-LIMITES-007 | Dados de outro adulto | agente, serviços | QRY de saúde (módulos 02/03) | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | — | NI |
-| RF-IA-LIMITES-008 | Auditoria das ações do assistente | agente | QRY-ListMyAssistantActions (publicada pelo `api-agente`, proposta) | RNF-AGENTE-SEG-011, RNF-AGENTE-OBS-001, RNF-OBS-007 | ADR-0010, ADR-0014 | n/p | NI |
-| RF-IA-LIMITES-009 | Conteúdo não é instrução | agente | — | RNF-AGENTE-SEG-006 | ADR-0017 | — | NI |
-| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | agente, id-fam | QRY-GetMyContext | RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004 | ADR-0015, ADR-0017 | — | NI |
-| RF-IA-LIMITES-011 | Pedidos em lote | agente | vários CMD | RNF-AGENTE-SEG-010, RNF-AGENTE-CUSTOS-001 | ADR-0017 | n/p | NI |
+| RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-003 | ADR-0017, ADR-0015 | R1 Assistente | NI |
+| RF-IA-LIMITES-002 | Paridade com a interface | agente | — | RNF-AGENTE-SEG-001 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | agente, id-fam | — | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-004 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-004 | Níveis de confirmação | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014 | ADR-0017, ADR-0056 | R1 Assistente | NI |
+| RF-IA-LIMITES-005 | Como a confirmação acontece | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014 | ADR-0017, ADR-0056 | R1 Assistente | NI |
+| RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | agente, id-fam | — | RNF-AGENTE-SEG-009, RNF-PRIV-003 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-007 | Dados de outro adulto | agente | — | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-008 | Auditoria das ações do assistente | agente | QRY-ListMyAssistantActions | RNF-AGENTE-SEG-011, RNF-AGENTE-OBS-001, RNF-OBS-007 | ADR-0010, ADR-0014 | — | NI |
+| RF-IA-LIMITES-009 | Conteúdo não é instrução | agente | — | RNF-AGENTE-SEG-006, RNF-AGENTE-SEG-014 | ADR-0017, ADR-0056 | — | NI |
+| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004 | ADR-0015, ADR-0017 | R1 Assistente | NI |
+| RF-IA-LIMITES-011 | Pedidos em lote | and, ios, web, agente | CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-SEG-010, RNF-AGENTE-CUSTOS-001 | ADR-0017, ADR-0052 | R1 Assistente | NI |
 | RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-008 | ADR-0017 | — | NI |
-| RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | agente, sau | `get_workout_plan`, `list_workouts`, `search_exercises`, `get_exercise_history`, `create_workout`, `set_workout_plan` | RNF-AGENTE-SEG-004 | ADR-0017 | — | NI |
+| RF-IA-LIMITES-013 | Tela "Ações do assistente" | and, ios, web, agente | QRY-ListMyAssistantActions | RNF-AGENTE-OBS-001, RNF-AGENTE-PRIV-002 | ADR-0014, ADR-0056 | R1 AcoesDoAssistente | NI |
+| RF-IA-LIMITES-014 | Limites em temas de saúde | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-015, RNF-AGENTE-QUAL-001 | ADR-0053, ADR-0056 | R1 Assistente | NI |
+| RF-IA-LIMITES-015 | Limite de tentativas por pedido | and, ios, web, agente | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-CUSTOS-003, RNF-AGENTE-QUAL-004 | ADR-0063, ADR-0052 | R1 Assistente | NI |
 
 #### Conversação (`conversacao`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-IA-CONVERSA-001 | Acesso ao assistente | and, ios, web, agente | — (endpoint `/agent`) | RNF-AGENTE-SEG-003, RNF-USAB-012 | ADR-0007, ADR-0003 | n/p | NI |
-| RF-IA-CONVERSA-002 | Pedido em linguagem natural | agente | CMD/QRY por ferramenta | RNF-AGENTE-DESEMP-001, RNF-DESEMP-004 | ADR-0007, ADR-0024 | n/p | NI |
-| RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | agente | QRY-GetMyContext (`get_current_user_context`) | RNF-AGENTE-SEG-003 | ADR-0017 | — | NI |
-| RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | agente | QRY-ListFamilyMembers | RNF-AGENTE-QUAL-001 | ADR-0017 | n/p | NI |
-| RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | agente, apps | — | RNF-USAB-012 | ADR-0007 | n/p | NI |
-| RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | agente, apps | QRY-GetMyContext | RNF-AGENTE-SEG-004 | ADR-0017 | n/p | NI |
-| RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-006 | ADR-0017 | n/p | NI |
-| RF-IA-CONVERSA-008 | Falha ao executar | agente, apps | erros dos contratos | RNF-AGENTE-DISP-001, RNF-DISP-005 | ADR-0007 | n/p | NI |
-| RF-IA-CONVERSA-009 | Histórico da conversa | agente | — (armazenamento da conversa) | RNF-AGENTE-PRIV-001, RNF-PRIV-007 | ADR-0014 | n/p | NI |
-| RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | and, ios, agente | — | RNF-AGENTE-SEG-007 | ADR-0022 | n/p | NI |
+| RF-IA-CONVERSA-001 | Acesso ao assistente | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-003, RNF-USAB-012 | ADR-0007, ADR-0003 | R1 Assistente | NI |
+| RF-IA-CONVERSA-002 | Pedido em linguagem natural | agente | CMD-SendMessage | RNF-AGENTE-DESEMP-001, RNF-AGENTE-QUAL-001 | ADR-0007, ADR-0052, ADR-0053 | — | NI |
+| RF-IA-CONVERSA-003 | O assistente sabe quem é o usuário | agente | QRY-GetMyContext | RNF-AGENTE-SEG-003 | ADR-0017 | — | NI |
+| RF-IA-CONVERSA-004 | Referência a membros por nome e desambiguação | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-QUAL-001 | ADR-0017, ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-005 | Resultado da ação com cartão e atalho | and, ios, web, agente | QRY-GetConversation, CMD-UndoAssistantAction | RNF-USAB-012, RNF-AGENTE-SEG-014 | ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | and, ios, web, agente | QRY-GetAssistantStart | RNF-AGENTE-SEG-004 | ADR-0017 | R1 Assistente | NI |
+| RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-006 | ADR-0017, ADR-0053 | — | NI |
+| RF-IA-CONVERSA-008 | Falha ao executar | and, ios, web, agente | QRY-GetConversation, CMD-SendMessage | RNF-AGENTE-DISP-001, RNF-DISP-005 | ADR-0007, ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-009 | Histórico de conversas | and, ios, web, agente | QRY-ListConversations, QRY-GetConversation, CMD-DeleteConversation, CMD-DeleteAllConversations | RNF-AGENTE-PRIV-001, RNF-PRIV-007 | ADR-0014 | R1 HistoricoConversas, Assistente | NI |
+| RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-007 | ADR-0022, ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | and, ios, web, agente | CMD-SendMessage, CMD-StopResponse, QRY-GetConversation | RNF-AGENTE-DESEMP-001 | ADR-0007, ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-CUSTOS-001, RNF-AGENTE-CUSTOS-002, RNF-AGENTE-DISP-001 | ADR-0024 | R1 Assistente | NI |
+| RF-IA-CONVERSA-013 | Sem conexão | and, ios, web, agente | CMD-SendMessage | RNF-DISP-005 | ADR-0042 | R1 Assistente | NI |
+| RF-IA-CONVERSA-014 | Foto na conversa | and, ios, web, agente, ali | CMD-CreateAttachmentUpload, CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-PRIV-003, RNF-AGENTE-SEG-015 | ADR-0055, ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-015 | Ditado por voz | and, ios, web, agente | CMD-SendMessage | RNF-AGENTE-PRIV-004, RNF-AGENTE-USAB-001 | ADR-0064 | R1 Assistente | NI |
+| RF-IA-CONVERSA-016 | Cartões de visualização | and, ios, web, agente, ali, sau | QRY-GetConversation | RNF-USAB-012, RNF-AGENTE-QUAL-001 | ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-017 | Avaliar a resposta | and, ios, web, agente | CMD-RateAssistantMessage, QRY-GetConversation | RNF-AGENTE-QUAL-002, RNF-AGENTE-PRIV-004 | ADR-0053 | R1 Assistente | NI |
+
+#### Acompanhamento de treino (`acompanhamento-de-treino`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-TREINO-001 | Entrar e sair do modo treino | and, ios, web, agente, sau | QRY-GetAssistantStart, CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-002 | Painel do treino em andamento | and, ios, web, agente, sau | QRY-GetAssistantStart | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-003 | Registrar a série por toque, por fala ou por texto | and, ios, web, agente, sau | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-004 | Descanso entre séries | and, ios, web, agente, sau | — | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-005 | Tirar dúvida do exercício | and, ios, web, agente, sau | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-006 | Andamento do treino e troca de exercício | and, ios, web, agente, sau | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-007 | Concluir ou descartar o treino | and, ios, web, agente, sau | CMD-SendMessage, CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-008 | Modo treino sem conexão e retomada | and, ios, web, agente, sau | QRY-GetAssistantStart | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+
+#### Planos de treino (`planos-de-treino`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | and, ios, web, agente, sau | QRY-GetConversation, CMD-ResolvePendingAction, CMD-CreateWorkout, CMD-SetWorkoutPlan | RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-001 | ADR-0054, ADR-0056, ADR-0053 | R1 Assistente | NI |
+
+#### Registro alimentar (`registro-alimentar`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-REGISTRO-001 | Registrar uma refeição a partir de uma descrição livre | and, ios, web, agente, ali | QRY-GetConversation, CMD-ResolvePendingAction, CMD-LogFood, CMD-LogPlannedMeal | RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-001, RNF-PRIV-004 | ADR-0054, ADR-0056, ADR-0053 | R1 Assistente | NI |
+
+#### Cardápio por pedido (`cardapio-por-pedido`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-CARDAPIO-001 | Gerar o cardápio da semana com pedidos | and, ios, web, agente, ali | QRY-GetConversation, CMD-GenerateWeeklyMenu | RNF-AGENTE-QUAL-001 | ADR-0050, ADR-0056 | R1 Assistente | NI |
+
+#### Receita por foto ou texto (`receita-por-foto-ou-texto`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-RECEITA-001 | Criar uma receita a partir de foto ou de texto | and, ios, web, agente, ali | QRY-GetConversation, CMD-ResolvePendingAction, CMD-CreateAttachmentUpload, CMD-CreateRecipe | RNF-AGENTE-PRIV-003, RNF-AGENTE-SEG-014, RNF-AGENTE-QUAL-001 | ADR-0055, ADR-0054, ADR-0056 | R1 Assistente | NI |
 
 ### 1.3 Alimentação (`RF-ALI-*`)
 
@@ -305,7 +351,7 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-TREINO-005 | Excluir treino | and, ios, web, sau, agente | CMD-DeleteWorkout, EVT-WorkoutDeleted | RNF-AGENTE-SEG-007 | ADR-0017 | n/p | AUT 4/4 ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-005.md)) |
 | RF-SAU-TREINO-006 | Plano semanal de treinos | and, ios, web, sau, agente | CMD-SetWorkoutPlan, QRY-GetWorkoutPlan, EVT-WorkoutPlanSet | RNF-CQRS-SEG-001 | ADR-0018 | P0 Saude | AUT 16/16 ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-006.md)) |
 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | and, ios, web, sau, agente | CMD-DeleteWorkoutSession, CMD-LogWorkoutSession, CMD-UpdateWorkoutSession, EVT-WorkoutSessionCompleted, EVT-WorkoutSessionDeleted, EVT-WorkoutSessionUpdated | RNF-USAB-010, RNF-CQRS-DISP-001 | ADR-0018 | P0 Saude, R1 ExecucaoTreino, R1 ResumoTreino | AUT 12/12 ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-007.md)) |
-| RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | and, ios, web, sau, agente | CMD-CreateWorkout, CMD-UpdateWorkout, QRY-ListWorkouts | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | AUT 8/8 ⚠ revalidar (3) ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-008.md)) |
+| RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | and, ios, web, sau, agente | CMD-CreateWorkout, CMD-UpdateWorkout, QRY-ListWorkouts | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | n/p | AUT 12/12 ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-008.md)) |
 | RF-SAU-TREINO-009 | Gerenciar treinos de outro adulto por delegação | sau, agente | sem contrato próprio (sem delegação, SAU-P-02): contratos de treino com o autor registrado | RNF-AGENTE-SEG-008, RNF-PRIV-004 | ADR-0017 | n/p | AUT 1/1 ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-009.md)) |
 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | and, ios, web, sau, agente | CMD-SetWorkoutPlan, QRY-GetWorkoutPlan, EVT-WorkoutPlanSet | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | AUT 32/32 ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-010.md)) |
 | RF-SAU-TREINO-011 | Alvo por série | and, ios, web, sau, agente | CMD-CreateWorkout, CMD-UpdateWorkout, QRY-GetWorkout | RNF-CQRS-SEG-001 | ADR-0018 | R1 TreinosPlano | AUT 12/12 ([registro](../validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-011.md)) |
@@ -350,9 +396,9 @@ Contratos: `servico-saude` ainda **não tem catálogo** (candidatos no `README.m
 | RF-SAU-PROGRESSO-003 | Editar registro | and, ios, web, sau, agente | CMD-UpdateProgressEntry, EVT-ProgressEntryUpdated | RNF-CQRS-SEG-001 | ADR-0018 | R1 Progresso | AUT 8/8 ([registro](../validacoes/03-saude-e-exercicios/progresso/RF-SAU-PROGRESSO-003.md)) |
 | RF-SAU-PROGRESSO-004 | Excluir registro | and, ios, web, sau, agente | CMD-DeleteProgressEntry, EVT-ProgressEntryDeleted | RNF-AGENTE-SEG-007, RNF-PRIV-006 | ADR-0017 | R1 Progresso | AUT 8/8 ([registro](../validacoes/03-saude-e-exercicios/progresso/RF-SAU-PROGRESSO-004.md)) |
 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | and, ios, web, sau, agente | CMD-RecordProgress, EVT-ProgressRecorded | RNF-PRIV-004 | ADR-0018, ADR-0019 | R1 Progresso | AUT 12/12 ([registro](../validacoes/03-saude-e-exercicios/progresso/RF-SAU-PROGRESSO-005.md)) |
-| RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | and, ios, web, sau, agente | CMD-RecordProgress | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 Progresso | AUT 16/16 ⚠ revalidar (2) ([registro](../validacoes/03-saude-e-exercicios/progresso/RF-SAU-PROGRESSO-006.md)) |
-| RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (3 ou 7 dobras, circunferências) | and, ios, web, sau, agente | CMD-DeleteBodyAssessment, CMD-RecordBodyAssessment, EVT-BodyAssessmentDeleted, EVT-BodyAssessmentRecorded, EVT-ProgressEntryDeleted, EVT-ProgressRecorded, QRY-ListBodyAssessments | RNF-PRIV-004, RNF-USAB-010 | ADR-0018 | R1 AvaliacaoCorporal | AUT 24/24 ⚠ revalidar (2) ([registro](../validacoes/03-saude-e-exercicios/progresso/RF-SAU-PROGRESSO-007.md)) |
-| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | and, ios, web, sau, agente | CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded, QRY-ListBodyAssessments | RNF-PRIV-004 | ADR-0018, ADR-0019 | R1 AvaliacaoCorporal | AUT 16/16 ⚠ revalidar (8) ([registro](../validacoes/03-saude-e-exercicios/progresso/RF-SAU-PROGRESSO-008.md)) |
+| RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | and, ios, web, sau, agente | CMD-RecordProgress | RNF-PRIV-003, RNF-AGENTE-SEG-009 | ADR-0015, ADR-0017 | R1 Progresso | AUT 16/16 ([registro](../validacoes/03-saude-e-exercicios/progresso/RF-SAU-PROGRESSO-006.md)) |
+| RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (3 ou 7 dobras, circunferências) | and, ios, web, sau, agente | CMD-DeleteBodyAssessment, CMD-RecordBodyAssessment, EVT-BodyAssessmentDeleted, EVT-BodyAssessmentRecorded, EVT-ProgressEntryDeleted, EVT-ProgressRecorded, QRY-ListBodyAssessments | RNF-PRIV-004, RNF-USAB-010 | ADR-0018 | R1 AvaliacaoCorporal | AUT 24/24 ([registro](../validacoes/03-saude-e-exercicios/progresso/RF-SAU-PROGRESSO-007.md)) |
+| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | and, ios, web, sau, agente | CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded, QRY-ListBodyAssessments | RNF-PRIV-004 | ADR-0018, ADR-0019 | R1 AvaliacaoCorporal | AUT 20/20 ([registro](../validacoes/03-saude-e-exercicios/progresso/RF-SAU-PROGRESSO-008.md)) |
 
 ### 1.5 Backoffice (`RF-BKO-*`)
 
@@ -537,7 +583,7 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-CUSTOS-007/008 | Retenção/amostragem; custo por feature | IaC; revisão de PR | PR |
 | RNF-DESEMP-001/002 | Latência query/command | Teste de carga e métricas | k6 em dev; p95 em dashboard prod |
 | RNF-DESEMP-003 | Cold start <= 1,5 s | Métrica de init; sintético | Synthetics dev/prod |
-| RNF-DESEMP-004 | Primeiro token <= 2,5 s p95 | Sintético; métrica própria | Suíte de avaliação do assistente + Synthetics |
+| RNF-DESEMP-004 | Primeiro token <= 2,5 s p95 | Sintético; métrica própria | Sinal `SIN-IA-15` + Synthetics |
 | RNF-DESEMP-005/007 | Start e fluidez nativos | Macrobenchmark / XCTest metrics | Local release (dispositivo de referência), evidência no PR de release |
 | RNF-DESEMP-006 | Web rápida | RUM + Lighthouse CI | PR (Lighthouse CI) + CloudWatch RUM |
 | RNF-DESEMP-008/009 | Cardápio e código de barras | Teste de carga/sintético | k6 em dev (quando existirem) |

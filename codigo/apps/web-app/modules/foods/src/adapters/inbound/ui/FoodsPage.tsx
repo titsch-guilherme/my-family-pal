@@ -3,7 +3,7 @@ import { Card, EmptyState } from '@mfp/ui';
 import { useFoods } from './use-foods.ts';
 import { t } from './texts.ts';
 
-/** Página placeholder do módulo foods. */
+/** Placeholder page of the foods module. */
 export function FoodsPage() {
   const { data, isPending, isError } = useFoods();
   if (isPending) return <p role="status">{t.common.loading}</p>;

@@ -213,18 +213,8 @@ describe('RF-SAU-TREINO-008 Treinos do dependente pelo responsável', () => {
     expect(h.doc<Workout>('WORKOUT', workoutId)).toMatchObject({ memberId: THEO, createdBy: 'guilherme' });
   });
 
-  it('[RF-SAU-TREINO-008] C02 Não responsável', async () => {
-    const h = await makeHarness();
-    const create = { memberId: THEO, name: 'X', exercises: [{ exerciseId: EX.bench, sets: [{ reps: 5 }] }] };
-    // Every active adult is guardian (DIV-015): only someone outside the family is refused.
-    expect(await h.refused(PEOPLE.outsider, 'CreateWorkout', create, 403)).toBe('not-a-family-member');
-    const workoutId = await h.simpleWorkout(THEO, 'Treino do Theo');
-    const { memberId: _m, ...update } = create;
-    expect(await h.refused(PEOPLE.outsider, 'UpdateWorkout', { workoutId, ...update }, 403)).toBe('not-a-family-member');
-    expect(await h.refused(PEOPLE.outsider, 'DeleteWorkout', { workoutId }, 403)).toBe('not-a-family-member');
-  });
-
-  it('DIV-015 an adult member who is not admin manages the dependent workouts', async () => {
+  // Every active adult is guardian of the family's dependents (DIV-015, RN-IDF-MEMBRO-004).
+  it('[RF-SAU-TREINO-008] C02 Membro adulto também é responsável', async () => {
     const h = await makeHarness();
     const create = { memberId: THEO, name: 'X', exercises: [{ exerciseId: EX.bench, sets: [{ reps: 5 }] }] };
     const workoutId = await h.created(PEOPLE.marina, 'CreateWorkout', create);
@@ -232,6 +222,19 @@ describe('RF-SAU-TREINO-008 Treinos do dependente pelo responsável', () => {
     const { memberId: _m, ...update } = create;
     await h.ok(PEOPLE.marina, 'UpdateWorkout', { workoutId, ...update, name: 'Y' });
     await h.ok(PEOPLE.marina, 'DeleteWorkout', { workoutId });
+  });
+
+  it('[RF-SAU-TREINO-008] C03 Quem não é responsável', async () => {
+    const h = await makeHarness();
+    const create = { memberId: THEO, name: 'X', exercises: [{ exerciseId: EX.bench, sets: [{ reps: 5 }] }] };
+    // Another dependent, with a linked account, does not reach Theo's workouts.
+    expect(await h.refused(PEOPLE.lia, 'CreateWorkout', create, 403)).toBe('dependent-own-data-only');
+    // Every active adult is guardian (DIV-015): besides dependents, only someone outside the family is refused.
+    expect(await h.refused(PEOPLE.outsider, 'CreateWorkout', create, 403)).toBe('not-a-family-member');
+    const workoutId = await h.simpleWorkout(THEO, 'Treino do Theo');
+    const { memberId: _m, ...update } = create;
+    expect(await h.refused(PEOPLE.outsider, 'UpdateWorkout', { workoutId, ...update }, 403)).toBe('not-a-family-member');
+    expect(await h.refused(PEOPLE.outsider, 'DeleteWorkout', { workoutId }, 403)).toBe('not-a-family-member');
   });
 });
 

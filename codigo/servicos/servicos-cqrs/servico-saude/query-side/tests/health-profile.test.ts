@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FAMILY, PEOPLE, THEO, cloudEvent, healthProfile, makeHarness } from './helpers.ts';
 
-// QRY-GetHealthProfile (RN-SAU-PROGRESSO-011, DEC-082) and the family projection guards (B8).
+// QRY-GetHealthProfile (RN-SAU-PROGRESSO-011, DEC-121) and the family projection guards (B8).
 
 const EMPTY = { sex: null, birthDate: null, heightCm: null, activityLevel: null, restingEnergyKcal: null, updatedAt: null };
 

@@ -42,7 +42,7 @@ describe('RF-IDF-CONVITE-004 Abertura do link do convite', () => {
     expect(await h.read(null, 'GetInvitePreview', { inviteToken: token })).toEqual({ state: 'unavailable' });
   });
 
-  it('[RF-IDF-CONVITE-004] cancelado ou usado responde indisponível; nome corrigido aparece', async () => {
+  it('[RF-IDF-CONVITE-004] cancelled or used answers unavailable; a corrected name shows', async () => {
     const { h, familyId, invite, token } = await setup();
     await h.commands.ok(PEOPLE.guilherme, 'UpdateMemberProfile', { familyId, memberId: invite.memberId, displayName: 'Pedro H.' });
     await h.sync();
@@ -54,7 +54,7 @@ describe('RF-IDF-CONVITE-004 Abertura do link do convite', () => {
 });
 
 describe('RF-IDF-CONVITE-004 Convite depois de instalar, outro ambiente e navegador', () => {
-  it('[RF-IDF-CONVITE-004] C03 Convite preservado após instalar: abrir o link não consome o convite e o app recupera a mesma tela de aceite', async () => {
+  it('[RF-IDF-CONVITE-004] C03 Convite preservado após instalar: opening the link does not consume the invite and the app restores the same acceptance screen', async () => {
     const { h, token } = await setup();
     // The invite page (before installing) and the app on its first open (after installing) read the same token.
     const first = await h.read(null, 'GetInvitePreview', { inviteToken: token });
@@ -66,7 +66,7 @@ describe('RF-IDF-CONVITE-004 Convite depois de instalar, outro ambiente e navega
     await h.commands.ok(PEOPLE.pedro, 'AcceptInvite', { inviteToken: token });
   });
 
-  it('[RF-IDF-CONVITE-004] C05 App de outro ambiente instalado: o link usa o domínio do ambiente e outro ambiente não conhece o convite', async () => {
+  it('[RF-IDF-CONVITE-004] C05 App de outro ambiente instalado: the link uses the environment domain and another environment does not know the invite', async () => {
     const { loadConfig } = await import('../../command-side/src/main/config.ts');
     const aws = { TABLE_NAME: 'mfp-x-family-write', INVITE_TOKEN_KMS_KEY_ID: 'alias/x' };
     expect(loadConfig({ ...aws, SERVICE_ENV: 'dev' }).inviteBaseUrl).toBe('https://dev.my-family-pal.com');
@@ -84,7 +84,7 @@ describe('RF-IDF-CONVITE-004 Convite depois de instalar, outro ambiente e navega
     expect(accept.body.code).toBe('invite-unavailable');
   });
 
-  it('[RF-IDF-CONVITE-004] C06 Continuar no navegador ou link aberto no computador: a prévia é pública e o aceite com a conta Google funciona', async () => {
+  it('[RF-IDF-CONVITE-004] C06 Continuar no navegador ou link aberto no computador: the preview is public and acceptance with the Google account works', async () => {
     const { h, familyId, invite, token } = await setup();
     // No login yet: the web-app accept screen reads the public preview.
     expect(await h.read(null, 'GetInvitePreview', { inviteToken: token })).toMatchObject({ state: 'valid', invitedName: 'Pedro' });

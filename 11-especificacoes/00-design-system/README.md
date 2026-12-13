@@ -23,11 +23,11 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | Banner | [EI](Banner/app-android.md) | [EI](Banner/app-ios.md) | [EI](Banner/web-app.md) |
 | Button | [EI](Button/app-android.md) | [EI](Button/app-ios.md) | [EI](Button/web-app.md) |
 | Card | [EI](Card/app-android.md) | [EI](Card/app-ios.md) | [EI](Card/web-app.md) |
-| ChatBubble |  |  | [AF](ChatBubble/web-app.md) |
+| ChatBubble | [AF](ChatBubble/app-android.md) | [AF](ChatBubble/app-ios.md) | [AF](ChatBubble/web-app.md) |
 | Checkbox | [EI](Checkbox/app-android.md) | [EI](Checkbox/app-ios.md) | [EI](Checkbox/web-app.md) |
 | Chip | [AF](Chip/app-android.md) | [AF](Chip/app-ios.md) | [AF](Chip/web-app.md) |
-| Composer |  |  | [AF](Composer/web-app.md) |
-| ConfirmCard |  |  | [AF](ConfirmCard/web-app.md) |
+| Composer | [AF](Composer/app-android.md) | [AF](Composer/app-ios.md) | [AF](Composer/web-app.md) |
+| ConfirmCard | [AF](ConfirmCard/app-android.md) | [AF](ConfirmCard/app-ios.md) | [AF](ConfirmCard/web-app.md) |
 | ConsentBanner | [OB](ConsentBanner/app-android.md) | [OB](ConsentBanner/app-ios.md) | [EI](ConsentBanner/web-app.md) |
 | EmptyState | [EI](EmptyState/app-android.md) | [EI](EmptyState/app-ios.md) | [EI](EmptyState/web-app.md) |
 | EnergySummary | [AF](EnergySummary/app-android.md) | [AF](EnergySummary/app-ios.md) | [AF](EnergySummary/web-app.md) |
@@ -45,6 +45,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | NutritionFacts | [AF](NutritionFacts/app-android.md) | [AF](NutritionFacts/app-ios.md) | [AF](NutritionFacts/web-app.md) |
 | ProgressBar | [EI](ProgressBar/app-android.md) | [EI](ProgressBar/app-ios.md) | [EI](ProgressBar/web-app.md) |
 | ProgressChart | [AF](ProgressChart/app-android.md) | [AF](ProgressChart/app-ios.md) | [AF](ProgressChart/web-app.md) |
+| ProposalCard | [AF](ProposalCard/app-android.md) | [AF](ProposalCard/app-ios.md) | [AF](ProposalCard/web-app.md) |
 | RestTimer | [AF](RestTimer/app-android.md) | [AF](RestTimer/app-ios.md) | [AF](RestTimer/web-app.md) |
 | ScannerFrame | [AF](ScannerFrame/app-android.md) | [AF](ScannerFrame/app-ios.md) | [AF](ScannerFrame/web-app.md) |
 | SegmentedControl | [AF](SegmentedControl/app-android.md) | [AF](SegmentedControl/app-ios.md) | [AF](SegmentedControl/web-app.md) |
@@ -58,3 +59,5 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | StoreBadge |  |  | [EI](StoreBadge/web-app.md) |
 | TabBar | [EI](TabBar/app-android.md) | [EI](TabBar/app-ios.md) | [EI](TabBar/web-app.md) |
 | TopBar | [EI](TopBar/app-android.md) | [EI](TopBar/app-ios.md) | [EI](TopBar/web-app.md) |
+| ViewCard | [AF](ViewCard/app-android.md) | [AF](ViewCard/app-ios.md) | [AF](ViewCard/web-app.md) |
+| WorkoutCoach | [AF](WorkoutCoach/app-android.md) | [AF](WorkoutCoach/app-ios.md) | [AF](WorkoutCoach/web-app.md) |

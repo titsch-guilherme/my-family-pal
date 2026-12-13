@@ -113,7 +113,7 @@ Variáveis dos serviços no perfil `full`: `SERVICE_ENV=local`, `STORE=dynamodb`
 - O e-mail Google precisa estar na allowlist de `dev` (SSM `/mfp/dev/auth/allowed-emails`); o gatilho pre-token de `dev` valida a cada token.
 - O gateway valida a assinatura pelo JWKS do pool, exige `token_use=access` e um dos app clients de `dev`, e usa `mfp:uid`, `email`, `name` e `auth_time` do token. As pertenças do token vêm da base de `dev` e são descartadas: o serviço local autoriza pelo próprio estado.
 - A conta real começa sem nada no banco local: o primeiro acesso passa pelos termos e por "Criar sua família", ou pelo link de convite que o seed imprime (entra na família A com as personas).
-- Apps nativos com login real: Android `./gradlew installDevDebug -Pmfp.fakeAdapters=false -Pmfp.apiBaseUrl=http://10.0.2.2:4000` (o debug libera http só para `10.0.2.2` e `localhost`); iOS `xcodebuild ... MFP_USE_FAKES=NO MFP_API_BASE_URL=http://localhost:4000`. Com a URL do API Gateway de `dev` (`config/hybrid-dev.json`) no lugar, os apps falam com `dev` inteiro.
+- Apps nativos com login real: Android `./gradlew installDevDebug -Pmfp.apiBaseUrl=http://10.0.2.2:4000` (o debug libera http só para `10.0.2.2` e `localhost`); iOS `xcodebuild -scheme MyFamilyPal-Dev ... MFP_API_BASE_URL=http://localhost:4000`. A variante `dev` sempre usa o login real; a `mock` é a que roda em memória (ADR-0051). Com a URL do API Gateway de `dev` (`config/hybrid-dev.json`) no lugar, os apps falam com `dev` inteiro.
 
 ## Login e personas
 

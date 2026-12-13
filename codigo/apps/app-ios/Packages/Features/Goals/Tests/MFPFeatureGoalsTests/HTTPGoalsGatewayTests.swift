@@ -151,7 +151,7 @@ import Testing
         #expect(T.progressEntryMeta("Marina", GFmt.day(marina.date), GFmt.time(marina.createdAt)) == "Registrado por Marina em 1 dez, 7:42.")
     }
 
-    // MARK: Health profile (RN-SAU-PROGRESSO-011, DEC-082)
+    // MARK: Health profile (RN-SAU-PROGRESSO-011, DEC-121)
 
     @Test("[RF-SAU-PROGRESSO-008] C03 GetHealthProfile takes {familyId, memberId} and maps the stored sex and date of birth")
     func getHealthProfile() async throws {
@@ -224,7 +224,7 @@ import Testing
         #expect(a.estimatedBodyFat == nil && a.missingProfile == ["sex", "birthDate"])
     }
 
-    // MARK: X-Time-Zone (DEC-081)
+    // MARK: X-Time-Zone (DEC-120)
 
     @Test("B3 every health call carries X-Time-Zone with the device IANA zone; family calls don't")
     func timeZoneHeader() async throws {
@@ -326,7 +326,7 @@ import Testing
                                                                                      heightCm: .some(nil), restingEnergyKcal: .some(1800)))
     }
 
-    /// The command's JSON Schema from `codigo/contratos/health/commands` (DEC-082 contracts, commit 53c49ab8).
+    /// The command's JSON Schema from `codigo/contratos/health/commands` (DEC-121 contracts, commit 53c49ab8).
     static func commandSchema(_ name: String) throws -> [String: Any] { try ContractSchema.load("health", "commands", name) }
 
 }

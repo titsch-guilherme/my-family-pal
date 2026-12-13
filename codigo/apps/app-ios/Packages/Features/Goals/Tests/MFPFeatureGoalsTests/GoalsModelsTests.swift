@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import MFPFeatureGoals
+@testable import MFPFeatureGoalsFakes
 
 // Estado de tela: o que as telas de objetivos, progresso e avaliação mostram e oferecem.
 

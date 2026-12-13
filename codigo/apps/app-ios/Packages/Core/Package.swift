@@ -18,12 +18,15 @@ let package = Package(
         .library(name: "MFPTelemetry", targets: ["MFPTelemetry"]),
         .library(name: "MFPNotifications", targets: ["MFPNotifications"]),
         .library(name: "MFPTesting", targets: ["MFPTesting"]),
+        // Código simulado (ADR-0051): só o app MyFamilyPalMock e os testes ligam este produto.
+        .library(name: "MFPAuthFakes", targets: ["MFPAuthFakes"]),
     ],
     targets: [
         .target(name: "MFPCommon"),
         .target(name: "MFPContracts"),
         .target(name: "MFPConfig"),
         .target(name: "MFPAuth", dependencies: ["MFPCommon"]),
+        .target(name: "MFPAuthFakes", dependencies: ["MFPAuth"]),
         .target(name: "MFPNetworking", dependencies: ["MFPCommon", "MFPContracts", "MFPAuth"]),
         .target(name: "MFPNavigation"),
         // Brand fonts (ADR-0029), registered at first use by MfpFont.
@@ -37,7 +40,7 @@ let package = Package(
         .testTarget(name: "MFPNavigationTests", dependencies: ["MFPNavigation", "MFPConfig"]),
         .testTarget(name: "MFPAuthTests", dependencies: ["MFPAuth"]),
         .testTarget(name: "MFPDesignSystemTests", dependencies: ["MFPDesignSystem"]),
-        .testTarget(name: "MFPConfigTests", dependencies: ["MFPConfig"]),
+        .testTarget(name: "MFPTelemetryTests", dependencies: ["MFPTelemetry"]),
     ],
     swiftLanguageModes: [.v6]
 )

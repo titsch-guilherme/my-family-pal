@@ -362,7 +362,7 @@ describe('RF-SAU-PROGRESSO-006 Quem registra', () => {
     expect(await h.refused(PEOPLE.lia, 'RecordProgress', { memberId: 'guilherme', measureId: 'body-weight', value: 80 }, 403)).toBe('dependent-own-data-only');
   });
 
-  it('[RF-SAU-PROGRESSO-006] C04 Adulto sem relação', async () => {
+  it('[RF-SAU-PROGRESSO-006] C04 Quem não é da família', async () => {
     const h = await makeHarness();
     // Every active adult of the family is guardian (DIV-015): the adult without relation is outside the family.
     expect(await h.refused(PEOPLE.outsider, 'RecordProgress', { memberId: THEO, measureId: 'body-weight', value: 54 }, 403)).toBe('not-a-family-member');

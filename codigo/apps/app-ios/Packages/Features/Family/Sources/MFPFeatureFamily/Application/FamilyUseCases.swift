@@ -1,6 +1,6 @@
 import Foundation
 
-/// Tudo o que as telas da família leem de uma vez.
+/// Everything the family screens read at once.
 public struct FamilyData: Equatable, Sendable, Codable {
     public let context: MyContext
     public let viewer: Viewer
@@ -9,7 +9,7 @@ public struct FamilyData: Equatable, Sendable, Codable {
     public let invites: [PendingInvite]
 }
 
-/// Uma intenção por método; o nome é validado antes de ir ao serviço.
+/// One intent per method; the name is validated before going to the service.
 public struct FamilyUseCases: Sendable {
     public let gateway: any FamilyGateway
     public init(gateway: any FamilyGateway) { self.gateway = gateway }
@@ -19,8 +19,8 @@ public struct FamilyUseCases: Sendable {
         return FamilyRules.normalizeName(raw)
     }
 
-    /// Contexto, família, membros (você primeiro) e, para administradores, os convites pendentes.
-    /// `nil` quando a conta existe e não tem família; erro `notFound` sem conta.
+    /// Context, family, members (you first) and, for admins, the pending invites.
+    /// `nil` when the account exists and has no family; `notFound` error without an account.
     public func loadFamily() async throws -> FamilyData? {
         guard let context = try await gateway.getMyContext() else { throw FamilyError(.notFound, "account-not-registered") }
         guard let viewer = FamilyRules.viewer(of: context) else { return nil }
@@ -47,7 +47,7 @@ public struct FamilyUseCases: Sendable {
     public func addDependent(_ familyId: String, name: String) async throws -> String {
         try await gateway.addDependent(familyId, displayName: try validName(name))
     }
-    /// RF-IDF-MEMBRO-009 e RF-IDF-CONVITE-005
+    /// RF-IDF-MEMBRO-009 and RF-IDF-CONVITE-005
     public func rename(_ familyId: String, memberId: String, name: String) async throws {
         try await gateway.updateMemberProfile(familyId, memberId: memberId, displayName: try validName(name))
     }
@@ -72,13 +72,13 @@ public struct FamilyUseCases: Sendable {
     /// RF-IDF-CONVITE-007
     public func revokeInvite(_ familyId: String, inviteId: String) async throws { try await gateway.revokeInvite(familyId, inviteId: inviteId) }
 
-    /// RF-IDF-CONVITE-010 (e RF-IDF-AUTH-011: pessoa nova aceita os termos antes).
+    /// RF-IDF-CONVITE-010 (and RF-IDF-AUTH-011: a new person accepts the terms first).
     public func acceptInvite(token: String, registerFirst: Bool = false) async throws {
         if registerFirst { try await gateway.registerUserAccount(termsVersion: currentTermsVersion) }
         try await gateway.acceptInvite(token: token)
     }
 
-    /// RF-IDF-CONVITE-013: sair da família atual e aceitar (cada conta participa de uma família por vez).
+    /// RF-IDF-CONVITE-013: leave the current family and accept (each account belongs to one family at a time).
     public func switchFamilyAndAccept(currentFamilyId: String, token: String) async throws {
         try await gateway.leaveFamily(currentFamilyId)
         try await gateway.acceptInvite(token: token)

@@ -20,6 +20,8 @@ dependencies {
     testImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     testImplementation(libs.robolectric)
+    // In-memory adapters and seeds (ADR-0051): tests only, never the app's dev or prod classpath
+    testImplementation(project(":feature:workouts:fake"))
     // HTTP adapters against canned answers (contract tests of the health gateway)
     testImplementation(libs.ktor.client.mock)
     testImplementation(libs.roborazzi)

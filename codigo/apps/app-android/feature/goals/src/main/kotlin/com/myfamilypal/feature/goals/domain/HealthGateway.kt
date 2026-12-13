@@ -5,7 +5,7 @@ import java.time.LocalDate
 
 /** Commands and queries of the health service for goals, progress and body assessments (codigo/contratos/health). */
 interface HealthGateway {
-    /** The member's local date: the device clock in the HTTP adapter (DEC-081), the seed's day in the fake. */
+    /** The member's local date: the device clock in the HTTP adapter (DEC-120), the seed's day in the fake. */
     fun today(): LocalDate
 
     /** ListGoals + GetProgressHistory of the visible members, with the family's members and the signed-in one. */

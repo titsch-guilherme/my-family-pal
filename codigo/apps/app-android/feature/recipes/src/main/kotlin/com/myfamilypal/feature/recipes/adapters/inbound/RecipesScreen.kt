@@ -26,7 +26,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.feature.recipes.R
 import com.myfamilypal.feature.recipes.domain.Recipe
 
-/** Tela placeholder do módulo `recipes`: mostra o estado do ViewModel (UDF). */
+/** Placeholder screen of the `recipes` module: shows the ViewModel state (UDF). */
 @Composable
 fun RecipesRoute(viewModel: RecipesViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -61,7 +61,7 @@ private fun RecipesScreenPreview() {
     }
 }
 
-/** Seletor de seção do destino (RN-APP-NAV-008), fornecido pelo shell; trocar de seção empilha no destino. */
+/** Destination section selector (RN-APP-NAV-008), provided by the shell; changing section pushes onto the destination. */
 @Composable
 private fun SectionNav() {
     val sections = LocalDestinationSections.current ?: return

@@ -1,0 +1,211 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-12-r01",
+  "gerado_em": "2026-12-12T23:17:16",
+  "exportado_em": "2026-12-13T13:17:48.342Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "",
+  "itens": {
+    "MOD:04-assistente-ia": {
+      "decisao": "rejeitado",
+      "feedback": "1. Adicione um modo de execução do assistente para acompanhar o treino em andamento, tirar duvida do exercicio, fazer regristro de execuçao, finalizar treino. faça um componente visual especializado para o acompanhamento do treino, ele deve ser de facil utilizaçao e com o visual para facilitar a iteraçao em ambiente de academia que o membro nao estará 100% focada no celular \n2. revisar quais outras funcionalidades integradas podem se beneficiar de um card de visualizaçao especifica \n3. definir ADR para limite maximo que o Agente pode tentar realizar uma açao até falhar(reduçao de custos)",
+      "hash": "bda48379fe85902a",
+      "tipo": "MOD",
+      "id": "MOD-IA",
+      "titulo": "04-assistente-ia"
+    },
+    "CAP:cardapio-por-pedido": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6b560a2b3eef6582",
+      "tipo": "CAP",
+      "id": "CAP-IA-CARDAPIO",
+      "titulo": "cardapio-por-pedido"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e45e4f1dcf884238",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bcc26865fbf57169",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "PQ:IA-P-07": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ffbc5ef475766971",
+      "tipo": "PQ",
+      "id": "IA-P-07",
+      "titulo": "O assistente pode iniciar conversas (lembretes, avisos)?"
+    },
+    "PQ:IA-P-08": {
+      "decisao": "rejeitado",
+      "feedback": "Aceitar o envio de fotos, também aceitar o input ditado por voz em audio",
+      "hash": "80c9f19feaa5b11b",
+      "tipo": "PQ",
+      "id": "IA-P-08",
+      "titulo": "Entradas por voz, foto e código de barras?"
+    },
+    "PQ:IA-P-11": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f446cab376a258d1",
+      "tipo": "PQ",
+      "id": "IA-P-11",
+      "titulo": "Quem vê o registro de ações do assistente?"
+    },
+    "PQ:IA-P-12": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9d546c690c1caae5",
+      "tipo": "PQ",
+      "id": "IA-P-12",
+      "titulo": "Operadores do backoffice usam o assistente?"
+    },
+    "PQ:IA-P-13": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "578dda9577efef2a",
+      "tipo": "PQ",
+      "id": "IA-P-13",
+      "titulo": "Como o assistente sugere planos de treino: só a pedido, com quais dados, e com que limites (cargas, dor e lesão, dependentes)? (vem de `SAU-P-14`, 2026-12-09)"
+    },
+    "PQ:IA-P-14": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4323414fe6e789d1",
+      "tipo": "PQ",
+      "id": "IA-P-14",
+      "titulo": "O registro de refeição por descrição livre entra na primeira versão do assistente? (era `ALI-P-33`, `ADI-013`)"
+    },
+    "PQ:IA-P-15": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5ec484a7df3f85fe",
+      "tipo": "PQ",
+      "id": "IA-P-15",
+      "titulo": "O assistente gera o cardápio da semana com pedidos pontuais? (volta de `BL-ALI-CARDAPIO-01`)"
+    },
+    "PQ:IA-P-16": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "76c0f00583502996",
+      "tipo": "PQ",
+      "id": "IA-P-16",
+      "titulo": "O assistente cria receita a partir de foto ou de texto colado? (volta de `BL-ALI-RECEITA-01`)"
+    },
+    "PQ:IA-P-17": {
+      "decisao": "aprovado",
+      "feedback": "adicionar na thread gerando os requisitos do backoffice para que esse consumo seja configuravel no backoffice",
+      "hash": "6fb19477270a3954",
+      "tipo": "PQ",
+      "id": "IA-P-17",
+      "titulo": "O que a pessoa vê quando a família atinge o teto mensal de uso do assistente (`RNF-CUSTOS-006`, PQ-038)?"
+    },
+    "PQ:IA-P-18": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7314525c29e34ce7",
+      "tipo": "PQ",
+      "id": "IA-P-18",
+      "titulo": "Como o assistente responde a temas de saúde (sintomas, dietas restritivas, remédios, emergência)?"
+    },
+    "PQ:IA-P-19": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d58810b7c21c8611",
+      "tipo": "PQ",
+      "id": "IA-P-19",
+      "titulo": "Por quanto tempo uma proposta (plano, refeição, receita) pode ser salva?"
+    },
+    "ADR:ADR-0024": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "00fd59d002fbe5e5",
+      "tipo": "ADR",
+      "id": "ADR-0024",
+      "titulo": "Provedor de LLM: Amazon Bedrock (proposto)"
+    },
+    "ADR:ADR-0052": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "67676109e6b7b3f0",
+      "tipo": "ADR",
+      "id": "ADR-0052",
+      "titulo": "Laço do agente próprio, em TypeScript, sobre a API Converse"
+    },
+    "ADR:ADR-0053": {
+      "decisao": "rejeitado",
+      "feedback": "Vamos fazer a verificação e melhoria da parte nao deterministica do agente baseado em telemetria e observabilidade do agentes do ambiente de dev e prod.\nO custo para executar essas validaçoes de forma automatizada é muito alto para o momento atual do projeto. \nvamos usar os dados de uso real de interaçao do usuário para fazer as melhorias \nDeixe a estreira de automaçao e rubrica via judge no backlog apenas para implementaçao futura",
+      "hash": "4b19e3733d9bd6aa",
+      "tipo": "ADR",
+      "id": "ADR-0053",
+      "titulo": "Avaliação do assistente como contexto de qualidade próprio, separado dos testes determinísticos"
+    },
+    "ADR:ADR-0054": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d92baa118ee0fa27",
+      "tipo": "ADR",
+      "id": "ADR-0054",
+      "titulo": "Propostas do assistente: validadas pelo sistema e salvas de uma vez"
+    },
+    "ADR:ADR-0055": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fefb128eb7359dea",
+      "tipo": "ADR",
+      "id": "ADR-0055",
+      "titulo": "Fotos enviadas ao assistente: envio direto, leitura única e descarte"
+    },
+    "ADR:ADR-0056": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f12a5a19ff010583",
+      "tipo": "ADR",
+      "id": "ADR-0056",
+      "titulo": "Conversa por fluxo de eventos tipados; cartões são do sistema, não do modelo"
+    },
+    "COMP:ProposalCard": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "13e998fd1685dcf7",
+      "tipo": "COMP",
+      "id": "ProposalCard",
+      "titulo": "ProposalCard"
+    },
+    "TELA:assistente-ia/AcoesDoAssistente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "53c5f03510e8afff",
+      "tipo": "TELA",
+      "id": "assistente-ia/AcoesDoAssistente",
+      "titulo": "Ações do assistente"
+    },
+    "TELA:assistente-ia/Assistente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ca973703a3257023",
+      "tipo": "TELA",
+      "id": "assistente-ia/Assistente",
+      "titulo": "Assistente"
+    },
+    "TELA:assistente-ia/HistoricoConversas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b9b50dc09bbce222",
+      "tipo": "TELA",
+      "id": "assistente-ia/HistoricoConversas",
+      "titulo": "Conversas"
+    }
+  }
+}

@@ -4,7 +4,7 @@ import type { Plan, PlanDay } from '../src/domain/model.ts';
 import { nextWorkout } from '../src/domain/views.ts';
 import { PEOPLE, entry, goal, makeHarness, plan, session, sessionExercise, sets, workout, type Harness } from './helpers.ts';
 
-// The client's local calendar on the query side (DEC-081): the weekday and the clock of PlanDay.time come from
+// The client's local calendar on the query side (DEC-120): the weekday and the clock of PlanDay.time come from
 // `X-Time-Zone` (default America/Sao_Paulo). Regression tests of B4 (code review of PR 68) and of B9.
 
 const WEEK = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;

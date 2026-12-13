@@ -10,7 +10,7 @@ import com.myfamilypal.feature.goals.adapters.inbound.GoalDialog
 import com.myfamilypal.feature.goals.adapters.inbound.GoalsViewModel
 import com.myfamilypal.feature.goals.adapters.inbound.ProgressSheet
 import com.myfamilypal.feature.goals.adapters.inbound.ProgressViewModel
-import com.myfamilypal.feature.goals.adapters.outbound.FakeHealthGateway.FakeState
+import com.myfamilypal.feature.goals.fake.FakeHealthGateway.FakeState
 import com.myfamilypal.feature.goals.domain.BodyAssessmentRules
 import com.myfamilypal.feature.goals.domain.CatalogMetric
 import com.myfamilypal.feature.goals.domain.CreateGoalCommand
@@ -57,7 +57,7 @@ class RfSauProgresso006Test {
     }
 
     @Test
-    fun `(RF-SAU-PROGRESSO-006) C04 Adulto sem relação`() = runTest(main.dispatcher) {
+    fun `(RF-SAU-PROGRESSO-006) C04 Quem não é da família`() = runTest(main.dispatcher) {
         // DIV-015: every active adult of the family is Theo's guardian, so an adult without a relation is one outside
         // his family: Theo is not among Marina's members and the record is refused.
         val w = World(viewer = "marina") { members.removeAll { it.id == "theo" } }

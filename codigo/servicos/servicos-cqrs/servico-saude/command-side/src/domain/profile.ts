@@ -4,7 +4,7 @@ import { ACTIVITY_LEVELS } from './catalogs.ts';
 import type { DirectoryMember, FamilyDirectory, HealthProfile, HealthSex } from './model.ts';
 import type { Work } from './work.ts';
 
-// Health profile of an adult member (RN-SAU-PROGRESSO-011, DEC-082): one optional home for sex, birth date, height,
+// Health profile of an adult member (RN-SAU-PROGRESSO-011, DEC-121): one optional home for sex, birth date, height,
 // activity level and resting energy, used only in calculations. Read and changed by whoever reads and changes the
 // member's health data (the adult and the other active adults, DIV-015); dependents have no profile.
 

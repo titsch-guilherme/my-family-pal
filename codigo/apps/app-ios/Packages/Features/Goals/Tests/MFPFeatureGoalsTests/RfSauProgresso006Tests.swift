@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import MFPFeatureGoals
+@testable import MFPFeatureGoalsFakes
 
 // Cenários Gherkin da capacidade `progresso` (RF-SAU-PROGRESSO-001 a -008) no iOS, com a família dos protótipos no
 // serviço em memória ("hoje" = 8 dez 2026).
@@ -38,7 +39,7 @@ private func weight(_ value: Double?, _ date: Day = World.today, note: String = 
         #expect(await thrown { _ = try await w.load(g.guilherme) } == .forbidden)
     }
 
-    @Test("[RF-SAU-PROGRESSO-006] C04 Adulto sem relação") func unrelatedAdult() async throws {
+    @Test("[RF-SAU-PROGRESSO-006] C04 Quem não é da família") func unrelatedAdult() async throws {
         let w = World(viewer: g.marina)
         // DIV-015: every active adult of the family is a guardian (Marina logs Theo's); a member outside the family is refused.
         let pedro = EntryDraft(memberId: "pedro", measure: .performance("Nado contínuo"), unit: "m", value: 40, date: World.today)

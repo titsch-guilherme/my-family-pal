@@ -15,6 +15,7 @@ import { dev } from '../envs/dev.ts';
 import { prod } from '../envs/prod.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { MessagingStack } from '../lib/messaging-stack.ts';
+import { ObservabilityStack } from '../lib/observability-stack.ts';
 import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
 import { SaudeStack } from '../lib/services/saude-stack.ts';
 
@@ -25,6 +26,7 @@ const synth = (base: EnvConfig) => {
   const app = new App();
   const data = new DataStack(app, 'data', config, { env });
   const messaging = new MessagingStack(app, 'messaging', config, { env });
+  const observability = new ObservabilityStack(app, 'observability', config, { env });
   const apiStack = new Stack(app, 'api', { env });
   const api = new apigw.HttpApi(apiStack, 'Api');
   const authorizer = new HttpJwtAuthorizer('Cognito', 'https://cognito-idp.us-east-1.amazonaws.com/us-east-1_test', {
@@ -40,6 +42,7 @@ const synth = (base: EnvConfig) => {
     api,
     authorizer,
     version: 'test',
+    alarms: observability.alarms,
   });
   return { data: Template.fromStack(svcData), svc: Template.fromStack(svc), api: Template.fromStack(apiStack), stacks: { data, svcData } };
 };
@@ -97,6 +100,28 @@ describe('mfp-<env>-svc-saude', () => {
     expect(Object.keys(command)).toEqual(expect.arrayContaining(['TABLE_NAME', 'READ_TABLE_NAME', 'PSEUDONYM_SECRET']));
     const query = functionNamed('mfp-dev-saude-query')[1].Properties.Environment?.Variables ?? {};
     expect(Object.keys(query)).toEqual(expect.arrayContaining(['TABLE_NAME', 'WRITE_TABLE_NAME', 'PSEUDONYM_SECRET']));
+  });
+
+  it('traces every function with X-Ray (ADR-0014)', () => {
+    t.allResourcesProperties('AWS::Lambda::Function', { TracingConfig: { Mode: 'Active' } });
+  });
+
+  it('carries the minimum alarms of a CQRS service (ADR-0011, alertas-e-slos §2)', () => {
+    const alarms = Object.values(t.findResources('AWS::CloudWatch::Alarm')).map((a) => a.Properties as { AlarmName: unknown });
+    const names = alarms.map((a) => a.AlarmName).filter((n): n is string => typeof n === 'string');
+    expect(names).toEqual(
+      expect.arrayContaining([
+        ...['command', 'query', 'projector', 'outbox-enricher'].flatMap((f) => [`mfp-dev-high-lambda-saude-${f}-errors`, `mfp-dev-high-lambda-saude-${f}-throttles`]),
+        'mfp-dev-critical-dlq-saude-projector',
+        'mfp-dev-critical-dlq-saude-outbox',
+        'mfp-dev-high-queue-saude-projector-age',
+        'mfp-dev-critical-dynamodb-saude-write-throttles',
+        'mfp-dev-critical-dynamodb-saude-read-system-errors',
+      ]),
+    );
+    // One failed-invocations alarm per subscription rule (health and family events); their names carry the rule token.
+    const ruleAlarms = alarms.filter((a) => typeof a.AlarmName !== 'string' && JSON.stringify(a.AlarmName).includes('-failed'));
+    expect(ruleAlarms).toHaveLength(2);
   });
 
   it('keeps every function log group with the environment retention', () => {

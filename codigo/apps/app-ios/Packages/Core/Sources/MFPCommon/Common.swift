@@ -1,6 +1,6 @@
 import Foundation
 
-/// Erro de domínio genérico, independente de transporte.
+/// Generic domain error, independent of transport.
 public enum DomainFailure: Error, Equatable, Sendable {
     case unauthorized
     case forbidden
@@ -10,7 +10,7 @@ public enum DomainFailure: Error, Equatable, Sendable {
     case unknown
 }
 
-/// Relógio abstraído para testes determinísticos.
+/// Abstracted clock for deterministic tests.
 public protocol MFPClock: Sendable { var now: Date { get } }
 
 public struct SystemClock: MFPClock {
@@ -18,7 +18,7 @@ public struct SystemClock: MFPClock {
     public var now: Date { Date() }
 }
 
-/// Gerador de identificadores abstraído (UUID, bytes aleatórios) para testes.
+/// Abstracted identifier generator (UUID, random bytes) for tests.
 public protocol IDGenerator: Sendable {
     func uuid() -> String
     func randomHex(byteCount: Int) -> String

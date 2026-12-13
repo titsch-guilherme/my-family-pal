@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 47 de 47 RFs; a revalidar: 4.
+Registros: 47 de 47 RFs; a revalidar: 0.
 
 ### `execucao-de-treino`
 
@@ -59,9 +59,9 @@ Registros: 47 de 47 RFs; a revalidar: 4.
 | RF-SAU-PROGRESSO-003 | Editar registro | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-PROGRESSO-003.md](progresso/RF-SAU-PROGRESSO-003.md) |
 | RF-SAU-PROGRESSO-004 | Excluir registro | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-PROGRESSO-004.md](progresso/RF-SAU-PROGRESSO-004.md) |
 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-PROGRESSO-005.md](progresso/RF-SAU-PROGRESSO-005.md) |
-| RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | automatizado ⚠ revalidar (2 artefato(s)) | 16/16 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-PROGRESSO-006.md](progresso/RF-SAU-PROGRESSO-006.md) |
-| RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | automatizado ⚠ revalidar (2 artefato(s)) | 24/24 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-PROGRESSO-007.md](progresso/RF-SAU-PROGRESSO-007.md) |
-| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | automatizado ⚠ revalidar (8 artefato(s)) | 16/16 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-PROGRESSO-008.md](progresso/RF-SAU-PROGRESSO-008.md) |
+| RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | automatizado | 16/16 | E3 2026-12-13 `3a3b6ce` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e swift-snapshot-testing (iOS), Maestro nas variantes mock: passou | [RF-SAU-PROGRESSO-006.md](progresso/RF-SAU-PROGRESSO-006.md) |
+| RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | automatizado | 24/24 | E3 2026-12-13 `3a3b6ce` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e swift-snapshot-testing (iOS), Maestro nas variantes mock: passou | [RF-SAU-PROGRESSO-007.md](progresso/RF-SAU-PROGRESSO-007.md) |
+| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | automatizado | 20/20 | E3 2026-12-13 `3a3b6ce` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e swift-snapshot-testing (iOS), Maestro nas variantes mock: passou | [RF-SAU-PROGRESSO-008.md](progresso/RF-SAU-PROGRESSO-008.md) |
 
 ### `treinos`
 
@@ -74,7 +74,7 @@ Registros: 47 de 47 RFs; a revalidar: 4.
 | RF-SAU-TREINO-005 | Excluir treino | automatizado | 4/4 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-005.md](treinos/RF-SAU-TREINO-005.md) |
 | RF-SAU-TREINO-006 | Plano semanal de treinos | automatizado | 16/16 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-006.md](treinos/RF-SAU-TREINO-006.md) |
 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-007.md](treinos/RF-SAU-TREINO-007.md) |
-| RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | automatizado ⚠ revalidar (3 artefato(s)) | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-008.md](treinos/RF-SAU-TREINO-008.md) |
+| RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | automatizado | 12/12 | E3 2026-12-13 `3a3b6ce` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e swift-snapshot-testing (iOS), Maestro nas variantes mock: passou | [RF-SAU-TREINO-008.md](treinos/RF-SAU-TREINO-008.md) |
 | RF-SAU-TREINO-009 | Adulto vê e edita os treinos de outro adulto (sem delegação) | automatizado | 1/1 | E1 2026-12-12 `23ebc0c` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android): passou | [RF-SAU-TREINO-009.md](treinos/RF-SAU-TREINO-009.md) |
 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | automatizado | 32/32 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-010.md](treinos/RF-SAU-TREINO-010.md) |
 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-011.md](treinos/RF-SAU-TREINO-011.md) |

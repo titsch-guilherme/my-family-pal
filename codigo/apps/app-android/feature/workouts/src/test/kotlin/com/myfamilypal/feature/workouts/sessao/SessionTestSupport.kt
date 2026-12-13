@@ -1,12 +1,12 @@
 package com.myfamilypal.feature.workouts.sessao
 
 import com.myfamilypal.core.common.MfpResult
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.GUILHERME
-import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore.Companion.PULL1
-import com.myfamilypal.feature.workouts.adapters.outbound.session.FakeSessionArchive
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.GUILHERME
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore.Companion.PULL1
+import com.myfamilypal.feature.workouts.fake.FakeSessionArchive
 import com.myfamilypal.feature.workouts.adapters.outbound.session.InMemorySessionDrafts
-import com.myfamilypal.feature.workouts.adapters.outbound.session.SessionSeed
+import com.myfamilypal.feature.workouts.fake.SessionSeed
 import com.myfamilypal.feature.workouts.application.session.SessionUseCases
 import com.myfamilypal.feature.workouts.application.session.StartResult
 import com.myfamilypal.feature.workouts.domain.session.RestAlerts

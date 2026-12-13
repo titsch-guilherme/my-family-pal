@@ -24,7 +24,7 @@ const drop = <T extends object>(o: T): Record<string, string> =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => [k, String(v)]));
 
 export function createHttpHealthGateway(client: HttpClient): HealthGateway {
-  // X-Time-Zone on every health call (DEC-081): the service computes "today" in the device's time zone.
+  // X-Time-Zone on every health call (DEC-120): the service computes "today" in the device's time zone.
   const http = withTimeZone(client);
   let familyId: string | null = null;
   const get = <T>(service: 'health' | 'family', name: string, params: Record<string, string>, call?: Call) =>

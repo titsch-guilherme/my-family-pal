@@ -55,7 +55,7 @@ import javax.inject.Singleton
  * HTTP adapters of the workout ports (B1 of the PR 68 review): the health service (`codigo/contratos/health`) for the
  * library, workouts and plans, and the identity service for who is looking and the family. The base catalog
  * (ART-EXERCICIOS, shipped with the app) completes what the search does not bring (secondary muscles, steps, synonyms).
- * Every health call carries `X-Time-Zone` (networking plugin, DEC-081). One instance backs the three ports.
+ * Every health call carries `X-Time-Zone` (networking plugin, DEC-120). One instance backs the three ports.
  */
 @Singleton
 class HttpHealthStore(

@@ -4,7 +4,8 @@ import MFPNetworking
 import MFPNotifications
 import SwiftUI
 
-/// Composição do módulo Treinos: o app escolhe o gateway (HTTP ou fake), o depósito da sessão e os avisos.
+/// Composition of the Workouts module: each app variant picks the gateway (ADR-0051: HTTP in Dev and Prod, the
+/// in-memory one of `MFPFeatureWorkoutsFakes` only in Mock), the session store and the alerts.
 public final class WorkoutsModule: Sendable {
     public let useCases: WorkoutsUseCases
 
@@ -16,12 +17,6 @@ public final class WorkoutsModule: Sendable {
     /// Serviço real: HTTP pelos contratos `health`, sessão em andamento guardada no aparelho.
     public convenience init(client: APIClient, alerts: any RestAlerts = RecordingRestAlerts()) {
         self.init(gateway: HTTPWorkoutsGateway(client: client), store: FileSessionStore(), alerts: alerts)
-    }
-
-    /// App sem serviço (dev) e capturas: dados de exemplo dos protótipos e o "hoje" deles.
-    public static func fake(gateway: FakeWorkoutsGateway = FakeWorkoutsGateway(), store: any SessionStore = InMemorySessionStore(),
-                            alerts: any RestAlerts = RecordingRestAlerts(), now: @escaping @Sendable () -> Date = FakeWorkoutsGateway.prototypeClock()) -> WorkoutsModule {
-        WorkoutsModule(gateway: gateway, store: store, alerts: alerts, clock: FunctionClock(now))
     }
 
     /// Avisos do descanso do aparelho: Live Activity e aviso local no iOS (ADR-0039); `now` é o relógio do módulo.
