@@ -55,6 +55,64 @@ public struct Chosen: Equatable, Sendable, Identifiable {
     }
 }
 
+/// What "Quanto?" shows and logs: the measures of the food, the one chosen, the quantity typed (nil when not > 0),
+/// the values, the member's allergens it contains, and the item as it is chosen or logged (RF-ALI-DIARIO-003).
+public struct HowMuch: Sendable {
+    public let measures: [Measure]
+    public let measureId: String
+    public let quantity: Double?
+    public let values: Macros
+    public let conflicts: [String]
+    public let chosen: Chosen
+
+    public init(_ item: Chosen, food: FoodDetail?, measureId picked: String = "", quantity text: String, excluded: [String] = []) {
+        measures = food.map(DiaryFmt.recordableMeasures) ?? []
+        let initial = item.measureId
+            ?? measures.first { $0.name == item.measureName || $0.kind == item.measureName }?.measureId
+            ?? food?.defaultMeasure?.measureId
+            ?? measures.first?.measureId
+            ?? ""
+        let chosenId = picked.isEmpty ? initial : picked
+        measureId = chosenId
+        let measure = measures.first { $0.measureId == chosenId }
+        let q = DiaryFmt.parseQuantity(text)
+        quantity = q
+        let unitValues = food.flatMap { f in measure.map { f.per100 * ($0.baseAmount / 100) } } ?? item.unitValues
+        values = unitValues * (q ?? 0)
+        conflicts = (food?.allergens ?? item.allergens).filter { excluded.contains($0) }
+        var c = item
+        c.unitValues = unitValues
+        c.quantity = q ?? item.quantity
+        c.measureId = measure?.measureId ?? item.measureId
+        c.measureName = measure.map { $0.name ?? $0.kind } ?? item.measureName
+        chosen = c
+    }
+}
+
+/// The fields of "Calorias rápidas" (RF-ALI-DIARIO-007): 1 to 5.000 kcal, macros 0 to 500 g, description up to 60.
+public struct QuickCalories: Equatable, Sendable {
+    public var name = "", kcal = "", carbs = "", protein = "", fat = ""
+    public init() {}
+
+    static func number(_ text: String) -> Double? {
+        let t = text.trimmingCharacters(in: .whitespaces)
+        return t.isEmpty ? nil : Double(t.replacingOccurrences(of: ",", with: ".")) ?? .nan
+    }
+    static func macroOk(_ text: String) -> Bool { number(text).map { !$0.isNaN && $0 >= 0 && $0 <= 500 } ?? true }
+
+    public var kcalOk: Bool { Self.number(kcal).map { !$0.isNaN && $0 == $0.rounded(.down) && $0 >= 1 && $0 <= 5000 } ?? false }
+    public var valid: Bool {
+        kcalOk && Self.macroOk(carbs) && Self.macroOk(protein) && Self.macroOk(fat) && name.trimmingCharacters(in: .whitespaces).count <= 60
+    }
+
+    /// The values and the description (nil when empty) to log, or nil when a field is wrong.
+    public func input() -> (values: Macros, name: String?)? {
+        guard valid, let k = Self.number(kcal) else { return nil }
+        let trimmed = name.trimmingCharacters(in: .whitespaces)
+        return (Macros(k, Self.number(protein) ?? 0, Self.number(carbs) ?? 0, Self.number(fat) ?? 0), trimmed.isEmpty ? nil : trimmed)
+    }
+}
+
 /// The barcode reader inside "Adicionar alimento" (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002, -008; prototype states
 /// `leitor`, `digitarCodigo` and `naoEncontrado`).
 public enum Scan: Equatable, Sendable {

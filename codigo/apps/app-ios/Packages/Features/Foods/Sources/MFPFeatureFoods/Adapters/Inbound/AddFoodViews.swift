@@ -260,30 +260,13 @@ private struct HowMuchSheet: View {
 
     var body: some View {
         let food = model.detailFood.flatMap { item.kind == .food && $0.foodId == item.itemId ? $0 : nil }
-        let measures = food.map(DiaryFmt.recordableMeasures) ?? []
-        let initialMeasure = item.measureId
-            ?? measures.first { $0.name == item.measureName || $0.kind == item.measureName }?.measureId
-            ?? food?.defaultMeasure?.measureId
-            ?? measures.first?.measureId
-            ?? ""
-        let chosenMeasureId = measureId.isEmpty ? initialMeasure : measureId
-        let measure = measures.first { $0.measureId == chosenMeasureId }
-        let q = DiaryFmt.parseQuantity(quantity)
-        let unitValues = food.flatMap { f in measure.map { f.per100 * ($0.baseAmount / 100) } } ?? item.unitValues
-        let values = unitValues * (q ?? 0)
-        let conflicts = (food?.allergens ?? item.allergens).filter { s.excluded.contains($0) }
+        let h = HowMuch(item, food: food, measureId: measureId, quantity: quantity, excluded: s.excluded)
+        let measures = h.measures, chosenMeasureId = h.measureId, q = h.quantity, values = h.values, conflicts = h.conflicts
         let conflictNames = Fmt.lower(Fmt.joinNames(conflicts.map(Fmt.allergenName)))
         let favorite = s.isFavorite(item.id)
         let foundCode = s.found.flatMap { $0.foodId == item.itemId && item.kind == .food ? $0.code : nil }
         let options = measures.map { (id: $0.measureId, name: DiaryFmt.measureOption($0, liquid: food?.liquid ?? false)) }
-        func next() -> Chosen {
-            var c = item
-            c.unitValues = unitValues
-            c.quantity = q ?? item.quantity
-            c.measureId = measure?.measureId ?? item.measureId
-            c.measureName = measure.map { $0.name ?? $0.kind } ?? item.measureName
-            return c
-        }
+        func next() -> Chosen { h.chosen }
         return Group {
             if picking {
                 PickerSheet(label: T.nutritionMeasure, value: chosenMeasureId, options: options, pick: { measureId = $0 }, close: { picking = false })
@@ -352,41 +335,25 @@ private struct HowMuchSheet: View {
 private struct QuickCaloriesSheet: View {
     let model: AddFoodModel
     let close: () -> Void
-    @State private var name = ""
-    @State private var kcalText = ""
-    @State private var carbs = ""
-    @State private var protein = ""
-    @State private var fat = ""
+    @State private var form = QuickCalories()
     @State private var tried = false
 
-    private func number(_ text: String) -> Double? {
-        let t = text.trimmingCharacters(in: .whitespaces)
-        return t.isEmpty ? nil : Double(t.replacingOccurrences(of: ",", with: ".")) ?? .nan
-    }
-    private func macroOk(_ text: String) -> Bool { number(text).map { !$0.isNaN && $0 >= 0 && $0 <= 500 } ?? true }
-
     var body: some View {
-        let k = number(kcalText)
-        let kcalOk = k.map { !$0.isNaN && $0 == $0.rounded(.down) && $0 >= 1 && $0 <= 5000 } ?? false
-        let valid = kcalOk && macroOk(carbs) && macroOk(protein) && macroOk(fat) && name.trimmingCharacters(in: .whitespaces).count <= 60
+        let kcalOk = form.kcalOk
         MfpContainedSheet(T.addFoodQuickCalories, closeLabel: T.commonClose, onDismiss: close) {
             ScrollView {
                 VStack(alignment: .leading, spacing: MfpSpace.s4) {
                     Note(T.addFoodQuickHint)
-                    MfpField(T.addFoodDescription, text: $name, help: T.addFoodDescriptionHint, optionalLabel: T.nutritionOptional, maxLength: 60)
-                    MfpField(T.nutritionCalories, text: $kcalText, error: tried && !kcalOk ? T.addFoodQuickLimit : nil, kind: .integer, unit: "kcal")
-                    macro(T.nutritionCarbs, $carbs)
-                    macro(T.nutritionProtein, $protein)
-                    macro(T.nutritionFat, $fat)
+                    MfpField(T.addFoodDescription, text: $form.name, help: T.addFoodDescriptionHint, optionalLabel: T.nutritionOptional, maxLength: 60)
+                    MfpField(T.nutritionCalories, text: $form.kcal, error: tried && !kcalOk ? T.addFoodQuickLimit : nil, kind: .integer, unit: "kcal")
+                    macro(T.nutritionCarbs, $form.carbs)
+                    macro(T.nutritionProtein, $form.protein)
+                    macro(T.nutritionFat, $form.fat)
                     if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
                     MfpButton(T.nutritionLog, busy: model.busy) {
                         tried = true
-                        guard valid, let k else { return }
-                        let trimmed = name.trimmingCharacters(in: .whitespaces)
-                        Task {
-                            await model.logQuick(Macros(k, number(protein) ?? 0, number(carbs) ?? 0, number(fat) ?? 0), name: trimmed.isEmpty ? nil : trimmed,
-                                                 defaultName: T.addFoodQuickCalories)
-                        }
+                        guard let q = form.input() else { return }
+                        Task { await model.logQuick(q.values, name: q.name, defaultName: T.addFoodQuickCalories) }
                     }
                 }
                 .padding(.horizontal, MfpSpace.s4)
@@ -396,7 +363,7 @@ private struct QuickCaloriesSheet: View {
     }
 
     private func macro(_ label: String, _ text: Binding<String>) -> some View {
-        MfpField(label, text: text, error: tried && !macroOk(text.wrappedValue) ? T.addFoodMacroLimit : nil, optionalLabel: T.nutritionOptional, kind: .decimal, unit: "g")
+        MfpField(label, text: text, error: tried && !QuickCalories.macroOk(text.wrappedValue) ? T.addFoodMacroLimit : nil, optionalLabel: T.nutritionOptional, kind: .decimal, unit: "g")
     }
 }
 

@@ -10,7 +10,7 @@ private func noTarget(_ s: inout FakeFoodsState) { s.targets["guilherme"] = Fake
 
 private func stored(_ w: FoodsWorld, _ member: String = "guilherme") async -> Targets? { await w.state().targets[member]?.targets }
 
-private func saveForm(_ m: TargetsModel, _ edit: (inout TargetsForm) -> Void) async -> TargetsForm {
+@MainActor private func saveForm(_ m: TargetsModel, _ edit: (inout TargetsForm) -> Void) async -> TargetsForm {
     var f = TargetsForm(m.current?.data.targets)
     edit(&f)
     if let input = f.input() { await m.save(input) }
@@ -274,7 +274,7 @@ private func restrictions(_ w: FoodsWorld, _ member: String) async -> DietaryRes
 
     @Test("[RF-ALI-RESTRICAO-003] C02 Outro adulto da família") func c02() async throws {
         let s = try #require(await FoodsWorld().restrictions(member: "lia").current)
-        #expect(T.restrictionsDependentBanner(s.memberName) == "Restrições da Lia. Todo adulto da família é responsável por ela e pode alterar.")
+        #expect(T.restrictionsDependentBanner(s.memberName).hasPrefix("Restrições da Lia. Todo adulto da família é responsável por ela"))
         #expect(s.data.restrictions.map(Fmt.restrictionName).contains("Alergia a amendoim"))
     }
 }

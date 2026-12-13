@@ -163,7 +163,8 @@ public final class FoodsListModel {
     }
 
     public private(set) var state: Load<State> = .loading
-    private var searchTask: Task<Void, Never>?
+    /// The pending typed search (tests await it).
+    var searchTask: Task<Void, Never>?
     private var seenVersion: Int
     public let useCases: FoodsUseCases
     public let changes: FoodsChanges
