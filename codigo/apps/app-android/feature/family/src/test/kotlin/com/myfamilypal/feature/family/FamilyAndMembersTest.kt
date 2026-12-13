@@ -202,16 +202,29 @@ class FamilyAndMembersTest {
     }
 
     @Test
-    fun `(RF-IDF-MEMBRO-002) C02 adulto sem papel de administrador não gerencia o dependente`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-MEMBRO-002) C02 membro adulto também é responsável e gerencia o dependente (DIV-015)`() = runTest(main.dispatcher) {
         val w = World("u-marina")
         val vm = MemberViewModel(w.useCases, w.session, w.data)
         vm.load("m-lia1")
         advanceUntilIdle()
         assertFalse(content(vm).data.viewer.isAdmin)
+        assertTrue(content(vm).data.viewer.isGuardian)
         vm.remove()
         advanceUntilIdle()
-        assertNotNull(vm.actionError.value)
-        assertNotNull(w.member("m-lia1"))
+        assertNull(vm.actionError.value)
+        assertNull(w.member("m-lia1"))
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-001) membro adulto adiciona dependente só com o nome (DIV-015)`() = runTest(main.dispatcher) {
+        val w = World("u-marina")
+        val vm = AddMemberViewModel(w.useCases, testConfig)
+        val effects = effectsOf(vm)
+        vm.setName("Theo")
+        vm.submit()
+        advanceUntilIdle()
+        val nav = assertIs<FamilyEffect.Navigate>(effects[1])
+        assertEquals(MemberKind.Dependent, w.member(assertIs<MfpRoute.FamilyMember>(nav.route).memberId)?.kind)
     }
 
     @Test

@@ -93,12 +93,13 @@ internal fun memberMeta(member: MemberItem, viewer: Viewer, invites: List<Pendin
     // Dependente com conta vinculada (InicioDependente, estado `familia`).
     viewer.isDependent && member.memberId == viewer.memberId -> stringResource(R.string.family_meta_dependent_linked_self)
     viewer.isDependent && member.kind == MemberKind.Dependent -> stringResource(R.string.family_meta_dependent)
-    viewer.isDependent -> stringResource(if (member.role == MemberRole.Admin) R.string.family_meta_your_guardian else R.string.role_member)
+    // Todo adulto ativo é responsável pelo dependente (RN-IDF-MEMBRO-004, DIV-015).
+    viewer.isDependent -> stringResource(if (member.role == MemberRole.Admin) R.string.family_meta_your_guardian else R.string.family_meta_member_guardian)
     member.status == MemberStatus.Pending ->
         if (FamilyRules.inviteOf(invites, member.memberId, InviteType.Join)?.state == InviteState.Expired) stringResource(R.string.family_meta_pending_expired)
         else stringResource(R.string.family_meta_pending_open)
     member.kind == MemberKind.Dependent ->
-        if (member.isGuardianOf || viewer.isAdmin) stringResource(R.string.family_meta_dependent_guardian) else stringResource(R.string.family_meta_dependent)
+        if (member.isGuardianOf || viewer.isGuardian) stringResource(R.string.family_meta_dependent_guardian) else stringResource(R.string.family_meta_dependent)
     else -> stringResource(R.string.family_meta_adult, stringResource(if (member.role == MemberRole.Admin) R.string.role_admin else R.string.role_member))
 }
 
@@ -109,13 +110,13 @@ internal fun StatusBadge(member: MemberItem) = when {
     else -> MfpBadge(stringResource(R.string.badge_active), tone = MfpTone.Success)
 }
 
-/** Texto de apoio da lista: o do administrador ou, para o dependente, que ele vê só os nomes. */
+/** Texto de apoio da lista: o do administrador, o do membro (gerencia os dependentes) ou o do dependente. */
 @Composable
 internal fun FamilyHelp(viewer: Viewer) {
     val help = when {
         viewer.isAdmin -> R.string.family_admin_help
         viewer.isDependent -> R.string.family_dependent_view_intro
-        else -> return
+        else -> R.string.family_member_help
     }
     Text(stringResource(help), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
 }
@@ -163,10 +164,11 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
         }) else null,
         gap = 12.dp,
         maxWidth = 560.dp,
-        dock = if (ready?.viewer?.isAdmin == true) ({
+        // A member without the admin role adds only dependents: "Adicionar dependente" (Familia `membro`, DIV-015).
+        dock = if (ready?.viewer?.isGuardian == true) ({
             MfpActionDock(withTabBar = true) {
                 OfflineGuard(online, viewModel::requireOnline) { enabled ->
-                    MfpButton(stringResource(R.string.family_add), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true, enabled = enabled)
+                    MfpButton(stringResource(if (ready.viewer.isAdmin) R.string.family_add else R.string.family_add_dependent), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true, enabled = enabled)
                 }
             }
         }) else null,
@@ -226,7 +228,9 @@ fun AddMemberRoute(viewModel: AddMemberViewModel = hiltViewModel()) {
     val listDetail = LocalConfiguration.current.screenWidthDp >= 840
     Row(Modifier.fillMaxSize()) {
         if (listDetail) AddMemberListPane(family)
-        AddMemberForm(viewModel, form, busy, error, snackbar, back = !listDetail, modifier = Modifier.weight(1f))
+        // A member without the admin role sees "Adicionar dependente": only the name, no checkbox (Convite `membro`, DIV-015).
+        val onlyDependent = family?.viewer?.isAdmin == false
+        AddMemberForm(viewModel, form, busy, error, snackbar, back = !listDetail, onlyDependent = onlyDependent, modifier = Modifier.weight(1f))
     }
 }
 
@@ -280,10 +284,12 @@ private fun AddMemberForm(
     error: MfpError?,
     snackbar: SnackbarHostState,
     back: Boolean,
+    onlyDependent: Boolean,
     modifier: Modifier,
 ) {
+    val dependent = onlyDependent || form.dependent
     FamilyFrame(
-        title = stringResource(R.string.add_title),
+        title = stringResource(if (onlyDependent) R.string.add_dependent_title else R.string.add_title),
         modifier = modifier,
         back = back,
         snackbar = snackbar,
@@ -295,19 +301,19 @@ private fun AddMemberForm(
                 MfpButton(
                     text = when {
                         busy -> stringResource(R.string.add_submitting)
-                        form.dependent -> stringResource(R.string.add_submit_dependent)
+                        dependent -> stringResource(R.string.add_submit_dependent)
                         else -> stringResource(R.string.add_submit_adult)
                     },
                     onClick = viewModel::submit,
                     enabled = form.valid,
                     busy = busy,
-                    icon = if (form.dependent) null else MfpGlyphs.Share,
+                    icon = if (dependent) null else MfpGlyphs.Share,
                     large = true,
                 )
             }
         },
     ) {
-        if (error != null) MfpBanner(stringResource(if (form.dependent) R.string.add_error_dependent else R.string.add_error_adult), tone = MfpTone.Danger)
+        if (error != null) MfpBanner(stringResource(if (dependent) R.string.add_error_dependent else R.string.add_error_adult), tone = MfpTone.Danger)
         MfpField(
             label = stringResource(R.string.common_name),
             value = form.name,
@@ -317,8 +323,12 @@ private fun AddMemberForm(
             maxLength = NAME_MAX_LENGTH,
             onSubmit = { if (form.valid && !busy) viewModel.submit() },
         )
-        MfpCheckboxCard(stringResource(R.string.add_dependent), form.dependent, viewModel::setDependent, description = stringResource(R.string.add_dependent_help))
-        if (form.dependent) {
+        if (onlyDependent) {
+            Text(stringResource(R.string.add_adults_by_admin), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
+        } else {
+            MfpCheckboxCard(stringResource(R.string.add_dependent), form.dependent, viewModel::setDependent, description = stringResource(R.string.add_dependent_help))
+        }
+        if (dependent) {
             MfpBanner(stringResource(R.string.add_dependent_note_body), title = stringResource(R.string.add_dependent_note_title), icon = MfpGlyphs.Shield)
             // "Saiba mais na Política de privacidade." with the policy as an inline link (Convite · dependente).
             val warning = stringResource(R.string.add_dependent_warning_body)

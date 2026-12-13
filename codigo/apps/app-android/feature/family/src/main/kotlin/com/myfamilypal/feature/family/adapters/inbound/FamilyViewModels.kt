@@ -86,7 +86,7 @@ internal suspend fun FamilyUseCases.loadFamily(): MfpResult<FamilyData> {
         is MfpResult.Failure -> return r
         is MfpResult.Success -> FamilyRules.ordered(r.value, viewer)
     }
-    val invites = if (viewer.isAdmin) {
+    val invites = if (viewer.isGuardian) {
         when (val r = gateway.listPendingInvites(viewer.familyId)) {
             is MfpResult.Failure -> return r
             is MfpResult.Success -> r.value
@@ -450,7 +450,8 @@ class AddMemberViewModel @Inject constructor(useCases: FamilyUseCases, config: A
             val context = (useCases.gateway.getMyContext() as? MfpResult.Success)?.value
             val viewer = context?.let(FamilyRules::viewerOf) ?: return@launch
             val name = FamilyRules.normalizeName(f.name)
-            if (f.dependent) {
+            // A member without the admin role adds only dependents (Convite `membro`, DIV-015).
+            if (f.dependent || !viewer.isAdmin) {
                 act({ useCases.addDependent(viewer.familyId, name) }) { memberId ->
                     emit(FamilyEffect.Snackbar(Message.DependentCreated))
                     emit(FamilyEffect.Navigate(MfpRoute.FamilyMember(memberId), replace = true))
