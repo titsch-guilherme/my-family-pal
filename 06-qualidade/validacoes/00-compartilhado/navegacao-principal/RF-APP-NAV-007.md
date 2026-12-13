@@ -24,7 +24,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `O membro escolhido acompanha a troca de seção` | `a8ba002a418112b9` | E2 |
 | Cenário | `Seção lembrada ao voltar ao destino` | `8b1be822f137e55e` | E2 |
 | Cenário | `Seções na gaveta` | `0bddceef923c40e8` | E2 |
-| Cenário | `Seções de Alimentação (decidido em 2026-12-10, APP-P-03)` | `f92caf2a7d30387f` | E2 |
+| Cenário | `Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)` | `f92caf2a7d30387f` | E2 |
 | Cenário | `Voltar do Android leva à seção anterior` | `3154bc15cdb50537` | E2 |
 | Cenário | `Voltar do navegador leva à seção anterior` | `5ed18dab879d5235` | E2 |
 | Cenário | `Na primeira seção aberta, vale o voltar da navegação principal` | `9bc6c8b08bb993b5` | E2 |
@@ -56,15 +56,15 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Seção lembrada ao voltar ao destino | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C03 Seção lembrada ao voltar ao destino | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E3 | passou |
 | C04 Seções na gaveta | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E3 | passou |
-| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E3 | passou |
+| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/DestinationsTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E3 | passou |
 | C06 Voltar do Android leva à seção anterior | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C08 Na primeira seção aberta, vale o voltar da navegação principal | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C09 Trocar de seção pelo seletor também empilha | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C03 Seção lembrada ao voltar ao destino | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E3 | passou |
 | C04 Seções na gaveta | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C04 Seções na gaveta | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E3 | passou |
-| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E3 | passou |
 | C07 Voltar do navegador leva à seção anterior | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E3 | passou |
 | C02 O membro escolhido acompanha a troca de seção | and | — | N/A — o seletor de membro fica nas telas de Saúde, que ainda não existem; volta na validação do módulo de Saúde (DEC-034) | — | E3 | passou |
 | C02 O membro escolhido acompanha a troca de seção | ios | — | N/A — o seletor de membro fica nas telas de Saúde, que ainda não existem; volta na validação do módulo de Saúde (DEC-034) | — | E3 | passou |

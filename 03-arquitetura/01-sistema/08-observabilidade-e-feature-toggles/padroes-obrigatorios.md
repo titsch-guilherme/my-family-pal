@@ -113,7 +113,7 @@ Namespace `MyFamilyPal/<service>`; dimensões `env`, `service`, mais as indicada
 
 ## 8. Onde está implementado
 
-Implementação de 2026-12-13 (iteração 38). As decisões tomadas na implementação estão em [`2026-12-13-implementacao-observabilidade.md`](../../../08-governanca/atas-e-decisoes/2026-12-13-implementacao-observabilidade.md).
+Implementação de 2026-12-13 (iteração 39). As decisões tomadas na implementação estão em [`2026-12-13-implementacao-observabilidade.md`](../../../08-governanca/atas-e-decisoes/2026-12-13-implementacao-observabilidade.md).
 
 | Padrão | Onde no código |
 |---|---|

@@ -239,9 +239,9 @@ Cenário: Seções na gaveta
   Então a gaveta pode listar as seções abaixo do destino atual
   E tocar numa seção abre o destino nessa seção
 
-Cenário: Seções de Alimentação (decidido em 2026-12-10, APP-P-03)
+Cenário: Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)
   Dado que o membro toca em Alimentação
-  Então a tela raiz mostra o seletor de seção "Cardápio · Receitas · Alimentos"
+  Então a tela raiz mostra o seletor de seção "Cardápio · Diário · Receitas · Alimentos"
   E abre em Cardápio
 
 Cenário: Voltar do Android leva à seção anterior

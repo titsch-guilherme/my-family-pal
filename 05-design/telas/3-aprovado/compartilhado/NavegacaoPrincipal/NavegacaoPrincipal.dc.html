@@ -274,7 +274,7 @@ class Component extends DCLogic {
       ['padrao', 'Cinco destinos na ordem padrão (Família ativa)'],
       ['selo', 'Selo de atenção em Família (1 convite falhou)'],
       ['secoes', 'Saúde com seções (Treinos · Objetivos · Medidas)'],
-      ['secoesAlimentacao', 'Alimentação com seções (Cardápio · Receitas · Alimentos)'],
+      ['secoesAlimentacao', 'Alimentação com seções (Cardápio · Diário · Receitas · Alimentos)'],
       ['telaInterna', 'Tela interna (perfil da Marina, visto pelo administrador)'],
       ['comMais', 'Mais de cinco destinos: barra com "Mais" (exemplo futuro)'],
       ['maisAberto', '"Mais" aberto, com Personalizar navegação'],
@@ -323,7 +323,7 @@ class Component extends DCLogic {
       badgeText: badgeOn && id === 'family' ? '1 convite falhou' : '',
       sections: ''
     }));
-    const sectionDefs = isFoodSections ? [['menu', 'Cardápio'], ['recipes', 'Receitas'], ['foods', 'Alimentos']] : [['workouts', 'Treinos'], ['goals', 'Objetivos'], ['measurements', 'Medidas']];
+    const sectionDefs = isFoodSections ? [['menu', 'Cardápio'], ['diary', 'Diário'], ['recipes', 'Receitas'], ['foods', 'Alimentos']] : [['workouts', 'Treinos'], ['goals', 'Objetivos'], ['measurements', 'Medidas']];
     const sections = sectionDefs.map(([id, label], i) => ({ id, label, current: i === 0 ? 'true' : 'false' }));
     const drawerTabs = tabs.map((t) => ((t.id === 'health' && state === 'secoes') || (t.id === 'food' && isFoodSections)
       ? { ...t, sections: sections.map((s) => ({ ...s, current: s.current === 'true' ? 'page' : 'false' })) }

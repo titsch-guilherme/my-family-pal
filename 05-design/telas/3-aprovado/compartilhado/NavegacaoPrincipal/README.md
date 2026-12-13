@@ -29,7 +29,7 @@ Tela própria do módulo `00-compartilhado` (decisão do responsável em 2026-12
 | `padrao` | Cinco destinos na ordem padrão, Família ativa, com a lista de Família como no protótipo Familia do 01 (descrição, renomear, Ana com convite expirado e por isso o selo, "Adicionar membro"); a partir de 840 px, lista e detalhe lado a lado com "Escolha um membro" (FamiliaAdaptativa) | RF-APP-NAV-001, -002, -004 |
 | `selo` | Selo "1" em Família, anunciado como "1 convite falhou" | RF-APP-NAV-006 |
 | `secoes` | Saúde com Treinos, Objetivos e Medidas (SegmentedControl no celular, subitens na gaveta) | RF-APP-NAV-007 |
-| `secoesAlimentacao` | Alimentação com Cardápio, Receitas e Alimentos, aberta em Cardápio (APP-P-03) | RF-APP-NAV-007 |
+| `secoesAlimentacao` | Alimentação com Cardápio, Diário, Receitas e Alimentos, aberta em Cardápio (APP-P-03; ALI-P-35) | RF-APP-NAV-007 |
 | `telaInterna` | Perfil da Marina visto pelo administrador (PerfilAdulto, `adminVeMembro`): no celular a barra some e aparece "Voltar"; em tela larga a navegação fica | RF-APP-NAV-005 |
 | `comMais`, `maisAberto` | Sete destinos (Calendário e Tarefas só como exemplo): barra com quatro + "Mais", "Mais" atual com o Calendário aberto por ele; a folha lista os outros e "Personalizar navegação"; a gaveta (`large`) lista os sete | RF-APP-NAV-010 |
 | `personalizar`, `personalizarAlterada` | Ordem com Início fixo em primeiro, mover para cima e para baixo (acessível) e arrastar; "Salvar" e "Restaurar padrão" só com a ordem mudada | RF-APP-NAV-010 |

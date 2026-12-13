@@ -193,6 +193,21 @@
               "recordedAt": {
                 "type": "string",
                 "format": "date-time"
+              },
+              "baseAmount": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 50000,
+                "multipleOf": 0.01,
+                "description": "Quantidade total em gramas (sólido) ou mililitros (líquido), para a linha \"2 fatias · 100 g\"."
+              },
+              "baseUnit": {
+                "type": "string",
+                "enum": [
+                  "g",
+                  "mL"
+                ],
+                "description": "Unidade de `baseAmount`."
               }
             },
             "required": [

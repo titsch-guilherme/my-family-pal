@@ -25,17 +25,25 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | Card | [EI](Card/app-android.md) | [EI](Card/app-ios.md) | [EI](Card/web-app.md) |
 | ChatBubble |  |  | [AF](ChatBubble/web-app.md) |
 | Checkbox | [EI](Checkbox/app-android.md) | [EI](Checkbox/app-ios.md) | [EI](Checkbox/web-app.md) |
-| Chip |  |  | [AF](Chip/web-app.md) |
+| Chip | [AF](Chip/app-android.md) | [AF](Chip/app-ios.md) | [AF](Chip/web-app.md) |
 | Composer |  |  | [AF](Composer/web-app.md) |
 | ConfirmCard |  |  | [AF](ConfirmCard/web-app.md) |
 | ConsentBanner | [OB](ConsentBanner/app-android.md) | [OB](ConsentBanner/app-ios.md) | [EI](ConsentBanner/web-app.md) |
 | EmptyState | [EI](EmptyState/app-android.md) | [EI](EmptyState/app-ios.md) | [EI](EmptyState/web-app.md) |
+| EnergySummary | [AF](EnergySummary/app-android.md) | [AF](EnergySummary/app-ios.md) | [AF](EnergySummary/web-app.md) |
+| EnergySummaryCompact | [AF](EnergySummaryCompact/app-android.md) | [AF](EnergySummaryCompact/app-ios.md) | [AF](EnergySummaryCompact/web-app.md) |
+| Fab | [AF](Fab/app-android.md) | [AF](Fab/app-ios.md) | [AF](Fab/web-app.md) |
 | Field | [EI](Field/app-android.md) | [EI](Field/app-ios.md) | [EI](Field/web-app.md) |
+| FoodItem | [AF](FoodItem/app-android.md) | [AF](FoodItem/app-ios.md) | [AF](FoodItem/web-app.md) |
 | IconButton | [EI](IconButton/app-android.md) | [EI](IconButton/app-ios.md) | [EI](IconButton/web-app.md) |
 | ListItem | [EI](ListItem/app-android.md) | [EI](ListItem/app-ios.md) | [EI](ListItem/web-app.md) |
-| MealCard |  |  | [AF](MealCard/web-app.md) |
+| MacroSplit | [AF](MacroSplit/app-android.md) | [AF](MacroSplit/app-ios.md) | [AF](MacroSplit/web-app.md) |
+| MealCard | [AF](MealCard/app-android.md) | [AF](MealCard/app-ios.md) | [AF](MealCard/web-app.md) |
+| MealLog | [AF](MealLog/app-android.md) | [AF](MealLog/app-ios.md) | [AF](MealLog/web-app.md) |
 | NavigationRail | [EI](NavigationRail/app-android.md) | [EI](NavigationRail/app-ios.md) | [EI](NavigationRail/web-app.md) |
+| NutritionFacts | [AF](NutritionFacts/app-android.md) | [AF](NutritionFacts/app-ios.md) | [AF](NutritionFacts/web-app.md) |
 | ProgressBar | [EI](ProgressBar/app-android.md) | [EI](ProgressBar/app-ios.md) | [EI](ProgressBar/web-app.md) |
+| ScannerFrame | [AF](ScannerFrame/app-android.md) | [AF](ScannerFrame/app-ios.md) | [AF](ScannerFrame/web-app.md) |
 | SegmentedControl | [AF](SegmentedControl/app-android.md) | [AF](SegmentedControl/app-ios.md) | [AF](SegmentedControl/web-app.md) |
 | Sheet | [EI](Sheet/app-android.md) | [EI](Sheet/app-ios.md) | [EI](Sheet/web-app.md) |
 | SiteFooter | [OB](SiteFooter/app-android.md) | [OB](SiteFooter/app-ios.md) | [EI](SiteFooter/web-app.md) |

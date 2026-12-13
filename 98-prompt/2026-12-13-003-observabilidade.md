@@ -14,4 +14,4 @@ Durante o trabalho, ao ficar ausente:
 
 > vou ficar AFK siga o maximo que puder sem depender de mim. se uma decisão parecer ser a correta, siga com ela e apenas documente
 
-Resultado: [iteração 38](../09-memoria-multi-sessao/logs/2026-12-13-38-observabilidade.md).
+Resultado: [iteração 39](../09-memoria-multi-sessao/logs/2026-12-13-39-observabilidade.md).

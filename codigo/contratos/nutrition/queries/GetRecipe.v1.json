@@ -156,6 +156,21 @@
                   "fatG"
                 ],
                 "description": "Calorias e macros."
+              },
+              "baseAmount": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 50000,
+                "multipleOf": 0.01,
+                "description": "Quantidade total em gramas (sólido) ou mililitros (líquido), para a linha \"2 fatias · 100 g\"."
+              },
+              "baseUnit": {
+                "type": "string",
+                "enum": [
+                  "g",
+                  "mL"
+                ],
+                "description": "Unidade de `baseAmount`."
               }
             },
             "required": [
@@ -234,6 +249,42 @@
         "instructions": {
           "type": "string",
           "maxLength": 5000
+        },
+        "prepMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600,
+          "description": "Tempo de preparo em minutos (RN-ALI-RECEITA-002)."
+        },
+        "allergens": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Alérgeno do ART-RESTRICOES."
+          },
+          "minItems": 0,
+          "maxItems": 11,
+          "description": "Alérgenos herdados dos ingredientes (RN-ALI-RESTRICAO-003)."
+        },
+        "notForDiets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Dieta do ART-RESTRICOES."
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "description": "Dietas com que o item não é compatível (RN-ALI-RESTRICAO-003)."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro que cadastrou (ULID)."
         }
       },
       "required": [

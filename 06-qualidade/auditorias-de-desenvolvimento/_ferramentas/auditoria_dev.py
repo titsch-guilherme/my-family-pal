@@ -1369,7 +1369,32 @@ def _nomes_de_exemplo() -> set[str]:
         elif isinstance(o, str) and 1 < len(o) < 80:
             achados.add(o)
     anda(ler_json(DADOS_EXEMPLO_JSON, {}))
+    # Dados de exemplo de cada módulo e artefatos anexos (catálogos de alimentos, nutrientes, restrições…): nome de alimento,
+    # de receita ou de alérgeno citado num cenário é dado, não texto de interface.
+    for arq in glob.glob(os.path.join(R, os.path.dirname(DADOS_EXEMPLO_JSON), "*.json")) + glob.glob(os.path.join(R, os.path.dirname(DADOS_EXEMPLO_JSON), "..", "*", "*.json")):
+        if arq.endswith(".schema.json") or "catalogo-de-textos" in arq:
+            continue
+        anda(ler_json(os.path.relpath(arq, R), {}))
     return achados
+
+
+_UNIDADES = re.compile(r"(?<![^\W\d_])(kcal|kj|kg|mg|mcg|g|ml|l|cm|mm|km|m|min|h|s|oz|fl|lb|de|e|a|por|em|às|até)(?![^\W\d_])", re.I)
+
+
+def _frase_composta_coberta(q: str, padroes_ci: list, exemplos_ord: list[str]) -> bool:
+    """Frase de cenário que junta rótulo e valor ("Restam 730 kcal", "Pão italiano · 2 fatias"): cada parte, sem os dados de
+    exemplo, os números e as unidades, ou não sobra (é dado) ou é um texto do catálogo. A mesma leitura do `auditar-prototipo.cjs`."""
+    for parte in re.split(r"\s+[·•|–—]\s+|:\s+", q):
+        resto = parte
+        for ex in exemplos_ord:
+            resto = re.sub(re.escape(ex), " ", resto, flags=re.I)
+        resto = _UNIDADES.sub(" ", re.sub(r"[\d.,:%/+×()\-–—·•°'\"!?]", " ", resto))
+        resto = " ".join(resto.split())
+        if len(resto.replace(" ", "")) < 3:
+            continue
+        if not any(p.match(resto) for p in padroes_ci) and not any(p.match(" ".join(parte.split())) for p in padroes_ci):
+            return False
+    return True
 
 
 def _prototipo_da_tela(mod: str, tela: str) -> str:
@@ -1389,6 +1414,8 @@ def pre_voo(mod: str, ctx: dict) -> tuple[dict, dict]:
     catalogo = _textos_do_catalogo()
     padroes = [(_padrao_texto(t), t) for t in catalogo]
     exemplos = _nomes_de_exemplo()
+    padroes_ci = [re.compile(p.pattern, re.S | re.I) for p, _ in padroes]
+    exemplos_ord = sorted((e for e in exemplos if len(e) >= 3), key=len, reverse=True)
     todas_telas = {os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(R, TELAS_DIR, "*", "*", "*", "*.dc.html"))}
     sigla = next((m.group(1) for r in ctx["rfs"] for m in [re.match(r"RF-([A-Z]+)-", r["id"])] if m), "")
     grupos: dict[str, list[str]] = {k: [] for k in ("roteiro", "tela_nao_cita", "outro_modulo", "texto_catalogo", "texto_prototipo")}
@@ -1428,7 +1455,8 @@ def pre_voo(mod: str, ctx: dict) -> tuple[dict, dict]:
                     q = " ".join(q.split())
                     if len(q) < 4 or not (q[0].isupper() or q[0].isdigit()) or q in exemplos or "@" in q:
                         continue
-                    no_catalogo = any(p.match(q) for p, _ in padroes) or any(_padrao_texto(q).match(t) for t in catalogo if "{" in q)
+                    no_catalogo = (any(p.match(q) for p, _ in padroes) or any(_padrao_texto(q).match(t) for t in catalogo if "{" in q)
+                                   or _frase_composta_coberta(q, padroes_ci, exemplos_ord))
                     if not no_catalogo:
                         grupos["texto_catalogo"].append(f"{rid}: \"{q}\" não está no catálogo de textos (pt-BR)")
                     fixo = max(re.split(r"\{[^}]*\}", q), key=len).strip()
@@ -1661,7 +1689,9 @@ def dados_do_modulo(mod: str, ctx: dict) -> dict:
                 anda(v)
         elif isinstance(o, str) and 3 < len(o) < 80 and " " in o and not re.fullmatch(r"[\d\-T:.Z ]+", o):
             textos.add(o)
-    anda(respostas)
+    for casos in respostas.values():
+        for c in casos if isinstance(casos, list) else [casos]:
+            anda(c.get("result"))
     fora = sorted(t for t in textos if t not in protos)
     if textos and len(fora) > len(textos) // 2:
         avisos.append(f"{len(fora)} de {len(textos)} textos dos dados de exemplo não aparecem em nenhum protótipo do módulo: "
