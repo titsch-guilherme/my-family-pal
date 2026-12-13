@@ -1,17 +1,14 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "0ae31618",
-  "data": "2026-12-12T22:11:44",
+  "sha": "67634707",
+  "data": "2026-12-12T22:53:11",
   "pronto": false,
-  "bloqueios": 24,
+  "bloqueios": 5,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "6 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: alimentacao/01-registrar-no-diario × RF-ALI-DIARIO-001; alimentacao/01-registrar-no-diario × RF-ALI-DIARIO-003; alimentacao/01-registrar-no-diario × RF-ALI-DIARIO-005",
-        "25 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ALI-P-02, ALI-P-03, ALI-P-04, ALI-P-05, ALI-P-06, ALI-P-07, ALI-P-08, ALI-P-10…"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": "71 de 71 RFs prontos"
     },
@@ -26,70 +23,49 @@
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
       "bloqueios": [
-        "517 texto(s) visíveis nos protótipos fora do catálogo de textos (lista em auditoria-prototipo.json, `textos_fora`)",
-        "175 texto(s) de cenário fora do catálogo, ex.: RF-ALI-CARDAPIO-001: \"Rascunho\" não está no catálogo de textos (pt-BR)",
-        "config.json sem `catalogo_destinos` (os módulos de código cujos textos são deste módulo)"
+        "22 texto(s) de cenário fora do catálogo, ex.: RF-ALI-ALIMENTO-001: \"Nenhum alimento encontrado\" não está no catálogo de textos (pt-BR)"
       ],
       "avisos": [
-        "RF-ALI-CARDAPIO-001: \"Aprovado\" não aparece em nenhum protótipo do módulo (telas do RF: Cardapio)",
-        "RF-ALI-CARDAPIO-001: \"Nenhum cardápio para esta semana\" não aparece em nenhum protótipo do módulo (telas do RF: Cardapio)",
-        "RF-ALI-CARDAPIO-003: \"Prot. 98%\" não aparece em nenhum protótipo do módulo (telas do RF: Cardapio)",
-        "RF-ALI-CARDAPIO-004: \"Sopa de legumes com frango\" não aparece em nenhum protótipo do módulo (telas do RF: Cardapio)",
-        "RF-ALI-CARDAPIO-005: \"Aprovar cardápio da semana\" não aparece em nenhum protótipo do módulo (telas do RF: Cardapio)",
-        "RF-ALI-CARDAPIO-008: \"Nenhum cardápio para esta semana\" não aparece em nenhum protótipo do módulo (telas do RF: Cardapio)"
+        "RF-ALI-ALIMENTO-001: \"Nenhum alimento encontrado\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento, Alimentos)",
+        "RF-ALI-ALIMENTO-002: \"Produto encontrado · código 7891234567895\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento)",
+        "RF-ALI-ALIMENTO-003: \"Valores por 100 g\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento, Alimentos)",
+        "RF-ALI-ALIMENTO-004: \"Já está no catálogo da família\" não aparece em nenhum protótipo do módulo (telas do RF: Alimentos)",
+        "RF-ALI-ALIMENTO-008: \"Produto não encontrado\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento)",
+        "RF-ALI-ALIMENTO-008: \"Cadastrar este produto\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento)"
       ],
       "resumo": ""
     },
     {
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
-      "bloqueios": [
-        "186 de 186 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-ALI-CARDAPIO-001 C01 \"Ver um dia\"; RF-ALI-CARDAPIO-001 C02 \"Semana sem cardápio\"; RF-ALI-CARDAPIO-002 C01 \"Geração\"",
-        "81 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: AdicionarAlimento `busca`, AdicionarAlimento `resultados`, AdicionarAlimento `favoritos`, AdicionarAlimento `escolhidos`, AdicionarAlimento `descartar`, AdicionarAlimento `registrado`",
-        "RF-ALI-CARDAPIO-001: sem item no roteiro para a tela Cardapio em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-ALI-CARDAPIO-001: sem item no roteiro para a tela Cardapio em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-ALI-CARDAPIO-001: sem item no roteiro para a tela Cardapio em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-ALI-CARDAPIO-002: sem item no roteiro para a tela Cardapio em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-ALI-CARDAPIO-002: sem item no roteiro para a tela Cardapio em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-ALI-CARDAPIO-002: sem item no roteiro para a tela Cardapio em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-ALI-CARDAPIO-003: sem item no roteiro para a tela Cardapio em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-ALI-CARDAPIO-003: sem item no roteiro para a tela Cardapio em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "… e mais 214 tela(s) × plataforma sem item no roteiro"
-      ],
+      "bloqueios": [],
       "avisos": [
-        "RF-ALI-DIARIO-011: cita regras ou requisitos de IDF (telas: Diario); se a tela só fecha com esse módulo, registre um adiamento",
-        "RF-ALI-DIARIO-015: cita regras ou requisitos de INI, SAU (telas: Diario); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-ALI-MACRO-002: cita regras ou requisitos de IDF (telas: MetaNutricional); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-ALI-MACRO-010: cita regras ou requisitos de SAU (telas: MetaNutricional); se a tela só fecha com esse módulo, registre um adiamento",
-        "RF-ALI-RESTRICAO-003: cita regras ou requisitos de IDF (telas: Restricoes); se a tela só fecha com esse módulo, registre um adiamento"
+        "RF-ALI-RESTRICAO-003: cita regras ou requisitos de IDF (telas: Restricoes); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-ALI-DIARIO-011: cita regras ou requisitos de IDF (telas: Diario); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-ALI-DIARIO-015: cita regras ou requisitos de INI, SAU (telas: Diario); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "0 de 186 cenários ligados a um estado"
+      "resumo": "186 de 186 cenários ligados a um estado"
     },
     {
       "chave": "dados",
       "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
-      "bloqueios": [
-        "não existe 01-requisitos-funcionais/_artefatos/dados-de-exemplo/02-alimentacao.json"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "0 de 11 consultas com resposta de exemplo"
+      "resumo": "11 de 11 consultas com resposta de exemplo"
     },
     {
       "chave": "specs",
       "titulo": "Specs geradas e verificadas",
-      "bloqueios": [
-        "specs não geradas: `python3 -I 11-especificacoes/_ferramentas/especificacao.py gerar 02-alimentacao`"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     },
     {
       "chave": "config",
       "titulo": "Configuração da auditoria fechada (suítes, roteiro, o que é nativo)",
-      "bloqueios": [
-        "não existe 06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/config.json",
-        "não existe roteiro de captura em 06-qualidade/auditorias-de-desenvolvimento/02-alimentacao"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     },
@@ -97,10 +73,10 @@
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
       "bloqueios": [
-        "divergência DIV-012 (aberta): `RN-IDF-MEMBRO-009` (aprovada): o app não coleta data de nascimento",
-        "divergência DIV-013 (aberta): Cenários do módulo 02 (50 frases no pré-voo)",
-        "divergência DIV-015 (aberta): `PQ-025` e `IDF-P-07` (módulo 01, aprovado): responsáveis pelos dependentes são os adminis",
-        "divergência DIV-014 (aberta): `RN-APP-NAV-008` (aprovada): Alimentação → Cardápio · Receitas · Alimentos"
+        "divergência DIV-012 (decidida): `RN-IDF-MEMBRO-009` (aprovada): o app não coleta data de nascimento",
+        "divergência DIV-015 (decidida): `PQ-025` e `IDF-P-07` (módulo 01, aprovado): responsáveis pelos dependentes são os adminis",
+        "divergência DIV-014 (decidida): `RN-APP-NAV-008` (aprovada): Alimentação → Cardápio · Receitas · Alimentos",
+        "divergência DIV-081 (aberta): 20 frases entre aspas nos cenários dos RFs do 02 (ex.: \"Nenhum alimento encontrado\", \"Prod"
       ],
       "avisos": [],
       "resumo": ""

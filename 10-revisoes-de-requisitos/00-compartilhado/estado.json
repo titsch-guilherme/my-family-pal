@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-12T16:47:07",
+  "atualizado": "2026-12-12T22:53:06",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -725,6 +725,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "fe4b6a2fc67646e2"
+        },
+        {
+          "rodada": "2026-12-12-r07",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: o catálogo ganhou só as chaves do módulo 02, tiradas das telas aprovadas; nenhum texto deste módulo mudou",
+          "divergencias": [
+            "DIV-013"
+          ],
+          "hash": "f1802975a1efa06e",
+          "hash_anterior": "fe4b6a2fc67646e2",
+          "feedback": "correção mecânica (DEC-054: o catálogo ganhou só as chaves do módulo 02, tiradas das telas aprovadas; nenhum texto deste módulo mudou); DIV-013"
         }
       ],
       "decisao": "aprovado",
@@ -732,7 +746,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "fe4b6a2fc67646e2"
+      "hash": "f1802975a1efa06e"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",

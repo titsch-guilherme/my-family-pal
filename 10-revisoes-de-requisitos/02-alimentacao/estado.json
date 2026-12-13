@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-12T22:24:14",
+  "atualizado": "2026-12-12T22:52:45",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -3274,6 +3274,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "67ff5eca4a0603cb"
+        },
+        {
+          "rodada": "2026-12-12-r03",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a regra e o artefato aprovados decidem",
+          "divergencias": [
+            "DIV-079"
+          ],
+          "hash": "c690642d80f89581",
+          "hash_anterior": "67ff5eca4a0603cb",
+          "feedback": "correção mecânica (DEC-054: a regra e o artefato aprovados decidem); DIV-079"
         }
       ],
       "decisao": "aprovado",
@@ -3281,7 +3295,7 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "67ff5eca4a0603cb",
+      "hash": "c690642d80f89581",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "d1311f302fc5ded3",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
@@ -3321,6 +3335,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a6cfd8656839caf5"
+        },
+        {
+          "rodada": "2026-12-12-r03",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a regra e o artefato aprovados decidem",
+          "divergencias": [
+            "DIV-079"
+          ],
+          "hash": "f586c877ac73d879",
+          "hash_anterior": "a6cfd8656839caf5",
+          "feedback": "correção mecânica (DEC-054: a regra e o artefato aprovados decidem); DIV-079"
         }
       ],
       "decisao": "aprovado",
@@ -3328,7 +3356,7 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a6cfd8656839caf5",
+      "hash": "f586c877ac73d879",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "d1311f302fc5ded3",
         "RF-ALI-ALIMENTO-003": "aa2bf3132d41fe94",
@@ -3367,6 +3395,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c06c94a4d387a4da"
+        },
+        {
+          "rodada": "2026-12-12-r03",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a regra e o artefato aprovados decidem",
+          "divergencias": [
+            "DIV-079"
+          ],
+          "hash": "561884953ebd748f",
+          "hash_anterior": "c06c94a4d387a4da",
+          "feedback": "correção mecânica (DEC-054: a regra e o artefato aprovados decidem); DIV-079"
         }
       ],
       "decisao": "aprovado",
@@ -3374,7 +3416,7 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c06c94a4d387a4da",
+      "hash": "561884953ebd748f",
       "rfs_hash": {
         "RF-ALI-CARDAPIO-001": "fdb6c1590a049124",
         "RF-ALI-CARDAPIO-002": "d174b440ba1c9baa",
@@ -3382,6 +3424,7 @@
         "RF-ALI-CARDAPIO-004": "a912a0c3949a24e2",
         "RF-ALI-CARDAPIO-005": "2cbaeb7b2d9df0c9",
         "RF-ALI-CARDAPIO-006": "9e54b9eba1012a77",
+        "RF-ALI-CARDAPIO-007": null,
         "RF-ALI-CARDAPIO-008": "b4135e5b61663913",
         "RF-ALI-CARDAPIO-009": "c63f5ca25bbe3bb0",
         "RF-ALI-CARDAPIO-010": "ff09af9b76a6f551",
@@ -3411,6 +3454,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "17e9d37df2ee9c69"
+        },
+        {
+          "rodada": "2026-12-12-r03",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a regra e o artefato aprovados decidem",
+          "divergencias": [
+            "DIV-079"
+          ],
+          "hash": "4b9a33c1aa71e56d",
+          "hash_anterior": "17e9d37df2ee9c69",
+          "feedback": "correção mecânica (DEC-054: a regra e o artefato aprovados decidem); DIV-079"
         }
       ],
       "decisao": "aprovado",
@@ -3418,7 +3475,7 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "17e9d37df2ee9c69",
+      "hash": "4b9a33c1aa71e56d",
       "rfs_hash": {
         "RF-ALI-DIARIO-001": "f7efca01c7cbd3d4",
         "RF-ALI-DIARIO-002": "c10565dad9ea540a",
@@ -3454,6 +3511,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "315604a1e6cc2652"
+        },
+        {
+          "rodada": "2026-12-12-r03",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a regra e o artefato aprovados decidem",
+          "divergencias": [
+            "DIV-079"
+          ],
+          "hash": "5990d1ef3ff9563e",
+          "hash_anterior": "315604a1e6cc2652",
+          "feedback": "correção mecânica (DEC-054: a regra e o artefato aprovados decidem); DIV-079"
         }
       ],
       "decisao": "aprovado",
@@ -3461,7 +3532,7 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "315604a1e6cc2652",
+      "hash": "5990d1ef3ff9563e",
       "rfs_hash": {
         "RF-ALI-MACRO-001": "2f2537589afbeda6",
         "RF-ALI-MACRO-002": "7c7637a3e2d37e8d",
@@ -3497,6 +3568,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "40ee9cb1f7c7cd38"
+        },
+        {
+          "rodada": "2026-12-12-r03",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a regra e o artefato aprovados decidem",
+          "divergencias": [
+            "DIV-079"
+          ],
+          "hash": "ad599d63540f9a21",
+          "hash_anterior": "40ee9cb1f7c7cd38",
+          "feedback": "correção mecânica (DEC-054: a regra e o artefato aprovados decidem); DIV-079"
         }
       ],
       "decisao": "aprovado",
@@ -3504,13 +3589,14 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "40ee9cb1f7c7cd38",
+      "hash": "ad599d63540f9a21",
       "rfs_hash": {
         "RF-ALI-RECEITA-001": "24feed9b2679167b",
         "RF-ALI-RECEITA-002": "d259ba0ca3b85187",
         "RF-ALI-RECEITA-003": "f0e9daf1ccbe07e9",
         "RF-ALI-RECEITA-004": "c45496fb9c64ecd1",
         "RF-ALI-RECEITA-005": "59e118b1ef5257a1",
+        "RF-ALI-RECEITA-007": null,
         "RF-ALI-RECEITA-008": "534e42cfe24c19ee",
         "RF-ALI-RECEITA-009": "c64a8e03c6d0fc0b",
         "RF-ALI-RESTRICAO-005": "ff7c2d5a0d0359b0"
@@ -3536,6 +3622,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b0b100c09eef6c26"
+        },
+        {
+          "rodada": "2026-12-12-r03",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a regra e o artefato aprovados decidem",
+          "divergencias": [
+            "DIV-079"
+          ],
+          "hash": "311a96b6e98dc832",
+          "hash_anterior": "b0b100c09eef6c26",
+          "feedback": "correção mecânica (DEC-054: a regra e o artefato aprovados decidem); DIV-079"
         }
       ],
       "decisao": "aprovado",
@@ -3543,7 +3643,7 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b0b100c09eef6c26",
+      "hash": "311a96b6e98dc832",
       "rfs_hash": {
         "RF-ALI-RESTRICAO-001": "e13c8377a22c9b7a",
         "RF-ALI-RESTRICAO-002": "5dde5e5b8069fa20",
