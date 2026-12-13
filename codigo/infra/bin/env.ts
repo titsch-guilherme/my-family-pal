@@ -13,6 +13,8 @@ import { EdgeStack } from '../lib/edge-stack.ts';
 import { IdentityStack } from '../lib/identity-stack.ts';
 import { MessagingStack } from '../lib/messaging-stack.ts';
 import { PreviewStack } from '../lib/preview-stack.ts';
+import { AlimentacaoDataStack } from '../lib/services/alimentacao-data-stack.ts';
+import { AlimentacaoStack } from '../lib/services/alimentacao-stack.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
 
@@ -71,6 +73,23 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     key: data.key,
     writeTable: svcData.writeTable,
     readTable: svcData.readTable,
+    bus: messaging.bus,
+    api: api.api,
+    authorizer: api.authorizer,
+    version,
+  }),
+);
+
+// Nutrition service (module 02): food catalog first; health-adjacent data (diary, targets) lands in the same tables.
+const svcAlimentacaoData = stack('svc-alimentacao-data', 'data', 'servico-alimentacao', 'personal', (id) =>
+  new AlimentacaoDataStack(app, id, config, data.key, { env }),
+);
+stack('svc-alimentacao', 'service', 'servico-alimentacao', 'personal', (id) =>
+  new AlimentacaoStack(app, id, config, {
+    env,
+    key: data.key,
+    writeTable: svcAlimentacaoData.writeTable,
+    readTable: svcAlimentacaoData.readTable,
     bus: messaging.bus,
     api: api.api,
     authorizer: api.authorizer,

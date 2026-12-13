@@ -7,6 +7,13 @@
       "commandPort": 4110,
       "queryPort": 4111,
       "subscriptions": [{ "eventTypePrefix": "mfp.family.", "consumer": "servico-identidade-familia" }]
+    },
+    {
+      "name": "servico-alimentacao",
+      "slug": "nutrition",
+      "commandPort": 4120,
+      "queryPort": 4121,
+      "subscriptions": [{ "eventTypePrefix": "mfp.nutrition.", "consumer": "servico-alimentacao" }]
     }
   ]
 }
