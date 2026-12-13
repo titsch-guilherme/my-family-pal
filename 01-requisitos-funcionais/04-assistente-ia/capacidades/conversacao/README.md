@@ -33,6 +33,10 @@ Usuário do chat, assistente.
 | RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | `05-design/conversa-com-assistente`; `RNF-AGENTE-DESEMP-001` | rascunho |
 | RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | `RNF-CUSTOS-006` (PQ-038); `RNF-AGENTE-DISP-001` | rascunho |
 | RF-IA-CONVERSA-013 | Sem conexão | ADR-0042 (ações exigem conexão) | rascunho |
+| RF-IA-CONVERSA-014 | Foto na conversa | pedido (2026-12-13, rodada r01 do módulo 04, `IA-P-08`); ADR-0055 [sugestão IA-P-21] | rascunho |
+| RF-IA-CONVERSA-015 | Ditado por voz | pedido (2026-12-13, rodada r01 do módulo 04, `IA-P-08`); ADR-0064 | rascunho |
+| RF-IA-CONVERSA-016 | Cartões de visualização | pedido (2026-12-13, rodada r01 do módulo 04, item 2) [sugestão IA-P-23] | rascunho |
+| RF-IA-CONVERSA-017 | Avaliar a resposta | pedido (2026-12-13, rodada r01 do módulo 04, ADR-0053) [sugestão IA-P-20] | rascunho |
 
 ## Documentos
 

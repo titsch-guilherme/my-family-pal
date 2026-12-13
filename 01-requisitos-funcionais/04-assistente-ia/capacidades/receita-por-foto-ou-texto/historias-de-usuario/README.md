@@ -12,8 +12,8 @@ atualizado: 2026-12-13
 
 **Como** membro adulto, **quero** mandar ao assistente a receita que já tenho escrita, **para** não digitar ingrediente por ingrediente.
 
-- Origem: `BL-ALI-RECEITA-01`; [sugestão IA-P-16]; foto por botão [sugestão IA-P-08]; prazo da proposta [sugestão IA-P-19]. Regras: `RN-IA-RECEITA-001` a `-007`. Fluxo: `FL-IA-RECEITA-01`. Tela: `Assistente`.
-- Avaliação do assistente: C01, C03, C04, C05, C06, C07, C08, C11, C12.
+- Origem: `BL-ALI-RECEITA-01`; (decidido em 2026-12-13, `IA-P-16`); foto por botão (decidido em 2026-12-13, `IA-P-08`); prazo da proposta (decidido em 2026-12-13, `IA-P-19`). Regras: `RN-IA-RECEITA-001` a `-007`. Fluxo: `FL-IA-RECEITA-01`. Tela: `Assistente`.
+- Comportamento do modelo, observado em uso: C01, C03, C04, C05, C06, C07, C08, C11, C12.
 
 ```gherkin
 Cenário: Texto colado

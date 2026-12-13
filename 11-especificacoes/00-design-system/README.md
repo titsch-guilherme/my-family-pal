@@ -44,12 +44,17 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | NutritionFacts | [AF](NutritionFacts/app-android.md) | [AF](NutritionFacts/app-ios.md) | [AF](NutritionFacts/web-app.md) |
 | ProgressBar | [EI](ProgressBar/app-android.md) | [EI](ProgressBar/app-ios.md) | [EI](ProgressBar/web-app.md) |
 | ProposalCard | [AF ⛔](ProposalCard/app-android.md) | [AF ⛔](ProposalCard/app-ios.md) | [AF ⛔](ProposalCard/web-app.md) |
+| RestTimer | [AF](RestTimer/app-android.md) | [AF](RestTimer/app-ios.md) | [AF](RestTimer/web-app.md) |
 | ScannerFrame | [AF](ScannerFrame/app-android.md) | [AF](ScannerFrame/app-ios.md) | [AF](ScannerFrame/web-app.md) |
 | SegmentedControl | [AF](SegmentedControl/app-android.md) | [AF](SegmentedControl/app-ios.md) | [AF](SegmentedControl/web-app.md) |
 | Sheet | [EI](Sheet/app-android.md) | [EI](Sheet/app-ios.md) | [EI](Sheet/web-app.md) |
 | SiteFooter | [OB](SiteFooter/app-android.md) | [OB](SiteFooter/app-ios.md) | [EI](SiteFooter/web-app.md) |
 | SiteHeader | [OB](SiteHeader/app-android.md) | [OB](SiteHeader/app-ios.md) | [EI](SiteHeader/web-app.md) |
 | Snackbar | [EI](Snackbar/app-android.md) | [EI](Snackbar/app-ios.md) | [EI](Snackbar/web-app.md) |
+| StatGroup | [AF](StatGroup/app-android.md) | [AF](StatGroup/app-ios.md) | [AF](StatGroup/web-app.md) |
+| StepProgress | [AF](StepProgress/app-android.md) | [AF](StepProgress/app-ios.md) | [AF](StepProgress/web-app.md) |
 | StoreBadge |  |  | [EI](StoreBadge/web-app.md) |
 | TabBar | [EI](TabBar/app-android.md) | [EI](TabBar/app-ios.md) | [EI](TabBar/web-app.md) |
 | TopBar | [EI](TopBar/app-android.md) | [EI](TopBar/app-ios.md) | [EI](TopBar/web-app.md) |
+| ViewCard | [AF ⛔](ViewCard/app-android.md) | [AF ⛔](ViewCard/app-ios.md) | [AF ⛔](ViewCard/web-app.md) |
+| WorkoutCoach | [AF ⛔](WorkoutCoach/app-android.md) | [AF ⛔](WorkoutCoach/app-ios.md) | [AF ⛔](WorkoutCoach/web-app.md) |

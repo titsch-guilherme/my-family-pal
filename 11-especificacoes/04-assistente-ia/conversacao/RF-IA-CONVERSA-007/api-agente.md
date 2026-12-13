@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-007
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: c2ee302abde18d80
-atualizado: 2026-12-12
+base: 167061370f19cead
+atualizado: 2026-12-13
 ---
 
 # RF-IA-CONVERSA-007 · api-agente — Pedido fora do que o app faz ou não permitido
@@ -54,7 +54,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 ## 6. Qualidade exigida
 
 - **RNF:** [RNF-AGENTE-SEG-004](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente/README.md), [RNF-AGENTE-SEG-006](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** [ADR-0017](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario.md) (aprovado), [ADR-0053](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0053-avaliacao-do-assistente-como-contexto-de-qualidade-proprio.md) (proposto).
+- **ADRs:** [ADR-0017](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario.md) (aprovado), [ADR-0053](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade.md) (proposto).
 
 ## 7. Critérios de aceite → testes
 
@@ -77,7 +77,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-CONVERSA-007` | `c2ad813965e46c31` |
+| RF | `RF-IA-CONVERSA-007` | `1b219ad4e6632622` |
 | Cenário | `Assunto fora do app` | `ce1f6b818b4f8cf9` |
 | Cenário | `Funcionalidade inexistente` | `fc462a938c8cfd30` |
 | Cenário | `Sem permissão` | `4fd5d7b96b519bc0` |
@@ -95,3 +95,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | RF `RF-IA-CONVERSA-007` (c2ad8139→1b219ad4) |

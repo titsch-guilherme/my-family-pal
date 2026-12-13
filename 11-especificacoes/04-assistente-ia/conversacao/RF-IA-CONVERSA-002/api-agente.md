@@ -7,7 +7,7 @@ rf: RF-IA-CONVERSA-002
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 0d97e33fba79eccc
+base: 69d0c0945cc7fc6a
 atualizado: 2026-12-13
 ---
 
@@ -61,7 +61,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 ## 6. Qualidade exigida
 
 - **RNF:** [RNF-AGENTE-DESEMP-001](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md), [RNF-AGENTE-QUAL-001](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** [ADR-0007](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0007-compute-api-agente.md) (aprovado), [ADR-0052](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0052-laco-proprio-do-agente-sobre-a-api-converse.md) (proposto), [ADR-0053](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0053-avaliacao-do-assistente-como-contexto-de-qualidade-proprio.md) (proposto).
+- **ADRs:** [ADR-0007](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0007-compute-api-agente.md) (aprovado), [ADR-0052](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0052-laco-proprio-do-agente-sobre-a-api-converse.md) (proposto), [ADR-0053](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade.md) (proposto).
 
 ## 7. Critérios de aceite → testes
 
@@ -85,14 +85,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-CONVERSA-002` | `e845fcdb443cdf7a` |
+| RF | `RF-IA-CONVERSA-002` | `d9ed55a251cf307d` |
 | Cenário | `Idioma do app` | `05637540276a3e3e` |
 | Cenário | `Informação faltando` | `7a29824cfec5c6b7` |
 | Cenário | `Pedido com ação` | `57dd689bdbb4cf00` |
 | Cenário | `Pergunta sem ação` | `a428e366d33615c0` |
 | RN | `RN-IA-CONVERSA-002` | `b2664860bd7f3514` |
 | RN | `RN-IA-CONVERSA-003` | `9c1872167c2bf2dd` |
-| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `93f190a9836b6eea` |
+| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `2a13c60899a433ea` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -107,3 +107,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (7de30e2c→93f190a9) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (93f190a9→2a13c608); RF `RF-IA-CONVERSA-002` (e845fcdb→d9ed55a2) |

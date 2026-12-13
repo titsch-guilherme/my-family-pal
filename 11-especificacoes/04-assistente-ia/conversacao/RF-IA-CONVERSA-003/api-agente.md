@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-003
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: f8364d1a5abe744e
-atualizado: 2026-12-12
+base: 7e3edf3cac73a256
+atualizado: 2026-12-13
 ---
 
 # RF-IA-CONVERSA-003 · api-agente — O assistente sabe quem é o usuário
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-CONVERSA-003` | `06c4d2ab3b0210bc` |
+| RF | `RF-IA-CONVERSA-003` | `d1acc0569cd43cd6` |
 | Cenário | `Pedido para agir como outra pessoa` | `8f5c3871fe7880dd` |
 | Cenário | `Pronome em primeira pessoa` | `30a3d5aa5ccb3d00` |
 | RN | `RN-IA-CONVERSA-004` | `1dcd5be596405d13` |
@@ -104,3 +104,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | RF `RF-IA-CONVERSA-003` (06c4d2ab→d1acc056) |

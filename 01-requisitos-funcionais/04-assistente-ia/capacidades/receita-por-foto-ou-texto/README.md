@@ -16,13 +16,13 @@ O assistente **cria uma receita a partir de um texto colado ou da foto de uma re
 |---|---|
 | Macros da receita | O `servico-alimentacao`, pela soma dos ingredientes do catálogo (`RN-ALI-RECEITA-004`). O modelo nunca informa valor nutricional |
 | Nada salvo antes do toque; campos válidos; foto descartada depois de lida | O sistema (ADR-0054, ADR-0055) |
-| Ler o texto ou a foto, ligar ingrediente a alimento, marcar o que não achou, ignorar instruções escondidas no conteúdo | O modelo: provado na avaliação do assistente (conjuntos `propostas` e `injecao`) |
+| Ler o texto ou a foto, ligar ingrediente a alimento, marcar o que não achou, ignorar instruções escondidas no conteúdo | O modelo: observado em uso (sinais `SIN-IA-11` e `SIN-IA-04`) |
 
 ## Requisitos
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IA-RECEITA-001 | Criar uma receita a partir de foto ou de texto | `BL-ALI-RECEITA-01`; [sugestão IA-P-16] | rascunho |
+| RF-IA-RECEITA-001 | Criar uma receita a partir de foto ou de texto | `BL-ALI-RECEITA-01`; (decidido em 2026-12-13, `IA-P-16`) | rascunho |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

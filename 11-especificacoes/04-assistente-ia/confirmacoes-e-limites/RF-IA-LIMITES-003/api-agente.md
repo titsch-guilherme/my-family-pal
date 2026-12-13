@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-003
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: e4995f233db2e504
-atualizado: 2026-12-12
+base: af9fb39c2fa998c3
+atualizado: 2026-12-13
 ---
 
 # RF-IA-LIMITES-003 · api-agente — Autorização final pelo serviço de destino
@@ -75,7 +75,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-LIMITES-003` | `08b7d694ddddac84` |
+| RF | `RF-IA-LIMITES-003` | `efb40b1c53c54684` |
 | Cenário | `Serviço recusa` | `e31ce4c85dc48f6d` |
 | RN | `RN-IA-LIMITES-004` | `f771d3a236a94a89` |
 <!-- gerado:fim -->
@@ -91,3 +91,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | RF `RF-IA-LIMITES-003` (08b7d694→efb40b1c) |

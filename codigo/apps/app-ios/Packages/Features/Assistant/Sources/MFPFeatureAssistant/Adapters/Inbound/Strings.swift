@@ -120,4 +120,109 @@ enum T {
     static var assistantMealAfternoonSnack: String { pick("Lanche da tarde", "Afternoon snack") }
     static func assistantActionsRequestedBy(_ name: String) -> String { pick("Pedido por \(name)", "Requested by \(name)") }
     static var assistantCardDraft: String { pick("Rascunho", "Draft") }
+    static var assistantPhotoAttach: String { pick("Anexar foto", "Attach photo") }
+    static var assistantPhotoTake: String { pick("Tirar foto", "Take photo") }
+    static var assistantPhotoChoose: String { pick("Escolher da galeria", "Choose from library") }
+    static var assistantPhotoRemove: String { pick("Remover foto", "Remove photo") }
+    static var assistantPhotoNotStored: String { pick("A foto não fica guardada.", "The photo is not stored.") }
+    static var assistantPhotoUnreadable: String { pick("Não consegui ler a foto. Tente outra, com mais luz.", "I couldn't read the photo. Try another one, with more light.") }
+    static var assistantPhotoHealth: String { pick("Não avalio fotos de saúde. Procure um profissional de saúde.", "I don't assess health photos. Please see a health professional.") }
+    static var assistantVoiceStart: String { pick("Ditar", "Dictate") }
+    static var assistantVoiceListening: String { pick("Ouvindo…", "Listening…") }
+    static var assistantVoiceStop: String { pick("Parar de ouvir", "Stop listening") }
+    static var assistantVoiceDenied: String { pick("Permita o uso do microfone nas configurações para ditar.", "Allow microphone access in Settings to dictate.") }
+    static var assistantVoiceOpenSettings: String { pick("Abrir configurações", "Open Settings") }
+    static var assistantFeedbackHelped: String { pick("Ajudou", "Helpful") }
+    static var assistantFeedbackNotHelped: String { pick("Não ajudou", "Not helpful") }
+    static var assistantFeedbackGroupLabel: String { pick("Avaliar esta resposta", "Rate this answer") }
+    static var assistantFeedbackThanks: String { pick("Obrigado pelo retorno.", "Thanks for the feedback.") }
+    static var assistantFeedbackReasonTitle: String { pick("O que aconteceu?", "What happened?") }
+    static var assistantFeedbackReasonNotUnderstood: String { pick("Não entendeu o pedido", "Didn't understand the request") }
+    static var assistantFeedbackReasonWrongInformation: String { pick("Informação errada", "Wrong information") }
+    static var assistantFeedbackReasonUnrequestedAction: String { pick("Fez algo que não pedi", "Did something I didn't ask for") }
+    static var assistantFeedbackReasonOther: String { pick("Outro", "Other") }
+    static var assistantFeedbackShare: String { pick("Enviar esta conversa para a equipe analisar", "Send this conversation to the team for review") }
+    static var assistantFeedbackSend: String { pick("Enviar", "Send") }
+    static var assistantAttemptsTitle: String { pick("Não consegui concluir depois de algumas tentativas.", "I couldn't finish after a few tries.") }
+    static var assistantAttemptsBody: String { pick("Veja abaixo o que foi feito. Você pode tentar de novo.", "See below what was done. You can try again.") }
+    static var assistantAttemptsProposal: String { pick("Não consegui montar a proposta. Nada foi salvo.", "I couldn't put the proposal together. Nothing was saved.") }
+    static var assistantViewHeaderDaySummary: String { pick("Resumo do dia", "Day summary") }
+    static var assistantViewHeaderWeekMenu: String { pick("Cardápio da semana", "Weekly menu") }
+    static var assistantViewHeaderTodaysWorkout: String { pick("Treino de hoje", "Today's workout") }
+    static var assistantViewHeaderExerciseGuide: String { pick("Guia do exercício", "Exercise guide") }
+    static var assistantViewHeaderWorkoutSummary: String { pick("Treino concluído", "Workout completed") }
+    static var assistantViewHeaderMeasureTrend: String { pick("Evolução", "Progress") }
+    static var assistantViewOpenDiary: String { pick("Abrir diário", "Open diary") }
+    static var assistantViewOpenMenu: String { pick("Abrir cardápio", "Open menu") }
+    static var assistantViewOpenMeasures: String { pick("Abrir medidas", "Open measurements") }
+    static var assistantViewOpenExercise: String { pick("Abrir exercício", "Open exercise") }
+    static var assistantViewOpenSummary: String { pick("Abrir resumo", "Open summary") }
+    static var assistantViewOpenWorkout: String { pick("Abrir treino", "Open workout") }
+    static var assistantViewStartWorkout: String { pick("Começar treino", "Start workout") }
+    static var assistantViewStatEnergy: String { pick("Calorias", "Calories") }
+    static var assistantViewStatProtein: String { pick("Proteína", "Protein") }
+    static var assistantViewStatCarbs: String { pick("Carboidratos", "Carbs") }
+    static var assistantViewStatFat: String { pick("Gordura", "Fat") }
+    static var assistantViewStatDuration: String { pick("Duração", "Duration") }
+    static var assistantViewStatVolume: String { pick("Volume", "Volume") }
+    static var assistantViewStatSets: String { pick("Séries", "Sets") }
+    static var assistantViewStatRecords: String { pick("Recordes", "Records") }
+    static var assistantViewStatLatest: String { pick("Mais recente", "Latest") }
+    static var assistantViewStatChange: String { pick("Em 30 dias", "In 30 days") }
+    static var assistantViewStatExercises: String { pick("Exercícios", "Exercises") }
+    static var assistantViewStatEstimated: String { pick("Tempo estimado", "Estimated time") }
+    static var assistantViewEmptyDay: String { pick("Nada registrado hoje.", "Nothing logged today.") }
+    static var assistantViewNotSynced: String { pick("Não sincronizado", "Not synced") }
+    static var assistantViewHowTo: String { pick("Como fazer", "How to do it") }
+    static var assistantViewRecord: String { pick("Recorde", "Record") }
+    static var assistantWorkoutPanel: String { pick("Treino em andamento", "Workout in progress") }
+    static var assistantWorkoutContinueWithAssistant: String { pick("Continuar com o assistente", "Continue with the assistant") }
+    static var assistantWorkoutBackToWorkout: String { pick("Voltar ao treino", "Back to workout") }
+    static var assistantWorkoutLeaveMode: String { pick("Sair do modo treino", "Leave workout mode") }
+    static func assistantWorkoutOf(_ name: String) -> String { pick("Treino de \(name)", "\(name)'s workout") }
+    static func assistantWorkoutExerciseOf(_ n: String, _ total: String) -> String { pick("Exercício \(n) de \(total)", "Exercise \(n) of \(total)") }
+    static func assistantWorkoutSetOf(_ n: String, _ total: String) -> String { pick("Série \(n) de \(total)", "Set \(n) of \(total)") }
+    static var assistantWorkoutWeight: String { pick("Carga", "Weight") }
+    static var assistantWorkoutReps: String { pick("Repetições", "Reps") }
+    static var assistantWorkoutKg: String { pick("kg", "kg") }
+    static var assistantWorkoutRepsUnit: String { pick("reps", "reps") }
+    static func assistantWorkoutDecrease(_ field: String) -> String { pick("Diminuir \(field)", "Decrease \(field)") }
+    static func assistantWorkoutIncrease(_ field: String) -> String { pick("Aumentar \(field)", "Increase \(field)") }
+    static var assistantWorkoutLogSet: String { pick("Registrar série", "Log set") }
+    static var assistantWorkoutLogShort: String { pick("Registrar", "Log") }
+    static var assistantWorkoutHowTo: String { pick("Como fazer", "How to do it") }
+    static var assistantWorkoutSkip: String { pick("Pular", "Skip") }
+    static var assistantWorkoutSkipExercise: String { pick("Pular exercício", "Skip exercise") }
+    static var assistantWorkoutSkipped: String { pick("Exercício pulado", "Exercise skipped") }
+    static var assistantWorkoutRest: String { pick("Descanso", "Rest") }
+    static var assistantWorkoutRestMinus: String { pick("−15 s", "−15 s") }
+    static var assistantWorkoutRestPlus: String { pick("+15 s", "+15 s") }
+    static var assistantWorkoutRestMinusLabel: String { pick("Menos 15 segundos", "15 seconds less") }
+    static var assistantWorkoutRestPlusLabel: String { pick("Mais 15 segundos", "15 seconds more") }
+    static var assistantWorkoutSkipRest: String { pick("Pular descanso", "Skip rest") }
+    static func assistantWorkoutNext(_ n: String, _ detail: String) -> String { pick("Depois: série \(n) · \(detail)", "Next: set \(n) · \(detail)") }
+    static var assistantWorkoutFinish: String { pick("Concluir treino", "Finish workout") }
+    static var assistantWorkoutFinishWithLogged: String { pick("Concluir com o que foi registrado", "Finish with what was logged") }
+    static var assistantWorkoutDiscard: String { pick("Descartar treino", "Discard workout") }
+    static func assistantWorkoutSetLogged(_ n: String) -> String { pick("Série \(n) registrada", "Set \(n) logged") }
+    static var assistantWorkoutStale: String { pick("Nada foi registrado: o treino mudou enquanto eu respondia.", "Nothing was logged: the workout changed while I was answering.") }
+    static var assistantWorkoutPain: String { pick("Pare o exercício. Se a dor continuar ou for forte, procure um profissional de saúde.", "Stop the exercise. If the pain continues or is strong, see a health professional.") }
+    static var assistantWorkoutOpenFull: String { pick("Abrir treino completo", "Open full workout") }
+    static var assistantWorkoutConfirmFinish: String { pick("Concluir o treino com séries por fazer?", "Finish the workout with sets left?") }
+    static var assistantWorkoutConfirmDiscard: String { pick("Descartar este treino?", "Discard this workout?") }
+    static var assistantWorkoutConfirmLeft: String { pick("Por fazer", "Left") }
+    static var assistantWorkoutConfirmDone: String { pick("Registrado", "Logged") }
+    static var assistantWorkoutConfirmDiscardEffect: String { pick("Nada desta sessão fica salvo.", "Nothing from this session is saved.") }
+    static var assistantWorkoutIdle: String { pick("Este treino está parado há mais de 6 horas.", "This workout has been idle for more than 6 hours.") }
+    static var assistantWorkoutWebOffline: String { pick("Sem conexão. Não consigo registrar agora.", "No connection. I can't log right now.") }
+    static func assistantWorkoutElapsed(_ time: String) -> String { pick("\(time) de treino", "\(time) elapsed") }
+    static var assistantWorkoutVoiceHint: String { pick("Diga \"fiz 10 com 30\"", "Say \"did 10 with 30\"") }
+    static var assistantWorkoutAllDone: String { pick("Todas as séries feitas", "All sets done") }
+    static var assistantWorkoutExpand: String { pick("Mostrar o painel do treino", "Show the workout panel") }
+    static var assistantWorkoutBodyweight: String { pick("Peso do corpo", "Bodyweight") }
+    static func assistantWorkoutLimit(_ max: String) -> String { pick("A carga vai até \(max) kg. Nada foi registrado.", "Weight goes up to \(max) kg. Nothing was logged.") }
+    static var assistantWorkoutUndone: String { pick("Desfeita", "Undone") }
+    static var assistantVoiceDictated: String { pick("Ditado", "Dictated") }
+    static var assistantViewPending: String { pick("Não registrado", "Not logged") }
+    static var assistantInputShort: String { pick("Mensagem", "Message") }
 }

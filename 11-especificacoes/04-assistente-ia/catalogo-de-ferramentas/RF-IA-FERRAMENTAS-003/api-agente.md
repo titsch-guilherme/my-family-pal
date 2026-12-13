@@ -7,8 +7,8 @@ rf: RF-IA-FERRAMENTAS-003
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 760199544ab83991
-atualizado: 2026-12-12
+base: c88d17f8aa49969d
+atualizado: 2026-12-13
 ---
 
 # RF-IA-FERRAMENTAS-003 · api-agente — Ferramentas espelham commands e queries
@@ -76,7 +76,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-FERRAMENTAS-003` | `c660c03aeef5d54d` |
+| RF | `RF-IA-FERRAMENTAS-003` | `415f08593d52bc71` |
 | Cenário | `Ferramenta de proposta não grava` | `1fabe400f683c249` |
 | Cenário | `Sem atalho de dados` | `bed1548e51df3768` |
 | RN | `RN-IA-FERRAMENTAS-003` | `a67fe9b4ce9096fb` |
@@ -93,3 +93,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | RF `RF-IA-FERRAMENTAS-003` (c660c03a→415f0859) |

@@ -11,7 +11,9 @@
     "requirements": [
       "RF-IA-CONVERSA-001",
       "RF-IA-CONVERSA-006",
-      "RF-IA-CONVERSA-012"
+      "RF-IA-CONVERSA-012",
+      "RF-IA-CONVERSA-014",
+      "RF-IA-TREINO-001"
     ]
   },
   "x-assistant": {
@@ -80,7 +82,53 @@
         },
         "photoInput": {
           "type": "boolean",
-          "description": "Se o envio de foto está disponível neste aparelho e ambiente."
+          "description": "Se o envio de foto está disponível neste ambiente."
+        },
+        "activeWorkoutSession": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sessionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Identificador opaco (ULID)."
+            },
+            "workoutName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Nome do treino."
+            },
+            "target": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "memberId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Identificador opaco (ULID)."
+                },
+                "displayName": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60,
+                  "description": "Nome de exibição do membro."
+                }
+              },
+              "required": [
+                "memberId",
+                "displayName"
+              ],
+              "description": "Membro-alvo, quando não é o próprio usuário do chat."
+            }
+          },
+          "required": [
+            "sessionId",
+            "workoutName"
+          ],
+          "description": "Sessão de treino em andamento guardada no serviço (web-app). Nos apps, a sessão vive no aparelho e este campo não vem (ADR-0065)."
         }
       },
       "required": [

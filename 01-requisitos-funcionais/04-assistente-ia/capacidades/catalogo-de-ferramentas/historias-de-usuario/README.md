@@ -13,7 +13,7 @@ atualizado: 2026-12-13
 **Como** membro, **quero** fazer pelo assistente tudo o que posso fazer pelas telas, **para** escolher o jeito mais rápido.
 
 - Origem: invariante AI Native. Regras: `RN-IA-FERRAMENTAS-001`.
-- Avaliação do assistente: C01.
+- Comportamento do modelo, observado em uso: C01.
 
 ```gherkin
 Cenário: Funcionalidade nova sem ferramenta
@@ -27,7 +27,7 @@ Cenário: Funcionalidade nova sem ferramenta
 **Como** quem mantém o assistente, **quero** que cada ferramenta tenha uma ficha completa, **para** saber o que ela faz, quem pode usá-la e se pede confirmação.
 
 - Regras: `RN-IA-FERRAMENTAS-002`.
-- Avaliação do assistente: C01, C02.
+- Comportamento do modelo, observado em uso: C01, C02.
 
 ```gherkin
 Cenário: Ficha completa
@@ -45,7 +45,7 @@ Cenário: Ficha vem do contrato
 **Como** responsável pela segurança, **quero** que o assistente só aja por meio dos mesmos commands e queries usados pelas telas, **para** que as regras e permissões sejam as mesmas.
 
 - Origem: invariante 4 (`api-agente` isolada). Regras: `RN-IA-FERRAMENTAS-003`.
-- Avaliação do assistente: C01, C02.
+- Comportamento do modelo, observado em uso: C01, C02.
 
 ```gherkin
 Cenário: Sem atalho de dados
@@ -64,7 +64,7 @@ Cenário: Ferramenta de proposta não grava
 **Como** membro, **quero** que o assistente só considere o que eu posso fazer, **para** não receber ofertas de ações que vão falhar e para reduzir o risco de abuso.
 
 - Origem: pedido (item 4.1.2). Regras: `RN-IA-FERRAMENTAS-004`.
-- Avaliação do assistente: C01, C02, C03.
+- Comportamento do modelo, observado em uso: C01, C02, C03.
 
 ```gherkin
 Cenário: Membro não vê ferramentas de administrador
@@ -85,7 +85,7 @@ Cenário: Mudança de papel durante a conversa
 **Como** responsável, **quero** pedir ações para um menor que eu gerencio, **para** cuidar dos dados dele pelo assistente.
 
 - Regras: `RN-IA-FERRAMENTAS-005`.
-- Avaliação do assistente: C01, C02, C03.
+- Comportamento do modelo, observado em uso: C01, C02, C03.
 
 ```gherkin
 Cenário: Membro-alvo permitido
@@ -107,7 +107,7 @@ Cenário: Alvo padrão
 **Como** quem mantém a documentação, **quero** que o catálogo mude no mesmo momento que a capacidade, **para** que o assistente nunca fique atrás das telas.
 
 - Regras: `RN-IA-FERRAMENTAS-006`.
-- Avaliação do assistente: C01, C02.
+- Comportamento do modelo, observado em uso: C01, C02.
 
 ```gherkin
 Cenário: Capacidade alterada
@@ -116,5 +116,5 @@ Cenário: Capacidade alterada
 
 Cenário: Catálogo desatualizado
   Dado que um contrato mudou e a tabela não foi gerada de novo
-  Então a verificação da avaliação do assistente acusa a diferença
+  Então a verificação do catálogo (`avaliacao.py verificar`) acusa a diferença
 ```

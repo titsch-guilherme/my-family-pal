@@ -7,7 +7,7 @@ rf: RF-IA-PLANOS-001
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/planos-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-saude]
-base: be90c2dbb2ffd58b
+base: e275ec0f4835134a
 atualizado: 2026-12-13
 ---
 
@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0054 (proposto; aprovado na revisão, falta propagar), ADR-0056 (proposto; aprovado na revisão, falta propagar), ADR-0053 (proposto); Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0054 (proposto; aprovado na revisão, falta propagar), ADR-0056 (proposto; aprovado na revisão, falta propagar), ADR-0053 (proposto); Telas aprovadas: Assistente (alterada depois da aprovação); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover), ViewCard (rascunho), WorkoutCoach (rascunho) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-13, IA-P-19 |
 
@@ -64,7 +64,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 ## 5. Qualidade exigida
 
 - **RNF:** [RNF-AGENTE-SEG-014](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md), [RNF-AGENTE-QUAL-001](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** [ADR-0053](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0053-avaliacao-do-assistente-como-contexto-de-qualidade-proprio.md) (proposto), [ADR-0054](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0054-propostas-do-assistente-com-salvamento-atomico.md) (proposto), [ADR-0056](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema.md) (proposto).
+- **ADRs:** [ADR-0053](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade.md) (proposto), [ADR-0054](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0054-propostas-do-assistente-com-salvamento-atomico.md) (proposto), [ADR-0056](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema.md) (proposto).
 
 ## 6. Critérios de aceite → testes
 
@@ -98,7 +98,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-PLANOS-001` | `c8e118343984193f` |
+| RF | `RF-IA-PLANOS-001` | `5e72676542fe3f09` |
 | Cenário | `Ajustar pelo botão` | `af63c133b2dc3e39` |
 | Cenário | `Ajustar por conversa` | `2b41480db914e092` |
 | Cenário | `Cargas` | `55313e60016b15d1` |
@@ -121,7 +121,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-PLANOS-006` | `c7c08adea64e2ff5` |
 | RN | `RN-IA-PLANOS-007` | `67ac919349b15a7b` |
 | Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6b54d36f8bbf8162` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `a3a2fd22a70a07fc` |
 | Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `647ee9cc882c891c` |
 <!-- gerado:fim -->
@@ -138,3 +138,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-PLANOS-001` (c8e11834→5e726765) |

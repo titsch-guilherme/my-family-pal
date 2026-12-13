@@ -7,7 +7,7 @@ rf: RF-IA-RECEITA-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/receita-por-foto-ou-texto/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-alimentacao]
-base: 05644feec47d6bc2
+base: 9215ae9893f6fe2e
 atualizado: 2026-12-13
 ---
 
@@ -25,9 +25,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Sem sugestão a confirmar: IA-P-08 (decidida na rodada 2026-12-12-r01 com outra resposta; ajustar o RF e registrar no módulo); ADRs aprovados: ADR-0055 (proposto; aprovado na revisão, falta propagar), ADR-0054 (proposto; aprovado na revisão, falta propagar), ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0055 (proposto; aprovado na revisão, falta propagar), ADR-0054 (proposto; aprovado na revisão, falta propagar), ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: Assistente (alterada depois da aprovação); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover), ViewCard (rascunho), WorkoutCoach (rascunho) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 4 publicados |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: IA-P-08 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-08, IA-P-16, IA-P-19 |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
 
@@ -96,7 +96,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-RECEITA-001` | `e5dd1e494de18e65` |
+| RF | `RF-IA-RECEITA-001` | `ff4484ce4205324e` |
 | Cenário | `Arquivo não aceito` | `8cf6febf03dd05e6` |
 | Cenário | `Dependente com conta` | `b956ed4df3dd031f` |
 | Cenário | `Escolher a foto` | `5ce10fee0d049dde` |
@@ -116,9 +116,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-RECEITA-005` | `0ca22f1f5f14b1a1` |
 | RN | `RN-IA-RECEITA-006` | `59eb1dc37c1cf03e` |
 | RN | `RN-IA-RECEITA-007` | `03eed049f53cdf12` |
-| Contrato | `codigo/contratos/agent/commands/CreateAttachmentUpload.v1.json` | `f19becb39f1ab374` |
+| Contrato | `codigo/contratos/agent/commands/CreateAttachmentUpload.v1.json` | `53b24ea1ffeb9ff6` |
 | Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6b54d36f8bbf8162` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
 | Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `14214927ee611ab4` |
 <!-- gerado:fim -->
 
@@ -134,3 +134,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f); Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (7ec318fb→14214927) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/CreateAttachmentUpload.v1.json` (f19becb3→53b24ea1); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-RECEITA-001` (e5dd1e49→ff4484ce) |

@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-012
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 9146df834978143b
-atualizado: 2026-12-12
+base: 3228d2f27ab229e4
+atualizado: 2026-12-13
 ---
 
 # RF-IA-LIMITES-012 · api-agente — Não revelar o que o usuário não pode ver
@@ -77,7 +77,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-LIMITES-012` | `4330997b5d6a0af2` |
+| RF | `RF-IA-LIMITES-012` | `38ed05c6e2b85092` |
 | Cenário | `Dado não visível` | `886c311fec1c8166` |
 | Cenário | `Dependente pergunta sobre outro membro` | `abcdccd8ce1f7c89` |
 | Cenário | `Outra família` | `b2e17facc6d6edc3` |
@@ -95,3 +95,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | RF `RF-IA-LIMITES-012` (4330997b→38ed05c6) |

@@ -7,7 +7,7 @@ rf: RF-IA-CONVERSA-004
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 77725f760bc8ce15
+base: 3eb60c6e51d65b45
 atualizado: 2026-12-13
 ---
 
@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: Assistente (alterada depois da aprovação); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover), ViewCard (rascunho), WorkoutCoach (rascunho) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
@@ -84,14 +84,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-CONVERSA-004` | `6058ebced86f3ee7` |
+| RF | `RF-IA-CONVERSA-004` | `84fe5c53dbe4b1a1` |
 | Cenário | `Escolha por botão` | `c877812f134a59aa` |
 | Cenário | `Nome ambíguo` | `bb5ce2b564f4e122` |
 | Cenário | `Nome inexistente` | `193fff467cc94693` |
 | Cenário | `Nome único` | `7f3f96795882316a` |
 | RN | `RN-IA-CONVERSA-005` | `2f0960e0c6d5fd29` |
-| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `93f190a9836b6eea` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6b54d36f8bbf8162` |
+| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `2a13c60899a433ea` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (7de30e2c→93f190a9); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (93f190a9→2a13c608); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-CONVERSA-004` (6058ebce→84fe5c53) |

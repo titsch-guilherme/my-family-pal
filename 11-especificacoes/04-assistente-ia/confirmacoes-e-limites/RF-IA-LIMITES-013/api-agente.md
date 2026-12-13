@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-013
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 957c7bbda2a1d55d
-atualizado: 2026-12-12
+base: 86510c989c172c27
+atualizado: 2026-12-13
 ---
 
 # RF-IA-LIMITES-013 · api-agente — Tela "Ações do assistente"
@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: AcoesDoAssistente (rascunho; aprovada na revisão, falta mover), Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: AcoesDoAssistente (rascunho; aprovada na revisão, falta mover), Assistente (alterada depois da aprovação); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover), ViewCard (rascunho), WorkoutCoach (rascunho) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-11 |
 
@@ -49,7 +49,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Ferramenta | Tipo | O que faz | Quem pode usar | Confirmação |
 |---|---|---|---|---|
-| `list_my_assistant_actions` | query | Lista as ações que o assistente executou em nome do usuário do chat e, para o responsável, sobre os dependentes dele | o próprio usuário; responsável (dependentes) [sugestão IA-P-11] | nenhuma |
+| `list_my_assistant_actions` | query | Lista as ações que o assistente executou em nome do usuário do chat e, para o responsável, sobre os dependentes dele | o próprio usuário; responsável (dependentes) (decidido em 2026-12-13, `IA-P-11`) | nenhuma |
 
 Fonte: [uso via assistente da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/uso-via-assistente/README.md) (exemplos de pedido e limites). Avaliação: [avaliação do assistente](../../../../06-qualidade/avaliacao-do-assistente/README.md).
 
@@ -92,7 +92,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-LIMITES-013` | `d71964bd1076b089` |
+| RF | `RF-IA-LIMITES-013` | `288bb1bc5ce195bf` |
 | Cenário | `Ações sobre os dependentes` | `d0cb609ec592e1c6` |
 | Cenário | `Minhas ações` | `3482dabbb2dd6470` |
 | Cenário | `Nenhuma ação` | `00778cc743290492` |
@@ -103,7 +103,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem valores de saúde` | `e4ed69d2de7873e9` |
 | RN | `RN-IA-LIMITES-015` | `28b2aa4a9231bffe` |
 | Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `b9f489c8a51cf153` |
-| Ferramenta | `list_my_assistant_actions` | `95e9d46249637371` |
+| Ferramenta | `list_my_assistant_actions` | `e10b0d51269978bf` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -117,3 +117,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Ferramenta `list_my_assistant_actions` (95e9d462→e10b0d51); RF `RF-IA-LIMITES-013` (d71964bd→288bb1bc) |

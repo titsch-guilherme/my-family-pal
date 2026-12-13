@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-006
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: c30d7aeb3b432e3f
-atualizado: 2026-12-12
+base: 6ef382ba2c2158e1
+atualizado: 2026-12-13
 ---
 
 # RF-IA-LIMITES-006 · api-agente — Ações em nome de dependente só pelo responsável
@@ -78,7 +78,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-LIMITES-006` | `6a8ea7f19696d864` |
+| RF | `RF-IA-LIMITES-006` | `c2252cc30cbd5958` |
 | Cenário | `O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)` | `a0d728eda0e53fe2` |
 | Cenário | `Quem não é responsável` | `416e9e1f8ddc9196` |
 | Cenário | `Responsável` | `1ee94fd7ded8d0c6` |
@@ -96,3 +96,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | RF `RF-IA-LIMITES-006` (6a8ea7f1→c2252cc3) |

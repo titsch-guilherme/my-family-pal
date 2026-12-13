@@ -8,6 +8,8 @@ As conversas dos protótipos não são escritas à mão no HTML: são as respost
 (`01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json`), no formato do contrato (ADR-0056).
 Cada parte tipada vira o componente correspondente do design system, e todo rótulo fixo vem do catálogo de textos (pt-BR).
 Assim o protótipo, as capturas e os clientes mostram a mesma conversa gravada, sem depender do modelo (ADR-0053).
+O painel do modo treino lê os retratos de sessão do mesmo arquivo (`sessoes_de_treino`, ADR-0065), e as prévias dos componentes
+`WorkoutCoach` e `ViewCard` saem das mesmas funções.
 
 Para mudar uma conversa: edite o JSON e rode este roteiro. Para mudar um rótulo: edite o catálogo de textos e rode de novo.
 Só biblioteca padrão.
@@ -33,6 +35,7 @@ def ler(rel: str):
 
 F = ler(DADOS)["respostas"]
 RASCUNHOS = ler(DADOS).get("rascunhos", {})
+SESSOES = ler(DADOS).get("sessoes_de_treino", {}).get("casos", {})
 TEXTOS = ler(CATALOGO)["textos"]
 MEMBROS = {m["id"]: m for fam in ler(BASE)["familias"] for m in fam["membros"]}
 POR_NOME = {m["nome"]: m for m in MEMBROS.values()}
@@ -74,6 +77,19 @@ I = {
     "plus": "M12 5v14M5 12h14",
     "chevron": "M9 6l6 6-6 6",
     "list": "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
+    "mic": "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3",
+    "up": "M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.4l-1.2 6a2 2 0 0 1-2 1.6H7",
+    "down": "M17 13V4h3v9zM17 13l-4 8a2 2 0 0 1-2-2v-4H5.5a2 2 0 0 1-2-2.4l1.2-6a2 2 0 0 1 2-1.6H17",
+    "minus": "M5 12h14",
+    "check": "M5 12.5l4.5 4.5L19 7.5",
+    "chevronDown": "M6 9l6 6 6-6",
+    "chevronUp": "M6 15l6-6 6 6",
+    "close": "M6 6l12 12M18 6 6 18",
+    "weights": "M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11",
+    "calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+    "chart": "M4 19h16M6 15l4-4 3 3 5-7",
+    "trophy": "M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6",
+    "book": "M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11",
 }
 
 
@@ -190,7 +206,9 @@ def p_aviso(p: dict) -> str:
         return (f'<div class="mfp-banner mfp-banner--warning" role="note">{svg(I["warn"], "mfp-banner__icon")}'
                 f'<div class="mfp-banner__content"><p class="mfp-banner__body" style="margin:0">{t(chave, **params)}</p></div></div>')
     corpo = f'<p>{t("assistant.unavailable.body")}</p>' if p["kind"] == "unavailable" else ""
-    forte = ("<p><strong>", "</strong></p>") if p["kind"] == "unavailable" else ("<p>", "</p>")
+    if chave == "assistant.attempts.title":
+        corpo = f'<p>{t("assistant.attempts.body")}</p>'
+    forte = ("<p><strong>", "</strong></p>") if p["kind"] == "unavailable" or chave == "assistant.attempts.title" else ("<p>", "</p>")
     return f'<div class="mfp-chat-bubble mfp-chat-bubble--error" role="alert">{forte[0]}{t(chave, **params)}{forte[1]}{corpo}{tentar}</div>'
 
 
@@ -202,13 +220,202 @@ def p_escolha(p: dict) -> str:
     return ('<div class="sx-choices" role="group">' + "".join(f'<button class="mfp-chip" type="button">{e(o["label"])}</button>' for o in p["options"]) + "</div>")
 
 
-def mensagem(m: dict, seq: list[int]) -> str:
+# ---------------------------------------------------------------- cartões de visualização (RF-IA-CONVERSA-016)
+
+VISUAL = {  # tipo: (ícone, chave do cabeçalho, chave do "Abrir")
+    "day_summary": ("food", "daySummary", "openDiary"), "week_menu": ("calendar", "weekMenu", "openMenu"),
+    "todays_workout": ("weights", "todaysWorkout", "openWorkout"), "exercise_guide": ("book", "exerciseGuide", "openExercise"),
+    "workout_summary": ("trophy", "workoutSummary", "openSummary"), "measure_trend": ("chart", "measureTrend", "openMeasures"),
+}
+MACRO = {"carbs": "carboidrato", "protein": "proteina", "fat": "gordura"}
+
+
+def v_linhas(rows: list[dict], numeradas: bool = False) -> str:
+    tag = "ol" if numeradas else "ul"
+    itens = []
+    for r in rows:
+        est = r.get("state", "")
+        det = f'<span class="mfp-view-card__row-detail">{e(r["detail"])}</span>' if r.get("detail") else ""
+        if est == "pending" and not r.get("detail"):
+            det = f'<span class="mfp-view-card__row-detail">{t("assistant.view.pending")}</span>'
+        fim = f'<span class="mfp-view-card__row-trailing">{e(r["trailing"])}</span>' if r.get("trailing") else ""
+        if est == "record":
+            fim = f'<span class="mfp-badge mfp-badge--module-saude">{svg(I["trophy"], "mfp-badge__icon")}{t("assistant.view.record")}</span>'
+        cls = f" mfp-view-card__row--{est}" if est in ("pending", "skipped") else ""
+        itens.append(f'<li class="mfp-view-card__row{cls}"><span class="mfp-view-card__row-text"><span class="mfp-view-card__row-title">{e(r["title"])}</span>{det}</span>{fim}</li>')
+    return f'<{tag} class="mfp-view-card__rows{" mfp-view-card__rows--numbered" if numeradas else ""}">{"".join(itens)}</{tag}>'
+
+
+def v_stats(stats: list[dict]) -> str:
+    return '<dl class="mfp-stat-group">' + "".join(
+        f'<div class="mfp-stat{" mfp-stat--accent" if st.get("tone") == "record" else ""}"><dt>{t(st["labelKey"])}</dt><dd>{e(st["value"])}</dd></div>' for st in stats) + "</dl>"
+
+
+def v_dia(p: dict) -> str:
+    en = next(st for st in p["stats"] if st.get("tone") == "energy")
+    macros = "".join(
+        f'<div class="mfp-view-card__macro{"" if MACRO[st["tone"]] == "proteina" else " mfp-view-card__macro--" + MACRO[st["tone"]]}"><dt>{t(st["labelKey"])}</dt><dd>{e(st["value"])} <span>/ {e(st["goal"])}</span></dd>'
+        f'<div class="mfp-view-card__bar" aria-hidden="true"><span style="--mfp-macro-value:{round(st["ratio"] * 100)}%"></span></div></div>'
+        for st in p["stats"] if st.get("tone") in MACRO)
+    return (f'<div class="mfp-view-card__energy" style="--mfp-energy-value:{en["ratio"]}"><div class="mfp-view-card__ring" aria-hidden="true"></div>'
+            f'<p class="mfp-view-card__energy-text"><strong>{e(en["value"])}</strong><span>/ {e(en["goal"])}</span></p></div>'
+            f'<dl class="mfp-view-card__macros">{macros}</dl>')
+
+
+def v_grafico(serie: list[dict]) -> str:
+    vals = [x["value"] for x in serie]
+    lo, hi = min(vals), max(vals)
+    pts = " ".join(f"{round(i * 300 / (len(vals) - 1), 1)},{round(64 - (v - lo) / ((hi - lo) or 1) * 56, 1)}" for i, v in enumerate(vals))
+    fim = pts.split(" ")[-1].split(",")
+    return (f'<div class="mfp-view-card__spark" aria-hidden="true"><svg viewBox="0 -6 300 82" preserveAspectRatio="none"><polyline points="{pts}"></polyline></svg>'
+            f'<span class="mfp-view-card__spark-dot" style="left:{float(fim[0]) / 3}%;top:{(float(fim[1]) + 6) / 82 * 100}%"></span></div>')
+
+
+def p_visual(p: dict, n: str) -> str:
+    icone, cab, abrir = VISUAL[p["kind"]]
+    k = p["kind"]
+    sub = f'<p class="mfp-view-card__subtitle">{e(p["subtitle"])}</p>' if p.get("subtitle") else ""
+    alvo = f'<p class="mfp-view-card__target">{avatar(p["target"]["displayName"])}<span>{e(p["target"]["displayName"])}</span></p>' if p.get("target") else ""
+    selo = f'<span class="mfp-badge mfp-badge--warning">{t("assistant.view.notSynced")}</span>' if p.get("syncState") == "not_synced" else ""
+    corpo = []
+    if p.get("emptyKey"):
+        corpo.append(f'<p class="mfp-view-card__empty">{t(p["emptyKey"])}</p>')
+    elif k == "day_summary":
+        corpo += [v_dia(p), v_linhas(p.get("rows", []))]
+    elif k == "week_menu":
+        corpo.append(v_linhas(p["rows"]))
+    elif k == "todays_workout":
+        corpo += [v_stats(p["stats"]), v_linhas(p["rows"], True)]
+    elif k == "exercise_guide":
+        corpo.append('<p class="mfp-view-card__tags">' + "".join(f'<span class="mfp-badge">{e(x)}</span>' for x in p.get("tags", [])) + "</p>")
+        corpo.append(f'<p class="mfp-view-card__label">{t("assistant.view.howTo")}</p><ol class="mfp-view-card__steps">' + "".join(f"<li>{e(x)}</li>" for x in p["steps"]) + "</ol>")
+    elif k == "workout_summary":
+        corpo += [v_stats(p["stats"]), v_linhas(p.get("rows", []))]
+    elif k == "measure_trend":
+        corpo += [v_stats(p["stats"]), v_grafico(p["series"])]
+    acoes = []
+    a = p.get("action")
+    if a and a["state"] == "available":
+        acoes.append(f'<button class="mfp-button mfp-button--primary mfp-button--lg mfp-view-card__primary" type="button">{t(a["labelKey"])}</button>')
+    if p.get("link"):
+        acoes.append(f'<a class="mfp-button mfp-button--text mfp-button--sm" href="#">{t("assistant.view." + abrir)}</a>')
+    return (f'<section class="mfp-view-card mfp-view-card--{k.replace("_", "-")}" aria-labelledby="{n}">'
+            f'<p class="mfp-view-card__header">{svg(I[icone])}{t("assistant.view.header." + cab)}{selo}</p>'
+            f'<div><h3 class="mfp-view-card__title" id="{n}">{e(p["title"])}</h3>{sub}</div>{alvo}{"".join(corpo)}'
+            f'<div class="mfp-view-card__actions">{"".join(acoes)}</div></section>')
+
+
+def p_sessao(p: dict) -> str:
+    """Linha de resultado de uma ação aplicada pelo app na sessão de treino do aparelho (ADR-0065)."""
+    if p["state"] == "applied":
+        fim = f'<button class="mfp-button mfp-button--text mfp-button--sm" type="button">{t("assistant.card.undo")}</button>'
+    elif p["state"] == "undone":
+        fim = f'<span class="mfp-badge">{t("assistant.workout.undone")}</span>'
+    else:
+        fim = ""
+    meta = f'<span class="mfp-chat-result__meta">{e(p["meta"])}</span>' if p.get("meta") else ""
+    return (f'<div class="mfp-chat-result"><span class="mfp-chat-result__icon mfp-chat-result__icon--saude">{svg(I["check"])}</span>'
+            f'<span class="mfp-chat-result__content"><span class="mfp-chat-result__title">{t(p["titleKey"], **(p.get("titleParams") or {}))}</span>{meta}</span></div>'
+            f'<div class="sx-card-actions">{fim}</div>')
+
+
+def avaliacao(m: dict, aberto: bool = False) -> str:
+    nota = m.get("rating", "")
+    def b(tipo: str, icone: str, chave_: str) -> str:
+        return f'<button class="mfp-icon-button" type="button" aria-label="{t(chave_)}" aria-pressed="{"true" if nota == tipo else "false"}">{svg(I[icone])}</button>'
+    linha = f'<div class="mfp-chat-feedback" role="group" aria-label="{t("assistant.feedback.groupLabel")}">{b("helped", "up", "assistant.feedback.helped")}{b("not_helped", "down", "assistant.feedback.notHelped")}'
+    if nota == "helped":
+        linha += f'<span class="mfp-chat-feedback__thanks" role="status">{t("assistant.feedback.thanks")}</span>'
+    linha += "</div>"
+    if not aberto:
+        return linha
+    motivos = "".join(f'<button class="mfp-chip" type="button" aria-pressed="{"true" if i == 0 else "false"}">{t("assistant.feedback.reason." + r)}</button>'
+                      for i, r in enumerate(["notUnderstood", "wrongInformation", "unrequestedAction", "other"]))
+    return (linha + f'<section class="mfp-chat-feedback__panel" aria-labelledby="fb-t"><h3 class="mfp-chat-feedback__title" id="fb-t">{t("assistant.feedback.reasonTitle")}</h3>'
+            f'<div class="mfp-chat-feedback__reasons" role="group">{motivos}</div>'
+            f'<label class="mfp-checkbox"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span>'
+            f'<span class="mfp-checkbox__text"><span class="mfp-checkbox__label">{t("assistant.feedback.share")}</span></span></label>'
+            f'<button class="mfp-button mfp-button--primary mfp-button--sm" type="button">{t("assistant.feedback.send")}</button></section>')
+
+
+# ---------------------------------------------------------------- painel do modo treino (RF-IA-TREINO-002, componente WorkoutCoach)
+
+def passos(ses: dict) -> str:
+    total = len(ses["exercises"])
+    itens = []
+    for i, x in enumerate(ses["exercises"]):
+        atual = ' aria-current="step"' if x["state"] == "current" else ""
+        itens.append(f'<li class="mfp-step-progress__step{"" if x["state"] == "pending" else " mfp-step-progress__step--" + x["state"]}"><a class="mfp-step-progress__btn" href="#" '
+                     f'aria-label="{t("assistant.workout.exerciseOf", n=i + 1, total=total)}: {e(x["name"])}"{atual}></a></li>')
+    return f'<ol class="mfp-step-progress" aria-label="{t("assistant.workout.exerciseOf", n=ses["exerciseIndex"] + 1, total=total)}">{"".join(itens)}</ol>'
+
+
+def ajuste(rotulo: str, valor: str, unidade: str) -> str:
+    return (f'<div class="mfp-workout-coach__value" role="group" aria-label="{rotulo}">'
+            f'<button class="mfp-workout-coach__step" type="button" aria-label="{t("assistant.workout.decrease", field=rotulo.lower())}">{svg(I["minus"])}</button>'
+            f'<p class="mfp-workout-coach__number"><strong>{valor}</strong><span>{unidade}</span></p>'
+            f'<button class="mfp-workout-coach__step" type="button" aria-label="{t("assistant.workout.increase", field=rotulo.lower())}">{svg(I["plus"])}</button></div>')
+
+
+def painel(ses: dict) -> str:
+    modo = ses["mode"]
+    total = len(ses["exercises"])
+    pos = t("assistant.workout.exerciseOf", n=ses["exerciseIndex"] + 1, total=total)
+    serie = t("assistant.workout.setOf", n=ses["setIndex"] + 1, total=ses["setCount"])
+    alvo = f'<p class="mfp-workout-coach__target">{avatar(ses["target"]["displayName"])}<span>{t("assistant.workout.of", name=ses["target"]["displayName"])}</span></p>' if ses.get("target") else ""
+    if ses.get("collapsed"):
+        return (f'<section class="mfp-workout-coach mfp-workout-coach--collapsed proto-center" aria-label="{t("assistant.workout.panel")}">{alvo}<div class="mfp-workout-coach__compact">'
+                f'<p class="mfp-workout-coach__compact-text"><strong>{e(ses["exerciseName"])}</strong><span>{serie}</span></p>'
+                f'<button class="mfp-button mfp-button--primary" type="button">{t("assistant.workout.logShort")}</button>'
+                f'<button class="mfp-icon-button" type="button" aria-label="{t("assistant.workout.expand")}">{svg(I["chevronUp"])}</button></div></section>')
+    topo = (f'<div class="mfp-workout-coach__top"><p class="mfp-workout-coach__workout"><strong>{e(ses["workoutName"])}</strong><span>{pos} · {t("assistant.workout.elapsed", time=ses["elapsed"])}</span></p>'
+            f'<button class="mfp-icon-button" type="button" aria-label="{t("assistant.workout.leaveMode")}">{svg(I["chevronDown"])}</button></div>{passos(ses)}')
+    nome = f'<h2 class="mfp-workout-coach__exercise">{e(ses["exerciseName"])}</h2>'
+    if modo == "idle":
+        corpo = (f'{nome}<p class="mfp-workout-coach__set">{t("assistant.workout.idle")}</p>'
+                 f'<button class="mfp-button mfp-button--primary mfp-workout-coach__primary" type="button">{t("assistant.workout.finishWithLogged")}</button>'
+                 f'<button class="mfp-button mfp-button--outline mfp-workout-coach__secondary" type="button">{t("assistant.workout.discard")}</button>')
+    elif modo == "finish":
+        corpo = (f'{nome}<p class="mfp-workout-coach__set">{t("assistant.workout.allDone")}</p>'
+                 f'<button class="mfp-button mfp-button--primary mfp-workout-coach__primary" type="button">{svg(I["check"], "mfp-button__icon")}{t("assistant.workout.finish")}</button>')
+    elif modo == "rest":
+        r = ses["rest"]
+        corpo = (f'<section class="mfp-rest-timer" role="timer" aria-live="off" aria-label="{t("assistant.workout.rest")}: {r["time"]}" style="--mfp-rest-value:{r["ratio"]}">'
+                 f'<button type="button" class="mfp-rest-timer__adjust" aria-label="{t("assistant.workout.restMinusLabel")}">{t("assistant.workout.restMinus")}</button>'
+                 f'<div class="mfp-rest-timer__center"><p class="mfp-rest-timer__label">{t("assistant.workout.rest")}</p><p class="mfp-rest-timer__time">{r["time"]}</p>'
+                 f'<p class="mfp-rest-timer__next">{t("assistant.workout.next", n=r["nextSet"], detail=r["nextDetail"])}</p></div>'
+                 f'<button type="button" class="mfp-rest-timer__adjust" aria-label="{t("assistant.workout.restPlusLabel")}">{t("assistant.workout.restPlus")}</button>'
+                 f'<div class="mfp-rest-timer__track" aria-hidden="true"><div class="mfp-rest-timer__fill"></div></div></section>'
+                 f'<button class="mfp-button mfp-button--outline mfp-workout-coach__secondary" type="button">{t("assistant.workout.skipRest")}</button>')
+    else:
+        if ses.get("suggestedWeightKg") is None:
+            carga = f'<p class="mfp-workout-coach__bodyweight">{t("assistant.workout.bodyweight")}</p>'
+        else:
+            carga = ajuste(t("assistant.workout.weight"), str(ses["suggestedWeightKg"]).replace(".", ","), t("assistant.workout.kg"))
+        corpo = (f'<div class="mfp-workout-coach__now">{nome}<p class="mfp-workout-coach__set">{serie}</p></div>'
+                 f'<div class="mfp-workout-coach__values">{carga}{ajuste(t("assistant.workout.reps"), str(ses["suggestedReps"]), t("assistant.workout.repsUnit"))}</div>'
+                 f'<button class="mfp-button mfp-button--primary mfp-workout-coach__primary" type="button">{svg(I["check"], "mfp-button__icon")}{t("assistant.workout.logSet")}</button>'
+                 f'<div class="mfp-workout-coach__more"><button class="mfp-chip" type="button">{svg(I["book"], "mfp-chip__icon")}{t("assistant.workout.howTo")}</button>'
+                 f'<button class="mfp-chip" type="button">{t("assistant.workout.skip")}</button></div>')
+    return f'<section class="mfp-workout-coach mfp-workout-coach--{modo} proto-center" aria-label="{t("assistant.workout.panel")}">{alvo}{topo}{corpo}</section>'
+
+
+def faixa_treino(nome: str, rotulo: str) -> str:
+    return (f'<div class="mfp-workout-coach mfp-workout-coach--strip proto-center"><div class="mfp-workout-coach__compact">'
+            f'<span class="mfp-chat-result__icon mfp-chat-result__icon--saude">{svg(I["weights"])}</span>'
+            f'<p class="mfp-workout-coach__compact-text"><strong>{t("assistant.workout.panel")}</strong><span>{e(nome)}</span></p>'
+            f'<button class="mfp-button mfp-button--secondary mfp-workout-coach__secondary" type="button">{t(rotulo)}</button></div></div>')
+
+
+def mensagem(m: dict, seq: list[int], avaliar: str = "") -> str:
     out: list[str] = []
     if m["role"] == "user":
         anexo = any(p["type"] == "attachment" for p in m["parts"])
         txt = "".join(f'<p class="mfp-chat-bubble__text">{e(p["text"])}</p>' for p in m["parts"] if p["type"] == "text")
         foto = f'<span class="sx-thumb">{svg(I["photo"])}</span>' if anexo else ""
         meta = t("assistant.photoSent") if anexo else (t("assistant.notSent") if m["state"] == "not_sent" else "")
+        if m.get("inputMode") == "voice":
+            meta = svg(I["mic"], "sx-mic") + t("assistant.voice.dictated")
         meta = f'<span class="mfp-chat-bubble__meta">{meta}</span>' if meta else ""
         out.append(f'<div class="mfp-chat-bubble mfp-chat-bubble--user">{foto}{txt}{meta}</div>')
         if m["state"] == "not_sent":
@@ -229,6 +436,8 @@ def mensagem(m: dict, seq: list[int]) -> str:
             dentro.append(f'<p class="mfp-chat-bubble__text">{e(p["text"])}</p>')
         elif tp == "result_card":
             dentro.append(p_resultado(p))
+        elif tp == "session_action":
+            dentro.append(p_sessao(p))
         elif tp == "tool_status":
             if p["state"] == "running":
                 fecha()
@@ -238,14 +447,30 @@ def mensagem(m: dict, seq: list[int]) -> str:
             seq[0] += 1
             n = f"cartao-{seq[0]}"
             out.append({"confirmation": lambda: p_confirmacao(p, n), "proposal": lambda: p_proposta(p, n), "notice": lambda: p_aviso(p),
-                        "device_action": lambda: p_dispositivo(p), "choice": lambda: p_escolha(p)}[tp]())
+                        "device_action": lambda: p_dispositivo(p), "choice": lambda: p_escolha(p), "view_card": lambda: p_visual(p, n)}[tp]())
     fecha(True)
+    if avaliar:
+        out.append(avaliacao(m, avaliar == "aberto"))
     return "".join(out)
 
 
-def conversa(nome: str, seq: list[int]) -> str:
+def avaliavel(m: dict) -> bool:
+    """A avaliação aparece na última resposta concluída, sem cartão aguardando decisão e sem aviso de falha (RN-IA-CONVERSA-022)."""
+    if m["role"] != "assistant" or m["state"] != "complete":
+        return False
+    return not any(p.get("state") == "pending" or p["type"] in ("notice", "choice") for p in m["parts"])
+
+
+def conversa(nome: str, seq: list[int], painel_aberto: bool = False) -> str:
     c = caso("GetConversation", nome)
-    return '<div class="mfp-chat" role="log">' + "".join(mensagem(m, seq) for m in c["messages"]) + "</div>"
+    msgs = c["messages"]
+    out = []
+    for i, m in enumerate(msgs):
+        av = ""
+        if i == len(msgs) - 1 and avaliavel(m) and not painel_aberto:
+            av = "aberto" if m.get("rating") == "not_helped" else "linha"
+        out.append(mensagem(m, seq, av))
+    return '<div class="mfp-chat" role="log">' + "".join(out) + "</div>"
 
 
 def faixa(tipo: str, icone: str, titulo: str, corpo: str) -> str:
@@ -259,13 +484,13 @@ def boas_vindas() -> str:
             f'<h2 class="mfp-empty-state__title" id="ola">{t("assistant.greeting")}</h2></section>')
 
 
-def compositor(inicio: dict, modo: str = "livre", sugestoes: bool = False, dica: str = "", rascunho: str = "") -> str:
+def compositor(inicio: dict, modo: str = "livre", sugestoes: bool = False, dica: str = "", rascunho: str = "", anexo: bool = False, treino: bool = False) -> str:
     nome = inicio["actingAs"]["displayName"]
     sug = ""
     if sugestoes and inicio["suggestions"]:
         sug = ('<div class="mfp-composer__suggestions">' + "".join(
             f'<button class="mfp-chip mfp-chip--suggestion" type="button">{t("assistant.suggestion." + s)}</button>' for s in inicio["suggestions"]) + "</div>")
-    rot = t(dica) if dica else t("assistant.inputLabel")
+    rot = t(dica) if dica else t("assistant.inputShort" if inicio.get("photoInput") else "assistant.inputLabel")
     parado = modo in ("bloqueado", "longa")
     campo = f'<textarea class="mfp-composer__input" rows="1" placeholder="{rot}" aria-label="{t("assistant.inputLabel")}"{" disabled" if modo == "bloqueado" else ""}>{e(rascunho)}</textarea>'
     if modo == "respondendo":
@@ -273,7 +498,23 @@ def compositor(inicio: dict, modo: str = "livre", sugestoes: bool = False, dica:
     else:
         botao = f'<button class="mfp-icon-button mfp-icon-button--filled" type="button" aria-label="{t("assistant.send")}"{" disabled" if parado else ""}>{svg(I["send"])}</button>'
     conta = f'<p class="sx-counter" role="status">{t("assistant.counter", count="2.140")}</p>' if modo == "longa" else ""
-    return (f'<div class="mfp-composer proto-center">{sug}<div class="mfp-composer__bar">{campo}{botao}</div>{conta}'
+    travado = " disabled" if modo == "bloqueado" else ""
+    foto = f'<button class="mfp-icon-button" type="button" aria-label="{t("assistant.photo.attach")}"{travado}>{svg(I["photo"])}</button>' if inicio.get("photoInput") else ""
+    if modo == "ditando":
+        campo = campo.replace('class="mfp-composer__input"', 'class="mfp-composer__input" aria-live="polite"').replace(f'placeholder="{rot}"', f'placeholder="{t("assistant.voice.listening")}"')
+        mic = f'<button class="mfp-icon-button mfp-icon-button--filled sx-listening" type="button" aria-label="{t("assistant.voice.stop")}" aria-pressed="true">{svg(I["mic"])}</button>'
+        conta = f'<p class="sx-note" role="status" style="padding-inline:var(--mfp-space-2)">{t("assistant.voice.listening")}</p>'
+    else:
+        mic = f'<button class="mfp-icon-button{" mfp-icon-button--tonal" if treino else ""}" type="button" aria-label="{t("assistant.voice.start")}"{travado}>{svg(I["mic"])}</button>'
+    if modo == "respondendo":
+        mic = ""
+    if modo == "ditando":
+        foto = ""
+    miniatura = (f'<div class="sx-attach"><span class="sx-thumb sx-thumb--sm">{svg(I["photo"])}</span><span class="sx-note">{t("assistant.photo.notStored")}</span>'
+                 f'<button class="mfp-icon-button" type="button" aria-label="{t("assistant.photo.remove")}">{svg(I["close"])}</button></div>') if anexo else ""
+    if treino and modo == "livre":
+        campo = campo.replace(f'placeholder="{rot}"', f'placeholder="{t("assistant.workout.voiceHint")}"')
+    return (f'<div class="mfp-composer proto-center">{sug}{miniatura}<div class="mfp-composer__bar">{foto}{campo}{mic}{botao}</div>{conta}'
             f'<p class="mfp-composer__context">{avatar(nome)}{t("assistant.actingAs", name=nome)}</p></div>')
 
 
@@ -298,6 +539,18 @@ ESTILO = """
 .sx-row > .mfp-list-item { flex: 1; min-width: 0; text-decoration: none; color: inherit; }
 .sx-row > .mfp-icon-button { flex: none; margin-right: 4px; }
 .mfp-empty-state { margin-block: auto; }
+"""
+
+# Só a tela Assistente: anexo, ditado e rodapé com o painel do treino (as outras duas telas não mudam).
+ESTILO_ASSISTENTE = """.sx-thumb--sm { width: 56px; height: 44px; margin: 0; background: var(--mfp-bg-subtle); color: var(--mfp-text-secondary); }
+.sx-attach { display: flex; align-items: center; gap: var(--mfp-space-2); padding-inline: var(--mfp-space-2); }
+.sx-attach .sx-note { flex: 1; }
+.sx-mic { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
+.sx-listening { animation: sx-pulse 1.4s ease-in-out infinite; }
+@keyframes sx-pulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--mfp-action-primary-bg) 22%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .sx-listening { animation: none; } }
+.sx-foot { flex: none; display: flex; flex-direction: column; }
+.mfp-composer__input:placeholder-shown { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 """
 
 CABECA = """<!doctype html>
@@ -449,11 +702,11 @@ def L(tela: str, estado: str) -> str:
 
 
 def montar(nome: str, titulo: str, estados: list[dict], blocos: dict[str, str], rodapes: dict[str, str], acoes: str, links: list[list[str]],
-           sobrepostos: str = "", overlays: list[str] | None = None, tbc: str = "") -> str:
+           sobrepostos: str = "", overlays: list[str] | None = None, tbc: str = "", estilo: str = "") -> str:
     b = "\n".join(f'        <sc-if value="{{{{b_{chave(s["id"])}}}}}">{blocos[s["id"]]}</sc-if>' for s in estados)
     r = "\n".join(f'      <sc-if value="{{{{b_{chave(s["id"])}}}}}">{rodapes[s["id"]]}</sc-if>' for s in estados if rodapes.get(s["id"]))
     cfg = {"name": nome, "title": titulo, "tbc": tbc, "links": links, "overlays": overlays or [], "states": estados}
-    return (CABECA.replace("@@TITULO@@", e(titulo)).replace("@@ESTILO@@", ESTILO).replace("@@ACOES@@", acoes).replace("@@BLOCOS@@", b)
+    return (CABECA.replace("@@TITULO@@", e(titulo)).replace("@@ESTILO@@", ESTILO + estilo).replace("@@ACOES@@", acoes).replace("@@BLOCOS@@", b)
             .replace("@@RODAPE@@", r).replace("@@SOBREPOSTOS@@", sobrepostos).replace("@@CFG@@", json.dumps(cfg, ensure_ascii=False)))
 
 
@@ -517,6 +770,47 @@ ASSISTENTE = [
     ("cardapio-avisos", "Pedido que não pôde ser atendido (RF-IA-CARDAPIO-001)", "cardapio-avisos", "admin", {}),
     ("cardapio-recusado", "Pedido que o app não sabe aplicar (RF-IA-CARDAPIO-001)", "cardapio-recusado", "admin", {}),
     ("retomada", "Conversa retomada do histórico (RF-IA-CONVERSA-009)", "retomada", "admin", {"back": ["HistoricoConversas", "lista"]}),
+    # rodada r02: cartões de visualização, foto, ditado, avaliação, limite de tentativas e modo treino
+    ("cartao-dia", "Cartão: resumo do dia (RF-IA-CONVERSA-016)", "cartao-dia", "admin", {}),
+    ("cartao-dia-vazio", "Cartão: dia sem registros (RF-IA-CONVERSA-016)", "cartao-dia-vazio", "admin", {}),
+    ("cartao-dia-dependente", "Cartão: dia da Lia (RF-IA-CONVERSA-016)", "cartao-dia-dependente", "admin", {}),
+    ("cartao-cardapio", "Cartão: cardápio da semana (RF-IA-CONVERSA-016)", "cartao-cardapio", "admin", {}),
+    ("cartao-medida", "Cartão: evolução do peso (RF-IA-CONVERSA-016)", "cartao-medida", "admin", {}),
+    ("treino-hoje", "Cartão: treino de hoje, com Começar treino (RF-IA-CONVERSA-016, RF-IA-TREINO-001)", "treino-hoje", "admin", {}),
+    ("foto-anexada", "Foto anexada, antes de enviar (RF-IA-CONVERSA-014)", None, "admin", {"anexo": True, "rascunho": "foto"}),
+    ("foto-prato", "Foto do prato vira proposta de registro (RF-IA-CONVERSA-014)", "foto-prato", "admin", {}),
+    ("foto-embalagem", "Foto de embalagem (RF-IA-CONVERSA-014)", "foto-embalagem", "admin", {}),
+    ("foto-equipamento", "Foto de um aparelho da academia (RF-IA-CONVERSA-014)", "foto-equipamento", "admin", {}),
+    ("foto-saude", "Foto de saúde: sem avaliação (RF-IA-CONVERSA-014, RF-IA-LIMITES-014)", "foto-saude", "admin", {}),
+    ("ditando", "Ditado por voz: ouvindo (RF-IA-CONVERSA-015)", None, "admin", {"modo": "ditando", "rascunho": "ditado"}),
+    ("microfone-negado", "Microfone sem permissão (RF-IA-CONVERSA-015)", None, "admin", {"faixa": "microfone"}),
+    ("avaliada", "Resposta avaliada: ajudou (RF-IA-CONVERSA-017)", "avaliada", "admin", {}),
+    ("nao-ajudou", "Não ajudou: motivo e envio da conversa (RF-IA-CONVERSA-017)", "nao-ajudou", "admin", {}),
+    ("limite-tentativas", "Limite de tentativas atingido (RF-IA-LIMITES-015)", "limite-tentativas", "admin", {}),
+    ("proposta-nao-fechou", "Proposta que não fechou (RF-IA-LIMITES-015)", "proposta-nao-fechou", "admin", {}),
+    ("treino-em-andamento", "Treino em andamento: continuar com o assistente (RF-IA-TREINO-001)", None, "admin", {"sugestoes": True, "faixa_treino": "assistant.workout.continueWithAssistant"}),
+    ("treino-sem-plano", "Começar sem plano ativo (RF-IA-TREINO-001)", "treino-sem-plano", "membro", {}),
+    ("treino-inicio", "Modo treino: primeira série, peso do corpo (RF-IA-TREINO-001, -002)", "treino-inicio", "admin", {"painel": "inicio"}),
+    ("treino-serie", "Modo treino: série a registrar (RF-IA-TREINO-002, -003)", "treino-inicio", "admin", {"painel": "serie"}),
+    ("treino-descanso", "Modo treino: descanso (RF-IA-TREINO-004)", "treino-inicio", "admin", {"painel": "descanso"}),
+    ("treino-serie-voz", "Modo treino: série registrada por voz, com Desfazer (RF-IA-TREINO-003)", "treino-serie-voz", "admin", {"painel": "descanso"}),
+    ("treino-serie-desfeita", "Modo treino: série desfeita (RF-IA-TREINO-003)", "treino-serie-desfeita", "admin", {"painel": "serie"}),
+    ("treino-desatualizado", "Modo treino: o treino mudou enquanto o assistente respondia (RF-IA-TREINO-003)", "treino-desatualizado", "admin", {"painel": "descanso"}),
+    ("treino-fora-do-limite", "Modo treino: carga fora do limite (RF-IA-TREINO-003)", "treino-fora-do-limite", "admin", {"painel": "serie"}),
+    ("treino-duvida", "Modo treino: guia do exercício (RF-IA-TREINO-005)", "treino-duvida", "admin", {"painel": "serie"}),
+    ("treino-dor", "Modo treino: dor durante o treino (RF-IA-TREINO-005)", "treino-dor", "admin", {"painel": "serie"}),
+    ("treino-quanto-falta", "Modo treino: quanto falta (RF-IA-TREINO-006)", "treino-quanto-falta", "admin", {"painel": "serie"}),
+    ("treino-troca", "Modo treino: troca de exercício na tela do treino (RF-IA-TREINO-006)", "treino-troca", "admin", {"painel": "serie"}),
+    ("treino-recolhido", "Modo treino: painel recolhido com o teclado aberto (RF-IA-TREINO-002)", "treino-quanto-falta", "admin", {"painel": "recolhido"}),
+    ("treino-ultima", "Modo treino: todas as séries feitas (RF-IA-TREINO-007)", "treino-ultima", "admin", {"painel": "ultima"}),
+    ("treino-confirmar-fim", "Modo treino: concluir com séries por fazer (RF-IA-TREINO-007)", "treino-confirmar-fim", "admin", {"painel": "serie"}),
+    ("treino-descartar", "Modo treino: descartar o treino (RF-IA-TREINO-007)", "treino-descartar", "admin", {"painel": "serie"}),
+    ("treino-concluido", "Treino concluído: cartão de resumo (RF-IA-TREINO-007)", "treino-concluido", "admin", {}),
+    ("treino-nao-sincronizado", "Treino concluído sem conexão (RF-IA-TREINO-007, -008)", "treino-nao-sincronizado", "admin", {"faixa": "offline", "modo": "bloqueado"}),
+    ("treino-sem-conexao", "Modo treino sem conexão: o painel continua (RF-IA-TREINO-008)", "treino-inicio", "admin", {"painel": "serie", "faixa": "offline", "modo": "bloqueado"}),
+    ("treino-parado", "Treino parado há mais de 6 horas (RF-IA-TREINO-008)", None, "admin", {"painel": "parado"}),
+    ("treino-recolhido-saida", "Saiu do modo treino: voltar ao treino (RF-IA-TREINO-001)", "treino-quanto-falta", "admin", {"faixa_treino": "assistant.workout.backToWorkout"}),
+    ("treino-dependente", "Modo treino: treino da Lia (RF-IA-TREINO-002)", "treino-dependente", "admin", {"painel": "dependente"}),
 ]
 
 
@@ -530,15 +824,23 @@ def tela_assistente() -> str:
             partes.append(faixa("warning", "offline", "", t("assistant.offline")))
         if x.get("faixa") == "limite":
             partes.append(faixa("info", "info", t("assistant.limit.title"), t("assistant.limit.body", date="1º de janeiro")))
-        partes.append(conversa(conv, seq) if conv else boas_vindas())
+        if x.get("faixa") == "microfone":
+            partes.append(faixa("warning", "mic", "", t("assistant.voice.denied"))
+                          + f'<div class="sx-card-actions"><button class="mfp-button mfp-button--outline mfp-button--sm" type="button">{t("assistant.voice.openSettings")}</button></div>')
+        ses = SESSOES.get(x.get("painel", ""))
+        partes.append(conversa(conv, seq) if conv else (boas_vindas() if not ses else ""))
         blocos[sid] = "".join(partes)
-        rodapes[sid] = compositor(inicio, x.get("modo", "livre"), x.get("sugestoes", False), x.get("dica", ""), RASCUNHOS.get(x.get("rascunho", ""), ""))
+        comp = compositor(inicio, x.get("modo", "livre"), x.get("sugestoes", False), x.get("dica", ""), RASCUNHOS.get(x.get("rascunho", ""), ""), x.get("anexo", False), bool(ses))
+        topo = painel(ses) if ses else (faixa_treino("Puxar 1", x["faixa_treino"]) if x.get("faixa_treino") else "")
+        rodapes[sid] = f'<div class="sx-foot">{topo}{comp}</div>' if topo else comp
         s = {"id": sid, "label": rotulo}
+        if ses:
+            s["tabs"] = False      # modo treino: sem a barra de abas, para o painel e a conversa caberem
         if x.get("back"):
             s["back"] = x["back"]
         estados.append(s)
     acoes = botao_icone(t("assistant.newConversation"), "plus", L("Assistente", "inicio")) + botao_icone(t("assistant.history.title"), "history", L("HistoricoConversas", "lista"))
-    return montar("Assistente", "Assistente", estados, blocos, rodapes, acoes, [["Assistente", "inicio"], ["HistoricoConversas", "lista"]])
+    return montar("Assistente", "Assistente", estados, blocos, rodapes, acoes, [["Assistente", "inicio"], ["HistoricoConversas", "lista"]], estilo=ESTILO_ASSISTENTE)
 
 
 def quando(iso: str) -> str:
@@ -629,10 +931,81 @@ def tela_acoes() -> str:
     return montar("AcoesDoAssistente", TEXTOS["assistant.actions.title"]["pt-BR"], estados, blocos, {}, "", [["HistoricoConversas", "lista"]])
 
 
+PREVIA = """<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@NOME@@ — My Family Pal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@600&display=swap">
+<link rel="stylesheet" href="../../../tokens/tokens.css">
+<link rel="stylesheet" href="../../mfp-components.css">
+<style>
+/* Moldura da prévia (não faz parte do componente) */
+body { margin: 0; background: var(--mfp-color-neutro-300); font-family: var(--mfp-font-sans); }
+.pv-head { padding: 16px 24px; background: var(--mfp-color-neutro-900); color: var(--mfp-color-neutro-50); }
+.pv-head h1 { margin: 0; font: 600 22px/1.2 var(--mfp-font-display); }
+.pv-head p { margin: 4px 0 0; font: 400 14px/1.4 var(--mfp-font-sans); color: var(--mfp-color-neutro-300); }
+.pv { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.pv-theme { padding: 24px; background: var(--mfp-bg-app); container: proto / inline-size; }
+.pv-theme > h2 { margin: 0 0 16px; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.pv-group { margin: 0 0 24px; max-width: 420px; }
+.pv-group > h3 { margin: 0 0 10px; font: 500 13px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.pv-group .mfp-view-card { max-width: none; }
+.sx-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--mfp-space-2); margin-top: var(--mfp-space-2); }
+</style>
+</head>
+<body>
+<header class="pv-head">
+  <h1>@@NOME@@</h1>
+  <p>@@DESCRICAO@@</p>
+</header>
+<main class="pv">
+@@TEMAS@@
+</main>
+</body>
+</html>
+"""
+
+
+def previa(nome: str, descricao: str, grupos: list[tuple[str, str]]) -> str:
+    temas = []
+    for tema, rotulo in (("light", "Tema claro"), ("dark", "Tema escuro")):
+        corpo = "".join(f'    <div class="pv-group"><h3>{e(titulo)}</h3>{bloco.replace(" proto-center", "").replace("vc-", f"vc-{tema}-")}</div>\n' for titulo, bloco in grupos)
+        temas.append(f'  <section class="pv-theme mfp-app" data-theme="{tema}" aria-label="{rotulo}">\n    <h2>{rotulo}</h2>\n{corpo}  </section>')
+    return PREVIA.replace("@@NOME@@", nome).replace("@@DESCRICAO@@", e(descricao)).replace("@@TEMAS@@", "\n".join(temas))
+
+
+def previas() -> dict[str, str]:
+    def cartao(conv: str, i: int) -> str:
+        p = next(p for m in caso("GetConversation", conv)["messages"] for p in m["parts"] if p["type"] == "view_card")
+        return '<div class="mfp-chat">' + p_visual(p, f"vc-{i}") + "</div>"
+    ses = SESSOES
+    return {
+        "WorkoutCoach": previa("WorkoutCoach", "Painel do treino em andamento no assistente: o que fazer agora, registrar com um toque e descanso. Feito para uso na academia, com pouca atenção na tela.", [
+            ("Série a registrar", painel(ses["serie"])), ("Descanso", painel(ses["descanso"])), ("Exercício sem carga (peso do corpo)", painel(ses["inicio"])),
+            ("Todas as séries feitas", painel(ses["ultima"])), ("Treino de dependente", painel(ses["dependente"])), ("Recolhido (teclado aberto)", painel(ses["recolhido"])),
+            ("Parado há mais de 6 horas", painel(ses["parado"])), ("Faixa: treino em andamento", faixa_treino("Puxar 1", "assistant.workout.continueWithAssistant"))]),
+        "ViewCard": previa("ViewCard", "Cartão de visualização na conversa: a resposta de uma consulta com a mesma forma que o dado tem nas telas do app.", [
+            ("Resumo do dia", cartao("cartao-dia", 1)), ("Resumo do dia de um dependente", cartao("cartao-dia-dependente", 2)), ("Dia sem registros", cartao("cartao-dia-vazio", 3)),
+            ("Cardápio da semana", cartao("cartao-cardapio", 4)), ("Treino de hoje, com Começar treino", cartao("treino-hoje", 5)), ("Guia do exercício", cartao("treino-duvida", 6)),
+            ("Treino concluído", cartao("treino-concluido", 7)), ("Treino concluído sem conexão", cartao("treino-nao-sincronizado", 8)), ("Evolução de uma medida", cartao("cartao-medida", 9))]),
+    }
+
+
 def main() -> None:
     telas = {"Assistente": tela_assistente(), "HistoricoConversas": tela_historico(), "AcoesDoAssistente": tela_acoes()}
     verificar = "--verificar" in sys.argv
     velhos = []
+    for nome, conteudo in previas().items():
+        arq = os.path.join(R, "05-design/design-system/componentes/1-rascunho", nome, "preview.html")
+        os.makedirs(os.path.dirname(arq), exist_ok=True)
+        atual = open(arq, encoding="utf-8").read() if os.path.exists(arq) else ""
+        if atual != conteudo:
+            velhos.append("prévia " + nome)
+            if not verificar:
+                with open(arq, "w", encoding="utf-8") as f:
+                    f.write(conteudo)
     for nome, conteudo in telas.items():
         pasta = os.path.join(R, SAIDA, nome)
         os.makedirs(pasta, exist_ok=True)

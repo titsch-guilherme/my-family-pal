@@ -7,7 +7,7 @@ rf: RF-IA-CONVERSA-010
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: efc998af236f13a5
+base: e2546143ae01e179
 atualizado: 2026-12-13
 ---
 
@@ -25,9 +25,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Sem sugestão a confirmar: IA-P-08 (decidida na rodada 2026-12-12-r01 com outra resposta; ajustar o RF e registrar no módulo); ADRs aprovados: ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: Assistente (alterada depois da aprovação); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover), ViewCard (rascunho), WorkoutCoach (rascunho) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: IA-P-08 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-08 |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
 
@@ -84,13 +84,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-CONVERSA-010` | `eb677722221b8b67` |
+| RF | `RF-IA-CONVERSA-010` | `3fa96133252a9cf9` |
 | Cenário | `Compartilhar convite pelo assistente` | `5fa2749cb515727d` |
 | Cenário | `Ler código de barras` | `96e38973248bf9de` |
 | Cenário | `Nada sai do dispositivo sem toque` | `a9c6422dcd0e42fc` |
 | Cenário | `No web-app sem câmera` | `ca71ff3e2c5d55b3` |
 | RN | `RN-IA-CONVERSA-011` | `102f5fb59b07876d` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6b54d36f8bbf8162` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -105,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-CONVERSA-010` (eb677722→3fa96133) |

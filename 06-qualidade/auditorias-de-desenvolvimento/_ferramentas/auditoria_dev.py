@@ -1838,7 +1838,7 @@ def avaliar_prontidao(mod: str, ctx: dict) -> dict:
         b.append(f"… e mais {len(set(grupos['roteiro'])) - 8} tela(s) × plataforma sem item no roteiro")
     secao("matriz", "Matriz cenário → estado → item do roteiro", b, list(dict.fromkeys(grupos["outro_modulo"]))[:6],
           f"{m['cobertos']} de {m['cenarios']} cenários ligados a um estado"
-          + (f" ({m['por_avaliacao']} deles por caso da avaliação do assistente)" if m.get("por_avaliacao") else ""))
+          + (f" ({m['por_avaliacao']} deles são comportamento do modelo, observado em uso por telemetria)" if m.get("por_avaliacao") else ""))
 
     # 5. Dados de exemplo no formato do contrato
     d = dados_do_modulo(mod, ctx)
@@ -1877,7 +1877,8 @@ def avaliar_prontidao(mod: str, ctx: dict) -> dict:
     # 8. Divergências
     secao("divergencias", "Nenhuma divergência aberta", [f"divergência {x}" for x in divergencias_abertas(mod)])
 
-    # 9. Avaliação do assistente: só para módulos com RF no componente `api-agente`
+    # 9. Observação do assistente (ADR-0053): só para módulos com RF no componente `api-agente`. O comportamento do modelo
+    #    não é provado por teste: é acompanhado por sinais de telemetria em dev e prod; aqui só se confere a coerência dos sinais.
     if any("api-agente" in r["comps"] for r in ctx["rfs"]):
         av, b, resumo = _avaliacao(), [], ""
         if av is None:
@@ -1886,14 +1887,13 @@ def avaliar_prontidao(mod: str, ctx: dict) -> dict:
             b += av.verificar()[:12]
             prov = av.cobertos_por_avaliacao()
             ids = {r["id"] for r in ctx["rfs"]}
-            n_casos = sum(len(c.get("casos", [])) for c in av.conjuntos())
-            sem = [r["id"] for r in ctx["rfs"] if "api-agente" in r["comps"] and not r["telas"] and not prov.get(r["id"])
-                   and r["id"] not in {e.get("rf") for e in cfg.get("rfs_sem_avaliacao", []) if e.get("motivo")}]
+            declarados = {e.get("rf") for chave in ("rfs_sem_observacao", "rfs_sem_avaliacao") for e in cfg.get(chave, []) if e.get("motivo")}
+            sem = [r["id"] for r in ctx["rfs"] if "api-agente" in r["comps"] and not r["telas"] and not prov.get(r["id"]) and r["id"] not in declarados]
             if sem:
-                b.append(f"{len(sem)} RF(s) do agente sem tela e sem nenhum caso de avaliação (escreva o caso ou declare em `rfs_sem_avaliacao` com motivo): "
+                b.append(f"{len(sem)} RF(s) do agente sem tela e sem nenhum sinal de observação (ligue a um sinal em sinais.json ou declare em `rfs_sem_observacao` com motivo): "
                          + ", ".join(sem[:8]))
-            resumo = f"{n_casos} casos; {sum(len(v) for k, v in prov.items() if k in ids)} cenários do módulo citados"
-        secao("avaliacao", "Avaliação do assistente coerente (casos, limiares, rubricas)", b, resumo=resumo)
+            resumo = f"{len(av.sinais())} sinais; {sum(len(v) for k, v in prov.items() if k in ids)} cenários do módulo observados em uso"
+        secao("avaliacao", "Observação do assistente coerente (sinais de telemetria)", b, resumo=resumo)
 
     total = sum(len(s["bloqueios"]) for s in secoes)
     return {"modulo": mod, "sha": sha_atual(), "data": agora(), "pronto": total == 0, "bloqueios": total, "secoes": secoes}

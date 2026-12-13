@@ -22,6 +22,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Banner | [Banner/app-ios.md](../../00-design-system/Banner/app-ios.md) | em implementação | pronta |
 | Button | [Button/app-ios.md](../../00-design-system/Button/app-ios.md) | em implementação | pronta |
 | ChatBubble | [ChatBubble/app-ios.md](../../00-design-system/ChatBubble/app-ios.md) | a fazer | pronta |
+| Checkbox | [Checkbox/app-ios.md](../../00-design-system/Checkbox/app-ios.md) | em implementação | pronta |
 | Chip | [Chip/app-ios.md](../../00-design-system/Chip/app-ios.md) | a fazer | pronta |
 | Composer | [Composer/app-ios.md](../../00-design-system/Composer/app-ios.md) | a fazer | pronta |
 | ConfirmCard | [ConfirmCard/app-ios.md](../../00-design-system/ConfirmCard/app-ios.md) | a fazer | pronta |
@@ -30,9 +31,14 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | ListItem | [ListItem/app-ios.md](../../00-design-system/ListItem/app-ios.md) | em implementação | pronta |
 | NavigationRail | [NavigationRail/app-ios.md](../../00-design-system/NavigationRail/app-ios.md) | em implementação | pronta |
 | ProposalCard | [ProposalCard/app-ios.md](../../00-design-system/ProposalCard/app-ios.md) | a fazer | bloqueada |
+| RestTimer | [RestTimer/app-ios.md](../../00-design-system/RestTimer/app-ios.md) | a fazer | pronta |
 | Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | em implementação | pronta |
+| StatGroup | [StatGroup/app-ios.md](../../00-design-system/StatGroup/app-ios.md) | a fazer | pronta |
+| StepProgress | [StepProgress/app-ios.md](../../00-design-system/StepProgress/app-ios.md) | a fazer | pronta |
 | TabBar | [TabBar/app-ios.md](../../00-design-system/TabBar/app-ios.md) | em implementação | pronta |
 | TopBar | [TopBar/app-ios.md](../../00-design-system/TopBar/app-ios.md) | em implementação | pronta |
+| ViewCard | [ViewCard/app-ios.md](../../00-design-system/ViewCard/app-ios.md) | a fazer | bloqueada |
+| WorkoutCoach | [WorkoutCoach/app-ios.md](../../00-design-system/WorkoutCoach/app-ios.md) | a fazer | bloqueada |
 
 ## Requisitos
 

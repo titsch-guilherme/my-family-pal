@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-007
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 971bbfd2af3860de
-atualizado: 2026-12-12
+base: 8b2413c9b13bb377
+atualizado: 2026-12-13
 ---
 
 # RF-IA-LIMITES-007 · api-agente — Dados de outro adulto (sem restrição entre adultos)
@@ -78,7 +78,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-LIMITES-007` | `6cdd6a6ee54a9c9c` |
+| RF | `RF-IA-LIMITES-007` | `f6e986d5ba4f0eaf` |
 | Cenário | `Alteração de dados de outro adulto` | `715eb4c6279f1427` |
 | Cenário | `Dados de dependente` | `806bd0ce32eef82d` |
 | Cenário | `Pedido sobre dados de outro adulto` | `c5fcf6fc82654f59` |
@@ -96,3 +96,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | RF `RF-IA-LIMITES-007` (6cdd6a6e→f6e986d5) |

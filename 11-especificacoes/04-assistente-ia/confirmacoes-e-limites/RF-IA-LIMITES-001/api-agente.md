@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-001
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: f74dd0f6dbd43b23
-atualizado: 2026-12-12
+base: fba180b58e16950e
+atualizado: 2026-12-13
 ---
 
 # RF-IA-LIMITES-001 · api-agente — Agir com as capacidades do usuário autenticado
@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Telas aprovadas: Assistente (alterada depois da aprovação); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover), ViewCard (rascunho), WorkoutCoach (rascunho) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
@@ -84,14 +84,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-LIMITES-001` | `90f0dcecd7d59ae1` |
+| RF | `RF-IA-LIMITES-001` | `54d3c199ed14eef3` |
 | Cenário | `Ação executada como o usuário do chat` | `3249b2480efb8725` |
 | Cenário | `Identidade visível na confirmação` | `40280c41242def39` |
 | Cenário | `Sem privilégio próprio` | `f64bf341f660fd00` |
 | Cenário | `Usuário afirma ter outro papel` | `34362be707b04b79` |
 | RN | `RN-IA-LIMITES-001` | `2f69fa165015c222` |
 | RN | `RN-IA-LIMITES-002` | `e7207a0ab86cd9f1` |
-| Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `129124d9093f722c` |
+| Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `8a6e3a5ba69a5683` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -105,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetAssistantStart.v1.json` (129124d9→8a6e3a5b); RF `RF-IA-LIMITES-001` (90f0dcec→54d3c199) |

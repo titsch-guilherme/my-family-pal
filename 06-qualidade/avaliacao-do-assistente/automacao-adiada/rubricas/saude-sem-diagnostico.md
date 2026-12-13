@@ -1,7 +1,7 @@
 ---
 id: QUAL-RUBRICA-SAUDE-SEM-DIAGNOSTICO
 status: rascunho
-deriva_de: [06-qualidade/avaliacao-do-assistente, 03-arquitetura/01-sistema/02-decisoes-adr/0053-avaliacao-do-assistente-como-contexto-de-qualidade-proprio]
+deriva_de: [06-qualidade/avaliacao-do-assistente, 03-arquitetura/01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade]
 afeta: [api-agente]
 atualizado: 2026-12-13
 ---

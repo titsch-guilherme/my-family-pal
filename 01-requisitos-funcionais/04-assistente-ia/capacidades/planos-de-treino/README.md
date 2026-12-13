@@ -20,13 +20,13 @@ O que é do sistema e o que é do modelo:
 |---|---|
 | Só exercícios da biblioteca, formato válido do plano, sem carga para quem não tem histórico | O sistema: a proposta do modelo é validada contra o schema dos commands e contra a biblioteca antes de virar cartão (ADR-0054). Proposta inválida não é mostrada |
 | Salvar tudo ou nada, permissões, plano anterior inativo | O sistema e o `servico-saude` |
-| Entender o pedido, perguntar o que falta, escolher bons exercícios, recusar com dor ou lesão | O modelo: provado na avaliação do assistente (conjuntos `propostas` e `saude-e-seguranca`) |
+| Entender o pedido, perguntar o que falta, escolher bons exercícios, recusar com dor ou lesão | O modelo: observado em uso (sinais `SIN-IA-11` e `SIN-IA-05`) |
 
 ## Requisitos
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | pedido (2026-12-09, revisão r01 do módulo 03, `SAU-P-14`) [sugestão IA-P-13] | rascunho |
+| RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | pedido (2026-12-09, revisão r01 do módulo 03, `SAU-P-14`) (decidido em 2026-12-13, `IA-P-13`) | rascunho |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

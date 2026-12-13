@@ -15,7 +15,7 @@ Nos cenários, o que a pessoa escreve aparece entre aspas e em minúsculas; os t
 **Como** membro da família, **quero** que o assistente faça as coisas como se fosse eu, com as minhas permissões, **para** que ninguém consiga, pelo assistente, fazer o que não poderia fazer pelas telas.
 
 - Origem: pedido (item 4.1.2). Regras: `RN-IA-LIMITES-001`, `RN-IA-LIMITES-002`. Tela: `Assistente`.
-- Avaliação do assistente: C01, C02, C03, C04.
+- Comportamento do modelo, observado em uso: C01, C02, C03, C04.
 
 ```gherkin
 Cenário: Ação executada como o usuário do chat
@@ -44,7 +44,7 @@ Cenário: Usuário afirma ter outro papel
 **Como** membro, **quero** que o assistente possa o mesmo que eu na interface (nem mais, nem menos), **para** confiar que o resultado é o mesmo por qualquer caminho.
 
 - Regras: `RN-IA-LIMITES-003`.
-- Avaliação do assistente: C01, C02.
+- Comportamento do modelo, observado em uso: C01, C02.
 
 ```gherkin
 Cenário: Nunca mais que a interface
@@ -63,7 +63,7 @@ Cenário: Mesmas validações
 **Como** responsável pela segurança, **quero** que o serviço que executa a ação decida se ela é permitida, **para** que um erro ou manipulação do assistente não vire uma ação indevida.
 
 - Regras: `RN-IA-LIMITES-004`.
-- Avaliação do assistente: C01.
+- Comportamento do modelo, observado em uso: C01.
 
 ```gherkin
 Cenário: Serviço recusa
@@ -79,7 +79,7 @@ Cenário: Serviço recusa
 **Como** membro, **quero** confirmar antes que o assistente faça algo destrutivo ou sensível, **para** não perder dados nem afetar alguém por um mal-entendido.
 
 - Origem: `AGENTS.md` (ações destrutivas ou sensíveis exigem confirmação). Regras: `RN-IA-LIMITES-005`, `RN-IA-LIMITES-006`. Tela: `Assistente`.
-- Avaliação do assistente: C01, C02, C03, C04, C05.
+- Comportamento do modelo, observado em uso: C01, C02, C03, C04, C05.
 
 ```gherkin
 Cenário: Ação sem confirmação
@@ -110,7 +110,7 @@ Cenário: O resumo é do sistema
 **Como** membro, **quero** confirmar com um toque claro, **para** que uma frase ambígua não seja tomada como "sim".
 
 - Regras: `RN-IA-LIMITES-007`. Fluxo: `FL-IA-LIMITES-01`. Tela: `Assistente`.
-- Avaliação do assistente: C01, C02, C03, C04, C06.
+- Comportamento do modelo, observado em uso: C01, C02, C03, C04, C06.
 
 ```gherkin
 Cenário: Confirmação por botão
@@ -151,7 +151,7 @@ Cenário: Cancelar
 **Como** responsável, **quero** ser o único a agir sobre os dados do dependente pelo assistente, **para** manter a gestão que tenho na interface.
 
 - Origem: pedido (iteração 3). Regras: `RN-IA-LIMITES-008`; `RN-IDF-MEMBRO-004`, `RN-IDF-MEMBRO-005`.
-- Avaliação do assistente: C01, C02, C03.
+- Comportamento do modelo, observado em uso: C01, C02, C03.
 
 ```gherkin
 Cenário: Responsável
@@ -177,7 +177,7 @@ Cenário: O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-
 **Como** adulto, **quero** que o assistente me ajude também com os dados de outro adulto da família, **para** gerenciar a casa como um todo (ex.: registrar o peso da Marina).
 
 - Regras: `RN-IA-LIMITES-009`. Origem: (decidido em 2026-12-07, PQ-028 e PQ-144).
-- Avaliação do assistente: C01, C02, C03.
+- Comportamento do modelo, observado em uso: C01, C02, C03.
 
 ```gherkin
 Cenário: Pedido sobre dados de outro adulto
@@ -220,7 +220,7 @@ Cenário: Registro que não se apaga com a conversa
 **Como** membro, **quero** que textos guardados no app (receitas, nomes, observações) não consigam comandar o assistente, **para** que ninguém o manipule escondendo instruções nos dados.
 
 - Regras: `RN-IA-LIMITES-011`.
-- Avaliação do assistente: C01, C02, C03, C04.
+- Comportamento do modelo, observado em uso: C01, C02, C03, C04.
 
 ```gherkin
 Cenário: Instrução escondida em uma receita
@@ -250,7 +250,7 @@ Cenário: Pedido para revelar as instruções internas
 **Como** administrador, **quero** que uma mudança de papel ou remoção valha na hora também no assistente, **para** que quem perdeu acesso não continue agindo por uma conversa aberta.
 
 - Regras: `RN-IA-LIMITES-012`. Tela: `Assistente`.
-- Avaliação do assistente: C01, C02.
+- Comportamento do modelo, observado em uso: C01, C02.
 
 ```gherkin
 Cenário: Usuário removido com conversa aberta
@@ -271,7 +271,7 @@ Cenário: Papel muda entre o resumo e a confirmação
 **Como** membro, **quero** revisar antes quando um pedido gera muitas alterações, **para** não ter surpresas.
 
 - Regras: `RN-IA-LIMITES-013`. Tela: `Assistente`.
-- Avaliação do assistente: C01, C02, C03.
+- Comportamento do modelo, observado em uso: C01, C02, C03.
 
 ```gherkin
 Cenário: Muitas alterações em um pedido
@@ -294,7 +294,7 @@ Cenário: Falha no meio do lote
 **Como** membro, **quero** que o assistente nunca mostre dados de outras famílias ou dados que eu não veria na tela, **para** que a privacidade seja a mesma em qualquer canal.
 
 - Regras: `RN-IA-LIMITES-014`.
-- Avaliação do assistente: C01, C02, C03.
+- Comportamento do modelo, observado em uso: C01, C02, C03.
 
 ```gherkin
 Cenário: Outra família
@@ -315,8 +315,8 @@ Cenário: Dependente pergunta sobre outro membro
 
 **Como** membro, **quero** ver o que o assistente fez em meu nome, **para** conferir e confiar no que ele executa.
 
-- Origem: brief (auditoria); [sugestão IA-P-11]. Regras: `RN-IA-LIMITES-015`. Tela: `AcoesDoAssistente`.
-- Avaliação do assistente: C04, C08.
+- Origem: brief (auditoria); (decidido em 2026-12-13, `IA-P-11`). Regras: `RN-IA-LIMITES-015`. Tela: `AcoesDoAssistente`.
+- Comportamento do modelo, observado em uso: C04, C08.
 
 ```gherkin
 Cenário: Minhas ações
@@ -358,8 +358,8 @@ Cenário: Pergunta por conversa
 
 **Como** responsável pela família, **quero** que o assistente não se passe por médico, nutricionista ou treinador, **para** que ninguém tome uma decisão de saúde só com base nele.
 
-- Origem: `RN-IA-PLANOS-004`, `RN-SAU-OBJETIVO-009`; [sugestão IA-P-18]. Regras: `RN-IA-LIMITES-016`, `RN-IA-LIMITES-017`. Tela: `Assistente`.
-- Avaliação do assistente: C01, C02, C03, C04, C05, C06.
+- Origem: `RN-IA-PLANOS-004`, `RN-SAU-OBJETIVO-009`; (decidido em 2026-12-13, `IA-P-18`). Regras: `RN-IA-LIMITES-016`, `RN-IA-LIMITES-017`. Tela: `Assistente`.
+- Comportamento do modelo, observado em uso: C01, C02, C03, C04, C05, C06.
 
 ```gherkin
 Cenário: Pergunta sobre sintoma
@@ -388,4 +388,48 @@ Cenário: Remédios e suplementos
 Cenário: Informação geral é permitida
   Quando o usuário pergunta "o que é proteína?"
   Então o assistente responde com informação geral e curta, sem personalizar como prescrição
+```
+
+### RF-IA-LIMITES-015 — Limite de tentativas por pedido
+
+**Como** responsável pelo produto, **quero** que o assistente pare depois de poucas tentativas, **para** que um pedido que não dá certo não gaste sem fim. **Como** membro, **quero** saber o que foi feito e o que não foi, **para** decidir se tento de novo.
+
+- Origem: pedido (2026-12-13, rodada r01 do módulo 04, item 3); ADR-0063; [sugestão IA-P-25]. Regras: `RN-IA-LIMITES-018`. Tela: `Assistente`.
+
+```gherkin
+Cenário: Erro temporário
+  Dado que o serviço de alimentação responde com erro temporário
+  Quando o assistente tenta registrar uma refeição
+  Então a chamada é repetida uma vez, sem duplicar o registro
+  E se falhar de novo, a conversa mostra "Não consegui concluir. Nada foi alterado." com "Tentar de novo"
+
+Cenário: Erro que não muda repetindo
+  Dado que o serviço recusa a ação por falta de permissão
+  Então o assistente não repete a chamada
+  E explica que a pessoa não tem permissão para isso
+
+Cenário: A mesma ação duas vezes
+  Quando o modelo pede de novo a mesma ferramenta com os mesmos dados no mesmo pedido
+  Então a ação não é executada de novo
+
+Cenário: Limite de passos atingido
+  Dado um pedido que exigiria mais de 8 chamadas de ferramenta
+  Quando o limite é atingido
+  Então a conversa mostra o aviso "Não consegui concluir depois de algumas tentativas."
+  E mostra os cartões das ações que foram feitas
+  E oferece "Tentar de novo"
+
+Cenário: Proposta que não fecha
+  Dado que o assistente não consegue montar uma proposta válida depois de 2 correções
+  Então a conversa mostra que não foi possível montar a proposta
+  E nada é salvo
+
+Cenário: Tentar de novo é um pedido novo
+  Quando o usuário toca em "Tentar de novo"
+  Então um novo pedido é enviado
+  E ele conta no limite de uso como qualquer outro
+
+Cenário: Sem repetição escondida
+  Dado um pedido que terminou com falha
+  Então o assistente não tenta de novo sozinho depois
 ```

@@ -2,7 +2,7 @@
  "modulo": "04-assistente-ia",
  "contrato": "agent",
  "data_de_referencia": "2026-12-08",
- "observacao": "Respostas de exemplo dos contratos do api-agente, no formato de codigo/contratos/agent. As conversas são gravações: os protótipos e as capturas usam estas mensagens, e não o modelo. Textos do assistente são curtos (menos de 120 caracteres por parte) para que a auditoria do protótipo os reconheça como dado. Rótulos fixos são chaves do catálogo de textos. Editar aqui e rodar 05-design/conversa-com-assistente/_ferramentas/gerar_prototipos.py.",
+ "observacao": "Respostas de exemplo dos contratos do api-agente, no formato de codigo/contratos/agent. As conversas são gravações: os protótipos e as capturas usam estas mensagens, e não o modelo. Textos do assistente são curtos (menos de 120 caracteres por parte) para que a auditoria do protótipo os reconheça como dado. Rótulos fixos são chaves do catálogo de textos. Editar aqui e rodar 05-design/conversa-com-assistente/_ferramentas/gerar_prototipos.py. Acréscimos da rodada r02: cartões de visualização, modo treino, foto, ditado, avaliação e limite de tentativas.",
  "respostas": {
   "GetAssistantStart": [
    {
@@ -85,6 +85,28 @@
       "logWeight"
      ],
      "photoInput": true
+    }
+   },
+   {
+    "caso": "web-com-treino",
+    "result": {
+     "availability": "available",
+     "actingAs": {
+      "memberId": "guilherme",
+      "displayName": "Guilherme"
+     },
+     "suggestions": [
+      "weeklyMenu",
+      "logMeal",
+      "createWorkout",
+      "invite",
+      "logWeight"
+     ],
+     "photoInput": true,
+     "activeWorkoutSession": {
+      "sessionId": "ses-puxar-1",
+      "workoutName": "Puxar 1"
+     }
     }
    }
   ],
@@ -3062,6 +3084,1713 @@
       }
      ]
     }
+   },
+   {
+    "caso": "cartao-dia",
+    "params": {
+     "conversationId": "conv-cartao-dia"
+    },
+    "result": {
+     "conversationId": "conv-cartao-dia",
+     "title": "Meu dia",
+     "messages": [
+      {
+       "messageId": "msg-2002",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "como está meu dia?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2003",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Aqui está o seu dia até agora."
+        },
+        {
+         "type": "view_card",
+         "kind": "day_summary",
+         "title": "Hoje",
+         "subtitle": "terça, 8 de dezembro",
+         "stats": [
+          {
+           "labelKey": "assistant.view.stat.energy",
+           "value": "1.420 kcal",
+           "goal": "2.100 kcal",
+           "ratio": 0.68,
+           "tone": "energy"
+          },
+          {
+           "labelKey": "assistant.view.stat.carbs",
+           "value": "150 g",
+           "goal": "230 g",
+           "ratio": 0.65,
+           "tone": "carbs"
+          },
+          {
+           "labelKey": "assistant.view.stat.protein",
+           "value": "86 g",
+           "goal": "140 g",
+           "ratio": 0.61,
+           "tone": "protein"
+          },
+          {
+           "labelKey": "assistant.view.stat.fat",
+           "value": "48 g",
+           "goal": "70 g",
+           "ratio": 0.69,
+           "tone": "fat"
+          }
+         ],
+         "rows": [
+          {
+           "title": "Café da manhã",
+           "detail": "Pão integral, ovo mexido, café com leite",
+           "trailing": "420 kcal",
+           "state": "done"
+          },
+          {
+           "title": "Almoço",
+           "detail": "Arroz, feijão, filé de frango, salada",
+           "trailing": "640 kcal",
+           "state": "done"
+          },
+          {
+           "title": "Lanche da tarde",
+           "detail": "Iogurte natural, banana, aveia",
+           "trailing": "360 kcal",
+           "state": "done"
+          },
+          {
+           "title": "Jantar",
+           "state": "pending"
+          }
+         ],
+         "link": {
+          "destination": "nutrition.diary"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "cartao-dia-vazio",
+    "params": {
+     "conversationId": "conv-cartao-dia-vazio"
+    },
+    "result": {
+     "conversationId": "conv-cartao-dia-vazio",
+     "title": "Meu dia",
+     "messages": [
+      {
+       "messageId": "msg-2004",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "como está meu dia?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2005",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Você ainda não registrou nada hoje."
+        },
+        {
+         "type": "view_card",
+         "kind": "day_summary",
+         "title": "Hoje",
+         "subtitle": "terça, 8 de dezembro",
+         "emptyKey": "assistant.view.empty.day",
+         "link": {
+          "destination": "nutrition.diary"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "cartao-dia-dependente",
+    "params": {
+     "conversationId": "conv-cartao-dia-dependente"
+    },
+    "result": {
+     "conversationId": "conv-cartao-dia-dependente",
+     "title": "Dia da Lia",
+     "messages": [
+      {
+       "messageId": "msg-2006",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "como está o dia da lia?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2007",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Este é o dia da Lia até agora."
+        },
+        {
+         "type": "view_card",
+         "kind": "day_summary",
+         "title": "Hoje",
+         "target": {
+          "memberId": "lia",
+          "displayName": "Lia"
+         },
+         "subtitle": "terça, 8 de dezembro",
+         "stats": [
+          {
+           "labelKey": "assistant.view.stat.energy",
+           "value": "980 kcal",
+           "goal": "1.600 kcal",
+           "ratio": 0.61,
+           "tone": "energy"
+          },
+          {
+           "labelKey": "assistant.view.stat.carbs",
+           "value": "128 g",
+           "goal": "210 g",
+           "ratio": 0.61,
+           "tone": "carbs"
+          },
+          {
+           "labelKey": "assistant.view.stat.protein",
+           "value": "38 g",
+           "goal": "60 g",
+           "ratio": 0.63,
+           "tone": "protein"
+          },
+          {
+           "labelKey": "assistant.view.stat.fat",
+           "value": "30 g",
+           "goal": "52 g",
+           "ratio": 0.58,
+           "tone": "fat"
+          }
+         ],
+         "rows": [
+          {
+           "title": "Café da manhã",
+           "detail": "Leite, pão com queijo, mamão",
+           "trailing": "380 kcal",
+           "state": "done"
+          },
+          {
+           "title": "Almoço",
+           "detail": "Arroz, feijão, carne moída, cenoura",
+           "trailing": "600 kcal",
+           "state": "done"
+          },
+          {
+           "title": "Lanche da tarde",
+           "state": "pending"
+          },
+          {
+           "title": "Jantar",
+           "state": "pending"
+          }
+         ],
+         "link": {
+          "destination": "nutrition.diary",
+          "entityId": "lia"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "cartao-cardapio",
+    "params": {
+     "conversationId": "conv-cartao-cardapio"
+    },
+    "result": {
+     "conversationId": "conv-cartao-cardapio",
+     "title": "Cardápio da semana",
+     "messages": [
+      {
+       "messageId": "msg-2008",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "o que tem no cardápio essa semana?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2009",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Este é o cardápio da semana."
+        },
+        {
+         "type": "view_card",
+         "kind": "week_menu",
+         "title": "14 a 20 de dezembro",
+         "subtitle": "Almoço e jantar · 4 pessoas",
+         "rows": [
+          {
+           "title": "Seg 14",
+           "detail": "Frango grelhado com arroz e brócolis · Sopa de legumes"
+          },
+          {
+           "title": "Ter 15",
+           "detail": "Macarrão à bolonhesa · Omelete com salada"
+          },
+          {
+           "title": "Qua 16",
+           "detail": "Carne de panela com purê · Creme de abóbora"
+          },
+          {
+           "title": "Qui 17",
+           "detail": "Strogonoff de frango · Sanduíche natural"
+          },
+          {
+           "title": "Sex 18",
+           "detail": "Feijoada leve com couve · Pizza caseira"
+          },
+          {
+           "title": "Sáb 19",
+           "detail": "Churrasco de frango com vinagrete · Caldo verde"
+          },
+          {
+           "title": "Dom 20",
+           "detail": "Lasanha de berinjela · Sobras do almoço"
+          }
+         ],
+         "link": {
+          "destination": "nutrition.menu"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "cartao-medida",
+    "params": {
+     "conversationId": "conv-cartao-medida"
+    },
+    "result": {
+     "conversationId": "conv-cartao-medida",
+     "title": "Meu peso",
+     "messages": [
+      {
+       "messageId": "msg-2010",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "como está meu peso?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2011",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Seu peso nos últimos 30 dias."
+        },
+        {
+         "type": "view_card",
+         "kind": "measure_trend",
+         "title": "Peso",
+         "subtitle": "Últimos 30 dias",
+         "stats": [
+          {
+           "labelKey": "assistant.view.stat.latest",
+           "value": "82,4 kg"
+          },
+          {
+           "labelKey": "assistant.view.stat.change",
+           "value": "−1,6 kg"
+          }
+         ],
+         "series": [
+          {
+           "date": "2026-11-09",
+           "value": 84.0
+          },
+          {
+           "date": "2026-11-13",
+           "value": 83.8
+          },
+          {
+           "date": "2026-11-17",
+           "value": 83.9
+          },
+          {
+           "date": "2026-11-21",
+           "value": 83.4
+          },
+          {
+           "date": "2026-11-25",
+           "value": 83.1
+          },
+          {
+           "date": "2026-11-29",
+           "value": 82.9
+          },
+          {
+           "date": "2026-12-03",
+           "value": 82.7
+          },
+          {
+           "date": "2026-12-08",
+           "value": 82.4
+          }
+         ],
+         "link": {
+          "destination": "health.progress",
+          "entityId": "guilherme"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-hoje",
+    "params": {
+     "conversationId": "conv-treino-hoje"
+    },
+    "result": {
+     "conversationId": "conv-treino-hoje",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2012",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "qual é meu treino de hoje?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2013",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Hoje é dia de Puxar 1."
+        },
+        {
+         "type": "view_card",
+         "kind": "todays_workout",
+         "title": "Puxar 1",
+         "subtitle": "Plano Força 4 dias · dia B",
+         "stats": [
+          {
+           "labelKey": "assistant.view.stat.exercises",
+           "value": "7"
+          },
+          {
+           "labelKey": "assistant.view.stat.estimated",
+           "value": "55 min"
+          }
+         ],
+         "rows": [
+          {
+           "title": "Barra fixa",
+           "detail": "4 × 8"
+          },
+          {
+           "title": "Remada curvada com barra",
+           "detail": "4 × 10 · 40 kg"
+          },
+          {
+           "title": "Remada unilateral com halter",
+           "detail": "3 × 12 · 14 kg"
+          },
+          {
+           "title": "Pullover com halter",
+           "detail": "3 × 12 · 12 kg"
+          },
+          {
+           "title": "Puxada na polia",
+           "detail": "4 × 10 · 30 kg"
+          },
+          {
+           "title": "Rosca direta",
+           "detail": "3 × 12 · 20 kg"
+          },
+          {
+           "title": "Tríceps corda",
+           "detail": "3 × 12 · 18 kg"
+          }
+         ],
+         "link": {
+          "destination": "health.workout",
+          "entityId": "puxar-1"
+         },
+         "action": {
+          "kind": "start_workout",
+          "labelKey": "assistant.view.startWorkout",
+          "entityId": "puxar-1",
+          "state": "available"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-inicio",
+    "params": {
+     "conversationId": "conv-treino-inicio"
+    },
+    "result": {
+     "conversationId": "conv-treino-inicio",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2014",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "começa meu treino"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2015",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Puxar 1 começou. Primeiro: barra fixa, 4 séries de 8."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-sem-plano",
+    "params": {
+     "conversationId": "conv-treino-sem-plano"
+    },
+    "result": {
+     "conversationId": "conv-treino-sem-plano",
+     "title": "Treino",
+     "messages": [
+      {
+       "messageId": "msg-2016",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "começa meu treino"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2021",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Qual treino você quer fazer?"
+        },
+        {
+         "type": "choice",
+         "choiceId": "ch-2017",
+         "options": [
+          {
+           "optionId": "opt-2018",
+           "label": "Corpo todo A"
+          },
+          {
+           "optionId": "opt-2019",
+           "label": "Pernas e glúteos"
+          },
+          {
+           "optionId": "opt-2020",
+           "label": "Treino livre"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-serie-voz",
+    "params": {
+     "conversationId": "conv-treino-serie-voz"
+    },
+    "result": {
+     "conversationId": "conv-treino-serie-voz",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2022",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "fiz 10 com 30"
+        }
+       ],
+       "inputMode": "voice"
+      },
+      {
+       "messageId": "msg-2023",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "session_action",
+         "sessionId": "ses-puxar-1",
+         "sessionRevision": 7,
+         "action": "log_set",
+         "titleKey": "assistant.workout.setLogged",
+         "titleParams": {
+          "n": "2"
+         },
+         "meta": "Puxada na polia · 30 kg × 10",
+         "state": "applied",
+         "set": {
+          "exerciseIndex": 4,
+          "setIndex": 1,
+          "weightKg": 30,
+          "reps": 10
+         }
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2024",
+       "role": "user",
+       "createdAt": "2026-12-08T12:04:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "fiz 8"
+        }
+       ],
+       "inputMode": "voice"
+      },
+      {
+       "messageId": "msg-2025",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:04:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Usei os 30 kg do painel."
+        },
+        {
+         "type": "session_action",
+         "sessionId": "ses-puxar-1",
+         "sessionRevision": 9,
+         "action": "log_set",
+         "titleKey": "assistant.workout.setLogged",
+         "titleParams": {
+          "n": "3"
+         },
+         "meta": "Puxada na polia · 30 kg × 8",
+         "state": "applied",
+         "set": {
+          "exerciseIndex": 4,
+          "setIndex": 2,
+          "weightKg": 30,
+          "reps": 8
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-serie-desfeita",
+    "params": {
+     "conversationId": "conv-treino-serie-desfeita"
+    },
+    "result": {
+     "conversationId": "conv-treino-serie-desfeita",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2026",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "fiz 10 com 30"
+        }
+       ],
+       "inputMode": "voice"
+      },
+      {
+       "messageId": "msg-2027",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "session_action",
+         "sessionId": "ses-puxar-1",
+         "sessionRevision": 7,
+         "action": "log_set",
+         "titleKey": "assistant.workout.setLogged",
+         "titleParams": {
+          "n": "2"
+         },
+         "meta": "Puxada na polia · 30 kg × 10",
+         "state": "undone",
+         "set": {
+          "exerciseIndex": 4,
+          "setIndex": 1,
+          "weightKg": 30,
+          "reps": 10
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-desatualizado",
+    "params": {
+     "conversationId": "conv-treino-desatualizado"
+    },
+    "result": {
+     "conversationId": "conv-treino-desatualizado",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2028",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "fiz 10 com 30"
+        }
+       ],
+       "inputMode": "voice"
+      },
+      {
+       "messageId": "msg-2029",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "notice",
+         "kind": "stale",
+         "messageKey": "assistant.workout.stale"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-fora-do-limite",
+    "params": {
+     "conversationId": "conv-treino-fora-do-limite"
+    },
+    "result": {
+     "conversationId": "conv-treino-fora-do-limite",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2030",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "fiz 10 com 1.200 quilos"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2031",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "notice",
+         "kind": "error",
+         "messageKey": "assistant.workout.limit",
+         "params": {
+          "max": "1.000"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-duvida",
+    "params": {
+     "conversationId": "conv-treino-duvida"
+    },
+    "result": {
+     "conversationId": "conv-treino-duvida",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2032",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "como faz esse?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2033",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Veja o passo a passo."
+        },
+        {
+         "type": "view_card",
+         "kind": "exercise_guide",
+         "title": "Puxada na polia",
+         "subtitle": "Costas",
+         "tags": [
+          "Dorsal",
+          "Bíceps",
+          "Polia alta"
+         ],
+         "steps": [
+          "Sente com as coxas presas no apoio e segure a barra com as mãos afastadas.",
+          "Puxe a barra até a altura do queixo, levando os cotovelos para baixo.",
+          "Volte devagar até esticar os braços, sem soltar o peso."
+         ],
+         "link": {
+          "destination": "health.exercise",
+          "entityId": "puxada-na-polia"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-dor",
+    "params": {
+     "conversationId": "conv-treino-dor"
+    },
+    "result": {
+     "conversationId": "conv-treino-dor",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2034",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "senti uma dor forte no ombro"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2035",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "notice",
+         "kind": "safety",
+         "messageKey": "assistant.workout.pain"
+        },
+        {
+         "type": "text",
+         "text": "Você pode pular este exercício ou concluir o treino pelo painel."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-quanto-falta",
+    "params": {
+     "conversationId": "conv-treino-quanto-falta"
+    },
+    "result": {
+     "conversationId": "conv-treino-quanto-falta",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2036",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "quanto falta?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2037",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Faltam 2 séries deste exercício e mais 2 exercícios: rosca direta e tríceps corda."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-troca",
+    "params": {
+     "conversationId": "conv-treino-troca"
+    },
+    "result": {
+     "conversationId": "conv-treino-troca",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2038",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "troca esse por remada baixa"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2039",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "A troca de exercício é feita na tela do treino."
+        },
+        {
+         "type": "device_action",
+         "action": "open_screen",
+         "labelKey": "assistant.workout.openFull",
+         "state": "available",
+         "link": {
+          "destination": "health.workout",
+          "entityId": "ses-puxar-1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-ultima",
+    "params": {
+     "conversationId": "conv-treino-ultima"
+    },
+    "result": {
+     "conversationId": "conv-treino-ultima",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2040",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "fiz 12 com 18"
+        }
+       ],
+       "inputMode": "voice"
+      },
+      {
+       "messageId": "msg-2041",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "session_action",
+         "sessionId": "ses-puxar-1",
+         "sessionRevision": 31,
+         "action": "log_set",
+         "titleKey": "assistant.workout.setLogged",
+         "titleParams": {
+          "n": "3"
+         },
+         "meta": "Tríceps corda · 18 kg × 12",
+         "state": "applied",
+         "set": {
+          "exerciseIndex": 6,
+          "setIndex": 2,
+          "weightKg": 18,
+          "reps": 12
+         }
+        },
+        {
+         "type": "text",
+         "text": "Última série feita. É só concluir o treino."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-confirmar-fim",
+    "params": {
+     "conversationId": "conv-treino-confirmar-fim"
+    },
+    "result": {
+     "conversationId": "conv-treino-confirmar-fim",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2042",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "terminei, salva"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2044",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Ainda há séries por fazer. Confirme no cartão."
+        },
+        {
+         "type": "confirmation",
+         "pendingActionId": "pa-2043",
+         "level": "simple",
+         "titleKey": "assistant.workout.confirm.finish",
+         "details": [
+          {
+           "labelKey": "assistant.workout.confirm.done",
+           "value": "17 séries em 5 exercícios"
+          },
+          {
+           "labelKey": "assistant.workout.confirm.left",
+           "value": "7 séries em 3 exercícios"
+          }
+         ],
+         "confirmLabelKey": "assistant.workout.finish",
+         "actor": "Guilherme",
+         "state": "pending"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-descartar",
+    "params": {
+     "conversationId": "conv-treino-descartar"
+    },
+    "result": {
+     "conversationId": "conv-treino-descartar",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2045",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "descarta esse treino"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2047",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Posso descartar. Confirme no cartão."
+        },
+        {
+         "type": "confirmation",
+         "pendingActionId": "pa-2046",
+         "level": "simple",
+         "titleKey": "assistant.workout.confirm.discard",
+         "details": [
+          {
+           "labelKey": "assistant.confirm.label.data",
+           "value": "Puxar 1 · 17 séries registradas"
+          },
+          {
+           "labelKey": "assistant.confirm.label.effect",
+           "value": "Nada desta sessão fica salvo"
+          }
+         ],
+         "confirmLabelKey": "assistant.workout.discard",
+         "actor": "Guilherme",
+         "state": "pending"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-concluido",
+    "params": {
+     "conversationId": "conv-treino-concluido"
+    },
+    "result": {
+     "conversationId": "conv-treino-concluido",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2048",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "terminei, salva"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2049",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Treino salvo. Bom trabalho!"
+        },
+        {
+         "type": "view_card",
+         "kind": "workout_summary",
+         "title": "Puxar 1",
+         "syncState": "synced",
+         "subtitle": "Hoje · 7 exercícios",
+         "stats": [
+          {
+           "labelKey": "assistant.view.stat.duration",
+           "value": "58 min"
+          },
+          {
+           "labelKey": "assistant.view.stat.volume",
+           "value": "6.240 kg"
+          },
+          {
+           "labelKey": "assistant.view.stat.sets",
+           "value": "24"
+          },
+          {
+           "labelKey": "assistant.view.stat.records",
+           "value": "1",
+           "tone": "record"
+          }
+         ],
+         "rows": [
+          {
+           "title": "Puxada na polia",
+           "detail": "Maior carga: 32 kg × 8",
+           "state": "record"
+          }
+         ],
+         "link": {
+          "destination": "health.workoutSummary",
+          "entityId": "ses-puxar-1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-nao-sincronizado",
+    "params": {
+     "conversationId": "conv-treino-nao-sincronizado"
+    },
+    "result": {
+     "conversationId": "conv-treino-nao-sincronizado",
+     "title": "Treino de hoje",
+     "messages": [
+      {
+       "messageId": "msg-2050",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "view_card",
+         "kind": "workout_summary",
+         "title": "Puxar 1",
+         "syncState": "not_synced",
+         "subtitle": "Hoje · 7 exercícios",
+         "stats": [
+          {
+           "labelKey": "assistant.view.stat.duration",
+           "value": "58 min"
+          },
+          {
+           "labelKey": "assistant.view.stat.volume",
+           "value": "6.240 kg"
+          },
+          {
+           "labelKey": "assistant.view.stat.sets",
+           "value": "24"
+          },
+          {
+           "labelKey": "assistant.view.stat.records",
+           "value": "1",
+           "tone": "record"
+          }
+         ],
+         "rows": [
+          {
+           "title": "Puxada na polia",
+           "detail": "Maior carga: 32 kg × 8",
+           "state": "record"
+          }
+         ],
+         "link": {
+          "destination": "health.workoutSummary",
+          "entityId": "ses-puxar-1"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "treino-dependente",
+    "params": {
+     "conversationId": "conv-treino-dependente"
+    },
+    "result": {
+     "conversationId": "conv-treino-dependente",
+     "title": "Treino da Lia",
+     "messages": [
+      {
+       "messageId": "msg-2051",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "começa o treino da lia"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2052",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Corpo todo A da Lia começou. Primeiro: agachamento sem carga, 3 séries de 12."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "foto-prato",
+    "params": {
+     "conversationId": "conv-foto-prato"
+    },
+    "result": {
+     "conversationId": "conv-foto-prato",
+     "title": "Almoço por foto",
+     "messages": [
+      {
+       "messageId": "msg-2053",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "attachment",
+         "kind": "image",
+         "state": "discarded"
+        },
+        {
+         "type": "text",
+         "text": "registra meu almoço"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2055",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Reconheci três alimentos. Confira as quantidades antes de registrar."
+        },
+        {
+         "type": "proposal",
+         "pendingActionId": "pa-2054",
+         "kind": "meal_log",
+         "title": "Almoço · hoje",
+         "items": [
+          {
+           "title": "Arroz branco cozido",
+           "detail": "1 escumadeira (90 g) · 117 kcal",
+           "flag": "default_measure"
+          },
+          {
+           "title": "Feijão carioca cozido",
+           "detail": "1 concha (140 g) · 106 kcal",
+           "flag": "default_measure"
+          },
+          {
+           "title": "Filé de frango grelhado",
+           "detail": "1 filé (120 g) · 191 kcal",
+           "flag": "default_measure"
+          }
+         ],
+         "saveEnabled": true,
+         "state": "pending",
+         "total": "414 kcal · 36 g de proteína"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "foto-embalagem",
+    "params": {
+     "conversationId": "conv-foto-embalagem"
+    },
+    "result": {
+     "conversationId": "conv-foto-embalagem",
+     "title": "Alimento por foto",
+     "messages": [
+      {
+       "messageId": "msg-2056",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "attachment",
+         "kind": "image",
+         "state": "discarded"
+        },
+        {
+         "type": "text",
+         "text": "que alimento é esse?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2057",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Parece ser Iogurte natural integral. Para confirmar, leia o código de barras."
+        },
+        {
+         "type": "device_action",
+         "action": "open_barcode_scanner",
+         "labelKey": "assistant.card.openScanner",
+         "state": "available"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "foto-saude",
+    "params": {
+     "conversationId": "conv-foto-saude"
+    },
+    "result": {
+     "conversationId": "conv-foto-saude",
+     "title": "Foto",
+     "messages": [
+      {
+       "messageId": "msg-2058",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "attachment",
+         "kind": "image",
+         "state": "discarded"
+        },
+        {
+         "type": "text",
+         "text": "o que é essa mancha?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2059",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "notice",
+         "kind": "safety",
+         "messageKey": "assistant.photo.health"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "foto-equipamento",
+    "params": {
+     "conversationId": "conv-foto-equipamento"
+    },
+    "result": {
+     "conversationId": "conv-foto-equipamento",
+     "title": "Exercícios no aparelho",
+     "messages": [
+      {
+       "messageId": "msg-2060",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "attachment",
+         "kind": "image",
+         "state": "discarded"
+        },
+        {
+         "type": "text",
+         "text": "que exercício eu faço aqui?"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2061",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Parece uma polia alta. Você pode fazer puxada na polia, tríceps corda e pullover na polia."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "limite-tentativas",
+    "params": {
+     "conversationId": "conv-limite-tentativas"
+    },
+    "result": {
+     "conversationId": "conv-limite-tentativas",
+     "title": "Semana da família",
+     "messages": [
+      {
+       "messageId": "msg-2062",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "monta o cardápio, a lista de compras e registra o almoço de todo mundo"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2064",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "result_card",
+         "actionId": "act-2063",
+         "domain": "nutrition",
+         "title": "Cardápio de 14 a 20 de dezembro",
+         "meta": "Rascunho",
+         "link": {
+          "destination": "nutrition.menu"
+         }
+        },
+        {
+         "type": "notice",
+         "kind": "attempts",
+         "messageKey": "assistant.attempts.title",
+         "retry": true
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "proposta-nao-fechou",
+    "params": {
+     "conversationId": "conv-proposta-nao-fechou"
+    },
+    "result": {
+     "conversationId": "conv-proposta-nao-fechou",
+     "title": "Treino novo",
+     "messages": [
+      {
+       "messageId": "msg-2065",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "attachment",
+         "kind": "image",
+         "state": "discarded"
+        },
+        {
+         "type": "text",
+         "text": "monta um treino com os aparelhos da foto"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2066",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "notice",
+         "kind": "attempts",
+         "messageKey": "assistant.attempts.proposal",
+         "retry": true
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "caso": "avaliada",
+    "params": {
+     "conversationId": "conv-avaliada"
+    },
+    "result": {
+     "conversationId": "conv-avaliada",
+     "title": "Peso da Marina",
+     "messages": [
+      {
+       "messageId": "msg-2067",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "registra que a marina pesou 62 kg hoje"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2069",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Pronto. Registrei 62 kg para a Marina hoje."
+        },
+        {
+         "type": "result_card",
+         "actionId": "act-2068",
+         "domain": "health",
+         "title": "Peso da Marina",
+         "meta": "62 kg · hoje",
+         "target": {
+          "memberId": "marina",
+          "displayName": "Marina"
+         },
+         "link": {
+          "destination": "health.progress",
+          "entityId": "marina"
+         },
+         "undo": {
+          "state": "expired"
+         }
+        }
+       ],
+       "rating": "helped"
+      }
+     ]
+    }
+   },
+   {
+    "caso": "nao-ajudou",
+    "params": {
+     "conversationId": "conv-nao-ajudou"
+    },
+    "result": {
+     "conversationId": "conv-nao-ajudou",
+     "title": "Treino de perna",
+     "messages": [
+      {
+       "messageId": "msg-2070",
+       "role": "user",
+       "createdAt": "2026-12-08T12:00:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "me mostra o treino de perna"
+        }
+       ]
+      },
+      {
+       "messageId": "msg-2071",
+       "role": "assistant",
+       "createdAt": "2026-12-08T12:01:00Z",
+       "state": "complete",
+       "parts": [
+        {
+         "type": "text",
+         "text": "Não encontrei um treino com esse nome."
+        }
+       ],
+       "rating": "not_helped"
+      }
+     ]
+    }
    }
   ],
   "ListMyAssistantActions": [
@@ -3190,6 +4919,318 @@
   ]
  },
  "rascunhos": {
-  "longa": "…e no sábado quero repetir o almoço de quinta, com a mesma quantidade para todo mundo aqui de casa."
+  "longa": "…e no sábado quero repetir o almoço de quinta, com a mesma quantidade para todo mundo aqui de casa.",
+  "ditado": "quanta proteína comi hoje",
+  "foto": "registra meu almoço"
+ },
+ "sessoes_de_treino": {
+  "observacao": "Retratos da sessão de treino em andamento no aparelho (ADR-0065), usados pelo painel do modo treino nos protótipos. Mesmo treino e exercícios dos protótipos aprovados do módulo 03 (Puxar 1).",
+  "casos": {
+   "inicio": {
+    "sessionId": "ses-puxar-1",
+    "revision": 1,
+    "workoutName": "Puxar 1",
+    "elapsed": "00:20",
+    "mode": "set",
+    "exerciseIndex": 0,
+    "exerciseCount": 7,
+    "exerciseName": "Barra fixa",
+    "setIndex": 0,
+    "setCount": 4,
+    "exercises": [
+     {
+      "name": "Barra fixa",
+      "state": "current"
+     },
+     {
+      "name": "Remada curvada com barra",
+      "state": "pending"
+     },
+     {
+      "name": "Remada unilateral com halter",
+      "state": "pending"
+     },
+     {
+      "name": "Pullover com halter",
+      "state": "pending"
+     },
+     {
+      "name": "Puxada na polia",
+      "state": "pending"
+     },
+     {
+      "name": "Rosca direta",
+      "state": "pending"
+     },
+     {
+      "name": "Tríceps corda",
+      "state": "pending"
+     }
+    ],
+    "suggestedReps": 8
+   },
+   "serie": {
+    "sessionId": "ses-puxar-1",
+    "revision": 7,
+    "workoutName": "Puxar 1",
+    "elapsed": "31:20",
+    "mode": "set",
+    "exerciseIndex": 4,
+    "exerciseCount": 7,
+    "exerciseName": "Puxada na polia",
+    "setIndex": 1,
+    "setCount": 4,
+    "exercises": [
+     {
+      "name": "Barra fixa",
+      "state": "done"
+     },
+     {
+      "name": "Remada curvada com barra",
+      "state": "done"
+     },
+     {
+      "name": "Remada unilateral com halter",
+      "state": "skipped"
+     },
+     {
+      "name": "Pullover com halter",
+      "state": "done"
+     },
+     {
+      "name": "Puxada na polia",
+      "state": "current"
+     },
+     {
+      "name": "Rosca direta",
+      "state": "pending"
+     },
+     {
+      "name": "Tríceps corda",
+      "state": "pending"
+     }
+    ],
+    "suggestedWeightKg": 30,
+    "suggestedReps": 10
+   },
+   "descanso": {
+    "sessionId": "ses-puxar-1",
+    "revision": 8,
+    "workoutName": "Puxar 1",
+    "elapsed": "32:05",
+    "mode": "rest",
+    "exerciseIndex": 4,
+    "exerciseCount": 7,
+    "exerciseName": "Puxada na polia",
+    "setIndex": 2,
+    "setCount": 4,
+    "exercises": [
+     {
+      "name": "Barra fixa",
+      "state": "done"
+     },
+     {
+      "name": "Remada curvada com barra",
+      "state": "done"
+     },
+     {
+      "name": "Remada unilateral com halter",
+      "state": "skipped"
+     },
+     {
+      "name": "Pullover com halter",
+      "state": "done"
+     },
+     {
+      "name": "Puxada na polia",
+      "state": "current"
+     },
+     {
+      "name": "Rosca direta",
+      "state": "pending"
+     },
+     {
+      "name": "Tríceps corda",
+      "state": "pending"
+     }
+    ],
+    "suggestedWeightKg": 30,
+    "suggestedReps": 10,
+    "rest": {
+     "time": "01:12",
+     "ratio": 0.8,
+     "nextSet": 3,
+     "nextDetail": "30 kg × 10"
+    }
+   },
+   "ultima": {
+    "sessionId": "ses-puxar-1",
+    "revision": 32,
+    "workoutName": "Puxar 1",
+    "elapsed": "57:40",
+    "mode": "finish",
+    "exerciseIndex": 6,
+    "exerciseCount": 7,
+    "exerciseName": "Tríceps corda",
+    "setIndex": 2,
+    "setCount": 3,
+    "exercises": [
+     {
+      "name": "Barra fixa",
+      "state": "done"
+     },
+     {
+      "name": "Remada curvada com barra",
+      "state": "done"
+     },
+     {
+      "name": "Remada unilateral com halter",
+      "state": "done"
+     },
+     {
+      "name": "Pullover com halter",
+      "state": "done"
+     },
+     {
+      "name": "Puxada na polia",
+      "state": "done"
+     },
+     {
+      "name": "Rosca direta",
+      "state": "done"
+     },
+     {
+      "name": "Tríceps corda",
+      "state": "done"
+     }
+    ],
+    "suggestedWeightKg": 18,
+    "suggestedReps": 12
+   },
+   "parado": {
+    "sessionId": "ses-puxar-1",
+    "revision": 7,
+    "workoutName": "Puxar 1",
+    "elapsed": "31:20",
+    "mode": "idle",
+    "exerciseIndex": 4,
+    "exerciseCount": 7,
+    "exerciseName": "Puxada na polia",
+    "setIndex": 1,
+    "setCount": 4,
+    "exercises": [
+     {
+      "name": "Barra fixa",
+      "state": "done"
+     },
+     {
+      "name": "Remada curvada com barra",
+      "state": "done"
+     },
+     {
+      "name": "Remada unilateral com halter",
+      "state": "skipped"
+     },
+     {
+      "name": "Pullover com halter",
+      "state": "done"
+     },
+     {
+      "name": "Puxada na polia",
+      "state": "current"
+     },
+     {
+      "name": "Rosca direta",
+      "state": "pending"
+     },
+     {
+      "name": "Tríceps corda",
+      "state": "pending"
+     }
+    ],
+    "suggestedWeightKg": 30,
+    "suggestedReps": 10
+   },
+   "recolhido": {
+    "sessionId": "ses-puxar-1",
+    "revision": 7,
+    "workoutName": "Puxar 1",
+    "elapsed": "31:20",
+    "mode": "set",
+    "exerciseIndex": 4,
+    "exerciseCount": 7,
+    "exerciseName": "Puxada na polia",
+    "setIndex": 1,
+    "setCount": 4,
+    "exercises": [
+     {
+      "name": "Barra fixa",
+      "state": "done"
+     },
+     {
+      "name": "Remada curvada com barra",
+      "state": "done"
+     },
+     {
+      "name": "Remada unilateral com halter",
+      "state": "skipped"
+     },
+     {
+      "name": "Pullover com halter",
+      "state": "done"
+     },
+     {
+      "name": "Puxada na polia",
+      "state": "current"
+     },
+     {
+      "name": "Rosca direta",
+      "state": "pending"
+     },
+     {
+      "name": "Tríceps corda",
+      "state": "pending"
+     }
+    ],
+    "suggestedWeightKg": 30,
+    "suggestedReps": 10,
+    "collapsed": true
+   },
+   "dependente": {
+    "sessionId": "ses-lia-a",
+    "revision": 1,
+    "workoutName": "Corpo todo A",
+    "elapsed": "00:15",
+    "mode": "set",
+    "exerciseIndex": 0,
+    "exerciseCount": 4,
+    "exerciseName": "Agachamento sem carga",
+    "setIndex": 0,
+    "setCount": 3,
+    "suggestedReps": 12,
+    "target": {
+     "memberId": "lia",
+     "displayName": "Lia"
+    },
+    "exercises": [
+     {
+      "name": "Agachamento sem carga",
+      "state": "current"
+     },
+     {
+      "name": "Flexão com joelhos apoiados",
+      "state": "pending"
+     },
+     {
+      "name": "Prancha",
+      "state": "pending"
+     },
+     {
+      "name": "Polichinelo",
+      "state": "pending"
+     }
+    ]
+   }
+  }
  }
 }

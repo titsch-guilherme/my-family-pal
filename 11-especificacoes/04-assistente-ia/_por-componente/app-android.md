@@ -22,6 +22,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Banner | [Banner/app-android.md](../../00-design-system/Banner/app-android.md) | em implementação | pronta |
 | Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | em implementação | pronta |
 | ChatBubble | [ChatBubble/app-android.md](../../00-design-system/ChatBubble/app-android.md) | a fazer | pronta |
+| Checkbox | [Checkbox/app-android.md](../../00-design-system/Checkbox/app-android.md) | em implementação | pronta |
 | Chip | [Chip/app-android.md](../../00-design-system/Chip/app-android.md) | a fazer | pronta |
 | Composer | [Composer/app-android.md](../../00-design-system/Composer/app-android.md) | a fazer | pronta |
 | ConfirmCard | [ConfirmCard/app-android.md](../../00-design-system/ConfirmCard/app-android.md) | a fazer | pronta |
@@ -30,9 +31,14 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | ListItem | [ListItem/app-android.md](../../00-design-system/ListItem/app-android.md) | em implementação | pronta |
 | NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | em implementação | pronta |
 | ProposalCard | [ProposalCard/app-android.md](../../00-design-system/ProposalCard/app-android.md) | a fazer | bloqueada |
+| RestTimer | [RestTimer/app-android.md](../../00-design-system/RestTimer/app-android.md) | a fazer | pronta |
 | Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | em implementação | pronta |
+| StatGroup | [StatGroup/app-android.md](../../00-design-system/StatGroup/app-android.md) | a fazer | pronta |
+| StepProgress | [StepProgress/app-android.md](../../00-design-system/StepProgress/app-android.md) | a fazer | pronta |
 | TabBar | [TabBar/app-android.md](../../00-design-system/TabBar/app-android.md) | em implementação | pronta |
 | TopBar | [TopBar/app-android.md](../../00-design-system/TopBar/app-android.md) | em implementação | pronta |
+| ViewCard | [ViewCard/app-android.md](../../00-design-system/ViewCard/app-android.md) | a fazer | bloqueada |
+| WorkoutCoach | [WorkoutCoach/app-android.md](../../00-design-system/WorkoutCoach/app-android.md) | a fazer | bloqueada |
 
 ## Requisitos
 

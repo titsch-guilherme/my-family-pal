@@ -7,7 +7,7 @@ rf: RF-IA-LIMITES-004
 componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
-base: 2934bcd2679b3a81
+base: 33ea814cf07e8944
 atualizado: 2026-12-13
 ---
 
@@ -25,9 +25,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: Assistente (alterada depois da aprovação); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover), ViewCard (rascunho), WorkoutCoach (rascunho) |
 | Telas em `3-aprovado` | ⛔ | fora de 3-aprovado: Assistente |
-| Componentes do design system em `3-aprovado` | ⛔ | fora de 3-aprovado: ProposalCard |
+| Componentes do design system em `3-aprovado` | ⛔ | fora de 3-aprovado: ProposalCard, ViewCard, WorkoutCoach |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-05 |
 
@@ -53,7 +53,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [Assistente](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/README.md) | `inicio`, `pensando`, `respondendo`, `interrompida`, `resultado`, `desfeito`, `escolha`, `confirmacao`, `reforcada`, `confirmada`, `cancelada`, `expirada`, `lote`, `convite`, `leitor`, `erro`, `limite`, `indisponivel`, `longa`, `saude`, `plano`, `ajustar`, `refeicao`, `planejado`, `receita`, `cardapio`, `retomada` | compact, medium, expanded, large | [Assistente.dc.html](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/Assistente.dc.html) | 1-rascunho |
+| [Assistente](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/README.md) | `inicio`, `pensando`, `respondendo`, `interrompida`, `resultado`, `desfeito`, `escolha`, `confirmacao`, `reforcada`, `confirmada`, `cancelada`, `expirada`, `lote`, `convite`, `leitor`, `erro`, `limite`, `indisponivel`, `longa`, `saude`, `plano`, `ajustar`, `refeicao`, `planejado`, `receita`, `cardapio`, `retomada`, `ditando`, `avaliada` | compact, medium, expanded, large | [Assistente.dc.html](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/Assistente.dc.html) | 1-rascunho |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -64,6 +64,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Banner | [Banner/web-app.md](../../../00-design-system/Banner/web-app.md) | 3-aprovado |
 | Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
 | ChatBubble | [ChatBubble/web-app.md](../../../00-design-system/ChatBubble/web-app.md) | 3-aprovado |
+| Checkbox | [Checkbox/web-app.md](../../../00-design-system/Checkbox/web-app.md) | 3-aprovado |
 | Chip | [Chip/web-app.md](../../../00-design-system/Chip/web-app.md) | 3-aprovado |
 | Composer | [Composer/web-app.md](../../../00-design-system/Composer/web-app.md) | 3-aprovado |
 | ConfirmCard | [ConfirmCard/web-app.md](../../../00-design-system/ConfirmCard/web-app.md) | 3-aprovado |
@@ -71,33 +72,46 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | IconButton | [IconButton/web-app.md](../../../00-design-system/IconButton/web-app.md) | 3-aprovado |
 | NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
 | ProposalCard | [ProposalCard/web-app.md](../../../00-design-system/ProposalCard/web-app.md) | 1-rascunho |
+| RestTimer | [RestTimer/web-app.md](../../../00-design-system/RestTimer/web-app.md) | 3-aprovado |
+| StatGroup | [StatGroup/web-app.md](../../../00-design-system/StatGroup/web-app.md) | 3-aprovado |
+| StepProgress | [StepProgress/web-app.md](../../../00-design-system/StepProgress/web-app.md) | 3-aprovado |
 | TabBar | [TabBar/web-app.md](../../../00-design-system/TabBar/web-app.md) | 3-aprovado |
 | TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
+| ViewCard | [ViewCard/web-app.md](../../../00-design-system/ViewCard/web-app.md) | 1-rascunho |
+| WorkoutCoach | [WorkoutCoach/web-app.md](../../../00-design-system/WorkoutCoach/web-app.md) | 1-rascunho |
 
 **Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
 
 | Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
 |---|---|---|---|---|
 | Assistente | `mfp-avatar` | `tone-1`, `tone-2`, `tone-4` | `Avatar` | ✓ |
-| Assistente | `mfp-badge` | `success`, `warning` | `Badge` | ✓ |
+| Assistente | `mfp-badge` | `module-saude`, `success`, `warning` | `Badge` | ✓ |
 | Assistente | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
-| Assistente | `mfp-button` | `danger`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
+| Assistente | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
 | Assistente | `mfp-chat` | — | `Chat` | falta |
 | Assistente | `mfp-chat-bubble` | `assistant`, `error`, `streaming`, `user` | `ChatBubble` | falta |
+| Assistente | `mfp-chat-feedback` | — | `ChatFeedback` | falta |
 | Assistente | `mfp-chat-result` | — | `ChatResult` | falta |
 | Assistente | `mfp-chat-status` | — | `ChatStatus` | falta |
+| Assistente | `mfp-checkbox` | — | `Checkbox` | ✓ |
 | Assistente | `mfp-chip` | `suggestion` | `Chip` | falta |
 | Assistente | `mfp-composer` | — | `Composer` | falta |
 | Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `ConfirmCard` | falta |
 | Assistente | `mfp-empty-state` | — | `EmptyState` | ✓ |
-| Assistente | `mfp-icon-button` | `filled`, `outline` | `IconButton` | ✓ |
+| Assistente | `mfp-icon-button` | `filled`, `outline`, `tonal` | `IconButton` | ✓ |
 | Assistente | `mfp-list-item` | — | `ListItem` | ✓ |
 | Assistente | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | Assistente | `mfp-proposal-card` | `resolved` | `ProposalCard` | falta |
+| Assistente | `mfp-rest-timer` | — | `RestTimer` | falta |
 | Assistente | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| Assistente | `mfp-stat` | `accent` | `Stat` | falta |
+| Assistente | `mfp-stat-group` | — | `StatGroup` | falta |
+| Assistente | `mfp-step-progress` | — | `StepProgress` | falta |
 | Assistente | `mfp-tab-bar` | — | `TabBar` | ✓ |
 | Assistente | `mfp-top-bar` | `large` | `TopBar` | ✓ |
 | Assistente | `mfp-typing` | — | `Typing` | falta |
+| Assistente | `mfp-view-card` | `day-summary`, `exercise-guide`, `measure-trend`, `todays-workout`, `week-menu`, `workout-summary` | `ViewCard` | falta |
+| Assistente | `mfp-workout-coach` | `collapsed`, `finish`, `idle`, `rest`, `set`, `strip` | `WorkoutCoach` | falta |
 
 Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
 
@@ -117,6 +131,9 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Assistente: `.sx-list`: margin 0 · padding 0 · border 1px solid var(--mfp-border-default) · border-radius 16px
 - Assistente: `.sx-row > .mfp-list-item`: min-width 0
 - Assistente: `.mfp-empty-state`: margin-block auto
+- Assistente: `.sx-thumb--sm`: width 56px · height 44px · margin 0
+- Assistente: `.sx-attach`: gap 8px · padding-inline 8px
+- Assistente: `.sx-mic`: width 14px · height 14px
 
 **Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/04-assistente-ia/roteiro-de-captura.json`):
 
@@ -171,7 +188,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-LIMITES-004` | `c844bc918e485423` |
+| RF | `RF-IA-LIMITES-004` | `669f34b87554a3dd` |
 | Cenário | `Ação que só pode ser feita na interface (decidido em 2026-12-07, PQ-041)` | `993695fb5a55eec1` |
 | Cenário | `Ação sem confirmação` | `d59adeb3d8cadf46` |
 | Cenário | `Confirmação reforçada` | `d9f88075ae85c3df` |
@@ -180,13 +197,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-LIMITES-005` | `6bd1e88514c48b2f` |
 | RN | `RN-IA-LIMITES-006` | `5396b30b22452e5e` |
 | Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6b54d36f8bbf8162` |
-| Tela | `assistente-ia/Assistente` | `ca973703a3257023` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
+| Tela | `assistente-ia/Assistente` | `2fe5177e623a7199` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `ChatBubble` | `67acb76a2d00f116` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
 | Componente | `Composer` | `87b07821f778a31d` |
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
@@ -194,8 +212,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `NavigationRail` | `1ef68b25fb714a8e` |
 | Componente | `ProposalCard` | `13e998fd1685dcf7` |
+| Componente | `RestTimer` | `14d6d0372f28a999` |
+| Componente | `StatGroup` | `cc5cce7564c42049` |
+| Componente | `StepProgress` | `84ba4408cd950179` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Componente | `ViewCard` | `afaced133da0ed21` |
+| Componente | `WorkoutCoach` | `6fdf5e5c145ef057` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -210,3 +233,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f); Tela `assistente-ia/Assistente` (0bbfe71b→ca973703) |
+| 2026-12-13 | base alterada | Componente `Checkbox` (novo); Componente `RestTimer` (novo); Componente `StatGroup` (novo); Componente `StepProgress` (novo); Componente `ViewCard` (novo); Componente `WorkoutCoach` (novo); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-LIMITES-004` (c844bc91→669f34b8); Tela `assistente-ia/Assistente` (ca973703→2fe5177e) |

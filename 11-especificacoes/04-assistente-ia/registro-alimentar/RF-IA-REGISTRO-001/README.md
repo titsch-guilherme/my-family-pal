@@ -35,4 +35,4 @@ Requisito: [RF-IA-REGISTRO-001](../../../../01-requisitos-funcionais/04-assisten
 
 ## Design
 
-[Assistente](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/README.md) · componentes do design system: Avatar, Badge, Banner, Button, ChatBubble, Chip, Composer, ConfirmCard, EmptyState, IconButton, NavigationRail, ProposalCard, TabBar, TopBar
+[Assistente](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/README.md) · componentes do design system: Avatar, Badge, Banner, Button, ChatBubble, Checkbox, Chip, Composer, ConfirmCard, EmptyState, IconButton, NavigationRail, ProposalCard, RestTimer, StatGroup, StepProgress, TabBar, TopBar, ViewCard, WorkoutCoach

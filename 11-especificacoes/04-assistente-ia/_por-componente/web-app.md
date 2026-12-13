@@ -22,6 +22,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Banner | [Banner/web-app.md](../../00-design-system/Banner/web-app.md) | em implementação | pronta |
 | Button | [Button/web-app.md](../../00-design-system/Button/web-app.md) | em implementação | pronta |
 | ChatBubble | [ChatBubble/web-app.md](../../00-design-system/ChatBubble/web-app.md) | a fazer | pronta |
+| Checkbox | [Checkbox/web-app.md](../../00-design-system/Checkbox/web-app.md) | em implementação | pronta |
 | Chip | [Chip/web-app.md](../../00-design-system/Chip/web-app.md) | a fazer | pronta |
 | Composer | [Composer/web-app.md](../../00-design-system/Composer/web-app.md) | a fazer | pronta |
 | ConfirmCard | [ConfirmCard/web-app.md](../../00-design-system/ConfirmCard/web-app.md) | a fazer | pronta |
@@ -30,9 +31,14 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | ListItem | [ListItem/web-app.md](../../00-design-system/ListItem/web-app.md) | em implementação | pronta |
 | NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | em implementação | pronta |
 | ProposalCard | [ProposalCard/web-app.md](../../00-design-system/ProposalCard/web-app.md) | a fazer | bloqueada |
+| RestTimer | [RestTimer/web-app.md](../../00-design-system/RestTimer/web-app.md) | a fazer | pronta |
 | Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
+| StatGroup | [StatGroup/web-app.md](../../00-design-system/StatGroup/web-app.md) | a fazer | pronta |
+| StepProgress | [StepProgress/web-app.md](../../00-design-system/StepProgress/web-app.md) | a fazer | pronta |
 | TabBar | [TabBar/web-app.md](../../00-design-system/TabBar/web-app.md) | em implementação | pronta |
 | TopBar | [TopBar/web-app.md](../../00-design-system/TopBar/web-app.md) | em implementação | pronta |
+| ViewCard | [ViewCard/web-app.md](../../00-design-system/ViewCard/web-app.md) | a fazer | bloqueada |
+| WorkoutCoach | [WorkoutCoach/web-app.md](../../00-design-system/WorkoutCoach/web-app.md) | a fazer | bloqueada |
 
 ## Requisitos
 

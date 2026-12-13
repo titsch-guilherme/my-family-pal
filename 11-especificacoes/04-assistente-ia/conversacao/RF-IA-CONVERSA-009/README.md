@@ -33,4 +33,4 @@ Requisito: [RF-IA-CONVERSA-009](../../../../01-requisitos-funcionais/04-assisten
 
 ## Design
 
-[Assistente](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/README.md), [HistoricoConversas](../../../../05-design/telas/1-rascunho/assistente-ia/HistoricoConversas/README.md) · componentes do design system: Avatar, Badge, Banner, Button, ChatBubble, Chip, Composer, ConfirmCard, EmptyState, IconButton, ListItem, NavigationRail, ProposalCard, Snackbar, TabBar, TopBar
+[Assistente](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/README.md), [HistoricoConversas](../../../../05-design/telas/1-rascunho/assistente-ia/HistoricoConversas/README.md) · componentes do design system: Avatar, Badge, Banner, Button, ChatBubble, Checkbox, Chip, Composer, ConfirmCard, EmptyState, IconButton, ListItem, NavigationRail, ProposalCard, RestTimer, Snackbar, StatGroup, StepProgress, TabBar, TopBar, ViewCard, WorkoutCoach

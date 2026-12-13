@@ -99,20 +99,20 @@ Coluna **Onde**: `CI` = workflow `ci-app-android`/`ci-app-ios` em runner Linux; 
 
 ### 2.4 `api-agente`
 
-Testes tradicionais (unidade do laço do agente, filtro de ferramentas por permissão, propagação do token, limites de custo/iterações, streaming pela borda) seguem o padrão 2.3, com `fastify.inject()` em `/invocations` e `/ping` (ADR-0033). Na CI o LLM é o adaptador **`mock`** (determinístico, sem custo); o modelo real só entra na avaliação em `dev` e, opcionalmente, no ambiente local com `--llm dev` (ADR-0035, ADR-0036). A qualidade **do comportamento do modelo** é tratada em [`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md), que é o portão específico para este componente. Testes de contrato do agente validam que **cada ferramenta** corresponde a um CMD/QRY publicado (`RF-IA-FERRAMENTAS-003`) e que o agente nunca chama dados diretamente (RNF-AGENTE-SEG-005).
+Testes tradicionais (unidade do laço do agente, filtro de ferramentas por permissão, propagação do token, limites de custo/iterações, streaming pela borda) seguem o padrão 2.3, com `fastify.inject()` em `/invocations` e `/ping` (ADR-0033). Na CI o LLM é o adaptador **`mock`** (determinístico, sem custo); o modelo real só entra no uso em `dev` e, opcionalmente, no ambiente local com `--llm dev` (ADR-0035, ADR-0036). A qualidade **do comportamento do modelo** é acompanhada por telemetria, em [`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md); não há portão automático para ela. Testes de contrato do agente validam que **cada ferramenta** corresponde a um CMD/QRY publicado (`RF-IA-FERRAMENTAS-003`) e que o agente nunca chama dados diretamente (RNF-AGENTE-SEG-005).
 
 #### Dois contextos de qualidade para o assistente (2026-12-13, ADR-0053)
 
-O que o **sistema** garante e o que o **modelo** faz são provados em lugares diferentes, porque um é determinístico e o outro não:
+O que o **sistema** garante é provado por teste. O que o **modelo** faz é acompanhado em uso, por telemetria, porque não é determinístico e uma avaliação automatizada custa caro demais para o momento do projeto (decisão do responsável na rodada r01 do módulo 04):
 
-| | Contexto determinístico | [Avaliação do assistente](../avaliacao-do-assistente/README.md) |
+| | Contexto determinístico | [Observação em uso](../avaliacao-do-assistente/README.md) |
 |---|---|---|
-| Prova | Permissão, confirmação, validação, cartões, limites, telas | Entender o pedido, escolher a ferramenta, perguntar, recusar, não obedecer conteúdo |
-| Modelo | Roteirizado (`mock`) | O de verdade |
-| Resultado | Passa ou falha | Taxa em N execuções, com intervalo de confiança |
-| Portão | G0 e G1 (merge) | GA, dentro do G2 (promoção a `prod`) |
+| Cobre | Permissão, confirmação, validação, cartões, limites, telas | Entender o pedido, escolher a ferramenta, perguntar, recusar, montar uma proposta |
+| Modelo | Roteirizado (`mock`) | O de verdade, no uso real em `dev` e `prod` |
+| Resultado | Passa ou falha | Sinais ao longo do tempo ([`sinais.json`](../avaliacao-do-assistente/sinais.json)) |
+| Portão | G0 e G1 (merge) | Nenhum automático; roteiro de fumaça à mão em `dev` e leitura dos sinais |
 
-Regras: (1) teste comum **nunca** chama o modelo de verdade nem usa "tentar de novo até passar"; (2) a avaliação nunca é a única defesa de uma regra de segurança; (3) as telas do assistente são capturadas com **conversas gravadas** (dados de exemplo no formato do contrato), então a aderência ao protótipo continua determinística; (4) um cenário Gherkin do módulo 04 pode ser provado por teste, por caso de avaliação ou pelos dois, e o comando de prontidão aceita as três formas.
+Regras: (1) teste comum **nunca** chama o modelo de verdade nem usa "tentar de novo até passar"; (2) nenhuma regra de segurança depende do modelo; (3) as telas do assistente são capturadas com **conversas gravadas** (dados de exemplo no formato do contrato), então a aderência ao protótipo continua determinística; (4) um cenário Gherkin do módulo 04 que depende do modelo é marcado como observado em uso, e o comando de prontidão o conta à parte, sem exigir teste nem captura; (5) a esteira automatizada (casos, limiares, juiz) está no backlog (`BKL-036`).
 
 ### 2.5 Contratos (`codigo/contratos/`)
 
@@ -146,7 +146,7 @@ Varredura de segredos (gitleaks), dependências (Dependabot/Renovate + auditoria
 | Ambiente | URL | O que roda | Quando |
 |---|---|---|---|
 | Local | `http://localhost:4000` (ambiente local, ADR-0035) | E2E web (Playwright) e mobile (emulador/simulador) das jornadas afetadas pela mudança, antes do merge | No PR, com evidência anexada |
-| `dev` | `dev.my-family-pal.com` (`/app`, `/api`, `/agent`, `admin.dev.my-family-pal.com`) | Fumaça, E2E web com Playwright (no `deploy-dev.yml`), contrato, carga leve, segurança de borda, avaliação do assistente. **Mobile em `dev`**: localmente, emulador/simulador do desenvolvedor contra a API `dev` (links universais, login real), com evidência no PR | Após cada deploy em `dev` (merge em `main`) |
+| `dev` | `dev.my-family-pal.com` (`/app`, `/api`, `/agent`, `admin.dev.my-family-pal.com`) | Fumaça, E2E web com Playwright (no `deploy-dev.yml`), contrato, carga leve, segurança de borda, roteiro de fumaça do assistente (à mão, quando muda prompt ou modelo). **Mobile em `dev`**: localmente, emulador/simulador do desenvolvedor contra a API `dev` (links universais, login real), com evidência no PR | Após cada deploy em `dev` (merge em `main`) |
 | `prod` | `my-family-pal.com` (`/app`, `/api`, `/agent`, `admin.my-family-pal.com`) | **Somente** fumaça e sintéticos de leitura (CloudWatch Synthetics): rotas estáticas, `/.well-known/*`, saúde da API, login de conta de teste dedicada; sem criar dados reais de famílias | Contínuo (SLO) e após deploy |
 | Futuros `test.`, `performance-test.` | `test.my-family-pal.com` etc. | `performance-test` receberia carga (k6) em escala; `test` receberia E2E pesado sem competir com `dev` | Sem retrabalho: só novo parâmetro |
 
@@ -170,7 +170,7 @@ Jornadas E2E mínimas da Fase 0 (todas derivadas dos RF): (1) primeiro login e c
 | Tudo que exige **Mac/Xcode** (build e testes do iOS, `scripts/verify.sh` completo) | Não (só regras e pacotes compatíveis com Linux, se houver) | **Sim** (MCP do Xcode ou `xcodebuild`) | — | — |
 | **Instrumentados em emulador/simulador**, acessibilidade manual, tablet/dobrável em dispositivo, benchmark | **Não** | **Sim**, contra o ambiente local ou `dev` | Apps locais apontando para `dev` | — |
 | Fluxos transversais (vários serviços, eventos, agente, frontends) | Não (pergunta 4 do ADR-0035) | **Sim**, no ambiente local (ADR-0035) | Sim (G2) | — |
-| Integração com pilhas reais, autorização ponta a ponta, idempotência/DLQ reais, carga leve, E2E web, segurança de borda, **avaliação do assistente com o modelo real** | — | Avaliação opcional com `--llm dev` | **Sim** (G2, `deploy-dev.yml`) | Não |
+| Integração com pilhas reais, autorização ponta a ponta, idempotência/DLQ reais, carga leve, E2E web, segurança de borda | — | Uso opcional do assistente com `--llm dev` | **Sim** (G2, `deploy-dev.yml`) | Não |
 | Build de loja e distribuição interna | **Não** | **Sim** (PR de release) | Variante `dev` dos apps aponta para `dev` | — |
 | Fumaça, sintéticos, SLO, drift | — | — | Sim | Sim (somente leitura) |
 | Desempenho em escala | — | — | Limitado | Nunca |
@@ -194,7 +194,7 @@ Decisão do responsável (2026-12-10, [ADR-0044](../../03-arquitetura/01-sistema
 
 O relatório traz o **SHA testado**, a máquina e as versões; usa só dados sintéticos; os binários ficam em `_local/` (fora do git) e seguem na publicação do relatório (`--publicar`). Commit novo que altere o app exige rodar o G0 de novo (o `gate` acusa resultado e captura velhos). Cada rodada vira uma linha de execução no [registro de validação](../validacoes/README.md) do RF, com o link do relatório.
 
-Fora de módulo, a evidência continua no template: build de loja (versão/build, faixa interna/TestFlight, mapeamento/dSYM), avaliação do assistente com `--llm dev` (acerto por categoria, casos críticos, custo, latência) e mudança só de infraestrutura.
+Fora de módulo, a evidência continua no template: build de loja (versão/build, faixa interna/TestFlight, mapeamento/dSYM), roteiro de fumaça do assistente com `--llm dev` quando o PR muda prompt, modelo ou catálogo de ferramentas (o que foi pedido e o que aconteceu, em texto) e mudança só de infraestrutura.
 
 ### 3.3 Definition of Done: templates de PR
 
@@ -209,15 +209,15 @@ Alinhados a [`07-devops/ci-cd`](../../07-devops/ci-cd/README.md), ao ADR-0009 e 
 | G1 — Pull request (CI) | Antes do merge | Job `resultado` verde em todos os `ci-<componente>.yml` afetados: unidade; **testes de arquitetura** (RNF-MANUT-010); **toolchain e lockfile** (RNF-MANUT-011); **contrato de remotes MF**; cobertura do domínio >= limiar; **contratos** (validade e retrocompatibilidade); adaptadores contra DynamoDB Local; `cdk synth` + `cdk-nag` + snapshot; gitleaks; dependências sem vulnerabilidade crítica; axe/Lighthouse CI nos web; capturas de UI na JVM (Android); tamanho de bundle; links e front matter (`ci-docs`) | Merge |
 | G0 — Antes de abrir o PR (local) | Máquina do desenvolvedor | `auditoria_dev.py gate <modulo>` sem bloqueio para os RFs que o diff toca: testes dos componentes afetados passando e gerados no código atual; registro de validação sem erro nem ⚠ revalidar; capturas do roteiro (nativas, Maestro, Playwright) atualizadas em cada plataforma de UI afetada; **aderência ao protótipo ≥ limiar** em cada captura (ADR-0044) | Abertura do PR |
 | G1L — Pull request (local) | Antes do merge | Template da aplicação preenchido (Definition of Done), **resultado do G0 e link do relatório da auditoria de desenvolvimento** no último commit; instrumentados Android (API 30 e atual) e iOS no simulador (iOS 26 e atual) cobertos pelas suítes do relatório; fluxo transversal no ambiente local quando aplicável (RNF-MANUT-014) | Aprovação do revisor |
-| G2 — Pós-deploy em `dev` | Após o merge (`deploy-dev.yml`) | Fumaça; integração e autorização; E2E web; segurança de borda; **avaliação do assistente** com o modelo real: portão **GA** (conjuntos críticos com todas as execuções passando; conjuntos de qualidade pelo limite inferior de Wilson, conforme [`limiares.json`](../avaliacao-do-assistente/limiares.json)); sintéticos | Promoção a `prod` |
+| G2 — Pós-deploy em `dev` | Após o merge (`deploy-dev.yml`) | Fumaça; integração e autorização; E2E web; segurança de borda; sintéticos. O assistente não tem portão automático com modelo de verdade (ADR-0053): mudança de prompt ou de modelo passa pelo roteiro de fumaça à mão e pela leitura dos sinais | Promoção a `prod` |
 | G3 — Aprovação para `prod` | Antes do deploy em prod (`deploy-prod.yml`) | G2 verde no mesmo SHA; todo RF da entrega com [registro de validação](../validacoes/README.md) em `verificado em dev` (nenhum em `NI`, `EA`, `REG` ou `⚠ revalidar`) e `validacao.py verificar --estrito` sem erro; change set do CloudFormation revisado (GitHub Environment `prod`); checklist de privacidade quando há dado pessoal novo | Deploy em `prod` |
 | G4 — Deploy gradual em `prod` | Durante o deploy | Canário 10% por 5 a 10 min sem alarme de erro/latência | Rollback automático |
 | G5 — Release de loja (local) | PR de release mobile | Instrumentados em API 30 e atual e iOS 26 e atual; macrobenchmark/XCTest metrics dentro da meta; acessibilidade manual; App Links/Universal Links verificados em `dev`; rótulos de privacidade; build assinado enviado à faixa interna/TestFlight — tudo com **evidência no PR de release** | Envio à produção das lojas |
-| G6 — Agendado | Semanal/mensal | Drift de IaC; varredura de vulnerabilidades; avaliação do assistente em `dev`; teste de ambiente ocioso (custo); revisão de alertas | Abre issue; não bloqueia deploy |
+| G6 — Agendado | Semanal/mensal | Drift de IaC; varredura de vulnerabilidades; leitura semanal dos sinais do assistente; teste de ambiente ocioso (custo); revisão de alertas | Abre issue; não bloqueia deploy |
 
 ## 5. Estrutura de testes no repositório (proposta)
 
-Testes de um componente em `codigo/<tipo>/<componente>/tests/`; testes compartilhados (contrato entre componentes, E2E, avaliação do assistente) em um pacote `codigo/` próprio, a definir em [`codigo/README.md`](../../codigo/README.md); dados sintéticos e personas do ambiente local em `codigo/ambiente-local/seed/` (ADR-0035), reaproveitados pelos E2E. Os binários de evidência dos testes locais **não** entram no repositório (ficam no PR); o registro em texto de cada validação fica em [`06-qualidade/validacoes/<modulo>/<capacidade>/<RF>.md`](../validacoes/README.md). Este documento não cria código.
+Testes de um componente em `codigo/<tipo>/<componente>/tests/`; testes compartilhados (contrato entre componentes, E2E) em um pacote `codigo/` próprio, a definir em [`codigo/README.md`](../../codigo/README.md); dados sintéticos e personas do ambiente local em `codigo/ambiente-local/seed/` (ADR-0035), reaproveitados pelos E2E. Os binários de evidência dos testes locais **não** entram no repositório (ficam no PR); o registro em texto de cada validação fica em [`06-qualidade/validacoes/<modulo>/<capacidade>/<RF>.md`](../validacoes/README.md). Este documento não cria código.
 
 ## Perguntas em aberto
 

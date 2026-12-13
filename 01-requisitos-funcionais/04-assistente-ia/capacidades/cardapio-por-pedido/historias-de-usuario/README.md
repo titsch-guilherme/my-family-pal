@@ -12,8 +12,8 @@ atualizado: 2026-12-13
 
 **Como** membro adulto, **quero** pedir o cardápio com as condições da semana, **para** que o plano reflita o que preciso agora.
 
-- Origem: protótipo inicial `Assistente`; `BL-ALI-CARDAPIO-01`; [sugestão IA-P-15]. Regras: `RN-IA-CARDAPIO-001` a `-005`. Fluxo: `FL-IA-CARDAPIO-01`. Tela: `Assistente`.
-- Avaliação do assistente: C01, C02, C03, C04, C05, C06, C07, C08, C09.
+- Origem: protótipo inicial `Assistente`; `BL-ALI-CARDAPIO-01`; (decidido em 2026-12-13, `IA-P-15`). Regras: `RN-IA-CARDAPIO-001` a `-005`. Fluxo: `FL-IA-CARDAPIO-01`. Tela: `Assistente`.
+- Comportamento do modelo, observado em uso: C01, C02, C03, C04, C05, C06, C07, C08, C09.
 
 ```gherkin
 Cenário: Excluir um ingrediente ou uma categoria

@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 04-assistente-ia`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**106 specs** em 37 RFs, **0 prontas** para implementar (106 a fazer).
+**106 specs** em 50 RFs, **0 prontas** para implementar (106 a fazer).
 
 **Filas por componente:** [`servico-identidade-familia`](_por-componente/servico-identidade-familia.md) · [`servico-alimentacao`](_por-componente/servico-alimentacao.md) · [`servico-saude`](_por-componente/servico-saude.md) · [`api-agente`](_por-componente/api-agente.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -18,6 +18,14 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 
 | RF | Título | `id-fam` | `ali` | `sau` | `agente` | `and` | `ios` | `web` |
 |---|---|---|---|---|---|---|---|---|
+| [RF-IA-TREINO-001](acompanhamento-de-treino/RF-IA-TREINO-001/README.md) | Entrar e sair do modo treino |  |  |  |  |  |  |  |
+| [RF-IA-TREINO-002](acompanhamento-de-treino/RF-IA-TREINO-002/README.md) | Painel do treino em andamento |  |  |  |  |  |  |  |
+| [RF-IA-TREINO-003](acompanhamento-de-treino/RF-IA-TREINO-003/README.md) | Registrar a série por toque, por fala ou por texto |  |  |  |  |  |  |  |
+| [RF-IA-TREINO-004](acompanhamento-de-treino/RF-IA-TREINO-004/README.md) | Descanso entre séries |  |  |  |  |  |  |  |
+| [RF-IA-TREINO-005](acompanhamento-de-treino/RF-IA-TREINO-005/README.md) | Tirar dúvida do exercício |  |  |  |  |  |  |  |
+| [RF-IA-TREINO-006](acompanhamento-de-treino/RF-IA-TREINO-006/README.md) | Andamento do treino e troca de exercício |  |  |  |  |  |  |  |
+| [RF-IA-TREINO-007](acompanhamento-de-treino/RF-IA-TREINO-007/README.md) | Concluir ou descartar o treino |  |  |  |  |  |  |  |
+| [RF-IA-TREINO-008](acompanhamento-de-treino/RF-IA-TREINO-008/README.md) | Modo treino sem conexão e retomada |  |  |  |  |  |  |  |
 | [RF-IA-CARDAPIO-001](cardapio-por-pedido/RF-IA-CARDAPIO-001/README.md) | Gerar o cardápio da semana com pedidos |  | [AF ⛔](cardapio-por-pedido/RF-IA-CARDAPIO-001/servico-alimentacao.md) |  | [AF ⛔](cardapio-por-pedido/RF-IA-CARDAPIO-001/api-agente.md) | [AF ⛔](cardapio-por-pedido/RF-IA-CARDAPIO-001/app-android.md) | [AF ⛔](cardapio-por-pedido/RF-IA-CARDAPIO-001/app-ios.md) | [AF ⛔](cardapio-por-pedido/RF-IA-CARDAPIO-001/web-app.md) |
 | [RF-IA-FERRAMENTAS-001](catalogo-de-ferramentas/RF-IA-FERRAMENTAS-001/README.md) | Cobertura total das funcionalidades |  |  |  | [AF ⛔](catalogo-de-ferramentas/RF-IA-FERRAMENTAS-001/api-agente.md) |  |  |  |
 | [RF-IA-FERRAMENTAS-002](catalogo-de-ferramentas/RF-IA-FERRAMENTAS-002/README.md) | Ficha obrigatória de cada ferramenta |  |  |  | [AF ⛔](catalogo-de-ferramentas/RF-IA-FERRAMENTAS-002/api-agente.md) |  |  |  |
@@ -39,6 +47,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-IA-LIMITES-012](confirmacoes-e-limites/RF-IA-LIMITES-012/README.md) | Não revelar o que o usuário não pode ver |  |  |  | [AF ⛔](confirmacoes-e-limites/RF-IA-LIMITES-012/api-agente.md) |  |  |  |
 | [RF-IA-LIMITES-013](confirmacoes-e-limites/RF-IA-LIMITES-013/README.md) | Tela "Ações do assistente" |  |  |  | [AF ⛔](confirmacoes-e-limites/RF-IA-LIMITES-013/api-agente.md) | [AF ⛔](confirmacoes-e-limites/RF-IA-LIMITES-013/app-android.md) | [AF ⛔](confirmacoes-e-limites/RF-IA-LIMITES-013/app-ios.md) | [AF ⛔](confirmacoes-e-limites/RF-IA-LIMITES-013/web-app.md) |
 | [RF-IA-LIMITES-014](confirmacoes-e-limites/RF-IA-LIMITES-014/README.md) | Limites em temas de saúde |  |  |  | [AF ⛔](confirmacoes-e-limites/RF-IA-LIMITES-014/api-agente.md) | [AF ⛔](confirmacoes-e-limites/RF-IA-LIMITES-014/app-android.md) | [AF ⛔](confirmacoes-e-limites/RF-IA-LIMITES-014/app-ios.md) | [AF ⛔](confirmacoes-e-limites/RF-IA-LIMITES-014/web-app.md) |
+| [RF-IA-LIMITES-015](confirmacoes-e-limites/RF-IA-LIMITES-015/README.md) | Limite de tentativas por pedido |  |  |  |  |  |  |  |
 | [RF-IA-CONVERSA-001](conversacao/RF-IA-CONVERSA-001/README.md) | Acesso ao assistente |  |  |  | [AF ⛔](conversacao/RF-IA-CONVERSA-001/api-agente.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-001/app-android.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-001/app-ios.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-001/web-app.md) |
 | [RF-IA-CONVERSA-002](conversacao/RF-IA-CONVERSA-002/README.md) | Pedido em linguagem natural |  |  |  | [AF ⛔](conversacao/RF-IA-CONVERSA-002/api-agente.md) |  |  |  |
 | [RF-IA-CONVERSA-003](conversacao/RF-IA-CONVERSA-003/README.md) | O assistente sabe quem é o usuário |  |  |  | [AF ⛔](conversacao/RF-IA-CONVERSA-003/api-agente.md) |  |  |  |
@@ -52,6 +61,10 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-IA-CONVERSA-011](conversacao/RF-IA-CONVERSA-011/README.md) | Resposta em tempo real, com opção de parar |  |  |  | [AF ⛔](conversacao/RF-IA-CONVERSA-011/api-agente.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-011/app-android.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-011/app-ios.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-011/web-app.md) |
 | [RF-IA-CONVERSA-012](conversacao/RF-IA-CONVERSA-012/README.md) | Limite de uso atingido e assistente indisponível |  |  |  | [AF ⛔](conversacao/RF-IA-CONVERSA-012/api-agente.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-012/app-android.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-012/app-ios.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-012/web-app.md) |
 | [RF-IA-CONVERSA-013](conversacao/RF-IA-CONVERSA-013/README.md) | Sem conexão |  |  |  | [AF ⛔](conversacao/RF-IA-CONVERSA-013/api-agente.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-013/app-android.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-013/app-ios.md) | [AF ⛔](conversacao/RF-IA-CONVERSA-013/web-app.md) |
+| [RF-IA-CONVERSA-014](conversacao/RF-IA-CONVERSA-014/README.md) | Foto na conversa |  |  |  |  |  |  |  |
+| [RF-IA-CONVERSA-015](conversacao/RF-IA-CONVERSA-015/README.md) | Ditado por voz |  |  |  |  |  |  |  |
+| [RF-IA-CONVERSA-016](conversacao/RF-IA-CONVERSA-016/README.md) | Cartões de visualização |  |  |  |  |  |  |  |
+| [RF-IA-CONVERSA-017](conversacao/RF-IA-CONVERSA-017/README.md) | Avaliar a resposta |  |  |  |  |  |  |  |
 | [RF-IA-PLANOS-001](planos-de-treino/RF-IA-PLANOS-001/README.md) | Sugerir e montar um plano de treino |  |  | [AF ⛔](planos-de-treino/RF-IA-PLANOS-001/servico-saude.md) | [AF ⛔](planos-de-treino/RF-IA-PLANOS-001/api-agente.md) | [AF ⛔](planos-de-treino/RF-IA-PLANOS-001/app-android.md) | [AF ⛔](planos-de-treino/RF-IA-PLANOS-001/app-ios.md) | [AF ⛔](planos-de-treino/RF-IA-PLANOS-001/web-app.md) |
 | [RF-IA-RECEITA-001](receita-por-foto-ou-texto/RF-IA-RECEITA-001/README.md) | Criar uma receita a partir de foto ou de texto |  | [AF ⛔](receita-por-foto-ou-texto/RF-IA-RECEITA-001/servico-alimentacao.md) |  | [AF ⛔](receita-por-foto-ou-texto/RF-IA-RECEITA-001/api-agente.md) | [AF ⛔](receita-por-foto-ou-texto/RF-IA-RECEITA-001/app-android.md) | [AF ⛔](receita-por-foto-ou-texto/RF-IA-RECEITA-001/app-ios.md) | [AF ⛔](receita-por-foto-ou-texto/RF-IA-RECEITA-001/web-app.md) |
 | [RF-IA-REGISTRO-001](registro-alimentar/RF-IA-REGISTRO-001/README.md) | Registrar uma refeição a partir de uma descrição livre |  | [AF ⛔](registro-alimentar/RF-IA-REGISTRO-001/servico-alimentacao.md) |  | [AF ⛔](registro-alimentar/RF-IA-REGISTRO-001/api-agente.md) | [AF ⛔](registro-alimentar/RF-IA-REGISTRO-001/app-android.md) | [AF ⛔](registro-alimentar/RF-IA-REGISTRO-001/app-ios.md) | [AF ⛔](registro-alimentar/RF-IA-REGISTRO-001/web-app.md) |

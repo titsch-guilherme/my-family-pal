@@ -1,5 +1,5 @@
 {
- "descricao": "Suítes que provam o módulo 04, no formato do módulo 01. O código ainda não existe: as suítes são as que o módulo vai ter (a pasta de cada uma já existe ou nasce com o primeiro RF). O comportamento do modelo não entra aqui: é provado pela avaliação do assistente (06-qualidade/avaliacao-do-assistente, portão GA do ADR-0053). As telas mostram conversas gravadas, então a aderência ao protótipo é determinística.",
+ "descricao": "Suítes que provam o módulo 04, no formato do módulo 01. O código ainda não existe: as suítes são as que o módulo vai ter (a pasta de cada uma já existe ou nasce com o primeiro RF). O comportamento do modelo não entra aqui: é observado em uso, por telemetria (06-qualidade/avaliacao-do-assistente, ADR-0053), sem portão. As telas mostram conversas e sessões de treino gravadas, então a aderência ao protótipo é determinística.",
  "aderencia_minima": 0.95,
  "contrato": "agent",
  "catalogo_destinos": [
@@ -87,13 +87,13 @@
  ],
  "nativos": [
   {
-   "componente": "Seletor de foto (RF-IA-RECEITA-001)",
+   "componente": "Seletor de foto e câmera (RF-IA-RECEITA-001, RF-IA-CONVERSA-014)",
    "plataformas": [
     "and",
     "ios",
     "web"
    ],
-   "motivo": "A escolha da foto usa o seletor do sistema (Photo Picker no Android, PHPicker no iOS, input de arquivo no web), que não pede permissão ampla à galeria. O protótipo só desenha o botão \"Escolher foto\".",
+   "motivo": "A escolha da foto usa o seletor do sistema (Photo Picker no Android, PHPicker no iOS, input de arquivo no web) e a câmera do sistema, sem permissão ampla à galeria. O protótipo só desenha o botão de foto e a miniatura.",
    "comparacao": "so_evidencia"
   },
   {
@@ -107,12 +107,23 @@
    "comparacao": "so_evidencia"
   },
   {
-   "componente": "Teclado e ditado (RF-IA-CONVERSA-011)",
+   "componente": "Teclado e reconhecimento de fala (RF-IA-CONVERSA-011, RF-IA-CONVERSA-015)",
    "plataformas": [
     "and",
-    "ios"
+    "ios",
+    "web"
    ],
-   "motivo": "O campo de mensagem usa o teclado do sistema, inclusive o ditado; não há botão próprio de voz.",
+   "motivo": "O campo usa o teclado do sistema. O botão de ditar usa o reconhecimento de fala do aparelho (SpeechRecognizer no Android, Speech no iOS, Web Speech no web, quando local), com o pedido de permissão do sistema (ADR-0064). O protótipo desenha o botão, o estado \"Ouvindo\" e o aviso de permissão negada.",
+   "comparacao": "so_evidencia"
+  },
+  {
+   "componente": "Tela acesa, som e vibração do descanso (RF-IA-TREINO-002, RF-IA-TREINO-004)",
+   "plataformas": [
+    "and",
+    "ios",
+    "web"
+   ],
+   "motivo": "Manter a tela acesa e avisar o fim do descanso usam recursos do sistema, os mesmos da tela ExecucaoTreino do módulo 03. Não há desenho.",
    "comparacao": "so_evidencia"
   }
  ],
@@ -180,16 +191,114 @@
     "C09"
    ],
    "motivo": "A foto não ser guardada é regra do serviço (ADR-0055), sem desenho. Provado por teste do api-agente."
+  },
+  {
+   "rf": "RF-IA-TREINO-001",
+   "criterios": [
+    "C06"
+   ],
+   "motivo": "O modo treino só abre a pedido: é regra do serviço e comportamento do modelo, sem desenho. Provado por teste do api-agente e observado pelo sinal SIN-IA-16."
+  },
+  {
+   "rf": "RF-IA-TREINO-002",
+   "criterios": [
+    "C04",
+    "C06"
+   ],
+   "motivo": "Tela acesa é recurso do sistema; a sessão ser a mesma da tela de execução é regra do aparelho (ADR-0065). Provados por teste de interface e de integração com o módulo de treinos."
+  },
+  {
+   "rf": "RF-IA-TREINO-003",
+   "criterios": [
+    "C05",
+    "C08"
+   ],
+   "motivo": "Sem sessão em andamento a resposta é texto, sem desenho novo; o toque não chamar o modelo é regra do aparelho. Provados por teste do api-agente e de interface."
+  },
+  {
+   "rf": "RF-IA-TREINO-004",
+   "criterios": [
+    "C03",
+    "C04"
+   ],
+   "motivo": "O fim do descanso é som e vibração e volta ao estado `treino-serie`; o descanso só pelo painel é uma resposta em texto. Provados por teste de interface e do api-agente."
+  },
+  {
+   "rf": "RF-IA-TREINO-005",
+   "criterios": [
+    "C02",
+    "C03",
+    "C05"
+   ],
+   "motivo": "Respostas em texto sobre o exercício, sem desenho próprio. O conteúdo vem da biblioteca (teste do api-agente); a qualidade da resposta é observada pelos sinais SIN-IA-13 e SIN-IA-05."
+  },
+  {
+   "rf": "RF-IA-TREINO-006",
+   "criterios": [
+    "C02",
+    "C03"
+   ],
+   "motivo": "Ir para outro exercício e pular mudam o painel para o mesmo desenho do estado `treino-serie`, com a barra de andamento atualizada. Provados por teste de interface."
+  },
+  {
+   "rf": "RF-IA-TREINO-008",
+   "criterios": [
+    "C02",
+    "C04"
+   ],
+   "motivo": "Reabrir o app volta ao estado `treino-serie`; no web o modo depende de conexão e mostra o aviso do estado `sem-conexao`. Provados por teste de interface."
+  },
+  {
+   "rf": "RF-IA-CONVERSA-014",
+   "criterios": [
+    "C08",
+    "C09",
+    "C10"
+   ],
+   "motivo": "Texto na imagem não ser instrução é regra do serviço (RN-IA-LIMITES-011); foto ilegível é resposta em texto; o histórico mostra \"Foto enviada\", como no estado `foto-prato`. Provados por teste do api-agente."
+  },
+  {
+   "rf": "RF-IA-CONVERSA-015",
+   "criterios": [
+    "C04",
+    "C05"
+   ],
+   "motivo": "O servidor só receber texto é regra de contrato (ADR-0064); sem transcrição local, o botão de ditar não aparece, e a tela é a do estado `inicio` sem o microfone. Provados por teste de contrato e de interface."
+  },
+  {
+   "rf": "RF-IA-CONVERSA-016",
+   "criterios": [
+    "C08"
+   ],
+   "motivo": "Consulta sem cartão próprio é respondida em texto com \"Abrir\", como no estado `resultado`. Provado por teste do api-agente."
+  },
+  {
+   "rf": "RF-IA-CONVERSA-017",
+   "criterios": [
+    "C04",
+    "C05"
+   ],
+   "motivo": "Trocar ou retirar a avaliação volta ao desenho dos estados `avaliada` e `nao-ajudou`; não avaliar não muda nada. Provados por teste de interface."
+  },
+  {
+   "rf": "RF-IA-LIMITES-015",
+   "criterios": [
+    "C01",
+    "C02",
+    "C03",
+    "C07"
+   ],
+   "motivo": "Repetição de ferramenta é regra do laço do agente (ADR-0063), invisível na tela; o que a pessoa vê quando o limite estoura está no estado `limite-tentativas`. Provados por teste do api-agente e observados pelo sinal SIN-IA-14."
   }
  ],
  "estados_sem_captura": [],
- "rfs_sem_avaliacao": [
+ "excecoes_aderencia": [],
+ "telas_por_plataforma": [],
+ "adiamentos": [],
+ "rfs_sem_observacao": [
   {
    "rf": "RF-IA-LIMITES-008",
    "motivo": "Auditoria das ações é gravação do serviço, não comportamento do modelo. Provada por teste do api-agente (cada command executado, recusado ou com erro deixa registro)."
   }
- ],
- "excecoes_aderencia": [],
- "telas_por_plataforma": [],
- "adiamentos": []
+ ]
 }

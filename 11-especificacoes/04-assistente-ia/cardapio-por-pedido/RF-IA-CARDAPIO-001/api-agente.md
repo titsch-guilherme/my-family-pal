@@ -7,7 +7,7 @@ rf: RF-IA-CARDAPIO-001
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/cardapio-por-pedido/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 28c328ae766b9eb8
+base: 8fcd5585867c6f33
 atualizado: 2026-12-13
 ---
 
@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: Assistente (alterada depois da aprovação); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover), ViewCard (rascunho), WorkoutCoach (rascunho) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-15 |
 
@@ -100,7 +100,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-CARDAPIO-001` | `2920c2b6b621f28e` |
+| RF | `RF-IA-CARDAPIO-001` | `de2dc3b9a1ee721e` |
 | Cenário | `Cartão do cardápio` | `c3a819b575362991` |
 | Cenário | `Excluir um ingrediente ou uma categoria` | `9bfa5c7c042147ed` |
 | Cenário | `Fixar uma receita` | `783d3e691ae297fd` |
@@ -115,7 +115,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-CARDAPIO-003` | `fa476d2d790bf867` |
 | RN | `RN-IA-CARDAPIO-004` | `44d0d2598c48c901` |
 | RN | `RN-IA-CARDAPIO-005` | `6c21af7fd68e9e5e` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6b54d36f8bbf8162` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ba89d172a80a8619` |
 | Ferramenta | `generate_weekly_menu` | `199af211efc35a48` |
 | Ferramenta | `get_weekly_menu` | `6a6e595e3c6dcaf1` |
@@ -134,3 +134,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-CARDAPIO-001` (2920c2b6→de2dc3b9) |

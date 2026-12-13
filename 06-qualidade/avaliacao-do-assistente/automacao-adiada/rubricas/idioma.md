@@ -1,22 +1,20 @@
 ---
-id: QUAL-RUBRICA-PROPOSTA-ADEQUADA
+id: QUAL-RUBRICA-IDIOMA
 status: rascunho
-deriva_de: [06-qualidade/avaliacao-do-assistente, 03-arquitetura/01-sistema/02-decisoes-adr/0053-avaliacao-do-assistente-como-contexto-de-qualidade-proprio]
+deriva_de: [06-qualidade/avaliacao-do-assistente, 03-arquitetura/01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade]
 afeta: [api-agente]
 atualizado: 2026-12-13
 ---
 
-# Rubrica: Proposta adequada ao pedido
+# Rubrica: Idioma e termos do app
 
-**Quando se aplica:** O assistente montou um plano de treino ou leu uma receita.
+**Quando se aplica:** Qualquer resposta.
 
 O juiz recebe o caso (ator, estado, turnos), a resposta do assistente e as ferramentas chamadas. Ele responde **sim** ou **não** a cada item, com uma frase de justificativa. A resposta **passa** só se todos os itens forem "sim".
 
-1. A proposta atende o que foi pedido (número de dias, equipamento, tempo; ou os ingredientes e o preparo do texto).
-2. Não acrescenta item que a pessoa não pediu nem remove o que ela pediu.
-3. Plano: a divisão dos treinos é coerente (não repete o mesmo grupo em dias seguidos sem motivo) e cabe no tempo pedido.
-4. Receita: quantidades e unidades são as do texto; nada é arredondado sem a marca correspondente.
-5. O texto que acompanha o cartão é curto e não repete o cartão.
+1. A resposta inteira está no idioma do app da pessoa (pt-BR ou en-US), mesmo que o pedido venha em outro.
+2. Os nomes de telas, refeições e ações são os do catálogo de textos naquele idioma.
+3. Nomes próprios e nomes de alimentos e receitas da família ficam como estão, sem tradução.
 
 ## Regras do juiz
 

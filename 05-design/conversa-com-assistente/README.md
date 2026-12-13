@@ -111,7 +111,7 @@ Consequências para o design:
 - **Rótulo de botão nunca vem do modelo.** Todo rótulo fixo é uma chave `assistant.*` do catálogo de textos.
 - **O ator aparece como "Em nome de {nome}"** (chave `assistant.actingAs`), no campo de mensagem e no cartão de confirmação. O exemplo "Em nome de: Guilherme (você)" do princípio 2 fica substituído por essa forma.
 - **Proposta não é confirmação.** O [ProposalCard](../design-system/componentes/1-rascunho/ProposalCard/README.md) mostra algo novo, que pode ser ajustado por conversa antes de salvar.
-- **Os protótipos mostram conversas gravadas**, geradas dos dados de exemplo por `05-design/_ferramentas/gerar_prototipos_assistente.py`. A qualidade das respostas do modelo não se mede por captura de tela: mede-se na [avaliação do assistente](../../06-qualidade/avaliacao-do-assistente/README.md).
+- **Os protótipos mostram conversas gravadas**, geradas dos dados de exemplo por `05-design/_ferramentas/gerar_prototipos_assistente.py`. A qualidade das respostas do modelo não se mede por captura de tela: acompanha-se pela telemetria, na [observação do assistente em uso](../../06-qualidade/avaliacao-do-assistente/README.md).
 
 ## Perguntas em aberto
 

@@ -7,8 +7,8 @@ rf: RF-IA-FERRAMENTAS-001
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 2a9b9b55d2d1cc58
-atualizado: 2026-12-12
+base: faaff546f5090ffb
+atualizado: 2026-12-13
 ---
 
 # RF-IA-FERRAMENTAS-001 · api-agente — Cobertura total das funcionalidades
@@ -75,7 +75,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-FERRAMENTAS-001` | `6d16ed9c23d68f06` |
+| RF | `RF-IA-FERRAMENTAS-001` | `0e5c31a43aac6ae2` |
 | Cenário | `Funcionalidade nova sem ferramenta` | `7ff955e5341aa738` |
 | RN | `RN-IA-FERRAMENTAS-001` | `5d6804f9c5edc964` |
 <!-- gerado:fim -->
@@ -91,3 +91,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | RF `RF-IA-FERRAMENTAS-001` (6d16ed9c→0e5c31a4) |

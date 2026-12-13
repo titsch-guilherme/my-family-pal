@@ -47,7 +47,7 @@ Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-n
 | Ferramenta | Tipo | Capacidade | Quem pode usar | Alvo | Confirmação | Disp. | Requisitos | Contrato |
 |---|---|---|---|---|---|---|---|---|
 | `get_current_user_context` | Q | conversacao | self | — | nenhuma | — | RF-IA-CONVERSA-003, RF-IA-CONVERSA-006 | `QRY-GetMyContext` (serviço de identidade) |
-| `list_my_assistant_actions` | Q | confirmacoes-e-limites | self; guardian (ações sobre os dependentes) [sugestão IA-P-11] | sim | nenhuma | abre a tela "Ações do assistente" | RF-IA-LIMITES-008, RF-IA-LIMITES-013 | `QRY-ListMyAssistantActions` (publicada pelo `api-agente`) |
+| `list_my_assistant_actions` | Q | confirmacoes-e-limites | self; guardian (ações sobre os dependentes) (decidido em 2026-12-13, `IA-P-11`) | sim | nenhuma | abre a tela "Ações do assistente" | RF-IA-LIMITES-008, RF-IA-LIMITES-013 | `QRY-ListMyAssistantActions` (publicada pelo `api-agente`) |
 
 As demais operações do `api-agente` (enviar mensagem, parar, confirmar, listar e apagar conversas) são do **app**, não do modelo: não são ferramentas. Estão no [catálogo do assistente](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md).
 

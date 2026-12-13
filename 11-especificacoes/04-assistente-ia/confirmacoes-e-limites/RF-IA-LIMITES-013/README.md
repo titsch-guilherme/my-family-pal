@@ -33,4 +33,4 @@ Requisito: [RF-IA-LIMITES-013](../../../../01-requisitos-funcionais/04-assistent
 
 ## Design
 
-[AcoesDoAssistente](../../../../05-design/telas/1-rascunho/assistente-ia/AcoesDoAssistente/README.md), [Assistente](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/README.md) · componentes do design system: Avatar, Badge, Banner, Button, ChatBubble, Chip, Composer, ConfirmCard, EmptyState, IconButton, ListItem, NavigationRail, ProposalCard, TabBar, TopBar
+[AcoesDoAssistente](../../../../05-design/telas/1-rascunho/assistente-ia/AcoesDoAssistente/README.md), [Assistente](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/README.md) · componentes do design system: Avatar, Badge, Banner, Button, ChatBubble, Checkbox, Chip, Composer, ConfirmCard, EmptyState, IconButton, ListItem, NavigationRail, ProposalCard, RestTimer, StatGroup, StepProgress, TabBar, TopBar, ViewCard, WorkoutCoach

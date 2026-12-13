@@ -9,7 +9,8 @@
     "route": "POST /agent/v1/commands/CreateAttachmentUpload",
     "authorization": "self",
     "requirements": [
-      "RF-IA-RECEITA-001"
+      "RF-IA-RECEITA-001",
+      "RF-IA-CONVERSA-014"
     ]
   },
   "x-assistant": {

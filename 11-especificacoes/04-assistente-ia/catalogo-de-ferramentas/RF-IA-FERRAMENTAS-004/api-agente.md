@@ -7,8 +7,8 @@ rf: RF-IA-FERRAMENTAS-004
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 606a98de9c4b9e43
-atualizado: 2026-12-12
+base: 44046be02af5b901
+atualizado: 2026-12-13
 ---
 
 # RF-IA-FERRAMENTAS-004 · api-agente — Ferramentas visíveis conforme o papel do usuário
@@ -82,7 +82,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-FERRAMENTAS-004` | `7885cfd2cef154a4` |
+| RF | `RF-IA-FERRAMENTAS-004` | `72f7852e09eb07e7` |
 | Cenário | `Dependente com conta` | `b0d0adb6a9f2ff22` |
 | Cenário | `Membro não vê ferramentas de administrador` | `aafc428ac713758d` |
 | Cenário | `Mudança de papel durante a conversa` | `c1f0e526ec26d69e` |
@@ -101,3 +101,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | RF `RF-IA-FERRAMENTAS-004` (7885cfd2→72f7852e) |

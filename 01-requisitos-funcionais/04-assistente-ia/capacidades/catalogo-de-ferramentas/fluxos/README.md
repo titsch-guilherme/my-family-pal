@@ -19,7 +19,7 @@ atualizado: 2026-12-13
 3. A arquitetura define o command ou query correspondente (`03-arquitetura/01-sistema/03-cqrs-e-eventos`) e o schema ganha `x-assistant`.
 4. `avaliacao.py catalogo` gera a linha neste catálogo, na seção do módulo.
 5. A rastreabilidade em `06-qualidade` liga RF, ferramenta e contrato.
-6. A avaliação do assistente ganha ao menos um caso de escolha da ferramenta e, se ela tem confirmação ou membro-alvo, casos de confirmação e de permissão (`06-qualidade/avaliacao-do-assistente`).
+6. Os sinais de uso passam a contar a ferramenta nova (chamadas, falhas, confirmações e desfazer), sem configuração extra: os eventos levam o nome da ferramenta (`06-qualidade/avaliacao-do-assistente`).
 
 **Caminhos alternativos**
 - A1 — no passo 2, a ação não deve ser feita pelo assistente: registra a exclusão e o motivo; não entra linha no catálogo, só na lista de exclusões.

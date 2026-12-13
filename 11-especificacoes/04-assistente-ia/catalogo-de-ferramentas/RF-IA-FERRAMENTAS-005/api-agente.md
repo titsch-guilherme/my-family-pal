@@ -7,8 +7,8 @@ rf: RF-IA-FERRAMENTAS-005
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 760a755c4e959a16
-atualizado: 2026-12-12
+base: 2eadbb4036247712
+atualizado: 2026-12-13
 ---
 
 # RF-IA-FERRAMENTAS-005 · api-agente — Membro-alvo nas ferramentas
@@ -82,7 +82,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-FERRAMENTAS-005` | `0b0238ab1f4ef293` |
+| RF | `RF-IA-FERRAMENTAS-005` | `9b5f54d17fe9ee66` |
 | Cenário | `Alvo padrão` | `c8da12316f7679a9` |
 | Cenário | `Membro-alvo não permitido` | `d82fa7b3ebfad7d2` |
 | Cenário | `Membro-alvo permitido` | `6e1736776754a204` |
@@ -101,3 +101,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | RF `RF-IA-FERRAMENTAS-005` (0b0238ab→9b5f54d1) |

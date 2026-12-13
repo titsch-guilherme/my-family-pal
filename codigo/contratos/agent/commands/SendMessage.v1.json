@@ -12,7 +12,13 @@
       "RF-IA-CONVERSA-002",
       "RF-IA-CONVERSA-011",
       "RF-IA-CONVERSA-012",
-      "RF-IA-CONVERSA-013"
+      "RF-IA-CONVERSA-013",
+      "RF-IA-CONVERSA-014",
+      "RF-IA-CONVERSA-015",
+      "RF-IA-LIMITES-015",
+      "RF-IA-TREINO-003",
+      "RF-IA-TREINO-005",
+      "RF-IA-TREINO-006"
     ],
     "streaming": "text/event-stream"
   },
@@ -82,6 +88,124 @@
         "en-US"
       ],
       "description": "Idioma do app."
+    },
+    "inputMode": {
+      "type": "string",
+      "enum": [
+        "text",
+        "voice"
+      ],
+      "description": "`voice`: o texto veio do ditado, transcrito no aparelho. Nenhum áudio é enviado (ADR-0064)."
+    },
+    "sessionContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Revisão da sessão no aparelho no momento do envio."
+        },
+        "workoutName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Nome do treino."
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "memberId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Identificador opaco (ULID)."
+            },
+            "displayName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "description": "Nome de exibição do membro."
+            }
+          },
+          "required": [
+            "memberId",
+            "displayName"
+          ],
+          "description": "Membro-alvo, quando não é o próprio usuário do chat."
+        },
+        "exerciseIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exerciseCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "exerciseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "exerciseName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Nome do exercício atual."
+        },
+        "setIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "setCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "suggestedWeightKg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "suggestedReps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "remainingSets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "remainingExercises": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Instante em UTC (ISO 8601)."
+        }
+      },
+      "required": [
+        "sessionId",
+        "revision",
+        "workoutName",
+        "exerciseIndex",
+        "exerciseCount",
+        "exerciseName",
+        "setIndex",
+        "setCount"
+      ],
+      "description": "Retrato mínimo da sessão de treino em andamento no aparelho, enviado só no modo treino (ADR-0065). Não entra em log."
     }
   },
   "required": [

@@ -12,7 +12,7 @@ Esta capacidade define regras que se aplicam a todas as ferramentas; não expõe
 
 | Ferramenta | Tipo | O que faz | Quem pode usar | Confirmação | Requisitos |
 |---|---|---|---|---|---|
-| `list_my_assistant_actions` | query | Lista as ações que o assistente executou em nome do usuário do chat e, para o responsável, sobre os dependentes dele | o próprio usuário; responsável (dependentes) [sugestão IA-P-11] | nenhuma | RF-IA-LIMITES-008, RF-IA-LIMITES-013 |
+| `list_my_assistant_actions` | query | Lista as ações que o assistente executou em nome do usuário do chat e, para o responsável, sobre os dependentes dele | o próprio usuário; responsável (dependentes) (decidido em 2026-12-13, `IA-P-11`) | nenhuma | RF-IA-LIMITES-008, RF-IA-LIMITES-013 |
 
 ## Exemplos de pedidos
 

@@ -28,7 +28,7 @@ Fluxo de uso: ao implementar um RF, **não edite a coluna "Teste" à mão**. Cri
 | Testes da CI (unidade, componente, arquitetura, contrato, build, IaC, docs) | Execução do workflow `ci-<componente>.yml` do PR (job `resultado`, relatórios como artefato do run); histórico do GitHub Actions | Proteção de `main` (check obrigatório) |
 | Testes locais com dispositivo (emulador Android, simulador iOS), tudo que exige Mac/Xcode, acessibilidade manual, dark mode e tablet | **Anexos da seção "Evidências" do PR**, no formato do template da aplicação ([`.github/PULL_REQUEST_TEMPLATE/`](../../.github/PULL_REQUEST_TEMPLATE/)): SHA testado, versões, dispositivos, relatório e capturas | Revisor do PR (Definition of Done; portão G1L de [`estrategia-de-testes`](../estrategia-de-testes/README.md#4-portões-de-qualidade)) |
 | Fluxos transversais no ambiente local ([ADR-0035](../../03-arquitetura/01-sistema/02-decisoes-adr/0035-ambiente-local-completo.md)) | Anexos do PR (perfil, componentes, saída do fluxo) | Revisor do PR |
-| Pós-deploy em `dev` (fumaça, integração, E2E, avaliação do assistente) | Execução do `deploy-dev.yml` do SHA (relatórios no resumo do run) | Portão G2; aprovador de `prod` |
+| Pós-deploy em `dev` (fumaça, integração, E2E) | Execução do `deploy-dev.yml` do SHA (relatórios no resumo do run) | Portão G2; aprovador de `prod` |
 | Release de loja | Anexos do PR de release (versão/build, faixa interna/TestFlight, relatórios) | Responsável, antes da produção nas lojas (G5) |
 
 Os binários de evidência **não** são versionados no repositório (binários, risco de dado pessoal, desatualização; [ADR-0036](../../03-arquitetura/01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md#7-evidências-no-pr)). O que é versionado é o **registro de validação** de cada requisito ([`../validacoes/`](../validacoes/README.md)): critérios, testes, execuções com SHA e resumo do resultado, e o link para o run ou PR. A matriz aponta para o registro.
@@ -127,7 +127,7 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 
 ### 1.2 Assistente (`RF-IA-*`)
 
-Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md) (proposto em 2026-12-13) e schemas em [`codigo/contratos/agent`](../../codigo/contratos/agent/README.md). As ferramentas são os contratos dos outros serviços (catálogo de ferramentas, gerado). Telas em rascunho (R1): `Assistente`, `HistoricoConversas`, `AcoesDoAssistente`. Requisitos só de `agente` não têm tela própria. O que depende do modelo é provado na [avaliação do assistente](../avaliacao-do-assistente/README.md), não na coluna Teste.
+Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md) (proposto em 2026-12-13) e schemas em [`codigo/contratos/agent`](../../codigo/contratos/agent/README.md). As ferramentas são os contratos dos outros serviços (catálogo de ferramentas, gerado). Telas em rascunho (R1): `Assistente`, `HistoricoConversas`, `AcoesDoAssistente`. Requisitos só de `agente` não têm tela própria. O que depende do modelo é observado em uso, por telemetria ([`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md)), e não entra na coluna Teste.
 
 #### Catálogo de ferramentas (`catalogo-de-ferramentas`)
 
@@ -565,7 +565,7 @@ Fonte das metas: [`02-requisitos-nao-funcionais/01-sistema`](../../02-requisitos
 | RNF-CUSTOS-007/008 | Retenção/amostragem; custo por feature | IaC; revisão de PR | PR |
 | RNF-DESEMP-001/002 | Latência query/command | Teste de carga e métricas | k6 em dev; p95 em dashboard prod |
 | RNF-DESEMP-003 | Cold start <= 1,5 s | Métrica de init; sintético | Synthetics dev/prod |
-| RNF-DESEMP-004 | Primeiro token <= 2,5 s p95 | Sintético; métrica própria | Suíte de avaliação do assistente + Synthetics |
+| RNF-DESEMP-004 | Primeiro token <= 2,5 s p95 | Sintético; métrica própria | Sinal `SIN-IA-15` + Synthetics |
 | RNF-DESEMP-005/007 | Start e fluidez nativos | Macrobenchmark / XCTest metrics | Local release (dispositivo de referência), evidência no PR de release |
 | RNF-DESEMP-006 | Web rápida | RUM + Lighthouse CI | PR (Lighthouse CI) + CloudWatch RUM |
 | RNF-DESEMP-008/009 | Cardápio e código de barras | Teste de carga/sintético | k6 em dev (quando existirem) |

@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "70475fe4",
-  "gerado_em": "2026-12-13T04:10:58",
+  "sha": "2db4d7d8",
+  "gerado_em": "2026-12-13T13:56:19",
   "tamanhos": [
     "compact",
     "medium",
@@ -32,7 +32,7 @@
     "Assistente": {
       "prototipo": "05-design/telas/1-rascunho/assistente-ia/Assistente/Assistente.dc.html",
       "etapa": "1-rascunho",
-      "hash": "c8bd291781000dfd",
+      "hash": "8fa71b3f6ab8a82e",
       "estados": [
         "inicio",
         "inicio-membro",
@@ -87,15 +87,55 @@
         "cardapio",
         "cardapio-avisos",
         "cardapio-recusado",
-        "retomada"
+        "retomada",
+        "cartao-dia",
+        "cartao-dia-vazio",
+        "cartao-dia-dependente",
+        "cartao-cardapio",
+        "cartao-medida",
+        "treino-hoje",
+        "foto-anexada",
+        "foto-prato",
+        "foto-embalagem",
+        "foto-equipamento",
+        "foto-saude",
+        "ditando",
+        "microfone-negado",
+        "avaliada",
+        "nao-ajudou",
+        "limite-tentativas",
+        "proposta-nao-fechou",
+        "treino-em-andamento",
+        "treino-sem-plano",
+        "treino-inicio",
+        "treino-serie",
+        "treino-descanso",
+        "treino-serie-voz",
+        "treino-serie-desfeita",
+        "treino-desatualizado",
+        "treino-fora-do-limite",
+        "treino-duvida",
+        "treino-dor",
+        "treino-quanto-falta",
+        "treino-troca",
+        "treino-recolhido",
+        "treino-ultima",
+        "treino-confirmar-fim",
+        "treino-descartar",
+        "treino-concluido",
+        "treino-nao-sincronizado",
+        "treino-sem-conexao",
+        "treino-parado",
+        "treino-recolhido-saida",
+        "treino-dependente"
       ],
-      "renderizacoes": 216,
+      "renderizacoes": 376,
       "achados": [],
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 95,
-        "dado": 167,
+        "catalogo": 219,
+        "dado": 289,
         "fora": 0
       },
       "bloqueios": 0
@@ -116,8 +156,8 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 23,
-        "dado": 10,
+        "catalogo": 24,
+        "dado": 9,
         "fora": 0
       },
       "bloqueios": 0
@@ -125,8 +165,8 @@
   },
   "resumo": {
     "telas": 3,
-    "estados": 62,
-    "renderizacoes": 248,
+    "estados": 102,
+    "renderizacoes": 408,
     "bloqueios": 0,
     "aceitos": 0,
     "por_checagem": {
@@ -137,8 +177,8 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 140,
-      "dado": 192,
+      "catalogo": 265,
+      "dado": 313,
       "fora": 0
     }
   }

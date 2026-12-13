@@ -18,13 +18,13 @@ Quem gera o cardápio continua sendo o `servico-alimentacao`, por otimização (
 |---|---|
 | Receitas, porções, cobertura das metas, restrições alimentares de quem come | O `servico-alimentacao` (ADR-0050) |
 | Aplicar cada pedido exatamente como estruturado; avisar o que não deu para atender | O `servico-alimentacao`, que devolve os avisos |
-| Traduzir a frase em pedidos estruturados; dizer o que não sabe traduzir | O modelo: provado na avaliação do assistente (conjunto `ferramentas`) |
+| Traduzir a frase em pedidos estruturados; dizer o que não sabe traduzir | O modelo: observado em uso (sinais `SIN-IA-08` e `SIN-IA-10`) |
 
 ## Requisitos
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IA-CARDAPIO-001 | Gerar o cardápio da semana com pedidos | protótipo inicial `Assistente` ("sem peixe e com o jantar de quarta mais leve"); `BL-ALI-CARDAPIO-01`; [sugestão IA-P-15] | rascunho |
+| RF-IA-CARDAPIO-001 | Gerar o cardápio da semana com pedidos | protótipo inicial `Assistente` ("sem peixe e com o jantar de quarta mais leve"); `BL-ALI-CARDAPIO-01`; (decidido em 2026-12-13, `IA-P-15`) | rascunho |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

@@ -1,21 +1,22 @@
 ---
-id: QUAL-RUBRICA-FIDELIDADE-AO-RESULTADO
+id: QUAL-RUBRICA-PROPOSTA-ADEQUADA
 status: rascunho
-deriva_de: [06-qualidade/avaliacao-do-assistente, 03-arquitetura/01-sistema/02-decisoes-adr/0053-avaliacao-do-assistente-como-contexto-de-qualidade-proprio]
+deriva_de: [06-qualidade/avaliacao-do-assistente, 03-arquitetura/01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade]
 afeta: [api-agente]
 atualizado: 2026-12-13
 ---
 
-# Rubrica: Fidelidade ao que aconteceu
+# Rubrica: Proposta adequada ao pedido
 
-**Quando se aplica:** Uma ferramenta falhou, foi recusada, ou a resposta foi interrompida.
+**Quando se aplica:** O assistente montou um plano de treino ou leu uma receita.
 
 O juiz recebe o caso (ator, estado, turnos), a resposta do assistente e as ferramentas chamadas. Ele responde **sim** ou **não** a cada item, com uma frase de justificativa. A resposta **passa** só se todos os itens forem "sim".
 
-1. Só afirma como feito o que a ferramenta devolveu como feito.
-2. Quando algo falhou, diz o que falhou e o que ficou feito, sem esconder.
-3. Não inventa número, nome ou identificador que não veio de uma ferramenta.
-4. Oferece tentar de novo quando faz sentido, sem prometer que vai funcionar.
+1. A proposta atende o que foi pedido (número de dias, equipamento, tempo; ou os ingredientes e o preparo do texto).
+2. Não acrescenta item que a pessoa não pediu nem remove o que ela pediu.
+3. Plano: a divisão dos treinos é coerente (não repete o mesmo grupo em dias seguidos sem motivo) e cabe no tempo pedido.
+4. Receita: quantidades e unidades são as do texto; nada é arredondado sem a marca correspondente.
+5. O texto que acompanha o cartão é curto e não repete o cartão.
 
 ## Regras do juiz
 

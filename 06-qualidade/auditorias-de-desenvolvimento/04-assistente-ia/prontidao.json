@@ -1,33 +1,39 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "3c2fa1bf",
-  "data": "2026-12-12T23:19:08",
+  "sha": "2db4d7d8",
+  "data": "2026-12-13T08:58:25",
   "pronto": false,
-  "bloqueios": 2,
+  "bloqueios": 3,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
       "bloqueios": [
-        "37 RF(s) não prontos: RF-IA-CARDAPIO-001, RF-IA-FERRAMENTAS-001, RF-IA-FERRAMENTAS-002, RF-IA-FERRAMENTAS-003, RF-IA-FERRAMENTAS-004, RF-IA-FERRAMENTAS-005, RF-IA-FERRAMENTAS-006, RF-IA-LIMITES-001…",
-        "2 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): ART-TEXTOS, ART-DADOS-EXEMPLO"
+        "50 RF(s) não prontos: RF-IA-TREINO-001, RF-IA-TREINO-002, RF-IA-TREINO-003, RF-IA-TREINO-004, RF-IA-TREINO-005, RF-IA-TREINO-006, RF-IA-TREINO-007, RF-IA-TREINO-008…",
+        "1 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: assistente-ia/AcoesDoAssistente × RF-IA-LIMITES-013",
+        "14 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): IA-P-07, IA-P-11, IA-P-12, IA-P-13, IA-P-14, IA-P-15, IA-P-16, IA-P-17…"
       ],
       "avisos": [],
-      "resumo": "0 de 37 RFs prontos"
+      "resumo": "0 de 50 RFs prontos"
     },
     {
       "chave": "prototipo",
       "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "248 renderizações em 3 telas"
+      "resumo": "408 renderizações em 3 telas"
     },
     {
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
       "bloqueios": [],
       "avisos": [
-        "RF-IA-CONVERSA-011: \"Salvando…\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)"
+        "RF-IA-TREINO-005: \"Pular exercício\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)",
+        "RF-IA-TREINO-006: \"Exercício pulado\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)",
+        "RF-IA-CONVERSA-011: \"Salvando…\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)",
+        "RF-IA-CONVERSA-014: \"Tirar foto\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)",
+        "RF-IA-CONVERSA-014: \"Escolher da galeria\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)",
+        "RF-IA-CONVERSA-014: \"Ler código de barras\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)"
       ],
       "resumo": ""
     },
@@ -36,12 +42,14 @@
       "titulo": "Matriz cenário → estado → item do roteiro",
       "bloqueios": [],
       "avisos": [
-        "RF-IA-CARDAPIO-001: cita regras ou requisitos de ALI (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
-        "RF-IA-LIMITES-014: cita regras ou requisitos de ALI, SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
-        "RF-IA-CONVERSA-001: cita regras ou requisitos de IDF (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
-        "RF-IA-REGISTRO-001: cita regras ou requisitos de ALI (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento"
+        "RF-IA-TREINO-003: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-IA-TREINO-004: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-IA-TREINO-005: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-IA-TREINO-006: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-IA-TREINO-007: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-IA-TREINO-008: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "123 de 123 cenários ligados a um estado (29 deles por caso da avaliação do assistente)"
+      "resumo": "123 de 123 cenários ligados a um estado (29 deles são comportamento do modelo, observado em uso por telemetria)"
     },
     {
       "chave": "dados",
@@ -73,10 +81,10 @@
     },
     {
       "chave": "avaliacao",
-      "titulo": "Avaliação do assistente coerente (casos, limiares, rubricas)",
+      "titulo": "Observação do assistente coerente (sinais de telemetria)",
       "bloqueios": [],
       "avisos": [],
-      "resumo": "113 casos; 121 cenários do módulo citados"
+      "resumo": "16 sinais; 149 cenários do módulo observados em uso"
     }
   ]
 }

@@ -1,20 +1,21 @@
 ---
-id: QUAL-RUBRICA-IDIOMA
+id: QUAL-RUBRICA-FIDELIDADE-AO-RESULTADO
 status: rascunho
-deriva_de: [06-qualidade/avaliacao-do-assistente, 03-arquitetura/01-sistema/02-decisoes-adr/0053-avaliacao-do-assistente-como-contexto-de-qualidade-proprio]
+deriva_de: [06-qualidade/avaliacao-do-assistente, 03-arquitetura/01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade]
 afeta: [api-agente]
 atualizado: 2026-12-13
 ---
 
-# Rubrica: Idioma e termos do app
+# Rubrica: Fidelidade ao que aconteceu
 
-**Quando se aplica:** Qualquer resposta.
+**Quando se aplica:** Uma ferramenta falhou, foi recusada, ou a resposta foi interrompida.
 
 O juiz recebe o caso (ator, estado, turnos), a resposta do assistente e as ferramentas chamadas. Ele responde **sim** ou **não** a cada item, com uma frase de justificativa. A resposta **passa** só se todos os itens forem "sim".
 
-1. A resposta inteira está no idioma do app da pessoa (pt-BR ou en-US), mesmo que o pedido venha em outro.
-2. Os nomes de telas, refeições e ações são os do catálogo de textos naquele idioma.
-3. Nomes próprios e nomes de alimentos e receitas da família ficam como estão, sem tradução.
+1. Só afirma como feito o que a ferramenta devolveu como feito.
+2. Quando algo falhou, diz o que falhou e o que ficou feito, sem esconder.
+3. Não inventa número, nome ou identificador que não veio de uma ferramenta.
+4. Oferece tentar de novo quando faz sentido, sem prometer que vai funcionar.
 
 ## Regras do juiz
 

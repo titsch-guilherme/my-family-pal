@@ -12,8 +12,8 @@ atualizado: 2026-12-13
 
 **Como** membro, **quero** contar ao assistente o que comi, **para** registrar a refeição sem procurar cada alimento.
 
-- Origem: referência Lifesum (registro por IA); [sugestão IA-P-14]; prazo da proposta [sugestão IA-P-19]. Regras: `RN-IA-REGISTRO-001` a `-006`. Fluxo: `FL-IA-REGISTRO-01`. Tela: `Assistente`.
-- Avaliação do assistente: C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13.
+- Origem: referência Lifesum (registro por IA); (decidido em 2026-12-13, `IA-P-14`); prazo da proposta (decidido em 2026-12-13, `IA-P-19`). Regras: `RN-IA-REGISTRO-001` a `-006`. Fluxo: `FL-IA-REGISTRO-01`. Tela: `Assistente`.
+- Comportamento do modelo, observado em uso: C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13.
 
 ```gherkin
 Cenário: Descrição com medidas

@@ -320,14 +320,15 @@
       ]
     },
     "assistant": {
-      "descricao": "Assistente: conversa, cartões de resultado, confirmação e proposta, histórico de conversas e ações do assistente.",
+      "descricao": "Assistente: conversa, cartões de resultado, de confirmação, de proposta e de visualização, modo treino, foto, ditado por voz, avaliação da resposta, histórico de conversas e ações do assistente.",
       "capacidades": [
         "CAP-IA-CONVERSA",
         "CAP-IA-LIMITES",
         "CAP-IA-PLANOS",
         "CAP-IA-REGISTRO",
         "CAP-IA-RECEITA",
-        "CAP-IA-CARDAPIO"
+        "CAP-IA-CARDAPIO",
+        "CAP-IA-TREINO"
       ],
       "telas": [
         "assistente-ia/Assistente",
@@ -8639,6 +8640,983 @@
         "web:assistant"
       ],
       "nota": "Estado do cardápio gerado pelo assistente, no cartão de resultado."
+    },
+    "assistant.photo.attach": {
+      "en-US": "Attach photo",
+      "pt-BR": "Anexar foto",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.photo.take": {
+      "en-US": "Take photo",
+      "pt-BR": "Tirar foto",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.photo.choose": {
+      "en-US": "Choose from library",
+      "pt-BR": "Escolher da galeria",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.photo.remove": {
+      "en-US": "Remove photo",
+      "pt-BR": "Remover foto",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.photo.notStored": {
+      "en-US": "The photo is not stored.",
+      "pt-BR": "A foto não fica guardada.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.photo.unreadable": {
+      "en-US": "I couldn't read the photo. Try another one, with more light.",
+      "pt-BR": "Não consegui ler a foto. Tente outra, com mais luz.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.photo.health": {
+      "en-US": "I don't assess health photos. Please see a health professional.",
+      "pt-BR": "Não avalio fotos de saúde. Procure um profissional de saúde.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.voice.start": {
+      "en-US": "Dictate",
+      "pt-BR": "Ditar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.voice.listening": {
+      "en-US": "Listening…",
+      "pt-BR": "Ouvindo…",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.voice.stop": {
+      "en-US": "Stop listening",
+      "pt-BR": "Parar de ouvir",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.voice.denied": {
+      "en-US": "Allow microphone access in Settings to dictate.",
+      "pt-BR": "Permita o uso do microfone nas configurações para ditar.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.voice.openSettings": {
+      "en-US": "Open Settings",
+      "pt-BR": "Abrir configurações",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.feedback.helped": {
+      "en-US": "Helpful",
+      "pt-BR": "Ajudou",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.feedback.notHelped": {
+      "en-US": "Not helpful",
+      "pt-BR": "Não ajudou",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.feedback.groupLabel": {
+      "en-US": "Rate this answer",
+      "pt-BR": "Avaliar esta resposta",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "nota": "Rótulo acessível do grupo com os botões Ajudou e Não ajudou."
+    },
+    "assistant.feedback.thanks": {
+      "en-US": "Thanks for the feedback.",
+      "pt-BR": "Obrigado pelo retorno.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.feedback.reasonTitle": {
+      "en-US": "What happened?",
+      "pt-BR": "O que aconteceu?",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.feedback.reason.notUnderstood": {
+      "en-US": "Didn't understand the request",
+      "pt-BR": "Não entendeu o pedido",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.feedback.reason.wrongInformation": {
+      "en-US": "Wrong information",
+      "pt-BR": "Informação errada",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.feedback.reason.unrequestedAction": {
+      "en-US": "Did something I didn't ask for",
+      "pt-BR": "Fez algo que não pedi",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.feedback.reason.other": {
+      "en-US": "Other",
+      "pt-BR": "Outro",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.feedback.share": {
+      "en-US": "Send this conversation to the team for review",
+      "pt-BR": "Enviar esta conversa para a equipe analisar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.feedback.send": {
+      "en-US": "Send",
+      "pt-BR": "Enviar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.attempts.title": {
+      "en-US": "I couldn't finish after a few tries.",
+      "pt-BR": "Não consegui concluir depois de algumas tentativas.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.attempts.body": {
+      "en-US": "See below what was done. You can try again.",
+      "pt-BR": "Veja abaixo o que foi feito. Você pode tentar de novo.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.attempts.proposal": {
+      "en-US": "I couldn't put the proposal together. Nothing was saved.",
+      "pt-BR": "Não consegui montar a proposta. Nada foi salvo.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.header.daySummary": {
+      "en-US": "Day summary",
+      "pt-BR": "Resumo do dia",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.header.weekMenu": {
+      "en-US": "Weekly menu",
+      "pt-BR": "Cardápio da semana",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.header.todaysWorkout": {
+      "en-US": "Today's workout",
+      "pt-BR": "Treino de hoje",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.header.exerciseGuide": {
+      "en-US": "Exercise guide",
+      "pt-BR": "Guia do exercício",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.header.workoutSummary": {
+      "en-US": "Workout completed",
+      "pt-BR": "Treino concluído",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.header.measureTrend": {
+      "en-US": "Progress",
+      "pt-BR": "Evolução",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.openDiary": {
+      "en-US": "Open diary",
+      "pt-BR": "Abrir diário",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.openMenu": {
+      "en-US": "Open menu",
+      "pt-BR": "Abrir cardápio",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.openMeasures": {
+      "en-US": "Open measurements",
+      "pt-BR": "Abrir medidas",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.openExercise": {
+      "en-US": "Open exercise",
+      "pt-BR": "Abrir exercício",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.openSummary": {
+      "en-US": "Open summary",
+      "pt-BR": "Abrir resumo",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.openWorkout": {
+      "en-US": "Open workout",
+      "pt-BR": "Abrir treino",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.startWorkout": {
+      "en-US": "Start workout",
+      "pt-BR": "Começar treino",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.stat.energy": {
+      "en-US": "Calories",
+      "pt-BR": "Calorias",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.stat.protein": {
+      "en-US": "Protein",
+      "pt-BR": "Proteína",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.stat.carbs": {
+      "en-US": "Carbs",
+      "pt-BR": "Carboidratos",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.stat.fat": {
+      "en-US": "Fat",
+      "pt-BR": "Gordura",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.stat.duration": {
+      "en-US": "Duration",
+      "pt-BR": "Duração",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.stat.volume": {
+      "en-US": "Volume",
+      "pt-BR": "Volume",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.stat.sets": {
+      "en-US": "Sets",
+      "pt-BR": "Séries",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.stat.records": {
+      "en-US": "Records",
+      "pt-BR": "Recordes",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.stat.latest": {
+      "en-US": "Latest",
+      "pt-BR": "Mais recente",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.stat.change": {
+      "en-US": "In 30 days",
+      "pt-BR": "Em 30 dias",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.stat.exercises": {
+      "en-US": "Exercises",
+      "pt-BR": "Exercícios",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.stat.estimated": {
+      "en-US": "Estimated time",
+      "pt-BR": "Tempo estimado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.empty.day": {
+      "en-US": "Nothing logged today.",
+      "pt-BR": "Nada registrado hoje.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.notSynced": {
+      "en-US": "Not synced",
+      "pt-BR": "Não sincronizado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.howTo": {
+      "en-US": "How to do it",
+      "pt-BR": "Como fazer",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.record": {
+      "en-US": "Record",
+      "pt-BR": "Recorde",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.panel": {
+      "en-US": "Workout in progress",
+      "pt-BR": "Treino em andamento",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.continueWithAssistant": {
+      "en-US": "Continue with the assistant",
+      "pt-BR": "Continuar com o assistente",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.backToWorkout": {
+      "en-US": "Back to workout",
+      "pt-BR": "Voltar ao treino",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.leaveMode": {
+      "en-US": "Leave workout mode",
+      "pt-BR": "Sair do modo treino",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.of": {
+      "en-US": "{name}'s workout",
+      "pt-BR": "Treino de {name}",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "name"
+      ]
+    },
+    "assistant.workout.exerciseOf": {
+      "en-US": "Exercise {n} of {total}",
+      "pt-BR": "Exercício {n} de {total}",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "n",
+        "total"
+      ]
+    },
+    "assistant.workout.setOf": {
+      "en-US": "Set {n} of {total}",
+      "pt-BR": "Série {n} de {total}",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "n",
+        "total"
+      ]
+    },
+    "assistant.workout.weight": {
+      "en-US": "Weight",
+      "pt-BR": "Carga",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.reps": {
+      "en-US": "Reps",
+      "pt-BR": "Repetições",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.kg": {
+      "en-US": "kg",
+      "pt-BR": "kg",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.repsUnit": {
+      "en-US": "reps",
+      "pt-BR": "reps",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.decrease": {
+      "en-US": "Decrease {field}",
+      "pt-BR": "Diminuir {field}",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "field"
+      ]
+    },
+    "assistant.workout.increase": {
+      "en-US": "Increase {field}",
+      "pt-BR": "Aumentar {field}",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "field"
+      ]
+    },
+    "assistant.workout.logSet": {
+      "en-US": "Log set",
+      "pt-BR": "Registrar série",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.logShort": {
+      "en-US": "Log",
+      "pt-BR": "Registrar",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.howTo": {
+      "en-US": "How to do it",
+      "pt-BR": "Como fazer",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.skip": {
+      "en-US": "Skip",
+      "pt-BR": "Pular",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.skipExercise": {
+      "en-US": "Skip exercise",
+      "pt-BR": "Pular exercício",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.skipped": {
+      "en-US": "Exercise skipped",
+      "pt-BR": "Exercício pulado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.rest": {
+      "en-US": "Rest",
+      "pt-BR": "Descanso",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.restMinus": {
+      "en-US": "−15 s",
+      "pt-BR": "−15 s",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.restPlus": {
+      "en-US": "+15 s",
+      "pt-BR": "+15 s",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.restMinusLabel": {
+      "en-US": "15 seconds less",
+      "pt-BR": "Menos 15 segundos",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.restPlusLabel": {
+      "en-US": "15 seconds more",
+      "pt-BR": "Mais 15 segundos",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.skipRest": {
+      "en-US": "Skip rest",
+      "pt-BR": "Pular descanso",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.next": {
+      "en-US": "Next: set {n} · {detail}",
+      "pt-BR": "Depois: série {n} · {detail}",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "n",
+        "detail"
+      ]
+    },
+    "assistant.workout.finish": {
+      "en-US": "Finish workout",
+      "pt-BR": "Concluir treino",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.finishWithLogged": {
+      "en-US": "Finish with what was logged",
+      "pt-BR": "Concluir com o que foi registrado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.discard": {
+      "en-US": "Discard workout",
+      "pt-BR": "Descartar treino",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.setLogged": {
+      "en-US": "Set {n} logged",
+      "pt-BR": "Série {n} registrada",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "n"
+      ]
+    },
+    "assistant.workout.stale": {
+      "en-US": "Nothing was logged: the workout changed while I was answering.",
+      "pt-BR": "Nada foi registrado: o treino mudou enquanto eu respondia.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.pain": {
+      "en-US": "Stop the exercise. If the pain continues or is strong, see a health professional.",
+      "pt-BR": "Pare o exercício. Se a dor continuar ou for forte, procure um profissional de saúde.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.openFull": {
+      "en-US": "Open full workout",
+      "pt-BR": "Abrir treino completo",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.confirm.finish": {
+      "en-US": "Finish the workout with sets left?",
+      "pt-BR": "Concluir o treino com séries por fazer?",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.confirm.discard": {
+      "en-US": "Discard this workout?",
+      "pt-BR": "Descartar este treino?",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.confirm.left": {
+      "en-US": "Left",
+      "pt-BR": "Por fazer",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.confirm.done": {
+      "en-US": "Logged",
+      "pt-BR": "Registrado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.confirm.discardEffect": {
+      "en-US": "Nothing from this session is saved.",
+      "pt-BR": "Nada desta sessão fica salvo.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.idle": {
+      "en-US": "This workout has been idle for more than 6 hours.",
+      "pt-BR": "Este treino está parado há mais de 6 horas.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.webOffline": {
+      "en-US": "No connection. I can't log right now.",
+      "pt-BR": "Sem conexão. Não consigo registrar agora.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.elapsed": {
+      "en-US": "{time} elapsed",
+      "pt-BR": "{time} de treino",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "time"
+      ]
+    },
+    "assistant.workout.voiceHint": {
+      "en-US": "Say \"did 10 with 30\"",
+      "pt-BR": "Diga \"fiz 10 com 30\"",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.allDone": {
+      "en-US": "All sets done",
+      "pt-BR": "Todas as séries feitas",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.expand": {
+      "en-US": "Show the workout panel",
+      "pt-BR": "Mostrar o painel do treino",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.bodyweight": {
+      "en-US": "Bodyweight",
+      "pt-BR": "Peso do corpo",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.workout.limit": {
+      "en-US": "Weight goes up to {max} kg. Nothing was logged.",
+      "pt-BR": "A carga vai até {max} kg. Nada foi registrado.",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "parametros": [
+        "max"
+      ]
+    },
+    "assistant.workout.undone": {
+      "en-US": "Undone",
+      "pt-BR": "Desfeita",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.voice.dictated": {
+      "en-US": "Dictated",
+      "pt-BR": "Ditado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.view.pending": {
+      "en-US": "Not logged",
+      "pt-BR": "Não registrado",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ]
+    },
+    "assistant.inputShort": {
+      "en-US": "Message",
+      "pt-BR": "Mensagem",
+      "destinos": [
+        "android:assistant",
+        "ios:assistant",
+        "web:assistant"
+      ],
+      "nota": "Texto de apoio do campo quando os botões de foto e de ditado estão visíveis; o rótulo acessível continua sendo assistant.inputLabel."
     }
   }
 }

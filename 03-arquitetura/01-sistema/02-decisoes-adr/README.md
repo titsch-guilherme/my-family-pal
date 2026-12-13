@@ -147,10 +147,13 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0049](0049-registro-do-diario-sem-conexao.md) | Registro no próprio diário sem conexão (exceção ao ADR-0042) | `rejeitado` (2026-12-12, ALI-P-36: ações online first, offline só leitura) |
 | [ADR-0050](0050-geracao-do-cardapio-por-otimizacao-no-servico.md) | Geração do cardápio por otimização determinística no serviço; o assistente só pede e explica | `aprovado` (2026-12-12, revisão holística) |
 | [ADR-0052](0052-laco-proprio-do-agente-sobre-a-api-converse.md) | Laço do agente próprio, em TypeScript, sobre a API Converse (responde PQ-046) | `proposto` (módulo 04) |
-| [ADR-0053](0053-avaliacao-do-assistente-como-contexto-de-qualidade-proprio.md) | Avaliação do assistente como contexto de qualidade próprio, separado dos testes determinísticos | `proposto` (módulo 04) |
+| [ADR-0053](0053-qualidade-do-assistente-por-telemetria-e-observabilidade.md) | Qualidade do assistente: testes determinísticos para o sistema, telemetria e observabilidade para o modelo (reescrito depois da rodada r01; a avaliação automatizada foi para o backlog) | `proposto` (módulo 04, rodada r02) |
 | [ADR-0054](0054-propostas-do-assistente-com-salvamento-atomico.md) | Propostas do assistente: validadas pelo sistema e salvas de uma vez | `proposto` (módulo 04) |
 | [ADR-0055](0055-fotos-enviadas-ao-assistente-com-processamento-efemero.md) | Fotos enviadas ao assistente: envio direto, leitura única e descarte | `proposto` (módulo 04) |
 | [ADR-0056](0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema.md) | Conversa por fluxo de eventos tipados; cartões são do sistema, não do modelo | `proposto` (módulo 04) |
+| [ADR-0063](0063-limite-de-tentativas-e-de-passos-do-agente.md) | Limite de tentativas e de passos do agente por pedido, para conter custo | `proposto` (módulo 04, rodada r02) |
+| [ADR-0064](0064-ditado-por-voz-com-transcricao-no-aparelho.md) | Ditado por voz: a fala vira texto no aparelho; o servidor só recebe texto | `proposto` (módulo 04, rodada r02) |
+| [ADR-0065](0065-modo-treino-do-assistente-sobre-a-sessao-do-aparelho.md) | Modo treino do assistente: o painel é do app e a sessão é a do aparelho | `proposto` (módulo 04, rodada r02) |
 
 ## Relações importantes entre ADRs
 
@@ -185,6 +188,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0057**; o ADR-0045 segue reservado, e o ADR-0051 está em uso por outra frente ainda não mesclada, a das variantes dos apps).
+1. Pegue o próximo número livre (hoje **ADR-0066**; o ADR-0045 segue reservado, e os números ADR-0051 e ADR-0057 a ADR-0062 estão em uso ou reservados por outras frentes ainda não mescladas).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

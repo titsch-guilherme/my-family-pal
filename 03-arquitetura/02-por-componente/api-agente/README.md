@@ -57,7 +57,7 @@ Decisões do módulo 04 (2026-12-13, todas `proposto` até a revisão do respons
 |---|---|
 | [ADR-0056](../../01-sistema/02-decisoes-adr/0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema.md) | A resposta é um fluxo de eventos tipados; a mensagem é uma lista de partes; os cartões são montados pelo sistema |
 | [ADR-0052](../../01-sistema/02-decisoes-adr/0052-laco-proprio-do-agente-sobre-a-api-converse.md) | Laço próprio sobre a API Converse, sem framework de agentes |
-| [ADR-0053](../../01-sistema/02-decisoes-adr/0053-avaliacao-do-assistente-como-contexto-de-qualidade-proprio.md) | Avaliação do modelo como contexto de qualidade próprio, com portão GA |
+| [ADR-0053](../../01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade.md) | Avaliação do modelo como contexto de qualidade próprio, com portão GA |
 | [ADR-0054](../../01-sistema/02-decisoes-adr/0054-propostas-do-assistente-com-salvamento-atomico.md) | Propostas (plano, refeição, receita) como ação pendente, salvas de uma vez com compensação |
 | [ADR-0055](../../01-sistema/02-decisoes-adr/0055-fotos-enviadas-ao-assistente-com-processamento-efemero.md) | Foto enviada direto ao armazenamento, lida uma vez e apagada |
 
@@ -106,7 +106,7 @@ Convenção em [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github
 | Item | Definição |
 |---|---|
 | Workflow | `.github/workflows/ci-api-agente.yml`, filtro de caminho `codigo/servicos/api-agente/**`, `codigo/contratos/**` (o registro de ferramentas é gerado dos contratos) e pacotes `@mfp/*` de que depende; usa `_node.yml` |
-| Na CI | Tudo: checagem de arquitetura, `typecheck`, testes de política/confirmação/cotas/executor com LLM e serviços falsos (sem chamar o modelo real), build da imagem do container. A avaliação do assistente contra o modelo real (`06-qualidade/avaliacao-do-assistente`) roda fora do caminho obrigatório do PR, conforme o [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) |
+| Na CI | Tudo: checagem de arquitetura, `typecheck`, testes de política/confirmação/cotas/executor com LLM e serviços falsos (sem chamar o modelo real), build da imagem do container. O comportamento do modelo real não é testado na CI: é observado em uso, por telemetria (`06-qualidade/avaliacao-do-assistente`, [ADR-0053](../../01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade.md)); a esteira automatizada ficou no backlog (`BKL-036`). Fluxos conforme o [ADR-0036](../../01-sistema/02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md) |
 | Só local | Conversas exploratórias contra o modelo real em `dev`, se úteis, com o resultado anexado ao PR |
 | Template de PR | `.github/PULL_REQUEST_TEMPLATE/api-agente.md` (Definition of Done: ferramenta só via contrato, confirmação de ações sensíveis, logs sem conteúdo de mensagens) |
 | Deploy | `deploy-dev.yml` após merge (só se o agente mudou) e `deploy-prod.yml` com aprovação manual, via `_cdk-deploy.yml` |

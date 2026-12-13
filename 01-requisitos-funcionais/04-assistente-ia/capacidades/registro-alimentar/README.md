@@ -20,13 +20,13 @@ O que é do sistema e o que é do modelo:
 |---|---|
 | Calorias e macros de cada item | O sistema: vêm do catálogo, calculados pelo `servico-alimentacao`. O modelo só indica o item do catálogo, a medida e a quantidade; nunca um valor nutricional |
 | Nada registrado antes do toque; registrar tudo ou nada; permissões; dia futuro recusado | O sistema e o `servico-alimentacao` |
-| Separar os itens, achar o item certo, perguntar quando é ambíguo, não inventar | O modelo: provado na avaliação do assistente (conjunto `propostas`) |
+| Separar os itens, achar o item certo, perguntar quando é ambíguo, não inventar | O modelo: observado em uso (sinais `SIN-IA-11` e `SIN-IA-07`) |
 
 ## Requisitos
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IA-REGISTRO-001 | Registrar uma refeição a partir de uma descrição livre | referência Lifesum (registro por IA); [sugestão IA-P-14] | rascunho |
+| RF-IA-REGISTRO-001 | Registrar uma refeição a partir de uma descrição livre | referência Lifesum (registro por IA); (decidido em 2026-12-13, `IA-P-14`) | rascunho |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

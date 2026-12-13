@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-006
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: f0c7ef9708c32ae5
-atualizado: 2026-12-12
+base: 1de67fafd9fa4d42
+atualizado: 2026-12-13
 ---
 
 # RF-IA-CONVERSA-006 · api-agente — Sugestões iniciais conforme permissões
@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Telas aprovadas: Assistente (alterada depois da aprovação); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover), ViewCard (rascunho), WorkoutCoach (rascunho) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
@@ -87,13 +87,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-CONVERSA-006` | `39f4ed98e3529279` |
+| RF | `RF-IA-CONVERSA-006` | `416bfa8d950b5c75` |
 | Cenário | `Sugestões para administrador` | `382cd158cf5929e0` |
 | Cenário | `Sugestões para dependente com conta` | `14be942a3dc9e616` |
 | Cenário | `Sugestões para membro` | `8edf27b833bddf88` |
 | Cenário | `Tocar em uma sugestão` | `cc58d5ece87a5ef2` |
 | RN | `RN-IA-CONVERSA-007` | `6807804bf1c3cbb6` |
-| Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `129124d9093f722c` |
+| Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `8a6e3a5ba69a5683` |
 | Ferramenta | `get_current_user_context` | `1e57e9710e9998d7` |
 <!-- gerado:fim -->
 
@@ -108,3 +108,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetAssistantStart.v1.json` (129124d9→8a6e3a5b); RF `RF-IA-CONVERSA-006` (39f4ed98→416bfa8d) |
