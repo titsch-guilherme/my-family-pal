@@ -40,7 +40,7 @@ jobs:
       - uses: ./.github/actions/infra-setup
         with:
           dotenv: ${{ secrets.MFP_DOTENV }}
-      - name: Synth and encrypt
+      - name: Synth, check and encrypt
         working-directory: codigo/infra
         env:
           KEY: ${{ secrets.MFP_ARTIFACT_KEY }}
@@ -48,6 +48,8 @@ jobs:
           for env in dev prod; do
             [ -f "envs/${env}.ts" ] || continue
             npx cdk synth -c env="${env}" -c version="${GITHUB_SHA}" -q -o "out-${env}/cdk.out"
+            # No simulated code in what this environment will deploy (ADR-0067): templates, Lambda bundles, web assets.
+            node scripts/verificar-sem-mock.ts --env "${env}" "out-${env}/cdk.out"
             tar -C "out-${env}" -c cdk.out | openssl enc -aes-256-cbc -pbkdf2 -pass env:KEY -out "out-${env}/cdk.out.tar.enc"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -1,16 +1,31 @@
-// Where the stacks find the Lambda bundles built by each service (`pnpm --filter <side> build`).
+// Where the stacks find the Lambda bundles built by each service (`pnpm --filter <side> build`) and the web dists.
+// Every bundle passes the artifact check before it becomes an asset (ADR-0067), so a hand deploy (`cdk deploy`
+// from the Mac, the dev preview) refuses a dist built with simulated code just as the pipeline does.
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { scan } from '../scripts/verificar-sem-mock.ts';
 
 const CODIGO = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+const checked = new Set<string>();
+const withoutMocks = (path: string): string => {
+  if (checked.has(path)) return path;
+  const findings = scan([path]);
+  if (findings.length > 0) {
+    const list = findings.slice(0, 10).map((f) => `  ${f.file}: ${f.rule}: ${f.detail}`).join('\n');
+    throw new Error(`Simulated code in ${path} (ADR-0067); rebuild it with the release build:\n${list}`);
+  }
+  checked.add(path);
+  return path;
+};
 
 export const serviceDist = (service: string, side: 'command-side' | 'query-side', fn?: string): string => {
   const path = join(CODIGO, 'servicos', 'servicos-cqrs', `servico-${service}`, side, 'dist', ...(fn ? [fn] : ['lambda']));
   if (!existsSync(join(path, 'index.mjs'))) {
     throw new Error(`Lambda bundle not found at ${path}: run \`pnpm --filter @mfp/servico-${service}-${side.split('-')[0]} build\` first.`);
   }
-  return path;
+  return withoutMocks(path);
 };
 
 export const infraFunction = (name: string): string => join(dirname(fileURLToPath(import.meta.url)), 'functions', name);
@@ -19,5 +34,5 @@ export const infraFunction = (name: string): string => join(dirname(fileURLToPat
 export const webDist = (app: string): string => {
   const path = join(CODIGO, 'apps', app, 'dist');
   if (!existsSync(path)) throw new Error(`Web build not found at ${path}: run \`pnpm build\` in codigo/apps/${app} first.`);
-  return path;
+  return withoutMocks(path);
 };
