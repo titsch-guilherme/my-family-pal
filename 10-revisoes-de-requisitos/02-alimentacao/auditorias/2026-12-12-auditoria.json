@@ -3,7 +3,7 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-12",
-  "gerado_em": "2026-12-12T21:37:09",
+  "gerado_em": "2026-12-12T22:24:14",
   "total_rf": 71,
   "prontos": 71,
   "percentual": 100.0,
@@ -8683,12 +8683,11 @@
     },
     "PQ": {
       "total": 36,
-      "aprovado": 11,
-      "em_revisao": 25,
+      "aprovado": 36,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 1,
-      "invalidado": 25
+      "rev_aprovado": 26
     },
     "RF": {
       "total": 71,
@@ -8797,96 +8796,6 @@
   "revisao_adiada": false,
   "alterados_desde_decisao": [
     {
-      "chave": "PQ:ALI-P-02",
-      "tipo": "PQ",
-      "id": "ALI-P-02",
-      "titulo": "A meta é em gramas de macros, em calorias, ou ambos?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-03",
-      "tipo": "PQ",
-      "id": "ALI-P-03",
-      "titulo": "O que significa \"meta atendida\"? O protótipo mostra cobertura entre 93% e 102%",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-04",
-      "tipo": "PQ",
-      "id": "ALI-P-04",
-      "titulo": "Como as porções por membro são definidas? O protótipo mostra porções diferentes por pessoa (ex.: 1,5 / 1 / 1,2)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-05",
-      "tipo": "PQ",
-      "id": "ALI-P-05",
-      "titulo": "Quem gera, ajusta e aprova o cardápio? Editar um cardápio aprovado o devolve a rascunho?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-06",
-      "tipo": "PQ",
-      "id": "ALI-P-06",
-      "titulo": "Restrições e preferências: pedidos pontuais (\"sem peixe\") valem só para a geração? Existem restrições permanentes por membro (alergias, evitar ultraprocessados, açúcar adicionado)?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-07",
-      "tipo": "PQ",
-      "id": "ALI-P-07",
-      "titulo": "O que fazer quando o catálogo de receitas não permite atingir as metas (poucas receitas, metas incompatíveis)?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-08",
-      "tipo": "PQ",
-      "id": "ALI-P-08",
-      "titulo": "Quantas vezes uma receita pode repetir na semana?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-10",
-      "tipo": "PQ",
-      "id": "ALI-P-10",
-      "titulo": "Quem edita e exclui receitas? A exclusão afeta cardápios já planejados?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-11",
-      "tipo": "PQ",
-      "id": "ALI-P-11",
-      "titulo": "Existe um catálogo de receitas pré-cadastradas pela plataforma?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-13",
-      "tipo": "PQ",
-      "id": "ALI-P-13",
-      "titulo": "Alimento do catálogo base pode ser alterado pela família? Alterações no base afetam receitas existentes?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
       "chave": "PQ:ALI-P-14",
       "tipo": "PQ",
       "id": "ALI-P-14",
@@ -8914,114 +8823,6 @@
       "invalida_aprovacao": false
     },
     {
-      "chave": "PQ:ALI-P-18",
-      "tipo": "PQ",
-      "id": "ALI-P-18",
-      "titulo": "A lista de compras semanal (derivada do cardápio) entra neste módulo? Organizar as compras é parte da rotina de quem planeja (hipótese a validar)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-20",
-      "tipo": "PQ",
-      "id": "ALI-P-20",
-      "titulo": "Cardápios de semanas passadas são guardados? Por quanto tempo?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-21",
-      "tipo": "PQ",
-      "id": "ALI-P-21",
-      "titulo": "O módulo ganha um **diário alimentar** (o que cada membro comeu), como no Lifesum? Hoje o módulo só planeja",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-22",
-      "tipo": "PQ",
-      "id": "ALI-P-22",
-      "titulo": "Quem vê e registra o diário de outro membro?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-23",
-      "tipo": "PQ",
-      "id": "ALI-P-23",
-      "titulo": "A meta pode ser definida por **calorias e distribuição em %**, além de gramas?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-24",
-      "tipo": "PQ",
-      "id": "ALI-P-24",
-      "titulo": "O app **calcula uma meta sugerida** a partir do objetivo de peso (revê `ALI-P-15`)?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-25",
-      "tipo": "PQ",
-      "id": "ALI-P-25",
-      "titulo": "Onde ficam altura, sexo, data de nascimento e nível de atividade? `RN-IDF-MEMBRO-009` diz que o app não coleta data de nascimento, mas `RF-SAU-PROGRESSO-008` já pede sexo e idade (`DIV-012`)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-26",
-      "tipo": "PQ",
-      "id": "ALI-P-26",
-      "titulo": "**Restrições permanentes** por membro (dieta e alergias) entram agora (revê `ALI-P-06`)?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-27",
-      "tipo": "PQ",
-      "id": "ALI-P-27",
-      "titulo": "**Nutrientes além dos macros** (fibras, açúcares, sódio…) entram (revê `ALI-P-14`)?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-28",
-      "tipo": "PQ",
-      "id": "ALI-P-28",
-      "titulo": "**Medidas caseiras e porções nomeadas** (fatia, colher, xícara) entram (revê parte de `ALI-P-09`)?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-29",
-      "tipo": "PQ",
-      "id": "ALI-P-29",
-      "titulo": "O diário mostra uma **faixa recomendada de calorias por refeição**?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-30",
-      "tipo": "PQ",
-      "id": "ALI-P-30",
-      "titulo": "Hábitos (água), programas prontos (ex.: \"Sugar Detox\"), comparar produtos no leitor e registro por foto entram?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
       "chave": "PQ:ALI-P-31",
       "tipo": "PQ",
       "id": "ALI-P-31",
@@ -9029,33 +8830,6 @@
       "decisao": "rejeitado",
       "rodada": "2026-12-12-r01",
       "invalida_aprovacao": false
-    },
-    {
-      "chave": "PQ:ALI-P-32",
-      "tipo": "PQ",
-      "id": "ALI-P-32",
-      "titulo": "Existe um selo de **alimento verificado**?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-34",
-      "tipo": "PQ",
-      "id": "ALI-P-34",
-      "titulo": "O diário mostra **calorias gastas em exercício** e as soma ao restante, como o Lifesum (\"Burned\")?",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "PQ:ALI-P-35",
-      "tipo": "PQ",
-      "id": "ALI-P-35",
-      "titulo": "Onde fica o **Diário** na navegação? `RN-APP-NAV-008` (aprovada) dá a Alimentação as seções Cardápio · Receitas · Alimentos (`DIV-014`)",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r01",
-      "invalida_aprovacao": true
     },
     {
       "chave": "PQ:ALI-P-36",
@@ -9067,50 +8841,7 @@
       "invalida_aprovacao": false
     }
   ],
-  "telas_a_atualizar": [
-    {
-      "chave": "FLUXO:alimentacao/01-registrar-no-diario",
-      "tipo": "FLUXO",
-      "id": "alimentacao/01-registrar-no-diario",
-      "rf": "RF-ALI-DIARIO-001",
-      "motivo": "RF alterado depois da aprovação da tela (527cde98 → f7efca01)"
-    },
-    {
-      "chave": "FLUXO:alimentacao/01-registrar-no-diario",
-      "tipo": "FLUXO",
-      "id": "alimentacao/01-registrar-no-diario",
-      "rf": "RF-ALI-DIARIO-003",
-      "motivo": "RF alterado depois da aprovação da tela (12cfd262 → 81ebf5e0)"
-    },
-    {
-      "chave": "FLUXO:alimentacao/01-registrar-no-diario",
-      "tipo": "FLUXO",
-      "id": "alimentacao/01-registrar-no-diario",
-      "rf": "RF-ALI-DIARIO-005",
-      "motivo": "RF alterado depois da aprovação da tela (ee3ae192 → ad1cad88)"
-    },
-    {
-      "chave": "FLUXO:alimentacao/01-registrar-no-diario",
-      "tipo": "FLUXO",
-      "id": "alimentacao/01-registrar-no-diario",
-      "rf": "RF-ALI-DIARIO-014",
-      "motivo": "RF alterado depois da aprovação da tela (999125e5 → a6c42658)"
-    },
-    {
-      "chave": "FLUXO:alimentacao/03-meta-restricoes-e-catalogo",
-      "tipo": "FLUXO",
-      "id": "alimentacao/03-meta-restricoes-e-catalogo",
-      "rf": "RF-ALI-ALIMENTO-012",
-      "motivo": "RF alterado depois da aprovação da tela (c9f03b93 → c153318f)"
-    },
-    {
-      "chave": "FLUXO:alimentacao/03-meta-restricoes-e-catalogo",
-      "tipo": "FLUXO",
-      "id": "alimentacao/03-meta-restricoes-e-catalogo",
-      "rf": "RF-ALI-MACRO-006",
-      "motivo": "RF alterado depois da aprovação da tela (3eec5418 → 7d678c32)"
-    }
-  ],
+  "telas_a_atualizar": [],
   "resolvidos": {
     "MOD:02-alimentacao": "aprovado na rodada 2026-12-12-r05",
     "PQ:ALI-P-01": "decidida (registrada no módulo)",

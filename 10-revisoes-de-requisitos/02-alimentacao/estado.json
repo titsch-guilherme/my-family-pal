@@ -1,6 +1,6 @@
 {
   "modulo": "02-alimentacao",
-  "atualizado": "2026-12-12T21:37:09",
+  "atualizado": "2026-12-12T22:24:14",
   "itens": {
     "MOD:02-alimentacao": {
       "tipo": "MOD",
@@ -59,6 +59,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "78a3bb45d2d636bf"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "3057b2314b63b055",
+          "hash_anterior": "78a3bb45d2d636bf",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -66,7 +80,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "78a3bb45d2d636bf"
+      "hash": "3057b2314b63b055"
     },
     "PQ:ALI-P-03": {
       "tipo": "PQ",
@@ -80,6 +94,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "44abe2be2b091db7"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "4256486b9fdd6753",
+          "hash_anterior": "44abe2be2b091db7",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -87,7 +115,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "44abe2be2b091db7"
+      "hash": "4256486b9fdd6753"
     },
     "PQ:ALI-P-04": {
       "tipo": "PQ",
@@ -101,6 +129,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c2a98356119ea4e1"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "e7ce4fc931498349",
+          "hash_anterior": "c2a98356119ea4e1",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -108,7 +150,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c2a98356119ea4e1"
+      "hash": "e7ce4fc931498349"
     },
     "PQ:ALI-P-05": {
       "tipo": "PQ",
@@ -122,6 +164,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a45f738bd3d4e309"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "d98d141e3074f1e6",
+          "hash_anterior": "a45f738bd3d4e309",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -129,7 +185,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a45f738bd3d4e309"
+      "hash": "d98d141e3074f1e6"
     },
     "PQ:ALI-P-06": {
       "tipo": "PQ",
@@ -143,6 +199,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5f74b7c5dd71c123"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "9173a2324f1dd608",
+          "hash_anterior": "5f74b7c5dd71c123",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -150,7 +220,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5f74b7c5dd71c123"
+      "hash": "9173a2324f1dd608"
     },
     "PQ:ALI-P-07": {
       "tipo": "PQ",
@@ -164,6 +234,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "799379b98b95e7de"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "05feef4f21139846",
+          "hash_anterior": "799379b98b95e7de",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -171,7 +255,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "799379b98b95e7de"
+      "hash": "05feef4f21139846"
     },
     "PQ:ALI-P-08": {
       "tipo": "PQ",
@@ -185,6 +269,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "5392c99b31e4e52d"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "2a88066dfbcfbb1e",
+          "hash_anterior": "5392c99b31e4e52d",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -192,7 +290,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "5392c99b31e4e52d"
+      "hash": "2a88066dfbcfbb1e"
     },
     "PQ:ALI-P-10": {
       "tipo": "PQ",
@@ -206,6 +304,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c07b1b7fed13acad"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "d6ceb727b28e1bda",
+          "hash_anterior": "c07b1b7fed13acad",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -213,7 +325,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c07b1b7fed13acad"
+      "hash": "d6ceb727b28e1bda"
     },
     "PQ:ALI-P-11": {
       "tipo": "PQ",
@@ -227,6 +339,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a1516d5df212c047"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "a2866df7c6d87a6c",
+          "hash_anterior": "a1516d5df212c047",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -234,7 +360,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a1516d5df212c047"
+      "hash": "a2866df7c6d87a6c"
     },
     "PQ:ALI-P-13": {
       "tipo": "PQ",
@@ -248,6 +374,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "db7bbd62815b1a6f"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "9721d227c108c2ce",
+          "hash_anterior": "db7bbd62815b1a6f",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -255,7 +395,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "db7bbd62815b1a6f"
+      "hash": "9721d227c108c2ce"
     },
     "PQ:ALI-P-14": {
       "tipo": "PQ",
@@ -332,6 +472,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d5b5021a2af0dcd9"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "5bf4deefa18e09e8",
+          "hash_anterior": "d5b5021a2af0dcd9",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -339,7 +493,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d5b5021a2af0dcd9"
+      "hash": "5bf4deefa18e09e8"
     },
     "PQ:ALI-P-20": {
       "tipo": "PQ",
@@ -353,6 +507,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "528d4c0b46e759d8"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "f33d2cbeac24d206",
+          "hash_anterior": "528d4c0b46e759d8",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -360,7 +528,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "528d4c0b46e759d8"
+      "hash": "f33d2cbeac24d206"
     },
     "PQ:ALI-P-21": {
       "tipo": "PQ",
@@ -374,6 +542,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "22535c68528ae995"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "7be292c41c44eafc",
+          "hash_anterior": "22535c68528ae995",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -381,7 +563,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "22535c68528ae995"
+      "hash": "7be292c41c44eafc"
     },
     "PQ:ALI-P-22": {
       "tipo": "PQ",
@@ -395,6 +577,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "001bf3360f215ee3"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "504c490e1a5bfe72",
+          "hash_anterior": "001bf3360f215ee3",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -402,7 +598,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "001bf3360f215ee3"
+      "hash": "504c490e1a5bfe72"
     },
     "PQ:ALI-P-23": {
       "tipo": "PQ",
@@ -416,6 +612,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ed38adf6b1933107"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "5656321a06a6d5de",
+          "hash_anterior": "ed38adf6b1933107",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -423,7 +633,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ed38adf6b1933107"
+      "hash": "5656321a06a6d5de"
     },
     "PQ:ALI-P-24": {
       "tipo": "PQ",
@@ -437,6 +647,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "34a1671d9f84d26e"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "864a4b6bbaf575d9",
+          "hash_anterior": "34a1671d9f84d26e",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -444,7 +668,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "34a1671d9f84d26e"
+      "hash": "864a4b6bbaf575d9"
     },
     "PQ:ALI-P-25": {
       "tipo": "PQ",
@@ -458,6 +682,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a09b2c31b1307456"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "529bd2dea0733355",
+          "hash_anterior": "a09b2c31b1307456",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -465,7 +703,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a09b2c31b1307456"
+      "hash": "529bd2dea0733355"
     },
     "PQ:ALI-P-26": {
       "tipo": "PQ",
@@ -479,6 +717,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "30e55c48e2f033be"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "2d2d8e373db07683",
+          "hash_anterior": "30e55c48e2f033be",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -486,7 +738,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "30e55c48e2f033be"
+      "hash": "2d2d8e373db07683"
     },
     "PQ:ALI-P-27": {
       "tipo": "PQ",
@@ -500,6 +752,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "2a590dcbbf01a0c0"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "ac78903258b58d66",
+          "hash_anterior": "2a590dcbbf01a0c0",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -507,7 +773,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "2a590dcbbf01a0c0"
+      "hash": "ac78903258b58d66"
     },
     "PQ:ALI-P-28": {
       "tipo": "PQ",
@@ -521,6 +787,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "400abd8c6800abc7"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "e29600d27a4b5f7c",
+          "hash_anterior": "400abd8c6800abc7",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -528,7 +808,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "400abd8c6800abc7"
+      "hash": "e29600d27a4b5f7c"
     },
     "PQ:ALI-P-29": {
       "tipo": "PQ",
@@ -542,6 +822,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "760b3bdee46f4a28"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "0dc377b36e46dbd3",
+          "hash_anterior": "760b3bdee46f4a28",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -549,7 +843,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "760b3bdee46f4a28"
+      "hash": "0dc377b36e46dbd3"
     },
     "PQ:ALI-P-30": {
       "tipo": "PQ",
@@ -563,6 +857,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "732862174aa20cd1"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "772ea9d2731c69bc",
+          "hash_anterior": "732862174aa20cd1",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -570,7 +878,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "732862174aa20cd1"
+      "hash": "772ea9d2731c69bc"
     },
     "PQ:ALI-P-31": {
       "tipo": "PQ",
@@ -605,6 +913,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "8c0800ab0088012f"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "3fb3fa20f6e32b83",
+          "hash_anterior": "8c0800ab0088012f",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -612,7 +934,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "8c0800ab0088012f"
+      "hash": "3fb3fa20f6e32b83"
     },
     "PQ:ALI-P-33": {
       "tipo": "PQ",
@@ -655,6 +977,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "d78d9b522c280d5a"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "db828e2b77253f88",
+          "hash_anterior": "d78d9b522c280d5a",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -662,7 +998,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "d78d9b522c280d5a"
+      "hash": "db828e2b77253f88"
     },
     "PQ:ALI-P-35": {
       "tipo": "PQ",
@@ -676,6 +1012,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "539325b0b59223b1"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-054: a linha passou a registrar a decisão já aprovada na rodada",
+          "divergencias": [
+            "DIV-077"
+          ],
+          "hash": "a0ae9b5e383440db",
+          "hash_anterior": "539325b0b59223b1",
+          "feedback": "correção mecânica (DEC-054: a linha passou a registrar a decisão já aprovada na rodada); DIV-077"
         }
       ],
       "decisao": "aprovado",
@@ -683,7 +1033,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "539325b0b59223b1"
+      "hash": "a0ae9b5e383440db"
     },
     "PQ:ALI-P-36": {
       "tipo": "PQ",
@@ -3212,6 +3562,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "f461fee4e1de39d1"
+        },
+        {
+          "rodada": "2026-12-12-r02",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-078"
+          ],
+          "hash": "13ded2057ccde397",
+          "hash_anterior": "f461fee4e1de39d1",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-078"
         }
       ],
       "decisao": "aprovado",
@@ -3219,7 +3583,7 @@
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "f461fee4e1de39d1",
+      "hash": "13ded2057ccde397",
       "rfs_hash": {
         "RF-ALI-ALIMENTO-001": "d1311f302fc5ded3",
         "RF-ALI-ALIMENTO-002": "4b61272f9dc3a054",
@@ -3230,11 +3594,11 @@
         "RF-ALI-ALIMENTO-013": "20541a1cef7368b6",
         "RF-ALI-ALIMENTO-014": "bd82afea6f7c9c45",
         "RF-ALI-ALIMENTO-015": "124017682113bbdd",
-        "RF-ALI-DIARIO-001": "527cde982b004b11",
+        "RF-ALI-DIARIO-001": "f7efca01c7cbd3d4",
         "RF-ALI-DIARIO-002": "c10565dad9ea540a",
-        "RF-ALI-DIARIO-003": "12cfd2625da1b526",
+        "RF-ALI-DIARIO-003": "81ebf5e07a2b9aa5",
         "RF-ALI-DIARIO-004": "8688572445d86a2f",
-        "RF-ALI-DIARIO-005": "ee3ae19273f56d2c",
+        "RF-ALI-DIARIO-005": "ad1cad88f64f322c",
         "RF-ALI-DIARIO-006": "b922998ad28bbe66",
         "RF-ALI-DIARIO-007": "a2c5308881fb0baf",
         "RF-ALI-DIARIO-008": "5c5468f036fbae6a",
@@ -3243,7 +3607,7 @@
         "RF-ALI-DIARIO-011": "ba6a39ea256501c8",
         "RF-ALI-DIARIO-012": "821ba806e48836fc",
         "RF-ALI-DIARIO-013": "6a9dfd9f863de394",
-        "RF-ALI-DIARIO-014": "999125e50227ed8c",
+        "RF-ALI-DIARIO-014": "a6c426589df22b81",
         "RF-ALI-DIARIO-015": "b3ec4c6cf2b46ddb",
         "RF-ALI-DIARIO-016": "2c570453ce98e981",
         "RF-ALI-DIARIO-017": "2b3e23f015f92417",
@@ -3315,6 +3679,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "87786323bf578564"
+        },
+        {
+          "rodada": "2026-12-12-r02",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-078"
+          ],
+          "hash": "87786323bf578564",
+          "hash_anterior": "87786323bf578564",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-078"
         }
       ],
       "decisao": "aprovado",
@@ -3330,14 +3708,14 @@
         "RF-ALI-ALIMENTO-007": "347ee81368996cef",
         "RF-ALI-ALIMENTO-009": "c1a8db69d71ce16d",
         "RF-ALI-ALIMENTO-010": "121f99655328665e",
-        "RF-ALI-ALIMENTO-012": "c9f03b93b0aafd3d",
+        "RF-ALI-ALIMENTO-012": "c153318fd5990276",
         "RF-ALI-ALIMENTO-016": "743df0736daf1c49",
         "RF-ALI-MACRO-001": "2f2537589afbeda6",
         "RF-ALI-MACRO-002": "7c7637a3e2d37e8d",
         "RF-ALI-MACRO-003": "e625d82ee184e3a0",
         "RF-ALI-MACRO-004": "0350c58547cbbf69",
         "RF-ALI-MACRO-005": "2acaf12bb346a0de",
-        "RF-ALI-MACRO-006": "3eec5418d3ce2182",
+        "RF-ALI-MACRO-006": "7d678c3292c6768c",
         "RF-ALI-MACRO-007": "0942f47a01dad69e",
         "RF-ALI-MACRO-008": "fbf053ec78e138a0",
         "RF-ALI-MACRO-009": "58e3f507a68abca8",
@@ -3496,7 +3874,7 @@
   "auditorias": [
     {
       "data": "2026-12-12",
-      "gerado_em": "2026-12-12T21:37:09",
+      "gerado_em": "2026-12-12T22:24:14",
       "total_rf": 71,
       "prontos": 71,
       "percentual": 100.0,
@@ -3504,7 +3882,7 @@
       "arquivo": "2026-12-12-auditoria.html",
       "aprovados": {
         "MOD": 1,
-        "PQ": 11,
+        "PQ": 36,
         "RF": 71,
         "CAP": 6,
         "ART": 7,
