@@ -10,13 +10,17 @@
     "authorization": "self; outro adulto da família; guardian (dependente); dependent com conta (o próprio)",
     "events": [
       "EVT-BodyAssessmentRecorded",
-      "EVT-ProgressRecorded"
+      "EVT-ProgressRecorded",
+      "EVT-HealthProfileUpdated"
     ],
     "aggregateId": "assessmentId",
     "requirements": [
       "RF-SAU-PROGRESSO-007",
       "RF-SAU-PROGRESSO-008"
-    ]
+    ],
+    "errors": {
+      "422 estimate-adult-only": "a idade na data da avaliação (pela data de nascimento) é menor que 18 anos"
+    }
   },
   "x-assistant": {
     "exposed": true,
@@ -103,17 +107,17 @@
             "female"
           ]
         },
-        "ageYears": {
-          "type": "integer",
-          "minimum": 18,
-          "maximum": 120
+        "birthDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Data de nascimento (AAAA-MM-DD); a idade é calculada na data da avaliação e precisa ser de 18 anos ou mais (422 `estimate-adult-only`)."
         }
       },
       "required": [
         "sex",
-        "ageYears"
+        "birthDate"
       ],
-      "description": "Só para o cálculo, quando o perfil não tem sexo e idade (RN-SAU-PROGRESSO-010); não é guardado."
+      "description": "Sexo e data de nascimento conferidos ou informados na etapa \"Antes de calcular\" (RN-SAU-PROGRESSO-010): o serviço grava os dois no perfil de saúde do membro adulto, na mesma transação da avaliação. Sem este campo, usa o perfil de saúde."
     },
     "note": {
       "type": "string",
@@ -161,12 +165,26 @@
         },
         "minItems": 0,
         "description": "Objetivos cujo alvo o novo valor atingiu: o app avisa e oferece concluir (RN-SAU-OBJETIVO-005)."
+      },
+      "missingProfile": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "sex",
+            "birthDate"
+          ]
+        },
+        "uniqueItems": true,
+        "maxItems": 2,
+        "description": "Avaliação de 3 ou 7 dobras de adulto salva sem estimativa porque faltam estes dados no perfil de saúde (e não vieram em `estimateInputs`); vazio nos demais casos."
       }
     },
     "required": [
       "entryIds",
       "estimatedBodyFatPercent",
-      "reachedGoalIds"
+      "reachedGoalIds",
+      "missingProfile"
     ]
   }
 }
