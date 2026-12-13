@@ -1,7 +1,9 @@
-import { Banner, BrandLogo, Button, EmptyState, EntryScreen } from '@mfp/ui';
+import { Banner, BrandLogo, Button, EmptyState, EntryScreen, Field } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
 import { routes } from '@mfp/web-navigation';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useWebRuntime } from '@mfp/web-runtime/react';
+import { useQuery } from '@tanstack/react-query';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
 import { t } from '../texts.ts';
 
@@ -27,6 +29,65 @@ const SIGN_IN_ERRORS = {
   },
 } as const;
 
+/** Catalog key of the toggle (`codigo/contratos/flags/flags.json`), evaluated by the server. */
+const FLAG_PASSWORD_SIGN_IN = 'auth.password-sign-in.enabled';
+
+/**
+ * Whether the e-mail and password form of E2E test accounts is shown (RF-IDF-TESTE-002, RN-IDF-TESTE-006): never in
+ * prod, only with an adapter that has the password sign-in, and only while `QRY-GetFeatureFlags` answers the toggle
+ * on. While the answer is pending, or when it fails, the form stays hidden (safe default).
+ */
+function usePasswordSignIn(): boolean {
+  const { config, http, session } = useWebRuntime();
+  const possible = config.environment !== 'prod' && typeof session.signInWithPassword === 'function';
+  const flags = useQuery({
+    queryKey: ['feature-flags'],
+    enabled: possible,
+    staleTime: 60_000,
+    retry: false,
+    queryFn: async () =>
+      (await http.api.request<{ flags?: Record<string, boolean> }>({ method: 'GET', path: '/api/family/v1/queries/GetFeatureFlags', authenticated: false })).data,
+  });
+  return possible && flags.data?.flags?.[FLAG_PASSWORD_SIGN_IN] === true;
+}
+
+/** E-mail and password of an E2E test account (RF-IDF-TESTE-002). One message for every refusal (RN-IDF-TESTE-007). */
+function PasswordSignInForm() {
+  const session = useSessionProvider();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (busy || !email.trim() || !password) return;
+    setBusy(true);
+    setFailed(false);
+    // On success the session changes and the page redirects by itself.
+    session
+      .signInWithPassword?.(email, password)
+      .catch(() => setFailed(true))
+      .finally(() => setBusy(false));
+  };
+
+  return (
+    <form onSubmit={submit} aria-label={t.intro.testSignIn} noValidate style={{ display: 'grid', gap: 12, textAlign: 'start' }}>
+      <p className="mfp-text-caption mfp-text-secondary">{t.intro.testOnly}</p>
+      {failed ? (
+        <Banner tone="danger" role="alert">
+          {t.intro.testSignInFailed}
+        </Banner>
+      ) : null}
+      <Field label={t.intro.testEmail} type="email" name="email" autoComplete="off" autoCapitalize="none" spellCheck={false} value={email} onChange={(event) => setEmail(event.target.value)} />
+      <Field label={t.intro.testPassword} type="password" name="password" autoComplete="off" value={password} onChange={(event) => setPassword(event.target.value)} />
+      <Button type="submit" variant="secondary" size="lg" block busy={busy} disabled={busy || !email.trim() || !password}>
+        {busy ? t.intro.signingIn : t.intro.testSignIn}
+      </Button>
+    </form>
+  );
+}
+
 /** Login no web-app (RF-IDF-AUTH-009): "Continuar com Google"; the destination comes from `/account/start`. */
 export function SignInPage() {
   const session = useSessionProvider();
@@ -35,6 +96,7 @@ export function SignInPage() {
   const returnTo = safeReturnTo(params.get('returnTo'));
   const error = SIGN_IN_ERRORS[params.get('error') as keyof typeof SIGN_IN_ERRORS] ?? null;
   const [busy, setBusy] = useState(false);
+  const passwordSignIn = usePasswordSignIn();
 
   if (status === 'authenticated') return <Navigate to={returnTo} replace />;
   // Layout of the approved Login prototype: entry screen with the cover art, lockup on top and the action at the bottom.
@@ -68,6 +130,7 @@ export function SignInPage() {
             >
               {busy ? t.intro.signingIn : t.intro.continue}
             </Button>
+            {passwordSignIn ? <PasswordSignInForm /> : null}
             <p className="mfp-text-body-sm mfp-text-secondary mfp-entry__hint">{t.intro.inviteHint}</p>
             <p className="mfp-text-caption mfp-text-secondary mfp-entry__hint" style={{ lineHeight: 1.5 }}>
               {t.intro.legalParts[0]}

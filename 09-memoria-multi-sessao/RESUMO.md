@@ -16,6 +16,8 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 - **Documentos:** visão, RF (identidade/família e assistente detalhados; alimentação, saúde e backoffice em primeiro rascunho), RNF, arquitetura de sistema e por componente, design system com componentes, telas e fluxos de identidade e família aprovados na r02 de 2026-12-08 (17 componentes, 13 telas, 4 fluxos; etapas em `05-design/README.md`).
 - **Status:** revisão do responsável incorporada (iteração 07). **Aprovados:** ADRs 0001–0023 e 0025–0030 (0002 com `us-east-1`) e 89 documentos. **Adiados:** ADR-0024 e a revisão dos 5 módulos de RF, que continuam `rascunho`, mas já com as decisões das PQs aplicadas. **Aguardando revisão:** ADRs 0031–0036 e 72 documentos alterados pela iteração 06 depois da revisão. Veja `decisoes-adiadas.md`. Código validado na iteração 06: 194 testes JS em 22 pacotes, 24 testes Android + `verifyArchitecture`, testes Swift e `xcodebuild` Dev/Prod.
 
+- **E2E caixa preta (it. 51, ADR-0066 proposto):** Maestro (`codigo/e2e-mobile`) e Playwright (`codigo/e2e-web`) rodam sem mock contra dev, a partir de conta vazia criada por `CMD-CreateTestAccount`, com login por e-mail e senha que só existe em dev, atrás de toggle (`DEC-220` a `DEC-238`). O PR do login de teste traz serviço, infra e os três clientes; as jornadas E2E vêm em um PR por jornada, depois da publicação em dev. Log: `logs/2026-12-13-51-e2e-caixa-preta-e-login-de-teste.md`.
+
 ## Decisões vigentes do responsável
 
 | Tema | Decisão | Desde |

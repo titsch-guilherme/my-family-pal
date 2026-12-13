@@ -2,6 +2,8 @@
 
 Fluxos [Maestro](https://docs.maestro.dev/) que percorrem os apps Android e iOS de verdade (variante `mock`, `com.myfamilypal.app.mock`, com os adaptadores simulados; ADR-0051) e geram as capturas e os vídeos da [auditoria de desenvolvimento](../../06-qualidade/auditorias-de-desenvolvimento/README.md) ([ADR-0044](../../03-arquitetura/01-sistema/02-decisoes-adr/0044-gate-de-auditoria-e-evidencias-moveis-automatizadas.md)). Rodam **só localmente** (emulador e simulador, como os instrumentados; ADR-0036).
 
+> **Em transição (ADR-0066).** E2E passa a ser caixa preta: app `dev` (`com.myfamilypal.app.dev`), API e Cognito de dev, sem variante `mock`, sem argumento `mfp.*` e sem adaptador simulado. Cada jornada parte de uma conta vazia criada no pré-voo por `CMD-CreateTestAccount`, entra pelo login de e-mail e senha de conta de teste e apaga as contas que criou. A estrutura nova é `flows/<modulo>/NN-<jornada>.yaml`, `subflows/` e `scripts/` (pré-voo, limpeza e `check-black-box.mjs`). Os fluxos descritos abaixo ainda rodam na variante `mock` e são substituídos módulo a módulo, um PR por jornada; até lá valem só como captura de execução, não como E2E. Não crie fluxo novo na variante `mock`. O par desta pasta no web é `codigo/e2e-web` (Playwright). Regras: [estratégia de testes §2.7](../../06-qualidade/estrategia-de-testes/README.md).
+
 ## Estrutura
 
 ```

@@ -3,6 +3,7 @@
 import { createPreSignUpHandler, createPreTokenHandler, type AllowlistSource } from '../adapters/inbound/cognito/triggers.ts';
 import { loadConfig } from './config.ts';
 import { createContainer } from './container.ts';
+import { testAccountGate } from './test-account-gate.ts';
 
 const CACHE_MS = 60_000;
 
@@ -26,7 +27,8 @@ const ssmAllowlist = (name: string | undefined): AllowlistSource => {
 };
 
 const allowlist = ssmAllowlist(process.env.ALLOWLIST_PARAMETER);
+const testAccounts = testAccountGate(process.env);
 const container = await createContainer(loadConfig(process.env));
 
-export const preSignUp = createPreSignUpHandler(allowlist);
-export const preTokenGeneration = createPreTokenHandler(container.views, allowlist);
+export const preSignUp = createPreSignUpHandler(allowlist, testAccounts);
+export const preTokenGeneration = createPreTokenHandler(container.views, allowlist, testAccounts);

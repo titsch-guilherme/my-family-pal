@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/queries/GetFeatureFlags.v1.json",
+  "title": "GetFeatureFlags",
+  "description": "Flags do catálogo marcadas para clientes, avaliadas no servidor a partir do AWS AppConfig (ADR-0013). Rota definitiva do `/api/flags` provisório.",
+  "x-contract": {
+    "id": "QRY-GetFeatureFlags",
+    "service": "family",
+    "route": "GET /api/family/v1/queries/GetFeatureFlags",
+    "authorization": "público (sem login); só devolve flags com exposeToClients no catálogo",
+    "requirements": [
+      "RF-IDF-TESTE-002"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "flags": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          },
+          "description": "Chave do catálogo (codigo/contratos/flags/flags.json) -> valor avaliado. Falha de leitura devolve o valor padrão de cada flag."
+        }
+      },
+      "required": [
+        "flags"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

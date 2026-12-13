@@ -15,6 +15,8 @@ export const prod: EnvConfig = {
     // Google OAuth Web client `mfp-prod-cognito` of the project `my-family-pal` (public id; created 2026-12-13).
     googleClientId: '540724368760-fncnndl45nk8ps4omh60a7f8guiqfhfd.apps.googleusercontent.com',
     googleClientSecretName: 'mfp/prod/identity/google-client-secret',
+    // Never in prod: `validate` fails the synth if this is turned on (ADR-0066).
+    testAccounts: false,
     callbacks: {
       web: [`${origin}/app/auth/callback`],
       android: [`${origin}/app/auth/callback/android`, 'com.myfamilypal.app:/oauth2redirect'],

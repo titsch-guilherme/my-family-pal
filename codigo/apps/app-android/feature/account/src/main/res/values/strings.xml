@@ -15,6 +15,11 @@
     <string name="intro_expired">Your session ended. Sign in again.</string>
     <string name="intro_restricted_title">Restricted environment</string>
     <string name="intro_restricted_body">This account wasn\'t invited to the development environment.</string>
+    <string name="intro_test_email">E-mail</string>
+    <string name="intro_test_password">Password</string>
+    <string name="intro_test_sign_in">Sign in with e-mail</string>
+    <string name="intro_test_sign_in_failed">Incorrect e-mail or password.</string>
+    <string name="intro_test_only">Test accounts only in this environment.</string>
 
     <string name="start_loading">Opening your account</string>
     <string name="start_error">Couldn\'t open your account</string>

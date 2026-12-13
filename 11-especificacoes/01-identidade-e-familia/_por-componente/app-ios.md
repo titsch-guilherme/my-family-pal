@@ -79,9 +79,11 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 37 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/app-ios.md) | implementada | pronta |  |
 | 38 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/app-ios.md) | implementada | pronta |  |
 | 39 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/app-ios.md) | implementada | pronta |  |
-| 40 | RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | [spec](../sobre-o-app/RF-IDF-SOBRE-001/app-ios.md) | a fazer | pronta |  |
-| 41 | RF-IDF-SOBRE-002 | Tela Sobre o app | [spec](../sobre-o-app/RF-IDF-SOBRE-002/app-ios.md) | a fazer | pronta |  |
-| 42 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/app-ios.md) | a fazer | pronta |  |
-| 43 | RF-IDF-SOBRE-004 | Licenças de código aberto | [spec](../sobre-o-app/RF-IDF-SOBRE-004/app-ios.md) | a fazer | pronta |  |
-| 44 | RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | [spec](../sobre-o-app/RF-IDF-SOBRE-005/app-ios.md) | a fazer | pronta |  |
-| 45 | RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | [spec](../sobre-o-app/RF-IDF-SOBRE-006/app-ios.md) | a fazer | pronta |  |
+| 40 | RF-IDF-TESTE-002 | Entrar com e-mail e senha na build de dev | [spec](../login-de-teste/RF-IDF-TESTE-002/app-ios.md) | a fazer | bloqueada |  |
+| 41 | RF-IDF-TESTE-003 | Recusa no servidor fora de dev ou com o toggle desligado | [spec](../login-de-teste/RF-IDF-TESTE-003/app-ios.md) | a fazer | bloqueada |  |
+| 42 | RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | [spec](../sobre-o-app/RF-IDF-SOBRE-001/app-ios.md) | a fazer | pronta |  |
+| 43 | RF-IDF-SOBRE-002 | Tela Sobre o app | [spec](../sobre-o-app/RF-IDF-SOBRE-002/app-ios.md) | a fazer | pronta |  |
+| 44 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/app-ios.md) | a fazer | pronta |  |
+| 45 | RF-IDF-SOBRE-004 | Licenças de código aberto | [spec](../sobre-o-app/RF-IDF-SOBRE-004/app-ios.md) | a fazer | pronta |  |
+| 46 | RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | [spec](../sobre-o-app/RF-IDF-SOBRE-005/app-ios.md) | a fazer | pronta |  |
+| 47 | RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | [spec](../sobre-o-app/RF-IDF-SOBRE-006/app-ios.md) | a fazer | pronta |  |

@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 01-identidade-e-familia`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**164 specs** em 50 RFs, **164 prontas** para implementar (11 a atualizar, 19 a fazer, 134 implementada).
+**174 specs** em 54 RFs, **164 prontas** para implementar (11 a atualizar, 29 a fazer, 134 implementada).
 
 **Filas por componente:** [`servico-identidade-familia`](_por-componente/servico-identidade-familia.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · [`landing-page`](_por-componente/landing-page.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -62,6 +62,10 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-IDF-CONVITE-013](convites/RF-IDF-CONVITE-013/README.md) | Convidado já é membro de outra família | [OK](convites/RF-IDF-CONVITE-013/servico-identidade-familia.md) | [OK](convites/RF-IDF-CONVITE-013/app-android.md) | [OK](convites/RF-IDF-CONVITE-013/app-ios.md) | [OK](convites/RF-IDF-CONVITE-013/web-app.md) |  |
 | [RF-IDF-CONVITE-014](convites/RF-IDF-CONVITE-014/README.md) | Convite de vínculo de conta Google a perfil de dependente | [OK](convites/RF-IDF-CONVITE-014/servico-identidade-familia.md) | [OK](convites/RF-IDF-CONVITE-014/app-android.md) | [OK](convites/RF-IDF-CONVITE-014/app-ios.md) |  |  |
 | [RF-IDF-CONVITE-015](convites/RF-IDF-CONVITE-015/README.md) | Compartilhar convite no web-app |  |  |  | [OK](convites/RF-IDF-CONVITE-015/web-app.md) |  |
+| [RF-IDF-TESTE-001](login-de-teste/RF-IDF-TESTE-001/README.md) | Criar conta de teste por API | [AF ⛔](login-de-teste/RF-IDF-TESTE-001/servico-identidade-familia.md) |  |  |  |  |
+| [RF-IDF-TESTE-002](login-de-teste/RF-IDF-TESTE-002/README.md) | Entrar com e-mail e senha na build de dev | [AF ⛔](login-de-teste/RF-IDF-TESTE-002/servico-identidade-familia.md) | [AF ⛔](login-de-teste/RF-IDF-TESTE-002/app-android.md) | [AF ⛔](login-de-teste/RF-IDF-TESTE-002/app-ios.md) | [AF ⛔](login-de-teste/RF-IDF-TESTE-002/web-app.md) |  |
+| [RF-IDF-TESTE-003](login-de-teste/RF-IDF-TESTE-003/README.md) | Recusa no servidor fora de dev ou com o toggle desligado | [AF ⛔](login-de-teste/RF-IDF-TESTE-003/servico-identidade-familia.md) | [AF ⛔](login-de-teste/RF-IDF-TESTE-003/app-android.md) | [AF ⛔](login-de-teste/RF-IDF-TESTE-003/app-ios.md) | [AF ⛔](login-de-teste/RF-IDF-TESTE-003/web-app.md) |  |
+| [RF-IDF-TESTE-004](login-de-teste/RF-IDF-TESTE-004/README.md) | Apagar contas de teste | [AF ⛔](login-de-teste/RF-IDF-TESTE-004/servico-identidade-familia.md) |  |  |  |  |
 | [RF-IDF-SOBRE-001](sobre-o-app/RF-IDF-SOBRE-001/README.md) | Link "Sobre o app" na tela Família |  | [AF](sobre-o-app/RF-IDF-SOBRE-001/app-android.md) | [AF](sobre-o-app/RF-IDF-SOBRE-001/app-ios.md) | [AF](sobre-o-app/RF-IDF-SOBRE-001/web-app.md) |  |
 | [RF-IDF-SOBRE-002](sobre-o-app/RF-IDF-SOBRE-002/README.md) | Tela Sobre o app |  | [AF](sobre-o-app/RF-IDF-SOBRE-002/app-android.md) | [AF](sobre-o-app/RF-IDF-SOBRE-002/app-ios.md) | [AF](sobre-o-app/RF-IDF-SOBRE-002/web-app.md) |  |
 | [RF-IDF-SOBRE-003](sobre-o-app/RF-IDF-SOBRE-003/README.md) | Termos de Uso e Política de Privacidade a partir do app | [AF](sobre-o-app/RF-IDF-SOBRE-003/servico-identidade-familia.md) | [AF](sobre-o-app/RF-IDF-SOBRE-003/app-android.md) | [AF](sobre-o-app/RF-IDF-SOBRE-003/app-ios.md) | [AF](sobre-o-app/RF-IDF-SOBRE-003/web-app.md) |  |

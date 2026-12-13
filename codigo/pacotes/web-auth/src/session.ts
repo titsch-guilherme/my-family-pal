@@ -42,6 +42,12 @@ export interface SessionProvider {
   /** Completes the login from the callback URL (`/app/auth/callback?code&state`). */
   handleRedirectCallback(url: string): Promise<{ readonly returnTo: string }>;
   signOut(): Promise<void>;
+  /**
+   * E-mail and password sign-in of E2E test accounts (ADR-0066, RF-IDF-TESTE-002). Only some adapters have it, and
+   * the server only accepts it where the environment allows (never in prod). Rejects with `AuthError`
+   * `invalid-credentials` for any refusal, without saying which part was wrong.
+   */
+  signInWithPassword?(email: string, password: string): Promise<void>;
 }
 
 export const ANONYMOUS: SessionSnapshot = Object.freeze({ status: 'anonymous', session: null });

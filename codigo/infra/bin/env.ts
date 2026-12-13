@@ -12,6 +12,7 @@ import { ApiStack } from '../lib/api-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { DnsStack } from '../lib/dns-stack.ts';
 import { EdgeStack } from '../lib/edge-stack.ts';
+import { FlagsStack } from '../lib/flags-stack.ts';
 import { IdentityStack } from '../lib/identity-stack.ts';
 import { MessagingStack } from '../lib/messaging-stack.ts';
 import { MonitoringStack } from '../lib/monitoring-stack.ts';
@@ -68,8 +69,10 @@ const observability = stack('observability', 'observability', 'platform', 'inter
 const svcData = stack('svc-identidade-familia-data', 'data', 'servico-identidade-familia', 'personal', (id) =>
   new IdentidadeFamiliaDataStack(app, id, config, data.key, { env }),
 );
+// Operational feature flags (ADR-0013): AWS AppConfig, with the values of `codigo/contratos/flags/flags.json`.
+const flags = stack('flags', 'service', 'platform', 'internal', (id) => new FlagsStack(app, id, config, { env }));
 const identity = stack('identity', 'identity', 'platform', 'personal', (id) =>
-  new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable }),
+  new IdentityStack(app, id, config, { env, key: data.key, readTable: svcData.readTable, writeTable: svcData.writeTable, flags }),
 );
 const api = stack('api', 'api', 'platform', 'internal', (id) =>
   new ApiStack(app, id, config, { env, userPool: identity.userPool, clients: Object.values(identity.clients) }),
@@ -85,6 +88,8 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     authorizer: api.authorizer,
     version,
     alarms: observability.alarms,
+    flags,
+    userPool: identity.userPool,
   }),
 );
 const saudeData = stack('svc-saude-data', 'data', 'servico-saude', 'sensitive-health', (id) =>

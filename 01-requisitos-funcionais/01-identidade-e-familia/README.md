@@ -20,7 +20,7 @@ Permitir que uma pessoa entre no app com a conta Google em poucos toques, monte 
 
 | Entra | Não entra (nesta fase) |
 |---|---|
-| Splash padrão do sistema, tela de introdução e login com conta Google | Login com e-mail/senha ou outros provedores (backlog: criar usuário com e-mail e senha, vincular Google a usuário existente, criar senha para usuário Google; Diretriz 4.8 da App Store, PQ-059) |
+| Splash padrão do sistema, tela de introdução e login com conta Google | Login com e-mail/senha ou outros provedores (backlog: criar usuário com e-mail e senha, vincular Google a usuário existente, criar senha para usuário Google; Diretriz 4.8 da App Store, PQ-059). A entrada por e-mail e senha da capacidade `login-de-teste` é só para contas de teste em dev e não é esse item |
 | Criação da primeira família | Participar de mais de uma família ao mesmo tempo (decidido em 2026-12-07, PQ-023) |
 | Convite de adulto por link, compartilhado pela folha nativa do sistema | Envio de e-mail, SMS ou WhatsApp pelo próprio app (o usuário escolhe o canal no sistema) |
 | Aceite do convite (válido, indisponível, já membro, membro de outra família) | Recusa explícita de convite (decidido em 2026-12-08, PQ-034) |
@@ -52,6 +52,7 @@ Tecnologia (Amazon Cognito com Google como provedor federado, App Links/Universa
 | [gestao-de-familia](capacidades/gestao-de-familia/README.md) | Primeira família, tela Família, nome, papéis, remoção, saída | `RF-IDF-FAMILIA-001` a `RF-IDF-FAMILIA-008` |
 | [cadastro-de-membros](capacidades/cadastro-de-membros/README.md) | Modelo do membro, dependente, vínculo de conta, perfil, matriz de permissões | `RF-IDF-MEMBRO-001` a `RF-IDF-MEMBRO-010` |
 | [sobre-o-app](capacidades/sobre-o-app/README.md) | Link "Sobre o app" na tela Família: perguntas frequentes, Termos de Uso e Política de Privacidade, licenças de código aberto e atribuições de dados, versão do app | `RF-IDF-SOBRE-001` a `RF-IDF-SOBRE-006` (propostos em 2026-12-13) |
+| [login-de-teste](capacidades/login-de-teste/README.md) | Só em dev, atrás de toggle: conta de teste criada por API, entrada por e-mail e senha para os testes E2E, recusa no servidor e limpeza (ADR-0066) | `RF-IDF-TESTE-001` a `RF-IDF-TESTE-004` (propostos em 2026-12-13) |
 
 ## Estados e termos do módulo
 

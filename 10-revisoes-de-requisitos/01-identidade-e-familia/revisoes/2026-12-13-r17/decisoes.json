@@ -1,0 +1,75 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-13-r17",
+  "gerado_em": "2026-12-13T16:04:50",
+  "exportado_em": "2026-12-13T21:47:16.611Z",
+  "revisor": "",
+  "comentario_geral": "",
+  "itens": {
+    "MOD:01-identidade-e-familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "66c94ee415b0ba9e",
+      "tipo": "MOD",
+      "id": "MOD-IDF",
+      "titulo": "01-identidade-e-familia"
+    },
+    "CAP:login-de-teste": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "81a686e60938e227",
+      "tipo": "CAP",
+      "id": "CAP-IDF-TESTE",
+      "titulo": "login-de-teste"
+    },
+    "RF:RF-IDF-TESTE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cbd229a92a18fcc6",
+      "tipo": "RF",
+      "id": "RF-IDF-TESTE-001",
+      "titulo": "Criar conta de teste por API"
+    },
+    "RF:RF-IDF-TESTE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "45dddffb1fcfb605",
+      "tipo": "RF",
+      "id": "RF-IDF-TESTE-002",
+      "titulo": "Entrar com e-mail e senha na build de dev"
+    },
+    "RF:RF-IDF-TESTE-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c9b276d47fd7b459",
+      "tipo": "RF",
+      "id": "RF-IDF-TESTE-003",
+      "titulo": "Recusa no servidor fora de dev ou com o toggle desligado"
+    },
+    "RF:RF-IDF-TESTE-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5e379d3a4852e6e0",
+      "tipo": "RF",
+      "id": "RF-IDF-TESTE-004",
+      "titulo": "Apagar contas de teste"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b06f0b4da5aaa12d",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ADR:ADR-0066": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5f56e99113fd306d",
+      "tipo": "ADR",
+      "id": "ADR-0066",
+      "titulo": "E2E caixa preta contra o ambiente real e login de teste por e-mail e senha"
+    }
+  }
+}
