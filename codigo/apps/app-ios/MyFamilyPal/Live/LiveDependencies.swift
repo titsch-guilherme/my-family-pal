@@ -18,7 +18,8 @@ import MFPNavigation
 /// dos atalhos até o serviço deles existir. Este target não liga nenhum produto `*Fakes`.
 extension AppDependencies {
     /// Destinos com serviço implementado. Um módulo novo entra aqui quando o serviço dele chegar a dev.
-    static let liveDestinations: [MFPNavigation.Tab] = [.home, .health, .family]
+    /// Health stays out until the servico-saude stack is deployed in dev (DEC-121); its HTTP adapters are already wired.
+    static let liveDestinations: [MFPNavigation.Tab] = [.home, .family]
 
     static func variant(bundle: Bundle = .main) -> AppDependencies {
         // Firebase do ambiente (Crashlytics; ADR-0012, ADR-0057). O plist vem de Firebase/<Dev|Prod> no build.

@@ -112,11 +112,13 @@ object LiveModule {
      * Só o que está implementado de ponta a ponta (decisão 6 do ADR-0051 e pedido do responsável em 2026-12-13): o
      * Início, base da navegação, e Família (com conta e perfil). Alimentação e Assistente entram quando o serviço
      * e o adaptador HTTP de cada um existirem.
-     * Health joins with module 03 (phase 2 of ADR-0051): the health service and its HTTP adapters exist.
+     * Health (module 03) has its HTTP adapters wired above, but stays hidden until the servico-saude stack is deployed
+     * in dev (DEC-121): every merge that touches this app ships a dev build to the testers. Add MfpDestination.Health
+     * back here, and in VariantWiringTest, once that stack is live.
      */
     @Provides
     fun provideAvailableDestinations(): AvailableDestinations =
-        AvailableDestinations(setOf(MfpDestination.Home, MfpDestination.Health, MfpDestination.Family))
+        AvailableDestinations(setOf(MfpDestination.Home, MfpDestination.Family))
 }
 
 private object NoDayHighlights : DayHighlightRepository {
