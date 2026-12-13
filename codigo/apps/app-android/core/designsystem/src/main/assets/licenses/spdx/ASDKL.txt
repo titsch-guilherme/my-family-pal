@@ -1,0 +1,5 @@
+Android Software Development Kit License
+
+This component is distributed by Google under the Android Software Development Kit License Agreement. The agreement is published by Google and is not distributed as a separate text file with the component:
+
+https://developer.android.com/studio/terms.html

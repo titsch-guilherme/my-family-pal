@@ -86,6 +86,7 @@ internal fun CollectEffects(effects: Flow<FamilyEffect>, snackbar: SnackbarHostS
         Message.DependentRemoved to R.string.dependent_removed,
         Message.InviteCancelled to R.string.pending_cancelled,
         Message.OfflineAction to R.string.data_offline_action,
+        Message.AboutOffline to R.string.about_offline,
     ).mapValues { stringResource(it.value, messageArg()) }
     val chooser = stringResource(R.string.share_chooser)
     LaunchedEffect(effects) {
