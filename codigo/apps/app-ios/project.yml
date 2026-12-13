@@ -2,6 +2,11 @@
 # (scripts/generate-project.sh) e não são versionados. Ver README.md, seção "Projeto Xcode".
 name: MyFamilyPal
 
+# Local signing with a free Apple ID: only when MFP_DEVELOPMENT_TEAM is set (DEC-200).
+include:
+  - path: project.personal-team.yml
+    enable: ${MFP_PERSONAL_TEAM}
+
 options:
   bundleIdPrefix: com.myfamilypal
   deploymentTarget:
