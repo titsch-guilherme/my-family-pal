@@ -24,10 +24,10 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | Button | [Button/app-android.md](../../00-design-system/Button/app-android.md) | em implementação | pronta |
 | IconButton | [IconButton/app-android.md](../../00-design-system/IconButton/app-android.md) | em implementação | pronta |
 | ListItem | [ListItem/app-android.md](../../00-design-system/ListItem/app-android.md) | em implementação | pronta |
-| NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | a atualizar | pronta |
 | ProgressBar | [ProgressBar/app-android.md](../../00-design-system/ProgressBar/app-android.md) | em implementação | pronta |
 | SegmentedControl | [SegmentedControl/app-android.md](../../00-design-system/SegmentedControl/app-android.md) | a fazer | pronta |
-| Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | em implementação | pronta |
+| Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | em implementação | pronta |
 | TabBar | [TabBar/app-android.md](../../00-design-system/TabBar/app-android.md) | em implementação | pronta |
 | TopBar | [TopBar/app-android.md](../../00-design-system/TopBar/app-android.md) | em implementação | pronta |
@@ -36,18 +36,18 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | [spec](../dados-e-conexao/RF-APP-DADOS-001/app-android.md) | implementada | pronta |  |
-| 2 | RF-APP-DADOS-002 | Puxar para atualizar | [spec](../dados-e-conexao/RF-APP-DADOS-002/app-android.md) | implementada | pronta |  |
-| 3 | RF-APP-DADOS-003 | Sem conexão: a tela continua legível | [spec](../dados-e-conexao/RF-APP-DADOS-003/app-android.md) | implementada | pronta |  |
-| 4 | RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | [spec](../dados-e-conexao/RF-APP-DADOS-004/app-android.md) | implementada | pronta |  |
+| 1 | RF-APP-DADOS-001 | Abrir com o que está guardado e atualizar sozinho | [spec](../dados-e-conexao/RF-APP-DADOS-001/app-android.md) | a atualizar | pronta |  |
+| 2 | RF-APP-DADOS-002 | Puxar para atualizar | [spec](../dados-e-conexao/RF-APP-DADOS-002/app-android.md) | a atualizar | pronta |  |
+| 3 | RF-APP-DADOS-003 | Sem conexão: a tela continua legível | [spec](../dados-e-conexao/RF-APP-DADOS-003/app-android.md) | a atualizar | pronta |  |
+| 4 | RF-APP-DADOS-004 | Sem conexão: ações da família ficam indisponíveis | [spec](../dados-e-conexao/RF-APP-DADOS-004/app-android.md) | a atualizar | pronta |  |
 | 5 | RF-APP-DADOS-005 | Preferências e trabalho em andamento sem conexão | [spec](../dados-e-conexao/RF-APP-DADOS-005/app-android.md) | a fazer | bloqueada |  |
-| 6 | RF-APP-NAV-001 | Destinos principais e ordem padrão | [spec](../navegacao-principal/RF-APP-NAV-001/app-android.md) | implementada | pronta |  |
-| 7 | RF-APP-NAV-002 | Forma da navegação pela largura da janela | [spec](../navegacao-principal/RF-APP-NAV-002/app-android.md) | implementada | pronta |  |
-| 8 | RF-APP-NAV-003 | Trocar de destino sem perder o lugar | [spec](../navegacao-principal/RF-APP-NAV-003/app-android.md) | implementada | pronta |  |
-| 9 | RF-APP-NAV-004 | Destino atual visível e anunciado | [spec](../navegacao-principal/RF-APP-NAV-004/app-android.md) | implementada | pronta |  |
-| 10 | RF-APP-NAV-005 | Onde a navegação aparece e onde some | [spec](../navegacao-principal/RF-APP-NAV-005/app-android.md) | implementada | pronta |  |
-| 11 | RF-APP-NAV-006 | Selo de atenção num destino | [spec](../navegacao-principal/RF-APP-NAV-006/app-android.md) | implementada | pronta |  |
-| 12 | RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | [spec](../navegacao-principal/RF-APP-NAV-007/app-android.md) | implementada | pronta |  |
-| 13 | RF-APP-NAV-008 | Mesma navegação para o dependente | [spec](../navegacao-principal/RF-APP-NAV-008/app-android.md) | implementada | pronta |  |
-| 14 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | [spec](../navegacao-principal/RF-APP-NAV-009/app-android.md) | implementada | pronta |  |
-| 15 | RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | [spec](../navegacao-principal/RF-APP-NAV-010/app-android.md) | implementada | pronta |  |
+| 6 | RF-APP-NAV-001 | Destinos principais e ordem padrão | [spec](../navegacao-principal/RF-APP-NAV-001/app-android.md) | a atualizar | pronta |  |
+| 7 | RF-APP-NAV-002 | Forma da navegação pela largura da janela | [spec](../navegacao-principal/RF-APP-NAV-002/app-android.md) | a atualizar | pronta |  |
+| 8 | RF-APP-NAV-003 | Trocar de destino sem perder o lugar | [spec](../navegacao-principal/RF-APP-NAV-003/app-android.md) | a atualizar | pronta |  |
+| 9 | RF-APP-NAV-004 | Destino atual visível e anunciado | [spec](../navegacao-principal/RF-APP-NAV-004/app-android.md) | a atualizar | pronta |  |
+| 10 | RF-APP-NAV-005 | Onde a navegação aparece e onde some | [spec](../navegacao-principal/RF-APP-NAV-005/app-android.md) | a atualizar | pronta |  |
+| 11 | RF-APP-NAV-006 | Selo de atenção num destino | [spec](../navegacao-principal/RF-APP-NAV-006/app-android.md) | a atualizar | pronta |  |
+| 12 | RF-APP-NAV-007 | Seções dentro de um destino, com voltar entre seções | [spec](../navegacao-principal/RF-APP-NAV-007/app-android.md) | a atualizar | pronta |  |
+| 13 | RF-APP-NAV-008 | Mesma navegação para o dependente | [spec](../navegacao-principal/RF-APP-NAV-008/app-android.md) | a atualizar | pronta |  |
+| 14 | RF-APP-NAV-009 | Endereços no navegador e "voltar" | [spec](../navegacao-principal/RF-APP-NAV-009/app-android.md) | a atualizar | pronta |  |
+| 15 | RF-APP-NAV-010 | Ordem dos destinos configurável e item "Mais" | [spec](../navegacao-principal/RF-APP-NAV-010/app-android.md) | a atualizar | pronta |  |

@@ -71,8 +71,14 @@ final class AppDependencies {
         foods = FoodsModule()
         recipes = RecipesModule()
         menu = MenuModule()
-        workouts = WorkoutsModule()
-        goals = GoalsModule()
+        // Simulados: o relógio do protótipo (8/12/2026 8:14), para as telas baterem com os dados de exemplo.
+        if useFakes {
+            let clock = FakeWorkoutsGateway.prototypeClock()
+            workouts = WorkoutsModule.fake(alerts: WorkoutsModule.systemRestAlerts(now: clock), now: clock)
+        } else {
+            workouts = WorkoutsModule(client: apiClient, alerts: WorkoutsModule.systemRestAlerts())
+        }
+        goals = useFakes ? .fake() : .live(client: apiClient)
         assistant = AssistantModule()
     }
 

@@ -1,0 +1,513 @@
+import Foundation
+import Observation
+
+// Estado de tela (UDF) de Objetivos, Medidas/Progresso e Avaliação corporal. Os modelos não têm texto: a tela
+// monta as frases do catálogo (`T`) a partir dos eventos e dos erros.
+
+public enum Load<Value: Equatable & Sendable>: Equatable, Sendable {
+    case loading
+    case ready(Value)
+    case failed(GoalsError)
+
+    public var value: Value? { if case .ready(let v) = self { v } else { nil } }
+}
+
+/// Aviso rápido depois de uma ação (snackbar).
+public enum GoalsFlashEvent: Equatable, Sendable {
+    case goalCreated(String)
+    case goalUpdated
+    case goalCompleted(String)
+    case goalArchived(String)
+    case goalReactivated(String)
+    case goalDeleted(String)
+    /// Registro novo: a medida, a unidade e quanto falta para o primeiro objetivo que ele conta (nil sem objetivo).
+    case entryRecorded(MeasureKey, unit: String, remaining: Double?)
+    case entryUpdated
+    case entryDeleted
+    case assessmentDeleted
+}
+
+/// Estado compartilhado entre as telas do módulo: o membro escolhido e o aviso rápido.
+@Observable @MainActor
+public final class GoalsSession {
+    public var memberId: String?
+    public var flash: GoalsFlashEvent?
+    public init(memberId: String? = nil) { self.memberId = memberId }
+}
+
+private func asGoalsError(_ error: Error) -> GoalsError { error as? GoalsError ?? GoalsError(.network) }
+
+/// Base: carrega os dados do membro escolhido, ocupado, erro da última ação e a execução de um command.
+@Observable @MainActor
+public class GoalsActionModel {
+    public internal(set) var state: Load<MemberHealth> = .loading
+    public internal(set) var busy = false
+    public var actionError: GoalsError?
+    public let useCases: GoalsUseCases
+    public let session: GoalsSession
+
+    init(useCases: GoalsUseCases, session: GoalsSession) { self.useCases = useCases; self.session = session }
+
+    public var data: MemberHealth? { state.value }
+
+    public func refresh() async {
+        do {
+            let d = try await useCases.load(memberId: session.memberId)
+            session.memberId = d.member.memberId
+            state = .ready(d)
+            didLoad(d)
+        } catch {
+            if state.value == nil { state = .failed(asGoalsError(error)) }
+        }
+    }
+
+    func didLoad(_ data: MemberHealth) {}
+
+    public func select(member: String) async {
+        guard member != session.memberId else { return }
+        session.memberId = member
+        await refresh()
+    }
+
+    /// Roda o command; sucesso → recarrega e devolve o valor; falha → `actionError`.
+    func act<V>(_ block: (MemberHealth) async throws -> V) async -> V? {
+        guard !busy, let d = data else { return nil }
+        busy = true
+        actionError = nil
+        defer { busy = false }
+        do {
+            let value = try await block(d)
+            await refresh()
+            return value
+        } catch {
+            actionError = asGoalsError(error)
+            return nil
+        }
+    }
+}
+
+// MARK: - Objetivos
+
+/// Lista de objetivos do membro (RF-SAU-OBJETIVO-001, -003, -005, -006).
+@Observable @MainActor
+public final class GoalsListModel: GoalsActionModel {
+    public var status: GoalStatus = .active
+    /// Objetivo que atingiu o alvo e ainda não foi concluído: o app oferece concluir uma vez (RN-SAU-OBJETIVO-005).
+    public var reachedPrompt: Goal?
+    private var promptedGoals: Set<String> = []
+    /// Folha de ações do objetivo, exclusão em confirmação (e a caixa "Entendo...") e o aviso de saúde do dependente.
+    public var actionsFor: Goal?
+    public var deleting: Goal?
+    public var deleteAck = false
+    public var healthNotice = false
+
+    public override init(useCases: GoalsUseCases, session: GoalsSession) { super.init(useCases: useCases, session: session) }
+
+    public var goals: [Goal] { data?.goals(status) ?? [] }
+
+    override func didLoad(_ data: MemberHealth) {
+        if reachedPrompt == nil, let g = data.goals(.active).first(where: { $0.targetReached && !promptedGoals.contains($0.goalId) }) {
+            promptedGoals.insert(g.goalId)
+            reachedPrompt = g
+        }
+    }
+
+    /// Marca como oferecido sem abrir (as capturas e a lista que já mostrou o aviso).
+    public func skipReachedPrompt() {
+        if let g = reachedPrompt { promptedGoals.insert(g.goalId) }
+        reachedPrompt = nil
+    }
+
+    public func complete(_ goal: Goal) async -> Bool {
+        reachedPrompt = nil
+        let ok = await act { try await useCases.setStatus($0, goal, .completed) } != nil
+        if ok { session.flash = .goalCompleted(goal.title) }
+        return ok
+    }
+
+    public func archive(_ goal: Goal) async -> Bool {
+        let ok = await act { try await useCases.setStatus($0, goal, .archived) } != nil
+        if ok { session.flash = .goalArchived(goal.title) }
+        return ok
+    }
+
+    public func reactivate(_ goal: Goal) async -> Bool {
+        let ok = await act { try await useCases.setStatus($0, goal, .active) } != nil
+        if ok { session.flash = .goalReactivated(goal.title); status = .active }
+        return ok
+    }
+
+    public func delete(_ goal: Goal) async -> Bool {
+        let ok = await act { try await useCases.deleteGoal($0, goal) } != nil
+        if ok { session.flash = .goalDeleted(goal.title) }
+        return ok
+    }
+}
+
+/// Criar (3 passos) e editar objetivo (RF-SAU-OBJETIVO-002, -004, -007).
+@Observable @MainActor
+public final class GoalFormModel: GoalsActionModel {
+    public enum Step: Int, Sendable, CaseIterable { case type = 1, measure, values }
+
+    public let editing: Goal?
+    /// Objetivo criado (o `aggregateId` de CMD-CreateGoal, DEC-050): a tela que pediu a criação o abre por ele.
+    public private(set) var createdGoalId: String?
+    public var step: Step = .type
+    public var type: GoalType?
+    public var measureId: String?
+    public var performanceName = ""
+    public var performanceUnit = ""
+    public var measureQuery = ""
+    public var showAllMeasures = false
+    public var initialText = ""
+    public var targetText = ""
+    public var deadline: Day?
+    public var title = ""
+    /// A pessoa mexeu no nome: o app para de sugerir.
+    public var titleEdited = false
+    /// Aviso de saúde do dependente já aceito nesta abertura.
+    public var healthNoticeAccepted = false
+
+    public init(useCases: GoalsUseCases, session: GoalsSession, editing: Goal? = nil) {
+        self.editing = editing
+        super.init(useCases: useCases, session: session)
+        if let g = editing {
+            type = g.type
+            measureId = g.measure.measureId
+            performanceName = g.measure.performanceName ?? ""
+            performanceUnit = g.unit
+            initialText = GoalsFormat.number(g.initialValue, minDecimals: g.measure.measureId == nil ? 0 : 1)
+            targetText = GoalsFormat.number(g.targetValue)
+            deadline = g.deadline
+            title = g.title
+            titleEdited = true
+            step = .values
+        }
+    }
+
+    public var catalog: MeasureCatalog { useCases.catalog }
+
+    /// Medida escolhida.
+    public var measure: MeasureKey? {
+        switch type {
+        case .bodyWeight: .bodyWeight
+        case .bodyMeasure: measureId.map(MeasureKey.catalog)
+        case .performance: GoalRules.normalize(performanceName).isEmpty ? nil : .performance(GoalRules.normalize(performanceName))
+        case nil: nil
+        }
+    }
+
+    public var unit: String {
+        switch type {
+        case .bodyWeight: "kg"
+        case .bodyMeasure: measureId.flatMap { catalog.measure($0)?.unit } ?? ""
+        case .performance: GoalRules.normalize(performanceUnit)
+        case nil: ""
+        }
+    }
+
+    /// Último registro da medida (para "Último registro: 90,5 cm em 3 dez" e para sugerir o valor de partida).
+    public func latest(_ key: MeasureKey) -> ProgressEntry? { data.flatMap { ProgressRules.current($0.history(of: key)) } }
+
+    /// Registros anteriores da medida que vão aparecer no histórico do objetivo novo (RN-SAU-PROGRESSO-008).
+    public var previousEntries: Int { measure.flatMap { m in data?.history(of: m).count } ?? 0 }
+
+    /// Medidas corporais que a busca mostra (o catálogo sem peso).
+    public var searchableMeasures: [Measure] {
+        let q = measureQuery.trimmingCharacters(in: .whitespaces).folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
+        return catalog.measures.filter { $0.active && $0.id != MeasureCatalog.bodyWeight }
+            .filter { q.isEmpty || $0.namePt.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil).contains(q) }
+    }
+
+    public var initialValue: Double? { GoalsFormat.parse(initialText) }
+    public var targetValue: Double? { GoalsFormat.parse(targetText) }
+
+    public var canContinue: Bool {
+        switch step {
+        case .type: type != nil
+        case .measure: measure != nil && (type != .performance || !unit.isEmpty)
+        case .values: valuesValid
+        }
+    }
+
+    public var targetEqualsInitial: Bool { initialValue != nil && initialValue == targetValue }
+
+    public var valuesValid: Bool {
+        GoalRules.isValidValue(initialValue) && GoalRules.isValidValue(targetValue) && !targetEqualsInitial
+            && !GoalRules.normalize(title).isEmpty && GoalRules.normalize(title).count <= GoalRules.titleMaxLength
+            && (deadline.map { d in data.map { d > $0.today } ?? true } ?? true)
+    }
+
+    public func next() {
+        guard canContinue, let s = Step(rawValue: step.rawValue + 1) else { return }
+        if s == .values, editing == nil, initialText.isEmpty, let m = measure, let l = latest(m) { initialText = GoalsFormat.number(l.value, minDecimals: m.measureId == nil ? 0 : 1) }
+        step = s
+    }
+
+    public func back() -> Bool {
+        guard editing == nil, let s = Step(rawValue: step.rawValue - 1) else { return false }
+        step = s
+        return true
+    }
+
+    /// Precisa do aviso de saúde antes de salvar (dependente, RF-SAU-OBJETIVO-007 C02).
+    public var needsHealthNotice: Bool { data?.member.kind == .dependent && !healthNoticeAccepted }
+
+    public func save() async -> Bool {
+        if let g = editing {
+            let change = GoalChange(targetValue: targetValue != g.targetValue ? targetValue : nil,
+                                    deadline: deadline != g.deadline ? .some(deadline) : nil,
+                                    title: GoalRules.normalize(title) != g.title ? title : nil)
+            let ok = await act { try await useCases.updateGoal($0, g, change) } != nil
+            if ok { session.flash = .goalUpdated }
+            return ok
+        }
+        guard let type, let measure else { return false }
+        let id = await act { d in
+            try await useCases.createGoal(d, GoalDraft(memberId: d.member.memberId, type: type, measure: measure, unit: unit,
+                                                      initialValue: initialValue, targetValue: targetValue, deadline: deadline, title: title))
+        }
+        if let id { createdGoalId = id; session.flash = .goalCreated(GoalRules.normalize(title)) }
+        return id != nil
+    }
+}
+
+// MARK: - Progresso e medidas
+
+/// Seção Medidas: o último valor de cada medida (RF-SAU-PROGRESSO-002).
+@Observable @MainActor
+public final class MeasuresModel: GoalsActionModel {
+    public override init(useCases: GoalsUseCases, session: GoalsSession) { super.init(useCases: useCases, session: session) }
+    public var summaries: [MeasureSummary] { data?.summaries(catalog: useCases.catalog) ?? [] }
+}
+
+/// Progresso de um objetivo ou de uma medida sem objetivo (RF-SAU-PROGRESSO-001 a -006).
+@Observable @MainActor
+public final class ProgressModel: GoalsActionModel {
+    public enum Subject: Equatable, Sendable { case goal(String), measure(MeasureKey) }
+
+    /// Registro novo ou em correção (folha).
+    public struct EntryForm: Equatable, Sendable {
+        public var entry: ProgressEntry?
+        public var valueText: String
+        public var date: Day
+        public var note: String
+    }
+
+    public let subject: Subject
+    public var period: ChartPeriod = .twoMonths
+    public var showTable = false
+    public var form: EntryForm?
+    /// "Agora não" na sugestão de criar objetivo (RF-SAU-PROGRESSO-005 C01).
+    public var suggestionDismissed = false
+    /// Ponto em foco no gráfico (dica com valor e data), registro em exclusão e a lista completa aberta.
+    public var focus: Int?
+    /// Folha de ações do objetivo de um dependente, aberta sobre o progresso.
+    public var actionsFor: Goal?
+    public var deleting: ProgressEntry?
+    public var showAllEntries = false
+
+    public init(useCases: GoalsUseCases, session: GoalsSession, subject: Subject) {
+        self.subject = subject
+        super.init(useCases: useCases, session: session)
+    }
+
+    public var goal: Goal? { if case .goal(let id) = subject { data?.goal(id) } else { nil } }
+    public var measure: MeasureKey? {
+        switch subject {
+        case .goal: goal?.measure
+        case .measure(let m): m
+        }
+    }
+    public var unit: String { goal?.unit ?? history.first?.unit ?? measure?.measureId.flatMap { useCases.catalog.measure($0)?.unit } ?? "" }
+
+    public var history: [ProgressEntry] {
+        guard let d = data else { return [] }
+        if let g = goal { return d.history(of: g) }
+        return measure.map { d.history(of: $0) } ?? []
+    }
+
+    public var listed: [ProgressEntry] { goal == nil ? Array(history.prefix(ProgressRules.recentInList + 1)) : ProgressRules.listed(history) }
+    public var chartPoints: [ProgressEntry] { data.map { ProgressRules.chartPoints(history, period: period, today: $0.today) } ?? [] }
+    public var current: ProgressEntry? { ProgressRules.current(history) }
+    public var initialEntry: ProgressEntry? { history.first { $0.isGoalInitial } }
+    /// Sem objetivo ativo da medida: sugere criar.
+    public var suggestsGoal: Bool { goal == nil && !suggestionDismissed && (measure.map { data?.activeGoals(for: $0).isEmpty ?? false } ?? false) }
+
+    public func openNew() {
+        guard let d = data else { return }
+        form = EntryForm(entry: nil, valueText: "", date: d.today, note: "")
+    }
+
+    public func openEdit(_ e: ProgressEntry) {
+        guard data?.canEditEntries == true else { return }
+        form = EntryForm(entry: e, valueText: GoalsFormat.number(e.value, minDecimals: e.measure.measureId == nil ? 0 : 1), date: e.date, note: e.note ?? "")
+    }
+
+    public var formValue: Double? { form.flatMap { GoalsFormat.parse($0.valueText) } }
+    /// Valor escrito e inválido (vazio não é erro ainda).
+    public var valueInvalid: Bool { guard let f = form, !f.valueText.isEmpty else { return false }; return !GoalRules.isValidValue(formValue) }
+    public var dateInFuture: Bool { guard let f = form, let d = data else { return false }; return f.date > d.today }
+    public var canSave: Bool { GoalRules.isValidValue(formValue) && !dateInFuture && (form?.note.count ?? 0) <= ProgressRules.noteMaxLength }
+
+    public func saveForm() async -> Bool {
+        guard let f = form, let measure else { return false }
+        if let e = f.entry {
+            let ok = await act { try await useCases.editEntry($0, e, value: formValue, date: f.date, note: f.note) } != nil
+            if ok { form = nil; session.flash = .entryUpdated }
+            return ok
+        }
+        let unit = self.unit
+        let result = await act { d in
+            try await useCases.record(d, EntryDraft(memberId: d.member.memberId, measure: measure, unit: unit, value: formValue, date: f.date, note: f.note))
+        }
+        guard let result else { return false }
+        form = nil
+        let remaining = result.goalIds.first.flatMap { id in data?.goal(id)?.remaining }
+        session.flash = .entryRecorded(measure, unit: unit, remaining: remaining)
+        return true
+    }
+
+    public func delete(_ e: ProgressEntry) async -> Bool {
+        let ok = await act { try await useCases.deleteEntry($0, e) } != nil
+        if ok { form = nil; session.flash = .entryDeleted }
+        return ok
+    }
+}
+
+// MARK: - Avaliação corporal
+
+/// Nova avaliação corporal (RF-SAU-PROGRESSO-007 e -008).
+@Observable @MainActor
+public final class AssessmentModel: GoalsActionModel {
+    public enum Step: Equatable, Sendable { case chooseProtocol, values, profile, result }
+    public static let free = "free"
+
+    public var step: Step = .chooseProtocol
+    /// Id do protocolo do catálogo ou `free`.
+    public var choice: String?
+    /// Medidas escolhidas na avaliação livre.
+    public var freeMeasures: [String] = []
+    public var texts: [String: String] = [:]
+    public var date: Day = Day(2000, 1, 1)
+    public var sex: Sex?
+    public var ageText = ""
+    public var showMore = false
+    public private(set) var saved: BodyAssessment?
+
+    public init(useCases: GoalsUseCases, session: GoalsSession, saved: BodyAssessment? = nil) {
+        self.saved = saved
+        super.init(useCases: useCases, session: session)
+        if saved != nil { step = .result }
+    }
+
+    override func didLoad(_ data: MemberHealth) { if date == Day(2000, 1, 1) { date = data.today } }
+
+    public var catalog: MeasureCatalog { useCases.catalog }
+
+    /// Protocolos oferecidos: 3 dobras do sexo do perfil (ou o masculino), 7 dobras e circunferências; dependente
+    /// não tem as de dobras com estimativa, mas pode registrar as medidas.
+    public var protocolId: String? {
+        guard let c = choice, c != Self.free else { return nil }
+        if c == MeasureCatalog.jp3Male || c == MeasureCatalog.jp3Female {
+            let s = data?.member.sex ?? sex ?? .male
+            return s == .female ? MeasureCatalog.jp3Female : MeasureCatalog.jp3Male
+        }
+        return c
+    }
+
+    public var measureIds: [String] {
+        if choice == Self.free { return freeMeasures }
+        return protocolId.flatMap { catalog.protocol($0)?.measures } ?? []
+    }
+
+    public var values: [String: Double] {
+        var out: [String: Double] = [:]
+        for id in measureIds { if let t = texts[id], let v = GoalsFormat.parse(t) { out[id] = v } }
+        return out
+    }
+
+    public var draft: AssessmentDraft {
+        AssessmentDraft(memberId: data?.member.memberId ?? "", protocolId: protocolId, date: date, values: values, sex: sex, ageYears: Int(ageText))
+    }
+
+    /// Problema de cada medida com texto (vazias não são erro até salvar).
+    public func issue(_ id: String) -> AssessmentIssue? {
+        guard let t = texts[id], !t.isEmpty else { return nil }
+        guard let v = GoalsFormat.parse(t), GoalRules.isValidValue(v) else { return .invalid(id) }
+        if let r = catalog.measure(id)?.range, !r.contains(v) { return .outOfRange(id, r) }
+        return nil
+    }
+
+    public var issues: [AssessmentIssue] { data.map { AssessmentRules.issues(draft, catalog: catalog, today: $0.today) } ?? [.empty] }
+    public var canSave: Bool { issues.isEmpty }
+    public var needsProfile: Bool { data.map { AssessmentRules.needsEstimateInputs(draft, member: $0.member) } ?? false }
+    public var profileValid: Bool { sex != nil && (Int(ageText).map { (18...120).contains($0) } ?? false) }
+
+    public func chooseProtocol() { if choice != nil { step = .values } }
+
+    /// Só faltam medidas do protocolo (RF-SAU-PROGRESSO-007 C04): dá para salvar o que foi preenchido como avaliação livre.
+    public var onlyMissing: Bool {
+        let i = issues
+        return !i.isEmpty && i.allSatisfy { if case .missing = $0 { true } else { false } }
+    }
+
+    /// Passa o que foi preenchido para uma avaliação livre (sem estimativa).
+    public func saveAsFree() {
+        freeMeasures = measureIds.filter { values[$0] != nil }
+        choice = Self.free
+    }
+
+    /// Salvar a partir das medidas: pede sexo e idade antes, se faltar.
+    public func proceed() -> Bool {
+        guard canSave else { return false }
+        if needsProfile { step = .profile; return false }
+        return true
+    }
+
+    public func save() async -> Bool {
+        let a = await act { try await useCases.recordAssessment($0, draft) }
+        if let a { saved = a; step = .result }
+        return a != nil
+    }
+
+    public func deleteSaved() async -> Bool {
+        guard let a = saved else { return false }
+        let ok = await act { try await useCases.deleteAssessment($0, a) } != nil
+        if ok { session.flash = .assessmentDeleted; saved = nil }
+        return ok
+    }
+
+    /// Registros da avaliação salva, na ordem salva.
+    public var savedEntries: [ProgressEntry] {
+        guard let a = saved, let d = data else { return [] }
+        let mine = d.entries.filter { $0.assessmentId == a.assessmentId }
+        guard !a.entryIds.isEmpty else { return mine.sorted { $0.createdAt < $1.createdAt } }
+        return a.entryIds.compactMap { id in mine.first { $0.entryId == id } }
+    }
+}
+
+// MARK: - Números
+
+/// Números no formato do app (pt-BR: vírgula decimal, ponto de milhar).
+public enum GoalsFormat {
+    /// "81,4", "2.000", "33,5". Até duas casas, sem zeros à direita além de uma casa quando a medida tem decimal.
+    public static func number(_ v: Double, minDecimals: Int = 0) -> String {
+        let f = NumberFormatter()
+        f.locale = Locale(identifier: "pt_BR")
+        f.numberStyle = .decimal
+        f.minimumFractionDigits = minDecimals
+        f.maximumFractionDigits = 2
+        return f.string(from: NSNumber(value: v)) ?? "\(v)"
+    }
+
+    /// Aceita vírgula ou ponto decimal; ponto seguido de 3 dígitos é milhar ("2.000").
+    public static func parse(_ text: String) -> Double? {
+        var t = text.trimmingCharacters(in: .whitespaces)
+        guard !t.isEmpty else { return nil }
+        if t.contains(",") { t = t.replacingOccurrences(of: ".", with: "").replacingOccurrences(of: ",", with: ".") }
+        else if let dot = t.lastIndex(of: "."), t.distance(from: dot, to: t.endIndex) == 4, t.filter({ $0 == "." }).count >= 1,
+                t.split(separator: ".").first.map({ !$0.hasPrefix("0") }) ?? false { t = t.replacingOccurrences(of: ".", with: "") }
+        return Double(t)
+    }
+}

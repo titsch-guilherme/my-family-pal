@@ -43,11 +43,17 @@
         "string",
         "null"
       ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Instante UTC (ISO 8601) em que o objetivo foi criado."
     }
   },
   "required": [
     "goalId",
     "memberId",
-    "type"
+    "type",
+    "createdAt"
   ]
 }

@@ -4,6 +4,34 @@ import SwiftUI
 
 // MARK: - Banner
 
+/// Linha flex do CSS (`display: flex`, `flex-shrink: 1`): cada item fica na largura ideal; sem espaço, todos encolhem
+/// na proporção da largura ideal e quebram linha (as ações do banner).
+struct MfpFlexRow: Layout {
+    var spacing: CGFloat
+    private func widths(_ proposal: ProposedViewSize, _ subviews: Subviews) -> [CGFloat] {
+        let ideal = subviews.map { $0.sizeThatFits(.unspecified).width }
+        let sum = ideal.reduce(0, +)
+        guard let width = proposal.width, sum > 0 else { return ideal }
+        let available = width - spacing * CGFloat(max(subviews.count - 1, 0))
+        guard sum > available else { return ideal }
+        // Como no CSS, nenhum item encolhe abaixo da palavra mais longa (min-content).
+        return zip(subviews, ideal).map { s, w in max(s.sizeThatFits(.init(width: 0, height: nil)).width, w - (sum - available) * w / sum) }
+    }
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let w = widths(proposal, subviews)
+        let h = zip(subviews, w).map { $0.sizeThatFits(.init(width: $1, height: nil)).height }.max() ?? 0
+        return CGSize(width: w.reduce(0, +) + spacing * CGFloat(max(subviews.count - 1, 0)), height: h)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX
+        for (s, w) in zip(subviews, widths(ProposedViewSize(width: bounds.width, height: nil), subviews)) {
+            let h = s.sizeThatFits(.init(width: w, height: nil)).height
+            s.place(at: CGPoint(x: x, y: bounds.midY - h / 2), proposal: .init(width: w, height: h))
+            x += w + spacing
+        }
+    }
+}
+
 /// Aviso dentro do conteúdo: ícone obrigatório, título opcional na cor do tom, corpo em `text-primary` quando há
 /// título, borda de 1 pt com 28 % da cor do tom, cantos de 16 pt, até duas ações e fechar opcional. Anunciado ao
 /// aparecer (o erro com prioridade alta).
@@ -49,7 +77,7 @@ public struct MfpBanner<Actions: View>: View {
             VStack(alignment: .leading, spacing: 2) {
                 if let title { Text(title).font(MfpFont.button).foregroundStyle(tone.foreground).mfpLineHeight(1.4, size: 15) }
                 Text(styledMessage).font(MfpFont.bodySm).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.5, size: 14)
-                if Actions.self != EmptyView.self { HStack(spacing: MfpSpace.s2) { actions }.padding(.top, 10) }
+                if Actions.self != EmptyView.self { MfpFlexRow(spacing: MfpSpace.s2) { actions }.padding(.top, 10) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
@@ -132,7 +160,8 @@ public struct MfpEmptyState<Actions: View>: View {
                 VStack(spacing: MfpSpace.s2) { actions }.frame(maxWidth: 320).padding(.top, MfpSpace.s2)
             }
         }
-        .frame(maxWidth: 400)
+        // .mfp-empty-state é border-box (max-width 400 com 24 de padding dos lados): o conteúdo vai até 352 pt.
+        .frame(maxWidth: inColumn ? 400 : 400 - 2 * MfpSpace.s6)
         .padding(.vertical, inColumn ? MfpSpace.s6 : MfpSpace.s8)
         .padding(.horizontal, inColumn ? 0 : MfpSpace.s6)
         .frame(maxWidth: .infinity)
@@ -204,10 +233,13 @@ public struct MfpField: View {
                 if let optionalLabel { Text(optionalLabel).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
             }
             .accessibilityHidden(true)
+            // Com unidade (`mfp-field--unit`): número alinhado ao fim, algarismos tabulares, unidade à direita.
             HStack(spacing: MfpSpace.s2) {
                 if let systemImage { Image(systemName: systemImage).foregroundStyle(MfpColor.textSecondary).accessibilityHidden(true) }
-                TextField("", text: $text, prompt: placeholder.map { Text($0) }, axis: kind == .longText ? .vertical : .horizontal)
+                TextField("", text: $text, prompt: placeholder.map { Text($0).foregroundStyle(MfpColor.textSecondary) }, axis: kind == .longText ? .vertical : .horizontal)
                     .lineLimit(kind == .longText ? 3...8 : 1...1)
+                    .multilineTextAlignment(unit == nil ? .leading : .trailing)
+                    .monospacedDigit()
                     .font(MfpFont.body)
                     .foregroundStyle(enabled ? MfpColor.textPrimary : MfpColor.textDisabled)
                     .focused($focused)
@@ -225,11 +257,19 @@ public struct MfpField: View {
                     .onSubmit { onSubmit?() }
                     .accessibilityLabel(unit.map { "\(label), \($0)" } ?? label)
                     .accessibilityHint(error ?? help ?? "")
-                if let unit { Text(unit).font(MfpFont.body).foregroundStyle(MfpColor.textSecondary).accessibilityHidden(true) }
+                    // mfp-field--unit: o número termina 56 pt dentro da borda de 1 (padding-right: 56).
+                    .padding(.trailing, unit == nil ? 0 : 43)
             }
             .padding(.horizontal, 14)
             .padding(.vertical, kind == .longText ? 12 : 0)
             .frame(minHeight: 48)
+            .overlay(alignment: .trailing) {
+                // mfp-field__unit: 500 16, a 14 pt da borda (right: 14px dentro da borda de 1).
+                if let unit {
+                    Text(unit).font(MfpFont.sans(16, .body, .medium)).foregroundStyle(MfpColor.textSecondary).padding(.trailing, 15)
+                        .accessibilityHidden(true)
+                }
+            }
             .background(readOnly || !enabled ? MfpColor.bgSubtle : MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
             .overlay { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(border, lineWidth: focused || error != nil ? 2 : 1) }
             if let error { MfpFieldMessage(error, error: true) }
@@ -330,8 +370,11 @@ public struct MfpDialog<Content: View>: View {
             }
             .padding(MfpSpace.s6)
             .frame(maxWidth: 560, alignment: .leading)
-            .background(MfpColor.bgSurfaceRaised, in: .rect(cornerRadius: MfpRadius.xl))
-            .shadow(color: .black.opacity(scheme == .dark ? 0.6 : 0.16), radius: 12, y: 8)
+            // A sombra vai só na superfície: no `VStack` inteiro ela desenharia sombra também nos cartões e botões de dentro.
+            .background {
+                RoundedRectangle(cornerRadius: MfpRadius.xl).fill(MfpColor.bgSurfaceRaised)
+                    .shadow(color: .black.opacity(scheme == .dark ? 0.6 : 0.16), radius: 12, y: 8)
+            }
             .padding(.horizontal, MfpSpace.s6)
             .accessibilityElement(children: .contain)
             .accessibilityAddTraits(.isModal)
@@ -512,23 +555,26 @@ struct MfpSnackbarView: View {
     let center: MfpSnackbarCenter
 
     var body: some View {
-        HStack(spacing: MfpSpace.s2) {
-            if message.error { Image(systemName: "exclamationmark.triangle.fill").accessibilityHidden(true) }
-            Text(message.text).font(MfpFont.bodySm).frame(maxWidth: .infinity, alignment: .leading)
+        // `.mfp-snackbar`: abraça o texto (até 560 pt); a que some sozinha não tem Fechar, só a de erro com ação, que fica
+        // até a pessoa agir.
+        HStack(spacing: MfpSpace.s3) {
+            if message.error { Image(systemName: "exclamationmark.triangle.fill").frame(width: 20, height: 20).accessibilityHidden(true) }
+            Text(message.text).font(MfpFont.bodySm).padding(.vertical, 6).fixedSize(horizontal: false, vertical: true)
             if let label = message.actionLabel {
                 Button(label) { center.performAction() }.font(MfpFont.button).foregroundStyle(MfpColor.actionInverse)
-                    .frame(minHeight: 44)
+                    .padding(.horizontal, MfpSpace.s3).frame(minHeight: 44)
             }
-            if message.error || message.actionLabel != nil {
+            if message.error && message.actionLabel != nil {
                 Button { center.dismiss() } label: { Image(systemName: "xmark") }
                     .frame(width: 44, height: 44).accessibilityLabel("Fechar")
             }
         }
         .foregroundStyle(MfpColor.textInverse)
-        .padding(.leading, MfpSpace.s4).padding(.trailing, MfpSpace.s1).padding(.vertical, 4)
+        .padding(.leading, MfpSpace.s4).padding(.trailing, 6).padding(.vertical, 6)
         .frame(minHeight: 48)
-        .frame(maxWidth: 560)
         .background(MfpColor.bgInverse, in: .rect(cornerRadius: MfpRadius.md))
+        .shadow(color: .black.opacity(0.12), radius: 6, y: 4)
+        .frame(maxWidth: 560)
         .padding(.horizontal, MfpSpace.s4)
         .padding(.bottom, MfpSpace.s3)
     }

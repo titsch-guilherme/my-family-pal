@@ -16,6 +16,7 @@ let package = Package(
         .library(name: "MFPDesignSystem", targets: ["MFPDesignSystem"]),
         .library(name: "MFPStorage", targets: ["MFPStorage"]),
         .library(name: "MFPTelemetry", targets: ["MFPTelemetry"]),
+        .library(name: "MFPNotifications", targets: ["MFPNotifications"]),
         .library(name: "MFPTesting", targets: ["MFPTesting"]),
     ],
     targets: [
@@ -29,6 +30,8 @@ let package = Package(
         .target(name: "MFPDesignSystem", resources: [.copy("Resources/Fonts")]),
         .target(name: "MFPStorage", dependencies: ["MFPCommon"]),
         .target(name: "MFPTelemetry"),
+        // Avisos locais (ADR-0039): fim do descanso do treino guiado.
+        .target(name: "MFPNotifications"),
         .target(name: "MFPTesting", dependencies: ["MFPCommon", "MFPAuth", "MFPNetworking", "MFPContracts"]),
         .testTarget(name: "MFPNetworkingTests", dependencies: ["MFPNetworking", "MFPTesting", "MFPContracts", "MFPAuth", "MFPCommon"]),
         .testTarget(name: "MFPNavigationTests", dependencies: ["MFPNavigation", "MFPConfig"]),

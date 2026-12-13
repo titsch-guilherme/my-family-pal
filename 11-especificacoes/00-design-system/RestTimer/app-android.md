@@ -1,0 +1,70 @@
+---
+id: ESP-DS-RestTimer-app-android
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+componente_ds: RestTimer
+componente: app-android
+deriva_de: [05-design/design-system/componentes/3-aprovado/RestTimer]
+afeta: [app-android]
+base: 672fb8d2a23db60c
+atualizado: 2026-12-11
+---
+
+# RestTimer · app-android
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas; escreva só em "Notas de implementação"._
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| Componente em `3-aprovado` | ✅ | etapa atual: 3-aprovado |
+| Já existe no código | — | não |
+
+## 2. O que implementar
+
+- **Alvo:** `MfpRestTimer` em `:core:designsystem` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/RestTimer/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/RestTimer/preview.html)).
+- **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
+- **Arquivo sugerido:** `codigo/apps/app-android/core/designsystem/src/main/kotlin/com/myfamilypal/core/designsystem/components/MfpRestTimer.kt`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-rest-timer`: gap 12px · padding 16px · border-radius 20px 20px 0 0
+- `.mfp-rest-timer__adjust`: min-width 64px · min-height 48px · padding 0 12px · border-radius 999px · border 1.5px solid currentColor · font 700 15px/1 "DM Sans"
+- `.mfp-rest-timer__label`: margin 0 · font 600 12px/1.3 "DM Sans"
+- `.mfp-rest-timer__time`: margin 0 · font 600 48px/1.05 "Fraunces", Georgia, "Times New Roman", serif
+- `.mfp-rest-timer__next`: margin 2px 0 0 · font 400 13px/1.3 "DM Sans"
+- `.mfp-rest-timer__track`: height 4px · border-radius 999px
+- `.mfp-rest-timer__fill`: height 100% · width calc(.5 * 100%)
+
+## 3. Quem depende
+
+- **Telas:** ExecucaoTreino.
+- **RFs:** RF-SAU-EXECUCAO-001, RF-SAU-EXECUCAO-002, RF-SAU-EXECUCAO-003, RF-SAU-EXECUCAO-004, RF-SAU-EXECUCAO-005, RF-SAU-EXECUCAO-006, RF-SAU-EXECUCAO-009, RF-SAU-EXECUCAO-010, RF-SAU-EXERCICIO-005. As specs de tela desses RFs em `app-android` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
+
+## 4. Verificação
+
+- Todas as variantes, estados (padrão, foco, desabilitado, erro quando houver) e temas claro e escuro do README; alvo de toque e contraste (RNF-USAB-001, RNF-USAB-003).
+- Teste de componente ou preview com captura no PR (unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR)).
+- `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`).
+
+## 5. Base desta spec
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| Componente | `RestTimer` | `14d6d0372f28a999` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-11 | criada | gerada a partir do componente do design system |

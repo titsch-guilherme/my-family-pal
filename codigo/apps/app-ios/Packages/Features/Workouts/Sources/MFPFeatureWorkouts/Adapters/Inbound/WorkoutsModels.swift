@@ -1,0 +1,749 @@
+import Foundation
+import Observation
+
+// Estado de tela (UDF) de Treinos: plano e dia (TreinosPlano), biblioteca (BibliotecaExercicios), execução guiada
+// (ExecucaoTreino) e resumo (ResumoTreino). Os modelos não têm texto: a tela monta as frases do catálogo (`T`).
+
+public enum Load<Value: Equatable & Sendable>: Equatable, Sendable {
+    case loading
+    case ready(Value)
+    case failed(WorkoutsError)
+    public var value: Value? { if case .ready(let v) = self { v } else { nil } }
+}
+
+func asWorkoutsError(_ error: Error) -> WorkoutsError { error as? WorkoutsError ?? WorkoutsError(.network) }
+
+/// Aviso rápido depois de uma ação (Snackbar).
+public enum WorkoutsFlash: Equatable, Sendable {
+    /// "Mesa flexora removida do Dia 3." com "Desfazer".
+    case removed(exercise: String, day: Int)
+    /// "Plano copiado para Marina. …"
+    case copied(member: String)
+    /// "Treino salvo. Próximo: Dia 3, Pernas 1."
+    case saved(nextDay: Int?, nextName: String?)
+    /// Série removida na execução, com "Desfazer".
+    case setRemoved
+}
+
+/// Onde o usuário está dentro de Treinos.
+public enum WorkoutsScreen: Equatable, Sendable {
+    case plan
+    case library(LibraryPurpose)
+    case exercise(String)
+    case history(String)
+    case session
+    case summary
+    /// "Editar treino" do treino `id` (RF-SAU-TREINO-004).
+    case editWorkout(String)
+}
+
+/// Para que a biblioteca foi aberta.
+public enum LibraryPurpose: Equatable, Sendable {
+    /// Escolher vários para o dia `position` do plano ("Adicionar 2 ao Dia 3").
+    case addToDay(position: Int)
+    /// Adicionar na sessão em andamento ("Adicionar exercício depois deste" / treino livre).
+    case addToSession
+    /// Trocar o exercício `itemId` do dia `position` por outro (mesmos músculos primeiro, RF-SAU-TREINO-014).
+    /// `inWorkout`: exercícios que o treino já tem (não entram nas sugestões, RN-SAU-TREINO-014).
+    case swap(position: Int, itemId: String, exerciseId: String, inWorkout: [String] = [])
+    /// Navegar.
+    case browse
+}
+
+/// Estado compartilhado do módulo: membro escolhido, tela, sessão em andamento e aviso rápido.
+@Observable @MainActor
+public final class WorkoutsFlow {
+    public var memberId: String?
+    public var stack: [WorkoutsScreen] = []
+    public var session: WorkoutSession?
+    /// Treino de onde a sessão veio (para "Atualizar o treino com essas mudanças").
+    public var sessionWorkout: Workout?
+    public var flash: WorkoutsFlash?
+    public var language: AppLanguage = .ptBR
+    /// Nome da sessão livre ("Treino livre"), do catálogo de textos.
+    public var freeWorkoutName = ""
+    public init(memberId: String? = nil) { self.memberId = memberId }
+
+    public var screen: WorkoutsScreen { stack.last ?? .plan }
+    public func push(_ s: WorkoutsScreen) { stack.append(s) }
+    public func pop() { _ = stack.popLast() }
+    public func reset(to s: WorkoutsScreen? = nil) { stack = s.map { [$0] } ?? [] }
+}
+
+// MARK: - TreinosPlano
+
+@Observable @MainActor
+public final class TrainingModel {
+    public enum Tab: Equatable, Sendable { case overview, day(Int) }
+    /// O último dia aberto: a aba "Dia 3 · Pernas 1" (e o painel do dia no tablet) volta nele; sem nenhum, o próximo.
+    public var openedDay: Int?
+    public enum Sheet: Equatable, Sendable {
+        case actions(itemId: String)
+        case sets(itemId: String)
+        case swap(itemId: String, suggestions: [Exercise])
+        case copy
+        case conflict(WorkoutSession, pending: Workout?)
+        /// Ações do treino do dia: editar, copiar para…, excluir.
+        case workoutActions
+        /// "Copiar para…" do treino do dia.
+        case copyWorkout
+        /// Confirmação de "Excluir treino".
+        case deleteWorkout
+        /// "Criar plano": nome e modelo.
+        case createPlan
+        /// "Copiar de alguém da família": os planos dos outros.
+        case copyFrom([PlanSource])
+    }
+
+    /// Plano de outro membro que dá para copiar.
+    public struct PlanSource: Equatable, Sendable, Identifiable {
+        public let plan: WorkoutPlan
+        public let member: HealthMember
+        public var id: String { plan.id }
+    }
+
+    public private(set) var state: Load<TrainingOverview> = .loading
+    public var tab: Tab = .overview { didSet { if case .day(let p) = tab { openedDay = p } } }
+    public var sheet: Sheet?
+    public private(set) var busy = false
+    public var actionError: WorkoutsError?
+    /// Para "Desfazer" a remoção.
+    private var undo: (workout: Workout, member: HealthMember)?
+    public let useCases: WorkoutsUseCases
+    public let flow: WorkoutsFlow
+
+    public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow) { self.useCases = useCases; self.flow = flow }
+
+    public var data: TrainingOverview? { state.value }
+
+    public func refresh() async {
+        do {
+            let d = try await useCases.overview(memberId: flow.memberId, calendar: Fmt.calendar)
+            flow.memberId = d.member.id
+            state = .ready(d)
+        } catch {
+            if state.value == nil { state = .failed(asWorkoutsError(error)) }
+        }
+    }
+
+    public func select(member: String) async {
+        guard member != flow.memberId else { return }
+        flow.memberId = member
+        tab = .overview
+        await refresh()
+    }
+
+    /// O dia mostrado no detalhe (aba "Dia 3 · Pernas 1"); sem plano, o próximo.
+    public var selectedDay: PlanDay? {
+        guard let d = data else { return nil }
+        switch tab {
+        case .day(let p): return d.days.first { $0.position == p }
+        case .overview: return openedDay.flatMap { p in d.days.first { $0.position == p && $0.workout != nil } } ?? d.next
+        }
+    }
+
+    public func item(_ id: String) -> WorkoutItem? { selectedDay?.workout?.items.first { $0.id == id } }
+
+    private func act(_ block: () async throws -> Void) async -> Bool {
+        guard !busy else { return false }
+        busy = true; actionError = nil
+        defer { busy = false }
+        do { try await block(); await refresh(); return true } catch { actionError = asWorkoutsError(error); return false }
+    }
+
+    private func update(_ change: (inout Workout) -> Void) async -> Bool {
+        guard let d = data, var w = selectedDay?.workout else { return false }
+        change(&w)
+        return await act { try await useCases.updateWorkout(w, member: d.member, viewer: d.viewer) }
+    }
+
+    public func remove(itemId: String) async {
+        guard let d = data, let w = selectedDay?.workout, let day = selectedDay, let it = item(itemId) else { return }
+        sheet = nil
+        if await update({ $0.items.removeAll { $0.id == itemId } }) {
+            undo = (w, d.member)
+            flow.flash = .removed(exercise: it.exercise.name(flow.language), day: day.position + 1)
+        }
+    }
+
+    public func undoRemove() async {
+        guard let u = undo, let d = data else { return }
+        undo = nil
+        flow.flash = nil
+        _ = await act { try await useCases.updateWorkout(u.workout, member: u.member, viewer: d.viewer) }
+    }
+
+    public func move(itemId: String, by delta: Int) async {
+        sheet = nil
+        _ = await update { $0.items = WorkoutRules.move($0.items, itemId: itemId, by: delta) }
+    }
+
+    public func move(itemId: String, before targetId: String) async {
+        _ = await update { $0.items = WorkoutRules.move($0.items, itemId: itemId, before: targetId) }
+    }
+
+    /// "Fazer superset com…": com o de baixo; no último, com o de cima.
+    public func superset(itemId: String) async {
+        sheet = nil
+        guard let items = selectedDay?.workout?.items, let i = items.firstIndex(where: { $0.id == itemId }) else { return }
+        let other = i + 1 < items.count ? items[i + 1].id : (i > 0 ? items[i - 1].id : nil)
+        guard let other, let grouped = WorkoutRules.makeSuperset(items, itemId, with: other, groupId: useCases.ids.uuid()) else { return }
+        _ = await update { $0.items = grouped }
+    }
+
+    public func ungroup(_ supersetId: String) async {
+        _ = await update { $0.items = WorkoutRules.ungroup($0.items, supersetId: supersetId) }
+    }
+
+    public func saveSets(itemId: String, sets: [SetTarget], rest: Int) async {
+        sheet = nil
+        _ = await update { w in
+            guard let i = w.items.firstIndex(where: { $0.id == itemId }) else { return }
+            w.items[i].sets = sets
+            w.items[i].restSeconds = rest
+        }
+    }
+
+    public func openSwap(itemId: String) async {
+        guard let it = item(itemId) else { return }
+        // Os que já estão no dia não entram nas sugestões (trocar por um deles repetiria o exercício no treino).
+        let inDay = Set(selectedDay?.workout?.items.map(\.exercise.id) ?? [])
+        let list = (try? await useCases.swapSuggestions(for: it.exercise, excluding: inDay, language: flow.language)) ?? []
+        sheet = .swap(itemId: itemId, suggestions: list)
+    }
+
+    public func swap(itemId: String, to exercise: Exercise) async {
+        sheet = nil
+        _ = await update { w in
+            guard let i = w.items.firstIndex(where: { $0.id == itemId }) else { return }
+            w.items[i] = WorkoutRules.swap(w.items[i], to: exercise)
+        }
+    }
+
+    public var copyTargets: [HealthMember] {
+        guard let d = data else { return [] }
+        return WorkoutAccess.copyTargets(d.members, viewer: d.viewer, source: d.member.id)
+    }
+
+    public func copyPlan(to target: HealthMember) async {
+        guard let d = data, let plan = d.plan else { return }
+        sheet = nil
+        if await act({ try await useCases.copyPlan(plan, to: target, viewer: d.viewer, members: d.members) }) {
+            flow.flash = .copied(member: target.name)
+        }
+    }
+
+    public func copyWorkout(to target: HealthMember) async {
+        guard let d = data, let w = selectedDay?.workout else { return }
+        sheet = nil
+        _ = await act { try await useCases.copyWorkout(w, to: target, viewer: d.viewer, members: d.members) }
+    }
+
+    /// Treino aberto em "Editar treino".
+    public func workout(_ id: String) -> Workout? { data?.workouts.first { $0.id == id } }
+
+    /// "Salvar" de "Editar treino": o nome novo (os exercícios e as séries já são salvos ao mudar).
+    @discardableResult
+    public func rename(workoutId: String, to name: String) async -> Bool {
+        guard let d = data, var w = workout(workoutId) else { return false }
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return false }
+        w.name = trimmed
+        return await act { try await useCases.updateWorkout(w, member: d.member, viewer: d.viewer) }
+    }
+
+    /// "Excluir treino" confirmado: sai do plano; as sessões registradas ficam (RF-SAU-TREINO-005).
+    @discardableResult
+    public func deleteWorkout(_ id: String) async -> Bool {
+        guard let d = data, let w = workout(id) else { return false }
+        sheet = nil
+        let ok = await act { try await useCases.deleteWorkout(w, member: d.member, viewer: d.viewer) }
+        if ok { tab = .overview }
+        return ok
+    }
+
+    /// "Criar plano" (RF-SAU-TREINO-006): por estrutura (começa vazio) ou por dia da semana.
+    public func createPlan(name: String, weekly: Bool) async {
+        guard let d = data else { return }
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        sheet = nil
+        let plan = WorkoutPlan(id: useCases.ids.uuid(), memberId: d.member.id, name: trimmed, model: weekly ? .weekly([:]) : .cycle([]),
+                               createdBy: d.member.id == d.viewer.memberId ? nil : d.viewer.memberId)
+        _ = await act { try await useCases.savePlan(plan, member: d.member, viewer: d.viewer) }
+    }
+
+    /// "Copiar de alguém da família": os planos dos outros membros visíveis.
+    public func openCopyFrom() async {
+        guard let d = data else { return }
+        var sources: [PlanSource] = []
+        for m in d.members where m.id != d.member.id {
+            if let p = try? await useCases.gateway.plan(memberId: m.id) { sources.append(PlanSource(plan: p, member: m)) }
+        }
+        sheet = .copyFrom(sources)
+    }
+
+    public func copy(from source: PlanSource) async {
+        guard let d = data else { return }
+        sheet = nil
+        _ = await act { try await useCases.copyPlan(source.plan, to: d.member, viewer: d.viewer, members: d.members) }
+    }
+
+    /// "Iniciar treino": o próximo (overview) ou o dia aberto. Havendo sessão em andamento, pergunta.
+    @discardableResult
+    public func start(replacing: Bool = false) async -> Bool {
+        guard let d = data, !busy else { return false }
+        // Na visão geral começa o próximo; no dia, o dia aberto.
+        let workout = tab == .overview ? d.next?.workout : selectedDay?.workout
+        return await begin(workout, member: d.member, viewer: d.viewer, replacing: replacing)
+    }
+
+    public func startFree() async -> Bool {
+        guard let d = data else { return false }
+        return await begin(nil, member: d.member, viewer: d.viewer, replacing: false)
+    }
+
+    private func begin(_ workout: Workout?, member: HealthMember, viewer: Viewer, replacing: Bool) async -> Bool {
+        busy = true
+        defer { busy = false }
+        do {
+            let s = try await useCases.start(workout: workout, member: member, viewer: viewer, freeName: flow.freeWorkoutName, replacing: replacing)
+            sheet = nil
+            flow.session = s
+            flow.sessionWorkout = workout
+            flow.push(.session)
+            return true
+        } catch let e as WorkoutsError where e.kind == .conflict {
+            if let ongoing = await useCases.ongoing(memberId: member.id) { sheet = .conflict(ongoing, pending: workout) }
+            return false
+        } catch {
+            actionError = asWorkoutsError(error)
+            return false
+        }
+    }
+
+    /// "Continuar a sessão".
+    public func resume() async {
+        guard case .conflict(let s, _)? = sheet else {
+            if let s = data?.ongoing { flow.session = s; flow.push(.session) }
+            return
+        }
+        sheet = nil
+        flow.session = s
+        flow.push(.session)
+    }
+
+    /// "Descartar e começar outra".
+    public func discardAndStart() async {
+        guard case .conflict(let s, let pending)? = sheet, let d = data else { return }
+        await useCases.discard(s)
+        _ = await begin(pending, member: d.member, viewer: d.viewer, replacing: true)
+    }
+}
+
+// MARK: - BibliotecaExercicios
+
+@Observable @MainActor
+public final class LibraryModel {
+    public var query = ""
+    public var regions: Set<MuscleRegion> = []
+    public var equipment: Set<Equipment> = []
+    public private(set) var results: [Exercise] = []
+    public private(set) var recent: [String] = []
+    /// Escolhidos (na ordem do toque).
+    public var selected: [String] = []
+    public var creating = false
+    public var actionError: WorkoutsError?
+    private var initialized = false
+    /// Exercícios já vistos, para os escolhidos continuarem no topo quando a busca não os traz (RN-SAU-EXERCICIO-001).
+    private var known: [String: Exercise] = [:]
+    /// Os escolhidos, na ordem do toque.
+    public var picked: [Exercise] { selected.compactMap { known[$0] } }
+    public let purpose: LibraryPurpose
+    public let useCases: WorkoutsUseCases
+    public let flow: WorkoutsFlow
+
+    public init(purpose: LibraryPurpose, useCases: WorkoutsUseCases, flow: WorkoutsFlow) {
+        self.purpose = purpose; self.useCases = useCases; self.flow = flow
+    }
+
+    /// Sugestões mostradas ao trocar sem busca.
+    static let swapShown = 5
+
+    public func refresh() async {
+        await load()
+        for e in results { known[e.id] = e }
+        if selected.contains(where: { known[$0] == nil }) {
+            for e in (try? await useCases.gateway.exercises()) ?? [] where selected.contains(e.id) { known[e.id] = e }
+        }
+    }
+
+    private func load() async {
+        let member = flow.memberId ?? ""
+        recent = (try? await useCases.gateway.recentExerciseIds(memberId: member)) ?? []
+        if case .swap(_, _, let exerciseId, let inWorkout) = purpose, query.isEmpty, let current = try? await useCases.exercise(exerciseId) {
+            // Trocar: mesmos músculos primeiro, depois mesmo equipamento; os filtros só recortam essa ordem.
+            if !initialized, let r = current.primary.first?.region { regions = [r]; initialized = true }
+            let all = (try? await useCases.swapSuggestions(for: current, excluding: Set(inWorkout), language: flow.language)) ?? []
+            // Sem busca, as cinco mais próximas (como a lista de recentes); a busca por nome abre o catálogo todo.
+            results = Array(all.filter { e in
+                (regions.isEmpty || e.primary.contains { regions.contains($0.region) })
+                    && (equipment.isEmpty || equipment.contains(e.equipment.filterFamily))
+            }.prefix(Self.swapShown))
+            return
+        }
+        results = (try? await useCases.search(query, filter: .init(regions: regions, equipment: equipment), language: flow.language,
+                                              memberId: member)) ?? []
+    }
+
+    public func toggle(_ id: String) {
+        if let i = selected.firstIndex(of: id) { selected.remove(at: i) } else { selected.append(id) }
+    }
+
+    public func toggle(_ e: Exercise) {
+        known[e.id] = e
+        toggle(e.id)
+    }
+
+    public func toggle(region: MuscleRegion?) async {
+        if let region { if regions.contains(region) { regions.remove(region) } else { regions = [region] } } else { regions = [] }
+        await refresh()
+    }
+
+    public func toggle(equipment e: Equipment) async {
+        if equipment.contains(e) { equipment.remove(e) } else { equipment.insert(e) }
+        await refresh()
+    }
+
+    /// Escolhidos que continuam na lista (busca nova não os tira da seleção).
+    public var selectedExercises: [Exercise] {
+        get async {
+            let all = (try? await useCases.gateway.exercises()) ?? []
+            return selected.compactMap { id in all.first { $0.id == id } }
+        }
+    }
+
+    /// "Adicionar N ao Dia 3": entram no fim do dia, com 3 séries e descanso padrão.
+    public func addSelected(to training: TrainingModel) async -> Bool {
+        guard case .addToDay(let position) = purpose, let d = training.data,
+              let w = d.days.first(where: { $0.position == position })?.workout else { return false }
+        let picked = await selectedExercises
+        var updated = w
+        let ids = useCases.ids
+        updated.items = WorkoutRules.append(picked, to: w.items) { _ in ids.uuid() }
+        do {
+            try await useCases.updateWorkout(updated, member: d.member, viewer: d.viewer)
+            selected = []
+            await training.refresh()
+            return true
+        } catch { actionError = asWorkoutsError(error); return false }
+    }
+
+    public func create(name: String, primary: [MuscleGroup], equipment: Equipment, logType: LogType?) async -> Exercise? {
+        do {
+            let viewer = try await useCases.gateway.viewer()
+            let e = try await useCases.createCustomExercise(name: name, primary: primary, equipment: equipment, logType: logType, createdBy: viewer.memberId)
+            selected.append(e.id)
+            creating = false
+            await refresh()
+            return e
+        } catch { actionError = asWorkoutsError(error); return nil }
+    }
+}
+
+/// Detalhe e histórico de um exercício (RF-SAU-EXERCICIO-002, -005, -006).
+@Observable @MainActor
+public final class ExerciseModel {
+    public enum Metric: Equatable, Sendable, CaseIterable { case oneRepMax, heaviest, volume }
+    public struct Content: Equatable, Sendable {
+        public let exercise: Exercise
+        public let history: [ExerciseHistoryEntry]
+        public let records: [PersonalRecord]
+        public let viewer: Viewer
+    }
+    public private(set) var state: Load<Content> = .loading
+    public var metric: Metric = .oneRepMax
+    public let exerciseId: String
+    public let useCases: WorkoutsUseCases
+    public let flow: WorkoutsFlow
+
+    public init(exerciseId: String, useCases: WorkoutsUseCases, flow: WorkoutsFlow) {
+        self.exerciseId = exerciseId; self.useCases = useCases; self.flow = flow
+    }
+
+    public func refresh() async {
+        do {
+            let e = try await useCases.exercise(exerciseId)
+            let viewer = try await useCases.gateway.viewer()
+            let member = try await useCases.gateway.members().first { $0.id == (flow.memberId ?? viewer.memberId) }
+            var history: [ExerciseHistoryEntry] = []
+            if let member { history = try await useCases.history(of: member, exerciseId: exerciseId, viewer: viewer) }
+            state = .ready(Content(exercise: e, history: history, records: Records.personalRecords(history, equipment: e.equipment), viewer: viewer))
+        } catch { state = .failed(asWorkoutsError(error)) }
+    }
+
+    /// Pontos do gráfico, da sessão mais antiga para a mais recente.
+    public func points(_ c: Content) -> [Double] {
+        c.history.reversed().map { h in
+            switch metric {
+            case .oneRepMax: h.bestOneRepMax ?? 0
+            case .heaviest: h.heaviest ?? 0
+            case .volume: Records.volume(h.sets, equipment: c.exercise.equipment)
+            }
+        }
+    }
+
+    public func duplicate() async -> Exercise? {
+        guard let c = state.value else { return nil }
+        return try? await useCases.duplicateAsFamily(c.exercise, language: flow.language, createdBy: c.viewer.memberId)
+    }
+}
+
+// MARK: - ExecucaoTreino
+
+@Observable @MainActor
+public final class SessionModel {
+    public enum Sheet: Equatable, Sendable { case menu, history, swap([Exercise]), permission, add }
+    /// Busca das folhas "Adicionar exercício depois deste" e "Buscar outro exercício" (troca só de hoje).
+    public var query = ""
+    public private(set) var found: [Exercise] = []
+    /// Na folha de troca, a busca no lugar das sugestões.
+    public var swapSearching = false
+    public var sheet: Sheet?
+    /// Série removida (para "Desfazer").
+    private var removed: (exercise: Int, set: Int, value: SessionSet)?
+    public let useCases: WorkoutsUseCases
+    public let flow: WorkoutsFlow
+
+    /// Família (nome de quem treina quando o responsável registra pelo dependente).
+    public private(set) var members: [HealthMember] = []
+
+    public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow) { self.useCases = useCases; self.flow = flow }
+
+    public func loadMembers() async { members = (try? await useCases.gateway.members()) ?? [] }
+
+    public var session: WorkoutSession? { flow.session }
+    public var now: Date { useCases.now }
+
+    /// Mudança na sessão: guarda no aparelho e atualiza a Live Activity.
+    private func mutate(_ change: (inout WorkoutSession) -> Void) {
+        guard var s = flow.session else { return }
+        change(&s)
+        s.lastActivityAt = now
+        flow.session = s
+        let uc = useCases, lang = flow.language
+        Task { await uc.persist(s, language: lang) }
+    }
+
+    /// Primeira série da primeira sessão guiada: pede a permissão de notificação (nunca antes).
+    public func askPermissionIfNeeded() async {
+        if await !useCases.alerts.notificationsDecided() { sheet = .permission }
+    }
+
+    public func answerPermission(_ allow: Bool) async {
+        sheet = nil
+        if allow { _ = await useCases.alerts.requestNotifications() }
+    }
+
+    public func logCurrentSet(_ value: LoggedSet? = nil) {
+        let t = now
+        mutate { SessionRules.logCurrentSet(&$0, value: value, at: t) }
+    }
+
+    public func logSet(exercise: Int, set: Int, value: LoggedSet? = nil) {
+        let t = now
+        mutate { s in
+            if s.exercises[exercise].sets[set].done, let value { SessionRules.correct(&s, exercise: exercise, set: set, value: value) }
+            else { SessionRules.logSet(&s, exercise: exercise, set: set, value: value, at: t) }
+        }
+    }
+
+    public func edit(exercise: Int, set: Int, value: LoggedSet) {
+        mutate { s in
+            if s.exercises[exercise].sets[set].done { SessionRules.correct(&s, exercise: exercise, set: set, value: value) }
+            else { s.exercises[exercise].sets[set].value = value }
+        }
+    }
+
+    public func adjustRest(by seconds: Int) { let t = now; mutate { SessionRules.adjustRest(&$0, by: seconds, at: t) } }
+    public func skipRest() { mutate { SessionRules.skipRest(&$0) } }
+    public func go(to index: Int) { mutate { SessionRules.go(&$0, to: index) } }
+    public func addSet() { mutate { SessionRules.addSet(&$0, exercise: $0.currentIndex) } }
+
+    public func removeSet(_ set: Int) {
+        guard let s = flow.session else { return }
+        var copy = s
+        guard let value = SessionRules.removeSet(&copy, exercise: s.currentIndex, set: set) else { return }
+        removed = (s.currentIndex, set, value)
+        mutate { $0 = copy }
+        flow.flash = .setRemoved
+    }
+
+    public func undoRemoveSet() {
+        guard let r = removed else { return }
+        removed = nil
+        flow.flash = nil
+        mutate { SessionRules.undoRemove(&$0, exercise: r.exercise, set: r.set, r.value) }
+    }
+
+    public func skipExercise() { sheet = nil; mutate { SessionRules.skip(&$0) } }
+    public func setNote(_ text: String) { mutate { SessionRules.setNote(&$0, exercise: $0.currentIndex, text) } }
+
+    public func openSwap() async {
+        guard let ex = session?.current else { return }
+        // Os que já estão na sessão não entram (trocar por um deles repetiria o exercício hoje).
+        let inSession = Set(session?.exercises.map(\.exercise.id) ?? [])
+        let list = (try? await useCases.swapSuggestions(for: ex.swappedFrom ?? ex.exercise, excluding: inSession, language: flow.language)) ?? []
+        sheet = .swap(list)
+    }
+
+    /// "Adicionar exercício depois deste" (RF-SAU-EXECUCAO-005): folha com a busca.
+    public func openAdd() {
+        query = ""; found = []
+        sheet = .add
+    }
+
+    /// Busca da biblioteca pelo nome (sem nada digitado, nenhum resultado).
+    public func search() async {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !q.isEmpty, let member = session?.memberId else { found = []; return }
+        found = (try? await useCases.search(q, filter: .init(), language: flow.language, memberId: member)) ?? []
+    }
+
+    public func addAfterCurrent(_ exercise: Exercise) async {
+        sheet = nil
+        await add(exercise)
+    }
+
+    public func swap(to exercise: Exercise) async {
+        sheet = nil
+        swapSearching = false
+        guard let member = session?.memberId else { return }
+        let history = await useCases.historyForSwap(memberId: member, exerciseId: exercise.id)
+        mutate { SessionRules.swap(&$0, to: exercise, history: history) }
+    }
+
+    public func add(_ exercise: Exercise) async {
+        guard let member = session?.memberId else { return }
+        let history = await useCases.historyForSwap(memberId: member, exerciseId: exercise.id)
+        let id = useCases.ids.uuid()
+        mutate { SessionRules.addExercise(&$0, exercise, id: id, history: history) }
+    }
+
+    /// "Concluir treino": vai para o resumo (a confirmação de séries faltando fica no resumo).
+    public func finish() {
+        sheet = nil
+        let t = now
+        mutate { $0.endedAt = t; $0.rest = nil }
+        flow.push(.summary)
+    }
+
+    /// O "Você deixou um treino aberto" já foi respondido (ou fechado) nesta abertura.
+    public var resumeHandled = false
+
+    /// Sessão esquecida (6 h sem atividade); o tempo de treino para na última atividade.
+    public var isForgotten: Bool { session.map { SessionRules.isForgotten($0, now: now) } ?? false }
+}
+
+// MARK: - ResumoTreino
+
+@Observable @MainActor
+public final class SummaryModel {
+    public enum Dialog: Equatable, Sendable { case incomplete(done: Int, total: Int), discard }
+    public var dialog: Dialog?
+    public var note = ""
+    public var updateWorkout = false
+    public var useTodayLoads = false
+    /// Nome do treino novo ao salvar um treino livre (decisão 4 da r11): já vem com o nome da sessão ("Treino livre").
+    public var newWorkoutName = ""
+    public private(set) var savedOffline = false
+    public private(set) var busy = false
+    public var actionError: WorkoutsError?
+    /// Família e quem usa o app (nome do subtítulo) e o dia que o plano mantém ao descartar.
+    public private(set) var members: [HealthMember] = []
+    public private(set) var viewerId: String?
+    public private(set) var discardDay: Int?
+    public let useCases: WorkoutsUseCases
+    public let flow: WorkoutsFlow
+
+    public init(useCases: WorkoutsUseCases, flow: WorkoutsFlow) {
+        self.useCases = useCases; self.flow = flow
+        note = flow.session?.note ?? ""
+        newWorkoutName = flow.session?.workoutName ?? ""
+    }
+
+    public func load() async {
+        members = (try? await useCases.gateway.members()) ?? []
+        viewerId = try? await useCases.gateway.viewer().memberId
+        if let m = flow.session?.memberId, let next = try? await useCases.overview(memberId: m).next { discardDay = next.position + 1 }
+    }
+
+    public var summary: SessionSummary? {
+        flow.session.map { SessionSummary($0, endedAt: $0.endedAt ?? useCases.now) }
+    }
+
+    /// Mostra "Atualizar o treino com essas mudanças" só quando a estrutura mudou.
+    public var structureChanged: Bool {
+        guard let s = flow.session else { return false }
+        return SessionRules.structureChanged(s, original: flow.sessionWorkout)
+    }
+
+    /// Ao abrir o resumo com séries faltando: "Concluir com 18 de 24 séries?".
+    public func onAppear() {
+        if !savedOffline, let s = flow.session, s.canSave, let p = SessionRules.needsCompletionConfirmation(s) { dialog = .incomplete(done: p.done, total: p.total) }
+    }
+
+    public func backToWorkout() {
+        dialog = nil
+        flow.pop()
+    }
+
+    /// Nome digitado sem os espaços das pontas; vazio fica o nome da sessão.
+    static func workoutName(_ typed: String, fallback: String) -> String {
+        let t = typed.trimmingCharacters(in: .whitespacesAndNewlines)
+        return t.isEmpty ? fallback : String(t.prefix(60))
+    }
+
+    public func save() async -> Bool {
+        guard var s = flow.session, !busy else { return false }
+        busy = true
+        defer { busy = false }
+        SessionRules.setSessionNote(&s, note)
+        let options = SaveOptions(updateWorkout: updateWorkout, useTodayLoads: useTodayLoads,
+                                  newWorkoutName: s.isFree && updateWorkout ? Self.workoutName(newWorkoutName, fallback: s.workoutName) : nil)
+        do {
+            let result = try await useCases.save(s, options: options)
+            savedOffline = result == .savedOffline
+            if savedOffline {
+                // Sem rede (RF-SAU-EXECUCAO-009): o resumo fica na tela com o aviso e "Pronto"; a sessão vai quando voltar a conexão.
+                s.synced = false
+                s.pendingOptions = options
+                flow.session = s
+                return false
+            }
+            let overview = try? await useCases.overview(memberId: s.memberId)
+            flow.session = nil
+            flow.sessionWorkout = nil
+            flow.flash = .saved(nextDay: overview?.next.map { $0.position + 1 }, nextName: overview?.next?.workout?.name)
+            flow.reset()
+            return true
+        } catch { actionError = asWorkoutsError(error); return false }
+    }
+
+    /// "Pronto" depois de salvar sem rede: volta ao plano.
+    public func done() async {
+        flow.session = nil
+        flow.sessionWorkout = nil
+        flow.flash = nil
+        flow.reset()
+    }
+
+    public func discard() async {
+        guard let s = flow.session else { return }
+        dialog = nil
+        await useCases.discard(s)
+        flow.session = nil
+        flow.sessionWorkout = nil
+        flow.reset()
+    }
+}

@@ -35,11 +35,23 @@
       "minLength": 1,
       "maxLength": 64,
       "description": "Membro-alvo (ULID)."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Instante UTC (ISO 8601) em que o registro foi criado; a edição não o altera (RN-SAU-PROGRESSO-006)."
+    },
+    "editedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Instante UTC (ISO 8601) desta edição (RN-SAU-PROGRESSO-006)."
     }
   },
   "required": [
     "entryId",
     "memberId",
-    "editedBy"
+    "editedBy",
+    "createdAt",
+    "editedAt"
   ]
 }
