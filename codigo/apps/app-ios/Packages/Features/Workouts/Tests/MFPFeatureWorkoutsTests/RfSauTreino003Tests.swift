@@ -4,7 +4,7 @@ import Testing
 
 @Suite struct RfSauTreino003Tests {
     @Test("[RF-SAU-TREINO-003] C01 Treino válido")
-    func valid() async throws {
+    func treino003Valid() async throws {
         let w = await World()
         let items = [WorkoutItem(id: "a", exercise: ex("barbell-bench-press"), sets: Array(repeating: SetTarget(reps: 10, loadKg: 60), count: 3))]
         let created = try await w.uc.createWorkout(name: "Treino A", items: items, for: w.member(World.g), viewer: w.viewer())
@@ -30,7 +30,7 @@ import Testing
     }
 
     @Test("[RF-SAU-TREINO-003] C04 Dependente com conta vinculada")
-    func dependentWithAccount() async throws {
+    func treino003DependentWithAccount() async throws {
         let w = await World(withLia: true)
         await w.gateway.setViewer(World.lia)
         let lia = try await w.viewer()

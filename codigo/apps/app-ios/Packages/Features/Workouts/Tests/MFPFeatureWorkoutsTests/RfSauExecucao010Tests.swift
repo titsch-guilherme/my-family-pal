@@ -18,7 +18,7 @@ import Testing
     }
 
     @Test("[RF-SAU-EXECUCAO-010] C02 Dependente com conta")
-    func dependentWithAccount() async throws {
+    func execucao010DependentWithAccount() async throws {
         let w = await World(withLia: true)
         await w.gateway.setViewer(World.lia)
         let lia = try await w.viewer()

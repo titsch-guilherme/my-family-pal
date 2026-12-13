@@ -4,7 +4,7 @@ import Testing
 
 @Suite struct RfSauExercicio003Tests {
     @Test("[RF-SAU-EXERCICIO-003] C01 Criar")
-    func create() async throws {
+    func exercicio003Create() async throws {
         let w = await World()
         let e = try await w.uc.createCustomExercise(name: "Subida no caixote com mochila", primary: [.quadriceps], equipment: .other,
                                                     logType: .weightReps, createdBy: World.g)
