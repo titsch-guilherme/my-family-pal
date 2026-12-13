@@ -26,7 +26,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Cenário | `Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01)` | `e70ac8598e0898ce` | E2 |
 | RN | `RN-APP-NAV-004` | `23e5b44991a8f628` | E2 |
 | RN | `RN-APP-NAV-005` | `f3aa8ea172b2c940` | E2 |
-| Tela | `compartilhado/NavegacaoPrincipal` | `0902a098ea10eec5` | E2 |
+| Tela | `compartilhado/NavegacaoPrincipal` | `6c0eaae22aa11020` | E3 |
 | Componente | `ActionDock` | `8b6041c420c15255` | E2 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -46,18 +46,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Voltar a um destino retoma onde parou | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C01 Voltar a um destino retoma onde parou | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
-| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
-| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E1 | passou |
-| C01 Voltar a um destino retoma onde parou | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Rascunho não se perde ao trocar de destino | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E2 | passou |
-| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E2 | passou |
-| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Rascunho não se perde ao trocar de destino | ios | — | N/A — o campo de mensagem do Assistente ainda não existe; no Android, o teste do mecanismo (estado salvo das outras pilhas) cobre; volta na validação do Assistente (DEC-034) | — | E2 | passou |
-| C02 Rascunho não se perde ao trocar de destino | web | — | N/A — o campo de mensagem do Assistente ainda não existe; no Android, o teste do mecanismo (estado salvo das outras pilhas) cobre; volta na validação do Assistente (DEC-034) | — | E2 | passou |
+| C01 Voltar a um destino retoma onde parou | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Voltar a um destino retoma onde parou | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavStateTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | web | unidade | `codigo/apps/web-app/shell/tests/navegacao-principal.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Voltar a um destino retoma onde parou | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 Rascunho não se perde ao trocar de destino | and | unidade | `codigo/apps/app-android/core/navigation/src/test/kotlin/com/myfamilypal/core/navigation/MfpNavigationRulesTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Tocar no destino atual volta à raiz (decidido em 2026-12-10, APP-P-01) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C04 Tocar no destino atual já na raiz rola ao topo (decidido em 2026-12-10, APP-P-01) | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 Rascunho não se perde ao trocar de destino | ios | — | N/A — o campo de mensagem do Assistente ainda não existe; no Android, o teste do mecanismo (estado salvo das outras pilhas) cobre; volta na validação do Assistente (DEC-034) | — | E3 | passou |
+| C02 Rascunho não se perde ao trocar de destino | web | — | N/A — o campo de mensagem do Assistente ainda não existe; no Android, o teste do mecanismo (estado salvo das outras pilhas) cobre; volta na validação do Assistente (DEC-034) | — | E3 | passou |
 
 ## 2. Execuções
 
@@ -67,6 +67,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-12 | `d7a7c448` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 | E2 | 2026-12-12 | `14f79b35` | Local (swift test, macOS) | passou | PR titsch-guilherme/my-family-pal#43; anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
+| E3 | 2026-12-12 | `338c0cf8` | Local (JVM e Gradle; swift test; Vitest; Maestro no emulador Android e no simulador iOS) | passou | PR titsch-guilherme/my-family-pal#48; suítes do 00 todas verdes (Android 246 + Maestro 10, iOS 42 + 87 + Maestro 10, web 86 + 60 + 28 + 25); anexos em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -80,6 +81,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-12 | validação inicial | C01, C02, C03, C04 | — | E2 |
+| V2 | 2026-12-12 | Tela `compartilhado/NavegacaoPrincipal` 0902a098→6c0eaae2 | C01, C02, C03, C04 | — | E3 |
 
 ## 5. Critérios retirados
 

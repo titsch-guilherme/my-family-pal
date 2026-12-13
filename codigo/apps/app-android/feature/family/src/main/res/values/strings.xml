@@ -33,6 +33,9 @@
     <string name="family_badge_invite_failed_many">%1$s invites failed</string>
     <string name="family_meta_dependent_guardian">Minor · managed by you</string>
     <string name="family_meta_dependent">Minor</string>
+    <string name="family_dependent_view_intro">The admins manage the family. You only see the members\' names.</string>
+    <string name="family_meta_your_guardian">Admin · your guardian</string>
+    <string name="family_meta_dependent_linked_self">Dependent · linked account</string>
     <string name="family_after_share">Invite ready for %1$s. Shows as Pending until accepted.</string>
     <string name="family_list_label">Family members</string>
 

@@ -40,6 +40,9 @@ enum T {
     static func familyBadgeInviteFailedMany(_ count: String) -> String { pick("\(count) convites falharam", "\(count) invites failed") }
     static var familyMetaDependentGuardian: String { pick("Menor de idade · gerenciado por você", "Minor · managed by you") }
     static var familyMetaDependent: String { pick("Menor de idade", "Minor") }
+    static var familyDependentViewIntro: String { pick("Quem gerencia a família são os administradores. Você vê só os nomes dos membros.", "The admins manage the family. You only see the members' names.") }
+    static var familyMetaYourGuardian: String { pick("Administrador · seu responsável", "Admin · your guardian") }
+    static var familyMetaDependentLinkedSelf: String { pick("Dependente · conta vinculada", "Dependent · linked account") }
     static func familyAfterShare(_ name: String) -> String { pick("Convite pronto para \(name). Aparece como Pendente até aceitar.", "Invite ready for \(name). Shows as Pending until accepted.") }
     static var familyListLabel: String { pick("Membros da família", "Family members") }
     static func createHello(_ name: String) -> String { pick("Olá, \(name)", "Hi, \(name)") }

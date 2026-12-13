@@ -188,6 +188,12 @@ struct Facts: View {
 }
 
 func memberMeta(_ member: MemberItem, viewer: Viewer, invites: [PendingInvite]) -> String {
+    // Dependente com conta vinculada (InicioDependente, estado `familia`).
+    if viewer.isDependent {
+        if member.memberId == viewer.memberId { return T.familyMetaDependentLinkedSelf }
+        if member.kind == .dependent { return T.familyMetaDependent }
+        return member.role == .admin ? T.familyMetaYourGuardian : T.roleMember
+    }
     if member.status == .pending {
         return FamilyRules.invite(of: invites, memberId: member.memberId, type: .join)?.state == .expired ? T.familyMetaPendingExpired : T.familyMetaPendingOpen
     }
@@ -195,10 +201,23 @@ func memberMeta(_ member: MemberItem, viewer: Viewer, invites: [PendingInvite]) 
     return T.familyMetaAdult(member.role == .admin ? T.roleAdmin : T.roleMember)
 }
 
+/// Texto de apoio da lista: o do administrador ou, para o dependente, que ele vê só os nomes.
+struct FamilyHelp: View {
+    let viewer: Viewer
+    var body: some View {
+        if viewer.isAdmin || viewer.isDependent {
+            Text(viewer.isAdmin ? T.familyAdminHelp : T.familyDependentViewIntro)
+                .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
+        }
+    }
+}
+
 struct StatusBadge: View {
     let member: MemberItem
+    var viewer: Viewer?
     var body: some View {
-        if member.status == .pending { MfpBadge(T.badgePending, tone: .warning) }
+        if let viewer, !FamilyRules.showsStatusBadge(viewer, member) { EmptyView() }
+        else if member.status == .pending { MfpBadge(T.badgePending, tone: .warning) }
         else if member.kind == .dependent { MfpBadge(T.badgeDependent, tone: .info) }
         else { MfpBadge(T.badgeActive, tone: .success) }
     }

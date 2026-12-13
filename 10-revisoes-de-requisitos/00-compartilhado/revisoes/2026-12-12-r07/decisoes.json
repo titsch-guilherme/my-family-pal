@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "00-compartilhado",
+  "rodada": "2026-12-12-r07",
+  "gerado_em": "2026-12-12T16:14:15",
+  "exportado_em": "2026-12-12T21:37:52Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread (mensagem 'Aprovado', 2026-12-12 21:37 UTC).",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fe4b6a2fc67646e2",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "TELA:compartilhado/NavegacaoPrincipal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6c0eaae22aa11020",
+      "tipo": "TELA",
+      "id": "compartilhado/NavegacaoPrincipal",
+      "titulo": "Navegação principal"
+    }
+  }
+}

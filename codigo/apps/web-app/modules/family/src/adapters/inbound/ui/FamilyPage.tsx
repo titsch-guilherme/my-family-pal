@@ -21,6 +21,12 @@ const BADGE = {
 } as const;
 
 export const metaOf = (member: MemberItem, viewer: Viewer, invites: ReadonlyArray<PendingInvite>): string => {
+  // Dependent with a linked account (InicioDependente, state `familia`; RF-APP-NAV-008, RF-IDF-MEMBRO-005).
+  if (viewer.isDependent) {
+    if (member.memberId === viewer.memberId) return t.family.metaDependentLinkedSelf;
+    if (member.kind === 'dependent') return t.family.metaDependent;
+    return member.role === 'admin' ? t.family.metaYourGuardian : t.badge.member;
+  }
   if (member.status === 'pending') return inviteOf(invites, member.memberId, 'join')?.state === 'expired' ? t.family.metaPendingExpired : t.family.metaPendingOpen;
   if (member.kind === 'dependent') return member.isGuardianOf || viewer.isAdmin ? t.family.metaDependentGuardian : t.family.metaDependent;
   return t.family.metaAdult(member.role === 'admin' ? t.badge.admin : t.badge.member);
@@ -35,7 +41,7 @@ function MemberRow(props: { readonly member: MemberItem; readonly viewer: Viewer
       leading={<Avatar name={member.displayName} tone={avatarToneFor(member.memberId)} />}
       title={self ? `${member.displayName} ${t.common.you}` : member.displayName}
       meta={metaOf(member, viewer, props.invites)}
-      trailing={<Badge tone={badge.tone}>{badge.label}</Badge>}
+      trailing={viewer.isDependent && !(self && member.kind === 'dependent') ? undefined : <Badge tone={badge.tone}>{badge.label}</Badge>}
     />
   );
   // A dependent opens only his own profile (RN-IDF-MEMBRO-012); everyone else opens any visible member.
@@ -87,7 +93,10 @@ export function FamilyPage() {
 
   const error = members.error ?? summary.error;
   const familyName = summary.data?.name ?? context.data.family?.name ?? '';
-  const list = members.data ?? [];
+  // A dependent sees only the members' names: no pending invites (RF-APP-NAV-008, RF-IDF-MEMBRO-005).
+  // InicioDependente (`familia`) lists the adults first and the dependent herself last.
+  const visible = (members.data ?? []).filter((m) => !viewer.isDependent || m.status !== 'pending');
+  const list = viewer.isDependent ? [...visible.filter((m) => m.memberId !== viewer.memberId), ...visible.filter((m) => m.memberId === viewer.memberId)] : visible;
 
   const topBar = (
     <TopBar
@@ -142,7 +151,11 @@ export function FamilyPage() {
     />
   ) : (
     <PullToRefresh onRefresh={data.refresh} refreshing={data.refreshing} label={t.data.refreshing}>
-      {viewer.isAdmin ? <p className="mfp-text-body-sm mfp-text-secondary" style={wide ? { marginBottom: 12 } : undefined}>{t.family.adminHelp}</p> : null}
+      {viewer.isAdmin || viewer.isDependent ? (
+        <p className="mfp-text-body-sm mfp-text-secondary" style={wide ? { marginBottom: 12 } : undefined}>
+          {viewer.isAdmin ? t.family.adminHelp : t.family.dependentViewIntro}
+        </p>
+      ) : null}
       <ul className="mfp-list" aria-label={t.family.listLabel}>
         {list.map((member) => (
           <MemberRow key={member.memberId} member={member} viewer={viewer} invites={invites.data ?? []} />

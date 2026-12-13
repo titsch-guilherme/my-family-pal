@@ -242,7 +242,8 @@ private fun DataFrame(data: FamilyDataUi?, modifier: Modifier, content: @Composa
 /** Ação que muda dados da família, sem conexão: aparece indisponível e, ao tocar, explica (RF-APP-DADOS-004 C01). */
 @Composable
 internal fun OfflineGuard(online: Boolean, onBlocked: () -> Unit, content: @Composable (enabled: Boolean) -> Unit) {
-    Box {
+    // Passes the dock's full width on to the button at compact sizes (ActionDock: one button fills the row).
+    Box(propagateMinConstraints = true) {
         content(online)
         // The disabled control takes no touch: a layer over it explains why (prototype: aria-disabled + Snackbar).
         if (!online) Box(Modifier.matchParentSize().clickable(onClick = onBlocked))

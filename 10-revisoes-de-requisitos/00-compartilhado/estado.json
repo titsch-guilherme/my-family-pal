@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-11T22:27:57",
+  "atualizado": "2026-12-12T16:47:07",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -709,14 +709,30 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "dd6ec2806665e71f"
+        },
+        {
+          "rodada": "2026-12-12-r06",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "10c643056215f35a"
+        },
+        {
+          "rodada": "2026-12-12-r07",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fe4b6a2fc67646e2"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r04",
-      "data": "2026-12-11",
+      "rodada": "2026-12-12-r07",
+      "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "dd6ec2806665e71f"
+      "hash": "fe4b6a2fc67646e2"
     },
     "TELA:compartilhado/DadosEConexao": {
       "tipo": "TELA",
@@ -730,16 +746,26 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "400ab36feeef790b"
+        },
+        {
+          "rodada": "2026-12-12-r06",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bfce812c5a2aa5a8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r05",
+      "rodada": "2026-12-12-r06",
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "400ab36feeef790b",
+      "hash": "bfce812c5a2aa5a8",
       "rfs_hash": {
         "RF-APP-DADOS-001": "def6c0b3ad0549ef",
+        "RF-APP-DADOS-002": "443f9b4de2d3856d",
+        "RF-APP-DADOS-003": "326ab0a489740e6d",
         "RF-APP-DADOS-004": "f05e0727c32ab673"
       }
     },
@@ -755,16 +781,40 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0902a098ea10eec5"
+        },
+        {
+          "rodada": "2026-12-12-r06",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "187cde7f9da6a663"
+        },
+        {
+          "rodada": "2026-12-12-r07",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6c0eaae22aa11020"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r05",
+      "rodada": "2026-12-12-r07",
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0902a098ea10eec5",
+      "hash": "6c0eaae22aa11020",
       "rfs_hash": {
         "RF-APP-NAV-001": "2f46711022f9d392",
+        "RF-APP-NAV-002": "8c968d5858787216",
+        "RF-APP-NAV-003": "f017af15e2c21fb0",
+        "RF-APP-NAV-004": "9d2aa95759c838d7",
+        "RF-APP-NAV-005": "9ef07a6a02b73625",
+        "RF-APP-NAV-006": "0869c5cefb772064",
+        "RF-APP-NAV-007": "822335147cd27a4f",
+        "RF-APP-NAV-008": "cbcaa365c3320001",
+        "RF-APP-NAV-009": "e61562408dae4ddb",
         "RF-APP-NAV-010": "bf5a26f9b0383cf8"
       }
     }
@@ -818,6 +868,34 @@
       "propagado": {
         "em": "2026-12-11T22:27:57",
         "confirmado_por": "Guilherme, thread 00-compartilhado navegação e dados, 2026-12-12 03:27 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-12-r06",
+      "gerada_em": "2026-12-12T12:49:43",
+      "itens": 51,
+      "registrada_em": "2026-12-12T15:45:02",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-12T15:45:02",
+        "confirmado_por": "Guilherme, thread 'Auditar desenvolvimento do 00-compartilhado': 'pode propagar' (2026-12-12 20:44 UTC)"
+      }
+    },
+    {
+      "rodada": "2026-12-12-r07",
+      "gerada_em": "2026-12-12T16:14:15",
+      "itens": 51,
+      "registrada_em": "2026-12-12T16:47:07",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-12T16:47:07",
+        "confirmado_por": "Guilherme, thread 'Auditar desenvolvimento do 00-compartilhado': 'Aprovado' (2026-12-12 21:37 UTC), resposta ao pedido de aprovação da r07"
       }
     }
   ],

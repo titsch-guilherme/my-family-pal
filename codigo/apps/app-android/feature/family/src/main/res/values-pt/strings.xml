@@ -33,6 +33,9 @@
     <string name="family_badge_invite_failed_many">%1$s convites falharam</string>
     <string name="family_meta_dependent_guardian">Menor de idade · gerenciado por você</string>
     <string name="family_meta_dependent">Menor de idade</string>
+    <string name="family_dependent_view_intro">Quem gerencia a família são os administradores. Você vê só os nomes dos membros.</string>
+    <string name="family_meta_your_guardian">Administrador · seu responsável</string>
+    <string name="family_meta_dependent_linked_self">Dependente · conta vinculada</string>
     <string name="family_after_share">Convite pronto para %1$s. Aparece como Pendente até aceitar.</string>
     <string name="family_list_label">Membros da família</string>
 

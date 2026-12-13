@@ -117,6 +117,17 @@ public enum FamilyRules {
 
     /// Um dependente abre só o próprio perfil (RN-IDF-MEMBRO-012).
     public static func canOpen(_ viewer: Viewer, _ member: MemberItem) -> Bool { !viewer.isDependent || member.memberId == viewer.memberId }
+
+    /// Membros que a lista mostra. O dependente vê só os nomes: sem convites pendentes, os adultos primeiro e ele por
+    /// último (InicioDependente, estado `familia`; RF-APP-NAV-008, RF-IDF-MEMBRO-005).
+    public static func visibleMembers(_ viewer: Viewer, _ members: [MemberItem]) -> [MemberItem] {
+        guard viewer.isDependent else { return members }
+        let visible = members.filter { $0.status != .pending }
+        return visible.filter { $0.memberId != viewer.memberId } + visible.filter { $0.memberId == viewer.memberId }
+    }
+
+    /// O dependente vê o Badge de situação só na própria linha.
+    public static func showsStatusBadge(_ viewer: Viewer, _ member: MemberItem) -> Bool { !viewer.isDependent || member.memberId == viewer.memberId }
 }
 
 /// Porta para o servico-identidade-familia (queries e commands de `codigo/contratos/family`).

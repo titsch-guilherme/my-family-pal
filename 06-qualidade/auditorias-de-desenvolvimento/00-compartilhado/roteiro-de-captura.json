@@ -134,12 +134,12 @@
         "ios"
       ],
       "web": {
-        "rota": "family/account",
+        "rota": "family/members/m-guilherme",
         "tamanhos": [
           "compact"
         ]
       },
-      "como_chegar": "Família → próprio perfil → Personalizar navegação"
+      "como_chegar": "Família → próprio perfil (Seu perfil) → Personalizar navegação no fim"
     },
     {
       "id": "dados-guardado",

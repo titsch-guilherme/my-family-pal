@@ -90,6 +90,10 @@ import com.myfamilypal.feature.family.domain.Viewer
 
 @Composable
 internal fun memberMeta(member: MemberItem, viewer: Viewer, invites: List<PendingInvite>): String = when {
+    // Dependente com conta vinculada (InicioDependente, estado `familia`).
+    viewer.isDependent && member.memberId == viewer.memberId -> stringResource(R.string.family_meta_dependent_linked_self)
+    viewer.isDependent && member.kind == MemberKind.Dependent -> stringResource(R.string.family_meta_dependent)
+    viewer.isDependent -> stringResource(if (member.role == MemberRole.Admin) R.string.family_meta_your_guardian else R.string.role_member)
     member.status == MemberStatus.Pending ->
         if (FamilyRules.inviteOf(invites, member.memberId, InviteType.Join)?.state == InviteState.Expired) stringResource(R.string.family_meta_pending_expired)
         else stringResource(R.string.family_meta_pending_open)
@@ -103,6 +107,17 @@ internal fun StatusBadge(member: MemberItem) = when {
     member.status == MemberStatus.Pending -> MfpBadge(stringResource(R.string.badge_pending), tone = MfpTone.Warning)
     member.kind == MemberKind.Dependent -> MfpBadge(stringResource(R.string.badge_dependent), tone = MfpTone.Info)
     else -> MfpBadge(stringResource(R.string.badge_active), tone = MfpTone.Success)
+}
+
+/** Texto de apoio da lista: o do administrador ou, para o dependente, que ele vê só os nomes. */
+@Composable
+internal fun FamilyHelp(viewer: Viewer) {
+    val help = when {
+        viewer.isAdmin -> R.string.family_admin_help
+        viewer.isDependent -> R.string.family_dependent_view_intro
+        else -> return
+    }
+    Text(stringResource(help), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
 }
 
 /** Selo de Família na navegação (RF-APP-NAV-006): convites que falharam; some quando resolvidos. */
@@ -165,15 +180,15 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
             )
             is Load.Ready -> if (wide) ChooseMemberWide() else {
                 val data = s.value
-                if (data.viewer.isAdmin) Text(stringResource(R.string.family_admin_help), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
+                FamilyHelp(data.viewer)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    data.members.forEach { member ->
+                    FamilyRules.visibleMembers(data.viewer, data.members).forEach { member ->
                         val self = member.memberId == data.viewer.memberId
                         MfpListItem(
                             title = if (self) stringResource(R.string.common_you, member.displayName) else member.displayName,
                             meta = memberMeta(member, data.viewer, data.invites),
                             leading = { MfpAvatar(member.displayName, tone = avatarToneFor(member.memberId)) },
-                            trailing = { StatusBadge(member) },
+                            trailing = if (FamilyRules.showsStatusBadge(data.viewer, member)) ({ StatusBadge(member) }) else null,
                             onClick = if (FamilyRules.canOpen(data.viewer, member)) ({ navigator.navigate(MfpRoute.FamilyMember(member.memberId)) }) else null,
                         )
                     }
@@ -235,13 +250,13 @@ private fun AddMemberListPane(data: FamilyData?) {
             if (data != null) {
                 Text(data.family.name, Modifier.padding(vertical = 8.dp), style = MaterialTheme.typography.labelLarge, color = c.textSecondary)
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    data.members.forEach { member ->
+                    FamilyRules.visibleMembers(data.viewer, data.members).forEach { member ->
                         val self = member.memberId == data.viewer.memberId
                         MfpListItem(
                             title = if (self) stringResource(R.string.common_you, member.displayName) else member.displayName,
                             meta = memberMeta(member, data.viewer, data.invites),
                             leading = { MfpAvatar(member.displayName, tone = avatarToneFor(member.memberId)) },
-                            trailing = { StatusBadge(member) },
+                            trailing = if (FamilyRules.showsStatusBadge(data.viewer, member)) ({ StatusBadge(member) }) else null,
                         )
                     }
                     MfpListItem(
@@ -445,15 +460,15 @@ internal fun ChooseMemberWide(modifier: Modifier = Modifier) = Box(modifier.fill
 @Composable
 internal fun FamilyListPane(data: FamilyData, selected: String?) {
     val navigator = LocalMfpNavigator.current
-    if (data.viewer.isAdmin) Text(stringResource(R.string.family_admin_help), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
+    FamilyHelp(data.viewer)
     Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        data.members.forEach { member ->
+        FamilyRules.visibleMembers(data.viewer, data.members).forEach { member ->
             val self = member.memberId == data.viewer.memberId
             MfpListItem(
                 title = if (self) stringResource(R.string.common_you, member.displayName) else member.displayName,
                 meta = memberMeta(member, data.viewer, data.invites),
                 leading = { MfpAvatar(member.displayName, tone = avatarToneFor(member.memberId)) },
-                trailing = { StatusBadge(member) },
+                trailing = if (FamilyRules.showsStatusBadge(data.viewer, member)) ({ StatusBadge(member) }) else null,
                 selected = member.memberId == selected,
                 onClick = if (FamilyRules.canOpen(data.viewer, member)) ({ navigator.navigate(MfpRoute.FamilyMember(member.memberId)) }) else null,
             )

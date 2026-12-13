@@ -81,6 +81,19 @@ object FamilyRules {
 
     /** Um dependente abre só o próprio perfil (RN-IDF-MEMBRO-012). */
     fun canOpen(viewer: Viewer, member: MemberItem): Boolean = !viewer.isDependent || member.memberId == viewer.memberId
+
+    /**
+     * Membros que a lista mostra. O dependente vê só os nomes: sem convites pendentes, os adultos primeiro e ele
+     * por último (InicioDependente, estado `familia`; RF-APP-NAV-008, RF-IDF-MEMBRO-005).
+     */
+    fun visibleMembers(viewer: Viewer, members: List<MemberItem>): List<MemberItem> {
+        if (!viewer.isDependent) return members
+        val visible = members.filter { it.status != MemberStatus.Pending }
+        return visible.filter { it.memberId != viewer.memberId } + visible.filter { it.memberId == viewer.memberId }
+    }
+
+    /** O dependente vê o Badge de situação só na própria linha. */
+    fun showsStatusBadge(viewer: Viewer, member: MemberItem): Boolean = !viewer.isDependent || member.memberId == viewer.memberId
 }
 
 /** Porta para o servico-identidade-familia (queries e commands de `codigo/contratos/family`). */

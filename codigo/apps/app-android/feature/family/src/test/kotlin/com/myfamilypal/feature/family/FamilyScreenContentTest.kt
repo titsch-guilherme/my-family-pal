@@ -157,6 +157,25 @@ class FamilyScreenContentTest {
         compose.onNodeWithContentDescription("Renomear a família").assertExists()
     }
 
+    @Test
+    fun `(RF-APP-NAV-008) C02 a Lia, com a conta vinculada, vê em Família só os nomes`() {
+        val w = World()
+        linkLia(w)
+        w.state.currentUserId = "u-pedro"
+        show { FamilyRoute(FamilyViewModel(w.useCases, w.data)) }
+        exists("Quem gerencia a família são os administradores. Você vê só os nomes dos membros.")
+        exists("Administrador · seu responsável")
+        exists("Membro")
+        exists("Dependente · conta vinculada")
+        // Sem convites pendentes nem a situação dos outros membros.
+        absent("Pedro")
+        absent("Ana")
+        absent("Ativo")
+        absent("Convite expirado", substring = true)
+        absent("Adicionar membro")
+        compose.onNodeWithContentDescription("Renomear a família").assertDoesNotExist()
+    }
+
     // ---------------------------------------------------------------- Perfil do dependente
 
     @Test

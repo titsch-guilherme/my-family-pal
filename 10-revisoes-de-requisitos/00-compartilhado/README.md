@@ -3,7 +3,7 @@ id: REV-APP
 status: ativo
 deriva_de: [01-requisitos-funcionais/00-compartilhado, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/00-compartilhado, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 ---
 
 # Revisões — 00-compartilhado (`00-compartilhado`)
@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-11T22:28:01. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-12T16:47:07. Não edite à mão._
 
-## Prontidão atual (2026-12-11)
+## Prontidão atual (2026-12-12)
 
-**4 de 15 RFs prontos para desenvolvimento (26.7%)**; 2 artefatos bloqueando.
+**14 de 15 RFs prontos para desenvolvimento (93.3%)**; 1 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -32,8 +32,7 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-11T22:28:01. Não edite �
 
 Principais bloqueios:
 
-- Telas da capacidade navegacao-principal (não desenhadas) — ausentes (8 RF)
-- Telas da capacidade dados-e-conexao (não desenhadas) — ausentes (3 RF)
+- Telas da capacidade dados-e-conexao (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias
 
@@ -45,6 +44,8 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-12-r07](revisoes/2026-12-12-r07/) | 2026-12-12 | 2026-12-12 | Guilherme | 2 | 0 | 0 |
+| [2026-12-12-r06](revisoes/2026-12-12-r06/) | 2026-12-12 | 2026-12-12 | Guilherme | 3 | 0 | 0 |
 | [2026-12-11-r05](revisoes/2026-12-11-r05/) | 2026-12-11 | 2026-12-11 | Guilherme | 2 | 0 | 0 |
 | [2026-12-11-r04](revisoes/2026-12-11-r04/) | 2026-12-11 | 2026-12-11 | Guilherme | 9 | 0 | 0 |
 | [2026-12-10-r03](revisoes/2026-12-10-r03/) | 2026-12-10 | — | — | — | — | — |
