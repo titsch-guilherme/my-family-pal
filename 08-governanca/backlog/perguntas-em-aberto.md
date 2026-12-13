@@ -488,6 +488,7 @@ Perguntas com resposta **proposta** em RNF ou ADR (status `proposto`). Não est�
 | PQ-102 | RNF-MANUT-005 | — |
 | PQ-155 | ADR-0031 (task Gradle `verifyArchitecture`, registrada na revisão holística) | — |
 | PQ-157 | ADR-0033 (Ajv + JSON Schema, registrado na revisão holística) | — |
+| PQ-340 <a id="pq-340"></a> | Os **textos do e-mail de confirmação** da lista de espera (assunto, corpo, botão, aviso de 7 dias e "Sair da lista", em en-US e pt-BR) estão bons? Os RFs fixam só o que o e-mail precisa ter; a thread escreveu uma proposta em `servico-lista-de-espera/command-side/src/application/confirmation-email.ts` (DEC-161). | `RF-LND-ESPERA-004`, `RN-LND-ESPERA-006`, `RN-LND-ESPERA-007`; ADR-0037 §2 | Manter a proposta e levá-la ao catálogo de textos na próxima rodada do módulo 06 | VIS-FASE-0 | Baixa |
 
 ## Observações sobre este registro
 
