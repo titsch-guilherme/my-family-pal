@@ -4,7 +4,7 @@ export interface Config {
   /** `local` | `test` | `dev` | `prod` (the environment is a parameter). */
   readonly env: string;
   readonly store: StoreKind;
-  /** Tabela `mfp-<env>-<servico>-read` (injetada pelo IaC). */
+  /** Table `mfp-<env>-<service>-read` (injected by the IaC). */
   readonly tableName: string | undefined;
   readonly port: number;
   readonly version: string;

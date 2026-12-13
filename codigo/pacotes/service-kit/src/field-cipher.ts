@@ -27,7 +27,7 @@ const aad = (context: CipherContext): Buffer =>
 /** AES-256-GCM with a 32-byte key (base64). Only for `local` and `test`. */
 export function createLocalFieldCipher(keyBase64: string): FieldCipher {
   const key = Buffer.from(keyBase64, 'base64');
-  if (key.length !== 32) throw new CipherError('A chave local precisa ter 32 bytes (base64).');
+  if (key.length !== 32) throw new CipherError('The local key must be 32 bytes (base64).');
   return {
     async encrypt(plaintext, context) {
       const iv = randomBytes(12);

@@ -55,7 +55,7 @@ export function createLocalNavigationOrderStore(storage: Storage | null = typeof
         if (value) storage?.setItem(PREFIX + memberKey, JSON.stringify(value));
         else storage?.removeItem(PREFIX + memberKey);
       } catch {
-        // Armazenamento cheio ou bloqueado: a ordem vale nesta aba.
+        // Storage full or blocked: the order applies in this tab.
       }
       notify();
     },

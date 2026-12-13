@@ -87,7 +87,7 @@ export function outputFile(prerender: string | null, locale: SeoLocale = 'en-US'
 }
 
 export function injectIntoTemplate(template: string, head: string, html: string, lang: SeoLocale = 'en-US'): string {
-  if (!template.includes('<!--app-head-->') || !template.includes('<!--app-html-->')) throw new Error('template sem marcadores');
+  if (!template.includes('<!--app-head-->') || !template.includes('<!--app-html-->')) throw new Error('template without markers');
   return template
     .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
     .replace('<!--app-head-->', () => head)

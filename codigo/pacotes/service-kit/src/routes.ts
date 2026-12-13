@@ -60,7 +60,7 @@ export interface CommandContext<TBody> {
 }
 
 export interface CommandDefinition<TBody, TResult> extends RouteIdentity {
-  /** JSON Schema do corpo (fonte: `codigo/contratos/<servico>/commands/<Name>.json`, ADR-0018). */
+  /** JSON Schema of the body (source: `codigo/contratos/<servico>/commands/<Name>.json`, ADR-0018). */
   readonly bodySchema: JsonSchema;
   readonly handler: (context: CommandContext<TBody>) => Promise<CommandOutput<TResult>>;
 }

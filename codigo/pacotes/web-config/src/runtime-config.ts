@@ -4,7 +4,7 @@ export type FlagValue = boolean | number | string;
 
 export interface CognitoAuthConfig {
   readonly mode: 'cognito';
-  /** Ex.: `https://auth.my-family-pal.com`. */
+  /** E.g. `https://auth.my-family-pal.com`. */
   readonly domain: string;
   /** Public app client of the app (ADR-0015), e.g. id of the `web-app` client. */
   readonly clientId: string;
@@ -43,7 +43,7 @@ export interface RuntimeConfig {
   readonly environment: string;
   /** Origin of the `/api/*` routes. `''` = same origin (default in dev/prod). */
   readonly apiBaseUrl: string;
-  /** Origem das rotas `/agent/*`. `''` = mesma origem. */
+  /** Origin of the `/agent/*` routes. `''` = same origin. */
   readonly agentBaseUrl: string;
   readonly auth: AuthConfig;
   /** Module id → URL of the remote's `mf-manifest.json` (only the web-app uses it). */

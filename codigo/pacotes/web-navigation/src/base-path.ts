@@ -24,7 +24,7 @@ export function stripBasePath(pathname: string, basePath: string = DEFAULT_BASE_
 }
 
 export interface DeepLinkOptions {
-  /** Origens aceitas, ex.: `['https://my-family-pal.com']`. Vazio/omitido = qualquer origem. */
+  /** Accepted origins, e.g. `['https://my-family-pal.com']`. Empty/omitted = any origin. */
   readonly origins?: readonly string[];
   readonly basePath?: string;
 }

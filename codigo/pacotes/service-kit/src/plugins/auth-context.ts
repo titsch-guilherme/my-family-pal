@@ -80,7 +80,7 @@ const fromDevHeader = (raw: string, family: string | undefined): Actor | undefin
 };
 
 export interface AuthContextOptions {
-  /** Aceita o header `x-dev-actor`. NUNCA em prod (a factory recusa). */
+  /** Accepts the `x-dev-actor` header. NEVER in prod (the factory refuses). */
   readonly devAuth: boolean;
 }
 

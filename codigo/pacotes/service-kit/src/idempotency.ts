@@ -8,7 +8,7 @@ export interface IdempotencyRecord {
   /** Key scope: the actor's `userId` (keys of different users never collide). */
   readonly scope: string;
   readonly key: string;
-  /** Nome do command (`CreateItem`). */
+  /** Command name (`CreateItem`). */
   readonly operation: string;
   /** Hash of command + body; same key with another body => 409. */
   readonly fingerprint: string;

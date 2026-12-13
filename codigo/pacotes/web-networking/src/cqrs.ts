@@ -6,7 +6,7 @@ export interface CommandCall<TBody> {
   readonly service: ServiceSlug;
   /** Major version of the contract. Default 1. */
   readonly major?: number;
-  /** Nome do command, ex.: `CreateInvite`. */
+  /** Command name, e.g. `CreateInvite`. */
   readonly name: string;
   readonly body: TBody;
   /**
@@ -20,13 +20,13 @@ export interface CommandCall<TBody> {
 export interface QueryCall {
   readonly service: ServiceSlug;
   readonly major?: number;
-  /** Nome da query, ex.: `ListFamilyMembers`. */
+  /** Query name, e.g. `ListFamilyMembers`. */
   readonly name: string;
   readonly params?: QueryParams;
   readonly signal?: AbortSignal;
 }
 
-/** `POST /api/<servico>/v<major>/commands/<Nome>` com `Idempotency-Key`. */
+/** `POST /api/<service>/v<major>/commands/<Name>` with `Idempotency-Key`. */
 export async function command<TResult = unknown, TBody = unknown>(
   client: HttpClient,
   call: CommandCall<TBody>,

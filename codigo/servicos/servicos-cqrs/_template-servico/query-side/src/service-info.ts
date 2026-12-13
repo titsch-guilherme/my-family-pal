@@ -2,6 +2,6 @@
 
 /** Service name (logs, event `source`, table and function names). */
 export const SERVICE_NAME = 'template-servico';
-/** Slug no path `/api/<slug>/v<major>/...` (ADR-0018). */
+/** Slug in the path `/api/<slug>/v<major>/...` (ADR-0018). */
 export const SERVICE_SLUG = 'template';
 export const API_MAJOR = 1;

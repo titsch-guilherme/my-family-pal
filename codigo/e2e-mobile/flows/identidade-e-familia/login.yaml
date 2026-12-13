@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Introdução e Entrar com Google
-# Tela Login · estado primeiro · como chegar: Abrir o app sem sessão
+# Intro and Sign in with Google
+# Screen Login · state primeiro · how to get there: Open the app without a session
 - launchApp:
     appId: ${APP_ID}
     clearState: true

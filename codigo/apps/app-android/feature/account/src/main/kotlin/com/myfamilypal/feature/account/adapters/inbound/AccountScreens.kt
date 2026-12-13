@@ -71,7 +71,7 @@ private fun CollectNavigation(flow: Flow<AccountNav>) {
     }
 }
 
-/** proto-facts: chave (`text-secondary`) e valor em duas colunas, 14/1,45, 6 entre linhas e 16 entre colunas. */
+/** proto-facts: key (`text-secondary`) and value in two columns, 14/1.45, 6 between rows and 16 between columns. */
 @Composable
 private fun ProfileFacts(rows: List<Pair<String, String>>, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {

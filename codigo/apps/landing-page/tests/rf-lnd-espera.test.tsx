@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Lista de espera (RF-LND-ESPERA-001..006).
+// Waitlist (RF-LND-ESPERA-001..006).
 import { createFetchHttpClient } from '@mfp/web-networking';
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { act } from 'react';

@@ -17,7 +17,7 @@ const isLocalHost = (url: URL) => ['localhost', '127.0.0.1', '[::1]'].includes(u
 /** `''`, absolute path (`/x`) or http(s) URL. In prod, only `''`, a path or https. */
 function checkBaseUrl(value: unknown, field: string, prod: boolean, issues: string[]): string {
   if (typeof value !== 'string') {
-    issues.push(`${field} deve ser string`);
+    issues.push(`${field} must be a string`);
     return '';
   }
   if (value === '' || value.startsWith('/')) return value;
@@ -35,7 +35,7 @@ function checkBaseUrl(value: unknown, field: string, prod: boolean, issues: stri
 /** Validates and normalizes the object read from config.json. Throws `ConfigError` with all the problems. */
 export function parseRuntimeConfig(input: unknown): RuntimeConfig {
   const issues: string[] = [];
-  if (!isObj(input)) throw new ConfigError(['raiz deve ser objeto']);
+  if (!isObj(input)) throw new ConfigError(['root must be an object']);
 
   const environment = input['environment'];
   if (typeof environment !== 'string' || !/^[a-z][a-z0-9-]*$/.test(environment)) issues.push('invalid environment');
@@ -49,7 +49,7 @@ export function parseRuntimeConfig(input: unknown): RuntimeConfig {
 
   const remotes: Record<string, string> = {};
   const rawRemotes = input['remotes'] ?? {};
-  if (!isObj(rawRemotes)) issues.push('remotes deve ser objeto');
+  if (!isObj(rawRemotes)) issues.push('remotes must be an object');
   else
     for (const [id, url] of Object.entries(rawRemotes)) {
       if (!/^[a-z][a-z0-9-]*$/.test(id)) issues.push(`remotes: invalid id "${id}"`);
@@ -63,7 +63,7 @@ export function parseRuntimeConfig(input: unknown): RuntimeConfig {
 
   const flags: Record<string, FlagValue> = {};
   const rawFlags = input['flags'] ?? {};
-  if (!isObj(rawFlags)) issues.push('flags deve ser objeto');
+  if (!isObj(rawFlags)) issues.push('flags must be an object');
   else
     for (const [key, value] of Object.entries(rawFlags)) {
       if (typeof value === 'boolean' || typeof value === 'number' || typeof value === 'string') flags[key] = value;
@@ -78,7 +78,7 @@ export function parseRuntimeConfig(input: unknown): RuntimeConfig {
 
 function parseAuth(raw: unknown, prod: boolean, issues: string[]): AuthConfig {
   if (!isObj(raw)) {
-    issues.push('auth deve ser objeto');
+    issues.push('auth must be an object');
     return { mode: 'dev' };
   }
   if (raw['mode'] === 'dev') {
@@ -123,13 +123,13 @@ function parseAuth(raw: unknown, prod: boolean, issues: string[]): AuthConfig {
 function parseTelemetry(raw: unknown, issues: string[]): TelemetryConfig {
   if (raw === undefined) return { sink: 'none', sampleRate: 0 };
   if (!isObj(raw)) {
-    issues.push('telemetry deve ser objeto');
+    issues.push('telemetry must be an object');
     return { sink: 'none', sampleRate: 0 };
   }
   const sink = raw['sink'];
-  if (sink !== 'none' && sink !== 'console' && sink !== 'rum') issues.push('telemetry.sink deve ser none|console|rum');
+  if (sink !== 'none' && sink !== 'console' && sink !== 'rum') issues.push('telemetry.sink must be none|console|rum');
   const sampleRate = raw['sampleRate'] ?? 1;
-  if (typeof sampleRate !== 'number' || sampleRate < 0 || sampleRate > 1) issues.push('telemetry.sampleRate deve estar entre 0 e 1');
+  if (typeof sampleRate !== 'number' || sampleRate < 0 || sampleRate > 1) issues.push('telemetry.sampleRate must be between 0 and 1');
   const rum = raw['rum'];
   if (sink === 'rum' && (!isObj(rum) || typeof rum['applicationId'] !== 'string' || typeof rum['region'] !== 'string')) {
     issues.push('telemetry.rum.applicationId and region are required with sink "rum"');

@@ -35,7 +35,7 @@ export function useWebRuntime(): WebRuntime {
 }
 
 export interface StartWebAppOptions extends Omit<CreateWebRuntimeOptions, 'queryClient'> {
-  /** Caminho absoluto do config.json, ex.: `/app/config.json`. */
+  /** Absolute path of config.json, e.g. `/app/config.json`. */
   readonly configUrl: string;
   /** Default `document.getElementById('root')`. */
   readonly rootElement?: HTMLElement;
@@ -62,7 +62,7 @@ export async function startWebApp(options: StartWebAppOptions): Promise<WebRunti
     );
     return runtime;
   } catch (error) {
-    console.error('[web-runtime] falha no bootstrap', error);
+    console.error('[web-runtime] bootstrap failed', error);
     root.render(
       <div className="mfp-app" role="alert" style={{ padding: 24 }}>
         <p className="mfp-text-title">Não foi possível iniciar o My Family Pal.</p>

@@ -150,7 +150,7 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       if (params.get('error')) throw new AuthError('idp-error', `Login recusado: ${params.get('error')}`);
       if (!pending || params.get('state') !== pending.state) throw new AuthError('state-mismatch', 'invalid state in the callback');
       const code = params.get('code');
-      if (!code) throw new AuthError('missing-code', 'callback sem code');
+      if (!code) throw new AuthError('missing-code', 'callback without code');
       const tokens = await tokenRequest({
         grant_type: 'authorization_code',
         code,

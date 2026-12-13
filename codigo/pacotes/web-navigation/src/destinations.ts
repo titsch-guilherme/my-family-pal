@@ -144,7 +144,7 @@ export interface ArrangedNavigation<T> {
   readonly bar: readonly T[];
   /** Destinations inside "More" (empty: no "More"). */
   readonly more: readonly T[];
-  /** Gaveta (`large`/`xlarge`): todos, sem "Mais" (APP-P-08). */
+  /** Drawer (`large`/`xlarge`): all of them, without "Mais" (APP-P-08). */
   readonly drawer: readonly T[];
 }
 

@@ -5,7 +5,7 @@ tags:
   - and
   - ios
 ---
-# Puxar para atualizar no topo da lista: ao terminar, a tela fica no mesmo lugar · tela DadosEConexao · estado atualizado
+# Pull to refresh at the top of the list: when done, the screen stays in the same place · screen DadosEConexao · state atualizado
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - swipe:

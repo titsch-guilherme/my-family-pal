@@ -90,7 +90,7 @@ import com.myfamilypal.feature.family.domain.Viewer
 
 @Composable
 internal fun memberMeta(member: MemberItem, viewer: Viewer, invites: List<PendingInvite>): String = when {
-    // Dependente com conta vinculada (InicioDependente, estado `familia`).
+    // Dependent with a linked account (InicioDependente, `familia` state).
     viewer.isDependent && member.memberId == viewer.memberId -> stringResource(R.string.family_meta_dependent_linked_self)
     viewer.isDependent && member.kind == MemberKind.Dependent -> stringResource(R.string.family_meta_dependent)
     viewer.isDependent -> stringResource(if (member.role == MemberRole.Admin) R.string.family_meta_your_guardian else R.string.role_member)

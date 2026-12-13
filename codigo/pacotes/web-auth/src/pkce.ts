@@ -24,7 +24,7 @@ const randomBytes = (length: number): Uint8Array => globalThis.crypto.getRandomV
 
 /** `code_verifier` with 32 random bytes → 43 base64url characters (RFC 7636 requires 43–128). */
 export function generateCodeVerifier(byteLength = 32): string {
-  if (byteLength < 32 || byteLength > 96) throw new RangeError('byteLength deve estar entre 32 e 96');
+  if (byteLength < 32 || byteLength > 96) throw new RangeError('byteLength must be between 32 and 96');
   return base64UrlEncode(randomBytes(byteLength));
 }
 

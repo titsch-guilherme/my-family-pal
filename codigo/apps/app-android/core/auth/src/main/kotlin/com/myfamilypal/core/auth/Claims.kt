@@ -10,7 +10,7 @@ import java.util.Base64
 /** Reads (without verification: the API verifies) the claims of the Cognito access token. */
 internal object Claims {
     fun of(jwt: String): JsonObject {
-        val payload = jwt.split('.').getOrNull(1) ?: error("token sem payload")
+        val payload = jwt.split('.').getOrNull(1) ?: error("token without payload")
         return Json.parseToJsonElement(String(Base64.getUrlDecoder().decode(payload), Charsets.UTF_8)).jsonObject
     }
 
@@ -22,7 +22,7 @@ internal object Claims {
         val id = idToken?.let { runCatching { of(it) }.getOrNull() }
         val name = id?.text("name") ?: claims.text("name")
         val email = id?.text("email") ?: claims.text("email")
-        val userId = claims.text("mfp:uid") ?: claims.text("sub") ?: error("token sem sub")
+        val userId = claims.text("mfp:uid") ?: claims.text("sub") ?: error("token without sub")
         val membership = claims.text("mfp:memberships")?.split(' ')?.firstOrNull { it.contains(':') }
         return Session(userId = userId, familyId = membership?.substringBefore(':'), role = membership?.substringAfter(':'), displayName = name, email = email)
     }

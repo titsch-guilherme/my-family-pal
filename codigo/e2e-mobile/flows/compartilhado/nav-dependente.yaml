@@ -7,7 +7,7 @@ tags:
 env:
   PERSONA: dependente
 ---
-# A Lia, com a conta vinculada de dependente: os mesmos cinco destinos; Família só com os nomes · tela NavegacaoPrincipal · estado dependente
+# Lia, with the linked dependent account: the same five destinations; Family with the names only · screen NavegacaoPrincipal · state dependente
 - runFlow: ../../subflows/entrar.yaml
 - extendedWaitUntil:
     visible: "Família"

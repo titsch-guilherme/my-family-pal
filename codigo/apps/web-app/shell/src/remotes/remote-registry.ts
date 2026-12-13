@@ -44,7 +44,7 @@ export class RemoteLoadError extends Error {
 
 export interface RemoteRegistryOptions {
   readonly loader: RemoteLoader;
-  /** ids presentes em `config.remotes`. */
+  /** ids present in `config.remotes`. */
   readonly configured: readonly string[];
   readonly telemetry?: Telemetry;
   /** Default 10 s. */

@@ -41,7 +41,7 @@ describe('static SEO', () => {
     expect(injectIntoTemplate('<html lang="en-US"><head><!--app-head--></head><div><!--app-html--></div>', 'H', 'B', 'pt-BR')).toBe(
       '<html lang="pt-BR"><head>H</head><div>B</div>',
     );
-    expect(() => injectIntoTemplate('sem marcadores', 'H', 'B')).toThrow();
+    expect(() => injectIntoTemplate('no markers', 'H', 'B')).toThrow();
     expect(escapeHtml('<a>')).toBe('&lt;a&gt;');
   });
 });

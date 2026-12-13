@@ -18,7 +18,7 @@ class InviteLinkTest {
     private val manifest = File(root, "src/main/AndroidManifest.xml").readText()
     private val gradle = File(root, "build.gradle.kts").readText()
 
-    /** O `<intent-filter>` que trata `/invite/`. */
+    /** The `<intent-filter>` that handles `/invite/`. */
     private val inviteFilter = Regex("""<intent-filter[^>]*>(?:(?!</intent-filter>).)*?/invite/(?:(?!</intent-filter>).)*?</intent-filter>""", RegexOption.DOT_MATCHES_ALL)
         .findAll(manifest).map { it.value }.toList()
 
