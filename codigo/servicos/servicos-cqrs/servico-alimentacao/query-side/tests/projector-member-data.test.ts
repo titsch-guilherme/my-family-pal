@@ -104,3 +104,18 @@ describe('projector: recipes mirror the write table', () => {
     expect(await views.getRecord(FAMILY, 'recipe', 'R1')).toBeUndefined();
   });
 });
+
+describe('projector: weekly menus mirror the write table', () => {
+  it('copies the week on WeeklyMenuGenerated/Updated/Approved', async () => {
+    const { views, source, project } = setup();
+    const data = { menuId: 'MENU-1', weekStart: '2026-12-07', status: 'draft' };
+    source.putRecord({ familyId: FAMILY, kind: 'menu', id: '2026-12-07', version: 1, data });
+    expect(await project(event('mfp.nutrition.WeeklyMenuGenerated.v1', { menuId: 'MENU-1', weekStart: '2026-12-07', replaced: false }))).toBe('applied');
+    expect(await views.getRecord(FAMILY, 'menu', '2026-12-07')).toEqual(data);
+    source.putRecord({ familyId: FAMILY, kind: 'menu', id: '2026-12-07', version: 2, data: { ...data, status: 'approved' } });
+    await project(event('mfp.nutrition.WeeklyMenuApproved.v1', { menuId: 'MENU-1', weekStart: '2026-12-07' }));
+    expect(await views.getRecord(FAMILY, 'menu', '2026-12-07')).toMatchObject({ status: 'approved' });
+    // Redelivery of an older event changes nothing.
+    expect(await project(event('mfp.nutrition.WeeklyMenuUpdated.v1', { menuId: 'MENU-1', weekStart: '2026-12-07', changed: [{ date: '2026-12-09', meal: 'lunch' }] }))).not.toBe('applied');
+  });
+});

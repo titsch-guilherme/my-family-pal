@@ -38,6 +38,13 @@ const touched = (name: string, data: Data): Array<readonly [MirroredKind, string
       const recipeId = str(data, 'recipeId');
       return recipeId ? [['recipe', recipeId]] : [];
     }
+    case 'WeeklyMenuGenerated':
+    case 'WeeklyMenuUpdated':
+    case 'WeeklyMenuApproved': {
+      // One menu per family and week, id `<weekStart>` (RN-ALI-CARDAPIO-001).
+      const weekStart = str(data, 'weekStart');
+      return weekStart ? [['menu', weekStart]] : [];
+    }
     default:
       return [];
   }
@@ -47,7 +54,7 @@ const touched = (name: string, data: Data): Array<readonly [MirroredKind, string
  * Projector (SQS -> `-read`). The events are thin (ids only, RNF-PRIV-004), so it mirrors the CURRENT state of what
  * the event points to, which makes redelivery and out-of-order delivery safe:
  * - foods: present in the write table -> upsert if newer; absent -> delete;
- * - a member's data (diary day, targets, restrictions, favorites) and the recipes: the whole group is re-read; each record is copied
+ * - a member's data (diary day, targets, restrictions, favorites), the recipes and the weekly menus: the whole group is re-read; each record is copied
  *   if newer and a record gone from the write table leaves a tombstone with its last version;
  * - identity events (`mfp.family.*`): the family directory used to authorize (DEC-070 item 5).
  * Unknown types are acknowledged without error (no DLQ for irrelevant events).

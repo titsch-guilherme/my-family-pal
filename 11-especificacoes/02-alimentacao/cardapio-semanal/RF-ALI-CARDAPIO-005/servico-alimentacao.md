@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-005-servico-alimentacao
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-CARDAPIO-005
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
 base: 89071ff8e72a70ed
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-CARDAPIO-005 · servico-alimentacao — Aprovar o cardápio
@@ -100,3 +100,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Aprovação` (73f72a8f→69e387f2) |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |

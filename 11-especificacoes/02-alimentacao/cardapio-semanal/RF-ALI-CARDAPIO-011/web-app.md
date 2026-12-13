@@ -7,8 +7,8 @@ rf: RF-ALI-CARDAPIO-011
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 0c73b1de1e259839
-atualizado: 2026-12-12
+base: 023ba842cdffd104
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-CARDAPIO-011 · web-app — Consultar o cardápio de hoje
@@ -188,7 +188,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Cardápio em rascunho` | `86ae312401044c8f` |
 | Cenário | `Hoje` | `da9c62b962749771` |
 | RN | `RN-ALI-CARDAPIO-001` | `bf09c5d544d2c0e2` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `9668c9a1a3a77f79` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `f039e7e49cbbd721` |
 | Tela | `alimentacao/Cardapio` | `bf4d544a18ee9da0` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -225,3 +225,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (a3d5e345→9668c9a1); Tela `alimentacao/Cardapio` (c06c94a4→bf4d544a) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (9668c9a1→f039e7e4) |

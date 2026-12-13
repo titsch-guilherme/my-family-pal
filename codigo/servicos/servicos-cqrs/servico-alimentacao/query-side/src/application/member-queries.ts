@@ -22,6 +22,7 @@ import {
 } from '../domain/diary-view.ts';
 import { defaultMeasureOf, type FamilyFoodView, type FoodValues } from '../domain/food-view.ts';
 import type { BaseCatalogSource, ReadModel } from '../ports/read-model.ts';
+import { mondayOf, type MenuRecord } from './menu-queries.ts';
 
 export interface MemberQuery {
   readonly actor: Actor;
@@ -84,21 +85,27 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
     getFoodDiary: async (q: DiaryQuery) => {
       const target = await access(q);
       if (!isDate(q.date)) throw new DomainError('invalid-date', 'Invalid date.');
-      const [entries, targetsRecord, restrictions] = await Promise.all([
+      const [entries, targetsRecord, restrictions, menu] = await Promise.all([
         dayEntries(q.familyId, target.memberId, q.date),
         views.getRecord<MemberTargetsRecord>(q.familyId, 'targets', target.memberId),
         views.getRecord<RestrictionsRecord>(q.familyId, 'restrictions', target.memberId),
+        views.getRecord<MenuRecord>(q.familyId, 'menu', mondayOf(q.date)),
       ]);
       const targets = targetsRecord?.targets ?? null;
       const targetKcal = effectiveKcal(targets);
-      // RN-ALI-DIARIO-005: a future day shows the plan, never records. The menu enters with the menu capability; until
-      // then a future day comes empty, with `estimated` set.
+      // RN-ALI-DIARIO-005: a future day shows the plan, never records (`estimated`). The planned meals come on every day
+      // the menu covers, so today can offer "Comi o planejado" (RF-ALI-DIARIO-006; DEC-104).
       const future = q.date > addDays(utcDate(clock.now()), 1);
       const counted = future ? [] : entries;
-      const totals = sumMacros(counted);
       const { nutrients, partialNutrients } = dayNutrients(counted);
       // The late-night snack follows the family's menu settings (RN-ALI-CARDAPIO-003); without a menu it is off.
-      const withLateSnack = false;
+      const withLateSnack = menu?.includeLateSnack ?? false;
+      const planned = (menu?.meals ?? []).filter((m) => m.date === q.date).map((m) => ({ m, portion: m.servings.find((s) => s.memberId === target.memberId)?.servings ?? 1 }));
+      const plannedMeals = planned.map(({ m, portion }) => ({ meal: m.meal, recipeId: m.recipe.recipeId, recipeName: m.recipe.name, portion, kcal: round1(portion * m.recipe.perServing.kcal) }));
+      // On a future day the totals are the estimate of following the menu (RN-ALI-DIARIO-005).
+      const totals = future
+        ? sumMacros(planned.map(({ m, portion }) => ({ values: { kcal: portion * m.recipe.perServing.kcal, proteinG: portion * m.recipe.perServing.proteinG, carbsG: portion * m.recipe.perServing.carbsG, fatG: portion * m.recipe.perServing.fatG } })))
+        : sumMacros(counted);
       return {
         date: q.date,
         entries: counted.map((e) => entryView(e, restrictions)),
@@ -109,7 +116,7 @@ export function createMemberQueries(views: ReadModel, base: BaseCatalogSource, c
         nutrients,
         partialNutrients,
         estimated: future,
-        plannedMeals: [],
+        plannedMeals,
       };
     },
 

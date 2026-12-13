@@ -22,6 +22,7 @@ import {
 import { event, type DomainEvent } from '../domain/events.ts';
 import type { BaseFood, FamilyFood, Macros } from '../domain/food.ts';
 import { favoriteKey, type MemberRestrictions } from '../domain/member-data.ts';
+import { memberServing, mondayOf, type WeeklyMenu } from '../domain/menu.ts';
 import type { BaseCatalog, Delete, Put, StoredRecord } from '../ports/write-store.ts';
 import { memberAccess, run, type CommandEnvelope, type RunDeps } from './run.ts';
 
@@ -53,6 +54,14 @@ export interface UpdateDiaryEntryBody {
   readonly meal?: string;
   readonly measureId?: string;
   readonly quantity?: number;
+}
+
+export interface LogPlannedMealBody {
+  readonly familyId: string;
+  readonly memberId: string;
+  readonly date: string;
+  readonly meal: string;
+  readonly servings?: number;
 }
 
 export interface EntryRef {
@@ -207,6 +216,28 @@ export function diaryCommands(deps: DiaryDeps) {
           events: [logged(body.familyId, target.memberId, body.toDate, toMeal, entryIds)],
           aggregateId: `${target.memberId}#${body.toDate}`,
           result: { entryIds },
+        };
+      }),
+
+    /**
+     * CMD-LogPlannedMeal (RF-ALI-DIARIO-006, RN-ALI-DIARIO-007): the meal of the menu becomes an entry of the member,
+     * with the recipe copied in the menu and his serving there (1 when he has no target), marked "from the menu".
+     */
+    logPlannedMeal: (env: CommandEnvelope, body: LogPlannedMealBody): Promise<CommandOutput> =>
+      run(deps, env, async () => {
+        const { actor, target } = await memberAccess(deps, env.actor, body.familyId, body.memberId);
+        assertNotFuture(body.date, now());
+        const meal = assertMeal(body.meal);
+        const menu = await deps.store.get<WeeklyMenu>(body.familyId, 'menu', mondayOf(body.date));
+        const planned = menu?.data.meals.find((m) => m.date === body.date && m.meal === meal);
+        if (!menu || !planned) throw new NotFoundError('The menu has no such meal.', 'planned-meal-not-found');
+        const ctx = { entryId: nextId(), familyId: body.familyId, memberId: target.memberId, date: body.date, meal, recordedBy: actor.memberId, now: now() };
+        const entry = recipeEntry(ctx, planned.recipe, body.servings ?? memberServing(planned, target.memberId), { menuId: menu.data.menuId, meal });
+        return {
+          puts: putEntry(entry, 0),
+          events: [logged(body.familyId, target.memberId, body.date, meal, [entry.entryId])],
+          aggregateId: `${target.memberId}#${body.date}`,
+          result: { entryIds: [entry.entryId] },
         };
       }),
 

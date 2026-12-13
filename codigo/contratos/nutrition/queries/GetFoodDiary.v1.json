@@ -510,7 +510,7 @@
         "plannedMeals": {
           "type": "array",
           "maxItems": 5,
-          "description": "Dia futuro: refeições do cardápio com a porção do membro. Não são registros.",
+          "description": "Refeições do cardápio no dia, com a porção do membro. Não são registros. Vêm em qualquer dia coberto pelo cardápio, para hoje oferecer \"Comi o planejado\" (RF-ALI-DIARIO-006; DEC-104); no dia futuro formam o consumo estimado.",
           "items": {
             "type": "object",
             "additionalProperties": false,

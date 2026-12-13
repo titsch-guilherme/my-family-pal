@@ -3,6 +3,7 @@ import baseSeed from '../../../seed/base-catalog.json' with { type: 'json' };
 import { diaryCommands } from '../application/diary-commands.ts';
 import { foodCommands } from '../application/food-commands.ts';
 import { memberCommands } from '../application/member-commands.ts';
+import { menuCommands } from '../application/menu-commands.ts';
 import { recipeCommands } from '../application/recipe-commands.ts';
 import { MemoryDirectory } from '../adapters/outbound/memory/memory-directory.ts';
 import { MemoryBaseCatalog, MemoryWriteStore } from '../adapters/outbound/memory/memory-write-store.ts';
@@ -62,6 +63,6 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   return {
     config,
     idempotencyStore,
-    handlers: { ...foodCommands(deps), ...diaryCommands(deps), ...memberCommands(deps), ...recipeCommands(deps) },
+    handlers: { ...foodCommands(deps), ...diaryCommands(deps), ...memberCommands(deps), ...recipeCommands(deps), ...menuCommands(deps) },
   };
 };

@@ -3,6 +3,7 @@ import { createProjector, type Projector } from '../application/projector.ts';
 import { createMemberQueries, type Clock } from '../application/member-queries.ts';
 import { createQueryHandlers } from '../application/queries.ts';
 import { createRecipeQueries } from '../application/recipe-queries.ts';
+import { createMenuQueries } from '../application/menu-queries.ts';
 import { MemoryBaseCatalog, MemoryReadModel, MemoryWriteModelSource } from '../adapters/outbound/memory/memory-read-model.ts';
 import type { BaseFoodView } from '../domain/food-view.ts';
 import type { BaseCatalogSource, ReadModel, WriteModelSource } from '../ports/read-model.ts';
@@ -22,7 +23,7 @@ export interface Overrides {
   readonly clock?: Clock;
 }
 
-export type QueryHandlers = ReturnType<typeof createQueryHandlers> & ReturnType<typeof createMemberQueries> & ReturnType<typeof createRecipeQueries>;
+export type QueryHandlers = ReturnType<typeof createQueryHandlers> & ReturnType<typeof createMemberQueries> & ReturnType<typeof createRecipeQueries> & ReturnType<typeof createMenuQueries>;
 
 /** Synthetic base catalog of the local environment and the tests (seed/base-catalog.json). */
 export const seedBaseFoods = (): BaseFoodView[] => baseSeed.items as unknown as BaseFoodView[];
@@ -52,7 +53,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   return {
     config,
     views,
-    handlers: { ...createQueryHandlers(views, baseCatalog), ...createMemberQueries(views, baseCatalog, clock), ...createRecipeQueries(views) },
+    handlers: { ...createQueryHandlers(views, baseCatalog), ...createMemberQueries(views, baseCatalog, clock), ...createRecipeQueries(views), ...createMenuQueries(views) },
     project: createProjector(source, views),
   };
 };
