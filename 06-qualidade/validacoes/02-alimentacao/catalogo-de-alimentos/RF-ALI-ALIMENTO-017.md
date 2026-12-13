@@ -1,0 +1,67 @@
+---
+id: VAL-RF-ALI-ALIMENTO-017
+status: rascunho
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario]
+afeta: []
+rf: RF-ALI-ALIMENTO-017
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-13
+---
+
+# Validação — RF-ALI-ALIMENTO-017 Gerar o catálogo inicial de alimentos (carga única)
+
+Requisito: [RF-ALI-ALIMENTO-017](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario/README.md#rf-ali-alimento-017--gerar-o-catálogo-inicial-de-alimentos-carga-única) · capacidade `catalogo-de-alimentos` · matriz: [RF-ALI-ALIMENTO-017](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-ALI-ALIMENTO-017` | `f670b51fabcd03e3` | — |
+| Cenário | `Gerar o artefato` | `3ad9d70eac9a4f33` | — |
+| Cenário | `Open Food Facts em partição separada` | `63e9a394f3392b03` | — |
+| Cenário | `Carga no serviço` | `0cc04faa4ad29fb2` | — |
+| Cenário | `Depois da carga inicial` | `3af8639ff97077ba` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-ALI-ALIMENTO-017` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Gerar o artefato |  |  |  |  |  |  |
+| C02 Open Food Facts em partição separada |  |  |  |  |  |  |
+| C03 Carga no serviço |  |  |  |  |  |  |
+| C04 Depois da carga inicial |  |  |  |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.
