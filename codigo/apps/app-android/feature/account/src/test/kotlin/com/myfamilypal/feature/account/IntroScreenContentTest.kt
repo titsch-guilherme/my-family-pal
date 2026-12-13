@@ -33,7 +33,7 @@ private object NoNavigation : MfpNavigator {
     override fun back() = Unit
 }
 
-/** Conteúdo da introdução (TELA-IDF-LOGIN) renderizado na JVM com Robolectric, em pt-BR e no tamanho compact. */
+/** Intro content (TELA-IDF-LOGIN) rendered on the JVM with Robolectric, in pt-BR and compact size. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h844dp-port-notnight-xhdpi")
 class IntroScreenContentTest {
@@ -54,11 +54,11 @@ class IntroScreenContentTest {
     private val buttons = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
 
     @Test
-    fun `(RF-IDF-AUTH-002) C01 a introdução mostra o nome, um único botão, a orientação do convite e os termos com links`() {
+    fun `(RF-IDF-AUTH-002) C01 the intro shows the name, a single button, the invite guidance and the terms with links`() {
         val vm = show()
         assertEquals(1, compose.onAllNodes(isHeading() and androidx.compose.ui.test.hasText("My Family Pal")).fetchSemanticsNodes().size)
         compose.onNodeWithText("Continuar com Google").assertExists()
-        assertEquals(1, compose.onAllNodes(buttons).fetchSemanticsNodes().size, "um único botão de ação")
+        assertEquals(1, compose.onAllNodes(buttons).fetchSemanticsNodes().size, "a single action button")
         assertEquals(1, count("Tem um convite? Abra o link recebido."))
         val legal = compose.onNodeWithText("Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade.").fetchSemanticsNode()
         val text = legal.config[SemanticsProperties.Text].single()
@@ -69,30 +69,30 @@ class IntroScreenContentTest {
     }
 
     @Test
-    fun `(RF-IDF-AUTH-002) C02 não há e-mail e senha, outros provedores nem cadastro separado`() {
+    fun `(RF-IDF-AUTH-002) C02 there is no e-mail and password, other providers or separate sign-up`() {
         show()
         assertEquals(0, compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size, "nenhum campo de texto")
         listOf("E-mail", "Senha", "Apple", "Facebook", "Microsoft", "Cadastr", "Criar conta").forEach {
-            assertEquals(0, count(it, substring = true), "não esperava \"$it\"")
+            assertEquals(0, count(it, substring = true), "did not expect \"$it\"")
         }
         assertEquals(1, compose.onAllNodes(buttons).fetchSemanticsNodes().size)
     }
 
     @Test
-    fun `(RF-IDF-AUTH-007) C02 falha de rede ou do provedor mostra a mensagem e a opção de tentar de novo`() {
+    fun `(RF-IDF-AUTH-007) C02 a network or provider failure shows the message and the option to try again`() {
         val session = FakeSessionProvider(session = null, token = null).apply { nextSignIn = SignInOutcome.Failed }
         val vm = show(session)
         compose.onNodeWithText("Continuar com Google").performClick()
         compose.waitForIdle()
         assertEquals(SignInOutcome.Failed, vm.outcome.value)
         assertEquals(1, count("Não foi possível entrar. Tente de novo."))
-        // O mesmo botão tenta de novo.
+        // The same button tries again.
         compose.onNodeWithText("Continuar com Google").assertExists()
         assertTrue(session.session.value == null)
     }
 
     @Test
-    fun `(RF-IDF-CONVITE-004) C03 sem o convite recuperado, a introdução orienta a abrir o link de novo`() {
+    fun `(RF-IDF-CONVITE-004) C03 without the recovered invite, the intro guides to open the link again`() {
         show()
         assertEquals(1, count("Tem um convite? Abra o link recebido."))
     }

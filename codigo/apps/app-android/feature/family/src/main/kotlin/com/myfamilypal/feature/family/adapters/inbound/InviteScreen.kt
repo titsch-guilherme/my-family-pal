@@ -60,9 +60,9 @@ import com.myfamilypal.feature.family.domain.InvitePreview
 import com.myfamilypal.feature.family.domain.InviteType
 
 /**
- * Aceitar convite pelo link (RF-IDF-CONVITE-004 e -009 a -014), tela de entrada como o protótipo AceitarConvite:
- * logotipo em cima, o convite no meio (avatares, sobrelinha, título e texto centralizados) e as ações embaixo.
- * Expirado, usado, cancelado e inexistente aparecem iguais; quem já está em outra família precisa sair antes.
+ * Accept invite from the link (RF-IDF-CONVITE-004 and -009 to -014), entry screen like the AceitarConvite prototype:
+ * logo on top, the invite in the middle (avatars, overline, title and text centered) and the actions at the bottom.
+ * Expired, used, cancelled and unknown look the same; whoever is already in another family must leave first.
  */
 @Composable
 fun InviteRoute(token: String, viewModel: InviteViewModel = hiltViewModel()) {
@@ -177,7 +177,7 @@ fun InviteRoute(token: String, viewModel: InviteViewModel = hiltViewModel()) {
     ConfirmHost(confirm, busy)
 }
 
-/** accept-hero: avatares (xl, 22 % sobrepostos, aro de 3 dp em `bg-app`), sobrelinha, título (Fraunces 30) e texto, centralizados. */
+/** accept-hero: avatars (xl, 22 % overlapped, 3 dp ring in `bg-app`), overline, title (Fraunces 30) and text, centered. */
 @Composable
 private fun Intro(preview: InvitePreview.Valid) {
     val link = preview.type == InviteType.Link
@@ -222,7 +222,7 @@ private fun Intro(preview: InvitePreview.Valid) {
     }
 }
 
-/** O nome do convidado em negrito e `text-primary` dentro do texto (como o `<strong>` do protótipo). */
+/** The invitee's name in bold and `text-primary` inside the text (like the prototype's `<strong>`). */
 private fun boldName(text: String, name: String, color: Color): AnnotatedString = buildAnnotatedString {
     append(text)
     val start = text.indexOf(name)

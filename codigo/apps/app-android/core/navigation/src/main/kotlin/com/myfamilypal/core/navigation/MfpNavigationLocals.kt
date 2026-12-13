@@ -7,30 +7,30 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-/** Seções do destino atual para o seletor no topo da tela raiz (RN-APP-NAV-008): rótulos no idioma da UI. */
+/** Sections of the current destination for the selector at the top of the root screen (RN-APP-NAV-008): labels in the UI language. */
 data class DestinationSections(
-    /** Nome acessível do seletor ("Seções de saúde"). */
+    /** Accessible name of the selector ("Seções de saúde"). */
     val label: String,
     val items: List<Item>,
 ) {
     data class Item(val label: String, val route: MfpRoute, val selected: Boolean)
 }
 
-/** Fornecido pelo `:app` em volta das telas; `null` fora de um destino com seções (e em previews). */
+/** Provided by `:app` around the screens; `null` outside a destination with sections (and in previews). */
 val LocalDestinationSections = compositionLocalOf<DestinationSections?> { null }
 
 /**
- * Aumenta quando o membro toca no destino atual já na tela raiz (APP-P-01): a tela rola até o topo, ex.:
+ * Increases when the member taps the current destination already on the root screen (APP-P-01): the screen scrolls to the top, e.g.:
  * `LaunchedEffect(LocalDestinationReselections.current) { if (it > 0) listState.animateScrollToItem(0) }`.
  */
 val LocalDestinationReselections = compositionLocalOf { 0 }
 
-/** Selo de atenção num destino (RF-APP-NAV-006): número de itens que falharam e exigem ação + texto do leitor de tela. */
+/** Attention badge on a destination (RF-APP-NAV-006): number of items that failed and need action + screen reader text. */
 data class DestinationBadge(val count: Int, val label: String)
 
 /**
- * Selos publicados pelos módulos donos e lidos pelo `:app` (RN-APP-NAV-007). O texto diz o que falhou, nunca de quem.
- * `null` apaga (resolvido).
+ * Badges published by the owning modules and read by `:app` (RN-APP-NAV-007). The text says what failed, never whose.
+ * `null` clears it (resolved).
  */
 object MfpDestinationBadges {
     private val state = MutableStateFlow<Map<MfpDestination, DestinationBadge>>(emptyMap())
@@ -41,15 +41,15 @@ object MfpDestinationBadges {
     }
 }
 
-/** Ordem dos destinos escolhida pelo membro (RF-APP-NAV-010), guardada pelo `:app`. */
+/** Destination order chosen by the member (RF-APP-NAV-010), stored by `:app`. */
 interface NavigationOrderStore {
     val order: StateFlow<List<String>?>
     suspend fun save(order: List<String>?)
 }
 
 /**
- * A ordem é de cada membro (RN-APP-NAV-013): enquanto ela fica só no aparelho (sem o endpoint de preferências do membro),
- * a sessão encerrada apaga a ordem, para quem entrar depois no mesmo aparelho não herdar a de outro membro (DEC-034).
+ * The order belongs to each member (RN-APP-NAV-013): while it stays only on the device (without the member preferences endpoint),
+ * an ended session clears the order, so whoever signs in later on the same device does not inherit another member's (DEC-034).
  */
 suspend fun NavigationOrderStore.onSessionChange(signedIn: Boolean) {
     if (!signedIn && order.value != null) save(null)

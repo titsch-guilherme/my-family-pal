@@ -1,4 +1,4 @@
 package com.myfamilypal.feature.foods.domain
 
-/** PLACEHOLDER da fundação: entidade mínima do módulo `foods`; o modelo real vem do RF correspondente. */
+/** Foundation PLACEHOLDER: minimal entity of the `foods` module; the real model comes from the matching RF. */
 data class Food(val id: String, val title: String, val subtitle: String)

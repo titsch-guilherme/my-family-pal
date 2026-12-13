@@ -10,7 +10,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** RF-APP-NAV-001, -003, -005, -007, -009, -010 (00-compartilhado, navegacao-principal) na lógica de pilhas do Android. */
+/** RF-APP-NAV-001, -003, -005, -007, -009, -010 (00-compartilhado, navegacao-principal) in the Android stack logic. */
 class MfpNavStateTest {
     private fun app() = MfpNavState(MfpRoute.AccountStart).apply { reset(MfpRoute.Home) }
 
@@ -21,7 +21,7 @@ class MfpNavStateTest {
     }
 
     @Test
-    fun `RF-APP-NAV-010 C01 reordenar C02 Inicio fixo C03 Mais acima de cinco C04 cinco ou menos C06 gaveta mostra todos`() {
+    fun `RF-APP-NAV-010 C01 reorder C02 Home fixed C03 More above five C04 five or fewer C06 drawer shows all`() {
         val order = MfpDestination.move(MfpDestination.move(MfpDestination.defaultOrder, Assistant, -1), Assistant, -1)
         assertEquals(listOf(Home, Assistant, Nutrition, Health, Family), order)
         assertEquals(MfpDestination.defaultOrder, MfpDestination.move(MfpDestination.defaultOrder, Nutrition, -1))
@@ -42,13 +42,13 @@ class MfpNavStateTest {
         nav.select(Assistant)
         nav.select(Family)
         assertEquals(MfpRoute.FamilyMember("m1"), nav.top)
-        // As outras pilhas ficam por baixo no NavDisplay (estado das telas preservado), sem repetir chave.
+        // The other stacks stay below in the NavDisplay (screen state preserved), without repeating a key.
         assertEquals(nav.backStack.size, nav.backStack.toSet().size)
         assertTrue(MfpRoute.Assistant in nav.backStack)
     }
 
     @Test
-    fun `RF-APP-NAV-003 C03 e C04 tocar no destino atual volta a raiz e ja na raiz rola ao topo`() {
+    fun `RF-APP-NAV-003 C03 and C04 tapping the current destination goes back to the root and at the root scrolls to the top`() {
         val nav = app()
         nav.select(Family)
         nav.navigate(MfpRoute.FamilyMember("m1"))
@@ -60,7 +60,7 @@ class MfpNavStateTest {
     }
 
     @Test
-    fun `RF-APP-NAV-007 C01 secoes de Saude C06 voltar do Android leva a secao anterior C08 na primeira secao vale o voltar principal`() {
+    fun `RF-APP-NAV-007 C01 Health sections C06 Android back goes to the previous section C08 on the first section the main back applies`() {
         val nav = app()
         nav.select(Health)
         assertEquals(MfpRoute.Workouts, nav.top)
@@ -70,7 +70,7 @@ class MfpNavStateTest {
         assertEquals(MfpRoute.Goals, nav.top)
         assertTrue(nav.back())
         assertEquals(MfpRoute.Workouts, nav.top)
-        // Na primeira seção aberta vale o voltar da navegação principal: vai ao Início.
+        // On the first section opened the main navigation back applies: goes to Home.
         assertTrue(nav.back())
         assertEquals(Home, nav.current)
         assertEquals(MfpRoute.Home, nav.top)
@@ -87,7 +87,7 @@ class MfpNavStateTest {
     }
 
     @Test
-    fun `RF-APP-NAV-007 C03 secao lembrada ao voltar ao destino`() {
+    fun `RF-APP-NAV-007 C03 section remembered when coming back to the destination`() {
         val nav = app()
         nav.select(Health)
         nav.navigate(MfpRoute.Measurements)
@@ -97,7 +97,7 @@ class MfpNavStateTest {
     }
 
     @Test
-    fun `RF-APP-NAV-009 C05 voltar do Android na raiz vai ao Inicio e no Inicio fecha o app`() {
+    fun `RF-APP-NAV-009 C05 Android back at the root goes to Home and on Home closes the app`() {
         val nav = app()
         nav.select(Health)
         assertTrue(nav.back())
@@ -106,7 +106,7 @@ class MfpNavStateTest {
     }
 
     @Test
-    fun `RF-APP-NAV-005 C01 fluxos de entrada ficam por cima sem navegacao do app`() {
+    fun `RF-APP-NAV-005 C01 entry flows stay on top without app navigation`() {
         val nav = MfpNavState(MfpRoute.Intro)
         assertTrue(nav.inEntryFlow)
         assertFalse(nav.back())
@@ -132,7 +132,7 @@ class MfpNavStateTest {
 
     @Test
     fun `RF-APP-NAV-008 C01 dependente vê os mesmos destinos, na mesma ordem`() {
-        // A navegação não recebe o papel do membro: a ordem vem só da preferência salva (ou da padrão).
+        // The navigation does not receive the member role: the order comes only from the saved preference (or the default).
         val adult = MfpDestination.arrange(MfpDestination.normalize(null))
         val dependent = MfpDestination.arrange(MfpDestination.normalize(null))
         assertEquals(MfpDestination.defaultOrder, dependent.bar)

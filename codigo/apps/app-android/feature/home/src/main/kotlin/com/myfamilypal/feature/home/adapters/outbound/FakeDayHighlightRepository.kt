@@ -4,7 +4,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.home.domain.DayHighlight
 import com.myfamilypal.feature.home.domain.DayHighlightRepository
 
-/** Adaptador em memória (placeholder). Será substituído por um adaptador HTTP via `:core:networking`. */
+/** In-memory adapter (placeholder). Will be replaced by an HTTP adapter through `:core:networking`. */
 class FakeDayHighlightRepository : DayHighlightRepository {
     override suspend fun list(): MfpResult<List<DayHighlight>> = MfpResult.Success(sample)
 

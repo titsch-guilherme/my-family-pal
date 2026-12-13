@@ -3,8 +3,8 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.dependencies
 
 /**
- * Módulo de domínio (`:feature:*`): biblioteca + Compose + Hilt e SOMENTE dependências `core`.
- * Dependência entre módulos `feature` é proibida (verificada por `verifyArchitecture`).
+ * Domain module (`:feature:*`): library + Compose + Hilt and ONLY `core` dependencies.
+ * A dependency between `feature` modules is forbidden (checked by `verifyArchitecture`).
  */
 class AndroidFeatureConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
@@ -13,7 +13,7 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
         pluginManager.apply("mfp.android.hilt")
 
         dependencies {
-            // Módulos core permitidos
+            // Allowed core modules
             for (core in listOf("common", "contracts", "designsystem", "networking", "navigation", "storage", "telemetry", "config", "auth")) {
                 add("implementation", project(":core:$core"))
             }

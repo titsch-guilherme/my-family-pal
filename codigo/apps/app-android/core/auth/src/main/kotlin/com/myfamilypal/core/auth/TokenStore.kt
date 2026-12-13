@@ -10,7 +10,7 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-/** Tokens da sessão (o refresh token mantém a sessão entre aberturas, RF-IDF-AUTH-006). */
+/** Session tokens (the refresh token keeps the session between launches, RF-IDF-AUTH-006). */
 data class Tokens(val accessToken: String, val idToken: String?, val refreshToken: String?, val expiresAtMillis: Long)
 
 interface TokenStore {
@@ -18,7 +18,7 @@ interface TokenStore {
     fun save(tokens: Tokens?)
 }
 
-/** Guarda os tokens cifrados com AES-GCM, chave no Android Keystore (fora do backup, `allowBackup=false`). */
+/** Keeps the tokens encrypted with AES-GCM, key in the Android Keystore (outside backup, `allowBackup=false`). */
 class KeystoreTokenStore(context: Context) : TokenStore {
     private val prefs = context.getSharedPreferences("mfp-auth", Context.MODE_PRIVATE)
 

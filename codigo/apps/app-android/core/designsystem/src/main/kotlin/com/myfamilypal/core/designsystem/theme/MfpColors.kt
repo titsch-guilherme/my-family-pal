@@ -3,7 +3,7 @@ package com.myfamilypal.core.designsystem.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
-/** Papéis semânticos do design system (tokens.json > semantic). */
+/** Semantic roles of the design system (tokens.json > semantic). */
 @Immutable
 data class MfpColors(
     val bgApp: Color,

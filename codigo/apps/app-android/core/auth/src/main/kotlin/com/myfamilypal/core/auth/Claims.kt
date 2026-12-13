@@ -7,7 +7,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.longOrNull
 import java.util.Base64
 
-/** Leitura (sem verificação: quem verifica é a API) das claims do access token do Cognito. */
+/** Reads (without verification: the API verifies) the claims of the Cognito access token. */
 internal object Claims {
     fun of(jwt: String): JsonObject {
         val payload = jwt.split('.').getOrNull(1) ?: error("token sem payload")
@@ -16,7 +16,7 @@ internal object Claims {
 
     private fun JsonObject.text(key: String): String? = (this[key] as? JsonPrimitive)?.content?.takeIf { it.isNotEmpty() }
 
-    /** `mfp:uid` (gatilho pre-token) e a primeira família de `mfp:memberships` (`<familyId>:<papel>`). */
+    /** `mfp:uid` (pre-token trigger) and the first family of `mfp:memberships` (`<familyId>:<role>`). */
     fun session(accessToken: String, idToken: String? = null): Session {
         val claims = of(accessToken)
         val id = idToken?.let { runCatching { of(it) }.getOrNull() }

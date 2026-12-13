@@ -12,17 +12,17 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * Pilhas da navegação principal (RF-APP-NAV-003, -005, -007, -009): uma pilha por destino, para voltar a um destino
- * e encontrá-lo como deixou (RN-APP-NAV-004), e uma pilha de entrada (introdução, termos, criar família, convite) por
- * cima, sem a navegação do app (RN-APP-NAV-006 a).
+ * Main navigation stacks (RF-APP-NAV-003, -005, -007, -009): one stack per destination, to come back to a destination
+ * and find it as it was left (RN-APP-NAV-004), and an entry stack (intro, terms, create family, invite) on
+ * top, without the app navigation (RN-APP-NAV-006 a).
  *
- * - Trocar de seção empilha no destino; uma seção que já está na pilha sobe para o topo (chave única por tela).
- * - Voltar: desempilha no destino; na tela raiz (primeira seção aberta) de um destino que não é o Início, vai ao
- *   Início; no Início, [back] devolve `false` e o app fecha (RN-APP-NAV-011, APP-P-02).
- * - Tocar no destino atual leva à raiz; já na raiz, [reselections] aumenta para a tela rolar ao topo (APP-P-01).
+ * - Changing section pushes onto the destination; a section already in the stack moves to the top (unique key per screen).
+ * - Back: pops within the destination; on the root screen (first section opened) of a destination that is not Home, goes to
+ *   Home; on Home, [back] returns `false` and the app closes (RN-APP-NAV-011, APP-P-02).
+ * - Tapping the current destination goes to the root; already at the root, [reselections] increases so the screen scrolls to the top (APP-P-01).
  *
- * [backStack] é o que o `NavDisplay` mostra: as pilhas dos outros destinos ficam por baixo (assim o estado salvo de
- * cada tela, rolagem e rascunhos, continua), depois a do Início, a do destino atual e, por cima, a de entrada.
+ * [backStack] is what `NavDisplay` shows: the stacks of the other destinations stay below (so the saved state of
+ * each screen, scroll and drafts, survives), then Home's, the current destination's and, on top, the entry one.
  */
 class MfpNavState(start: MfpRoute) {
     private val stacks: Map<MfpDestination, SnapshotStateList<NavKey>> = MfpDestination.entries.associateWith { mutableStateListOf() }
@@ -31,7 +31,7 @@ class MfpNavState(start: MfpRoute) {
     var current: MfpDestination by mutableStateOf(MfpDestination.Home)
         private set
 
-    /** Aumenta quando o membro toca no destino atual já na raiz (a tela rola ao topo). */
+    /** Increases when the member taps the current destination already at the root (the screen scrolls to the top). */
     var reselections: Int by mutableIntStateOf(0)
         private set
 
@@ -41,7 +41,7 @@ class MfpNavState(start: MfpRoute) {
 
     val top: NavKey? get() = entry.lastOrNull() ?: stacks.getValue(current).lastOrNull()
 
-    /** Fluxo de entrada em primeiro plano: sem navegação do app. */
+    /** Entry flow in the foreground: without app navigation. */
     val inEntryFlow: Boolean get() = entry.isNotEmpty() || stacks.values.all { it.isEmpty() }
 
     val backStack: List<NavKey>
@@ -51,10 +51,10 @@ class MfpNavState(start: MfpRoute) {
             return others + home + stacks.getValue(current) + entry
         }
 
-    /** RN-APP-NAV-006: navegação fora dos fluxos de entrada; a barra só nas telas raiz e com o teclado fechado. */
+    /** RN-APP-NAV-006: navigation outside the entry flows; the bar only on root screens and with the keyboard closed. */
     fun showsTabBar(imeVisible: Boolean): Boolean = !inEntryFlow && MfpDestination.isRoot(top) && !imeVisible
 
-    /** Pilha de um destino (testes e retomada). */
+    /** Stack of a destination (tests and resumption). */
     fun stackOf(destination: MfpDestination): List<NavKey> = stacks.getValue(destination)
 
     fun navigate(route: MfpRoute) {
@@ -69,7 +69,7 @@ class MfpNavState(start: MfpRoute) {
         val stack = stacks.getValue(destination)
         if (stack.isEmpty() && route != destination.root && route !in destination.sections) stack.add(destination.root)
         if (route in destination.sections || route == destination.root) {
-            // Seção ou raiz: sobe para o topo se já estiver na pilha (voltar leva à seção anterior, RN-APP-NAV-008).
+            // Section or root: moves to the top if already in the stack (back goes to the previous section, RN-APP-NAV-008).
             stack.remove(route)
             stack.add(route)
         } else if (stack.lastOrNull() != route) {
@@ -79,7 +79,7 @@ class MfpNavState(start: MfpRoute) {
         if (current != MfpDestination.Home && stacks.getValue(MfpDestination.Home).isEmpty()) stacks.getValue(MfpDestination.Home).add(MfpRoute.Home)
     }
 
-    /** Toque num destino da navegação (RF-APP-NAV-003). */
+    /** Tap on a navigation destination (RF-APP-NAV-003). */
     fun select(destination: MfpDestination) {
         entry.clear()
         if (destination != current) {
@@ -88,7 +88,7 @@ class MfpNavState(start: MfpRoute) {
             if (stack.isEmpty()) stack.add(destination.root)
             return
         }
-        // Destino atual: volta à raiz (a seção em que está); já na raiz, rola até o topo.
+        // Current destination: back to the root (the section it is in); already at the root, scrolls to the top.
         val stack = stacks.getValue(destination)
         val rootIndex = stack.indexOfLast { MfpDestination.isRoot(it) }
         if (rootIndex in 0 until stack.lastIndex) {
@@ -98,7 +98,7 @@ class MfpNavState(start: MfpRoute) {
         }
     }
 
-    /** Voltar do sistema; `false` quando não há para onde voltar (o app fecha). */
+    /** System back; `false` when there is nowhere to go back to (the app closes). */
     fun back(): Boolean {
         if (entry.isNotEmpty()) {
             if (entry.size == 1 && stacks.values.all { it.isEmpty() }) return false
@@ -119,7 +119,7 @@ class MfpNavState(start: MfpRoute) {
         return false
     }
 
-    /** Troca a tela atual (fluxos de entrada: depois de criar a família não se volta para "Criar"). */
+    /** Replaces the current screen (entry flows: after creating the family you do not go back to "Criar"). */
     fun replace(route: MfpRoute) {
         if (entry.isNotEmpty()) entry.removeAt(entry.lastIndex)
         else stacks.getValue(current).let { if (it.size > 1) it.removeAt(it.lastIndex) }
@@ -145,14 +145,14 @@ class MfpNavState(start: MfpRoute) {
     companion object {
         private val json = Json { serializersModule = mfpNavKeys }
 
-        /** Salva e restaura as pilhas (rotação, processo morto), como o `rememberNavBackStack` fazia. */
+        /** Saves and restores the stacks (rotation, process death), as `rememberNavBackStack` did. */
         val Saver: Saver<MfpNavState, String> = Saver(
             save = { it.snapshot() },
             restore = { saved -> MfpNavState(MfpRoute.Home).apply { restore(json.decodeFromString(Snapshot.serializer(), saved)) } },
         )
     }
 
-    /** Recomeça tudo numa rota (login, logout, trocar de família). */
+    /** Starts everything over on a route (login, logout, switching family). */
     fun reset(route: MfpRoute) {
         entry.clear()
         stacks.values.forEach { it.clear() }

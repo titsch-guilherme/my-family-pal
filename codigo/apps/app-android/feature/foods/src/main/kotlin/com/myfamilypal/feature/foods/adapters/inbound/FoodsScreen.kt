@@ -26,7 +26,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.feature.foods.R
 import com.myfamilypal.feature.foods.domain.Food
 
-/** Tela placeholder do módulo `foods`: mostra o estado do ViewModel (UDF). */
+/** Placeholder screen of the `foods` module: shows the ViewModel state (UDF). */
 @Composable
 fun FoodsRoute(viewModel: FoodsViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -61,7 +61,7 @@ private fun FoodsScreenPreview() {
     }
 }
 
-/** Seletor de seção do destino (RN-APP-NAV-008), fornecido pelo shell; trocar de seção empilha no destino. */
+/** Destination section selector (RN-APP-NAV-008), provided by the shell; changing section pushes onto the destination. */
 @Composable
 private fun SectionNav() {
     val sections = LocalDestinationSections.current ?: return

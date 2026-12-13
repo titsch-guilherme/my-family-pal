@@ -46,7 +46,7 @@ import com.myfamilypal.feature.family.domain.PendingInvite
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Adaptador HTTP do [FamilyGateway] sobre `:core:networking`. Links de convite desta execução ficam só em memória. */
+/** HTTP adapter of [FamilyGateway] over `:core:networking`. Invite links of this run stay in memory only. */
 @Singleton
 class HttpFamilyGateway @Inject constructor(private val api: ApiClient) : FamilyGateway {
 
@@ -128,7 +128,7 @@ class HttpFamilyGateway @Inject constructor(private val api: ApiClient) : Family
     override suspend fun deleteUserAccount() = ack(C.deleteUserAccount, EmptyBody())
 }
 
-// Valores desconhecidos caem no padrão mais restritivo.
+// Unknown values fall back to the most restrictive default.
 internal fun inviteType(value: String?) = if (value == "link") InviteType.Link else InviteType.Join
 internal fun kindOf(value: String) = if (value == "dependent") MemberKind.Dependent else MemberKind.Adult
 internal fun roleOf(value: String?) = when (value) {

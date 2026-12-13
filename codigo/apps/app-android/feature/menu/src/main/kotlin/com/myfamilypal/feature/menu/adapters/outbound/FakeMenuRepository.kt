@@ -4,7 +4,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.menu.domain.PlannedMeal
 import com.myfamilypal.feature.menu.domain.MenuRepository
 
-/** Adaptador em memória (placeholder). Será substituído por um adaptador HTTP via `:core:networking`. */
+/** In-memory adapter (placeholder). Will be replaced by an HTTP adapter through `:core:networking`. */
 class FakeMenuRepository : MenuRepository {
     override suspend fun list(): MfpResult<List<PlannedMeal>> = MfpResult.Success(sample)
 

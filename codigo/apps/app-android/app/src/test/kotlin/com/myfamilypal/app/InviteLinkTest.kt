@@ -10,8 +10,8 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Link de convite `{domínio do ambiente}/invite/{token}` como App Link verificado (RF-IDF-CONVITE-004, ADR-0023):
- * o filtro do manifesto, o host de cada flavor e a rota que o app abre.
+ * Invite link `{environment domain}/invite/{token}` as a verified App Link (RF-IDF-CONVITE-004, ADR-0023):
+ * the manifest filter, the host of each flavor and the route the app opens.
  */
 class InviteLinkTest {
     private val root = File(System.getProperty("user.dir"))
@@ -22,14 +22,14 @@ class InviteLinkTest {
     private val inviteFilter = Regex("""<intent-filter[^>]*>(?:(?!</intent-filter>).)*?/invite/(?:(?!</intent-filter>).)*?</intent-filter>""", RegexOption.DOT_MATCHES_ALL)
         .findAll(manifest).map { it.value }.toList()
 
-    /** `inviteHost` de cada flavor, na ordem em que aparecem (dev, prod). */
+    /** `inviteHost` of each flavor, in the order they appear (dev, prod). */
     private fun hostOf(flavor: String): String {
         val block = Regex("""create\("$flavor"\)\s*\{(.*?)\n        \}""", RegexOption.DOT_MATCHES_ALL).find(gradle)!!.groupValues[1]
         return Regex("""manifestPlaceholders\["inviteHost"] = "([^"]+)"""").find(block)!!.groupValues[1]
     }
 
     @Test
-    fun `(RF-IDF-CONVITE-004) C01 com o app instalado, o link abre direto na tela de aceite`() {
+    fun `(RF-IDF-CONVITE-004) C01 with the app installed, the link opens straight on the acceptance screen`() {
         assertEquals(1, inviteFilter.size)
         val filter = inviteFilter.single()
         assertTrue(filter.contains("android:autoVerify=\"true\""))
@@ -45,33 +45,33 @@ class InviteLinkTest {
     }
 
     @Test
-    fun `(RF-IDF-CONVITE-004) C03 aberto com o convite recuperado vai à tela de aceite, sem ele à introdução`() {
-        // Quando a plataforma entrega o link (App Link) na primeira abertura, o app abre o aceite em vez da introdução.
+    fun `(RF-IDF-CONVITE-004) C03 opened with the recovered invite goes to the acceptance screen, without it to the intro`() {
+        // When the platform delivers the link (App Link) on the first launch, the app opens the acceptance instead of the intro.
         assertEquals(MfpRoute.Invite("abc12345"), MfpLaunch.start(signedIn = false, deepLink = MfpDeepLinks.parse("https://my-family-pal.com/invite/abc12345")))
-        // Sem o link, a introdução (que orienta a abrir o link recebido de novo).
+        // Without the link, the intro (which guides to open the received link again).
         assertEquals(MfpRoute.Intro, MfpLaunch.start(signedIn = false, deepLink = null))
-        // Voltar do login sem deep link não apaga o convite pendente.
+        // Returning from login without a deep link does not clear the pending invite.
         assertTrue(File(root, "src/main/kotlin/com/myfamilypal/app/MainActivity.kt").readText().contains("parseDeepLink(intent)?.let { pendingDeepLink = it }"))
     }
 
     @Test
-    fun `(RF-IDF-CONVITE-004) C04 o link de cada ambiente abre o app do mesmo ambiente`() {
+    fun `(RF-IDF-CONVITE-004) C04 the link of each environment opens the app of the same environment`() {
         assertEquals("my-family-pal.com", hostOf("prod"))
         assertEquals("dev.my-family-pal.com", hostOf("dev"))
         assertEquals(MfpRoute.Invite("tok12345"), MfpDeepLinks.parse("https://my-family-pal.com/invite/tok12345"))
         assertEquals(MfpRoute.Invite("tok12345"), MfpDeepLinks.parse("https://dev.my-family-pal.com/invite/tok12345"))
-        // O app de cada ambiente fala com a API do mesmo domínio, onde o convite foi criado.
+        // The app of each environment talks to the API of the same domain, where the invite was created.
         assertTrue(gradle.contains("""buildConfigField("String", "API_BASE_URL", "\"https://my-family-pal.com\"")"""))
         assertTrue(gradle.contains("""?: "https://dev.my-family-pal.com""""))
     }
 
     @Test
-    fun `(RF-IDF-CONVITE-004) C05 o app de um ambiente não abre o link de outro ambiente`() {
-        // Um único host por flavor: o app de produção não declara dev.my-family-pal.com, e vice-versa.
+    fun `(RF-IDF-CONVITE-004) C05 the app of one environment does not open the link of another environment`() {
+        // A single host per flavor: the production app does not declare dev.my-family-pal.com, and vice versa.
         assertNotEquals(hostOf("dev"), hostOf("prod"))
         assertEquals(1, Regex("""android:host=""").findAll(inviteFilter.single()).count())
         assertTrue(!manifest.contains("android:host=\"dev.my-family-pal.com\"") && !manifest.contains("android:host=\"my-family-pal.com\""))
-        // Ids de aplicativo distintos: os dois podem estar instalados, cada um com o próprio link verificado.
+        // Distinct application ids: both can be installed, each with its own verified link.
         assertTrue(gradle.contains("applicationIdSuffix = \".dev\""))
     }
 }

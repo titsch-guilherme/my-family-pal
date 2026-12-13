@@ -9,9 +9,9 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Sessão de desenvolvimento (flavor dev em debug, com `dev.fakeAdapters`): "Continuar com Google" entra como a pessoa de teste do ambiente local, sem rede, e a
- * sessão fica guardada entre aberturas (RF-IDF-AUTH-006). O adaptador Cognito (Authorization Code + PKCE com
- * Custom Tabs, tokens cifrados com Keystore) entra atrás de [SessionProvider] quando o pool existir.
+ * Development session (dev flavor in debug, with `dev.fakeAdapters`): "Continuar com Google" signs in as the test person of the local environment, without network, and the
+ * session is kept between launches (RF-IDF-AUTH-006). The Cognito adapter (Authorization Code + PKCE with
+ * Custom Tabs, tokens encrypted with the Keystore) goes behind [SessionProvider] when the pool exists.
  */
 @Singleton
 class InMemorySessionProvider internal constructor(private val store: SessionStore) : SessionProvider {

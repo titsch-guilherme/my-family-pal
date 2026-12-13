@@ -2,7 +2,7 @@ plugins {
     id("mfp.android.library")
 }
 
-// Fakes das portas core e regras de teste de coroutines. Só entra como testImplementation.
+// Fakes of the core ports and coroutine test rules. Only comes in as testImplementation.
 dependencies {
     api(project(":core:common"))
     api(project(":core:auth"))

@@ -21,8 +21,8 @@ import java.time.Duration
 import java.time.Instant
 
 /**
- * [FamilyGateway] em memória (flag `dev.fakeAdapters`, previews e testes). Nomes sintéticos; imita as regras
- * principais e os códigos de erro do servico-identidade-familia, que continua sendo a autoridade.
+ * In-memory [FamilyGateway] (`dev.fakeAdapters` flag, previews and tests). Synthetic names; mimics the main
+ * rules and the error codes of servico-identidade-familia, which remains the authority.
  */
 class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway {
 
@@ -34,7 +34,7 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
     class FakeState(val users: MutableMap<String, FakeUser>, val families: MutableMap<String, FakeFamily>, var currentUserId: String, var now: () -> Instant) {
         var recentSignIn = true
 
-        /** A Lia com a conta vinculada de dependente (RF-IDF-MEMBRO-005) é quem está no app. */
+        /** Lia with the linked dependent account (RF-IDF-MEMBRO-005) is who is in the app. */
         fun signInAsLinkedDependent() {
             users["u-lia"] = FakeUser("u-lia", "Lia Silva", "lia@example.test", "f-1")
             families.getValue("f-1").members.first { it.memberId == "m-lia1" }.userId = "u-lia"
@@ -42,7 +42,7 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         }
 
         companion object {
-            /** Família de Guilherme: Guilherme (admin, logado), Marina, Pedro (pendente), Ana (expirado), Lia (dependente). */
+            /** Guilherme's family: Guilherme (admin, signed in), Marina, Pedro (pending), Ana (expired), Lia (dependent). */
             fun seed(now: () -> Instant = { Instant.now() }): FakeState {
                 val at = now()
                 fun days(n: Long) = at.plus(Duration.ofDays(n))
@@ -70,10 +70,10 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
             }
 
             /**
-             * Relógio da família semente no app sem serviço (flavor dev com `dev.fakeAdapters`): o "hoje" dos protótipos
-             * aprovados e dos dados de exemplo (8 de dezembro de 2026, meio-dia em Brasília), que corre a partir da abertura.
-             * Assim o convite do Pedro "Vale até 13 de dezembro" e o da Ana "Expirou em 5 de dezembro", como no
-             * MembroPendente, e a captura do Maestro compara a mesma data. O relógio do aparelho não muda.
+             * Clock of the seed family in the app without a service (dev flavor with `dev.fakeAdapters`): the "today" of the approved
+             * prototypes and the sample data (December 8, 2026, noon in Brasília), which runs from launch.
+             * So Pedro's invite "Vale até 13 de dezembro" and Ana's "Expirou em 5 de dezembro", as in
+             * MembroPendente, and the Maestro capture compares the same date. The device clock does not change.
              */
             fun prototypeClock(): () -> Instant {
                 val start = System.nanoTime()
@@ -162,7 +162,7 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         val viewer = viewerIn(f)
         val m = memberOf(f, memberId)
         if (viewer.kind == MemberKind.Dependent && viewer.memberId != memberId) fail(MfpError.Forbidden("not-allowed"))
-        // E-mail: o do próprio perfil e, para o responsável, o da conta vinculada do dependente (RF-IDF-MEMBRO-004).
+        // E-mail: the one of the profile itself and, for the guardian, the one of the dependent's linked account (RF-IDF-MEMBRO-004).
         val showsEmail = m.memberId == viewer.memberId || (m.kind == MemberKind.Dependent && isAdmin(viewer))
         MemberProfile(item(viewer, m), if (showsEmail) m.userId?.let { state.users[it]?.email } else null)
     }
@@ -231,7 +231,7 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
     override suspend fun leaveFamily(familyId: String) = run {
         val f = familyOf(familyId)
         val viewer = viewerIn(f)
-        // RN-IDF-FAMILIA-009: o dependente não sai por conta própria; só o responsável o remove.
+        // RN-IDF-FAMILIA-009: the dependent does not leave on their own; only the guardian removes them.
         if (viewer.kind == MemberKind.Dependent) fail(MfpError.Forbidden("dependent-cannot-leave"))
         val onlyAdult = activeAdults(f).map { it.memberId } == listOf(viewer.memberId)
         if (isAdmin(viewer) && admins(f).size == 1 && !onlyAdult) fail(MfpError.Conflict("last-admin"))

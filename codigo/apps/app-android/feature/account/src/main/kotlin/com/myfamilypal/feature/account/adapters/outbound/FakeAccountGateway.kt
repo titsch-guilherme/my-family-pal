@@ -6,8 +6,8 @@ import com.myfamilypal.feature.account.domain.AccountContext
 import com.myfamilypal.feature.account.domain.AccountGateway
 
 /**
- * Conta em memória (flag `dev.fakeAdapters` e testes). Começa igual à semente do módulo família: a pessoa de teste
- * já tem conta e família.
+ * In-memory account (`dev.fakeAdapters` flag and tests). Starts like the family module seed: the test person
+ * already has an account and a family.
  */
 class FakeAccountGateway(
     var context: AccountContext? = AccountContext("u-guilherme", "Guilherme Silva", "Família de Guilherme", "m-guilherme"),

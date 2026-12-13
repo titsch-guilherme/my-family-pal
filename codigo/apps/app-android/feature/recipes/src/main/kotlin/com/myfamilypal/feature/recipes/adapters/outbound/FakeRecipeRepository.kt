@@ -4,7 +4,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.recipes.domain.Recipe
 import com.myfamilypal.feature.recipes.domain.RecipeRepository
 
-/** Adaptador em memória (placeholder). Será substituído por um adaptador HTTP via `:core:networking`. */
+/** In-memory adapter (placeholder). Will be replaced by an HTTP adapter through `:core:networking`. */
 class FakeRecipeRepository : RecipeRepository {
     override suspend fun list(): MfpResult<List<Recipe>> = MfpResult.Success(sample)
 

@@ -2,8 +2,8 @@ package com.myfamilypal.feature.family.domain
 
 import com.myfamilypal.core.common.MfpResult
 
-// Modelo de leitura do servico-identidade-familia e as regras que as telas usam para decidir o que mostrar.
-// O serviço continua sendo a autoridade (RN-IDF-MEMBRO-012): toda ação é verificada de novo lá.
+// Read model of servico-identidade-familia and the rules the screens use to decide what to show.
+// The service remains the authority (RN-IDF-MEMBRO-012): every action is checked again there.
 
 enum class MemberKind { Adult, Dependent }
 enum class MemberRole { Admin, Member }
@@ -38,18 +38,18 @@ sealed interface InvitePreview {
 
 data class InviteLink(val inviteId: String, val memberId: String, val type: InviteType, val url: String, val expiresAt: String, val validityDays: Int)
 
-/** Quem está olhando a tela (papel e se é dependente). */
+/** Who is looking at the screen (role and whether a dependent). */
 data class Viewer(val familyId: String, val memberId: String, val isAdmin: Boolean, val isDependent: Boolean)
 
 const val NAME_MAX_LENGTH = 60
 
-/** Versão dos Termos de Uso e da Política de Privacidade aceita ao criar a conta (PQ-051: textos a definir). */
+/** Version of the Terms of Use and Privacy Policy accepted when creating the account (PQ-051: texts to be defined). */
 const val CURRENT_TERMS_VERSION = "terms-0.1+privacy-0.1"
 
 object FamilyRules {
     /**
-     * Convites que falharam e exigem ação do administrador (RF-APP-NAV-006, RN-APP-NAV-007): os expirados, que ele
-     * precisa gerar de novo. Quem não é administrador não resolve convite, então não vê selo.
+     * Invites that failed and need the admin's action (RF-APP-NAV-006, RN-APP-NAV-007): the expired ones, which they
+     * have to create again. A non-admin does not handle invites, so they see no badge.
      */
     fun failedInviteCount(invites: List<PendingInvite>, isAdmin: Boolean): Int =
         if (isAdmin) invites.count { it.state == InviteState.Expired } else 0
@@ -62,7 +62,7 @@ object FamilyRules {
         Viewer(it.familyId, it.memberId, isAdmin = it.kind == MemberKind.Adult && it.role == MemberRole.Admin, isDependent = it.kind == MemberKind.Dependent)
     }
 
-    /** Você primeiro; depois a ordem do serviço. */
+    /** You first; then the service order. */
     fun ordered(members: List<MemberItem>, viewer: Viewer): List<MemberItem> =
         members.sortedBy { if (it.memberId == viewer.memberId) 0 else 1 }
 
@@ -79,12 +79,12 @@ object FamilyRules {
 
     fun dependents(members: List<MemberItem>) = members.filter { it.kind == MemberKind.Dependent }
 
-    /** Um dependente abre só o próprio perfil (RN-IDF-MEMBRO-012). */
+    /** A dependent opens only their own profile (RN-IDF-MEMBRO-012). */
     fun canOpen(viewer: Viewer, member: MemberItem): Boolean = !viewer.isDependent || member.memberId == viewer.memberId
 
     /**
-     * Membros que a lista mostra. O dependente vê só os nomes: sem convites pendentes, os adultos primeiro e ele
-     * por último (InicioDependente, estado `familia`; RF-APP-NAV-008, RF-IDF-MEMBRO-005).
+     * Members the list shows. The dependent only sees the names: no pending invites, adults first and themself
+     * last (InicioDependente, `familia` state; RF-APP-NAV-008, RF-IDF-MEMBRO-005).
      */
     fun visibleMembers(viewer: Viewer, members: List<MemberItem>): List<MemberItem> {
         if (!viewer.isDependent) return members
@@ -92,11 +92,11 @@ object FamilyRules {
         return visible.filter { it.memberId != viewer.memberId } + visible.filter { it.memberId == viewer.memberId }
     }
 
-    /** O dependente vê o Badge de situação só na própria linha. */
+    /** The dependent sees the status Badge only on their own row. */
     fun showsStatusBadge(viewer: Viewer, member: MemberItem): Boolean = !viewer.isDependent || member.memberId == viewer.memberId
 }
 
-/** Porta para o servico-identidade-familia (queries e commands de `codigo/contratos/family`). */
+/** Port to servico-identidade-familia (queries and commands of `codigo/contratos/family`). */
 interface FamilyGateway {
     suspend fun getMyContext(): MfpResult<MyContext?>
     suspend fun getFamily(familyId: String): MfpResult<FamilySummary>
@@ -104,7 +104,7 @@ interface FamilyGateway {
     suspend fun getMemberProfile(familyId: String, memberId: String): MfpResult<MemberProfile>
     suspend fun listPendingInvites(familyId: String): MfpResult<List<PendingInvite>>
     suspend fun getInvitePreview(token: String): MfpResult<InvitePreview>
-    /** O mesmo link de um convite válido, para compartilhar de novo (QRY-GetInviteShareLink, RF-IDF-CONVITE-006, ADR-0041). */
+    /** The same link of a valid invite, to share again (QRY-GetInviteShareLink, RF-IDF-CONVITE-006, ADR-0041). */
     suspend fun getInviteShareLink(familyId: String, inviteId: String): MfpResult<String>
 
     suspend fun createFamily(name: String): MfpResult<String>

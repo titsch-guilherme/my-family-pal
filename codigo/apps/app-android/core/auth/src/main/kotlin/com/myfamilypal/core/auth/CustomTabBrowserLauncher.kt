@@ -9,8 +9,8 @@ import androidx.browser.customtabs.CustomTabsIntent
 import java.lang.ref.WeakReference
 
 /**
- * Abre o login num Custom Tab sobre a activity em primeiro plano (mesma tarefa: a volta pela
- * [AuthRedirectActivity] fecha a aba). Também avisa [AuthRedirects] quando o app volta sem a URL (cancelado).
+ * Opens the login in a Custom Tab over the foreground activity (same task: the return through
+ * [AuthRedirectActivity] closes the tab). Also tells [AuthRedirects] when the app comes back without the URL (cancelled).
  */
 class CustomTabBrowserLauncher(private val application: Application) : BrowserLauncher {
     private var resumed: WeakReference<Activity>? = null
