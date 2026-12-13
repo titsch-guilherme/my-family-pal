@@ -24,6 +24,8 @@ Origem: achado L3 da [revisão do vai e volta](../atas-e-decisoes/2026-12-11-rev
 
 `aberta` → `decidida` (o responsável escolheu o lado; vira `DEC-NNN` no [registro de decisões](../atas-e-decisoes/decisoes-de-implementacao.md)) → `corrigida` (a mudança foi feita na casa do artefato e reaprovada na rodada indicada) → `fechada` (o pré-voo ou a auditoria não acusa mais).
 
+**Classe da correção** (`AGENTS.md`, seção 7, regra 21; `DEC-054`). Na coluna "Decisão", `sem decisão (mecânico: <o que já decide>)` marca a correção **mecânica**: um artefato aprovado já escolhe o lado, a thread dona corrige, mantém a aprovação com `revisao_requisitos.py recarimbar` e a linha vai direto de `aberta` a `corrigida`, sem rodada. Qualquer outra divergência é **decisão**: passa por `decidida`, com `DEC-NNN`.
+
 Também existe o estado `aceita`: a divergência fica como está, por decisão (`DEC-NNN`), e a configuração da auditoria registra a exceção (`telas_por_plataforma`, `adiamentos` ou `excecoes_aderencia`).
 
 Regras:
@@ -31,7 +33,7 @@ Regras:
 - **Uma linha por divergência**, com as duas pontas citadas pelo caminho ou pelo ID. Não copie o conteúdo.
 - O **lado padrão** segue a DEC-003: quando o RF aprovado é mais novo que o protótipo aprovado, quem muda é o protótipo. Mudar o RF pede decisão.
 - A correção é feita na casa do artefato (protótipo, RF, catálogo ou configuração), nunca só aqui nem só no código (`AGENTS.md`, seção 4, "Fluxo de retorno").
-- Quem acha uma divergência a cadastra no mesmo turno. Antes de implementar um módulo, todas as divergências `aberta` dele vão para o lote único de decisões do pré-voo (`AGENTS.md`, regra 19).
+- Quem acha uma divergência a cadastra no mesmo turno. Antes de implementar um módulo, todas as divergências `aberta` dele vão para o lote único de decisões do pré-voo (`AGENTS.md`, regra 19). `auditoria_dev.py pronto <modulo>` não passa com linha `aberta` ou `decidida` na seção do módulo (regra 20).
 
 ## Colunas
 

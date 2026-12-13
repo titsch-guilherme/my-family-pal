@@ -26,6 +26,25 @@ Um módulo (`01-identidade-e-familia`) ou uma lista de telas. Sem argumento, per
 5. **Avisar** as threads de plataforma, com a branch e o SHA, e pedir que tragam com `/merge-seguro` depois do merge na branch de integração (ferramenta primeiro). Não circule por cherry-pick.
 6. Decisões do responsável na reaprovação viram `DEC-NNN` no mesmo turno.
 
+## Fechar o pacote de implementação (antes do código de um módulo)
+
+Esta skill é a dona do pacote (`AGENTS.md`, seção 7, regras 20 e 21). O módulo está pronto quando o comando passa, não quando a leitura parece completa:
+
+```sh
+node 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditar-prototipo.cjs <modulo>      # testa o gabarito: estado × tamanho
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo>
+python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo> --carimbar   # quando passar
+```
+
+1. **Auditoria do protótipo** sem bloqueio. Controle nativo do navegador vira componente do design system (ou entra em `nativos` com decisão); ícone sem tamanho, vazamento e classe inexistente se corrigem no protótipo.
+2. **Catálogo de textos**: cada texto de `textos_fora` em `auditoria-prototipo.json` vira chave pt-BR e en-US, ou é dado de exemplo e passa a vir do arquivo de dados. Declare `catalogo_destinos` na config.
+3. **Dados de exemplo do módulo** em `01-requisitos-funcionais/_artefatos/dados-de-exemplo/<modulo>.json`: `data_de_referencia` e uma resposta por consulta do contrato, no formato do contrato (`respostas.<Query>[].result`). Os protótipos e os adaptadores simulados das três plataformas leem os mesmos valores. Valor calculado cita a regra (`RN-…`) que o calcula.
+4. **Matriz**: cada cenário de RF com tela ganha um item no roteiro com `criterios` (`C03`, ou `RF-…:C03`), ou uma entrada em `cenarios_sem_estado` com motivo; cada estado do protótipo ganha item ou entra em `estados_sem_captura`.
+5. **O que é nativo**: tabela `nativos` na config, por componente e plataforma, com a forma de comparar (`mascara`, `so_evidencia` ou `igual`). Cada linha é uma decisão do responsável (`DEC-NNN`), levada no lote do pré-voo.
+6. Carimbe. Depois do carimbo, toda mudança passa por `pacote <modulo> --registrar` com classe.
+
+**Correção mecânica** (regra 21): quando uma plataforma acha uma divergência que um artefato aprovado já decide, corrija o protótipo, o catálogo ou os dados, cadastre a `DIV`, rode `revisao_requisitos.py recarimbar … --aplicar` e registre no pacote. Sem rodada. Liste no resumo ao responsável.
+
 ## Não fazer
 
 - Não mude requisito para caber no desenho sem decisão do responsável.

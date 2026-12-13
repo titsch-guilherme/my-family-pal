@@ -14,7 +14,13 @@ Junta numa ordem só o que as threads do módulo 01 fizeram em quatro rodadas. O
 ## Antes de escrever código
 
 1. `/iniciar-trabalho <área>`: worktree no clone principal e toolchain. Código de Android e iOS só no Mac, onde compila.
-2. **Pré-voo do módulo** (uma vez por módulo e plataforma, antes do primeiro RF; só leitura):
+2. **O pacote está fechado?** (`AGENTS.md`, seção 7, regras 20 a 22)
+   ```sh
+   python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo>
+   python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pacote <modulo>
+   ```
+   Se `pronto` falha ou o módulo não tem `pacote.json`, **pare**: não escreva código. Devolva a lista ao responsável ou à thread dona dos protótipos (`/sincronizar-prototipo` fecha o pacote). Se a plataforma é Android ou iOS, confira também que o web já levou a capacidade ao G0 (regra 22). Durante o código, não edite protótipo, catálogo, dados de exemplo nem roteiro na branch da plataforma: cadastre a divergência e peça a correção à thread dona, que a classifica como mecânica ou decisão (regra 21).
+2a. **Pré-voo do módulo** (o `pronto` já o inclui; rode sozinho para ver a lista completa; só leitura):
    ```sh
    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pre-voo <modulo>
    ```

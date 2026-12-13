@@ -1,6 +1,6 @@
 ---
 id: GOV-ATA-2026-12-12-VAI-E-VOLTA-03
-status: proposto
+status: aceito
 deriva_de: [08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md, 08-governanca/atas-e-decisoes/2026-12-11-revisao-critica-ep-22-e-fechamento-modulo-01.md, 08-governanca/atas-e-decisoes/2026-12-11-prontidao-modulo-03.md, 08-governanca/backlog/divergencias.md, "branch claude/project-thread-22hh4j (649931e6)", "threads: Reduzir vai e volta na implementação; Revisar solução do vai e volta; Avaliar prontidão dos requisitos 03; Implementar o módulo 03 de treinos"]
 afeta: [06-qualidade/auditorias-de-desenvolvimento/_ferramentas, 05-design/telas, 01-requisitos-funcionais/_artefatos, 10-revisoes-de-requisitos/_ferramentas, .claude/skills, AGENTS.md]
 atualizado: 2026-12-12
