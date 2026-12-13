@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-12T22:55:43",
+  "atualizado": "2026-12-12T23:02:13",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -67,14 +67,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "b6214daea686d37a"
+        },
+        {
+          "rodada": "2026-12-12-r08",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1ad442aa3ac8a70a"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-12-r08",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "b6214daea686d37a"
+      "hash": "1ad442aa3ac8a70a"
     },
     "RF:RF-APP-NAV-001": {
       "tipo": "RF",
@@ -238,14 +246,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "822335147cd27a4f"
+        },
+        {
+          "rodada": "2026-12-12-r08",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "68bdbff102741dd3"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-10-r02",
-      "data": "2026-12-10",
+      "rodada": "2026-12-12-r08",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "822335147cd27a4f"
+      "hash": "68bdbff102741dd3"
     },
     "RF:RF-APP-NAV-008": {
       "tipo": "RF",
@@ -811,14 +827,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6c0eaae22aa11020"
+        },
+        {
+          "rodada": "2026-12-12-r08",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "97ced48c0f758264"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r07",
-      "data": "2026-12-12",
+      "rodada": "2026-12-12-r08",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6c0eaae22aa11020",
+      "hash": "97ced48c0f758264",
       "rfs_hash": {
         "RF-APP-NAV-001": "2f46711022f9d392",
         "RF-APP-NAV-002": "8c968d5858787216",
@@ -826,7 +850,7 @@
         "RF-APP-NAV-004": "9d2aa95759c838d7",
         "RF-APP-NAV-005": "9ef07a6a02b73625",
         "RF-APP-NAV-006": "0869c5cefb772064",
-        "RF-APP-NAV-007": "822335147cd27a4f",
+        "RF-APP-NAV-007": "68bdbff102741dd3",
         "RF-APP-NAV-008": "cbcaa365c3320001",
         "RF-APP-NAV-009": "e61562408dae4ddb",
         "RF-APP-NAV-010": "bf5a26f9b0383cf8"
@@ -916,7 +940,15 @@
       "rodada": "2026-12-12-r08",
       "gerada_em": "2026-12-12T22:55:43",
       "itens": 51,
-      "registrada_em": null
+      "registrada_em": "2026-12-12T23:02:13",
+      "revisor": "Guilherme",
+      "aprovados": 3,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-12T23:02:13",
+        "confirmado_por": "Guilherme, thread 'Fechar o pacote do módulo 02', 2026-12-13 04:01 UTC ('r-08 aprovado')"
+      }
     }
   ],
   "auditorias": [

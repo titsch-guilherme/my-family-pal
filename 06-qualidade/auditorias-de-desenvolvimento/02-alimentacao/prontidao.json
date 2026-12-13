@@ -1,9 +1,9 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "cdebbb05",
-  "data": "2026-12-12T22:56:11",
+  "sha": "3634de81",
+  "data": "2026-12-12T23:02:50",
   "pronto": false,
-  "bloqueios": 5,
+  "bloqueios": 4,
   "secoes": [
     {
       "chave": "requisitos",
@@ -75,7 +75,6 @@
       "bloqueios": [
         "divergência DIV-012 (decidida): `RN-IDF-MEMBRO-009` (aprovada): o app não coleta data de nascimento",
         "divergência DIV-015 (decidida): `PQ-025` e `IDF-P-07` (módulo 01, aprovado): responsáveis pelos dependentes são os adminis",
-        "divergência DIV-014 (decidida): `RN-APP-NAV-008` (aprovada): Alimentação → Cardápio · Receitas · Alimentos",
         "divergência DIV-081 (aberta): 20 frases entre aspas nos cenários dos RFs do 02 (ex.: \"Nenhum alimento encontrado\", \"Prod"
       ],
       "avisos": [],

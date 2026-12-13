@@ -1,0 +1,35 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "00-compartilhado",
+ "rodada": "2026-12-12-r08",
+ "gerado_em": "2026-12-12T22:55:43",
+ "exportado_em": "2026-12-13T04:01:47Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado na thread (mensagem 'r-08 aprovado', 2026-12-13 04:01 UTC).",
+ "itens": {
+  "RF:RF-APP-NAV-007": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "68bdbff102741dd3",
+   "tipo": "RF",
+   "id": "RF-APP-NAV-007",
+   "titulo": "Seções dentro de um destino, com voltar entre seções"
+  },
+  "CAP:navegacao-principal": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "1ad442aa3ac8a70a",
+   "tipo": "CAP",
+   "id": "CAP-APP-NAV",
+   "titulo": "navegacao-principal"
+  },
+  "TELA:compartilhado/NavegacaoPrincipal": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "97ced48c0f758264",
+   "tipo": "TELA",
+   "id": "compartilhado/NavegacaoPrincipal",
+   "titulo": "Navegação principal"
+  }
+ }
+}
