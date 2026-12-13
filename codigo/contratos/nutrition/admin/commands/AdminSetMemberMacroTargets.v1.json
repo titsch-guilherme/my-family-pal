@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/admin/commands/AdminSetMemberMacroTargets.v1.json",
+  "title": "AdminSetMemberMacroTargets",
+  "description": "Espelho administrativo de `CMD-SetMemberMacroTargets`: Define ou altera a meta diária do membro, em gramas ou por calorias e %; guarda a versão com autor e origem.",
+  "x-contract": {
+    "id": "CMD-AdminSetMemberMacroTargets",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/AdminSetMemberMacroTargets",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-API-005"
+    ],
+    "status": "proposto",
+    "events": [
+      "EVT-MacroTargetsSet"
+    ],
+    "mirrorOf": "CMD-SetMemberMacroTargets"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support"
+    ],
+    "reason": "required",
+    "confirmation": "two-step",
+    "recentPasskey": false,
+    "sensitive": true,
+    "requiresActiveReveal": true,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "admin_set_member_macro_targets",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kcal": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 800,
+              "maximum": 6000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "proteinG": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "carbsG": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fatG": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 400
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "grams",
+            "percent"
+          ]
+        },
+        "percent": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "carbs": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "protein": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "fat": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "carbs",
+                "protein",
+                "fat"
+              ],
+              "description": "% inteiros que somam 100 (RN-ALI-MACRO-012)."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "suggested",
+            "default_split"
+          ]
+        }
+      },
+      "required": [
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "mode"
+      ],
+      "description": "Meta diária (gramas guardados; % só como modo de edição)."
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "support",
+            "privacy",
+            "abuse",
+            "data-correction",
+            "other"
+          ],
+          "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+        }
+      },
+      "required": [
+        "category",
+        "text"
+      ]
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "true: não executa; devolve a prévia com `confirmationId` (RN-BKO-MCP-004)."
+    },
+    "confirmationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório no canal mcp."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "targets",
+    "reason"
+  ]
+}

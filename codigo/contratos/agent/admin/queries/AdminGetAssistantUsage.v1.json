@@ -1,0 +1,279 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/admin/queries/AdminGetAssistantUsage.v1.json",
+  "title": "AdminGetAssistantUsage",
+  "description": "Consumo do mês: de uma família (custo, % do teto, cortes por limite) ou o resumo e o ranking das famílias mais perto do teto. Nunca conteúdo de conversa. Com `familyId`, `families` traz só ela e o motivo é obrigatório; sem `familyId`, traz o ranking e o motivo é opcional.",
+  "x-contract": {
+    "id": "QRY-AdminGetAssistantUsage",
+    "service": "agent",
+    "route": "GET /api/agent/v1/queries/AdminGetAssistantUsage",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Leitura; motivo opcional",
+    "requirements": [
+      "RF-BKO-USOIA-005"
+    ],
+    "status": "proposto"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "read-only"
+    ],
+    "reason": "optional",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "get_assistant_usage",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "month": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Cursor opaco da próxima página."
+        },
+        "reason": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "support",
+                "privacy",
+                "abuse",
+                "data-correction",
+                "other"
+              ],
+              "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+            }
+          },
+          "required": [
+            "category",
+            "text"
+          ]
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "month": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 7
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "costUsd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "activeFamilies": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "averagePerActiveFamilyUsd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "targetPerFamilyUsd": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 20,
+              "description": "Dólares por família por mês (RN-BKO-USOIA-003)."
+            },
+            "familiesAtCap": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "limitedRequests": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "toolCalls": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "modelCalls": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "duration": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "inputTokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "monthlyCap": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "required": [
+            "costUsd",
+            "activeFamilies",
+            "averagePerActiveFamilyUsd",
+            "targetPerFamilyUsd",
+            "familiesAtCap",
+            "limitedRequests"
+          ]
+        },
+        "families": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "familyId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "familyName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "costUsd": {
+                "type": "number",
+                "minimum": 0
+              },
+              "capUsd": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 20,
+                "description": "Dólares por família por mês (RN-BKO-USOIA-003)."
+              },
+              "capSource": {
+                "type": "string",
+                "enum": [
+                  "default",
+                  "exception"
+                ]
+              },
+              "percentOfCap": {
+                "type": "number",
+                "minimum": 0
+              },
+              "available": {
+                "type": "boolean"
+              },
+              "resetsOn": {
+                "type": "string",
+                "format": "date"
+              },
+              "limitedRequests": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "toolCalls": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "modelCalls": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "duration": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "inputTokens": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "monthlyCap": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "required": [
+              "familyId",
+              "familyName",
+              "costUsd",
+              "capUsd",
+              "capSource",
+              "percentOfCap",
+              "available",
+              "resetsOn",
+              "limitedRequests"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "description": "Cursor opaco da próxima página."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "month",
+        "summary",
+        "families",
+        "nextCursor"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

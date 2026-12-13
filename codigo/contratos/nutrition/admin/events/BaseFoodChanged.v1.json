@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/admin/events/BaseFoodChanged.v1.json",
+  "title": "BaseFoodChanged",
+  "description": "Item do catálogo base criado, corrigido, desativado, reativado ou verificado (nova versão); receitas que usam o item recalculam. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-BaseFoodChanged",
+    "service": "nutrition",
+    "type": "mfp.nutrition.BaseFoodChanged.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4), com `actor.type = operator`",
+    "consumers": [
+      "servico-alimentacao (busca e recálculo de receitas)"
+    ],
+    "requirements": [
+      "RF-BKO-CATBASE-005"
+    ],
+    "status": "proposto"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "baseFoodId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "change": {
+      "type": "string",
+      "enum": [
+        "created",
+        "updated",
+        "deactivated",
+        "reactivated",
+        "verified"
+      ]
+    },
+    "batchId": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "baseFoodId",
+    "version",
+    "change",
+    "batchId"
+  ]
+}

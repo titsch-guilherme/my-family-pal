@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/backoffice/admin/commands/AdminSignOutEverywhere.v1.json",
+  "title": "AdminSignOutEverywhere",
+  "description": "Sai de todos os aparelhos e clientes do próprio operador (revoga os tokens de renovação).",
+  "x-contract": {
+    "id": "CMD-AdminSignOutEverywhere",
+    "service": "backoffice",
+    "route": "POST /api/backoffice/v1/commands/AdminSignOutEverywhere",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Curador, Leitura",
+    "requirements": [
+      "RF-BKO-ACESSO-005"
+    ],
+    "status": "proposto",
+    "events": []
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "catalog-curator",
+      "read-only"
+    ],
+    "reason": "none",
+    "confirmation": "two-step",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "sign_out_everywhere",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "dryRun": {
+      "type": "boolean",
+      "description": "true: não executa; devolve a prévia com `confirmationId` (RN-BKO-MCP-004)."
+    },
+    "confirmationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório no canal mcp."
+    }
+  },
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "revokedClients": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "revokedClients"
+    ]
+  }
+}

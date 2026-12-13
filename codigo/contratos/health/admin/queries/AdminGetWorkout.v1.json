@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/admin/queries/AdminGetWorkout.v1.json",
+  "title": "AdminGetWorkout",
+  "description": "Espelho administrativo de `QRY-GetWorkout`: Treino com exercícios, séries, alvos, descansos e supersets.",
+  "x-contract": {
+    "id": "QRY-AdminGetWorkout",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/AdminGetWorkout",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Leitura; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-API-009"
+    ],
+    "status": "proposto",
+    "mirrorOf": "QRY-GetWorkout"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "read-only"
+    ],
+    "reason": "required",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": true,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "admin_get_workout",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "workoutId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "reason": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "support",
+                "privacy",
+                "abuse",
+                "data-correction",
+                "other"
+              ],
+              "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+            }
+          },
+          "required": [
+            "category",
+            "text"
+          ]
+        }
+      },
+      "required": [
+        "familyId",
+        "workoutId",
+        "reason"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "workoutId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Identificador opaco (ULID)."
+            },
+            "memberId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Membro-alvo (ULID)."
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "pattern": "^\\S(.*\\S)?$",
+              "description": "1 a 60 caracteres, sem espaços nas pontas."
+            },
+            "estimatedMinutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 600,
+              "description": "Informada ou calculada (RN-SAU-TREINO-015)."
+            },
+            "estimatedMinutesSource": {
+              "type": "string",
+              "enum": [
+                "manual",
+                "calculated"
+              ]
+            },
+            "exercises": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "exerciseId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Exercício da biblioteca: id do catálogo base (ART-EXERCICIOS, kebab-case) ou ULID de um personalizado da família."
+                  },
+                  "sets": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "reps": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 200
+                        },
+                        "durationSeconds": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 7200,
+                          "description": "Duração em segundos."
+                        },
+                        "loadKg": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 999,
+                          "multipleOf": 0.1,
+                          "description": "Carga em kg (SI), uma casa decimal; por halter em par de halteres (RN-SAU-TREINO-003)."
+                        }
+                      },
+                      "required": [],
+                      "description": "Alvo de uma série: repetições ou duração, conforme o tipo de registro do exercício, e carga opcional."
+                    },
+                    "minItems": 1,
+                    "maxItems": 20
+                  },
+                  "restSeconds": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 600,
+                    "description": "Descanso entre séries, em segundos (padrão 90)."
+                  },
+                  "supersetGroup": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1,
+                    "description": "Exercícios consecutivos com o mesmo número formam um superset (2 a 4; RN-SAU-TREINO-013)."
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "description": "Até 500 caracteres."
+                  },
+                  "exerciseName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "pattern": "^\\S(.*\\S)?$",
+                    "description": "1 a 80 caracteres, sem espaços nas pontas."
+                  },
+                  "logType": {
+                    "type": "string",
+                    "enum": [
+                      "weight_reps",
+                      "reps",
+                      "duration",
+                      "distance_duration"
+                    ]
+                  },
+                  "equipment": {
+                    "type": "string",
+                    "enum": [
+                      "barbell",
+                      "dumbbell_pair",
+                      "dumbbell_single",
+                      "machine",
+                      "cable",
+                      "kettlebell",
+                      "band",
+                      "bodyweight",
+                      "other"
+                    ]
+                  }
+                },
+                "required": [
+                  "exerciseId",
+                  "exerciseName",
+                  "logType",
+                  "equipment",
+                  "sets",
+                  "restSeconds"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 50
+            },
+            "copiedFrom": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 64
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "workoutId",
+            "memberId",
+            "name",
+            "estimatedMinutes",
+            "estimatedMinutesSource",
+            "exercises",
+            "updatedAt"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hidden": {
+              "const": true
+            },
+            "reveal": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "command": {
+                  "const": "CMD-AdminRevealSensitiveData"
+                },
+                "memberId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Identificador opaco (ULID)."
+                }
+              },
+              "required": [
+                "command",
+                "memberId"
+              ]
+            }
+          },
+          "required": [
+            "hidden"
+          ]
+        }
+      ],
+      "description": "Sem revelação ativa do operador para o membro, volta `{\"hidden\": true}` (RN-BKO-VISAO-005)."
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

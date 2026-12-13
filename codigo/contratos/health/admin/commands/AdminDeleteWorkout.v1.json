@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/admin/commands/AdminDeleteWorkout.v1.json",
+  "title": "AdminDeleteWorkout",
+  "description": "Espelho administrativo de `CMD-DeleteWorkout`: Exclui o treino, tira-o do plano e mantém as sessões registradas.",
+  "x-contract": {
+    "id": "CMD-AdminDeleteWorkout",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/AdminDeleteWorkout",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-API-009"
+    ],
+    "status": "proposto",
+    "events": [
+      "EVT-WorkoutDeleted"
+    ],
+    "mirrorOf": "CMD-DeleteWorkout"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support"
+    ],
+    "reason": "required",
+    "confirmation": "two-step",
+    "recentPasskey": false,
+    "sensitive": true,
+    "requiresActiveReveal": true,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "admin_delete_workout",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "workoutId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "support",
+            "privacy",
+            "abuse",
+            "data-correction",
+            "other"
+          ],
+          "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+        }
+      },
+      "required": [
+        "category",
+        "text"
+      ]
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "true: não executa; devolve a prévia com `confirmationId` (RN-BKO-MCP-004)."
+    },
+    "confirmationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório no canal mcp."
+    }
+  },
+  "required": [
+    "familyId",
+    "workoutId",
+    "reason"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/admin/commands/AdminApplyCatalogBatch.v1.json",
+  "title": "AdminApplyCatalogBatch",
+  "description": "Aplica as linhas válidas de uma prévia dentro do prazo; item alterado depois da prévia é rejeitado. Aplicar de novo não repete nada.",
+  "x-contract": {
+    "id": "CMD-AdminApplyCatalogBatch",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/AdminApplyCatalogBatch",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Curador; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-CATBASE-003",
+      "RF-BKO-CATBASE-004"
+    ],
+    "status": "proposto",
+    "events": [
+      "EVT-BaseFoodChanged",
+      "EVT-CatalogBatchApplied"
+    ]
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "catalog-curator"
+    ],
+    "reason": "required",
+    "confirmation": "batch-preview",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "apply_catalog_batch",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "batchId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "support",
+            "privacy",
+            "abuse",
+            "data-correction",
+            "other"
+          ],
+          "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+        }
+      },
+      "required": [
+        "category",
+        "text"
+      ]
+    }
+  },
+  "required": [
+    "batchId",
+    "reason"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "batchId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      },
+      "state": {
+        "type": "string",
+        "enum": [
+          "applying"
+        ]
+      }
+    },
+    "required": [
+      "batchId",
+      "state"
+    ]
+  }
+}

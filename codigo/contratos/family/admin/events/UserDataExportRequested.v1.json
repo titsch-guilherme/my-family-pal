@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/admin/events/UserDataExportRequested.v1.json",
+  "title": "UserDataExportRequested",
+  "description": "Exportação de dados pedida: cada serviço grava a sua parte no local da exportação. Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-UserDataExportRequested",
+    "service": "family",
+    "type": "mfp.family.UserDataExportRequested.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4), com `actor.type = operator`",
+    "consumers": [
+      "servico-alimentacao",
+      "servico-saude",
+      "api-agente"
+    ],
+    "requirements": [
+      "RF-BKO-ACAO-007"
+    ],
+    "status": "proposto"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "exportId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "userId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "exportId",
+    "userId"
+  ]
+}

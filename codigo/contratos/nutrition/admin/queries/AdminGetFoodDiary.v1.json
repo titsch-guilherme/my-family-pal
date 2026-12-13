@@ -1,0 +1,645 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/admin/queries/AdminGetFoodDiary.v1.json",
+  "title": "AdminGetFoodDiary",
+  "description": "Espelho administrativo de `QRY-GetFoodDiary`: Diário do membro num dia: registros por refeição, totais, restante, macros, faixas por refeição com situação e nutrientes (parciais marcados). Em dia futuro, devolve as refeições planejadas no cardápio e o consumo estimado (RN-ALI-DIARIO-005).",
+  "x-contract": {
+    "id": "QRY-AdminGetFoodDiary",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/AdminGetFoodDiary",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Leitura; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-API-005"
+    ],
+    "status": "proposto",
+    "mirrorOf": "QRY-GetFoodDiary"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "read-only"
+    ],
+    "reason": "required",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": true,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "admin_get_food_diary",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Data local (AAAA-MM-DD)."
+        },
+        "reason": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "support",
+                "privacy",
+                "abuse",
+                "data-correction",
+                "other"
+              ],
+              "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+            }
+          },
+          "required": [
+            "category",
+            "text"
+          ]
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId",
+        "date",
+        "reason"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "date": {
+              "type": "string",
+              "format": "date",
+              "description": "Data local (AAAA-MM-DD)."
+            },
+            "entries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "entryId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Identificador opaco (ULID)."
+                  },
+                  "meal": {
+                    "type": "string",
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "afternoon_snack",
+                      "dinner",
+                      "late_snack"
+                    ],
+                    "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "food",
+                      "recipe",
+                      "quick",
+                      "planned"
+                    ]
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120,
+                    "pattern": "^\\S(.*\\S)?$",
+                    "description": "1 a 120 caracteres, sem espaços nas pontas."
+                  },
+                  "quantity": {
+                    "type": "number",
+                    "maximum": 10000,
+                    "multipleOf": 0.01,
+                    "exclusiveMinimum": 0,
+                    "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+                  },
+                  "measureName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60,
+                    "pattern": "^\\S(.*\\S)?$",
+                    "description": "1 a 60 caracteres, sem espaços nas pontas."
+                  },
+                  "values": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "kcal": {
+                        "type": "number",
+                        "maximum": 10000,
+                        "multipleOf": 0.1,
+                        "minimum": 0,
+                        "description": "Calorias (kcal)."
+                      },
+                      "proteinG": {
+                        "type": "number",
+                        "maximum": 1000,
+                        "multipleOf": 0.1,
+                        "minimum": 0,
+                        "description": "Gramas."
+                      },
+                      "carbsG": {
+                        "type": "number",
+                        "maximum": 1000,
+                        "multipleOf": 0.1,
+                        "minimum": 0,
+                        "description": "Gramas."
+                      },
+                      "fatG": {
+                        "type": "number",
+                        "maximum": 1000,
+                        "multipleOf": 0.1,
+                        "minimum": 0,
+                        "description": "Gramas."
+                      }
+                    },
+                    "required": [
+                      "kcal",
+                      "proteinG",
+                      "carbsG",
+                      "fatG"
+                    ],
+                    "description": "Calorias e macros."
+                  },
+                  "nutrients": {
+                    "type": "object",
+                    "description": "Nutrientes opcionais por id do ART-NUTRIENTES (ex.: `fiber`, `sodium`), na unidade do catálogo.",
+                    "propertyNames": {
+                      "pattern": "^[a-z][a-z0-9-]*$"
+                    },
+                    "additionalProperties": {
+                      "type": "number",
+                      "maximum": 100000,
+                      "multipleOf": 0.01,
+                      "minimum": 0
+                    },
+                    "maxProperties": 20
+                  },
+                  "warnings": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160,
+                      "pattern": "^\\S(.*\\S)?$",
+                      "description": "1 a 160 caracteres, sem espaços nas pontas."
+                    },
+                    "minItems": 0,
+                    "maxItems": 5
+                  },
+                  "recordedBy": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Membro-alvo (ULID)."
+                  },
+                  "recordedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "baseAmount": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 50000,
+                    "multipleOf": 0.01,
+                    "description": "Quantidade total em gramas (sólido) ou mililitros (líquido), para a linha \"2 fatias · 100 g\"."
+                  },
+                  "baseUnit": {
+                    "type": "string",
+                    "enum": [
+                      "g",
+                      "mL"
+                    ],
+                    "description": "Unidade de `baseAmount`."
+                  }
+                },
+                "required": [
+                  "entryId",
+                  "meal",
+                  "kind",
+                  "name",
+                  "values",
+                  "recordedBy",
+                  "recordedAt"
+                ],
+                "description": "Registro do diário com os valores congelados (RN-ALI-DIARIO-001)."
+              },
+              "minItems": 0,
+              "maxItems": 200
+            },
+            "totals": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kcal": {
+                  "type": "number",
+                  "maximum": 10000,
+                  "multipleOf": 0.1,
+                  "minimum": 0,
+                  "description": "Calorias (kcal)."
+                },
+                "proteinG": {
+                  "type": "number",
+                  "maximum": 1000,
+                  "multipleOf": 0.1,
+                  "minimum": 0,
+                  "description": "Gramas."
+                },
+                "carbsG": {
+                  "type": "number",
+                  "maximum": 1000,
+                  "multipleOf": 0.1,
+                  "minimum": 0,
+                  "description": "Gramas."
+                },
+                "fatG": {
+                  "type": "number",
+                  "maximum": 1000,
+                  "multipleOf": 0.1,
+                  "minimum": 0,
+                  "description": "Gramas."
+                }
+              },
+              "required": [
+                "kcal",
+                "proteinG",
+                "carbsG",
+                "fatG"
+              ],
+              "description": "Calorias e macros."
+            },
+            "targets": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "kcal": {
+                      "oneOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 800,
+                          "maximum": 6000
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "proteinG": {
+                      "oneOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 500
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "carbsG": {
+                      "oneOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "fatG": {
+                      "oneOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 400
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "grams",
+                        "percent"
+                      ]
+                    },
+                    "percent": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "carbs": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "protein": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 100
+                            },
+                            "fat": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 100
+                            }
+                          },
+                          "required": [
+                            "carbs",
+                            "protein",
+                            "fat"
+                          ],
+                          "description": "% inteiros que somam 100 (RN-ALI-MACRO-012)."
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "origin": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "suggested",
+                        "default_split"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "proteinG",
+                    "carbsG",
+                    "fatG",
+                    "mode"
+                  ],
+                  "description": "Meta diária (gramas guardados; % só como modo de edição)."
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "remainingKcal": {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "meals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "meal": {
+                    "type": "string",
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "afternoon_snack",
+                      "dinner",
+                      "late_snack"
+                    ],
+                    "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+                  },
+                  "totalKcal": {
+                    "type": "number",
+                    "maximum": 10000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Calorias (kcal)."
+                  },
+                  "range": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "minKcal": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 6000
+                          },
+                          "maxKcal": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 6000
+                          }
+                        },
+                        "required": [
+                          "minKcal",
+                          "maxKcal"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "status": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "below",
+                          "within",
+                          "above"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "meal",
+                  "totalKcal",
+                  "range",
+                  "status"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 5
+            },
+            "nutrients": {
+              "type": "object",
+              "description": "Nutrientes opcionais por id do ART-NUTRIENTES (ex.: `fiber`, `sodium`), na unidade do catálogo.",
+              "propertyNames": {
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "additionalProperties": {
+                "type": "number",
+                "maximum": 100000,
+                "multipleOf": 0.01,
+                "minimum": 0
+              },
+              "maxProperties": 20
+            },
+            "partialNutrients": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0,
+              "maxItems": 20
+            },
+            "estimated": {
+              "type": "boolean",
+              "description": "true em dia futuro: totals e remainingKcal são o consumo estimado se o membro seguir o cardápio; entries vem vazio."
+            },
+            "plannedMeals": {
+              "type": "array",
+              "maxItems": 5,
+              "description": "Dia futuro: refeições do cardápio com a porção do membro. Não são registros.",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "meal": {
+                    "type": "string",
+                    "enum": [
+                      "breakfast",
+                      "lunch",
+                      "afternoon_snack",
+                      "dinner",
+                      "late_snack"
+                    ]
+                  },
+                  "recipeId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "recipeName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "portion": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 3,
+                    "multipleOf": 0.25
+                  },
+                  "kcal": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000,
+                    "multipleOf": 0.1
+                  }
+                },
+                "required": [
+                  "meal",
+                  "recipeId",
+                  "recipeName",
+                  "portion",
+                  "kcal"
+                ]
+              }
+            }
+          },
+          "required": [
+            "date",
+            "entries",
+            "totals",
+            "targets",
+            "remainingKcal",
+            "meals"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hidden": {
+              "const": true
+            },
+            "reveal": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "command": {
+                  "const": "CMD-AdminRevealSensitiveData"
+                },
+                "memberId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Identificador opaco (ULID)."
+                }
+              },
+              "required": [
+                "command",
+                "memberId"
+              ]
+            }
+          },
+          "required": [
+            "hidden"
+          ]
+        }
+      ],
+      "description": "Sem revelação ativa do operador para o membro, volta `{\"hidden\": true}` (RN-BKO-VISAO-005)."
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}
