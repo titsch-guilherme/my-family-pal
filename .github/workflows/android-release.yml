@@ -79,16 +79,20 @@ jobs:
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_APP_DISTRIBUTION_SA }}
+      # firebase-tools (superstatic) supports Node 20, 22 and 24 only, and codigo/.npmrc sets engine-strict: the CLI
+      # runs on Node 24 from the runner temp folder, outside the workspace and its .npmrc.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: codigo/.nvmrc
+          node-version: '24'
       - name: Send to App Distribution
+        working-directory: ${{ runner.temp }}
         env:
           NOTES: ${{ inputs.notes }}
           APP_ID: ${{ vars.FIREBASE_ANDROID_APP_ID }}
+          APK: ${{ github.workspace }}/codigo/apps/app-android/app/build/outputs/apk/dev/release/app-dev-release.apk
         run: |
-          notes="${NOTES:-$(git log -1 --format='%h %s')}"
-          npx --yes firebase-tools@15.38.1 appdistribution:distribute app/build/outputs/apk/dev/release/app-dev-release.apk \
+          notes="${NOTES:-$(git -C "$GITHUB_WORKSPACE" log -1 --format='%h %s')}"
+          npx --yes firebase-tools@15.38.1 appdistribution:distribute "$APK" \
             --app "$APP_ID" --groups dev-testers --release-notes "$notes"
 
   prod:
