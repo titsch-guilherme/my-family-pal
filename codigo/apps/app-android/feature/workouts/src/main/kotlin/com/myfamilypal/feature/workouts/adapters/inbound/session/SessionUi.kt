@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.myfamilypal.feature.workouts.R
+import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import androidx.compose.ui.res.stringResource
@@ -157,7 +158,7 @@ internal fun SheetAction(icon: ImageVector, title: String, meta: String? = null,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, contentDescription = null, tint = c.textPrimary, modifier = Modifier.size(44.dp).background(c.bgSubtle, RoundedCornerShape(12.dp)))
+        MfpListItemIcon(icon)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.Bold, lineHeight = 19.5.sp), color = c.textPrimary)
             if (meta != null) Text(meta, style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 16.8.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)

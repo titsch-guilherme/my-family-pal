@@ -226,28 +226,24 @@ private fun recordsText(n: Int): String = if (n == 1) stringResource(R.string.su
 private fun ExerciseList(ui: SummaryUi, vm: WorkoutSummaryViewModel, modifier: Modifier) {
     val worked = ui.session.exercises.filter { it.doneSets > 0 }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        val count = ui.session.exercises.size
+        val count = worked.size
         Text(
             if (count == 1) stringResource(R.string.workouts_count_exercises_one, count) else stringResource(R.string.workouts_count_exercises, count),
             style = MaterialTheme.typography.titleMedium,
             color = MfpTheme.colors.textPrimary,
             modifier = Modifier.semantics { heading() },
         )
-        // The preview keeps the exercises with something to tell (a record or today's swap) first, in workout order.
-        val shown = if (ui.showAll) worked else {
-            val notable = worked.filter { x -> x.origin == SessionOrigin.Swapped || x.sets.any { it.record } }.take(PREVIEW)
-            val picked = notable + worked.filter { it !in notable }.take(PREVIEW - notable.size)
-            worked.filter { it in picked }
-        }
+        // The preview follows the workout order: the first exercises done, then "Ver os outros N exercícios" (r12).
+        val shown = if (ui.showAll) worked else worked.take(PREVIEW)
         shown.forEach { ExerciseCard(it) }
         val others = count - shown.size
-        if (!ui.showAll && others > 0 && worked.size > shown.size) {
+        if (!ui.showAll && others > 0) {
             MfpButton(stringResource(R.string.summary_view_others, others), vm::showAll, style = MfpButtonStyle.Text)
         }
     }
 }
 
-private const val PREVIEW = 3
+private const val PREVIEW = 4
 
 /** rs-ex: the exercise with its sets (load × reps), records and estimated 1RM. */
 @Composable
@@ -282,19 +278,9 @@ private fun ExerciseCard(e: SessionExercise) {
             SummaryRow((i + 1).toString(), text, set.record, est)
         }
         val heads = listOf(stringResource(R.string.health_col_set), stringResource(R.string.summary_col_weight_reps), stringResource(R.string.summary_col1rm))
-        // rs-sets is an auto-layout table: each column gets its max-content width plus a share of the rest in proportion to it.
-        val measurer = rememberTextMeasurer()
-        val density = LocalDensity.current
-        fun w(text: String, style: TextStyle): Float = with(density) { measurer.measure(text, style).size.width.toDp().value }
-        val pill = w(recordLabel, MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, fontWeight = FontWeight.Bold)) + 16 + 12 + 4 + w(" ", body)
-        val content = listOf(
-            maxOf(w(heads[0], small), rows.maxOfOrNull { w(it.index, body) } ?: 0f),
-            maxOf(w(heads[1], small), rows.maxOfOrNull { w(it.text, body) + if (it.record) pill else 0f } ?: 0f),
-            maxOf(w(heads[2], small), rows.maxOfOrNull { w(it.est, body) } ?: 0f),
-        )
         BoxWithConstraints(Modifier.fillMaxWidth().padding(top = if (swapped) 12.dp else 8.dp)) {
-            val total = content.sum().coerceAtLeast(1f)
-            val widths = content.map { (it / total * maxWidth.value).dp }
+            // rs-sets: table-layout fixed, Série 44 and 1RM 112, the rest for load × reps.
+            val widths = listOf(44.dp, maxWidth - 44.dp - 112.dp, 112.dp)
             Column {
                 Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     Text(heads[0], Modifier.width(widths[0]), color = c.textSecondary, style = small)
