@@ -44,11 +44,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Lista de bibliotecas |  |  |  |  |  |  |
-| C02 Fontes e ícones empacotados |  |  |  |  |  |  |
-| C03 Texto completo da licença |  |  |  |  |  |  |
-| C04 Lista fiel ao que foi instalado |  |  |  |  |  |  |
-| C05 Sem conexão |  |  |  |  |  |  |
+| C01 Lista de bibliotecas | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C01 Lista de bibliotecas | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C01 Lista de bibliotecas | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Fontes e ícones empacotados | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C02 Fontes e ícones empacotados | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C02 Fontes e ícones empacotados | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Texto completo da licença | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C03 Texto completo da licença | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C03 Texto completo da licença | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Lista fiel ao que foi instalado | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C04 Lista fiel ao que foi instalado | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C04 Lista fiel ao que foi instalado | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Sem conexão | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C05 Sem conexão | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C05 Sem conexão | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -56,6 +66,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `c2f4cfd6` | Local (JVM, Gradle) | passou | Branch claude/sobre-o-app (testes locais no Mac); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
+| E2 | 2026-12-13 | `36021d2a` | Local (Vitest) | passou | Branch claude/sobre-o-app (testes locais no Mac); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 

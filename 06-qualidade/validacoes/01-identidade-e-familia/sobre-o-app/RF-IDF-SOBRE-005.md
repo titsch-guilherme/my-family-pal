@@ -44,11 +44,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Seção de dados acima das bibliotecas |  |  |  |  |  |  |
-| C02 Open Food Facts |  |  |  |  |  |  |
-| C03 USDA FoodData Central |  |  |  |  |  |  |
-| C04 Links externos |  |  |  |  |  |  |
-| C05 Nova fonte de dados |  |  |  |  |  |  |
+| C01 Seção de dados acima das bibliotecas | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C01 Seção de dados acima das bibliotecas | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C01 Seção de dados acima das bibliotecas | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Open Food Facts | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C02 Open Food Facts | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C02 Open Food Facts | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 USDA FoodData Central | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C03 USDA FoodData Central | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C03 USDA FoodData Central | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Links externos | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C04 Links externos | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C04 Links externos | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Nova fonte de dados | and | — | N/A — regra de processo: uma fonte nova só entra com a atribuição no catálogo de textos e na lista `DataSource` do app antes do uso; esta versão não tem fonte além de Open Food Facts e USDA, provadas em C02 e C03 | — | — | — |
+| C05 Nova fonte de dados | ios | — | N/A — regra de processo: uma fonte nova só entra com a atribuição no catálogo de textos e na lista `DataSource` do app antes do uso; esta versão não tem fonte além de Open Food Facts e USDA, provadas em C02 e C03 | — | — | — |
+| C05 Nova fonte de dados | web | — | N/A — regra de processo: uma fonte nova só entra com a atribuição no catálogo de textos e na lista `DataSource` do app antes do uso; esta versão não tem fonte além de Open Food Facts e USDA, provadas em C02 e C03 | — | — | — |
 
 ## 2. Execuções
 
@@ -56,6 +66,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `c2f4cfd6` | Local (JVM, Gradle) | passou | Branch claude/sobre-o-app (testes locais no Mac); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
+| E2 | 2026-12-13 | `36021d2a` | Local (Vitest) | passou | Branch claude/sobre-o-app (testes locais no Mac); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 

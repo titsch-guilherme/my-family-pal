@@ -46,12 +46,30 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Versão aceita visível |  |  |  |  |  |  |
-| C02 Abrir os Termos de Uso |  |  |  |  |  |  |
-| C03 Abrir a Política de Privacidade no idioma primário |  |  |  |  |  |  |
-| C04 Mesmo ambiente |  |  |  |  |  |  |
-| C05 Sem conexão |  |  |  |  |  |  |
-| C06 Nova versão ainda não aceita |  |  |  |  |  |  |
+| C01 Versão aceita visível | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-sobre-003.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Versão aceita visível | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C01 Versão aceita visível | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C01 Versão aceita visível | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Abrir os Termos de Uso | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C02 Abrir os Termos de Uso | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C02 Abrir os Termos de Uso | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Abrir os Termos de Uso | id-fam | — | N/A — abrir os Termos e a Política no navegador, no idioma e no ambiente certos, e o aviso sem conexão são do cliente (link da landing do mesmo ambiente, `LegalLinks`); o serviço só devolve a versão e a data aceitas (C01, C06) | — | — | — |
+| C03 Abrir a Política de Privacidade no idioma primário | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C03 Abrir a Política de Privacidade no idioma primário | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C03 Abrir a Política de Privacidade no idioma primário | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Abrir a Política de Privacidade no idioma primário | id-fam | — | N/A — abrir os Termos e a Política no navegador, no idioma e no ambiente certos, e o aviso sem conexão são do cliente (link da landing do mesmo ambiente, `LegalLinks`); o serviço só devolve a versão e a data aceitas (C01, C06) | — | — | — |
+| C04 Mesmo ambiente | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C04 Mesmo ambiente | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C04 Mesmo ambiente | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Mesmo ambiente | id-fam | — | N/A — abrir os Termos e a Política no navegador, no idioma e no ambiente certos, e o aviso sem conexão são do cliente (link da landing do mesmo ambiente, `LegalLinks`); o serviço só devolve a versão e a data aceitas (C01, C06) | — | — | — |
+| C05 Sem conexão | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C05 Sem conexão | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C05 Sem conexão | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Sem conexão | id-fam | — | N/A — abrir os Termos e a Política no navegador, no idioma e no ambiente certos, e o aviso sem conexão são do cliente (link da landing do mesmo ambiente, `LegalLinks`); o serviço só devolve a versão e a data aceitas (C01, C06) | — | — | — |
+| C06 Nova versão ainda não aceita | id-fam | unidade (handlers + DynamoDB em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/rf-idf-sobre-003.test.ts` | Local (Vitest) | E1 | passou |
+| C06 Nova versão ainda não aceita | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/AboutTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C06 Nova versão ainda não aceita | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/AboutTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C06 Nova versão ainda não aceita | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -59,6 +77,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `c2f4cfd6` | Local (Vitest) | passou | Branch claude/sobre-o-app (testes locais no Mac); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
+| E2 | 2026-12-13 | `36021d2a` | Local (Vitest) | passou | Branch claude/sobre-o-app (testes locais no Mac); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 

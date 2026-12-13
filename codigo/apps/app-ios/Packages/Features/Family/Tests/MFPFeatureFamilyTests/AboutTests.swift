@@ -132,7 +132,7 @@ struct AboutWorld {
     }
 
     @Test("[RF-IDF-SOBRE-002] C04 Sem conexão: the hub, the FAQ and the licenses open offline")
-    func offline() async {
+    func aboutOpensOffline() async {
         let a = AboutWorld()
         await a.model().load()
         a.connectivity.set(false)
@@ -294,7 +294,7 @@ struct AboutWorld {
     }
 
     @Test("[RF-IDF-SOBRE-006] C03 Só o que existe na versão: a destination the variant lacks hides its topic")
-    func onlyAvailable() {
+    func faqOnlyAvailable() {
         let live: Set<String> = [Tab.home.rawValue, Tab.health.rawValue, Tab.family.rawValue]
         #expect(AboutRules.visibleTopics(available: live) == [.family, .health, .account])
     }
