@@ -57,3 +57,9 @@ Publicar a landing em `my-family-pal.com` com a mesma ponte do Amplify usada em 
 
 - No run 49151033642 a associação foi criada, mas o primeiro `isComplete` devolveu `Data` com `IsComplete: false`, e o framework de Provider recusa isso. A pilha voltou atrás; a remoção apagou a associação e os registros da zona apex (conferido: só ficaram CAA, MX, TXT, DMARC, DKIM e o NS de dev).
 - Correção: `Data` só vai com `IsComplete: true`; o timeout do job de deploy subiu para 150 minutos.
+
+## Amplify de dev no pipeline (DEC-165)
+
+- O `mfp-dev-preview` passou para o deploy-dev (`inPipeline: true`) e o `infra-setup` agora constrói o web-app junto com a landing (cerca de 40 s).
+- O `cdk diff` contra o dev mostrou só a troca do conteúdo (deploy dos arquivos e publicação), sem recriar o app do Amplify.
+- O web-admin ainda não tem hospedagem em nenhum ambiente.

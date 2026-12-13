@@ -3,7 +3,7 @@ id: DS-PLATAFORMAS
 status: proposto
 deriva_de: [98-prompt/2026-12-07-initial-review (itens 6 e 7), 99-temp/brief-iteracao-4 (decisão 7), 05-design/design-system/README, 05-design/design-system/adaptatividade, 03-arquitetura/01-sistema/09-modulos-e-camadas]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page]
-atualizado: 2026-12-08
+atualizado: 2026-12-13
 ---
 
 # Recomendações de design por plataforma
@@ -28,9 +28,9 @@ Como cada plataforma consome `tokens/tokens.json` **hoje**, na fundação de có
 
 | Plataforma | Módulo | Como os tokens chegam hoje | Fontes | Pendência |
 |---|---|---|---|---|
-| Android | `:core:designsystem` (`codigo/apps/app-android/core/designsystem`) | Papéis semânticos claro/escuro transcritos de `tokens.json` em `theme/MfpColorTokens.kt` (cabeçalho "não edite à mão; regenere quando os tokens mudarem"), consumidos por `MfpTheme` (M3, sem cor dinâmica); tipografia de `tokens.json > typography` mapeada para os papéis do M3 em `MfpType.kt` | Não empacotadas: cai na fonte do sistema | Gerador (ADR-0025); `res/font/` (ADR-0029) |
-| iOS / iPadOS | target `MFPDesignSystem` do pacote `Packages/Core` (`codigo/apps/app-ios`) | Cores claro/escuro transcritas em `Tokens.swift` (extensão `Color` com par claro/escuro, sem asset catalog); `MfpCard`, `MfpPrimaryButtonStyle` | `Font.custom("DM Sans"/"Fraunces", relativeTo:)` declarado, mas arquivos não empacotados: cai na fonte do sistema | Gerador com Color Sets (ADR-0025); fontes no bundle + `UIAppFonts` (ADR-0029) |
-| Web (`web-app`, `web-admin-app`, `landing-page`) | `@mfp/ui` (`codigo/pacotes/ui-web`) | `@mfp/ui/styles.css` faz `@import` de `tokens/tokens.css` e de `componentes/mfp-components.css` **daqui de `05-design`** (sem cópia); cada app hospedeiro importa `@mfp/ui/styles.css` uma vez (remotes do `web-app` não reimportam) | `tokens.css` declara as famílias, mas não há `@font-face` auto-hospedado: cai na pilha de fallback | `@mfp/design-tokens` (gerador; o `@import` passa a apontar para o CSS gerado sem mudar a API de `@mfp/ui`); WOFF2 auto-hospedadas (ADR-0029) |
+| Android | `:core:designsystem` (`codigo/apps/app-android/core/designsystem`) | Papéis semânticos claro/escuro transcritos de `tokens.json` em `theme/MfpColorTokens.kt` (cabeçalho "não edite à mão; regenere quando os tokens mudarem"), consumidos por `MfpTheme` (M3, sem cor dinâmica); tipografia de `tokens.json > typography` mapeada para os papéis do M3 em `MfpType.kt` | Empacotadas em `res/font/` e usadas por `MfpType.kt` | Gerador (ADR-0025) |
+| iOS / iPadOS | target `MFPDesignSystem` do pacote `Packages/Core` (`codigo/apps/app-ios`) | Cores claro/escuro transcritas em `Tokens.swift` (extensão `Color` com par claro/escuro, sem asset catalog); `MfpCard`, `MfpPrimaryButtonStyle` | Empacotadas em `Resources/Fonts/` e registradas em tempo de execução (`Tokens.swift`) | Gerador com Color Sets (ADR-0025) |
+| Web (`web-app`, `web-admin-app`, `landing-page`) | `@mfp/ui` (`codigo/pacotes/ui-web`) | `@mfp/ui/styles.css` faz `@import` de `tokens/tokens.css` e de `componentes/mfp-components.css` **daqui de `05-design`** (sem cópia); cada app hospedeiro importa `@mfp/ui/styles.css` uma vez (remotes do `web-app` não reimportam) | WOFF2 auto-hospedadas em `ui-web/src/fonts/`, importadas por `@mfp/ui/styles.css` | `@mfp/design-tokens` (gerador; o `@import` passa a apontar para o CSS gerado sem mudar a API de `@mfp/ui`) |
 
 Regra até o gerador existir: mudar um token = mudar `tokens.json` **e** `tokens.css` (conferidos à mão) **e** as transcrições de Android (`MfpColorTokens.kt`) e iOS (`Tokens.swift`). Catálogo de módulos: [`09-modulos-e-camadas`](../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md).
 
