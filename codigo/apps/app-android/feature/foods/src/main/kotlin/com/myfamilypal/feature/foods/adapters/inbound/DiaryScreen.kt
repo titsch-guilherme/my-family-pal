@@ -74,6 +74,7 @@ fun DiaryRoute(memberId: String? = null, date: String? = null, viewModel: DiaryV
     val editFood by viewModel.editFood.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     CollectEffects(viewModel.effects, snackbar)
+    ShowNotice(viewModel::takeNotice, snackbar)
     DiaryScreen(
         state = state,
         busy = busy,

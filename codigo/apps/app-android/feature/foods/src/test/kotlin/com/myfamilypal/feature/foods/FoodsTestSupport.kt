@@ -33,6 +33,11 @@ import com.myfamilypal.feature.foods.adapters.inbound.FoodsRoute
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
+import com.myfamilypal.feature.foods.adapters.inbound.AddFoodViewModel
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.performTextReplacement
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryViewModel
 import com.myfamilypal.feature.foods.fake.FAKE_DIARY_NOW
 import com.myfamilypal.feature.foods.fake.FakeFoodsGateway
@@ -89,6 +94,14 @@ class FoodsScreens(private val compose: ComposeContentTestRule, val world: Foods
     fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
     fun allergens(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodAllergensRoute(id, vm) } }
     fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { DiaryRoute(member, date, vm) } }
+    fun add(member: String = "guilherme", date: String = "2026-12-12", meal: String = "") =
+        AddFoodViewModel(world.diary, world.useCases, world.changes).also { vm -> show { AddFoodRoute(member, date, meal, vm) } }
+
+    /** Types [text] in the field whose accessible name starts with [label] ("Calorias, kcal", "Descrição, opcional"). */
+    fun type(label: String, text: String) {
+        compose.onAllNodes(hasContentDescription(label, substring = true) and hasSetTextAction())[0].performTextReplacement(text)
+        idle(400)
+    }
 
     /** Runs what is due on the main looper, moving the clock [ms] forward (debounce, reloads). */
     fun idle(ms: Long = 0) {
@@ -117,15 +130,18 @@ class FoodsScreens(private val compose: ComposeContentTestRule, val world: Foods
     }
 
     /** Clicks the last element with [text] (an option of the sheet on top of the screen). */
-    fun clickLast(text: String) {
-        val nodes = compose.onAllNodesWithText(text)
+    fun clickLast(text: String, substring: Boolean = false) {
+        val nodes = compose.onAllNodesWithText(text, substring = substring)
         nodes[nodes.fetchSemanticsNodes().size - 1].press()
     }
 
     /** Activates the node by its click action (a touch could land on the floating action over the bottom of the list). */
     private fun SemanticsNodeInteraction.press() {
         runCatching { performScrollTo() }
-        if (fetchSemanticsNode().config.contains(SemanticsActions.OnClick)) performSemanticsAction(SemanticsActions.OnClick) else performClick()
+        val config = fetchSemanticsNode().config
+        // A disabled control does nothing, as on the device.
+        if (config.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled)) return idle()
+        if (config.contains(SemanticsActions.OnClick)) performSemanticsAction(SemanticsActions.OnClick) else performClick()
         idle()
     }
 

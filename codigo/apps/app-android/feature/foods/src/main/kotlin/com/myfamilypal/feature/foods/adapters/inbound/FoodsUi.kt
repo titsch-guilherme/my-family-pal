@@ -58,6 +58,11 @@ import com.myfamilypal.core.navigation.LocalDestinationSections
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.feature.foods.R
 import kotlinx.coroutines.flow.Flow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.vector.addPathNodes
 
 // Pieces shared by the food screens: frame, icons, effects and error texts.
 
@@ -69,6 +74,15 @@ internal object FoodIcons {
     val Measure: ImageVector by lazy { mfpStrokeIcon("FoodMeasure", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2") }
     val Leaf: ImageVector by lazy { mfpStrokeIcon("FoodLeaf", "M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7") }
     val Trash: ImageVector by lazy { mfpStrokeIcon("FoodTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
+    private const val HEART = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+    val Heart: ImageVector by lazy { mfpStrokeIcon("FoodHeart", HEART) }
+
+    /** The heart of a favorite: the same path, filled with the current color. */
+    val HeartFilled: ImageVector by lazy {
+        ImageVector.Builder("FoodHeartFilled", 24.dp, 24.dp, 24f, 24f).apply {
+            addPath(addPathNodes(HEART), fill = SolidColor(Color.Black), stroke = SolidColor(Color.Black), strokeLineWidth = 2f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round)
+        }.build()
+    }
 }
 
 internal const val FOODS_SPINNER_TAG = "foods-spinner"
@@ -83,6 +97,7 @@ internal fun FoodsFrame(
     snackbar: SnackbarHostState,
     modifier: Modifier = Modifier,
     back: Boolean = true,
+    onBack: (() -> Unit)? = null,
     large: Boolean = false,
     actions: (@Composable () -> Unit)? = null,
     dock: (@Composable () -> Unit)? = null,
@@ -99,7 +114,7 @@ internal fun FoodsFrame(
             MfpTopBar(
                 title = title,
                 large = large,
-                onBack = if (back) navigator::back else null,
+                onBack = if (back) onBack ?: navigator::back else null,
                 backLabel = stringResource(R.string.common_back),
                 actions = actions,
             )
@@ -204,6 +219,9 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
         notice.recipeName,
         DiaryFormat.plannedPortion(context.resources, notice.portion),
     )
+    is FoodsNotice.Logged -> FoodsFormat.lower(DiaryFormat.mealName(context.resources, notice.meal)).let { meal ->
+        if (notice.name != null) context.getString(R.string.add_food_logged_one, notice.name, meal) else context.getString(R.string.add_food_logged_count, notice.count.toString(), meal)
+    }
     is FoodsNotice.Copied -> context.getString(R.string.diary_copied_count, notice.count.toString(), FoodsFormat.lower(DiaryFormat.mealName(context.resources, notice.meal)))
 }
 

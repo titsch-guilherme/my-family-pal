@@ -51,6 +51,9 @@ sealed interface FoodsNotice {
     data object EntryRestored : FoodsNotice
     data class PlannedLogged(val meal: com.myfamilypal.feature.foods.domain.Meal, val recipeName: String, val portion: Double) : FoodsNotice
     data class Copied(val count: Int, val meal: com.myfamilypal.feature.foods.domain.Meal) : FoodsNotice
+
+    /** "Pão italiano registrado no café da manhã." or "2 itens registrados no café da manhã." */
+    data class Logged(val count: Int, val name: String?, val meal: com.myfamilypal.feature.foods.domain.Meal) : FoodsNotice
 }
 
 sealed interface FoodsEffect {

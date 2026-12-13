@@ -1,0 +1,210 @@
+package com.myfamilypal.feature.foods.adapters.inbound
+
+import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.foods.application.DiaryUseCases
+import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.domain.FoodDetail
+import com.myfamilypal.feature.foods.domain.FoodDiary
+import com.myfamilypal.feature.foods.domain.FoodSummary
+import com.myfamilypal.feature.foods.domain.FoodsContext
+import com.myfamilypal.feature.foods.domain.ItemKind
+import com.myfamilypal.feature.foods.domain.LogItem
+import com.myfamilypal.feature.foods.domain.Macros
+import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.QuickItem
+import com.myfamilypal.feature.foods.domain.RecentAndFavorites
+import com.myfamilypal.feature.foods.domain.RecipeHit
+import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.LocalDate
+import javax.inject.Inject
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+// Screen state of "Adicionar alimento" (prototype AdicionarAlimento): the meal, search, recents, favorites, the items
+// chosen to log at once, "Quanto?" of one item and quick calories.
+
+/** An item on its way to the diary: what LogFood receives plus what the list shows. */
+data class Chosen(
+    val kind: ItemKind,
+    val id: String,
+    val name: String,
+    /** Values of one unit of the measure (per `quantity` = 1). */
+    val unitValues: Macros,
+    val quantity: Double,
+    val measureId: String? = null,
+    val measureName: String? = null,
+    /** Allergens of a recipe (a food's come from GetFood in "Quanto?"). */
+    val allergens: List<String> = emptyList(),
+) {
+    val key get() = "${kind.wire}#$id"
+    val values get() = scale(unitValues, quantity)
+
+    fun toLogItem(): LogItem = if (kind == ItemKind.Food) LogItem.Food(id, measureId, quantity) else LogItem.Recipe(id, quantity)
+
+    companion object {
+        fun scale(m: Macros, k: Double) = Macros(m.kcal * k, m.proteinG * k, m.carbsG * k, m.fatG * k)
+        private fun per(m: Macros, q: Double) = scale(m, if (q > 0) 1 / q else 1.0)
+
+        fun of(item: QuickItem): Chosen {
+            val q = item.lastQuantity ?: 1.0
+            return Chosen(item.itemKind, item.itemId, item.name, per(item.values, q), q, item.lastMeasureId, item.measureName)
+        }
+
+        /** A recipe is chosen with 1 serving (RF-ALI-DIARIO-005 C02). */
+        fun of(item: RecipeHit) = Chosen(ItemKind.Recipe, item.recipeId, item.name, item.perServing, 1.0, measureName = "serving", allergens = item.allergens)
+
+        fun of(item: FoodSummary): Chosen {
+            if (item.defaultMeasure != null) {
+                val q = item.defaultQuantity ?: 1.0
+                return Chosen(ItemKind.Food, item.foodId, item.name, per(item.perDefault, q), q, measureName = item.defaultMeasure)
+            }
+            // No measure: grams (or milliliters) of the base amount.
+            val universal = if (item.liquid) "milliliter" else "gram"
+            return Chosen(ItemKind.Food, item.foodId, item.name, per(item.perDefault, item.baseAmount), item.baseAmount, universal, universal)
+        }
+    }
+}
+
+/** RF-ALI-DIARIO-003, -005, -007, -009, -011 C01, -014 C05, -017. */
+@HiltViewModel
+class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
+    enum class Tab { Recent, Favorites, Chosen }
+
+    data class Search(val foods: List<FoodSummary>, val recipes: List<RecipeHit>)
+
+    data class State(
+        val context: FoodsContext,
+        val memberId: String,
+        val date: LocalDate,
+        val meal: Meal,
+        val diary: FoodDiary,
+        val quick: RecentAndFavorites = RecentAndFavorites(emptyList(), emptyList()),
+        val excluded: List<String> = emptyList(),
+        val text: String = "",
+        val search: Load<Search>? = null,
+        val tab: Tab = Tab.Recent,
+        val chosen: List<Chosen> = emptyList(),
+    ) {
+        val searching get() = FoodsUseCases.searchText(text).isNotEmpty()
+        val memberName get() = context.members.firstOrNull { it.memberId == memberId }?.displayName ?: context.memberNames[memberId].orEmpty()
+        fun isChosen(key: String) = chosen.any { it.key == key }
+        fun current(c: Chosen) = chosen.firstOrNull { it.key == c.key } ?: c
+        fun isFavorite(key: String) = quick.favorites.any { "${it.itemKind.wire}#${it.itemId}" == key }
+    }
+
+    private val _state = MutableStateFlow<Load<State>>(Load.Loading)
+    val state: StateFlow<Load<State>> = _state.asStateFlow()
+    private val _detailFood = MutableStateFlow<FoodDetail?>(null)
+
+    /** The food of "Quanto?", for its measures and allergens. */
+    val detailFood: StateFlow<FoodDetail?> = _detailFood.asStateFlow()
+    private var asked: Triple<String, String, String>? = null
+    private var searchJob: Job? = null
+
+    fun load(memberId: String, date: String, meal: String) {
+        if (asked == Triple(memberId, date, meal)) return
+        asked = Triple(memberId, date, meal)
+        _state.value = Load.Loading
+        viewModelScope.launch {
+            val r = useCases.context()
+            if (r is MfpResult.Failure) {
+                _state.value = Load.Failed(r.error)
+                return@launch
+            }
+            val ctx = (r as MfpResult.Success).value
+            val member = diary.memberOf(ctx, memberId)
+            val day = runCatching { LocalDate.parse(date) }.getOrDefault(diary.today())
+            when (val d = diary.day(ctx, member, day)) {
+                is MfpResult.Failure -> _state.value = Load.Failed(d.error)
+                is MfpResult.Success -> {
+                    _state.value = Load.Ready(State(ctx, member, day, Meal.of(meal) ?: Meal.ofHour(diary.now(), day), d.value))
+                    refreshQuick()
+                    (diary.gateway.getDietaryRestrictions(ctx.familyId, member) as? MfpResult.Success)?.value?.let { r -> update { it.copy(excluded = r.excludedAllergens) } }
+                }
+            }
+        }
+    }
+
+    fun retry() {
+        val a = asked ?: return
+        asked = null
+        load(a.first, a.second, a.third)
+    }
+
+    private fun current() = (state.value as? Load.Ready)?.value
+    private fun update(f: (State) -> State) = _state.update { s -> if (s is Load.Ready) Load.Ready(f(s.value)) else s }
+
+    private fun refreshQuick() {
+        val s = current() ?: return
+        viewModelScope.launch { (diary.favorites(s.context, s.memberId) as? MfpResult.Success)?.value?.let { q -> update { it.copy(quick = q) } } }
+    }
+
+    fun setMeal(meal: Meal) = update { it.copy(meal = meal) }
+
+    fun setTab(tab: Tab) = update { it.copy(tab = tab, text = "", search = null) }
+
+    /** RF-ALI-DIARIO-003: foods and family recipes, after 300 ms (2 characters or more). */
+    fun setText(text: String) {
+        val s = current() ?: return
+        val needle = FoodsUseCases.searchText(text)
+        update { it.copy(text = text, search = if (needle.isEmpty()) null else it.search ?: Load.Loading) }
+        searchJob?.cancel()
+        if (needle.isEmpty()) return
+        searchJob = viewModelScope.launch {
+            delay(300)
+            val foods = useCases.search(s.context, text, null)
+            val recipes = diary.gateway.searchRecipes(s.context.familyId, needle)
+            update {
+                it.copy(
+                    search = when (foods) {
+                        is MfpResult.Failure -> Load.Failed(foods.error)
+                        is MfpResult.Success -> Load.Ready(Search(foods.value.items, (recipes as? MfpResult.Success)?.value.orEmpty()))
+                    },
+                )
+            }
+        }
+    }
+
+    /** "+" adds the item to the chosen ones; on a chosen one it takes it out (RF-ALI-DIARIO-017). */
+    fun toggle(c: Chosen) = update { s -> s.copy(chosen = if (s.isChosen(c.key)) s.chosen.filterNot { it.key == c.key } else s.chosen + c) }
+
+    /** "Escolher" of "Quanto?": adds or replaces with the quantity and measure chosen. */
+    fun choose(c: Chosen) = update { s -> s.copy(chosen = if (s.isChosen(c.key)) s.chosen.map { if (it.key == c.key) c else it } else s.chosen + c) }
+
+    fun openDetail(c: Chosen) {
+        _detailFood.value = null
+        clearError()
+        val s = current() ?: return
+        if (c.kind != ItemKind.Food) return
+        viewModelScope.launch { (useCases.food(s.context, c.id) as? MfpResult.Success)?.value?.let { _detailFood.value = it } }
+    }
+
+    /** RF-ALI-DIARIO-009 C01: the heart of "Quanto?". */
+    fun setFavorite(c: Chosen, favorite: Boolean) {
+        val s = current() ?: return
+        run({ diary.gateway.setFavoriteItem(s.context.familyId, s.memberId, c.kind, c.id, favorite) }) { refreshQuick() }
+    }
+
+    /** CMD-LogFood with the items; back to the diary, which says what was logged. */
+    fun log(items: List<Chosen>, quickName: String? = null) {
+        val s = current() ?: return
+        run({ diary.log(s.context, s.memberId, s.date, s.meal, items.map { it.toLogItem() }) }) { done(s, items.size, items.singleOrNull()?.name ?: quickName) }
+    }
+
+    /** RF-ALI-DIARIO-007: quick calories (description optional). */
+    fun logQuick(item: LogItem.Quick, defaultName: String) {
+        val s = current() ?: return
+        run({ diary.log(s.context, s.memberId, s.date, s.meal, listOf(item)) }) { done(s, 1, item.name ?: defaultName) }
+    }
+
+    private fun done(s: State, count: Int, name: String?) {
+        changes.changed(FoodsNotice.Logged(count, name, s.meal))
+        emit(FoodsEffect.Back)
+    }
+}

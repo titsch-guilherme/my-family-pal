@@ -1,0 +1,473 @@
+package com.myfamilypal.feature.foods.adapters.inbound
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Icon
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpActionDock
+import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpChip
+import com.myfamilypal.core.designsystem.components.MfpDialog
+import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpEnergyMacro
+import com.myfamilypal.core.designsystem.components.MfpEnergySummaryCompact
+import com.myfamilypal.core.designsystem.components.MfpField
+import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpFoodBadgeKind
+import com.myfamilypal.core.designsystem.components.MfpFoodItem
+import com.myfamilypal.core.designsystem.components.MfpFoodMacro
+import com.myfamilypal.core.designsystem.components.MfpIconButton
+import com.myfamilypal.core.designsystem.components.MfpIconButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpGlyphs
+import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpMacro
+import com.myfamilypal.core.designsystem.components.MfpSegmentedControl
+import com.myfamilypal.core.designsystem.components.MfpSheet
+import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.mfpEnergyCompactStrong
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.foods.R
+import com.myfamilypal.feature.foods.domain.FoodDetail
+import com.myfamilypal.feature.foods.domain.ItemKind
+import com.myfamilypal.feature.foods.domain.LogItem
+import com.myfamilypal.feature.foods.domain.Macros
+import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.QuickItem
+import com.myfamilypal.feature.foods.domain.RecipeHit
+
+/** Adicionar alimento (RF-ALI-DIARIO-003, -005, -007, -009, -014 C05, -017): prototype AdicionarAlimento. */
+@Composable
+fun AddFoodRoute(memberId: String, date: String, meal: String, viewModel: AddFoodViewModel = hiltViewModel()) {
+    LaunchedEffect(memberId, date, meal) { viewModel.load(memberId, date, meal) }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val busy by viewModel.busy.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
+    val detailFood by viewModel.detailFood.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    CollectEffects(viewModel.effects, snackbar)
+    AddFoodScreen(state, busy, error, detailFood, snackbar, viewModel)
+}
+
+@Composable
+internal fun AddFoodScreen(
+    state: Load<AddFoodViewModel.State>,
+    busy: Boolean,
+    error: ActionError?,
+    detailFood: FoodDetail?,
+    snackbar: SnackbarHostState,
+    vm: AddFoodViewModel,
+) {
+    val navigator = LocalMfpNavigator.current
+    val res = LocalContext.current.resources
+    val s = (state as? Load.Ready)?.value
+    var detail by remember { mutableStateOf<Chosen?>(null) }
+    var createOpen by remember { mutableStateOf(false) }
+    var quickOpen by remember { mutableStateOf(false) }
+    var discardOpen by remember { mutableStateOf(false) }
+    val chosenCount = s?.chosen?.size ?: 0
+    val back = { if (chosenCount > 0) discardOpen = true else navigator.back() }
+    BackHandler(enabled = chosenCount > 0) { discardOpen = true }
+
+    FoodsFrame(
+        title = stringResource(R.string.add_food_title),
+        snackbar = snackbar,
+        onBack = back,
+        dock = if (chosenCount > 0) ({
+            MfpActionDock { MfpButton(stringResource(R.string.add_food_log_count, chosenCount.toString()), { vm.log(s!!.chosen) }, Modifier.fillMaxWidth(), busy = busy) }
+        }) else null,
+    ) {
+        when (state) {
+            Load.Loading -> FoodsLoading()
+            is Load.Failed -> FoodsLoadError(vm::retry)
+            is Load.Ready -> AddFoodContent(state.value, busy, error.takeIf { detail == null && !quickOpen }, vm, onDetail = {
+                vm.openDetail(it)
+                detail = it
+            }, onQuick = { quickOpen = true }, onCreate = { createOpen = true })
+        }
+    }
+    if (s == null) return
+
+    detail?.let { item ->
+        HowMuchSheet(
+            item = s.current(item),
+            food = detailFood?.takeIf { item.kind == ItemKind.Food && it.foodId == item.id },
+            memberName = s.memberName,
+            excluded = s.excluded,
+            favorite = s.isFavorite(item.key),
+            busy = busy,
+            error = error,
+            onFavorite = { vm.setFavorite(item, it) },
+            onChoose = {
+                vm.choose(it)
+                detail = null
+            },
+            onLog = { vm.log(listOf(it)) },
+            onClose = {
+                detail = null
+                vm.clearError()
+            },
+        )
+    }
+    if (createOpen) {
+        MfpSheet(onDismiss = { createOpen = false }, title = stringResource(R.string.add_food_create_what), closeLabel = stringResource(R.string.common_close)) {
+            MfpListItem(title = stringResource(R.string.add_food_new_food), meta = stringResource(R.string.add_food_new_food_hint), onClick = {
+                createOpen = false
+                navigator.navigate(MfpRoute.FoodCreate)
+            })
+            MfpListItem(title = stringResource(R.string.add_food_new_recipe), meta = stringResource(R.string.add_food_new_recipe_hint), onClick = {
+                createOpen = false
+                navigator.navigate(MfpRoute.Recipes)
+            })
+        }
+    }
+    if (quickOpen) {
+        QuickCaloriesSheet(busy, error, onLog = { vm.logQuick(it, res.getString(R.string.add_food_quick_calories)) }, onClose = {
+            quickOpen = false
+            vm.clearError()
+        })
+    }
+    if (discardOpen) {
+        MfpDialog(
+            title = stringResource(R.string.add_food_discard_title, chosenCount.toString()),
+            body = stringResource(R.string.add_food_discard_body, FoodsFormat.joinNames(s.chosen.map { it.name })),
+            confirm = stringResource(R.string.add_food_discard),
+            dismiss = stringResource(R.string.add_food_keep_choosing),
+            danger = true,
+            onConfirm = {
+                discardOpen = false
+                navigator.back()
+            },
+            onDismiss = { discardOpen = false },
+        )
+    }
+}
+
+@Composable
+private fun AddFoodContent(
+    s: AddFoodViewModel.State,
+    busy: Boolean,
+    error: ActionError?,
+    vm: AddFoodViewModel,
+    onDetail: (Chosen) -> Unit,
+    onQuick: () -> Unit,
+    onCreate: () -> Unit,
+) {
+    val res = LocalContext.current.resources
+    CompactSummary(s)
+    PickerField(
+        label = stringResource(R.string.nutrition_meal),
+        value = s.meal.wire,
+        options = Meal.entries.map { it.wire to DiaryFormat.mealName(res, it) },
+        onPick = { Meal.of(it)?.let(vm::setMeal) },
+    )
+    val placeholder = stringResource(R.string.add_food_search_placeholder)
+    MfpField(label = placeholder, value = s.text, onValueChange = vm::setText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MfpChip(stringResource(R.string.add_food_quick_calories), selected = false, onClick = onQuick)
+        if (s.context.canEdit) MfpChip(stringResource(R.string.add_food_create), selected = false, onClick = onCreate)
+    }
+    if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+    val tabs = listOf(
+        stringResource(R.string.add_food_tab_recent),
+        stringResource(R.string.add_food_tab_favorites),
+        if (s.chosen.isEmpty()) stringResource(R.string.add_food_tab_chosen) else stringResource(R.string.add_food_tab_chosen_count, s.chosen.size.toString()),
+    )
+    MfpSegmentedControl(stringResource(R.string.add_food_title), tabs, if (s.searching) -1 else s.tab.ordinal, { vm.setTab(AddFoodViewModel.Tab.entries[it]) })
+
+    val chooseButton: @Composable (Chosen) -> Unit = { c ->
+        val on = s.isChosen(c.key)
+        MfpIconButton(
+            if (on) MfpGlyphs.Check else MfpGlyphs.Add,
+            stringResource(if (on) R.string.add_food_unchoose else R.string.add_food_choose, c.name),
+            { vm.toggle(c) },
+            style = if (on) MfpIconButtonStyle.Filled else MfpIconButtonStyle.Outline,
+            checked = on,
+        )
+    }
+    when {
+        s.searching -> when (val r = s.search) {
+            null, Load.Loading -> FoodsLoading()
+            is Load.Failed -> FoodsLoadError(null)
+            is Load.Ready -> if (r.value.foods.isEmpty() && r.value.recipes.isEmpty()) {
+                MfpEmptyState(
+                    title = stringResource(R.string.add_food_nothing_found, s.text.trim()),
+                    body = stringResource(R.string.add_food_nothing_found_body),
+                    actions = { MfpButton(stringResource(R.string.add_food_create), onCreate) },
+                )
+            } else {
+                r.value.recipes.forEach { RecipeRow(it, s, onDetail, chooseButton) }
+                r.value.foods.forEach { f ->
+                    val c = s.current(Chosen.of(f))
+                    MfpFoodItem(
+                        name = f.name,
+                        meta = foodMeta(f),
+                        macros = foodMacros(f),
+                        badges = if (f.verified) listOf(MfpFoodBadgeKind.Verified to stringResource(R.string.foods_verified)) else emptyList(),
+                        selected = s.isChosen(c.key),
+                        onClick = { onDetail(c) },
+                        action = { chooseButton(c) },
+                    )
+                }
+            }
+        }
+        s.tab == AddFoodViewModel.Tab.Chosen -> {
+            Note(stringResource(R.string.add_food_chosen_summary, s.chosen.size.toString(), DiaryFormat.kcal(s.chosen.sumOf { it.values.kcal })))
+            s.chosen.forEach { c ->
+                MfpFoodItem(
+                    name = c.name,
+                    meta = "${FoodsFormat.num(c.quantity, 2)} ${DiaryFormat.measureLabel(res, c.measureName, c.quantity)} · ${DiaryFormat.kcal(c.values.kcal)} kcal",
+                    macros = macrosOf(c.values),
+                    selected = true,
+                    onClick = { onDetail(c) },
+                    action = { chooseButton(c) },
+                )
+            }
+        }
+        else -> {
+            val recent = s.tab == AddFoodViewModel.Tab.Recent
+            GroupHeading(stringResource(if (recent) R.string.add_food_tab_recent else R.string.add_food_tab_favorites))
+            (if (recent) s.quick.recent else s.quick.favorites).forEach { QuickRow(it, s, onDetail, chooseButton) }
+        }
+    }
+}
+
+@Composable
+private fun macrosOf(m: Macros) = listOf(
+    MfpFoodMacro(stringResource(R.string.foods_carbs_short, FoodsFormat.num(m.carbsG, 0)), MfpMacro.Kind.Carboidrato),
+    MfpFoodMacro(stringResource(R.string.foods_protein_short, FoodsFormat.num(m.proteinG, 0)), MfpMacro.Kind.Proteina),
+    MfpFoodMacro(stringResource(R.string.foods_fat_short, FoodsFormat.num(m.fatG, 0)), MfpMacro.Kind.Gordura),
+)
+
+@Composable
+private fun QuickRow(item: QuickItem, s: AddFoodViewModel.State, onDetail: (Chosen) -> Unit, chooseButton: @Composable (Chosen) -> Unit) {
+    val res = LocalContext.current.resources
+    val c = s.current(Chosen.of(item))
+    val q = item.lastQuantity ?: 1.0
+    val unit = DiaryFormat.measureLabel(res, item.measureName, q)
+    val meta = listOfNotNull(
+        "${FoodsFormat.num(q, 2)} $unit".trim(),
+        item.baseAmount?.takeIf { unit != "g" && unit != "mL" }?.let { "${FoodsFormat.num(it, 0)} ${FoodsFormat.unit(item.liquid)}" },
+        "${DiaryFormat.kcal(item.values.kcal)} kcal",
+    ).joinToString(" · ")
+    val badges = listOfNotNull(
+        if (item.verified) MfpFoodBadgeKind.Verified to stringResource(R.string.foods_verified) else null,
+        if (item.itemKind == ItemKind.Recipe) MfpFoodBadgeKind.Recipe to stringResource(R.string.nutrition_recipe) else null,
+        if (s.isFavorite(c.key)) MfpFoodBadgeKind.Favorite to stringResource(R.string.nutrition_favorite) else null,
+    )
+    MfpFoodItem(name = item.name, meta = meta, macros = macrosOf(item.values), badges = badges, selected = s.isChosen(c.key), onClick = { onDetail(c) }, action = { chooseButton(c) })
+}
+
+@Composable
+private fun RecipeRow(item: RecipeHit, s: AddFoodViewModel.State, onDetail: (Chosen) -> Unit, chooseButton: @Composable (Chosen) -> Unit) {
+    val c = s.current(Chosen.of(item))
+    MfpFoodItem(
+        name = item.name,
+        meta = "${FoodsFormat.num(1.0)} ${stringResource(R.string.nutrition_serving)} · ${DiaryFormat.kcal(item.perServing.kcal)} kcal",
+        macros = macrosOf(item.perServing),
+        badges = listOf(MfpFoodBadgeKind.Recipe to stringResource(R.string.nutrition_recipe)),
+        selected = s.isChosen(c.key),
+        onClick = { onDetail(c) },
+        action = { chooseButton(c) },
+    )
+}
+
+/** RF-ALI-DIARIO-014 C05: the compact summary at the top. */
+@Composable
+private fun CompactSummary(s: AddFoodViewModel.State) {
+    val res = LocalContext.current.resources
+    val d = s.diary
+    val n = DiaryFormat.summaryNumbers(d.targets, d.totals)
+    val strong = mfpEnergyCompactStrong()
+    val label = stringResource(R.string.diary_day_summary)
+    if (n.target == null) {
+        val consumed = stringResource(R.string.diary_consumed)
+        MfpEnergySummaryCompact(label = label, progress = 0f, main = buildAnnotatedString {
+            append("$consumed ")
+            withStyle(strong) { append(DiaryFormat.kcal(n.consumed)) }
+            append(" kcal")
+        })
+        return
+    }
+    val remaining = n.remaining ?: 0.0
+    val word = stringResource(if (n.over) R.string.diary_above else R.string.diary_remaining)
+    MfpEnergySummaryCompact(
+        label = label,
+        progress = (n.consumed / n.target).toFloat(),
+        over = n.over,
+        ringLabel = stringResource(R.string.diary_consumed_of, DiaryFormat.kcal(n.consumed), DiaryFormat.kcal(n.target)),
+        main = buildAnnotatedString {
+            append("$word ")
+            withStyle(strong) { append(if (n.over) "+${DiaryFormat.kcal(-remaining)}" else DiaryFormat.kcal(remaining)) }
+            append(" kcal")
+        },
+        sub = stringResource(R.string.diary_kcal_of, DiaryFormat.kcal(n.consumed), DiaryFormat.kcal(n.target)),
+        macros = DiaryFormat.macroLines(res, d.targets, d.totals).map { m ->
+            MfpEnergyMacro(m.kind, m.label, "", m.percent, stringResource(R.string.diary_macro_of, m.label, DiaryFormat.kcal(m.consumed), DiaryFormat.kcal(m.target)), m.label.take(1))
+        },
+    )
+}
+
+/** "Quanto?" of one item: quantity, measure, the heart, the restriction warning, "Escolher" and "Registrar". */
+@Composable
+private fun HowMuchSheet(
+    item: Chosen,
+    food: FoodDetail?,
+    memberName: String,
+    excluded: List<String>,
+    favorite: Boolean,
+    busy: Boolean,
+    error: ActionError?,
+    onFavorite: (Boolean) -> Unit,
+    onChoose: (Chosen) -> Unit,
+    onLog: (Chosen) -> Unit,
+    onClose: () -> Unit,
+) {
+    val res = LocalContext.current.resources
+    val measures = food?.let(DiaryFormat::recordableMeasures).orEmpty()
+    val initialMeasure = item.measureId
+        ?: measures.firstOrNull { it.name == item.measureName || it.kind == item.measureName }?.measureId
+        ?: food?.defaultMeasure?.measureId
+        ?: measures.firstOrNull()?.measureId
+        ?: ""
+    var measureId by remember(item.key) { mutableStateOf("") }
+    var quantity by remember(item.key) { mutableStateOf(FoodsFormat.num(item.quantity, 2)) }
+    var confirm by remember { mutableStateOf(false) }
+    val chosenMeasureId = measureId.ifEmpty { initialMeasure }
+    val measure = measures.firstOrNull { it.measureId == chosenMeasureId }
+    val q = DiaryFormat.parseQuantity(quantity)
+    val unitValues = if (food != null && measure != null) Chosen.scale(food.per100, measure.baseAmount / 100) else item.unitValues
+    val values = Chosen.scale(unitValues, q ?: 0.0)
+    val conflicts = (food?.allergens ?: item.allergens).filter { it in excluded }
+    val conflictNames = FoodsFormat.lower(FoodsFormat.joinNames(conflicts.map(FoodsFormat::allergenName)))
+    fun next() = item.copy(
+        unitValues = unitValues,
+        quantity = q ?: item.quantity,
+        measureId = measure?.measureId ?: item.measureId,
+        measureName = measure?.let { it.name ?: it.kind } ?: item.measureName,
+    )
+    MfpSheet(onDismiss = onClose, title = stringResource(R.string.add_food_how_much), closeLabel = stringResource(R.string.common_close)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(item.name, Modifier.weight(1f), color = MfpTheme.colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            MfpIconButton(
+                if (favorite) FoodIcons.HeartFilled else FoodIcons.Heart,
+                stringResource(if (favorite) R.string.nutrition_unmark_favorite else R.string.nutrition_mark_favorite),
+                { onFavorite(!favorite) },
+                checked = favorite,
+            )
+        }
+        if (conflicts.isNotEmpty()) MfpBanner(stringResource(R.string.diary_allergy_warning, conflictNames, memberName), tone = MfpTone.Warning)
+        MfpField(
+            label = stringResource(R.string.diary_quantity),
+            value = quantity,
+            onValueChange = { quantity = it },
+            kind = MfpFieldKind.Decimal,
+            error = if (q == null) stringResource(R.string.add_food_quantity_invalid) else null,
+        )
+        if (measures.isNotEmpty()) {
+            PickerField(
+                label = stringResource(R.string.nutrition_measure),
+                value = chosenMeasureId,
+                options = measures.map { it.measureId to DiaryFormat.measureOption(res, it, food!!.liquid) },
+                onPick = { measureId = it },
+            )
+        } else {
+            MfpField(label = stringResource(R.string.nutrition_measure), value = DiaryFormat.measureLabel(res, item.measureName, item.quantity), onValueChange = {}, readOnly = true)
+        }
+        Row(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.Bottom) {
+            Text(DiaryFormat.kcal(values.kcal), color = MfpTheme.colors.textPrimary, fontSize = 32.sp, fontWeight = FontWeight.Bold)
+            Text("kcal", color = MfpTheme.colors.textSecondary, fontSize = 15.sp)
+        }
+        Note(
+            listOf(
+                stringResource(R.string.foods_carbs_short, FoodsFormat.num(values.carbsG, 0)),
+                stringResource(R.string.foods_protein_short, FoodsFormat.num(values.proteinG, 0)),
+                stringResource(R.string.foods_fat_short, FoodsFormat.num(values.fatG, 0)),
+            ).joinToString(" · "),
+        )
+        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MfpButton(stringResource(R.string.add_food_choose_one), { onChoose(next()) }, Modifier.weight(1f), style = MfpButtonStyle.Outline, enabled = q != null)
+            MfpButton(stringResource(R.string.nutrition_log), { if (conflicts.isNotEmpty()) confirm = true else onLog(next()) }, Modifier.weight(1f), enabled = q != null, busy = busy)
+        }
+    }
+    if (confirm) {
+        MfpDialog(
+            title = stringResource(R.string.add_food_restriction_confirm, item.name, conflictNames),
+            confirm = stringResource(R.string.nutrition_log),
+            dismiss = stringResource(R.string.common_cancel),
+            onConfirm = {
+                confirm = false
+                onLog(next())
+            },
+            onDismiss = { confirm = false },
+        )
+    }
+}
+
+/** RF-ALI-DIARIO-007: quick calories, with the macros if known. */
+@Composable
+private fun QuickCaloriesSheet(busy: Boolean, error: ActionError?, onLog: (LogItem.Quick) -> Unit, onClose: () -> Unit) {
+    var name by remember { mutableStateOf("") }
+    var kcalText by remember { mutableStateOf("") }
+    var carbs by remember { mutableStateOf("") }
+    var protein by remember { mutableStateOf("") }
+    var fat by remember { mutableStateOf("") }
+    var tried by remember { mutableStateOf(false) }
+    fun number(text: String): Double? = if (text.isBlank()) null else text.trim().replace(',', '.').toDoubleOrNull() ?: Double.NaN
+    val k = number(kcalText)
+    val kcalOk = k != null && !k.isNaN() && k == Math.floor(k) && k >= 1 && k <= 5000
+    fun macroOk(text: String) = number(text).let { it == null || (!it.isNaN() && it >= 0 && it <= 500) }
+    val valid = kcalOk && macroOk(carbs) && macroOk(protein) && macroOk(fat) && name.trim().length <= 60
+    val optional = stringResource(R.string.nutrition_optional)
+    val macroError = stringResource(R.string.add_food_macro_limit)
+    MfpSheet(onDismiss = onClose, title = stringResource(R.string.add_food_quick_calories), closeLabel = stringResource(R.string.common_close)) {
+        Note(stringResource(R.string.add_food_quick_hint))
+        MfpField(label = stringResource(R.string.add_food_description), value = name, onValueChange = { name = it }, optionalLabel = optional, help = stringResource(R.string.add_food_description_hint), maxLength = 60)
+        MfpField(
+            label = stringResource(R.string.nutrition_calories),
+            value = kcalText,
+            onValueChange = { kcalText = it },
+            kind = MfpFieldKind.Integer,
+            unit = "kcal",
+            error = if (tried && !kcalOk) stringResource(R.string.add_food_quick_limit) else null,
+        )
+        MfpField(label = stringResource(R.string.nutrition_carbs), value = carbs, onValueChange = { carbs = it }, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(carbs)) macroError else null)
+        MfpField(label = stringResource(R.string.nutrition_protein), value = protein, onValueChange = { protein = it }, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(protein)) macroError else null)
+        MfpField(label = stringResource(R.string.nutrition_fat), value = fat, onValueChange = { fat = it }, optionalLabel = optional, kind = MfpFieldKind.Decimal, unit = "g", error = if (tried && !macroOk(fat)) macroError else null)
+        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        MfpButton(stringResource(R.string.nutrition_log), {
+            tried = true
+            if (valid) {
+                onLog(LogItem.Quick(Macros(k!!, number(protein) ?: 0.0, number(carbs) ?: 0.0, number(fat) ?: 0.0), name.trim().ifEmpty { null }))
+            }
+        }, Modifier.fillMaxWidth(), busy = busy)
+    }
+}

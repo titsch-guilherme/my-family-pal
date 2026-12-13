@@ -11,6 +11,7 @@ import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.domain.FoodsClock
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
 import com.myfamilypal.feature.foods.domain.FoodsGateway
 import dagger.Module
 import dagger.Provides
@@ -43,5 +44,6 @@ object FoodsModule {
         scope.entry<MfpRoute.FoodMeasures> { FoodMeasuresRoute(it.foodId) }
         scope.entry<MfpRoute.FoodAllergens> { FoodAllergensRoute(it.foodId) }
         scope.entry<MfpRoute.Diary> { DiaryRoute(it.memberId, it.date) }
+        scope.entry<MfpRoute.DiaryAdd> { AddFoodRoute(it.memberId, it.date, it.meal) }
     }
 }

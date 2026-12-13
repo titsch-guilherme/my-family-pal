@@ -66,6 +66,8 @@ class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCa
         reloadOnChanges { refresh(quiet = true) }
     }
 
+    fun takeNotice() = changes.take()
+
     fun load(memberId: String?, date: String?) {
         if (asked == memberId to date) return
         asked = memberId to date
