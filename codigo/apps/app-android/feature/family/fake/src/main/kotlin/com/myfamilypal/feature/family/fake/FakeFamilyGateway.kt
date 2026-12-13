@@ -104,11 +104,14 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
     private fun viewerIn(f: FakeFamily) = f.members.firstOrNull { it.userId == state.currentUserId && it.status == MemberStatus.Active } ?: fail(MfpError.Forbidden("not-a-family-member"))
     private fun isAdmin(m: FakeMember) = m.kind == MemberKind.Adult && m.role == MemberRole.Admin && m.status == MemberStatus.Active
     private fun requireAdmin(f: FakeFamily) = viewerIn(f).also { if (!isAdmin(it)) fail(MfpError.Forbidden("admin-required")) }
+    // Every active adult is a guardian of every dependent (RN-IDF-MEMBRO-004, DIV-015).
+    private fun isGuardian(m: FakeMember) = m.kind == MemberKind.Adult && m.status == MemberStatus.Active
+    private fun requireGuardian(f: FakeFamily) = viewerIn(f).also { if (!isGuardian(it)) fail(MfpError.Forbidden("adult-required")) }
     private fun memberOf(f: FakeFamily, id: String) = f.members.firstOrNull { it.memberId == id } ?: fail(MfpError.NotFound("member-not-found"))
     private fun isOpen(i: FakeInvite) = i.status == "open" && i.expiresAt.isAfter(state.now())
     private fun name(value: String) = FamilyRules.normalizeName(value).also { if (!FamilyRules.isValidName(it)) fail(MfpError.Validation(code = "invalid-name")) }
     private fun item(viewer: FakeMember, m: FakeMember) =
-        MemberItem(m.memberId, m.displayName, m.kind, if (m.kind == MemberKind.Adult) m.role else null, m.status, m.userId != null, isAdmin(viewer) && m.kind == MemberKind.Dependent)
+        MemberItem(m.memberId, m.displayName, m.kind, if (m.kind == MemberKind.Adult) m.role else null, m.status, m.userId != null, isGuardian(viewer) && m.kind == MemberKind.Dependent)
     private fun admins(f: FakeFamily) = f.members.filter(::isAdmin)
     private fun activeAdults(f: FakeFamily) = f.members.filter { it.kind == MemberKind.Adult && it.status == MemberStatus.Active }
 
@@ -140,7 +143,7 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
                 user.userId,
                 user.name,
                 if (family != null && member != null) ContextFamily(family.familyId, family.name, member.memberId, member.kind, member.role) else null,
-                if (member != null && family != null && isAdmin(member)) family.members.filter { it.kind == MemberKind.Dependent }.map { it.memberId } else emptyList(),
+                if (member != null && family != null && isGuardian(member)) family.members.filter { it.kind == MemberKind.Dependent }.map { it.memberId } else emptyList(),
             ),
         )
     }
@@ -163,14 +166,14 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         val m = memberOf(f, memberId)
         if (viewer.kind == MemberKind.Dependent && viewer.memberId != memberId) fail(MfpError.Forbidden("not-allowed"))
         // E-mail: o do próprio perfil e, para o responsável, o da conta vinculada do dependente (RF-IDF-MEMBRO-004).
-        val showsEmail = m.memberId == viewer.memberId || (m.kind == MemberKind.Dependent && isAdmin(viewer))
+        val showsEmail = m.memberId == viewer.memberId || (m.kind == MemberKind.Dependent && isGuardian(viewer))
         MemberProfile(item(viewer, m), if (showsEmail) m.userId?.let { state.users[it]?.email } else null)
     }
 
     override suspend fun listPendingInvites(familyId: String) = run {
         val f = familyOf(familyId)
-        requireAdmin(f)
-        f.invites.filter { it.status == "open" }.map {
+        val viewer = requireGuardian(f)
+        f.invites.filter { it.status == "open" && (isAdmin(viewer) || it.type == InviteType.Link) }.map {
             PendingInvite(it.inviteId, it.type, it.targetMemberId, memberOf(f, it.targetMemberId).displayName, if (isOpen(it)) InviteState.Open else InviteState.Expired, it.expiresAt.toString())
         }
     }
@@ -190,8 +193,8 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
 
     override suspend fun getInviteShareLink(familyId: String, inviteId: String) = run {
         val f = familyOf(familyId)
-        requireAdmin(f)
         val invite = f.invites.firstOrNull { it.inviteId == inviteId } ?: fail(MfpError.NotFound("invite-not-found"))
+        if (invite.type == InviteType.Join) requireAdmin(f) else requireGuardian(f)
         if (!isOpen(invite)) fail(MfpError.Conflict("invite-not-open"))
         "https://dev.my-family-pal.com/invite/${invite.token}"
     }
@@ -223,9 +226,10 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
 
     override suspend fun removeMember(familyId: String, memberId: String) = run {
         val f = familyOf(familyId)
-        val viewer = requireAdmin(f)
+        val target = memberOf(f, memberId)
+        val viewer = if (target.kind == MemberKind.Dependent) requireGuardian(f) else requireAdmin(f)
         if (viewer.memberId == memberId) fail(MfpError.Validation(code = "use-leave-family"))
-        removeFromFamily(f, memberOf(f, memberId))
+        removeFromFamily(f, target)
     }
 
     override suspend fun leaveFamily(familyId: String) = run {
@@ -246,7 +250,7 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
 
     override suspend fun addDependent(familyId: String, displayName: String) = run {
         val f = familyOf(familyId)
-        requireAdmin(f)
+        requireGuardian(f)
         val m = FakeMember(nextId("m"), name(displayName), MemberKind.Dependent, null, MemberStatus.Active)
         f.members += m
         m.memberId
@@ -256,13 +260,15 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
         val f = familyOf(familyId)
         val viewer = viewerIn(f)
         val target = memberOf(f, memberId)
-        if (viewer.memberId != memberId && !isAdmin(viewer)) fail(MfpError.Forbidden("admin-required"))
+        // RN-IDF-MEMBRO-010: one's own name; a guardian (every active adult), a dependent's; an admin, a pending member's.
+        val allowed = viewer.memberId == memberId || (target.kind == MemberKind.Dependent && isGuardian(viewer)) || (target.status == MemberStatus.Pending && isAdmin(viewer))
+        if (!allowed) fail(MfpError.Forbidden("profile-edit-not-allowed"))
         target.displayName = name(displayName)
     }
 
     override suspend fun unlinkAccount(familyId: String, memberId: String) = run {
         val f = familyOf(familyId)
-        requireAdmin(f)
+        requireGuardian(f)
         val target = memberOf(f, memberId)
         val linked = target.userId ?: fail(MfpError.Conflict("account-not-linked"))
         state.users[linked]?.familyId = null
@@ -271,7 +277,7 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
 
     override suspend fun convertDependentToAdult(familyId: String, memberId: String) = run {
         val f = familyOf(familyId)
-        requireAdmin(f)
+        requireGuardian(f)
         val target = memberOf(f, memberId)
         if (target.kind != MemberKind.Dependent) fail(MfpError.Validation(code = "not-a-dependent"))
         if (target.userId == null) fail(MfpError.Conflict("account-not-linked"))
@@ -289,14 +295,14 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
 
     override suspend fun renewInvite(familyId: String, memberId: String) = run {
         val f = familyOf(familyId)
-        requireAdmin(f)
         val m = memberOf(f, memberId)
+        if (m.kind == MemberKind.Dependent) requireGuardian(f) else requireAdmin(f)
         issue(f, if (m.kind == MemberKind.Dependent) InviteType.Link else InviteType.Join, memberId)
     }
 
     override suspend fun createAccountLinkInvite(familyId: String, memberId: String) = run {
         val f = familyOf(familyId)
-        requireAdmin(f)
+        requireGuardian(f)
         val m = memberOf(f, memberId)
         if (m.kind != MemberKind.Dependent) fail(MfpError.Validation(code = "not-a-dependent"))
         if (m.userId != null) fail(MfpError.Conflict("account-already-linked"))
@@ -305,8 +311,8 @@ class FakeFamilyGateway(val state: FakeState = FakeState.seed()) : FamilyGateway
 
     override suspend fun revokeInvite(familyId: String, inviteId: String) = run {
         val f = familyOf(familyId)
-        requireAdmin(f)
         val invite = f.invites.firstOrNull { it.inviteId == inviteId } ?: fail(MfpError.NotFound("invite-not-found"))
+        if (invite.type == InviteType.Join) requireAdmin(f) else requireGuardian(f)
         invite.status = "revoked"
         val target = memberOf(f, invite.targetMemberId)
         if (invite.type == InviteType.Join && target.status == MemberStatus.Pending) f.members.remove(target)

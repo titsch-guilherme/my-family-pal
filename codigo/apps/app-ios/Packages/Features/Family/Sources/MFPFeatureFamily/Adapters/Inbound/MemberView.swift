@@ -186,7 +186,7 @@ struct MemberView: View {
     // MARK: Dependente
 
     @ViewBuilder private func dependent(_ c: MemberModel.Content) -> some View {
-        let m = c.member, name = m.displayName, guardian = c.data.viewer.isAdmin
+        let m = c.member, name = m.displayName, guardian = c.data.viewer.isGuardian
         let link = c.linkInvite, linkState = c.dependentLink
         // No painel (FamiliaAdaptativa) a situação da conta Google vai para o cartão do membro.
         let accountFact = linkState == .linked ? T.dependentLinked : linkState == .none ? T.dependentNoAccount : T.dependentLinkPending

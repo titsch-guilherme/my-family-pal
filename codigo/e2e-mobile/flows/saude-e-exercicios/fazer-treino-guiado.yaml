@@ -1,0 +1,40 @@
+appId: ${APP_ID}
+name: "[RF-SAU-EXECUCAO-001][RF-SAU-EXECUCAO-002][RF-SAU-EXECUCAO-004][RF-SAU-EXECUCAO-008] fazer treino guiado"
+tags:
+  - saude-e-exercicios
+  - and
+---
+# Saúde → Treinos → "Iniciar treino" (próximo dia do plano), registrar uma série com os valores sugeridos, o
+# descanso começa sozinho; concluir e descartar (o plano não anda).
+- runFlow: ../../subflows/entrar.yaml
+# Um aviso "não está respondendo" de outro app do emulador não faz parte do fluxo.
+- runFlow:
+    when:
+      visible: "Aguarde"
+    commands:
+      - tapOn: "Aguarde"
+- tapOn: "Saúde"
+- extendedWaitUntil:
+    visible:
+      text: "Iniciar treino.*"
+    timeout: 15000
+- tapOn:
+    text: "Iniciar treino.*"
+- extendedWaitUntil:
+    visible:
+      text: "Registrar série.*"
+    timeout: 15000
+- tapOn:
+    text: "Registrar série.*"
+# Antes do primeiro descanso o app pergunta pelo aviso de notificação (RN-SAU-EXECUCAO-013).
+- runFlow:
+    when:
+      visible: "Agora não"
+    commands:
+      - tapOn: "Agora não"
+- extendedWaitUntil:
+    visible: "Pular descanso"
+    timeout: 10000
+- tapOn: "Pular descanso"
+- assertVisible:
+    text: "Registrar série.*"

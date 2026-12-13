@@ -68,6 +68,11 @@ public struct APIClient: Sendable {
         self.decoder = JSONDecoder()
     }
 
+    /// The same client with `extra` middlewares run after the current ones (a gateway that needs a header of its own).
+    public func adding(_ extra: [any RequestMiddleware]) -> APIClient {
+        APIClient(baseURL: baseURL, transport: transport, middlewares: middlewares + extra)
+    }
+
     public func send<Response: Decodable & Sendable>(_ request: APIRequest, as type: Response.Type = Response.self) async throws -> Response {
         let data = try await sendRaw(request)
         do { return try decoder.decode(Response.self, from: data) }

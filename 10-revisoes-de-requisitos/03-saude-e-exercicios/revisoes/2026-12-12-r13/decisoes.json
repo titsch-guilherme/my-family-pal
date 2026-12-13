@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-12-r13",
+  "gerado_em": "2026-12-12T23:32:37",
+  "exportado_em": "2026-12-13T13:20:35.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Aplicar DIV-012 e DIV-015\": \"ambos aprovados\" (2026-12-13 13:20 UTC), em resposta às rodadas r11 do 01 e r13 do 03 e à proposta 2026-12-13-proposta-dependentes-e-perfil-de-saude. Arquivo montado a partir de itens.json porque a aprovação veio por mensagem.",
+  "itens": {
+    "MOD:03-saude-e-exercicios": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c025caad211741c9",
+      "tipo": "MOD",
+      "id": "MOD-SAU",
+      "titulo": "03-saude-e-exercicios"
+    },
+    "RF:RF-SAU-PROGRESSO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bb3bf6b776a87939",
+      "tipo": "RF",
+      "id": "RF-SAU-PROGRESSO-008",
+      "titulo": "Gordura corporal estimada pelas dobras"
+    },
+    "CAP:progresso": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0d3f04fe7f685931",
+      "tipo": "CAP",
+      "id": "CAP-SAU-PROGRESSO",
+      "titulo": "progresso"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0c97799e2984b3e7",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "TELA:saude-e-exercicios/AvaliacaoCorporal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "87f0e6b7ee8e94ba",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/AvaliacaoCorporal",
+      "titulo": "Avaliação corporal"
+    }
+  }
+}

@@ -7,8 +7,8 @@ rf: RF-IDF-FAMILIA-004
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 0c6a1f12d26531c4
-atualizado: 2026-12-11
+base: 7798183ba6366235
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-FAMILIA-004 · app-android — Promover membro a administrador
@@ -106,6 +106,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-015** (2026-12-11): Nos protótipos: a seta de "Personalizar navegação" fica na mesma linha (PerfilAdulto e FamiliaAdaptativa), o PerfilAdulto ganha o estado `confirmarSairContaUltimoAdmin` e os e-mails de exemplo usam `example.test`, como no seed dos apps
 - **DEC-016** (2026-12-11): No diálogo de excluir conta que apaga a família, quem perde o acesso e o que é excluído aparecem só pelo nome, sem o papel ("Perdem o acesso: Marina."; "São excluídos: Lia, os convites…"), como já fazem o app e o catálogo
 - **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -148,7 +150,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IDF-FAMILIA-005` | `b1359f86392d270e` |
 | Contrato | `codigo/contratos/family/commands/ChangeMemberRole.v1.json` | `c5357a6350380d02` |
 | Contrato | `codigo/contratos/family/events/MemberRoleChanged.v1.json` | `6ae7d9fe1b2c8f64` |
-| Tela | `identidade-e-familia/PerfilAdulto` | `232bcbdb262361a0` |
+| Tela | `identidade-e-familia/PerfilAdulto` | `2efc7bd7710825a0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -156,8 +158,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `identidade-e-familia/04-perfil-sair-e-excluir-conta` | `44ea7df83fd70f6b` |
 <!-- gerado:fim -->
@@ -179,3 +181,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-10 | status a atualizar → em implementação |  |
 | 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/PerfilAdulto` (121f43eb→232bcbdb) |
 | 2026-12-11 | status a atualizar → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `identidade-e-familia/PerfilAdulto` (232bcbdb→2efc7bd7) |
+| 2026-12-13 | status a atualizar → implementada |  |

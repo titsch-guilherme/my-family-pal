@@ -4,14 +4,14 @@ status: gerado
 rf: RF-IDF-MEMBRO-001
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-MEMBRO-001 — Adicionar dependente (com aviso ao marcar "dependente", proposto)
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IDF-MEMBRO-001](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario/README.md#rf-idf-membro-001--adicionar-dependente) · capacidade `cadastro-de-membros` · revisão: aprovado em 2026-12-08-r02 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-001.md`
+Requisito: [RF-IDF-MEMBRO-001](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario/README.md#rf-idf-membro-001--adicionar-dependente) · capacidade `cadastro-de-membros` · revisão: aprovado em 2026-12-12-r11 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-001.md`
 
 ## Specs por componente
 

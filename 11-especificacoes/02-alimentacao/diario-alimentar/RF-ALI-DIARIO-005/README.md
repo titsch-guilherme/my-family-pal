@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-DIARIO-005
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-DIARIO-005 — Registrar uma receita da família

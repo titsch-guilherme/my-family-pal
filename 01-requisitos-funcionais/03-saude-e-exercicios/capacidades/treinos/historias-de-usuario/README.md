@@ -152,9 +152,14 @@ Cenário: Responsável
   Quando abre o perfil do Theo > Treinos e cria um treino
   Então o treino é criado para o Theo, sem aprovação dele
 
-Cenário: Não responsável
+Cenário: Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)
   Dado que o usuário é membro adulto sem papel de administrador
-  Então ele não acessa os treinos do dependente
+  Quando abre o perfil do Theo > Treinos e cria um treino
+  Então o treino é criado para o Theo, porque todo adulto ativo é responsável pelos dependentes (RN-IDF-MEMBRO-004)
+
+Cenário: Quem não é responsável
+  Dado que o usuário é outro dependente, com conta vinculada
+  Então ele não acessa os treinos do Theo
 ```
 
 ### RF-SAU-TREINO-009 — Adulto vê e edita os treinos de outro adulto (sem delegação)

@@ -174,6 +174,8 @@ dependencies {
     "mockImplementation"(project(":feature:foods:fake"))
     "mockImplementation"(project(":feature:recipes:fake"))
     "mockImplementation"(project(":feature:menu:fake"))
+    "mockImplementation"(project(":feature:workouts:fake"))
+    "mockImplementation"(project(":feature:goals:fake"))
     "mockImplementation"(project(":feature:assistant:fake"))
 
     // Firebase só onde há backend real (ADR-0012, ADR-0057): Crashlytics em dev e prod. Analytics fica de fora até a

@@ -26,6 +26,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.myfamilypal.app.R
 import com.myfamilypal.core.designsystem.components.MfpNavDestination
+import com.myfamilypal.core.designsystem.components.MfpNavSection
 import com.myfamilypal.core.designsystem.components.MfpNavGlyphs
 import com.myfamilypal.core.designsystem.components.MfpNavigationSuite
 import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
@@ -149,6 +150,9 @@ fun MfpApp(
         showTabBar = nav.showsTabBar(imeVisible = WindowInsets.isImeVisible),
         drawerDestinations = drawerItems,
         drawerSelected = current,
+        // RF-APP-NAV-007: in the drawer, the destination's sections are rows under it (Treinos · Objetivos · Medidas).
+        drawerSections = sections?.items.orEmpty().map { MfpNavSection(it.route, it.label, it.selected) },
+        onSelectSection = { section -> navigator.navigate(section.key as MfpRoute) },
     ) {
         CompositionLocalProvider(
             LocalMfpNavigator provides navigator,

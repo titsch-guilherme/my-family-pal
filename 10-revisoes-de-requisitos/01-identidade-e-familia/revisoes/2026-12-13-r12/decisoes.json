@@ -1,0 +1,19 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-13-r12",
+  "gerado_em": "2026-12-13T08:23:30",
+  "exportado_em": "2026-12-13T13:54:33.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Aplicar DIV-012 e DIV-015\": \"Aprovado\" (2026-12-13 13:54 UTC), em resposta às rodadas r12 do 01 e r14 do 03. Arquivo montado a partir de itens.json porque a aprovação veio por mensagem.",
+  "itens": {
+    "RF:RF-IDF-MEMBRO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d09b0f3f8c71ccbb",
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-003",
+      "titulo": "Autonomia total do responsável sobre os dados do dependente"
+    }
+  }
+}

@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-APP-NAV-007-app-ios
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-APP-NAV-007
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [app-ios]
-base: 34b4bfec38809250
-atualizado: 2026-12-12
+base: df652d3fd3885232
+atualizado: 2026-12-13
 ---
 
 # RF-APP-NAV-007 · app-ios — Seções dentro de um destino, com voltar entre seções
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-10-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r08 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | NavegacaoPrincipal |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
@@ -47,7 +47,7 @@ Sem contrato próprio. Matriz: —.
 
 | Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
 |---|---|---|---|---|
-| [NavegacaoPrincipal](../../../../05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/README.md) | `padrao`, `selo`, `secoes`, `telaInterna`, `comMais`, `maisAberto`, `personalizar`, `personalizarAlterada`, `restaurar`, `salvo`, `perfilPreferencias`, `dependente` | compact, medium, expanded, large | [NavegacaoPrincipal.dc.html](../../../../05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html) | 3-aprovado |
+| [NavegacaoPrincipal](../../../../05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/README.md) | `padrao`, `selo`, `secoes`, `secoesAlimentacao`, `telaInterna`, `comMais`, `maisAberto`, `personalizar`, `personalizarAlterada`, `restaurar`, `salvo`, `perfilPreferencias`, `dependente` | compact, medium, expanded, large | [NavegacaoPrincipal.dc.html](../../../../05-design/telas/3-aprovado/compartilhado/NavegacaoPrincipal/NavegacaoPrincipal.dc.html) | 3-aprovado |
 
 **Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
 
@@ -70,11 +70,14 @@ Sem contrato próprio. Matriz: —.
 
 | Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
 |---|---|---|---|---|
-| NavegacaoPrincipal | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
-| NavegacaoPrincipal | `mfp-avatar` | `tone-` | `MfpAvatar` | ✓ |
+| NavegacaoPrincipal | `mfp-action-dock` | `with-tabbar` | `MfpActionDock` | ✓ |
+| NavegacaoPrincipal | `mfp-avatar` | `lg`, `tone-`, `tone-1`, `tone-2` | `MfpAvatar` | ✓ |
 | NavegacaoPrincipal | `mfp-badge` | `info`, `success`, `warning` | `MfpBadge` | ✓ |
-| NavegacaoPrincipal | `mfp-button` | `lg`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| NavegacaoPrincipal | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| NavegacaoPrincipal | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| NavegacaoPrincipal | `mfp-card` | — | `MfpCard` | ✓ |
 | NavegacaoPrincipal | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
+| NavegacaoPrincipal | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | NavegacaoPrincipal | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | NavegacaoPrincipal | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | NavegacaoPrincipal | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
@@ -91,12 +94,22 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - NavegacaoPrincipal: `.nav-sections`: gap 2px
 - NavegacaoPrincipal: `.nav-sections a`: padding 8px 12px · border-radius 999px · font 500 14px/1.3 "DM Sans"
 - NavegacaoPrincipal: `.nav-reorder`: gap 4px
+- NavegacaoPrincipal: `.nav-ld`: gap 24px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/00-compartilhado/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `nav-secoes` | NavegacaoPrincipal `secoes` | compact | — |
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-031** (2026-12-12): A navegação principal e os estados de dados e conexão do `00-compartilhado` têm protótipos próprios (`compartilhado/NavegacaoPrincipal` e `compartilhado/DadosEConexao`, aprovados na rodada r05), que são a referência das specs, da implementação e das capturas desses RFs; as telas do módulo 01 continuam aprovadas sem…
+- **DEC-042** (2026-12-12): (Numerada como DEC-042 porque DEC-037 a DEC-041 são do módulo 03.) Fechamento visual do `00-compartilhado`. (1) Exceção de aderência para as capturas novas do PR 47 (selo, seções, dependente, atualizar e sem conexão no iOS), com a mesma causa da DEC-035: o conteúdo de Família ou da área dentro da moldura difere do e…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -104,7 +117,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 
 | Regra | Texto |
 |---|---|
-| `RN-APP-NAV-008` | Um destino com partes distintas mostra um **seletor de seção** no topo da tela raiz, em vez de ganhar destinos novos. Abre na primeira seção na primeira visita e, depois, na última seção usada; o membro escolhido (quando o destino filtra por membro) acompanha a troca de seção. Em `large`/`xlarge`, a gaveta pode listar as seções do destino atual. Seções vigentes: **Saúde** → Treinos · Objetivos · Medidas (módulo 03). **Alimentação** → Cardápio · Receitas · Alimentos (decidido em 2026-12-10, APP-P-03). **Voltar entre seções:** cada troca de seção entra na pilha do destino; o voltar do Android e do navegador volta à seção anterior; só na primeira seção aberta vale o voltar da navegação principal (`RN-APP-NAV-011`). |
+| `RN-APP-NAV-008` | Um destino com partes distintas mostra um **seletor de seção** no topo da tela raiz, em vez de ganhar destinos novos. Abre na primeira seção na primeira visita e, depois, na última seção usada; o membro escolhido (quando o destino filtra por membro) acompanha a troca de seção. Em `large`/`xlarge`, a gaveta pode listar as seções do destino atual. Seções vigentes: **Saúde** → Treinos · Objetivos · Medidas (módulo 03). **Alimentação** → Cardápio · Diário · Receitas · Alimentos, abrindo em Cardápio (decidido em 2026-12-10, APP-P-03; quarta seção "Diário" decidida em 2026-12-12, ALI-P-35 do módulo 02, `DIV-014`). **Voltar entre seções:** cada troca de seção entra na pilha do destino; o voltar do Android e do navegador volta à seção anterior; só na primeira seção aberta vale o voltar da navegação principal (`RN-APP-NAV-011`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/regras-de-negocio/README.md).
 
@@ -121,7 +134,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 O membro escolhido acompanha a troca de seção | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav007Tests.swift` |
 | C03 Seção lembrada ao voltar ao destino | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav007Tests.swift` |
 | C04 Seções na gaveta | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav007Tests.swift` |
-| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03) | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav007Tests.swift` |
+| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav007Tests.swift` |
 | C06 Voltar do Android leva à seção anterior | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav007Tests.swift` |
 | C07 Voltar do navegador leva à seção anterior | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav007Tests.swift` |
 | C08 Na primeira seção aberta, vale o voltar da navegação principal | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Navegacao-principal/Tests/MFPFeatureNavegacao-principalTests/RfAppNav007Tests.swift` |
@@ -144,23 +157,23 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Na primeira seção aberta, vale o voltar da navegação principal` | `9bc6c8b08bb993b5` |
 | Cenário | `O membro escolhido acompanha a troca de seção` | `a8ba002a418112b9` |
 | Cenário | `Seção lembrada ao voltar ao destino` | `8b1be822f137e55e` |
-| Cenário | `Seções de Alimentação (decidido em 2026-12-10, APP-P-03)` | `f92caf2a7d30387f` |
+| Cenário | `Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)` | `f8b6f81ae03e4d6a` |
 | Cenário | `Seções de Saúde` | `33a6145ce2f01dc3` |
 | Cenário | `Seções na gaveta` | `0bddceef923c40e8` |
 | Cenário | `Trocar de seção pelo seletor também empilha` | `849ca74a066e51af` |
 | Cenário | `Voltar do Android leva à seção anterior` | `3154bc15cdb50537` |
 | Cenário | `Voltar do navegador leva à seção anterior` | `5ed18dab879d5235` |
-| RN | `RN-APP-NAV-008` | `8a300cd56f90f6bb` |
-| Tela | `compartilhado/NavegacaoPrincipal` | `0902a098ea10eec5` |
+| RN | `RN-APP-NAV-008` | `1574ec40bb350fde` |
+| Tela | `compartilhado/NavegacaoPrincipal` | `97ced48c0f758264` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -179,3 +192,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Componente `ActionDock` (novo); Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Button` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `SegmentedControl` (novo); Componente `Sheet` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `compartilhado/NavegacaoPrincipal` (novo) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-12 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `compartilhado/NavegacaoPrincipal` (0902a098→6c0eaae2) |
+| 2026-12-13 | base alterada | Cenário `Seções de Alimentação (decidido em 2026-12-10, APP-P-03)` (removido); Cenário `Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)` (novo); RN `RN-APP-NAV-008` (8a300cd5→1574ec40); Tela `compartilhado/NavegacaoPrincipal` (6c0eaae2→97ced48c) |

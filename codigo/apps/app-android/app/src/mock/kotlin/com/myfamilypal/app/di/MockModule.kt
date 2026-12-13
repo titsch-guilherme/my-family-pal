@@ -17,6 +17,15 @@ import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway
 import com.myfamilypal.feature.home.domain.DayHighlightRepository
 import com.myfamilypal.feature.home.fake.FakeDayHighlightRepository
+import com.myfamilypal.feature.goals.domain.HealthGateway
+import com.myfamilypal.feature.goals.fake.FakeHealthGateway
+import com.myfamilypal.feature.workouts.domain.ExerciseRepository
+import com.myfamilypal.feature.workouts.domain.HealthMembers
+import com.myfamilypal.feature.workouts.domain.WorkoutRepository
+import com.myfamilypal.feature.workouts.domain.session.SessionArchive
+import com.myfamilypal.feature.workouts.fake.FakeHealthStore
+import com.myfamilypal.feature.workouts.fake.FakeSessionArchive
+import com.myfamilypal.feature.workouts.fake.SessionSeed
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -74,6 +83,29 @@ object MockModule {
 
     @Provides
     fun provideAssistantGateway(): AssistantGateway = FakeAssistantGateway()
+
+    // Health (module 03): the prototypes' family and data in memory, "today" = 8 December 2026.
+    @Provides
+    @Singleton
+    fun provideHealthGateway(): HealthGateway = FakeHealthGateway()
+
+    /** One store backs the workout ports and the session archive (a finished session shows up in the history). */
+    @Provides
+    @Singleton
+    fun provideHealthStore(): FakeHealthStore = FakeHealthStore.prototype()
+
+    @Provides
+    fun provideExerciseRepository(store: FakeHealthStore): ExerciseRepository = store.exercises
+
+    @Provides
+    fun provideWorkoutRepository(store: FakeHealthStore): WorkoutRepository = store.workoutRepository
+
+    @Provides
+    fun provideHealthMembers(store: FakeHealthStore): HealthMembers = store.healthMembers
+
+    @Provides
+    @Singleton
+    fun provideSessionArchive(store: FakeHealthStore): SessionArchive = FakeSessionArchive(SessionSeed.apply(store))
 
     /** Todos os destinos, como nos protótipos aprovados. */
     @Provides

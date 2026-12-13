@@ -10,6 +10,7 @@ import MFPFeatureFamilyFakes
 import MFPFeatureFoods
 import MFPFeatureFoodsFakes
 import MFPFeatureGoals
+import MFPFeatureGoalsFakes
 import MFPFeatureHome
 import MFPFeatureHomeFakes
 import MFPFeatureMenu
@@ -17,6 +18,7 @@ import MFPFeatureMenuFakes
 import MFPFeatureRecipes
 import MFPFeatureRecipesFakes
 import MFPFeatureWorkouts
+import MFPFeatureWorkoutsFakes
 import MFPNavigation
 
 /// Variante Mock (ADR-0051): tudo em memória, sem rede nem login de verdade, com todos os destinos. É a variante dos
@@ -26,6 +28,8 @@ extension AppDependencies {
         let config = AppConfig.fromBundle(bundle)
         let environment = config.environment
         let persona = launchArgument("mfp.persona") ?? "admin"
+        // The prototypes' clock (8 Dec 2026, 8:14) so the health screens match the sample data.
+        let clock = FakeWorkoutsGateway.prototypeClock()
         return AppDependencies(config: config, session: InMemorySessionProvider(defaultsKey: "mfp.session.user"),
                                available: MFPNavigation.Tab.defaultOrder,
                                launchLink: launchArgument("mfp.link").flatMap { URL(string: $0) },
@@ -37,8 +41,8 @@ extension AppDependencies {
                 foods: FoodsModule(repository: FakeFoodsRepository()),
                 recipes: RecipesModule(repository: FakeRecipesRepository()),
                 menu: MenuModule(repository: FakeMenuRepository()),
-                workouts: WorkoutsModule(),
-                goals: GoalsModule(),
+                workouts: .fake(alerts: WorkoutsModule.systemRestAlerts(now: clock), now: clock),
+                goals: .fake(),
                 assistant: AssistantModule(repository: FakeAssistantRepository())
             )
         }

@@ -18,6 +18,8 @@ import { ObservabilityStack, rumMonitorParameter, type RumApp } from '../lib/obs
 import { PreviewStack } from '../lib/preview-stack.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
+import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
+import { SaudeStack } from '../lib/services/saude-stack.ts';
 import { ListaDeEsperaDataStack } from '../lib/services/lista-de-espera-data-stack.ts';
 import { ListaDeEsperaStack } from '../lib/services/lista-de-espera-stack.ts';
 
@@ -77,6 +79,22 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     key: data.key,
     writeTable: svcData.writeTable,
     readTable: svcData.readTable,
+    bus: messaging.bus,
+    api: api.api,
+    authorizer: api.authorizer,
+    version,
+    alarms: observability.alarms,
+  }),
+);
+const saudeData = stack('svc-saude-data', 'data', 'servico-saude', 'sensitive-health', (id) =>
+  new SaudeDataStack(app, id, config, data.key, { env }),
+);
+stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
+  new SaudeStack(app, id, config, {
+    env,
+    key: data.key,
+    writeTable: saudeData.writeTable,
+    readTable: saudeData.readTable,
     bus: messaging.bus,
     api: api.api,
     authorizer: api.authorizer,

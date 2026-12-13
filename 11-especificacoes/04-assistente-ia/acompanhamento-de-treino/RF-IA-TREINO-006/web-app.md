@@ -7,7 +7,7 @@ rf: RF-IA-TREINO-006
 componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
-base: b617efb4659458ec
+base: 25964983b7009edf
 atualizado: 2026-12-13
 ---
 
@@ -94,7 +94,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Assistente | `mfp-chat-result` | — | `ChatResult` | falta |
 | Assistente | `mfp-chat-status` | — | `ChatStatus` | falta |
 | Assistente | `mfp-checkbox` | — | `Checkbox` | ✓ |
-| Assistente | `mfp-chip` | `suggestion` | `Chip` | falta |
+| Assistente | `mfp-chip` | `suggestion` | `Chip` | ✓ |
 | Assistente | `mfp-composer` | — | `Composer` | falta |
 | Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `ConfirmCard` | falta |
 | Assistente | `mfp-empty-state` | — | `EmptyState` | ✓ |
@@ -102,11 +102,11 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Assistente | `mfp-list-item` | — | `ListItem` | ✓ |
 | Assistente | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | Assistente | `mfp-proposal-card` | `resolved` | `ProposalCard` | falta |
-| Assistente | `mfp-rest-timer` | — | `RestTimer` | falta |
+| Assistente | `mfp-rest-timer` | — | `RestTimer` | ✓ |
 | Assistente | `mfp-snackbar` | — | `Snackbar` | ✓ |
 | Assistente | `mfp-stat` | `accent` | `Stat` | falta |
-| Assistente | `mfp-stat-group` | — | `StatGroup` | falta |
-| Assistente | `mfp-step-progress` | — | `StepProgress` | falta |
+| Assistente | `mfp-stat-group` | — | `StatGroup` | ✓ |
+| Assistente | `mfp-step-progress` | — | `StepProgress` | ✓ |
 | Assistente | `mfp-tab-bar` | — | `TabBar` | ✓ |
 | Assistente | `mfp-top-bar` | `large` | `TopBar` | ✓ |
 | Assistente | `mfp-typing` | — | `Typing` | falta |
@@ -146,6 +146,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 - **DEC-034** (2026-12-12): Fechamento das lacunas de teste do 00. (1) **RF-APP-DADOS-005 adiado**: preferências do próprio membro enviadas quando a conexão volta e "vale a mais recente" dependem do endpoint de preferências do membro, que ainda não existe no contrato; o C03 (séries do treino em andamento) é do módulo de Saúde (RN-SAU-EXECUCAO-…
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -204,7 +206,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `ProposalCard` | `13e998fd1685dcf7` |
 | Componente | `RestTimer` | `14d6d0372f28a999` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
@@ -226,3 +228,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |

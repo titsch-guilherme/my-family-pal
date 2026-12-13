@@ -13,6 +13,16 @@ export {
   type EmptyStateTone,
 } from './components.tsx';
 export {
+  DateField,
+  addDays,
+  addMonths,
+  formatShortDate,
+  parseTypedDate,
+  type DateFieldLabels,
+  type DateFieldProps,
+  type DateFieldShortcuts,
+} from './datepicker.tsx';
+export {
   Banner,
   BannerIcon,
   Checkbox,
@@ -105,6 +115,36 @@ export {
   type SnackbarProps,
 } from './overlays.tsx';
 export { BrandArt, BrandLogo, BrandSymbol, EntryScreen, type EntryScreenProps } from './brand.tsx';
+export {
+  Chip,
+  ChipGroup,
+  MuscleLegend,
+  MuscleMap,
+  ProgressChart,
+  ProgressTable,
+  RestTimer,
+  SegmentedControl,
+  SetRow,
+  SetTable,
+  StatGroup,
+  StepProgress,
+  formatClock,
+  useCountdown,
+  type ChartPoint,
+  type ChipProps,
+  type Muscle,
+  type MuscleMapProps,
+  type ProgressChartProps,
+  type RestTimerProps,
+  type SegmentedControlProps,
+  type SegmentedItem,
+  type SetCell,
+  type SetRowProps,
+  type SetTableProps,
+  type Stat,
+  type Step,
+  type StepProgressProps,
+} from './health.tsx';
 export {
   DataStatus,
   PullToRefresh,

@@ -4,14 +4,14 @@ status: gerado
 rf: RF-IDF-MEMBRO-003
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros]
 afeta: [servico-identidade-familia]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-MEMBRO-003 — Autonomia total do responsável sobre os dados do dependente
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IDF-MEMBRO-003](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario/README.md#rf-idf-membro-003--autonomia-total-do-responsável-sobre-os-dados-do-dependente) · capacidade `cadastro-de-membros` · revisão: aprovado em 2026-12-08-r02 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-003.md`
+Requisito: [RF-IDF-MEMBRO-003](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario/README.md#rf-idf-membro-003--autonomia-total-do-responsável-sobre-os-dados-do-dependente) · capacidade `cadastro-de-membros` · revisão: aprovado em 2026-12-13-r12 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/cadastro-de-membros/RF-IDF-MEMBRO-003.md`
 
 ## Specs por componente
 

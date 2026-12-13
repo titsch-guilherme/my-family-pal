@@ -12,6 +12,7 @@ import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.auth.SignInOutcome
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.core.navigation.AvailableDestinations
 import com.myfamilypal.core.navigation.MfpDestination
 import com.myfamilypal.feature.account.adapters.outbound.HttpAccountGateway
@@ -24,6 +25,14 @@ import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.home.domain.DayHighlight
 import com.myfamilypal.feature.home.domain.DayHighlightRepository
+import com.myfamilypal.feature.goals.adapters.outbound.HttpHealthGateway
+import com.myfamilypal.feature.goals.domain.HealthGateway
+import com.myfamilypal.feature.workouts.adapters.outbound.HttpHealthStore
+import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSessionArchive
+import com.myfamilypal.feature.workouts.domain.ExerciseRepository
+import com.myfamilypal.feature.workouts.domain.HealthMembers
+import com.myfamilypal.feature.workouts.domain.WorkoutRepository
+import com.myfamilypal.feature.workouts.domain.session.SessionArchive
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -56,6 +65,24 @@ object LiveModule {
     @Singleton
     fun provideFamilyGateway(http: HttpFamilyGateway): FamilyGateway = http
 
+    // Health (module 03, B1 of the PR 68 review): every port talks to the health service over HTTP.
+    @Provides
+    @Singleton
+    fun provideHealthGateway(http: HttpHealthGateway): HealthGateway = http
+
+    @Provides
+    fun provideExerciseRepository(http: HttpHealthStore): ExerciseRepository = http.exercises
+
+    @Provides
+    fun provideWorkoutRepository(http: HttpHealthStore): WorkoutRepository = http.workoutRepository
+
+    @Provides
+    fun provideHealthMembers(http: HttpHealthStore): HealthMembers = http.healthMembers
+
+    @Provides
+    @Singleton
+    fun provideSessionArchive(http: HttpHealthStore, cache: LocalCache): SessionArchive = HttpSessionArchive(http, cache)
+
     /** O Início ainda não tem serviço (07-inicio): sem destaques, em vez de dados de exemplo. */
     @Provides
     fun provideDayHighlightRepository(): DayHighlightRepository = NoDayHighlights
@@ -83,11 +110,15 @@ object LiveModule {
 
     /**
      * Só o que está implementado de ponta a ponta (decisão 6 do ADR-0051 e pedido do responsável em 2026-12-13): o
-     * Início, base da navegação, e Família (com conta e perfil). Alimentação, Saúde e Assistente entram quando o serviço
+     * Início, base da navegação, e Família (com conta e perfil). Alimentação e Assistente entram quando o serviço
      * e o adaptador HTTP de cada um existirem.
+     * Health (module 03) has its HTTP adapters wired above, but stays hidden until the servico-saude stack is deployed
+     * in dev (DEC-121): every merge that touches this app ships a dev build to the testers. Add MfpDestination.Health
+     * back here, and in VariantWiringTest, once that stack is live.
      */
     @Provides
-    fun provideAvailableDestinations(): AvailableDestinations = AvailableDestinations(setOf(MfpDestination.Home, MfpDestination.Family))
+    fun provideAvailableDestinations(): AvailableDestinations =
+        AvailableDestinations(setOf(MfpDestination.Home, MfpDestination.Family))
 }
 
 private object NoDayHighlights : DayHighlightRepository {

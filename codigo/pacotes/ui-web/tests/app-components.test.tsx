@@ -8,6 +8,7 @@ import {
   Dialog,
   IconButton,
   ListItem,
+  ListItemIcon,
   NavigationRail,
   ProgressBar,
   Sheet,
@@ -53,6 +54,18 @@ describe('Badge, IconButton, ProgressBar', () => {
 });
 
 describe('ListItem', () => {
+  it('ListItemIcon: caixa de 44 px neutra, do módulo ou danger (linha destrutiva)', () => {
+    render(
+      <>
+        <ListItemIcon module="saude">a</ListItemIcon>
+        <ListItemIcon tone="danger">b</ListItemIcon>
+      </>,
+    );
+    const [saude, danger] = [screen.getByText('a'), screen.getByText('b')];
+    expect(saude.className).toBe('mfp-list-item__icon mfp-list-item__icon--saude');
+    expect(danger.style.background).toBe('var(--mfp-danger-bg)');
+    expect(danger.style.color).toBe('var(--mfp-danger-fg)');
+  });
   it('uma única ação por linha, com título, meta, selo e chevron', () => {
     const onClick = vi.fn();
     render(<ListItem as="button" title="Pedro" meta="Convite enviado" trailing={<Badge>Pendente</Badge>} chevron onClick={onClick} />);
@@ -124,6 +137,19 @@ describe('Sheet e Dialog', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('Sheet com ilustração: a ilustração vem antes do título centrado', () => {
+    render(
+      <Sheet open title="Quer um aviso?" onClose={() => undefined} illustration={<svg data-testid="art" aria-hidden="true" />}>
+        <p>Corpo</p>
+      </Sheet>,
+    );
+    const sheet = screen.getByRole('dialog', { name: 'Quer um aviso?' });
+    const art = screen.getByTestId('art');
+    expect(sheet.querySelector('.mfp-sheet__illustration')?.contains(art)).toBe(true);
+    expect(sheet.querySelector('.mfp-sheet__header--centered')).toBeTruthy();
+    expect(art.compareDocumentPosition(screen.getByRole('heading', { name: 'Quer um aviso?' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('Dialog de confirmação é alertdialog descrito pelo corpo e não fecha durante ação destrutiva', () => {
     const onClose = vi.fn();
     render(<Dialog open title="Remover Pedro?" body="Ele perde o acesso." onClose={onClose} dismissible={false} actions={<button type="button">Remover</button>} />);
@@ -157,6 +183,7 @@ describe('Snackbar', () => {
     fireEvent.click(go);
     expect(screen.getByRole('status').textContent).toContain('Convite cancelado');
     expect(document.activeElement).toBe(go);
+    expect(screen.queryByRole('button', { name: 'Fechar' }), 'a snackbar that dismisses itself has no close button').toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
     expect(undo).toHaveBeenCalled();
     fireEvent.click(go);
@@ -167,10 +194,20 @@ describe('Snackbar', () => {
     vi.useRealTimers();
   });
 
+  function ErrorTrigger() {
+    const show = useSnackbar();
+    return (
+      <button type="button" onClick={() => show({ text: 'Não foi possível salvar.', tone: 'error' })}>
+        go
+      </button>
+    );
+  }
+
   it('o botão de fechar usa o rótulo do idioma da interface que o provedor recebe', () => {
+    // Only the error snackbar, which does not dismiss itself, has a close button (approved Snackbar component).
     render(
       <SnackbarProvider closeLabel="Close">
-        <Trigger />
+        <ErrorTrigger />
       </SnackbarProvider>,
     );
     fireEvent.click(screen.getByRole('button', { name: 'go' }));

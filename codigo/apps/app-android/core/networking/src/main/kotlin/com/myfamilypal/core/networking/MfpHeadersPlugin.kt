@@ -13,10 +13,15 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import io.ktor.util.AttributeKey
 import java.security.SecureRandom
+import java.time.ZoneId
 
 class MfpHeadersConfig {
     lateinit var session: SessionProvider
     var ids: IdGenerator = RandomUuidGenerator
+
+    /** IANA id of the device time zone, read on every request (the person may travel). */
+    var timeZone: () -> String = { ZoneId.systemDefault().id }
+
     /** Receives the trace id of every request (telemetry: `last_trace_id`). */
     var traceObserver: TraceObserver = TraceObserver.None
 }
@@ -33,11 +38,13 @@ fun HttpRequestBuilder.idempotencyKey(key: String) {
 
 /**
  * Injeta nas requisições: `Authorization` (via porta de sessão), `X-Correlation-Id`, `traceparent`
- * e `Idempotency-Key` (somente em commands: `POST .../commands/<Nome>`).
+ * e `Idempotency-Key` (somente em commands: `POST .../commands/<Nome>`). Health service calls also carry
+ * `X-Time-Zone` with the device time zone (DEC-120).
  */
 val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
     val session = pluginConfig.session
     val ids = pluginConfig.ids
+    val timeZone = pluginConfig.timeZone
     val traceObserver = pluginConfig.traceObserver
 
     onRequest { request, _ ->
@@ -53,7 +60,11 @@ val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
         Traceparent.traceIdOf(request.headers[MfpHeaders.TRACEPARENT])?.let { traceId ->
             runCatching { traceObserver.onTrace(traceId) } // telemetry never breaks a request
         }
-        val isCommand = request.method != HttpMethod.Get && ApiPaths.isCommandPath(request.url.build().encodedPath)
+        val path = request.url.build().encodedPath
+        if (ApiPaths.isHealthPath(path) && !request.headers.contains(MfpHeaders.TIME_ZONE)) {
+            request.header(MfpHeaders.TIME_ZONE, timeZone())
+        }
+        val isCommand = request.method != HttpMethod.Get && ApiPaths.isCommandPath(path)
         if (isCommand && !request.headers.contains(MfpHeaders.IDEMPOTENCY_KEY)) {
             val key = request.attributes.getOrNull(IdempotencyKeyAttr) ?: ids.newId()
             request.header(MfpHeaders.IDEMPOTENCY_KEY, key)

@@ -7,7 +7,7 @@ rf: RF-IA-PLANOS-001
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/planos-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-saude]
-base: 4deb8d8e869f66e2
+base: 232da55d19d008f7
 atualizado: 2026-12-13
 ---
 
@@ -122,8 +122,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-PLANOS-007` | `67ac919349b15a7b` |
 | Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
 | Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `70963a04b048c5b7` |
-| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `a3a2fd22a70a07fc` |
-| Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `647ee9cc882c891c` |
+| Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `defd01bcdcfa0ff4` |
+| Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `ea72f65be931893b` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -140,3 +140,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-PLANOS-001` (c8e11834→5e726765) |
 | 2026-12-13 | base alterada | RF `RF-IA-PLANOS-001` (5e726765→0a65ab6f) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (a3a2fd22→defd01bc); Contrato `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` (647ee9cc→ea72f65b) |

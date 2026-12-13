@@ -151,6 +151,19 @@
                   "string",
                   "null"
                 ]
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Instante UTC (ISO 8601) em que o registro foi criado; a edição não o altera (RN-SAU-PROGRESSO-006)."
+              },
+              "editedAt": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time",
+                "description": "Instante UTC (ISO 8601) da última edição; null se nunca editado (RN-SAU-PROGRESSO-006)."
               }
             },
             "required": [
@@ -159,7 +172,9 @@
               "unit",
               "date",
               "source",
-              "createdBy"
+              "createdBy",
+              "createdAt",
+              "editedAt"
             ]
           },
           "minItems": 0

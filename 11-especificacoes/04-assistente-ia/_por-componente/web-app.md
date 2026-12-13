@@ -29,7 +29,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | EmptyState | [EmptyState/web-app.md](../../00-design-system/EmptyState/web-app.md) | em implementação | pronta |
 | IconButton | [IconButton/web-app.md](../../00-design-system/IconButton/web-app.md) | em implementação | pronta |
 | ListItem | [ListItem/web-app.md](../../00-design-system/ListItem/web-app.md) | em implementação | pronta |
-| NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | a atualizar | pronta |
 | ProposalCard | [ProposalCard/web-app.md](../../00-design-system/ProposalCard/web-app.md) | a fazer | pronta |
 | RestTimer | [RestTimer/web-app.md](../../00-design-system/RestTimer/web-app.md) | a fazer | pronta |
 | Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |

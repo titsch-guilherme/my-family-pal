@@ -12,6 +12,8 @@ public enum ContractHeader {
     public static let idempotencyKey = "Idempotency-Key"
     public static let correlationId = "X-Correlation-Id"
     public static let traceparent = "traceparent"
+    /// Device IANA time zone (e.g. `America/Sao_Paulo`) on every call to the health service (DEC-120).
+    public static let timeZone = "X-Time-Zone"
 }
 
 public enum ContractPath {

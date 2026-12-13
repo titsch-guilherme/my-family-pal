@@ -95,12 +95,6 @@ abstract class VerifyArchitectureTask : DefaultTask() {
         logger.lifecycle("verifyArchitecture: ${projectDirs.get().keys.count { it.startsWith(":feature:") && it.count { c -> c == ':' } == 2 }} módulos feature e ${deps.size} projetos Gradle verificados, nenhuma violação.")
     }
 
-    /**
-     * Fase 2 do plano do ADR-0051: `workouts` e `goals` ganham o módulo `:fake` depois do merge do módulo 03, que está
-     * reescrevendo os dois. Até lá ficam fora da regra 6 (e escondidos em dev e prod pela navegação).
-     */
-    private val pendingModule03 = setOf(":feature:workouts", ":feature:goals")
-
     private fun fakeViolations(): List<String> {
         val out = mutableListOf<String>()
         fakeUsages.get().forEach { (usage, configurations) ->
@@ -115,7 +109,7 @@ abstract class VerifyArchitectureTask : DefaultTask() {
         }
         val fakeName = Regex("^(class|object|interface)\\s+(Fake\\w+|InMemory\\w*SessionProvider)\\b")
         val portBinding = Regex("fun\\s+provide\\w*(Gateway|Repository)\\(")
-        projectDirs.get().filterKeys { !it.endsWith(":fake") && it != ":core:testing" && it !in pendingModule03 }.forEach { (project, dir) ->
+        projectDirs.get().filterKeys { !it.endsWith(":fake") && it != ":core:testing" }.forEach { (project, dir) ->
             val main = File(dir, "src/main")
             main.walkTopDown().filter { it.extension == "kt" }.forEach { file ->
                 file.readLines().forEachIndexed { i, line ->

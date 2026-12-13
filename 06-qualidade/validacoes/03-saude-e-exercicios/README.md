@@ -3,83 +3,83 @@ id: VAL-MOD-SAU
 status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-10
+atualizado: 2026-12-13
 ---
 
 # Validações — 03-saude-e-exercicios
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 0 de 47 RFs; a revalidar: 0.
+Registros: 47 de 47 RFs; a revalidar: 0.
 
 ### `execucao-de-treino`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | não iniciado | — | — | — |
-| RF-SAU-EXECUCAO-002 | Registrar série | não iniciado | — | — | — |
-| RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | não iniciado | — | — | — |
-| RF-SAU-EXECUCAO-004 | Timer de descanso | não iniciado | — | — | — |
-| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | não iniciado | — | — | — |
-| RF-SAU-EXECUCAO-006 | Anotações da sessão | não iniciado | — | — | — |
-| RF-SAU-EXECUCAO-007 | Resumo do treino concluído | não iniciado | — | — | — |
-| RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | não iniciado | — | — | — |
-| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | não iniciado | — | — | — |
-| RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | não iniciado | — | — | — |
+| RF-SAU-EXECUCAO-001 | Iniciar sessão guiada | automatizado | 16/16 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-001.md](execucao-de-treino/RF-SAU-EXECUCAO-001.md) |
+| RF-SAU-EXECUCAO-002 | Registrar série | automatizado | 28/28 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-002.md](execucao-de-treino/RF-SAU-EXECUCAO-002.md) |
+| RF-SAU-EXECUCAO-003 | Ajustar séries durante a sessão | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-003.md](execucao-de-treino/RF-SAU-EXECUCAO-003.md) |
+| RF-SAU-EXECUCAO-004 | Timer de descanso | automatizado | 36/36 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-004.md](execucao-de-treino/RF-SAU-EXECUCAO-004.md) |
+| RF-SAU-EXECUCAO-005 | Navegar, trocar, adicionar e pular exercícios durante a sessão | automatizado | 16/16 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-005.md](execucao-de-treino/RF-SAU-EXECUCAO-005.md) |
+| RF-SAU-EXECUCAO-006 | Anotações da sessão | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-006.md](execucao-de-treino/RF-SAU-EXECUCAO-006.md) |
+| RF-SAU-EXECUCAO-007 | Resumo do treino concluído | automatizado | 16/16 | E2 2026-12-13 `0e9525a` Local: passou | [RF-SAU-EXECUCAO-007.md](execucao-de-treino/RF-SAU-EXECUCAO-007.md) |
+| RF-SAU-EXECUCAO-008 | Salvar ou descartar a sessão e atualizar o treino | automatizado | 20/20 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-008.md](execucao-de-treino/RF-SAU-EXECUCAO-008.md) |
+| RF-SAU-EXECUCAO-009 | Retomar sessão interrompida | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-009.md](execucao-de-treino/RF-SAU-EXECUCAO-009.md) |
+| RF-SAU-EXECUCAO-010 | Sessão guiada de um dependente | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXECUCAO-010.md](execucao-de-treino/RF-SAU-EXECUCAO-010.md) |
 
 ### `exercicios`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | não iniciado | — | — | — |
-| RF-SAU-EXERCICIO-002 | Ver exercício | não iniciado | — | — | — |
-| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | não iniciado | — | — | — |
-| RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | não iniciado | — | — | — |
-| RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | não iniciado | — | — | — |
-| RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | não iniciado | — | — | — |
+| RF-SAU-EXERCICIO-001 | Buscar e filtrar exercícios da biblioteca | automatizado | 20/20 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXERCICIO-001.md](exercicios/RF-SAU-EXERCICIO-001.md) |
+| RF-SAU-EXERCICIO-002 | Ver exercício | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXERCICIO-002.md](exercicios/RF-SAU-EXERCICIO-002.md) |
+| RF-SAU-EXERCICIO-003 | Criar exercício personalizado da família | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local: passou | [RF-SAU-EXERCICIO-003.md](exercicios/RF-SAU-EXERCICIO-003.md) |
+| RF-SAU-EXERCICIO-004 | Editar e excluir exercício personalizado | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXERCICIO-004.md](exercicios/RF-SAU-EXERCICIO-004.md) |
+| RF-SAU-EXERCICIO-005 | Ver o histórico do exercício de um membro (cargas, 1RM estimado, gráfico) | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXERCICIO-005.md](exercicios/RF-SAU-EXERCICIO-005.md) |
+| RF-SAU-EXERCICIO-006 | Recordes pessoais por exercício | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-EXERCICIO-006.md](exercicios/RF-SAU-EXERCICIO-006.md) |
 
 ### `objetivos`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | não iniciado | — | — | — |
-| RF-SAU-OBJETIVO-002 | Criar objetivo | não iniciado | — | — | — |
-| RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | não iniciado | — | — | — |
-| RF-SAU-OBJETIVO-004 | Editar objetivo | não iniciado | — | — | — |
-| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | não iniciado | — | — | — |
-| RF-SAU-OBJETIVO-006 | Excluir objetivo | não iniciado | — | — | — |
-| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | não iniciado | — | — | — |
+| RF-SAU-OBJETIVO-001 | Listar e ver os objetivos do membro | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-OBJETIVO-001.md](objetivos/RF-SAU-OBJETIVO-001.md) |
+| RF-SAU-OBJETIVO-002 | Criar objetivo | automatizado | 20/20 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-OBJETIVO-002.md](objetivos/RF-SAU-OBJETIVO-002.md) |
+| RF-SAU-OBJETIVO-003 | Ver andamento do objetivo | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-OBJETIVO-003.md](objetivos/RF-SAU-OBJETIVO-003.md) |
+| RF-SAU-OBJETIVO-004 | Editar objetivo | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-OBJETIVO-004.md](objetivos/RF-SAU-OBJETIVO-004.md) |
+| RF-SAU-OBJETIVO-005 | Concluir e arquivar objetivo | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-OBJETIVO-005.md](objetivos/RF-SAU-OBJETIVO-005.md) |
+| RF-SAU-OBJETIVO-006 | Excluir objetivo | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-OBJETIVO-006.md](objetivos/RF-SAU-OBJETIVO-006.md) |
+| RF-SAU-OBJETIVO-007 | Gerenciar os objetivos de um dependente | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-OBJETIVO-007.md](objetivos/RF-SAU-OBJETIVO-007.md) |
 
 ### `progresso`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | não iniciado | — | — | — |
-| RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | não iniciado | — | — | — |
-| RF-SAU-PROGRESSO-003 | Editar registro | não iniciado | — | — | — |
-| RF-SAU-PROGRESSO-004 | Excluir registro | não iniciado | — | — | — |
-| RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | não iniciado | — | — | — |
-| RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | não iniciado | — | — | — |
-| RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | não iniciado | — | — | — |
-| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | não iniciado | — | — | — |
+| RF-SAU-PROGRESSO-001 | Registrar progresso em um objetivo | automatizado | 20/20 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-PROGRESSO-001.md](progresso/RF-SAU-PROGRESSO-001.md) |
+| RF-SAU-PROGRESSO-002 | Ver histórico e gráfico de progresso | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-PROGRESSO-002.md](progresso/RF-SAU-PROGRESSO-002.md) |
+| RF-SAU-PROGRESSO-003 | Editar registro | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-PROGRESSO-003.md](progresso/RF-SAU-PROGRESSO-003.md) |
+| RF-SAU-PROGRESSO-004 | Excluir registro | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-PROGRESSO-004.md](progresso/RF-SAU-PROGRESSO-004.md) |
+| RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-PROGRESSO-005.md](progresso/RF-SAU-PROGRESSO-005.md) |
+| RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | automatizado | 16/16 | E3 2026-12-13 `3a3b6ce` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e swift-snapshot-testing (iOS), Maestro nas variantes mock: passou | [RF-SAU-PROGRESSO-006.md](progresso/RF-SAU-PROGRESSO-006.md) |
+| RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | automatizado | 24/24 | E3 2026-12-13 `3a3b6ce` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e swift-snapshot-testing (iOS), Maestro nas variantes mock: passou | [RF-SAU-PROGRESSO-007.md](progresso/RF-SAU-PROGRESSO-007.md) |
+| RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | automatizado | 20/20 | E3 2026-12-13 `3a3b6ce` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e swift-snapshot-testing (iOS), Maestro nas variantes mock: passou | [RF-SAU-PROGRESSO-008.md](progresso/RF-SAU-PROGRESSO-008.md) |
 
 ### `treinos`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-SAU-TREINO-001 | Listar os treinos do membro | não iniciado | — | — | — |
-| RF-SAU-TREINO-002 | Ver treino | não iniciado | — | — | — |
-| RF-SAU-TREINO-003 | Criar treino | não iniciado | — | — | — |
-| RF-SAU-TREINO-004 | Editar treino | não iniciado | — | — | — |
-| RF-SAU-TREINO-005 | Excluir treino | não iniciado | — | — | — |
-| RF-SAU-TREINO-006 | Plano semanal de treinos | não iniciado | — | — | — |
-| RF-SAU-TREINO-007 | Registrar sessão de treino realizada | não iniciado | — | — | — |
-| RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | não iniciado | — | — | — |
-| RF-SAU-TREINO-009 | Adulto vê e edita os treinos de outro adulto (sem delegação) | não iniciado | — | — | — |
-| RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | não iniciado | — | — | — |
-| RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | não iniciado | — | — | — |
-| RF-SAU-TREINO-012 | Reordenar exercícios do treino | não iniciado | — | — | — |
-| RF-SAU-TREINO-013 | Agrupar exercícios em superset | não iniciado | — | — | — |
-| RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | não iniciado | — | — | — |
-| RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | não iniciado | — | — | — |
-| RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | não iniciado | — | — | — |
+| RF-SAU-TREINO-001 | Listar os treinos do membro | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-001.md](treinos/RF-SAU-TREINO-001.md) |
+| RF-SAU-TREINO-002 | Ver treino | automatizado | 4/4 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-002.md](treinos/RF-SAU-TREINO-002.md) |
+| RF-SAU-TREINO-003 | Criar treino | automatizado | 16/16 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-003.md](treinos/RF-SAU-TREINO-003.md) |
+| RF-SAU-TREINO-004 | Editar treino | automatizado | 4/4 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-004.md](treinos/RF-SAU-TREINO-004.md) |
+| RF-SAU-TREINO-005 | Excluir treino | automatizado | 4/4 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-005.md](treinos/RF-SAU-TREINO-005.md) |
+| RF-SAU-TREINO-006 | Plano semanal de treinos | automatizado | 16/16 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-006.md](treinos/RF-SAU-TREINO-006.md) |
+| RF-SAU-TREINO-007 | Registrar sessão de treino realizada | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-007.md](treinos/RF-SAU-TREINO-007.md) |
+| RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | automatizado | 12/12 | E3 2026-12-13 `3a3b6ce` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android), swift test e swift-snapshot-testing (iOS), Maestro nas variantes mock: passou | [RF-SAU-TREINO-008.md](treinos/RF-SAU-TREINO-008.md) |
+| RF-SAU-TREINO-009 | Adulto vê e edita os treinos de outro adulto (sem delegação) | automatizado | 1/1 | E1 2026-12-12 `23ebc0c` Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android): passou | [RF-SAU-TREINO-009.md](treinos/RF-SAU-TREINO-009.md) |
+| RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | automatizado | 32/32 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-010.md](treinos/RF-SAU-TREINO-010.md) |
+| RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-011.md](treinos/RF-SAU-TREINO-011.md) |
+| RF-SAU-TREINO-012 | Reordenar exercícios do treino | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-012.md](treinos/RF-SAU-TREINO-012.md) |
+| RF-SAU-TREINO-013 | Agrupar exercícios em superset | automatizado | 12/12 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-013.md](treinos/RF-SAU-TREINO-013.md) |
+| RF-SAU-TREINO-014 | Trocar um exercício do treino por outro equivalente | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-014.md](treinos/RF-SAU-TREINO-014.md) |
+| RF-SAU-TREINO-015 | Descanso por exercício e duração estimada do treino | automatizado | 8/8 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-015.md](treinos/RF-SAU-TREINO-015.md) |
+| RF-SAU-TREINO-016 | Copiar treino ou plano para outro membro da família | automatizado | 16/16 | E2 2026-12-13 `0e9525a` Local (swift test, macOS): passou | [RF-SAU-TREINO-016.md](treinos/RF-SAU-TREINO-016.md) |

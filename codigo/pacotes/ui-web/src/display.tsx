@@ -139,10 +139,20 @@ interface ListItemContent {
   readonly selected?: boolean | undefined;
 }
 
-/** Leading icon tile of a ListItem (44 px, module pair or neutral). */
-export function ListItemIcon({ module, children }: { readonly module?: 'alimentacao' | 'saude' | 'assistente' | undefined; readonly children: ReactNode }) {
+const DANGER_TILE = { color: 'var(--mfp-danger-fg)', background: 'var(--mfp-danger-bg)' } as const;
+
+/** Leading icon tile of a ListItem (44 px, 22 px drawing): module pair, neutral, or `danger` (a destructive row, e.g. Delete in an action sheet). */
+export function ListItemIcon({
+  module,
+  tone,
+  children,
+}: {
+  readonly module?: 'alimentacao' | 'saude' | 'assistente' | undefined;
+  readonly tone?: 'danger' | undefined;
+  readonly children: ReactNode;
+}) {
   return (
-    <span className={cx('mfp-list-item__icon', module && `mfp-list-item__icon--${module}`)} aria-hidden="true">
+    <span className={cx('mfp-list-item__icon', module && `mfp-list-item__icon--${module}`)} style={tone === 'danger' ? DANGER_TILE : undefined} aria-hidden="true">
       {children}
     </span>
   );

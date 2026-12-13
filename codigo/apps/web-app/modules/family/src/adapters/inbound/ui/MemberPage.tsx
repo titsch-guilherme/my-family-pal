@@ -409,7 +409,8 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   const navigate = useNavigate();
   const snackbar = useSnackbar();
   const name = profile.displayName;
-  const guardian = viewer.isAdmin;
+  // Every active adult is guardian of every dependent (RN-IDF-MEMBRO-004, DIV-015).
+  const guardian = viewer.isGuardian;
   const wide = useWide();
   const linkInvite = inviteOf(invites, profile.memberId, 'link');
   const createLink = useAction(useCases.inviteAccountLink);
@@ -811,7 +812,7 @@ export function MemberPage() {
   const familyId = viewer?.familyId;
   const summary = useFamilySummary(familyId);
   const members = useMembers(familyId);
-  const invites = usePendingInvites(familyId, viewer?.isAdmin ?? false);
+  const invites = usePendingInvites(familyId, viewer?.isGuardian ?? false);
   const profile = useMemberProfile(familyId, memberId);
   const data = useDataScreen([profile, members, summary, invites, context]);
   const [dialog, setDialog] = useState<ConfirmSpec | null>(null);
@@ -824,7 +825,7 @@ export function MemberPage() {
       </Screen>
     );
   }
-  if (!viewer || !summary.data || !members.data || !profile.data || (viewer.isAdmin && !invites.data)) {
+  if (!viewer || !summary.data || !members.data || !profile.data || (viewer.isGuardian && !invites.data)) {
     return (
       <Screen centered>
         <ProgressBar label={t.common.loading} />

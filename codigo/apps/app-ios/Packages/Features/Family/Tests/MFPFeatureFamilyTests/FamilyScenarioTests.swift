@@ -152,17 +152,18 @@ private func code(_ block: () async throws -> Void) async -> String? {
         dependentNotice()
     }
 
-    @Test("(RF-IDF-MEMBRO-001) C03 papel Membro não tem acesso a \"Adicionar\"")
-    func memberCannotAdd() async throws {
+    @Test("(RF-IDF-MEMBRO-001, RF-IDF-CONVITE-001) C03 the Member role adds only dependents, without the checkbox (DIV-015)")
+    func memberAddsDependent() async throws {
         let w = World("u-marina")
         let data = try await list(w)
-        #expect(!data.viewer.isAdmin) // a tela só mostra "Adicionar membro" a administradores
+        #expect(!data.viewer.isAdmin && data.viewer.isGuardian) // "Adicionar dependente" no lugar de "Adicionar membro"
         let model = AddMemberModel(useCases: w.useCases, flash: w.flash)
+        await model.prepare()
+        #expect(model.onlyDependent && model.addsDependent)
         model.name = "Bia"
-        model.dependent = true
-        #expect(await model.submit() == nil)
-        #expect(model.actionError?.kind == .forbidden)
-        #expect(try await list(w).members.count == data.members.count)
+        guard case let .dependent(id)? = await model.submit() else { Issue.record("esperava dependente"); return }
+        #expect(await w.gateway.member(id)?.kind == .dependent)
+        #expect(try await list(w).members.count == data.members.count + 1)
     }
 
     @Test("(RF-IDF-MEMBRO-002) C01 perfil do dependente: meta, selo, \"Você controla tudo\", atalhos, conta e ações")
@@ -238,7 +239,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         #expect(try content(own).actions == [.signOut])
         let add = AddMemberModel(useCases: w.useCases, flash: w.flash)
         add.name = "Rafa"
-        #expect(await add.submit() == nil && add.actionError?.code == "admin-required")
+        #expect(await add.submit() == nil && add.actionError?.code == "adult-required")
         let refused1 = await code { try await w.useCases.removeMember("f-1", memberId: "m-marina") }
         #expect(refused1 == "admin-required")
         #expect(!(await own.leave()))
@@ -281,7 +282,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         let visible = FamilyRules.visibleMembers(viewer, members)
         #expect(visible.map(\.displayName) == ["Guilherme", "Marina", "Lia"])
         #expect(visible.map { memberMeta($0, viewer: viewer, invites: []) }
-            == [T.familyMetaYourGuardian, T.roleMember, T.familyMetaDependentLinkedSelf])
+            == [T.familyMetaYourGuardian, T.familyMetaMemberGuardian, T.familyMetaDependentLinkedSelf])
         #expect(visible.map { FamilyRules.showsStatusBadge(viewer, $0) } == [false, false, true])
     }
 
@@ -326,7 +327,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         await model.refresh()
         #expect(!(await model.rename("Casa da Marina")))
         #expect(model.actionError?.kind == .forbidden)
-        let refused5 = await code { try await w.useCases.removeMember("f-1", memberId: "m-lia") }
+        let refused5 = await code { try await w.useCases.removeMember("f-1", memberId: "m-guilherme") }
         #expect(refused5 == "admin-required")
         let refused6 = await code { _ = try await w.useCases.inviteAdult("f-1", name: "Rafa") }
         #expect(refused6 == "admin-required")
@@ -365,15 +366,14 @@ private func code(_ block: () async throws -> Void) async -> String? {
         #expect(LegalLinks(environment: .prod, language: "pt-BR").dependents.absoluteString == "https://my-family-pal.com/pt-br/privacy/#dependents")
     }
 
-    @Test("(RF-IDF-CONVITE-001) C06 papel Membro: a tela Família não mostra \"Adicionar\"")
-    func memberSeesNoAdd() async throws {
+    @Test("(RF-IDF-CONVITE-001) C06 the Member role does not invite adults")
+    func memberInvitesNoAdult() async throws {
         let w = World("u-marina")
         let data = try await list(w)
         #expect(!data.viewer.isAdmin)
-        let model = AddMemberModel(useCases: w.useCases, flash: w.flash)
-        model.name = "Rafa"
-        #expect(await model.submit() == nil)
-        #expect(model.actionError?.code == "admin-required")
+        let refused = await code { _ = try await w.useCases.inviteAdult("f-1", name: "Rafa") }
+        #expect(refused == "admin-required")
+        #expect(try await list(w).members.count == data.members.count)
     }
 
     @Test("(RF-IDF-CONVITE-002) C02 o app entrega a mensagem e o link à folha do sistema; não envia nada por conta própria")

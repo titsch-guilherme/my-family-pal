@@ -65,6 +65,21 @@ public struct IdempotencyKeyMiddleware: RequestMiddleware {
     }
 }
 
+/// DEC-120: every call to the health service (`/api/health/...`) carries the device's IANA time zone, so the service
+/// computes "today", the weekday and the local time of a plan day in the member's zone. Other services don't get it.
+public struct TimeZoneMiddleware: RequestMiddleware {
+    public static let healthPathPrefix = "/api/\(ServiceSlug.health.rawValue)/"
+    private let timeZone: @Sendable () -> TimeZone
+    public init(timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) { self.timeZone = timeZone }
+
+    public func adapt(_ request: URLRequest, for api: APIRequest) async -> URLRequest {
+        guard api.path.hasPrefix(Self.healthPathPrefix) else { return request }
+        var request = request
+        request.setValue(timeZone().identifier, forHTTPHeaderField: ContractHeader.timeZone)
+        return request
+    }
+}
+
 extension Array where Element == any RequestMiddleware {
     /// Cadeia padrão do app.
     public static func standard(
@@ -73,6 +88,6 @@ extension Array where Element == any RequestMiddleware {
         onTrace: @escaping TraceObserver = { _ in }
     ) -> [any RequestMiddleware] {
         [AuthorizationMiddleware(session: session), CorrelationIdMiddleware(ids: ids),
-         TraceparentMiddleware(ids: ids, onTrace: onTrace), IdempotencyKeyMiddleware(ids: ids)]
+         TraceparentMiddleware(ids: ids, onTrace: onTrace), IdempotencyKeyMiddleware(ids: ids), TimeZoneMiddleware()]
     }
 }

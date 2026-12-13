@@ -125,8 +125,9 @@ public struct MfpTabBar: View {
 }
 
 /// NavigationRail (`medium`/`expanded`, 80 pt, ícone sobre rótulo, itens de 60 pt) e gaveta permanente (`expanded`
-/// = true: `large`/`xlarge`, 320 pt, ícone ao lado do rótulo 15 pt, linha de 56 pt com a pílula do módulo). Na gaveta
-/// as seções do destino atual podem aparecer abaixo dele.
+/// = true: `large`/`xlarge`, 320 pt, ícone ao lado do rótulo 15 pt, linha de 56 pt com a pílula do módulo). A gaveta
+/// abre com a marca (`mfp-nav-rail__header`) e lista as seções do destino atual abaixo dele (`mfp-nav-rail__section`,
+/// RF-APP-NAV-007): linha de 48 pt, recuo de 52 pt, a seção atual em text-primary 700.
 public struct MfpNavRail: View {
     public struct Section: Identifiable, Sendable {
         public let id: String
@@ -140,17 +141,24 @@ public struct MfpNavRail: View {
     let expanded: Bool
     let label: String
     let sections: [Section]
+    let brand: String?
     let onSelect: (MfpNavItem) -> Void
     let onSelectSection: (Section) -> Void
 
+    /// `brand`: nome ao lado do símbolo no topo da gaveta (`nil` tira a marca).
     public init(items: [MfpNavItem], selected: String?, expanded: Bool, label: String, sections: [Section] = [],
+                brand: String? = "My Family Pal",
                 onSelect: @escaping (MfpNavItem) -> Void, onSelectSection: @escaping (Section) -> Void = { _ in }) {
         self.items = items; self.selected = selected; self.expanded = expanded; self.label = label; self.sections = sections
-        self.onSelect = onSelect; self.onSelectSection = onSelectSection
+        self.brand = brand; self.onSelect = onSelect; self.onSelectSection = onSelectSection
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: MfpSpace.s1) {
+            if expanded, let brand {
+                // .mfp-nav-rail__header: recuo de 8 e margem de 16 abaixo (mais os 4 do gap).
+                MfpBrandLogo(brand).padding(.horizontal, MfpSpace.s2).padding(.bottom, MfpSpace.s4)
+            }
             ForEach(items) { item in
                 let active = item.id == selected
                 Button { onSelect(item) } label: { row(item, active: active) }
@@ -163,9 +171,10 @@ public struct MfpNavRail: View {
                             Text(section.label)
                                 .font(MfpFont.sans(14, .subheadline, section.selected ? .bold : .medium))
                                 .foregroundStyle(section.selected ? MfpColor.textPrimary : MfpColor.textSecondary)
-                                .padding(.leading, 52)
+                                .mfpLineHeight(1.2, size: 14)
+                                .padding(.leading, 52).padding(.trailing, MfpSpace.s4)
                                 .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                                .contentShape(.rect)
+                                .contentShape(.capsule)
                         }
                         .buttonStyle(.plain)
                         .accessibilityAddTraits(section.selected ? [.isSelected, .isButton] : .isButton)
@@ -176,7 +185,7 @@ public struct MfpNavRail: View {
         }
         .padding(.vertical, MfpSpace.s3)
         .padding(.horizontal, expanded ? MfpSpace.s3 : 0)
-        .frame(width: expanded ? 320 : 80)
+        .frame(width: Self.width(expanded: expanded))
         .frame(maxHeight: .infinity, alignment: .top)
         .background(MfpColor.bgSurface.ignoresSafeArea())
         .overlay(alignment: .trailing) { Rectangle().fill(MfpColor.borderDefault).frame(width: 1).ignoresSafeArea() }
@@ -238,16 +247,38 @@ public struct MfpTopBar<Actions: View>: View {
             }
             VStack(alignment: .leading, spacing: 0) {
                 if let overline { Text(overline).font(MfpFont.sans(13, .footnote, .medium)).foregroundStyle(MfpColor.textSecondary) }
-                Text(title)
-                    .font(large ? MfpFont.h1 : MfpFont.h2)
-                    .foregroundStyle(MfpColor.textPrimary)
-                    .lineLimit(large ? 2 : 1)
-                    .mfpLineHeight(large ? 1.15 : 1.2, size: large ? 28 : 22, serif: true)
-                    .accessibilityAddTraits(.isHeader)
+                // Título vazio (só a linha de contexto, como no ResumoTreino): a linha fica centrada no botão voltar.
+                if !title.isEmpty {
+                    if large {
+                        // Cabe numa linha: o Text de sempre. Quebra: o MfpParagraph, que quebra como o navegador
+                        // ("Novo exercício da / família"); o Text evitaria a palavra sozinha na última linha.
+                        ViewThatFits(in: .horizontal) {
+                            Text(title)
+                                .font(MfpFont.h1)
+                                .foregroundStyle(MfpColor.textPrimary)
+                                .lineLimit(1)
+                                .fixedSize(horizontal: true, vertical: false)
+                                .mfpLineHeight(1.15, size: 28, serif: true)
+                            MfpParagraph(title, .serif, size: 28, style: .title, lineHeight: 1.15)
+                        }
+                        .accessibilityAddTraits(.isHeader)
+                    } else {
+                        Text(title)
+                            .font(MfpFont.h2)
+                            .foregroundStyle(MfpColor.textPrimary)
+                            .lineLimit(1)
+                            .allowsTightening(true)
+                            .mfpLineHeight(1.2, size: 22, serif: true)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                }
                 if let subtitle { Text(subtitle).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary).padding(.top, 2) }
             }
-            Spacer(minLength: 0)
-            HStack(spacing: MfpSpace.s1) { actions }
+            // O bloco do título ocupa o que sobra (um Spacer ao lado disputaria a largura e quebraria títulos que cabem).
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .layoutPriority(1)
+            // Sem ações, o título usa a largura toda (sem o vão do HStack vazio).
+            if Actions.self != EmptyView.self { HStack(spacing: MfpSpace.s1) { actions } }
         }
         .padding(.horizontal, sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4)
         .padding(.vertical, MfpSpace.s2)
@@ -312,7 +343,7 @@ public struct MfpSectionNav: View {
                         .font(MfpFont.sans(14, .subheadline, section.selected ? .bold : .medium))
                         .foregroundStyle(section.selected ? MfpColor.actionSecondaryFg : MfpColor.textSecondary)
                         .lineLimit(1)
-                        .padding(.horizontal, MfpSpace.s4)
+                        .padding(.horizontal, MfpSpace.s2)
                         .frame(maxWidth: .infinity, minHeight: 40)
                         .background(section.selected ? MfpColor.actionSecondaryBg : .clear, in: .capsule)
                         .contentShape(.capsule)
@@ -333,4 +364,15 @@ extension MfpGlyph {
     public static let more = "M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"
     public static let arrowUp = "M12 19V5M5 12l7-7 7 7"
     public static let arrowDown = "M12 5v14M19 12l-7 7-7-7"
+}
+
+public extension MfpNavRail {
+    /// Largura do rail (80) ou da gaveta (320).
+    static func width(expanded: Bool) -> CGFloat { expanded ? 320 : 80 }
+}
+
+/// Quanto a navegação (rail ou gaveta) ocupa à esquerda do conteúdo; 0 no celular. Quem monta o rail informa, para o
+/// que se centra na janela inteira (como o snackbar do protótipo) saber o deslocamento.
+public extension EnvironmentValues {
+    @Entry var mfpLeadingNavigationWidth: CGFloat = 0
 }

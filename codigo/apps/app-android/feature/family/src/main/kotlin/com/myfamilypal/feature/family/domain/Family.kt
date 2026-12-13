@@ -39,7 +39,10 @@ sealed interface InvitePreview {
 data class InviteLink(val inviteId: String, val memberId: String, val type: InviteType, val url: String, val expiresAt: String, val validityDays: Int)
 
 /** Who is looking at the screen (role and whether a dependent). */
-data class Viewer(val familyId: String, val memberId: String, val isAdmin: Boolean, val isDependent: Boolean)
+data class Viewer(val familyId: String, val memberId: String, val isAdmin: Boolean, val isDependent: Boolean) {
+    /** Every active adult (admin or member) is a guardian of every dependent (RN-IDF-MEMBRO-004, DIV-015). */
+    val isGuardian: Boolean get() = !isDependent
+}
 
 const val NAME_MAX_LENGTH = 60
 

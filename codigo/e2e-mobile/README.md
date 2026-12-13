@@ -17,7 +17,7 @@ e2e-mobile/
 - Seletores: textos reais do app em pt-BR (os mesmos nos dois apps); campo de texto pelo placeholder (`"Como a família vai ver"`), não pelo rótulo. Feche o teclado (`hideKeyboard`) antes de `takeScreenshot`.
 - Tags: o módulo e as plataformas (`and`, `ios`) do item; use `--include-tags` para filtrar.
 - Textos em pt-BR: o emulador e o simulador precisam estar em português (Brasil).
-- Dados sempre sintéticos: o seed dos adaptadores simulados (família de Guilherme, Marina, Pedro pendente, Ana expirada, Lia dependente). A persona sai do argumento de lançamento `mfp.persona` (`admin`, padrão, ou `nova`: conta sem termos aceitos e sem família), lido só na wiring dos adaptadores simulados (Android: extra do intent em debug; iOS: argumento de lançamento com `MFPUseFakes`). Produção não lê esses argumentos.
+- Dados sempre sintéticos: o seed dos adaptadores simulados (família de Guilherme, Marina, Pedro pendente, Ana expirada, Lia dependente). A persona sai do argumento de lançamento `mfp.persona` (`admin`, padrão, ou `nova`: conta sem termos aceitos e sem família), lido só na wiring da variante `mock` (Android: extra do intent; iOS: argumento de lançamento do target `MyFamilyPalMock`). Produção não lê esses argumentos.
 - Link de convite: no Android, `openLink` com o App Link `https://dev.my-family-pal.com/invite/<token>` (no emulador o domínio não é verificado; o comando da auditoria habilita o link para o app com `pm set-app-links-user-selection`). No iOS, o simulador abre o link universal no Safari (o domínio não é verificado), então o app Dev recebe o mesmo link pelo argumento de lançamento `mfp.link` (subfluxo `abrir-convite.yaml`).
 
 ## Instalar
@@ -45,7 +45,7 @@ Pela auditoria (recomendado; grava JUnit, capturas e vídeos em `_local/` e regi
 python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py testes 01 --executar --componentes app-android,app-ios
 ```
 
-Direto, com um emulador Android ligado e o app `devDebug` instalado:
+Direto, com um emulador Android ligado e o app `mockDebug` instalado:
 
 ```bash
 cd codigo/e2e-mobile

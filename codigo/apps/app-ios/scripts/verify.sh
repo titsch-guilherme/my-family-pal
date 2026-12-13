@@ -20,10 +20,9 @@ for dir in Packages/Features/*/Sources/*/Domain Packages/Features/*/Sources/*/Ap
   if grep -rnE "$forbidden" "$dir"; then echo "ERROR: forbidden import in $dir"; fail=1; fi
 done
 # 4) Adaptadores simulados só nos produtos *Fakes e no MFPTesting, que só os testes ligam (ADR-0051): nenhum Fake*/InMemorySessionProvider nas fontes
-#    principais dos pacotes nem no target MyFamilyPal (Dev e Prod). Treinos e Objetivos saem na fase 2 (módulo 03).
-pending='Packages/Features/(Workouts|Goals)/'
+#    principais dos pacotes nem no target MyFamilyPal (Dev e Prod).
 if grep -rnE '(struct|class|actor) (Fake[A-Za-z]*|InMemorySessionProvider)\b' Packages/Core/Sources Packages/Features/*/Sources MyFamilyPal \
-    | grep -vE '/Sources/([A-Za-z]+Fakes|MFPTesting)/' | grep -vE "$pending"; then
+    | grep -vE '/Sources/([A-Za-z]+Fakes|MFPTesting)/'; then
   echo "ERRO: adaptador simulado fora de um produto *Fakes"; fail=1
 fi
 # 5) Nenhuma fonte principal nem o target MyFamilyPal importa um produto *Fakes; só MyFamilyPalMock e os testes.

@@ -1,0 +1,131 @@
+import Foundation
+import MFPContracts
+import MFPNetworking
+import MFPTesting
+import Testing
+@testable import MFPFeatureWorkouts
+@testable import MFPFeatureWorkoutsFakes
+
+/// Requests of the HTTP gateway against `codigo/contratos/health` (PR 68 review, strategy 1) and the X-Time-Zone header
+/// (DEC-120). The domain objects come from the prototype family of the in-memory service.
+@Suite struct HTTPWorkoutsGatewayContractTests {
+    final class RoutedTransport: HTTPTransport, @unchecked Sendable {
+        private let lock = NSLock()
+        private let routes: [String: String]
+        private var _requests: [URLRequest] = []
+        init(_ routes: [String: String]) { self.routes = routes }
+        var requests: [URLRequest] { lock.withLock { _requests } }
+        func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+            lock.withLock { _requests.append(request) }
+            let body = routes.first { request.url!.path.hasSuffix($0.key) }?.value
+            let response = HTTPURLResponse(url: request.url!, statusCode: body == nil ? 404 : 200, httpVersion: nil,
+                                           headerFields: ["Content-Type": "application/json"])!
+            return (Data((body ?? "{}").utf8), response)
+        }
+    }
+
+    static func routes(existingWorkout: String? = nil) -> [String: String] {
+        let list = existingWorkout.map {
+            #"{"items":[{"workoutId":"\#($0)","name":"A","exerciseCount":0,"estimatedMinutes":10,"lastSessionAt":null,"inActivePlan":false}],"nextToken":null}"#
+        } ?? #"{"items":[],"nextToken":null}"#
+        return [
+            "/GetMyContext": #"{"userId":"u-1","displayName":"G","family":{"familyId":"f-1","name":"F","memberId":"m-guilherme","kind":"adult","role":"member"},"guardianOf":[]}"#,
+            "/ListFamilyMembers": #"{"items":[{"memberId":"m-guilherme","displayName":"G","kind":"adult","status":"active"}],"nextToken":null}"#,
+            "/SearchExercises": #"{"items":[],"nextToken":null}"#,
+            "/GetWorkoutPlan": #"{"active":null,"next":null,"inactivePlans":[]}"#,
+            "/ListWorkouts": list,
+            "/GetWorkout": #"{"workoutId":"\#(existingWorkout ?? "w-x")","memberId":"m-guilherme","name":"A","estimatedMinutes":10,"estimatedMinutesSource":"calculated","exercises":[],"copiedFrom":null,"updatedAt":"2026-12-08T10:00:00Z"}"#,
+            "/CreateCustomExercise": #"{"commandId":"c","status":"completed","aggregateId":"fam-1"}"#,
+            "/UpdateCustomExercise": #"{"commandId":"c","status":"completed"}"#,
+            "/DeleteCustomExercise": #"{"commandId":"c","status":"completed"}"#,
+            "/CreateWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-new"}"#,
+            "/UpdateWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-1"}"#,
+            "/DeleteWorkout": #"{"commandId":"c","status":"completed"}"#,
+            "/SetWorkoutPlan": #"{"commandId":"c","status":"completed","aggregateId":"p-1"}"#,
+            "/CopyWorkout": #"{"commandId":"c","status":"completed","aggregateId":"w-2","result":{"workoutIds":["w-2"],"planId":null}}"#,
+            "/FinishWorkoutSession": #"{"commandId":"c","status":"completed","aggregateId":"s-1","result":{"nextWorkoutId":null,"createdWorkoutId":null}}"#,
+            "/DiscardWorkoutSession": #"{"commandId":"c","status":"completed"}"#,
+        ]
+    }
+
+    private func gateway(_ routes: [String: String], timeZone: String = "America/Sao_Paulo") -> (HTTPWorkoutsGateway, RoutedTransport) {
+        let t = RoutedTransport(routes)
+        return (HTTPWorkoutsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t),
+                                    timeZone: { TimeZone(identifier: timeZone)! }), t)
+    }
+
+    /// Calls every command the iOS sends, with domain data from the prototype family.
+    private func callEverything(_ gw: HTTPWorkoutsGateway, updating: HTTPWorkoutsGateway) async throws {
+        let w = await World()
+        let workouts = try await w.gateway.workouts(memberId: World.g)
+        let workout = try #require(workouts.first { !$0.items.isEmpty })
+        _ = try await gw.createCustomExercise(FakeWorkoutsGateway.boxStepUp)
+        try await gw.updateCustomExercise(FakeWorkoutsGateway.boxStepUp)
+        try await gw.deleteCustomExercise(id: "fam-box-step-up")
+        _ = try await gw.saveWorkout(workout)
+        _ = try await updating.saveWorkout(Workout(id: "w-1", memberId: World.g, name: workout.name, manualMinutes: 45, items: workout.items))
+        try await gw.deleteWorkout(id: workout.id)
+        let cycle = try #require(try await w.gateway.plan(memberId: World.g))
+        _ = try await gw.savePlan(cycle)
+        _ = try await gw.savePlan(WorkoutPlan(id: "p-2", memberId: World.g, name: "Semana",
+                                              model: .weekly(PlanRules.weekly([.mon: workout.id], times: [.mon: "18:00"]))))
+        _ = try await gw.copyPlan(cycle.id, to: World.m)
+        _ = try await gw.copyWorkout(workout.id, to: World.m)
+        var session = try await w.start(workout.id)
+        session.exercises[0].sets[0].done = true
+        session.exercises[0].note = "leve"
+        session.endedAt = session.startedAt.addingTimeInterval(1800)
+        _ = try await gw.finishSession(session, options: SaveOptions(updateWorkout: true, useTodayLoads: true))
+        _ = try await gw.finishSession(session, options: SaveOptions(newWorkoutName: "Novo"))
+        try await gw.discardSession(id: session.id)
+    }
+
+    @Test("SetWorkoutPlan writes rest days and rest positions as workoutId null (required by the contract)")
+    func restSlotsAreNull() throws {
+        let body = WorkoutPlanBodyDTO(name: "P", model: "cycle", days: nil, cycle: [PlanCycleSlotDTO(workoutId: nil)])
+        let json = String(decoding: try JSONEncoder().encode(body), as: UTF8.self)
+        #expect(json.contains(#""cycle":[{"workoutId":null}]"#))
+        let day = String(decoding: try JSONEncoder().encode(PlanDayDTO(weekday: "mon", workoutId: nil, time: nil)), as: UTF8.self)
+        #expect(day.contains(#""workoutId":null"#) && !day.contains("time"))
+    }
+
+    @Test("B5 every command body the workouts gateway sends conforms to codigo/contratos/health/commands")
+    func commandBodiesMatchContracts() async throws {
+        let (gw, t) = gateway(Self.routes())
+        let (updating, t2) = gateway(Self.routes(existingWorkout: "w-1"))
+        try await callEverything(gw, updating: updating)
+        var checked: Set<String> = []
+        for request in t.requests + t2.requests where request.url!.path.contains("/api/health/v1/commands/") {
+            let name = request.url!.lastPathComponent
+            let schema = try ContractSchema.load("health", "commands", name)
+            let body = try #require(request.httpBody)
+            let violations = ContractSchema.violations(of: body, against: schema)
+            #expect(violations.isEmpty, "\(name): \(violations)")
+            checked.insert(name)
+        }
+        #expect(checked == ["CreateCustomExercise", "UpdateCustomExercise", "DeleteCustomExercise", "CreateWorkout", "UpdateWorkout",
+                            "DeleteWorkout", "SetWorkoutPlan", "CopyWorkout", "FinishWorkoutSession", "DiscardWorkoutSession"])
+    }
+
+    @Test("B3 B4 every health call of the workouts gateway carries X-Time-Zone; family calls don't")
+    func timeZoneHeader() async throws {
+        let (gw, t) = gateway(Self.routes(), timeZone: "Asia/Tokyo")
+        let (updating, _) = gateway(Self.routes(existingWorkout: "w-1"), timeZone: "Asia/Tokyo")
+        try await callEverything(gw, updating: updating)
+        _ = try await gw.exercises()
+        _ = try await gw.plan(memberId: World.g)
+        let health = t.requests.filter { $0.url!.path.hasPrefix("/api/health/") }
+        #expect(health.count >= 12)
+        #expect(health.allSatisfy { $0.value(forHTTPHeaderField: "X-Time-Zone") == "Asia/Tokyo" })
+        #expect(t.requests.filter { $0.url!.path.hasPrefix("/api/family/") }.allSatisfy { $0.value(forHTTPHeaderField: "X-Time-Zone") == nil })
+    }
+
+    @Test("B4 by default the header is TimeZone.current")
+    func timeZoneDefault() async throws {
+        let t = RoutedTransport(Self.routes())
+        let gw = HTTPWorkoutsGateway(client: APIClient(baseURL: URL(string: "https://api.example.test")!, transport: t))
+        _ = try await gw.exercises()
+        let health = try #require(t.requests.first { $0.url!.path.hasPrefix("/api/health/") })
+        #expect(health.value(forHTTPHeaderField: "X-Time-Zone") == TimeZone.current.identifier)
+    }
+}

@@ -3,10 +3,11 @@
 #
 #   scripts/snapshots.sh <pasta_saida> <junit_saida>
 #
-# Roda as suítes *SnapshotTests dos pacotes de features (Family, Account) com `xcodebuild test`, grava as imagens
+# Roda as suítes *SnapshotTests dos pacotes de features (Family, Account, Workouts, Goals) com `xcodebuild test`, grava as imagens
 # ios-<id do roteiro>-<tamanho>[-escuro].png em <pasta_saida> e um JUnit em <junit_saida> com os nomes dos testes
 # (que citam os RFs). Simulador: $MFP_IOS_DEVICE (nome ou UDID); senão, o primeiro iPhone ligado; senão, o primeiro
-# iPhone disponível. Use o simulador em português (Brasil).
+# iPhone disponível. Use o simulador em português (Brasil). $MFP_SNAPSHOT_PACKAGES (ex.: "Workouts Goals") limita os
+# pacotes; $MFP_SNAPSHOT_ONLY (ex.: "WorkoutsSnapshotTests/plano") limita os testes de um pacote.
 set -euo pipefail
 
 [ $# -eq 2 ] || { echo "uso: $0 <pasta_saida> <junit_saida>" >&2; exit 2; }
@@ -37,14 +38,20 @@ TMP=$(mktemp -d "${TMPDIR:-/tmp}/mfp-snapshots.XXXXXX")
 trap 'rm -rf "$TMP"' EXIT
 STATUS=0
 RESULTADOS=()
-for PACOTE in Family Account; do
+for PACOTE in ${MFP_SNAPSHOT_PACKAGES:-Family Account Workouts Goals}; do
   ESQUEMA="MFPFeature$PACOTE"
+  # With more than one library product (the feature and its Fakes, ADR-0051) SwiftPM puts the test action only in the
+  # "<package>-Package" scheme; with a single product, in the package scheme itself.
+  XCESQUEMA=$ESQUEMA
+  if (cd "$RAIZ/Packages/Features/$PACOTE" && xcodebuild -list 2>/dev/null | grep -qx "[[:space:]]*$ESQUEMA-Package"); then
+    XCESQUEMA="$ESQUEMA-Package"
+  fi
   BUNDLE="$TMP/$PACOTE.xcresult"
-  echo "▶ $ESQUEMA ($DEST)"
+  echo "▶ $XCESQUEMA ($DEST)"
   ( cd "$RAIZ/Packages/Features/$PACOTE" && \
     TEST_RUNNER_MFP_SNAPSHOTS_DIR="$SAIDA" xcodebuild test -quiet \
-      -scheme "$ESQUEMA" -destination "$DEST" \
-      -only-testing "${ESQUEMA}Tests/${PACOTE}SnapshotTests" \
+      -scheme "$XCESQUEMA" -destination "$DEST" \
+      -only-testing "${ESQUEMA}Tests/${MFP_SNAPSHOT_ONLY:-${PACOTE}SnapshotTests}" \
       -derivedDataPath "$TMP/dd-$PACOTE" -resultBundlePath "$BUNDLE" ) || STATUS=$?
   [ -d "$BUNDLE" ] && RESULTADOS+=("$BUNDLE")
 done

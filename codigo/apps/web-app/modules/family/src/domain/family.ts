@@ -103,6 +103,8 @@ export interface Viewer {
   readonly memberId: string;
   readonly isAdmin: boolean;
   readonly isDependent: boolean;
+  /** Every active adult (admin or member) is guardian of every dependent (RN-IDF-MEMBRO-004, DIV-015). */
+  readonly isGuardian: boolean;
 }
 
 export const viewerOf = (context: MyContext): Viewer | null =>
@@ -112,6 +114,7 @@ export const viewerOf = (context: MyContext): Viewer | null =>
         memberId: context.family.memberId,
         isAdmin: context.family.role === 'admin',
         isDependent: context.family.kind === 'dependent',
+        isGuardian: context.family.kind !== 'dependent',
       }
     : null;
 
