@@ -195,12 +195,12 @@ const previewAuth = (scope: import('constructs').Construct) => ({
 
 const previewRum = (scope: import('constructs').Construct): RumIds => ({
   'landing-page': ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'landing-page')),
-  // prod's preview serves no web-app: no parameter that nothing would read.
+  // A preview without the web-app reads no parameter that nothing would use.
   'web-app': config.preview?.webApp ? ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'web-app')) : '',
 });
 
 // Stopgap web origin on Amplify Hosting while CloudFront is blocked (account verification), in the pipeline of both
-// environments: dev with the web-app, prod with the landing only, on the apex (approved 2026-12-13).
+// environments, with the landing and the web-app: dev on its own zone, prod on the apex (approved 2026-12-13, DEC-166).
 if (config.preview && (config.preview.inPipeline || flag('preview'))) {
   const host = new URL(config.domain.origin).hostname;
   const preview = stack('preview', 'edge', 'platform', 'public', (id) =>

@@ -38,8 +38,8 @@ runs:
       shell: bash
       working-directory: codigo
       run: pnpm --filter "./servicos/servicos-cqrs/*/command-side" --filter "./servicos/servicos-cqrs/*/query-side" --if-present run build
-    # The stopgap Amplify origins are part of the pipeline: mfp-dev-preview serves the landing and the web-app (shell and
-    # remotes), mfp-prod-preview the landing only. Their synth needs the built files.
+    # The stopgap Amplify origins are part of the pipeline: mfp-dev-preview and mfp-prod-preview serve the landing and
+    # the web-app (shell and remotes). Their synth needs the built files.
     - name: Web apps build
       if: inputs.bundles == 'true'
       shell: bash
