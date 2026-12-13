@@ -6,7 +6,7 @@ modulos: [01-identidade-e-familia]
 requisitos: []
 deriva_de: [08-governanca/atas-e-decisoes/2026-12-11-analise-vai-e-volta-modulos-01-e-06.md]
 afeta: [05-design/telas, codigo/apps, codigo/e2e-mobile, codigo/ambiente-local]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 aprovado_em: 2026-12-11   # revisão holística (01-identidade-e-familia)
 ---
 
@@ -23,6 +23,16 @@ Não é requisito (`requisitos: []`): não pede aprovação nem bloqueia RF. Os 
 - `data_de_referencia`: o "hoje" dos protótipos (8 de dezembro de 2026). Validade e expiração de convite contam a partir dele.
 - `familias[].membros[]`: nome, inicial e tom do avatar (`mfp-avatar--tone-N`), papel, situação, conta e e-mail.
 - `sessoes`: quem está logado em cada perspectiva do protótipo (`admin`, `membro`, `dependente`).
+
+### Dados de um módulo, no formato do contrato
+
+Cada módulo com serviço tem um arquivo `<modulo>.json` (o primeiro é [`02-alimentacao.json`](02-alimentacao.json)). Ele guarda as **respostas de exemplo das consultas do contrato**, uma por estado de tela, para a mesma família canônica:
+
+- `contrato`: a pasta em `codigo/contratos` (`nutrition`); `data_de_referencia`: o "hoje" das telas do módulo.
+- `respostas.<Query>[]`: `caso` (nome curto), `telas` (tela e estado que o caso alimenta), `params` e `result`. O `result` é validado contra `properties.result` do schema da consulta pelo `auditoria_dev.py pronto`.
+- `nomes_dos_cenarios`: nomes citados nos cenários dos RFs que não aparecem nas respostas; são dados, não textos de interface.
+
+O rótulo de quantidade de um registro é montado pelo app com o texto do catálogo: `{quantity} {measureName} · {baseAmount} {baseUnit}`. Os fakes dos apps, o seed local e os testes leem este arquivo; nenhum deles inventa valor.
 
 ## Quem usa
 

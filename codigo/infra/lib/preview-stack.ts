@@ -19,6 +19,11 @@ export interface PreviewStackProps extends StackProps {
   readonly remotes: readonly string[];
   /** Changes on every publication so Amplify deploys the new files. */
   readonly version: string;
+  /**
+   * Custom domain of the environment (its own Route 53 zone in this account, where Amplify writes the records and the
+   * certificate validation). Remove it before deploying the edge, which creates the same records.
+   */
+  readonly domain?: string;
 }
 
 const BRANCH = 'main';
@@ -59,6 +64,15 @@ export class PreviewStack extends Stack {
     });
     const branch = new amplify.CfnBranch(this, 'Branch', { appId: app.attrAppId, branchName: BRANCH, stage: 'DEVELOPMENT' });
     this.origin = `https://${BRANCH}.${app.attrDefaultDomain}`;
+    if (props.domain) {
+      const domain = new amplify.CfnDomain(this, 'Domain', {
+        appId: app.attrAppId,
+        domainName: props.domain,
+        subDomainSettings: [{ branchName: BRANCH, prefix: '' }],
+      });
+      domain.addDependency(branch);
+      new CfnOutput(this, 'DomainStatus', { value: domain.attrDomainStatus });
+    }
 
     const bucket = new s3.Bucket(this, 'Site', {
       blockPublicAccess: s3.BlockPublicAccess.BLOCK_ALL,
@@ -68,11 +82,23 @@ export class PreviewStack extends Stack {
       autoDeleteObjects: true,
     });
     const branchArn = Fn.join('', [app.attrArn, `/branches/${BRANCH}`]);
+    // The two statements Amplify checks before a deployment from S3 (list the prefix, read its objects). Amplify's
+    // check refuses an `aws:SourceArn` condition (tested 2026-12-13 with the branch and app ARNs), so they are scoped
+    // to this account's Amplify only; the bucket holds nothing but the public site files.
+    const fromBranch = { 'aws:SourceAccount': this.account };
     bucket.addToResourcePolicy(new iam.PolicyStatement({
+      sid: 'AllowAmplifyToListPrefix',
       principals: [new iam.ServicePrincipal('amplify.amazonaws.com')],
-      actions: ['s3:GetObject', 's3:ListBucket'],
-      resources: [bucket.bucketArn, bucket.arnForObjects('*')],
-      conditions: { StringEquals: { 'aws:SourceAccount': this.account }, ArnLike: { 'aws:SourceArn': branchArn } },
+      actions: ['s3:ListBucket'],
+      resources: [bucket.bucketArn],
+      conditions: { StringEquals: { ...fromBranch, 's3:prefix': 'site/' } },
+    }));
+    bucket.addToResourcePolicy(new iam.PolicyStatement({
+      sid: 'AllowAmplifyToReadPrefix',
+      principals: [new iam.ServicePrincipal('amplify.amazonaws.com')],
+      actions: ['s3:GetObject'],
+      resources: [bucket.arnForObjects('site/*')],
+      conditions: { StringEquals: fromBranch },
     }));
 
     const deployments: s3deploy.BucketDeployment[] = [];
@@ -103,10 +129,15 @@ export class PreviewStack extends Stack {
       installLatestAwsSdk: false,
       policy: cr.AwsCustomResourcePolicy.fromStatements([
         new iam.PolicyStatement({ actions: ['amplify:StartDeployment'], resources: [Fn.join('', [branchArn, '/*']), branchArn] }),
-        new iam.PolicyStatement({ actions: ['s3:GetObject', 's3:ListBucket'], resources: [bucket.bucketArn, bucket.arnForObjects('*')] }),
+        // The caller must be able to read the bucket policy and the files: Amplify checks both before deploying.
+        new iam.PolicyStatement({
+          actions: ['s3:GetObject', 's3:ListBucket', 's3:GetBucketPolicy', 's3:GetBucketLocation'],
+          resources: [bucket.bucketArn, bucket.arnForObjects('*')],
+        }),
       ]),
     });
     publish.node.addDependency(branch, ...deployments);
+    if (bucket.policy) publish.node.addDependency(bucket.policy);
 
     new CfnOutput(this, 'Url', { value: this.origin });
     new CfnOutput(this, 'AppId', { value: app.attrAppId });

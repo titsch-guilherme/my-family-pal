@@ -34,8 +34,8 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/nutrition/`](../.
 | `CMD-DuplicateMeal` | adulto da família | `menuId`, `from`, `to` | `EVT-WeeklyMenuUpdated` | `duplicate_meal` | condicional | RF-ALI-CARDAPIO-010 |
 | `CMD-DuplicateWeeklyMenu` | adulto da família | `sourceWeekStart`, `targetWeekStart`, `replaceExisting` | `EVT-WeeklyMenuGenerated` | `duplicate_weekly_menu` | condicional | RF-ALI-CARDAPIO-012 |
 | `CMD-ApproveWeeklyMenu` | adulto da família | `menuId` | `EVT-WeeklyMenuApproved` | `approve_weekly_menu` | simples | RF-ALI-CARDAPIO-005 |
-| `CMD-CreateRecipe` | adulto da família | `name`, `servings`, `meals`, `ingredients`, `instructions` | `EVT-RecipeCreated` | `create_recipe` | nenhuma | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008 |
-| `CMD-UpdateRecipe` | adulto da família | `recipeId`, `name`, `servings`, `meals`, `ingredients`, `instructions` | `EVT-RecipeUpdated` | `update_recipe` | nenhuma | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008 |
+| `CMD-CreateRecipe` | adulto da família | `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` (opcional) | `EVT-RecipeCreated` | `create_recipe` | nenhuma | RF-ALI-RECEITA-003, RF-ALI-RECEITA-008 |
+| `CMD-UpdateRecipe` | adulto da família | `recipeId`, `name`, `servings`, `meals`, `ingredients`, `instructions`, `prepMinutes` (opcional) | `EVT-RecipeUpdated` | `update_recipe` | nenhuma | RF-ALI-RECEITA-004, RF-ALI-RECEITA-008 |
 | `CMD-DeleteRecipe` | adulto da família | `recipeId` | `EVT-RecipeDeleted` | `delete_recipe` | simples | RF-ALI-RECEITA-005 |
 | `CMD-AddFoodToFamilyCatalog` | adulto da família | `baseFoodId`, `defaultMeasure` | `EVT-FoodCreated` | `add_food_to_family_catalog` | nenhuma | RF-ALI-ALIMENTO-004, RF-ALI-ALIMENTO-009 |
 | `CMD-CreateFood` | adulto da família | `name`, `brand`, `barcode`, `state`, `category`, `basis`, `values`, `nutrients`, `measures`, `allergens`, `notForDiets` | `EVT-FoodCreated` | `create_food` | nenhuma | RF-ALI-ALIMENTO-005, RF-ALI-ALIMENTO-008, RF-ALI-ALIMENTO-011, RF-ALI-ALIMENTO-012, RF-ALI-ALIMENTO-013, RF-ALI-ALIMENTO-016, RF-ALI-RESTRICAO-006 |

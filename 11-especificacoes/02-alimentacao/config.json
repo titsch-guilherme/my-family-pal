@@ -1,0 +1,25 @@
+{
+  "_leia": "Ajustes de mapeamento do gerador de specs (especificacao.py). Edite à mão e rode `gerar` de novo. Módulos de cliente: 03-arquitetura/01-sistema/09-modulos-e-camadas §1 e §5 (alimentos e macros em `foods`, receitas em `recipes`, cardápio em `menu`). O catálogo ainda não diz onde ficam o diário e as restrições: estão em `foods` como PROPOSTA, pendente de decisão do responsável (lote do pacote do módulo 02).",
+  "ordem_capacidades": [
+    "catalogo-de-alimentos",
+    "catalogo-de-receitas",
+    "macros-por-membro",
+    "preferencias-e-restricoes",
+    "diario-alimentar",
+    "cardapio-semanal"
+  ],
+  "modulo_por_capacidade": {
+    "catalogo-de-alimentos": "foods",
+    "macros-por-membro": "foods",
+    "preferencias-e-restricoes": "foods",
+    "diario-alimentar": "foods",
+    "catalogo-de-receitas": "recipes",
+    "cardapio-semanal": "menu"
+  },
+  "modulo_por_rf": {},
+  "prerequisitos": {
+    "servico-alimentacao": [
+      "Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README."
+    ]
+  }
+}

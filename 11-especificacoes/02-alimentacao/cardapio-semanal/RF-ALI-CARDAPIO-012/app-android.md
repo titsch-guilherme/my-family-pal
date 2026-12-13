@@ -1,0 +1,228 @@
+---
+id: ESP-RF-ALI-CARDAPIO-012-app-android
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-ALI-CARDAPIO-012
+componente: app-android
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
+afeta: [app-android]
+base: 62d6d29b07898d9b
+atualizado: 2026-12-12
+---
+
+# RF-ALI-CARDAPIO-012 · app-android — Replicar (duplicar) um cardápio semanal anterior
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-ALI-CARDAPIO-012](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario/README.md#rf-ali-cardapio-012--replicar-duplicar-um-cardápio-semanal-anterior) · capacidade `cardapio-semanal` · visão do RF: [README](README.md) · fila: [_por-componente/app-android.md](../../_por-componente/app-android.md)
+
+> Como membro adulto, quero copiar o cardápio de uma semana anterior para outra semana, para repetir uma semana que funcionou.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Cardapio |
+| Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
+| Fluxos em `3-aprovado` | ✅ | 02-planejar-a-semana |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `:feature:menu` em `codigo/apps/app-android/feature/menu/` (já existe na fundação).
+- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/menu/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-android](../../../../03-arquitetura/02-por-componente/app-android/README.md) · ficha [04-componentes/app-android](../../../../04-componentes/app-android/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-DuplicateWeeklyMenu` | envia (`POST`, com `Idempotency-Key` por tentativa) | [DuplicateWeeklyMenu.v1.json](../../../../codigo/contratos/nutrition/commands/DuplicateWeeklyMenu.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `:core:contracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Cardapio](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/README.md) | `semana`, `vazio`, `gerar`, `gerando`, `rascunho`, `avisos`, `aprovar`, `aprovado`, `refeicao`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje` | compact, medium, expanded, large | [Cardapio.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-android.md](../../../00-design-system/ActionDock/app-android.md) | 3-aprovado |
+| Avatar | [Avatar/app-android.md](../../../00-design-system/Avatar/app-android.md) | 3-aprovado |
+| Badge | [Badge/app-android.md](../../../00-design-system/Badge/app-android.md) | 3-aprovado |
+| Banner | [Banner/app-android.md](../../../00-design-system/Banner/app-android.md) | 3-aprovado |
+| Button | [Button/app-android.md](../../../00-design-system/Button/app-android.md) | 3-aprovado |
+| Card | [Card/app-android.md](../../../00-design-system/Card/app-android.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-android.md](../../../00-design-system/Checkbox/app-android.md) | 3-aprovado |
+| Chip | [Chip/app-android.md](../../../00-design-system/Chip/app-android.md) | 3-aprovado |
+| EmptyState | [EmptyState/app-android.md](../../../00-design-system/EmptyState/app-android.md) | 3-aprovado |
+| Field | [Field/app-android.md](../../../00-design-system/Field/app-android.md) | 3-aprovado |
+| IconButton | [IconButton/app-android.md](../../../00-design-system/IconButton/app-android.md) | 3-aprovado |
+| ListItem | [ListItem/app-android.md](../../../00-design-system/ListItem/app-android.md) | 3-aprovado |
+| MealCard | [MealCard/app-android.md](../../../00-design-system/MealCard/app-android.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-android.md](../../../00-design-system/NavigationRail/app-android.md) | 3-aprovado |
+| ProgressBar | [ProgressBar/app-android.md](../../../00-design-system/ProgressBar/app-android.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/app-android.md](../../../00-design-system/SegmentedControl/app-android.md) | 3-aprovado |
+| Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
+| TabBar | [TabBar/app-android.md](../../../00-design-system/TabBar/app-android.md) | 3-aprovado |
+| TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
+
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Cardapio | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| Cardapio | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `MfpAvatar` | ✓ |
+| Cardapio | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
+| Cardapio | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| Cardapio | `mfp-card` | — | `MfpCard` | ✓ |
+| Cardapio | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| Cardapio | `mfp-chip` | — | `MfpChip` | falta |
+| Cardapio | `mfp-dialog` | — | `MfpDialog` | ✓ |
+| Cardapio | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| Cardapio | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Cardapio | `mfp-field` | — | `MfpField` | ✓ |
+| Cardapio | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Cardapio | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| Cardapio | `mfp-macro-bar` | — | `MfpMacroBar` | ✓ |
+| Cardapio | `mfp-meal-card` | — | `MfpMealCard` | falta |
+| Cardapio | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| Cardapio | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
+| Cardapio | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Cardapio | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
+| Cardapio | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
+| Cardapio | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
+| Cardapio | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Cardapio: `.sx-members`: gap 8px · padding 2px 0 4px
+- Cardapio: `.sx-section`: width 100%
+- Cardapio: `.sx-stack`: gap 12px · min-width 0
+- Cardapio: `.sx-split`: gap 16px
+- Cardapio: `.sx-grid`: gap 12px
+- Cardapio: `.sx-day`: gap 8px
+- Cardapio: `.sx-day__label`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Cardapio: `.sx-day__label small`: font 400 13px/1.3 "DM Sans"
+- Cardapio: `.sx-group`: margin 6px 0 0 · font 700 12px/1.3 "DM Sans"
+- Cardapio: `.sx-dock`: gap 10px · width 100%
+- Cardapio: `.sx-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- Cardapio: `.sx-fields`: gap 16px
+- Cardapio: `.sx-panel`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Cardapio: `.sx-panel h2, .sx-panel h3`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Cardapio: `.sx-note`: margin 0 · font 400 13px/1.4 "DM Sans"
+- Cardapio: `.sx-big`: margin 0 · font 600 34px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Cardapio: `.sx-big small`: font 500 14px/1 "DM Sans"
+- Cardapio: `.sx-chips`: gap 8px
+- Cardapio: `.sx-photo`: border-radius 16px
+- Cardapio: `.sx-photo svg`: width 40px · height 40px
+- Cardapio: `.sx-fieldset`: margin 0 · padding 0 · border 0 · gap 8px
+- Cardapio: `.sx-fieldset > legend`: padding 0 · margin-bottom 4px
+- Cardapio: `.sx-qty`: gap 12px
+- Cardapio: `.sx-row`: gap 12px
+- Cardapio: `.sx-fab-space`: height 72px
+
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `cardapio-vazio` | Cardapio `vazio` | compact | — |
+| `cardapio-duplicar-semana` | Cardapio `duplicarSemana` | compact | — |
+
+**Fluxos:** [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
+- **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-ALI-CARDAPIO-012` | **Replicar (duplicar):** o usuário copia uma refeição (receitas e porções) de outro dia ou refeição para um destino, ou copia um cardápio semanal anterior para outra semana. A cópia é uma refeição comum, independente da original: **não existe tipo especial "sobra"** nem vínculo entre original e cópia. Porções e cobertura são recalculadas com as metas vigentes (`RN-ALI-CARDAPIO-004`, `-005`); a cópia de uma semana entra em Rascunho. Backlog, a detalhar. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-CQRS-DESEMP-001](../../../../02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0018](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) (aprovado), [ADR-0050](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0050-geracao-do-cardapio-por-otimizacao-no-servico.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Replicar a semana passada | cobre | unidade + UI | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio012Test.kt` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-CARDAPIO-012] <título do cenário>`, para `grep -r RF-ALI-CARDAPIO-012 codigo/` achar todos.
+
+- **Níveis:** unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR). Onde roda: CI ci-app-android (unidade) · Local emulador (instrumentado) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-012.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-CARDAPIO-012 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 02-alimentacao --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-android.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-ALI-CARDAPIO-012` | `aa3ca8b73c448f42` |
+| Cenário | `Replicar a semana passada` | `dd37d24e2ebb5033` |
+| RN | `RN-ALI-CARDAPIO-012` | `3c18efe37d632a69` |
+| Contrato | `codigo/contratos/nutrition/commands/DuplicateWeeklyMenu.v1.json` | `a2ec6acfe5c5b95e` |
+| Contrato | `codigo/contratos/nutrition/events/WeeklyMenuGenerated.v1.json` | `069109e50815d003` |
+| Tela | `alimentacao/Cardapio` | `bf4d544a18ee9da0` |
+| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `MealCard` | `9641d3c1801d0c47` |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `16f825fa588a75da` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Cenário `Replicar a semana passada` (7d1bc324→dd37d24e); Tela `alimentacao/Cardapio` (c06c94a4→bf4d544a) |

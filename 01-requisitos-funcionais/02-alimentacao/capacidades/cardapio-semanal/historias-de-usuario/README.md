@@ -24,7 +24,7 @@ Cenário: Ver um dia
 
 Cenário: Semana sem cardápio
   Dado que não há cardápio para a semana
-  Então o app mostra "Nenhum cardápio para esta semana" e a ação "Gerar cardápio" (adultos)
+  Então o app mostra "Ainda não há cardápio para esta semana" e a ação "Gerar cardápio" (adultos)
 ```
 
 ### RF-ALI-CARDAPIO-002 — Gerar o cardápio da semana
@@ -92,7 +92,7 @@ Cenário: Ajustar porção manualmente
   Então a porção fica marcada como manual e a cobertura é recalculada
 
 Cenário: Receita de categoria incompatível
-  Quando o usuário escolhe uma receita "Lanche" para o jantar
+  Quando o usuário escolhe uma receita de "Lanches" para o jantar
   Então o app avisa que a categoria não combina e pede confirmação (permitido)
 ```
 
@@ -105,7 +105,7 @@ Cenário: Receita de categoria incompatível
 ```gherkin
 Cenário: Aprovação
   Dado o cardápio da semana em Rascunho
-  Quando o usuário toca em "Aprovar cardápio da semana"
+  Quando o usuário toca em "Aprovar" e confirma
   Então o estado muda para Aprovado
   E a cobertura e as metas daquele momento ficam guardadas
 
@@ -143,7 +143,7 @@ Cenário: Cancelar
 ```gherkin
 Cenário: Navegação
   Quando o usuário avança para a semana seguinte
-  Então vê o cardápio dela ou o estado "Nenhum cardápio para esta semana"
+  Então vê o cardápio dela ou o estado "Ainda não há cardápio para esta semana"
 
 Cenário: Semana passada
   Quando o usuário abre uma semana que já terminou
@@ -181,7 +181,7 @@ Cenário: Poucas receitas
 ```gherkin
 Cenário: Replicar uma refeição
   Dado que o jantar de segunda é "Frango ao curry com arroz integral"
-  Quando o usuário escolhe "Replicar" no jantar de segunda e seleciona o almoço de terça como destino
+  Quando o usuário escolhe "Repetir em outros dias" no jantar de segunda e seleciona o almoço de terça como destino
   Então o almoço de terça passa a ter a mesma receita e as mesmas porções, como uma refeição comum
   E a cobertura de terça é recalculada com as metas vigentes
 
@@ -200,7 +200,7 @@ Cenário: Cópia independente
 ```gherkin
 Cenário: Replicar a semana passada
   Dado que existe cardápio da semana passada
-  Quando o usuário escolhe "Replicar cardápio" e seleciona a semana atual como destino
+  Quando o usuário escolhe "Repetir uma semana" e seleciona a semana atual como destino
   Então a semana atual recebe as refeições copiadas, em Rascunho, com cobertura recalculada
   E, se a semana atual já tinha cardápio, o app pede confirmação simples antes de substituí-lo
 ```

@@ -49,8 +49,36 @@ export class SharedDnsStack extends Stack {
       assumedBy: new iam.AccountPrincipal(config.accounts.prod),
       maxSessionDuration: Duration.hours(1),
     });
+    // Only the names prod owns: the apex, www, admin and auth (A, AAAA, CNAME) and the `_<token>` CNAMEs of ACM
+    // certificate validation. The delegations of the environment sub-zones, CAA, MX, SPF and DMARC stay out of reach.
+    const apex = config.dns.apex.toLowerCase();
+    const prodNames = [apex, `www.${apex}`, `admin.${apex}`, `auth.${apex}`];
     writer.addToPolicy(
-      new iam.PolicyStatement({ actions: ['route53:ChangeResourceRecordSets', 'route53:ListResourceRecordSets', 'route53:GetHostedZone'], resources: [zone.hostedZoneArn] }),
+      new iam.PolicyStatement({ actions: ['route53:ListResourceRecordSets', 'route53:GetHostedZone'], resources: [zone.hostedZoneArn] }),
+    );
+    writer.addToPolicy(
+      new iam.PolicyStatement({
+        sid: 'ProdRecords',
+        actions: ['route53:ChangeResourceRecordSets'],
+        resources: [zone.hostedZoneArn],
+        conditions: {
+          'ForAllValues:StringEquals': {
+            'route53:ChangeResourceRecordSetsNormalizedRecordNames': prodNames,
+            'route53:ChangeResourceRecordSetsRecordTypes': ['A', 'AAAA', 'CNAME'],
+          },
+        },
+      }),
+    );
+    writer.addToPolicy(
+      new iam.PolicyStatement({
+        sid: 'CertificateValidation',
+        actions: ['route53:ChangeResourceRecordSets'],
+        resources: [zone.hostedZoneArn],
+        conditions: {
+          'ForAllValues:StringLike': { 'route53:ChangeResourceRecordSetsNormalizedRecordNames': prodNames.map((name) => `_*.${name}`) },
+          'ForAllValues:StringEquals': { 'route53:ChangeResourceRecordSetsRecordTypes': ['CNAME'] },
+        },
+      }),
     );
     writer.addToPolicy(new iam.PolicyStatement({ actions: ['route53:GetChange', 'route53:ListHostedZonesByName'], resources: ['*'] }));
 

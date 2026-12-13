@@ -1,7 +1,7 @@
 {
   "$schema": "./catalogo-de-textos.schema.json",
   "id": "ART-TEXTOS",
-  "versao": 1,
+  "versao": 2,
   "idiomas": {
     "padrao": "en-US",
     "traducoes": [
@@ -287,7 +287,13 @@
       "descricao": "Início (esqueleto)."
     },
     "menu": {
-      "descricao": "Cardápio (esqueleto)."
+      "descricao": "Cardápio semanal: semana, cobertura das metas, gerar, ajustar, aprovar e repetir.",
+      "capacidades": [
+        "CAP-ALI-CARDAPIO"
+      ],
+      "telas": [
+        "alimentacao/Cardapio"
+      ]
     },
     "workouts": {
       "descricao": "Treinos (esqueleto)."
@@ -296,10 +302,22 @@
       "descricao": "Objetivos (esqueleto)."
     },
     "recipes": {
-      "descricao": "Receitas (esqueleto)."
+      "descricao": "Receitas da família: lista, detalhe, criar, editar e excluir.",
+      "capacidades": [
+        "CAP-ALI-RECEITA"
+      ],
+      "telas": [
+        "alimentacao/Receitas"
+      ]
     },
     "foods": {
-      "descricao": "Alimentos (esqueleto)."
+      "descricao": "Catálogo de alimentos da família e catálogo base: busca, detalhe, cadastro, medidas e alérgenos.",
+      "capacidades": [
+        "CAP-ALI-ALIMENTO"
+      ],
+      "telas": [
+        "alimentacao/Alimentos"
+      ]
     },
     "assistant": {
       "descricao": "Assistente (esqueleto)."
@@ -314,6 +332,52 @@
       "descricao": "Dados e conexão: atualizar, puxar para atualizar e sem conexão (00-compartilhado).",
       "capacidades": [
         "CAP-APP-DADOS"
+      ]
+    },
+    "nutrition": {
+      "descricao": "Alimentação: nomes das refeições, macros, avisos de restrição e ações comuns ao diário, às receitas e ao cardápio.",
+      "capacidades": [
+        "CAP-ALI-DIARIO",
+        "CAP-ALI-RECEITA",
+        "CAP-ALI-CARDAPIO",
+        "CAP-ALI-ALIMENTO"
+      ]
+    },
+    "addFood": {
+      "descricao": "Buscar e registrar um alimento ou uma receita no diário: recentes, favoritos, vários de uma vez, código de barras e calorias rápidas.",
+      "capacidades": [
+        "CAP-ALI-DIARIO",
+        "CAP-ALI-ALIMENTO"
+      ],
+      "telas": [
+        "alimentacao/AdicionarAlimento"
+      ]
+    },
+    "diary": {
+      "descricao": "Diário alimentar: resumo do dia, refeições, faixas, registros e nutrientes.",
+      "capacidades": [
+        "CAP-ALI-DIARIO"
+      ],
+      "telas": [
+        "alimentacao/Diario"
+      ]
+    },
+    "targets": {
+      "descricao": "Meta nutricional do membro: ver, definir em gramas ou por calorias e %, sugerir e histórico.",
+      "capacidades": [
+        "CAP-ALI-MACRO"
+      ],
+      "telas": [
+        "alimentacao/MetaNutricional"
+      ]
+    },
+    "restrictions": {
+      "descricao": "Dieta, alergias e intolerâncias do membro.",
+      "capacidades": [
+        "CAP-ALI-RESTRICAO"
+      ],
+      "telas": [
+        "alimentacao/Restricoes"
       ]
     }
   },
@@ -4068,6 +4132,3473 @@
         "android:family",
         "ios:family",
         "web:family"
+      ]
+    },
+    "nutrition.breakfast": {
+      "en-US": "Breakfast",
+      "pt-BR": "Café da manhã",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.lunch": {
+      "en-US": "Lunch",
+      "pt-BR": "Almoço",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.afternoonSnack": {
+      "en-US": "Afternoon snack",
+      "pt-BR": "Lanche da tarde",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.dinner": {
+      "en-US": "Dinner",
+      "pt-BR": "Jantar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.lateSnack": {
+      "en-US": "Late-night snack",
+      "pt-BR": "Lanche da noite",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.meal": {
+      "en-US": "Meal",
+      "pt-BR": "Refeição",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.macros": {
+      "en-US": "Macros",
+      "pt-BR": "Macros",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.calories": {
+      "en-US": "Calories",
+      "pt-BR": "Calorias",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.carbs": {
+      "en-US": "Carbs",
+      "pt-BR": "Carboidrato",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.protein": {
+      "en-US": "Protein",
+      "pt-BR": "Proteína",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.fat": {
+      "en-US": "Fat",
+      "pt-BR": "Gordura",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.saturated": {
+      "en-US": "Saturated",
+      "pt-BR": "Saturada",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.unsaturated": {
+      "en-US": "Unsaturated",
+      "pt-BR": "Insaturada",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.optional": {
+      "en-US": "(optional)",
+      "pt-BR": "(opcional)",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.recipe": {
+      "en-US": "Recipe",
+      "pt-BR": "Receita",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.measure": {
+      "en-US": "Measure",
+      "pt-BR": "Medida",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.facts": {
+      "en-US": "Nutrition facts",
+      "pt-BR": "Informação nutricional",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.factsPer": {
+      "en-US": "Nutrition facts (per {amount})",
+      "pt-BR": "Informação nutricional (por {amount})",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.valuesPer": {
+      "en-US": "Values per {amount}",
+      "pt-BR": "Valores por {amount}",
+      "parametros": [
+        "amount"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.splitLabel": {
+      "en-US": "Carbs {carbs}%, protein {protein}%, fat {fat}% of calories",
+      "pt-BR": "Carboidrato {carbs}%, proteína {protein}%, gordura {fat}% das calorias",
+      "parametros": [
+        "carbs",
+        "protein",
+        "fat"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.kcalPerServing": {
+      "en-US": "{kcal} kcal per serving",
+      "pt-BR": "{kcal} kcal por porção",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.contains": {
+      "en-US": "Contains {allergen}",
+      "pt-BR": "Contém {allergen}",
+      "parametros": [
+        "allergen"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.restrictionWarning": {
+      "en-US": "Contains {allergen}: mind {member}'s {restriction}",
+      "pt-BR": "Contém {allergen}: atenção à {restriction} de {member}",
+      "parametros": [
+        "allergen",
+        "restriction",
+        "member"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.allergensMissing": {
+      "en-US": "Allergens not provided",
+      "pt-BR": "Alérgenos não informados",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.log": {
+      "en-US": "Log",
+      "pt-BR": "Registrar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.add": {
+      "en-US": "Add",
+      "pt-BR": "Adicionar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.edit": {
+      "en-US": "Edit",
+      "pt-BR": "Editar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.delete": {
+      "en-US": "Delete",
+      "pt-BR": "Excluir",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.deleteNamed": {
+      "en-US": "Delete “{name}”?",
+      "pt-BR": "Excluir “{name}”?",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.undo": {
+      "en-US": "Undo",
+      "pt-BR": "Desfazer",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.moreActions": {
+      "en-US": "More actions",
+      "pt-BR": "Mais ações",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.markFavorite": {
+      "en-US": "Mark as favorite",
+      "pt-BR": "Marcar como favorito",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.you": {
+      "en-US": "You",
+      "pt-BR": "Você",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.whoseData": {
+      "en-US": "Whose data",
+      "pt-BR": "De quem são os dados",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.name": {
+      "en-US": "Name",
+      "pt-BR": "Nome",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.today": {
+      "en-US": "Today",
+      "pt-BR": "Hoje",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.yesterday": {
+      "en-US": "Yesterday",
+      "pt-BR": "Ontem",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.tomorrow": {
+      "en-US": "Tomorrow",
+      "pt-BR": "Amanhã",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nav.diary": {
+      "en-US": "Diary",
+      "pt-BR": "Diário",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.title": {
+      "en-US": "Add food",
+      "pt-BR": "Adicionar alimento",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.searchPlaceholder": {
+      "en-US": "Search food or recipe",
+      "pt-BR": "Buscar alimento ou receita",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.barcode": {
+      "en-US": "Barcode",
+      "pt-BR": "Código de barras",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.quickCalories": {
+      "en-US": "Quick calories",
+      "pt-BR": "Calorias rápidas",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.create": {
+      "en-US": "Create",
+      "pt-BR": "Cadastrar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.tabRecent": {
+      "en-US": "Recent",
+      "pt-BR": "Recentes",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.tabFavorites": {
+      "en-US": "Favorites",
+      "pt-BR": "Favoritos",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.tabChosen": {
+      "en-US": "Selected",
+      "pt-BR": "Escolhidos",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.tabChosenCount": {
+      "en-US": "Selected ({count})",
+      "pt-BR": "Escolhidos ({count})",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.choose": {
+      "en-US": "Select {name}",
+      "pt-BR": "Escolher {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.chooseOne": {
+      "en-US": "Select",
+      "pt-BR": "Escolher",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.unchoose": {
+      "en-US": "Remove {name} from selected",
+      "pt-BR": "Tirar {name} dos escolhidos",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.chosenSummary": {
+      "en-US": "Selected: {count} items · {kcal} kcal. You can adjust each one's amount and measure before logging.",
+      "pt-BR": "Escolhidos: {count} itens · {kcal} kcal. Quantidade e medida de cada um podem ser ajustadas antes de registrar.",
+      "parametros": [
+        "count",
+        "kcal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.discardTitle": {
+      "en-US": "Discard {count} selected items?",
+      "pt-BR": "Descartar {count} itens escolhidos?",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.discardBody": {
+      "en-US": "{names} have not been logged yet.",
+      "pt-BR": "{names} ainda não foram registrados.",
+      "parametros": [
+        "names"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.keepChoosing": {
+      "en-US": "Keep selecting",
+      "pt-BR": "Continuar escolhendo",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.discard": {
+      "en-US": "Discard",
+      "pt-BR": "Descartar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.logCount": {
+      "en-US": "Log {count} items",
+      "pt-BR": "Registrar {count} itens",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.loggedCount": {
+      "en-US": "{count} items logged to {meal}.",
+      "pt-BR": "{count} itens registrados no {meal}.",
+      "parametros": [
+        "count",
+        "meal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.viewDiary": {
+      "en-US": "View diary",
+      "pt-BR": "Ver diário",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.createWhat": {
+      "en-US": "What do you want to create?",
+      "pt-BR": "Cadastrar o quê?",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.newFood": {
+      "en-US": "New food",
+      "pt-BR": "Novo alimento",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.newFoodHint": {
+      "en-US": "A product or ingredient, with the values on the label",
+      "pt-BR": "Um produto ou ingrediente, com os valores do rótulo",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.newRecipe": {
+      "en-US": "New recipe",
+      "pt-BR": "Nova receita",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "addFood.newRecipeHint": {
+      "en-US": "A family dish, made of foods",
+      "pt-BR": "Um prato da família, feito de alimentos",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.nothingFound": {
+      "en-US": "Nothing found for “{text}”",
+      "pt-BR": "Nada encontrado para “{text}”",
+      "parametros": [
+        "text"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.nothingFoundBody": {
+      "en-US": "Create the food or the recipe so the family can always use it.",
+      "pt-BR": "Cadastre o alimento ou crie a receita para a família usar sempre.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.createRecipe": {
+      "en-US": "Create recipe",
+      "pt-BR": "Criar receita",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "addFood.howMuch": {
+      "en-US": "How much?",
+      "pt-BR": "Quanto?",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.recipeSubtitle": {
+      "en-US": "Family recipe · makes {count} servings · contains {allergen}: mind {member}'s {restriction}",
+      "pt-BR": "Receita da família · rende {count} porções · contém {allergen}: atenção à {restriction} de {member}",
+      "parametros": [
+        "count",
+        "allergen",
+        "restriction",
+        "member"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.restrictionConfirm": {
+      "en-US": "{name} is marked as containing {allergen}. The warning doesn't stop you: log it anyway?",
+      "pt-BR": "{name} está marcado com {allergen}. O aviso não impede: registrar mesmo assim?",
+      "parametros": [
+        "name",
+        "allergen"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.scanTitle": {
+      "en-US": "Scan barcode",
+      "pt-BR": "Ler código de barras",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.scanHint": {
+      "en-US": "Point at the barcode",
+      "pt-BR": "Aponte para o código de barras",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.flashlight": {
+      "en-US": "Flashlight",
+      "pt-BR": "Lanterna",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.typeCode": {
+      "en-US": "Type the code",
+      "pt-BR": "Digitar o código",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.scannerLabel": {
+      "en-US": "Barcode scanner",
+      "pt-BR": "Leitor de código de barras",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.codeHint": {
+      "en-US": "The numbers under the bars, 8 to 14 digits.",
+      "pt-BR": "Os números embaixo das barras, de 8 a 14 dígitos.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.search": {
+      "en-US": "Search",
+      "pt-BR": "Buscar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.codeNotFound": {
+      "en-US": "We couldn't find the code {code}",
+      "pt-BR": "Não encontramos o código {code}",
+      "parametros": [
+        "code"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.codeNotFoundBody": {
+      "en-US": "Create the product with the values on the label. Next time, the family finds it by the code.",
+      "pt-BR": "Cadastre o produto com os valores do rótulo. Da próxima vez, a família encontra pelo código.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.createWithCode": {
+      "en-US": "Create with this code",
+      "pt-BR": "Cadastrar com este código",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.searchByName": {
+      "en-US": "Search by name",
+      "pt-BR": "Buscar pelo nome",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.productFound": {
+      "en-US": "Product found",
+      "pt-BR": "Produto encontrado",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.codeLabel": {
+      "en-US": "code {code}",
+      "pt-BR": "código {code}",
+      "parametros": [
+        "code"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.quickHint": {
+      "en-US": "For when you can't find the food: just the calories, and the macros if you know them.",
+      "pt-BR": "Para quando não dá para achar o alimento: só as calorias, e os macros se souber.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.description": {
+      "en-US": "Description",
+      "pt-BR": "Descrição",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "addFood.descriptionHint": {
+      "en-US": "Up to 60 characters. With no description, it shows as “Quick calories”.",
+      "pt-BR": "Até 60 caracteres. Sem descrição, fica “Calorias rápidas”.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.fromFamily": {
+      "en-US": "Family",
+      "pt-BR": "Da família",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.fromFamilyCount": {
+      "en-US": "Family ({count})",
+      "pt-BR": "Da família ({count})",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.baseCatalog": {
+      "en-US": "Base catalog",
+      "pt-BR": "Catálogo base",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.verified": {
+      "en-US": "Verified",
+      "pt-BR": "Verificado",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.favorite": {
+      "en-US": "Favorite",
+      "pt-BR": "Favorito",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.searchPlaceholder": {
+      "en-US": "Search food",
+      "pt-BR": "Buscar alimento",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.all": {
+      "en-US": "All",
+      "pt-BR": "Todos",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.createFood": {
+      "en-US": "Create food",
+      "pt-BR": "Cadastrar alimento",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.emptyFamilyTitle": {
+      "en-US": "The family hasn't created any foods yet",
+      "pt-BR": "A família ainda não cadastrou alimentos",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.emptyFamilyBody": {
+      "en-US": "Search the base catalog or create a food with the values on the label.",
+      "pt-BR": "Busque no catálogo base ou cadastre um alimento com os valores do rótulo.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.liquidHint": {
+      "en-US": "liquid, measured in milliliters",
+      "pt-BR": "líquido, medido em mililitros",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.sourceBaseVerified": {
+      "en-US": "Source: base catalog (USDA FoodData Central, public domain), reviewed by our team.",
+      "pt-BR": "Fonte: catálogo base (USDA FoodData Central, domínio público), conferido pela equipe.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.sourceBase": {
+      "en-US": "Source: USDA FoodData Central (public domain).",
+      "pt-BR": "Fonte: USDA FoodData Central (domínio público).",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.baseReadOnly": {
+      "en-US": "Base catalog foods can't be changed. Add it to the family to use your own measures and mark allergens.",
+      "pt-BR": "Alimentos do catálogo base não podem ser alterados. Adicione à família para usar com as suas medidas e marcar alérgenos.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.addToFamily": {
+      "en-US": "Add to the family catalog",
+      "pt-BR": "Adicionar ao catálogo da família",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.alreadyInFamily": {
+      "en-US": "Already in the family catalog",
+      "pt-BR": "Já está no catálogo da família",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.addedToFamily": {
+      "en-US": "{name} is now a family food.",
+      "pt-BR": "{name} agora é da família.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.createdBy": {
+      "en-US": "created by {member} on {date}",
+      "pt-BR": "cadastrado por {member} em {date}",
+      "parametros": [
+        "member",
+        "date"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.otherNutrientsMissing": {
+      "en-US": "Other nutrients not provided.",
+      "pt-BR": "Outros nutrientes não informados.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.allergensAndDiets": {
+      "en-US": "Allergens and diets",
+      "pt-BR": "Alérgenos e dietas",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.measures": {
+      "en-US": "Measures",
+      "pt-BR": "Medidas",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.category": {
+      "en-US": "Category",
+      "pt-BR": "Categoria",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.per100g": {
+      "en-US": "Per 100 g",
+      "pt-BR": "Por 100 g",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.perLabelServing": {
+      "en-US": "Per label serving",
+      "pt-BR": "Por porção do rótulo",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.solid": {
+      "en-US": "Solid (g)",
+      "pt-BR": "Sólido (g)",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.liquid": {
+      "en-US": "Liquid (mL)",
+      "pt-BR": "Líquido (mL)",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.otherNutrientsOptional": {
+      "en-US": "Other nutrients (optional)",
+      "pt-BR": "Outros nutrientes (opcional)",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.howToEnter": {
+      "en-US": "How to enter the values",
+      "pt-BR": "Como informar os valores",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.labelServing": {
+      "en-US": "Label serving",
+      "pt-BR": "Porção do rótulo",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.servingName": {
+      "en-US": "Serving name",
+      "pt-BR": "Nome da porção",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.storedPer100": {
+      "en-US": "The app stores it per 100 g ({kcal} kcal) and creates the measure “{measure}”.",
+      "pt-BR": "O app guarda por 100 g ({kcal} kcal) e cria a medida “{measure}”.",
+      "parametros": [
+        "kcal",
+        "measure"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.measuresOf": {
+      "en-US": "Measures of {name}. Grams are always available.",
+      "pt-BR": "Medidas do {name}. Gramas sempre existem.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.newMeasure": {
+      "en-US": "New measure",
+      "pt-BR": "Nova medida",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.equalsTo": {
+      "en-US": "Equals",
+      "pt-BR": "Equivale a",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.addMeasure": {
+      "en-US": "Add measure",
+      "pt-BR": "Adicionar medida",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.allergensHint": {
+      "en-US": "Mark what {name} contains. Restriction warnings use this list.",
+      "pt-BR": "Marque o que o {name} contém. Os avisos de restrição usam esta lista.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.containsHeading": {
+      "en-US": "Contains",
+      "pt-BR": "Contém",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.fitsDiets": {
+      "en-US": "Fits the diets",
+      "pt-BR": "Serve para as dietas",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.dietNo": {
+      "en-US": "No: contains {allergens}",
+      "pt-BR": "Não: contém {allergens}",
+      "parametros": [
+        "allergens"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "foods.deleteBody": {
+      "en-US": "It leaves the family's search. Diary entries and recipes that already use it keep their values and don't change.",
+      "pt-BR": "Ele sai da busca da família. Os registros do diário e as receitas que já o usam guardam os valores e não mudam.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.remaining": {
+      "en-US": "Remaining",
+      "pt-BR": "Restam",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.above": {
+      "en-US": "Over",
+      "pt-BR": "Acima",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.consumed": {
+      "en-US": "Eaten",
+      "pt-BR": "Consumido",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.consumedOf": {
+      "en-US": "{consumed} of {target} kcal eaten",
+      "pt-BR": "Consumido {consumed} de {target} kcal",
+      "parametros": [
+        "consumed",
+        "target"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.target": {
+      "en-US": "Target",
+      "pt-BR": "Meta",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.daySummary": {
+      "en-US": "Day summary",
+      "pt-BR": "Resumo do dia",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.adjustTarget": {
+      "en-US": "Adjust target",
+      "pt-BR": "Ajustar meta",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.recommendedRange": {
+      "en-US": "Recommended {min} to {max} kcal",
+      "pt-BR": "Recomendado {min} a {max} kcal",
+      "parametros": [
+        "min",
+        "max"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.recommendedUpTo": {
+      "en-US": "Recommended up to {max} kcal",
+      "pt-BR": "Recomendado até {max} kcal",
+      "parametros": [
+        "max"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.withinRange": {
+      "en-US": "Within range",
+      "pt-BR": "Dentro da faixa",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.belowRange": {
+      "en-US": "Below range",
+      "pt-BR": "Abaixo da faixa",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.aboveRange": {
+      "en-US": "Above range",
+      "pt-BR": "Acima da faixa",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.copyFromOtherDay": {
+      "en-US": "Copy from another day",
+      "pt-BR": "Copiar de outro dia",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.fromMenu": {
+      "en-US": "from the menu",
+      "pt-BR": "do cardápio",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.onTheMenu": {
+      "en-US": "On the menu",
+      "pt-BR": "No cardápio",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.atePlanned": {
+      "en-US": "I ate what was planned",
+      "pt-BR": "Comi o planejado",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.previousDay": {
+      "en-US": "Previous day",
+      "pt-BR": "Dia anterior",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.nextDay": {
+      "en-US": "Next day",
+      "pt-BR": "Próximo dia",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.addTo": {
+      "en-US": "Add to",
+      "pt-BR": "Adicionar em",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.now": {
+      "en-US": "Now",
+      "pt-BR": "Agora",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.exercise": {
+      "en-US": "Exercise",
+      "pt-BR": "Exercício",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.exerciseHint": {
+      "en-US": "Quick workout log, in the health area",
+      "pt-BR": "Registro rápido de treino, na área de saúde",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.calorieSplit": {
+      "en-US": "Calorie split",
+      "pt-BR": "Distribuição das calorias",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.items": {
+      "en-US": "Items",
+      "pt-BR": "Itens",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.mealNutrients": {
+      "en-US": "Meal nutrients",
+      "pt-BR": "Nutrientes da refeição",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.partialItems": {
+      "en-US": "* Partial: {count} item without this data",
+      "pt-BR": "* Parcial: {count} item sem este dado",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.partialItemsFamilyFood": {
+      "en-US": "* Partial: {count} item without this data ({name}, created by the family with calories and macros only).",
+      "pt-BR": "* Parcial: {count} item sem este dado ({name}, cadastrada pela família só com calorias e macros).",
+      "parametros": [
+        "count",
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.addToMeal": {
+      "en-US": "Add to meal",
+      "pt-BR": "Adicionar à refeição",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.copyToOtherDay": {
+      "en-US": "Copy to another day",
+      "pt-BR": "Copiar para outro dia",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.mealTotal": {
+      "en-US": "Meal total",
+      "pt-BR": "Total da refeição",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.mealOfRecommended": {
+      "en-US": "{kcal} of up to {max} recommended kcal",
+      "pt-BR": "{kcal} de até {max} kcal recomendadas",
+      "parametros": [
+        "kcal",
+        "max"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.editEntryHint": {
+      "en-US": "Change amount, measure or meal",
+      "pt-BR": "Alterar quantidade, medida ou refeição",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.viewFood": {
+      "en-US": "View the food",
+      "pt-BR": "Ver o alimento",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.remove": {
+      "en-US": "Remove",
+      "pt-BR": "Remover",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.editEntry": {
+      "en-US": "Edit entry",
+      "pt-BR": "Alterar registro",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.loggedByAt": {
+      "en-US": "logged by {member} at {time}",
+      "pt-BR": "registrado por {member} às {time}",
+      "parametros": [
+        "member",
+        "time"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.memberLogged": {
+      "en-US": "logged by {member}",
+      "pt-BR": "{member} registrou",
+      "parametros": [
+        "member"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.quantity": {
+      "en-US": "Amount",
+      "pt-BR": "Quantidade",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.itemRemoved": {
+      "en-US": "Item removed.",
+      "pt-BR": "Item removido.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.plannedLogged": {
+      "en-US": "{meal} logged: {recipe}, {portion}.",
+      "pt-BR": "{meal} registrado: {recipe}, {portion}.",
+      "parametros": [
+        "meal",
+        "recipe",
+        "portion"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.copyToTitle": {
+      "en-US": "Copy to today's {meal}",
+      "pt-BR": "Copiar para o {meal} de hoje",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.copyHint": {
+      "en-US": "Choose the source day and meal. The items are added to the ones already there.",
+      "pt-BR": "Escolha o dia e a refeição de origem. Os itens são somados aos que já existem.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.pickAnotherDate": {
+      "en-US": "Choose another date",
+      "pt-BR": "Escolher outra data",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.copiedCount": {
+      "en-US": "{count} items copied to {meal}.",
+      "pt-BR": "{count} itens copiados para o {meal}.",
+      "parametros": [
+        "count",
+        "meal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.estimated": {
+      "en-US": "Estimated",
+      "pt-BR": "Estimado",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.plannedBanner": {
+      "en-US": "Planned on the menu. Estimated intake if you follow the plan.",
+      "pt-BR": "Planejado no cardápio. Consumo estimado se seguir o planejado.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.noMenuForDay": {
+      "en-US": "There's no menu for this day yet.",
+      "pt-BR": "Ainda não há cardápio para este dia.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.viewMenu": {
+      "en-US": "View the menu",
+      "pt-BR": "Ver o cardápio",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.nutrientsToday": {
+      "en-US": "Today's nutrients",
+      "pt-BR": "Nutrientes de hoje",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.valuesFrozen": {
+      "en-US": "Each entry's values are saved when it is logged.",
+      "pt-BR": "Valores de cada registro guardados na hora de registrar.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.otherAdultBanner": {
+      "en-US": "{name}'s diary. Adults in the family see and log in each other's diaries; each entry keeps who made it.",
+      "pt-BR": "Diário da {name}. Adultos da família veem e registram no diário uns dos outros; cada registro guarda quem fez.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.dependentBanner": {
+      "en-US": "{name}'s diary. Every adult in the family is responsible for them and can log what they ate.",
+      "pt-BR": "Diário da {name}. Todo adulto da família é responsável por ela e pode registrar o que ela comeu.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.setTargetHint": {
+      "en-US": "Set a target to see how much is left.",
+      "pt-BR": "Defina uma meta para ver quanto falta.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.setTarget": {
+      "en-US": "Set target",
+      "pt-BR": "Definir meta",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.allergyNote": {
+      "en-US": "{name}: Contains {allergen}, which is one of {member}'s allergies. The warning showed when logging and didn't block it.",
+      "pt-BR": "{name}: Contém {allergen}, que está nas alergias de {member}. O aviso apareceu ao registrar e não bloqueou.",
+      "parametros": [
+        "name",
+        "allergen",
+        "member"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.allergyWarning": {
+      "en-US": "Contains {allergen}, which is one of {member}'s allergies",
+      "pt-BR": "Contém {allergen}, que está nas alergias de {member}",
+      "parametros": [
+        "allergen",
+        "member"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.offlineBanner": {
+      "en-US": "You're offline. You see the diary saved on this device; connect to log or change.",
+      "pt-BR": "Sem conexão. Você vê o diário guardado neste aparelho; para registrar ou alterar, conecte-se.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "diary.copyMealFromOtherDay": {
+      "en-US": "Copy a meal from another day",
+      "pt-BR": "Copiar refeição de outro dia",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.title": {
+      "en-US": "Nutrition target",
+      "pt-BR": "Meta nutricional",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "restrictions.title": {
+      "en-US": "Diet and allergies",
+      "pt-BR": "Dieta e alergias",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.daily": {
+      "en-US": "Daily target",
+      "pt-BR": "Meta diária",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.definedByPercentSuggested": {
+      "en-US": "Set by calories and %. Suggested on {date} from the goal “{goal}”.",
+      "pt-BR": "Definida por calorias e %. Sugerida em {date} a partir do objetivo “{goal}”.",
+      "parametros": [
+        "date",
+        "goal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.whoSees": {
+      "en-US": "Who can see",
+      "pt-BR": "Quem vê",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.whoSeesBody": {
+      "en-US": "Adults in the family see and change each other's targets. Dependents only see their own.",
+      "pt-BR": "Os adultos da família veem e alteram as metas uns dos outros. Os dependentes veem só a própria.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.change": {
+      "en-US": "Change the target",
+      "pt-BR": "Alterar a meta",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.calculateSuggested": {
+      "en-US": "Calculate a suggested target",
+      "pt-BR": "Calcular uma meta sugerida",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.history": {
+      "en-US": "Change history",
+      "pt-BR": "Histórico de alterações",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.remove": {
+      "en-US": "Remove the target",
+      "pt-BR": "Remover a meta",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.emptyTitle": {
+      "en-US": "You don't have a target yet",
+      "pt-BR": "Você ainda não tem meta",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.emptyBody": {
+      "en-US": "With a target, the diary shows how much is left and the menu calculates your servings.",
+      "pt-BR": "Com uma meta, o diário mostra quanto falta e o cardápio calcula as suas porções.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.setInGrams": {
+      "en-US": "Set in grams",
+      "pt-BR": "Definir em gramas",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.calculateSuggestion": {
+      "en-US": "Calculate a suggestion",
+      "pt-BR": "Calcular uma sugestão",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.editTitle": {
+      "en-US": "Change target",
+      "pt-BR": "Alterar meta",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.modeGrams": {
+      "en-US": "Grams",
+      "pt-BR": "Gramas",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.modePercent": {
+      "en-US": "Calories and %",
+      "pt-BR": "Calorias e %",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.totalKcal": {
+      "en-US": "Total: {kcal} kcal (4 kcal per g of carbs and protein, 9 of fat).",
+      "pt-BR": "Total: {kcal} kcal (4 kcal por g de carboidrato e proteína, 9 de gordura).",
+      "parametros": [
+        "kcal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.howToSet": {
+      "en-US": "How to set",
+      "pt-BR": "Como definir",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.kcalPerDayField": {
+      "en-US": "Calories per day",
+      "pt-BR": "Calorias por dia",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.sum100": {
+      "en-US": "Adds up to 100%. In grams: {carbs} g · {protein} g · {fat} g.",
+      "pt-BR": "Soma 100%. Em gramas: {carbs} g · {protein} g · {fat} g.",
+      "parametros": [
+        "carbs",
+        "protein",
+        "fat"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.restoreSplit": {
+      "en-US": "Restore the goal's split ({split})",
+      "pt-BR": "Restaurar a distribuição do objetivo ({split})",
+      "parametros": [
+        "split"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.calculateTitle": {
+      "en-US": "Calculate target",
+      "pt-BR": "Calcular meta",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.suggestionIntro": {
+      "en-US": "The suggestion uses your weight goal from the health area and what's in your profile. It's a starting point, not professional advice.",
+      "pt-BR": "A sugestão usa o seu objetivo de peso da área de saúde e o que estiver no perfil. Ela é um ponto de partida, não uma orientação profissional.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.goal": {
+      "en-US": "Goal",
+      "pt-BR": "Objetivo",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.pacePerWeek": {
+      "en-US": "Pace per week",
+      "pt-BR": "Ritmo por semana",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.paceOfWeight": {
+      "en-US": "{percent}% of body weight",
+      "pt-BR": "{percent}% do peso",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.recommendedPace": {
+      "en-US": "{percent}% of body weight per week is the recommended pace.",
+      "pt-BR": "{percent}% do peso por semana é o ritmo recomendado.",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.restingEnergy": {
+      "en-US": "Resting energy",
+      "pt-BR": "Gasto em repouso",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.fromProfile": {
+      "en-US": "Calculate from profile",
+      "pt-BR": "Calcular pelo perfil",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.fromProfileHint": {
+      "en-US": "Weight, height, age and sex from the health profile.",
+      "pt-BR": "Peso, altura, idade e sexo do perfil de saúde.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.enterResting": {
+      "en-US": "Enter my resting energy",
+      "pt-BR": "Informar meu gasto em repouso",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.enterRestingHint": {
+      "en-US": "For example, from a test or a professional.",
+      "pt-BR": "Por exemplo, de um exame ou de um profissional.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.activityLevel": {
+      "en-US": "Activity level",
+      "pt-BR": "Nível de atividade",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.estimate": {
+      "en-US": "Estimated energy use {total} kcal a day ({resting} at rest × {factor}, {level}), minus {deficit} kcal for the pace ({pace}% of {weight} kg = {kgPerWeek} kg a week)",
+      "pt-BR": "Gasto estimado {total} kcal por dia ({resting} em repouso × {factor}, {level}), menos {deficit} kcal pelo ritmo ({pace}% de {weight} kg = {kgPerWeek} kg por semana)",
+      "parametros": [
+        "total",
+        "resting",
+        "factor",
+        "level",
+        "deficit",
+        "pace",
+        "weight",
+        "kgPerWeek"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.suggested": {
+      "en-US": "Suggested target",
+      "pt-BR": "Meta sugerida",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.kcalPerDay": {
+      "en-US": "kcal a day",
+      "pt-BR": "kcal por dia",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.useThis": {
+      "en-US": "Use this target",
+      "pt-BR": "Usar esta meta",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.staleBanner": {
+      "en-US": "Your suggested target used your weight from {date} ({oldWeight} kg). Today's record is {newWeight} kg. Recalculate?",
+      "pt-BR": "Sua meta sugerida usou o peso de {date} ({oldWeight} kg). Hoje o registro é {newWeight} kg. Quer recalcular?",
+      "parametros": [
+        "date",
+        "oldWeight",
+        "newWeight"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.recalculate": {
+      "en-US": "Recalculate",
+      "pt-BR": "Recalcular",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.keep": {
+      "en-US": "Keep",
+      "pt-BR": "Manter",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.dependentBanner": {
+      "en-US": "{name}'s target. Every adult in the family is responsible for them. My Family Pal doesn't replace the guidance of a pediatrician or dietitian.",
+      "pt-BR": "Meta da {name}. Todo adulto da família é responsável por ela. O My Family Pal não substitui a orientação de um pediatra ou nutricionista.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.dependentNoSuggestion": {
+      "en-US": "For dependents the app doesn't calculate a suggestion: the target is whatever an adult in the family sets.",
+      "pt-BR": "Para dependentes o app não calcula sugestão: a meta é a que um adulto da família definir.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.otherAdultBanner": {
+      "en-US": "{name}'s target. Adults in the family can change each other's targets; {name} sees who changed it.",
+      "pt-BR": "Meta da {name}. Adultos da família podem alterar as metas uns dos outros; a {name} vê quem alterou.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.changeOf": {
+      "en-US": "Change {name}'s target",
+      "pt-BR": "Alterar a meta da {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.historyTitle": {
+      "en-US": "Target history",
+      "pt-BR": "Histórico da meta",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.suggestedByGoal": {
+      "en-US": "suggested from the goal",
+      "pt-BR": "sugerida pelo objetivo",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.created": {
+      "en-US": "Target created: {carbs} g C · {protein} g P · {fat} g F",
+      "pt-BR": "Meta criada: {carbs} g C · {protein} g P · {fat} g G",
+      "parametros": [
+        "carbs",
+        "protein",
+        "fat"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.removeTitle": {
+      "en-US": "Remove your target?",
+      "pt-BR": "Remover a sua meta?",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.removeBody": {
+      "en-US": "The diary will show only what you ate, and the menu uses 1 serving for you. The history is kept.",
+      "pt-BR": "O diário passa a mostrar só o consumido, e o cardápio usa 1 porção para você. O histórico continua guardado.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.sumNot100": {
+      "en-US": "Adjust to add up to 100%",
+      "pt-BR": "Ajuste para somar 100%",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "restrictions.diet": {
+      "en-US": "Diet",
+      "pt-BR": "Dieta",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "restrictions.noDiet": {
+      "en-US": "No specific diet",
+      "pt-BR": "Sem dieta específica",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "restrictions.change": {
+      "en-US": "Change",
+      "pt-BR": "Alterar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "restrictions.allergiesAndIntolerances": {
+      "en-US": "Allergies and intolerances",
+      "pt-BR": "Alergias e intolerâncias",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "restrictions.explain": {
+      "en-US": "The menu avoids what doesn't fit your restrictions, and the diary, recipes and foods show a warning. The warning doesn't stop you from logging.",
+      "pt-BR": "O cardápio evita o que não combina com as suas restrições, e o diário, as receitas e os alimentos mostram um aviso. O aviso não impede registrar.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "restrictions.vegetarianHint": {
+      "en-US": "No meat or fish.",
+      "pt-BR": "Sem carnes e peixes.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "restrictions.veganHint": {
+      "en-US": "No food of animal origin.",
+      "pt-BR": "Sem nenhum alimento de origem animal.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "restrictions.pescatarianHint": {
+      "en-US": "No meat; fish and seafood are fine.",
+      "pt-BR": "Sem carnes; peixes e frutos do mar sim.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "restrictions.allergies": {
+      "en-US": "Allergies",
+      "pt-BR": "Alergias",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "restrictions.intolerances": {
+      "en-US": "Intolerances",
+      "pt-BR": "Intolerâncias",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "restrictions.saved": {
+      "en-US": "Restrictions saved. The next menu already takes them into account.",
+      "pt-BR": "Restrições salvas. O próximo cardápio já considera.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "restrictions.dependentBanner": {
+      "en-US": "{name}'s restrictions. Every adult in the family is responsible for them and can change them.",
+      "pt-BR": "Restrições da {name}. Todo adulto da família é responsável por ela e pode alterar.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "recipes.searchPlaceholder": {
+      "en-US": "Search recipe",
+      "pt-BR": "Buscar receita",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.all": {
+      "en-US": "All",
+      "pt-BR": "Todas",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.lunchAndDinner": {
+      "en-US": "Lunch and dinner",
+      "pt-BR": "Almoço e jantar",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.snacks": {
+      "en-US": "Snacks",
+      "pt-BR": "Lanches",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.favorites": {
+      "en-US": "Favorites",
+      "pt-BR": "Favoritas",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.servingsCount": {
+      "en-US": "{count} servings",
+      "pt-BR": "{count} porções",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.emptyBody": {
+      "en-US": "The family's recipes go into the menu and the diary with values calculated from the ingredients.",
+      "pt-BR": "As receitas da família entram no cardápio e no diário com os valores calculados dos ingredientes.",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.yieldsShort": {
+      "en-US": "makes {count}",
+      "pt-BR": "rende {count}",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.ingredients": {
+      "en-US": "Ingredients",
+      "pt-BR": "Ingredientes",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.instructions": {
+      "en-US": "Instructions",
+      "pt-BR": "Modo de preparo",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.nutrientsPerServing": {
+      "en-US": "Nutrients per serving",
+      "pt-BR": "Nutrientes por porção",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.partialIngredients": {
+      "en-US": "* Partial: {count} ingredient without this data ({names})",
+      "pt-BR": "* Parcial: {count} ingrediente sem este dado ({names})",
+      "parametros": [
+        "count",
+        "names"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.logToDiary": {
+      "en-US": "Log to diary",
+      "pt-BR": "Registrar no diário",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.markFavorite": {
+      "en-US": "Mark as favorite",
+      "pt-BR": "Marcar como favorita",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.mealsQuestion": {
+      "en-US": "Which meals it fits",
+      "pt-BR": "Em que refeições ela entra",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.mealsHint": {
+      "en-US": "Pick at least one. The menu only places it in those meals.",
+      "pt-BR": "Marque ao menos uma. O cardápio só a coloca nessas refeições.",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.yieldField": {
+      "en-US": "Makes (servings)",
+      "pt-BR": "Rende (porções)",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.prepTime": {
+      "en-US": "Prep time",
+      "pt-BR": "Tempo de preparo",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.addIngredient": {
+      "en-US": "Add ingredient",
+      "pt-BR": "Adicionar ingrediente",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.calculated": {
+      "en-US": "calculated from the ingredients",
+      "pt-BR": "calculado dos ingredientes",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.instructionsPlaceholder": {
+      "en-US": "Sauté the onion…",
+      "pt-BR": "Doure a cebola…",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.save": {
+      "en-US": "Save recipe",
+      "pt-BR": "Salvar receita",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.ingredient": {
+      "en-US": "Ingredient",
+      "pt-BR": "Ingrediente",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.editTitle": {
+      "en-US": "Edit recipe",
+      "pt-BR": "Editar receita",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.deleteBody": {
+      "en-US": "This recipe is on the menu for {range}. Menus already planned don't change, and diary entries keep their values.",
+      "pt-BR": "Esta receita está no cardápio de {range}. Os cardápios já planejados não mudam, e os registros do diário guardam os valores.",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.deleted": {
+      "en-US": "Recipe deleted.",
+      "pt-BR": "Receita excluída.",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "recipes.addOneIngredient": {
+      "en-US": "Add at least one ingredient.",
+      "pt-BR": "Adicione ao menos um ingrediente.",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "menu.thisWeek": {
+      "en-US": "This week",
+      "pt-BR": "Esta semana",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.pastWeek": {
+      "en-US": "Last week",
+      "pt-BR": "Semana passada",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.statusApproved": {
+      "en-US": "Approved",
+      "pt-BR": "Aprovado",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.statusDraft": {
+      "en-US": "Draft",
+      "pt-BR": "Rascunho",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.coverageToday": {
+      "en-US": "Target coverage today",
+      "pt-BR": "Cobertura das metas hoje",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.coveragePercent": {
+      "en-US": "{percent}% of target",
+      "pt-BR": "{percent}% da meta",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.memberCoverage": {
+      "en-US": "{name}: {percent}% of target",
+      "pt-BR": "{name}: {percent}% da meta",
+      "parametros": [
+        "name",
+        "percent"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.noTarget": {
+      "en-US": "no target",
+      "pt-BR": "sem meta",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.noTargetNote": {
+      "en-US": "{name}: no target, no coverage. Every adult sees the coverage of all members.",
+      "pt-BR": "{name}: sem meta, sem cobertura. Cada adulto vê a cobertura de todos os membros.",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.previousWeek": {
+      "en-US": "Previous week",
+      "pt-BR": "Semana anterior",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.nextWeek": {
+      "en-US": "Next week",
+      "pt-BR": "Próxima semana",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.day": {
+      "en-US": "Day",
+      "pt-BR": "Dia",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.adjustNamed": {
+      "en-US": "Adjust {name}",
+      "pt-BR": "Ajustar {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.emptyTitle": {
+      "en-US": "There's no menu for this week yet",
+      "pt-BR": "Ainda não há cardápio para esta semana",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.emptyBody": {
+      "en-US": "Generate a menu from the family's recipes, everyone's targets and restrictions, or repeat a previous week.",
+      "pt-BR": "Gere um cardápio com as receitas da família, as metas de cada um e as restrições, ou repita uma semana anterior.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.generate": {
+      "en-US": "Generate menu",
+      "pt-BR": "Gerar cardápio",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.repeatWeek": {
+      "en-US": "Repeat a week",
+      "pt-BR": "Repetir uma semana",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.generateBody": {
+      "en-US": "Uses the family's recipes, and everyone's targets and restrictions ({restrictions}).",
+      "pt-BR": "Usa as receitas da família, as metas e as restrições de cada um ({restrictions}).",
+      "parametros": [
+        "restrictions"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.includeLateSnack": {
+      "en-US": "Include the late-night snack",
+      "pt-BR": "Incluir o lanche da noite",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.replaceDraft": {
+      "en-US": "Replace the current draft",
+      "pt-BR": "Substituir o rascunho atual",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.replaceDraftHint": {
+      "en-US": "The current draft is discarded.",
+      "pt-BR": "O rascunho de agora é descartado.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.generateAction": {
+      "en-US": "Generate",
+      "pt-BR": "Gerar",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.generatingTitle": {
+      "en-US": "Generating the menu",
+      "pt-BR": "Gerando o cardápio",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.generatingBody": {
+      "en-US": "Combining {recipes} recipes for {people} people, {days} days and {meals} meals, {restrictions}.",
+      "pt-BR": "Combinando {recipes} receitas para {people} pessoas, {days} dias e {meals} refeições, {restrictions}.",
+      "parametros": [
+        "recipes",
+        "people",
+        "days",
+        "meals",
+        "restrictions"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.generating": {
+      "en-US": "Generating",
+      "pt-BR": "Gerando",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.draftBanner": {
+      "en-US": "Draft. Adjust anything you want and approve it so the family sees it as the week's menu.",
+      "pt-BR": "Rascunho. Ajuste o que quiser e aprove para a família ver como cardápio da semana.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.approve": {
+      "en-US": "Approve",
+      "pt-BR": "Aprovar",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.proteinNotMetTitle": {
+      "en-US": "{name}'s protein target not met",
+      "pt-BR": "Meta de proteína de {name} não atendida",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.fewCompatibleRecipes": {
+      "en-US": "Few recipes fit the family's restrictions",
+      "pt-BR": "Poucas receitas compatíveis com as restrições da família",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.viewRecipes": {
+      "en-US": "View recipes",
+      "pt-BR": "Ver receitas",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.viewTargetOf": {
+      "en-US": "View {name}'s target",
+      "pt-BR": "Ver meta da {name}",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.approveTitle": {
+      "en-US": "Approve the menu for {range}?",
+      "pt-BR": "Aprovar o cardápio de {range}?",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.approveBody": {
+      "en-US": "The family will see this menu. After approval you can still adjust it: it stays approved and the change is recorded.",
+      "pt-BR": "A família passa a ver este cardápio. Depois de aprovado, você ainda pode ajustar: ele continua aprovado e a mudança fica registrada.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.approved": {
+      "en-US": "Menu for {range} approved.",
+      "pt-BR": "Cardápio de {range} aprovado.",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.adjustMeal": {
+      "en-US": "Adjust meal",
+      "pt-BR": "Ajustar refeição",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.servings": {
+      "en-US": "Servings",
+      "pt-BR": "Porções",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.servingsHint": {
+      "en-US": "Calculated from each person's target. Changing them here recalculates the day's coverage.",
+      "pt-BR": "Calculadas pela meta de cada um. Mudar aqui recalcula a cobertura do dia.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.swapRecipe": {
+      "en-US": "Swap the recipe",
+      "pt-BR": "Trocar a receita",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.repeatOtherDays": {
+      "en-US": "Repeat on other days",
+      "pt-BR": "Repetir em outros dias",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.leaveEmpty": {
+      "en-US": "Leave the meal empty",
+      "pt-BR": "Deixar a refeição vazia",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.repeatMealIn": {
+      "en-US": "Repeat {day}'s {meal} on",
+      "pt-BR": "Repetir o {meal} de {day} em",
+      "parametros": [
+        "meal",
+        "day"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.repeatInDays": {
+      "en-US": "Repeat on {count} day",
+      "pt-BR": "Repetir em {count} dia",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.repeatWhichWeek": {
+      "en-US": "Repeat which week?",
+      "pt-BR": "Repetir qual semana?",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.mealsCount": {
+      "en-US": "{count} meals",
+      "pt-BR": "{count} refeições",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.pastWeekBanner": {
+      "en-US": "Last week. View only: to use it again, repeat the week.",
+      "pt-BR": "Semana passada. Só consulta: para usar de novo, repita a semana.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.repeatThisWeek": {
+      "en-US": "Repeat this week",
+      "pt-BR": "Repetir esta semana",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.serving": {
+      "en-US": "serving",
+      "pt-BR": "porção",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "nutrition.servings": {
+      "en-US": "servings",
+      "pt-BR": "porções",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods",
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "diary.planned": {
+      "en-US": "Planned",
+      "pt-BR": "Planejado",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.adjust": {
+      "en-US": "Adjust",
+      "pt-BR": "Ajustar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "recipes.pickOneMeal": {
+      "en-US": "Pick at least one meal",
+      "pt-BR": "Marque ao menos uma refeição",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "menu.proteinCoverage": {
+      "en-US": "Prot. {percent}%",
+      "pt-BR": "Prot. {percent}%",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.carbsCoverage": {
+      "en-US": "Carbs {percent}%",
+      "pt-BR": "Carb. {percent}%",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.fatCoverage": {
+      "en-US": "Fat {percent}%",
+      "pt-BR": "Gord. {percent}%",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
       ]
     }
   }
