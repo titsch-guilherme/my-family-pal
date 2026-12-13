@@ -11,7 +11,7 @@ Gerado por `auditoria_dev.py auditar 03-saude-e-exercicios` (não edite à mão)
 
 | Data | Commit | RFs completos | Cenários ok | Capturas | Relatório |
 |---|---|---|---|---|---|
-| 2026-12-13 | `ce7868b7` | 47/47 | 157/157 | 988 | [2026-12-13-auditoria-dev.html](2026-12-13-auditoria-dev.html) |
+| 2026-12-13 | `0e6043d4` | 47/47 | 157/157 | 988 | [2026-12-13-auditoria-dev.html](2026-12-13-auditoria-dev.html) |
 | 2026-12-12 | `23ebc0cd` | 1/47 | 1/157 | 306 | [2026-12-12-auditoria-dev.html](2026-12-12-auditoria-dev.html) |
 
 Arquivos: `config.json` (suítes de teste), `roteiro-de-captura.json` (o que capturar), `capturas.json` (manifesto do que foi capturado), `historico.json`. Mídias e XML de testes ficam em `_local/` (fora do git; ADR-0043).
