@@ -128,15 +128,16 @@ private struct CameraView: UIViewRepresentable {
                     self.onLowLight(isDark)
                 }
             }
-            let session = self.session
-            Task.detached { session.startRunning() }
+            // AVCaptureSession starts and stops off the main thread (it blocks); it is not Sendable, hence the unsafe capture.
+            nonisolated(unsafe) let session = self.session
+            DispatchQueue.global(qos: .userInitiated).async { session.startRunning() }
         }
 
         func stop() {
             isoObservation = nil
             setTorch(false)
-            let session = self.session
-            Task.detached { session.stopRunning() }
+            nonisolated(unsafe) let session = self.session
+            DispatchQueue.global(qos: .userInitiated).async { session.stopRunning() }
         }
 
         func setTorch(_ on: Bool) {

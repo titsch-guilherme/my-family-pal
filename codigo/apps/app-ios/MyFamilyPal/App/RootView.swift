@@ -154,6 +154,19 @@ struct RootView: View {
                     .id(router.section(of: .health))
                     .toolbar(.hidden, for: .navigationBar)
             }
+        case .nutrition where [.diary, .foods].contains(router.section(of: .nutrition)):
+            // Diário e Alimentos desenham a própria TopBar com o seletor de seção abaixo dela (prototype Diario, Alimentos).
+            NavigationStack {
+                Group {
+                    if router.section(of: .nutrition) == .diary {
+                        dependencies.foods.makeDiaryView(sectionNav: AnyView(nutritionSections), navigator: router, onDepthChange: { router.foodsDeep = $0 })
+                    } else {
+                        dependencies.foods.makeRootView(sectionNav: AnyView(nutritionSections), onDepthChange: { router.foodsDeep = $0 })
+                    }
+                }
+                .id(router.section(of: .nutrition))
+                .toolbar(.hidden, for: .navigationBar)
+            }
         case .nutrition, .health:
             NavigationStack {
                 rootScreen(title: label(d)) {
@@ -176,6 +189,12 @@ struct RootView: View {
             // Telas do módulo 01: a TopBar própria em cada uma fica com a implementação do módulo no iOS.
             dependencies.family.makeStack(path: $router.familyPath, navigator: router)
         }
+    }
+
+    private var nutritionSections: some View {
+        MfpSectionNav(label: AppText.navigationNutritionSections,
+                      sections: Destination.nutrition.sections.map { (sectionLabel($0), $0 == router.section(of: .nutrition)) },
+                      onSelect: { router.go(to: Destination.nutrition.sections[$0]) })
     }
 
     private var healthSections: some View {

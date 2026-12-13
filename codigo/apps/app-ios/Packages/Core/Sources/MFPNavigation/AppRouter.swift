@@ -67,6 +67,8 @@ public final class AppRouter: Navigator {
     public var workoutsDeep = false
     /// Objetivos ou Medidas fora da tela raiz (progresso, formulário, avaliação).
     public var goalsDeep = false
+    /// Diário ou Alimentos fora da tela raiz (adicionar alimento, detalhe, meta, restrições).
+    public var foodsDeep = false
 
     /// Tela raiz do destino atual (a barra aparece só nela, RN-APP-NAV-006).
     public var atRoot: Bool {
@@ -74,6 +76,7 @@ public final class AppRouter: Navigator {
         case .family: familyPath.isEmpty
         case .health: !(workoutsDeep && section(of: .health) == .workouts)
             && !(goalsDeep && [.goals, .measurements].contains(section(of: .health)))
+        case .nutrition: !(foodsDeep && [.diary, .foods].contains(section(of: .nutrition)))
         default: true
         }
     }

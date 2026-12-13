@@ -64,6 +64,8 @@ public enum FoodsScreen: Hashable, Sendable {
     case targetsCalculate
     case targetsHistory
     case restrictions
+    case restrictionsDiet
+    case restrictionsAllergies
 }
 
 /// What the food screens share: the change counter (a screen under the one that changed reloads), the message the next

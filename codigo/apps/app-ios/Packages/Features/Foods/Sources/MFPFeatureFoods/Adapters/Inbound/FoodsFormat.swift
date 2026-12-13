@@ -25,6 +25,9 @@ enum Fmt {
     static func categoryName(_ id: String?) -> String { NutritionNames.categories.nameOf(id, pt) }
     static func allergenName(_ id: String) -> String { NutritionNames.allergens.nameOf(id, pt) }
     static func dietName(_ id: String) -> String { NutritionNames.diets.nameOf(id, pt) }
+    static func restrictionName(_ id: String) -> String {
+        NutritionNames.restrictions.first { $0.id == id }.map { pt ? $0.ptBR : $0.enUS } ?? id
+    }
     static func measureKindName(_ id: String) -> String { NutritionNames.measureKinds.nameOf(id, pt) }
     static func nutrientName(_ id: String) -> String { NutritionNames.nutrients.first { $0.id == id }?.name(pt) ?? id }
     static func nutrientUnit(_ id: String) -> String { NutritionNames.nutrients.first { $0.id == id }?.unit ?? "g" }
