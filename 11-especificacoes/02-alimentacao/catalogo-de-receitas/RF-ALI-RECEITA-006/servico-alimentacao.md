@@ -7,7 +7,7 @@ rf: RF-ALI-RECEITA-006
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: eb4575a3098fd018
+base: f016727575a95c86
 atualizado: 2026-12-13
 ---
 
@@ -83,7 +83,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem digitação manual` | `0a11ba7a63cfe945` |
 | RN | `RN-ALI-RECEITA-004` | `519c1f25cb3ddd88` |
 | RN | `RN-ALI-RECEITA-005` | `85c05d7c9268bee6` |
-| Contrato | `codigo/contratos/nutrition/queries/GetRecipe.v1.json` | `49999e8f89ed8a9d` |
+| Contrato | `codigo/contratos/nutrition/queries/GetRecipe.v1.json` | `978db00129584017` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -101,3 +101,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (5ba6ab8a→aa598623) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (aa598623→49999e8f) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (49999e8f→978db001) |

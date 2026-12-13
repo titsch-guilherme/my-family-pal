@@ -127,4 +127,5 @@ enum T {
     static var recipesNewRecipeTitle: String { pick("Nova receita", "New recipe") }
     static var recipesPartialNote: String { pick("* Parcial: algum ingrediente não informa este dado.", "* Partial: some ingredient does not inform this value.") }
     static var recipesMealGroup: String { pick("Refeição", "Meal") }
+    static func recipesInMenuEditNote(_ range: String) -> String { pick("Esta receita está no cardápio de \(range). Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.", "This recipe is on the menu for \(range). That menu keeps the values from when it was added; generate it again to use the new version.") }
 }

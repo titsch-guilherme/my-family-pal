@@ -67,6 +67,8 @@ export interface RecipeDetail {
   readonly allergens?: readonly string[];
   readonly notForDiets?: readonly string[];
   readonly createdBy?: string;
+  /** Mondays of the weeks not over yet whose menu uses the recipe (RF-ALI-RECEITA-004 C02, -005 C02). */
+  readonly menuWeeks?: readonly string[];
 }
 
 export interface IngredientInput {

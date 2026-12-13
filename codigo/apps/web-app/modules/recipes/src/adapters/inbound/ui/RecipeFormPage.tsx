@@ -23,7 +23,7 @@ import {
   type RecipeIngredient,
 } from '../../../domain/recipe.ts';
 import { commandErrorText } from './error-text.ts';
-import { groupName, ingredientMeasures, ingredientMeta, kcal, measureOption, num } from './format.ts';
+import { groupName, ingredientMeasures, ingredientMeta, kcal, measureOption, num, weeksText } from './format.ts';
 import { PlusIcon, SearchIcon } from './icons.tsx';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { clearDraft, loadDraft, saveDraft } from './recipe-draft.ts';
@@ -70,10 +70,10 @@ export function RecipeFormPage() {
     );
   }
   const initial = loadDraft(draftId) ?? (recipe.data ? formOf(recipe.data) : EMPTY_FORM);
-  return <RecipeFormScreen key={draftId} draftId={draftId} recipeId={recipeId} initial={initial} back={back} title={title} />;
+  return <RecipeFormScreen key={draftId} draftId={draftId} recipeId={recipeId} initial={initial} back={back} title={title} menuWeeks={recipe.data?.menuWeeks ?? []} />;
 }
 
-function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: string | undefined; readonly initial: RecipeForm; readonly back: string; readonly title: string }) {
+function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: string | undefined; readonly initial: RecipeForm; readonly back: string; readonly title: string; readonly menuWeeks: readonly string[] }) {
   const { draftId, recipeId, back, title } = props;
   const navigate = useNavigate();
   const gateway = useRecipesGateway();
@@ -162,6 +162,8 @@ function RecipeFormScreen(props: { readonly draftId: string; readonly recipeId: 
       }
     >
       {error ? <Banner tone="danger" role="alert">{error}</Banner> : null}
+      {/* RF-ALI-RECEITA-004 C02 (RN-ALI-RECEITA-006): the menus that use it keep the values; generating again uses the new version. */}
+      {props.menuWeeks.length > 0 ? <Banner tone="info">{t.recipes.inMenuEditNote(weeksText(props.menuWeeks))}</Banner> : null}
       <Field label={t.nutrition.name} value={form.name} maxLength={80} error={shown('name')} onChange={(e) => change({ name: e.target.value })} />
       <fieldset className="mfp-nutri-checks" aria-describedby={mealsHelpId} aria-invalid={shown('meals') ? true : undefined}>
         <legend className="mfp-field__label">{t.recipes.mealsQuestion}</legend>

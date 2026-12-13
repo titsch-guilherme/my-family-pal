@@ -9,7 +9,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { useRecipesGateway } from '../../../di/recipes-dependencies.tsx';
 import { ingredientPerServing, restrictionConflicts, type RecipeIngredient } from '../../../domain/recipe.ts';
 import { commandErrorText } from './error-text.ts';
-import { allergenName, ingredientMeta, kcal, lower, mealsText, num, prepText, restrictionName } from './format.ts';
+import { allergenName, ingredientMeta, kcal, lower, mealsText, num, prepText, restrictionName, weeksText } from './format.ts';
 import { DiaryIcon, EditIcon, HeartIcon, MoreIcon, TrashIcon } from './icons.tsx';
 import { Loading, RecipeBar } from './RecipeBar.tsx';
 import { factsRows, SplitOf } from './recipe-view.tsx';
@@ -130,7 +130,7 @@ export function RecipeDetailPage() {
             danger
             dismissible={!action.busy}
             title={t.nutrition.deleteNamed(r.name)}
-            body={t.recipes.deleteBodyPlain}
+            body={r.menuWeeks?.length ? t.recipes.deleteBody(weeksText(r.menuWeeks)) : t.recipes.deleteBodyPlain}
             onClose={() => setDeleteOpen(false)}
             actions={
               <>

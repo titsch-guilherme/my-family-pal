@@ -72,6 +72,7 @@ export const PT_BR = {
     newRecipeTitle: 'Nova receita',
     partialNote: '* Parcial: algum ingrediente não informa este dado.',
     mealGroup: 'Refeição',
+    inMenuEditNote: (range: string) => `Esta receita está no cardápio de ${range}. Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.`,
   },
   nutrition: {
     breakfast: 'Café da manhã',
@@ -137,6 +138,10 @@ export const PT_BR = {
   },
   diary: {
     remove: 'Remover',
+  },
+  menu: {
+    rangeShortSameMonth: (start: string, end: string, month: string) => `${start} a ${end} ${month}`,
+    rangeShortTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${start} ${startMonth} a ${end} ${endMonth}`,
   },
 };
 
@@ -213,6 +218,7 @@ export const EN_US: Texts = {
     newRecipeTitle: 'New recipe',
     partialNote: '* Partial: some ingredient does not inform this value.',
     mealGroup: 'Meal',
+    inMenuEditNote: (range: string) => `This recipe is on the menu for ${range}. That menu keeps the values from when it was added; generate it again to use the new version.`,
   },
   nutrition: {
     breakfast: 'Breakfast',
@@ -278,5 +284,9 @@ export const EN_US: Texts = {
   },
   diary: {
     remove: 'Remove',
+  },
+  menu: {
+    rangeShortSameMonth: (start: string, end: string, month: string) => `${month} ${start} to ${end}`,
+    rangeShortTwoMonths: (start: string, startMonth: string, end: string, endMonth: string) => `${startMonth} ${start} to ${endMonth} ${end}`,
   },
 };

@@ -74,3 +74,15 @@ export function ingredientMeasures(food: { readonly state: 'solid' | 'liquid'; r
   const base = universal.filter((m) => m.measureId === 'gram' || m.measureId === 'milliliter');
   return [...base, ...food.measures, ...universal.filter((m) => !base.includes(m))];
 }
+
+const addDays = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+const shortMonth = (date: string) => new Intl.DateTimeFormat(lang(), { month: 'short', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`)).replace('.', '');
+/** "7 a 13 dez", or "30 nov a 6 dez"; several weeks joined as a list ("7 a 13 dez e 14 a 20 dez"). */
+export function weeksText(weekStarts: readonly string[]): string {
+  const one = (start: string) => {
+    const end = addDays(start, 6);
+    const d = (x: string) => String(Number(x.slice(8)));
+    return start.slice(5, 7) === end.slice(5, 7) ? t.menu.rangeShortSameMonth(d(start), d(end), shortMonth(end)) : t.menu.rangeShortTwoMonths(d(start), shortMonth(start), d(end), shortMonth(end));
+  };
+  return new Intl.ListFormat(lang(), { type: 'conjunction' }).format(weekStarts.map(one));
+}

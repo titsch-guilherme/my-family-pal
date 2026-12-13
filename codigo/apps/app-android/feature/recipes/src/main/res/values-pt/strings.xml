@@ -131,4 +131,5 @@
     <string name="recipes_new_recipe_title">Nova receita</string>
     <string name="recipes_partial_note">* Parcial: algum ingrediente não informa este dado.</string>
     <string name="recipes_meal_group">Refeição</string>
+    <string name="recipes_in_menu_edit_note">Esta receita está no cardápio de %1$s. Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.</string>
 </resources>

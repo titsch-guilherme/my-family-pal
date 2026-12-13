@@ -53,7 +53,7 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
   return {
     config,
     views,
-    handlers: { ...createQueryHandlers(views, baseCatalog), ...createMemberQueries(views, baseCatalog, clock), ...createRecipeQueries(views), ...createMenuQueries(views) },
+    handlers: { ...createQueryHandlers(views, baseCatalog), ...createMemberQueries(views, baseCatalog, clock), ...createRecipeQueries(views, clock), ...createMenuQueries(views) },
     project: createProjector(source, views),
   };
 };

@@ -303,6 +303,15 @@
           "minLength": 1,
           "maxLength": 64,
           "description": "Membro que cadastrou (ULID)."
+        },
+        "menuWeeks": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "date"
+          },
+          "maxItems": 60,
+          "description": "Segundas-feiras das semanas ainda não encerradas cujo cardápio usa a receita (RF-ALI-RECEITA-004 C02 e RF-ALI-RECEITA-005 C02; DEC-105). Vazio quando não está em nenhum cardápio."
         }
       },
       "required": [

@@ -10743,7 +10743,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:recipes"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -10759,7 +10760,8 @@
       "destinos": [
         "android:menu",
         "ios:menu",
-        "web:menu"
+        "web:menu",
+        "web:recipes"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -11326,6 +11328,19 @@
         "web:menu"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "recipes.inMenuEditNote": {
+      "en-US": "This recipe is on the menu for {range}. That menu keeps the values from when it was added; generate it again to use the new version.",
+      "pt-BR": "Esta receita está no cardápio de {range}. Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ],
+      "nota": "Receitas da família (módulo 02), RF-ALI-RECEITA-004 C02 e RN-ALI-RECEITA-006 (DEC-105)."
     }
   }
 }
