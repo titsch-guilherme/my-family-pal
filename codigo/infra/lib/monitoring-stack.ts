@@ -43,8 +43,9 @@ export class MonitoringStack extends Stack {
     const search = (expression: string, label: string) => new cloudwatch.MathExpression({ expression, period, label });
     const lambdaSearch = (metric: string, stat: string) =>
       search(`SEARCH('{AWS/Lambda,FunctionName} MetricName="${metric}" FunctionName="${prefix}-"', '${stat}', 300)`, metric);
-    const emf = (service: string, metric: string, stat = 'Sum') =>
-      search(`SEARCH('{MyFamilyPal/${service},service,env,operation} MetricName="${metric}" env="${config.name}"', '${stat}', 300)`, metric);
+    // A SEARCH schema matches only metrics with exactly these dimensions: `CommandRejected` also carries `reason`.
+    const emf = (service: string, metric: string, dimensions = 'service,env,operation', stat = 'Sum') =>
+      search(`SEARCH('{MyFamilyPal/${service},${dimensions}} MetricName="${metric}" env="${config.name}"', '${stat}', 300)`, metric);
 
     new cloudwatch.Dashboard(this, 'Overview', {
       dashboardName: `${prefix}-visao-geral`,
@@ -63,7 +64,7 @@ export class MonitoringStack extends Stack {
           (service) =>
             new cloudwatch.GraphWidget({
               title: `${service}: commands`,
-              left: [emf(service, 'CommandAccepted'), emf(service, 'CommandRejected'), emf(service, 'CommandFailed')],
+              left: [emf(service, 'CommandAccepted'), emf(service, 'CommandRejected', 'service,env,operation,reason'), emf(service, 'CommandFailed')],
               width: 24 / SERVICES.length,
             }),
         ),

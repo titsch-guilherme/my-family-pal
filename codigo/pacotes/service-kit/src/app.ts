@@ -26,6 +26,11 @@ export interface ServiceAppOptions {
   readonly bodyLimit?: number;
   /** EMF metrics (ADR-0011). Default: EMF on stdout inside Lambda, or on `logStream` when given; off elsewhere. */
   readonly metrics?: Metrics;
+  /**
+   * Service name of the metrics (namespace `MyFamilyPal/<name>` and `service` dimension). Default: `service` without the
+   * `-command`/`-query` suffix, so both sides and the projector publish to the namespace the dashboards read.
+   */
+  readonly metricsService?: string;
 }
 
 /**
@@ -73,7 +78,7 @@ export const createServiceApp = (options: ServiceAppOptions): FastifyInstance =>
     pseudonymize: createPseudonymizer(options.pseudonymSecret ?? 'local-dev-secret'),
     metrics:
       options.metrics ??
-      createMetrics({ service: options.service, env: options.env, ...(options.logStream ? { stream: options.logStream } : {}) }),
+      createMetrics({ service: options.metricsService ?? options.service.replace(/-(command|query)$/, ''), env: options.env, ...(options.logStream ? { stream: options.logStream } : {}) }),
   });
 
   installRequestContext(app);

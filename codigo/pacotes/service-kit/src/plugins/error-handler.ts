@@ -20,8 +20,15 @@ const TITLES: Readonly<Record<number, string>> = {
   429: 'Muitas requisições',
 };
 
-/** Stack frames without the first line (`Name: message`): the message may carry user data. */
-const stackFrames = (error: Error): string | undefined => error.stack?.split('\n').slice(1).join('\n') || undefined;
+/**
+ * Only the `at ...` frames of the stack: the header (`Name: message`) may carry user data, and a multi-line message
+ * spans more than the first line.
+ */
+const stackFrames = (error: Error): string | undefined =>
+  error.stack
+    ?.split('\n')
+    .filter((line) => /^\s+at /.test(line))
+    .join('\n') || undefined;
 
 const titleFor = (status: number): string => TITLES[status] ?? (status >= 500 ? 'Erro interno' : 'Erro');
 

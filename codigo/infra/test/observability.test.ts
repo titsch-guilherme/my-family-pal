@@ -91,6 +91,15 @@ describe('monitoring stack', () => {
     template.hasResourceProperties('AWS::CloudWatch::Dashboard', { DashboardName: 'mfp-dev-visao-geral' });
     template.hasResourceProperties('AWS::CloudWatch::Dashboard', { DashboardName: 'mfp-dev-mensageria-e-dados' });
   });
+
+  it('searches each EMF metric with its exact dimension set (a SEARCH schema misses metrics with extra dimensions)', () => {
+    const app = new App();
+    const stack = new ObservabilityStack(app, 'mfp-dev-observability', configs.dev, { env });
+    const monitoring = new MonitoringStack(app, 'mfp-dev-monitoring', configs.dev, { env, alarms: stack.alarms });
+    const body = JSON.stringify(Template.fromStack(monitoring).findResources('AWS::CloudWatch::Dashboard'));
+    expect(body).toMatch(/\{MyFamilyPal\/servico-identidade-familia,service,env,operation\} MetricName=\\+"CommandAccepted/);
+    expect(body).toMatch(/\{MyFamilyPal\/servico-identidade-familia,service,env,operation,reason\} MetricName=\\+"CommandRejected/);
+  });
 });
 
 describe('observability guard (padroes-obrigatorios §3)', () => {

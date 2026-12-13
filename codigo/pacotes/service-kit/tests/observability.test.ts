@@ -101,9 +101,9 @@ describe('HTTP app logs and command metrics', () => {
     delete process.env._X_AMZN_TRACE_ID;
   });
 
-  const build = () => {
+  const build = (service = 'servico-demo') => {
     const { lines, stream } = sink();
-    const app = createServiceApp({ service: 'servico-demo', side: 'command', env: 'test', logStream: stream, pseudonymSecret: 'segredo' });
+    const app = createServiceApp({ service, side: 'command', env: 'test', logStream: stream, pseudonymSecret: 'segredo' });
     registerCommand<{ familyId: string; name: string }, { name: string }>(app, {
       slug: 'demo',
       major: 1,
@@ -116,6 +116,7 @@ describe('HTTP app logs and command metrics', () => {
       },
       handler: ({ body }) => {
         if (body.name === 'boom') throw new Error('failure with user data: joao@example.com');
+        if (body.name === 'multi') throw new Error('failure\nwith user data on line 2: maria@example.com');
         if (body.name === 'rule') throw new DomainError('thing-rule', 'regra violada');
         return Promise.resolve({ aggregateId: 'thing-1', result: { name: body.name } });
       },
@@ -173,6 +174,22 @@ describe('HTTP app logs and command metrics', () => {
     const error = logLines(lines).find((l) => l.message === 'unhandled error');
     expect(error).toMatchObject({ level: 'ERROR', error_code: 'internal-error', error_type: 'Error', trace_id: TRACE });
     expect(JSON.stringify(lines)).not.toContain('joao@example.com');
+  });
+
+  it('a multi-line error message stays out of the logged stack (only the "at" frames)', async () => {
+    const { lines, send } = build();
+    expect((await send('multi')).statusCode).toBe(500);
+    const error = logLines(lines).find((l) => l.message === 'unhandled error');
+    expect(String(error?.stack)).toMatch(/^\s+at /);
+    expect(JSON.stringify(lines)).not.toContain('maria@example.com');
+  });
+
+  it('the -command/-query side suffix stays out of the metrics namespace (the one the dashboards read)', async () => {
+    const { lines, send } = build('servico-demo-command');
+    await send('ok');
+    const metric = metricLines(lines)[0];
+    expect(metric?._aws?.CloudWatchMetrics[0]?.Namespace).toBe('MyFamilyPal/servico-demo');
+    expect(metric?.service).toBe('servico-demo');
   });
 });
 
