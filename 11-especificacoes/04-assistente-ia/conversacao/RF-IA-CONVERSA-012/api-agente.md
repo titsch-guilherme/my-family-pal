@@ -7,7 +7,7 @@ rf: RF-IA-CONVERSA-012
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: d5c9ff527c504632
+base: c41425d569d64465
 atualizado: 2026-12-13
 ---
 
@@ -87,7 +87,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-CONVERSA-012` | `58b7530240e1ad60` |
+| RF | `RF-IA-CONVERSA-012` | `99ceabaf05392c48` |
 | Cenário | `Assistente indisponível` | `bfe7cfc9915dc166` |
 | Cenário | `Limite atingido no meio de uma conversa` | `a7bdf3d80d34fb7c` |
 | Cenário | `Limite do mês atingido` | `e4b94b189389921b` |
@@ -112,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (7de30e2c→93f190a9) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (93f190a9→2a13c608); Contrato `codigo/contratos/agent/queries/GetAssistantStart.v1.json` (129124d9→8a6e3a5b); RF `RF-IA-CONVERSA-012` (99ceabaf→58b75302) |
+| 2026-12-13 | base alterada | RF `RF-IA-CONVERSA-012` (58b75302→99ceabaf) |

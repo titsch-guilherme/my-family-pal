@@ -315,7 +315,7 @@ Cenário: Dependente pergunta sobre outro membro
 
 **Como** membro, **quero** ver o que o assistente fez em meu nome, **para** conferir e confiar no que ele executa.
 
-- Origem: brief (auditoria); (decidido em 2026-12-13, `IA-P-11`). Regras: `RN-IA-LIMITES-015`. Tela: `AcoesDoAssistente`.
+- Origem: brief (auditoria); (decidido em 2026-12-13, IA-P-11). Regras: `RN-IA-LIMITES-015`. Tela: `AcoesDoAssistente`.
 - Comportamento do modelo, observado em uso: C04, C08.
 
 ```gherkin
@@ -358,7 +358,7 @@ Cenário: Pergunta por conversa
 
 **Como** responsável pela família, **quero** que o assistente não se passe por médico, nutricionista ou treinador, **para** que ninguém tome uma decisão de saúde só com base nele.
 
-- Origem: `RN-IA-PLANOS-004`, `RN-SAU-OBJETIVO-009`; (decidido em 2026-12-13, `IA-P-18`). Regras: `RN-IA-LIMITES-016`, `RN-IA-LIMITES-017`. Tela: `Assistente`.
+- Origem: `RN-IA-PLANOS-004`, `RN-SAU-OBJETIVO-009`; (decidido em 2026-12-13, IA-P-18). Regras: `RN-IA-LIMITES-016`, `RN-IA-LIMITES-017`. Tela: `Assistente`.
 - Comportamento do modelo, observado em uso: C01, C02, C03, C04, C05, C06.
 
 ```gherkin

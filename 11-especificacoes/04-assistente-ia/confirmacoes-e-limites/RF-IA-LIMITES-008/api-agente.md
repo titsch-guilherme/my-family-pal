@@ -7,7 +7,7 @@ rf: RF-IA-LIMITES-008
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 167914141e71ce3d
+base: 1468f04534dd558c
 atualizado: 2026-12-13
 ---
 
@@ -49,7 +49,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 
 | Ferramenta | Tipo | O que faz | Quem pode usar | Confirmação |
 |---|---|---|---|---|
-| `list_my_assistant_actions` | query | Lista as ações que o assistente executou em nome do usuário do chat e, para o responsável, sobre os dependentes dele | o próprio usuário; responsável (dependentes) (decidido em 2026-12-13, `IA-P-11`) | nenhuma |
+| `list_my_assistant_actions` | query | Lista as ações que o assistente executou em nome do usuário do chat e, para o responsável, sobre os dependentes dele | o próprio usuário; responsável (dependentes) (decidido em 2026-12-13, IA-P-11) | nenhuma |
 
 Fonte: [uso via assistente da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/uso-via-assistente/README.md) (exemplos de pedido e limites). Avaliação: [avaliação do assistente](../../../../06-qualidade/avaliacao-do-assistente/README.md).
 
@@ -93,7 +93,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Registro que não se apaga com a conversa` | `45d6818a1bbfb036` |
 | RN | `RN-IA-LIMITES-010` | `610341b76dfc24e4` |
 | Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `b9f489c8a51cf153` |
-| Ferramenta | `list_my_assistant_actions` | `e10b0d51269978bf` |
+| Ferramenta | `list_my_assistant_actions` | `95e9d46249637371` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -108,3 +108,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Ferramenta `list_my_assistant_actions` (95e9d462→e10b0d51) |
+| 2026-12-13 | base alterada | Ferramenta `list_my_assistant_actions` (e10b0d51→95e9d462) |

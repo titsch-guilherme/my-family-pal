@@ -12,7 +12,7 @@ atualizado: 2026-12-13
 
 | ID | Regra | Origem | Requisitos |
 |---|---|---|---|
-| RN-IA-CARDAPIO-001 | **Tipos de pedido aceitos** (tabela abaixo). O assistente traduz a frase em um ou mais pedidos estruturados e os envia em `options.constraints` de `generate_weekly_menu`. Até 10 pedidos por geração. | (decidido em 2026-12-13, `IA-P-15`) | RF-IA-CARDAPIO-001 |
+| RN-IA-CARDAPIO-001 | **Tipos de pedido aceitos** (tabela abaixo). O assistente traduz a frase em um ou mais pedidos estruturados e os envia em `options.constraints` de `generate_weekly_menu`. Até 10 pedidos por geração. | (decidido em 2026-12-13, IA-P-15) | RF-IA-CARDAPIO-001 |
 | RN-IA-CARDAPIO-002 | **Quem gera é o serviço:** o assistente não escolhe receitas nem porções (ADR-0050). Os pedidos valem só para aquela geração; não mudam as restrições permanentes de ninguém. | ADR-0050 | RF-IA-CARDAPIO-001 |
 | RN-IA-CARDAPIO-003 | **Pedido impossível:** o cardápio é gerado com o melhor possível e o serviço devolve um aviso por pedido não atendido (`RN-ALI-CARDAPIO-007`). O cartão mostra os avisos. | `RN-ALI-CARDAPIO-007` | RF-IA-CARDAPIO-001 |
 | RN-IA-CARDAPIO-004 | **Pedido que não cabe nos tipos aceitos** (por exemplo "mais leve", "mais barato", "comida de inverno"): o assistente diz que não sabe aplicar e oferece os tipos que existem. Nunca afirma ter aplicado um pedido que não enviou. Receita pedida que não existe na família: avisa e pergunta; nunca cria receita. | derivado | RF-IA-CARDAPIO-001 |

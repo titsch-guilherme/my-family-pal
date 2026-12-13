@@ -24,7 +24,7 @@ Quem gera o cardápio continua sendo o `servico-alimentacao`, por otimização (
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IA-CARDAPIO-001 | Gerar o cardápio da semana com pedidos | protótipo inicial `Assistente` ("sem peixe e com o jantar de quarta mais leve"); `BL-ALI-CARDAPIO-01`; (decidido em 2026-12-13, `IA-P-15`) | rascunho |
+| RF-IA-CARDAPIO-001 | Gerar o cardápio da semana com pedidos | protótipo inicial `Assistente` ("sem peixe e com o jantar de quarta mais leve"); `BL-ALI-CARDAPIO-01`; (decidido em 2026-12-13, IA-P-15) | rascunho |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-13T08:21:32",
+  "atualizado": "2026-12-13T09:03:18",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -568,6 +568,12 @@
       "aprovados": 22,
       "rejeitados": 3,
       "pendentes": 43
+    },
+    {
+      "rodada": "2026-12-13-r02",
+      "gerada_em": "2026-12-13T09:03:15",
+      "itens": 134,
+      "registrada_em": null
     }
   ],
   "auditorias": [

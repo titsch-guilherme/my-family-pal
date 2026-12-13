@@ -7,7 +7,7 @@ rf: RF-IA-CARDAPIO-001
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/cardapio-por-pedido/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 8fcd5585867c6f33
+base: 60d5681453de5ce5
 atualizado: 2026-12-13
 ---
 
@@ -100,7 +100,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-CARDAPIO-001` | `de2dc3b9a1ee721e` |
+| RF | `RF-IA-CARDAPIO-001` | `37cf93257b2935d6` |
 | Cenário | `Cartão do cardápio` | `c3a819b575362991` |
 | Cenário | `Excluir um ingrediente ou uma categoria` | `9bfa5c7c042147ed` |
 | Cenário | `Fixar uma receita` | `783d3e691ae297fd` |
@@ -135,3 +135,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-CARDAPIO-001` (2920c2b6→de2dc3b9) |
+| 2026-12-13 | base alterada | RF `RF-IA-CARDAPIO-001` (de2dc3b9→37cf9325) |

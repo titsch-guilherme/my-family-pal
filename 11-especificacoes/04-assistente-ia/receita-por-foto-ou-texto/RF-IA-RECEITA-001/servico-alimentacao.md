@@ -7,7 +7,7 @@ rf: RF-IA-RECEITA-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/receita-por-foto-ou-texto/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-alimentacao]
-base: 9215ae9893f6fe2e
+base: eb67f733f137600a
 atualizado: 2026-12-13
 ---
 
@@ -96,7 +96,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-RECEITA-001` | `ff4484ce4205324e` |
+| RF | `RF-IA-RECEITA-001` | `4c9fd87183a5c6b6` |
 | Cenário | `Arquivo não aceito` | `8cf6febf03dd05e6` |
 | Cenário | `Dependente com conta` | `b956ed4df3dd031f` |
 | Cenário | `Escolher a foto` | `5ce10fee0d049dde` |
@@ -135,3 +135,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f); Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (7ec318fb→14214927) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/CreateAttachmentUpload.v1.json` (f19becb3→53b24ea1); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-RECEITA-001` (e5dd1e49→ff4484ce) |
+| 2026-12-13 | base alterada | RF `RF-IA-RECEITA-001` (ff4484ce→4c9fd871) |

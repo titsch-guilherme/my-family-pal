@@ -7,7 +7,7 @@ rf: RF-IA-CONVERSA-010
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: e2546143ae01e179
+base: c05da75e145a786a
 atualizado: 2026-12-13
 ---
 
@@ -84,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-CONVERSA-010` | `3fa96133252a9cf9` |
+| RF | `RF-IA-CONVERSA-010` | `70f7e65049412d00` |
 | Cenário | `Compartilhar convite pelo assistente` | `5fa2749cb515727d` |
 | Cenário | `Ler código de barras` | `96e38973248bf9de` |
 | Cenário | `Nada sai do dispositivo sem toque` | `a9c6422dcd0e42fc` |
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-CONVERSA-010` (eb677722→3fa96133) |
+| 2026-12-13 | base alterada | RF `RF-IA-CONVERSA-010` (3fa96133→70f7e650) |

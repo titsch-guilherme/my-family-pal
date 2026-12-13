@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "2db4d7d8",
-  "gerado_em": "2026-12-13T13:56:19",
+  "sha": "ec3a5c33",
+  "gerado_em": "2026-12-13T14:06:05",
   "tamanhos": [
     "compact",
     "medium",
@@ -32,7 +32,7 @@
     "Assistente": {
       "prototipo": "05-design/telas/1-rascunho/assistente-ia/Assistente/Assistente.dc.html",
       "etapa": "1-rascunho",
-      "hash": "8fa71b3f6ab8a82e",
+      "hash": "c6516fcff5ef58ce",
       "estados": [
         "inicio",
         "inicio-membro",

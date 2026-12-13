@@ -7,7 +7,7 @@ rf: RF-IA-LIMITES-014
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: b1a82302f8f138ef
+base: 28188d0e21c26bbd
 atualizado: 2026-12-13
 ---
 
@@ -87,7 +87,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-LIMITES-014` | `848d9b0242a7ade0` |
+| RF | `RF-IA-LIMITES-014` | `c3140869392e5aef` |
 | Cenário | `Aviso de emergência` | `dba49d4d900cd02d` |
 | Cenário | `Dependente` | `65804db04ee8e762` |
 | Cenário | `Informação geral é permitida` | `7c94f63536d8e252` |
@@ -112,3 +112,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-LIMITES-014` (f7fbd565→848d9b02) |
+| 2026-12-13 | base alterada | RF `RF-IA-LIMITES-014` (848d9b02→c3140869) |

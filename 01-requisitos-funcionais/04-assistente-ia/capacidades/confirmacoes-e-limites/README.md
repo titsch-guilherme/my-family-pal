@@ -32,8 +32,8 @@ Como a identidade do usuário chega aos serviços (Amazon Cognito, repasse ou de
 | RF-IA-LIMITES-010 | Permissões atuais a cada pedido | pedido (item 4.1.2) | rascunho |
 | RF-IA-LIMITES-011 | Pedidos em lote | (decidido em 2026-12-07, PQ-041) | rascunho |
 | RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | derivado | rascunho |
-| RF-IA-LIMITES-013 | Tela "Ações do assistente" | brief (auditoria); (decidido em 2026-12-13, `IA-P-11`) | rascunho |
-| RF-IA-LIMITES-014 | Limites em temas de saúde | `RN-IA-PLANOS-004`; `RN-SAU-OBJETIVO-009`; (decidido em 2026-12-13, `IA-P-18`) | rascunho |
+| RF-IA-LIMITES-013 | Tela "Ações do assistente" | brief (auditoria); (decidido em 2026-12-13, IA-P-11) | rascunho |
+| RF-IA-LIMITES-014 | Limites em temas de saúde | `RN-IA-PLANOS-004`; `RN-SAU-OBJETIVO-009`; (decidido em 2026-12-13, IA-P-18) | rascunho |
 | RF-IA-LIMITES-015 | Limite de tentativas por pedido | pedido (2026-12-13, rodada r01 do módulo 04, item 3); ADR-0063 [sugestão IA-P-25] | rascunho |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).

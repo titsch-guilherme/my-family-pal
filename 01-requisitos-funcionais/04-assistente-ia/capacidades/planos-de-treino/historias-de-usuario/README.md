@@ -12,7 +12,7 @@ atualizado: 2026-12-13
 
 **Como** membro adulto, **quero** pedir ao assistente um plano de treino a partir dos dias que tenho e do que quero treinar, **para** começar sem montar tudo exercício por exercício.
 
-- Origem: pedido (2026-12-09, revisão r01 do módulo 03, `SAU-P-14`); (decidido em 2026-12-13, `IA-P-13`); prazo da proposta (decidido em 2026-12-13, `IA-P-19`). Regras: `RN-IA-PLANOS-001` a `-007`. Fluxo: `FL-IA-PLANOS-01`. Tela: `Assistente`.
+- Origem: pedido (2026-12-09, revisão r01 do módulo 03, `SAU-P-14`); (decidido em 2026-12-13, IA-P-13); prazo da proposta (decidido em 2026-12-13, IA-P-19). Regras: `RN-IA-PLANOS-001` a `-007`. Fluxo: `FL-IA-PLANOS-01`. Tela: `Assistente`.
 - Comportamento do modelo, observado em uso: C01, C02, C03, C04, C06, C07, C08, C10, C11, C12, C13, C14.
 
 ```gherkin

@@ -7,7 +7,7 @@ rf: RF-IA-REGISTRO-001
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/registro-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 7f021e1b90ea3b7c
+base: 0484a8ecfe574974
 atualizado: 2026-12-13
 ---
 
@@ -110,7 +110,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-REGISTRO-001` | `2383b24ccb10655f` |
+| RF | `RF-IA-REGISTRO-001` | `d0171365386b7a96` |
 | Cenário | `Alimento não encontrado` | `c1037e37c28ff421` |
 | Cenário | `Ambiguidade` | `396b3ffd39c98a6f` |
 | Cenário | `Aviso de restrição` | `369d099818de8d53` |
@@ -154,3 +154,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-REGISTRO-001` (eba3a041→2383b24c) |
+| 2026-12-13 | base alterada | RF `RF-IA-REGISTRO-001` (2383b24c→d0171365) |

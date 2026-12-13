@@ -3,7 +3,7 @@ id: MEM-DECISOES-ADIADAS
 status: ativo
 deriva_de: [99-temp/my-family-pal-review (revisão do responsável, 2026-12-07), 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md, 08-governanca/backlog/perguntas-em-aberto.md]
 afeta: [AGENTS.md, 09-memoria-multi-sessao/RESUMO.md]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # Decisões adiadas e revisões pendentes
@@ -50,6 +50,7 @@ Este arquivo é memória de trabalho: aponta para onde a decisão será registra
 | ADI-011 | **PQ-215: conteúdo compartilhado na exclusão de conta** | Se o que o usuário criou para a família (ex.: receitas) é excluído junto com a conta ou anonimizado e mantido. O responsável respondeu "nada foi criado ainda" | Registro, PQ-215; `RN-IDF-AUTH-010`; `RN-IDF-FAMILIA-011` (saída da família anonimiza) | `IMPL:identidade` (ao implementar `CMD-DeleteUserAccount`) ou `FASE-1` (quando receitas existirem), o que vier antes | `RN-IDF-AUTH-010` + registro de perguntas | adiado (2026-12-07) |
 | ADI-012 | **ADR-0045: onde guardar as evidências da auditoria** (bucket S3 na conta `mfp-dev` ou numa conta compartilhada, `mfp-shared`) | A conta do bucket, a retenção e o custo (ADR-0045 §1, §3 e §7; PQ-270 a PQ-273 do PR 20). **Enquanto isso:** as evidências ficam centralizadas no clone principal do Mac do responsável, `/Users/jessicatitschkoski/projects/my-family-pal`, e cada thread trabalha numa worktree criada a partir dele | [PR 20](https://github.com/titsch-guilherme/myfamilypal/pull/20) (ADR-0045, `proposto`); ADR-0044 (pergunta em aberto 2) | `EVIDENCIAS` | ADR-0045 (aprovar, trocar a conta ou rejeitar) | adiado (2026-12-11) |
 | ADI-013 | **ALI-P-33: registro de refeição por descrição livre no assistente** (`RF-IA-REGISTRO-001`) | Se o assistente registra no diário a partir de "comi dois ovos e um pão", com cartão para confirmar | `01-requisitos-funcionais/04-assistente-ia/capacidades/registro-alimentar`; revisão r01 do 02 | `IMPL:api-agente` (junto com ADI-001 e ADI-004) | Status do RF + ata | em revisão (2026-12-13: proposta escrita, rodada r01 do módulo 04; antes: adiado, 2026-12-12, revisão r01 do 02) |
+| ADI-014 | **Avaliação automatizada do assistente** (casos contra o modelo real, rubricas, modelo juiz, portão antes da promoção) | Quando o custo por rodada cabe no orçamento e que limiares valem | `06-qualidade/avaliacao-do-assistente/automacao-adiada`; ADR-0053; `BKL-036` | Quando os sinais de telemetria mostrarem regressões que a leitura semanal não pega a tempo, ou quando houver orçamento | ADR-0053 (nova versão) + backlog | adiado (2026-12-13, revisão r01 do módulo 04: "Deixe a esteira de automação e rubrica via judge no backlog apenas para implementação futura") |
 
 ## 2. Revisões pendentes (ainda não revisadas pelo responsável)
 

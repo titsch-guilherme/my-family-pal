@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "2db4d7d8",
-  "data": "2026-12-13T08:58:25",
+  "sha": "ec3a5c33",
+  "data": "2026-12-13T09:09:28",
   "pronto": false,
   "bloqueios": 3,
   "secoes": [
@@ -11,7 +11,7 @@
       "bloqueios": [
         "50 RF(s) não prontos: RF-IA-TREINO-001, RF-IA-TREINO-002, RF-IA-TREINO-003, RF-IA-TREINO-004, RF-IA-TREINO-005, RF-IA-TREINO-006, RF-IA-TREINO-007, RF-IA-TREINO-008…",
         "1 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: assistente-ia/AcoesDoAssistente × RF-IA-LIMITES-013",
-        "14 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): IA-P-07, IA-P-11, IA-P-12, IA-P-13, IA-P-14, IA-P-15, IA-P-16, IA-P-17…"
+        "4 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): CAP-IA-CARDAPIO, ART-TEXTOS, ART-DADOS-EXEMPLO, assistente-ia/Assistente"
       ],
       "avisos": [],
       "resumo": "0 de 50 RFs prontos"

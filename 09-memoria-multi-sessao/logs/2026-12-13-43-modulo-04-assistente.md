@@ -10,6 +10,8 @@ atualizado: 2026-12-13
 
 # Iteração 43 — Módulo 04 (assistente): requisitos, ADRs, contratos, design e avaliação como contexto próprio
 
+> **Atualização (2026-12-13):** a rodada r01 voltou e a avaliação automatizada descrita aqui foi trocada por telemetria (ADR-0053 reescrito). Ver a [iteração 44](2026-12-13-44-modulo-04-retornos-da-r01.md).
+
 ## Pedido
 
 Escrever RF, RNF, ADR e design do assistente, já no formato do pacote de implementação (iteração 36), e ajustar a Qualidade, porque testes com modelo de linguagem não são determinísticos e precisam de um contexto próprio. O responsável ficou ausente e pediu para seguir sem depender dele, documentando as decisões.

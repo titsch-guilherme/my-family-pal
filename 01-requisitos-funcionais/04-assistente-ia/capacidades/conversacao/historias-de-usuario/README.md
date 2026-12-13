@@ -244,7 +244,7 @@ Cenário: Retenção
 
 **Como** membro, **quero** que o assistente me entregue um botão quando a ação depende do celular (compartilhar, ler código de barras, escolher foto), **para** continuar no controle do que sai do meu dispositivo.
 
-- Origem: pedido (iteração 3: compartilhamento nativo); (decidido em 2026-12-13, `IA-P-08`). Regras: `RN-IA-CONVERSA-011`. Tela: `Assistente`.
+- Origem: pedido (iteração 3: compartilhamento nativo); (decidido em 2026-12-13, IA-P-08). Regras: `RN-IA-CONVERSA-011`. Tela: `Assistente`.
 - Comportamento do modelo, observado em uso: C01, C02, C04.
 
 ```gherkin
@@ -315,7 +315,7 @@ Cenário: Leitor de tela
 
 **Como** membro, **quero** saber quando o assistente não pode responder e até quando, **para** usar as telas enquanto isso.
 
-- Origem: `RNF-CUSTOS-006` (PQ-038); (decidido em 2026-12-13, `IA-P-17`). Regras: `RN-IA-CONVERSA-015`, `RN-IA-CONVERSA-016`. Tela: `Assistente`.
+- Origem: `RNF-CUSTOS-006` (PQ-038); (decidido em 2026-12-13, IA-P-17). Regras: `RN-IA-CONVERSA-015`, `RN-IA-CONVERSA-016`. Tela: `Assistente`.
 
 ```gherkin
 Cenário: Limite do mês atingido

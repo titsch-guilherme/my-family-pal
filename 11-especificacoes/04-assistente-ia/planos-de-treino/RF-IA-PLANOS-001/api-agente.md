@@ -7,7 +7,7 @@ rf: RF-IA-PLANOS-001
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/planos-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 5e0b2916930f35ae
+base: c5bfdd062119e501
 atualizado: 2026-12-13
 ---
 
@@ -110,7 +110,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-IA-PLANOS-001` | `5e72676542fe3f09` |
+| RF | `RF-IA-PLANOS-001` | `0a65ab6ff3172399` |
 | Cenário | `Ajustar pelo botão` | `af63c133b2dc3e39` |
 | Cenário | `Ajustar por conversa` | `2b41480db914e092` |
 | Cenário | `Cargas` | `55313e60016b15d1` |
@@ -155,3 +155,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-PLANOS-001` (c8e11834→5e726765) |
+| 2026-12-13 | base alterada | RF `RF-IA-PLANOS-001` (5e726765→0a65ab6f) |
