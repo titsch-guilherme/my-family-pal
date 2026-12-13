@@ -589,7 +589,12 @@ def cmd_revalidar(a) -> None:
         if not c:
             continue
         linhas_ret.append(f"| {c['criterio']} | {hoje()} | {rodada} | {c['execucao'] or '—'} | {c['resultado'] or '—'} |")
-        txt = re.sub(r"^\|\s*" + re.escape(c["criterio"]) + r"\s*\|.*\n", "", txt, count=1, flags=re.M)
+        # every component's row of the criterion leaves table 1 (one per platform), never rows of other sections
+        ini = re.search(r"^## 1\.", txt, re.M)
+        fim = re.search(r"^## 2\.", txt, re.M)
+        if ini and fim:
+            sec = re.sub(r"^\|\s*" + re.escape(c["criterio"]) + r"\s*\|.*\n", "", txt[ini.start():fim.start()], flags=re.M)
+            txt = txt[:ini.start()] + sec + txt[fim.start():]
     if linhas_ret:
         txt = acrescentar_linhas(txt, r"5\.", linhas_ret)
     mudou = {(d["tipo"], d["artefato"]) for d in difs}
