@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backoffice — Ficha da família</title>
+<script src="../../../_compartilhado/landing-size.js"></script>
+<script src="../../../_compartilhado/bko-proto.js"></script>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<link rel="stylesheet" href="../../../_compartilhado/bko-proto.css">
+
+</helmet>
+<div class="proto bko" data-theme="{{theme}}">
+  <div class="mfp-app bko-shell">
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded" aria-label="Navegação do backoffice">
+      <div class="mfp-nav-rail__header"><span class="bko-brand"><span class="bko-brand-text">My Family Pal</span><span class="mfp-badge mfp-badge--warning">Backoffice · dev</span></span></div>
+      <sc-for list="{{nav}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+      <div class="mfp-nav-rail__footer bko-op"><span class="{{op.avatar}}" aria-hidden="true">{{op.ini}}</span><span class="bko-op-text"><b>{{op.nome}}</b><br>{{op.papel}}</span></div>
+    </nav>
+    <main class="bko-main">
+      <sc-if value="{{narrow}}"><div class="mfp-banner mfp-banner--warning bko-narrow"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Tela estreita</p><p class="mfp-banner__body">O backoffice foi feito para telas a partir de 1024 px. Abaixo disso as tabelas rolam na horizontal.</p></div></div></sc-if>
+      <nav class="bko-row mfp-text-body-sm mfp-text-secondary" aria-label="Caminho"><a href="../Busca/Busca.dc.html">Busca</a><span aria-hidden="true">/</span><span>Família de Guilherme</span></nav>
+      <header class="bko-head">
+        <div><p class="mfp-top-bar__overline">Família · fam_7Q2K · criada em 02/12/2026</p><div class="bko-row"><h1 class="mfp-text-h1">Família de Guilherme</h1><span class="{{famBadge}}">{{famSit}}</span></div></div>
+        <sc-if value="{{canAct}}"><div class="bko-row">
+          <sc-if value="{{famAtiva}}"><div class="mfp-inline-confirm mfp-inline-confirm--end">
+            <button type="button" class="mfp-button mfp-button--outline" aria-expanded="{{open.bloquearFamilia}}" onClick="{{ask.bloquearFamilia}}">Bloquear família</button>
+            <sc-if value="{{s.bloquearFamilia}}">
+            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Bloquear a Família de Guilherme?">
+              <p class="mfp-inline-confirm__title">Bloquear a Família de Guilherme?</p>
+              <p class="mfp-inline-confirm__body">Os 2 adultos com conta perdem o acesso ao app e as sessões terminam. Dados e papéis ficam guardados. Dá para desfazer.</p>
+              <div class="mfp-field"><label class="mfp-field__label">Motivo</label><select class="mfp-field__input"><option>Pedido do administrador da família (caso 4830)</option><option>Abuso</option><option>Outro</option></select></div>
+              <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancel}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{done.bloquearFamilia}}">Confirmar</button></div>
+            </section>
+            </sc-if>
+          </div></sc-if>
+          <sc-if value="{{s.bloqueada}}"><button type="button" class="mfp-button mfp-button--outline" onClick="{{toFicha}}">Desbloquear família</button></sc-if>
+        </div></sc-if>
+      </header>
+      <sc-if value="{{s.bloqueada}}"><div class="mfp-banner mfp-banner--danger"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v4M12 17h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__title">Família bloqueada hoje, 11:02, por Rafa</p><p class="mfp-banner__body">Motivo: abuso (caso 4830). Os adultos veem no app a tela de conta bloqueada com o contato do suporte.</p></div></div></sc-if>
+      <sc-if value="{{s.leitura}}"><div class="mfp-banner"><svg class="mfp-banner__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><div class="mfp-banner__content"><p class="mfp-banner__body">Papel Leitura: sem ações e sem revelar dados sensíveis.</p></div></div></sc-if>
+      <div class="bko-grid">
+        <div class="bko-col">
+          <div class="mfp-data-table__wrap"><table class="mfp-data-table">
+            <caption>Membros (5)</caption>
+            <thead><tr><th scope="col">Membro</th><th scope="col">Papel</th><th scope="col">Situação</th><th scope="col">Último acesso</th></tr></thead>
+            <tbody>
+              <sc-for list="{{members}}" as="m">
+                <tr aria-selected="{{m.sel}}"><td><button type="button" class="mfp-button mfp-button--text mfp-button--sm" style="padding:0" onClick="{{m.pick}}">{{m.nome}}</button><br><span class="mfp-data-table__muted">{{m.sub}}</span></td><td>{{m.papel}}</td><td><span class="{{m.badge}}">{{m.sit}}</span></td><td>{{m.ultimo}}</td></tr>
+              </sc-for>
+            </tbody>
+          </table></div>
+          <sc-if value="{{canAct}}"><div class="bko-row">
+            <div class="mfp-inline-confirm">
+            <button type="button" class="mfp-button mfp-button--outline" aria-expanded="{{open.promover}}" onClick="{{ask.promover}}">Tornar Marina administradora</button>
+            <sc-if value="{{s.promover}}">
+            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Tornar Marina administradora?">
+              <p class="mfp-inline-confirm__title">Tornar Marina administradora?</p>
+              <p class="mfp-inline-confirm__body">Marina passa a gerenciar a família junto com Guilherme: convidar, remover e mudar papéis. Dá para desfazer.</p>
+              <div class="mfp-field"><label class="mfp-field__label">Motivo</label><select class="mfp-field__input"><option>Pedido do administrador da família (caso 4830)</option><option>Abuso</option><option>Outro</option></select></div>
+              <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancel}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{done.promover}}">Confirmar</button></div>
+            </section>
+            </sc-if>
+          </div>
+            <div class="mfp-inline-confirm">
+            <button type="button" class="mfp-button mfp-button--outline" aria-expanded="{{open.cancelarConvite}}" onClick="{{ask.cancelarConvite}}">Cancelar convite de Pedro</button>
+            <sc-if value="{{s.cancelarConvite}}">
+            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Cancelar o convite de Pedro?">
+              <p class="mfp-inline-confirm__title">Cancelar o convite de Pedro?</p>
+              <p class="mfp-inline-confirm__body">O link enviado para Pedro deixa de funcionar. Guilherme pode gerar outro no app.</p>
+              <div class="mfp-field"><label class="mfp-field__label">Motivo</label><select class="mfp-field__input"><option>Pedido do administrador da família (caso 4830)</option><option>Abuso</option><option>Outro</option></select></div>
+              <div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancel}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{done.cancelarConvite}}">Confirmar</button></div>
+            </section>
+            </sc-if>
+          </div>
+            <div class="mfp-inline-confirm mfp-inline-confirm--danger">
+            <button type="button" class="mfp-button mfp-button--danger" aria-expanded="{{open.remover}}" onClick="{{ask.remover}}">Remover Marina da família</button>
+            <sc-if value="{{s.remover}}">
+            <section class="mfp-inline-confirm__panel" role="dialog" aria-label="Remover Marina da Família de Guilherme?">
+              <p class="mfp-inline-confirm__title">Remover Marina da Família de Guilherme?</p>
+              <p class="mfp-inline-confirm__body">Marina sai da família e perde o acesso aos dados dela. A conta continua existindo. Não dá para desfazer por aqui.</p>
+              <div class="mfp-field"><label class="mfp-field__label">Motivo</label><select class="mfp-field__input"><option>Pedido do administrador da família (caso 4830)</option><option>Abuso</option><option>Outro</option></select></div>
+              <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p><div class="mfp-inline-confirm__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{cancel}}">Cancelar</button><button type="button" class="mfp-button mfp-button--danger" onClick="{{done.remover}}">Confirmar</button></div>
+            </section>
+            </sc-if>
+          </div>
+          </div></sc-if>
+
+          <section class="mfp-card">
+            <div class="bko-row" style="justify-content:space-between"><h2 class="mfp-card__title">Dados de {{sel.nome}}</h2><sc-if value="{{sel.dep}}"><span class="mfp-badge mfp-badge--info">Dado de dependente</span></sc-if></div>
+            <p class="mfp-text-body-sm mfp-text-secondary" style="margin:4px 0 12px">{{sel.nota}}</p>
+            <div class="mfp-data-table__wrap"><table class="mfp-data-table mfp-data-table--compact">
+              <thead><tr><th scope="col">Módulo</th><th scope="col">Dado</th><th scope="col">Valor</th></tr></thead>
+              <tbody>
+                <sc-for list="{{dados}}" as="d"><tr><td>{{d.mod}}</td><td>{{d.k}}</td><td><sc-if value="{{d.oculto}}"><span class="bko-hidden"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3.2 3.7M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1"></path></svg> Oculto</span></sc-if><sc-if value="{{d.visivel}}">{{d.v}}</sc-if></td></tr></sc-for>
+              </tbody>
+            </table></div>
+            <div class="mfp-card__actions">
+              <sc-if value="{{canReveal}}"><button type="button" class="mfp-button mfp-button--secondary" onClick="{{askReveal}}">Revelar dados sensíveis</button></sc-if>
+              <sc-if value="{{s.revelado}}"><span class="mfp-badge mfp-badge--warning">Visível até 11:42 (30 min)</span><button type="button" class="mfp-button mfp-button--text" onClick="{{toMembro}}">Esconder agora</button></sc-if>
+              <a class="mfp-button mfp-button--text" href="../FichaUsuario/FichaUsuario.dc.html">Abrir a ficha do usuário</a>
+            </div>
+          </section>
+        </div>
+        <div class="bko-col">
+          <section class="mfp-card"><h2 class="mfp-card__title">Família</h2>
+            <dl class="bko-facts"><dt>Administradores</dt><dd>{{admins}}</dd><dt>Adultos com conta</dt><dd>2</dd><dt>Convites pendentes</dt><dd>{{convites}}</dd><dt>Dependentes</dt><dd>1 (Lia)</dd><dt>Idioma</dt><dd>Português (Brasil)</dd></dl>
+          </section>
+          <section class="mfp-card"><div class="bko-row" style="justify-content:space-between"><h2 class="mfp-card__title">Assistente neste mês</h2><span class="{{uso.badge}}">{{uso.sit}}</span></div>
+            <div class="mfp-progress mfp-progress--assistente" style="--mfp-progress-value:{{uso.pct}};margin-top:12px" role="progressbar" aria-valuenow="{{uso.n}}" aria-valuemin="0" aria-valuemax="100" aria-label="Uso do teto do mês"><div class="mfp-progress__fill"></div></div>
+            <p class="mfp-progress-label"><span>{{uso.n}}% do teto</span><span>{{uso.teto}}</span></p>
+            <dl class="bko-facts"><dt>Volta a zerar</dt><dd>01/01/2027</dd><dt>Pedidos cortados por limite</dt><dd>3 (ferramentas: 2, tempo: 1)</dd></dl>
+            <sc-if value="{{isAdmin}}"><div class="mfp-card__actions"><button type="button" class="mfp-button mfp-button--outline" onClick="{{askExc}}">{{uso.acao}}</button></div></sc-if>
+          </section>
+          <section class="mfp-card"><h2 class="mfp-card__title">Linha do tempo</h2>
+            <ul class="mfp-text-body-sm" style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px"><li>hoje, 10:42 · Bia abriu a ficha (caso 4821)</li><li>12/12 · Guilherme convidou Pedro</li><li>05/12 · Convite de Ana expirou</li><li>03/12 · Marina entrou por convite</li><li>02/12 · Guilherme criou a família</li></ul>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <sc-if value="{{s.revelar}}">
+    <div class="bko-overlay"><div class="mfp-scrim"></div>
+      <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="rv-t">
+        <h2 class="mfp-dialog__title" id="rv-t">Revelar dados sensíveis de {{sel.nome}}?</h2>
+        <p class="mfp-dialog__body">Metas, restrições, diário, treinos, objetivos e progresso ficam visíveis por 30 minutos, só para você. A revelação entra na trilha com o motivo{{sel.depTxt}}.</p>
+        <div class="mfp-field"><label class="mfp-field__label" for="rv-m">Motivo</label><select class="mfp-field__input" id="rv-m"><option>Caso 4821: meta de proteína errada no app</option><option>Pedido do titular</option><option>Outro</option></select></div>
+        <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toMembro}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{doReveal}}">Revelar por 30 min</button></div>
+      </section></div>
+  </sc-if>
+  <sc-if value="{{s.excecaoTeto}}">
+    <div class="bko-overlay"><div class="mfp-scrim"></div>
+      <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="ex-t">
+        <h2 class="mfp-dialog__title" id="ex-t">Exceção de teto do assistente</h2>
+        <p class="mfp-dialog__body">Vale só para a Família de Guilherme. O teto padrão hoje é USD 3,00 por mês. A família não vê valores, só se o assistente está disponível.</p>
+        <div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="ex-v">Teto mensal</label><div class="mfp-field__control"><input class="mfp-field__input" id="ex-v" inputmode="decimal" value="6,00"><span class="mfp-field__unit">USD</span></div><p class="mfp-field__help">Entre 0,50 e 20,00</p></div>
+        <div class="mfp-field"><label class="mfp-field__label" for="ex-d">Até <span class="mfp-field__optional">(opcional)</span></label><input class="mfp-field__input" id="ex-d" type="date" value="2027-01-31"></div>
+        <div class="mfp-field"><label class="mfp-field__label" for="ex-m">Motivo</label><input class="mfp-field__input" id="ex-m" value="Caso 4821: família em teste do modo treino"></div>
+        <p class="mfp-inline-confirm__passkey"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3M17 6l3 3"></path></svg>Será pedida a sua passkey</p>
+        <div class="mfp-dialog__actions"><button type="button" class="mfp-button mfp-button--text" onClick="{{toFicha}}">Cancelar</button><button type="button" class="mfp-button mfp-button--primary" onClick="{{toComExc}}">Salvar exceção</button></div>
+      </section></div>
+  </sc-if>
+  <sc-if value="{{snack}}"><div class="bko-snack"><div class="mfp-snackbar" role="status"><svg class="mfp-snackbar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span class="mfp-snackbar__text">{{snack}}</span><sc-if value="{{undo}}"><button type="button" class="mfp-snackbar__action" onClick="{{toFicha}}">Desfazer</button></sc-if></div></div></sc-if>
+  <sc-if value="{{dockOpen}}">
+  <div class="proto-dock proto-dock--floating" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><button type="button" class="mfp-button mfp-button--text mfp-button--sm" onClick="{{hideDock}}">Ocultar</button></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{dockClosed}}"><button type="button" class="mfp-button mfp-button--outline mfp-button--sm" style="position:fixed;right:16px;bottom:16px;z-index:50" onClick="{{showDock}}">Protótipo</button></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const B = window.mfpBko;
+    const theme = st.theme || q.get('theme') || 'system';
+    const STATES = [["ficha", "Ficha (Marina selecionada)"], ["membro", "Perfil de Marina com dados ocultos"], ["revelar", "Revelar dados: motivo"], ["revelado", "Dados revelados por 30 min"], ["dependente", "Lia (dependente)"], ["bloquearFamilia", "Bloquear família: confirmação"], ["bloqueada", "Família bloqueada (Desfazer)"], ["promover", "Promover a administradora: confirmação"], ["promovida", "Marina administradora (Desfazer)"], ["cancelarConvite", "Cancelar convite: confirmação"], ["remover", "Remover membro: confirmação com passkey"], ["excecaoTeto", "Exceção de teto do assistente"], ["comExcecao", "Família com exceção de teto"], ["leitura", "Papel Leitura"]];
+    const state = st.state || q.get('state') || STATES[0][0];
+    const s = {}; STATES.forEach(([id]) => { s[id] = id === state; });
+    const papel = st.papel || q.get('papel') || 'admin';
+    const set = (o) => this.setState(o);
+    const go = (id) => () => this.setState({ state: id });
+    const keys = ['bloquearFamilia', 'promover', 'cancelarConvite', 'remover'];
+    const open = {}, ask = {}, done = {};
+    keys.forEach((k) => { open[k] = String(!!s[k]); ask[k] = go(k); });
+    done.bloquearFamilia = go('bloqueada'); done.promover = go('promovida'); done.cancelarConvite = go('ficha'); done.remover = go('ficha');
+    const lia = s.dependente;
+    const papelEf = s.leitura ? 'leitura' : papel;
+    const ok = 'mfp-badge mfp-badge--success', wait = 'mfp-badge mfp-badge--warning', info = 'mfp-badge mfp-badge--info', bad = 'mfp-badge mfp-badge--danger';
+    const blk = s.bloqueada;
+    const M = [
+      ['guilherme', 'Guilherme', 'guilherme@exemplo.com', 'Administrador', blk ? 'Bloqueado' : 'Ativo', blk ? bad : ok, 'hoje, 08:12'],
+      ['marina', 'Marina', 'marina@exemplo.com', s.promovida ? 'Administradora' : 'Membro', blk ? 'Bloqueada' : 'Ativa', blk ? bad : ok, 'hoje, 09:58'],
+      ['pedro', 'Pedro', 'convite enviado em 12/12', 'Convidado', 'Pendente', wait, '—'],
+      ['ana', 'Ana', 'convite de 28/11', 'Convidada', 'Expirado', wait, '—'],
+      ['lia', 'Lia', 'sem conta · responsáveis: Guilherme, Marina', 'Dependente', 'Dependente', info, '—']
+    ];
+    const selId = lia ? 'lia' : 'marina';
+    const members = M.map(([id, nome, sub, p, sit, badge, ultimo]) => ({ nome, sub, papel: p, sit, badge, ultimo, acao: '', sel: String(id === selId), pick: go(id === 'lia' ? 'dependente' : 'membro') }));
+    const rev = s.revelado;
+    const D = lia ? [
+      ['Alimentação', 'Cardápio da semana', '7 de 7 dias montados', false], ['Alimentação', 'Restrições', 'Sem lactose', true], ['Alimentação', 'Meta diária de energia', '1.600 kcal', true],
+      ['Saúde', 'Treinos', 'Natação · 2 por semana', true], ['Saúde', 'Objetivo', 'Sem objetivo', true]
+    ] : [
+      ['Alimentação', 'Cardápio da semana', '6 de 7 dias montados', false], ['Alimentação', 'Receitas da família', '14 receitas', false], ['Alimentação', 'Meta diária de proteína', '110 g', true],
+      ['Alimentação', 'Restrições', 'Nenhuma', true], ['Alimentação', 'Diário de hoje', '3 registros · 1.240 kcal', true],
+      ['Saúde', 'Plano de treino', 'Força A/B · 3 por semana', true], ['Saúde', 'Objetivo', 'Correr 10 km até março', true], ['Saúde', 'Última medida', '64,2 kg em 10/12', true]
+    ];
+    const dados = D.map(([mod, k, val, sens]) => ({ mod, k, v: val, oculto: sens && !rev, visivel: !sens || rev }));
+    const comExc = s.comExcecao;
+    const v = { open, ask, done, cancel: go('ficha'), members, dados,
+      nav: B.nav('busca', papelEf), op: B.op(papelEf),
+      canAct: papelEf === 'admin' || papelEf === 'suporte', isAdmin: papelEf === 'admin',
+      canReveal: (papelEf === 'admin' || papelEf === 'suporte') && !rev,
+      famAtiva: !blk, famBadge: blk ? bad : ok, famSit: blk ? 'Bloqueada' : 'Ativa',
+      admins: s.promovida ? 'Guilherme, Marina' : 'Guilherme', convites: s.cancelarConvite ? '2 (Pedro, Ana expirado)' : '2 (Pedro; Ana expirado)',
+      sel: lia ? { nome: 'Lia', dep: true, depTxt: ' e a marca "dado de dependente"', nota: 'Dependente sem conta. Os dados são cuidados pelos responsáveis.' } : { nome: 'Marina', dep: false, depTxt: '', nota: 'Cardápio e receitas aparecem direto. Dados de saúde ficam ocultos até você revelar com motivo.' },
+      uso: comExc ? { pct: '41%', n: 41, teto: 'teto USD 6,00 (exceção até 31/01/2027)', sit: 'Com exceção', badge: info, acao: 'Alterar exceção' }
+                  : { pct: '82%', n: 82, teto: 'teto padrão USD 3,00', sit: 'Disponível', badge: ok, acao: 'Definir exceção de teto' },
+      askReveal: go('revelar'), doReveal: go('revelado'), toMembro: go(lia ? 'dependente' : 'membro'), toFicha: go('ficha'),
+      askExc: go('excecaoTeto'), toComExc: go('comExcecao'),
+      snack: s.bloqueada ? 'A Família de Guilherme foi bloqueada.' : (s.promovida ? 'Marina agora é administradora.' : (s.comExcecao ? 'Exceção salva: USD 6,00 até 31/01/2027.' : '')),
+      undo: s.bloqueada || s.promovida };
+    return Object.assign({
+      theme, themes: B.themes(this, theme), sizes: B.sizes(), nav: B.nav('busca', papel), op: B.op(papel),
+      state, s, states: STATES.map(([id, label]) => ({ id, label })), onState: (e) => this.setState({ state: e.target.value }),
+      narrow: B.narrow(), dockOpen: !st.dockHidden, dockClosed: !!st.dockHidden,
+      hideDock: () => set({ dockHidden: true }), showDock: () => set({ dockHidden: false })
+    }, v);
+  }
+}
+</script>
+</body>
+</html>
