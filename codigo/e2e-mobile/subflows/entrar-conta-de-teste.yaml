@@ -1,0 +1,39 @@
+appId: ${APP_ID}
+name: entrar com a conta de teste
+---
+# Digita e-mail e senha de uma conta de teste na tela de entrada e toca em "Entrar com e-mail" (RF-IDF-TESTE-002).
+# EMAIL e SENHA vêm do pré-voo (`output.conta`). Não espera o destino: quem chama confere para onde o app foi.
+# O campo é achado pelo rótulo acessível. No Android o rótulo visível e o campo têm o mesmo texto: o campo é o segundo.
+- scrollUntilVisible:
+    element: "Entrar com e-mail"
+    direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: "E-mail"
+          index: 1
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "E-mail"
+- eraseText
+- inputText: ${EMAIL}
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn:
+          text: "Senha"
+          index: 1
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Senha"
+- eraseText
+- inputText: ${SENHA}
+- hideKeyboard
+- tapOn: "Entrar com e-mail"

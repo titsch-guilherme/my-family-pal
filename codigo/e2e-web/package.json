@@ -1,0 +1,16 @@
+{
+  "name": "@mfp/e2e-web",
+  "version": "0.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "Black-box E2E journeys of the web-app against the real dev environment (ADR-0066). No mocks.",
+  "scripts": {
+    "e2e": "playwright test",
+    "lint": "node scripts/check-black-box.mjs",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

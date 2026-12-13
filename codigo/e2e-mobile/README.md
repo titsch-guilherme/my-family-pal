@@ -2,7 +2,39 @@
 
 Fluxos [Maestro](https://docs.maestro.dev/) que percorrem os apps Android e iOS de verdade (variante `mock`, `com.myfamilypal.app.mock`, com os adaptadores simulados; ADR-0051) e geram as capturas e os vídeos da [auditoria de desenvolvimento](../../06-qualidade/auditorias-de-desenvolvimento/README.md) ([ADR-0044](../../03-arquitetura/01-sistema/02-decisoes-adr/0044-gate-de-auditoria-e-evidencias-moveis-automatizadas.md)). Rodam **só localmente** (emulador e simulador, como os instrumentados; ADR-0036).
 
-> **Em transição (ADR-0066).** E2E passa a ser caixa preta: app `dev` (`com.myfamilypal.app.dev`), API e Cognito de dev, sem variante `mock`, sem argumento `mfp.*` e sem adaptador simulado. Cada jornada parte de uma conta vazia criada no pré-voo por `CMD-CreateTestAccount`, entra pelo login de e-mail e senha de conta de teste e apaga as contas que criou. A estrutura nova é `flows/<modulo>/NN-<jornada>.yaml`, `subflows/` e `scripts/` (pré-voo, limpeza e `check-black-box.mjs`). Os fluxos descritos abaixo ainda rodam na variante `mock` e são substituídos módulo a módulo, um PR por jornada; até lá valem só como captura de execução, não como E2E. Não crie fluxo novo na variante `mock`. O par desta pasta no web é `codigo/e2e-web` (Playwright). Regras: [estratégia de testes §2.7](../../06-qualidade/estrategia-de-testes/README.md).
+> **Em transição (ADR-0066).** E2E é caixa preta: app `dev` (`com.myfamilypal.app.dev`), API e Cognito de dev, sem variante `mock`, sem argumento `mfp.*` e sem adaptador simulado. As jornadas novas estão em `flows/NN-<modulo>/` e seguem a seção "Jornadas caixa preta" abaixo. As pastas antigas (`flows/identidade-e-familia`, `flows/saude-e-exercicios`, `flows/compartilhado*` e os subfluxos `entrar`, `abrir-familia`, `abrir-treinos`, `abrir-convite`) ainda rodam na variante `mock` e saem módulo a módulo, um PR por jornada; até lá valem só como captura de execução, não como E2E. Não crie fluxo novo na variante `mock`. O par desta pasta no web é [`codigo/e2e-web`](../e2e-web/README.md) (Playwright). Regras: [estratégia de testes §2.7](../../06-qualidade/estrategia-de-testes/README.md).
+
+## Jornadas caixa preta
+
+```
+e2e-mobile/
+├── flows/<NN-modulo>/NN-<jornada>.yaml   # uma jornada longa por arquivo; o `name` cita os RFs que percorre
+├── subflows/                             # abrir-app, entrar-conta-de-teste, abrir-proprio-perfil
+└── scripts/
+    ├── pre-voo.js                        # cria a conta de teste vazia (CMD-CreateTestAccount)
+    ├── limpeza.js                        # apaga as contas que a jornada criou (onFlowComplete)
+    ├── check-black-box.mjs               # falha se uma jornada usar mock, mfp.*, credencial fixa ou alvo local
+    └── rodar.sh                          # roda as jornadas de um módulo num aparelho
+```
+
+- **Conta vazia:** toda jornada começa com `runScript: scripts/pre-voo.js`, que cria a conta pela API e deixa `output.conta` (`email`, `senha`, `nome`). A senha é sorteada a cada execução. Uma segunda conta na mesma jornada: `env: { CONTA: "outra", NOME: "..." }` e `output.outra`.
+- **Limpeza:** `onFlowComplete: - runScript: ../../scripts/limpeza.js`, com a jornada passando ou falhando. O que sobrar, o expurgo diário de dev apaga em 24 h.
+- **Uma iteração, o máximo de cenários:** a jornada encadeia os cenários na ordem em que uma pessoa os viveria e não volta ao começo entre eles. Cenário novo entra numa jornada que já passa pela tela, não num arquivo novo.
+- **Cobertura:** cada cenário que a jornada percorre é marcado na matriz `06-qualidade/auditorias-de-desenvolvimento/<modulo>/cobertura-e2e.json` (`cobertura_e2e.py verificar`); o que não dá para cobrir leva um motivo da lista fechada.
+- **Seletores:** textos do catálogo em pt-BR. Campo de texto pelo rótulo acessível; no Android o rótulo visível e o campo têm o mesmo texto e o campo é o segundo (`index: 1`).
+- **Chave de teste:** `MFP_E2E_TEST_KEY` vem do ambiente ou do `.env` da raiz (nunca versionado); o `rodar.sh` a repassa ao Maestro.
+- **Pré-requisitos em dev:** toggle `auth.password-sign-in.enabled` (AppConfig) e parâmetro `auth_password_sign_in_ui_enabled` (Remote Config do projeto Firebase de dev) ligados; app `dev` instalado (`./gradlew :app:installDevDebug`; iOS: esquema `MyFamilyPal-Dev`).
+
+```bash
+cd codigo/e2e-mobile
+sh scripts/rodar.sh and 01-identidade-e-familia     # Android
+sh scripts/rodar.sh ios 01-identidade-e-familia     # iOS
+node scripts/check-black-box.mjs                    # só a verificação de caixa preta
+```
+
+O emulador e o simulador são divididos com outras threads no Mac: confira que estão livres antes de rodar.
+
+# Fluxos antigos (variante `mock`, em remoção)
 
 ## Estrutura
 

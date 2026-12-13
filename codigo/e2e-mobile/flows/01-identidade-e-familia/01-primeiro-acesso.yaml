@@ -1,0 +1,192 @@
+appId: ${APP_ID}
+name: "[RF-IDF-TESTE-001][RF-IDF-TESTE-002][RF-IDF-TESTE-004][RF-IDF-AUTH-001][RF-IDF-AUTH-002][RF-IDF-AUTH-004][RF-IDF-AUTH-005][RF-IDF-AUTH-006][RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-AUTH-011][RF-IDF-FAMILIA-001][RF-IDF-FAMILIA-008] 01 primeiro acesso"
+tags:
+  - 01-identidade-e-familia
+  - and
+  - ios
+onFlowComplete:
+  - runScript: ../../scripts/limpeza.js
+---
+# Jornada 01 — Primeiro acesso (módulo 01). Caixa preta contra dev (ADR-0066): uma conta de teste vazia, da tela de
+# entrada até a conta excluída. App `dev`, API e Cognito de dev; nada simulado.
+#
+# Cobre (requisito · cenário), como registra a matriz de cobertura do módulo:
+#   RF-IDF-TESTE-001 · Conta criada pelo pré-voo; Conta nasce vazia
+#   RF-IDF-TESTE-002 · Formulário visível na build de dev com o toggle ligado; Entrar com a conta de teste;
+#                      Sessão igual à do login com Google; E-mail ou senha incorretos; Campos vazios
+#   RF-IDF-TESTE-004 · Teste apaga a conta que criou
+#   RF-IDF-AUTH-001  · Fim da splash sem sessão; Fim da splash com sessão
+#   RF-IDF-AUTH-002  · Conteúdo da introdução
+#   RF-IDF-AUTH-004  · Primeiro login de uma conta Google (sem formulário extra, sem família)
+#   RF-IDF-AUTH-005  · Usuário sem família e sem convite; Usuário que já participa de uma família
+#   RF-IDF-AUTH-006  · Reabrir o app com sessão válida
+#   RF-IDF-AUTH-008  · Sair da conta; Sair da conta não é sair da família
+#   RF-IDF-AUTH-010  · Itens no perfil; Único administrador ou único adulto ativo
+#   RF-IDF-AUTH-011  · Primeiro acesso; Não aceita
+#   RF-IDF-FAMILIA-001 · Tela de primeira família; Criar a família
+#   RF-IDF-FAMILIA-008 · Único adulto ativo
+
+# Pré-voo: conta de teste vazia criada pela API.
+- runScript:
+    file: ../../scripts/pre-voo.js
+    env:
+      NOME: "Lia Teste"
+
+# Introdução: Google, orientação de convite, aviso legal e o formulário de teste.
+- runFlow: ../../subflows/abrir-app.yaml
+- assertVisible: "Tem um convite\\? Abra o link recebido."
+- assertVisible: ".*Termos de Uso.*"
+- assertVisible: "Só para contas de teste neste ambiente."
+# Campos vazios: o botão fica desabilitado.
+- assertVisible:
+    text: "Entrar com e-mail"
+    enabled: false
+- takeScreenshot: ${PLAT}-e2e-01-entrada
+
+# Senha errada: uma mensagem só, e o app continua na entrada.
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: "senha-errada-de-proposito-1!"
+- extendedWaitUntil:
+    visible: "E-mail ou senha incorretos."
+    timeout: 20000
+- assertVisible: "Continuar com Google"
+
+# Entrar: a conta nasce vazia e para nos termos, sem formulário de cadastro.
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- extendedWaitUntil:
+    visible: "Antes de começar"
+    timeout: 30000
+- assertVisible: "Olá, Lia"
+- assertVisible: "Termos de Uso"
+- assertVisible: "Política de Privacidade"
+- takeScreenshot: ${PLAT}-e2e-01-termos
+
+# Não aceitar: a conta não é criada.
+- tapOn: "Não aceito"
+- extendedWaitUntil:
+    visible: "Conta não criada"
+    timeout: 15000
+- tapOn: "Voltar ao início"
+- extendedWaitUntil:
+    visible: "Entrar com e-mail"
+    timeout: 30000
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+# Nada foi registrado: os termos voltam.
+- extendedWaitUntil:
+    visible: "Aceitar e criar conta"
+    timeout: 30000
+
+# Aceitar: conta criada, sem família; destino é "Criar sua família" com o nome sugerido.
+- tapOn: "Aceitar e criar conta"
+- extendedWaitUntil:
+    visible: "Criar sua família"
+    timeout: 30000
+- assertVisible: "Família de Lia"
+- assertVisible: "Tem um convite\\?"
+- assertVisible: "Criar família"
+- takeScreenshot: ${PLAT}-e2e-01-criar-familia
+
+# Criar a família: o app vai para a área principal; a pessoa é o único membro, ativo e administrador.
+- tapOn: "Criar família"
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lia Teste"
+- assertVisible: "Administrador"
+- assertVisible: "Você é o único adulto da família. Se sair, a família é excluída."
+- scrollUntilVisible:
+    element: "Excluir conta"
+    direction: DOWN
+- assertVisible: "Sair da família"
+- assertVisible: "Sair da conta"
+- takeScreenshot: ${PLAT}-e2e-01-perfil
+
+# Sessão mantida: fechar e reabrir o app vai direto à área principal, sem a introdução.
+- stopApp: ${APP_ID}
+- launchApp:
+    appId: ${APP_ID}
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Família"
+    timeout: 30000
+- assertNotVisible: "Continuar com Google"
+
+# Sair da conta: a confirmação diz que a pessoa continua na família; o app volta à introdução.
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lia Teste"
+- scrollUntilVisible:
+    element: "Sair da conta"
+    direction: DOWN
+- tapOn: "Sair da conta"
+- extendedWaitUntil:
+    visible: "Sair da conta neste dispositivo\\?"
+    timeout: 10000
+- assertVisible: "Você continua na família e pode entrar de novo quando quiser."
+- tapOn:
+    text: "Sair da conta"
+    index: 1
+- extendedWaitUntil:
+    visible: "Entrar com e-mail"
+    timeout: 30000
+- assertNotVisible: "Lia Teste \\(você\\)"
+
+# Sair da conta não é sair da família: ao entrar de novo, mesma família e mesmo papel, sem "Criar sua família".
+- runFlow:
+    file: ../../subflows/entrar-conta-de-teste.yaml
+    env:
+      EMAIL: ${output.conta.email}
+      SENHA: ${output.conta.senha}
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lia Teste"
+- assertVisible: "Administrador"
+
+# Único adulto sai da família: a confirmação avisa que a família é excluída; o destino é "Criar sua família".
+- scrollUntilVisible:
+    element: "Sair da família"
+    direction: DOWN
+- tapOn: "Sair da família"
+- extendedWaitUntil:
+    visible: "Sair e excluir a família\\?"
+    timeout: 10000
+- takeScreenshot: ${PLAT}-e2e-01-sair-e-excluir-familia
+- tapOn: "Sair e excluir a família"
+- extendedWaitUntil:
+    visible: "Criar sua família"
+    timeout: 30000
+
+# Excluir conta como único administrador: a confirmação diz que a família deixa de existir. O último login foi há
+# poucos minutos, dentro da janela de reautenticação do servidor.
+- tapOn: "Criar família"
+- runFlow:
+    file: ../../subflows/abrir-proprio-perfil.yaml
+    env:
+      NOME: "Lia Teste"
+- scrollUntilVisible:
+    element: "Excluir conta"
+    direction: DOWN
+- tapOn: "Excluir conta"
+- extendedWaitUntil:
+    visible: "Excluir sua conta e a família\\?"
+    timeout: 10000
+- assertVisible: ".*a Família de Lia deixa de existir.*"
+- takeScreenshot: ${PLAT}-e2e-01-excluir-conta
+- tapOn: "Excluir conta e família"
+- extendedWaitUntil:
+    visible: "Continuar com Google"
+    timeout: 30000
+# Limpeza: `onFlowComplete` apaga a conta de teste pela API, com a jornada passando ou falhando.

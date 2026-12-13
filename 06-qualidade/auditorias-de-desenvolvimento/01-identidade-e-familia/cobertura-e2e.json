@@ -1,0 +1,2795 @@
+{
+  "modulo": "01-identidade-e-familia",
+  "plataformas": [
+    "and",
+    "ios",
+    "web"
+  ],
+  "motivos": [
+    "login-google",
+    "tempo",
+    "falha-induzida",
+    "sistema-operacional",
+    "segundo-aparelho",
+    "modulo-escondido",
+    "plataforma",
+    "so-visual"
+  ],
+  "linhas": [
+    {
+      "rf": "RF-IDF-AUTH-001",
+      "cenario": "Abertura do app no Android ou iOS",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "sistema-operacional",
+        "nota": "A splash é do sistema e some antes de o Maestro inspecionar a tela."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "sistema-operacional",
+        "nota": "A splash é do sistema e some antes de o Maestro inspecionar a tela."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "O web não tem splash."
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-001",
+      "cenario": "Fim da splash sem sessão",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "O web não tem splash; a entrada sem sessão está em RF-IDF-AUTH-009."
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-001",
+      "cenario": "Fim da splash com sessão",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "O web não tem splash nem sessão guardada entre aberturas."
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-002",
+      "cenario": "Conteúdo da introdução",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-002",
+      "cenario": "Não há outros meios de entrada",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Em dev, com o toggle ligado, o formulário de conta de teste existe por decisão (RF-IDF-TESTE-002); o cenário vale para prod e fica no teste nativo."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Em dev, com o toggle ligado, o formulário de conta de teste existe por decisão (RF-IDF-TESTE-002); o cenário vale para prod e fica no teste nativo."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Em dev, com o toggle ligado, o formulário de conta de teste existe por decisão (RF-IDF-TESTE-002); o cenário vale para prod e fica no teste nativo."
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-003",
+      "cenario": "Login bem-sucedido",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "login-google",
+        "nota": "O passo é a própria tela do Google."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "login-google",
+        "nota": "O passo é a própria tela do Google."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "login-google",
+        "nota": "O passo é a própria tela do Google."
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-003",
+      "cenario": "Mesma conta em outro dispositivo",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "segundo-aparelho",
+        "nota": "Pede dois aparelhos na mesma jornada; coberto no web com dois navegadores."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "segundo-aparelho",
+        "nota": "Pede dois aparelhos na mesma jornada; coberto no web com dois navegadores."
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-004",
+      "cenario": "Primeiro login de uma conta Google",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-005",
+      "cenario": "Usuário que já participa de uma família",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-005",
+      "cenario": "Login iniciado pelo aceite de convite",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-005",
+      "cenario": "Usuário sem família e sem convite",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-006",
+      "cenario": "Reabrir o app com sessão válida",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "No web a sessão fica só na memória da página: recarregar pede novo login, por decisão de segurança."
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-006",
+      "cenario": "Sessão expirada ou revogada",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "tempo",
+        "nota": "A sessão expira em prazo que o teste não espera."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "tempo",
+        "nota": "A sessão expira em prazo que o teste não espera."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "tempo",
+        "nota": "A sessão expira em prazo que o teste não espera."
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-007",
+      "cenario": "Usuário cancela a tela do Google",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "login-google",
+        "nota": "O passo é a tela do Google."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "login-google",
+        "nota": "O passo é a tela do Google."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "login-google",
+        "nota": "O passo é a tela do Google."
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-007",
+      "cenario": "Falha de rede ou do provedor",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige falha de rede ou do provedor."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige falha de rede ou do provedor."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige falha de rede ou do provedor."
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-008",
+      "cenario": "Sair da conta",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-008",
+      "cenario": "Sair da conta não é sair da família",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-009",
+      "cenario": "Acesso ao web-app sem sessão em qualquer ambiente",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "O RF é do web-app; não existe no app."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "O RF é do web-app; não existe no app."
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-009",
+      "cenario": "Conta não convidada no ambiente dev",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "O RF é do web-app; não existe no app."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "O RF é do web-app; não existe no app."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "login-google",
+        "nota": "A recusa aparece depois da tela do Google."
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-009",
+      "cenario": "Mesma regra de destino",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "O RF é do web-app; não existe no app."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "O RF é do web-app; não existe no app."
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-010",
+      "cenario": "Itens no perfil",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-010",
+      "cenario": "Excluir conta",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-010",
+      "cenario": "Único administrador ou único adulto ativo",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-010",
+      "cenario": "Dependente com conta vinculada",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-011",
+      "cenario": "Primeiro acesso",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-011",
+      "cenario": "Não aceita",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-AUTH-011",
+      "cenario": "Nova versão dos termos",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "tempo",
+        "nota": "Depende de uma nova versão dos termos ser publicada no ambiente."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "tempo",
+        "nota": "Depende de uma nova versão dos termos ser publicada no ambiente."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "tempo",
+        "nota": "Depende de uma nova versão dos termos ser publicada no ambiente."
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-001",
+      "cenario": "Adicionar dependente",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-001",
+      "cenario": "Aviso ao marcar \"É dependente\" (proposto, decidido em 2026-12-07, PQ-051)",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-001",
+      "cenario": "Membro adulto adiciona dependente (revisto em 2026-12-13, DIV-015)",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-001",
+      "cenario": "Dependente sem permissão",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-002",
+      "cenario": "Conteúdo do perfil",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-003",
+      "cenario": "Editar dados do dependente em outro módulo",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-003",
+      "cenario": "Autonomia mantida com conta vinculada",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-003",
+      "cenario": "Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-003",
+      "cenario": "Quem não é responsável",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-004",
+      "cenario": "Perfil sem conta",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-004",
+      "cenario": "Vínculo pendente",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-004",
+      "cenario": "Conta vinculada",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-005",
+      "cenario": "O que o dependente vê",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-005",
+      "cenario": "O que o dependente faz",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-005",
+      "cenario": "Responsável e dependente alteram o mesmo dado",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-005",
+      "cenario": "Dependente não altera dados de outros membros",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-006",
+      "cenario": "Desvincular",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-007",
+      "cenario": "Converter com conta vinculada",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-007",
+      "cenario": "Sem conta vinculada",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-007",
+      "cenario": "Sem transição automática",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-008",
+      "cenario": "Administrador abre perfil de adulto",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-008",
+      "cenario": "Usuário abre o próprio perfil",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-009",
+      "cenario": "Adulto edita o próprio nome",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-009",
+      "cenario": "Administrador não edita nome de outro adulto ativo",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-009",
+      "cenario": "Administrador corrige nome de pendente",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-010",
+      "cenario": "Interface esconde ações não permitidas",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-010",
+      "cenario": "Servidor recusa mesmo sem a interface",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-MEMBRO-010",
+      "cenario": "Mesma regra no assistente",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-001",
+      "cenario": "Formulário de adicionar membro",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-001",
+      "cenario": "Botão principal para adulto",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-001",
+      "cenario": "Botão principal para dependente",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-001",
+      "cenario": "Aviso ao marcar \"É dependente\" (proposto, decidido em 2026-12-07, PQ-051)",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-001",
+      "cenario": "Nome obrigatório",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-001",
+      "cenario": "Membro adiciona só dependente (revisto em 2026-12-13, DIV-015)",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-002",
+      "cenario": "Abrir a folha de compartilhamento",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-002",
+      "cenario": "O app não escolhe canal",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-002",
+      "cenario": "Falha ao criar o convite",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-003",
+      "cenario": "Membro pendente aparece na lista",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-003",
+      "cenario": "Folha de compartilhamento fechada sem enviar",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-004",
+      "cenario": "App instalado",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-004",
+      "cenario": "App não instalado em celular",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-004",
+      "cenario": "Convite preservado após instalar (decidido em 2026-12-07, PQ-021)",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-004",
+      "cenario": "O link funciona em qualquer ambiente",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-004",
+      "cenario": "App de outro ambiente instalado",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-004",
+      "cenario": "Continuar no navegador ou link aberto no computador",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-005",
+      "cenario": "Validade exibida ao compartilhar",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-005",
+      "cenario": "Convite expira",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-005",
+      "cenario": "Uso único",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-006",
+      "cenario": "Reenviar convite válido",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-007",
+      "cenario": "Cancelar convite",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-007",
+      "cenario": "Link cancelado aberto depois",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-008",
+      "cenario": "Gerar novo convite",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-009",
+      "cenario": "Convite válido",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-009",
+      "cenario": "Sem recusa explícita (decidido em 2026-12-08, PQ-034)",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-010",
+      "cenario": "Aceite com login",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-010",
+      "cenario": "Aceite com sessão já aberta e sem família",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-010",
+      "cenario": "Convite expira entre a abertura e o aceite",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-011",
+      "cenario": "Convite expirado, usado, cancelado ou inexistente",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-011",
+      "cenario": "Token inexistente não revela nada",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-012",
+      "cenario": "Conta já pertence à família do convite",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-013",
+      "cenario": "Conta participa de outra família",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-013",
+      "cenario": "Trocar de família",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-013",
+      "cenario": "Saída bloqueada",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-014",
+      "cenario": "Criar convite de vínculo",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-014",
+      "cenario": "Aceitar convite de vínculo",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-014",
+      "cenario": "Conta já participa de família",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-015",
+      "cenario": "Navegador com compartilhamento do sistema",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-015",
+      "cenario": "Navegador sem compartilhamento do sistema",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-015",
+      "cenario": "Feedback visual ao copiar o link",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-CONVITE-015",
+      "cenario": "Falha ao copiar",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-001",
+      "cenario": "Tela de primeira família",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-001",
+      "cenario": "Criar a família",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-001",
+      "cenario": "Desistir e usar um convite",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-002",
+      "cenario": "Lista vista por um administrador",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-002",
+      "cenario": "Lista vista por um membro sem papel de administrador",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-002",
+      "cenario": "Abrir um membro",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-003",
+      "cenario": "Renomear",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-003",
+      "cenario": "Sem permissão",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-004",
+      "cenario": "Promover adulto ativo",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-004",
+      "cenario": "Alvo inválido",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-005",
+      "cenario": "Rebaixar outro administrador",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-005",
+      "cenario": "Último administrador",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-006",
+      "cenario": "Remover adulto ativo",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-006",
+      "cenario": "Não remove a si mesmo",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-006",
+      "cenario": "Remover administrador mantendo ao menos um (decidido em 2026-12-07, PQ-024)",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-006",
+      "cenario": "Membro pendente",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-007",
+      "cenario": "Remover dependente",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "02-administrar-a-familia"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-008",
+      "cenario": "Membro sai",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-008",
+      "cenario": "Último administrador com outros adultos (decidido em 2026-12-07, PQ-024)",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-008",
+      "cenario": "Único adulto ativo (decidido em 2026-12-08, PQ-029)",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-FAMILIA-008",
+      "cenario": "Dependente com conta vinculada (decidido em 2026-12-07, PQ-026)",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "03-convites-entre-duas-contas"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-001",
+      "cenario": "Conta criada pelo pré-voo",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-001",
+      "cenario": "Conta nasce vazia",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-001",
+      "cenario": "Chave ausente ou errada",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Cenário só da API pública, igual em qualquer cliente; coberto na jornada web."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Cenário só da API pública, igual em qualquer cliente; coberto na jornada web."
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-001",
+      "cenario": "Quem chama não escolhe o e-mail",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Cenário só da API pública, igual em qualquer cliente; coberto na jornada web."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Cenário só da API pública, igual em qualquer cliente; coberto na jornada web."
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-001",
+      "cenario": "Senha fraca",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Cenário só da API pública, igual em qualquer cliente; coberto na jornada web."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Cenário só da API pública, igual em qualquer cliente; coberto na jornada web."
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-001",
+      "cenario": "Teto de contas de teste",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige 200 contas de teste vivas no ambiente compartilhado."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige 200 contas de teste vivas no ambiente compartilhado."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige 200 contas de teste vivas no ambiente compartilhado."
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-002",
+      "cenario": "Formulário visível na build de dev com o toggle ligado",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-002",
+      "cenario": "Entrar com a conta de teste",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-002",
+      "cenario": "Sessão igual à do login com Google",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-002",
+      "cenario": "E-mail ou senha incorretos",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-002",
+      "cenario": "Campos vazios",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-002",
+      "cenario": "Toggle desligado",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige desligar o toggle do ambiente de dev, que outras execuções dividem."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige desligar o toggle do ambiente de dev, que outras execuções dividem."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige desligar o toggle do ambiente de dev, que outras execuções dividem."
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-002",
+      "cenario": "Build de prod",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Só existe em prod, onde o E2E não roda; coberto por teste de variante e de infra."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Só existe em prod, onde o E2E não roda; coberto por teste de variante e de infra."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Só existe em prod, onde o E2E não roda; coberto por teste de variante e de infra."
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-003",
+      "cenario": "Prod não tem o caminho",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Só existe em prod, onde o E2E não roda; coberto pela síntese do CDK."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Só existe em prod, onde o E2E não roda; coberto pela síntese do CDK."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Só existe em prod, onde o E2E não roda; coberto pela síntese do CDK."
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-003",
+      "cenario": "Toggle desligado em dev recusa a criação",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige desligar o toggle do ambiente de dev, que outras execuções dividem."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige desligar o toggle do ambiente de dev, que outras execuções dividem."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige desligar o toggle do ambiente de dev, que outras execuções dividem."
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-003",
+      "cenario": "Toggle desligado em dev recusa o login e a renovação",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige desligar o toggle do ambiente de dev, que outras execuções dividem."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige desligar o toggle do ambiente de dev, que outras execuções dividem."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige desligar o toggle do ambiente de dev, que outras execuções dividem."
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-003",
+      "cenario": "Senha só para contas de teste",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige chamar o Cognito direto, fora dos clientes e da API do produto; coberto por teste do gatilho e de infra."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige chamar o Cognito direto, fora dos clientes e da API do produto; coberto por teste do gatilho e de infra."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "falha-induzida",
+        "nota": "Exige chamar o Cognito direto, fora dos clientes e da API do produto; coberto por teste do gatilho e de infra."
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-003",
+      "cenario": "Conta Google não é afetada",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "login-google",
+        "nota": "Confere o login com Google."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "login-google",
+        "nota": "Confere o login com Google."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "login-google",
+        "nota": "Confere o login com Google."
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-004",
+      "cenario": "Teste apaga a conta que criou",
+      "and": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "ios": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-004",
+      "cenario": "Apagar duas vezes",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Cenário só da API pública, igual em qualquer cliente; coberto na jornada web."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Cenário só da API pública, igual em qualquer cliente; coberto na jornada web."
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-004",
+      "cenario": "Só contas de teste",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Cenário só da API pública, igual em qualquer cliente; coberto na jornada web."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "plataforma",
+        "nota": "Cenário só da API pública, igual em qualquer cliente; coberto na jornada web."
+      },
+      "web": {
+        "situacao": "coberto",
+        "jornada": "01-primeiro-acesso"
+      }
+    },
+    {
+      "rf": "RF-IDF-TESTE-004",
+      "cenario": "Expurgo diário",
+      "and": {
+        "situacao": "nao-coberto",
+        "motivo": "tempo",
+        "nota": "O expurgo roda uma vez por dia e só apaga contas com mais de 24 h."
+      },
+      "ios": {
+        "situacao": "nao-coberto",
+        "motivo": "tempo",
+        "nota": "O expurgo roda uma vez por dia e só apaga contas com mais de 24 h."
+      },
+      "web": {
+        "situacao": "nao-coberto",
+        "motivo": "tempo",
+        "nota": "O expurgo roda uma vez por dia e só apaga contas com mais de 24 h."
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-001",
+      "cenario": "Link visto por qualquer membro",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-001",
+      "cenario": "Abrir a tela Sobre o app",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-001",
+      "cenario": "Telas grandes",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-001",
+      "cenario": "Carregando ou sem conexão",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-002",
+      "cenario": "Conteúdo da tela",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-002",
+      "cenario": "Versão no web-app",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-002",
+      "cenario": "Idioma",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-002",
+      "cenario": "Sem conexão",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-003",
+      "cenario": "Versão aceita visível",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-003",
+      "cenario": "Abrir os Termos de Uso",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-003",
+      "cenario": "Abrir a Política de Privacidade no idioma primário",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-003",
+      "cenario": "Mesmo ambiente",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-003",
+      "cenario": "Sem conexão",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-003",
+      "cenario": "Nova versão ainda não aceita",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-004",
+      "cenario": "Lista de bibliotecas",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-004",
+      "cenario": "Fontes e ícones empacotados",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-004",
+      "cenario": "Texto completo da licença",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-004",
+      "cenario": "Lista fiel ao que foi instalado",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-004",
+      "cenario": "Sem conexão",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-005",
+      "cenario": "Seção de dados acima das bibliotecas",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-005",
+      "cenario": "Open Food Facts",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-005",
+      "cenario": "USDA FoodData Central",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-005",
+      "cenario": "Links externos",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-005",
+      "cenario": "Nova fonte de dados",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-006",
+      "cenario": "Perguntas agrupadas por assunto",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-006",
+      "cenario": "Abrir uma resposta",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-006",
+      "cenario": "Só o que existe na versão",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-006",
+      "cenario": "Idioma e sem conexão",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    },
+    {
+      "rf": "RF-IDF-SOBRE-006",
+      "cenario": "Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)",
+      "and": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "ios": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      },
+      "web": {
+        "situacao": "a-cobrir",
+        "jornada": "04-navegacao-e-dados"
+      }
+    }
+  ],
+  "atualizado": "2026-12-13"
+}
