@@ -423,10 +423,16 @@ def build(op):
         if confirm == "two-step":
             props["dryRun"] = {"type": "boolean", "description": "true: não executa; devolve a prévia com `confirmationId` (RN-BKO-MCP-004)."}
             props["confirmationId"] = {"type": "string", "minLength": 1, "maxLength": 128,
-                                       "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório no canal mcp."}
+                                       "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório para executar, em todos os canais (DEC-181)."}
         base["properties"] = props
         if req:
             base["required"] = req
+        if confirm == "two-step":
+            # DEC-181: the API enforces the two steps on every channel. A dry run carries no
+            # confirmationId; an execution must carry the one the dry run returned.
+            base["if"] = {"properties": {"dryRun": {"const": True}}, "required": ["dryRun"]}
+            base["then"] = {"not": {"required": ["confirmationId"]}}
+            base["else"] = {"required": ["confirmationId"]}
         # One of several bodies (e.g. a batch by `uploadId` or by `lines`): kept beside `required`.
         if pub is None and op["body"].get("oneOf"):
             base["oneOf"] = copy.deepcopy(op["body"]["oneOf"])

@@ -93,12 +93,34 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 128,
-      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório no canal mcp."
+      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório para executar, em todos os canais (DEC-181)."
     }
   },
   "required": [
     "familyId",
     "goalId",
     "reason"
-  ]
+  ],
+  "if": {
+    "properties": {
+      "dryRun": {
+        "const": true
+      }
+    },
+    "required": [
+      "dryRun"
+    ]
+  },
+  "then": {
+    "not": {
+      "required": [
+        "confirmationId"
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "confirmationId"
+    ]
+  }
 }
