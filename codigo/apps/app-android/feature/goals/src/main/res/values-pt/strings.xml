@@ -210,9 +210,8 @@
     <string name="assessment_sex">Sexo para a equação</string>
     <string name="assessment_male">Masculino</string>
     <string name="assessment_female">Feminino</string>
-    <string name="assessment_age">Idade</string>
     <string name="assessment_birth_date">Data de nascimento</string>
-    <string name="assessment_age_unit">anos</string>
+    <string name="assessment_error_under18">A estimativa é só para quem tem 18 anos ou mais na data da avaliação.</string>
     <string name="assessment_calc_and_save">Calcular e salvar</string>
     <string name="assessment_result_label">%1$s · estimado</string>
     <string name="assessment_result_note">Estimado pelas %1$s dobras (Jackson e Pollock, Siri). É uma estimativa, não um diagnóstico.</string>

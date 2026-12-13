@@ -47,4 +47,35 @@ import MFPTesting
             #expect(error == .problem(ProblemDetails(title: "Forbidden", status: 403, code: "FAMILY_FORBIDDEN")))
         }
     }
+
+    @Test("B3 health calls carry the device time zone in X-Time-Zone (DEC-081)")
+    func healthCallsCarryTimeZone() async throws {
+        let transport = StubTransport()
+        let client = APIClient(baseURL: URL(string: "https://dev.my-family-pal.com")!, transport: transport,
+                               middlewares: [TimeZoneMiddleware(timeZone: { TimeZone(identifier: "America/Sao_Paulo")! })])
+        _ = try await client.sendRaw(.query(ContractPath.query(.health, "ListGoals")))
+        _ = try await client.sendRaw(.command(ContractPath.command(.health, "RecordProgress"), body: Data("{}".utf8)))
+        _ = try await client.sendRaw(.query(ContractPath.query(.family, "GetMyContext")))
+        let headers = transport.requests.map { $0.value(forHTTPHeaderField: "X-Time-Zone") }
+        #expect(headers == ["America/Sao_Paulo", "America/Sao_Paulo", nil])
+    }
+
+    @Test("B3 the standard chain sends the current IANA time zone to the health service")
+    func standardChainSendsCurrentTimeZone() async throws {
+        let transport = StubTransport()
+        _ = try await client(transport).sendRaw(.query(ContractPath.query(.health, "GetWorkoutPlan")))
+        #expect(transport.requests.first?.value(forHTTPHeaderField: "X-Time-Zone") == TimeZone.current.identifier)
+    }
+
+    @Test("adding a middleware keeps the existing chain and runs the new one after it")
+    func addingKeepsChain() async throws {
+        let transport = StubTransport()
+        let base = APIClient(baseURL: URL(string: "https://dev.my-family-pal.com")!, transport: transport,
+                             middlewares: [AuthorizationMiddleware(session: FixedSession(token: "tok"))])
+        _ = try await base.adding([TimeZoneMiddleware(timeZone: { TimeZone(identifier: "Asia/Tokyo")! })])
+            .sendRaw(.query(ContractPath.query(.health, "ListGoals")))
+        let request = try #require(transport.requests.first)
+        #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer tok")
+        #expect(request.value(forHTTPHeaderField: "X-Time-Zone") == "Asia/Tokyo")
+    }
 }

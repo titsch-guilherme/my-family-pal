@@ -194,10 +194,20 @@ describe('Snackbar', () => {
     vi.useRealTimers();
   });
 
+  function ErrorTrigger() {
+    const show = useSnackbar();
+    return (
+      <button type="button" onClick={() => show({ text: 'Não foi possível salvar.', tone: 'error' })}>
+        go
+      </button>
+    );
+  }
+
   it('o botão de fechar usa o rótulo do idioma da interface que o provedor recebe', () => {
+    // Only the error snackbar, which does not dismiss itself, has a close button (approved Snackbar component).
     render(
       <SnackbarProvider closeLabel="Close">
-        <Trigger />
+        <ErrorTrigger />
       </SnackbarProvider>,
     );
     fireEvent.click(screen.getByRole('button', { name: 'go' }));

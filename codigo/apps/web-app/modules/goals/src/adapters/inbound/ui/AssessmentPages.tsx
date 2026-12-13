@@ -1,16 +1,17 @@
 // Tela AvaliacaoCorporal (RF-SAU-PROGRESSO-007, -008): several measures on one date, free or by protocol (3 or 7
-// skinfolds, full circumferences) with the "how to measure" of each; skinfolds estimate body fat for adults.
+// skinfolds, full circumferences) with the "how to measure" of each; skinfolds estimate body fat for adults, from the
+// sex and date of birth of the health profile, checked or entered before calculating (RN-SAU-PROGRESSO-010, -011).
 
 import { ActionDock, Banner, Checkbox, Chip, ChipGroup, Dialog, Field, ListItemContent, Screen, SegmentedControl, iconButtonClass, listItemClass } from '@mfp/ui';
 import { routes, uiLocale } from '@mfp/web-navigation';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useGoalsUseCases, useProtoState } from '../../../di/goals-dependencies.tsx';
-import { entryKey, parseDecimal, type Household, type Sex } from '../../../domain/health.ts';
+import { ADULT_AGE, ageOn, entryKey, latestAdultBirthDate, parseDecimal, type AssessmentProtocolId, type HealthProfileChanges, type Household, type Sex } from '../../../domain/health.ts';
 import { BODY_FAT, CATALOG, activeMeasures, isSkinfoldProtocol, measureById, protocolById, rangeOf, unitSymbol } from '../../../domain/measures.ts';
 import { GoalsDateField, HealthTopBar, LoadState, TrashIcon, memberQuery, useMemberParam } from './common.tsx';
 import { formatDate, formatValue, howToOf, inputNumber, lowerFirst, measureName, skinfoldTitle } from './format.ts';
-import { useCommand, useGoals, useHistory, useHousehold } from './state.ts';
+import { useCommand, useGoals, useHealthProfile, useHistory, useHousehold } from './state.ts';
 import { t } from './texts.ts';
 
 /** Measures offered first when the person picks the measures (AvaliacaoCorporal dependente); the rest behind "Ver as 25 medidas". */
@@ -19,11 +20,12 @@ const CUSTOM_FIRST = ['body-weight', 'circumference-waist', 'circumference-hips'
 type Choice = 'skinfold3' | 'skinfold7' | 'circumferences' | 'custom';
 type Step = 'protocol' | 'fields' | 'profile';
 
-const PROTOCOL: Record<Choice, string> = {
+/** Protocol of each choice (ART-MEDIDAS); a free assessment is `null` in the contract. */
+const PROTOCOL: Record<Choice, AssessmentProtocolId | null> = {
   skinfold3: 'jackson-pollock-3-male',
   skinfold7: 'jackson-pollock-7',
   circumferences: 'circumferences-full',
-  custom: 'custom',
+  custom: null,
 };
 
 /** Values of the prototype states (AvaliacaoCorporal: dobras3, erroFaixa, circunferencias, dependente). */
@@ -60,15 +62,15 @@ function protoSetup(proto: string | null) {
     case 'dobras3':
     case 'perfil':
     case 'confirmar':
-      return { choice: 'skinfold3' as Choice, step: (proto === 'perfil' ? 'profile' : 'fields') as Step, values: values(SAMPLE.skinfold!, jp3), confirm: proto === 'confirmar', age: '30' };
+      return { choice: 'skinfold3' as Choice, step: (proto === 'perfil' ? 'profile' : 'fields') as Step, values: values(SAMPLE.skinfold!, jp3), confirm: proto === 'confirmar' };
     case 'erroFaixa':
-      return { choice: 'skinfold3' as Choice, step: 'fields' as Step, values: { ...values(SAMPLE.skinfold!, jp3), 'skinfold-abdominal': '95' }, confirm: false, age: '' };
+      return { choice: 'skinfold3' as Choice, step: 'fields' as Step, values: { ...values(SAMPLE.skinfold!, jp3), 'skinfold-abdominal': '95' }, confirm: false };
     case 'circunferencias':
-      return { choice: 'circumferences' as Choice, step: 'fields' as Step, values: values(SAMPLE.circumference!, protocolById('circumferences-full')!.measures), confirm: false, age: '' };
+      return { choice: 'circumferences' as Choice, step: 'fields' as Step, values: values(SAMPLE.circumference!, protocolById('circumferences-full')!.measures), confirm: false };
     case 'dependente':
-      return { choice: 'custom' as Choice, step: 'fields' as Step, values: values(SAMPLE.dependent!, Object.keys(SAMPLE.dependent!)), confirm: false, age: '' };
+      return { choice: 'custom' as Choice, step: 'fields' as Step, values: values(SAMPLE.dependent!, Object.keys(SAMPLE.dependent!)), confirm: false };
     default:
-      return { choice: 'skinfold3' as Choice, step: 'protocol' as Step, values: {} as Record<string, string>, confirm: false, age: '' };
+      return { choice: 'skinfold3' as Choice, step: 'protocol' as Step, values: {} as Record<string, string>, confirm: false };
   }
 }
 
@@ -81,26 +83,42 @@ export function AssessmentPage() {
   const uc = useGoalsUseCases();
   const navigate = useNavigate();
   const save = useCommand(uc.recordBodyAssessment);
+  const saveProfile = useCommand(uc.updateHealthProfile);
   const [setup] = useState(() => protoSetup(proto));
   const [choice, setChoice] = useState<Choice>(setup.choice);
   const [step, setStep] = useState<Step>(setup.step);
   const [values, setValues] = useState<Record<string, string>>(setup.values);
   const [date, setDate] = useState(uc.today());
-  const [sex, setSex] = useState<Sex>('male');
-  const [age, setAge] = useState(setup.age);
+  // Sex that picks the 3-skinfold sites, and the sex and date of birth of the "Antes de calcular" step.
+  const [fieldSex, setFieldSex] = useState<Sex>('male');
+  const [sex, setSex] = useState<Sex | ''>('');
+  const [birthDate, setBirthDate] = useState('');
+  const [profileLoaded, setProfileLoaded] = useState(false);
   const [confirm, setConfirm] = useState(setup.confirm);
   const [moreLimbs, setMoreLimbs] = useState(false);
   const [allMeasures, setAllMeasures] = useState(false);
   const [tried, setTried] = useState(false);
+  // Skinfolds of an adult: the health profile fills the step before the estimate (RF-SAU-PROGRESSO-008 C02, C03).
+  const wantsProfile = !!member && member.kind === 'adult' && (choice === 'skinfold3' || choice === 'skinfold7');
+  const profile = useHealthProfile(wantsProfile ? member?.memberId : undefined);
+  useEffect(() => {
+    if (profileLoaded || !profile.data) return;
+    setProfileLoaded(true);
+    if (profile.data.sex) {
+      setSex(profile.data.sex);
+      setFieldSex(profile.data.sex);
+    }
+    if (profile.data.birthDate) setBirthDate(profile.data.birthDate);
+  }, [profile.data, profileLoaded]);
 
   if (!household.data || !member) return <LoadState error={household.error} />;
   const hh: Household = household.data;
   const forMember = memberQuery(hh, member);
   const dependent = member.kind === 'dependent';
-  const protocolId = choice === 'skinfold3' ? (sex === 'female' ? 'jackson-pollock-3-female' : 'jackson-pollock-3-male') : PROTOCOL[choice];
-  const protocol = protocolById(protocolId);
+  const protocolId: AssessmentProtocolId | null = choice === 'skinfold3' ? (fieldSex === 'female' ? 'jackson-pollock-3-female' : 'jackson-pollock-3-male') : PROTOCOL[choice];
+  const protocol = protocolId ? protocolById(protocolId) : undefined;
   const measureIds = protocol ? protocol.measures : Object.keys(values);
-  const estimates = !!protocol && isSkinfoldProtocol(protocolId) && !dependent;
+  const estimates = !!protocolId && isSkinfoldProtocol(protocolId) && !dependent;
   const parsed = measureIds.map((id) => ({ id, value: parseDecimal(values[id] ?? '') }));
   const errorOf = (id: string) => {
     const v = parseDecimal(values[id] ?? '');
@@ -111,24 +129,29 @@ export function AssessmentPage() {
   };
   const anyError = measureIds.some((id) => errorOf(id));
   const complete = protocol ? parsed.every((p) => p.value !== null) : parsed.some((p) => p.value !== null);
-  const ageValue = parseDecimal(age);
+  // B10: a date of birth under 18 on the assessment date is refused here, not by the service.
+  const birthDateError = !birthDate ? null : birthDate > uc.today() ? t.datePicker.invalid : ageOn(birthDate, date) < ADULT_AGE ? t.assessment.errorUnder18 : null;
+  const estimateInputs = estimates && sex && birthDate && !birthDateError ? { sex, birthDate } : undefined;
   const stepLabel = (name: string) => t.health.step(2, 2, name);
   const protocolLabel =
-    choice === 'skinfold3' ? (sex === 'female' ? t.assessment.skinfold3Female : t.assessment.skinfold3Male) : choice === 'custom' ? t.assessment.protocolCustom : (protocol?.name[uiLocale()] ?? '');
-  const shortLabel = choice === 'custom' ? t.assessment.protocolCustomName : isSkinfoldProtocol(protocolId) ? t.assessment.skinfoldShort(measureIds.length) : (protocol?.name[uiLocale()] ?? '');
+    choice === 'skinfold3' ? (fieldSex === 'female' ? t.assessment.skinfold3Female : t.assessment.skinfold3Male) : choice === 'custom' ? t.assessment.protocolCustom : (protocol?.name[uiLocale()] ?? '');
+  const shortLabel = !protocolId ? t.assessment.protocolCustomName : isSkinfoldProtocol(protocolId) ? t.assessment.skinfoldShort(measureIds.length) : (protocol?.name[uiLocale()] ?? '');
   const confirmValues = list(parsed.filter((p) => p.value !== null).map((p) => `${lowerFirst(measureName(p.id))} ${formatValue(p.value!, measureById(p.id)?.unit ?? '')}`));
   const back = `${routes.measurements.root()}${forMember}`;
 
   const submit = async () => {
     const assessmentId = newId();
+    // Only one of the two informed: it still goes into the health profile, and the skinfolds are saved without the estimate.
+    const partial: HealthProfileChanges = estimates && !estimateInputs ? { ...(sex && sex !== profile.data?.sex ? { sex } : {}), ...(birthDate && !birthDateError && birthDate !== profile.data?.birthDate ? { birthDate } : {}) } : {};
+    if (Object.keys(partial).length > 0) await saveProfile.mutateAsync([member.memberId, partial]);
     await save.mutateAsync([
       {
         assessmentId,
         memberId: member.memberId,
-        protocolId: protocol ? protocolId : 'custom',
+        protocolId: protocol ? protocolId : null,
         date,
         measures: parsed.filter((p) => p.value !== null).map((p) => ({ measureId: p.id, value: p.value! })),
-        ...(estimates && ageValue !== null ? { estimateInputs: { sex, ageYears: ageValue } } : {}),
+        ...(estimateInputs ? { estimateInputs } : {}),
       },
     ]);
     navigate(`${routes.measurements.root()}/assessment/${assessmentId}${forMember}`);
@@ -136,7 +159,17 @@ export function AssessmentPage() {
   const onDock = (event?: FormEvent) => {
     event?.preventDefault();
     if (step === 'protocol') return setStep('fields');
-    if (step === 'profile') return ageValue !== null && ageValue > 0 ? (setStep('fields'), setConfirm(true)) : undefined;
+    if (step === 'profile') {
+      if (birthDateError) return undefined;
+      // The 3 skinfolds of the other sex are other sites: back to the fields to measure them.
+      if (choice === 'skinfold3' && sex && sex !== fieldSex) {
+        setFieldSex(sex);
+        setTried(true);
+        return setStep('fields');
+      }
+      setStep('fields');
+      return setConfirm(true);
+    }
     if (!complete) return setTried(true);
     if (anyError) return undefined;
     if (estimates) return setStep('profile');
@@ -276,7 +309,7 @@ export function AssessmentPage() {
             <p className="mfp-field__label" style={{ margin: '0 0 8px' }}>
               {t.assessment.sex}
             </p>
-            <SegmentedControl
+            <SegmentedControl<Sex | ''>
               mode="radio"
               label={t.assessment.sex}
               value={sex}
@@ -287,21 +320,30 @@ export function AssessmentPage() {
               ]}
             />
           </div>
-          <Field label={t.assessment.age} inputMode="decimal" unit={t.assessment.ageUnit} value={age} onChange={(e) => setAge(e.target.value)} />
+          <GoalsDateField
+            label={t.assessment.birthDate}
+            value={birthDate}
+            today={uc.today()}
+            max={latestAdultBirthDate(date)}
+            shortcuts="none"
+            notes={false}
+            onChange={setBirthDate}
+            error={birthDateError ?? undefined}
+          />
         </div>
       ) : null}
       <Dialog
         open={confirm}
         alert={false}
         title={t.assessment.confirmTitle(formatDate(date))}
-        body={estimates ? t.assessment.confirmBody(shortLabel, confirmValues) : t.assessment.confirmBodyNoEstimate(shortLabel, confirmValues)}
+        body={estimateInputs ? t.assessment.confirmBody(shortLabel, confirmValues) : t.assessment.confirmBodyNoEstimate(shortLabel, confirmValues)}
         onClose={() => setConfirm(false)}
         actions={
           <>
             <button type="button" className="mfp-button mfp-button--text" onClick={() => setConfirm(false)}>
               {t.assessment.review}
             </button>
-            <button type="button" className="mfp-button mfp-button--primary" disabled={save.isPending} onClick={() => void submit()}>
+            <button type="button" className="mfp-button mfp-button--primary" disabled={save.isPending || saveProfile.isPending} onClick={() => void submit()}>
               {t.common.save}
             </button>
           </>

@@ -3,7 +3,7 @@
   "titulo": "01-identidade-e-familia",
   "sigla": "IDF",
   "data": "2026-12-13",
-  "gerado_em": "2026-12-13T08:57:05",
+  "gerado_em": "2026-12-13T09:06:09",
   "total_rf": 44,
   "prontos": 44,
   "percentual": 100.0,
@@ -5413,12 +5413,11 @@
     },
     "ART": {
       "total": 2,
-      "aprovado": 0,
-      "em_revisao": 2,
+      "aprovado": 2,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 2
+      "rev_aprovado": 2
     },
     "TELA": {
       "total": 13,
@@ -5480,26 +5479,7 @@
   ],
   "avisos": [],
   "revisao_adiada": false,
-  "alterados_desde_decisao": [
-    {
-      "chave": "ART:catalogo-de-textos",
-      "tipo": "ART",
-      "id": "ART-TEXTOS",
-      "titulo": "Catálogo de textos dos apps",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r13",
-      "invalida_aprovacao": true
-    },
-    {
-      "chave": "ART:dados-de-exemplo",
-      "tipo": "ART",
-      "id": "ART-DADOS-EXEMPLO",
-      "titulo": "Dados de exemplo canônicos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r11",
-      "invalida_aprovacao": true
-    }
-  ],
+  "alterados_desde_decisao": [],
   "telas_a_atualizar": [
     {
       "chave": "TELA:identidade-e-familia/AceitarConvite",
@@ -5612,6 +5592,8 @@
     "RF:RF-IDF-FAMILIA-007": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-FAMILIA-008": "aprovado na rodada 2026-12-08-r02",
     "CAP:gestao-de-familia": "aprovado na rodada 2026-12-12-r11",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-12-r13 de 03-saude-e-exercicios",
+    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-12-r11",
     "TELA:identidade-e-familia/AceitarConvite": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/Compartilhar": "aprovado na rodada 2026-12-11-r05",
     "TELA:identidade-e-familia/Convite": "aprovado na rodada 2026-12-12-r11",

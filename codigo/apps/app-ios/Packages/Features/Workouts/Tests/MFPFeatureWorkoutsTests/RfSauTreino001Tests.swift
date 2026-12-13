@@ -31,7 +31,7 @@ import Testing
         let overview = try await w.uc.overview(memberId: World.g)
         #expect(overview.member.id == World.g)
         #expect(overview.workouts.count == 6)
-        // Marina não é responsável pelo Theo: ele não aparece no seletor dela.
-        #expect(overview.members.map(\.id) == [World.m, World.g])
+        // DIV-015: every active adult is a guardian, so Theo is in Marina's selector too.
+        #expect(overview.members.map(\.id) == [World.m, World.g, World.t])
     }
 }

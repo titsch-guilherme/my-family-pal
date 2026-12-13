@@ -7,7 +7,7 @@ rf: RF-SAU-PROGRESSO-008
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: ce461bf5b926e286
+base: ac5126f2d378e73e
 atualizado: 2026-12-13
 ---
 
@@ -93,7 +93,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sempre estimado` | `e4b3582a3728a9be` |
 | RN | `RN-SAU-PROGRESSO-010` | `8c4410a91105cbbf` |
 | RN | `RN-SAU-PROGRESSO-011` | `8c0ea96abfe8a4c8` |
-| Contrato | `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` | `29744d436887f98b` |
+| Contrato | `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` | `5cb28cdfcd3a8242` |
 | Contrato | `codigo/contratos/health/events/BodyAssessmentRecorded.v1.json` | `39a1a95a1525c1fc` |
 | Contrato | `codigo/contratos/health/queries/ListBodyAssessments.v1.json` | `2f1e69fa93017c72` |
 <!-- gerado:fim -->
@@ -113,3 +113,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` (be690fc3→29744d43) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Falta sexo ou data de nascimento` (novo); Cenário `Falta sexo ou idade` (removido); Cenário `Perfil de saúde já preenchido` (novo); RF `RF-SAU-PROGRESSO-008` (50e014ef→441d7c1e); RN `RN-SAU-PROGRESSO-010` (2d9d1716→8c4410a9); RN `RN-SAU-PROGRESSO-011` (novo) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` (29744d43→5cb28cdf) |

@@ -96,6 +96,7 @@ describe('commands de saúde (HTTP)', () => {
       'RecordProgress',
       'SetWorkoutPlan',
       'StartWorkoutSession',
+      'UpdateHealthProfile',
     ]);
   });
 

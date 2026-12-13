@@ -15,11 +15,27 @@ data class HealthMember(
     val tone: Int,
     val kind: MemberKind,
     val hasAccount: Boolean = kind == MemberKind.Adult,
+    /** A dependent's guardians: every active adult of the family (DIV-015, RN-IDF-MEMBRO-004). */
     val guardianIds: Set<String> = emptySet(),
-    /** Only for the body-fat estimate; asked in the assessment when missing (RN-SAU-PROGRESSO-010). */
+)
+
+/**
+ * A member's health profile (RN-SAU-PROGRESSO-011): optional data of an adult, used only in calculations (the body-fat
+ * estimate takes the sex and the date of birth). Every field may be missing; a dependent has no profile.
+ */
+data class HealthProfile(
+    val memberId: String,
     val sex: Sex? = null,
     val birthDate: LocalDate? = null,
+    val heightCm: Double? = null,
+    val activityLevel: String? = null,
+    val restingEnergyKcal: Int? = null,
+    /** Last change, UTC; null when never filled. */
+    val updatedAt: Instant? = null,
 )
+
+/** The fields of the health profile, for [UpdateHealthProfileCommand.cleared]. */
+enum class HealthProfileField { Sex, BirthDate, HeightCm, ActivityLevel, RestingEnergyKcal }
 
 /** What a goal or a progress entry measures: a catalog measure (ART-MEDIDAS) or a free performance measure. */
 sealed interface Metric {
@@ -150,4 +166,10 @@ object HealthErrors {
     const val TYPE_IMMUTABLE = "TYPE_IMMUTABLE"
     const val INITIAL_IMMUTABLE = "INITIAL_IMMUTABLE"
     const val NOT_ALLOWED = "NOT_ALLOWED"
+
+    /** The body-fat estimate is for adults: a date of birth under 18 on the assessment date (RN-SAU-PROGRESSO-010, B10). */
+    const val ESTIMATE_ADULT_ONLY = "ESTIMATE_ADULT_ONLY"
+
+    /** A dependent has no health profile (RN-SAU-PROGRESSO-011). */
+    const val DEPENDENT_NO_PROFILE = "DEPENDENT_NO_PROFILE"
 }

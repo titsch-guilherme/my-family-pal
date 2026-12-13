@@ -3,7 +3,9 @@
 
 import { command, query, type HttpClient } from '@mfp/web-networking';
 import type { Call, HealthGateway } from '../../domain/health-gateway.ts';
-import type { BodyAssessmentSummary, Goal, Household, Member, MemberKind, ProgressHistory } from '../../domain/health.ts';
+import type { BodyAssessmentSummary, Goal, HealthProfile, Household, Member, MemberKind, ProgressHistory } from '../../domain/health.ts';
+import { withTimeZone } from './health-http-client.ts';
+import { localToday } from './local-date.ts';
 
 interface MyContext {
   readonly family: { readonly familyId: string; readonly memberId: string; readonly kind: MemberKind } | null;
@@ -18,15 +20,12 @@ interface MemberItem {
   readonly isGuardianOf?: boolean;
 }
 
-const localToday = (): string => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
-
 const drop = <T extends object>(o: T): Record<string, string> =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => [k, String(v)]));
 
-export function createHttpHealthGateway(http: HttpClient): HealthGateway {
+export function createHttpHealthGateway(client: HttpClient): HealthGateway {
+  // X-Time-Zone on every health call (DEC-081): the service computes "today" in the device's time zone.
+  const http = withTimeZone(client);
   let familyId: string | null = null;
   const get = <T>(service: 'health' | 'family', name: string, params: Record<string, string>, call?: Call) =>
     query<T>(http, { service, name, params, ...(call?.signal ? { signal: call.signal } : {}) });
@@ -64,13 +63,14 @@ export function createHttpHealthGateway(http: HttpClient): HealthGateway {
     updateGoal: (goalId, changes) => send('UpdateGoal', { goalId, ...changes }),
     deleteGoal: (goalId) => send('DeleteGoal', { goalId }),
     recordProgress: (entry) => send('RecordProgress', entry),
-    updateProgressEntry: (entryId, changes) => send('UpdateProgressEntry', { entryId, ...changes }),
+    // The contract's note is a string (no null): an empty note clears it.
+    updateProgressEntry: (entryId, changes) => send('UpdateProgressEntry', { entryId, ...changes, ...(changes.note === null ? { note: '' } : {}) }),
     deleteProgressEntry: (entryId) => send('DeleteProgressEntry', { entryId }),
-    // A free assessment is `protocolId: null` in the contract (the screens call it 'custom'); 'custom' is refused with 400.
-    recordBodyAssessment: (assessment) =>
-      send('RecordBodyAssessment', { ...assessment, protocolId: assessment.protocolId === 'custom' ? null : assessment.protocolId }),
+    recordBodyAssessment: (assessment) => send('RecordBodyAssessment', assessment),
     deleteBodyAssessment: (assessmentId) => send('DeleteBodyAssessment', { assessmentId }),
     listBodyAssessments: async (memberId, call) =>
       (await get<{ items: BodyAssessmentSummary[] }>('health', 'ListBodyAssessments', { familyId: await family(call), memberId }, call)).items,
+    getHealthProfile: async (memberId, call) => get<HealthProfile>('health', 'GetHealthProfile', { familyId: await family(call), memberId }, call),
+    updateHealthProfile: (memberId, changes) => send('UpdateHealthProfile', { memberId, ...changes }),
   };
 }

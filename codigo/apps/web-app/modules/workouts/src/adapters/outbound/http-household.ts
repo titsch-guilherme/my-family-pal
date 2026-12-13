@@ -4,6 +4,7 @@
 import { query, type HttpClient } from '@mfp/web-networking';
 import type { Call, HouseholdGateway } from '../../domain/household-gateway.ts';
 import type { Household, Member, MemberKind } from '../../domain/workouts.ts';
+import { localToday } from './local-date.ts';
 
 interface MyContext {
   readonly family: { readonly familyId: string; readonly memberId: string; readonly kind: MemberKind } | null;
@@ -17,11 +18,6 @@ interface MemberItem {
   readonly hasLinkedAccount?: boolean;
   readonly isGuardianOf?: boolean;
 }
-
-const localToday = (): string => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
 
 export interface HttpHousehold extends HouseholdGateway {
   /** The viewer's family id (loads the context once). */
@@ -55,7 +51,7 @@ export function createHttpHousehold(http: HttpClient): HttpHousehold {
   return {
     getHousehold: household,
     familyId: async (call) => (await household(call)).familyId,
-    today: localToday,
+    today: () => localToday(),
     now: () => Date.now(),
   };
 }

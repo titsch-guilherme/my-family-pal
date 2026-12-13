@@ -8,7 +8,7 @@ atualizado: 2026-12-13
 
 # Rodada 2026-12-12-r11 — 01-identidade-e-familia
 
-Revisor: **Guilherme** · exportado em 2026-12-13T13:20:35.000Z · registrado em 2026-12-13T08:21:14
+Revisor: **Guilherme** · exportado em 2026-12-13T13:20:35.000Z · registrado em 2026-12-13T09:05:39
 
 Resultado: **14 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 14 itens.
 
@@ -32,4 +32,11 @@ Resultado: **14 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 1
 | Tela | identidade-e-familia/InicioDependente | 13. Início do dependente com conta vinculada | — |
 | Tela | identidade-e-familia/PerfilAdulto | 7. Perfil de adulto (de outro e o próprio) | — |
 | Fluxo | identidade-e-familia/02-adicionar-membro-e-convidar | Fluxo 02. Adicionar membro e compartilhar convite | — |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- ART:catalogo-de-textos
+- ART:dados-de-exemplo
 

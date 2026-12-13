@@ -24,6 +24,10 @@ public protocol GoalsGateway: Sendable {
     func updateEntry(_ familyId: String, entryId: String, value: Double, date: Day, note: String) async throws -> [String]
     func deleteEntry(_ familyId: String, entryId: String) async throws
 
+    // QRY-GetHealthProfile, CMD-UpdateHealthProfile (RN-SAU-PROGRESSO-011). Dependent: `dependent-no-health-profile`.
+    func healthProfile(_ familyId: String, memberId: String) async throws -> HealthProfile
+    func updateHealthProfile(_ familyId: String, memberId: String, _ change: HealthProfileChange) async throws
+
     // CMD-RecordBodyAssessment, CMD-DeleteBodyAssessment
     func recordAssessment(_ familyId: String, _ draft: AssessmentDraft) async throws -> AssessmentRecorded
     func deleteAssessment(_ familyId: String, assessmentId: String) async throws

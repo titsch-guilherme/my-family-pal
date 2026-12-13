@@ -1,6 +1,7 @@
 import { baseExercise, BASE_EXERCISES, type Equipment, type Locale, type LogType, type MuscleGroup } from './catalogs.ts';
 import type { BodyAssessment, CustomExercise, Goal, Plan, ProgressEntry, Session, SessionExercise, SessionSet, Weekday, Workout } from './model.ts';
 import { WEEKDAYS } from './model.ts';
+import { localDateOf, type LocalNow } from './local-date.ts';
 
 // Values derived on reading (never stored): estimated duration, estimated 1RM, volume, records, goal progress and the
 // next workout of the plan. Pure functions over the read model.
@@ -297,10 +298,11 @@ export interface NextWorkout {
 
 /**
  * Next workout of the active plan (RN-SAU-TREINO-005, -010). Cycle: the first workout position after the last one
- * done, wrapping; the rest days in between are suggested before it. Weekly: the next day with a workout from today on
- * (today included while its time, if any, has not passed).
+ * done, wrapping; the rest days in between are suggested before it. Weekly: the next day with a workout from today on,
+ * on the client's local calendar (B4, DEC-081): today included while its time, if any, has not passed and the member
+ * has not completed that workout today (B9).
  */
-export const nextWorkout = (plan: Plan, now: Date): NextWorkout | null => {
+export const nextWorkout = (plan: Plan, local: LocalNow, doneToday: ReadonlySet<string> = new Set()): NextWorkout | null => {
   if (plan.model === 'cycle') {
     const cycle = plan.cycle ?? [];
     const start = plan.lastPosition === null ? 0 : plan.lastPosition + 1;
@@ -312,18 +314,24 @@ export const nextWorkout = (plan: Plan, now: Date): NextWorkout | null => {
     return null;
   }
   const days = plan.days ?? [];
-  const today = (now.getUTCDay() + 6) % 7; // 0 = monday
-  const clock = now.toISOString().slice(11, 16);
-  for (let step = 0; step < 7; step += 1) {
-    const weekday = WEEKDAYS[(today + step) % 7] as Weekday;
+  // Steps 0 (today) to 7 (the same weekday next week, for a plan whose only workout is today's).
+  for (let step = 0; step <= 7; step += 1) {
+    const weekday = WEEKDAYS[(local.weekday + step) % 7] as Weekday;
     const day = days.find((d) => d.weekday === weekday);
     if (!day?.workoutId) continue;
-    if (step === 0 && day.time && day.time < clock) continue;
+    if (step === 0 && ((day.time && day.time < local.time) || doneToday.has(day.workoutId))) continue;
     return { weekday, workoutId: day.workoutId };
   }
-  const first = days.find((d) => d.workoutId);
-  return first?.workoutId ? { weekday: first.weekday, workoutId: first.workoutId } : null;
+  return null;
 };
+
+/** Workouts the member completed today (local date of `performedAt`). */
+export const workoutsDoneToday = (sessions: ReadonlyArray<Session>, local: LocalNow, timeZone: string): Set<string> =>
+  new Set(
+    sessions
+      .filter((s) => s.status === 'completed' && s.workoutId !== null && localDateOf(s.performedAt, timeZone) === local.date)
+      .map((s) => s.workoutId as string),
+  );
 
 /** Active session left without activity for 6 hours (RF-SAU-EXECUCAO-009): the app asks to finish or discard. */
 export const STALE_AFTER_MS = 6 * 60 * 60 * 1000;

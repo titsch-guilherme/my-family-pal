@@ -1,21 +1,26 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
+import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.feature.goals.application.HealthUseCases
 import com.myfamilypal.feature.goals.domain.BodyAssessmentRules
 import com.myfamilypal.feature.goals.domain.HealthErrors
 import com.myfamilypal.feature.goals.domain.HealthMember
+import com.myfamilypal.feature.goals.domain.HealthProfile
 import com.myfamilypal.feature.goals.domain.HealthSnapshot
 import com.myfamilypal.feature.goals.domain.MeasureCatalog
 import com.myfamilypal.feature.goals.domain.MeasureGroup
 import com.myfamilypal.feature.goals.domain.MemberKind
 import com.myfamilypal.feature.goals.domain.RecordAssessmentCommand
 import com.myfamilypal.feature.goals.domain.Sex
+import com.myfamilypal.feature.goals.domain.UpdateHealthProfileCommand
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import javax.inject.Inject
 
@@ -26,8 +31,13 @@ enum class AssessmentStep { Protocol, Fields, Profile, Result }
 data class AssessmentForm(
     val step: AssessmentStep = AssessmentStep.Protocol,
     val choice: AssessmentChoice = AssessmentChoice.Skinfold3,
+    /** Sex of the protocol (3 skinfolds for men or for women). */
     val sex: Sex = Sex.Male,
-    val age: String = "",
+    /** "Antes de calcular" (RF-SAU-PROGRESSO-008): the sex and the date of birth of the health profile, checked or entered. */
+    val profileSex: Sex? = null,
+    val birthDate: LocalDate? = null,
+    /** The health profile as loaded (GetHealthProfile), to know what changed; null for a dependent or while loading. */
+    val profile: HealthProfile? = null,
     /** Measure id → what the person typed. */
     val values: Map<String, String> = emptyMap(),
     val date: LocalDate? = null,
@@ -66,11 +76,20 @@ class AssessmentViewModel @Inject constructor(useCases: HealthUseCases) : Health
             _form.update { f ->
                 f.copy(
                     date = s.today,
-                    sex = m.sex ?: f.sex,
-                    age = m.birthDate?.let { BodyAssessmentRules.ageOn(it, s.today).toString() } ?: f.age,
                     // A dependent's assessment starts from free measures: the equations are for adults (RN-SAU-PROGRESSO-007).
                     choice = if (m.kind == MemberKind.Dependent) AssessmentChoice.Custom else f.choice,
                 )
+            }
+            if (m.kind == MemberKind.Adult) loadProfile(m.id)
+        }
+    }
+
+    /** GetHealthProfile of the adult (RN-SAU-PROGRESSO-011): the sex and the date of birth come filled when the profile has them. */
+    private fun loadProfile(memberId: String) {
+        viewModelScope.launch {
+            val profile = (useCases.healthProfile(memberId) as? MfpResult.Success)?.value ?: return@launch
+            _form.update { f ->
+                f.copy(profile = profile, sex = profile.sex ?: f.sex, profileSex = profile.sex ?: f.profileSex, birthDate = profile.birthDate ?: f.birthDate)
             }
         }
     }
@@ -146,38 +165,65 @@ class AssessmentViewModel @Inject constructor(useCases: HealthUseCases) : Health
         _form.update { it.copy(confirm = false) }
     }
 
-    /** Whether the estimate needs sex and age that the member's profile does not have. */
-    fun needsProfile(s: HealthSnapshot, f: AssessmentForm = _form.value): Boolean {
-        val m = member(s)
-        return BodyAssessmentRules.isSkinfoldProtocol(protocolId(f)) && m.kind == MemberKind.Adult && (m.sex == null || m.birthDate == null)
-    }
+    /**
+     * Whether the save goes through "Antes de calcular": every 3- or 7-skinfold assessment of an adult shows the sex and
+     * the date of birth of the health profile to check or change, or asks for them when missing (RF-SAU-PROGRESSO-008).
+     */
+    fun showsProfileStep(s: HealthSnapshot, f: AssessmentForm = _form.value): Boolean =
+        BodyAssessmentRules.isSkinfoldProtocol(protocolId(f)) && member(s).kind == MemberKind.Adult
+
+    /** The date of birth entered is in the future or under 18 on the assessment date (B10); null when fine or empty. */
+    fun birthDateError(s: HealthSnapshot, f: AssessmentForm = _form.value): String? =
+        f.birthDate?.let { BodyAssessmentRules.birthDateError(it, f.date ?: s.today, s.today) }
+
+    fun canCalculate(s: HealthSnapshot, f: AssessmentForm = _form.value): Boolean = birthDateError(s, f) == null
+
+    /** The segmented of the profile step: also the protocol's sex for 3 skinfolds. */
+    fun selectProfileSex(sex: Sex) = update { it.copy(profileSex = sex, sex = sex) }
 
     fun confirmSave() {
         val s = ready() ?: return
         val f = _form.value
         _form.update { it.copy(confirm = false) }
-        if (f.step == AssessmentStep.Fields && needsProfile(s, f)) {
-            _form.update { it.copy(step = AssessmentStep.Profile) }
+        if (f.step == AssessmentStep.Fields && showsProfileStep(s, f)) {
+            // Without a sex in the profile, 3 skinfolds already tell it (the protocol for men or for women).
+            _form.update { it.copy(step = AssessmentStep.Profile, profileSex = it.profileSex ?: if (it.choice == AssessmentChoice.Skinfold3) it.sex else null) }
             return
         }
         save()
     }
 
-    /** "Calcular e salvar" (profile step) and the confirmed save. */
+    /**
+     * "Calcular e salvar" (profile step) and the confirmed save. Sex and date of birth go together as `estimateInputs`
+     * (the service keeps them in the profile); only one of them goes to the profile with UpdateHealthProfile, and the
+     * skinfolds are saved without the estimate (RF-SAU-PROGRESSO-008 C02).
+     */
     fun save() {
         val s = ready() ?: return
         val f = _form.value
         val m = member(s)
         val values = parsed(f).filterValues { it != null }.mapValues { it.value!! }
+        val profileStep = f.step == AssessmentStep.Profile
+        if (profileStep && !canCalculate(s, f)) return
+        val sex = f.profileSex.takeIf { profileStep }
+        val birthDate = f.birthDate.takeIf { profileStep }
+        val complete = sex != null && birthDate != null
+        val partial = !complete && ((sex != null && sex != f.profile?.sex) || (birthDate != null && birthDate != f.profile?.birthDate))
         val command = RecordAssessmentCommand(
             memberId = m.id,
             protocolId = protocolId(f),
             date = f.date ?: s.today,
             values = values,
-            sex = if (BodyAssessmentRules.isSkinfoldProtocol(protocolId(f))) m.sex ?: f.sex else null,
-            age = f.age.toIntOrNull() ?: m.birthDate?.let { BodyAssessmentRules.ageOn(it, f.date ?: s.today) },
+            sex = sex.takeIf { complete },
+            birthDate = birthDate.takeIf { complete },
         )
-        act({ useCases.recordAssessment(command) }, onSuccess = { id -> _form.update { it.copy(step = AssessmentStep.Result, resultId = id) } })
+        act(
+            {
+                val saved = if (partial) useCases.updateHealthProfile(UpdateHealthProfileCommand(m.id, sex = sex, birthDate = birthDate)) else null
+                if (saved is MfpResult.Failure) saved else useCases.recordAssessment(command)
+            },
+            onSuccess = { id -> _form.update { it.copy(step = AssessmentStep.Result, resultId = id) } },
+        )
     }
 
     /** Opens a saved assessment (its result). */

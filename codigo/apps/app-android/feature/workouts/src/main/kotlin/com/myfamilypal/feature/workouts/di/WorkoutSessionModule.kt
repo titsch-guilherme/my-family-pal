@@ -2,14 +2,17 @@ package com.myfamilypal.feature.workouts.di
 
 import android.content.Context
 import com.myfamilypal.core.common.RandomUuidGenerator
+import com.myfamilypal.core.config.FeatureFlags
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
 import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSessionRoute
 import com.myfamilypal.feature.workouts.adapters.inbound.session.WorkoutSummaryRoute
 import com.myfamilypal.feature.workouts.adapters.outbound.FakeHealthStore
+import com.myfamilypal.feature.workouts.adapters.outbound.HttpHealthStore
 import com.myfamilypal.feature.workouts.adapters.outbound.session.AndroidRestAlerts
 import com.myfamilypal.feature.workouts.adapters.outbound.session.FakeSessionArchive
+import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSessionArchive
 import com.myfamilypal.feature.workouts.adapters.outbound.session.LocalSessionDrafts
 import com.myfamilypal.feature.workouts.adapters.outbound.session.SessionSeed
 import com.myfamilypal.feature.workouts.application.session.SessionUseCases
@@ -27,12 +30,14 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import java.time.Clock
+import javax.inject.Provider
 import javax.inject.Singleton
 
 /**
  * The guided workout session (module 03, execution capability). The session in progress lives on the device
- * (LocalCache, ADR-0038); the finished sessions go to the in-memory health store until the health service exists (same
- * rule as the rest of the module); the rest outside the app uses the WorkManager foreground worker (ADR-0039).
+ * (LocalCache, ADR-0038); the finished sessions go to the health service (FinishWorkoutSession), or to the in-memory
+ * store with the `dev.fakeAdapters` flag (same rule as the rest of the module); the rest outside the app uses the
+ * WorkManager foreground worker (ADR-0039).
  */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -43,7 +48,8 @@ object WorkoutSessionModule {
 
     @Provides
     @Singleton
-    fun provideSessionArchive(store: FakeHealthStore): SessionArchive = FakeSessionArchive(SessionSeed.apply(store))
+    fun provideSessionArchive(flags: FeatureFlags, http: Provider<HttpHealthStore>, fake: Provider<FakeHealthStore>, cache: LocalCache): SessionArchive =
+        if (flags.isEnabled(WorkoutsModule.FAKE_ADAPTERS)) FakeSessionArchive(SessionSeed.apply(fake.get())) else HttpSessionArchive(http.get(), cache)
 
     @Provides
     @Singleton

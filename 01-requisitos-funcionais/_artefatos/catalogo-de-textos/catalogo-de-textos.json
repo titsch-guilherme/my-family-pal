@@ -9319,15 +9319,6 @@
         "web:goals"
       ]
     },
-    "assessment.age": {
-      "en-US": "Age",
-      "pt-BR": "Idade",
-      "destinos": [
-        "android:goals",
-        "ios:goals",
-        "web:goals"
-      ]
-    },
     "assessment.birthDate": {
       "en-US": "Date of birth",
       "pt-BR": "Data de nascimento",
@@ -9337,9 +9328,9 @@
         "web:goals"
       ]
     },
-    "assessment.ageUnit": {
-      "en-US": "years",
-      "pt-BR": "anos",
+    "assessment.errorUnder18": {
+      "en-US": "The estimate is only for people aged 18 or older on the assessment date.",
+      "pt-BR": "A estimativa é só para quem tem 18 anos ou mais na data da avaliação.",
       "destinos": [
         "android:goals",
         "ios:goals",

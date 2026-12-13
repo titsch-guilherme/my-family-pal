@@ -40,8 +40,11 @@ private func weight(_ value: Double?, _ date: Day = World.today, note: String = 
 
     @Test("[RF-SAU-PROGRESSO-006] C04 Adulto sem relação") func unrelatedAdult() async throws {
         let w = World(viewer: g.marina)
+        // DIV-015: every active adult of the family is a guardian (Marina logs Theo's); a member outside the family is refused.
+        let pedro = EntryDraft(memberId: "pedro", measure: .performance("Nado contínuo"), unit: "m", value: 40, date: World.today)
+        #expect(await thrown { _ = try await w.gateway.recordProgress(g.familyId, pedro) } != nil)
         let theo = EntryDraft(memberId: g.theo, measure: .performance("Nado contínuo"), unit: "m", value: 40, date: World.today)
-        #expect(await thrown { _ = try await w.gateway.recordProgress(g.familyId, theo) } == .forbidden)
+        #expect(try await w.useCases.record(try await w.load(g.theo), theo).goalIds == [g.theoGoal])
         // Mas registra o de outro adulto (RN-SAU-OBJETIVO-008).
         #expect(try await w.useCases.record(try await w.load(g.guilherme), weight(81.0)).goalIds == [g.weightGoal])
     }

@@ -108,11 +108,52 @@ export interface NewAssessment {
   /** Client-generated (ULID), so a retry does not record twice. */
   readonly assessmentId: string;
   readonly memberId: string;
-  readonly protocolId: string;
+  /** null: free assessment (the measures the person chose). */
+  readonly protocolId: AssessmentProtocolId | null;
   readonly date: string;
   readonly measures: ReadonlyArray<{ readonly measureId: string; readonly value: number }>;
-  readonly estimateInputs?: { readonly sex: Sex; readonly ageYears: number };
+  /** Sex and date of birth checked or entered before the estimate; the service saves them in the health profile (RN-SAU-PROGRESSO-011). */
+  readonly estimateInputs?: { readonly sex: Sex; readonly birthDate: string };
   readonly note?: string;
+}
+
+/** Health profile of an adult member (RN-SAU-PROGRESSO-011, QRY-GetHealthProfile): every field optional, null when not informed. */
+export interface HealthProfile {
+  readonly memberId: string;
+  readonly sex: Sex | null;
+  /** Local date (YYYY-MM-DD). */
+  readonly birthDate: string | null;
+  readonly heightCm: number | null;
+  readonly activityLevel: string | null;
+  readonly restingEnergyKcal: number | null;
+  /** UTC ISO instant of the last change, null if never informed. */
+  readonly updatedAt: string | null;
+}
+
+/** CMD-UpdateHealthProfile: an absent field does not change, null clears it. */
+export interface HealthProfileChanges {
+  readonly sex?: Sex | null;
+  readonly birthDate?: string | null;
+  readonly heightCm?: number | null;
+  readonly activityLevel?: string | null;
+  readonly restingEnergyKcal?: number | null;
+}
+
+/** The estimate equations are for adults (RN-SAU-PROGRESSO-010). */
+export const ADULT_AGE = 18;
+
+/** Whole years from `birthDate` to `date` (both YYYY-MM-DD): the age on the day of the assessment. */
+export function ageOn(birthDate: string, date: string): number {
+  const years = Number(date.slice(0, 4)) - Number(birthDate.slice(0, 4));
+  return date.slice(5) < birthDate.slice(5) ? years - 1 : years;
+}
+
+/** The latest date of birth that is 18 on `date` (29 Feb falls back to 28 Feb). */
+export function latestAdultBirthDate(date: string): string {
+  const year = Number(date.slice(0, 4)) - ADULT_AGE;
+  const monthDay = date.slice(5);
+  const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+  return `${String(year).padStart(4, '0')}-${monthDay === '02-29' && !leap ? '02-28' : monthDay}`;
 }
 
 // ------------------------------------------------------------------------------------------- Progress
@@ -159,10 +200,13 @@ export const goalKey = (g: Pick<Goal, 'measureId' | 'performanceName'>): string 
 export const memberOf = (household: Household, memberId: string | null | undefined): Member | undefined =>
   household.members.find((m) => m.memberId === memberId);
 
-/** Members whose health data the viewer opens (RN-SAU-OBJETIVO-008): all adults and the dependents in their care; a dependent only himself. */
+/**
+ * Members whose health data the viewer opens (RN-SAU-OBJETIVO-008): an adult sees every active member, since every
+ * active adult is a guardian of the dependents (RN-IDF-MEMBRO-004, DIV-015); a dependent only himself.
+ */
 export function visibleMembers(household: Household): ReadonlyArray<Member> {
   if (household.viewerKind === 'dependent') return household.members.filter((m) => m.memberId === household.viewerMemberId);
-  return household.members.filter((m) => m.kind === 'adult' || m.isGuardianOf);
+  return household.members;
 }
 
 /** Correcting or deleting entries: adults and guardians; a dependent with an account only records (PQ-026). */

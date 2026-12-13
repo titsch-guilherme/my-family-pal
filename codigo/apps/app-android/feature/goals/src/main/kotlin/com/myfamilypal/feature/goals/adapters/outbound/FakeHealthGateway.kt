@@ -15,6 +15,8 @@ import com.myfamilypal.feature.goals.domain.HealthAccess
 import com.myfamilypal.feature.goals.domain.HealthErrors
 import com.myfamilypal.feature.goals.domain.HealthGateway
 import com.myfamilypal.feature.goals.domain.HealthMember
+import com.myfamilypal.feature.goals.domain.HealthProfile
+import com.myfamilypal.feature.goals.domain.HealthProfileField
 import com.myfamilypal.feature.goals.domain.HealthSnapshot
 import com.myfamilypal.feature.goals.domain.MemberKind
 import com.myfamilypal.feature.goals.domain.Metric
@@ -22,7 +24,9 @@ import com.myfamilypal.feature.goals.domain.PerformanceMetric
 import com.myfamilypal.feature.goals.domain.ProgressEntry
 import com.myfamilypal.feature.goals.domain.RecordAssessmentCommand
 import com.myfamilypal.feature.goals.domain.RecordProgressCommand
+import com.myfamilypal.feature.goals.domain.Sex
 import com.myfamilypal.feature.goals.domain.UpdateGoalCommand
+import com.myfamilypal.feature.goals.domain.UpdateHealthProfileCommand
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -30,12 +34,15 @@ import java.time.ZoneId
 
 /**
  * In-memory health service with the prototypes' family (Você/Guilherme, Marina, Theo) and data, "today" = Tuesday 8
- * December 2026 (the day of the r09 prototypes: the weight registered "Hoje, 8 dez" and the assessment of 8 dez). It applies
+ * December 2026 (the day of the r09 prototypes: the weight registered "Hoje, 8 dez" and the assessment of 8 dez), and the
+ * health profiles (Guilherme's filled, Marina's empty). Only with the `dev.fakeAdapters` flag and in the tests. It applies
  * the same permission rules as the service (RN-SAU-OBJETIVO-008, RN-SAU-PROGRESSO-002/-006), answering Forbidden.
  */
 class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway {
 
     class FakeState(var viewerId: String, var today: LocalDate, val members: MutableList<HealthMember>) {
+        /** Health profiles of the adults (RN-SAU-PROGRESSO-011); a member without one has nothing filled. */
+        val profiles = mutableMapOf<String, HealthProfile>()
         val goals = mutableListOf<Goal>()
         val entries = mutableListOf<ProgressEntry>()
         val assessments = mutableListOf<BodyAssessment>()
@@ -66,12 +73,17 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
             fun members() = mutableListOf(
                 HealthMember("guilherme", "Guilherme", "G", 1, MemberKind.Adult),
                 HealthMember("marina", "Marina", "M", 2, MemberKind.Adult),
-                HealthMember("theo", "Theo", "T", 3, MemberKind.Dependent, hasAccount = true, guardianIds = setOf("guilherme"), birthDate = LocalDate.of(2016, 5, 14)),
+                // Every active adult is Theo's guardian (DIV-015).
+                HealthMember("theo", "Theo", "T", 3, MemberKind.Dependent, hasAccount = true, guardianIds = setOf("guilherme", "marina")),
             )
+
+            /** Guilherme's health profile as in AvaliacaoCorporal · perfil: male, born 14 Mar 1996 (RF-SAU-PROGRESSO-008 C03). Marina has none (C02). */
+            val GUILHERME_PROFILE = HealthProfile("guilherme", Sex.Male, LocalDate.of(1996, 3, 14), updatedAt = Instant.parse("2026-11-03T10:00:00Z"))
 
             /** Same data as the approved prototypes (Objetivos "lista", Progresso "medidas" and "objetivo"). */
             fun seed(today: LocalDate = TODAY, viewerId: String = "guilherme"): FakeState = FakeState(viewerId, today, members()).apply {
                 val me = "guilherme"
+                profiles[me] = GUILHERME_PROFILE
                 // Weight: "Chegar a 78 kg", 86,0 on 6 Oct to 81,4 on 8 Dec (10 entries; 1 Dec by Marina at 7:42).
                 val weightStart = entry(me, WEIGHT, 86.0, "2026-10-06", id = "e-weight-start")
                 listOf("2026-10-13" to 85.4, "2026-10-20" to 85.1, "2026-10-27" to 84.3, "2026-11-03" to 84.0, "2026-11-10" to 83.2).forEach { (d, v) -> entry(me, WEIGHT, v, d) }
@@ -127,6 +139,8 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
     private fun notFound() = MfpResult.Failure(MfpError.NotFound())
     private fun viewer() = state.members.first { it.id == state.viewerId }
     private fun member(id: String) = state.members.firstOrNull { it.id == id }
+
+    override fun today(): LocalDate = state.today
 
     override suspend fun snapshot(): MfpResult<HealthSnapshot> {
         val viewer = viewer()
@@ -216,13 +230,23 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
     override suspend fun recordAssessment(command: RecordAssessmentCommand): MfpResult<String> {
         val target = member(command.memberId) ?: return notFound()
         if (!HealthAccess.canRecord(viewer(), target)) return forbidden
+        val dependent = target.kind == MemberKind.Dependent
+        // Like the service: estimateInputs go to the health profile in the same command; under 18 is refused (422).
+        if (command.sex != null && command.birthDate != null && !dependent) {
+            if (!BodyAssessmentRules.isAdult(BodyAssessmentRules.ageOn(command.birthDate, command.date))) {
+                return MfpResult.Failure(MfpError.Validation(code = HealthErrors.ESTIMATE_ADULT_ONLY))
+            }
+            val current = state.profiles[target.id] ?: HealthProfile(target.id)
+            state.profiles[target.id] = current.copy(sex = command.sex, birthDate = command.birthDate, updatedAt = state.tick())
+        }
         val id = state.nextId("a")
         val created = command.values.map { (measureId, value) ->
             ProgressEntry(state.nextId("e"), target.id, CatalogMetric(measureId), value, command.date, viewer().id, state.tick(), assessmentId = id)
         }
         state.entries += created
-        val age = command.age ?: target.birthDate?.let { BodyAssessmentRules.ageOn(it, command.date) }
-        val estimate = BodyAssessmentRules.estimate(command.protocolId, command.values, command.sex ?: target.sex, age, target.kind == MemberKind.Dependent)
+        val profile = state.profiles[target.id]
+        val age = profile?.birthDate?.let { BodyAssessmentRules.ageOn(it, command.date) }
+        val estimate = BodyAssessmentRules.estimate(command.protocolId, command.values, profile?.sex, age, dependent)
         val fat = estimate?.let {
             ProgressEntry(state.nextId("e"), target.id, CatalogMetric(BodyAssessmentRules.BODY_FAT_MEASURE), it, command.date, viewer().id, state.tick(), assessmentId = id, source = EntrySource.EstimatedFromSkinfolds)
                 .also { e -> state.entries += e }
@@ -236,6 +260,31 @@ class FakeHealthGateway(val state: FakeState = FakeState.seed()) : HealthGateway
         if (!HealthAccess.canEditEntries(viewer(), member(assessment.memberId)!!)) return forbidden
         state.assessments.remove(assessment)
         state.entries.removeAll { it.assessmentId == assessmentId }
+        return MfpResult.Success(Unit)
+    }
+
+    override suspend fun healthProfile(memberId: String): MfpResult<HealthProfile> {
+        val target = member(memberId) ?: return notFound()
+        if (!HealthAccess.canView(viewer(), target)) return forbidden
+        if (target.kind == MemberKind.Dependent) return MfpResult.Failure(MfpError.Validation(code = HealthErrors.DEPENDENT_NO_PROFILE))
+        return MfpResult.Success(state.profiles[memberId] ?: HealthProfile(memberId))
+    }
+
+    override suspend fun updateHealthProfile(command: UpdateHealthProfileCommand): MfpResult<Unit> {
+        val target = member(command.memberId) ?: return notFound()
+        if (!HealthAccess.canView(viewer(), target)) return forbidden
+        if (target.kind == MemberKind.Dependent) return MfpResult.Failure(MfpError.Validation(code = HealthErrors.DEPENDENT_NO_PROFILE))
+        if (command.birthDate?.isAfter(state.today) == true) return MfpResult.Failure(MfpError.Validation(code = HealthErrors.FUTURE_DATE))
+        val p = state.profiles[target.id] ?: HealthProfile(target.id)
+        fun <T> pick(field: HealthProfileField, new: T?, old: T?): T? = if (field in command.cleared) null else new ?: old
+        state.profiles[target.id] = p.copy(
+            sex = pick(HealthProfileField.Sex, command.sex, p.sex),
+            birthDate = pick(HealthProfileField.BirthDate, command.birthDate, p.birthDate),
+            heightCm = pick(HealthProfileField.HeightCm, command.heightCm, p.heightCm),
+            activityLevel = pick(HealthProfileField.ActivityLevel, command.activityLevel, p.activityLevel),
+            restingEnergyKcal = pick(HealthProfileField.RestingEnergyKcal, command.restingEnergyKcal, p.restingEnergyKcal),
+            updatedAt = state.tick(),
+        )
         return MfpResult.Success(Unit)
     }
 }

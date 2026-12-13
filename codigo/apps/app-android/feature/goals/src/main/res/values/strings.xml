@@ -210,9 +210,8 @@
     <string name="assessment_sex">Sex for the formula</string>
     <string name="assessment_male">Male</string>
     <string name="assessment_female">Female</string>
-    <string name="assessment_age">Age</string>
     <string name="assessment_birth_date">Date of birth</string>
-    <string name="assessment_age_unit">years</string>
+    <string name="assessment_error_under18">The estimate is only for people aged 18 or older on the assessment date.</string>
     <string name="assessment_calc_and_save">Calculate and save</string>
     <string name="assessment_result_label">%1$s · estimated</string>
     <string name="assessment_result_note">Estimated from %1$s skinfolds (Jackson &amp; Pollock, Siri). This is an estimate, not a diagnosis.</string>

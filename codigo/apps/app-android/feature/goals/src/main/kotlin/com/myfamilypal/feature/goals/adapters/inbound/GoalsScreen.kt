@@ -1,7 +1,5 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
-import androidx.compose.ui.graphics.vector.ImageVector
-import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -25,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
@@ -45,6 +44,7 @@ import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpEmptyState
 import com.myfamilypal.core.designsystem.components.MfpField
 import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import com.myfamilypal.core.designsystem.components.MfpModule
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import com.myfamilypal.core.designsystem.components.MfpSegmented
@@ -69,10 +69,10 @@ import com.myfamilypal.feature.goals.domain.MeasureGroup
 import com.myfamilypal.feature.goals.domain.MemberKind
 import com.myfamilypal.feature.goals.domain.Metric
 import com.myfamilypal.feature.goals.domain.PerformanceMetric
+import kotlin.math.abs
 import kotlinx.coroutines.flow.Flow
 import java.text.Normalizer
 import java.util.Locale
-import kotlin.math.abs
 
 /** Receives the ViewModel effects: navigation and Snackbar. */
 @Composable
@@ -206,7 +206,7 @@ private fun GoalsList(vm: GoalsViewModel, s: HealthSnapshot, member: HealthMembe
         dimmed = sheetGoal != null,
     ) {
         Header(vm, s, member)
-        if (member.kind == MemberKind.Dependent && member.id != s.viewerId && s.viewerId in member.guardianIds) {
+        if (HealthAccess.isGuardian(s.viewer, member)) {
             MfpBanner(stringResource(R.string.goals_guardian_banner, member.name), tone = MfpTone.Info, icon = InfoGlyph)
         }
         if (all.isEmpty()) {

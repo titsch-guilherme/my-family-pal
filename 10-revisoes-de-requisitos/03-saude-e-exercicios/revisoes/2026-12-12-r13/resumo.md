@@ -8,7 +8,7 @@ atualizado: 2026-12-13
 
 # Rodada 2026-12-12-r13 — 03-saude-e-exercicios
 
-Revisor: **Guilherme** · exportado em 2026-12-13T13:20:35.000Z · registrado em 2026-12-13T08:21:15
+Revisor: **Guilherme** · exportado em 2026-12-13T13:20:35.000Z · registrado em 2026-12-13T09:05:42
 
 Resultado: **5 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 5 itens.
 
@@ -23,4 +23,11 @@ Resultado: **5 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 5 
 | Capacidade | CAP-SAU-PROGRESSO | progresso | — |
 | Artefato | ART-TEXTOS | Catálogo de textos dos apps | — |
 | Tela | saude-e-exercicios/AvaliacaoCorporal | Avaliação corporal | — |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- CAP:progresso
+- ART:catalogo-de-textos
 

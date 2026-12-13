@@ -44,7 +44,10 @@ final class AppDependencies {
     /// abre no Safari, porque o domínio do ambiente não é verificado (ADR-0044).
     private let launchLink: URL?
 
-    init(config: AppConfig, session inner: any SessionProvider, useFakes: Bool, persona: String = "admin", launchLink: URL? = nil, offline: Bool = false) {
+    /// `useFakes`: Account and Family in memory; `healthFakes`: Workouts and Goals in memory (only with `MFPUseFakes`,
+    /// see `AdapterMode`).
+    init(config: AppConfig, session inner: any SessionProvider, useFakes: Bool, healthFakes: Bool, persona: String = "admin",
+         launchLink: URL? = nil, offline: Bool = false) {
         let router = AppRouter()
         // Último estado de cada tela no aparelho (SwiftData, ADR-0038; RF-APP-DADOS-001); apagado ao sair da conta.
         let cache: any CacheStore = (try? SwiftDataCacheStore.make()) ?? InMemoryCacheStore()
@@ -72,33 +75,36 @@ final class AppDependencies {
         recipes = RecipesModule()
         menu = MenuModule()
         // Simulados: o relógio do protótipo (8/12/2026 8:14), para as telas baterem com os dados de exemplo.
-        if useFakes {
+        if healthFakes {
             let clock = FakeWorkoutsGateway.prototypeClock()
             workouts = WorkoutsModule.fake(alerts: WorkoutsModule.systemRestAlerts(now: clock), now: clock)
         } else {
             workouts = WorkoutsModule(client: apiClient, alerts: WorkoutsModule.systemRestAlerts())
         }
-        goals = useFakes ? .fake() : .live(client: apiClient)
+        goals = healthFakes ? .fake() : .live(client: apiClient)
         assistant = AssistantModule()
     }
 
-    /// `MFPUseFakes` (Dev: YES por padrão) liga Account e Family em memória com a sessão falsa; senão, login real
-    /// no Cognito do ambiente (ADR-0015) e os serviços por HTTP.
+    /// `MFPUseFakes` (Dev: YES por padrão) liga Account, Family e Saúde em memória com a sessão falsa; senão, login real
+    /// no Cognito do ambiente (ADR-0015) e os serviços por HTTP. Without a Cognito domain (Prod today) the session is the
+    /// in-memory one, but Saúde stays on HTTP: the health fakes come in only with the flag (`AdapterMode`, DEC-082).
     static func live(bundle: Bundle = .main) -> AppDependencies {
         let config = AppConfig.fromBundle(bundle)
         let info = { (key: String) in (bundle.object(forInfoDictionaryKey: key) as? String) ?? "" }
-        let useFakes = info("MFPUseFakes") == "YES"
-        guard !useFakes, let domain = URL(string: info("MFPAuthDomain")), domain.host() != nil else {
+        let mode = AdapterMode.resolve(useFakes: info("MFPUseFakes"), authDomain: info("MFPAuthDomain"))
+        let flag = mode.healthFakes  // MFPUseFakes == YES
+        guard !mode.accountFakes, let domain = URL(string: info("MFPAuthDomain")) else {
             return AppDependencies(config: config, session: InMemorySessionProvider(defaultsKey: "mfp.session.user"), useFakes: true,
-                                   persona: useFakes ? launchArgument("mfp.persona") ?? "admin" : "admin",
-                                   launchLink: useFakes ? launchArgument("mfp.link").flatMap { URL(string: $0) } : nil,
-                                   offline: useFakes && launchArgument("mfp.offline") == "1")
+                                   healthFakes: mode.healthFakes,
+                                   persona: flag ? launchArgument("mfp.persona") ?? "admin" : "admin",
+                                   launchLink: flag ? launchArgument("mfp.link").flatMap { URL(string: $0) } : nil,
+                                   offline: flag && launchArgument("mfp.offline") == "1")
         }
         let cognito = CognitoConfig(domain: domain, clientId: info("MFPAuthClientId"), redirectURI: info("MFPAuthRedirectURI"))
         let session = CognitoSessionProvider(config: cognito, endpoint: HTTPTokenEndpoint(config: cognito),
                                              store: KeychainTokenStore(service: "\(bundle.bundleIdentifier ?? "mfp").auth"),
                                              authenticator: SystemWebAuthenticator())
-        return AppDependencies(config: config, session: session, useFakes: false)
+        return AppDependencies(config: config, session: session, useFakes: false, healthFakes: false)
     }
 
     /// Argumentos de lançamento dos testes E2E (Maestro, ADR-0044), lidos só com os adaptadores em memória:

@@ -14,3 +14,4 @@ Itens aprovados que mudaram só para obedecer a algo já aprovado, sem escolha n
 |---|---|---|---|---|---|
 | 2026-12-13 | Pergunta em aberto IDF-P-07 | DIV-015 | DEC-059: aplicar DIV-015 (PQ-214, qualquer adulto gerencia os dependentes), reaprovado no 01 na r11 | IDF-P-07 e IDF-P-08 passam a registrar a revisão de PQ-214 | `05b3c4a8` → `fa004b01` |
 | 2026-12-13 | Pergunta em aberto IDF-P-08 | DIV-015 | DEC-059: aplicar DIV-015 (PQ-214, qualquer adulto gerencia os dependentes), reaprovado no 01 na r11 | IDF-P-07 e IDF-P-08 passam a registrar a revisão de PQ-214 | `17c79872` → `55c1123c` |
+| 2026-12-13 | Artefato ART-DADOS-EXEMPLO | DIV-083 | DEC-083: dados de exemplo do 02 aprovados na r07 do 02 (DEC-061) | Dados de exemplo do 02 da r07 | `af941336` → `69e69199` |

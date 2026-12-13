@@ -75,3 +75,21 @@ public struct LegalLinks: Sendable, Equatable {
         return URL(string: "\(environment.baseURL.absoluteString)\(prefix)/\(page.rawValue)/" + (anchor.map { "#\($0)" } ?? ""))!
     }
 }
+
+/// Which adapters the composition root wires (ADR-0051; PR 68 review B1 and DEC-082 item 5).
+/// - `accountFakes`: Account and Family in memory with the fake session. On with `MFPUseFakes = YES`, and also when the
+///   build has no Cognito domain (the in-memory session is the only one it can open).
+/// - `healthFakes`: Workouts and Goals in memory. On **only** with `MFPUseFakes = YES`: a build without the flag talks to
+///   the health service even when it has no Cognito domain, so it never shows the sample family as real data.
+public struct AdapterMode: Equatable, Sendable {
+    public let accountFakes: Bool
+    public let healthFakes: Bool
+    public init(accountFakes: Bool, healthFakes: Bool) { self.accountFakes = accountFakes; self.healthFakes = healthFakes }
+
+    /// `useFakes`: the `MFPUseFakes` Info.plist value (from `MFP_USE_FAKES`); `authDomain`: `MFPAuthDomain`.
+    public static func resolve(useFakes: String?, authDomain: String?) -> AdapterMode {
+        let flag = useFakes == "YES"
+        let hasAuth = authDomain.flatMap { URL(string: $0) }?.host() != nil
+        return AdapterMode(accountFakes: flag || !hasAuth, healthFakes: flag)
+    }
+}

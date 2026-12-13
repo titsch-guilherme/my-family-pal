@@ -16,15 +16,15 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T08:57:09. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T09:06:11. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**47 de 47 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**46 de 47 RFs prontos para desenvolvimento (97.9%)**; 1 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 47 | 47 | 0 |
+| Requisito | 47 | 46 | 0 |
 | Pergunta em aberto | 25 | 6 | 0 |
 | ADR | 8 | 8 | 0 |
 | Componente | 25 | 25 | 0 |
@@ -33,12 +33,13 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-13T08:57:09. Não edite �
 
 Principais bloqueios:
 
+- RF-SAU-TREINO-008 — Gerenciar os treinos de um dependente — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-13 | 47 / 47 | 100.0% | 0 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
+| 2026-12-13 | 46 / 47 | 97.9% | 1 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 | 2026-12-12 | 47 / 47 | 100.0% | 0 | [2026-12-12-auditoria.html](auditorias/2026-12-12-auditoria.html) |
 | 2026-12-11 | 47 / 47 | 100.0% | 0 | [2026-12-11-auditoria.html](auditorias/2026-12-11-auditoria.html) |
 | 2026-12-10 | 47 / 47 | 100.0% | 0 | [2026-12-10-auditoria.html](auditorias/2026-12-10-auditoria.html) |
@@ -48,7 +49,6 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-13-r14](revisoes/2026-12-13-r14/) | 2026-12-13 | 2026-12-13 | Guilherme | 1 | 0 | 0 |
 | [2026-12-12-r13](revisoes/2026-12-12-r13/) | 2026-12-12 | 2026-12-13 | Guilherme | 5 | 0 | 0 |
 | [2026-12-12-r12](revisoes/2026-12-12-r12/) | 2026-12-12 | 2026-12-12 | Guilherme | 7 | 0 | 0 |
 | [2026-12-12-r11](revisoes/2026-12-12-r11/) | 2026-12-12 | 2026-12-12 | Guilherme | 10 | 0 | 0 |

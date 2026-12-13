@@ -171,11 +171,26 @@ public struct PlanDayDTO: Codable, Equatable, Sendable {
     public let workoutId: String?
     public let time: String?
     public init(weekday: String, workoutId: String?, time: String?) { self.weekday = weekday; self.workoutId = workoutId; self.time = time }
+
+    /// `workoutId` is required and `null` means a rest day: it is always written (the synthesized encoder would drop it;
+    /// found by the contract test).
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(weekday, forKey: .weekday)
+        try c.encode(workoutId, forKey: .workoutId)
+        try c.encodeIfPresent(time, forKey: .time)
+    }
 }
 
 public struct PlanCycleSlotDTO: Codable, Equatable, Sendable {
     public let workoutId: String?
     public init(workoutId: String?) { self.workoutId = workoutId }
+
+    /// `workoutId` is required and `null` means rest: always written (see `PlanDayDTO`).
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(workoutId, forKey: .workoutId)
+    }
 }
 
 public struct WorkoutPlanBodyDTO: Codable, Equatable, Sendable {

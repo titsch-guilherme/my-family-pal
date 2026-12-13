@@ -32,7 +32,7 @@ Tudo o que `servico-saude` precisa implementar neste módulo, na ordem sugerida.
 | 11 | RF-SAU-TREINO-005 | Excluir treino | [spec](../treinos/RF-SAU-TREINO-005/servico-saude.md) | implementada | pronta |  |
 | 12 | RF-SAU-TREINO-006 | Plano semanal de treinos | [spec](../treinos/RF-SAU-TREINO-006/servico-saude.md) | implementada | pronta |  |
 | 13 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | [spec](../treinos/RF-SAU-TREINO-007/servico-saude.md) | implementada | pronta |  |
-| 14 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | [spec](../treinos/RF-SAU-TREINO-008/servico-saude.md) | implementada | pronta |  |
+| 14 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | [spec](../treinos/RF-SAU-TREINO-008/servico-saude.md) | a atualizar | bloqueada |  |
 | 15 | RF-SAU-TREINO-009 | Adulto vê e edita os treinos de outro adulto (sem delegação) | [spec](../treinos/RF-SAU-TREINO-009/servico-saude.md) | implementada | pronta |  |
 | 16 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | [spec](../treinos/RF-SAU-TREINO-010/servico-saude.md) | implementada | pronta |  |
 | 17 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | [spec](../treinos/RF-SAU-TREINO-011/servico-saude.md) | implementada | pronta |  |
@@ -64,5 +64,5 @@ Tudo o que `servico-saude` precisa implementar neste módulo, na ordem sugerida.
 | 43 | RF-SAU-PROGRESSO-004 | Excluir registro | [spec](../progresso/RF-SAU-PROGRESSO-004/servico-saude.md) | implementada | pronta |  |
 | 44 | RF-SAU-PROGRESSO-005 | Registrar medida sem objetivo | [spec](../progresso/RF-SAU-PROGRESSO-005/servico-saude.md) | implementada | pronta |  |
 | 45 | RF-SAU-PROGRESSO-006 | Registrar progresso de um dependente e do próprio dependente com conta | [spec](../progresso/RF-SAU-PROGRESSO-006/servico-saude.md) | a atualizar | pronta |  |
-| 46 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/servico-saude.md) | implementada | pronta |  |
+| 46 | RF-SAU-PROGRESSO-007 | Registrar uma avaliação corporal (várias medidas na mesma data; 3 ou 7 dobras, circunferências) | [spec](../progresso/RF-SAU-PROGRESSO-007/servico-saude.md) | a atualizar | pronta |  |
 | 47 | RF-SAU-PROGRESSO-008 | Gordura corporal estimada pelas dobras | [spec](../progresso/RF-SAU-PROGRESSO-008/servico-saude.md) | a atualizar | pronta |  |

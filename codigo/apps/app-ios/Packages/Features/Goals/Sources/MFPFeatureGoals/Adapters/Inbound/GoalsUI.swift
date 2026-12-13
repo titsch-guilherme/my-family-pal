@@ -485,6 +485,11 @@ struct DateFieldRow: View {
     @Binding var day: Day?
     var today: Day?
     var error: String?
+    /// The calendar glyph of `mfp-date-field__button` (the birth date of AvaliacaoCorporal `perfil` has none).
+    var showsIcon = true
+    /// Last selectable day (nil: any) and the day the calendar opens on when the field is empty.
+    var latest: Day?
+    var initial: Day?
     @State private var picking = false
 
     private var value: AttributedString {
@@ -505,8 +510,10 @@ struct DateFieldRow: View {
             HStack(spacing: 10) {
                 Text(value).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                MfpStrokeIcon("M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18", size: 20, lineWidth: 2)
-                    .foregroundStyle(MfpColor.textSecondary)
+                if showsIcon {
+                    MfpStrokeIcon("M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18", size: 20, lineWidth: 2)
+                        .foregroundStyle(MfpColor.textSecondary)
+                }
             }
             .padding(.horizontal, 14)
             .frame(minHeight: 48)
@@ -522,8 +529,8 @@ struct DateFieldRow: View {
             .accessibilityValue(String(value.characters))
             .accessibilityAddTraits(.isButton)
             if picking {
-                DatePicker("", selection: Binding(get: { (day ?? today ?? Day(Date())).date }, set: { day = Day($0, timeZone: TimeZone(identifier: "UTC")!) }),
-                           displayedComponents: .date)
+                DatePicker("", selection: Binding(get: { (day ?? initial ?? today ?? Day(Date())).date }, set: { day = Day($0, timeZone: TimeZone(identifier: "UTC")!) }),
+                           in: Date.distantPast...(latest?.date ?? Date.distantFuture), displayedComponents: .date)
                     .datePickerStyle(.graphical)
                     .environment(\.timeZone, TimeZone(identifier: "UTC")!)
             }

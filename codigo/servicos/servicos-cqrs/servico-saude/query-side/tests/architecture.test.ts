@@ -44,6 +44,21 @@ describe('regras de dependência (hexagonal)', () => {
     }
   });
 
+  it('only domain/local-date.ts turns an instant into a calendar date or clock (DEC-081, B3/B4)', () => {
+    const forbidden = [
+      /getUTCDay\s*\(/,
+      /getUTCHours\s*\(/,
+      /toISOString\(\)\.slice\(\s*0\s*,\s*10\s*\)/,
+      /toISOString\(\)\.slice\(\s*11/,
+      /(At|now)\.slice\(\s*0\s*,\s*10\s*\)/,
+    ];
+    for (const file of files(SRC)) {
+      if (file.endsWith(join('domain', 'local-date.ts'))) continue;
+      const source = readFileSync(file, 'utf8');
+      for (const pattern of forbidden) expect(pattern.test(source), `${file} uses ${pattern} (use domain/local-date.ts)`).toBe(false);
+    }
+  });
+
   it('só adapters/outbound/dynamodb importa o AWS SDK', () => {
     for (const file of files(SRC)) {
       const usesSdk = imports(file).some((s) => s.includes('@aws-sdk/'));

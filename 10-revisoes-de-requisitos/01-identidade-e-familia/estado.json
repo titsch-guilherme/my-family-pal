@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T08:57:05",
+  "atualizado": "2026-12-13T09:06:09",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4111,6 +4111,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "af9413364c532e67"
+        },
+        {
+          "rodada": "2026-12-12-r11",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-083: dados de exemplo do 02 aprovados na r07 do 02 (DEC-061)",
+          "divergencias": [
+            "DIV-083"
+          ],
+          "hash": "69e6919910aa7757",
+          "hash_anterior": "af9413364c532e67",
+          "feedback": "correção mecânica (DEC-083: dados de exemplo do 02 aprovados na r07 do 02 (DEC-061)); DIV-083"
         }
       ],
       "decisao": "aprovado",
@@ -4118,7 +4132,7 @@
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "af9413364c532e67"
+      "hash": "69e6919910aa7757"
     }
   },
   "rodadas": [
@@ -4251,20 +4265,6 @@
         "em": "2026-12-13T08:21:14",
         "confirmado_por": "Guilherme, thread \"Aplicar DIV-012 e DIV-015\", 2026-12-13 13:20 UTC (\"ambos aprovados\")"
       }
-    },
-    {
-      "rodada": "2026-12-13-r12",
-      "gerada_em": "2026-12-13T08:23:30",
-      "itens": 116,
-      "registrada_em": "2026-12-13T08:54:59",
-      "revisor": "Guilherme",
-      "aprovados": 1,
-      "rejeitados": 0,
-      "pendentes": 0,
-      "propagado": {
-        "em": "2026-12-13T08:54:59",
-        "confirmado_por": "Guilherme, thread \"Aplicar DIV-012 e DIV-015\", 2026-12-13 13:54 UTC (\"Aprovado\")"
-      }
     }
   ],
   "auditorias": [
@@ -4308,7 +4308,7 @@
     },
     {
       "data": "2026-12-13",
-      "gerado_em": "2026-12-13T08:57:05",
+      "gerado_em": "2026-12-13T09:06:09",
       "total_rf": 44,
       "prontos": 44,
       "percentual": 100.0,
@@ -4319,7 +4319,7 @@
         "PQ": 18,
         "RF": 44,
         "CAP": 4,
-        "ART": 0,
+        "ART": 2,
         "TELA": 13,
         "FLUXO": 4,
         "COMP": 17,

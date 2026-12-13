@@ -90,7 +90,7 @@ data class HealthMember(
     val name: String,
     val tone: Int,
     val dependent: Boolean,
-    /** The viewer is this dependent's guardian. */
+    /** The viewer is this dependent's guardian: every active adult of the family is (DIV-015), the adapters set it. */
     val guardedByViewer: Boolean = false,
 )
 

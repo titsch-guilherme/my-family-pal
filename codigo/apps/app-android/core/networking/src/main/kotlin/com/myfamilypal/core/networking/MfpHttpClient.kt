@@ -7,12 +7,12 @@ import com.myfamilypal.core.contracts.ProblemDetails
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.okhttp.OkHttp
+import io.ktor.client.plugins.HttpResponseValidator
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.ResponseException
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.expectSuccess
-import io.ktor.client.plugins.HttpResponseValidator
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
@@ -32,6 +32,7 @@ object MfpHttpClient {
         config: AppConfig,
         session: SessionProvider,
         engine: HttpClientEngine = OkHttp.create(),
+        timeZone: () -> String = { java.time.ZoneId.systemDefault().id },
     ): HttpClient = HttpClient(engine) {
         expectSuccess = true
 
@@ -40,7 +41,10 @@ object MfpHttpClient {
             connectTimeoutMillis = 10_000
             requestTimeoutMillis = 30_000
         }
-        install(MfpHeadersPlugin) { this.session = session }
+        install(MfpHeadersPlugin) {
+            this.session = session
+            this.timeZone = timeZone
+        }
 
         defaultRequest {
             url(config.baseUrl)

@@ -73,7 +73,7 @@ export function PlanPage() {
   const [params, setParams] = useSearchParams();
   const navigate = useNavigate();
   const snackbar = useSnackbar();
-  const protoMember = proto === 'dependente' && hh ? hh.members.find((m) => m.kind === 'dependent' && m.isGuardianOf) : undefined;
+  const protoMember = proto === 'dependente' && hh ? hh.members.find((m) => m.kind === 'dependent') : undefined;
   const member = useMember(hh, params.get('member') ? undefined : protoMember);
   const memberId = member?.memberId ?? '';
   const overview = useQuery({ queryKey: keys.plan(memberId), queryFn: ({ signal }) => uc.planOverview(memberId, { signal }), enabled: !!member });
@@ -827,7 +827,7 @@ function CreatePlanDialog(props: { readonly open: boolean; readonly onClose: () 
 /** Members whose plan can be copied: the others the viewer sees, not a plan the viewer built himself (RF-SAU-TREINO-016). */
 function copySources(household: Household, member: Member): Member[] {
   if (household.viewerKind === 'dependent') return [];
-  return household.members.filter((m) => m.memberId !== member.memberId && (m.kind === 'adult' || m.isGuardianOf));
+  return household.members.filter((m) => m.memberId !== member.memberId);
 }
 
 /** "Copiar de alguém da família": the plan of another visible member becomes this member's. */

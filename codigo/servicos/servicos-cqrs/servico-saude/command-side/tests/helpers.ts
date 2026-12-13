@@ -85,6 +85,8 @@ export const makeHarness = async () => {
   const clock = { current: new Date(START), now: () => new Date(clock.current) };
   let seq = 0;
   let keySeq = 0;
+  /** Extra headers of every request (e.g. `x-time-zone`). */
+  const headers: Record<string, string> = {};
   const container = await createContainer(testConfig, {
     repo,
     directory,
@@ -100,6 +102,7 @@ export const makeHarness = async () => {
       headers: {
         'x-dev-actor': JSON.stringify({ userId: who.userId, memberships: { [FAMILY]: 'member' }, type: who.type ?? 'user' }),
         [Headers.idempotencyKey]: key ?? `key-${String(++keySeq).padStart(6, '0')}`,
+        ...headers,
       },
       payload: { familyId: FAMILY, ...body },
     });
@@ -152,7 +155,7 @@ export const makeHarness = async () => {
       exercises: [{ exerciseId, sets: [{ reps: 10, loadKg: 40 }, { reps: 10, loadKg: 40 }] }],
     });
 
-  return { app, repo, directory, clock, send, ok, created, refused, doc, events, lastEvent, workoutA, simpleWorkout };
+  return { app, repo, directory, clock, headers, send, ok, created, refused, doc, events, lastEvent, workoutA, simpleWorkout };
 };
 
 export type Harness = Awaited<ReturnType<typeof makeHarness>>;

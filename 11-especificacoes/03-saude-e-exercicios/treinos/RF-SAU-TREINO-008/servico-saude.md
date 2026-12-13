@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-TREINO-008-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-008
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: 97e8736c9b961ec1
-atualizado: 2026-12-12
+base: c8490e057bfc8894
+atualizado: 2026-12-13
 ---
 
 # RF-SAU-TREINO-008 · servico-saude — Gerenciar os treinos de um dependente
@@ -24,12 +24,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-09-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`). |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 
-**Pronta**, depois de tratar os avisos ⚠️ acima.
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -65,7 +65,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Nível | Teste esperado |
 |---|---|---|---|
 | C01 Responsável | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-008.test.ts` |
-| C02 Não responsável | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-008.test.ts` |
+| C02 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-008.test.ts` |
+| C03 Quem não é responsável | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-treino-008.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-TREINO-008] <título do cenário>`, para `grep -r RF-SAU-TREINO-008 codigo/` achar todos.
 
@@ -81,7 +82,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-TREINO-008` | `f35d3787ec8ea497` |
-| Cenário | `Não responsável` | `8d2e26ad0911aa6c` |
+| Cenário | `Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)` | `a9da533620c545f6` |
+| Cenário | `Quem não é responsável` | `94146af800889f14` |
 | Cenário | `Responsável` | `9f139db24120ed75` |
 | RN | `RN-SAU-TREINO-002` | `410fd4833ab72c1b` |
 | Contrato | `codigo/contratos/health/commands/CreateWorkout.v1.json` | `defd01bcdcfa0ff4` |
@@ -102,3 +104,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/CreateWorkout.v1.json` (a3a2fd22→defd01bc) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Não responsável` (removido); Cenário `Quem não é responsável` (novo) |

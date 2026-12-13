@@ -8,7 +8,7 @@ atualizado: 2026-12-13
 
 # Rodada 2026-12-13-r14 — 03-saude-e-exercicios
 
-Revisor: **Guilherme** · exportado em 2026-12-13T13:54:33.000Z · registrado em 2026-12-13T08:55:08
+Revisor: **Guilherme** · exportado em 2026-12-13T13:54:33.000Z · registrado em 2026-12-13T09:06:07
 
 Resultado: **1 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 1 itens.
 

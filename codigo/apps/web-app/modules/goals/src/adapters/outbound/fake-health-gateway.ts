@@ -2,9 +2,12 @@
 // (05-design/telas/3-aprovado/saude-e-exercicios/{Objetivos,Progresso,AvaliacaoCorporal}): Guilherme ("Você"),
 // Marina and the dependent Theo, "today" 8 Dec 2026 (r09: no data after it), the weight series 86,0 → 81,4 kg. Synthetic data only.
 // A `variant` reproduces a prototype state that needs other data (see `variantOf`).
+// Like the service, it refuses what the contract refuses (400 validation-failed) instead of fixing the input.
 
 import type { Call, EntryChanges, GoalChanges, HealthGateway, HistoryQuery } from '../../domain/health-gateway.ts';
 import {
+  ADULT_AGE,
+  ageOn,
   entryKey,
   estimateBodyFat,
   goalKey,
@@ -21,6 +24,8 @@ import {
   type ProgressEntry,
   type AssessmentProtocolId,
   type BodyAssessmentSummary,
+  type HealthProfile,
+  type HealthProfileChanges,
 } from '../../domain/health.ts';
 
 /** UTC instant of a local date and time (the contract's createdAt/statusChangedAt, DEC-050). */
@@ -58,6 +63,8 @@ export interface FakeState {
   members: Member[];
   goals: StoredGoal[];
   entries: (ProgressEntry & { memberId: string })[];
+  /** Health profile of each adult who has one (RN-SAU-PROGRESSO-011). */
+  profiles: Map<string, HealthProfile>;
   /** Protocol of each body assessment (QRY-ListBodyAssessments). */
   assessments: Map<string, AssessmentProtocolId | null>;
   today: string;
@@ -88,6 +95,8 @@ export function createFakeState(variant: FakeVariant = 'default'): FakeState {
     ],
     goals: [],
     entries: [],
+    // Guilherme's profile: male, born 14 Mar 1996 (AvaliacaoCorporal, estado perfil; RF-SAU-PROGRESSO-008 C03). Marina has none.
+    profiles: new Map([[GUILHERME, { ...emptyProfile(GUILHERME), sex: 'male', birthDate: '1996-03-14', updatedAt: instant('2026-12-08') }]]),
     assessments: new Map([['a-1', 'jackson-pollock-3-male']]),
     today: TODAY,
     seq: 1,
@@ -172,6 +181,43 @@ export function createFakeState(variant: FakeVariant = 'default'): FakeState {
 
 const httpError = (status: number, code: string) => Object.assign(new Error(code), { status, code });
 
+export function emptyProfile(memberId: string): HealthProfile {
+  return { memberId, sex: null, birthDate: null, heightCm: null, activityLevel: null, restingEnergyKcal: null, updatedAt: null };
+}
+
+// ------------------------------------------------------------------- What the contract refuses (400)
+
+const PROTOCOLS: ReadonlyArray<AssessmentProtocolId | null> = ['jackson-pollock-3-male', 'jackson-pollock-3-female', 'jackson-pollock-7', 'circumferences-full', null];
+const isDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`));
+const isSex = (v: unknown) => v === 'male' || v === 'female';
+const hundredths = (v: number) => Math.abs(Math.round(v * 100) - v * 100) < 1e-6;
+const onlyKeys = (o: object, keys: ReadonlyArray<string>) => Object.keys(o).every((k) => keys.includes(k));
+const refuse = (ok: boolean) => {
+  if (!ok) throw httpError(400, 'validation-failed');
+};
+
+/** CMD-RecordBodyAssessment body checks (protocolId enum, 1–25 measures, estimateInputs { sex, birthDate }). */
+function checkAssessment(input: NewAssessment): void {
+  refuse(onlyKeys(input, ['assessmentId', 'memberId', 'protocolId', 'date', 'measures', 'estimateInputs', 'note']));
+  refuse(PROTOCOLS.includes(input.protocolId) && isDate(input.date) && Array.isArray(input.measures) && input.measures.length >= 1 && input.measures.length <= 25);
+  for (const m of input.measures) refuse(onlyKeys(m, ['measureId', 'value']) && typeof m.measureId === 'string' && m.measureId.length > 0 && typeof m.value === 'number' && m.value > 0 && m.value <= 100000 && hundredths(m.value));
+  const inputs = input.estimateInputs;
+  if (inputs !== undefined) refuse(typeof inputs === 'object' && inputs !== null && onlyKeys(inputs, ['sex', 'birthDate']) && isSex(inputs.sex) && isDate(inputs.birthDate));
+  refuse(input.note === undefined || (typeof input.note === 'string' && input.note.length <= 200));
+}
+
+/** CMD-UpdateHealthProfile body checks (each field optional; null clears it). */
+function checkProfileChanges(changes: HealthProfileChanges): void {
+  const c = changes as Record<string, unknown>;
+  refuse(onlyKeys(changes, ['sex', 'birthDate', 'heightCm', 'activityLevel', 'restingEnergyKcal']));
+  const nullable = (key: string, ok: (v: unknown) => boolean) => refuse(c[key] === undefined || c[key] === null || ok(c[key]));
+  nullable('sex', isSex);
+  nullable('birthDate', isDate);
+  nullable('heightCm', (v) => typeof v === 'number' && v >= 50 && v <= 272);
+  nullable('activityLevel', (v) => typeof v === 'string' && v.length > 0 && v.length <= 32);
+  nullable('restingEnergyKcal', (v) => Number.isInteger(v) && (v as number) >= 500 && (v as number) <= 10000);
+}
+
 /** Every entry of the goal's measure for the member, including those before it started (RF-SAU-PROGRESSO-005). */
 const historyOf = (state: FakeState, g: StoredGoal) => state.entries.filter((e) => e.memberId === g.memberId && entryKey(e) === goalKey(g));
 
@@ -228,11 +274,17 @@ export function createFakeHealthGateway(state: FakeState = createFakeState(), de
   const findGoal = (goalId: string) => state.goals.find((g) => g.goalId === goalId) ?? (() => { throw httpError(404, 'goal_not_found'); })();
   const findEntry = (entryId: string) => state.entries.find((e) => e.entryId === entryId) ?? (() => { throw httpError(404, 'entry_not_found'); })();
   const viewer = () => state.members.find((m) => m.memberId === state.viewerMemberId)!;
+  const isDependent = (memberId: string) => state.members.find((m) => m.memberId === memberId)?.kind === 'dependent';
+  /** Every active adult manages every member of the family (DIV-015); a dependent only records his own data. */
   const assertCanWrite = (memberId: string, fix = false) => {
     const me = viewer();
+    if (!state.members.some((m) => m.memberId === memberId)) throw httpError(403, 'forbidden');
     if (me.kind === 'dependent' && (memberId !== me.memberId || fix)) throw httpError(403, 'forbidden');
-    const target = state.members.find((m) => m.memberId === memberId);
-    if (me.kind === 'adult' && target?.kind === 'dependent' && !target.isGuardianOf) throw httpError(403, 'forbidden');
+  };
+  const saveProfile = (memberId: string, changes: HealthProfileChanges) => {
+    const current = state.profiles.get(memberId) ?? emptyProfile(memberId);
+    const defined = Object.fromEntries(Object.entries(changes).filter(([, v]) => v !== undefined));
+    state.profiles.set(memberId, { ...current, ...defined, updatedAt: new Date().toISOString() });
   };
 
   return {
@@ -333,15 +385,44 @@ export function createFakeHealthGateway(state: FakeState = createFakeState(), de
       if (initialIds(state).has(entryId)) throw httpError(409, 'goal_initial_entry');
       state.entries = state.entries.filter((x) => x.entryId !== entryId);
     },
+    async getHealthProfile(memberId, call) {
+      await wait(call);
+      if (!state.members.some((m) => m.memberId === memberId)) throw httpError(403, 'forbidden');
+      if (isDependent(memberId)) throw httpError(422, 'dependent-no-health-profile');
+      return state.profiles.get(memberId) ?? emptyProfile(memberId);
+    },
+    async updateHealthProfile(memberId, changes) {
+      await wait();
+      checkProfileChanges(changes);
+      assertCanWrite(memberId);
+      if (isDependent(memberId)) throw httpError(422, 'dependent-no-health-profile');
+      if (changes.birthDate && changes.birthDate > state.today) throw httpError(422, 'future-date');
+      saveProfile(memberId, changes);
+    },
     async recordBodyAssessment(input: NewAssessment) {
       await wait();
+      checkAssessment(input);
       assertCanWrite(input.memberId);
+      if (input.date > state.today) throw httpError(422, 'future-date');
+      const inputs = input.estimateInputs;
+      if (inputs) {
+        if (isDependent(input.memberId)) throw httpError(422, 'dependent-no-health-profile');
+        if (inputs.birthDate > state.today) throw httpError(422, 'future-date');
+        if (ageOn(inputs.birthDate, input.date) < ADULT_AGE) throw httpError(422, 'estimate-adult-only');
+        // Sex and date of birth go into the health profile with the assessment (RN-SAU-PROGRESSO-011).
+        saveProfile(input.memberId, inputs);
+      }
       for (const m of input.measures) {
         state.entries.push({ entryId: `e-${state.seq++}`, memberId: input.memberId, measureId: m.measureId, value: m.value, unit: measureById(m.measureId)?.unit ?? '', date: input.date, source: 'assessment', assessmentId: input.assessmentId, createdBy: state.viewerMemberId, createdAt: new Date().toISOString(), editedAt: null });
       }
-      state.assessments.set(input.assessmentId, input.protocolId === 'custom' ? null : (input.protocolId as AssessmentProtocolId));
-      const protocol = protocolById(input.protocolId);
-      const estimate = input.estimateInputs && protocol ? estimateBodyFat(input.protocolId, protocol.measures.map((id) => input.measures.find((m) => m.measureId === id)?.value ?? 0), input.estimateInputs.sex, input.estimateInputs.ageYears) : null;
+      state.assessments.set(input.assessmentId, input.protocolId);
+      // Without estimateInputs the estimate uses the profile; missing sex or date of birth saves the skinfolds alone.
+      const protocol = input.protocolId ? protocolById(input.protocolId) : undefined;
+      const profile = isDependent(input.memberId) ? undefined : state.profiles.get(input.memberId);
+      const estimate =
+        protocol && input.protocolId && profile?.sex && profile.birthDate
+          ? estimateBodyFat(input.protocolId, protocol.measures.map((id) => input.measures.find((m) => m.measureId === id)?.value ?? 0), profile.sex, ageOn(profile.birthDate, input.date))
+          : null;
       if (estimate !== null) {
         state.entries.push({ entryId: `e-${state.seq++}`, memberId: input.memberId, measureId: BODY_FAT, value: estimate, unit: 'percent', date: input.date, source: 'estimated_from_skinfolds', assessmentId: input.assessmentId, createdBy: state.viewerMemberId, createdAt: new Date().toISOString(), editedAt: null });
       }

@@ -2,7 +2,7 @@ import MFPDesignSystem
 import SwiftUI
 
 /// Nova avaliação corporal e o resultado salvo (RF-SAU-PROGRESSO-007 e -008): protocolo, medidas com a faixa do
-/// catálogo, sexo e idade para a equação, confirmação, gordura estimada e exclusão da avaliação.
+/// catálogo, sexo e data de nascimento do perfil de saúde para a equação, confirmação, gordura estimada e exclusão da avaliação.
 public struct AssessmentView: View {
     @Bindable var model: AssessmentModel
     let onBack: () -> Void
@@ -70,7 +70,7 @@ public struct AssessmentView: View {
     @ViewBuilder private var dock: some View {
         switch model.step {
         case .chooseProtocol:
-            GoalsDock(T.commonContinue, disabled: model.choice == nil) { model.chooseProtocol() }
+            GoalsDock(T.commonContinue, disabled: model.choice == nil) { Task { await model.chooseProtocol() } }
         case .values:
             GoalsDock(T.assessmentSave, disabled: !model.canSave && !model.onlyMissing) {
                 if model.onlyMissing || model.proceed() { confirming = true }
@@ -195,7 +195,7 @@ public struct AssessmentView: View {
 
     @ViewBuilder private var profileStep: some View {
         StepLabel(T.assessmentBeforeCalc)
-        // proto-form-col sx-opt: aviso, sexo e idade com 10 entre eles; rótulo do sexo com 8 embaixo.
+        // proto-form-col sx-opt: banner, sex and date of birth 10 apart; 8 under the sex label.
         VStack(alignment: .leading, spacing: 10) {
             MfpBanner(T.assessmentProfileBanner, tone: .info, glyph: MfpGlyph.info)
             VStack(alignment: .leading, spacing: 8) {
@@ -204,7 +204,17 @@ public struct AssessmentView: View {
                     model.sex = i == 0 ? .male : .female
                 }
             }
-            MfpField(T.assessmentAge, text: $model.ageText, kind: .integer, unit: T.assessmentAgeUnit)
+            // Date of birth with the design system DatePicker field (no calendar glyph, as in the approved screen).
+            DateFieldRow(label: T.assessmentBirthDate, day: $model.birthDate, today: nil, error: profileError, showsIcon: false,
+                         latest: model.data?.today, initial: model.data.map { Day($0.today.year - 30, $0.today.month, 1) })
+        }
+    }
+
+    private var profileError: String? {
+        switch model.profileIssue {
+        case .underage: T.assessmentErrorUnder18
+        case .futureBirthDate: T.progressErrorFutureDate
+        case nil: nil
         }
     }
 
