@@ -43,7 +43,7 @@ Na pasta do lado (`command-side` ou `query-side`), com Node 26.14.0 e `pnpm inst
 |---|---|
 | `pnpm test` | Vitest: domínio, caso de uso (adaptadores em memória), HTTP com `app.inject()`, adaptadores DynamoDB com client mockado, projetor, regras de dependência |
 | `pnpm typecheck` | `tsc` (TypeScript 7, `erasableSyntaxOnly`) |
-| `pnpm dev` | `node --watch src/main/server.ts`: servidor local (command em `:3000`, query em `:3001`), adaptadores em memória |
+| `pnpm dev` | `node --watch src/main/server.ts`: servidor local (command em `:3000`, query em `:3001`), adaptadores em memória montados por `main/local.ts`. A Lambda (`main/lambda.ts` → `main/container.ts`) só monta adaptadores da AWS, e o `pnpm build` reprova o bundle que levar algo local ([ADR-0067](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0067-nenhum-codigo-simulado-em-artefatos-de-dev-e-prod.md)) |
 | `pnpm build` | esbuild: bundle ESM por função em `dist/` (alvo `node26`) |
 
 Chamada local de exemplo (autenticação de desenvolvimento por header, só fora de prod):

@@ -80,7 +80,7 @@ Mesmas camadas e regras do [catálogo](../../01-sistema/09-modulos-e-camadas/REA
 | `application/` | casos de uso como funções-fábrica (`createListFamilyMembers({ repository })`) | `domain/`, `application/` |
 | `adapters/outbound/` | `http-*` (via `query()`/`command()` de `@mfp/web-networking` e tipos de `@mfp/contracts`), `fake-*` | `domain/`, pacotes técnicos (não UI nem `di/`) |
 | `adapters/inbound/ui/` | páginas React e hooks TanStack Query (`useFamilyMembers`) | tudo do próprio módulo + pacotes técnicos |
-| `di/` | provider React que escolhe adaptadores (HTTP ou fake pela flag `dev.fakeAdapters`) e cria os casos de uso | tudo do próprio módulo |
+| `di/` | provider React que escolhe adaptadores e cria os casos de uso; o fake só existe no build local (`local-adapters.local.ts`, flag `dev.fakeAdapters`), e o build de produção usa o gêmeo `local-adapters.release.ts` (ADR-0067) | tudo do próprio módulo |
 | `module.tsx` | contrato do remote | tudo do próprio módulo |
 
 Padrão de apresentação: estado do servidor no TanStack Query (o "ViewModel" é o hook do módulo); estado local mínimo em React. Commands: `useMutation` com `Idempotency-Key` gerada por tentativa de ação do usuário (`newIdempotencyKey()`), repassada nas retentativas; atualização otimista e invalidação das chaves do módulo; respeito à consistência eventual ([`03-cqrs-e-eventos`](../../01-sistema/03-cqrs-e-eventos/README.md)). Padrões do `QueryClient`: `staleTime` 30 s, sem retentativa em 4xx.
