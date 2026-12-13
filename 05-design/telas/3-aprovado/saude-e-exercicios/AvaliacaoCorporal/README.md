@@ -15,7 +15,7 @@ Protótipo: [`AvaliacaoCorporal.dc.html`](AvaliacaoCorporal.dc.html) (abrir por 
 
 | | |
 |---|---|
-| Estados (`?state=`) | `protocolo`, `dobras3`, `erroFaixa`, `perfil`, `confirmar`, `resultado`, `circunferencias`, `dependente`, `excluir` |
+| Estados (`?state=`) | `protocolo`, `dobras3`, `erroFaixa`, `perfil` (revisto em 2026-12-13, DIV-012: sexo e data de nascimento do perfil de saúde, guardados; antes, idade só para o cálculo; **a reaprovar**), `confirmar`, `resultado`, `circunferencias`, `dependente`, `excluir` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): formulário em uma coluna em todos os tamanhos, com largura de leitura limitada; NavigationRail a partir de `medium` |
 | Requisitos | RF-SAU-PROGRESSO-007, -008; RF-APP-NAV-007 (seções na gaveta) |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Banner](../../../../design-system/componentes/3-aprovado/Banner/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Checkbox](../../../../design-system/componentes/3-aprovado/Checkbox/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [SegmentedControl](../../../../design-system/componentes/3-aprovado/SegmentedControl/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md) |
