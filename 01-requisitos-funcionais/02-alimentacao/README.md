@@ -8,7 +8,7 @@ atualizado: 2026-12-13
 
 # 02-alimentacao
 
-> **Revisão do módulo adiada pelo responsável em 2026-12-07; revisitar perto da implementação — ver `09-memoria-multi-sessao/decisoes-adiadas.md`.** As decisões das perguntas em aberto (PQ) tomadas em 2026-12-07 foram aplicadas mesmo assim.
+> **Módulo aprovado** nas rodadas `2026-12-12-r01` a `2026-12-12-r04` de `10-revisoes-de-requisitos/02-alimentacao` (71 RFs, 6 capacidades, perguntas em aberto, ADRs, componentes, telas e fluxos; aprovado em 2026-12-13). A revisão tinha sido adiada em 2026-12-07 (`ADI-005`).
 
 Módulo de alimentação (fase `VIS-FASE-1` do roadmap): catálogo de alimentos, catálogo de receitas da família, metas de calorias e macros por membro, o cardápio semanal único planejado pelo app e, proposto em 2026-12-12, o diário alimentar e as restrições alimentares de cada membro.
 
