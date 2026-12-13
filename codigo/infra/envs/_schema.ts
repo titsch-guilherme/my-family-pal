@@ -24,6 +24,25 @@ export interface EnvConfig {
     readonly logouts: { readonly web: readonly string[]; readonly android: readonly string[]; readonly ios: readonly string[] };
   };
   readonly api: { readonly corsOrigins: readonly string[] };
+  /** Transactional e-mail of the waitlist (ADR-0037 §2): SES domain identity with Easy DKIM and the sender. */
+  readonly mail: {
+    /** Verified SES domain: `dev.my-family-pal.com` (dev zone) or `my-family-pal.com` (apex zone of mfp-shared). */
+    readonly domain: string;
+    readonly from: string;
+  };
+  /**
+   * Stopgap web origin on Amplify Hosting while CloudFront is blocked (account verification). dev is deployed by hand
+   * (`-c preview=true`, with the web-app); prod is part of the pipeline and serves only the landing (waitlist mode).
+   */
+  readonly preview?: {
+    readonly inPipeline: boolean;
+    readonly webApp: boolean;
+  };
+  /**
+   * Apex zone of `mfp-shared` where prod writes its records (ADR-0003: prod lives on the apex) through the role
+   * `mfp-dns-prod-writer`. The account id comes from `MFP_AWS_ACCOUNT_SHARED`.
+   */
+  readonly apexZone?: { readonly name: string; readonly writerRoleArn: string };
   readonly data: { readonly retainOnDelete: boolean; readonly pointInTimeRecovery: boolean; readonly deletionProtection: boolean };
   /** ADR-0010, ADR-0011, ADR-0012, ADR-0014 and 03-arquitetura/.../08-observabilidade-e-feature-toggles. */
   readonly observability: {
@@ -57,5 +76,8 @@ export const validate = (config: EnvConfig): EnvConfig => {
     throw new Error('Sampling rates must be between 0 and 1.');
   }
   if (config.name === 'prod' && !config.observability.dataProtection) throw new Error('prod keeps the log data protection policy (ADR-0014).');
+  if (config.name === 'prod' && (!config.apexZone || !/^arn:aws:iam::\d{12}:role\//.test(config.apexZone.writerRoleArn))) {
+    throw new Error('prod writes in the apex zone of mfp-shared: set MFP_AWS_ACCOUNT_SHARED.');
+  }
   return config;
 };

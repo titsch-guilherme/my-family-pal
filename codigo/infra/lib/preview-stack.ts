@@ -1,21 +1,27 @@
 // `mfp-<env>-preview`: a stopgap web origin on Amplify Hosting (`https://<branch>.<app id>.amplifyapp.com`) while
 // CloudFront cannot be used in the account (AWS account verification pending). It serves the same files as the edge
 // (landing at `/`, web-app shell at `/app/`, remotes at `/app/remotes/<id>/`) and proxies `/api/*` to the HTTP API.
-// Deployed by hand with `-c preview=true` (the web builds are not part of the pipeline); remove it once the edge is up.
-import { CfnOutput, Fn, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
+// dev is deployed by hand with `-c preview=true` (landing and web-app); prod is part of the pipeline and serves only the
+// landing on the apex, whose records go in the apex zone of mfp-shared (AmplifyApexDomain). Remove it once the edge is up.
+import { CfnOutput, CustomResource, Duration, Fn, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
 import * as amplify from 'aws-cdk-lib/aws-amplify';
 import * as iam from 'aws-cdk-lib/aws-iam';
+import * as lambda from 'aws-cdk-lib/aws-lambda';
+import * as logs from 'aws-cdk-lib/aws-logs';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
 import * as cr from 'aws-cdk-lib/custom-resources';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../envs/_schema.ts';
-import { webDist } from './paths.ts';
+import type { ApexZoneRef } from './apex-zone.ts';
+import { infraFunction, webDist } from './paths.ts';
 
 export interface PreviewStackProps extends StackProps {
   /** Built in this stack's scope: its values come from SSM parameters, not from cross-stack exports. */
   readonly runtimeConfig: (scope: Construct) => { readonly landing: object; readonly webApp: object };
+  /** Serves the web-app shell and remotes at `/app/` (dev); without it, only the landing (prod, waitlist mode). */
+  readonly webApp: boolean;
   readonly remotes: readonly string[];
   /** Changes on every publication so Amplify deploys the new files. */
   readonly version: string;
@@ -24,6 +30,8 @@ export interface PreviewStackProps extends StackProps {
    * certificate validation). Remove it before deploying the edge, which creates the same records.
    */
   readonly domain?: string;
+  /** Custom domain whose zone is the apex zone of mfp-shared (prod): apex and `www`, records written by the writer role. */
+  readonly apexDomain?: ApexZoneRef;
 }
 
 const BRANCH = 'main';
@@ -54,15 +62,19 @@ export class PreviewStack extends Stack {
       description: `My Family Pal ${config.name}: stopgap web origin until CloudFront is available`,
       platform: 'WEB',
       customHeaders: SECURITY_HEADERS,
-      // First match wins: API proxy, invite fallback, web-app SPA routes, then the landing 404 page.
+      // First match wins: API proxy, invite fallback, web-app SPA routes (when served), then the landing 404 page.
       customRules: [
         { source: '/api/<*>', target: `https://${apiDomain}/api/<*>`, status: '200' },
         { source: '/invite/<*>', target: '/invite/index.html', status: '200' },
-        { source: '</^\\/app(\\/[^.]*)?$/>', target: '/app/index.html', status: '200' },
+        ...(props.webApp ? [{ source: '</^\\/app(\\/[^.]*)?$/>', target: '/app/index.html', status: '200' }] : []),
         { source: '/<*>', target: '/404.html', status: '404' },
       ],
     });
-    const branch = new amplify.CfnBranch(this, 'Branch', { appId: app.attrAppId, branchName: BRANCH, stage: 'DEVELOPMENT' });
+    const branch = new amplify.CfnBranch(this, 'Branch', {
+      appId: app.attrAppId,
+      branchName: BRANCH,
+      stage: config.name === 'prod' ? 'PRODUCTION' : 'DEVELOPMENT',
+    });
     this.origin = `https://${BRANCH}.${app.attrDefaultDomain}`;
     if (props.domain) {
       const domain = new amplify.CfnDomain(this, 'Domain', {
@@ -114,8 +126,10 @@ export class PreviewStack extends Stack {
       }));
     };
     site('Landing', webDist('landing-page'), '', runtimeConfig.landing);
-    site('Shell', webDist('web-app/shell'), 'app/', runtimeConfig.webApp);
-    for (const remote of props.remotes) site(`Remote${remote}`, webDist(`web-app/modules/${remote}`), `app/remotes/${remote}/`);
+    if (props.webApp) {
+      site('Shell', webDist('web-app/shell'), 'app/', runtimeConfig.webApp);
+      for (const remote of props.remotes) site(`Remote${remote}`, webDist(`web-app/modules/${remote}`), `app/remotes/${remote}/`);
+    }
 
     const start = {
       service: 'Amplify',
@@ -139,7 +153,58 @@ export class PreviewStack extends Stack {
     publish.node.addDependency(branch, ...deployments);
     if (bucket.policy) publish.node.addDependency(bucket.policy);
 
+    if (props.apexDomain) this.apexDomain(config, app, props.apexDomain, publish);
+
     new CfnOutput(this, 'Url', { value: this.origin });
     new CfnOutput(this, 'AppId', { value: app.attrAppId });
+  }
+
+  /**
+   * Apex and `www` of the environment on Amplify when the zone is in mfp-shared: a Provider (onEvent + isComplete, up to
+   * 2 hours while the certificate validates) creates the association and writes the records through the writer role.
+   */
+  private apexDomain(config: EnvConfig, app: amplify.CfnApp, zone: ApexZoneRef, after: Construct): void {
+    const name = `mfp-${config.name}-preview-domain`;
+    const handler = (id: string, entry: 'onEvent' | 'isComplete') =>
+      new lambda.Function(this, id, {
+        functionName: `${name}-${entry.toLowerCase()}`,
+        runtime: lambda.Runtime.NODEJS_26_X,
+        architecture: lambda.Architecture.ARM_64,
+        tracing: lambda.Tracing.ACTIVE,
+        code: lambda.Code.fromAsset(infraFunction('amplify-apex-domain')),
+        handler: `index.${entry}`,
+        memorySize: 256,
+        timeout: Duration.minutes(2),
+        logGroup: new logs.LogGroup(this, `${id}Logs`, {
+          logGroupName: `/aws/lambda/${name}-${entry.toLowerCase()}`,
+          retention: config.observability.logRetentionDays,
+          removalPolicy: RemovalPolicy.DESTROY,
+        }),
+      });
+    const onEvent = handler('DomainOnEvent', 'onEvent');
+    const isComplete = handler('DomainIsComplete', 'isComplete');
+    const domainArn = Fn.join('', [app.attrArn, '/domains/*']);
+    for (const fn of [onEvent, isComplete]) {
+      fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['amplify:GetDomainAssociation', 'amplify:CreateDomainAssociation', 'amplify:UpdateDomainAssociation', 'amplify:DeleteDomainAssociation'], resources: [app.attrArn, domainArn] }));
+      fn.addToRolePolicy(new iam.PolicyStatement({ actions: ['sts:AssumeRole'], resources: [zone.writerRoleArn] }));
+    }
+    // The Amplify-managed certificate is requested by Amplify with the caller's permissions.
+    onEvent.addToRolePolicy(new iam.PolicyStatement({ actions: ['acm:RequestCertificate', 'acm:DescribeCertificate', 'acm:DeleteCertificate'], resources: ['*'] }));
+    // `CustomResourceProvider` prefix: the framework functions of the provider are CDK's own (ObservabilityGuard scope).
+    const provider = new cr.Provider(this, 'CustomResourceProviderApexDomain', {
+      onEventHandler: onEvent,
+      isCompleteHandler: isComplete,
+      queryInterval: Duration.minutes(1),
+      totalTimeout: Duration.hours(2),
+      logGroup: new logs.LogGroup(this, 'DomainProviderLogs', { retention: config.observability.logRetentionDays, removalPolicy: RemovalPolicy.DESTROY }),
+    });
+    const domain = new CustomResource(this, 'ApexDomain', {
+      serviceToken: provider.serviceToken,
+      resourceType: 'Custom::AmplifyApexDomain',
+      properties: { AppId: app.attrAppId, DomainName: zone.name, BranchName: BRANCH, Prefixes: ['', 'www'], WriterRoleArn: zone.writerRoleArn },
+    });
+    // The branch must have its first deployment before the domain points at it.
+    domain.node.addDependency(after);
+    new CfnOutput(this, 'DomainStatus', { value: domain.getAttString('Status') });
   }
 }
