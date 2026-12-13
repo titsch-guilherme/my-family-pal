@@ -6,7 +6,8 @@ import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
-import { createFakeWorkouts, WorkoutsDependenciesProvider, type FakeWorkouts } from '../src/di/workouts-dependencies.tsx';
+import { WorkoutsDependenciesProvider } from '../src/di/workouts-dependencies.tsx';
+import { createFakeWorkouts, type FakeWorkouts } from '../src/di/local-adapters.local.ts';
 import workoutsModule from '../src/module.tsx';
 
 // The scenarios are written against the pt-BR texts.

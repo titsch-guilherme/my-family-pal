@@ -41,11 +41,13 @@ export function parseRuntimeConfig(input: unknown): RuntimeConfig {
   if (typeof environment !== 'string' || !/^[a-z][a-z0-9-]*$/.test(environment)) issues.push('invalid environment');
   const env = typeof environment === 'string' ? environment : '';
   const prod = env === 'prod';
+  // AWS environments (ADR-0067): no simulated session and no `dev.*` switch, even if a config.json carries one.
+  const deployed = prod || env === 'dev';
 
   const apiBaseUrl = checkBaseUrl(input['apiBaseUrl'] ?? '', 'apiBaseUrl', prod, issues);
   const agentBaseUrl = checkBaseUrl(input['agentBaseUrl'] ?? '', 'agentBaseUrl', prod, issues);
 
-  const auth = parseAuth(input['auth'], prod, issues);
+  const auth = parseAuth(input['auth'], prod, deployed, env, issues);
 
   const remotes: Record<string, string> = {};
   const rawRemotes = input['remotes'] ?? {};
@@ -66,7 +68,8 @@ export function parseRuntimeConfig(input: unknown): RuntimeConfig {
   if (!isObj(rawFlags)) issues.push('flags must be an object');
   else
     for (const [key, value] of Object.entries(rawFlags)) {
-      if (typeof value === 'boolean' || typeof value === 'number' || typeof value === 'string') flags[key] = value;
+      if (deployed && key.startsWith('dev.')) issues.push(`flags.${key}: dev.* flags are local-only (forbidden in ${env})`);
+      else if (typeof value === 'boolean' || typeof value === 'number' || typeof value === 'string') flags[key] = value;
       else issues.push(`flags.${key} must be boolean, number or string`);
     }
 
@@ -76,13 +79,13 @@ export function parseRuntimeConfig(input: unknown): RuntimeConfig {
   return { environment: env, apiBaseUrl, agentBaseUrl, auth, remotes, flags, telemetry };
 }
 
-function parseAuth(raw: unknown, prod: boolean, issues: string[]): AuthConfig {
+function parseAuth(raw: unknown, prod: boolean, deployed: boolean, env: string, issues: string[]): AuthConfig {
   if (!isObj(raw)) {
     issues.push('auth must be an object');
     return { mode: 'dev' };
   }
   if (raw['mode'] === 'dev') {
-    if (prod) issues.push('auth.mode "dev" is forbidden in prod');
+    if (deployed) issues.push(`auth.mode "dev" is forbidden in ${env}`);
     return { mode: 'dev' };
   }
   if (raw['mode'] !== 'cognito') {

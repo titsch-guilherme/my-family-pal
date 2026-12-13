@@ -1,7 +1,7 @@
 // Steps shared by the guided session scenarios (ExecucaoTreino, ResumoTreino) over the fake gateways.
 import { fireEvent, screen } from '@testing-library/react';
 import { GUILHERME } from '../src/adapters/outbound/fake-household.ts';
-import type { FakeWorkouts } from '../src/di/workouts-dependencies.tsx';
+import type { FakeWorkouts } from '../src/di/local-adapters.local.ts';
 import type { ActiveSession } from '../src/domain/session.ts';
 import { renderWorkouts } from './harness.tsx';
 
