@@ -112,7 +112,13 @@ describe('E2E test accounts in dev (RF-IDF-TESTE-001 to 004)', () => {
     service.hasResourceProperties('AWS::SecretsManager::Secret', { Name: 'mfp/dev/identity/test-account-key' });
     const variables = variablesOf(service, 'mfp-dev-identidade-familia-command');
     expect(variables.TEST_ACCOUNTS).toBe('enabled');
-    expect(JSON.stringify(variables.TEST_ACCOUNT_KEY)).toContain('resolve:secretsmanager');
+    // The key itself is never a variable of the function: only the id of the secret, read at the cold start.
+    expect(variables.TEST_ACCOUNT_KEY).toBeUndefined();
+    expect(JSON.stringify(variables.TEST_ACCOUNT_KEY_SECRET_ID)).toContain('TestAccountKey');
+    expect(JSON.stringify(service.toJSON())).not.toContain('resolve:secretsmanager:mfp/dev/identity/test-account-key');
+    service.hasResourceProperties('AWS::IAM::Policy', {
+      PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: 'secretsmanager:GetSecretValue' })]) },
+    });
     expect(variables.USER_POOL_ID).toBeDefined();
   });
 

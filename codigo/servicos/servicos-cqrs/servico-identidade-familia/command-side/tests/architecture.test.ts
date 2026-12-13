@@ -44,10 +44,11 @@ describe('dependency rules (hexagonal)', () => {
     }
   });
 
-  it('only the DynamoDB and Cognito output adapters import the AWS SDK', () => {
+  it('only the DynamoDB, Cognito and Secrets Manager output adapters import the AWS SDK', () => {
     for (const file of files(SRC)) {
       const usesSdk = imports(file).some((s) => s.includes('@aws-sdk/'));
-      expect(usesSdk, file).toBe(file.includes('adapters/outbound/dynamodb/') || file.includes('adapters/outbound/cognito/'));
+      const sdkAdapter = ['dynamodb', 'cognito', 'secrets'].some((name) => file.includes(`adapters/outbound/${name}/`));
+      expect(usesSdk, file).toBe(sdkAdapter);
     }
   });
 });

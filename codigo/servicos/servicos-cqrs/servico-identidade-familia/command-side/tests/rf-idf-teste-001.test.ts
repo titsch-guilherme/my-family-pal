@@ -8,6 +8,7 @@ import { MAX_TEST_ACCOUNTS } from '../src/application/test-accounts.ts';
 import { buildApp } from '../src/main/app.ts';
 import { loadConfig } from '../src/main/config.ts';
 import { createContainer } from '../src/main/container.ts';
+import { withTestAccountKey } from '../src/main/secrets.ts';
 import { START, TERMS, commandUrl, days, testConfig } from './helpers.ts';
 
 const KEY = 'k'.repeat(40);
@@ -108,14 +109,30 @@ describe('RF-IDF-TESTE-003: a recusa vale no servidor', () => {
   });
 
   it('prod recusa subir com a capacidade ligada, e a configuração exige chave longa e o pool', () => {
-    const base = { STORE: 'dynamodb', TABLE_NAME: 't', TOKEN_CIPHER: 'kms', INVITE_TOKEN_KMS_KEY_ID: 'k', TEST_ACCOUNT_KEY: KEY, USER_POOL_ID: 'pool' };
+    const base = { STORE: 'dynamodb', TABLE_NAME: 't', TOKEN_CIPHER: 'kms', INVITE_TOKEN_KMS_KEY_ID: 'k', TEST_ACCOUNT_KEY_SECRET_ID: 'arn:secret', USER_POOL_ID: 'pool' };
     expect(() => loadConfig({ ...base, SERVICE_ENV: 'prod', TEST_ACCOUNTS: 'enabled' })).toThrow(/refused in prod/);
     expect(loadConfig({ ...base, SERVICE_ENV: 'prod' }).testAccounts).toBeUndefined();
     expect(loadConfig({ ...base, SERVICE_ENV: 'dev' }).testAccounts).toBeUndefined();
-    expect(loadConfig({ ...base, SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled' }).testAccounts).toEqual({ key: KEY, directory: 'cognito', userPoolId: 'pool' });
-    expect(() => loadConfig({ ...base, SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled', TEST_ACCOUNT_KEY: 'curta' })).toThrow(/TEST_ACCOUNT_KEY/);
+    expect(loadConfig({ ...base, SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled' }).testAccounts).toEqual({ key: '', keySecretId: 'arn:secret', directory: 'cognito', userPoolId: 'pool' });
+    // Na AWS a chave nunca vem em variável da função: só o id do segredo.
+    expect(() => loadConfig({ ...base, SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled', TEST_ACCOUNT_KEY: KEY })).toThrow(/only allowed in local/);
+    expect(() => loadConfig({ ...base, SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled', TEST_ACCOUNT_KEY_SECRET_ID: undefined })).toThrow(/TEST_ACCOUNT_KEY_SECRET_ID/);
+    expect(() => loadConfig({ SERVICE_ENV: 'test', TEST_ACCOUNTS: 'enabled', TEST_ACCOUNT_KEY: 'curta' })).toThrow(/TEST_ACCOUNT_KEY/);
     expect(() => loadConfig({ ...base, SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled', USER_POOL_ID: undefined })).toThrow(/USER_POOL_ID/);
     expect(() => loadConfig({ ...base, SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'sim' })).toThrow(/Invalid TEST_ACCOUNTS/);
+  });
+
+  it('na partida da Lambda a chave é lida do Secrets Manager, e sem a chave lida a rota não sobe', async () => {
+    const config = loadConfig({ STORE: 'dynamodb', TABLE_NAME: 't', TOKEN_CIPHER: 'kms', INVITE_TOKEN_KMS_KEY_ID: 'k', SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled', TEST_ACCOUNT_KEY_SECRET_ID: 'arn:secret', USER_POOL_ID: 'pool' });
+    const asked: string[] = [];
+    const loaded = await withTestAccountKey(config, async (id) => (asked.push(id), KEY));
+    expect(asked).toEqual(['arn:secret']);
+    expect(loaded.testAccounts?.key).toBe(KEY);
+    await expect(withTestAccountKey(config, async () => 'curta')).rejects.toThrow(/at least 32/);
+    // Local e teste não leem segredo nenhum.
+    expect(await withTestAccountKey(testConfig, async () => { throw new Error('não deve ler'); })).toBe(testConfig);
+    const container = await createContainer({ ...testConfig, testAccounts: { key: '', keySecretId: 'arn:secret', directory: 'memory', userPoolId: undefined } }, { repo: new MemoryIdentityRepository(), sealer: { seal: async (token) => token } });
+    expect(() => buildApp(container)).toThrow(/not loaded/);
   });
 
   it('mesmo com a configuração forçada, o container de prod não monta a capacidade', async () => {

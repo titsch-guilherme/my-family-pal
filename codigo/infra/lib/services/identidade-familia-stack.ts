@@ -65,17 +65,19 @@ export class IdentidadeFamiliaStack extends Stack {
     // E2E test accounts (ADR-0066): never in prod (`validate` refuses the configuration; this is the second lock).
     const testAccounts = config.auth.testAccounts && config.name !== 'prod';
     const testAccountEnvironment: Record<string, string> = {};
+    let testAccountKey: secretsmanager.Secret | undefined;
     if (testAccounts) {
-      const key = new secretsmanager.Secret(this, 'TestAccountKey', {
+      const key = (testAccountKey = new secretsmanager.Secret(this, 'TestAccountKey', {
         secretName: testAccountKeySecretName(config.name),
         description: `My Family Pal ${config.name}: key of the E2E test account API (ADR-0066)`,
         encryptionKey: props.key,
         generateSecretString: { passwordLength: 48, excludePunctuation: true },
         removalPolicy: RemovalPolicy.DESTROY,
-      });
+      }));
       Object.assign(testAccountEnvironment, {
         TEST_ACCOUNTS: 'enabled',
-        TEST_ACCOUNT_KEY: key.secretValue.unsafeUnwrap(),
+        // Only the id: the function reads the value at the cold start, so it never shows in its configuration.
+        TEST_ACCOUNT_KEY_SECRET_ID: key.secretArn,
         USER_POOL_ID: props.userPool.userPoolId,
         ...props.flags.variables,
       });
@@ -96,6 +98,11 @@ export class IdentidadeFamiliaStack extends Stack {
       ...testAccountEnvironment,
     });
     if (testAccounts) grantTestAccounts(command);
+    if (testAccountKey) {
+      // Identity policy only: `secret.grantRead` would also write the key policy of the data stack and close a cycle.
+      command.addToRolePolicy(new iam.PolicyStatement({ actions: ['secretsmanager:GetSecretValue'], resources: [testAccountKey.secretArn] }));
+      props.key.grantDecrypt(command);
+    }
     props.writeTable.grantReadWriteData(command);
     props.key.grantEncrypt(command);
 
