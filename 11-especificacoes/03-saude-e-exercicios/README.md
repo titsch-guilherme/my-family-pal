@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py gerar 03-saude-e-exercicios`; não edite à mão. Ajustes de mapeamento em [`config.json`](config.json)._
 
-**185 specs** em 47 RFs, **181 prontas** para implementar (14 a atualizar, 2 a fazer, 169 implementada).
+**185 specs** em 47 RFs, **185 prontas** para implementar (14 a atualizar, 2 a fazer, 169 implementada).
 
 **Filas por componente:** [`servico-saude`](_por-componente/servico-saude.md) · [`app-android`](_por-componente/app-android.md) · [`app-ios`](_por-componente/app-ios.md) · [`web-app`](_por-componente/web-app.md) · design system: [`00-design-system`](../00-design-system/README.md)
 
@@ -31,7 +31,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | [RF-SAU-TREINO-005](treinos/RF-SAU-TREINO-005/README.md) | Excluir treino | [OK](treinos/RF-SAU-TREINO-005/servico-saude.md) | [OK](treinos/RF-SAU-TREINO-005/app-android.md) | [OK](treinos/RF-SAU-TREINO-005/app-ios.md) | [OK](treinos/RF-SAU-TREINO-005/web-app.md) |
 | [RF-SAU-TREINO-006](treinos/RF-SAU-TREINO-006/README.md) | Plano semanal de treinos | [OK](treinos/RF-SAU-TREINO-006/servico-saude.md) | [OK](treinos/RF-SAU-TREINO-006/app-android.md) | [OK](treinos/RF-SAU-TREINO-006/app-ios.md) | [OK](treinos/RF-SAU-TREINO-006/web-app.md) |
 | [RF-SAU-TREINO-007](treinos/RF-SAU-TREINO-007/README.md) | Registrar sessão de treino realizada | [OK](treinos/RF-SAU-TREINO-007/servico-saude.md) | [OK](treinos/RF-SAU-TREINO-007/app-android.md) | [OK](treinos/RF-SAU-TREINO-007/app-ios.md) | [OK](treinos/RF-SAU-TREINO-007/web-app.md) |
-| [RF-SAU-TREINO-008](treinos/RF-SAU-TREINO-008/README.md) | Gerenciar os treinos de um dependente | [AT ⛔](treinos/RF-SAU-TREINO-008/servico-saude.md) | [AT ⛔](treinos/RF-SAU-TREINO-008/app-android.md) | [AT ⛔](treinos/RF-SAU-TREINO-008/app-ios.md) | [AT ⛔](treinos/RF-SAU-TREINO-008/web-app.md) |
+| [RF-SAU-TREINO-008](treinos/RF-SAU-TREINO-008/README.md) | Gerenciar os treinos de um dependente | [AT](treinos/RF-SAU-TREINO-008/servico-saude.md) | [AT](treinos/RF-SAU-TREINO-008/app-android.md) | [AT](treinos/RF-SAU-TREINO-008/app-ios.md) | [AT](treinos/RF-SAU-TREINO-008/web-app.md) |
 | [RF-SAU-TREINO-009](treinos/RF-SAU-TREINO-009/README.md) | Adulto vê e edita os treinos de outro adulto (sem delegação) | [OK](treinos/RF-SAU-TREINO-009/servico-saude.md) |  |  |  |
 | [RF-SAU-TREINO-010](treinos/RF-SAU-TREINO-010/README.md) | Plano de treino por estrutura (ciclo com folgas) | [OK](treinos/RF-SAU-TREINO-010/servico-saude.md) | [OK](treinos/RF-SAU-TREINO-010/app-android.md) | [OK](treinos/RF-SAU-TREINO-010/app-ios.md) | [OK](treinos/RF-SAU-TREINO-010/web-app.md) |
 | [RF-SAU-TREINO-011](treinos/RF-SAU-TREINO-011/README.md) | Alvo por série (repetições e carga diferentes em cada série) | [OK](treinos/RF-SAU-TREINO-011/servico-saude.md) | [OK](treinos/RF-SAU-TREINO-011/app-android.md) | [OK](treinos/RF-SAU-TREINO-011/app-ios.md) | [OK](treinos/RF-SAU-TREINO-011/web-app.md) |

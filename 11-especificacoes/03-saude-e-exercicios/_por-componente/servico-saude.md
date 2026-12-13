@@ -32,7 +32,7 @@ Tudo o que `servico-saude` precisa implementar neste módulo, na ordem sugerida.
 | 11 | RF-SAU-TREINO-005 | Excluir treino | [spec](../treinos/RF-SAU-TREINO-005/servico-saude.md) | implementada | pronta |  |
 | 12 | RF-SAU-TREINO-006 | Plano semanal de treinos | [spec](../treinos/RF-SAU-TREINO-006/servico-saude.md) | implementada | pronta |  |
 | 13 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | [spec](../treinos/RF-SAU-TREINO-007/servico-saude.md) | implementada | pronta |  |
-| 14 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | [spec](../treinos/RF-SAU-TREINO-008/servico-saude.md) | a atualizar | bloqueada |  |
+| 14 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | [spec](../treinos/RF-SAU-TREINO-008/servico-saude.md) | a atualizar | pronta |  |
 | 15 | RF-SAU-TREINO-009 | Adulto vê e edita os treinos de outro adulto (sem delegação) | [spec](../treinos/RF-SAU-TREINO-009/servico-saude.md) | implementada | pronta |  |
 | 16 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | [spec](../treinos/RF-SAU-TREINO-010/servico-saude.md) | implementada | pronta |  |
 | 17 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | [spec](../treinos/RF-SAU-TREINO-011/servico-saude.md) | implementada | pronta |  |

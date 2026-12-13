@@ -60,7 +60,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 11 | RF-SAU-TREINO-005 | Excluir treino | [spec](../treinos/RF-SAU-TREINO-005/app-ios.md) | implementada | pronta |  |
 | 12 | RF-SAU-TREINO-006 | Plano semanal de treinos | [spec](../treinos/RF-SAU-TREINO-006/app-ios.md) | implementada | pronta |  |
 | 13 | RF-SAU-TREINO-007 | Registrar sessão de treino realizada | [spec](../treinos/RF-SAU-TREINO-007/app-ios.md) | implementada | pronta |  |
-| 14 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | [spec](../treinos/RF-SAU-TREINO-008/app-ios.md) | a atualizar | bloqueada |  |
+| 14 | RF-SAU-TREINO-008 | Gerenciar os treinos de um dependente | [spec](../treinos/RF-SAU-TREINO-008/app-ios.md) | a atualizar | pronta |  |
 | 15 | RF-SAU-TREINO-010 | Plano de treino por estrutura (ciclo com folgas) | [spec](../treinos/RF-SAU-TREINO-010/app-ios.md) | implementada | pronta |  |
 | 16 | RF-SAU-TREINO-011 | Alvo por série (repetições e carga diferentes em cada série) | [spec](../treinos/RF-SAU-TREINO-011/app-ios.md) | implementada | pronta |  |
 | 17 | RF-SAU-TREINO-012 | Reordenar exercícios do treino | [spec](../treinos/RF-SAU-TREINO-012/app-ios.md) | implementada | pronta |  |
