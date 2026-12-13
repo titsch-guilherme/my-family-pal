@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "969619362715",
+    "project_id": "my-family-pal-dev",
+    "storage_bucket": "my-family-pal-dev.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:969619362715:android:da80dc44901db89e75473e",
+        "android_client_info": {
+          "package_name": "com.myfamilypal.app.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "969619362715-rsgji82blmf49ahmn4t7q6vmksrr83rc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD_RMVjUOUogWg-VacWtsBlxvOU6L3CHC8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "969619362715-rsgji82blmf49ahmn4t7q6vmksrr83rc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "969619362715-hpepc8ahovbt1u6ima3p5p8q7c8ut0p6.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.myfamilypal.app.dev"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

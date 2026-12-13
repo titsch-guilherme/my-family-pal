@@ -174,6 +174,7 @@ Versões exatas em uso na fundação (2026-12-07; política de atualização em 
 | kotlinx.serialization / kotlinx.coroutines | 1.13.0 / 1.11.0 | idem |
 | Room / DataStore | 2.8.5 / 1.3.0 | idem |
 | JUnit / Turbine | 4.13.2 / 1.2.1 | idem |
+| Firebase BoM / plugin google-services / plugin Crashlytics | 35.3.0 / 4.6.0 / 3.0.8 (só nas variantes dev e prod, ADR-0057) | `gradle/libs.versions.toml` |
 
 ### 7.2 iOS (`codigo/apps/app-ios`)
 
@@ -184,6 +185,7 @@ Versões exatas em uso na fundação (2026-12-07; política de atualização em 
 | Language mode | Swift 6, concorrência estrita | `Package.swift` |
 | Deployment target | iOS/iPadOS 26 (`.macOS(.v26)` só para `swift build/test` local) | `Package.swift` / `project.yml` |
 | XcodeGen | 2.49+ (binário oficial de releases; `.xcodeproj` não versionado) | `scripts/generate-project.sh` |
+| Firebase iOS SDK (FirebaseCrashlytics) | 13.3.0 (só o target `MyFamilyPal`, ADR-0057) | `project.yml` (`exactVersion`) |
 | Testes | Swift Testing (do toolchain) | — |
 
 ### 7.3 JS/TS — web, serviços, contratos e pacotes (`codigo/`, workspace pnpm)

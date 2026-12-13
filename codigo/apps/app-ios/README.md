@@ -55,3 +55,7 @@ Os adaptadores simulados ficam em produtos SwiftPM irmãos (`MFPAuthFakes`, `MFP
 ## Textos e traduções
 
 Os `Strings.swift` de cada pacote (e `MyFamilyPal/App/Strings.swift`) são **gerados** do catálogo único de textos, [`01-requisitos-funcionais/_artefatos/catalogo-de-textos`](../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/README.md), em en-US (primário) e pt-BR. Não edite esses arquivos: mude o catálogo e rode `python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar` na raiz do repositório. Texto de UI não se escreve direto no código (RNF-I18N-001).
+
+## Firebase (ADR-0057)
+
+O target `MyFamilyPal` (Dev e Prod) liga o Firebase iOS SDK (`FirebaseCrashlytics`, versão exata no `project.yml`) e copia no build o `Firebase/<Dev|Prod>/GoogleService-Info.plist` da configuração; `LiveDependencies` chama `FirebaseApp.configure()`. O `MyFamilyPalMock` não tem Firebase. Distribuição e assinatura dependem da conta Apple Developer (backlog EP-27; runbook [`distribuicao-dos-apps`](../../../07-devops/ci-cd/distribuicao-dos-apps.md)).

@@ -386,6 +386,23 @@ EP-01 ─► EP-02 ─► EP-03 ─► EP-04 ─► EP-05 ─► EP-06
                                     EP-22 (fluxo de implementação) sem dependência
 ```
 
+### EP-27 — Publicação dos apps nas lojas e distribuição do iOS
+
+Origem: [ADR-0057](../../03-arquitetura/01-sistema/02-decisoes-adr/0057-distribuicao-e-assinatura-dos-apps.md) (2026-12-13). O Android já gera `devRelease` e `prodRelease` assinados na CI; o que falta depende de contas de loja.
+
+| Item | Bloqueado por |
+|---|---|
+| iOS: conta Apple Developer (Program, US$ 99/ano); registrar os App IDs `com.myfamilypal.app` e `com.myfamilypal.app.dev` com Associated Domains | Decisão e pagamento do responsável |
+| iOS: certificado de distribuição e perfis (ad hoc para o App Distribution de dev; App Store para prod), guardados como segredo da CI ou na Keychain do Mac; `DEVELOPMENT_TEAM` no `project.yml` | Conta Apple |
+| iOS: envio da variante Dev ao Firebase App Distribution (ad hoc, registrando os UDIDs dos testadores) ou TestFlight interno; workflow `ios-release.yml` num runner macOS ou envio local | Conta Apple |
+| iOS: chave de API do App Store Connect (papel mínimo) e app no App Store Connect; `apple-app-site-association` com o Team ID | Conta Apple |
+| iOS: chave APNs no Firebase (para avisos do App Tester e, no futuro, notificações) | Conta Apple |
+| Android: criar o app na Play Console, ativar o Play App Signing com a chave de upload de prod, subir o primeiro AAB (artefato do `android-release.yml`) na faixa interna | Conta Google Play Console (US$ 25) |
+| Android: registrar o certificado de app signing do Play no Firebase de prod, num segundo cliente OAuth Android e no `assetlinks.json` de prod | App na Play Console |
+| `assetlinks.json` de dev e prod com as impressões das chaves de upload (`07-devops/ci-cd/distribuicao-dos-apps.md` §2) | Pipeline da landing publicar o `.well-known` |
+| R8 (minify) no release Android, com regras e envio do mapping ao Crashlytics | — |
+| `last_trace_id` como chave do Crashlytics e Performance Monitoring (ADR-0012) | — |
+
 ## Perguntas em aberto
 
 Todas consolidadas em [`perguntas-em-aberto.md`](perguntas-em-aberto.md). As que mais travam épicos: região (EP-01), Diretriz 4.8 (EP-04), regras de convite e família (EP-05/06), Bedrock e orçamento (EP-09), LGPD (EP-12).
