@@ -70,7 +70,7 @@ private const val LUCIDE_TEXT =
     "ISC License\n\nCopyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022."
 
 /** Sample list of a build: the same names as the prototype's (SobreApp), already merged. */
-private val SAMPLE = AboutRules.merge(
+internal val ABOUT_SAMPLE = AboutRules.merge(
     listOf(
         LicenseEntry("Lucide", "0.468.0", "ISC", LUCIDE_TEXT, "https://lucide.dev"),
         LicenseEntry("Ktor", "3.6.2", "Apache-2.0", "Apache License\nVersion 2.0"),
@@ -95,7 +95,7 @@ class AboutTest {
 
     @After fun restoreLocale() = Locale.setDefault(defaultLocale)
 
-    private fun aboutVm(w: World = World(), licenses: LicenseSource = LicenseSource { SAMPLE }, cfg: AppConfig = config) =
+    private fun aboutVm(w: World = World(), licenses: LicenseSource = LicenseSource { ABOUT_SAMPLE }, cfg: AppConfig = config) =
         AboutViewModel(w.useCases, w.data, licenses, cfg)
 
     private var current by mutableStateOf<(@Composable () -> Unit)?>(null)
@@ -264,7 +264,7 @@ class AboutTest {
                 else -> r
             }
         }
-        val vm = AboutViewModel(com.myfamilypal.feature.family.application.FamilyUseCases(older), w.data, { SAMPLE }, config)
+        val vm = AboutViewModel(com.myfamilypal.feature.family.application.FamilyUseCases(older), w.data, { ABOUT_SAMPLE }, config)
         show { AboutRoute(vm) }
         assertEquals(2, count("Versão 0.0 · aceita em 01/12/2026"))
         absent("aceita em 08/12/2026", substring = true)
@@ -279,7 +279,7 @@ class AboutTest {
         exists("1.10.0 · Apache-2.0")
         val names = listOf("AndroidX Compose", "DM Sans", "Fraunces", "Ktor", "Lucide")
         val tops = names.map { compose.onNodeWithText(it).performScrollTo().fetchSemanticsNode().boundsInRoot.top + 0f }
-        assertEquals(names, SAMPLE.map { it.name })
+        assertEquals(names, ABOUT_SAMPLE.map { it.name })
         assertTrue(tops.isNotEmpty())
     }
 

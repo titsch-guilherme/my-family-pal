@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-IDF-SOBRE-006-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Implementar Sobre o app
 rf: RF-IDF-SOBRE-006
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
@@ -67,7 +67,7 @@ Sem contrato próprio. Matriz: —.
 
 | Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
 |---|---|---|---|---|
-| SobreApp | `mfp-accordion` | — | `MfpAccordion` | falta |
+| SobreApp | `mfp-accordion` | — | `MfpAccordion` | ✓ |
 | SobreApp | `mfp-button` | `secondary`, `sm`, `text` | `MfpButton` | ✓ |
 | SobreApp | `mfp-card` | — | `MfpCard` | ✓ |
 | SobreApp | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
@@ -172,3 +172,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | status a fazer → em implementação | Implementar Sobre o app |

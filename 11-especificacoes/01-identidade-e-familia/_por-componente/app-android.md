@@ -17,7 +17,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| Accordion | [Accordion/app-android.md](../../00-design-system/Accordion/app-android.md) | obsoleta | pronta |
+| Accordion | [Accordion/app-android.md](../../00-design-system/Accordion/app-android.md) | em implementação | pronta |
 | ActionDock | [ActionDock/app-android.md](../../00-design-system/ActionDock/app-android.md) | em implementação | pronta |
 | Avatar | [Avatar/app-android.md](../../00-design-system/Avatar/app-android.md) | em implementação | pronta |
 | Badge | [Badge/app-android.md](../../00-design-system/Badge/app-android.md) | em implementação | pronta |
@@ -42,13 +42,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 |---|---|---|---|---|---|---|
 | 1 | RF-IDF-AUTH-001 | Splash padrão do sistema operacional | [spec](../autenticacao-google/RF-IDF-AUTH-001/app-android.md) | implementada | pronta |  |
 | 2 | RF-IDF-AUTH-002 | Tela de introdução | [spec](../autenticacao-google/RF-IDF-AUTH-002/app-android.md) | implementada | pronta |  |
-| 3 | RF-IDF-AUTH-003 | Entrar com conta Google | [spec](../autenticacao-google/RF-IDF-AUTH-003/app-android.md) | implementada | pronta |  |
-| 4 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/app-android.md) | implementada | pronta |  |
+| 3 | RF-IDF-AUTH-003 | Entrar com conta Google | [spec](../autenticacao-google/RF-IDF-AUTH-003/app-android.md) | a atualizar | pronta |  |
+| 4 | RF-IDF-AUTH-005 | Destino após o login | [spec](../autenticacao-google/RF-IDF-AUTH-005/app-android.md) | a atualizar | pronta |  |
 | 5 | RF-IDF-AUTH-006 | Sessão mantida entre aberturas | [spec](../autenticacao-google/RF-IDF-AUTH-006/app-android.md) | implementada | pronta |  |
 | 6 | RF-IDF-AUTH-007 | Login cancelado ou com falha | [spec](../autenticacao-google/RF-IDF-AUTH-007/app-android.md) | implementada | pronta |  |
 | 7 | RF-IDF-AUTH-008 | Sair da conta | [spec](../autenticacao-google/RF-IDF-AUTH-008/app-android.md) | implementada | pronta |  |
 | 8 | RF-IDF-AUTH-010 | Excluir conta (item "Excluir conta" no perfil) | [spec](../autenticacao-google/RF-IDF-AUTH-010/app-android.md) | implementada | pronta |  |
-| 9 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/app-android.md) | implementada | pronta |  |
+| 9 | RF-IDF-AUTH-011 | Aceitar Termos de Uso e Política de Privacidade no primeiro acesso | [spec](../autenticacao-google/RF-IDF-AUTH-011/app-android.md) | a atualizar | pronta |  |
 | 10 | RF-IDF-FAMILIA-001 | Criar a primeira família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-001/app-android.md) | implementada | pronta |  |
 | 11 | RF-IDF-FAMILIA-002 | Tela Família (gerenciar membros) | [spec](../gestao-de-familia/RF-IDF-FAMILIA-002/app-android.md) | a atualizar | pronta |  |
 | 12 | RF-IDF-FAMILIA-003 | Nome da família | [spec](../gestao-de-familia/RF-IDF-FAMILIA-003/app-android.md) | a atualizar | pronta |  |
@@ -79,9 +79,9 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 37 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/app-android.md) | implementada | pronta |  |
 | 38 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/app-android.md) | implementada | pronta |  |
 | 39 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/app-android.md) | implementada | pronta |  |
-| 40 | RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | [spec](../sobre-o-app/RF-IDF-SOBRE-001/app-android.md) | a fazer | pronta |  |
-| 41 | RF-IDF-SOBRE-002 | Tela Sobre o app | [spec](../sobre-o-app/RF-IDF-SOBRE-002/app-android.md) | a fazer | pronta |  |
-| 42 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/app-android.md) | a fazer | pronta |  |
-| 43 | RF-IDF-SOBRE-004 | Licenças de código aberto | [spec](../sobre-o-app/RF-IDF-SOBRE-004/app-android.md) | a fazer | pronta |  |
-| 44 | RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | [spec](../sobre-o-app/RF-IDF-SOBRE-005/app-android.md) | a fazer | pronta |  |
-| 45 | RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | [spec](../sobre-o-app/RF-IDF-SOBRE-006/app-android.md) | a fazer | pronta |  |
+| 40 | RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | [spec](../sobre-o-app/RF-IDF-SOBRE-001/app-android.md) | em implementação | pronta | Implementar Sobre o app |
+| 41 | RF-IDF-SOBRE-002 | Tela Sobre o app | [spec](../sobre-o-app/RF-IDF-SOBRE-002/app-android.md) | em implementação | pronta | Implementar Sobre o app |
+| 42 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/app-android.md) | em implementação | pronta | Implementar Sobre o app |
+| 43 | RF-IDF-SOBRE-004 | Licenças de código aberto | [spec](../sobre-o-app/RF-IDF-SOBRE-004/app-android.md) | em implementação | pronta | Implementar Sobre o app |
+| 44 | RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | [spec](../sobre-o-app/RF-IDF-SOBRE-005/app-android.md) | em implementação | pronta | Implementar Sobre o app |
+| 45 | RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | [spec](../sobre-o-app/RF-IDF-SOBRE-006/app-android.md) | em implementação | pronta | Implementar Sobre o app |
