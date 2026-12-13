@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Generates the screen navigation map from the approved flows.
+
+    python3 -I 05-design/_ferramentas/navigation_map.py                    writes 05-design/fluxos/mapa-geral.html
+    python3 -I 05-design/_ferramentas/navigation_map.py --previews DIR     also writes design system preview pages
+
+The graph below is transcribed from 05-design/fluxos/3-aprovado/*/*/README.md and RF-APP-NAV. When a flow changes,
+change it here and run again. Text shown to readers is Portuguese, like the rest of the design documentation.
+"""
+import html
+import sys
+from pathlib import Path
+
+DESIGN = Path(__file__).resolve().parents[1]
+SCREENS = DESIGN / "telas/3-aprovado"
+IDF, ALI, SAU, LND, APP = "identidade-e-familia", "alimentacao", "saude-e-exercicios", "landing-page", "compartilhado"
+
+NODE_W, NODE_H, COL_W, ROW_H, PAD = 176, 54, 306, 80, 16
+
+
+def S(key, col, row, title, detail="", screen=""):
+    """A screen node; `screen` is module/Folder under telas/3-aprovado."""
+    return (key, col, row, title, detail, screen, "screen")
+
+
+def X(key, col, row, title, detail=""):
+    """Something outside the app's screens: system UI, another flow, an external place."""
+    return (key, col, row, title, detail, "", "external")
+
+
+DIAGRAMS = [
+    ("Geral", "Visão geral", "Entradas no produto e os cinco destinos principais, na ordem padrão (RF-APP-NAV-001).", [
+        X("open", 0, 2, "Abre o app", "splash do sistema"),
+        X("link", 0, 6.4, "Link de convite", "/invite/{token}"),
+        X("site", 0, 3.7, "Visita o site", "my-family-pal.com"),
+        S("login", 1, 1, "Introdução", "Continuar com Google", f"{IDF}/Login"),
+        S("create", 2, 0, "Termos → Criar família", "primeiro acesso", f"{IDF}/CriarFamilia"),
+        S("invweb", 1, 5.1, "Convite na web", "sem o app", f"{IDF}/ConviteWeb"),
+        S("accept", 2, 6.4, "Aceitar convite", "", f"{IDF}/AceitarConvite"),
+        S("landing", 1, 3.7, "Landing", "lista de espera ou lojas", f"{LND}/LandingInicio"),
+        S("nav", 3, 3, "Navegação principal", "TabBar · rail · gaveta", f"{APP}/NavegacaoPrincipal"),
+        S("home", 4, 0, "Início", "dependente: InicioDependente", f"{IDF}/InicioDependente"),
+        S("food", 4, 2, "Alimentação", "abre em Cardápio", f"{ALI}/Cardapio"),
+        S("health", 4, 3, "Saúde", "abre em Treinos", f"{SAU}/TreinosPlano"),
+        X("assistant", 4, 4, "Assistente", "sem protótipo ainda"),
+        S("family", 4, 5, "Família", "", f"{IDF}/Familia"),
+    ], [
+        ("open", "login", "sem sessão"), ("open", "nav", "sessão válida"), ("login", "create", "1º acesso"),
+        ("login", "nav", "já tem família"), ("create", "nav", ""), ("link", "invweb", "sem app"), ("link", "accept", "app instalado"),
+        ("invweb", "accept", "no navegador"), ("accept", "nav", "aceitou"), ("site", "landing", ""), ("landing", "login", "Entrar"),
+        ("nav", "home", ""), ("nav", "food", ""), ("nav", "health", ""), ("nav", "assistant", ""), ("nav", "family", ""),
+    ]),
+    ("Identidade", "01. Entrada", "Splash, introdução, Google e primeiro acesso.", [
+        X("splash", 0, 0, "Splash do sistema"), S("intro", 1, 0, "Introdução", "", f"{IDF}/Login"),
+        X("google", 2, 0, "Conta Google", "do sistema"), S("terms", 3, 0, "Termos", "aceitar e criar conta", f"{IDF}/Termos"),
+        S("create", 4, 0, "Criar sua família", "", f"{IDF}/CriarFamilia"), X("home", 4, 2, "Início"),
+    ], [
+        ("splash", "intro", "sem sessão"), ("splash", "home", "sessão válida"), ("intro", "google", "Google"),
+        ("google", "intro", "falhou"), ("google", "terms", "1º acesso"), ("google", "home", "já tem família"),
+        ("terms", "create", "aceitar"), ("terms", "intro", "não aceito"), ("create", "home", ""),
+    ]),
+    ("Identidade", "02. Adicionar membro e convidar", "Só administradores (PQ-024).", [
+        S("family", 0, 0, "Família", "lista de membros", f"{IDF}/Familia"),
+        S("add", 1, 0, "Adicionar membro", "nome, é dependente?", f"{IDF}/Convite"),
+        X("share", 2, 0, "Folha nativa", "compartilhar link"),
+        S("pending", 3, 0, "Membro pendente", "reenviar, cancelar", f"{IDF}/MembroPendente"),
+        S("dependent", 2, 1, "Perfil do dependente", "", f"{IDF}/Dependente"),
+    ], [
+        ("family", "add", "adicionar"), ("add", "share", "adulto"), ("add", "dependent", "dependente"),
+        ("share", "pending", "enviou"), ("pending", "family", "voltar"), ("dependent", "share", "vincular"),
+    ]),
+    ("Identidade", "03. Aceitar convite", "O convite vale 7 dias e é de uso único.", [
+        X("link", 0, 1, "Link de convite"), S("web", 1, 0, "Convite na web", "lojas ou navegador", f"{IDF}/ConviteWeb"),
+        S("accept", 2, 1, "Aceitar convite", "", f"{IDF}/AceitarConvite"), X("google", 3, 0, "Conta Google"),
+        S("gone", 3, 1, "Indisponível", "expirado, usado, cancelado", f"{IDF}/AceitarConvite"),
+        S("other", 3, 2, "Em outra família", "sair e aceitar", f"{IDF}/AceitarConvite"),
+        X("home", 4, 0, "Início na família"),
+    ], [
+        ("link", "web", "sem app"), ("link", "accept", "com app"), ("web", "accept", "continuar"), ("accept", "google", "válido"),
+        ("accept", "gone", "inválido"), ("accept", "other", "já tem outra"), ("google", "home", "aceito"),
+    ]),
+    ("Identidade", "04. Perfil, sair e excluir conta", "Ações destrutivas sempre com confirmação.", [
+        S("profile", 0, 1, "Seu perfil", "", f"{IDF}/PerfilAdulto"),
+        S("edit", 1, 0, "Editar nome", "", f"{IDF}/PerfilAdulto"),
+        S("leave", 1, 1, "Sair da família", "confirmação reforçada", f"{IDF}/PerfilAdulto"),
+        S("signout", 1, 2, "Sair da conta", "neste aparelho", f"{IDF}/PerfilAdulto"),
+        S("delete", 1, 3, "Excluir conta", "apaga os dados", f"{IDF}/PerfilAdulto"),
+        S("intro", 2, 2, "Introdução", "", f"{IDF}/Login"),
+    ], [
+        ("profile", "edit", ""), ("profile", "leave", ""), ("profile", "signout", ""), ("profile", "delete", ""),
+        ("signout", "intro", "confirma"),
+    ]),
+    ("Alimentação", "01. Registrar o que comeu", "", [
+        S("diary", 0, 1, "Diário", "hoje, por pessoa", f"{ALI}/Diario"),
+        S("meal", 1, 0, "Refeição", "itens: editar, remover", f"{ALI}/Diario"),
+        S("add", 1, 1, "Adicionar alimento", "busca, recentes", f"{ALI}/AdicionarAlimento"),
+        S("goal", 0, 2.6, "Meta e restrições", "menu …", f"{ALI}/MetaNutricional"),
+        S("detail", 2, 0, "Quanto?", "medida, aviso de restrição", f"{ALI}/AdicionarAlimento"),
+        S("scan", 2, 1, "Código de barras", "ler ou digitar", f"{ALI}/AdicionarAlimento"),
+        S("new", 2, 2, "Cadastrar", "alimento ou receita", f"{ALI}/Alimentos"),
+        S("done", 3, 0, "Registrado", "desfazer", f"{ALI}/AdicionarAlimento"),
+    ], [
+        ("diary", "meal", "refeição"), ("diary", "add", "Adicionar"), ("diary", "goal", "…"), ("add", "detail", "item"),
+        ("add", "scan", "código"), ("add", "new", "cadastrar"), ("scan", "detail", "achou"), ("scan", "new", "não achou"),
+        ("detail", "done", "registrar"), ("new", "add", "volta"),
+    ]),
+    ("Alimentação", "02. Planejar a semana", "", [
+        S("week", 0, 0, "Cardápio da semana", "cobertura das metas", f"{ALI}/Cardapio"),
+        S("generate", 1, 0, "Gerar cardápio", "semana vazia", f"{ALI}/Cardapio"),
+        S("draft", 2, 0, "Rascunho", "avisos de meta", f"{ALI}/Cardapio"),
+        S("approve", 3, 0, "Aprovar", "", f"{ALI}/Cardapio"),
+        S("meal", 1, 1, "Refeição", "porções por membro", f"{ALI}/Cardapio"),
+        S("recipes", 2, 1, "Receitas", "lista e detalhe", f"{ALI}/Receitas"),
+        S("edit", 3, 1, "Criar ou editar", "receita", f"{ALI}/Receitas"),
+        S("diary", 3, 2, "Diário", "“Comi o planejado”", f"{ALI}/Diario"),
+    ], [
+        ("week", "generate", "vazia"), ("generate", "draft", "gerar"), ("draft", "approve", "revisar"), ("week", "meal", "…"),
+        ("meal", "recipes", "trocar"), ("recipes", "edit", "nova, …"), ("approve", "diary", "no dia"), ("recipes", "diary", "registrar"),
+    ]),
+    ("Alimentação", "03. Metas, restrições e alimentos", "", [
+        S("diary", 0, 1, "Diário", "", f"{ALI}/Diario"),
+        S("goal", 1, 0, "Meta nutricional", "por pessoa", f"{ALI}/MetaNutricional"),
+        S("grams", 2, 0, "Definir ou alterar", "gramas, % ou sugestão", f"{ALI}/MetaNutricional"),
+        S("history", 3, 0, "Histórico", "", f"{ALI}/MetaNutricional"),
+        S("restrict", 1, 1, "Dieta e alergias", "", f"{ALI}/Restricoes"),
+        S("foods", 1, 2, "Alimentos", "família e base", f"{ALI}/Alimentos"),
+        S("food", 2, 2, "Detalhe do alimento", "", f"{ALI}/Alimentos"),
+        S("create", 3, 2, "Criar ou editar", "medidas, alérgenos", f"{ALI}/Alimentos"),
+    ], [
+        ("diary", "goal", "meta"), ("goal", "grams", "alterar"), ("grams", "history", "histórico"), ("diary", "restrict", "…"),
+        ("diary", "foods", "seção"), ("foods", "food", "item"), ("food", "create", "editar"),
+    ]),
+    ("Saúde", "01. Montar o plano de treino", "", [
+        S("plan", 0, 1, "Treinos", "plano por pessoa", f"{SAU}/TreinosPlano"),
+        S("goals", 1, 0, "Objetivos · Medidas", "seções de Saúde", f"{SAU}/Objetivos"),
+        S("day", 1, 1, "Dia de treino", "exercícios e séries", f"{SAU}/TreinosPlano"),
+        S("copy", 1, 2, "Copiar o plano", "para alguém", f"{SAU}/TreinosPlano"),
+        S("library", 2, 0, "Biblioteca", "buscar, criar, trocar", f"{SAU}/BibliotecaExercicios"),
+        S("series", 2, 1, "Séries e descanso", "", f"{SAU}/TreinosPlano"),
+        S("run", 2, 2, "Treino guiado", "fluxo 02", f"{SAU}/ExecucaoTreino"),
+    ], [
+        ("plan", "goals", "seção"), ("plan", "day", "dia"), ("plan", "copy", "…"), ("day", "library", "adicionar"),
+        ("day", "series", "…"), ("day", "run", "iniciar"),
+    ]),
+    ("Saúde", "02. Fazer um treino guiado", "", [
+        S("plan", 0, 0, "Treinos", "“Iniciar treino”", f"{SAU}/TreinosPlano"),
+        S("set", 1, 0, "Série", "registrar", f"{SAU}/ExecucaoTreino"),
+        S("rest", 2, 0, "Descanso", "±15 s, pular", f"{SAU}/ExecucaoTreino"),
+        S("swap", 2, 1, "Trocar exercício", "só hoje", f"{SAU}/BibliotecaExercicios"),
+        S("summary", 3, 0, "Resumo", "volume, recordes", f"{SAU}/ResumoTreino"),
+        S("saved", 4, 0, "Treino salvo", "plano avança", f"{SAU}/ResumoTreino"),
+    ], [
+        ("plan", "set", "iniciar"), ("set", "rest", "registrar"), ("rest", "set", "próxima"), ("set", "swap", "…"),
+        ("rest", "summary", "concluir"), ("summary", "saved", "salvar"), ("set", "plan", "voltar"),
+    ]),
+    ("Landing", "01. Visitante até o app", "Todas as URLs em inglês; pt-BR sob /pt-br/.", [
+        S("home", 0, 1, "Landing", "/", f"{LND}/LandingInicio"),
+        S("features", 1, 0, "Recursos", "/features/", f"{LND}/LandingRecursos"),
+        S("privacy", 1, 1, "Privacidade e termos", "/privacy/ /terms/", f"{LND}/LandingPrivacidade"),
+        S("delete", 1, 2, "Excluir conta", "/delete-account/", f"{LND}/LandingExcluirConta"),
+        S("notfound", 1, 3, "404", "endereço inexistente", f"{LND}/Landing404"),
+        X("stores", 2, 0, "Lojas", "depois do lançamento"),
+        S("login", 2, 2, "Introdução do web-app", "/app", f"{IDF}/Login"),
+    ], [
+        ("home", "features", "saiba mais"), ("home", "privacy", "política"), ("home", "delete", "excluir"),
+        ("features", "stores", "selo"), ("delete", "login", "abrir"), ("notfound", "home", "início"), ("home", "login", "Entrar"),
+    ]),
+    ("Landing", "02. Cookies e idioma", "Estados sobre a própria página, sem sair dela.", [
+        S("banner", 0, 1, "Aviso de cookies", "primeira visita", f"{LND}/LandingInicio"),
+        S("accepted", 1, 0, "Aceitou", "medição começa", f"{LND}/LandingInicio"),
+        S("refused", 1, 2, "Recusou", "sem medição", f"{LND}/LandingInicio"),
+        S("prefs", 2, 1, "Preferências", "pelo rodapé", f"{LND}/LandingInicio"),
+        S("lang", 3, 1, "Trocar idioma", "mesma página e âncora", f"{LND}/LandingInicio"),
+    ], [
+        ("banner", "accepted", "aceitar"), ("banner", "refused", "recusar"), ("accepted", "prefs", "rever"),
+        ("refused", "prefs", "rever"), ("prefs", "lang", ""),
+    ]),
+    ("Landing", "03. Lista de espera", "Estado de lançamento da landing.", [
+        S("form", 0, 0, "Inscrição", "só o e-mail", f"{LND}/LandingInicio"),
+        S("mail", 1, 0, "E-mail de confirmação", "prazo de 7 dias", f"{LND}/EmailListaDeEspera"),
+        S("confirmed", 2, 0, "Confirmado", "", f"{LND}/LandingListaDeEspera"),
+        S("expired", 2, 1, "Link vencido", "inscrever de novo", f"{LND}/LandingListaDeEspera"),
+        S("left", 2, 2, "Saiu da lista", "um toque", f"{LND}/LandingListaDeEspera"),
+    ], [
+        ("form", "mail", "enviar"), ("mail", "confirmed", "confirmar"), ("mail", "expired", "vencido"),
+        ("mail", "left", "sair"), ("expired", "mail", "de novo"),
+    ]),
+]
+
+
+def esc(text):
+    return html.escape(text, quote=True)
+
+
+def draw(nodes, edges, linked):
+    pos = {k: (PAD + c * COL_W, PAD + r * ROW_H, c) for k, c, r, *_ in nodes}
+    width = max(x for x, _, _ in pos.values()) + NODE_W + PAD
+    height = max(y for _, y, _ in pos.values()) + NODE_H + PAD + 44
+    paths, labels, boxes = [], [], []
+    for a, b, label in edges:
+        ax, ay, ac = pos[a]
+        bx, by, bc = pos[b]
+        if bc > ac:  # forward
+            x1, y1, x2, y2 = ax + NODE_W, ay + NODE_H / 2, bx, by + NODE_H / 2
+            mid = (x1 + x2) / 2
+            c1, c2 = (mid, y1), (mid, y2)
+        elif bc == ac:  # same column
+            down = by > ay
+            x1, y1, x2, y2 = ax + NODE_W / 2, ay + (NODE_H if down else 0), bx + NODE_W / 2, by + (0 if down else NODE_H)
+            c1, c2 = (x1, (y1 + y2) / 2), (x2, (y1 + y2) / 2)
+        else:  # back: loop under both boxes
+            x1, y1, x2, y2 = ax + NODE_W / 2, ay + NODE_H, bx + NODE_W / 2 + 24, by + NODE_H
+            low = max(y1, y2) + 40
+            c1, c2 = (x1, low), (x2, low)
+        dash = ' class="edge back"' if bc < ac else ' class="edge"'
+        paths.append(f'<path{dash} d="M{x1:.0f} {y1:.0f} C{c1[0]:.0f} {c1[1]:.0f} {c2[0]:.0f} {c2[1]:.0f} {x2:.0f} {y2:.0f}" marker-end="url(#arrow)"/>')
+        if label:
+            # Point at t=0.6 of the curve: keeps labels of edges leaving the same box apart.
+            t = 0.6
+            lx, ly = (((1 - t) ** 3 * p + 3 * (1 - t) ** 2 * t * q + 3 * (1 - t) * t ** 2 * r + t ** 3 * s)
+                      for p, q, r, s in ((x1, c1[0], c2[0], x2), (y1, c1[1], c2[1], y2)))
+            w = len(label) * 6.2 + 10
+            labels.append(f'<rect class="tag" x="{lx - w / 2:.0f}" y="{ly - 9:.0f}" width="{w:.0f}" height="18" rx="9"/>'
+                          f'<text class="tagtext" x="{lx:.0f}" y="{ly + 4:.0f}">{esc(label)}</text>')
+    for key, _, _, title, detail, screen, kind in nodes:
+        x, y, _ = pos[key]
+        ty = y + (23 if detail else 32)
+        body = (f'<rect class="{kind}" x="{x}" y="{y}" width="{NODE_W}" height="{NODE_H}" rx="12"/>'
+                f'<text class="title" x="{x + NODE_W / 2:.0f}" y="{ty}">{esc(title)}</text>'
+                + (f'<text class="detail" x="{x + NODE_W / 2:.0f}" y="{y + 40}">{esc(detail)}</text>' if detail else ""))
+        if screen and linked:
+            name = screen.split("/")[1]
+            assert (SCREENS / screen / f"{name}.dc.html").exists(), screen
+            body = f'<a href="../telas/3-aprovado/{screen}/{name}.dc.html" aria-label="Protótipo {esc(title)}">{body}</a>'
+        boxes.append(body)
+    return (f'<svg viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img">'
+            '<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">'
+            '<path class="head" d="M0 0 8 4 0 8z"/></marker></defs>'
+            + "".join(paths) + "".join(boxes) + "".join(labels) + "</svg>")
+
+
+STYLE = """
+body{margin:0;padding:24px;background:var(--mfp-bg-app);color:var(--mfp-text-primary);font:400 14px/1.45 var(--mfp-font-sans)}
+h1{font:600 28px/1.15 var(--mfp-font-display);margin:0 0 8px}
+h2{font:600 20px/1.25 var(--mfp-font-display);margin:32px 0 4px}
+p{margin:0 0 12px;color:var(--mfp-text-secondary)}
+a{color:var(--mfp-text-link)}
+.wrap{overflow-x:auto;background:var(--mfp-bg-surface);border:1px solid var(--mfp-border-default);border-radius:16px}
+svg{display:block;font-family:var(--mfp-font-sans)}
+.screen{fill:var(--mfp-action-secondary-bg);stroke:var(--mfp-border-control)}
+.external{fill:var(--mfp-bg-surface);stroke:var(--mfp-border-control);stroke-dasharray:4 4}
+.title{font-size:13px;font-weight:700;text-anchor:middle;fill:var(--mfp-text-primary)}
+.detail{font-size:11px;text-anchor:middle;fill:var(--mfp-text-secondary)}
+.edge{fill:none;stroke:var(--mfp-border-control);stroke-width:1.5}
+.back{stroke-dasharray:5 4}
+.head{fill:var(--mfp-border-control)}
+.tag{fill:var(--mfp-bg-surface);stroke:var(--mfp-border-default)}
+.tagtext{font-size:11px;text-anchor:middle;fill:var(--mfp-text-primary)}
+"""
+
+LEGEND = "Caixa cheia: tela do produto. Caixa tracejada: sistema ou lugar fora das telas. Linha tracejada: volta."
+
+
+def sections(group, linked):
+    out = []
+    for g, title, note, nodes, edges in DIAGRAMS:
+        if group and g != group:
+            continue
+        heading = title if group else f"{g} · {title}" if g != "Geral" else title
+        out.append(f"<h2>{esc(heading)}</h2>" + (f"<p>{esc(note)}</p>" if note else "") + f'<div class="wrap">{draw(nodes, edges, linked)}</div>')
+    return "\n".join(out)
+
+
+def main():
+    page = ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            "<title>Mapa de navegação — My Family Pal</title>"
+            '<link rel="stylesheet" href="../design-system/tokens/tokens.css">'
+            f"<style>{STYLE}</style></head><body><h1>Mapa de navegação</h1>"
+            f"<p>{LEGEND} Cada tela abre o seu protótipo (por um servidor local). Gerado por _ferramentas/navigation_map.py.</p>"
+            f"{sections(None, True)}</body></html>\n")
+    (DESIGN / "fluxos/mapa-geral.html").write_text(page, encoding="utf-8")
+
+    if "--previews" in sys.argv:
+        out = Path(sys.argv[sys.argv.index("--previews") + 1])
+        for folder, group in (("FlowOverview", "Geral"), ("FlowIdentity", "Identidade"), ("FlowFood", "Alimentação"),
+                              ("FlowHealth", "Saúde"), ("FlowLanding", "Landing")):
+            target = out / folder
+            target.mkdir(parents=True, exist_ok=True)
+            (target / "preview.html").write_text(
+                '<!-- @dsCard group="Navegação entre telas" height=600 width=1500 page -->\n<!doctype html><html lang="pt-BR"><head>'
+                f'<meta charset="utf-8"><style>{STYLE}</style></head><body><p>{LEGEND}</p>{sections(group, False)}</body></html>\n',
+                encoding="utf-8")
+            names = ", ".join(t for g, t, *_ in DIAGRAMS if g == group)
+            (target / "README.md").write_text(
+                f"Navegação entre telas: {names}. Derivado dos fluxos aprovados em `05-design/fluxos/3-aprovado/`; "
+                "no repositório, `05-design/fluxos/mapa-geral.html` liga cada tela ao protótipo.\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

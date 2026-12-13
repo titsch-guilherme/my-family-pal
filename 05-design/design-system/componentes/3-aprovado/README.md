@@ -2,7 +2,9 @@
 
 Componentes aprovados pelo responsável: **podem ser implementados** em `@mfp/ui`, `:core:designsystem` e `MFPDesignSystem`.
 
-Nenhum componente aprovado ainda. Para aprovar um componente em revisão:
+Os 43 componentes desta pasta estão aprovados. Lista sempre atual: `python3 -I 05-design/_ferramentas/design_status.py listar`.
+
+Para aprovar um componente novo, que esteja em revisão:
 
     python3 -I 05-design/_ferramentas/design_status.py mover componente <Nome> aprovado
 

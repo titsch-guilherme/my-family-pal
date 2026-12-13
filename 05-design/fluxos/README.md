@@ -3,7 +3,7 @@ id: DESIGN-FLUXOS
 status: proposto
 deriva_de: [98-prompt/2026-12-07-001-initial-review (terceira iteração), 01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas]
 afeta: [app-android, app-ios, web-app, landing-page, 05-design/telas]
-atualizado: 2026-12-08
+atualizado: 2026-12-13
 ---
 
 # fluxos
@@ -15,6 +15,7 @@ Cada fluxo é uma pasta com `README.md` dentro da etapa em que está:
 ```
 fluxos/
 ├── README.md                          este índice
+├── mapa-geral.html                    navegação entre as telas de todos os módulos (gerado)
 ├── mapa-identidade-e-familia.html     mapa navegável de todas as telas do módulo (abre as telas onde estiverem)
 ├── canvas-identidade-e-familia.json   posição das telas no canvas do Claude Design
 ├── 1-rascunho/<modulo>/<NN-fluxo>/    fluxos em elaboração (ex.: landing-page/01-visitante-ate-o-app)
@@ -24,6 +25,10 @@ fluxos/
 
 O `README.md` de cada fluxo lista, no front matter, as telas de que depende (`telas: [...]`). **Um fluxo só pode ser aprovado depois que todas as suas telas estiverem aprovadas.** Ver o ciclo completo em [`../README.md`](../README.md#ciclo-de-aprovação).
 
+## Mapa de navegação
+
+[`mapa-geral.html`](mapa-geral.html) mostra a navegação entre as telas de todos os fluxos aprovados, com cada tela ligada ao seu protótipo. É gerado por [`../_ferramentas/navigation_map.py`](../_ferramentas/navigation_map.py): ao mudar um fluxo, atualize o grafo no script e rode `python3 -I 05-design/_ferramentas/navigation_map.py`.
+
 ## Fluxos
 
 | Fluxo | Módulo |
@@ -32,12 +37,15 @@ O `README.md` de cada fluxo lista, no front matter, as telas de que depende (`te
 | [02. Adicionar membro e compartilhar convite](3-aprovado/identidade-e-familia/02-adicionar-membro-e-convidar/README.md) | Identidade e família |
 | [03. Aceitar convite pelo link](3-aprovado/identidade-e-familia/03-aceitar-convite/README.md) | Identidade e família |
 | [04. Perfil próprio: sair da família e excluir conta](3-aprovado/identidade-e-familia/04-perfil-sair-e-excluir-conta/README.md) | Identidade e família |
-| [01. Visitante até o app](3-aprovado/landing-page/01-visitante-ate-o-app/README.md) (rascunho) | Landing-page |
-| [02. Cookies, idioma e endereços](3-aprovado/landing-page/02-cookies-e-idioma/README.md) (rascunho) | Landing-page |
-| [03. Lista de espera](3-aprovado/landing-page/03-lista-de-espera/README.md) (rascunho) | Landing-page |
-| [01. Montar o plano de treino](3-aprovado/saude-e-exercicios/01-montar-plano/README.md) (rascunho) | Saúde e exercícios |
-| [02. Fazer um treino guiado](3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md) (rascunho) | Saúde e exercícios |
-| Cardápio, receitas, alimentos, objetivos e progresso, assistente (sem fluxo ainda; só o esboço do [protótipo inicial](../_arquivo/0-prototipo-inicial/README.md)) | Alimentação, Saúde, Assistente |
+| [01. Visitante até o app](3-aprovado/landing-page/01-visitante-ate-o-app/README.md) | Landing-page |
+| [02. Cookies, idioma e endereços](3-aprovado/landing-page/02-cookies-e-idioma/README.md) | Landing-page |
+| [03. Lista de espera](3-aprovado/landing-page/03-lista-de-espera/README.md) | Landing-page |
+| [01. Montar o plano de treino](3-aprovado/saude-e-exercicios/01-montar-plano/README.md) | Saúde e exercícios |
+| [02. Fazer um treino guiado](3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md) | Saúde e exercícios |
+| [01. Registrar o que comeu](3-aprovado/alimentacao/01-registrar-no-diario/README.md) | Alimentação |
+| [02. Planejar a semana da família](3-aprovado/alimentacao/02-planejar-a-semana/README.md) | Alimentação |
+| [03. Metas, restrições e catálogo](3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md) | Alimentação |
+| Objetivos e progresso, assistente (sem fluxo ainda; só o esboço do [protótipo inicial](../_arquivo/0-prototipo-inicial/README.md)) | Saúde, Assistente |
 
 A etapa de cada fluxo é a pasta onde ele está (aparece no próprio link). Para a lista sempre atual, rode `python3 -I 05-design/_ferramentas/design_status.py listar`.
 
@@ -49,4 +57,4 @@ A etapa de cada fluxo é a pasta onde ele está (aparece no próprio link). Para
 1. Texto da mensagem que acompanha o link no compartilhamento (proposta: "Guilherme convidou você para a família no My Family Pal: https://{domínio do ambiente}/invite/{token}"). Pertence aos requisitos de convite.
 2. Pré-visualização do link (Open Graph) da página `/invite/{token}`: mostrar nome de quem convidou? (privacidade: o token não pode vazar dados além do nome de exibição).
 3. ~~Desenho da tela "Criar sua família" (1.4) e do perfil de membro adulto~~ — prototipados em `CriarFamilia` e `PerfilAdulto` (telas de identidade e família).
-4. Fluxos de Alimentação, Saúde e Assistente a partir do protótipo inicial: documentar aqui na próxima iteração.
+4. Fluxos de objetivos e progresso (Saúde) e do Assistente a partir do protótipo inicial: documentar aqui na próxima iteração.
