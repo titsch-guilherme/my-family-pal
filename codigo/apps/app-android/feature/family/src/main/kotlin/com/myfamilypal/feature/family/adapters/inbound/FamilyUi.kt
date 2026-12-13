@@ -223,19 +223,23 @@ private fun DataFrame(data: FamilyDataUi?, modifier: Modifier, content: @Composa
             announce = false
         }
     }
-    Column(modifier) {
-        Box(Modifier.fillMaxWidth().height(4.dp).testTag(DATA_PROGRESS_TAG)) {
+    Box(modifier) {
+        Column(Modifier.fillMaxSize()) {
+            data.offlineText?.let { MfpBanner(it, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), tone = MfpTone.Warning) }
+            if (announce) Text(data.refreshedLabel, Modifier.semantics { liveRegion = LiveRegionMode.Polite }.height(0.dp))
+            PullToRefreshBox(
+                isRefreshing = data.refreshing,
+                onRefresh = data.onRefresh,
+                modifier = Modifier.weight(1f).fillMaxWidth().semantics {
+                    customActions = listOf(CustomAccessibilityAction(data.refreshLabel) { data.onRefresh(); true })
+                },
+            ) { content() }
+        }
+        // The 4 dp strip lies over the top of the content and takes no room, as in the prototype and the web
+        // (`.mfp-data-progress` is absolute): an in-flow slot pushed every data screen 4 dp down.
+        Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(4.dp).testTag(DATA_PROGRESS_TAG)) {
             if (data.refreshing) MfpProgressBar(data.refreshingLabel, Modifier.fillMaxWidth())
         }
-        data.offlineText?.let { MfpBanner(it, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), tone = MfpTone.Warning) }
-        if (announce) Text(data.refreshedLabel, Modifier.semantics { liveRegion = LiveRegionMode.Polite }.height(0.dp))
-        PullToRefreshBox(
-            isRefreshing = data.refreshing,
-            onRefresh = data.onRefresh,
-            modifier = Modifier.weight(1f).fillMaxWidth().semantics {
-                customActions = listOf(CustomAccessibilityAction(data.refreshLabel) { data.onRefresh(); true })
-            },
-        ) { content() }
     }
 }
 

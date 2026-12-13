@@ -228,6 +228,10 @@ struct MemberView: View {
                                       action: run({ await model.remove() }, thenBack: true))
                 }
             }
+            // Painel da lista-detalhe sem o cartão da conta: a nota de conversão vem depois das ações (FamiliaAdaptativa, r14).
+            if pane && linkState == .none {
+                Text(T.dependentConvertHelp).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 12)
+            }
         } else if c.actions.contains(.signOut) {
             // Dependente com conta vinculada sai da conta pelo próprio perfil (RF-IDF-AUTH-008). Sem "Excluir conta"
             // (RN-IDF-AUTH-010) nem "Sair da família" (RN-IDF-MEMBRO-007): só o responsável desvincula ou remove.
@@ -326,7 +330,8 @@ struct MemberView: View {
             if expired { MfpBanner(T.pendingExpiredBody(name), title: T.pendingExpiredTitle, tone: .warning) }
             actions {
                 if let invite {
-                    MfpButton(expired ? T.pendingRenew : T.pendingShareAgain, busy: model.busy) {
+                    // Mesmo ícone de compartilhar do dock do MembroPendente (FamiliaAdaptativa, r14).
+                    MfpButton(expired ? T.pendingRenew : T.pendingShareAgain, busy: model.busy, systemImage: "square.and.arrow.up") {
                         Task { if expired { await model.renewInvite() } else { await model.shareAgain(invite) } }
                     }
                 }

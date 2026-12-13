@@ -76,13 +76,13 @@ public actor FakeFamilyGateway: FamilyGateway {
         if liaLinked { users[Self.personaDependente] = User(Self.personaDependente, "Lia Silva", "lia@example.test", familyId: "f-1") }
         families = ["f-1": Family("f-1", "Família de Guilherme", [
             Member("m-guilherme", "Guilherme", .adult, .admin, .active, userId: "u-guilherme"),
-            Member("m-marina", "Marina", .adult, .member, .active, userId: "u-marina"),
-            Member("m-pedro", "Pedro", .adult, .member, .pending),
-            Member("m-ana", "Ana", .adult, .member, .pending),
-            Member("m-lia", "Lia", .dependent, nil, .active, userId: liaLinked ? Self.personaDependente : nil),
+            Member("m-marina1", "Marina", .adult, .member, .active, userId: "u-marina"),
+            Member("m-pedro2", "Pedro", .adult, .member, .pending),
+            Member("m-ana3", "Ana", .adult, .member, .pending),
+            Member("m-lia1", "Lia", .dependent, nil, .active, userId: liaLinked ? Self.personaDependente : nil),
         ], [
-            Invite("i-pedro", .join, "m-pedro", Self.pedroToken, "open", days(5)),
-            Invite("i-ana", .join, "m-ana", Self.anaToken, "open", days(-3)),
+            Invite("i-pedro", .join, "m-pedro2", Self.pedroToken, "open", days(5)),
+            Invite("i-ana", .join, "m-ana3", Self.anaToken, "open", days(-3)),
         ])]
     }
 

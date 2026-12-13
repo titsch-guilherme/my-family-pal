@@ -29,7 +29,7 @@ import MFPFeatureFamilyFakes
         let model = FamilyListModel(useCases: w.useCases, flash: w.flash)
         await model.refresh()
         let largo = await wide(w, [])
-        try await Captura.gravar("familia-admin", moldura: .destino, largo: largo) { FamilyListView(model: model, navigator: navigator()) }
+        try await Captura.gravar("familia-admin", moldura: .destino, largo: largo, seloEm: Set(Captura.Tamanho.allCases)) { FamilyListView(model: model, navigator: navigator()) }
     }
 
     /// "Nome da família" dialog (the app's Dialog, drawn over the screen): column in compact/medium, list-detail in
@@ -41,14 +41,14 @@ import MFPFeatureFamilyFakes
         await model.refresh()
         let list = FamilyListModel(useCases: w.useCases, flash: w.flash)
         await list.refresh()
-        let marina = await w.loaded("m-marina")
+        let marina = await w.loaded("m-marina1")
         let legal = legal, nav = navigator()
         let largo = {
-            AnyView(FamilyWideView(list: list, path: .constant([.familyMember(id: "m-marina")]), makeMember: w.member,
+            AnyView(FamilyWideView(list: list, path: .constant([.familyMember(id: "m-marina1")]), makeMember: w.member,
                                    makeAdd: { AddMemberModel(useCases: w.useCases, flash: w.flash) }, legal: legal, navigator: nav,
                                    member: marina, renaming: true))
         }
-        try await Captura.gravar("familia-renomear", moldura: .destino, largo: largo) {
+        try await Captura.gravar("familia-renomear", moldura: .destino, largo: largo, seloEm: Set(Captura.Tamanho.allCases)) {
             FamilyListView(model: model, navigator: navigator(), renaming: true)
         }
     }
@@ -72,16 +72,16 @@ import MFPFeatureFamilyFakes
     }
 
     @Test("[RF-IDF-MEMBRO-008][RF-IDF-MEMBRO-010][RF-IDF-FAMILIA-004][RF-IDF-FAMILIA-006] membro-adulto")
-    func membroAdulto() async throws { try await membro("m-marina", "membro-adulto") }
+    func membroAdulto() async throws { try await membro("m-marina1", "membro-adulto") }
 
     @Test("[RF-IDF-CONVITE-003][RF-IDF-CONVITE-005][RF-IDF-CONVITE-006][RF-IDF-CONVITE-007] pendente-valido")
-    func pendenteValido() async throws { try await membro("m-pedro", "pendente-valido") }
+    func pendenteValido() async throws { try await membro("m-pedro2", "pendente-valido") }
 
     @Test("[RF-IDF-CONVITE-008][RF-IDF-CONVITE-005] pendente-expirado")
-    func pendenteExpirado() async throws { try await membro("m-ana", "pendente-expirado") }
+    func pendenteExpirado() async throws { try await membro("m-ana3", "pendente-expirado") }
 
     @Test("[RF-IDF-MEMBRO-002][RF-IDF-MEMBRO-003][RF-IDF-MEMBRO-004][RF-IDF-MEMBRO-007][RF-IDF-FAMILIA-007] dependente")
-    func dependente() async throws { try await membro("m-lia", "dependente") }
+    func dependente() async throws { try await membro("m-lia1", "dependente") }
 
     @Test("[RF-IDF-AUTH-008][RF-IDF-AUTH-010][RF-IDF-FAMILIA-008] perfil-proprio")
     func perfilProprio() async throws { try await membro("m-guilherme", "perfil-proprio", largo: false) }
@@ -125,7 +125,7 @@ import MFPFeatureFamilyFakes
         let w = World()
         let model = await w.loaded(id)
         let largo = await wide(w, [.familyMember(id: id)], member: model)
-        try await Captura.gravar(caso, largo: usaLargo ? largo : nil) { MemberView(model: model, navigator: navigator()) }
+        try await Captura.gravar(caso, largo: usaLargo ? largo : nil, seloEm: usaLargo ? [.expanded] : []) { MemberView(model: model, navigator: navigator()) }
     }
 
     /// From 840 pt (expanded) the Family tab is list-detail (FamiliaAdaptativa), with the models already loaded.
@@ -185,8 +185,10 @@ enum Captura {
     enum Moldura { case destino, detalhe, nenhuma }
 
     /// `largo`: the screen in `expanded` when it is a different one there (the Family tab list-detail), already with the rail beside it.
+    /// `seloEm`: tamanhos em que a navegação mostra o selo "1" de Família (RF-APP-NAV-006, DEC-036), como no app depois
+    /// que a lista do administrador carrega (o convite da Ana expirou); os protótipos Familia e FamiliaAdaptativa o mostram.
     static func gravar<V: View>(_ id: String, moldura: Moldura = .detalhe, largo: (() -> AnyView)? = nil,
-                                @ViewBuilder _ tela: () -> V) async throws {
+                                seloEm: Set<Tamanho> = [], @ViewBuilder _ tela: () -> V) async throws {
         let pasta = ProcessInfo.processInfo.environment["MFP_SNAPSHOTS_DIR"].map { URL(fileURLWithPath: $0) }
         if let pasta { try FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true) }
         for tamanho in Tamanho.allCases {
@@ -200,6 +202,9 @@ enum Captura {
                     t.preferredContentSizeCategory = .large
                 }
                 let pilha = NavigationStack { tela() }
+                let destinos = seloEm.contains(tamanho) ? Self.destinos.map { d in
+                    d.id == "family" ? MfpNavItem(id: d.id, label: d.label, glyph: d.glyph, module: d.module, badge: 1, badgeLabel: "1 convite falhou") : d
+                } : Self.destinos
                 let host = MfpDialogHost()
                 let raiz = Group {
                     if moldura == .nenhuma || (moldura == .detalhe && tamanho == .compact) {

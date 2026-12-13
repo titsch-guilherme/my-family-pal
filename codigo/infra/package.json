@@ -10,6 +10,7 @@
     "synth:org": "cdk synth -a \"node bin/org.ts\"",
     "synth:platform": "cdk synth -a \"node bin/platform.ts\"",
     "org-import-mapping": "node scripts/org-import-mapping.ts",
+    "replay-to-subscriber": "node scripts/replay-to-subscriber.ts",
     "bootstrap-template": "cdk bootstrap --show-template > lib/baseline/cdk-bootstrap-template.yaml",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run"

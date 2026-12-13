@@ -233,17 +233,23 @@ struct DataStatus: ViewModifier {
         content
             .safeAreaInset(edge: .top, spacing: 0) {
                 VStack(spacing: 0) {
-                    ZStack {
-                        if model.refreshing { MfpProgressBar(T.dataRefreshing, showLabel: false) }
-                    }
-                    .frame(height: 4)
                     if let text = model.offlineText(hasData: hasData) {
                         MfpBanner(text, tone: .warning, glyph: MfpGlyph.warning)
                             .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
                             .accessibilityIdentifier("mfp-offline-banner")
                     }
                 }
+                .frame(maxWidth: .infinity)
                 .background(MfpColor.bgApp)
+                // The 4 pt strip lies over the top of the content and takes no room, as in the prototype and the web
+                // (`.mfp-data-progress` is absolute): an in-flow slot pushed every data screen 4 pt down.
+                .overlay(alignment: .top) {
+                    ZStack {
+                        if model.refreshing { MfpProgressBar(T.dataRefreshing, showLabel: false) }
+                    }
+                    .frame(height: 4)
+                    .padding(.horizontal, MfpSpace.s4)
+                }
             }
             // Screen reader: "Atualizar" without the pull gesture (RF-APP-DADOS-002 C03).
             .accessibilityAction(named: Text(T.dataRefresh)) { Task { await model.userRefresh() } }

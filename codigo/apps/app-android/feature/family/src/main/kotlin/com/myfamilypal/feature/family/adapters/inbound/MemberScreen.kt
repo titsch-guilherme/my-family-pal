@@ -454,6 +454,8 @@ private fun PendingMember(c: MemberViewModel.Content, vm: MemberViewModel, confi
         if (wide && invite != null) MfpButton(
             stringResource(if (expired) R.string.pending_renew else R.string.pending_share_again),
             onClick = { if (expired) vm.renewInvite() else vm.shareAgain(invite) },
+            // FamiliaAdaptativa (r14): the same share icon as the dock of MembroPendente.
+            icon = MfpGlyphs.Share,
         )
         MfpButton(stringResource(R.string.pending_fix_name), onRename, actionWidth(), MfpButtonStyle.Outline)
         if (cancel != null) MfpButton(stringResource(R.string.pending_cancel), { confirm.value = cancel }, actionWidth(), MfpButtonStyle.Danger)
