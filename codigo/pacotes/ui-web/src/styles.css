@@ -131,3 +131,28 @@ body,
 .mfp-pull__indicator { display: flex; justify-content: center; padding-top: 4px; }
 .mfp-pull__puck { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--mfp-radius-full); background: var(--mfp-bg-surface); color: var(--mfp-text-primary); box-shadow: 0 2px 8px rgba(0, 0, 0, .14); }
 .mfp-pull__arrow { width: 1.15em; height: 1.15em; box-sizing: border-box; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; }
+
+/* Nutrition screens (module 02), as the approved prototypes lay them out (05-design/telas/3-aprovado/alimentacao,
+   classes `sx-*` of each screen): panels, notes, the big calorie number, group labels and the two-column fields. */
+.mfp-pane--floating { position: relative; }
+.mfp-nutri-sections { width: 100%; }
+.mfp-nutri-sections > .mfp-segmented__item { flex: 1; text-align: center; text-decoration: none; }
+.mfp-nutri-stack { display: flex; flex-direction: column; gap: var(--mfp-space-3); min-width: 0; }
+.mfp-nutri-panel { display: flex; flex-direction: column; gap: var(--mfp-space-3); padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); }
+.mfp-nutri-panel h2, .mfp-nutri-panel h3 { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
+.mfp-nutri-note { margin: 0; font: 400 13px/1.4 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
+.mfp-nutri-note--inline { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.mfp-nutri-big { margin: 0; font: 600 34px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
+.mfp-nutri-big small { font: 500 14px/1 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin-left: 4px; }
+.mfp-nutri-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.mfp-nutri-group { margin: 6px 0 0; font: 700 12px/1.3 var(--mfp-font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--mfp-text-secondary); }
+.mfp-nutri-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mfp-nutri-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-4); }
+.mfp-nutri-qty { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: var(--mfp-space-3); }
+.mfp-nutri-segmented { width: 100%; }
+.mfp-nutri-segmented > .mfp-segmented__item { flex: 1; }
+.mfp-nutri-checks { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--mfp-space-3); min-width: 0; }
+@media (min-width: 600px) {
+  .mfp-nutri-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mfp-pane .mfp-action-dock > .mfp-button--primary { min-width: 280px; }
+}

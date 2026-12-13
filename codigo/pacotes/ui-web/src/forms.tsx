@@ -1,6 +1,6 @@
 // Field, Checkbox and Banner over the `mfp-*` classes (05-design/design-system/componentes/3-aprovado/).
 
-import { useId, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
+import { useId, type InputHTMLAttributes, type ReactNode, type Ref, type SelectHTMLAttributes } from 'react';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
@@ -11,11 +11,15 @@ export interface FieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   readonly error?: ReactNode;
   readonly optionalLabel?: string;
   readonly unit?: string;
+  /** Leading icon inside the input (`mfp-field--leading`), e.g. the search glass. */
+  readonly leading?: ReactNode;
+  /** Label kept for screen readers only (a search field whose placeholder says the same). */
+  readonly hideLabel?: boolean;
   readonly className?: string;
   readonly ref?: Ref<HTMLInputElement>;
 }
 
-export function Field({ label, help, error, optionalLabel, unit, className, id, ...input }: FieldProps) {
+export function Field({ label, help, error, optionalLabel, unit, leading, hideLabel, className, id, ...input }: FieldProps) {
   const generated = useId();
   const inputId = id ?? generated;
   const describedBy = [error ? `${inputId}-error` : help ? `${inputId}-help` : null, unit ? `${inputId}-unit` : null]
@@ -31,12 +35,19 @@ export function Field({ label, help, error, optionalLabel, unit, className, id, 
     />
   );
   return (
-    <div className={cx('mfp-field', Boolean(unit) && 'mfp-field--unit', Boolean(error) && 'mfp-field--error', className)}>
-      <label className="mfp-field__label" htmlFor={inputId}>
+    <div className={cx('mfp-field', Boolean(unit) && 'mfp-field--unit', Boolean(leading) && 'mfp-field--leading', Boolean(error) && 'mfp-field--error', className)}>
+      <label className={cx('mfp-field__label', hideLabel && 'mfp-visually-hidden')} htmlFor={inputId}>
         {label}
         {optionalLabel ? <span className="mfp-field__optional"> {optionalLabel}</span> : null}
       </label>
-      {unit ? (
+      {leading ? (
+        <div className="mfp-field__control">
+          <span className="mfp-field__leading" aria-hidden="true">
+            {leading}
+          </span>
+          {control}
+        </div>
+      ) : unit ? (
         <div className="mfp-field__control">
           {control}
           <span className="mfp-field__unit" id={`${inputId}-unit`}>
@@ -52,6 +63,40 @@ export function Field({ label, help, error, optionalLabel, unit, className, id, 
         </p>
       ) : help ? (
         <p className="mfp-field__help" id={`${inputId}-help`}>
+          {help}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export interface SelectFieldProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'className'> {
+  readonly label: string;
+  readonly options: ReadonlyArray<{ readonly value: string; readonly label: string }>;
+  readonly optionalLabel?: string;
+  readonly help?: ReactNode;
+  readonly className?: string;
+}
+
+/** Field with a native `<select>` (same `mfp-field__input` look), e.g. the food category. */
+export function SelectField({ label, options, optionalLabel, help, className, id, ...select }: SelectFieldProps) {
+  const generated = useId();
+  const selectId = id ?? generated;
+  return (
+    <div className={cx('mfp-field', className)}>
+      <label className="mfp-field__label" htmlFor={selectId}>
+        {label}
+        {optionalLabel ? <span className="mfp-field__optional"> {optionalLabel}</span> : null}
+      </label>
+      <select className="mfp-field__input" id={selectId} aria-describedby={help ? `${selectId}-help` : undefined} {...select}>
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+      {help ? (
+        <p className="mfp-field__help" id={`${selectId}-help`}>
           {help}
         </p>
       ) : null}

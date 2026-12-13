@@ -99,7 +99,15 @@ export function searchItem(food: FoodValues, source: Source) {
     perDefault: scale(food.per100, amount),
     baseAmount: round2(amount),
     baseUnit: food.state === 'liquid' ? ('mL' as const) : ('g' as const),
+    ...nutrientsFor(food.nutrientsPer100, amount),
   };
+}
+
+/** Optional nutrients of the default measure ("Fibras 2 g" on the list line), only those the food informs. */
+function nutrientsFor(per100: Readonly<Record<string, number>> | undefined, amount: number) {
+  const entries = Object.entries(per100 ?? {});
+  if (entries.length === 0) return {};
+  return { nutrients: Object.fromEntries(entries.map(([id, value]) => [id, round2((value * amount) / 100)])) };
 }
 
 /** QRY-GetFood. */

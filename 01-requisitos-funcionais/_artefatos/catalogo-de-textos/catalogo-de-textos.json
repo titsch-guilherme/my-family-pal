@@ -407,7 +407,8 @@
         "web:account",
         "android:app",
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "web:foods"
       ],
       "chaves": {
         "web:account": "profile.cancel"
@@ -422,7 +423,8 @@
         "web:family",
         "android:app",
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "web:foods"
       ]
     },
     "common.close": {
@@ -434,7 +436,8 @@
         "web:family",
         "android:app",
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "web:foods"
       ]
     },
     "common.back": {
@@ -447,7 +450,8 @@
         "android:app",
         "ios:app",
         "web:shell",
-        "web:account"
+        "web:account",
+        "web:foods"
       ],
       "chaves": {
         "web:account": "profile.back"
@@ -463,7 +467,8 @@
         "ios:account",
         "web:shell",
         "web:family",
-        "web:account"
+        "web:account",
+        "web:foods"
       ],
       "chaves": {
         "web:account": "start.retry"
@@ -520,7 +525,8 @@
       "destinos": [
         "android:family",
         "ios:family",
-        "web:family"
+        "web:family",
+        "web:foods"
       ]
     },
     "common.loading": {
@@ -606,7 +612,8 @@
       "en-US": "Main action",
       "pt-BR": "Ação principal",
       "destinos": [
-        "web:family"
+        "web:family",
+        "web:foods"
       ],
       "nota": "Rótulo acessível (aria-label) do ActionDock."
     },
@@ -754,7 +761,8 @@
       "destinos": [
         "ios:app",
         "android:app",
-        "web:shell"
+        "web:shell",
+        "web:foods"
       ],
       "nota": "Nome do módulo: aba, item de navegação e título da tela."
     },
@@ -3899,7 +3907,8 @@
       "destinos": [
         "android:app",
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "web:foods"
       ]
     },
     "navigation.customize": {
@@ -7600,6 +7609,302 @@
         "ios:menu",
         "web:menu"
       ]
+    },
+    "foods.errorNameRequired": {
+      "en-US": "Enter the food name, up to 80 characters.",
+      "pt-BR": "Digite o nome do alimento, até 80 caracteres.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.errorMacroRequired": {
+      "en-US": "Enter the amount in grams.",
+      "pt-BR": "Informe o valor em gramas.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.errorMacrosOver100": {
+      "en-US": "Protein, carbs and fat add up to at most 100 g per 100 g.",
+      "pt-BR": "Proteína, carboidrato e gordura somam no máximo 100 g a cada 100 g.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.errorPositive": {
+      "en-US": "Use a value greater than 0.",
+      "pt-BR": "Use um valor maior que 0.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.errorBarcode": {
+      "en-US": "A barcode has 8 to 14 digits.",
+      "pt-BR": "O código de barras tem de 8 a 14 números.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.errorBarcodeTaken": {
+      "en-US": "This barcode is already on a family food.",
+      "pt-BR": "Este código de barras já está num alimento da família.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.saved": {
+      "en-US": "Food saved.",
+      "pt-BR": "Alimento salvo.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.deleted": {
+      "en-US": "Food deleted.",
+      "pt-BR": "Alimento excluído.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.measureAdded": {
+      "en-US": "Measure added.",
+      "pt-BR": "Medida adicionada.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.allergensSaved": {
+      "en-US": "Allergens and diets saved.",
+      "pt-BR": "Alérgenos e dietas salvos.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.editFood": {
+      "en-US": "Edit food",
+      "pt-BR": "Editar alimento",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.dietBadgeVegan": {
+      "en-US": "Vegan",
+      "pt-BR": "Vegano",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.dietBadgeVegetarian": {
+      "en-US": "Vegetarian",
+      "pt-BR": "Vegetariano",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.measureLine": {
+      "en-US": "{quantity} {measure}",
+      "pt-BR": "{quantity} {measure}",
+      "parametros": [
+        "quantity",
+        "measure"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.unitLabel": {
+      "en-US": "Unit",
+      "pt-BR": "Unidade",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.measureEquals": {
+      "en-US": "{measure} = {amount}",
+      "pt-BR": "{measure} = {amount}",
+      "parametros": [
+        "measure",
+        "amount"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.notFound": {
+      "en-US": "This food is no longer in the catalog.",
+      "pt-BR": "Este alimento não está mais no catálogo.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.carbsShort": {
+      "en-US": "C {grams} g",
+      "pt-BR": "C {grams} g",
+      "parametros": [
+        "grams"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.proteinShort": {
+      "en-US": "P {grams} g",
+      "pt-BR": "P {grams} g",
+      "parametros": [
+        "grams"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.fatShort": {
+      "en-US": "F {grams} g",
+      "pt-BR": "G {grams} g",
+      "parametros": [
+        "grams"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.itemMeta": {
+      "en-US": "{measure} · {amount} · {kcal} kcal",
+      "pt-BR": "{measure} · {amount} · {kcal} kcal",
+      "parametros": [
+        "measure",
+        "amount",
+        "kcal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.measureWithAmount": {
+      "en-US": "{measure} · {amount}",
+      "pt-BR": "{measure} · {amount}",
+      "parametros": [
+        "measure",
+        "amount"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.detailNoteBase": {
+      "en-US": "{category} · base catalog",
+      "pt-BR": "{category} · catálogo base",
+      "parametros": [
+        "category"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.detailNoteFamily": {
+      "en-US": "{category} · {createdBy}",
+      "pt-BR": "{category} · {createdBy}",
+      "parametros": [
+        "category",
+        "createdBy"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.errorMeasureName": {
+      "en-US": "Give the custom measure a name.",
+      "pt-BR": "Dê um nome à medida personalizada.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "foods.barcodeLine": {
+      "en-US": "Barcode {code}",
+      "pt-BR": "Código de barras {code}",
+      "parametros": [
+        "code"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
     }
   }
 }

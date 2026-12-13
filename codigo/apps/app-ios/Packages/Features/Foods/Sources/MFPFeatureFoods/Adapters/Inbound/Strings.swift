@@ -261,4 +261,30 @@ enum T {
     static var nutritionServings: String { pick("porções", "servings") }
     static var diaryPlanned: String { pick("Planejado", "Planned") }
     static var targetsAdjust: String { pick("Ajustar", "Adjust") }
+    static var foodsErrorNameRequired: String { pick("Digite o nome do alimento, até 80 caracteres.", "Enter the food name, up to 80 characters.") }
+    static var foodsErrorMacroRequired: String { pick("Informe o valor em gramas.", "Enter the amount in grams.") }
+    static var foodsErrorMacrosOver100: String { pick("Proteína, carboidrato e gordura somam no máximo 100 g a cada 100 g.", "Protein, carbs and fat add up to at most 100 g per 100 g.") }
+    static var foodsErrorPositive: String { pick("Use um valor maior que 0.", "Use a value greater than 0.") }
+    static var foodsErrorBarcode: String { pick("O código de barras tem de 8 a 14 números.", "A barcode has 8 to 14 digits.") }
+    static var foodsErrorBarcodeTaken: String { pick("Este código de barras já está num alimento da família.", "This barcode is already on a family food.") }
+    static var foodsSaved: String { pick("Alimento salvo.", "Food saved.") }
+    static var foodsDeleted: String { pick("Alimento excluído.", "Food deleted.") }
+    static var foodsMeasureAdded: String { pick("Medida adicionada.", "Measure added.") }
+    static var foodsAllergensSaved: String { pick("Alérgenos e dietas salvos.", "Allergens and diets saved.") }
+    static var foodsEditFood: String { pick("Editar alimento", "Edit food") }
+    static var foodsDietBadgeVegan: String { pick("Vegano", "Vegan") }
+    static var foodsDietBadgeVegetarian: String { pick("Vegetariano", "Vegetarian") }
+    static func foodsMeasureLine(_ quantity: String, _ measure: String) -> String { pick("\(quantity) \(measure)", "\(quantity) \(measure)") }
+    static var foodsUnitLabel: String { pick("Unidade", "Unit") }
+    static func foodsMeasureEquals(_ measure: String, _ amount: String) -> String { pick("\(measure) = \(amount)", "\(measure) = \(amount)") }
+    static var foodsNotFound: String { pick("Este alimento não está mais no catálogo.", "This food is no longer in the catalog.") }
+    static func foodsCarbsShort(_ grams: String) -> String { pick("C \(grams) g", "C \(grams) g") }
+    static func foodsProteinShort(_ grams: String) -> String { pick("P \(grams) g", "P \(grams) g") }
+    static func foodsFatShort(_ grams: String) -> String { pick("G \(grams) g", "F \(grams) g") }
+    static func foodsItemMeta(_ measure: String, _ amount: String, _ kcal: String) -> String { pick("\(measure) · \(amount) · \(kcal) kcal", "\(measure) · \(amount) · \(kcal) kcal") }
+    static func foodsMeasureWithAmount(_ measure: String, _ amount: String) -> String { pick("\(measure) · \(amount)", "\(measure) · \(amount)") }
+    static func foodsDetailNoteBase(_ category: String) -> String { pick("\(category) · catálogo base", "\(category) · base catalog") }
+    static func foodsDetailNoteFamily(_ category: String, _ createdBy: String) -> String { pick("\(category) · \(createdBy)", "\(category) · \(createdBy)") }
+    static var foodsErrorMeasureName: String { pick("Dê um nome à medida personalizada.", "Give the custom measure a name.") }
+    static func foodsBarcodeLine(_ code: String) -> String { pick("Código de barras \(code)", "Barcode \(code)") }
 }

@@ -267,4 +267,31 @@
     <string name="diary_planned">Planned</string>
 
     <string name="targets_adjust">Adjust</string>
+
+    <string name="foods_error_name_required">Enter the food name, up to 80 characters.</string>
+    <string name="foods_error_macro_required">Enter the amount in grams.</string>
+    <string name="foods_error_macros_over100">Protein, carbs and fat add up to at most 100 g per 100 g.</string>
+    <string name="foods_error_positive">Use a value greater than 0.</string>
+    <string name="foods_error_barcode">A barcode has 8 to 14 digits.</string>
+    <string name="foods_error_barcode_taken">This barcode is already on a family food.</string>
+    <string name="foods_saved">Food saved.</string>
+    <string name="foods_deleted">Food deleted.</string>
+    <string name="foods_measure_added">Measure added.</string>
+    <string name="foods_allergens_saved">Allergens and diets saved.</string>
+    <string name="foods_edit_food">Edit food</string>
+    <string name="foods_diet_badge_vegan">Vegan</string>
+    <string name="foods_diet_badge_vegetarian">Vegetarian</string>
+    <string name="foods_measure_line">%1$s %2$s</string>
+    <string name="foods_unit_label">Unit</string>
+    <string name="foods_measure_equals">%1$s = %2$s</string>
+    <string name="foods_not_found">This food is no longer in the catalog.</string>
+    <string name="foods_carbs_short">C %1$s g</string>
+    <string name="foods_protein_short">P %1$s g</string>
+    <string name="foods_fat_short">F %1$s g</string>
+    <string name="foods_item_meta">%1$s · %2$s · %3$s kcal</string>
+    <string name="foods_measure_with_amount">%1$s · %2$s</string>
+    <string name="foods_detail_note_base">%1$s · base catalog</string>
+    <string name="foods_detail_note_family">%1$s · %2$s</string>
+    <string name="foods_error_measure_name">Give the custom measure a name.</string>
+    <string name="foods_barcode_line">Barcode %1$s</string>
 </resources>

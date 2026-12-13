@@ -267,4 +267,31 @@
     <string name="diary_planned">Planejado</string>
 
     <string name="targets_adjust">Ajustar</string>
+
+    <string name="foods_error_name_required">Digite o nome do alimento, até 80 caracteres.</string>
+    <string name="foods_error_macro_required">Informe o valor em gramas.</string>
+    <string name="foods_error_macros_over100">Proteína, carboidrato e gordura somam no máximo 100 g a cada 100 g.</string>
+    <string name="foods_error_positive">Use um valor maior que 0.</string>
+    <string name="foods_error_barcode">O código de barras tem de 8 a 14 números.</string>
+    <string name="foods_error_barcode_taken">Este código de barras já está num alimento da família.</string>
+    <string name="foods_saved">Alimento salvo.</string>
+    <string name="foods_deleted">Alimento excluído.</string>
+    <string name="foods_measure_added">Medida adicionada.</string>
+    <string name="foods_allergens_saved">Alérgenos e dietas salvos.</string>
+    <string name="foods_edit_food">Editar alimento</string>
+    <string name="foods_diet_badge_vegan">Vegano</string>
+    <string name="foods_diet_badge_vegetarian">Vegetariano</string>
+    <string name="foods_measure_line">%1$s %2$s</string>
+    <string name="foods_unit_label">Unidade</string>
+    <string name="foods_measure_equals">%1$s = %2$s</string>
+    <string name="foods_not_found">Este alimento não está mais no catálogo.</string>
+    <string name="foods_carbs_short">C %1$s g</string>
+    <string name="foods_protein_short">P %1$s g</string>
+    <string name="foods_fat_short">G %1$s g</string>
+    <string name="foods_item_meta">%1$s · %2$s · %3$s kcal</string>
+    <string name="foods_measure_with_amount">%1$s · %2$s</string>
+    <string name="foods_detail_note_base">%1$s · catálogo base</string>
+    <string name="foods_detail_note_family">%1$s · %2$s</string>
+    <string name="foods_error_measure_name">Dê um nome à medida personalizada.</string>
+    <string name="foods_barcode_line">Código de barras %1$s</string>
 </resources>

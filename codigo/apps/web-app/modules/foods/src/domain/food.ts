@@ -1,11 +1,230 @@
-// Entidade placeholder do módulo foods. Regras puras; sem React/HTTP/browser (R2).
+// Food catalog of the web-app (capability catalogo-de-alimentos, RF-ALI-ALIMENTO-*). Pure rules and the shapes of
+// the nutrition contracts (QRY-SearchFoods, QRY-GetFood, CMD-CreateFood...); no React, HTTP or browser here.
 
-export interface Food {
-  readonly id: string;
-  readonly title: string;
+export type FoodState = 'solid' | 'liquid';
+export type FoodSource = 'base' | 'family';
+export type MeasureKind = 'serving' | 'unit' | 'slice' | 'piece' | 'small' | 'medium' | 'large' | 'custom';
+
+export interface Macros {
+  readonly kcal: number;
+  readonly proteinG: number;
+  readonly carbsG: number;
+  readonly fatG: number;
 }
 
-/** Ordem de exibição por título (pt-BR). */
-export function sortFoods(items: readonly Food[]): Food[] {
-  return [...items].sort((a, b) => a.title.localeCompare(b.title, 'pt-BR'));
+export interface Measure {
+  readonly measureId: string;
+  readonly kind: MeasureKind;
+  readonly name?: string;
+  readonly baseAmount: number;
 }
+
+/** Line of QRY-SearchFoods. */
+export interface FoodSummary {
+  readonly foodId: string;
+  readonly source: FoodSource;
+  readonly name: string;
+  readonly brand?: string | null;
+  readonly verified: boolean;
+  readonly defaultMeasure?: string;
+  readonly defaultQuantity?: number;
+  readonly perDefault: Macros;
+  readonly baseAmount?: number;
+  readonly baseUnit?: 'g' | 'mL';
+  readonly nutrients?: Readonly<Record<string, number>>;
+}
+
+export interface FoodPage {
+  readonly items: readonly FoodSummary[];
+  readonly nextCursor: string | null;
+}
+
+/** Result of QRY-GetFood. */
+export interface FoodDetail {
+  readonly foodId: string;
+  readonly source: FoodSource;
+  readonly name: string;
+  readonly brand?: string | null;
+  readonly state: FoodState;
+  readonly category?: string | null;
+  readonly per100: Macros;
+  readonly nutrientsPer100?: Readonly<Record<string, number>>;
+  readonly measures: readonly Measure[];
+  readonly split: { readonly carbs: number; readonly protein: number; readonly fat: number };
+  readonly allergens?: readonly string[];
+  readonly notForDiets?: readonly string[];
+  readonly verified: boolean;
+  readonly barcode?: string | null;
+  readonly createdBy?: string;
+  readonly createdAt?: string;
+}
+
+/** Who is using the catalog (from the identity service): adults edit, dependents only read (RF-ALI-ALIMENTO-003 C02). */
+export interface FoodsContext {
+  readonly familyId: string;
+  readonly memberId: string;
+  readonly canEdit: boolean;
+  /** Display names of the family's members, for "cadastrado por Marina". */
+  readonly memberNames: Readonly<Record<string, string>>;
+}
+
+export interface FoodInput {
+  readonly name: string;
+  readonly brand?: string;
+  readonly barcode?: string;
+  readonly state: FoodState;
+  readonly category?: string;
+  readonly basis: { readonly kind: 'per100' | 'perServing'; readonly servingAmount?: number };
+  readonly values: Macros;
+  readonly nutrients?: Readonly<Record<string, number>>;
+  readonly measures?: ReadonlyArray<{ readonly kind: MeasureKind; readonly name?: string; readonly baseAmount: number }>;
+  readonly allergens?: readonly string[];
+  readonly notForDiets?: readonly string[];
+}
+
+export const ENERGY = { carbs: 4, protein: 4, fat: 9 } as const;
+
+export const round1 = (n: number) => Math.round(n * 10) / 10;
+export const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** RN-ALI-ALIMENTO-005: calories left blank are computed from the macros (4/4/9). */
+export const kcalFromMacros = (m: Pick<Macros, 'proteinG' | 'carbsG' | 'fatG'>) => round1(m.carbsG * ENERGY.carbs + m.proteinG * ENERGY.protein + m.fatG * ENERGY.fat);
+
+/** RN-ALI-ALIMENTO-016: share of calories per macro, largest remainder so they add up to 100; zeros when no macro has calories. */
+export function calorieSplit(per: Pick<Macros, 'proteinG' | 'carbsG' | 'fatG'>): { carbs: number; protein: number; fat: number } {
+  const kcal = [per.carbsG * ENERGY.carbs, per.proteinG * ENERGY.protein, per.fatG * ENERGY.fat];
+  const total = kcal[0]! + kcal[1]! + kcal[2]!;
+  if (total <= 0) return { carbs: 0, protein: 0, fat: 0 };
+  const raw = kcal.map((k) => (k / total) * 100);
+  const floors = raw.map(Math.floor);
+  let left = 100 - floors.reduce((a, b) => a + b, 0);
+  const order = raw.map((r, i) => ({ i, rest: r - Math.floor(r) })).sort((a, b) => b.rest - a.rest || a.i - b.i);
+  for (const { i } of order) {
+    if (left <= 0) break;
+    floors[i]! += 1;
+    left -= 1;
+  }
+  return { carbs: floors[0]!, protein: floors[1]!, fat: floors[2]! };
+}
+
+export const hasSplit = (split: FoodDetail['split']) => split.carbs + split.protein + split.fat > 0;
+
+/** Values of `amount` g (or mL) of a food stored per 100. */
+export const scaleMacros = (per100: Macros, amount: number): Macros => ({
+  kcal: round1((per100.kcal * amount) / 100),
+  proteinG: round1((per100.proteinG * amount) / 100),
+  carbsG: round1((per100.carbsG * amount) / 100),
+  fatG: round1((per100.fatG * amount) / 100),
+});
+
+/** RN-ALI-ALIMENTO-018: values of a label serving become values per 100. */
+export const servingToPer100 = (values: Macros, serving: number): Macros => scaleMacros(values, (100 * 100) / serving);
+
+export const defaultMeasureOf = (food: Pick<FoodDetail, 'measures'>): Measure | undefined => food.measures[0];
+
+/* ------------------------------------------------------------------------------------------ form rules */
+
+export type FieldError = 'required' | 'name' | 'positive' | 'macrosOver100' | 'barcode';
+export type FormErrors = Partial<Record<'name' | 'kcal' | 'proteinG' | 'carbsG' | 'fatG' | 'servingAmount' | 'barcode', FieldError>>;
+
+export interface FoodForm {
+  readonly name: string;
+  readonly category: string;
+  readonly basis: 'per100' | 'perServing';
+  readonly state: FoodState;
+  readonly kcal: string;
+  readonly carbsG: string;
+  readonly proteinG: string;
+  readonly fatG: string;
+  readonly nutrients: Readonly<Record<string, string>>;
+  readonly barcode: string;
+  readonly servingAmount: string;
+  readonly servingName: string;
+}
+
+export const emptyForm = (barcode = ''): FoodForm => ({
+  name: '',
+  category: '',
+  basis: 'per100',
+  state: 'solid',
+  kcal: '',
+  carbsG: '',
+  proteinG: '',
+  fatG: '',
+  nutrients: {},
+  barcode,
+  servingAmount: '',
+  servingName: '',
+});
+
+/** "4,2" and "4.2" are both 4.2; blank is undefined; anything else is NaN. */
+export const parseDecimal = (text: string): number | undefined => {
+  const t = text.trim().replace(',', '.');
+  if (t === '') return undefined;
+  return /^\d+(\.\d+)?$/.test(t) ? Number(t) : Number.NaN;
+};
+
+/** Validates the form (RF-ALI-ALIMENTO-005 C02/C03, -016) and builds the CMD-CreateFood body when valid. */
+export function validateFoodForm(form: FoodForm): { errors: FormErrors; input?: FoodInput } {
+  const errors: FormErrors = {};
+  const name = form.name.trim().replace(/\s+/g, ' ');
+  if (name.length === 0 || name.length > 80) errors.name = 'name';
+  const macro = (key: 'carbsG' | 'proteinG' | 'fatG') => {
+    const v = parseDecimal(form[key]);
+    if (v === undefined || Number.isNaN(v)) errors[key] = 'required';
+    return v ?? 0;
+  };
+  const carbsG = macro('carbsG');
+  const proteinG = macro('proteinG');
+  const fatG = macro('fatG');
+  const kcalTyped = parseDecimal(form.kcal);
+  if (kcalTyped !== undefined && Number.isNaN(kcalTyped)) errors.kcal = 'required';
+  let serving: number | undefined;
+  if (form.basis === 'perServing') {
+    serving = parseDecimal(form.servingAmount);
+    if (serving === undefined || Number.isNaN(serving) || serving <= 0) errors.servingAmount = 'positive';
+  }
+  const amount = form.basis === 'perServing' ? (serving ?? 0) : 100;
+  if (!errors.carbsG && !errors.proteinG && !errors.fatG && amount > 0 && ((carbsG + proteinG + fatG) * 100) / amount > 100.05) {
+    errors.fatG = 'macrosOver100';
+  }
+  const barcode = form.barcode.trim();
+  if (barcode && !/^[0-9]{8,14}$/.test(barcode)) errors.barcode = 'barcode';
+  if (Object.keys(errors).length > 0) return { errors };
+  const values: Macros = { kcal: kcalTyped ?? kcalFromMacros({ carbsG, proteinG, fatG }), proteinG: round1(proteinG), carbsG: round1(carbsG), fatG: round1(fatG) };
+  const nutrients: Record<string, number> = {};
+  for (const [id, text] of Object.entries(form.nutrients)) {
+    const v = parseDecimal(text);
+    if (v !== undefined && !Number.isNaN(v)) nutrients[id] = round2(v);
+  }
+  const servingName = form.servingName.trim();
+  return {
+    errors,
+    input: {
+      name,
+      state: form.state,
+      ...(form.category ? { category: form.category } : {}),
+      ...(barcode ? { barcode } : {}),
+      basis: form.basis === 'perServing' ? { kind: 'perServing', servingAmount: round2(serving!) } : { kind: 'per100' },
+      values,
+      ...(Object.keys(nutrients).length > 0 ? { nutrients } : {}),
+      ...(form.basis === 'perServing' ? { measures: [{ kind: 'serving' as const, ...(servingName ? { name: servingName } : {}), baseAmount: round2(serving!) }] } : {}),
+    },
+  };
+}
+
+/** Form filled from a family food (edit, RF-ALI-ALIMENTO-006): always per 100. */
+export const formFromFood = (food: FoodDetail): FoodForm => {
+  const text = (n: number) => String(n).replace('.', ',');
+  return {
+    ...emptyForm(food.barcode ?? ''),
+    name: food.name,
+    category: food.category ?? '',
+    state: food.state,
+    kcal: text(food.per100.kcal),
+    carbsG: text(food.per100.carbsG),
+    proteinG: text(food.per100.proteinG),
+    fatG: text(food.per100.fatG),
+    nutrients: Object.fromEntries(Object.entries(food.nutrientsPer100 ?? {}).map(([k, v]) => [k, text(v)])),
+  };
+};
