@@ -55,6 +55,8 @@ export const createServiceApp = (options: ServiceAppOptions): FastifyInstance =>
         removeAdditional: false,
         coerceTypes: 'array',
         useDefaults: true,
+        // Contratos usam multipleOf 0.1/0.01 (gramas, mL): sem precisão, 0.3 não passa em multipleOf 0.1 (ponto flutuante).
+        multipleOfPrecision: 6,
         // Extensões dos contratos (ADR-0018) que o Ajv em modo estrito não conhece.
         keywords: ['x-assistant'],
       },

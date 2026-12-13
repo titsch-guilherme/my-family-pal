@@ -470,5 +470,42 @@
   "estados_sem_captura": [],
   "excecoes_aderencia": [],
   "telas_por_plataforma": [],
-  "adiamentos": []
+  "adiamentos": [
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "telas": [
+        "MetaNutricional"
+      ],
+      "verificacoes": [
+        "visual",
+        "design",
+        "criterios",
+        "registro",
+        "execucao",
+        "status_teste",
+        "specs"
+      ],
+      "decisao": "DEC-070",
+      "gatilho": "servico-saude publica peso e objetivo de peso na main",
+      "motivo": "A meta sugerida lê o último peso e o objetivo do módulo Saúde (RN-ALI-MACRO-014), que ainda não tem serviço."
+    },
+    {
+      "rf": "RF-ALI-MACRO-012",
+      "telas": [
+        "MetaNutricional"
+      ],
+      "verificacoes": [
+        "visual",
+        "design",
+        "criterios",
+        "registro",
+        "execucao",
+        "status_teste",
+        "specs"
+      ],
+      "decisao": "DEC-070",
+      "gatilho": "servico-saude publica peso e objetivo de peso na main",
+      "motivo": "O aviso de meta sugerida antiga só existe com a meta sugerida (RF-ALI-MACRO-010)."
+    }
+  ]
 }

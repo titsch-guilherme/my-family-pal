@@ -1,0 +1,186 @@
+// Commands of the family food catalog (capability catalogo-de-alimentos; contracts CMD-CreateFood, -UpdateFood,
+// -DeleteFood, -AddFoodToFamilyCatalog, -AddFoodMeasure, -SetFoodAllergens).
+
+import type { CommandOutput } from '@mfp/service-kit';
+import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
+import { event } from '../domain/events.ts';
+import {
+  addMeasure,
+  copyBaseFood,
+  newFamilyFood,
+  setAllergens,
+  updateFamilyFood,
+  type BaseFood,
+  type FamilyFood,
+  type FoodChanges,
+  type FoodState,
+  type Macros,
+  type MeasureInput,
+} from '../domain/food.ts';
+import type { BaseCatalog, StoredRecord } from '../ports/write-store.ts';
+import { assertAdult, run, type CommandEnvelope, type RunDeps } from './run.ts';
+
+export interface FoodDeps extends RunDeps {
+  readonly baseCatalog: BaseCatalog<BaseFood>;
+}
+
+export interface CreateFoodBody {
+  readonly familyId: string;
+  readonly name: string;
+  readonly brand?: string;
+  readonly barcode?: string;
+  readonly state: FoodState;
+  readonly category?: string;
+  readonly basis: { readonly kind: 'per100' | 'perServing'; readonly servingAmount?: number };
+  readonly values: Macros;
+  readonly nutrients?: Record<string, number>;
+  readonly measures?: MeasureInput[];
+  readonly allergens?: string[];
+  readonly notForDiets?: string[];
+}
+
+export interface AddFoodToFamilyCatalogBody {
+  readonly familyId: string;
+  readonly baseFoodId: string;
+  readonly defaultMeasure?: MeasureInput;
+}
+
+export interface UpdateFoodBody extends FoodChanges {
+  readonly familyId: string;
+  readonly foodId: string;
+}
+
+export interface FoodRef {
+  readonly familyId: string;
+  readonly foodId: string;
+}
+
+export interface AddFoodMeasureBody extends FoodRef {
+  readonly measure: MeasureInput;
+}
+
+export interface SetFoodAllergensBody extends FoodRef {
+  readonly allergens: string[];
+  readonly notForDiets?: string[];
+}
+
+const put = (food: FamilyFood, expectedVersion: number) => ({
+  record: { familyId: food.familyId, kind: 'food' as const, id: food.foodId, version: food.version, data: food },
+  expectedVersion,
+});
+
+const listFoods = async (deps: FoodDeps, familyId: string) =>
+  (await deps.store.list<FamilyFood>(familyId, 'food')).map((r) => r.data);
+
+const loadFood = async (deps: FoodDeps, ref: FoodRef): Promise<StoredRecord<FamilyFood>> => {
+  const found = await deps.store.get<FamilyFood>(ref.familyId, 'food', ref.foodId);
+  if (!found) throw new NotFoundError('Food not found in the family catalog.', 'food-not-found');
+  return found;
+};
+
+/** RN-ALI-ALIMENTO-006: a barcode is unique in each family's catalog. */
+const assertBarcodeFree = (foods: ReadonlyArray<FamilyFood>, barcode: string | null, except?: string) => {
+  if (barcode && foods.some((f) => f.barcode === barcode && f.foodId !== except)) {
+    throw new ConflictError('This barcode is already in the family catalog.', 'barcode-in-family');
+  }
+};
+
+const changed = (deps: FoodDeps, food: FamilyFood, type: 'FoodUpdated' | 'FoodCreated', extra: Record<string, unknown> = {}) =>
+  event(type, {
+    eventId: deps.ids.next(),
+    kind: 'food',
+    aggregateId: food.foodId,
+    familyId: food.familyId,
+    now: deps.clock.now(),
+    data: { foodId: food.foodId, ...extra },
+  });
+
+export function foodCommands(deps: FoodDeps) {
+  const nextId = () => deps.ids.next();
+  return {
+    /** CMD-CreateFood. */
+    createFood: (env: CommandEnvelope, body: CreateFoodBody): Promise<CommandOutput> => {
+      assertAdult(env.actor, body.familyId);
+      return run(deps, env, async () => {
+        const food = newFamilyFood({ ...body, foodId: nextId(), createdBy: env.actor.userId, now: deps.clock.now(), nextId });
+        assertBarcodeFree(await listFoods(deps, body.familyId), food.barcode);
+        return {
+          puts: [put(food, 0)],
+          events: [changed(deps, food, 'FoodCreated', { fromBaseFoodId: null })],
+          aggregateId: food.foodId,
+          result: { foodId: food.foodId },
+        };
+      });
+    },
+
+    /** CMD-AddFoodToFamilyCatalog (RN-ALI-ALIMENTO-003: one copy per base item and family). */
+    addFoodToFamilyCatalog: (env: CommandEnvelope, body: AddFoodToFamilyCatalogBody): Promise<CommandOutput> => {
+      assertAdult(env.actor, body.familyId);
+      return run(deps, env, async () => {
+        const base = await deps.baseCatalog.get(body.baseFoodId);
+        if (!base) throw new NotFoundError('Base food not found.', 'base-food-not-found');
+        const foods = await listFoods(deps, body.familyId);
+        const existing = foods.find((f) => f.fromBaseFoodId === base.foodId);
+        if (existing) throw new ConflictError('This base food is already in the family catalog.', 'already-in-family');
+        const food = copyBaseFood({ base, foodId: nextId(), familyId: body.familyId, defaultMeasure: body.defaultMeasure, createdBy: env.actor.userId, now: deps.clock.now(), nextId });
+        assertBarcodeFree(foods, food.barcode);
+        return {
+          puts: [put(food, 0)],
+          events: [changed(deps, food, 'FoodCreated', { fromBaseFoodId: base.foodId })],
+          aggregateId: food.foodId,
+          result: { foodId: food.foodId },
+        };
+      });
+    },
+
+    /** CMD-UpdateFood (never the base catalog: only records of the family exist in the write model). */
+    updateFood: (env: CommandEnvelope, body: UpdateFoodBody): Promise<CommandOutput> => {
+      assertAdult(env.actor, body.familyId);
+      return run(deps, env, async () => {
+        const found = await loadFood(deps, body);
+        const food = updateFamilyFood(found.data, body, deps.clock.now(), nextId);
+        return { puts: [put(food, found.version)], events: [changed(deps, food, 'FoodUpdated')], aggregateId: food.foodId };
+      });
+    },
+
+    /**
+     * CMD-DeleteFood. Diary entries and menus keep their frozen values (ADR-0047). RN-ALI-ALIMENTO-010 (a food
+     * used by a recipe cannot be deleted) is checked here once recipes exist in the write model.
+     */
+    deleteFood: (env: CommandEnvelope, body: FoodRef): Promise<CommandOutput> => {
+      assertAdult(env.actor, body.familyId);
+      return run(deps, env, async () => {
+        const found = await loadFood(deps, body);
+        return {
+          deletes: [{ familyId: body.familyId, kind: 'food', id: body.foodId, expectedVersion: found.version }],
+          events: [
+            event('FoodDeleted', { eventId: nextId(), kind: 'food', aggregateId: body.foodId, familyId: body.familyId, now: deps.clock.now(), data: { foodId: body.foodId } }),
+          ],
+          aggregateId: body.foodId,
+        };
+      });
+    },
+
+    /** CMD-AddFoodMeasure. */
+    addFoodMeasure: (env: CommandEnvelope, body: AddFoodMeasureBody): Promise<CommandOutput> => {
+      assertAdult(env.actor, body.familyId);
+      return run(deps, env, async () => {
+        const found = await loadFood(deps, body);
+        const food = addMeasure(found.data, body.measure, deps.clock.now(), nextId);
+        return { puts: [put(food, found.version)], events: [changed(deps, food, 'FoodUpdated')], aggregateId: food.foodId };
+      });
+    },
+
+    /** CMD-SetFoodAllergens. */
+    setFoodAllergens: (env: CommandEnvelope, body: SetFoodAllergensBody): Promise<CommandOutput> => {
+      assertAdult(env.actor, body.familyId);
+      return run(deps, env, async () => {
+        const found = await loadFood(deps, body);
+        const food = setAllergens(found.data, body.allergens, body.notForDiets, deps.clock.now());
+        return { puts: [put(food, found.version)], events: [changed(deps, food, 'FoodUpdated')], aggregateId: food.foodId };
+      });
+    },
+  };
+}
+
+export type FoodCommands = ReturnType<typeof foodCommands>;
