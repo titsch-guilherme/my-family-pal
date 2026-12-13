@@ -129,6 +129,8 @@ internal fun FamilyFrame(
     side: (@Composable ColumnScope.() -> Unit)? = null,
     /** Data and connection (RF-APP-DADOS-001 to -003): pull to refresh, subtle indicator and offline notice. */
     data: FamilyDataUi? = null,
+    /** Space under the snackbar: 24 on the screens without the tab bar (proto-snackbar--no-tabbar). */
+    snackbarBottom: Dp = 0.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val navigator = LocalMfpNavigator.current
@@ -146,7 +148,7 @@ internal fun FamilyFrame(
             )
         },
         bottomBar = { dock?.invoke() },
-        snackbarHost = { MfpSnackbarHost(snackbar) },
+        snackbarHost = { MfpSnackbarHost(snackbar, Modifier.padding(bottom = snackbarBottom)) },
     ) { padding ->
         DataFrame(data, Modifier.fillMaxSize().padding(padding)) {
         BoxWithConstraints(Modifier.fillMaxSize()) {

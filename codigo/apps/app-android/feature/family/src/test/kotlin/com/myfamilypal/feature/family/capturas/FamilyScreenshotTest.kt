@@ -173,7 +173,7 @@ class FamilyScreenshotTest(private val v: Variante) {
         }
         private fun adicionar(w: World): @Composable () -> Unit = { AddMemberRoute(AddMemberViewModel(w.useCases, testConfig)) }
         /** "Sobre o app" (SobreApp): the prototype's version and the sample license list (the build's one in the app). */
-        private val sobreConfig = AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "1.0.0", debug = true, buildNumber = "1")
+        private val sobreConfig = AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "1.0.0", debug = true, buildNumber = "42")
         private fun sobre(tela: @Composable (AboutViewModel) -> Unit): (World) -> @Composable () -> Unit = { w ->
             val vm = AboutViewModel(w.useCases, w.data, { ABOUT_SAMPLE }, sobreConfig)
             val composable: @Composable () -> Unit = { tela(vm) }
@@ -217,11 +217,13 @@ class FamilyScreenshotTest(private val v: Variante) {
             Caso(listOf("RF-IDF-AUTH-010"), "excluir-conta", membro("m-guilherme"), toque("Excluir conta"), detalhe = true),
             Caso(listOf("RF-IDF-AUTH-008"), "sair-conta", membro("m-guilherme"), toque("Sair da conta"), detalhe = true),
             // Sobre o app (SobreApp): telas internas de Família, sem TabBar no compact (RF-APP-NAV-005, DEC-215).
-            Caso(listOf("RF-IDF-SOBRE-001", "RF-IDF-SOBRE-002", "RF-IDF-SOBRE-003"), "sobre-inicio", sobre { AboutRoute(it) }, detalhe = true),
-            Caso(listOf("RF-IDF-SOBRE-006"), "sobre-faq", sobre { AboutFaqRoute(it) }, detalhe = true),
-            Caso(listOf("RF-IDF-SOBRE-006"), "sobre-faq-aberta", sobre { AboutFaqRoute(it) }, toque("De onde vêm os dados nutricionais?"), detalhe = true),
-            Caso(listOf("RF-IDF-SOBRE-004", "RF-IDF-SOBRE-005"), "sobre-licencas", sobre { AboutLicensesRoute(it) }, detalhe = true),
-            Caso(listOf("RF-IDF-SOBRE-004"), "sobre-licenca-detalhe", sobre { AboutLicenseRoute("Lucide@0.468.0", it) }, detalhe = true),
+            // Compact and medium: the SobreApp prototype draws only the full screen; from 840 dp About is the
+            // list-detail detail, proven by AboutTest (DEC-213).
+            Caso(listOf("RF-IDF-SOBRE-001", "RF-IDF-SOBRE-002", "RF-IDF-SOBRE-003"), "sobre-inicio", sobre { AboutRoute(it) }, detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-SOBRE-006"), "sobre-faq", sobre { AboutFaqRoute(it) }, detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-SOBRE-006"), "sobre-faq-aberta", sobre { AboutFaqRoute(it) }, toque("De onde vêm os dados nutricionais?"), detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-SOBRE-004", "RF-IDF-SOBRE-005"), "sobre-licencas", sobre { AboutLicensesRoute(it) }, detalhe = true, tamanhos = semListaDetalhe),
+            Caso(listOf("RF-IDF-SOBRE-004"), "sobre-licenca-detalhe", sobre { AboutLicenseRoute("Lucide@0.468.0", it) }, detalhe = true, tamanhos = semListaDetalhe),
             Caso(listOf("RF-IDF-SOBRE-003", "RF-IDF-SOBRE-005"), "sobre-sem-conexao", sobre { AboutRoute(it) }, toque("Termos de Uso"), detalhe = true,
                 preparar = { it.connectivity.set(false) }, tamanhos = semListaDetalhe),
             // Persona "nova": Guilherme ainda sem família; o nome sugerido vem do primeiro nome.

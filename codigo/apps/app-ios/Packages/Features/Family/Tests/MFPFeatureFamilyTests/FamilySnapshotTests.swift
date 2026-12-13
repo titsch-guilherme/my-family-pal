@@ -125,7 +125,7 @@ import MFPFeatureFamilyFakes
 
     /// Prototype's version and the sample license list (the app reads the build's one).
     private func sobreModel(_ a: AboutWorld) async -> AboutModel {
-        let model = a.model(version: AppVersion(version: "1.0.0", build: "1"))
+        let model = a.model(version: AppVersion(version: "1.0.0", build: "42"))
         await model.load()
         return model
     }

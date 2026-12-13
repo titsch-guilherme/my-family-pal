@@ -1,0 +1,81 @@
+---
+id: VAL-RF-IDF-SOBRE-004
+status: rascunho
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario]
+afeta: []
+rf: RF-IDF-SOBRE-004
+status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-13
+---
+
+# Validação — RF-IDF-SOBRE-004 Licenças de código aberto
+
+Requisito: [RF-IDF-SOBRE-004](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario/README.md#rf-idf-sobre-004--licenças-de-código-aberto) · capacidade `sobre-o-app` · matriz: [RF-IDF-SOBRE-004](../../../rastreabilidade/README.md).
+Formato e regras: [`06-qualidade/validacoes`](../../README.md).
+
+## 0. Base validada
+
+Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que esta validação cobre e a execução que o validou. `—` = ainda não validado. Se um artefato muda, o registro fica **a revalidar** (ver [Revisitar após mudança](../../README.md#revisitar-a-validação-quando-algo-muda)).
+
+| Tipo | Artefato | Hash | Validado por |
+|---|---|---|---|
+| RF | `RF-IDF-SOBRE-004` | `eee1274f3c45793a` | — |
+| Cenário | `Lista de bibliotecas` | `f9b23921fec9717a` | — |
+| Cenário | `Fontes e ícones empacotados` | `b9043944c0696bcb` | — |
+| Cenário | `Texto completo da licença` | `413ab088109ca280` | — |
+| Cenário | `Lista fiel ao que foi instalado` | `7971e9a2b4734fba` | — |
+| Cenário | `Sem conexão` | `aa1ea8c9a407b826` | — |
+| RN | `RN-IDF-SOBRE-005` | `9433a838f51bb0df` | — |
+| RN | `RN-IDF-SOBRE-008` | `6b02687032a6f7a8` | — |
+| Tela | `identidade-e-familia/SobreApp` | `e9acc76ec75f5890` | — |
+| Componente | `Accordion` | `ceea928c8d42482f` | — |
+| Componente | `Button` | `14619664fcc3d575` | — |
+| Componente | `Card` | `b02205848c0fef54` | — |
+| Componente | `IconButton` | `9f61e15a74322502` | — |
+| Componente | `ListItem` | `e28783b7588ad6d2` | — |
+| Componente | `NavigationRail` | `4feab1921408b8f9` | — |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | — |
+| Componente | `TabBar` | `09a5d97222cbf08e` | — |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+
+## 1. Critérios de aceite → testes
+
+Um critério por cenário Gherkin da história, com o título exato. `Teste` = caminho em `codigo/` (o teste cita o `RF-IDF-SOBRE-004` no nome ou na anotação) ou `N/A — motivo`. `Execução` e `Resultado` = a execução mais recente que cobre o critério.
+
+| Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
+|---|---|---|---|---|---|---|
+| C01 Lista de bibliotecas |  |  |  |  |  |  |
+| C02 Fontes e ícones empacotados |  |  |  |  |  |  |
+| C03 Texto completo da licença |  |  |  |  |  |  |
+| C04 Lista fiel ao que foi instalado |  |  |  |  |  |  |
+| C05 Sem conexão |  |  |  |  |  |  |
+
+## 2. Execuções
+
+`Onde`: `CI <workflow>`, `Local <dispositivo/perfil>`, `dev` ou `prod`. `Registro e evidência`: link do run da CI ou do PR com os anexos (ADR-0036 §7). Execuções antigas ficam; a nova entra embaixo.
+
+| Execução | Data | SHA | Onde | Resultado | Registro e evidência |
+|---|---|---|---|---|---|
+
+## 3. RNF verificados junto
+
+| RNF | Como foi verificado | Execução | Resultado |
+|---|---|---|---|
+
+## 4. Revalidações
+
+Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação inicial).
+
+| Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
+|---|---|---|---|---|---|
+
+## 5. Critérios retirados
+
+Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a última prova.
+
+| Critério retirado | Retirado em | Rodada | Última execução | Resultado |
+|---|---|---|---|---|
+
+## 6. Desvios e observações
+
+Nenhum.

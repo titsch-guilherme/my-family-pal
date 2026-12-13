@@ -2805,6 +2805,562 @@
       "origem": "roborazzi"
     },
     {
+      "arquivo": "and-sobre-faq-aberta-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "faqAberta",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
+      "roteiro": "sobre-faq-aberta",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-faq-aberta-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "faqAberta",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
+      "roteiro": "sobre-faq-aberta",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-faq-aberta-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "faqAberta",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
+      "roteiro": "sobre-faq-aberta",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-faq-aberta-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "faqAberta",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
+      "roteiro": "sobre-faq-aberta",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-faq-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "faq",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C01",
+        "RF-IDF-SOBRE-006:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
+      "roteiro": "sobre-faq",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-faq-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "faq",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C01",
+        "RF-IDF-SOBRE-006:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
+      "roteiro": "sobre-faq",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-faq-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "faq",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C01",
+        "RF-IDF-SOBRE-006:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
+      "roteiro": "sobre-faq",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-faq-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "faq",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C01",
+        "RF-IDF-SOBRE-006:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
+      "roteiro": "sobre-faq",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-inicio-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IDF-SOBRE-001",
+        "RF-IDF-SOBRE-002",
+        "RF-IDF-SOBRE-003"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-001:C02",
+        "RF-IDF-SOBRE-002:C01",
+        "RF-IDF-SOBRE-002:C03",
+        "RF-IDF-SOBRE-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
+      "roteiro": "sobre-inicio",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-inicio-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IDF-SOBRE-001",
+        "RF-IDF-SOBRE-002",
+        "RF-IDF-SOBRE-003"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-001:C02",
+        "RF-IDF-SOBRE-002:C01",
+        "RF-IDF-SOBRE-002:C03",
+        "RF-IDF-SOBRE-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
+      "roteiro": "sobre-inicio",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-inicio-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IDF-SOBRE-001",
+        "RF-IDF-SOBRE-002",
+        "RF-IDF-SOBRE-003"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-001:C02",
+        "RF-IDF-SOBRE-002:C01",
+        "RF-IDF-SOBRE-002:C03",
+        "RF-IDF-SOBRE-003:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
+      "roteiro": "sobre-inicio",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-inicio-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IDF-SOBRE-001",
+        "RF-IDF-SOBRE-002",
+        "RF-IDF-SOBRE-003"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-001:C02",
+        "RF-IDF-SOBRE-002:C01",
+        "RF-IDF-SOBRE-002:C03",
+        "RF-IDF-SOBRE-003:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
+      "roteiro": "sobre-inicio",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-licenca-detalhe-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "licencaDetalhe",
+      "rfs": [
+        "RF-IDF-SOBRE-004"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Texto completo da licença do Lucide (ISC)",
+      "roteiro": "sobre-licenca-detalhe",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-licenca-detalhe-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "licencaDetalhe",
+      "rfs": [
+        "RF-IDF-SOBRE-004"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Texto completo da licença do Lucide (ISC)",
+      "roteiro": "sobre-licenca-detalhe",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-licenca-detalhe-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "licencaDetalhe",
+      "rfs": [
+        "RF-IDF-SOBRE-004"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Texto completo da licença do Lucide (ISC)",
+      "roteiro": "sobre-licenca-detalhe",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-licenca-detalhe-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "licencaDetalhe",
+      "rfs": [
+        "RF-IDF-SOBRE-004"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Texto completo da licença do Lucide (ISC)",
+      "roteiro": "sobre-licenca-detalhe",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-licencas-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "licencas",
+      "rfs": [
+        "RF-IDF-SOBRE-004",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C01",
+        "RF-IDF-SOBRE-004:C02",
+        "RF-IDF-SOBRE-005:C01",
+        "RF-IDF-SOBRE-005:C02",
+        "RF-IDF-SOBRE-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
+      "roteiro": "sobre-licencas",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-licencas-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "licencas",
+      "rfs": [
+        "RF-IDF-SOBRE-004",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C01",
+        "RF-IDF-SOBRE-004:C02",
+        "RF-IDF-SOBRE-005:C01",
+        "RF-IDF-SOBRE-005:C02",
+        "RF-IDF-SOBRE-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
+      "roteiro": "sobre-licencas",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-licencas-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "licencas",
+      "rfs": [
+        "RF-IDF-SOBRE-004",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C01",
+        "RF-IDF-SOBRE-004:C02",
+        "RF-IDF-SOBRE-005:C01",
+        "RF-IDF-SOBRE-005:C02",
+        "RF-IDF-SOBRE-005:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
+      "roteiro": "sobre-licencas",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-licencas-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "licencas",
+      "rfs": [
+        "RF-IDF-SOBRE-004",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C01",
+        "RF-IDF-SOBRE-004:C02",
+        "RF-IDF-SOBRE-005:C01",
+        "RF-IDF-SOBRE-005:C02",
+        "RF-IDF-SOBRE-005:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
+      "roteiro": "sobre-licencas",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-sem-conexao-compact-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-IDF-SOBRE-003",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-003:C05",
+        "RF-IDF-SOBRE-005:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "escuro",
+      "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
+      "roteiro": "sobre-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-sem-conexao-compact-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-IDF-SOBRE-003",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-003:C05",
+        "RF-IDF-SOBRE-005:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
+      "roteiro": "sobre-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-sem-conexao-medium-escuro-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-IDF-SOBRE-003",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-003:C05",
+        "RF-IDF-SOBRE-005:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "escuro",
+      "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
+      "roteiro": "sobre-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
+      "arquivo": "and-sobre-sem-conexao-medium-nativo.png",
+      "tipo": "imagem",
+      "plataforma": "and",
+      "tela": "SobreApp",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-IDF-SOBRE-003",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-003:C05",
+        "RF-IDF-SOBRE-005:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
+      "roteiro": "sobre-sem-conexao",
+      "dados": "app com adaptadores simulados",
+      "sha": "f68d3782",
+      "capturado_em": "2026-12-13T16:17:09",
+      "origem": "roborazzi"
+    },
+    {
       "arquivo": "and-termos-compact-escuro-nativo.png",
       "tipo": "imagem",
       "plataforma": "and",
@@ -7598,5 +8154,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-13T15:07:05"
+  "atualizado": "2026-12-13T16:17:09"
 }

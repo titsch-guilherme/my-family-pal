@@ -67,15 +67,17 @@ private class RecordingNavigator : MfpNavigator {
 }
 
 private const val LUCIDE_TEXT =
-    "ISC License\n\nCopyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022."
+    "ISC License\n\nCopyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.\n\nPermission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE."
 
 /** Sample list of a build: the same names as the prototype's (SobreApp), already merged. */
 internal val ABOUT_SAMPLE = AboutRules.merge(
     listOf(
         LicenseEntry("Lucide", "0.468.0", "ISC", LUCIDE_TEXT, "https://lucide.dev"),
-        LicenseEntry("Ktor", "3.6.2", "Apache-2.0", "Apache License\nVersion 2.0"),
+        LicenseEntry("Ktor", "3.3.0", "Apache-2.0", "Apache License\nVersion 2.0"),
         LicenseEntry("DM Sans", "4.004", "OFL-1.1", "Copyright 2014 The DM Sans Project Authors"),
         LicenseEntry("AndroidX Compose", "1.10.0", "Apache-2.0", "Apache License\nVersion 2.0"),
+        LicenseEntry("Kotlin Coroutines", "1.10.2", "Apache-2.0", "Apache License\nVersion 2.0"),
+        LicenseEntry("Hilt", "2.57", "Apache-2.0", "Apache License\nVersion 2.0"),
         LicenseEntry("Fraunces", "1.000", "OFL-1.1", "Copyright 2018 The Fraunces Project Authors"),
     ),
 )
@@ -277,7 +279,7 @@ class AboutTest {
         exists("BIBLIOTECAS DE CÓDIGO ABERTO")
         exists("Componentes de terceiros incluídos nesta versão do app, com a licença de cada um.")
         exists("1.10.0 · Apache-2.0")
-        val names = listOf("AndroidX Compose", "DM Sans", "Fraunces", "Ktor", "Lucide")
+        val names = listOf("AndroidX Compose", "DM Sans", "Fraunces", "Hilt", "Kotlin Coroutines", "Ktor", "Lucide")
         val tops = names.map { compose.onNodeWithText(it).performScrollTo().fetchSemanticsNode().boundsInRoot.top + 0f }
         assertEquals(names, ABOUT_SAMPLE.map { it.name })
         assertTrue(tops.isNotEmpty())

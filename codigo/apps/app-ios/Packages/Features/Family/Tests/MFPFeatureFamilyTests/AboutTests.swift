@@ -12,14 +12,16 @@ import MFPFeatureFamilyFakes
 // accepted terms, links, connection) and the license list, with Guilherme's seed family in the in-memory service.
 // What the screens draw (item order, list-detail, the Accordion) is in the captures of FamilySnapshotTests.
 
-private let lucideText = "ISC License\n\nCopyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022."
+private let lucideText = "ISC License\n\nCopyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.\n\nPermission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE."
 
-/// Same entries as the prototype (SobreApp) and the Android and web tests.
+/// Same entries as the prototype (SobreApp draws the Android example; the iOS app lists its own SwiftPM packages).
 let sampleLicenses: [LicenseEntry] = [
     LicenseEntry(name: "Lucide", version: "0.468.0", spdx: "ISC", text: lucideText, website: "https://lucide.dev"),
-    LicenseEntry(name: "SwiftProtobuf", version: "1.30.0", spdx: "Apache-2.0", text: "Apache License\nVersion 2.0"),
+    LicenseEntry(name: "Ktor", version: "3.3.0", spdx: "Apache-2.0", text: "Apache License\nVersion 2.0"),
     LicenseEntry(name: "DM Sans", version: "4.004", spdx: "OFL-1.1", text: "Copyright 2014 The DM Sans Project Authors"),
-    LicenseEntry(name: "Firebase", version: "13.3.0", spdx: "Apache-2.0", text: "Apache License\nVersion 2.0"),
+    LicenseEntry(name: "AndroidX Compose", version: "1.10.0", spdx: "Apache-2.0", text: "Apache License\nVersion 2.0"),
+    LicenseEntry(name: "Hilt", version: "2.57", spdx: "Apache-2.0", text: "Apache License\nVersion 2.0"),
+    LicenseEntry(name: "Kotlin Coroutines", version: "1.10.2", spdx: "Apache-2.0", text: "Apache License\nVersion 2.0"),
     LicenseEntry(name: "Fraunces", version: "1.000", spdx: "OFL-1.1", text: "Copyright 2018 The Fraunces Project Authors"),
 ]
 
@@ -204,8 +206,8 @@ struct AboutWorld {
         let model = AboutWorld().model()
         await model.loadLicenses()
         let list = try #require(model.licenses.value)
-        #expect(list.map(\.name) == ["DM Sans", "Firebase", "Fraunces", "Lucide", "SwiftProtobuf"])
-        #expect(T.aboutLibraryMeta(list[1].version, list[1].spdx) == "13.3.0 · Apache-2.0")
+        #expect(list.map(\.name) == ["AndroidX Compose", "DM Sans", "Fraunces", "Hilt", "Kotlin Coroutines", "Ktor", "Lucide"])
+        #expect(T.aboutLibraryMeta(list[0].version, list[0].spdx) == "1.10.0 · Apache-2.0")
     }
 
     @Test("[RF-IDF-SOBRE-004] C02 Fontes e ícones empacotados: DM Sans and Fraunces (OFL-1.1) and Lucide (ISC)")

@@ -1,5 +1,8 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import androidx.compose.ui.layout.layout
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.runtime.CompositionLocalProvider
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -32,7 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.config.LegalPage
 import com.myfamilypal.core.designsystem.components.MfpAccordion
 import com.myfamilypal.core.designsystem.components.MfpAccordionItem
-import com.myfamilypal.core.designsystem.components.MfpBrandTile
+import com.myfamilypal.core.designsystem.components.MfpBrandSymbol
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonSize
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
@@ -112,6 +115,7 @@ private fun AboutFrame(vm: AboutViewModel, title: String, snackbar: SnackbarHost
         back = true,
         gap = 20.dp,
         maxWidth = 560.dp,
+        snackbarBottom = 24.dp,
         side = if (wide) ({ FamilyListPane(family!!, selected = null, aboutSelected = true) }) else null,
         content = content,
     )
@@ -139,7 +143,7 @@ fun AboutRoute(vm: AboutViewModel = hiltViewModel()) {
     val opensInBrowser = stringResource(R.string.about_opens_in_browser)
     AboutFrame(vm, stringResource(R.string.about_title), snackbar) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            MfpBrandTile(size = 48.dp)
+            MfpBrandSymbol(size = 48.dp)
             Column {
                 Text(stringResource(R.string.brand), style = MaterialTheme.typography.titleMedium)
                 Text(
@@ -267,9 +271,21 @@ fun AboutLicensesRoute(vm: AboutViewModel = hiltViewModel()) {
                     MfpCard(Modifier.fillMaxWidth()) {
                         Text(stringResource(name), style = MaterialTheme.typography.titleMedium)
                         Text(stringResource(body), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium, color = MfpTheme.colors.textSecondary)
-                        Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            MfpButton(stringResource(R.string.about_source_link), onClick = { open(source.source) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
-                            MfpButton(stringResource(R.string.about_license_link), onClick = { open(source.license) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                        // The Small button already keeps a 48 dp touch target around its 40 dp pill; without this the
+                        // Material minimum adds another 8 dp and the card grows past the prototype's (.sobre-links).
+                        CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
+                            // The 4 dp of touch area under the pill overlaps the card padding, as the ::before of
+                            // mfp-button--sm does: the card ends 16 dp under the pill.
+                            Row(
+                                Modifier.layout { m, c ->
+                                    val p = m.measure(c)
+                                    layout(p.width, p.height - 4.dp.roundToPx()) { p.place(0, 0) }
+                                },
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                MfpButton(stringResource(R.string.about_source_link), onClick = { open(source.source) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                                MfpButton(stringResource(R.string.about_license_link), onClick = { open(source.license) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
+                            }
                         }
                     }
                 }
