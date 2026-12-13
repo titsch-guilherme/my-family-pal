@@ -3,7 +3,7 @@
   "titulo": "02-alimentacao",
   "sigla": "ALI",
   "data": "2026-12-12",
-  "gerado_em": "2026-12-12T21:23:04",
+  "gerado_em": "2026-12-12T21:37:09",
   "total_rf": 71,
   "prontos": 71,
   "percentual": 100.0,
@@ -8675,12 +8675,11 @@
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0,
-      "invalidado": 1
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 36,
@@ -8797,15 +8796,6 @@
   "avisos": [],
   "revisao_adiada": false,
   "alterados_desde_decisao": [
-    {
-      "chave": "MOD:02-alimentacao",
-      "tipo": "MOD",
-      "id": "MOD-ALI",
-      "titulo": "02-alimentacao",
-      "decisao": "aprovado",
-      "rodada": "2026-12-12-r03",
-      "invalida_aprovacao": true
-    },
     {
       "chave": "PQ:ALI-P-02",
       "tipo": "PQ",
@@ -9122,6 +9112,7 @@
     }
   ],
   "resolvidos": {
+    "MOD:02-alimentacao": "aprovado na rodada 2026-12-12-r05",
     "PQ:ALI-P-01": "decidida (registrada no módulo)",
     "PQ:ALI-P-02": "decidida (registrada no módulo)",
     "PQ:ALI-P-03": "decidida (registrada no módulo)",
