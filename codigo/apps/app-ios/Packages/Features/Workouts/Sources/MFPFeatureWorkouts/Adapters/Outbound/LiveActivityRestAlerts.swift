@@ -60,12 +60,3 @@ public actor LiveActivityRestAlerts: RestAlerts {
         return T.sessionRestDoneNotification(g.setNumber, g.exerciseName)
     }
 }
-
-/// Registra o que seria mostrado (testes e capturas).
-public actor RecordingActivityPresenter: SessionActivityPresenting {
-    public private(set) var shown: [SessionGlance] = []
-    public private(set) var ended = 0
-    public init() {}
-    public func show(_ glance: SessionGlance, sessionId: String) async { shown.append(glance) }
-    public func end() async { ended += 1 }
-}

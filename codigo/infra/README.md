@@ -20,7 +20,7 @@ Pré-requisitos: `aws sso login --profile mfp-dev`; `MFP_AWS_ACCOUNT_DEV` no `.e
 | Deploy de backend | `npx cdk deploy -c env=dev --profile mfp-dev --all` |
 | Deploy com a borda | `npx cdk deploy -c env=dev -c edge=true --profile mfp-dev --all` (exige `dev.my-family-pal.com` delegado: 4 registros NS do host `dev` no GoDaddy, saída `NameServers` de `mfp-dev-dns`) |
 
-Pilhas: `mfp-dev-dns` (zona do subdomínio), `-data` (chave KMS), `-messaging` (barramento e arquivo), `-svc-identidade-familia-data` (tabelas), `-identity` (Cognito, Google, app clients, gatilhos), `-api` (HTTP API + autorizador JWT), `-svc-identidade-familia` (Lambdas, rotas, Pipe do outbox, SQS + DLQ do projetor), `-svc-saude-data` e `-svc-saude` (o mesmo para o `servico-saude`: tabelas com a chave do ambiente, rotas `/api/health/...`, projetor assinando `mfp.health.*` e `mfp.family.*`; tag `sensitive-health`; peças comuns em `lib/services/cqrs-service.ts`), `-svc-lista-de-espera-data` (tabela `-write` e segredo do HMAC da lista de espera) e `-svc-lista-de-espera` (rotas públicas da lista, Pipe do outbox, e-mail de confirmação pelo SES, bounces e reclamações, identidade SES com DKIM; ADR-0037), `-edge` (CloudFront + S3, `config.json`), `-preview` (provisória: Amplify Hosting com os mesmos arquivos e proxy de `/api/*`, enquanto a conta não pode usar CloudFront; remover quando o edge subir). Em dev o `-preview` é implantado à mão, com landing e web-app: `pnpm build` dos apps web e `cdk deploy -c env=dev -c preview=true -c version=<sha> mfp-dev-preview`. Em prod ele faz parte do pipeline (`preview.inPipeline`), serve só a landing no apex e grava os registros do domínio (validação do certificado, `A` alias do apex, `www`) na zona apex da `mfp-shared` pela role `mfp-dns-prod-writer`, num custom resource que espera o domínio ficar `AVAILABLE` (até 2 h); os CNAMEs do DKIM do SES de prod vão pela mesma role. Feitos fora do CDK, de propósito: segredo `mfp/dev/identity/google-client-secret` e parâmetro `/mfp/dev/auth/allowed-emails` (dados pessoais; valor editado à mão).
+Pilhas: `mfp-dev-dns` (zona do subdomínio), `-data` (chave KMS), `-messaging` (barramento e arquivo), `-svc-identidade-familia-data` (tabelas), `-identity` (Cognito, Google, app clients, gatilhos), `-api` (HTTP API + autorizador JWT), `-svc-identidade-familia` (Lambdas, rotas, Pipe do outbox, SQS + DLQ do projetor), `-svc-saude-data` e `-svc-saude` (o mesmo para o `servico-saude`: tabelas com a chave do ambiente, rotas `/api/health/...`, projetor assinando `mfp.health.*` e `mfp.family.*`; tag `sensitive-health`; peças comuns em `lib/services/cqrs-service.ts`), `-svc-lista-de-espera-data` (tabela `-write` e segredo do HMAC da lista de espera) e `-svc-lista-de-espera` (rotas públicas da lista, Pipe do outbox, e-mail de confirmação pelo SES, bounces e reclamações, identidade SES com DKIM; ADR-0037), `-edge` (CloudFront + S3, `config.json`), `-preview` (provisória: Amplify Hosting com os mesmos arquivos e proxy de `/api/*`, enquanto a conta não pode usar CloudFront; remover quando o edge subir). Em dev o `-preview` é implantado pelo deploy-dev a cada merge na main, com a landing e o web-app. Em prod ele faz parte do pipeline (`preview.inPipeline`), serve só a landing no apex e grava os registros do domínio (validação do certificado, `A` alias do apex, `www`) na zona apex da `mfp-shared` pela role `mfp-dns-prod-writer`, num custom resource que espera o domínio ficar `AVAILABLE` (até 2 h); os CNAMEs do DKIM do SES de prod vão pela mesma role. Feitos fora do CDK, de propósito: segredo `mfp/dev/identity/google-client-secret` e parâmetro `/mfp/dev/auth/allowed-emails` (dados pessoais; valor editado à mão).
 
 | Parâmetro | Valor |
 |---|---|
@@ -56,8 +56,8 @@ codigo/infra/
 │                 org/ (estrutura, Identity Center, billing, serviços, guardrails, StackSets, gerenciamento)
 │                 baseline/ (template do StackSet, acesso de CI, eventos de segurança, template do cdk bootstrap)
 │                 platform/ (auditoria na mfp-security, DNS apex na mfp-shared)
-├── aspects/      tags obrigatórias
-├── scripts/      org-import-mapping.ts (mapeamento do cdk import, fora do repositório)
+├── aspects/      tags obrigatórias, observabilidade e NoLocalModeGuard (nenhuma Lambda em modo local, ADR-0067)
+├── scripts/      org-import-mapping.ts (mapeamento do cdk import, fora do repositório), verificar-sem-mock.ts (checagem de artefatos, ADR-0067)
 └── test/         asserções das apps org e platform (vitest)
 ```
 
@@ -71,6 +71,7 @@ Na CI: `ci-infra.yml` (typecheck, testes, synth com `cdk-nag`, `cdk diff` no PR 
 | Synth (com `cdk-nag` em org e platform) | `pnpm synth` · `pnpm synth:org` · `pnpm synth:platform` |
 | Diff da organização | `npx cdk diff -a "node bin/org.ts" --profile <admin da gerenciamento>` |
 | Mapeamento do import | `node scripts/org-import-mapping.ts --profile <admin da gerenciamento> --out <pasta fora do repositório>` |
+| Checar um artefato antes de publicar | `node scripts/verificar-sem-mock.ts [--env dev\|prod] <dist, cdk.out, .zip, .apk, .aab, .ipa ou .app>` |
 | Atualizar o template do bootstrap | `pnpm bootstrap-template` (ao subir a versão do `aws-cdk`) |
 
 ## Regras
@@ -83,3 +84,4 @@ Na CI: `ci-infra.yml` (typecheck, testes, synth com `cdk-nag`, `cdk diff` no PR 
 - Recursos com estado ficam em pilhas separadas, com retenção e proteção contra exclusão em `prod`.
 - Definições de tabela e de assinatura de eventos dos serviços são as mesmas lidas pelo [ambiente local](../ambiente-local/README.md) (ADR-0035), para não divergirem.
 - E-mails da allowlist de `dev` não entram aqui: o CDK cria o parâmetro SSM vazio.
+- Nenhum código simulado vai para uma conta ([ADR-0067](../../03-arquitetura/01-sistema/02-decisoes-adr/0067-nenhum-codigo-simulado-em-artefatos-de-dev-e-prod.md)): o synth recusa Lambda com `STORE=memory`, `TOKEN_CIPHER=local`, `MAILER=memory`, `SEED_SAMPLE_FAMILY` ou `SERVICE_ENV=local|test` (`aspects/no-local-mode-guard.ts`), e `lib/paths.ts` passa cada bundle de serviço e `dist/` web por `scripts/verificar-sem-mock.ts` antes de virar asset. `test/sem-mock.test.ts` sintetiza dev e prod e exige a montagem limpa.

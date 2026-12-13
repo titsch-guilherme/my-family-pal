@@ -8,7 +8,8 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { vi } from 'vitest';
 import { createFakeFoodsGateway, createFakeFoodsState, type FakeFood, type FakeFoodsState, type FakePersona } from '../src/adapters/outbound/fake-foods-gateway.ts';
-import { FAKE_NOW, FoodsDependenciesProvider } from '../src/di/foods-dependencies.tsx';
+import { FoodsDependenciesProvider } from '../src/di/foods-dependencies.tsx';
+import { FAKE_NOW } from '../src/di/local-adapters.local.ts';
 import type { FoodsGateway } from '../src/domain/foods-gateway.ts';
 import foodsModule from '../src/module.tsx';
 

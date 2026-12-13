@@ -54,6 +54,15 @@ describe('parseRuntimeConfig', () => {
     expect(issues.some((i) => i.startsWith('remotes.x'))).toBe(true);
   });
 
+  it('refuses the simulated session and dev.* flags in every AWS environment (ADR-0067)', () => {
+    for (const environment of ['dev', 'prod']) {
+      expect(() => parseRuntimeConfig({ ...prod, environment, auth: { mode: 'dev' } })).toThrow(`auth.mode "dev" is forbidden in ${environment}`);
+      expect(() => parseRuntimeConfig({ ...prod, environment, flags: { 'dev.fakeAdapters': true } })).toThrow(/dev\.\* flags are local-only/);
+      expect(parseRuntimeConfig({ ...prod, environment, flags: { 'feature.x': true } }).flags).toEqual({ 'feature.x': true });
+    }
+    expect(parseRuntimeConfig({ ...prod, environment: 'local', auth: { mode: 'dev' }, flags: { 'dev.fakeAdapters': true } }).flags).toEqual({ 'dev.fakeAdapters': true });
+  });
+
   it('accepts the local OIDC issuer over http on localhost only outside prod', () => {
     const localAuth = { ...prod.auth, domain: 'http://localhost:4000' };
     expect(parseRuntimeConfig({ ...prod, environment: 'local', auth: localAuth }).auth.mode).toBe('cognito');

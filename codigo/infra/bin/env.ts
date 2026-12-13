@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { App, AspectPriority, Aspects, Tags } from 'aws-cdk-lib';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
+import { NoLocalModeGuard } from '../aspects/no-local-mode-guard.ts';
 import { ObservabilityGuard } from '../aspects/observability-guard.ts';
 import { RequiredTags } from '../aspects/required-tags.ts';
 import { validate, type EnvConfig } from '../envs/_schema.ts';
@@ -218,8 +219,8 @@ const previewRum = (scope: import('constructs').Construct): RumIds => ({
   'web-app': config.preview?.webApp ? ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'web-app')) : '',
 });
 
-// Stopgap web origin on Amplify Hosting while CloudFront is blocked (account verification): dev by hand with
-// `-c preview=true`; prod in the pipeline (landing only, on the apex, approved 2026-12-13).
+// Stopgap web origin on Amplify Hosting while CloudFront is blocked (account verification), in the pipeline of both
+// environments: dev with the web-app, prod with the landing only, on the apex (approved 2026-12-13).
 if (config.preview && (config.preview.inPipeline || flag('preview'))) {
   const host = new URL(config.domain.origin).hostname;
   const preview = stack('preview', 'edge', 'platform', 'public', (id) =>
@@ -245,3 +246,4 @@ Tags.of(app).add('managed-by', 'cdk');
 Tags.of(app).add('repo', 'myfamilypal');
 Aspects.of(app).add(new RequiredTags(), { priority: AspectPriority.READONLY });
 Aspects.of(app).add(new ObservabilityGuard(), { priority: AspectPriority.READONLY });
+Aspects.of(app).add(new NoLocalModeGuard(), { priority: AspectPriority.READONLY });

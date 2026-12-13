@@ -15,6 +15,7 @@ export const buildApp = (container: Container, extras: AppExtras = {}): ServiceA
     side: 'command',
     env: config.env,
     version: config.version,
+    ...(container.localIdentity ? { localIdentity: container.localIdentity } : {}),
     idempotencyStore: container.idempotencyStore,
     ...(config.logLevel ? { logLevel: config.logLevel } : {}),
     ...(config.pseudonymSecret ? { pseudonymSecret: config.pseudonymSecret } : {}),

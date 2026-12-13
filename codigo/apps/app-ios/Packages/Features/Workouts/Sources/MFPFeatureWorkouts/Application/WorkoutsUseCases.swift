@@ -12,6 +12,8 @@ public struct PlanDay: Sendable, Equatable, Identifiable {
     public var weekday: Weekday? = nil
     public var time: String? = nil
     public var inDays: Int? = nil
+    /// Treino fora do plano (DEC-192): a posição vem depois dos dias do plano e não é um "Dia N".
+    public var loose: Bool = false
     public var id: Int { position }
     public var isRest: Bool { workout == nil }
 }
@@ -29,6 +31,12 @@ public struct TrainingOverview: Sendable, Equatable {
     public let next: PlanDay?
     public let ongoing: WorkoutSession?
     public var isEmpty: Bool { workouts.isEmpty && plan == nil }
+    /// Os treinos fora do plano como dias soltos, numerados depois dos dias do plano (DEC-192).
+    public var looseDays: [PlanDay] {
+        others.enumerated().map { i, w in PlanDay(position: days.count + i, workout: w, isNext: false, isSuggestedRest: false, isLast: false, loose: true) }
+    }
+    /// O dia do plano ou o treino solto na posição.
+    public func day(at position: Int) -> PlanDay? { days.first { $0.position == position } ?? looseDays.first { $0.position == position } }
 }
 
 /// Casos de uso do módulo Treinos (uma intenção por método).

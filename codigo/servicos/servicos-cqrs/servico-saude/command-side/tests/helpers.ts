@@ -4,7 +4,7 @@ import type { FamilyDirectory } from '../src/domain/model.ts';
 import { MemoryHealthRepository, MemoryMemberDirectory } from '../src/adapters/outbound/memory/memory-health-repository.ts';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
-import { createContainer } from '../src/main/container.ts';
+import { createLocalContainer as createContainer } from '../src/main/local.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../src/service-info.ts';
 import { expectAnswerFollowsContract } from './answer-contract.ts';
 
@@ -22,7 +22,6 @@ export const testConfig: Config = {
   logLevel: 'silent',
   pseudonymSecret: 'test-secret',
   readTableName: undefined,
-  seedSampleFamily: false,
 };
 
 export interface Persona {

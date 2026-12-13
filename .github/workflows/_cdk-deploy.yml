@@ -76,6 +76,13 @@ jobs:
         run: |
           openssl enc -d -aes-256-cbc -pbkdf2 -pass env:KEY -in cdk.out.tar.enc | tar -x
           test -f cdk.out/manifest.json
+      # Checked again on the very assembly about to be deployed (ADR-0067): no simulated code and, in prod, the test
+      # login toggles of ADR-0066 off.
+      - name: No simulated code
+        working-directory: codigo/infra
+        env:
+          TARGET: ${{ inputs.environment }}
+        run: node scripts/verificar-sem-mock.ts --env "$TARGET" cdk.out
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: arn:aws:iam::${{ steps.account.outputs.id }}:role/mfp-ci-deploy

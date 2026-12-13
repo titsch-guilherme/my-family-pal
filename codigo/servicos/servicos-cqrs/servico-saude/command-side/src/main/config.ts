@@ -12,8 +12,6 @@ export interface Config {
   readonly pseudonymSecret: string | undefined;
   /** Query side's `-read` table, where the projector keeps the family projection (`READ_TABLE_NAME`). */
   readonly readTableName: string | undefined;
-  /** `memory` store only: start with the sample family of the prototypes (`SEED_SAMPLE_FAMILY=false` turns it off). */
-  readonly seedSampleFamily: boolean;
 }
 
 /** Lê a configuração do ambiente (variáveis do Lambda definidas no IaC) e valida combinações perigosas. */
@@ -34,6 +32,5 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
     logLevel: vars.LOG_LEVEL,
     pseudonymSecret: vars.PSEUDONYM_SECRET,
     readTableName: vars.READ_TABLE_NAME ?? tableName?.replace(/-write$/, '-read'),
-    seedSampleFamily: store === 'memory' && vars.SEED_SAMPLE_FAMILY !== 'false',
   };
 };

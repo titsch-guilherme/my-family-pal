@@ -56,15 +56,6 @@ class LocalSessionDrafts(private val cache: LocalCache) : SessionDrafts {
     }
 }
 
-/** In memory, for the tests and the fake adapters. */
-class InMemorySessionDrafts : SessionDrafts {
-    val sessions = linkedMapOf<String, WorkoutSession>()
-    override suspend fun get(memberId: String) = sessions.values.firstOrNull { it.memberId == memberId }
-    override suspend fun byId(sessionId: String) = sessions[sessionId]
-    override suspend fun put(session: WorkoutSession) { sessions[session.id] = session }
-    override suspend fun remove(sessionId: String) { sessions.remove(sessionId) }
-}
-
 @Serializable
 private data class DraftDto(
     val id: String, val memberId: String, val loggedBy: String, val workoutId: String?, val workoutName: String,

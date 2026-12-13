@@ -5,7 +5,7 @@ import type { DirectoryMember, FamilyDirectory } from '../src/ports/directory.ts
 import type { BaseFood } from '../src/domain/food.ts';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
-import { createContainer, seedBaseFoods } from '../src/main/container.ts';
+import { createLocalContainer as createContainer, seedBaseFoods } from '../src/main/local.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../src/service-info.ts';
 
 export const FAMILY = '01JF8Y0000000000000000FAM1';

@@ -9,7 +9,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { afterEach, vi } from 'vitest';
 import { createFakeMenuGateway, createFakeMenuState, type FakeMenuState, type FakePersona } from '../src/adapters/outbound/fake-menu-gateway.ts';
-import { FAKE_NOW, MenuDependenciesProvider } from '../src/di/menu-dependencies.tsx';
+import { MenuDependenciesProvider } from '../src/di/menu-dependencies.tsx';
+import { FAKE_NOW } from '../src/di/local-adapters.local.ts';
 import type { MenuGateway } from '../src/domain/menu-gateway.ts';
 import menuModule from '../src/module.tsx';
 

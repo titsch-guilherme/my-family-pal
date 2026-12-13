@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { seedBaseFoods } from '../src/main/container.ts';
+import { seedBaseFoods } from '../src/main/local.ts';
 import { FAMILY, PEOPLE, makeHarness } from './helpers.ts';
 
 describe('RF-ALI-ALIMENTO-009 Catálogo base somente leitura para a família', () => {

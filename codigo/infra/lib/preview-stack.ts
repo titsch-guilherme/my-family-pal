@@ -1,8 +1,8 @@
 // `mfp-<env>-preview`: a stopgap web origin on Amplify Hosting (`https://<branch>.<app id>.amplifyapp.com`) while
 // CloudFront cannot be used in the account (AWS account verification pending). It serves the same files as the edge
 // (landing at `/`, web-app shell at `/app/`, remotes at `/app/remotes/<id>/`) and proxies `/api/*` to the HTTP API.
-// dev is deployed by hand with `-c preview=true` (landing and web-app); prod is part of the pipeline and serves only the
-// landing on the apex, whose records go in the apex zone of mfp-shared (AmplifyApexDomain). Remove it once the edge is up.
+// Both environments deploy it in the pipeline: dev serves the landing and the web-app; prod serves only the landing on
+// the apex, whose records go in the apex zone of mfp-shared (AmplifyApexDomain). Remove it once the edge is up.
 import { CfnOutput, CustomResource, Duration, Fn, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
 import * as amplify from 'aws-cdk-lib/aws-amplify';
 import * as iam from 'aws-cdk-lib/aws-iam';

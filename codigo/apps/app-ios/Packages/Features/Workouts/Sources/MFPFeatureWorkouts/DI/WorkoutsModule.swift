@@ -15,7 +15,7 @@ public final class WorkoutsModule: Sendable {
     }
 
     /// Serviço real: HTTP pelos contratos `health`, sessão em andamento guardada no aparelho.
-    public convenience init(client: APIClient, alerts: any RestAlerts = RecordingRestAlerts()) {
+    public convenience init(client: APIClient, alerts: any RestAlerts = SilentRestAlerts()) {
         self.init(gateway: HTTPWorkoutsGateway(client: client), store: FileSessionStore(), alerts: alerts)
     }
 
@@ -24,7 +24,7 @@ public final class WorkoutsModule: Sendable {
         #if canImport(ActivityKit) && os(iOS)
         LiveActivityRestAlerts(notifier: SystemLocalNotifier(), presenter: ActivityKitPresenter(), now: now)
         #else
-        RecordingRestAlerts()
+        SilentRestAlerts()
         #endif
     }
 
