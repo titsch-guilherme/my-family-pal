@@ -1,4 +1,4 @@
-// Caso de uso: buscar famílias por e-mail, identificador ou nome (RF-BKO-USUARIO-001).
+// Use case: search families by e-mail, identifier or name (RF-BKO-USUARIO-001).
 
 import type { FamilyDirectory } from '../domain/family-directory.ts';
 import type { FamilyRecord } from '../domain/family-record.ts';

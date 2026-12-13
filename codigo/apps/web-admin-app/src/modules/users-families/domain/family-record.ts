@@ -1,6 +1,6 @@
-// Ficha de família do backoffice (RF-BKO-USUARIO-002). Só metadados (RN-BKO-USUARIO-002):
-// nunca nome de dependente, dado de saúde, link de convite ou conteúdo de conversa.
-// Sem React, HTTP ou browser: verificado por tests/architecture.test.ts (R2).
+// Backoffice family record (RF-BKO-USUARIO-002). Metadata only (RN-BKO-USUARIO-002):
+// never a dependent's name, health data, invite link or conversation content.
+// No React, HTTP or browser: checked by tests/architecture.test.ts (R2).
 
 export type AccountStatus = 'active' | 'blocked';
 
@@ -9,12 +9,12 @@ export interface FamilyRecord {
   readonly name: string;
   readonly status: AccountStatus;
   readonly adultCount: number;
-  /** Só a contagem; o backoffice não vê nomes de dependentes. */
+  /** Count only; the backoffice does not see dependents' names. */
   readonly dependentCount: number;
   readonly pendingInviteCount: number;
   /** ISO 8601 (UTC). */
   readonly createdAt: string;
-  /** E-mails dos administradores da família (adultos). */
+  /** E-mails of the family admins (adults). */
   readonly adminEmails: readonly string[];
 }
 

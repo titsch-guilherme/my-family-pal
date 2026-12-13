@@ -6,8 +6,8 @@ const home: SeoPage = { prerender: '/', locale: 'en-US', title: 'Home & co', des
 const homePt: SeoPage = { prerender: '/pt-br/', locale: 'pt-BR', title: 'Início', description: 'd', alternates };
 const invite: SeoPage = { prerender: '/invite/', locale: 'pt-BR', title: 'Convite', description: 'd', noindex: true, alternates: null };
 
-describe('SEO estático', () => {
-  it('head com título escapado, canonical no apex, Open Graph e dados estruturados na home', () => {
+describe('static SEO', () => {
+  it('head with escaped title, canonical on the apex, Open Graph and structured data on the home page', () => {
     const head = buildHead(home);
     expect(head).toContain('<title>Home &amp; co</title>');
     expect(head).toContain('content="Description &quot;x&quot;"');
@@ -18,14 +18,14 @@ describe('SEO estático', () => {
     expect(buildHead(homePt)).toContain('"inLanguage":"pt-BR"');
   });
 
-  it('páginas noindex não têm canonical, hreflang nem Open Graph', () => {
+  it('noindex pages have no canonical, hreflang or Open Graph', () => {
     const head = buildHead(invite);
     expect(head).toContain('noindex');
     expect(head).not.toContain('canonical');
     expect(head).not.toContain('hreflang');
   });
 
-  it('sitemap só lista páginas indexáveis; robots bloqueia /invite/', () => {
+  it('sitemap lists only indexable pages; robots blocks /invite/', () => {
     const sitemap = buildSitemap([home, homePt, invite, { prerender: null, locale: 'en-US', title: 't', description: 'd', noindex: true, alternates: null }]);
     expect(sitemap).toContain('<loc>https://my-family-pal.com/</loc>');
     expect(sitemap).toContain('<loc>https://my-family-pal.com/pt-br/</loc>');
@@ -33,7 +33,7 @@ describe('SEO estático', () => {
     expect(buildRobots()).toContain('Disallow: /invite/');
   });
 
-  it('caminho de saída e injeção no template', () => {
+  it('output path and template injection', () => {
     expect(outputFile('/')).toBe('index.html');
     expect(outputFile('/pt-br/features/')).toBe('pt-br/features/index.html');
     expect(outputFile(null)).toBe('404.html');
