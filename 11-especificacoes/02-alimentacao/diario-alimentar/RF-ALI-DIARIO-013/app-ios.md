@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-013
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: d8e8c1ece6c92067
-atualizado: 2026-12-12
+base: 4fab80d487e24f34
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-DIARIO-013 · app-ios — Faixa recomendada de calorias por refeição
@@ -193,7 +193,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Lanche da noite desligado` | `b2d9ecdc2dc77114` |
 | Cenário | `Sem meta de calorias` | `9d8bec69a14e6c70` |
 | RN | `RN-ALI-DIARIO-004` | `c8dfbf367067663d` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `22bc12114cb59ffd` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `422c24fbb167e13d` |
 | Tela | `alimentacao/Diario` | `c656e297b6f462f2` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -231,3 +231,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (2cc213c7→22bc1211); Tela `alimentacao/Diario` (17e9d37d→c656e297) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (22bc1211→422c24fb) |

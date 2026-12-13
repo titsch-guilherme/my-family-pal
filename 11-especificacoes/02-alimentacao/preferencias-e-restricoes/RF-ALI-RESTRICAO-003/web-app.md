@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-RESTRICAO-003-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-RESTRICAO-003
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
 base: 8f3005fe10b00753
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RESTRICAO-003 · web-app — Restrições de um dependente
@@ -202,3 +202,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Tela `alimentacao/Restricoes` (b0b100c0→311a96b6) |
+| 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |

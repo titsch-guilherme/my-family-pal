@@ -8,7 +8,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { vi } from 'vitest';
 import { createFakeFoodsGateway, createFakeFoodsState, type FakeFood, type FakeFoodsState, type FakePersona } from '../src/adapters/outbound/fake-foods-gateway.ts';
-import { FoodsDependenciesProvider } from '../src/di/foods-dependencies.tsx';
+import { FAKE_NOW, FoodsDependenciesProvider } from '../src/di/foods-dependencies.tsx';
 import type { FoodsGateway } from '../src/domain/foods-gateway.ts';
 import foodsModule from '../src/module.tsx';
 
@@ -22,7 +22,7 @@ export interface Harness {
   readonly calls: { [K in keyof FoodsGateway]: ReturnType<typeof vi.fn> };
 }
 
-export async function renderFoods(path: string, options: { readonly persona?: FakePersona; readonly state?: FakeFoodsState; readonly gateway?: Partial<FoodsGateway> } = {}): Promise<Harness> {
+export async function renderFoods(path: string, options: { readonly persona?: FakePersona; readonly state?: FakeFoodsState; readonly gateway?: Partial<FoodsGateway>; readonly now?: () => Date } = {}): Promise<Harness> {
   const state = options.state ?? createFakeFoodsState(options.persona);
   const fake = { ...createFakeFoodsGateway(state), ...options.gateway } as FoodsGateway;
   const calls = Object.fromEntries(Object.entries(fake).map(([k, fn]) => [k, vi.fn(fn as (...a: unknown[]) => unknown)])) as Harness['calls'];
@@ -34,7 +34,7 @@ export async function renderFoods(path: string, options: { readonly persona?: Fa
   render(
     <WebRuntimeProvider runtime={runtime}>
       <SnackbarProvider>
-        <FoodsDependenciesProvider gateway={gateway}>
+        <FoodsDependenciesProvider gateway={gateway} now={options.now ?? FAKE_NOW}>
           <MemoryRouter initialEntries={[path]}>
             <Routes>
               <Route path="*" element={<StandaloneModuleRoutes module={foodsModule} />} />
@@ -81,3 +81,15 @@ export const extraFood = (overrides: Partial<FakeFood> & Pick<FakeFood, 'foodId'
   fromBaseFoodId: null,
   ...overrides,
 });
+
+/** Meal card of the diary by its name ("Café da manhã"). */
+export const meal = async (name: string) => (await screen.findByRole('article', { name })) as HTMLElement;
+/** Texts of the day summary (EnergySummary), whitespace collapsed. */
+export const summaryText = async () => words(await screen.findByRole('region', { name: 'Resumo do dia' }));
+/** Text of an element with a space between its text nodes (as a reader hears it), whitespace collapsed. */
+export function words(el: Element): string {
+  const parts: string[] = [];
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) parts.push(n.textContent ?? '');
+  return parts.join(' ').replace(/\s+/g, ' ').trim();
+}

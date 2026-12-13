@@ -7998,6 +7998,309 @@
         "web:foods"
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
+    },
+    "diary.kcalToday": {
+      "en-US": "kcal today",
+      "pt-BR": "kcal hoje",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "diary.dietWarning": {
+      "en-US": "Doesn't fit {member}'s {diet} diet",
+      "pt-BR": "Não combina com a dieta {diet} de {member}",
+      "parametros": [
+        "diet",
+        "member"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "diary.date": {
+      "en-US": "Date",
+      "pt-BR": "Data",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "diary.copyTo": {
+      "en-US": "Copy",
+      "pt-BR": "Copiar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "diary.entryLoggedBy": {
+      "en-US": "{meal} · logged by {member} at {time}",
+      "pt-BR": "{meal} · registrado por {member} às {time}",
+      "parametros": [
+        "meal",
+        "member",
+        "time"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "diary.youLower": {
+      "en-US": "you",
+      "pt-BR": "você",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "diary.servingsCount": {
+      "en-US": "{count} servings",
+      "pt-BR": "{count} porções",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "diary.oneServing": {
+      "en-US": "1 serving",
+      "pt-BR": "1 porção",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "diary.entryRestored": {
+      "en-US": "Item restored.",
+      "pt-BR": "Item restaurado.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "addFood.loggedOne": {
+      "en-US": "{name} logged in {meal}.",
+      "pt-BR": "{name} registrado no {meal}.",
+      "parametros": [
+        "name",
+        "meal"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "addFood.quickLimit": {
+      "en-US": "Enter 1 to 5,000 kcal.",
+      "pt-BR": "Informe de 1 a 5.000 kcal.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "addFood.macroLimit": {
+      "en-US": "Up to 500 g.",
+      "pt-BR": "Até 500 g.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "addFood.quantityInvalid": {
+      "en-US": "Enter a quantity greater than 0.",
+      "pt-BR": "Informe uma quantidade maior que 0.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "nutrition.unmarkFavorite": {
+      "en-US": "Remove from favorites",
+      "pt-BR": "Tirar dos favoritos",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "targets.gramsInvalid": {
+      "en-US": "Use whole grams: up to 500 g of protein, 1,000 g of carbs and 400 g of fat.",
+      "pt-BR": "Use gramas inteiros: até 500 g de proteína, 1.000 g de carboidrato e 400 g de gordura.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "targets.macroRequired": {
+      "en-US": "Fill in at least one macro.",
+      "pt-BR": "Preencha pelo menos um macro.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "targets.kcalInvalid": {
+      "en-US": "Enter 800 to 6,000 kcal.",
+      "pt-BR": "Informe de 800 a 6.000 kcal.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "targets.removed": {
+      "en-US": "Target removed.",
+      "pt-BR": "Meta removida.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "targets.saved": {
+      "en-US": "Target saved.",
+      "pt-BR": "Meta salva.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "targets.removedEntry": {
+      "en-US": "Target removed",
+      "pt-BR": "Meta removida",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "targets.changedBy": {
+      "en-US": "{date} · {member}",
+      "pt-BR": "{date} · {member}",
+      "parametros": [
+        "date",
+        "member"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-088)."
+    },
+    "diary.macroOf": {
+      "en-US": "{macro}: {consumed} of {target} g",
+      "pt-BR": "{macro}: {consumed} de {target} g",
+      "parametros": [
+        "macro",
+        "consumed",
+        "target"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02): nome acessível da barra de cada macro no resumo (DEC-088)."
+    },
+    "diary.kcalOf": {
+      "en-US": "{consumed} of {target} kcal",
+      "pt-BR": "{consumed} de {target} kcal",
+      "parametros": [
+        "consumed",
+        "target"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02): resumo compacto e selo de favorito em Adicionar alimento (DEC-088)."
+    },
+    "nutrition.favorite": {
+      "en-US": "Favorite",
+      "pt-BR": "Favorito",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Diário alimentar (módulo 02): resumo compacto e selo de favorito em Adicionar alimento (DEC-088)."
+    },
+    "targets.healthNotice": {
+      "en-US": "The target is a starting point and does not replace the guidance of a health professional.",
+      "pt-BR": "A meta é um ponto de partida e não substitui a orientação de um profissional de saúde.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "RF-ALI-MACRO-001 C01 (ALI-P-15): aviso na meta definida à mão (DEC-088)."
+    },
+    "targets.lastChange": {
+      "en-US": "Last change: {date} · {member}",
+      "pt-BR": "Última alteração: {date} · {member}",
+      "parametros": [
+        "date",
+        "member"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "RF-ALI-MACRO-003 C01: data e autor da última alteração (DEC-088)."
+    },
+    "restrictions.healthNotice": {
+      "en-US": "Warnings depend on the data entered for each food and do not replace medical guidance.",
+      "pt-BR": "Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "RF-ALI-RESTRICAO-002 C03 (DEC-088)."
     }
   }
 }

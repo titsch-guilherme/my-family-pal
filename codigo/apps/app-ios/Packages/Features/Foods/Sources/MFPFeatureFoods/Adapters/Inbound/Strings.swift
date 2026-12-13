@@ -294,4 +294,31 @@ enum T {
     static func foodsDetailNoteFamily(_ category: String, _ createdBy: String) -> String { pick("\(category) · \(createdBy)", "\(category) · \(createdBy)") }
     static var foodsErrorMeasureName: String { pick("Dê um nome à medida personalizada.", "Give the custom measure a name.") }
     static func foodsBarcodeLine(_ code: String) -> String { pick("Código de barras \(code)", "Barcode \(code)") }
+    static var diaryKcalToday: String { pick("kcal hoje", "kcal today") }
+    static func diaryDietWarning(_ diet: String, _ member: String) -> String { pick("Não combina com a dieta \(diet) de \(member)", "Doesn't fit \(member)'s \(diet) diet") }
+    static var diaryDate: String { pick("Data", "Date") }
+    static var diaryCopyTo: String { pick("Copiar", "Copy") }
+    static func diaryEntryLoggedBy(_ meal: String, _ member: String, _ time: String) -> String { pick("\(meal) · registrado por \(member) às \(time)", "\(meal) · logged by \(member) at \(time)") }
+    static var diaryYouLower: String { pick("você", "you") }
+    static func diaryServingsCount(_ count: String) -> String { pick("\(count) porções", "\(count) servings") }
+    static var diaryOneServing: String { pick("1 porção", "1 serving") }
+    static var diaryEntryRestored: String { pick("Item restaurado.", "Item restored.") }
+    static func addFoodLoggedOne(_ name: String, _ meal: String) -> String { pick("\(name) registrado no \(meal).", "\(name) logged in \(meal).") }
+    static var addFoodQuickLimit: String { pick("Informe de 1 a 5.000 kcal.", "Enter 1 to 5,000 kcal.") }
+    static var addFoodMacroLimit: String { pick("Até 500 g.", "Up to 500 g.") }
+    static var addFoodQuantityInvalid: String { pick("Informe uma quantidade maior que 0.", "Enter a quantity greater than 0.") }
+    static var nutritionUnmarkFavorite: String { pick("Tirar dos favoritos", "Remove from favorites") }
+    static var targetsGramsInvalid: String { pick("Use gramas inteiros: até 500 g de proteína, 1.000 g de carboidrato e 400 g de gordura.", "Use whole grams: up to 500 g of protein, 1,000 g of carbs and 400 g of fat.") }
+    static var targetsMacroRequired: String { pick("Preencha pelo menos um macro.", "Fill in at least one macro.") }
+    static var targetsKcalInvalid: String { pick("Informe de 800 a 6.000 kcal.", "Enter 800 to 6,000 kcal.") }
+    static var targetsRemoved: String { pick("Meta removida.", "Target removed.") }
+    static var targetsSaved: String { pick("Meta salva.", "Target saved.") }
+    static var targetsRemovedEntry: String { pick("Meta removida", "Target removed") }
+    static func targetsChangedBy(_ date: String, _ member: String) -> String { pick("\(date) · \(member)", "\(date) · \(member)") }
+    static func diaryMacroOf(_ macro: String, _ consumed: String, _ target: String) -> String { pick("\(macro): \(consumed) de \(target) g", "\(macro): \(consumed) of \(target) g") }
+    static func diaryKcalOf(_ consumed: String, _ target: String) -> String { pick("\(consumed) de \(target) kcal", "\(consumed) of \(target) kcal") }
+    static var nutritionFavorite: String { pick("Favorito", "Favorite") }
+    static var targetsHealthNotice: String { pick("A meta é um ponto de partida e não substitui a orientação de um profissional de saúde.", "The target is a starting point and does not replace the guidance of a health professional.") }
+    static func targetsLastChange(_ date: String, _ member: String) -> String { pick("Última alteração: \(date) · \(member)", "Last change: \(date) · \(member)") }
+    static var restrictionsHealthNotice: String { pick("Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.", "Warnings depend on the data entered for each food and do not replace medical guidance.") }
 }

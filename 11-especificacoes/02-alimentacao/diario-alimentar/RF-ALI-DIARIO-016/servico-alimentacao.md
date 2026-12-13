@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-ALI-DIARIO-016-servico-alimentacao
-status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-DIARIO-016
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 62a0dbbf87c64f74
+base: 1d252299a85273c8
 atualizado: 2026-12-13
 ---
 
@@ -83,7 +83,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Refeição abaixo da faixa` | `aa812ee081e48120` |
 | Cenário | `Sem meta de calorias` | `aea86000b21adb79` |
 | RN | `RN-ALI-DIARIO-017` | `6b94e9107a1e8e8b` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `22bc12114cb59ffd` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `422c24fbb167e13d` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -99,3 +99,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Refeição abaixo da faixa` (3834dc97→aa812ee0); Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (2cc213c7→22bc1211) |
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
+| 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (22bc1211→422c24fb) |

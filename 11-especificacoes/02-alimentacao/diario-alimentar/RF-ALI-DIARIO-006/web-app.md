@@ -90,13 +90,13 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
 | Diario | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
 | Diario | `mfp-chip` | — | `Chip` | ✓ |
-| Diario | `mfp-energy-summary` | `over` | `EnergySummary` | falta |
+| Diario | `mfp-energy-summary` | `over` | `EnergySummary` | ✓ |
 | Diario | `mfp-fab` | `floating` | `Fab` | ✓ |
 | Diario | `mfp-field` | — | `Field` | ✓ |
 | Diario | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | Diario | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
 | Diario | `mfp-macro-split` | — | `MacroSplit` | ✓ |
-| Diario | `mfp-meal-log` | — | `MealLog` | falta |
+| Diario | `mfp-meal-log` | — | `MealLog` | ✓ |
 | Diario | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | Diario | `mfp-nutrition-facts` | — | `NutritionFacts` | ✓ |
 | Diario | `mfp-progress` | — | `ProgressBar` | ✓ |
@@ -149,6 +149,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
 - **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
+- **DEC-088** (2026-12-13): **Diário alimentar no web (módulo 02).** (1) Contrato: as entradas do `QRY-GetFoodDiary` ganham `sourceId` (alimento ou receita de origem) e `measureId` (medida usada), opcionais, para que as ações do item (ver o alimento, favoritar, trocar a medida, desfazer a remoção) funcionem sem nova consulta. (2) Remover (RF-A… _(vigente; a confirmar com o responsável)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 

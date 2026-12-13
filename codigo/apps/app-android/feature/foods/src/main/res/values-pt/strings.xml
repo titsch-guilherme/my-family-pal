@@ -301,4 +301,39 @@
     <string name="foods_detail_note_family">%1$s · %2$s</string>
     <string name="foods_error_measure_name">Dê um nome à medida personalizada.</string>
     <string name="foods_barcode_line">Código de barras %1$s</string>
+
+    <string name="diary_kcal_today">kcal hoje</string>
+    <string name="diary_diet_warning">Não combina com a dieta %1$s de %2$s</string>
+    <string name="diary_date">Data</string>
+    <string name="diary_copy_to">Copiar</string>
+    <string name="diary_entry_logged_by">%1$s · registrado por %2$s às %3$s</string>
+    <string name="diary_you_lower">você</string>
+    <string name="diary_servings_count">%1$s porções</string>
+    <string name="diary_one_serving">1 porção</string>
+    <string name="diary_entry_restored">Item restaurado.</string>
+
+    <string name="add_food_logged_one">%1$s registrado no %2$s.</string>
+    <string name="add_food_quick_limit">Informe de 1 a 5.000 kcal.</string>
+    <string name="add_food_macro_limit">Até 500 g.</string>
+    <string name="add_food_quantity_invalid">Informe uma quantidade maior que 0.</string>
+
+    <string name="nutrition_unmark_favorite">Tirar dos favoritos</string>
+
+    <string name="targets_grams_invalid">Use gramas inteiros: até 500 g de proteína, 1.000 g de carboidrato e 400 g de gordura.</string>
+    <string name="targets_macro_required">Preencha pelo menos um macro.</string>
+    <string name="targets_kcal_invalid">Informe de 800 a 6.000 kcal.</string>
+    <string name="targets_removed">Meta removida.</string>
+    <string name="targets_saved">Meta salva.</string>
+    <string name="targets_removed_entry">Meta removida</string>
+    <string name="targets_changed_by">%1$s · %2$s</string>
+
+    <string name="diary_macro_of">%1$s: %2$s de %3$s g</string>
+    <string name="diary_kcal_of">%1$s de %2$s kcal</string>
+
+    <string name="nutrition_favorite">Favorito</string>
+
+    <string name="targets_health_notice">A meta é um ponto de partida e não substitui a orientação de um profissional de saúde.</string>
+    <string name="targets_last_change">Última alteração: %1$s · %2$s</string>
+
+    <string name="restrictions_health_notice">Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.</string>
 </resources>

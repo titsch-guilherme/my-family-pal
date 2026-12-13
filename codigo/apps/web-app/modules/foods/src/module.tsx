@@ -1,5 +1,6 @@
 // Exposed as `./Module` (Module Federation). Contract: FeatureModule of @mfp/web-navigation/react.
-// Catalog of foods (02-alimentacao/catalogo-de-alimentos): list, detail, create/edit, measures and allergens.
+// Catalog of foods (02-alimentacao/catalogo-de-alimentos): list, detail, create/edit, measures and allergens; and the
+// food diary of a member (diario-alimentar), with the macro targets and the dietary restrictions.
 
 import { routes } from '@mfp/web-navigation';
 import { SnackbarProvider } from '@mfp/ui';
@@ -10,6 +11,11 @@ import { FoodDetailPage } from './adapters/inbound/ui/FoodDetailPage.tsx';
 import { FoodFormPage } from './adapters/inbound/ui/FoodFormPage.tsx';
 import { FoodsListPage } from './adapters/inbound/ui/FoodsListPage.tsx';
 import { MeasuresPage } from './adapters/inbound/ui/MeasuresPage.tsx';
+import { AddFoodPage } from './adapters/inbound/ui/diary/AddFoodPage.tsx';
+import { MealDetailPage, NutrientsPage } from './adapters/inbound/ui/diary/DiaryDetailPages.tsx';
+import { DiaryPage } from './adapters/inbound/ui/diary/DiaryPage.tsx';
+import { AllergiesPage, DietPage, RestrictionsPage } from './adapters/inbound/ui/diary/RestrictionsPages.tsx';
+import { TargetsEditPage, TargetsHistoryPage, TargetsPage } from './adapters/inbound/ui/diary/TargetsPages.tsx';
 import { t } from './adapters/inbound/ui/texts.ts';
 import { FoodsDependenciesProvider } from './di/foods-dependencies.tsx';
 
@@ -35,6 +41,28 @@ const foodsModule: FeatureModule<'foods'> = {
         { path: ':foodId/edit', element: <FoodFormPage /> },
         { path: ':foodId/measures', element: <MeasuresPage /> },
         { path: ':foodId/allergens', element: <AllergensPage /> },
+      ],
+    },
+    {
+      path: 'diary',
+      element: (
+        <SnackbarProvider>
+          <FoodsDependenciesProvider>
+            <Outlet />
+          </FoodsDependenciesProvider>
+        </SnackbarProvider>
+      ),
+      children: [
+        { index: true, element: <DiaryPage /> },
+        { path: 'add', element: <AddFoodPage /> },
+        { path: 'nutrients', element: <NutrientsPage /> },
+        { path: 'meal/:meal', element: <MealDetailPage /> },
+        { path: 'targets', element: <TargetsPage /> },
+        { path: 'targets/edit', element: <TargetsEditPage /> },
+        { path: 'targets/history', element: <TargetsHistoryPage /> },
+        { path: 'restrictions', element: <RestrictionsPage /> },
+        { path: 'restrictions/diet', element: <DietPage /> },
+        { path: 'restrictions/allergies', element: <AllergiesPage /> },
       ],
     },
   ],

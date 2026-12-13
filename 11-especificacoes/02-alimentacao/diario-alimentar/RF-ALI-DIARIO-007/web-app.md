@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-DIARIO-007-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-DIARIO-007
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
 base: d5d0140de724cb43
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-DIARIO-007 · web-app — Registrar calorias rápidas
@@ -86,7 +86,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AdicionarAlimento | `mfp-chip` | — | `Chip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `Dialog` | ✓ |
 | AdicionarAlimento | `mfp-empty-state` | — | `EmptyState` | ✓ |
-| AdicionarAlimento | `mfp-energy-summary-compact` | — | `EnergySummaryCompact` | falta |
+| AdicionarAlimento | `mfp-energy-summary-compact` | — | `EnergySummaryCompact` | ✓ |
 | AdicionarAlimento | `mfp-fab` | `floating` | `Fab` | ✓ |
 | AdicionarAlimento | `mfp-field` | `leading`, `unit` | `Field` | ✓ |
 | AdicionarAlimento | `mfp-food-item` | `selected` | `FoodItem` | ✓ |
@@ -221,3 +221,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d) |
+| 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |

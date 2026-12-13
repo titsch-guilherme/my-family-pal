@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 539c2004318705e8
-atualizado: 2026-12-12
+base: f938a6eadd140da4
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-DIARIO-001 · app-android — Ver o diário do dia
@@ -203,7 +203,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-DIARIO-002` | `7211a3cb5d688ebe` |
 | RN | `RN-ALI-DIARIO-003` | `e4dc7efe030b94d2` |
 | RN | `RN-ALI-DIARIO-014` | `3e4a4864c759ef7a` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `22bc12114cb59ffd` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `422c24fbb167e13d` |
 | Tela | `alimentacao/Diario` | `c656e297b6f462f2` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -241,3 +241,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (2cc213c7→22bc1211); Tela `alimentacao/Diario` (17e9d37d→c656e297) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (22bc1211→422c24fb) |

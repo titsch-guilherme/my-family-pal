@@ -62,8 +62,8 @@ Tudo o que `servico-alimentacao` precisa implementar neste módulo, na ordem sug
 | 41 | RF-ALI-RESTRICAO-004 | Cardápio respeita as restrições de quem come | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-004/servico-alimentacao.md) | a fazer | pronta |  |
 | 42 | RF-ALI-RESTRICAO-005 | Avisos de restrição no alimento, na receita e no diário | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-005/servico-alimentacao.md) | a fazer | pronta |  |
 | 43 | RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-006/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 44 | RF-ALI-DIARIO-001 | Ver o diário do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-001/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 45 | RF-ALI-DIARIO-002 | Navegar entre dias (passado e planejado no futuro) | [spec](../diario-alimentar/RF-ALI-DIARIO-002/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 44 | RF-ALI-DIARIO-001 | Ver o diário do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-001/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 45 | RF-ALI-DIARIO-002 | Navegar entre dias (passado e planejado no futuro) | [spec](../diario-alimentar/RF-ALI-DIARIO-002/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 46 | RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-003/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 47 | RF-ALI-DIARIO-004 | Registrar pelo leitor de código de barras | [spec](../diario-alimentar/RF-ALI-DIARIO-004/servico-alimentacao.md) | a fazer | pronta |  |
 | 48 | RF-ALI-DIARIO-005 | Registrar uma receita da família | [spec](../diario-alimentar/RF-ALI-DIARIO-005/servico-alimentacao.md) | a fazer | pronta |  |
@@ -72,12 +72,12 @@ Tudo o que `servico-alimentacao` precisa implementar neste módulo, na ordem sug
 | 51 | RF-ALI-DIARIO-008 | Editar e remover um registro | [spec](../diario-alimentar/RF-ALI-DIARIO-008/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 52 | RF-ALI-DIARIO-009 | Favoritos e recentes | [spec](../diario-alimentar/RF-ALI-DIARIO-009/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 53 | RF-ALI-DIARIO-010 | Copiar uma refeição de outro dia | [spec](../diario-alimentar/RF-ALI-DIARIO-010/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 54 | RF-ALI-DIARIO-011 | Diário de outro membro (adulto e dependente) | [spec](../diario-alimentar/RF-ALI-DIARIO-011/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 55 | RF-ALI-DIARIO-012 | Nutrientes do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-012/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 56 | RF-ALI-DIARIO-013 | Faixa recomendada de calorias por refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-013/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 57 | RF-ALI-DIARIO-014 | Resumo do dia: consumido, restante e por macro | [spec](../diario-alimentar/RF-ALI-DIARIO-014/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 54 | RF-ALI-DIARIO-011 | Diário de outro membro (adulto e dependente) | [spec](../diario-alimentar/RF-ALI-DIARIO-011/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 55 | RF-ALI-DIARIO-012 | Nutrientes do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-012/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 56 | RF-ALI-DIARIO-013 | Faixa recomendada de calorias por refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-013/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 57 | RF-ALI-DIARIO-014 | Resumo do dia: consumido, restante e por macro | [spec](../diario-alimentar/RF-ALI-DIARIO-014/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 58 | RF-ALI-DIARIO-015 | Adicionar pelo botão principal, escolhendo a refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-015/servico-alimentacao.md) | a fazer | pronta |  |
-| 59 | RF-ALI-DIARIO-016 | Detalhe da refeição registrada | [spec](../diario-alimentar/RF-ALI-DIARIO-016/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 59 | RF-ALI-DIARIO-016 | Detalhe da refeição registrada | [spec](../diario-alimentar/RF-ALI-DIARIO-016/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 60 | RF-ALI-DIARIO-017 | Adicionar vários alimentos de uma vez | [spec](../diario-alimentar/RF-ALI-DIARIO-017/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 61 | RF-ALI-CARDAPIO-001 | Ver o cardápio da semana | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-001/servico-alimentacao.md) | a fazer | pronta |  |
 | 62 | RF-ALI-CARDAPIO-002 | Gerar o cardápio da semana | [spec](../cardapio-semanal/RF-ALI-CARDAPIO-002/servico-alimentacao.md) | a fazer | pronta |  |

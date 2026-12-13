@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-DIARIO-002-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-DIARIO-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 26a643ff90fe6f30
-atualizado: 2026-12-12
+base: b041d8d3fa01e1a6
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-DIARIO-002 · web-app — Navegar entre dias (passado e planejado no futuro)
@@ -91,13 +91,13 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
 | Diario | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
 | Diario | `mfp-chip` | — | `Chip` | ✓ |
-| Diario | `mfp-energy-summary` | `over` | `EnergySummary` | falta |
+| Diario | `mfp-energy-summary` | `over` | `EnergySummary` | ✓ |
 | Diario | `mfp-fab` | `floating` | `Fab` | ✓ |
 | Diario | `mfp-field` | — | `Field` | ✓ |
 | Diario | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | Diario | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
 | Diario | `mfp-macro-split` | — | `MacroSplit` | ✓ |
-| Diario | `mfp-meal-log` | — | `MealLog` | falta |
+| Diario | `mfp-meal-log` | — | `MealLog` | ✓ |
 | Diario | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | Diario | `mfp-nutrition-facts` | — | `NutritionFacts` | ✓ |
 | Diario | `mfp-progress` | — | `ProgressBar` | ✓ |
@@ -150,6 +150,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
 - **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
+- **DEC-088** (2026-12-13): **Diário alimentar no web (módulo 02).** (1) Contrato: as entradas do `QRY-GetFoodDiary` ganham `sourceId` (alimento ou receita de origem) e `measureId` (medida usada), opcionais, para que as ações do item (ver o alimento, favoritar, trocar a medida, desfazer a remoção) funcionem sem nova consulta. (2) Remover (RF-A… _(vigente; a confirmar com o responsável)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -196,7 +197,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Escolher a data no calendário` | `d9f07c5c649c6622` |
 | Cenário | `Planejado não conta como consumido` | `ed47ef33242abfd0` |
 | RN | `RN-ALI-DIARIO-005` | `0cba670afed05480` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `22bc12114cb59ffd` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `422c24fbb167e13d` |
 | Tela | `alimentacao/Diario` | `c656e297b6f462f2` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
@@ -234,3 +235,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Dia futuro mostra o planejado` (dbbe60ff→4eeba584); Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (2cc213c7→22bc1211); Tela `alimentacao/Diario` (17e9d37d→c656e297) |
+| 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
+| 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (22bc1211→422c24fb) |

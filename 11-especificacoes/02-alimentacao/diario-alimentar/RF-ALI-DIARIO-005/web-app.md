@@ -86,7 +86,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AdicionarAlimento | `mfp-chip` | — | `Chip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `Dialog` | ✓ |
 | AdicionarAlimento | `mfp-empty-state` | — | `EmptyState` | ✓ |
-| AdicionarAlimento | `mfp-energy-summary-compact` | — | `EnergySummaryCompact` | falta |
+| AdicionarAlimento | `mfp-energy-summary-compact` | — | `EnergySummaryCompact` | ✓ |
 | AdicionarAlimento | `mfp-fab` | `floating` | `Fab` | ✓ |
 | AdicionarAlimento | `mfp-field` | `leading`, `unit` | `Field` | ✓ |
 | AdicionarAlimento | `mfp-food-item` | `selected` | `FoodItem` | ✓ |

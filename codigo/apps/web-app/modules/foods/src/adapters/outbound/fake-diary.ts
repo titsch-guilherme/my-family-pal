@@ -331,7 +331,7 @@ export function fakeDiaryMethods(
     },
     async setMemberMacroTargets(_familyId, memberId, input) {
       await wait();
-      const me = access(memberId, true);
+      const me = access(memberId);
       if (input.proteinG === null && input.carbsG === null && input.fatG === null) throw new FoodsError('macro-required');
       if (input.mode === 'percent' && input.percent && input.percent.carbs + input.percent.protein + input.percent.fat !== 100) throw new FoodsError('percent-not-100');
       const targets: Targets = { kcal: input.kcal, proteinG: input.proteinG, carbsG: input.carbsG, fatG: input.fatG, mode: input.mode, percent: input.mode === 'percent' ? (input.percent ?? null) : null, origin: input.origin ?? 'manual' };
@@ -340,7 +340,7 @@ export function fakeDiaryMethods(
     },
     async deleteMemberMacroTargets(_familyId, memberId) {
       await wait();
-      access(memberId, true);
+      access(memberId);
       const current = state.targets[memberId];
       if (!current?.targets) throw new FoodsError('targets-not-found');
       state.targets[memberId] = { targets: null, history: current.history };
@@ -352,7 +352,7 @@ export function fakeDiaryMethods(
     },
     async setDietaryRestrictions(_familyId, memberId, diet, restrictions) {
       await wait();
-      access(memberId, true);
+      access(memberId);
       const excluded = [...new Set(restrictions.flatMap((r) => RESTRICTION_NAMES.find((x) => x.id === r)?.allergens ?? []))].sort();
       state.restrictions[memberId] = { diet, restrictions: [...restrictions], excludedAllergens: excluded };
     },

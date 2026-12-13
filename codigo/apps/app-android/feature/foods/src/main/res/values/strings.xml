@@ -301,4 +301,39 @@
     <string name="foods_detail_note_family">%1$s · %2$s</string>
     <string name="foods_error_measure_name">Give the custom measure a name.</string>
     <string name="foods_barcode_line">Barcode %1$s</string>
+
+    <string name="diary_kcal_today">kcal today</string>
+    <string name="diary_diet_warning">Doesn\'t fit %2$s\'s %1$s diet</string>
+    <string name="diary_date">Date</string>
+    <string name="diary_copy_to">Copy</string>
+    <string name="diary_entry_logged_by">%1$s · logged by %2$s at %3$s</string>
+    <string name="diary_you_lower">you</string>
+    <string name="diary_servings_count">%1$s servings</string>
+    <string name="diary_one_serving">1 serving</string>
+    <string name="diary_entry_restored">Item restored.</string>
+
+    <string name="add_food_logged_one">%1$s logged in %2$s.</string>
+    <string name="add_food_quick_limit">Enter 1 to 5,000 kcal.</string>
+    <string name="add_food_macro_limit">Up to 500 g.</string>
+    <string name="add_food_quantity_invalid">Enter a quantity greater than 0.</string>
+
+    <string name="nutrition_unmark_favorite">Remove from favorites</string>
+
+    <string name="targets_grams_invalid">Use whole grams: up to 500 g of protein, 1,000 g of carbs and 400 g of fat.</string>
+    <string name="targets_macro_required">Fill in at least one macro.</string>
+    <string name="targets_kcal_invalid">Enter 800 to 6,000 kcal.</string>
+    <string name="targets_removed">Target removed.</string>
+    <string name="targets_saved">Target saved.</string>
+    <string name="targets_removed_entry">Target removed</string>
+    <string name="targets_changed_by">%1$s · %2$s</string>
+
+    <string name="diary_macro_of">%1$s: %2$s of %3$s g</string>
+    <string name="diary_kcal_of">%1$s of %2$s kcal</string>
+
+    <string name="nutrition_favorite">Favorite</string>
+
+    <string name="targets_health_notice">The target is a starting point and does not replace the guidance of a health professional.</string>
+    <string name="targets_last_change">Last change: %1$s · %2$s</string>
+
+    <string name="restrictions_health_notice">Warnings depend on the data entered for each food and do not replace medical guidance.</string>
 </resources>
