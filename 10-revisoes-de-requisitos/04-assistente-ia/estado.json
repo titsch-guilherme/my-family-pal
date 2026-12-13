@@ -1,13 +1,573 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-12T23:17:16",
-  "itens": {},
+  "atualizado": "2026-12-13T08:18:44",
+  "itens": {
+    "MOD:04-assistente-ia": {
+      "tipo": "MOD",
+      "id": "MOD-IA",
+      "titulo": "04-assistente-ia",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "1. Adicione um modo de execução do assistente para acompanhar o treino em andamento, tirar duvida do exercicio, fazer regristro de execuçao, finalizar treino. faça um componente visual especializado para o acompanhamento do treino, ele deve ser de facil utilizaçao e com o visual para facilitar a iteraçao em ambiente de academia que o membro nao estará 100% focada no celular \n2. revisar quais outras funcionalidades integradas podem se beneficiar de um card de visualizaçao especifica \n3. definir ADR para limite maximo que o Agente pode tentar realizar uma açao até falhar(reduçao de custos)",
+          "hash": "bda48379fe85902a"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "1. Adicione um modo de execução do assistente para acompanhar o treino em andamento, tirar duvida do exercicio, fazer regristro de execuçao, finalizar treino. faça um componente visual especializado para o acompanhamento do treino, ele deve ser de facil utilizaçao e com o visual para facilitar a iteraçao em ambiente de academia que o membro nao estará 100% focada no celular \n2. revisar quais outras funcionalidades integradas podem se beneficiar de um card de visualizaçao especifica \n3. definir ADR para limite maximo que o Agente pode tentar realizar uma açao até falhar(reduçao de custos)",
+      "hash": "bda48379fe85902a"
+    },
+    "CAP:cardapio-por-pedido": {
+      "tipo": "CAP",
+      "id": "CAP-IA-CARDAPIO",
+      "titulo": "cardapio-por-pedido",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6b560a2b3eef6582"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6b560a2b3eef6582"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e45e4f1dcf884238"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e45e4f1dcf884238"
+    },
+    "ART:dados-de-exemplo": {
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "bcc26865fbf57169"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "bcc26865fbf57169"
+    },
+    "PQ:IA-P-07": {
+      "tipo": "PQ",
+      "id": "IA-P-07",
+      "titulo": "O assistente pode iniciar conversas (lembretes, avisos)?",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ffbc5ef475766971"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ffbc5ef475766971"
+    },
+    "PQ:IA-P-08": {
+      "tipo": "PQ",
+      "id": "IA-P-08",
+      "titulo": "Entradas por voz, foto e código de barras?",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "Aceitar o envio de fotos, também aceitar o input ditado por voz em audio",
+          "hash": "80c9f19feaa5b11b"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "Aceitar o envio de fotos, também aceitar o input ditado por voz em audio",
+      "hash": "80c9f19feaa5b11b"
+    },
+    "PQ:IA-P-11": {
+      "tipo": "PQ",
+      "id": "IA-P-11",
+      "titulo": "Quem vê o registro de ações do assistente?",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f446cab376a258d1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f446cab376a258d1"
+    },
+    "PQ:IA-P-12": {
+      "tipo": "PQ",
+      "id": "IA-P-12",
+      "titulo": "Operadores do backoffice usam o assistente?",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9d546c690c1caae5"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9d546c690c1caae5"
+    },
+    "PQ:IA-P-13": {
+      "tipo": "PQ",
+      "id": "IA-P-13",
+      "titulo": "Como o assistente sugere planos de treino: só a pedido, com quais dados, e com que limites (cargas, dor e lesão, dependentes)? (vem de `SAU-P-14`, 2026-12-09)",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "578dda9577efef2a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "578dda9577efef2a"
+    },
+    "PQ:IA-P-14": {
+      "tipo": "PQ",
+      "id": "IA-P-14",
+      "titulo": "O registro de refeição por descrição livre entra na primeira versão do assistente? (era `ALI-P-33`, `ADI-013`)",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4323414fe6e789d1"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4323414fe6e789d1"
+    },
+    "PQ:IA-P-15": {
+      "tipo": "PQ",
+      "id": "IA-P-15",
+      "titulo": "O assistente gera o cardápio da semana com pedidos pontuais? (volta de `BL-ALI-CARDAPIO-01`)",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5ec484a7df3f85fe"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5ec484a7df3f85fe"
+    },
+    "PQ:IA-P-16": {
+      "tipo": "PQ",
+      "id": "IA-P-16",
+      "titulo": "O assistente cria receita a partir de foto ou de texto colado? (volta de `BL-ALI-RECEITA-01`)",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "76c0f00583502996"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "76c0f00583502996"
+    },
+    "PQ:IA-P-17": {
+      "tipo": "PQ",
+      "id": "IA-P-17",
+      "titulo": "O que a pessoa vê quando a família atinge o teto mensal de uso do assistente (`RNF-CUSTOS-006`, PQ-038)?",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "adicionar na thread gerando os requisitos do backoffice para que esse consumo seja configuravel no backoffice",
+          "hash": "6fb19477270a3954"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "adicionar na thread gerando os requisitos do backoffice para que esse consumo seja configuravel no backoffice",
+      "hash": "6fb19477270a3954"
+    },
+    "PQ:IA-P-18": {
+      "tipo": "PQ",
+      "id": "IA-P-18",
+      "titulo": "Como o assistente responde a temas de saúde (sintomas, dietas restritivas, remédios, emergência)?",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7314525c29e34ce7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7314525c29e34ce7"
+    },
+    "PQ:IA-P-19": {
+      "tipo": "PQ",
+      "id": "IA-P-19",
+      "titulo": "Por quanto tempo uma proposta (plano, refeição, receita) pode ser salva?",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d58810b7c21c8611"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d58810b7c21c8611"
+    },
+    "ADR:ADR-0024": {
+      "tipo": "ADR",
+      "id": "ADR-0024",
+      "titulo": "Provedor de LLM: Amazon Bedrock (proposto)",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "00fd59d002fbe5e5"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "00fd59d002fbe5e5"
+    },
+    "ADR:ADR-0052": {
+      "tipo": "ADR",
+      "id": "ADR-0052",
+      "titulo": "Laço do agente próprio, em TypeScript, sobre a API Converse",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "67676109e6b7b3f0"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "67676109e6b7b3f0"
+    },
+    "ADR:ADR-0053": {
+      "tipo": "ADR",
+      "id": "ADR-0053",
+      "titulo": "Avaliação do assistente como contexto de qualidade próprio, separado dos testes determinísticos",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "rejeitado",
+          "feedback": "Vamos fazer a verificação e melhoria da parte nao deterministica do agente baseado em telemetria e observabilidade do agentes do ambiente de dev e prod.\nO custo para executar essas validaçoes de forma automatizada é muito alto para o momento atual do projeto. \nvamos usar os dados de uso real de interaçao do usuário para fazer as melhorias \nDeixe a estreira de automaçao e rubrica via judge no backlog apenas para implementaçao futura",
+          "hash": "4b19e3733d9bd6aa"
+        }
+      ],
+      "decisao": "rejeitado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "Vamos fazer a verificação e melhoria da parte nao deterministica do agente baseado em telemetria e observabilidade do agentes do ambiente de dev e prod.\nO custo para executar essas validaçoes de forma automatizada é muito alto para o momento atual do projeto. \nvamos usar os dados de uso real de interaçao do usuário para fazer as melhorias \nDeixe a estreira de automaçao e rubrica via judge no backlog apenas para implementaçao futura",
+      "hash": "4b19e3733d9bd6aa"
+    },
+    "ADR:ADR-0054": {
+      "tipo": "ADR",
+      "id": "ADR-0054",
+      "titulo": "Propostas do assistente: validadas pelo sistema e salvas de uma vez",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d92baa118ee0fa27"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d92baa118ee0fa27"
+    },
+    "ADR:ADR-0055": {
+      "tipo": "ADR",
+      "id": "ADR-0055",
+      "titulo": "Fotos enviadas ao assistente: envio direto, leitura única e descarte",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fefb128eb7359dea"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "fefb128eb7359dea"
+    },
+    "ADR:ADR-0056": {
+      "tipo": "ADR",
+      "id": "ADR-0056",
+      "titulo": "Conversa por fluxo de eventos tipados; cartões são do sistema, não do modelo",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f12a5a19ff010583"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f12a5a19ff010583"
+    },
+    "COMP:ProposalCard": {
+      "tipo": "COMP",
+      "id": "ProposalCard",
+      "titulo": "ProposalCard",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "13e998fd1685dcf7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "13e998fd1685dcf7"
+    },
+    "TELA:assistente-ia/AcoesDoAssistente": {
+      "tipo": "TELA",
+      "id": "assistente-ia/AcoesDoAssistente",
+      "titulo": "Ações do assistente",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "53c5f03510e8afff"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "53c5f03510e8afff",
+      "rfs_hash": {
+        "RF-IA-LIMITES-008": "06d2030f067a87fb",
+        "RF-IA-LIMITES-013": "9ba830333fb0d925"
+      }
+    },
+    "TELA:assistente-ia/Assistente": {
+      "tipo": "TELA",
+      "id": "assistente-ia/Assistente",
+      "titulo": "Assistente",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ca973703a3257023"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ca973703a3257023",
+      "rfs_hash": {
+        "RF-IA-CARDAPIO-001": "27363dce94e607a4",
+        "RF-IA-CONVERSA-001": "6f2c6c0816c55935",
+        "RF-IA-CONVERSA-004": "e77f110551217231",
+        "RF-IA-CONVERSA-005": "ab12f0127db03694",
+        "RF-IA-CONVERSA-006": "13fada977873893b",
+        "RF-IA-CONVERSA-008": "655ac4d3ed4972b5",
+        "RF-IA-CONVERSA-009": "cdf41bde8ad6adbb",
+        "RF-IA-CONVERSA-010": "d7cb4d7e3e3310f1",
+        "RF-IA-CONVERSA-011": "1a1ced59b2f433dd",
+        "RF-IA-CONVERSA-012": "7c92a8c1c4832f2c",
+        "RF-IA-CONVERSA-013": "aa23733c5d196e0f",
+        "RF-IA-LIMITES-001": "734bbf398cff6c51",
+        "RF-IA-LIMITES-004": "a4f675a80abafc99",
+        "RF-IA-LIMITES-005": "0d9a87d8b04f3082",
+        "RF-IA-LIMITES-010": "e50cf66ac16340cf",
+        "RF-IA-LIMITES-011": "bc492df6ea716a72",
+        "RF-IA-LIMITES-013": "9ba830333fb0d925",
+        "RF-IA-LIMITES-014": "e58a876c38354601",
+        "RF-IA-PLANOS-001": "fb72ac6f1ecece89",
+        "RF-IA-RECEITA-001": "1b8f22525088a623",
+        "RF-IA-REGISTRO-001": "a479f371a9843a5e"
+      }
+    },
+    "TELA:assistente-ia/HistoricoConversas": {
+      "tipo": "TELA",
+      "id": "assistente-ia/HistoricoConversas",
+      "titulo": "Conversas",
+      "historico": [
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b9b50dc09bbce222"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "b9b50dc09bbce222",
+      "rfs_hash": {
+        "RF-IA-CONVERSA-009": "cdf41bde8ad6adbb"
+      }
+    }
+  },
   "rodadas": [
     {
       "rodada": "2026-12-12-r01",
       "gerada_em": "2026-12-12T23:17:16",
       "itens": 103,
-      "registrada_em": null
+      "registrada_em": "2026-12-13T08:18:44",
+      "revisor": "Guilherme",
+      "aprovados": 22,
+      "rejeitados": 3,
+      "pendentes": 43
     }
   ],
   "auditorias": [
