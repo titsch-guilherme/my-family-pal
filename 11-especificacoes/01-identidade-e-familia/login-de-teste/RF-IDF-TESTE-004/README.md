@@ -3,7 +3,7 @@ id: ESP-RF-IDF-TESTE-004
 status: gerado
 rf: RF-IDF-TESTE-004
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste]
-afeta: []
+afeta: [servico-identidade-familia]
 atualizado: 2026-12-13
 ---
 
@@ -17,14 +17,16 @@ Requisito: [RF-IDF-TESTE-004](../../../../01-requisitos-funcionais/01-identidade
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
+| `servico-identidade-familia` | [servico-identidade-familia.md](servico-identidade-familia.md) | a fazer | bloqueada |
 
 ## Contratos (costura entre componentes)
 
-—
+`CMD-DeleteTestAccount` ([DeleteTestAccount.v1.json](../../../../codigo/contratos/family/commands/DeleteTestAccount.v1.json))
 
 ## Ordem e paralelismo
 
-Sem contrato: os componentes () são independentes entre si.
+1. **Contrato** publicado em `codigo/contratos` (já é a costura entre os componentes).
+2. **Em paralelo:** `servico-identidade-familia`. Clientes e assistente usam o fake do contrato; o serviço implementa o handler.
 
 ## Design
 

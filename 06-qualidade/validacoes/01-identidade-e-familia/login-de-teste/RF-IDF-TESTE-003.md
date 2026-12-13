@@ -19,15 +19,15 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-IDF-TESTE-003` | `693295f45b005270` | — |
-| Cenário | `Prod não tem o caminho` | `26c5e2d9899fd7f8` | — |
-| Cenário | `Toggle desligado em dev recusa a criação` | `a2f1fce928093db6` | — |
-| Cenário | `Toggle desligado em dev recusa o login e a renovação` | `46983d21a71a5382` | — |
-| Cenário | `Senha só para contas de teste` | `ca6b61ed1fa56c37` | — |
-| Cenário | `Conta Google não é afetada` | `1fa06d1043740850` | — |
-| RN | `RN-IDF-TESTE-003` | `2af804d667c99f5f` | — |
-| RN | `RN-IDF-TESTE-004` | `52fb3be5dca0f07f` | — |
-| RN | `RN-IDF-TESTE-009` | `e4d11e2388fdff9a` | — |
+| RF | `RF-IDF-TESTE-003` | `693295f45b005270` | E1 |
+| Cenário | `Prod não tem o caminho` | `26c5e2d9899fd7f8` | E1 |
+| Cenário | `Toggle desligado em dev recusa a criação` | `a2f1fce928093db6` | E1 |
+| Cenário | `Toggle desligado em dev recusa o login e a renovação` | `46983d21a71a5382` | E1 |
+| Cenário | `Senha só para contas de teste` | `ca6b61ed1fa56c37` | E1 |
+| Cenário | `Conta Google não é afetada` | `1fa06d1043740850` | E1 |
+| RN | `RN-IDF-TESTE-003` | `2af804d667c99f5f` | E1 |
+| RN | `RN-IDF-TESTE-004` | `52fb3be5dca0f07f` | E1 |
+| RN | `RN-IDF-TESTE-009` | `e4d11e2388fdff9a` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -35,11 +35,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Prod não tem o caminho |  |  |  |  |  |  |
-| C02 Toggle desligado em dev recusa a criação |  |  |  |  |  |  |
-| C03 Toggle desligado em dev recusa o login e a renovação |  |  |  |  |  |  |
-| C04 Senha só para contas de teste |  |  |  |  |  |  |
-| C05 Conta Google não é afetada |  |  |  |  |  |  |
+| C01 Prod não tem o caminho | infra | síntese do CDK (dev e prod) | `codigo/infra/test/test-accounts.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Prod não tem o caminho | id-fam | unidade + HTTP (handlers, diretório de contas em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-001.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Toggle desligado em dev recusa a criação | id-fam | unidade + HTTP (handlers, diretório de contas em memória) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-teste-001.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Toggle desligado em dev recusa o login e a renovação | id-fam | unidade (gatilhos do Cognito) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/cognito-triggers.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Toggle desligado em dev recusa o login e a renovação | and | unidade (provedor de sessão) | `codigo/apps/app-android/core/auth/src/test/kotlin/com/myfamilypal/core/auth/CognitoSessionProviderTest.kt` | Local (JVM, Gradle) | E1 | passou |
+| C03 Toggle desligado em dev recusa o login e a renovação | ios | unidade (provedor de sessão) | `codigo/apps/app-ios/Packages/Core/Tests/MFPAuthTests/CognitoSessionProviderTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C04 Senha só para contas de teste | id-fam | unidade (gatilhos do Cognito) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/cognito-triggers.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Conta Google não é afetada | id-fam | unidade (gatilhos do Cognito) | `codigo/servicos/servicos-cqrs/servico-identidade-familia/query-side/tests/cognito-triggers.test.ts` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -47,6 +50,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `f13a3464` | Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-n2oaao`; PR do login de teste. Sem execução em dev: o caminho só existe lá depois do merge e da publicação pela esteira |
 
 ## 3. RNF verificados junto
 
@@ -59,6 +63,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-13 | validação inicial | C01, C02, C03, C04, C05 | — | E1 |
 
 ## 5. Critérios retirados
 
@@ -69,4 +74,5 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 ## 6. Desvios e observações
 
-Nenhum.
+- O RF está `proposto` (rodada de revisão do módulo 01 aberta); a implementação veio antes da aprovação por pedido do responsável (2026-12-13).
+- A prova ponta a ponta contra dev (login real no Cognito com senha, AppConfig, Remote Config) fica para as jornadas E2E, depois da publicação em dev.

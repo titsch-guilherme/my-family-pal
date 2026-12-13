@@ -1,6 +1,7 @@
 // E2E test accounts and feature flags (ADR-0066, ADR-0013): dev has the password flow, the test account API, its key
 // and the purge; prod has none of it and its configuration cannot turn it on. Needs the service bundles, as the
-// environment synth does.
+// environment synth does. Covers the infrastructure side of RF-IDF-TESTE-001 (routes and key), RF-IDF-TESTE-002 and
+// RF-IDF-TESTE-003 (prod has no password path) and RF-IDF-TESTE-004 (daily purge).
 import { App } from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
 import { describe, expect, it } from 'vitest';
