@@ -18,6 +18,8 @@ public enum Route: Hashable, Sendable {
     case familyCreate
     case familyAdd
     case familyMember(id: String)
+    /// Food diary of a member (RF-ALI-DIARIO-*), a Food section (Menu · Diary · Recipes · Foods).
+    case diary
     case foods
     case recipes
     case menu

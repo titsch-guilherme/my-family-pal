@@ -1,0 +1,265 @@
+import MFPCommon
+import MFPDesignSystem
+import SwiftUI
+
+// Pieces shared by the food screens: the page frame, icons, loading and error states, panels and the texts of notices
+// and refused commands (as the Android `FoodsUi`).
+
+/// Line icons of the Alimentos prototype (24x24, stroke 2).
+enum FoodGlyph {
+    static let more = "M5 12h.01M12 12h.01M19 12h.01"
+    static let edit = "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"
+    static let measure = "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"
+    static let leaf = "M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7"
+    static let barcode = "M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8"
+    static let flash = "M13 3L5 14h6l-1 7 8-11h-6z"
+    static let keypad = "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10"
+    static let trash = "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
+    static let heart = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+    static let search = "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"
+    static let copy = "M9 9h11v11H9zM5 15H4V4h11v1"
+    static let target = "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"
+}
+
+/// Frame of a food screen: TopBar (large on a section root), optional section selector, the scrolling column (720 pt,
+/// 560 in forms), the dock at the bottom, the floating action and the Snackbar above the dock.
+struct FoodsPage<Content: View, Dock: View>: View {
+    let title: String
+    var large = false
+    var onBack: (() -> Void)?
+    var onMore: (() -> Void)?
+    var sectionNav: AnyView?
+    var maxWidth: CGFloat = 720
+    var spacing: CGFloat = MfpSpace.s4
+    var fab: (label: String, action: () -> Void)?
+    var snackbar: MfpSnackbarCenter?
+    @ViewBuilder let content: () -> Content
+    @ViewBuilder let dock: () -> Dock
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    var body: some View {
+        let margin = sizeClass == .regular ? MfpSpace.s6 : MfpSpace.s4
+        VStack(spacing: 0) {
+            Group {
+                if let onMore {
+                    MfpTopBar(title, large: large, backLabel: T.commonBack, onBack: onBack) {
+                        Button(action: onMore) { MfpStrokeIcon(FoodGlyph.more, size: 24, lineWidth: 2.5) }
+                            .buttonStyle(.mfpIcon())
+                            .accessibilityLabel(T.nutritionMoreActions)
+                    }
+                } else {
+                    MfpTopBar(title, large: large, backLabel: T.commonBack, onBack: onBack)
+                }
+            }
+            .frame(maxWidth: 720 + 2 * margin)
+            .frame(maxWidth: .infinity)
+            ScrollView {
+                VStack(alignment: .leading, spacing: spacing) {
+                    if let sectionNav { sectionNav }
+                    content()
+                }
+                .frame(maxWidth: maxWidth, alignment: .leading)
+                .padding(.horizontal, margin)
+                .padding(.top, MfpSpace.s2)
+                .padding(.bottom, fab == nil ? MfpSpace.s6 : 96)
+                .frame(maxWidth: .infinity)
+            }
+            .scrollDismissesKeyboard(.immediately)
+            .overlay(alignment: .bottomTrailing) {
+                if let fab { MfpFab(fab.label, action: fab.action).padding(MfpSpace.s4) }
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                dock()
+                    .frame(maxWidth: .infinity)
+                    .overlay(alignment: .top) {
+                        if let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }
+                    }
+            }
+        }
+        .background(MfpColor.bgApp)
+    }
+}
+
+extension FoodsPage where Dock == EmptyView {
+    init(title: String, large: Bool = false, onBack: (() -> Void)? = nil, onMore: (() -> Void)? = nil, sectionNav: AnyView? = nil,
+         maxWidth: CGFloat = 720, spacing: CGFloat = MfpSpace.s4, fab: (label: String, action: () -> Void)? = nil,
+         snackbar: MfpSnackbarCenter? = nil, @ViewBuilder content: @escaping () -> Content) {
+        self.init(title: title, large: large, onBack: onBack, onMore: onMore, sectionNav: sectionNav, maxWidth: maxWidth, spacing: spacing,
+                  fab: fab, snackbar: snackbar, content: content, dock: { EmptyView() })
+    }
+}
+
+/// The dock of a food screen: one large primary button (full width on the phone).
+struct FoodsDock: View {
+    let title: String
+    var busy = false
+    let action: () -> Void
+    var body: some View {
+        MfpActionDock { MfpButton(title, busy: busy, large: true, action: action) }
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(T.commonMainAction)
+    }
+}
+
+struct FoodsLoading: View {
+    var body: some View {
+        ProgressView().controlSize(.large).tint(MfpColor.actionPrimaryBg)
+            .frame(maxWidth: .infinity).padding(.vertical, 48)
+            .accessibilityLabel(T.commonLoading)
+    }
+}
+
+struct FoodsLoadError: View {
+    var retry: (() -> Void)?
+    var body: some View {
+        MfpEmptyState(T.commonLoadError, tone: .danger) {
+            if let retry { MfpButton(T.commonRetry, variant: .outline, fullWidth: false, action: retry) }
+        }
+    }
+}
+
+/// Group heading of a list ("Da família (3)", "Catálogo base"): 14 pt 600, secondary.
+struct GroupHeading: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        Text(text).font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
+            .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 4)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// Small note under a block ("Fonte: catálogo base…"): 13 pt, secondary.
+struct Note: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        Text(text).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
+            .frame(maxWidth: .infinity, alignment: .leading).fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// Surface block of a detail (mfp-nutri-panel): 16 pt corners, 1 pt border, padding 16, gap 12.
+struct Panel<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+    var body: some View {
+        VStack(alignment: .leading, spacing: MfpSpace.s3) { content() }
+            .padding(MfpSpace.s4)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
+            .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
+    }
+}
+
+struct PanelHeading: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        Text(text).font(MfpFont.sans(16, .body, .semibold)).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// A tappable row of a list: the design system ListItem inside a plain button.
+struct TapRow: View {
+    let title: String
+    var meta: String?
+    var selected = false
+    var chevron = false
+    var action: (() -> Void)?
+    var body: some View {
+        if let action {
+            Button(action: action) { MfpListItem(title, meta: meta, selected: selected, chevron: chevron) }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(selected ? .isSelected : [])
+        } else {
+            MfpListItem(title, meta: meta, selected: selected, chevron: chevron)
+        }
+    }
+}
+
+/// A choice field (category, kind of measure): read-only field that opens a sheet with the options.
+struct PickerField: View {
+    let label: String
+    let value: String
+    let options: [(id: String, name: String)]
+    let open: () -> Void
+    var body: some View {
+        let shown = options.first { $0.id == value }?.name ?? ""
+        Button(action: open) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
+                HStack {
+                    Text(shown.isEmpty ? " " : shown).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
+                    Spacer(minLength: 0)
+                    MfpChevron().foregroundStyle(MfpColor.textSecondary)
+                }
+                .padding(.horizontal, 14)
+                .frame(minHeight: 52)
+                .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
+                .overlay { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderControl) }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        .accessibilityValue(shown)
+    }
+}
+
+/// The options sheet of a PickerField.
+struct PickerSheet: View {
+    let label: String
+    let value: String
+    let options: [(id: String, name: String)]
+    let pick: (String) -> Void
+    let close: () -> Void
+    var body: some View {
+        MfpContainedSheet(label, closeLabel: T.commonClose, onDismiss: close) {
+            ScrollView {
+                VStack(spacing: 4) {
+                    ForEach(options, id: \.id) { o in
+                        TapRow(title: o.name.isEmpty ? "—" : o.name, selected: o.id == value) { pick(o.id); close() }
+                    }
+                }
+                .padding(.horizontal, MfpSpace.s4)
+            }
+            .frame(maxHeight: 420)
+        }
+    }
+}
+
+/// Text of a refused command (problem+json `code`); anything unknown is a generic failure, as the web's `error-text.ts`.
+func commandErrorText(_ error: ActionError) -> String {
+    switch error.code {
+    case "network": T.commonNetwork
+    case "adult-required", "user-required": T.foodsErrorAdultRequired
+    case "macros-over-100": T.foodsErrorMacrosOver100
+    case "too-many-measures": T.foodsErrorTooManyMeasures
+    case "measure-exists": T.foodsErrorMeasureExists
+    case "base-food-inactive", "base-food-not-found": T.foodsErrorBaseFoodInactive
+    case "food-not-found": T.foodsNotFound
+    case "concurrent-update": T.foodsErrorConcurrent
+    case "barcode-in-family": T.foodsErrorBarcodeTaken
+    case "food-in-recipe": T.foodsErrorInRecipes(Fmt.joinNames(error.details.map { "“\($0)”" }))
+    case "already-in-family": T.foodsAlreadyInFamily
+    default: T.foodsErrorGeneric
+    }
+}
+
+func noticeText(_ notice: FoodsNotice) -> String {
+    switch notice {
+    case .addedToFamily(let name): T.foodsAddedToFamily(name)
+    case .saved, .createdWithCode: T.foodsSaved
+    case .deleted: T.foodsDeleted
+    case .measureAdded: T.foodsMeasureAdded
+    case .allergensSaved: T.foodsAllergensSaved
+    case .itemRemoved: T.diaryItemRemoved
+    case .entryRestored: T.diaryEntryRestored
+    case .plannedLogged(let meal, let recipe, let portion): T.diaryPlannedLogged(DiaryFmt.mealName(meal), recipe, DiaryFmt.plannedPortion(portion))
+    case .targetsSaved: T.targetsSaved
+    case .targetsRemoved: T.targetsRemoved
+    case .restrictionsSaved: T.restrictionsSaved
+    case .logged(let count, let name, let meal):
+        name.map { T.addFoodLoggedOne($0, Fmt.lower(DiaryFmt.mealName(meal))) } ?? T.addFoodLoggedCount(String(count), Fmt.lower(DiaryFmt.mealName(meal)))
+    case .copied(let count, let meal): T.diaryCopiedCount(String(count), Fmt.lower(DiaryFmt.mealName(meal)))
+    }
+}

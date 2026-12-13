@@ -197,6 +197,7 @@ struct RootView: View {
         switch route {
         case .menu: dependencies.menu.makeRootView()
         case .recipes: dependencies.recipes.makeRootView()
+        case .diary: dependencies.foods.makeDiaryView()
         case .foods: dependencies.foods.makeRootView()
         case .workouts: dependencies.workouts.makeRootView()
         case .goals: dependencies.goals.makeRootView()
@@ -245,6 +246,7 @@ struct RootView: View {
         switch route {
         case .menu: AppText.navMenuSection
         case .recipes: AppText.navRecipes
+        case .diary: AppText.navDiary
         case .foods: AppText.navFoods
         case .workouts: AppText.navWorkoutsSection
         case .goals: AppText.navGoals

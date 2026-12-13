@@ -8,8 +8,20 @@ enum T {
     nonisolated(unsafe) static var portuguese: Bool = Locale.preferredLanguages.first?.hasPrefix("pt") ?? false
     private static func pick(_ pt: String, _ en: String) -> String { portuguese ? pt : en }
 
+    static var commonCancel: String { pick("Cancelar", "Cancel") }
+    static var commonClose: String { pick("Fechar", "Close") }
+    static var commonBack: String { pick("Voltar", "Back") }
+    static var commonRetry: String { pick("Tentar de novo", "Try again") }
+    static var commonNetwork: String { pick("Não foi possível concluir. Verifique a conexão e tente de novo.", "Couldn't finish. Check your connection and try again.") }
+    static var commonLoading: String { pick("Carregando…", "Loading…") }
+    static var menuError: String { pick("Não foi possível carregar. Tente de novo em instantes.", "Couldn't load. Try again in a moment.") }
+    static var commonLoadError: String { pick("Não foi possível carregar", "Couldn't load") }
     static var navMenu: String { pick("Alimentação", "Food") }
+    static var navNutrition: String { pick("Alimentação", "Nutrition") }
+    static var menuTitle: String { pick("Cardápio da semana", "Weekly menu") }
+    static var menuEmpty: String { pick("Cardápio da semana vazio", "This week's menu is empty") }
     static var menuPlaceholderBody: String { pick("Cardápio semanal.", "Weekly menu.") }
+    static var navMenuSection: String { pick("Cardápio", "Menu") }
     static var nutritionBreakfast: String { pick("Café da manhã", "Breakfast") }
     static var nutritionLunch: String { pick("Almoço", "Lunch") }
     static var nutritionAfternoonSnack: String { pick("Lanche da tarde", "Afternoon snack") }
@@ -99,6 +111,8 @@ enum T {
     static func menuProteinCoverage(_ percent: String) -> String { pick("Prot. \(percent)%", "Prot. \(percent)%") }
     static func menuCarbsCoverage(_ percent: String) -> String { pick("Carb. \(percent)%", "Carbs \(percent)%") }
     static func menuFatCoverage(_ percent: String) -> String { pick("Gord. \(percent)%", "Fat \(percent)%") }
+    static var foodsErrorAdultRequired: String { pick("Só um adulto da família pode mudar o catálogo.", "Only an adult in the family can change the catalog.") }
+    static func diaryDietWarning(_ diet: String, _ member: String) -> String { pick("Não combina com a dieta \(diet) de \(member)", "Doesn't fit \(member)'s \(diet) diet") }
     static func menuRangeSameMonth(_ start: String, _ end: String, _ month: String) -> String { pick("\(start) a \(end) de \(month)", "\(month) \(start) to \(end)") }
     static func menuRangeTwoMonths(_ start: String, _ startMonth: String, _ end: String, _ endMonth: String) -> String { pick("\(start) de \(startMonth) a \(end) de \(endMonth)", "\(startMonth) \(start) to \(endMonth) \(end)") }
     static func menuRangeShortSameMonth(_ start: String, _ end: String, _ month: String) -> String { pick("\(start) a \(end) \(month)", "\(month) \(start) to \(end)") }

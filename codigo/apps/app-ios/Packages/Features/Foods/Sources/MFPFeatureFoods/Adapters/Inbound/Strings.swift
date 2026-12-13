@@ -8,7 +8,19 @@ enum T {
     nonisolated(unsafe) static var portuguese: Bool = Locale.preferredLanguages.first?.hasPrefix("pt") ?? false
     private static func pick(_ pt: String, _ en: String) -> String { portuguese ? pt : en }
 
+    static var commonCancel: String { pick("Cancelar", "Cancel") }
+    static var commonSave: String { pick("Salvar", "Save") }
+    static var commonClose: String { pick("Fechar", "Close") }
+    static var commonBack: String { pick("Voltar", "Back") }
+    static var commonRetry: String { pick("Tentar de novo", "Try again") }
+    static var commonNetwork: String { pick("Não foi possível concluir. Verifique a conexão e tente de novo.", "Couldn't finish. Check your connection and try again.") }
+    static var commonLoading: String { pick("Carregando…", "Loading…") }
+    static var foodsError: String { pick("Não foi possível carregar. Tente de novo em instantes.", "Couldn't load. Try again in a moment.") }
+    static var commonLoadError: String { pick("Não foi possível carregar", "Couldn't load") }
+    static var commonMainAction: String { pick("Ação principal", "Main action") }
     static var foodsTitle: String { pick("Alimentos", "Foods") }
+    static var navNutrition: String { pick("Alimentação", "Nutrition") }
+    static var foodsEmpty: String { pick("Nenhum alimento cadastrado", "No foods yet") }
     static var foodsPlaceholderBody: String { pick("Catálogo de alimentos e macros por membro.", "Food catalog and macros per member.") }
     static var nutritionBreakfast: String { pick("Café da manhã", "Breakfast") }
     static var nutritionLunch: String { pick("Almoço", "Lunch") }

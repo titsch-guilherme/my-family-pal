@@ -525,7 +525,9 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "ios:foods",
+        "ios:menu"
       ],
       "chaves": {
         "web:account": "profile.cancel"
@@ -551,7 +553,8 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ]
     },
     "common.close": {
@@ -576,7 +579,9 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "ios:foods",
+        "ios:menu"
       ]
     },
     "common.back": {
@@ -602,7 +607,9 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "ios:foods",
+        "ios:menu"
       ],
       "chaves": {
         "web:account": "profile.back"
@@ -625,7 +632,9 @@
         "web:recipes",
         "web:menu",
         "android:foods",
-        "android:menu"
+        "android:menu",
+        "ios:foods",
+        "ios:menu"
       ],
       "chaves": {
         "web:account": "start.retry"
@@ -693,7 +702,9 @@
         "web:recipes",
         "web:menu",
         "android:foods",
-        "android:menu"
+        "android:menu",
+        "ios:foods",
+        "ios:menu"
       ]
     },
     "common.loading": {
@@ -712,7 +723,10 @@
         "web:family",
         "android:foods",
         "android:recipes",
-        "android:menu"
+        "android:menu",
+        "ios:foods",
+        "ios:recipes",
+        "ios:menu"
       ]
     },
     "common.signOut": {
@@ -753,7 +767,10 @@
         "android:goals",
         "android:recipes",
         "android:foods",
-        "android:assistant"
+        "android:assistant",
+        "ios:foods",
+        "ios:recipes",
+        "ios:menu"
       ],
       "chaves": {
         "android:home": "home_error",
@@ -778,7 +795,10 @@
         "web:assistant",
         "android:foods",
         "android:recipes",
-        "android:menu"
+        "android:menu",
+        "ios:foods",
+        "ios:recipes",
+        "ios:menu"
       ]
     },
     "common.mainAction": {
@@ -793,7 +813,8 @@
         "web:workouts",
         "android:goals",
         "ios:goals",
-        "web:goals"
+        "web:goals",
+        "ios:foods"
       ],
       "nota": "Rótulo acessível (aria-label) do ActionDock."
     },
@@ -953,7 +974,9 @@
         "web:recipes",
         "web:menu",
         "android:foods",
-        "android:menu"
+        "android:menu",
+        "ios:foods",
+        "ios:menu"
       ],
       "nota": "Nome do módulo: aba, item de navegação e título da tela."
     },
@@ -3928,7 +3951,8 @@
       "en-US": "Weekly menu",
       "pt-BR": "Cardápio da semana",
       "destinos": [
-        "android:menu"
+        "android:menu",
+        "ios:menu"
       ]
     },
     "menu.skeletonBody": {
@@ -3944,7 +3968,8 @@
       "pt-BR": "Cardápio da semana vazio",
       "destinos": [
         "web:menu",
-        "android:menu"
+        "android:menu",
+        "ios:menu"
       ]
     },
     "menu.placeholderBody": {
@@ -4014,7 +4039,8 @@
       "pt-BR": "Nenhuma receita ainda",
       "destinos": [
         "web:recipes",
-        "android:recipes"
+        "android:recipes",
+        "ios:recipes"
       ]
     },
     "recipes.placeholderBody": {
@@ -4038,7 +4064,8 @@
       "pt-BR": "Nenhum alimento cadastrado",
       "destinos": [
         "web:foods",
-        "android:foods"
+        "android:foods",
+        "ios:foods"
       ]
     },
     "foods.placeholderBody": {
@@ -4113,7 +4140,8 @@
         "ios:app",
         "web:shell",
         "web:menu",
-        "android:menu"
+        "android:menu",
+        "ios:menu"
       ]
     },
     "nav.more": {
@@ -8167,7 +8195,8 @@
         "ios:recipes",
         "web:recipes",
         "web:menu",
-        "android:menu"
+        "android:menu",
+        "ios:menu"
       ],
       "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
     },
@@ -8373,7 +8402,8 @@
         "ios:foods",
         "web:foods",
         "web:menu",
-        "android:menu"
+        "android:menu",
+        "ios:menu"
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
     },
@@ -11011,7 +11041,8 @@
         "ios:menu",
         "web:menu",
         "web:recipes",
-        "android:recipes"
+        "android:recipes",
+        "ios:recipes"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -11029,7 +11060,8 @@
         "ios:menu",
         "web:menu",
         "web:recipes",
-        "android:recipes"
+        "android:recipes",
+        "ios:recipes"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },

@@ -18,7 +18,7 @@ extension Tab {
     /// Sections, in selector order (empty: the destination is a single screen). APP-P-03 for Food.
     public var sections: [Route] {
         switch self {
-        case .nutrition: [.menu, .recipes, .foods]
+        case .nutrition: [.menu, .diary, .recipes, .foods]
         case .health: [.workouts, .goals, .measurements]
         default: []
         }
@@ -39,7 +39,7 @@ extension Tab {
     public static func of(_ route: Route) -> Tab? {
         switch route {
         case .home: .home
-        case .menu, .recipes, .foods: .nutrition
+        case .menu, .diary, .recipes, .foods: .nutrition
         case .workouts, .goals, .measurements: .health
         case .assistant: .assistant
         case .family, .familyAdd, .familyMember, .account, .navigationSettings: .family

@@ -44,7 +44,7 @@ extension AppDependencies {
                 account: AccountModule(client: client, session: session, environment: environment),
                 family: FamilyModule(client: client, session: session, environment: environment, data: data),
                 home: HomeModule(repository: unavailable),
-                foods: FoodsModule(repository: unavailable),
+                foods: FoodsModule(client: client),
                 recipes: RecipesModule(repository: unavailable),
                 menu: MenuModule(repository: unavailable),
                 // Health (module 03, phase 2 of ADR-0051; PR 68 review B1): the health service over HTTP.
@@ -65,10 +65,9 @@ private struct UnconfiguredSessionProvider: SessionProvider {
 }
 
 /// Porta dos módulos ainda sem serviço: nunca é chamada, porque os destinos deles não aparecem em Dev e Prod.
-private struct UnavailableRepository: HomeRepository, FoodsRepository, RecipesRepository, MenuRepository, AssistantRepository {
+private struct UnavailableRepository: HomeRepository, RecipesRepository, MenuRepository, AssistantRepository {
     struct NotImplemented: Error {}
     func load() async throws -> HomeOverview { throw NotImplemented() }
-    func load() async throws -> FoodsOverview { throw NotImplemented() }
     func load() async throws -> RecipesOverview { throw NotImplemented() }
     func load() async throws -> MenuOverview { throw NotImplemented() }
     func load() async throws -> AssistantOverview { throw NotImplemented() }

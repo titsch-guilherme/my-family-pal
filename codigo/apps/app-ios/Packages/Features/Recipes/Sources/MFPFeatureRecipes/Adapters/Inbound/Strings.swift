@@ -14,8 +14,12 @@ enum T {
     static var commonBack: String { pick("Voltar", "Back") }
     static var commonRetry: String { pick("Tentar de novo", "Try again") }
     static var commonNetwork: String { pick("Não foi possível concluir. Verifique a conexão e tente de novo.", "Couldn't finish. Check your connection and try again.") }
+    static var commonLoading: String { pick("Carregando…", "Loading…") }
+    static var recipesError: String { pick("Não foi possível carregar. Tente de novo em instantes.", "Couldn't load. Try again in a moment.") }
+    static var commonLoadError: String { pick("Não foi possível carregar", "Couldn't load") }
     static var recipesTitle: String { pick("Receitas", "Recipes") }
     static var navNutrition: String { pick("Alimentação", "Nutrition") }
+    static var recipesEmpty: String { pick("Nenhuma receita ainda", "No recipes yet") }
     static var recipesPlaceholderBody: String { pick("Catálogo de receitas.", "Recipe catalog.") }
     static var nutritionBreakfast: String { pick("Café da manhã", "Breakfast") }
     static var nutritionLunch: String { pick("Almoço", "Lunch") }
@@ -127,5 +131,7 @@ enum T {
     static var recipesNewRecipeTitle: String { pick("Nova receita", "New recipe") }
     static var recipesPartialNote: String { pick("* Parcial: algum ingrediente não informa este dado.", "* Partial: some ingredient does not inform this value.") }
     static var recipesMealGroup: String { pick("Refeição", "Meal") }
+    static func menuRangeShortSameMonth(_ start: String, _ end: String, _ month: String) -> String { pick("\(start) a \(end) \(month)", "\(month) \(start) to \(end)") }
+    static func menuRangeShortTwoMonths(_ start: String, _ startMonth: String, _ end: String, _ endMonth: String) -> String { pick("\(start) \(startMonth) a \(end) \(endMonth)", "\(startMonth) \(start) to \(endMonth) \(end)") }
     static func recipesInMenuEditNote(_ range: String) -> String { pick("Esta receita está no cardápio de \(range). Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.", "This recipe is on the menu for \(range). That menu keeps the values from when it was added; generate it again to use the new version.") }
 }

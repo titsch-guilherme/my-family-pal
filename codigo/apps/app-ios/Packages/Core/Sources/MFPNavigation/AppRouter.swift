@@ -110,7 +110,7 @@ public final class AppRouter: Navigator {
         showingAccount = false
         switch route {
         case .home: selectedTab = .home
-        case .foods, .recipes, .menu:
+        case .foods, .diary, .recipes, .menu:
             selectedTab = .nutrition
             sections[.nutrition] = route
         case .workouts, .goals, .measurements:
