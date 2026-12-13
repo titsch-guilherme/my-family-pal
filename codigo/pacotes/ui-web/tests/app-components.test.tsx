@@ -193,4 +193,15 @@ describe('Snackbar', () => {
     expect(screen.queryByRole('status')).toBeNull();
     vi.useRealTimers();
   });
+
+  it('o botão de fechar usa o rótulo do idioma da interface que o provedor recebe', () => {
+    render(
+      <SnackbarProvider closeLabel="Close">
+        <Trigger />
+      </SnackbarProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'go' }));
+    expect(screen.getByRole('button', { name: 'Close' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Fechar' })).toBeNull();
+  });
 });
