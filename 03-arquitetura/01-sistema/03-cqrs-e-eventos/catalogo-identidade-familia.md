@@ -75,7 +75,7 @@ Regras de domínio que o handler garante:
 
 - `QRY-GetInvitePreview` é a única query sem login: rota pública com limite de taxa no WAF, resposta mínima e a **mesma** resposta para token expirado, usado, cancelado ou inexistente (`RN-IDF-CONVITE-015`; evita enumeração).
 - `share_invite_again` não altera estado; por isso é uma query, não um command. Para devolver o **mesmo** link, o serviço precisa recuperar o token; hoje ele é guardado só como hash (`03-arquitetura/01-sistema/04-dados`). Decidido ([ADR-0041](../02-decisoes-adr/0041-token-de-convite-cifrado-com-kms.md)): o serviço guarda também o token cifrado com a chave KMS do serviço (nunca em claro, nunca em evento ou log), decifrado só por esta query.
-| `QRY-GetFeatureFlags` | público (sem login) | Flags do catálogo (`codigo/contratos/flags/flags.yaml`) marcadas para clientes, já avaliadas no servidor a partir do AWS AppConfig: `{ flags: { "<chave>": true/false } }`. Rota definitiva do `/api/flags` provisório do ADR-0013; cache de até 60 s; falha de leitura devolve os valores padrão | não exposto | `RF-IDF-TESTE-002`; ADR-0013; ADR-0066 |
+| `QRY-GetFeatureFlags` | público (sem login) | Flags do catálogo (`codigo/contratos/flags/flags.json`) marcadas para clientes, já avaliadas no servidor a partir do AWS AppConfig: `{ flags: { "<chave>": true/false } }`. Rota definitiva do `/api/flags` provisório do ADR-0013; cache de até 60 s; falha de leitura devolve os valores padrão | não exposto | `RF-IDF-TESTE-002`; ADR-0013; ADR-0066 |
 
 ### Query fora deste serviço
 

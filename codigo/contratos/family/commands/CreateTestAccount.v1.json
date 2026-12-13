@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/commands/CreateTestAccount.v1.json",
+  "title": "CreateTestAccount",
+  "description": "Cria uma conta de teste E2E (usuário com senha no pool, e-mail gerado pelo servidor no domínio reservado). Só existe onde a infraestrutura liga `testAccounts` (nunca em prod) e com o toggle `auth.password-sign-in.enabled` ligado. Resposta: `{ email, userId }`.",
+  "x-contract": {
+    "id": "CMD-CreateTestAccount",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/CreateTestAccount",
+    "authorization": "chave de teste no cabeçalho x-mfp-test-key (sem login, sem Idempotency-Key)",
+    "events": [],
+    "requirements": [
+      "RF-IDF-TESTE-001",
+      "RF-IDF-TESTE-003"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "password": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 64,
+      "description": "Senha sorteada por quem chama, a cada execução. Nunca é guardada nem registrada em log."
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "Nome da conta (atributo `name` do usuário), 1 a 60 caracteres, sem espaços nas pontas."
+    }
+  },
+  "required": [
+    "password",
+    "displayName"
+  ]
+}

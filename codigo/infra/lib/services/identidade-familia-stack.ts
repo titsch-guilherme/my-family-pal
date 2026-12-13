@@ -1,15 +1,20 @@
 // `mfp-<env>-svc-identidade-familia`: functions and routes of the identity service (ADR-0033) and its event flow
 // (03-cqrs-e-eventos): write table Stream -> EventBridge Pipe (outbox items only, enriched into the CloudEvent) ->
 // environment bus -> rule `mfp.family.*` -> SQS (+ DLQ) -> projector -> read table.
-import { SecretValue, Stack, type StackProps } from 'aws-cdk-lib';
+import { Duration, RemovalPolicy, SecretValue, Stack, type StackProps } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
 import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
-import type * as events from 'aws-cdk-lib/aws-events';
+import type * as cognito from 'aws-cdk-lib/aws-cognito';
+import * as events from 'aws-cdk-lib/aws-events';
+import * as targets from 'aws-cdk-lib/aws-events-targets';
+import * as iam from 'aws-cdk-lib/aws-iam';
+import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
 import type * as kms from 'aws-cdk-lib/aws-kms';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { pseudonymSecretName } from '../data-stack.ts';
+import type { FlagsAccess } from '../flags-stack.ts';
 import type { AlarmTarget } from '../observability/alarms.ts';
 import { serviceDist } from '../paths.ts';
 import { eventSource, outboxRelay, projectorQueue, serviceAlarms, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
@@ -25,7 +30,14 @@ export interface IdentidadeFamiliaStackProps extends StackProps {
   readonly version: string;
   /** Alarm topic of the environment (`mfp-<env>-observability`). */
   readonly alarms: AlarmTarget;
+  /** Feature flags of the environment (AWS AppConfig, ADR-0013). */
+  readonly flags: FlagsAccess;
+  /** User pool of the environment: where the E2E test accounts live (ADR-0066). */
+  readonly userPool: cognito.IUserPool;
 }
+
+/** Secret with the key of the test account API (`x-mfp-test-key`); the E2E runner reads it by name. */
+export const testAccountKeySecretName = (env: string): string => `mfp/${env}/identity/test-account-key`;
 
 /** Route slug and event type prefix of the service (`/api/family/...`, `mfp.family.*`). */
 export const SLUG = 'family';
@@ -50,10 +62,40 @@ export class IdentidadeFamiliaStack extends Stack {
     // HTTP apps refuse to start in prod without it, and outside prod they would fall back to the development key that
     // is published in the repository.
     const pseudonym = { PSEUDONYM_SECRET: SecretValue.secretsManager(pseudonymSecretName(config.name)).unsafeUnwrap() };
+    // E2E test accounts (ADR-0066): never in prod (`validate` refuses the configuration; this is the second lock).
+    const testAccounts = config.auth.testAccounts && config.name !== 'prod';
+    const testAccountEnvironment: Record<string, string> = {};
+    if (testAccounts) {
+      const key = new secretsmanager.Secret(this, 'TestAccountKey', {
+        secretName: testAccountKeySecretName(config.name),
+        description: `My Family Pal ${config.name}: key of the E2E test account API (ADR-0066)`,
+        encryptionKey: props.key,
+        generateSecretString: { passwordLength: 48, excludePunctuation: true },
+        removalPolicy: RemovalPolicy.DESTROY,
+      });
+      Object.assign(testAccountEnvironment, {
+        TEST_ACCOUNTS: 'enabled',
+        TEST_ACCOUNT_KEY: key.secretValue.unsafeUnwrap(),
+        USER_POOL_ID: props.userPool.userPoolId,
+        ...props.flags.variables,
+      });
+    }
+    const grantTestAccounts = (grantee: iam.IGrantable) => {
+      props.flags.grantRead(grantee);
+      grantee.grantPrincipal.addToPrincipalPolicy(
+        new iam.PolicyStatement({
+          actions: ['cognito-idp:AdminCreateUser', 'cognito-idp:AdminSetUserPassword', 'cognito-idp:AdminDeleteUser', 'cognito-idp:ListUsers'],
+          resources: [props.userPool.userPoolArn],
+        }),
+      );
+    };
+
     const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
       TABLE_NAME: props.writeTable.tableName,
       ...pseudonym,
+      ...testAccountEnvironment,
     });
+    if (testAccounts) grantTestAccounts(command);
     props.writeTable.grantReadWriteData(command);
     props.key.grantEncrypt(command);
 
@@ -62,7 +104,10 @@ export class IdentidadeFamiliaStack extends Stack {
       TABLE_NAME: props.readTable.tableName,
       WRITE_TABLE_NAME: props.writeTable.tableName,
       ...pseudonym,
+      ...props.flags.variables,
     });
+    // QRY-GetFeatureFlags evaluates the client flags of the catalog on the server (ADR-0013).
+    props.flags.grantRead(query);
     props.readTable.grantReadData(query);
     props.key.grantDecrypt(query);
 
@@ -99,7 +144,32 @@ export class IdentidadeFamiliaStack extends Stack {
     });
 
     // Routes (ADR-0018 paths). GetInvitePreview is the only query without login (RN-IDF-CONVITE-015).
-    const { queries } = serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
+    const { commands, queries } = serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
     props.api.addRoutes({ path: `/api/${SLUG}/v1/queries/GetInvitePreview`, methods: [apigw.HttpMethod.GET], integration: queries });
+    // Public as well: the flags marked for clients carry no personal data (ADR-0013, ADR-0066).
+    props.api.addRoutes({ path: `/api/${SLUG}/v1/queries/GetFeatureFlags`, methods: [apigw.HttpMethod.GET], integration: queries });
+
+    if (testAccounts) {
+      // No JWT: the service checks the test key itself (RN-IDF-TESTE-003). These routes do not exist in prod.
+      for (const name of ['CreateTestAccount', 'DeleteTestAccount']) {
+        props.api.addRoutes({ path: `/api/${SLUG}/v1/commands/${name}`, methods: [apigw.HttpMethod.POST], integration: commands });
+      }
+      // Daily purge of test accounts older than 24 h (RN-IDF-TESTE-011).
+      const purge = fn(
+        'TestAccountPurge',
+        serviceDist(SERVICE, 'command-side', 'test-account-purge'),
+        'index.handler',
+        { TABLE_NAME: props.writeTable.tableName, ...pseudonym, ...testAccountEnvironment },
+        300,
+      );
+      props.writeTable.grantReadWriteData(purge);
+      props.key.grantEncrypt(purge);
+      grantTestAccounts(purge);
+      new events.Rule(this, 'TestAccountPurgeSchedule', {
+        ruleName: `${prefix}-test-account-purge`,
+        schedule: events.Schedule.rate(Duration.days(1)),
+        targets: [new targets.LambdaFunction(purge, { retryAttempts: 2 })],
+      });
+    }
   }
 }

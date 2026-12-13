@@ -67,4 +67,45 @@ import MFPFeatureAccountFakes
         #expect(await AppLaunch.route(FakeSessionProvider(signedIn: false)) == .intro)
         #expect(A.introInviteHint.contains("Abra o link recebido"))
     }
+
+    // RF-IDF-TESTE-002 (ADR-0066): e-mail and password of an E2E test account, Dev build only, behind the toggle.
+
+    @Test("(RF-IDF-TESTE-002) the form is hidden by default and appears only when the test sign-in says it is available")
+    func testSignInAvailability() async {
+        let hidden = IntroModel(session: FakeSessionProvider(signedIn: false))
+        await hidden.loadTestSignIn()
+        #expect(!hidden.testSignInAvailable)
+        let shown = IntroModel(session: FakeSessionProvider(signedIn: false), testSignIn: StubTestSignIn(available: true, outcome: .success))
+        #expect(!shown.testSignInAvailable)
+        await shown.loadTestSignIn()
+        #expect(shown.testSignInAvailable)
+        #expect(A.introTestSignIn == "Entrar com e-mail" && A.introTestOnly == "Só para contas de teste neste ambiente.")
+    }
+
+    @Test("(RF-IDF-TESTE-002) signing in with the test account goes to the account destination, like the Google sign-in")
+    func testSignInSucceeds() async {
+        let model = IntroModel(session: FakeSessionProvider(signedIn: false), testSignIn: StubTestSignIn(available: true, outcome: .success))
+        await model.signInWithPassword(email: " e2e-x@e2e.my-family-pal.test ", password: "uma-senha-sorteada")
+        #expect(model.next == .accountStart && !model.testFailed && !model.testBusy)
+    }
+
+    @Test("(RF-IDF-TESTE-002) a wrong e-mail or password shows one message, without saying which")
+    func testSignInFails() async {
+        let model = IntroModel(session: FakeSessionProvider(signedIn: false), testSignIn: StubTestSignIn(available: true, outcome: .failed))
+        await model.signInWithPassword(email: "e2e-x@e2e.my-family-pal.test", password: "errada")
+        #expect(model.testFailed && model.next == nil && !model.testBusy)
+        #expect(A.introTestSignInFailed == "E-mail ou senha incorretos.")
+        // Empty fields never call the sign-in.
+        let empty = IntroModel(session: FakeSessionProvider(signedIn: false), testSignIn: StubTestSignIn(available: true, outcome: .success))
+        await empty.signInWithPassword(email: "  ", password: "x")
+        await empty.signInWithPassword(email: "e2e-x@e2e.my-family-pal.test", password: "")
+        #expect(empty.next == nil && !empty.testFailed)
+    }
+}
+
+private struct StubTestSignIn: TestSignIn {
+    let available: Bool
+    let outcome: SignInOutcome
+    func isAvailable() async -> Bool { available }
+    func signIn(email: String, password: String) async -> SignInOutcome { outcome }
 }

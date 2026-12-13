@@ -11,6 +11,7 @@ import com.myfamilypal.core.auth.KeystoreTokenStore
 import com.myfamilypal.core.auth.Session
 import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.auth.SignInOutcome
+import com.myfamilypal.core.auth.TestSignIn
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.storage.LocalCache
 import com.myfamilypal.core.navigation.AvailableDestinations
@@ -54,8 +55,20 @@ object LiveModule {
         // Falha fechada: sem o Cognito do ambiente (só possível em debug; o release nem compila) o app não entra.
         if (BuildConfig.AUTH_DOMAIN.isEmpty() || BuildConfig.AUTH_CLIENT_ID.isEmpty()) return UnconfiguredSessionProvider
         val config = CognitoConfig(domain = BuildConfig.AUTH_DOMAIN, clientId = BuildConfig.AUTH_CLIENT_ID, redirectUri = BuildConfig.AUTH_REDIRECT_URI)
-        return CognitoSessionProvider(config, HttpTokenEndpoint(config), KeystoreTokenStore(application), CustomTabBrowserLauncher(application))
+        return CognitoSessionProvider(
+            config,
+            HttpTokenEndpoint(config),
+            KeystoreTokenStore(application),
+            CustomTabBrowserLauncher(application),
+            // Só a variante dev tem o fluxo de senha das contas de teste (ADR-0066); em prod é `null`.
+            passwords = VariantTestSignIn.passwordApi(config),
+        )
     }
+
+    /** Login de teste (RF-IDF-TESTE-002): a variante decide (src/dev tem; src/prod nunca tem). */
+    @Provides
+    @Singleton
+    fun provideTestSignIn(application: Application, session: SessionProvider): TestSignIn = VariantTestSignIn.create(application, session)
 
     @Provides
     @Singleton

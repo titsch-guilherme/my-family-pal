@@ -169,6 +169,11 @@ targets:
     settings:
       base:
         DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+      configs:
+        # Só o Dev compila o login de teste por e-mail e senha e a leitura do Remote Config (ADR-0066). No Prod esse
+        # código não existe no binário.
+        Dev:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) MFP_TEST_SIGN_IN"
     templateAttributes:
       infoPath: MyFamilyPal/Info.plist
       entitlementsPath: MyFamilyPal/MyFamilyPal.entitlements
@@ -180,6 +185,8 @@ targets:
         buildPhase: resources
     dependencies:
       - { package: Firebase, product: FirebaseCrashlytics }
+      # Lido só no Dev (condição MFP_TEST_SIGN_IN): o toggle que mostra o login de teste (ADR-0066).
+      - { package: Firebase, product: FirebaseRemoteConfig }
     postBuildScripts:
       # Um GoogleService-Info.plist por ambiente (Firebase/Dev e Firebase/Prod, fora do git, gerados por
       # codigo/apps/scripts/firebase-config.sh dev|prod): copia o da configuração para o pacote do app.

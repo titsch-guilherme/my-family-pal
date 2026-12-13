@@ -1,5 +1,6 @@
 import { createServiceApp, type ServiceApp } from '@mfp/service-kit';
 import { registerCommandRoutes } from '../adapters/inbound/http/routes.ts';
+import { registerTestAccountRoutes } from '../adapters/inbound/http/test-account-routes.ts';
 import { SERVICE_NAME } from '../service-info.ts';
 import type { Container } from './container.ts';
 
@@ -21,5 +22,7 @@ export const buildApp = (container: Container, extras: AppExtras = {}): ServiceA
     ...(extras.logStream ? { logStream: extras.logStream } : {}),
   });
   registerCommandRoutes(app, container.handlers);
+  // E2E test accounts (ADR-0066): the routes only exist where the capability was configured, never in prod.
+  if (container.testAccounts && config.testAccounts) registerTestAccountRoutes(app, container.testAccounts, config.testAccounts.key);
   return app;
 };

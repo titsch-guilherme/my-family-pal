@@ -8,6 +8,8 @@ export const REDACT_PATHS: ReadonlyArray<string> = [
   'req.headers.cookie',
   'headers.authorization',
   'headers.cookie',
+  'req.headers["x-mfp-test-key"]',
+  'headers["x-mfp-test-key"]',
   'authorization',
   'cookie',
   '*.authorization',

@@ -11,7 +11,8 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /** Session tokens (the refresh token keeps the session between launches, RF-IDF-AUTH-006). */
-data class Tokens(val accessToken: String, val idToken: String?, val refreshToken: String?, val expiresAtMillis: Long)
+/** `viaApi`: issued by the Cognito API (password sign-in of E2E test accounts, ADR-0066) and refreshed through it. */
+data class Tokens(val accessToken: String, val idToken: String?, val refreshToken: String?, val expiresAtMillis: Long, val viaApi: Boolean = false)
 
 interface TokenStore {
     fun load(): Tokens?
@@ -41,7 +42,7 @@ class KeystoreTokenStore(context: Context) : TokenStore {
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, bytes, 0, 12))
         val parts = String(cipher.doFinal(bytes, 12, bytes.size - 12), Charsets.UTF_8).split('\n')
-        Tokens(parts[0], parts[1].ifEmpty { null }, parts[2].ifEmpty { null }, parts[3].toLong())
+        Tokens(parts[0], parts[1].ifEmpty { null }, parts[2].ifEmpty { null }, parts[3].toLong(), viaApi = parts.getOrNull(4) == VIA_API)
     }.getOrNull()
 
     override fun save(tokens: Tokens?) {
@@ -51,7 +52,7 @@ class KeystoreTokenStore(context: Context) : TokenStore {
         }
         val cipher = Cipher.getInstance(TRANSFORMATION)
         cipher.init(Cipher.ENCRYPT_MODE, key())
-        val plain = listOf(tokens.accessToken, tokens.idToken.orEmpty(), tokens.refreshToken.orEmpty(), tokens.expiresAtMillis.toString()).joinToString("\n")
+        val plain = listOf(tokens.accessToken, tokens.idToken.orEmpty(), tokens.refreshToken.orEmpty(), tokens.expiresAtMillis.toString(), if (tokens.viaApi) VIA_API else "").joinToString("\n")
         val sealed = cipher.iv + cipher.doFinal(plain.toByteArray(Charsets.UTF_8))
         prefs.edit().putString(BLOB, Base64.getEncoder().encodeToString(sealed)).apply()
     }
@@ -59,6 +60,7 @@ class KeystoreTokenStore(context: Context) : TokenStore {
     private companion object {
         const val ALIAS = "mfp-auth-tokens"
         const val BLOB = "tokens"
+        const val VIA_API = "api"
         const val TRANSFORMATION = "AES/GCM/NoPadding"
     }
 }

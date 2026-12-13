@@ -2,6 +2,7 @@ import { createProjector, type Projector } from '../application/projector.ts';
 import { createQueryHandlers, type Clock, type QueryHandlers } from '../application/queries.ts';
 import { MemoryReadModel, MemoryWriteModelSource } from '../adapters/outbound/memory/memory-read-model.ts';
 import { createFieldCipher } from '@mfp/service-kit/crypto';
+import { flagsFromEnvironment, type FlagClient } from '@mfp/service-kit/flags';
 import type { InviteTokenOpener, ReadModelRepository, WriteModelSource } from '../ports/read-model.ts';
 import type { Config } from './config.ts';
 
@@ -11,6 +12,8 @@ export interface Container {
   readonly project: Projector;
   /** Read model, also used by the Cognito pre-token trigger. */
   readonly views: ReadModelRepository;
+  /** Feature flags of the environment (AWS AppConfig, ADR-0013); every flag is off where none is configured. */
+  readonly flags: FlagClient;
 }
 
 export interface Overrides {
@@ -18,6 +21,7 @@ export interface Overrides {
   readonly source?: WriteModelSource;
   readonly clock?: Clock;
   readonly opener?: InviteTokenOpener;
+  readonly flags?: FlagClient;
 }
 
 /** Same encryption context as the command side's sealer (ADR-0041); identifiers only. */
@@ -60,5 +64,8 @@ export const createContainer = async (config: Config, overrides: Overrides = {})
     handlers: createQueryHandlers(views, overrides.clock ?? systemClock, { inviteBaseUrl: config.inviteBaseUrl, opener }),
     project: createProjector(source, views),
     views,
+    flags:
+      overrides.flags ??
+      flagsFromEnvironment(process.env, (error) => console.error(JSON.stringify({ level: 'error', msg: 'feature flags unreadable', error: String(error) }))),
   };
 };

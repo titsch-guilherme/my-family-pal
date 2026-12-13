@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T15:08:46",
+  "atualizado": "2026-12-13T16:04:56",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4705,6 +4705,12 @@
     {
       "rodada": "2026-12-13-r16",
       "gerada_em": "2026-12-13T15:08:45",
+      "itens": 138,
+      "registrada_em": null
+    },
+    {
+      "rodada": "2026-12-13-r17",
+      "gerada_em": "2026-12-13T16:04:50",
       "itens": 138,
       "registrada_em": null
     }

@@ -83,4 +83,91 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(endpoint.revoked == ["r-9"])
         #expect(await provider.currentSession() == nil)
     }
+
+    // RF-IDF-TESTE-002 / RF-IDF-TESTE-003 (ADR-0066): e-mail and password sign-in of E2E test accounts.
+
+    @Test("(RF-IDF-TESTE-002) the password sign-in of a test account gives the same session as the Google one")
+    func passwordSignIn() async {
+        let access = jwt(#"{"sub":"s-9","mfp:uid":"u-test","mfp:memberships":"","exp":4102444800}"#)
+        let api = FakePasswordAPI(TokenResponse(accessToken: access, idToken: nil, refreshToken: "refresh-api", expiresIn: 3600))
+        let store = MemoryStore()
+        let provider = CognitoSessionProvider(config: config, endpoint: FakeEndpoint(nil), store: store, authenticator: FakeBrowser { _ in nil }, passwords: api)
+        #expect(await provider.signInWithPassword(email: "e2e-x@e2e.my-family-pal.test", password: "uma-senha-sorteada") == .success)
+        #expect(api.signIns.count == 1 && api.signIns.first?.0 == "e2e-x@e2e.my-family-pal.test")
+        #expect(await provider.currentSession() == Session(userId: "u-test"))
+        #expect(await provider.accessToken() == access)
+        #expect(store.value?.viaAPI == true)
+    }
+
+    @Test("(RF-IDF-TESTE-002) a refused password sign-in fails without a session, whatever the reason")
+    func passwordSignInRefused() async {
+        let provider = CognitoSessionProvider(config: config, endpoint: FakeEndpoint(nil), store: MemoryStore(), authenticator: FakeBrowser { _ in nil },
+                                              passwords: FakePasswordAPI(nil))
+        #expect(await provider.signInWithPassword(email: "e2e-x@e2e.my-family-pal.test", password: "errada") == .failed)
+        #expect(await provider.currentSession() == nil)
+    }
+
+    @Test("(RF-IDF-TESTE-003) a build without the password flow refuses the sign-in before any call")
+    func noPasswordFlow() async {
+        let endpoint = FakeEndpoint(TokenResponse(accessToken: jwt(#"{"sub":"u-1","exp":4102444800}"#), idToken: nil, refreshToken: "r", expiresIn: 3600))
+        let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: MemoryStore(), authenticator: FakeBrowser { _ in nil })
+        #expect(await provider.signInWithPassword(email: "e2e-x@e2e.my-family-pal.test", password: "uma-senha-sorteada") == .failed)
+        #expect(endpoint.forms.isEmpty)
+        #expect(await provider.currentSession() == nil)
+    }
+
+    @Test("(RF-IDF-TESTE-002) a password session is refreshed through the API and ends when the refresh is refused")
+    func passwordSessionRefresh() async {
+        let old = jwt(#"{"sub":"u-1","exp":1}"#), fresh = jwt(#"{"sub":"u-1","exp":4102444800}"#)
+        let store = MemoryStore(Tokens(accessToken: old, idToken: nil, refreshToken: "refresh-api", expiresAt: Date(timeIntervalSince1970: 1), viaAPI: true))
+        let api = FakePasswordAPI(TokenResponse(accessToken: fresh, idToken: nil, refreshToken: nil, expiresIn: 3600))
+        let endpoint = FakeEndpoint(nil)
+        let provider = CognitoSessionProvider(config: config, endpoint: endpoint, store: store, authenticator: FakeBrowser { _ in nil }, passwords: api)
+        #expect(await provider.accessToken() == fresh)
+        #expect(api.refreshes == ["refresh-api"] && endpoint.forms.isEmpty)
+        #expect(store.value?.viaAPI == true)
+
+        // Toggle turned off on the server: the refresh is refused and the session ends (RN-IDF-TESTE-009).
+        store.value = Tokens(accessToken: old, idToken: nil, refreshToken: "refresh-api", expiresAt: Date(timeIntervalSince1970: 1), viaAPI: true)
+        let refused = CognitoSessionProvider(config: config, endpoint: endpoint, store: store, authenticator: FakeBrowser { _ in nil }, passwords: FakePasswordAPI(nil))
+        #expect(await refused.accessToken() == nil)
+        #expect(store.value == nil)
+    }
+
+    @Test("(RF-IDF-TESTE-002) the Cognito API answer is read, and a challenge or an error is a refusal")
+    func apiAnswer() {
+        let ok = HTTPPasswordAuthAPI.parse(Data(#"{"AuthenticationResult":{"AccessToken":"a","IdToken":"i","RefreshToken":"r","ExpiresIn":900}}"#.utf8))
+        #expect(ok == TokenResponse(accessToken: "a", idToken: "i", refreshToken: "r", expiresIn: 900))
+        #expect(HTTPPasswordAuthAPI.parse(Data(#"{"ChallengeName":"NEW_PASSWORD_REQUIRED","Session":"s"}"#.utf8)) == nil)
+        #expect(HTTPPasswordAuthAPI.parse(Data(#"{"__type":"NotAuthorizedException"}"#.utf8)) == nil)
+        #expect(HTTPPasswordAuthAPI.parse(Data("not json".utf8)) == nil)
+        #expect(HTTPPasswordAuthAPI.region(of: URL(string: "https://mfp-dev-auth.auth.us-east-1.amazoncognito.com")!) == "us-east-1")
+        #expect(HTTPPasswordAuthAPI.region(of: URL(string: "https://auth.dev.my-family-pal.com")!) == nil)
+    }
+
+    @Test("(RF-IDF-TESTE-002) the test sign-in only works while the toggle is on, and tokens saved before still decode")
+    func toggledTestSignIn() async throws {
+        let access = jwt(#"{"sub":"s-9","mfp:uid":"u-test","exp":4102444800}"#)
+        let provider = CognitoSessionProvider(config: config, endpoint: FakeEndpoint(nil), store: MemoryStore(), authenticator: FakeBrowser { _ in nil },
+                                              passwords: FakePasswordAPI(TokenResponse(accessToken: access, idToken: nil, refreshToken: "r", expiresIn: 3600)))
+        let off = ToggledTestSignIn(passwords: provider, toggle: { false })
+        #expect(await off.isAvailable() == false)
+        #expect(await off.signIn(email: "e2e-x@e2e.my-family-pal.test", password: "uma-senha-sorteada") == .failed)
+        #expect(await provider.currentSession() == nil)
+        let on = ToggledTestSignIn(passwords: provider, toggle: { true })
+        #expect(await on.signIn(email: "e2e-x@e2e.my-family-pal.test", password: "uma-senha-sorteada") == .success)
+        #expect(await NoTestSignIn().isAvailable() == false)
+        #expect(await NoTestSignIn().signIn(email: "a", password: "b") == .failed)
+        let legacy = try JSONDecoder().decode(Tokens.self, from: Data(#"{"accessToken":"a","expiresAt":0}"#.utf8))
+        #expect(legacy.viaAPI == nil)
+    }
+}
+
+private final class FakePasswordAPI: PasswordAuthAPI, @unchecked Sendable {
+    var next: TokenResponse?
+    var signIns: [(String, String)] = []
+    var refreshes: [String] = []
+    init(_ next: TokenResponse?) { self.next = next }
+    func signIn(email: String, password: String) async throws -> TokenResponse? { signIns.append((email, password)); return next }
+    func refresh(refreshToken: String) async throws -> TokenResponse? { refreshes.append(refreshToken); return next }
 }

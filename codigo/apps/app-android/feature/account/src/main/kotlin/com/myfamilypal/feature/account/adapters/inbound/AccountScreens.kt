@@ -35,6 +35,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.myfamilypal.core.designsystem.components.MfpField
+import com.myfamilypal.core.designsystem.components.MfpFieldKind
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -129,6 +132,8 @@ fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
                 busy = busy,
                 large = true,
             )
+            val testSignIn by viewModel.testSignInAvailable.collectAsStateWithLifecycle()
+            if (testSignIn) TestSignInForm(viewModel)
             Text(
                 stringResource(R.string.intro_invite_hint),
                 Modifier.fillMaxWidth(),
@@ -145,6 +150,30 @@ fun IntroRoute(viewModel: IntroViewModel = hiltViewModel()) {
             )
         },
     )
+}
+
+/** E-mail and password of an E2E test account (RF-IDF-TESTE-002): dev build only, behind the Remote Config toggle. */
+@Composable
+private fun TestSignInForm(viewModel: IntroViewModel) {
+    val busy by viewModel.testBusy.collectAsStateWithLifecycle()
+    val failed by viewModel.testFailed.collectAsStateWithLifecycle()
+    var email by rememberSaveable { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(R.string.intro_test_only), style = MaterialTheme.typography.bodySmall, color = MfpTheme.colors.textSecondary)
+        if (failed) MfpBanner(stringResource(R.string.intro_test_sign_in_failed), tone = MfpTone.Danger)
+        MfpField(stringResource(R.string.intro_test_email), email, { email = it }, kind = MfpFieldKind.Email)
+        MfpField(stringResource(R.string.intro_test_password), password, { password = it }, kind = MfpFieldKind.Password)
+        MfpButton(
+            stringResource(if (busy) R.string.intro_signing_in else R.string.intro_test_sign_in),
+            { viewModel.signInWithPassword(email, password) },
+            Modifier.fillMaxWidth(),
+            MfpButtonStyle.Secondary,
+            enabled = email.isNotBlank() && password.isNotEmpty(),
+            busy = busy,
+            large = true,
+        )
+    }
 }
 
 /** No screen of its own: decides the destination after login (RF-IDF-AUTH-005). */

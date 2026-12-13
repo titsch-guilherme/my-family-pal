@@ -5,7 +5,9 @@ import com.myfamilypal.core.config.LegalPage
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.auth.SessionProvider
+import com.myfamilypal.core.auth.NoTestSignIn
 import com.myfamilypal.core.auth.SignInOutcome
+import com.myfamilypal.core.auth.TestSignIn
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
@@ -34,7 +36,13 @@ abstract class AccountBaseViewModel : ViewModel() {
 
 /** Intro and login (RF-IDF-AUTH-002/-003/-007/-009). Cancelling comes back here without an error message. */
 @HiltViewModel
-class IntroViewModel @Inject constructor(private val session: SessionProvider, config: AppConfig) : AccountBaseViewModel() {
+class IntroViewModel @Inject constructor(
+    private val session: SessionProvider,
+    config: AppConfig,
+    private val testSignIn: TestSignIn,
+) : AccountBaseViewModel() {
+    constructor(session: SessionProvider, config: AppConfig) : this(session, config, NoTestSignIn)
+
     /** Links of the legal note: public pages of the same environment (RF-LND-LEGAL-002). */
     val termsUrl: String = config.legalUrl(LegalPage.Terms)
     val policyUrl: String = config.legalUrl(LegalPage.Privacy)
@@ -50,6 +58,7 @@ class IntroViewModel @Inject constructor(private val session: SessionProvider, c
         viewModelScope.launch {
             _busy.value = true
             _outcome.value = null
+            _testFailed.value = false
             val result = session.signIn()
             _busy.value = false
             when (result) {
@@ -57,6 +66,26 @@ class IntroViewModel @Inject constructor(private val session: SessionProvider, c
                 SignInOutcome.Cancelled -> Unit
                 SignInOutcome.Failed, SignInOutcome.Restricted -> _outcome.value = result
             }
+        }
+    }
+
+    /** E-mail and password form of E2E test accounts (RF-IDF-TESTE-002): only in the dev build with the toggle on. */
+    val testSignInAvailable: StateFlow<Boolean> = testSignIn.available
+    private val _testBusy = MutableStateFlow(false)
+    val testBusy: StateFlow<Boolean> = _testBusy.asStateFlow()
+    private val _testFailed = MutableStateFlow(false)
+    /** One notice for every refusal, without saying which part was wrong (RN-IDF-TESTE-007). */
+    val testFailed: StateFlow<Boolean> = _testFailed.asStateFlow()
+
+    fun signInWithPassword(email: String, password: String) {
+        if (_busy.value || _testBusy.value || email.isBlank() || password.isEmpty()) return
+        viewModelScope.launch {
+            _testBusy.value = true
+            _outcome.value = null
+            _testFailed.value = false
+            val result = testSignIn.signIn(email.trim(), password)
+            _testBusy.value = false
+            if (result == SignInOutcome.Success) go(MfpRoute.AccountStart, reset = true) else _testFailed.value = true
         }
     }
 }

@@ -1,12 +1,17 @@
 // Lambda packaging: single ESM bundle, Node 26, arm64 (ADR-0006/0033).
-// Usage: `pnpm build` -> dist/lambda/index.mjs (+ sourcemap). Zipping and publishing belong to IaC/CI.
+// Usage: `pnpm build` -> dist/lambda/index.mjs and dist/test-account-purge/index.mjs (+ sourcemaps). Zipping and publishing belong to IaC/CI.
 import { build } from 'esbuild';
 
-const entries = { index: 'src/main/lambda.ts' };
+// `lambda`: the HTTP API. `test-account-purge`: daily purge of E2E test accounts (ADR-0066), a bundle of its own that
+// the IaC only deploys where the capability exists (never in prod).
+const functions = {
+  lambda: 'src/main/lambda.ts',
+  'test-account-purge': 'src/main/test-account-purge-lambda.ts',
+} as const;
 
-await build({
-  entryPoints: entries,
-  outdir: 'dist/lambda',
+for (const [name, entry] of Object.entries(functions)) await build({
+  entryPoints: { index: entry },
+  outdir: `dist/${name}`,
   outExtension: { '.js': '.mjs' },
   bundle: true,
   platform: 'node',

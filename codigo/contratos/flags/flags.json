@@ -1,0 +1,31 @@
+{
+  "$comment": "Feature flag catalog (ADR-0013, feature-toggles.md §3). One source per flag. `environments` holds the value each environment deploys; an environment that is not listed uses `default`. `locked` values cannot be turned on in that environment (the infra synth fails).",
+  "flags": [
+    {
+      "key": "auth.password-sign-in.enabled",
+      "type": "kill-switch",
+      "source": "appconfig",
+      "owner": "platform",
+      "created": "2026-12-13",
+      "default": false,
+      "environments": { "dev": true, "prod": false },
+      "locked": { "prod": false },
+      "exposeToClients": true,
+      "components": ["servico-identidade-familia", "web-app"],
+      "description": "E-mail and password sign-in for E2E test accounts and the test account API (ADR-0066, RF-IDF-TESTE-*). Never on in prod."
+    },
+    {
+      "key": "auth_password_sign_in_ui_enabled",
+      "type": "kill-switch",
+      "source": "remote-config",
+      "owner": "platform",
+      "created": "2026-12-13",
+      "default": false,
+      "environments": { "dev": true, "prod": false },
+      "locked": { "prod": false },
+      "exposeToClients": false,
+      "components": ["app-android", "app-ios"],
+      "description": "Shows the e-mail and password form on the sign-in screen of the dev build of the native apps (ADR-0066, RF-IDF-TESTE-002). The server decides whether the sign-in works."
+    }
+  ]
+}

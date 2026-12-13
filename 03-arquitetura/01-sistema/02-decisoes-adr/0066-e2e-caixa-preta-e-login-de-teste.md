@@ -43,7 +43,7 @@ Regras do E2E (valem para Maestro e Playwright; a redação normativa fica na [e
 
 ### 3. O toggle vale no servidor
 
-Uma flag por fonte (ADR-0013), no catálogo `codigo/contratos/flags/flags.yaml`:
+Uma flag por fonte (ADR-0013), no catálogo `codigo/contratos/flags/flags.json`:
 
 | Flag | Fonte | Quem lê | Efeito |
 |---|---|---|---|
@@ -64,14 +64,44 @@ A lista de convidados de dev (`/mfp/dev/auth/allowed-emails`) continua valendo p
 
 - `CMD-CreateTestAccount` (`POST /api/family/v1/commands/CreateTestAccount`, sem JWT): cria o usuário no pool com e-mail gerado pelo servidor e a senha enviada por quem chama, já confirmado, e devolve o e-mail. `CMD-DeleteTestAccount`: apaga os dados da conta no serviço (mesma regra de `DeleteUserAccount`, sem a janela de reautenticação) e o usuário no pool.
 - As duas rotas exigem o cabeçalho `x-mfp-test-key`, comparado em tempo constante com um segredo do Secrets Manager de dev (`mfp/dev/identity/test-account-key`). Sem a chave, qualquer pessoa na internet criaria contas e furaria a lista de convidados de dev. A chave fica no Secrets Manager e no `.env` local de quem roda o E2E (`MFP_E2E_TEST_KEY`); **nunca no repositório**. A senha de cada conta é sorteada a cada execução e não é guardada.
-- Limites: throttling próprio na rota e teto de contas de teste vivas (200); acima disso `CreateTestAccount` responde 429 até o expurgo rodar.
+- Limites: o limite de requisições do estágio da API e teto de contas de teste vivas (200); acima disso `CreateTestAccount` responde 429 até o expurgo rodar.
 - **Limpeza em duas camadas:** (a) cada jornada apaga as contas que criou (`DeleteTestAccount` no fim, inclusive quando falha); uma jornada do módulo 01 termina em "Excluir conta" pela interface, que é cenário do produto; (b) rotina de expurgo diária em dev (EventBridge → Lambda) apaga contas de teste com mais de 24 h. As duas só tocam usuários do domínio `e2e.my-family-pal.test`; conta Google nenhuma é alcançada.
 
-### 5. Pré-voo e estrutura dos E2E
+### 5. Onde mora o código E2E, pré-voo e estrutura
 
-- **Maestro:** `runScript` (JavaScript do próprio Maestro) chama `CreateTestAccount` e entrega e-mail e senha ao fluxo; o subfluxo `sign-in` digita os dois na tela de entrada do app `dev`. A URL e a chave chegam por `-e` (`MFP_E2E_BASE_URL`, `MFP_E2E_TEST_KEY`), lidas do `.env` pelo comando da auditoria.
-- **Playwright:** pacote `codigo/e2e-web` com as mesmas jornadas no `web-app` publicado; o pré-voo é o mesmo cliente HTTP.
-- Jornadas por módulo em `flows/<modulo>/NN-<jornada>.yaml` (mobile) e `journeys/<modulo>/NN-<jornada>.spec.mjs` (web), cada uma citando no nome os RFs que percorre.
+Todo o código E2E fica em **dois lugares** e em nenhum outro:
+
+| Lugar | Ferramenta | Alvo |
+|---|---|---|
+| `codigo/e2e-mobile/` | Maestro | apps Android e iOS, build `dev` (`com.myfamilypal.app.dev`) |
+| `codigo/e2e-web/` | Playwright | `web-app` publicado em dev (`https://dev.my-family-pal.com`) |
+
+E2E não é criado dentro de `codigo/apps/*`, de `codigo/servicos/*` nem das pastas de documentação. O que vive nos projetos dos apps e do web são os testes nativos e de componente (família 1 da decisão 1), que podem usar dados simulados. Scripts que abrem o app com adaptadores simulados para capturar telas (`capturar-web.cjs`, Roborazzi, swift-snapshot-testing) são captura de design, não E2E, e continuam onde estão.
+
+Estrutura de cada pasta:
+
+```text
+codigo/e2e-mobile/
+  README.md            como rodar e as regras desta decisão
+  config.yaml          configuração do Maestro
+  flows/<modulo>/NN-<jornada>.yaml     jornadas, uma por arquivo, numeradas na ordem de execução
+  subflows/            trechos reutilizados (entrar, aceitar termos, criar família)
+  scripts/             pré-voo e limpeza (JavaScript do Maestro) e check-black-box.mjs
+
+codigo/e2e-web/
+  README.md
+  package.json         pacote @mfp/e2e-web
+  playwright.config.mjs
+  journeys/<modulo>/NN-<jornada>.spec.mjs   as mesmas jornadas no web
+  support/             pré-voo, limpeza e login (mesmo contrato HTTP do mobile)
+  scripts/check-black-box.mjs
+```
+
+`<modulo>` é a pasta do módulo em `01-requisitos-funcionais` (por exemplo `01-identidade-e-familia`). Cada jornada cita no cabeçalho os RFs e cenários que percorre; é desse cabeçalho que a matriz da decisão 7 confere a cobertura.
+
+- **Maestro:** `runScript` (JavaScript do próprio Maestro) chama `CreateTestAccount` e entrega e-mail e senha ao fluxo; o subfluxo de entrada digita os dois na tela de entrada do app `dev`. A URL e a chave chegam por `-e` (`MFP_E2E_BASE_URL`, `MFP_E2E_TEST_KEY`), lidas do `.env` pelo comando da auditoria.
+- **Playwright:** o pré-voo é o mesmo contrato HTTP, em `support/`.
+- Os verificadores `check-black-box.mjs` falham se uma jornada usar argumento `mfp.*`, variante `mock`, `page.route`, `x-dev-actor` ou adaptador simulado.
 
 ### 6. Auditoria de desenvolvimento e comparação de design
 
@@ -117,6 +147,15 @@ A lista de convidados de dev (`/mfp/dev/auth/allowed-emails`) continua valendo p
 - **Positivas:** a cobertura E2E vira número por módulo e plataforma, com cada lacuna justificada; o E2E passa a pegar erro de integração real (Cognito, autorização, projeção atrasada, contrato); nenhuma credencial fixa; AppConfig e Remote Config ganham a primeira implementação (catálogo de flags, `QRY-GetFeatureFlags`, `FlagClient` no `service-kit` e nos apps), reaproveitada pelas próximas flags; o `/api/flags` provisório do ADR-0013 ganha rota e dono (`servico-identidade-familia`).
 - **Negativas:** o E2E depende de rede, de dev estar no ar e do SHA implantado (um PR que muda o serviço só é coberto depois do deploy em dev ou apontando o app para o ambiente local); jornadas mais lentas que no `mock`; existe um caminho de login por senha em dev para vigiar; os 39 fluxos por tela são reescritos em poucas jornadas; os 13 itens do módulo 00 que só tinham captura do Maestro precisam de captura nativa de estado.
 - **Neutras:** a variante `mock` continua existindo para testes de estado, capturas e trabalho sem rede; o ADR-0044 segue válido, com a origem das capturas comparadas restrita às de estado; ADR-0051 ganha a linha "Maestro: variante `dev`".
+
+## Transição
+
+A mudança chega em mais de um PR, por decisão do responsável (2026-12-13):
+
+1. **PR do login de teste:** backend, infraestrutura, login por e-mail e senha nos três clientes, toggles, esta decisão, requisitos e regras. Depois do merge, a esteira publica em dev.
+2. **Um PR por jornada completa do usuário:** a jornada em Maestro e em Playwright, executada contra dev, com a matriz de cobertura e a evidência.
+
+Até a jornada de um módulo ser migrada, os fluxos antigos desse módulo em `codigo/e2e-mobile/flows` continuam rodando na variante `mock` e valem só como captura de execução, não como E2E. Cada PR de jornada remove os fluxos antigos que ela substitui; nenhum fluxo novo nasce na variante `mock`.
 
 ## Perguntas em aberto
 

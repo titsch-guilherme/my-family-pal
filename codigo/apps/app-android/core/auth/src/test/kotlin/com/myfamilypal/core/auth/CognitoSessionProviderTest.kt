@@ -95,4 +95,85 @@ class CognitoSessionProviderTest {
         assertEquals(listOf("r-9"), endpoint.revoked)
         assertNull(provider.session.value)
     }
+
+    private class FakePasswordApi(var next: TokenResponse?) : PasswordAuthApi {
+        val signIns = mutableListOf<Pair<String, String>>()
+        val refreshes = mutableListOf<String>()
+        override suspend fun signIn(email: String, password: String): TokenResponse? = next.also { signIns += email to password }
+        override suspend fun refresh(refreshToken: String): TokenResponse? = next.also { refreshes += refreshToken }
+    }
+
+    @Test
+    fun `(RF-IDF-TESTE-002) the password sign-in of a test account gives the same session as the Google one`() = runTest {
+        val access = jwt("""{"sub":"s-9","mfp:uid":"u-test","mfp:memberships":"","exp":4102444800}""")
+        val api = FakePasswordApi(TokenResponse(access, null, "refresh-api", 3600))
+        val store = MemoryStore()
+        val provider = CognitoSessionProvider(config, FakeEndpoint(null), store, {}, passwords = api)
+        assertEquals(SignInOutcome.Success, provider.signInWithPassword("e2e-x@e2e.my-family-pal.test", "uma-senha-sorteada"))
+        assertEquals(listOf("e2e-x@e2e.my-family-pal.test" to "uma-senha-sorteada"), api.signIns)
+        assertEquals(Session("u-test", null, null), provider.session.value)
+        assertEquals(access, provider.accessToken())
+        assertTrue(store.value?.viaApi == true)
+    }
+
+    @Test
+    fun `(RF-IDF-TESTE-002) a refused password sign-in fails without a session, whatever the reason`() = runTest {
+        val provider = CognitoSessionProvider(config, FakeEndpoint(null), MemoryStore(), {}, passwords = FakePasswordApi(null))
+        assertEquals(SignInOutcome.Failed, provider.signInWithPassword("e2e-x@e2e.my-family-pal.test", "errada"))
+        assertNull(provider.session.value)
+    }
+
+    @Test
+    fun `(RF-IDF-TESTE-003) a build without the password flow refuses the sign-in before any call`() = runTest {
+        val endpoint = FakeEndpoint(TokenResponse(jwt("""{"sub":"u-1","exp":4102444800}"""), null, "r", 3600))
+        val provider = CognitoSessionProvider(config, endpoint, MemoryStore(), {})
+        assertEquals(SignInOutcome.Failed, provider.signInWithPassword("e2e-x@e2e.my-family-pal.test", "uma-senha-sorteada"))
+        assertTrue(endpoint.forms.isEmpty())
+        assertNull(provider.session.value)
+    }
+
+    @Test
+    fun `(RF-IDF-TESTE-002) a password session is refreshed through the API and ends when the refresh is refused`() = runTest {
+        val old = jwt("""{"sub":"u-1","exp":1}""")
+        val fresh = jwt("""{"sub":"u-1","exp":4102444800}""")
+        val store = MemoryStore(Tokens(old, null, "refresh-api", 1000, viaApi = true))
+        val api = FakePasswordApi(TokenResponse(fresh, null, null, 3600))
+        val endpoint = FakeEndpoint(null)
+        val provider = CognitoSessionProvider(config, endpoint, store, {}, now = { 10_000 }, passwords = api)
+        assertEquals(fresh, provider.accessToken())
+        assertEquals(listOf("refresh-api"), api.refreshes)
+        assertTrue(endpoint.forms.isEmpty())
+        assertTrue(store.value?.viaApi == true)
+
+        // Toggle turned off on the server: the refresh is refused and the session ends (RN-IDF-TESTE-009).
+        store.value = Tokens(old, null, "refresh-api", 1000, viaApi = true)
+        val refused = CognitoSessionProvider(config, endpoint, store, {}, now = { 10_000 }, passwords = FakePasswordApi(null))
+        assertNull(refused.accessToken())
+        assertNull(store.value)
+    }
+
+    @Test
+    fun `(RF-IDF-TESTE-002) the Cognito API answer is read, and a challenge or an error is a refusal`() {
+        val ok = HttpPasswordAuthApi.parse("""{"AuthenticationResult":{"AccessToken":"a","IdToken":"i","RefreshToken":"r","ExpiresIn":900,"TokenType":"Bearer"}}""")
+        assertEquals(TokenResponse("a", "i", "r", 900), ok)
+        assertNull(HttpPasswordAuthApi.parse("""{"ChallengeName":"NEW_PASSWORD_REQUIRED","Session":"s"}"""))
+        assertNull(HttpPasswordAuthApi.parse("""{"__type":"NotAuthorizedException","message":"Incorrect username or password."}"""))
+        assertNull(HttpPasswordAuthApi.parse("not json"))
+        assertEquals("us-east-1", HttpPasswordAuthApi.regionOf("https://mfp-dev-auth.auth.us-east-1.amazoncognito.com"))
+        assertNull(HttpPasswordAuthApi.regionOf("https://auth.dev.my-family-pal.com"))
+    }
+
+    @Test
+    fun `(RF-IDF-TESTE-002) the test sign-in only works while the toggle is on`() = runTest {
+        val access = jwt("""{"sub":"s-9","mfp:uid":"u-test","exp":4102444800}""")
+        val provider = CognitoSessionProvider(config, FakeEndpoint(null), MemoryStore(), {}, passwords = FakePasswordApi(TokenResponse(access, null, "r", 3600)))
+        val toggle = kotlinx.coroutines.flow.MutableStateFlow(false)
+        val testSignIn = ToggledTestSignIn(provider, toggle)
+        assertEquals(SignInOutcome.Failed, testSignIn.signIn("e2e-x@e2e.my-family-pal.test", "uma-senha-sorteada"))
+        assertNull(provider.session.value)
+        toggle.value = true
+        assertEquals(SignInOutcome.Success, testSignIn.signIn("e2e-x@e2e.my-family-pal.test", "uma-senha-sorteada"))
+        assertEquals(false, NoTestSignIn.available.value)
+        assertEquals(SignInOutcome.Failed, NoTestSignIn.signIn("a", "b"))
+    }
 }

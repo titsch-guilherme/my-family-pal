@@ -14,6 +14,8 @@ export const dev: EnvConfig = {
     allowlistParameter: '/mfp/dev/auth/allowed-emails',
     googleClientId: '969619362715-rsgji82blmf49ahmn4t7q6vmksrr83rc.apps.googleusercontent.com',
     googleClientSecretName: 'mfp/dev/identity/google-client-secret',
+    // E2E against the real API (ADR-0066); the AppConfig flag `auth.password-sign-in.enabled` still decides at run time.
+    testAccounts: true,
     callbacks: {
       // Local web-app against dev (ADR-0035 profile `--against dev`) plus the environment's own origin.
       web: [`${origin}/app/auth/callback`, `${preview}/app/auth/callback`, 'http://localhost:4000/app/auth/callback'],

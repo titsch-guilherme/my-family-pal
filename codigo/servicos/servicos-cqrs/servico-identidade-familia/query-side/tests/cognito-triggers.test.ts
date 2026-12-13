@@ -3,9 +3,12 @@ import {
   createPreSignUpHandler,
   createPreTokenHandler,
   NotInvitedError,
+  TestAccountsDisabledError,
   type PreSignUpEvent,
   type PreTokenEvent,
 } from '../src/adapters/inbound/cognito/triggers.ts';
+import { staticFlags } from '@mfp/service-kit/flags';
+import { testAccountGate } from '../src/main/test-account-gate.ts';
 import { MemoryReadModel } from '../src/adapters/outbound/memory/memory-read-model.ts';
 
 const open = async () => undefined;
@@ -87,5 +90,65 @@ describe('Cognito triggers (ADR-0015)', () => {
 
   it('pre token refuses an e-mail removed from the allowlist (fail closed)', async () => {
     await expect(createPreTokenHandler(seeded(), only('other@example.com'))(token('u-ana'))).rejects.toBeInstanceOf(NotInvitedError);
+  });
+});
+
+// RF-IDF-TESTE-002 (entrar com e-mail e senha) e RF-IDF-TESTE-003 (a recusa vale no servidor): ADR-0066.
+describe('Cognito triggers: E2E test accounts (RF-IDF-TESTE-002, RF-IDF-TESTE-003)', () => {
+  const TEST_EMAIL = 'e2e-01j0000000000000000000abcd@e2e.my-family-pal.test';
+  const on = async () => true;
+  const off = async () => false;
+  const adminCreate = (email: string, extra: Record<string, string> = {}): PreSignUpEvent => ({
+    triggerSource: 'PreSignUp_AdminCreateUser',
+    request: { userAttributes: { email, ...extra } },
+    response: {},
+  });
+  const passwordToken = (sub: string, email: string, extra: Record<string, string> = {}): PreTokenEvent => ({
+    triggerSource: 'TokenGeneration_Authentication',
+    request: { userAttributes: { sub, email, name: 'Conta de Teste', ...extra } },
+    response: {},
+  });
+
+  it('pre sign-up accepts a server-created account of the reserved domain only while test accounts are on', async () => {
+    await expect(createPreSignUpHandler(only('ana@example.com'), on)(adminCreate(TEST_EMAIL))).resolves.toBeTruthy();
+    await expect(createPreSignUpHandler(only('ana@example.com'), off)(adminCreate(TEST_EMAIL))).rejects.toBeInstanceOf(TestAccountsDisabledError);
+    // Default (prod and every environment without the capability): refused.
+    await expect(createPreSignUpHandler(open)(adminCreate(TEST_EMAIL))).rejects.toBeInstanceOf(TestAccountsDisabledError);
+  });
+
+  it('pre sign-up still refuses a password account outside the reserved domain, and self sign-up in it', async () => {
+    await expect(createPreSignUpHandler(open, on)(adminCreate('ana@example.com'))).rejects.toThrow(/Only Google/);
+    await expect(createPreSignUpHandler(open, on)({ ...adminCreate(TEST_EMAIL), triggerSource: 'PreSignUp_SignUp' })).rejects.toThrow(/Only Google/);
+  });
+
+  it('pre token issues the usual claims to a test account, without the allowlist, while test accounts are on', async () => {
+    const claims = claimsOf(await createPreTokenHandler(new MemoryReadModel(), only('ana@example.com'), on)(passwordToken('u-test', TEST_EMAIL)));
+    expect(claims).toEqual({ 'mfp:uid': 'u-test', 'mfp:memberships': '', 'mfp:guardian_of': '', email: TEST_EMAIL, name: 'Conta de Teste' });
+  });
+
+  it('pre token refuses a test account when test accounts are off, on sign-in and on refresh (RN-IDF-TESTE-009)', async () => {
+    for (const triggerSource of ['TokenGeneration_Authentication', 'TokenGeneration_RefreshTokens']) {
+      await expect(createPreTokenHandler(new MemoryReadModel(), open, off)({ ...passwordToken('u-test', TEST_EMAIL), triggerSource })).rejects.toBeInstanceOf(
+        TestAccountsDisabledError,
+      );
+    }
+    await expect(createPreTokenHandler(new MemoryReadModel(), open)(passwordToken('u-test', TEST_EMAIL))).rejects.toBeInstanceOf(TestAccountsDisabledError);
+  });
+
+  it('a Google account never passes as a test account: it stays under the allowlist', async () => {
+    const federated = { identities: '[{"providerName":"Google"}]' };
+    await expect(createPreTokenHandler(new MemoryReadModel(), only('ana@example.com'), on)(passwordToken('u-x', TEST_EMAIL, federated))).rejects.toBeInstanceOf(NotInvitedError);
+    // And turning test accounts off does not touch Google accounts.
+    await expect(createPreTokenHandler(seeded(), open, off)(token('u-ana'))).resolves.toBeTruthy();
+  });
+
+  it('the gate is closed in prod and where the infrastructure did not turn it on, whatever the flag says', async () => {
+    const flagOn = staticFlags({ 'auth.password-sign-in.enabled': true });
+    expect(await testAccountGate({ SERVICE_ENV: 'prod', TEST_ACCOUNTS: 'enabled' }, flagOn)()).toBe(false);
+    expect(await testAccountGate({ SERVICE_ENV: 'dev' }, flagOn)()).toBe(false);
+    expect(await testAccountGate({ SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled' }, flagOn)()).toBe(true);
+    expect(await testAccountGate({ SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled' }, staticFlags())()).toBe(false);
+    // No AppConfig configured: every flag is off (safe default).
+    expect(await testAccountGate({ SERVICE_ENV: 'dev', TEST_ACCOUNTS: 'enabled' })()).toBe(false);
   });
 });

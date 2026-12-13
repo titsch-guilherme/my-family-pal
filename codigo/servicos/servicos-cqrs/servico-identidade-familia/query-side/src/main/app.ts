@@ -19,6 +19,6 @@ export const buildApp = (container: Container, extras: AppExtras = {}): ServiceA
     ...(config.pseudonymSecret ? { pseudonymSecret: config.pseudonymSecret } : {}),
     ...(extras.logStream ? { logStream: extras.logStream } : {}),
   });
-  registerQueryRoutes(app, container.handlers);
+  registerQueryRoutes(app, container.handlers, container.flags);
   return app;
 };
