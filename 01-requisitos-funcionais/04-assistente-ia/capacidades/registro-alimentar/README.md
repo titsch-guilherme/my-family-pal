@@ -1,6 +1,6 @@
 ---
 id: CAP-IA-REGISTRO
-status: rascunho
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar, 98-prompt/2026-12-12-001-alimentacao-lifesum.md]
 afeta: [api-agente, app-android, app-ios, web-app, servico-alimentacao]
 atualizado: 2026-12-13
@@ -26,7 +26,7 @@ O que é do sistema e o que é do modelo:
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IA-REGISTRO-001 | Registrar uma refeição a partir de uma descrição livre | referência Lifesum (registro por IA); (decidido em 2026-12-13, IA-P-14) | rascunho |
+| RF-IA-REGISTRO-001 | Registrar uma refeição a partir de uma descrição livre | referência Lifesum (registro por IA); (decidido em 2026-12-13, IA-P-14) | aprovado |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

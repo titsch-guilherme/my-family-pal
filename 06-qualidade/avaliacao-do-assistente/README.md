@@ -58,8 +58,8 @@ Todos os sinais são cortados por **versão do prompt, modelo e versão do catá
 
 | Ambiente | Estrutura do pedido (ferramentas, resultados, tempos, tokens, cartões) | Texto da conversa |
 |---|---|---|
-| `dev` | Sim | Sim, com retenção curta. As contas de `dev` são da equipe [sugestão IA-P-20] |
-| `prod` | Sim, com identificadores pseudonimizados | **Não**, a não ser que a pessoa marque "não ajudou" e escolha enviar aquela conversa para análise (`RF-IA-CONVERSA-017`) [sugestão IA-P-20] |
+| `dev` | Sim | Sim, com retenção curta. As contas de `dev` são da equipe (decidido em 2026-12-13, IA-P-20) |
+| `prod` | Sim, com identificadores pseudonimizados | **Não**, a não ser que a pessoa marque "não ajudou" e escolha enviar aquela conversa para análise (`RF-IA-CONVERSA-017`) (decidido em 2026-12-13, IA-P-20) |
 
 Em `prod` continuam valendo `RNF-OBS-003` e `RNF-AGENTE-PRIV-002`: nenhum valor de saúde e nenhum texto de pedido ou de resposta em logs, traces ou métricas. Conversa enviada pela pessoa vai para um armazenamento separado, com acesso restrito e prazo de 30 dias.
 

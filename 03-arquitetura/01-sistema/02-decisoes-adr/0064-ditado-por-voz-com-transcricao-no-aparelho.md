@@ -1,9 +1,10 @@
 ---
 id: ADR-0064
-status: proposto
+status: aprovado
 deriva_de: [10-revisoes-de-requisitos/04-assistente-ia/revisoes/2026-12-12-r01/decisoes.json, 01-requisitos-funcionais/04-assistente-ia (RF-IA-CONVERSA-015, RF-IA-TREINO-003), 02-requisitos-nao-funcionais/02-por-componente/api-agente (RNF-AGENTE-PRIV-004), ADR-0014, ADR-0024]
 afeta: [app-android, app-ios, web-app, api-agente]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (04-assistente-ia)
 ---
 
 # ADR-0064 — Ditado por voz: a fala vira texto no aparelho
@@ -30,7 +31,7 @@ O uso mais importante é o modo treino (`RF-IA-TREINO-003`): na academia, a pess
 
 4. **Nenhum áudio é guardado.** O app não grava arquivo de áudio; o que fica na conversa é o texto.
 
-5. **A pessoa vê o que foi entendido antes de qualquer ação.** Fora do modo treino, o texto fica no campo e ela toca em enviar. No modo treino, o texto é enviado ao fim da fala [sugestão IA-P-22], e o que o assistente registrar pode ser desfeito com um toque.
+5. **A pessoa vê o que foi entendido antes de qualquer ação.** Fora do modo treino, o texto fica no campo e ela toca em enviar. No modo treino, o texto é enviado ao fim da fala (decidido em 2026-12-13, IA-P-22), e o que o assistente registrar pode ser desfeito com um toque.
 
 6. **Idioma do ditado é o idioma do app** (pt-BR ou en-US).
 

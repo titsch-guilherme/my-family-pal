@@ -394,7 +394,7 @@ Cenário: Informação geral é permitida
 
 **Como** responsável pelo produto, **quero** que o assistente pare depois de poucas tentativas, **para** que um pedido que não dá certo não gaste sem fim. **Como** membro, **quero** saber o que foi feito e o que não foi, **para** decidir se tento de novo.
 
-- Origem: pedido (2026-12-13, rodada r01 do módulo 04, item 3); ADR-0063; [sugestão IA-P-25]. Regras: `RN-IA-LIMITES-018`. Tela: `Assistente`.
+- Origem: pedido (2026-12-13, rodada r01 do módulo 04, item 3); ADR-0063; (decidido em 2026-12-13, IA-P-25). Regras: `RN-IA-LIMITES-018`. Tela: `Assistente`.
 
 ```gherkin
 Cenário: Erro temporário

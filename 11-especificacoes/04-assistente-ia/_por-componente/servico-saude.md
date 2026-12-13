@@ -15,4 +15,13 @@ Tudo o que `servico-saude` precisa implementar neste módulo, na ordem sugerida.
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | [spec](../planos-de-treino/RF-IA-PLANOS-001/servico-saude.md) | a fazer | bloqueada |  |
+| 1 | RF-IA-TREINO-001 | Entrar e sair do modo treino | [spec](../acompanhamento-de-treino/RF-IA-TREINO-001/servico-saude.md) | a fazer | pronta |  |
+| 2 | RF-IA-TREINO-002 | Painel do treino em andamento | [spec](../acompanhamento-de-treino/RF-IA-TREINO-002/servico-saude.md) | a fazer | pronta |  |
+| 3 | RF-IA-TREINO-003 | Registrar a série por toque, por fala ou por texto | [spec](../acompanhamento-de-treino/RF-IA-TREINO-003/servico-saude.md) | a fazer | pronta |  |
+| 4 | RF-IA-TREINO-004 | Descanso entre séries | [spec](../acompanhamento-de-treino/RF-IA-TREINO-004/servico-saude.md) | a fazer | pronta |  |
+| 5 | RF-IA-TREINO-005 | Tirar dúvida do exercício | [spec](../acompanhamento-de-treino/RF-IA-TREINO-005/servico-saude.md) | a fazer | pronta |  |
+| 6 | RF-IA-TREINO-006 | Andamento do treino e troca de exercício | [spec](../acompanhamento-de-treino/RF-IA-TREINO-006/servico-saude.md) | a fazer | pronta |  |
+| 7 | RF-IA-TREINO-007 | Concluir ou descartar o treino | [spec](../acompanhamento-de-treino/RF-IA-TREINO-007/servico-saude.md) | a fazer | pronta |  |
+| 8 | RF-IA-TREINO-008 | Modo treino sem conexão e retomada | [spec](../acompanhamento-de-treino/RF-IA-TREINO-008/servico-saude.md) | a fazer | pronta |  |
+| 9 | RF-IA-CONVERSA-016 | Cartões de visualização | [spec](../conversacao/RF-IA-CONVERSA-016/servico-saude.md) | a fazer | pronta |  |
+| 10 | RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | [spec](../planos-de-treino/RF-IA-PLANOS-001/servico-saude.md) | a fazer | pronta |  |

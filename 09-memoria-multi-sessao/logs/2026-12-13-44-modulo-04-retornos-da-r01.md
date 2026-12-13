@@ -21,8 +21,8 @@ O responsável devolveu a r01 com 22 aprovados, 3 rejeitados e 43 sem decisão (
 | Retorno | Entrega |
 |---|---|
 | Registro da r01 | `decisoes.json` registrado **sem propagar**; `resumo.md` na pasta da rodada |
-| Modo treino | Capacidade nova [`acompanhamento-de-treino`](../../01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/README.md): `RF-IA-TREINO-001` a `-008`, 14 regras, 2 fluxos. [ADR-0065](../../03-arquitetura/01-sistema/02-decisoes-adr/0065-modo-treino-do-assistente-sobre-a-sessao-do-aparelho.md). Componente [WorkoutCoach](../../05-design/design-system/componentes/1-rascunho/WorkoutCoach/README.md). 21 estados `treino-*` no protótipo |
-| Cartões de visualização | `RF-IA-CONVERSA-016`, componente [ViewCard](../../05-design/design-system/componentes/1-rascunho/ViewCard/README.md) com seis variantes, revisão das consultas em [`assistente-ia.md`](../../05-design/telas/assistente-ia.md#revisão-o-que-ganha-cartão-de-visualização) |
+| Modo treino | Capacidade nova [`acompanhamento-de-treino`](../../01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/README.md): `RF-IA-TREINO-001` a `-008`, 14 regras, 2 fluxos. [ADR-0065](../../03-arquitetura/01-sistema/02-decisoes-adr/0065-modo-treino-do-assistente-sobre-a-sessao-do-aparelho.md). Componente [WorkoutCoach](../../05-design/design-system/componentes/3-aprovado/WorkoutCoach/README.md). 21 estados `treino-*` no protótipo |
+| Cartões de visualização | `RF-IA-CONVERSA-016`, componente [ViewCard](../../05-design/design-system/componentes/3-aprovado/ViewCard/README.md) com seis variantes, revisão das consultas em [`assistente-ia.md`](../../05-design/telas/assistente-ia.md#revisão-o-que-ganha-cartão-de-visualização) |
 | Limite de tentativas | [ADR-0063](../../03-arquitetura/01-sistema/02-decisoes-adr/0063-limite-de-tentativas-e-de-passos-do-agente.md), `RF-IA-LIMITES-015`, `RN-IA-LIMITES-018`, sinal `SIN-IA-14` |
 | Foto e ditado | `RF-IA-CONVERSA-014` e `-015`, [ADR-0064](../../03-arquitetura/01-sistema/02-decisoes-adr/0064-ditado-por-voz-com-transcricao-no-aparelho.md); o ADR-0055 aprovado não foi editado |
 | Telemetria no lugar da avaliação | [ADR-0053](../../03-arquitetura/01-sistema/02-decisoes-adr/0053-qualidade-do-assistente-por-telemetria-e-observabilidade.md) reescrito e renomeado; 16 sinais em [`sinais.json`](../../06-qualidade/avaliacao-do-assistente/sinais.json); `RF-IA-CONVERSA-017` (avaliar a resposta); casos, rubricas e limiares guardados em `automacao-adiada`; `BKL-036` e `ADI-014`; estratégia de testes, validações e rastreabilidade sem o nível "avaliação" |
@@ -46,7 +46,16 @@ O responsável devolveu a r01 com 22 aprovados, 3 rejeitados e 43 sem decisão (
 
 `DEC-088` a `DEC-094` no [registro](../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md).
 
-## Pendências
+## Fechamento (2026-12-13, mesma thread)
+
+- **r02:** o responsável respondeu na thread que só o WorkoutCoach precisava de ajuste (sobreposição no ajuste de carga e repetições; pediu duas linhas e um componente mais compacto) e que o restante estava aprovado. Registrado: 74 aprovados, 1 devolvido. O `decisoes.json` foi montado pelo agente a partir da mensagem.
+- **Ajuste:** valor com a unidade em cima, "−" e "+" embaixo; exercício em 22 px, botão principal de 56 px. Sem sobreposição em 320, 360 e 390 px com valor longo.
+- **r03:** WorkoutCoach e tela Assistente, aprovados por mensagem ("Aprovado").
+- **Propagação** das três rodadas com a confirmação do responsável: 50 RFs, 8 capacidades e o módulo aprovados; ADR-0024, 0052 a 0056 e 0063 a 0065 aprovados; ProposalCard, ViewCard, WorkoutCoach e as três telas em `3-aprovado`; `IA-P-20` a `-25` decididas (PQ-316 a 321); ADI-001, 002, 004 e 013 fechadas.
+
+- **Depois da propagação:** as 13 linhas dos RFs novos entraram na matriz de rastreabilidade; o `RNF-AGENTE-USAB-001` passou a usar as medidas do WorkoutCoach aprovado (alvos de 44 e 48 pt, botão principal de 56 pt), porque o responsável pediu o componente mais compacto; a tela AcoesDoAssistente foi recarimbada como correção mecânica (`DIV-088`, `DEC-003`). **`pronto 04-assistente-ia`: PRONTO**, pacote carimbado.
+
+## Pendências (as três primeiras ficaram resolvidas no fechamento)
 
 - **Rodada r02**: 75 itens (50 RFs, 8 capacidades, módulo, 6 perguntas `IA-P-20` a `-25`, ADR-0053, 0063, 0064, 0065 e 0024, ViewCard, WorkoutCoach, tela Assistente, catálogo de textos, dados de exemplo).
 - **Propagar a r01** depende do ok do responsável. Itens aprovados e intactos: ADR-0052, 0054, 0055, 0056, ProposalCard, telas HistoricoConversas e AcoesDoAssistente, perguntas `IA-P-07` e `IA-P-11` a `-19`.

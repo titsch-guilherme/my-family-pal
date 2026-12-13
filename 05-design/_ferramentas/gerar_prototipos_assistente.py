@@ -25,7 +25,7 @@ R = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DADOS = "01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json"
 BASE = "01-requisitos-funcionais/_artefatos/dados-de-exemplo/dados-de-exemplo.json"
 CATALOGO = "01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json"
-SAIDA = "05-design/telas/1-rascunho/assistente-ia"
+SAIDA = "05-design/telas/3-aprovado/assistente-ia"
 
 
 def ler(rel: str):
@@ -998,7 +998,7 @@ def main() -> None:
     verificar = "--verificar" in sys.argv
     velhos = []
     for nome, conteudo in previas().items():
-        arq = os.path.join(R, "05-design/design-system/componentes/1-rascunho", nome, "preview.html")
+        arq = os.path.join(R, "05-design/design-system/componentes/3-aprovado", nome, "preview.html")
         os.makedirs(os.path.dirname(arq), exist_ok=True)
         atual = open(arq, encoding="utf-8").read() if os.path.exists(arq) else ""
         if atual != conteudo:

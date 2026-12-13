@@ -375,7 +375,7 @@ Cenário: Conexão cai durante a resposta
 
 **Como** membro, **quero** mandar uma foto junto com o pedido, **para** não ter de digitar o que já está na minha frente.
 
-- Origem: pedido (2026-12-13, rodada r01 do módulo 04, `IA-P-08`); ADR-0055; [sugestão IA-P-21]. Regras: `RN-IA-CONVERSA-018`, `RN-IA-CONVERSA-019`. Tela: `Assistente`.
+- Origem: pedido (2026-12-13, rodada r01 do módulo 04, `IA-P-08`); ADR-0055; (decidido em 2026-12-13, IA-P-21). Regras: `RN-IA-CONVERSA-018`, `RN-IA-CONVERSA-019`. Tela: `Assistente`.
 - Comportamento do modelo, observado em uso: C03, C04, C05, C06, C07, C08, C09.
 
 ```gherkin
@@ -475,7 +475,7 @@ Cenário: Resposta em texto
 
 **Como** membro, **quero** que as respostas do assistente apareçam do mesmo jeito que nas telas do app, **para** entender de relance sem ler uma lista.
 
-- Origem: pedido (2026-12-13, rodada r01 do módulo 04, item 2); ADR-0056; [sugestão IA-P-23]. Regras: `RN-IA-CONVERSA-021`. Tela: `Assistente`.
+- Origem: pedido (2026-12-13, rodada r01 do módulo 04, item 2); ADR-0056; (decidido em 2026-12-13, IA-P-23). Regras: `RN-IA-CONVERSA-021`. Tela: `Assistente`.
 - Comportamento do modelo, observado em uso: C01, C02, C03, C04, C08.
 
 ```gherkin
@@ -520,7 +520,7 @@ Cenário: Consulta sem cartão próprio
 
 **Como** membro, **quero** dizer se a resposta ajudou, **para** que o assistente melhore com o uso.
 
-- Origem: pedido (2026-12-13, rodada r01 do módulo 04, ADR-0053); `RNF-AGENTE-QUAL-002`; [sugestão IA-P-20]. Regras: `RN-IA-CONVERSA-022`. Tela: `Assistente`.
+- Origem: pedido (2026-12-13, rodada r01 do módulo 04, ADR-0053); `RNF-AGENTE-QUAL-002`; (decidido em 2026-12-13, IA-P-20). Regras: `RN-IA-CONVERSA-022`. Tela: `Assistente`.
 
 ```gherkin
 Cenário: Avaliar

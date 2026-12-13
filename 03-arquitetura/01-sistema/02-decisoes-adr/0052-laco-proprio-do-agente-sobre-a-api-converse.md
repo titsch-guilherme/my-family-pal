@@ -1,9 +1,10 @@
 ---
 id: ADR-0052
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 03-arquitetura/02-por-componente/api-agente, ADR-0017, ADR-0024, ADR-0033, 08-governanca/backlog/perguntas-em-aberto.md (PQ-046)]
 afeta: [api-agente]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (04-assistente-ia)
 ---
 
 # ADR-0052 — Laço do agente próprio, em TypeScript, sobre a API Converse

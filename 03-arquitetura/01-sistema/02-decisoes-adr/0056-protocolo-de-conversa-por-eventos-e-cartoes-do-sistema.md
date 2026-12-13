@@ -1,9 +1,10 @@
 ---
 id: ADR-0056
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia (RF-IA-CONVERSA-002, -003, -009, -010, -011; RF-IA-LIMITES-003 a -006), 02-requisitos-nao-funcionais/02-por-componente/api-agente (RNF-AGENTE-SEG-014, RNF-AGENTE-DESEMP-001), ADR-0007, ADR-0017, 98-prompt/2026-12-13-008-modulo-04-assistente.md]
 afeta: [api-agente, app-android, app-ios, web-app, codigo/contratos/agent]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (04-assistente-ia)
 ---
 
 # ADR-0056 — Conversa por fluxo de eventos tipados; cartões são do sistema, não do modelo

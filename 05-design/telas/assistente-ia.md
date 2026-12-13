@@ -1,6 +1,6 @@
 ---
 id: TELAS-IA
-status: rascunho
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 05-design/conversa-com-assistente, 05-design/design-system, 05-design/design-system/componentes, 03-arquitetura/01-sistema/02-decisoes-adr/0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema, 01-requisitos-funcionais/_artefatos/dados-de-exemplo/04-assistente-ia.json]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-13
@@ -34,15 +34,15 @@ Por que assim: a resposta de um modelo de linguagem muda a cada execução, e um
 python3 -I -m http.server 8000    # na raiz do repositório
 ```
 
-Abra `http://localhost:8000/05-design/telas/1-rascunho/assistente-ia/Assistente/Assistente.dc.html`. Parâmetros: `?state=<id>&theme=system|light|dark&size=compact|medium|expanded|large`.
+Abra `http://localhost:8000/05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html`. Parâmetros: `?state=<id>&theme=system|light|dark&size=compact|medium|expanded|large`.
 
 ## Telas
 
 | # | Tela | O que mostra | Estados | Requisitos |
 |---|---|---|---|---|
-| 1 | [Assistente](1-rascunho/assistente-ia/Assistente/README.md) | A conversa: início com sugestões por papel, resposta chegando com "Parar", cartões de resultado, confirmação simples e reforçada, propostas de plano, refeição e receita, escolha por botões, ações do aparelho, erros, limites e aviso de emergência. Desde a r02: cartões de visualização, foto na conversa, ditado por voz, avaliação da resposta, limite de tentativas e o **modo treino** | 94 | RF-IA-CONVERSA-001, -004 a -006, -008 a -017; RF-IA-LIMITES-001, -004, -005, -010, -011, -013, -014, -015; RF-IA-TREINO-001 a -008; RF-IA-PLANOS-001; RF-IA-REGISTRO-001; RF-IA-RECEITA-001; RF-IA-CARDAPIO-001 |
-| 2 | [HistoricoConversas](1-rascunho/assistente-ia/HistoricoConversas/README.md) | Conversas guardadas, apagar uma ou todas, atalho para as ações do assistente | 5 | RF-IA-CONVERSA-009 |
-| 3 | [AcoesDoAssistente](1-rascunho/assistente-ia/AcoesDoAssistente/README.md) | O que o assistente fez, tentou ou teve recusado em nome da pessoa (e sobre os dependentes), sem valores de saúde | 3 | RF-IA-LIMITES-013 |
+| 1 | [Assistente](3-aprovado/assistente-ia/Assistente/README.md) | A conversa: início com sugestões por papel, resposta chegando com "Parar", cartões de resultado, confirmação simples e reforçada, propostas de plano, refeição e receita, escolha por botões, ações do aparelho, erros, limites e aviso de emergência. Desde a r02: cartões de visualização, foto na conversa, ditado por voz, avaliação da resposta, limite de tentativas e o **modo treino** | 94 | RF-IA-CONVERSA-001, -004 a -006, -008 a -017; RF-IA-LIMITES-001, -004, -005, -010, -011, -013, -014, -015; RF-IA-TREINO-001 a -008; RF-IA-PLANOS-001; RF-IA-REGISTRO-001; RF-IA-RECEITA-001; RF-IA-CARDAPIO-001 |
+| 2 | [HistoricoConversas](3-aprovado/assistente-ia/HistoricoConversas/README.md) | Conversas guardadas, apagar uma ou todas, atalho para as ações do assistente | 5 | RF-IA-CONVERSA-009 |
+| 3 | [AcoesDoAssistente](3-aprovado/assistente-ia/AcoesDoAssistente/README.md) | O que o assistente fez, tentou ou teve recusado em nome da pessoa (e sobre os dependentes), sem valores de saúde | 3 | RF-IA-LIMITES-013 |
 
 Os outros 16 requisitos do módulo (catálogo de ferramentas, identidade, isolamento, injeção, auditoria) não têm tela: são comportamento do serviço e do modelo: o serviço é provado por teste, e o modelo é observado em uso, por telemetria (ADR-0053).
 
@@ -50,7 +50,7 @@ Os outros 16 requisitos do módulo (catálogo de ferramentas, identidade, isolam
 
 Aprovados: [ChatBubble](../design-system/componentes/3-aprovado/ChatBubble/README.md), [ConfirmCard](../design-system/componentes/3-aprovado/ConfirmCard/README.md), [Composer](../design-system/componentes/3-aprovado/Composer/README.md), [Chip](../design-system/componentes/3-aprovado/Chip/README.md), [Banner](../design-system/componentes/3-aprovado/Banner/README.md), [Badge](../design-system/componentes/3-aprovado/Badge/README.md), [ListItem](../design-system/componentes/3-aprovado/ListItem/README.md), [EmptyState](../design-system/componentes/3-aprovado/EmptyState/README.md), [Dialog](../design-system/componentes/3-aprovado/Dialog/README.md).
 
-Em rascunho: [ProposalCard](../design-system/componentes/1-rascunho/ProposalCard/README.md), o cartão em que o assistente mostra o que montou antes de salvar (aprovado na r01, ainda não promovido); [ViewCard](../design-system/componentes/1-rascunho/ViewCard/README.md), o cartão de visualização de uma consulta; e [WorkoutCoach](../design-system/componentes/1-rascunho/WorkoutCoach/README.md), o painel do treino em andamento. Os dois últimos reaproveitam StepProgress, RestTimer, StatGroup e Badge, já aprovados no módulo 03.
+Aprovados nas rodadas r01 a r03 do módulo 04 (2026-12-13): [ProposalCard](../design-system/componentes/3-aprovado/ProposalCard/README.md), o cartão em que o assistente mostra o que montou antes de salvar; [ViewCard](../design-system/componentes/3-aprovado/ViewCard/README.md), o cartão de visualização de uma consulta; e [WorkoutCoach](../design-system/componentes/3-aprovado/WorkoutCoach/README.md), o painel do treino em andamento. Os dois últimos reaproveitam StepProgress, RestTimer, StatGroup e Badge, já aprovados no módulo 03.
 
 ## Os tipos de cartão
 

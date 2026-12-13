@@ -11,16 +11,16 @@ atualizado: 2026-12-13
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IA-CONVERSA-009](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario/README.md#rf-ia-conversa-009--histórico-de-conversas-decidido-em-2026-12-07-pq-039) · capacidade `conversacao` · revisão: — em — · registro de validação: `06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-009.md`
+Requisito: [RF-IA-CONVERSA-009](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario/README.md#rf-ia-conversa-009--histórico-de-conversas-decidido-em-2026-12-07-pq-039) · capacidade `conversacao` · revisão: aprovado em 2026-12-13-r02 · registro de validação: `06-qualidade/validacoes/04-assistente-ia/conversacao/RF-IA-CONVERSA-009.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `api-agente` | [api-agente.md](api-agente.md) | a fazer | bloqueada |
-| `app-android` | [app-android.md](app-android.md) | a fazer | bloqueada |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | bloqueada |
-| `web-app` | [web-app.md](web-app.md) | a fazer | bloqueada |
+| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
+| `app-android` | [app-android.md](app-android.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `web-app` | [web-app.md](web-app.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -33,4 +33,4 @@ Requisito: [RF-IA-CONVERSA-009](../../../../01-requisitos-funcionais/04-assisten
 
 ## Design
 
-[Assistente](../../../../05-design/telas/1-rascunho/assistente-ia/Assistente/README.md), [HistoricoConversas](../../../../05-design/telas/1-rascunho/assistente-ia/HistoricoConversas/README.md) · componentes do design system: Avatar, Badge, Banner, Button, ChatBubble, Checkbox, Chip, Composer, ConfirmCard, EmptyState, IconButton, ListItem, NavigationRail, ProposalCard, RestTimer, Snackbar, StatGroup, StepProgress, TabBar, TopBar, ViewCard, WorkoutCoach
+[Assistente](../../../../05-design/telas/3-aprovado/assistente-ia/Assistente/README.md), [HistoricoConversas](../../../../05-design/telas/3-aprovado/assistente-ia/HistoricoConversas/README.md) · componentes do design system: Avatar, Badge, Banner, Button, ChatBubble, Checkbox, Chip, Composer, ConfirmCard, EmptyState, IconButton, ListItem, NavigationRail, ProposalCard, RestTimer, Snackbar, StatGroup, StepProgress, TabBar, TopBar, ViewCard, WorkoutCoach

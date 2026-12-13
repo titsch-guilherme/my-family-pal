@@ -1,20 +1,16 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "ec3a5c33",
-  "data": "2026-12-13T09:09:28",
-  "pronto": false,
-  "bloqueios": 3,
+  "sha": "778fb019",
+  "data": "2026-12-13T09:47:38",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [
-        "50 RF(s) não prontos: RF-IA-TREINO-001, RF-IA-TREINO-002, RF-IA-TREINO-003, RF-IA-TREINO-004, RF-IA-TREINO-005, RF-IA-TREINO-006, RF-IA-TREINO-007, RF-IA-TREINO-008…",
-        "1 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: assistente-ia/AcoesDoAssistente × RF-IA-LIMITES-013",
-        "4 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): CAP-IA-CARDAPIO, ART-TEXTOS, ART-DADOS-EXEMPLO, assistente-ia/Assistente"
-      ],
+      "bloqueios": [],
       "avisos": [],
-      "resumo": "0 de 50 RFs prontos"
+      "resumo": "50 de 50 RFs prontos"
     },
     {
       "chave": "prototipo",
@@ -49,7 +45,7 @@
         "RF-IA-TREINO-007: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-IA-TREINO-008: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "123 de 123 cenários ligados a um estado (29 deles são comportamento do modelo, observado em uso por telemetria)"
+      "resumo": "205 de 205 cenários ligados a um estado (29 deles são comportamento do modelo, observado em uso por telemetria)"
     },
     {
       "chave": "dados",

@@ -8,7 +8,7 @@ atualizado: 2026-12-13
 
 # Rodada 2026-12-12-r01 — 04-assistente-ia
 
-Revisor: **Guilherme** · exportado em 2026-12-13T13:17:48.342Z · registrado em 2026-12-13T08:21:32
+Revisor: **Guilherme** · exportado em 2026-12-13T13:17:48.342Z · registrado em 2026-12-13T09:34:46
 
 Resultado: **22 aprovados**, **3 rejeitados (retrabalho)**, 43 sem decisão, de 68 itens.
 
@@ -18,7 +18,7 @@ Resultado: **22 aprovados**, **3 rejeitados (retrabalho)**, 43 sem decisão, de 
 |---|---|---|---|
 | Módulo | MOD-IA | 04-assistente-ia | 1. Adicione um modo de execução do assistente para acompanhar o treino em andamento, tirar duvida do exercicio, fazer regristro de execuçao, finalizar treino. faça um componente visual especializado para o acompanhamento do treino, ele deve ser de facil utilizaçao e com o visual para facilitar a iteraçao em ambiente de academia que o membro nao estará 100% focada no celular  2. revisar quais outras funcionalidades integradas podem se beneficiar de um card de visualizaçao especifica  3. definir ADR para limite maximo que o Agente pode tentar realizar uma açao até falhar(reduçao de custos) |
 | Pergunta em aberto | IA-P-08 | Entradas por voz, foto e código de barras? | Aceitar o envio de fotos, também aceitar o input ditado por voz em audio |
-| ADR | ADR-0053 | Avaliação do assistente como contexto de qualidade próprio, separado dos testes determinísticos | Vamos fazer a verificação e melhoria da parte nao deterministica do agente baseado em telemetria e observabilidade do agentes do ambiente de dev e prod. O custo para executar essas validaçoes de forma automatizada é muito alto para o momento atual do projeto.  vamos usar os dados de uso real de interaçao do usuário para fazer as melhorias  Deixe a estreira de automaçao e rubrica via judge no backlog apenas para implementaçao futura |
+| ADR | ADR-0053 | Qualidade do assistente: testes determinísticos para o sistema, telemetria e observabilidade para o modelo | Vamos fazer a verificação e melhoria da parte nao deterministica do agente baseado em telemetria e observabilidade do agentes do ambiente de dev e prod. O custo para executar essas validaçoes de forma automatizada é muito alto para o momento atual do projeto.  vamos usar os dados de uso real de interaçao do usuário para fazer as melhorias  Deixe a estreira de automaçao e rubrica via judge no backlog apenas para implementaçao futura |
 
 ## Aprovados
 
@@ -52,7 +52,10 @@ Resultado: **22 aprovados**, **3 rejeitados (retrabalho)**, 43 sem decisão, de 
 Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
 
 - MOD:04-assistente-ia
+- CAP:cardapio-por-pedido
 - ART:catalogo-de-textos
 - ART:dados-de-exemplo
+- PQ:IA-P-08
 - ADR:ADR-0053
+- TELA:assistente-ia/Assistente
 

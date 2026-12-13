@@ -1,6 +1,6 @@
 ---
 id: CAP-IA-TREINO
-status: rascunho
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 10-revisoes-de-requisitos/04-assistente-ia/revisoes/2026-12-12-r01/decisoes.json, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios]
 afeta: [api-agente, app-android, app-ios, web-app, servico-saude]
 atualizado: 2026-12-13
@@ -32,14 +32,14 @@ Membro adulto, administrador, responsável (conduz o treino do dependente), depe
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IA-TREINO-001 | Entrar e sair do modo treino | pedido (2026-12-13, rodada r01 do módulo 04) | rascunho |
-| RF-IA-TREINO-002 | Painel do treino em andamento | pedido (2026-12-13, rodada r01 do módulo 04) | rascunho |
-| RF-IA-TREINO-003 | Registrar a série por toque, por fala ou por texto | pedido (2026-12-13, rodada r01 do módulo 04); `RF-SAU-EXECUCAO-002` | rascunho |
-| RF-IA-TREINO-004 | Descanso entre séries | pedido (2026-12-13, rodada r01 do módulo 04); `RF-SAU-EXECUCAO-004` | rascunho |
-| RF-IA-TREINO-005 | Tirar dúvida do exercício | pedido (2026-12-13, rodada r01 do módulo 04); `RF-SAU-EXERCICIO-002` | rascunho |
-| RF-IA-TREINO-006 | Andamento do treino e troca de exercício | pedido (2026-12-13, rodada r01 do módulo 04); `RF-SAU-EXECUCAO-005` [sugestão IA-P-24] | rascunho |
-| RF-IA-TREINO-007 | Concluir ou descartar o treino | pedido (2026-12-13, rodada r01 do módulo 04); `RF-SAU-EXECUCAO-007`, `-008` | rascunho |
-| RF-IA-TREINO-008 | Modo treino sem conexão e retomada | derivado; `RF-SAU-EXECUCAO-009`; ADR-0065 | rascunho |
+| RF-IA-TREINO-001 | Entrar e sair do modo treino | pedido (2026-12-13, rodada r01 do módulo 04) | aprovado |
+| RF-IA-TREINO-002 | Painel do treino em andamento | pedido (2026-12-13, rodada r01 do módulo 04) | aprovado |
+| RF-IA-TREINO-003 | Registrar a série por toque, por fala ou por texto | pedido (2026-12-13, rodada r01 do módulo 04); `RF-SAU-EXECUCAO-002` | aprovado |
+| RF-IA-TREINO-004 | Descanso entre séries | pedido (2026-12-13, rodada r01 do módulo 04); `RF-SAU-EXECUCAO-004` | aprovado |
+| RF-IA-TREINO-005 | Tirar dúvida do exercício | pedido (2026-12-13, rodada r01 do módulo 04); `RF-SAU-EXERCICIO-002` | aprovado |
+| RF-IA-TREINO-006 | Andamento do treino e troca de exercício | pedido (2026-12-13, rodada r01 do módulo 04); `RF-SAU-EXECUCAO-005` (decidido em 2026-12-13, IA-P-24) | aprovado |
+| RF-IA-TREINO-007 | Concluir ou descartar o treino | pedido (2026-12-13, rodada r01 do módulo 04); `RF-SAU-EXECUCAO-007`, `-008` | aprovado |
+| RF-IA-TREINO-008 | Modo treino sem conexão e retomada | derivado; `RF-SAU-EXECUCAO-009`; ADR-0065 | aprovado |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 
@@ -48,7 +48,7 @@ Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-n
 - Sessão, série, descanso, resumo e retomada: `01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino` (`RN-SAU-EXECUCAO-001` a `-013`). Este módulo não muda essas regras.
 - Biblioteca de exercícios e passos: `01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios`.
 - Ditado por voz: `RF-IA-CONVERSA-015`. Limites em temas de saúde: `RF-IA-LIMITES-014`.
-- Design: tela `Assistente` (estados `treino-*`) e componente [`WorkoutCoach`](../../../../05-design/design-system/componentes/1-rascunho/WorkoutCoach/README.md), em `05-design/telas/assistente-ia.md`.
+- Design: tela `Assistente` (estados `treino-*`) e componente [`WorkoutCoach`](../../../../05-design/design-system/componentes/3-aprovado/WorkoutCoach/README.md), em `05-design/telas/assistente-ia.md`.
 - Arquitetura: ADR-0065 (o painel é do app e a sessão é a do aparelho), ADR-0064 (ditado), ADR-0038 e ADR-0039 (sessão no aparelho e segundo plano).
 - RNF: `RNF-AGENTE-USAB-001` (uso com pouca atenção), `RNF-AGENTE-DESEMP-002` (registro sem esperar o modelo), `RNF-USAB-010`.
 - **Dado sensível (saúde; dependentes):** `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`.

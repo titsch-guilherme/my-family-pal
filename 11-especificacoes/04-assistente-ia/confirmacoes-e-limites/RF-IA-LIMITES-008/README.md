@@ -11,13 +11,13 @@ atualizado: 2026-12-13
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IA-LIMITES-008](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario/README.md#rf-ia-limites-008--auditoria-das-ações-do-assistente) · capacidade `confirmacoes-e-limites` · revisão: — em — · registro de validação: `06-qualidade/validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-008.md`
+Requisito: [RF-IA-LIMITES-008](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario/README.md#rf-ia-limites-008--auditoria-das-ações-do-assistente) · capacidade `confirmacoes-e-limites` · revisão: aprovado em 2026-12-13-r02 · registro de validação: `06-qualidade/validacoes/04-assistente-ia/confirmacoes-e-limites/RF-IA-LIMITES-008.md`
 
 ## Specs por componente
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `api-agente` | [api-agente.md](api-agente.md) | a fazer | bloqueada |
+| `api-agente` | [api-agente.md](api-agente.md) | a fazer | pronta |
 
 ## Contratos (costura entre componentes)
 
@@ -30,4 +30,4 @@ Requisito: [RF-IA-LIMITES-008](../../../../01-requisitos-funcionais/04-assistent
 
 ## Design
 
-[AcoesDoAssistente](../../../../05-design/telas/1-rascunho/assistente-ia/AcoesDoAssistente/README.md) · componentes do design system: Badge, EmptyState, IconButton, ListItem, NavigationRail, TopBar
+[AcoesDoAssistente](../../../../05-design/telas/3-aprovado/assistente-ia/AcoesDoAssistente/README.md) · componentes do design system: Badge, EmptyState, IconButton, ListItem, NavigationRail, TopBar

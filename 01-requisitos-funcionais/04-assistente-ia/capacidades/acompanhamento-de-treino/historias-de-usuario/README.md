@@ -219,7 +219,7 @@ Cenário: Carga sugerida
 
 **Como** membro, **quero** saber quanto falta e mudar de exercício, **para** adaptar o treino ao que a academia tem livre.
 
-- Origem: pedido (2026-12-13, rodada r01 do módulo 04); `RF-SAU-EXECUCAO-005`; [sugestão IA-P-24]. Regras: `RN-IA-TREINO-011`. Tela: `Assistente`.
+- Origem: pedido (2026-12-13, rodada r01 do módulo 04); `RF-SAU-EXECUCAO-005`; (decidido em 2026-12-13, IA-P-24). Regras: `RN-IA-TREINO-011`. Tela: `Assistente`.
 - Comportamento do modelo, observado em uso: C01, C04.
 
 ```gherkin

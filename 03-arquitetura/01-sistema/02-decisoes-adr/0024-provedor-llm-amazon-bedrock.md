@@ -1,9 +1,10 @@
 ---
 id: ADR-0024
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 02-requisitos-nao-funcionais/01-sistema/custos]
 afeta: [api-agente, codigo/infra]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (04-assistente-ia)
 ---
 
 # ADR-0024 — Provedor de LLM: Amazon Bedrock (proposto)

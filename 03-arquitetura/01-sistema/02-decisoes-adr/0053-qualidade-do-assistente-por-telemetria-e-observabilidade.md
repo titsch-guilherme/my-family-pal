@@ -1,9 +1,10 @@
 ---
 id: ADR-0053
-status: proposto
+status: aprovado
 deriva_de: [98-prompt/2026-12-13-008-modulo-04-assistente.md, 10-revisoes-de-requisitos/04-assistente-ia/revisoes/2026-12-12-r01/decisoes.json, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente (RNF-AGENTE-QUAL-001 a -004), 02-requisitos-nao-funcionais/01-sistema/observabilidade, ADR-0010, ADR-0014, 06-qualidade/estrategia-de-testes]
 afeta: [api-agente, 06-qualidade, codigo/infra, web-admin-app]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (04-assistente-ia)
 ---
 
 # ADR-0053 — Qualidade do assistente: testes determinísticos para o sistema, telemetria e observabilidade para o modelo
@@ -34,7 +35,7 @@ Uma avaliação automatizada resolve isso com muitas execuções por caso, mas c
 
 4. **Sinais que vêm da pessoa valem mais que sinais internos:** "Desfazer", cancelar uma confirmação, ajustar ou descartar uma proposta, "Tentar de novo" e a avaliação explícita da resposta ("ajudou" ou "não ajudou", `RF-IA-CONVERSA-017`).
 
-5. **Texto de conversa** [sugestão IA-P-20]:
+5. **Texto de conversa** (decidido em 2026-12-13, IA-P-20):
    - Em `dev`, o registro guarda o texto dos pedidos e das respostas, com retenção de 14 dias. As contas de `dev` são da equipe.
    - Em `prod`, o registro **não** guarda texto de conversa nem valores de saúde (`RNF-OBS-003`, `RNF-AGENTE-PRIV-002`). A única exceção é a conversa que a própria pessoa escolhe enviar ao marcar "não ajudou": ela vai para um armazenamento separado, com acesso restrito e prazo de 30 dias.
 

@@ -1,9 +1,10 @@
 ---
 id: ADR-0063
-status: proposto
+status: aprovado
 deriva_de: [10-revisoes-de-requisitos/04-assistente-ia/revisoes/2026-12-12-r01/decisoes.json, 01-requisitos-funcionais/04-assistente-ia (RF-IA-LIMITES-015, RF-IA-CONVERSA-008, RF-IA-CONVERSA-012), 02-requisitos-nao-funcionais/02-por-componente/api-agente (RNF-AGENTE-CUSTOS-001 a -003), ADR-0052, ADR-0054]
 afeta: [api-agente, web-admin-app]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (04-assistente-ia)
 ---
 
 # ADR-0063 — Limite de tentativas e de passos do agente por pedido

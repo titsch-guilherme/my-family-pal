@@ -1,6 +1,6 @@
 ---
 id: CAP-IA-FERRAMENTAS
-status: rascunho
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios, codigo/contratos]
 afeta: [api-agente, servico-identidade-familia, servico-alimentacao, servico-saude]
 atualizado: 2026-12-13
@@ -24,12 +24,12 @@ Não edite as tabelas entre os marcadores `gerado`. Para mudar uma ferramenta, m
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IA-FERRAMENTAS-001 | Cobertura total das funcionalidades | invariante AI Native | rascunho |
-| RF-IA-FERRAMENTAS-002 | Ficha obrigatória de cada ferramenta | derivado | rascunho |
-| RF-IA-FERRAMENTAS-003 | Ferramentas espelham commands e queries | invariante 4 (`api-agente` isolada) | rascunho |
-| RF-IA-FERRAMENTAS-004 | Ferramentas visíveis conforme o papel do usuário | pedido (item 4.1.2) | rascunho |
-| RF-IA-FERRAMENTAS-005 | Membro-alvo nas ferramentas | pedido (iteração 3: gestão do dependente) | rascunho |
-| RF-IA-FERRAMENTAS-006 | Catálogo atualizado junto com a capacidade | `AGENTS.md` seção 5 | rascunho |
+| RF-IA-FERRAMENTAS-001 | Cobertura total das funcionalidades | invariante AI Native | aprovado |
+| RF-IA-FERRAMENTAS-002 | Ficha obrigatória de cada ferramenta | derivado | aprovado |
+| RF-IA-FERRAMENTAS-003 | Ferramentas espelham commands e queries | invariante 4 (`api-agente` isolada) | aprovado |
+| RF-IA-FERRAMENTAS-004 | Ferramentas visíveis conforme o papel do usuário | pedido (item 4.1.2) | aprovado |
+| RF-IA-FERRAMENTAS-005 | Membro-alvo nas ferramentas | pedido (iteração 3: gestão do dependente) | aprovado |
+| RF-IA-FERRAMENTAS-006 | Catálogo atualizado junto com a capacidade | `AGENTS.md` seção 5 | aprovado |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

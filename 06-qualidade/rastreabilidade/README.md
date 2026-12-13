@@ -158,6 +158,7 @@ Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetu
 | RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | agente | — | RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-008 | ADR-0017 | — | NI |
 | RF-IA-LIMITES-013 | Tela "Ações do assistente" | and, ios, web, agente | QRY-ListMyAssistantActions | RNF-AGENTE-OBS-001, RNF-AGENTE-PRIV-002 | ADR-0014, ADR-0056 | R1 AcoesDoAssistente | NI |
 | RF-IA-LIMITES-014 | Limites em temas de saúde | and, ios, web, agente | QRY-GetConversation | RNF-AGENTE-SEG-015, RNF-AGENTE-QUAL-001 | ADR-0053, ADR-0056 | R1 Assistente | NI |
+| RF-IA-LIMITES-015 | Limite de tentativas por pedido | and, ios, web, agente | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-CUSTOS-003, RNF-AGENTE-QUAL-004 | ADR-0063, ADR-0052 | R1 Assistente | NI |
 
 #### Conversação (`conversacao`)
 
@@ -176,6 +177,23 @@ Contratos próprios do assistente: [`catalogo-assistente.md`](../../03-arquitetu
 | RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | and, ios, web, agente | CMD-SendMessage, CMD-StopResponse, QRY-GetConversation | RNF-AGENTE-DESEMP-001 | ADR-0007, ADR-0056 | R1 Assistente | NI |
 | RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | and, ios, web, agente | QRY-GetAssistantStart, CMD-SendMessage | RNF-AGENTE-CUSTOS-001, RNF-AGENTE-CUSTOS-002, RNF-AGENTE-DISP-001 | ADR-0024 | R1 Assistente | NI |
 | RF-IA-CONVERSA-013 | Sem conexão | and, ios, web, agente | CMD-SendMessage | RNF-DISP-005 | ADR-0042 | R1 Assistente | NI |
+| RF-IA-CONVERSA-014 | Foto na conversa | and, ios, web, agente, ali | CMD-CreateAttachmentUpload, CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-PRIV-003, RNF-AGENTE-SEG-015 | ADR-0055, ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-015 | Ditado por voz | and, ios, web, agente | CMD-SendMessage | RNF-AGENTE-PRIV-004, RNF-AGENTE-USAB-001 | ADR-0064 | R1 Assistente | NI |
+| RF-IA-CONVERSA-016 | Cartões de visualização | and, ios, web, agente, ali, sau | QRY-GetConversation | RNF-USAB-012, RNF-AGENTE-QUAL-001 | ADR-0056 | R1 Assistente | NI |
+| RF-IA-CONVERSA-017 | Avaliar a resposta | and, ios, web, agente | CMD-RateAssistantMessage, QRY-GetConversation | RNF-AGENTE-QUAL-002, RNF-AGENTE-PRIV-004 | ADR-0053 | R1 Assistente | NI |
+
+#### Acompanhamento de treino (`acompanhamento-de-treino`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IA-TREINO-001 | Entrar e sair do modo treino | and, ios, web, agente, sau | QRY-GetAssistantStart, CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-002 | Painel do treino em andamento | and, ios, web, agente, sau | QRY-GetAssistantStart | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-003 | Registrar a série por toque, por fala ou por texto | and, ios, web, agente, sau | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-004 | Descanso entre séries | and, ios, web, agente, sau | — | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-005 | Tirar dúvida do exercício | and, ios, web, agente, sau | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-006 | Andamento do treino e troca de exercício | and, ios, web, agente, sau | CMD-SendMessage, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-007 | Concluir ou descartar o treino | and, ios, web, agente, sau | CMD-SendMessage, CMD-ResolvePendingAction, QRY-GetConversation | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
+| RF-IA-TREINO-008 | Modo treino sem conexão e retomada | and, ios, web, agente, sau | QRY-GetAssistantStart | RNF-AGENTE-USAB-001, RNF-AGENTE-DESEMP-002 | ADR-0065, ADR-0056 | R1 Assistente | NI |
 
 #### Planos de treino (`planos-de-treino`)
 

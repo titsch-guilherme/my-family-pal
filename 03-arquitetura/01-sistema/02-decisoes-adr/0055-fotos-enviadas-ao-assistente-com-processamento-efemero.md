@@ -1,9 +1,10 @@
 ---
 id: ADR-0055
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia (RF-IA-RECEITA-001; RN-IA-RECEITA-001, -002, -006), 02-requisitos-nao-funcionais/02-por-componente/api-agente (RNF-AGENTE-PRIV-003), 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, ADR-0024]
 afeta: [api-agente, app-android, app-ios, web-app, codigo/infra]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (04-assistente-ia)
 ---
 
 # ADR-0055 — Fotos enviadas ao assistente: envio direto, leitura única e descarte

@@ -1,9 +1,10 @@
 ---
 id: ADR-0065
-status: proposto
+status: aprovado
 deriva_de: [10-revisoes-de-requisitos/04-assistente-ia/revisoes/2026-12-12-r01/decisoes.json, 01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino, 01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino, ADR-0038, ADR-0039, ADR-0042, ADR-0056, 03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md]
 afeta: [api-agente, app-android, app-ios, web-app, codigo/contratos/agent]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (04-assistente-ia)
 ---
 
 # ADR-0065 — Modo treino do assistente: o painel é do app e a sessão é a do aparelho

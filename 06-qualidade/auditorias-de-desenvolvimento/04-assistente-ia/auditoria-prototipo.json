@@ -1,7 +1,7 @@
 {
   "modulo": "04-assistente-ia",
-  "sha": "1e0fb9ef",
-  "gerado_em": "2026-12-13T14:28:52",
+  "sha": "778fb019",
+  "gerado_em": "2026-12-13T14:42:58",
   "tamanhos": [
     "compact",
     "medium",
@@ -10,8 +10,8 @@
   ],
   "telas": {
     "AcoesDoAssistente": {
-      "prototipo": "05-design/telas/1-rascunho/assistente-ia/AcoesDoAssistente/AcoesDoAssistente.dc.html",
-      "etapa": "1-rascunho",
+      "prototipo": "05-design/telas/3-aprovado/assistente-ia/AcoesDoAssistente/AcoesDoAssistente.dc.html",
+      "etapa": "3-aprovado",
       "hash": "e329f89d7c2cb382",
       "estados": [
         "lista",
@@ -30,8 +30,8 @@
       "bloqueios": 0
     },
     "Assistente": {
-      "prototipo": "05-design/telas/1-rascunho/assistente-ia/Assistente/Assistente.dc.html",
-      "etapa": "1-rascunho",
+      "prototipo": "05-design/telas/3-aprovado/assistente-ia/Assistente/Assistente.dc.html",
+      "etapa": "3-aprovado",
       "hash": "f26b65382459d97c",
       "estados": [
         "inicio",
@@ -141,8 +141,8 @@
       "bloqueios": 0
     },
     "HistoricoConversas": {
-      "prototipo": "05-design/telas/1-rascunho/assistente-ia/HistoricoConversas/HistoricoConversas.dc.html",
-      "etapa": "1-rascunho",
+      "prototipo": "05-design/telas/3-aprovado/assistente-ia/HistoricoConversas/HistoricoConversas.dc.html",
+      "etapa": "3-aprovado",
       "hash": "5acddb7a9ea44bc4",
       "estados": [
         "lista",

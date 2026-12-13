@@ -1,6 +1,6 @@
 {
   "modulo": "04-assistente-ia",
-  "atualizado": "2026-12-13T09:32:30",
+  "atualizado": "2026-12-13T09:47:01",
   "itens": {
     "MOD:04-assistente-ia": {
       "tipo": "MOD",
@@ -524,6 +524,20 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "53c5f03510e8afff"
+        },
+        {
+          "rodada": "2026-12-12-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "classe": "mecanica",
+          "regra": "DEC-003: vale o RF aprovado",
+          "divergencias": [
+            "DIV-088"
+          ],
+          "hash": "53c5f03510e8afff",
+          "hash_anterior": "53c5f03510e8afff",
+          "feedback": "correção mecânica (DEC-003: vale o RF aprovado); DIV-088"
         }
       ],
       "decisao": "aprovado",
@@ -534,7 +548,7 @@
       "hash": "53c5f03510e8afff",
       "rfs_hash": {
         "RF-IA-LIMITES-008": "06d2030f067a87fb",
-        "RF-IA-LIMITES-013": "9ba830333fb0d925"
+        "RF-IA-LIMITES-013": "35f5f2fe02c56260"
       }
     },
     "TELA:assistente-ia/Assistente": {
@@ -557,14 +571,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4fb9a3bb0a21c549"
+        },
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0bc9a1af310e1def"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r02",
+      "rodada": "2026-12-13-r03",
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4fb9a3bb0a21c549",
+      "hash": "0bc9a1af310e1def",
       "rfs_hash": {
         "RF-IA-CARDAPIO-001": "dc8096d789c74493",
         "RF-IA-CONVERSA-001": "6f2c6c0816c55935",
@@ -1982,14 +2004,22 @@
           "decisao": "rejeitado",
           "feedback": "Apenas o novo componente precisa de ajustes:\nO componente para ajustar o peso e repetições está com sobreposição \nFaça ele em 2 rows 1 com o texto e outra com o botão de + e - e faça o componente mais compacto \n\nO restante está aprovado",
           "hash": "6fdf5e5c145ef057"
+        },
+        {
+          "rodada": "2026-12-13-r03",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9185ee181e1e1f1e"
         }
       ],
-      "decisao": "rejeitado",
-      "rodada": "2026-12-13-r02",
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r03",
       "data": "2026-12-13",
       "revisor": "Guilherme",
-      "feedback": "Apenas o novo componente precisa de ajustes:\nO componente para ajustar o peso e repetições está com sobreposição \nFaça ele em 2 rows 1 com o texto e outra com o botão de + e - e faça o componente mais compacto \n\nO restante está aprovado",
-      "hash": "6fdf5e5c145ef057"
+      "feedback": "",
+      "hash": "9185ee181e1e1f1e"
     },
     "ADR:ADR-0063": {
       "tipo": "ADR",
@@ -2060,27 +2090,43 @@
       "rodada": "2026-12-12-r01",
       "gerada_em": "2026-12-12T23:17:16",
       "itens": 103,
-      "registrada_em": "2026-12-13T08:21:32",
+      "registrada_em": "2026-12-13T09:34:46",
       "revisor": "Guilherme",
       "aprovados": 22,
       "rejeitados": 3,
-      "pendentes": 43
+      "pendentes": 43,
+      "propagado": {
+        "em": "2026-12-13T09:34:46",
+        "confirmado_por": "Guilherme, thread Escrever o módulo do assistente, 2026-12-13 14:34 UTC (mensagem Aprovado, em resposta ao pedido de propagar)"
+      }
     },
     {
       "rodada": "2026-12-13-r02",
       "gerada_em": "2026-12-13T09:03:15",
       "itens": 134,
-      "registrada_em": "2026-12-13T09:32:10",
+      "registrada_em": "2026-12-13T09:37:53",
       "revisor": "Guilherme",
       "aprovados": 74,
       "rejeitados": 1,
-      "pendentes": 0
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T09:37:53",
+        "confirmado_por": "Guilherme, thread Escrever o módulo do assistente, 2026-12-13 14:34 UTC (mensagem Aprovado, em resposta ao pedido de propagar)"
+      }
     },
     {
       "rodada": "2026-12-13-r03",
       "gerada_em": "2026-12-13T09:32:25",
       "itens": 134,
-      "registrada_em": null
+      "registrada_em": "2026-12-13T09:38:25",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T09:38:25",
+        "confirmado_por": "Guilherme, thread Escrever o módulo do assistente, 2026-12-13 14:34 UTC (mensagem Aprovado, em resposta ao pedido de propagar)"
+      }
     }
   ],
   "auditorias": [

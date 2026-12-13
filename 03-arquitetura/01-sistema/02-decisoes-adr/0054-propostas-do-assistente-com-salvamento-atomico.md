@@ -1,9 +1,10 @@
 ---
 id: ADR-0054
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia (RF-IA-PLANOS-001, RF-IA-REGISTRO-001, RF-IA-RECEITA-001; RN-IA-PLANOS-002, -003, -006; RN-IA-LIMITES-005), ADR-0017, ADR-0056]
 afeta: [api-agente, servico-saude, servico-alimentacao, codigo/contratos/agent]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (04-assistente-ia)
 ---
 
 # ADR-0054 — Propostas do assistente: validadas pelo sistema e salvas de uma vez

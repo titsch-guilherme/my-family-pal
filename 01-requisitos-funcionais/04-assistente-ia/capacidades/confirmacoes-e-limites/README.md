@@ -1,6 +1,6 @@
 ---
 id: CAP-IA-LIMITES
-status: rascunho
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 98-prompt/2026-12-07-001-initial-review.md]
 afeta: [api-agente, app-android, app-ios, web-app, servico-identidade-familia, servico-alimentacao, servico-saude]
 atualizado: 2026-12-13
@@ -20,21 +20,21 @@ Como a identidade do usuário chega aos serviços (Amazon Cognito, repasse ou de
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | pedido (item 4.1.2) | rascunho |
-| RF-IA-LIMITES-002 | Paridade com a interface | pedido (item 4.1.2) + AI Native | rascunho |
-| RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | pedido (item 4.1.2); invariante 4 | rascunho |
-| RF-IA-LIMITES-004 | Níveis de confirmação | `AGENTS.md` seção 7 | rascunho |
-| RF-IA-LIMITES-005 | Como a confirmação acontece | derivado; (decidido em 2026-12-07, PQ-040) | rascunho |
-| RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | pedido (iteração 3) | rascunho |
-| RF-IA-LIMITES-007 | Dados de outro adulto (sem restrição entre adultos) | (decidido em 2026-12-07, PQ-028 e PQ-144) | rascunho |
-| RF-IA-LIMITES-008 | Auditoria das ações do assistente | pedido (brief: auditoria) | rascunho |
-| RF-IA-LIMITES-009 | Conteúdo não é instrução | `02-.../api-agente/seguranca-do-agente` | rascunho |
-| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | pedido (item 4.1.2) | rascunho |
-| RF-IA-LIMITES-011 | Pedidos em lote | (decidido em 2026-12-07, PQ-041) | rascunho |
-| RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | derivado | rascunho |
-| RF-IA-LIMITES-013 | Tela "Ações do assistente" | brief (auditoria); (decidido em 2026-12-13, IA-P-11) | rascunho |
-| RF-IA-LIMITES-014 | Limites em temas de saúde | `RN-IA-PLANOS-004`; `RN-SAU-OBJETIVO-009`; (decidido em 2026-12-13, IA-P-18) | rascunho |
-| RF-IA-LIMITES-015 | Limite de tentativas por pedido | pedido (2026-12-13, rodada r01 do módulo 04, item 3); ADR-0063 [sugestão IA-P-25] | rascunho |
+| RF-IA-LIMITES-001 | Agir com as capacidades do usuário autenticado | pedido (item 4.1.2) | aprovado |
+| RF-IA-LIMITES-002 | Paridade com a interface | pedido (item 4.1.2) + AI Native | aprovado |
+| RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | pedido (item 4.1.2); invariante 4 | aprovado |
+| RF-IA-LIMITES-004 | Níveis de confirmação | `AGENTS.md` seção 7 | aprovado |
+| RF-IA-LIMITES-005 | Como a confirmação acontece | derivado; (decidido em 2026-12-07, PQ-040) | aprovado |
+| RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | pedido (iteração 3) | aprovado |
+| RF-IA-LIMITES-007 | Dados de outro adulto (sem restrição entre adultos) | (decidido em 2026-12-07, PQ-028 e PQ-144) | aprovado |
+| RF-IA-LIMITES-008 | Auditoria das ações do assistente | pedido (brief: auditoria) | aprovado |
+| RF-IA-LIMITES-009 | Conteúdo não é instrução | `02-.../api-agente/seguranca-do-agente` | aprovado |
+| RF-IA-LIMITES-010 | Permissões atuais a cada pedido | pedido (item 4.1.2) | aprovado |
+| RF-IA-LIMITES-011 | Pedidos em lote | (decidido em 2026-12-07, PQ-041) | aprovado |
+| RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | derivado | aprovado |
+| RF-IA-LIMITES-013 | Tela "Ações do assistente" | brief (auditoria); (decidido em 2026-12-13, IA-P-11) | aprovado |
+| RF-IA-LIMITES-014 | Limites em temas de saúde | `RN-IA-PLANOS-004`; `RN-SAU-OBJETIVO-009`; (decidido em 2026-12-13, IA-P-18) | aprovado |
+| RF-IA-LIMITES-015 | Limite de tentativas por pedido | pedido (2026-12-13, rodada r01 do módulo 04, item 3); ADR-0063 (decidido em 2026-12-13, IA-P-25) | aprovado |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

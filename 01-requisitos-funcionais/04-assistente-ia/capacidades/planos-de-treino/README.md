@@ -1,6 +1,6 @@
 ---
 id: CAP-IA-PLANOS
-status: rascunho
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/03-saude-e-exercicios/README.md, 10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes/2026-12-09-r01/decisoes.json]
 afeta: [api-agente, app-android, app-ios, web-app, servico-saude]
 atualizado: 2026-12-13
@@ -26,7 +26,7 @@ O que é do sistema e o que é do modelo:
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | pedido (2026-12-09, revisão r01 do módulo 03, `SAU-P-14`) (decidido em 2026-12-13, IA-P-13) | rascunho |
+| RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | pedido (2026-12-09, revisão r01 do módulo 03, `SAU-P-14`) (decidido em 2026-12-13, IA-P-13) | aprovado |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

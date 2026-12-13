@@ -1,6 +1,6 @@
 ---
 id: CAP-IA-RECEITA
-status: rascunho
+status: aprovado
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas, 98-prompt/2026-12-13-008-modulo-04-assistente.md]
 afeta: [api-agente, app-android, app-ios, web-app, servico-alimentacao]
 atualizado: 2026-12-13
@@ -22,7 +22,7 @@ O assistente **cria uma receita a partir de um texto colado ou da foto de uma re
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IA-RECEITA-001 | Criar uma receita a partir de foto ou de texto | `BL-ALI-RECEITA-01`; (decidido em 2026-12-13, IA-P-16) | rascunho |
+| RF-IA-RECEITA-001 | Criar uma receita a partir de foto ou de texto | `BL-ALI-RECEITA-01`; (decidido em 2026-12-13, IA-P-16) | aprovado |
 
 Documentos: [histórias](historias-de-usuario/README.md) · [regras](regras-de-negocio/README.md) · [fluxos](fluxos/README.md) · [uso via assistente](uso-via-assistente/README.md).
 

@@ -15,6 +15,6 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-IA-FERRAMENTAS-005 | Membro-alvo nas ferramentas | [spec](../catalogo-de-ferramentas/RF-IA-FERRAMENTAS-005/servico-identidade-familia.md) | a fazer | bloqueada |  |
-| 2 | RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-003/servico-identidade-familia.md) | a fazer | bloqueada |  |
-| 3 | RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-006/servico-identidade-familia.md) | a fazer | bloqueada |  |
+| 1 | RF-IA-FERRAMENTAS-005 | Membro-alvo nas ferramentas | [spec](../catalogo-de-ferramentas/RF-IA-FERRAMENTAS-005/servico-identidade-familia.md) | a fazer | pronta |  |
+| 2 | RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-003/servico-identidade-familia.md) | a fazer | pronta |  |
+| 3 | RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-006/servico-identidade-familia.md) | a fazer | pronta |  |
