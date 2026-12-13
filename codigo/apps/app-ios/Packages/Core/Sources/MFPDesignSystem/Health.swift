@@ -536,7 +536,9 @@ public struct MfpProgressChart: View {
     let focus: Int?
     let focusValue: String?
     let focusCaption: String?
-    public init(title: String? = nil, trailing: String? = nil, values: [Double], xLabels: [String], yLabels: [String],
+    /// Posição de cada ponto no eixo x, de 0 a 1 (eixo de tempo: proporcional à data); `nil` espaça por índice.
+    let positions: [Double]?
+    public init(title: String? = nil, trailing: String? = nil, values: [Double], positions: [Double]? = nil, xLabels: [String], yLabels: [String],
                 yRange: ClosedRange<Double>, target: Double? = nil, targetLabel: String? = nil, highlight: Int? = nil,
                 height: CGFloat = 180, label: String, style: Style = .standard, grid: [Double] = [],
                 focus: Int? = nil, focusValue: String? = nil, focusCaption: String? = nil) {
@@ -544,6 +546,7 @@ public struct MfpProgressChart: View {
         self.yRange = yRange; self.target = target; self.targetLabel = targetLabel; self.highlight = highlight; self.height = height; self.label = label
         self.style = style; self.grid = grid
         self.focus = focus; self.focusValue = focusValue; self.focusCaption = focusCaption
+        self.positions = positions.flatMap { $0.count == values.count ? $0 : nil }
     }
 
     public var body: some View {
@@ -598,7 +601,8 @@ public struct MfpProgressChart: View {
             let inset: CGFloat = history ? w * 10 / 320 : 0
             let left: CGFloat = history ? inset : w * 0.02, right: CGFloat = history ? inset : w * 0.04
             let pts = values.enumerated().map { i, v in
-                n > 1 ? CGPoint(x: left + (w - left - right) * CGFloat(i) / CGFloat(n - 1), y: y(v, h)) : CGPoint(x: w / 2, y: h / 2)
+                let f = positions.map { CGFloat($0[i]) } ?? CGFloat(i) / CGFloat(max(n - 1, 1))
+                return n > 1 ? CGPoint(x: left + (w - left - right) * f, y: y(v, h)) : CGPoint(x: w / 2, y: h / 2)
             }
             ZStack(alignment: .topLeading) {
                 ForEach(Array(grid.enumerated()), id: \.offset) { _, v in

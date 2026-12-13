@@ -51,7 +51,8 @@ public struct MfpButtonStyle: ButtonStyle {
             .background(c.bg, in: .capsule)
             .overlay {
                 if !enabled && variant != .text {
-                    RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(MfpColor.borderStrong, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+                    // `border-style: dashed` de 1,5 no Chrome: traço de 3 (2 × a largura) e vão de 2, período de 5.
+                    RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(MfpColor.borderStrong, style: StrokeStyle(lineWidth: 1.5, dash: [3, 2]))
                 } else if let border = c.border {
                     // Pílula com borda como retângulo de cantos circulares: o `Capsule` com borda sai com traços retos
                     // nas pontas na renderização das capturas.
