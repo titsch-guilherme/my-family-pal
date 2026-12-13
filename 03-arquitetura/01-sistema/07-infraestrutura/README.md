@@ -3,7 +3,7 @@ id: ARQ-INFRA
 status: aprovado
 deriva_de: [00-visao, 02-requisitos-nao-funcionais/01-sistema/custos, 02-requisitos-nao-funcionais/01-sistema/escalabilidade, 02-requisitos-nao-funcionais/01-sistema/seguranca, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade, 02-requisitos-nao-funcionais/01-sistema/disponibilidade-e-resiliencia, 98-prompt/2026-12-07-001-initial-review.md]
 afeta: [landing-page, web-app, web-admin-app, app-android, app-ios, api-agente, servicos-cqrs, 07-devops, codigo/infra]
-atualizado: 2026-12-07
+atualizado: 2026-12-13
 aprovado_em: 2026-12-07   # revisão do responsável (iteração 07)
 ---
 
@@ -20,6 +20,7 @@ Esta pasta descreve a infraestrutura AWS compartilhada por todos os componentes:
 | [`frontends-s3-cloudfront.md`](frontends-s3-cloudfront.md) | Landing, web-app e web-admin-app em S3 + CloudFront: bucket por app, OAC, cache, SPA fallback, invalidação, config em runtime |
 | [`escalabilidade-e-custos.md`](escalabilidade-e-custos.md) | Princípios serverless-first, catálogo de serviços por camada, custo ocioso estimado, custos fixos escondidos |
 | [`analise-compute-microsservicos.md`](analise-compute-microsservicos.md) | Análise comparativa de compute (serviços CQRS e `api-agente`), matriz ponderada, recomendação, gatilhos de revisão |
+| [`iac-e-ci-cd.md`](iac-e-ci-cd.md) | Diagrama arquitetural do IaC e da esteira: apps CDK (`env`, `org`, `platform`), pilhas por conta, roles OIDC de CI e os workflows do GitHub Actions até cada conta |
 
 ## ADRs desta área (faixa 0001-0009, todos `aprovado` em 2026-12-07)
 
