@@ -120,9 +120,9 @@ public final class AppRouter: Navigator {
         case .family:
             selectedTab = .family
             familyPath = []
-        case .familyMember, .familyAdd:
+        case .familyMember, .familyAdd, .familyAbout, .familyAboutFaq, .familyAboutLicenses, .familyAboutLicense:
             selectedTab = .family
-            familyPath = [route]
+            familyPath = route.familyStack
         default: break
         }
     }

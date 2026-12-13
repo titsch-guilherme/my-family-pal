@@ -174,7 +174,9 @@ public actor FakeFamilyGateway: FamilyGateway {
         let f = user.familyId.flatMap { families[$0] }
         let m = f?.members.first { $0.userId == user.userId }
         let ctx = f.flatMap { f in m.map { ContextFamily(familyId: f.familyId, name: f.name, memberId: $0.memberId, kind: $0.kind, role: $0.role) } }
-        return MyContext(userId: user.userId, displayName: user.name, family: ctx)
+        // Accepted on the prototype's day (SobreApp): terms and policy 0.1 on 8 December.
+        return MyContext(userId: user.userId, displayName: user.name, family: ctx,
+                         termsAcceptedVersion: "terms-0.1+privacy-0.1", termsAcceptedAt: "2026-12-08T14:00:00Z")
     }
 
     public func getFamily(_ familyId: String) async throws -> FamilySummary {

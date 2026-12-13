@@ -78,7 +78,8 @@ public actor HTTPFamilyGateway: FamilyGateway {
         do {
             let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath)
             let family = d.family.map { ContextFamily(familyId: $0.familyId, name: $0.name, memberId: $0.memberId, kind: Self.kind($0.kind), role: Self.role($0.role)) }
-            return MyContext(userId: d.userId, displayName: d.displayName, family: family)
+            return MyContext(userId: d.userId, displayName: d.displayName, family: family,
+                             termsAcceptedVersion: d.termsAcceptedVersion, termsAcceptedAt: d.termsAcceptedAt)
         } catch let e as FamilyError where e.kind == .notFound {
             return nil
         }
