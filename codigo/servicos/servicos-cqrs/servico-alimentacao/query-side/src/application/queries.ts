@@ -10,7 +10,8 @@ export const PAGE_SIZE = 25;
 export interface SearchFoodsQuery {
   readonly actor: Actor;
   readonly familyId: string;
-  readonly text: string;
+  /** Absent: browse the catalog (DEC-071). */
+  readonly text?: string | undefined;
   readonly category?: string | undefined;
   readonly cursor?: string | undefined;
 }
@@ -34,11 +35,11 @@ export interface SearchFoodsResult {
 
 export function createQueryHandlers(views: FoodReadModel, base: BaseCatalogSource) {
   return {
-    /** QRY-SearchFoods (RF-ALI-ALIMENTO-001, -012, -015; RN-ALI-ALIMENTO-007). Any member, dependents included. */
+    /** QRY-SearchFoods (RF-ALI-ALIMENTO-001, -012, -015; RN-ALI-ALIMENTO-007). Any member, dependents included. Without text it browses (DEC-071). */
     searchFoods: async (q: SearchFoodsQuery): Promise<SearchFoodsResult> => {
       assertFamilyMember(q.actor, q.familyId);
-      const needle = normalize(q.text);
-      if (needle.length < MIN_SEARCH_LENGTH) throw new DomainError('search-too-short', `Type at least ${MIN_SEARCH_LENGTH} characters.`);
+      const needle = q.text === undefined ? '' : normalize(q.text);
+      if (q.text !== undefined && needle.length < MIN_SEARCH_LENGTH) throw new DomainError('search-too-short', `Type at least ${MIN_SEARCH_LENGTH} characters.`);
       const inCategory = (c: string | null) => q.category === undefined || c === q.category;
       const family = await views.listFamilyFoods(q.familyId);
       const copied = new Set(family.flatMap((f) => (f.fromBaseFoodId ? [f.fromBaseFoodId] : [])));

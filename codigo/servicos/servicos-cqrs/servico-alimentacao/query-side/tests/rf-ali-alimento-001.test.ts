@@ -30,6 +30,13 @@ describe('RF-ALI-ALIMENTO-001 Buscar alimento por nome', () => {
     expect(reply.body.code).toBe('search-too-short');
   });
 
+  it('without text the catalog is listed, family first (DEC-071)', async () => {
+    const h = await makeHarness([familyFood()]);
+    const { body } = await h.get<Page>(PEOPLE.marina, 'SearchFoods', {});
+    expect(body.items[0]).toMatchObject({ source: 'family', name: 'Pão da padaria da esquina' });
+    expect(body.items).toHaveLength(8);
+  });
+
   it('a base item copied by the family shows once, as the family copy', async () => {
     const h = await makeHarness([familyFood({ foodId: 'F-ARROZ', name: 'Arroz branco cozido', fromBaseFoodId: 'alimento-arroz-branco-cozido', verified: true })]);
     const { body } = await h.get<Page>(PEOPLE.marina, 'SearchFoods', { text: 'arroz' });

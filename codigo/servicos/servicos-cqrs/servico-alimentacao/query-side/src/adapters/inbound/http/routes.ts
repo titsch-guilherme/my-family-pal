@@ -10,7 +10,7 @@ const params = (contract: { properties: { params: unknown } }): JsonSchema => co
 
 interface SearchParams {
   readonly familyId: string;
-  readonly text: string;
+  readonly text?: string;
   readonly category?: string;
   readonly cursor?: string;
 }
