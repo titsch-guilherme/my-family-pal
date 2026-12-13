@@ -9,6 +9,7 @@ import type { Call } from '../../domain/household-gateway.ts';
 import type { ActiveSession, FinishResult, PreviousBest, SessionExercise, SessionSet } from '../../domain/session.ts';
 import type { ExerciseChoice, SessionGateway } from '../../domain/session-gateway.ts';
 import type { DoneSet, Equipment, ExerciseHistoryItem, LogType, Muscle, PersonalRecord, PlanView } from '../../domain/workouts.ts';
+import { withTimeZone } from './health-http-client.ts';
 import type { HttpHousehold } from './http-household.ts';
 
 interface WireSet extends SessionSet {
@@ -94,7 +95,9 @@ const wireExercises = (s: ActiveSession) =>
 
 const isOffline = (e: unknown): boolean => e instanceof TypeError || (typeof e === 'object' && e !== null && (e as { status?: number }).status === 0);
 
-export function createHttpSessionGateway(http: HttpClient, household: HttpHousehold): SessionGateway {
+export function createHttpSessionGateway(client: HttpClient, household: HttpHousehold): SessionGateway {
+  // X-Time-Zone on every health call (DEC-081).
+  const http = withTimeZone(client);
   const get = async <T>(name: string, params: Record<string, string>, call?: Call) =>
     query<T>(http, { service: 'health', name, params: { familyId: await household.familyId(call), ...params }, ...(call?.signal ? { signal: call.signal } : {}) });
   const send = async <T>(name: string, body: object) => (await command<T>(http, { service: 'health', name, body: { familyId: await household.familyId(), ...body } })) as unknown as { result?: T } & T;
