@@ -494,7 +494,9 @@
         "android:account",
         "ios:account",
         "web:account",
-        "ios:family"
+        "ios:family",
+        "android:family",
+        "web:family"
       ],
       "chaves": {
         "web:account": "terms.brand"
@@ -13709,6 +13711,16 @@
       ],
       "nota": "Versão do componente e identificador SPDX da licença, vindos da lista gerada no build."
     },
+    "about.licenseTitle": {
+      "en-US": "License",
+      "pt-BR": "Licença",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Título da tela com o texto completo de uma licença (estado `licencaDetalhe` do protótipo SobreApp)."
+    },
     "about.offBody": {
       "en-US": "Part of the food catalog comes from Open Food Facts, available under the Open Database License (ODbL). Individual contents are under the Database Contents License.",
       "pt-BR": "Parte do catálogo de alimentos vem do Open Food Facts, disponível sob a Open Database License (ODbL). Os conteúdos individuais estão sob a Database Contents License.",
@@ -13728,6 +13740,26 @@
         "web:family"
       ],
       "nota": "O nome USDA FoodData Central não se traduz."
+    },
+    "about.offName": {
+      "en-US": "Open Food Facts",
+      "pt-BR": "Open Food Facts",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Nome da fonte; não se traduz (RN-IDF-SOBRE-006)."
+    },
+    "about.usdaName": {
+      "en-US": "USDA FoodData Central",
+      "pt-BR": "USDA FoodData Central",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Nome da fonte; não se traduz (RN-IDF-SOBRE-006)."
     },
     "about.sourceLink": {
       "en-US": "View source",

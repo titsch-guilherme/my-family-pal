@@ -260,6 +260,104 @@
       "decisao": "DEC-020",
       "gatilho": "início do módulo 07-inicio",
       "motivo": "A tela depende de metas, cardápio e treinos de outros módulos (Guilherme, 2026-12-12)."
+    },
+    {
+      "rf": "RF-IDF-SOBRE-001",
+      "telas": [
+        "InicioDependente"
+      ],
+      "verificacoes": [
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-212",
+      "gatilho": "início do módulo 07-inicio",
+      "motivo": "A captura do InicioDependente segue adiada como na DEC-020; o item \"Sobre o app\" é o mesmo componente da tela Família, provada no estado `admin`."
+    }
+  ],
+  "contrato": "family",
+  "catalogo_destinos": [
+    "family",
+    "account"
+  ],
+  "nativos": [
+    {
+      "componente": "Barras do sistema (status e navegação)",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "comparacao": "mascara",
+      "motivo": "O sistema desenha relógio, bateria e a barra de gestos; o protótipo não as desenha (DEC-056, como no módulo 02)."
+    },
+    {
+      "componente": "Folha de compartilhar do sistema",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "comparacao": "so_evidencia",
+      "motivo": "A folha é do sistema operacional; a captura só prova o fluxo (DEC-005, DEC-006a)."
+    },
+    {
+      "componente": "Navegador do sistema (Custom Tab, SFSafariViewController, nova aba)",
+      "plataformas": [
+        "and",
+        "ios",
+        "web"
+      ],
+      "comparacao": "so_evidencia",
+      "motivo": "Termos, Política e os links das fontes de dados abrem fora do app (RN-IDF-SOBRE-003); a página aberta é da landing ou de terceiros e não é capturada como tela do app (DEC-210)."
+    }
+  ],
+  "cenarios_sem_estado": [
+    {
+      "rf": "RF-IDF-SOBRE-001",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Item visível com a lista carregando ou sem conexão: o protótipo Família não tem esses estados com o item; Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
+    },
+    {
+      "rf": "RF-IDF-SOBRE-002",
+      "criterios": [
+        "C02",
+        "C04"
+      ],
+      "motivo": "Origem da versão no web-app e abertura sem conexão não mudam o desenho do estado `inicio`; Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
+    },
+    {
+      "rf": "RF-IDF-SOBRE-003",
+      "criterios": [
+        "C02",
+        "C03",
+        "C04",
+        "C06"
+      ],
+      "motivo": "Endereço aberto (ambiente e idioma) e o aceite de RF-IDF-AUTH-011 acontecem fora da tela Sobre o app (navegador do sistema, tela Termos); Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
+    },
+    {
+      "rf": "RF-IDF-SOBRE-004",
+      "criterios": [
+        "C04",
+        "C05"
+      ],
+      "motivo": "Lista gerada no build (ADR-0066) e abertura sem conexão: provados pelo gerador e por teste; o desenho é o do estado `licencas`. Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
+    },
+    {
+      "rf": "RF-IDF-SOBRE-005",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "Regra de processo para fonte nova de dados, sem tela própria; Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
+    },
+    {
+      "rf": "RF-IDF-SOBRE-006",
+      "criterios": [
+        "C03",
+        "C04"
+      ],
+      "motivo": "Perguntas de módulo desligado somem e idioma/sem conexão não mudam o desenho do estado `faq`; Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
     }
   ]
 }

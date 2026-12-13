@@ -34,8 +34,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Módulo:** `:feature:sobre-o-app` em `codigo/apps/app-android/feature/sobre-o-app/` (a criar pela receita de 09-modulos-e-camadas §6).
-- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/sobre-o-app/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Módulo:** `:feature:family` em `codigo/apps/app-android/feature/family/` (já existe na fundação).
+- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/family/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-android](../../../../03-arquitetura/02-por-componente/app-android/README.md) · ficha [04-componentes/app-android](../../../../04-componentes/app-android/README.md).
 
@@ -88,6 +88,13 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - SobreApp: `.sobre-license`: font 400 14px/1.6 "DM Sans" · margin 0
 - SobreApp: `.sobre-more`: gap 8px · padding-top 8px
 
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `sobre-faq` | SobreApp `faq` | compact | — |
+| `sobre-faq-aberta` | SobreApp `faqAberta` | compact | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
@@ -115,11 +122,11 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Nível | Teste esperado |
 |---|---|---|---|
-| C01 Perguntas agrupadas por assunto | cobre | unidade + UI | `codigo/apps/app-android/feature/sobre-o-app/src/test/kotlin/com/myfamilypal/feature/sobre-o-app/RfIdfSobre006Test.kt` |
-| C02 Abrir uma resposta | cobre | unidade + UI | `codigo/apps/app-android/feature/sobre-o-app/src/test/kotlin/com/myfamilypal/feature/sobre-o-app/RfIdfSobre006Test.kt` |
-| C03 Só o que existe na versão | cobre | unidade + UI | `codigo/apps/app-android/feature/sobre-o-app/src/test/kotlin/com/myfamilypal/feature/sobre-o-app/RfIdfSobre006Test.kt` |
-| C04 Idioma e sem conexão | cobre | unidade + UI | `codigo/apps/app-android/feature/sobre-o-app/src/test/kotlin/com/myfamilypal/feature/sobre-o-app/RfIdfSobre006Test.kt` |
-| C05 Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19) | cobre | unidade + UI | `codigo/apps/app-android/feature/sobre-o-app/src/test/kotlin/com/myfamilypal/feature/sobre-o-app/RfIdfSobre006Test.kt` |
+| C01 Perguntas agrupadas por assunto | cobre | unidade + UI | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfSobre006Test.kt` |
+| C02 Abrir uma resposta | cobre | unidade + UI | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfSobre006Test.kt` |
+| C03 Só o que existe na versão | cobre | unidade + UI | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfSobre006Test.kt` |
+| C04 Idioma e sem conexão | cobre | unidade + UI | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfSobre006Test.kt` |
+| C05 Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19) | cobre | unidade + UI | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/RfIdfSobre006Test.kt` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-SOBRE-006] <título do cenário>`, para `grep -r RF-IDF-SOBRE-006 codigo/` achar todos.
 

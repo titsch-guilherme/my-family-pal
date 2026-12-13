@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-IDF-SOBRE-003-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread Implementar Sobre o app (claude/sobre-o-app)
 rf: RF-IDF-SOBRE-003
 componente: web-app
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
@@ -33,7 +33,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Módulo:** `@mfp/web-app-sobre-o-app` (remote) em `codigo/apps/web-app/modules/sobre-o-app/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Módulo:** `@mfp/web-app-family` (remote) em `codigo/apps/web-app/modules/family/` (já existe na fundação).
 - **Camadas:** `src/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/web-app](../../../../03-arquitetura/02-por-componente/web-app/README.md) · ficha [04-componentes/web-app](../../../../04-componentes/web-app/README.md).
@@ -87,6 +87,13 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - SobreApp: `.sobre-license`: font 400 14px/1.6 "DM Sans" · margin 0
 - SobreApp: `.sobre-more`: gap 8px · padding-top 8px
 
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `sobre-inicio` | SobreApp `inicio` | compact, medium | — |
+| `sobre-sem-conexao` | SobreApp `semConexao` | compact, medium | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
@@ -114,12 +121,12 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Nível | Teste esperado |
 |---|---|---|---|
-| C01 Versão aceita visível | cobre | unidade + UI | `codigo/apps/web-app/modules/sobre-o-app/tests/rf-idf-sobre-003.test.tsx` |
-| C02 Abrir os Termos de Uso | cobre | unidade + UI | `codigo/apps/web-app/modules/sobre-o-app/tests/rf-idf-sobre-003.test.tsx` |
-| C03 Abrir a Política de Privacidade no idioma primário | cobre | unidade + UI | `codigo/apps/web-app/modules/sobre-o-app/tests/rf-idf-sobre-003.test.tsx` |
-| C04 Mesmo ambiente | provável N/A | unidade + UI | `codigo/apps/web-app/modules/sobre-o-app/tests/rf-idf-sobre-003.test.tsx` |
-| C05 Sem conexão | cobre | unidade + UI | `codigo/apps/web-app/modules/sobre-o-app/tests/rf-idf-sobre-003.test.tsx` |
-| C06 Nova versão ainda não aceita | cobre | unidade + UI | `codigo/apps/web-app/modules/sobre-o-app/tests/rf-idf-sobre-003.test.tsx` |
+| C01 Versão aceita visível | cobre | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-003.test.tsx` |
+| C02 Abrir os Termos de Uso | cobre | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-003.test.tsx` |
+| C03 Abrir a Política de Privacidade no idioma primário | cobre | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-003.test.tsx` |
+| C04 Mesmo ambiente | provável N/A | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-003.test.tsx` |
+| C05 Sem conexão | cobre | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-003.test.tsx` |
+| C06 Nova versão ainda não aceita | cobre | unidade + UI | `codigo/apps/web-app/modules/family/tests/rf-idf-sobre-003.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-SOBRE-003] <título do cenário>`, para `grep -r RF-IDF-SOBRE-003 codigo/` achar todos.
 
@@ -167,3 +174,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | status a fazer → em implementação | thread Implementar Sobre o app (claude/sobre-o-app) |

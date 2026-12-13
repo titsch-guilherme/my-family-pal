@@ -34,8 +34,8 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 ## 2. Onde implementar
 
-- **Módulo:** `MFPFeatureSobre-o-app` em `codigo/apps/app-ios/Packages/Features/Sobre-o-app/` (a criar pela receita de 09-modulos-e-camadas §6).
-- **Camadas:** `Sources/MFPFeatureSobre-o-app/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Módulo:** `MFPFeatureFamily` em `codigo/apps/app-ios/Packages/Features/Family/` (já existe na fundação).
+- **Camadas:** `Sources/MFPFeatureFamily/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
 - **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
 - **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
 
@@ -88,6 +88,13 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - SobreApp: `.sobre-license`: font 400 14px/1.6 "DM Sans" · margin 0
 - SobreApp: `.sobre-more`: gap 8px · padding-top 8px
 
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `sobre-licencas` | SobreApp `licencas` | compact | — |
+| `sobre-licenca-detalhe` | SobreApp `licencaDetalhe` | compact | — |
+
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
@@ -115,11 +122,11 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 | Critério | Sugestão | Nível | Teste esperado |
 |---|---|---|---|
-| C01 Lista de bibliotecas | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Sobre-o-app/Tests/MFPFeatureSobre-o-appTests/RfIdfSobre004Tests.swift` |
-| C02 Fontes e ícones empacotados | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Sobre-o-app/Tests/MFPFeatureSobre-o-appTests/RfIdfSobre004Tests.swift` |
-| C03 Texto completo da licença | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Sobre-o-app/Tests/MFPFeatureSobre-o-appTests/RfIdfSobre004Tests.swift` |
-| C04 Lista fiel ao que foi instalado | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Sobre-o-app/Tests/MFPFeatureSobre-o-appTests/RfIdfSobre004Tests.swift` |
-| C05 Sem conexão | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Sobre-o-app/Tests/MFPFeatureSobre-o-appTests/RfIdfSobre004Tests.swift` |
+| C01 Lista de bibliotecas | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfSobre004Tests.swift` |
+| C02 Fontes e ícones empacotados | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfSobre004Tests.swift` |
+| C03 Texto completo da licença | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfSobre004Tests.swift` |
+| C04 Lista fiel ao que foi instalado | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfSobre004Tests.swift` |
+| C05 Sem conexão | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/RfIdfSobre004Tests.swift` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-SOBRE-004] <título do cenário>`, para `grep -r RF-IDF-SOBRE-004 codigo/` achar todos.
 

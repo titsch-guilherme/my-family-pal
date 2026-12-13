@@ -1,9 +1,9 @@
 {
   "modulo": "01-identidade-e-familia",
-  "sha": "76289be5",
-  "data": "2026-12-13T14:33:57",
+  "sha": "fc043716",
+  "data": "2026-12-13T14:40:37",
   "pronto": false,
-  "bloqueios": 18,
+  "bloqueios": 6,
   "secoes": [
     {
       "chave": "requisitos",
@@ -27,8 +27,7 @@
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
       "bloqueios": [
-        "7 texto(s) de cenário fora do catálogo, ex.: RF-IDF-FAMILIA-004: \"Ativa\" não está no catálogo de textos (pt-BR)",
-        "config.json sem `catalogo_destinos` (os módulos de código cujos textos são deste módulo)"
+        "7 texto(s) de cenário fora do catálogo, ex.: RF-IDF-FAMILIA-004: \"Ativa\" não está no catálogo de textos (pt-BR)"
       ],
       "avisos": [
         "RF-IDF-FAMILIA-001: \"Recebeu um convite? Abra o link que a pessoa enviou.\" não aparece em nenhum protótipo do módulo (telas do RF: CriarFamilia)",
@@ -44,23 +43,14 @@
       "chave": "matriz",
       "titulo": "Matriz cenário → estado → item do roteiro",
       "bloqueios": [
-        "136 de 136 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-IDF-AUTH-002 C01 \"Conteúdo da introdução\"; RF-IDF-AUTH-002 C02 \"Não há outros meios de entrada\"; RF-IDF-AUTH-003 C01 \"Login bem-sucedido\"",
-        "63 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: AceitarConvite `carregando`, AceitarConvite `outraFamilia`, AceitarConvite `trocarConfirmar`, AceitarConvite `trocarUnicoAdulto`, AceitarConvite `saidaBloqueada`, AceitarConvite `vinculo`",
-        "RF-IDF-SOBRE-001: sem item no roteiro para a tela Familia em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-SOBRE-001: sem item no roteiro para a tela Familia em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-SOBRE-001: sem item no roteiro para a tela Familia em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-SOBRE-001: sem item no roteiro para a tela FamiliaAdaptativa em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-SOBRE-001: sem item no roteiro para a tela FamiliaAdaptativa em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-SOBRE-001: sem item no roteiro para a tela FamiliaAdaptativa em Web (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-SOBRE-001: sem item no roteiro para a tela InicioDependente em Android (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "RF-IDF-SOBRE-001: sem item no roteiro para a tela InicioDependente em iOS (acrescente o item, ou decida `telas_por_plataforma` / `adiamentos`)",
-        "… e mais 19 tela(s) × plataforma sem item no roteiro"
+        "107 de 136 cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, ex.: RF-IDF-AUTH-002 C01 \"Conteúdo da introdução\"; RF-IDF-AUTH-002 C02 \"Não há outros meios de entrada\"; RF-IDF-AUTH-003 C01 \"Login bem-sucedido\"",
+        "57 estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: AceitarConvite `carregando`, AceitarConvite `outraFamilia`, AceitarConvite `trocarConfirmar`, AceitarConvite `trocarUnicoAdulto`, AceitarConvite `saidaBloqueada`, AceitarConvite `vinculo`"
       ],
       "avisos": [
         "RF-IDF-SOBRE-003: cita regras ou requisitos de LND (telas: SobreApp); se a tela só fecha com esse módulo, registre um adiamento",
         "RF-IDF-SOBRE-005: cita regras ou requisitos de ALI (telas: SobreApp); se a tela só fecha com esse módulo, registre um adiamento"
       ],
-      "resumo": "0 de 136 cenários ligados a um estado"
+      "resumo": "29 de 136 cenários ligados a um estado"
     },
     {
       "chave": "dados",
@@ -81,10 +71,7 @@
     {
       "chave": "config",
       "titulo": "Configuração da auditoria fechada (suítes, roteiro, o que é nativo)",
-      "bloqueios": [
-        "config.json sem `nativos`: decida antes do código o que cada plataforma desenha com o controle do sistema (lista vazia vale)",
-        "config.json sem `contrato` (pasta de codigo/contratos)"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     },

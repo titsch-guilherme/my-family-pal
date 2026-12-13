@@ -71,9 +71,9 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 29 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/web-app.md) | implementada | pronta |  |
 | 30 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/web-app.md) | implementada | pronta |  |
 | 31 | RF-IDF-CONVITE-015 | Compartilhar convite no web-app | [spec](../convites/RF-IDF-CONVITE-015/web-app.md) | implementada | pronta |  |
-| 32 | RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | [spec](../sobre-o-app/RF-IDF-SOBRE-001/web-app.md) | a fazer | pronta |  |
-| 33 | RF-IDF-SOBRE-002 | Tela Sobre o app | [spec](../sobre-o-app/RF-IDF-SOBRE-002/web-app.md) | a fazer | pronta |  |
-| 34 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/web-app.md) | a fazer | pronta |  |
-| 35 | RF-IDF-SOBRE-004 | Licenças de código aberto | [spec](../sobre-o-app/RF-IDF-SOBRE-004/web-app.md) | a fazer | pronta |  |
-| 36 | RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | [spec](../sobre-o-app/RF-IDF-SOBRE-005/web-app.md) | a fazer | pronta |  |
-| 37 | RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | [spec](../sobre-o-app/RF-IDF-SOBRE-006/web-app.md) | a fazer | pronta |  |
+| 32 | RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | [spec](../sobre-o-app/RF-IDF-SOBRE-001/web-app.md) | em implementação | pronta | thread Implementar Sobre o app (claude/sobre-o-app) |
+| 33 | RF-IDF-SOBRE-002 | Tela Sobre o app | [spec](../sobre-o-app/RF-IDF-SOBRE-002/web-app.md) | em implementação | pronta | thread Implementar Sobre o app (claude/sobre-o-app) |
+| 34 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/web-app.md) | em implementação | pronta | thread Implementar Sobre o app (claude/sobre-o-app) |
+| 35 | RF-IDF-SOBRE-004 | Licenças de código aberto | [spec](../sobre-o-app/RF-IDF-SOBRE-004/web-app.md) | em implementação | pronta | thread Implementar Sobre o app (claude/sobre-o-app) |
+| 36 | RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | [spec](../sobre-o-app/RF-IDF-SOBRE-005/web-app.md) | em implementação | pronta | thread Implementar Sobre o app (claude/sobre-o-app) |
+| 37 | RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | [spec](../sobre-o-app/RF-IDF-SOBRE-006/web-app.md) | em implementação | pronta | thread Implementar Sobre o app (claude/sobre-o-app) |
