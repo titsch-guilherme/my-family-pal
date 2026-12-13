@@ -26,6 +26,6 @@ src/
 |---|---|---|
 | `TABLE_NAME` | — | tabela `-read` |
 | `WRITE_TABLE_NAME` | `TABLE_NAME` com `-write` | leitura do projetor e da sessão em andamento |
-| `SEED_SAMPLE_FAMILY` | `true` com `memory` | família de exemplo (sem dados: no perfil memory nenhum evento chega a este processo) |
+| `SEED_SAMPLE_FAMILY` | `true` com `memory` | só no `server.ts` local: família de exemplo (sem dados: no perfil memory nenhum evento chega a este processo). A Lambda não a lê (ADR-0067) |
 
 Testes: `rf-sau-*.test.ts` (cenários de leitura), `projector.test.ts`, `http.test.ts`, `architecture.test.ts`.

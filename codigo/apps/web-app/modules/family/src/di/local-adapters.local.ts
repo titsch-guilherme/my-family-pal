@@ -1,0 +1,35 @@
+// Local-only adapters of the family module (ADR-0067): the dev server (pnpm local:up, standalone) and the tests load this
+// file; the production build (dev and prod artifacts) swaps it for `local-adapters.release.ts`, so the fakes, their
+// personas and fictitious data never reach a published bundle. Inside the local build the `dev.fakeAdapters` flag of
+// config.json still picks fake (memory profile) or HTTP (full profile).
+import { useFlag } from '@mfp/web-config/react';
+import { createFakeFamilyGateway, createFakeStateFor, prototypeClock, type FakePersona } from '../adapters/outbound/fake-family-gateway.ts';
+import type { FamilyGateway } from '../domain/family-gateway.ts';
+
+export interface LocalAdapters {
+  /** The fake gateway of the page load, so /family and /invite see the same data. */
+  readonly gateway: () => FamilyGateway;
+}
+
+const PERSONA_KEY = 'mfp.dev-fake.persona';
+
+/** `?persona=nova` (or `dependente`) on any page picks the dev persona for the tab (sessionStorage), as PERSONA_NOVA on Android. */
+function devPersona(): FakePersona {
+  try {
+    const asked = new URLSearchParams(globalThis.location?.search ?? '').get('persona');
+    if (asked === 'nova' || asked === 'admin' || asked === 'dependente') sessionStorage.setItem(PERSONA_KEY, asked);
+    const saved = sessionStorage.getItem(PERSONA_KEY);
+    return saved === 'nova' || saved === 'dependente' ? saved : 'admin';
+  } catch {
+    return 'admin';
+  }
+}
+
+let fake: FamilyGateway | undefined;
+
+const adapters: LocalAdapters = {
+  gateway: () => (fake ??= createFakeFamilyGateway(createFakeStateFor(devPersona(), prototypeClock()), 150)),
+};
+
+/** The local adapters when config.json turns `dev.fakeAdapters` on (memory profile); `undefined` otherwise. */
+export const useLocalAdapters = (): LocalAdapters | undefined => (useFlag('dev.fakeAdapters', false) ? adapters : undefined);

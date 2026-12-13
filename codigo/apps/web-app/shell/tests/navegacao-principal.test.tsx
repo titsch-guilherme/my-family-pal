@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // RF-APP-NAV-001 a -010 (01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal) no shell do web-app.
-import { createDevSessionProvider } from '@mfp/web-auth';
+import { createDevSessionProvider } from '@mfp/web-auth/local';
 import { parseRuntimeConfig } from '@mfp/web-config';
 import { arrangeDestinations, isCurrentInMore, normalizeOrder, publishDestinationBadge, type ModuleId } from '@mfp/web-navigation';
 import { useDestinationSections, type FeatureModule } from '@mfp/web-navigation/react';

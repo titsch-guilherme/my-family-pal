@@ -54,7 +54,7 @@ Decisões de implementação tomadas na fundação (2026-12-07):
 | Erros | `400` validação de entrada (inclui cabeçalho obrigatório ausente), `401`, `403`, `404`, `409` (conflito, concorrência, reuso de chave), `422` regra de domínio, `500` genérico sem detalhe ([`03-cqrs-e-eventos`](../03-cqrs-e-eventos/README.md#2-commands)) |
 | Resposta de command | `200` com `CommandAccepted` de `@mfp/contracts`: `{ commandId, status, aggregateId?, result? }` (o template põe `version` e `eventIds` em `result`) |
 | Logs | Ids de família e de ator só pseudonimizados (`family_hash`, `actor_hash`, HMAC com segredo do ambiente); nunca o id em claro |
-| Autenticação de desenvolvimento | Cabeçalho `x-dev-actor` aceito só fora de `prod` (padrão: ambientes `local` e `test`); a factory recusa `devAuth` em `prod` |
+| Autenticação de desenvolvimento | Cabeçalho `x-dev-actor` aceito só pela composição local (`@mfp/service-kit/local`, `main/local.ts`), em `local` e `test`; a factory recusa a identidade local em qualquer ambiente AWS e os bundles Lambda não carregam esse código (ADR-0067) |
 | Empacotamento | `pnpm build` gera um bundle ESM por função com esbuild (alvo `node26`, arm64) |
 | Powertools | Metrics/Tracer 2.37.0 continuam planejados, mas **ainda não são dependência** do template (entram com a primeira métrica de negócio/trace) |
 

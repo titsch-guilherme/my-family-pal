@@ -68,7 +68,8 @@ Regras (verificadas por `tests/architecture.test.ts` de cada lado):
 
 | Item | Definição |
 |---|---|
-| `main/container.ts` | Único lugar que liga portas a adaptadores. Escolhe **memória x DynamoDB** pela configuração (`STORE`; `memory` só em `local`/`test`, recusado nos demais ambientes) e só carrega o AWS SDK no modo `dynamodb` (import dinâmico). Aceita *overrides* para testes |
+| `main/container.ts` | Composition root dos artefatos AWS (entradas Lambda): só DynamoDB, SES e KMS, carregados por import dinâmico; recusa `STORE=memory`. Aceita *overrides* (testes e composição local) |
+| `main/local.ts` | Composition root local (ADR-0067), usado só pelo `server.ts` e pelos testes: adaptadores em memória, sementes, cifra local e a identidade `x-dev-actor` (`@mfp/service-kit/local`). Nenhuma entrada Lambda o importa; `scripts/lambda-guard.ts` falha o build se ele (ou `adapters/outbound/memory`) entrar num bundle |
 | `main/app.ts` | `buildApp(container)`: `createServiceApp` (service-kit) + registro das rotas do lado. Mesmo app em Lambda, local e testes |
 | `main/lambda.ts` | `awsLambdaFastify(app)` (`@fastify/aws-lambda` 6.4.2) para API Gateway HTTP API (payload v2). O app nasce uma vez por instância (cold start); as claims do autorizador JWT chegam ao plugin de autenticação por `request.awsLambda`. O projetor tem entrada própria (`projector-lambda.ts`, handler SQS com falhas parciais), sem Fastify |
 | `main/server.ts` | Execução local: `node --watch src/main/server.ts` (Node 26 remove os tipos; sem build). Autenticação de desenvolvimento por `x-dev-actor`, só fora de `prod` |

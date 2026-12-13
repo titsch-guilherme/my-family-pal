@@ -1,6 +1,7 @@
 // Lambda packaging: single ESM bundle, Node 26, arm64 (ADR-0006/0033).
 // Usage: `pnpm build` -> dist/{lambda,mailer,notifications}/index.mjs (+ sourcemap). Zipping and publishing belong to IaC/CI.
 import { build } from 'esbuild';
+import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
 // One bundle per Lambda: the public commands, the confirmation email reaction and the SES notifications.
 const bundles = {
@@ -10,7 +11,7 @@ const bundles = {
 };
 
 for (const [dir, entry] of Object.entries(bundles)) {
-  await build({
+  assertNoLocalCode(await build({
     entryPoints: { index: entry },
     outdir: `dist/${dir}`,
     outExtension: { '.js': '.mjs' },
@@ -32,5 +33,6 @@ for (const [dir, entry] of Object.entries(bundles)) {
       ].join('\n'),
     },
     logLevel: 'info',
-  });
+    metafile: true,
+  }));
 }

@@ -107,7 +107,8 @@ abstract class VerifyArchitectureTask : DefaultTask() {
                 if (!allowed) out += "$project depende de $fake em '$cfg': módulo simulado só entra em mockImplementation (no :app) ou testImplementation."
             }
         }
-        val fakeName = Regex("^(class|object|interface)\\s+(Fake\\w+|InMemory\\w*SessionProvider)\\b")
+        // ADR-0051/ADR-0067: fakes, in-memory doubles, sample data and recording doubles only in :fake modules or :core:testing.
+        val fakeName = Regex("^(class|object|interface)\\s+(Fake\\w+|InMemory\\w+|Sample\\w+|Recording\\w+)\\b")
         val portBinding = Regex("fun\\s+provide\\w*(Gateway|Repository)\\(")
         projectDirs.get().filterKeys { !it.endsWith(":fake") && it != ":core:testing" }.forEach { (project, dir) ->
             val main = File(dir, "src/main")

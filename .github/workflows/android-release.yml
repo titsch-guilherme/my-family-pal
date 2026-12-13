@@ -4,6 +4,8 @@
 #   Google access comes from Workload Identity Federation (no service account key).
 # - prod: manual run only, behind the `prod` environment approval. Builds the `prodRelease` Android App Bundle signed
 #   with the prod upload key and keeps it as an artifact for the Play Console upload (Play App Signing).
+# Before signing leaves the runner, the build passes verifyArchitecture and scripts/verificar-sem-mock.ts (ADR-0067):
+# no simulated code in what testers or the Play Console get.
 # Keystores and passwords live only in the GitHub Environment secrets ANDROID_KEYSTORE_BASE64 and
 # ANDROID_KEYSTORE_PASSWORD (variable ANDROID_KEY_ALIAS). No google-services.json is versioned: each job writes it
 # from its environment secret GOOGLE_SERVICES_JSON_BASE64. Runbook: 07-devops/ci-cd/distribuicao-dos-apps.md.
@@ -14,6 +16,7 @@ on:
     branches: [main]
     paths:
       - codigo/apps/app-android/**
+      - codigo/infra/scripts/verificar-sem-mock.ts
       - .github/workflows/android-release.yml
   workflow_dispatch:
     inputs:
@@ -70,7 +73,13 @@ jobs:
           MFP_DEV_SIGNING_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           MFP_DEV_SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           MFP_DEV_SIGNING_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
-        run: ./gradlew :app:assembleDevRelease -Pmfp.versionCode=${{ github.run_number }}
+        run: ./gradlew verifyArchitecture :app:assembleDevRelease -Pmfp.versionCode=${{ github.run_number }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: codigo/.nvmrc
+      # No simulated code in the APK the testers get (ADR-0067): no :fake module, no in-memory double, no seed.
+      - name: No simulated code
+        run: node ../../infra/scripts/verificar-sem-mock.ts --env dev app/build/outputs/apk/dev/release/app-dev-release.apk
       - name: Check signature
         run: |
           apk=app/build/outputs/apk/dev/release/app-dev-release.apk
@@ -122,7 +131,12 @@ jobs:
           MFP_PROD_SIGNING_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           MFP_PROD_SIGNING_KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           MFP_PROD_SIGNING_KEY_ALIAS: ${{ vars.ANDROID_KEY_ALIAS }}
-        run: ./gradlew :app:bundleProdRelease -Pmfp.versionCode=${{ github.run_number }}
+        run: ./gradlew verifyArchitecture :app:bundleProdRelease -Pmfp.versionCode=${{ github.run_number }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: codigo/.nvmrc
+      - name: No simulated code
+        run: node ../../infra/scripts/verificar-sem-mock.ts --env prod app/build/outputs/bundle/prodRelease/app-prod-release.aab
       - name: Check signature
         run: keytool -printcert -jarfile app/build/outputs/bundle/prodRelease/app-prod-release.aab | grep -E "SHA1|SHA256"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
