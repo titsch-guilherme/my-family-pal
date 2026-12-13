@@ -70,15 +70,15 @@ export function SignInPage() {
             </Button>
             <p className="mfp-text-body-sm mfp-text-secondary mfp-entry__hint">{t.intro.inviteHint}</p>
             <p className="mfp-text-caption mfp-text-secondary mfp-entry__hint" style={{ lineHeight: 1.5 }}>
-              Ao continuar, você concorda com os{' '}
+              {t.intro.legalParts[0]}
               <a className="mfp-link" href="/terms" target="_blank" rel="noreferrer">
-                Termos de Uso
-              </a>{' '}
-              e a{' '}
-              <a className="mfp-link" href="/privacy" target="_blank" rel="noreferrer">
-                Política de Privacidade
+                {t.intro.legalParts[1]}
               </a>
-              .
+              {t.intro.legalParts[2]}
+              <a className="mfp-link" href="/privacy" target="_blank" rel="noreferrer">
+                {t.intro.legalParts[3]}
+              </a>
+              {t.intro.legalParts[4]}
             </p>
           </>
         }

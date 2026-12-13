@@ -164,6 +164,15 @@ describe('RF-APP-NAV-003 Trocar de destino sem perder o lugar', () => {
     expect(where()).toBe('/family/members/m1');
   });
 
+  it('[RF-APP-NAV-003] C01 a entrada (/account/start) não vira o último lugar de Família', async () => {
+    // Teste manual de 2026-12-13 (B1): depois do login, Família levava sempre de volta ao Início.
+    await renderShell('/account/start', 900);
+    await screen.findByRole('heading', { name: 'Hoje' });
+    expect(within(mainNav()).getByRole('link', { name: 'Família' }).getAttribute('href')).toBe('/family');
+    fireEvent.click(within(mainNav()).getByRole('link', { name: 'Família' }));
+    expect(where()).toBe('/family');
+  });
+
   it('[RF-APP-NAV-003] C03 tocar no destino atual numa tela interna volta à raiz', async () => {
     await renderShell('/family/members/m1', 900);
     await screen.findByRole('heading', { name: 'Perfil do membro' });

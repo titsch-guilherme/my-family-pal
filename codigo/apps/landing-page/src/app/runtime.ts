@@ -49,7 +49,7 @@ export function createLandingRuntime(fetchImpl: typeof fetch = (...args) => fetc
   const httpReady = config.then((c) => createFetchHttpClient({ baseUrl: c?.apiBaseUrl ?? '', fetch: fetchImpl }));
   const http: HttpClient = { request: async (request) => (await httpReady).request(request) } as HttpClient;
   const telemetryReady = config.then((c) => (c?.telemetry.sink === 'console' ? createConsoleTelemetry() : noopTelemetry));
-  const waitlistReady = settings.then((s) => (s.fakeAdapters ? createFakeWaitlistGateway({ validTokens: [FAKE_CONFIRM_TOKEN] }) : createHttpWaitlistGateway(http)));
+  const waitlistReady = settings.then((s) => (s.fakeWaitlist ? createFakeWaitlistGateway({ validTokens: [FAKE_CONFIRM_TOKEN] }) : createHttpWaitlistGateway(http)));
   const inviteReady = settings.then((s): InvitePreviewGateway =>
     s.fakeAdapters ? { getPreview: (token) => (token === FAKE_INVITE_TOKEN ? fakeInvites : unavailable).getPreview(token) } : createHttpInvitePreviewGateway(http),
   );
