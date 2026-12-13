@@ -16,24 +16,23 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T16:47:42. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T16:53:36. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**50 de 54 RFs prontos para desenvolvimento (92.6%)**; 2 artefatos bloqueando.
+**53 de 54 RFs prontos para desenvolvimento (98.1%)**; 1 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
 | Requisito | 54 | 54 | 0 |
 | Pergunta em aberto | 21 | 21 | 0 |
-| ADR | 18 | 17 | 0 |
+| ADR | 18 | 18 | 0 |
 | Componente | 18 | 18 | 0 |
 | Tela | 14 | 14 | 0 |
 | Fluxo | 4 | 4 | 0 |
 
 Principais bloqueios:
 
-- ADR-0066 — E2E caixa preta contra o ambiente real e login de teste por e-mail e senha — proposto; aprovado na revisão, falta propagar (4 RF)
 - Telas da capacidade login-de-teste (não desenhadas) — ausentes (1 RF)
 
 ## Auditorias

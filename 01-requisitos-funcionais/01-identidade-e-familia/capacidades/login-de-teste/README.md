@@ -1,6 +1,6 @@
 ---
 id: CAP-IDF-TESTE
-status: proposto
+status: aprovado   # aprovada na r17 (2026-12-13)
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 98-prompt/2026-12-13-011-e2e-caixa-preta-e-login-de-teste.md, 03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md, 03-arquitetura/01-sistema/02-decisoes-adr/0013-feature-toggles.md, 03-arquitetura/01-sistema/02-decisoes-adr/0051-variantes-mock-dev-prod-dos-apps-nativos.md]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia]
 atualizado: 2026-12-13
@@ -22,10 +22,10 @@ Teste automatizado (Maestro, Playwright) e quem o executa (responsável, agente 
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IDF-TESTE-001 | Criar conta de teste por API | pedido do responsável (2026-12-13) | proposto |
-| RF-IDF-TESTE-002 | Entrar com e-mail e senha na build de dev | pedido do responsável (2026-12-13) | proposto |
-| RF-IDF-TESTE-003 | Recusa no servidor fora de dev ou com o toggle desligado | pedido do responsável (2026-12-13); ADR-0066 | proposto |
-| RF-IDF-TESTE-004 | Apagar contas de teste | derivado (limpeza do ambiente de dev); ADR-0066 | proposto |
+| RF-IDF-TESTE-001 | Criar conta de teste por API | pedido do responsável (2026-12-13) | aprovado |
+| RF-IDF-TESTE-002 | Entrar com e-mail e senha na build de dev | pedido do responsável (2026-12-13) | aprovado |
+| RF-IDF-TESTE-003 | Recusa no servidor fora de dev ou com o toggle desligado | pedido do responsável (2026-12-13); ADR-0066 | aprovado |
+| RF-IDF-TESTE-004 | Apagar contas de teste | derivado (limpeza do ambiente de dev); ADR-0066 | aprovado |
 
 ## Documentos
 

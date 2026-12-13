@@ -169,7 +169,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 | ADR | Título | Status |
 |---|---|---|
-| [ADR-0066](0066-e2e-caixa-preta-e-login-de-teste.md) | E2E caixa preta contra o ambiente real (Maestro e Playwright sem mock, a partir de conta vazia) e login de teste por e-mail e senha atrás de toggle, só em dev | `proposto` (2026-12-13; regra decidida pelo responsável, `DEC-220` a `DEC-224`) |
+| [ADR-0066](0066-e2e-caixa-preta-e-login-de-teste.md) | E2E caixa preta contra o ambiente real (Maestro e Playwright sem mock, a partir de conta vazia) e login de teste por e-mail e senha atrás de toggle, só em dev | `aprovado` (2026-12-13, revisão holística) |
 
 ## Relações importantes entre ADRs
 

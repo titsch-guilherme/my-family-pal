@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T16:47:42",
+  "atualizado": "2026-12-13T16:53:36",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4854,11 +4854,15 @@
       "rodada": "2026-12-13-r17",
       "gerada_em": "2026-12-13T16:04:50",
       "itens": 138,
-      "registrada_em": "2026-12-13T16:47:42",
+      "registrada_em": "2026-12-13T16:53:36",
       "revisor": "",
       "aprovados": 8,
       "rejeitados": 0,
-      "pendentes": 0
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T16:53:36",
+        "confirmado_por": "Guilherme, thread Tornar E2E caixa preta com login de teste, 2026-12-13 21:50 UTC"
+      }
     }
   ],
   "auditorias": [

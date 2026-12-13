@@ -1,9 +1,10 @@
 ---
 id: ADR-0066
-status: proposto
+status: aprovado
 deriva_de: [ADR-0013, ADR-0015, ADR-0036, ADR-0043, ADR-0044, ADR-0051, 06-qualidade/estrategia-de-testes, 98-prompt/2026-12-13-011-e2e-caixa-preta-e-login-de-teste.md]
 afeta: [app-android, app-ios, web-app, servico-identidade-familia, codigo/infra, codigo/e2e-mobile, codigo/e2e-web, codigo/contratos, 06-qualidade/estrategia-de-testes, 06-qualidade/auditorias-de-desenvolvimento, 07-devops/ambientes]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (01-identidade-e-familia)
 ---
 
 # ADR-0066 — E2E caixa preta contra o ambiente real e login de teste por e-mail e senha
