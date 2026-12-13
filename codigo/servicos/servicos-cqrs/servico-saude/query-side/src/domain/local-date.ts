@@ -1,6 +1,6 @@
 import { DomainError } from '@mfp/service-kit/errors';
 
-// The client's local calendar (DEC-081). Every call to `/api/health` carries `X-Time-Zone` with the device's IANA time
+// The client's local calendar (DEC-120). Every call to `/api/health` carries `X-Time-Zone` with the device's IANA time
 // zone; "today", the weekday and the local clock of `PlanDay.time` are computed in it. This is the ONLY module that
 // turns an instant into a calendar date (tests/architecture.test.ts forbids UTC dates anywhere else).
 

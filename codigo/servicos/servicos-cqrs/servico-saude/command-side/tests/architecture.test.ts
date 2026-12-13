@@ -44,7 +44,7 @@ describe('regras de dependência (hexagonal)', () => {
     }
   });
 
-  it('only domain/local-date.ts turns an instant into a calendar date or clock (DEC-081, B3/B4)', () => {
+  it('only domain/local-date.ts turns an instant into a calendar date or clock (DEC-120, B3/B4)', () => {
     const forbidden = [
       /getUTCDay\s*\(/,
       /getUTCHours\s*\(/,

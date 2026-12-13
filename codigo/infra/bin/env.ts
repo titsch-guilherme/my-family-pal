@@ -20,6 +20,8 @@ import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-d
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
 import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
 import { SaudeStack } from '../lib/services/saude-stack.ts';
+import { ListaDeEsperaDataStack } from '../lib/services/lista-de-espera-data-stack.ts';
+import { ListaDeEsperaStack } from '../lib/services/lista-de-espera-stack.ts';
 
 // Loads the repo `.env` (gitignored) without overriding what is already set.
 try {
@@ -101,6 +103,23 @@ stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
   }),
 );
 
+// Waitlist of the landing (ADR-0037): public commands, confirmation email through SES, bounces and complaints.
+const waitlistData = stack('svc-lista-de-espera-data', 'data', 'servico-lista-de-espera', 'personal', (id) =>
+  new ListaDeEsperaDataStack(app, id, config, data.key, { env }),
+);
+stack('svc-lista-de-espera', 'service', 'servico-lista-de-espera', 'personal', (id) =>
+  new ListaDeEsperaStack(app, id, config, {
+    env,
+    key: data.key,
+    writeTable: waitlistData.writeTable,
+    bus: messaging.bus,
+    api: api.api,
+    version,
+    alarms: observability.alarms,
+    ...(dns ? { zone: dns.zone } : {}),
+  }),
+);
+
 // Values the stacks deployed by hand (preview) read at deploy time, so they need no cross-stack export that a
 // pipeline deploy without them would try to remove.
 new ssm.StringParameter(api, 'ApiIdParameter', { parameterName: `/mfp/${config.name}/api/id`, stringValue: api.api.apiId });
@@ -143,12 +162,11 @@ const runtimeConfig = (
     identityProvider: 'Google',
   };
   return {
-    // The waitlist service does not exist yet: the landing keeps only its fake waitlist in dev. The invite fallback
-    // (`/invite/{token}`, ADR-0023) reads the real QRY-GetInvitePreview, as `/app/invite/` does: with every adapter
-    // fake, each real invite showed as unavailable. The landing has no session, but its config.json must still pass
+    // The landing calls the real waitlist service (servico-lista-de-espera) and the real QRY-GetInvitePreview of the
+    // invite fallback (`/invite/{token}`, ADR-0023). The landing has no session, but its config.json must still pass
     // @mfp/web-config, which refuses `auth.mode: "dev"` in prod (the landing would then drop every flag of the file and
     // run on its defaults).
-    landing: { ...base, telemetry: telemetry(rum, 'landing-page'), auth: cognito, remotes: {}, flags: { 'dev.fakeWaitlist': config.name !== 'prod' } },
+    landing: { ...base, telemetry: telemetry(rum, 'landing-page'), auth: cognito, remotes: {}, flags: {} },
     webApp: {
       ...base,
       telemetry: telemetry(rum, 'web-app'),
@@ -176,21 +194,29 @@ const previewAuth = (scope: import('constructs').Construct) => ({
 
 const previewRum = (scope: import('constructs').Construct): RumIds => ({
   'landing-page': ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'landing-page')),
-  'web-app': ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'web-app')),
+  // prod's preview serves no web-app: no parameter that nothing would read.
+  'web-app': config.preview?.webApp ? ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'web-app')) : '',
 });
 
-// Stopgap web origin on Amplify Hosting while CloudFront is blocked (account verification): `-c preview=true`, by hand.
-if (flag('preview')) {
-  stack('preview', 'edge', 'platform', 'public', (id) =>
+// Stopgap web origin on Amplify Hosting while CloudFront is blocked (account verification): dev by hand with
+// `-c preview=true`; prod in the pipeline (landing only, on the apex, approved 2026-12-13).
+if (config.preview && (config.preview.inPipeline || flag('preview'))) {
+  const host = new URL(config.domain.origin).hostname;
+  const preview = stack('preview', 'edge', 'platform', 'public', (id) =>
     new PreviewStack(app, id, config, {
       env,
       remotes,
       version,
+      webApp: config.preview?.webApp ?? false,
       runtimeConfig: (scope) => runtimeConfig(previewAuth(scope), previewRum(scope)),
-      // dev serves its own domain from Amplify while the edge is blocked (approved 2026-12-13).
-      domain: config.name === 'dev' ? new URL(config.domain.origin).hostname : undefined,
+      // dev serves its own zone from Amplify (approved 2026-12-13); prod's zone is the apex of mfp-shared.
+      ...(dns ? { domain: host } : config.apexZone ? { apexDomain: config.apexZone } : {}),
     }),
   );
+  // Reads the API id and the client ids from SSM at deploy: after the stacks that write them (order only, no export).
+  preview.addStackDependency(api);
+  preview.addStackDependency(identity);
+  preview.addStackDependency(observability);
 }
 
 Tags.of(app).add('project', 'myfamilypal');

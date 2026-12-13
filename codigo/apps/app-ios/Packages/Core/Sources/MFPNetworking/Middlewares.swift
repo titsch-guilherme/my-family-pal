@@ -65,7 +65,7 @@ public struct IdempotencyKeyMiddleware: RequestMiddleware {
     }
 }
 
-/// DEC-081: every call to the health service (`/api/health/...`) carries the device's IANA time zone, so the service
+/// DEC-120: every call to the health service (`/api/health/...`) carries the device's IANA time zone, so the service
 /// computes "today", the weekday and the local time of a plan day in the member's zone. Other services don't get it.
 public struct TimeZoneMiddleware: RequestMiddleware {
     public static let healthPathPrefix = "/api/\(ServiceSlug.health.rawValue)/"

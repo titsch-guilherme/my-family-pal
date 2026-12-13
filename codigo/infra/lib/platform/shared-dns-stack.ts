@@ -36,16 +36,17 @@ export class SharedDnsStack extends Stack {
       ],
     });
 
-    // The domain sends no e-mail yet: a null MX (RFC 7505), an SPF that authorizes no one and a DMARC reject policy keep
-    // others from spoofing it. Replace them (here, in one PR) when a mail sender such as SES is set up; the apex TXT is a
-    // single record set, so any other apex TXT (site verification, for instance) goes into this same record.
+    // The domain receives no e-mail: a null MX (RFC 7505). It sends only the waitlist emails through SES (ADR-0037 §2),
+    // signed with Easy DKIM (`d=my-family-pal.com`, aligned with the From under `adkim=s`); the envelope sender stays
+    // SES's own domain, so the apex SPF still authorizes no one and DMARC passes on DKIM. The apex TXT is a single record
+    // set, so any other apex TXT (site verification, for instance) goes into this same record.
     new route53.MxRecord(this, 'NullMx', { zone, values: [{ priority: 0, hostName: '.' }] });
     new route53.TxtRecord(this, 'Spf', { zone, values: ['v=spf1 -all'] });
     new route53.TxtRecord(this, 'Dmarc', { zone, recordName: '_dmarc', values: ['v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s'] });
 
     const writer = new iam.Role(this, 'ProdDnsWriter', {
       roleName: 'mfp-dns-prod-writer',
-      description: 'Lets the prod account write its records (apex, www, admin, auth) in the apex zone.',
+      description: 'Lets the prod account write its records (apex, www, admin, auth, SES DKIM) in the apex zone.',
       assumedBy: new iam.AccountPrincipal(config.accounts.prod),
       maxSessionDuration: Duration.hours(1),
     });
@@ -76,6 +77,19 @@ export class SharedDnsStack extends Stack {
         resources: [zone.hostedZoneArn],
         conditions: {
           'ForAllValues:StringLike': { 'route53:ChangeResourceRecordSetsNormalizedRecordNames': prodNames.map((name) => `_*.${name}`) },
+          'ForAllValues:StringEquals': { 'route53:ChangeResourceRecordSetsRecordTypes': ['CNAME'] },
+        },
+      }),
+    );
+    // Easy DKIM of the SES identity of the apex (ADR-0037 §2): three `<token>._domainkey` CNAMEs whose tokens SES
+    // generates in the prod account.
+    writer.addToPolicy(
+      new iam.PolicyStatement({
+        sid: 'SesDkim',
+        actions: ['route53:ChangeResourceRecordSets'],
+        resources: [zone.hostedZoneArn],
+        conditions: {
+          'ForAllValues:StringLike': { 'route53:ChangeResourceRecordSetsNormalizedRecordNames': [`*._domainkey.${apex}`] },
           'ForAllValues:StringEquals': { 'route53:ChangeResourceRecordSetsRecordTypes': ['CNAME'] },
         },
       }),

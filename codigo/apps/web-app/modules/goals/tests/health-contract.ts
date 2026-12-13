@@ -71,7 +71,7 @@ export function expectCommandsFollowContract(calls: ReadonlyArray<HttpRequest>):
   return sent.map((c) => c.path.slice(COMMANDS.length));
 }
 
-/** Every call to the health service carries `X-Time-Zone` (DEC-081); calls to other services do not. */
+/** Every call to the health service carries `X-Time-Zone` (DEC-120); calls to other services do not. */
 export function expectTimeZoneOnHealthCalls(calls: ReadonlyArray<HttpRequest>, timeZone: string): void {
   const health = calls.filter((c) => c.path.startsWith('/api/health/'));
   expect(health.length).toBeGreaterThan(0);

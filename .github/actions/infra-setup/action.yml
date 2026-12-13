@@ -3,7 +3,7 @@
 # The values come from the repository secret MFP_DOTENV (same format as the local `.env`, model in `.env.example`);
 # each one is masked in the logs before the file is written. Without it, synths use placeholder ids.
 name: infra-setup
-description: Node, pnpm, dependencies, service bundles and the .env of codigo/infra
+description: Node, pnpm, dependencies, service bundles, the landing build and the .env of codigo/infra
 inputs:
   dotenv:
     description: Content of the .env (MFP_DOTENV secret); empty = placeholder ids
@@ -38,6 +38,12 @@ runs:
       shell: bash
       working-directory: codigo
       run: pnpm --filter "./servicos/servicos-cqrs/*/command-side" --filter "./servicos/servicos-cqrs/*/query-side" --if-present run build
+    # prod's stopgap Amplify origin (mfp-prod-preview, landing only) is part of the pipeline: its synth needs the landing.
+    - name: Landing build
+      if: inputs.bundles == 'true'
+      shell: bash
+      working-directory: codigo
+      run: pnpm --filter @mfp/landing-page run build
     - name: Private values (.env)
       if: inputs.dotenv != ''
       shell: bash

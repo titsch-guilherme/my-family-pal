@@ -53,7 +53,7 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
       major: API_MAJOR,
       name,
       querySchema: paramsSchema(contract),
-      // Client's IANA time zone (DEC-081): default America/Sao_Paulo, 400 `invalid-time-zone` when unknown.
+      // Client's IANA time zone (DEC-120): default America/Sao_Paulo, 400 `invalid-time-zone` when unknown.
       handler: ({ actor, query, request }) =>
         handle({ actor, locale: localeOf(request.headers['accept-language']), timeZone: timeZoneOf(request.headers['x-time-zone']) }, query),
     });

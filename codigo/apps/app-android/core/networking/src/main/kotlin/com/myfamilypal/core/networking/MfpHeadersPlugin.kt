@@ -39,7 +39,7 @@ fun HttpRequestBuilder.idempotencyKey(key: String) {
 /**
  * Injeta nas requisições: `Authorization` (via porta de sessão), `X-Correlation-Id`, `traceparent`
  * e `Idempotency-Key` (somente em commands: `POST .../commands/<Nome>`). Health service calls also carry
- * `X-Time-Zone` with the device time zone (DEC-081).
+ * `X-Time-Zone` with the device time zone (DEC-120).
  */
 val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
     val session = pluginConfig.session

@@ -225,7 +225,7 @@ export interface BodyAssessment extends DocBase<'ASSESSMENT'> {
 export type HealthSex = 'male' | 'female';
 
 /**
- * Health profile of an adult member (RN-SAU-PROGRESSO-011, DEC-082): optional data used only in calculations (estimated
+ * Health profile of an adult member (RN-SAU-PROGRESSO-011, DEC-121): optional data used only in calculations (estimated
  * body fat, suggested nutrition goal). The document id is the member id; dependents have none. `null`: not informed.
  */
 export interface HealthProfile extends DocBase<'PROFILE'> {

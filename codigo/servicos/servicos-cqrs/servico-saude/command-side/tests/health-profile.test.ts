@@ -3,7 +3,7 @@ import { isGuardian } from '../src/domain/access.ts';
 import type { DirectoryMember, FamilyDirectory, HealthProfile } from '../src/domain/model.ts';
 import { DIRECTORY, FAMILY, PEOPLE, THEO, makeHarness } from './helpers.ts';
 
-// Health profile of an adult member (RN-SAU-PROGRESSO-011, DEC-082) and the guardian rule (DIV-015).
+// Health profile of an adult member (RN-SAU-PROGRESSO-011, DEC-121) and the guardian rule (DIV-015).
 
 const profile = (h: Awaited<ReturnType<typeof makeHarness>>, memberId = 'guilherme') => h.doc<HealthProfile>('PROFILE', memberId);
 

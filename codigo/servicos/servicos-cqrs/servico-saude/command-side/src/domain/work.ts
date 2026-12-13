@@ -5,7 +5,7 @@ import type { AnyDoc, DocKey, DocKind, DocMap } from './model.ts';
 /** Clock, client time zone and id source of one command (injected; the domain does no I/O). */
 export interface Ctx {
   readonly now: Date;
-  /** IANA time zone of the client (`X-Time-Zone`, DEC-081): the reference of "today" and of the plan's local clock. */
+  /** IANA time zone of the client (`X-Time-Zone`, DEC-120): the reference of "today" and of the plan's local clock. */
   readonly timeZone: string;
   readonly newId: () => string;
 }
@@ -53,7 +53,7 @@ export class Work {
     return localNow(this.ctx.now, this.ctx.timeZone);
   }
 
-  /** Today's local date of the client (YYYY-MM-DD), the reference for "today" and "future date" (DEC-081). */
+  /** Today's local date of the client (YYYY-MM-DD), the reference for "today" and "future date" (DEC-120). */
   get today(): string {
     return this.local.date;
   }

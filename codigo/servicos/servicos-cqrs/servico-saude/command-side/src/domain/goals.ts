@@ -251,7 +251,7 @@ export const updateGoal = (work: Work, directory: FamilyDirectory, actor: Direct
 /**
  * CMD-DeleteGoal (RF-SAU-OBJETIVO-006, RN-SAU-OBJETIVO-007): deletes the goal and its own entries (the ones that count
  * for no other goal; entries recorded before the goal are the measure's history and stay). Entries of a body assessment
- * belong to the assessment and stay too, only unlinked from the goal (B7, DEC-082). Not by a dependent.
+ * belong to the assessment and stay too, only unlinked from the goal (B7, DEC-121). Not by a dependent.
  * The confirmation level (simple with only the initial entry, reinforced otherwise) is answered for the clients.
  */
 export const deleteGoal = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, goalId: string) => {
@@ -405,7 +405,7 @@ export interface AssessmentInput {
   readonly protocolId: string | null;
   readonly date: string;
   readonly measures: ReadonlyArray<{ readonly measureId: string; readonly value: number }>;
-  /** Sex and birth date checked or informed before the estimate; saved in the member's health profile (DEC-082). */
+  /** Sex and birth date checked or informed before the estimate; saved in the member's health profile (DEC-121). */
   readonly estimateInputs?: { readonly sex: 'male' | 'female'; readonly birthDate: string };
   readonly note?: string;
 }

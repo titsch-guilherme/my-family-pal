@@ -58,7 +58,7 @@ import MFPTesting
         }
     }
 
-    @Test("B3 health calls carry the device time zone in X-Time-Zone (DEC-081)")
+    @Test("B3 health calls carry the device time zone in X-Time-Zone (DEC-120)")
     func healthCallsCarryTimeZone() async throws {
         let transport = StubTransport()
         let client = APIClient(baseURL: URL(string: "https://dev.my-family-pal.com")!, transport: transport,

@@ -81,7 +81,7 @@ describe('HTTP library gateway follows the health contract', () => {
     expect(new Set(checked)).toEqual(new Set(['CreateCustomExercise', 'UpdateCustomExercise', 'DeleteCustomExercise', 'CreateWorkout', 'UpdateWorkout', 'DeleteWorkout', 'CopyWorkout', 'SetWorkoutPlan']));
   });
 
-  it('every health call carries X-Time-Zone with the device time zone, and family calls do not (DEC-081, B4)', async () => {
+  it('every health call carries X-Time-Zone with the device time zone, and family calls do not (DEC-120, B4)', async () => {
     const { http, calls } = recordingHttp(everyAnswer);
     const gateway = createHttpLibraryGateway(http, createHttpHousehold(http));
     await gateway.getWorkoutPlan('m-1');

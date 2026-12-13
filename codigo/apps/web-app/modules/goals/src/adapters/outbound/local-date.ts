@@ -1,5 +1,5 @@
 // The device's calendar: today's local date and the IANA time zone the health service uses to compute "today", the
-// weekday and the local time of the plan (DEC-081). The only place of this module that reads the clock's date.
+// weekday and the local time of the plan (DEC-120). The only place of this module that reads the clock's date.
 
 /** Today in the device's local calendar (YYYY-MM-DD), never the UTC date. */
 export function localToday(now: Date = new Date()): string {

@@ -1,7 +1,7 @@
 // The HTTP adapter over the health contract: CreateGoal answers the new goal in `aggregateId` (DEC-050), the body
 // assessments come from QRY-ListBodyAssessments, goals and entries carry UTC instants that the screens show in local
 // time, every command body follows its JSON Schema (contract test, code review of PR 68), and every health call
-// carries the device's time zone in `X-Time-Zone` (DEC-081).
+// carries the device's time zone in `X-Time-Zone` (DEC-120).
 import { describe, expect, it } from 'vitest';
 import { createHttpHealthGateway } from '../src/adapters/outbound/http-health-gateway.ts';
 import { deviceTimeZone, localToday } from '../src/adapters/outbound/local-date.ts';
@@ -119,7 +119,7 @@ describe('HTTP health gateway follows the health contract', () => {
     expect(contractErrors('RecordBodyAssessment', { familyId: 'f-1', ...body, estimateInputs: { sex: 'male', ageYears: 35.5 } })).not.toBeNull();
   });
 
-  it('every health call carries X-Time-Zone with the device time zone, and family calls do not (DEC-081)', async () => {
+  it('every health call carries X-Time-Zone with the device time zone, and family calls do not (DEC-120)', async () => {
     const { http, calls } = recordingHttp(everyAnswer);
     const gateway = createHttpHealthGateway(http);
     await gateway.getHousehold();

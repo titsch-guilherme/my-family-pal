@@ -39,7 +39,7 @@ export interface QueryDeps {
 export interface Caller {
   readonly actor: Actor;
   readonly locale: Locale;
-  /** IANA time zone of the client (`X-Time-Zone`, DEC-081): the plan's local weekday and clock. */
+  /** IANA time zone of the client (`X-Time-Zone`, DEC-120): the plan's local weekday and clock. */
   readonly timeZone: string;
 }
 
@@ -443,7 +443,7 @@ export const createQueryHandlers = (deps: QueryDeps) => {
 
     // --- perfil de saúde ---------------------------------------------------------------------------------------
     /**
-     * Health profile of an adult member (RN-SAU-PROGRESSO-011, DEC-082): read by whoever reads the member's health data;
+     * Health profile of an adult member (RN-SAU-PROGRESSO-011, DEC-121): read by whoever reads the member's health data;
      * `null` in what was not informed. Dependents have no profile (422).
      */
     getHealthProfile: async ({ actor }: Caller, q: { familyId: string; memberId: string }) => {
