@@ -68,11 +68,23 @@ export class PreviewStack extends Stack {
       autoDeleteObjects: true,
     });
     const branchArn = Fn.join('', [app.attrArn, `/branches/${BRANCH}`]);
+    // The two statements Amplify checks before a deployment from S3 (list the prefix, read its objects). Amplify's
+    // check refuses an `aws:SourceArn` condition (tested 2026-12-13 with the branch and app ARNs), so they are scoped
+    // to this account's Amplify only; the bucket holds nothing but the public site files.
+    const fromBranch = { 'aws:SourceAccount': this.account };
     bucket.addToResourcePolicy(new iam.PolicyStatement({
+      sid: 'AllowAmplifyToListPrefix',
       principals: [new iam.ServicePrincipal('amplify.amazonaws.com')],
-      actions: ['s3:GetObject', 's3:ListBucket'],
-      resources: [bucket.bucketArn, bucket.arnForObjects('*')],
-      conditions: { StringEquals: { 'aws:SourceAccount': this.account }, ArnLike: { 'aws:SourceArn': branchArn } },
+      actions: ['s3:ListBucket'],
+      resources: [bucket.bucketArn],
+      conditions: { StringEquals: { ...fromBranch, 's3:prefix': 'site/' } },
+    }));
+    bucket.addToResourcePolicy(new iam.PolicyStatement({
+      sid: 'AllowAmplifyToReadPrefix',
+      principals: [new iam.ServicePrincipal('amplify.amazonaws.com')],
+      actions: ['s3:GetObject'],
+      resources: [bucket.arnForObjects('site/*')],
+      conditions: { StringEquals: fromBranch },
     }));
 
     const deployments: s3deploy.BucketDeployment[] = [];
@@ -103,10 +115,15 @@ export class PreviewStack extends Stack {
       installLatestAwsSdk: false,
       policy: cr.AwsCustomResourcePolicy.fromStatements([
         new iam.PolicyStatement({ actions: ['amplify:StartDeployment'], resources: [Fn.join('', [branchArn, '/*']), branchArn] }),
-        new iam.PolicyStatement({ actions: ['s3:GetObject', 's3:ListBucket'], resources: [bucket.bucketArn, bucket.arnForObjects('*')] }),
+        // The caller must be able to read the bucket policy and the files: Amplify checks both before deploying.
+        new iam.PolicyStatement({
+          actions: ['s3:GetObject', 's3:ListBucket', 's3:GetBucketPolicy', 's3:GetBucketLocation'],
+          resources: [bucket.bucketArn, bucket.arnForObjects('*')],
+        }),
       ]),
     });
     publish.node.addDependency(branch, ...deployments);
+    if (bucket.policy) publish.node.addDependency(bucket.policy);
 
     new CfnOutput(this, 'Url', { value: this.origin });
     new CfnOutput(this, 'AppId', { value: app.attrAppId });
