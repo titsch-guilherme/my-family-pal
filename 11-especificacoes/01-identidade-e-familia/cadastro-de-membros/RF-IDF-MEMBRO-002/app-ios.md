@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-MEMBRO-002-app-ios
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: 88743fcf85100d11
-atualizado: 2026-12-11
+base: fa4e13b187e7fcae
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-MEMBRO-002 · app-ios — Perfil do dependente
@@ -148,11 +148,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `8503937857032cd9` |
+| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `4c52b2b7b395e6e6` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -171,3 +171,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-10 | base alterada; status em implementação → a atualizar | Componente `Field` (d0756c9f→d52ff7b1); Tela `identidade-e-familia/Dependente` (2a7d5478→b95613b4) |
 | 2026-12-10 | status a atualizar → em implementação |  |
 | 2026-12-11 | status em implementação → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` (85039378→4c52b2b7) |

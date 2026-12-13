@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-CONVITE-012-app-android
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-012
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 50e87177073f687f
-atualizado: 2026-12-10
+base: e3e0ec5df25462a8
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-CONVITE-012 · app-android — Convidado já é membro desta família
@@ -143,7 +143,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Fluxo | `identidade-e-familia/03-aceitar-convite` | `d0a130564255ab73` |
 <!-- gerado:fim -->
 
@@ -162,3 +162,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status implementada → implementada |  |
 | 2026-12-10 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/AceitarConvite` (7ac20c14→d67a1e89) |
 | 2026-12-10 | status a atualizar → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Componente `Sheet` (893ee580→d93df143) |

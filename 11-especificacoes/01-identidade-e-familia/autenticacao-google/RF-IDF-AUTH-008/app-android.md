@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-AUTH-008-app-android
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-008
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 09766d3395292ea5
-atualizado: 2026-12-11
+base: a0c1a42af916c560
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-AUTH-008 · app-android — Sair da conta
@@ -151,7 +151,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sair da conta não é sair da família` | `00caf9c1dcba779a` |
 | RN | `RN-IDF-AUTH-007` | `a6a9c2d97d90e492` |
 | Tela | `identidade-e-familia/CriarFamilia` | `1cebb4dac0faaf0d` |
-| Tela | `identidade-e-familia/PerfilAdulto` | `232bcbdb262361a0` |
+| Tela | `identidade-e-familia/PerfilAdulto` | `2efc7bd7710825a0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -159,9 +159,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `identidade-e-familia/01-entrada` | `478aeb6db7a07c68` |
 | Fluxo | `identidade-e-familia/04-perfil-sair-e-excluir-conta` | `44ea7df83fd70f6b` |
@@ -184,3 +184,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-10 | status a atualizar → em implementação |  |
 | 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/PerfilAdulto` (121f43eb→232bcbdb) |
 | 2026-12-11 | status a atualizar → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `identidade-e-familia/PerfilAdulto` (232bcbdb→2efc7bd7) |

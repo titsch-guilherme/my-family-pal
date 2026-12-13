@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-AUTH-010-app-ios
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-AUTH-010
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-ios]
-base: d629c48e20b99ed0
-atualizado: 2026-12-11
+base: 753f874358971dd2
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-AUTH-010 · app-ios — Excluir conta (item "Excluir conta" no perfil)
@@ -151,7 +151,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/family/events/FamilyDeleted.v1.json` | `25ebecdada9bf7da` |
 | Contrato | `codigo/contratos/family/events/MemberLeft.v1.json` | `1879332691fb9709` |
 | Contrato | `codigo/contratos/family/events/UserAccountDeleted.v1.json` | `851068bc53d56295` |
-| Tela | `identidade-e-familia/PerfilAdulto` | `232bcbdb262361a0` |
+| Tela | `identidade-e-familia/PerfilAdulto` | `2efc7bd7710825a0` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -159,8 +159,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 <!-- gerado:fim -->
 
@@ -181,3 +181,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-10 | status a atualizar → em implementação |  |
 | 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/PerfilAdulto` (121f43eb→232bcbdb) |
 | 2026-12-11 | status a atualizar → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `identidade-e-familia/PerfilAdulto` (232bcbdb→2efc7bd7) |

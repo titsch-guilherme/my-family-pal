@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-IDF-MEMBRO-003-servico-identidade-familia
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-MEMBRO-003
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: cb62f9e3e5bc5d74
-atualizado: 2026-12-09
+base: 08405ced606fcaa8
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-MEMBRO-003 · servico-identidade-familia — Autonomia total do responsável sobre os dados do dependente
@@ -49,7 +49,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-IDF-MEMBRO-004` | **Responsável** por um dependente é todo administrador da família. |
+| `RN-IDF-MEMBRO-004` | **Responsável** por um dependente é todo **adulto ativo** da família, administrador ou membro (adulto pendente ainda não é). Todos têm os mesmos poderes sobre todos os dependentes: adicionar, gerenciar o perfil e os dados, vínculo e desvínculo de conta, conversão em adulto e remoção (revisto em 2026-12-13, DIV-015: qualquer adulto gerencia os dependentes, decidido em 2026-12-12 na revisão r01 do 02). |
 | `RN-IDF-MEMBRO-005` | O responsável tem **autonomia total** sobre o perfil e os dados do dependente em todos os módulos (metas de macros, participação no cardápio, treinos, objetivos, progresso): cria, altera e exclui sem aprovação do dependente, mesmo com conta vinculada. Somente responsáveis agem em nome do dependente, inclusive pelo assistente. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio/README.md).
@@ -84,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Adulto que não é responsável` | `13fa8cf37c678586` |
 | Cenário | `Autonomia mantida com conta vinculada` | `6433cf57d7766a15` |
 | Cenário | `Editar dados do dependente em outro módulo` | `3be2216ecb83463c` |
-| RN | `RN-IDF-MEMBRO-004` | `cbedc6aafab24430` |
+| RN | `RN-IDF-MEMBRO-004` | `e4bc9b62279472a6` |
 | RN | `RN-IDF-MEMBRO-005` | `5d7b906bb180b129` |
 | Contrato | `codigo/contratos/family/commands/UpdateMemberProfile.v1.json` | `7a060f738496c00f` |
 <!-- gerado:fim -->
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | RN `RN-IDF-MEMBRO-004` (cbedc6aa→e4bc9b62) |

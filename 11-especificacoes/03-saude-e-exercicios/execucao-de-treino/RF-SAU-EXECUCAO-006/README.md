@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-EXECUCAO-006
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-SAU-EXECUCAO-006 — Anotações da sessão

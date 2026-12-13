@@ -4,7 +4,7 @@ status: gerado
 rf: RF-SAU-TREINO-005
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos]
 afeta: [servico-saude, app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-SAU-TREINO-005 — Excluir treino

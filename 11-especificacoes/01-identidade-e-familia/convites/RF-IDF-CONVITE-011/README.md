@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-CONVITE-011
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites]
 afeta: [app-android, app-ios, web-app, landing-page]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-CONVITE-011 — Convite indisponível (expirado, usado, cancelado ou inexistente)
@@ -17,10 +17,10 @@ Requisito: [RF-IDF-CONVITE-011](../../../../01-requisitos-funcionais/01-identida
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `app-android` | [app-android.md](app-android.md) | implementada | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
-| `web-app` | [web-app.md](web-app.md) | implementada | pronta |
-| `landing-page` | [landing-page.md](landing-page.md) | implementada | pronta |
+| `app-android` | [app-android.md](app-android.md) | a atualizar | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | a atualizar | pronta |
+| `web-app` | [web-app.md](web-app.md) | a atualizar | pronta |
+| `landing-page` | [landing-page.md](landing-page.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

@@ -7,8 +7,8 @@ rf: RF-SAU-PROGRESSO-008
 componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
-base: 46c747536afa4918
-atualizado: 2026-12-12
+base: 16faad05f42ca53f
+atualizado: 2026-12-13
 ---
 
 # RF-SAU-PROGRESSO-008 · web-app — Gordura corporal estimada pelas dobras
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-10-r03 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r13 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | AvaliacaoCorporal |
 | Componentes do design system em `3-aprovado` | ✅ | 11 componentes |
@@ -135,7 +135,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-SAU-PROGRESSO-010` | **Gordura corporal estimada** (decidido em 2026-12-10, SAU-P-25): ao salvar uma avaliação de 3 ou 7 dobras de um **adulto** (18 anos ou mais), o app calcula a densidade corporal pelas equações de Jackson e Pollock (conforme o protocolo e o sexo) e a gordura pela equação de Siri (495 ÷ densidade − 450), arredondada a 0,1%. Precisa de sexo e idade: se o perfil não tiver, a própria avaliação pergunta (só para o cálculo). O resultado é registrado em "Gordura corporal (%)" com a origem "estimado pelas dobras" e é sempre exibido com a palavra "estimado". Dependentes: sem estimativa (as equações são de adultos). Sem interpretação nem recomendação de saúde. |
+| `RN-SAU-PROGRESSO-010` | **Gordura corporal estimada** (decidido em 2026-12-10, SAU-P-25): ao salvar uma avaliação de 3 ou 7 dobras de um **adulto** (18 anos ou mais), o app calcula a densidade corporal pelas equações de Jackson e Pollock (conforme o protocolo e o sexo) e a gordura pela equação de Siri (495 ÷ densidade − 450), arredondada a 0,1%. Precisa de sexo e idade, que vêm do **perfil de saúde** do membro (`RN-SAU-PROGRESSO-011`): antes de calcular, a avaliação mostra o sexo e a data de nascimento do perfil para conferir ou alterar, ou pede os dois se faltarem, e guarda o que for informado no perfil de saúde (revisto em 2026-12-13, DIV-012; antes: só para o cálculo, sem guardar). O resultado é registrado em "Gordura corporal (%)" com a origem "estimado pelas dobras" e é sempre exibido com a palavra "estimado". Dependentes: sem estimativa (as equações são de adultos). Sem interpretação nem recomendação de saúde. |
+| `RN-SAU-PROGRESSO-011` | **Perfil de saúde do membro** (casa única; decidido em 2026-12-12, ALI-P-25, revisão r01 do 02; aplicado em 2026-12-13, DIV-012): dados **opcionais** de um membro adulto usados só em contas: sexo para as equações (feminino ou masculino), data de nascimento, altura, nível de atividade física semanal (catálogo `_artefatos/catalogo-de-objetivos-nutricionais`) e gasto em repouso informado. Nenhum campo é pedido no cadastro nem fora de uma conta que precise dele: a gordura estimada (`RF-SAU-PROGRESSO-008`: sexo e data de nascimento) e a meta sugerida do módulo 02 (`RN-ALI-MACRO-013` e `-015`). Cada conta mostra os valores guardados para conferir ou alterar e grava no perfil o que a pessoa informar. A idade é calculada na data da conta. Dependentes não têm perfil de saúde (nenhuma dessas contas é feita para eles). A data de nascimento nunca muda o tipo do membro (`RN-IDF-MEMBRO-009`). Quem vê e altera: as mesmas pessoas que veem e alteram os dados de saúde do membro (`RN-IDF-MEMBRO-012`: o próprio adulto e os outros adultos). O perfil sai com os demais dados do membro ao sair da família ou excluir a conta (`02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/regras-de-negocio/README.md).
 
@@ -150,9 +151,10 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Nível | Teste esperado |
 |---|---|---|---|
 | C01 Estimativa a partir de 3 dobras | provável N/A | unidade + UI | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` |
-| C02 Falta sexo ou idade | provável N/A | unidade + UI | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` |
-| C03 Dependente | provável N/A | unidade + UI | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` |
-| C04 Sempre estimado | provável N/A | unidade + UI | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` |
+| C02 Falta sexo ou data de nascimento | provável N/A | unidade + UI | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` |
+| C03 Perfil de saúde já preenchido | cobre | unidade + UI | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` |
+| C04 Dependente | provável N/A | unidade + UI | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` |
+| C05 Sempre estimado | provável N/A | unidade + UI | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-008.test.tsx` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-PROGRESSO-008] <título do cenário>`, para `grep -r RF-SAU-PROGRESSO-008 codigo/` achar todos.
 
@@ -167,16 +169,18 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| RF | `RF-SAU-PROGRESSO-008` | `50e014efb748d799` |
+| RF | `RF-SAU-PROGRESSO-008` | `441d7c1e50a49c66` |
 | Cenário | `Dependente` | `d89bd6d5e86d1fd1` |
 | Cenário | `Estimativa a partir de 3 dobras` | `04e3e1440115326d` |
-| Cenário | `Falta sexo ou idade` | `19ece1363cafc16f` |
+| Cenário | `Falta sexo ou data de nascimento` | `daee692a9bc23af6` |
+| Cenário | `Perfil de saúde já preenchido` | `916f1af1cb4efdb1` |
 | Cenário | `Sempre estimado` | `e4b3582a3728a9be` |
-| RN | `RN-SAU-PROGRESSO-010` | `2d9d1716861bcd16` |
+| RN | `RN-SAU-PROGRESSO-010` | `8c4410a91105cbbf` |
+| RN | `RN-SAU-PROGRESSO-011` | `8c0ea96abfe8a4c8` |
 | Contrato | `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` | `29744d436887f98b` |
 | Contrato | `codigo/contratos/health/events/BodyAssessmentRecorded.v1.json` | `39a1a95a1525c1fc` |
 | Contrato | `codigo/contratos/health/queries/ListBodyAssessments.v1.json` | `2f1e69fa93017c72` |
-| Tela | `saude-e-exercicios/AvaliacaoCorporal` | `265e760eda908747` |
+| Tela | `saude-e-exercicios/AvaliacaoCorporal` | `87f0e6b7ee8e94ba` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -205,3 +209,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` (be690fc3→29744d43) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/AvaliacaoCorporal` (0cb9dd17→265e760e) |
+| 2026-12-13 | base alterada | Cenário `Falta sexo ou data de nascimento` (novo); Cenário `Falta sexo ou idade` (removido); Cenário `Perfil de saúde já preenchido` (novo); RF `RF-SAU-PROGRESSO-008` (50e014ef→441d7c1e); RN `RN-SAU-PROGRESSO-010` (2d9d1716→8c4410a9); RN `RN-SAU-PROGRESSO-011` (novo); Tela `saude-e-exercicios/AvaliacaoCorporal` (265e760e→87f0e6b7) |

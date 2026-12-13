@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IDF-AUTH-006
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/autenticacao-google]
 afeta: [app-android, app-ios]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-AUTH-006 — Sessão mantida entre aberturas
