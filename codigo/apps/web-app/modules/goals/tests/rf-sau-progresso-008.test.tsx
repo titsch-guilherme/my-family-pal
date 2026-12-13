@@ -105,13 +105,13 @@ describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada pelas dobras', () => {
     await screen.findByText(PROFILE_BANNER);
     fireEvent.click(screen.getByRole('radio', { name: 'Feminino' }));
     pickDate('Data de nascimento', '2008-12-09');
-    expect(await screen.findByText('Informe uma data válida.')).toBeTruthy();
+    expect(await screen.findByText('A estimativa é só para quem tem 18 anos ou mais na data da avaliação.')).toBeTruthy();
     await click('Calcular e salvar');
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(state.entries.some((e) => e.memberId === MARINA && e.measureId?.startsWith('skinfold'))).toBe(false);
     // Turning 18 on the assessment date is accepted.
     pickDate('Data de nascimento', '2008-12-08');
-    expect(screen.queryByText('Informe uma data válida.')).toBeNull();
+    expect(screen.queryByText('A estimativa é só para quem tem 18 anos ou mais na data da avaliação.')).toBeNull();
   });
 
   it('choosing the other sex before calculating goes back to the 3 skinfolds of that sex', async () => {
