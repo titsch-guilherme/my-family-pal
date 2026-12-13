@@ -11,7 +11,7 @@ import {
 } from '../src/index.ts';
 
 describe('saneamento (sem dados pessoais)', () => {
-  it('remove chaves sensíveis e valores com cara de e-mail/JWT', () => {
+  it('removes sensitive keys and values that look like an e-mail/JWT', () => {
     expect(
       sanitizeAttributes({
         moduleId: 'family',
@@ -35,7 +35,7 @@ describe('saneamento (sem dados pessoais)', () => {
   });
 
   it('descreve erros sem a mensagem', () => {
-    const err = Object.assign(new Error('Ana não é membro'), { kind: 'http', status: 403, problem: { code: 'NOT_A_MEMBER' } });
+    const err = Object.assign(new Error('Ana is not a member'), { kind: 'http', status: 403, problem: { code: 'NOT_A_MEMBER' } });
     expect(describeError(err)).toEqual({ name: 'Error', kind: 'http', status: 403, code: 'NOT_A_MEMBER' });
     expect(describeError('x')).toEqual({ name: 'string' });
   });
@@ -49,7 +49,7 @@ describe('adaptadores', () => {
     expect(fake.info).toHaveBeenCalledWith('[telemetry] event', 'remote.loaded', { app: 'web-app', moduleId: 'family' });
   });
 
-  it('RUM recebe eventos prefixados e erro sintético sem mensagem original', () => {
+  it('RUM receives prefixed events and a synthetic error without the original message', () => {
     const client: RumClientLike = { recordEvent: vi.fn(), recordError: vi.fn(), recordPageView: vi.fn() };
     const telemetry = createRumTelemetry(client);
     telemetry.pageView('/invite/:token');
@@ -60,7 +60,7 @@ describe('adaptadores', () => {
     expect(client.recordEvent).toHaveBeenCalledWith('mfp.error', { name: 'Error', status: 500 });
   });
 
-  it('combine isola falhas de um destino', () => {
+  it('combine isolates failures of one destination', () => {
     const broken = { ...noopTelemetry, event: () => { throw new Error('boom'); } };
     const ok = { ...noopTelemetry, event: vi.fn() };
     combineTelemetry(broken, ok).event('x');

@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-011
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: d4a340b37edd44b8
-atualizado: 2026-12-12
+base: 3843cf09ce5a6450
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-MACRO-011 · web-app — Restaurar a distribuição padrão
@@ -83,7 +83,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | MetaNutricional | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
 | MetaNutricional | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
 | MetaNutricional | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
-| MetaNutricional | `mfp-chip` | — | `Chip` | falta |
+| MetaNutricional | `mfp-chip` | — | `Chip` | ✓ |
 | MetaNutricional | `mfp-dialog` | — | `Dialog` | ✓ |
 | MetaNutricional | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | MetaNutricional | `mfp-fab` | `floating` | `Fab` | falta |
@@ -139,6 +139,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
 - **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -192,7 +194,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -211,3 +213,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Tela `alimentacao/MetaNutricional` (315604a1→e807c5f8) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |

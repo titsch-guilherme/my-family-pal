@@ -2,6 +2,8 @@
 *.xcodeproj/
 MyFamilyPal/Info.plist
 MyFamilyPal/MyFamilyPal.entitlements
+MyFamilyPalMock/Info.plist
+MyFamilyPalMock/MyFamilyPalMock.entitlements
 
 # Saída local do xcodebuild (-derivedDataPath build/dd)
 build/

@@ -209,7 +209,7 @@ class Component extends DCLogic {
         ? [{ k: 'E-mail', v: email }, { k: 'Papel', v: p.role }, { k: 'Status', v: 'Ativo' }, { k: 'Família', v: 'Família de Guilherme' }]
         : [{ k: 'Papel', v: p.role }, { k: 'Status', v: 'Ativo' }]);
     const D = {
-      confirmarPromover: { title: 'Tornar Marina administrador?', body: 'Marina poderá convidar e remover membros, adicionar e gerenciar dependentes, mudar papéis e renomear a família.', confirm: 'Tornar administrador', cls: 'mfp-button--primary', href: 'PerfilAdulto.dc.html?state=adminVeAdmin' },
+      confirmarPromover: { title: 'Tornar Marina administrador?', body: 'Marina poderá convidar e remover adultos, mudar papéis e renomear a família.', confirm: 'Tornar administrador', cls: 'mfp-button--primary', href: 'PerfilAdulto.dc.html?state=adminVeAdmin' },
       confirmarRebaixar: baseState === 'proprioAdmin'
         ? { title: 'Deixar de ser administrador?', body: 'Você continua na família como Membro. Só um administrador pode devolver o papel a você.', confirm: 'Deixar de ser administrador', cls: 'mfp-button--primary', href: '../Familia/Familia.dc.html' }
         : { title: 'Remover o papel de administrador de Marina?', body: 'Marina continua na família como Membro.', confirm: 'Remover papel', cls: 'mfp-button--primary', href: 'PerfilAdulto.dc.html?state=adminVeMembro' },

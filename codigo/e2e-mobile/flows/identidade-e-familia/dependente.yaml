@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Perfil de dependente sem conta: autonomia do responsável, vincular conta, converter, remover
-# Tela Dependente · estado semConta · como chegar: Família → dependente
+# Dependent profile without an account: guardian autonomy, link account, convert, remove
+# Screen Dependente · state semConta · how to get there: Family → dependent
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Lia"

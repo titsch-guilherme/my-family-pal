@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-003
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: 684c7ad071eebab5
-atualizado: 2026-12-09
+base: 8685937a7e0221df
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-CONVITE-003 · servico-identidade-familia — Membro pendente após compartilhar
@@ -83,7 +83,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Membro pendente aparece na lista` | `85fd0cebaab88d7f` |
 | RN | `RN-IDF-CONVITE-004` | `81931f5f10babfea` |
 | Contrato | `codigo/contratos/family/queries/ListFamilyMembers.v1.json` | `0f942220e7b67379` |
-| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `89ce610bb419de8f` |
+| Contrato | `codigo/contratos/family/queries/ListPendingInvites.v1.json` | `f70e0f035a50ea9a` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -99,3 +99,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` (89ce610b→f70e0f03) |
+| 2026-12-13 | status a atualizar → implementada |  |

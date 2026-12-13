@@ -11,7 +11,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 
-/** Troca `Dispatchers.Main` por um dispatcher de teste (viewModelScope usa Main.immediate). */
+/** Replaces `Dispatchers.Main` with a test dispatcher (viewModelScope uses Main.immediate). */
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainDispatcherRule(
     val dispatcher: TestDispatcher = StandardTestDispatcher(),
@@ -20,7 +20,7 @@ class MainDispatcherRule(
     override fun finished(description: Description) = Dispatchers.resetMain()
 }
 
-/** [DispatcherProvider] que roda tudo no mesmo dispatcher de teste. */
+/** [DispatcherProvider] that runs everything on the same test dispatcher. */
 class TestDispatcherProvider(dispatcher: CoroutineDispatcher) : DispatcherProvider {
     override val main: CoroutineDispatcher = dispatcher
     override val io: CoroutineDispatcher = dispatcher

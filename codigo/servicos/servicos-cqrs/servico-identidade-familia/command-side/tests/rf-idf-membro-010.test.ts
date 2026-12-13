@@ -8,13 +8,19 @@ describe('RF-IDF-MEMBRO-010 Matriz de permissões em todos os canais', () => {
     // What the member role may not do, the service refuses too (the UI hides it; RN-IDF-MEMBRO-013).
     for (const [name, body] of [
       ['CreateInvite', { familyId, invitedName: 'Pedro' }],
-      ['AddDependent', { familyId, displayName: 'Theo' }],
-      ['RemoveMember', { familyId, memberId: liaId }],
       ['ChangeMemberRole', { familyId, memberId: guilhermeId, role: 'member' }],
       ['RenameFamily', { familyId, name: 'Casa' }],
-      ['CreateAccountLinkInvite', { familyId, memberId: liaId }],
+      ['RemoveMember', { familyId, memberId: guilhermeId }],
     ] as const) {
       expect((await h.send(PEOPLE.marina, name, body)).status, name).toBe(403);
+    }
+    // Dependents are managed by every active adult (RN-IDF-MEMBRO-004, DIV-015).
+    for (const [name, body] of [
+      ['AddDependent', { familyId, displayName: 'Theo' }],
+      ['CreateAccountLinkInvite', { familyId, memberId: liaId }],
+      ['RemoveMember', { familyId, memberId: liaId }],
+    ] as const) {
+      expect((await h.send(PEOPLE.marina, name, body)).status, name).toBe(200);
     }
   });
 

@@ -21,10 +21,13 @@
 .sx-section { width: 100%; }
 .sx-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-3); }
 @container proto (min-width: 600px) { .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container proto (min-width: 1200px) { .sx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Duas colunas também no large: a coluna de conteúdo fica em 720 px (proto-center), e três cartões de 232 px quebravam título e meta (r12). */
 .sx-goal { display: flex; flex-direction: column; gap: 10px; padding: var(--mfp-space-4); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); background: var(--mfp-bg-surface); color: inherit; text-decoration: none; }
 .sx-goal:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: 2px; }
 .sx-goal__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+/* Título e meta ocupam o resto e quebram linha se faltar espaço; o selo nunca encolhe (r11, "Desempenho" mais longo que "Outro"). */
+.sx-goal__top > div { flex: 1 1 auto; min-width: 0; }
+.sx-goal__top > .mfp-badge { flex: none; white-space: nowrap; }
 .sx-goal__title { margin: 0; font: 700 16px/1.3 var(--mfp-font-sans); }
 .sx-goal__meta { margin: 2px 0 0; font: 400 13px/1.35 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 .sx-goal__now { font: 600 22px/1.1 var(--mfp-font-display); font-variant-numeric: tabular-nums; }
@@ -59,11 +62,12 @@
     </nav>
     <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
       <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
-      <sc-for list="{{tabs}}" as="t">
+      <sc-for list="{{railTabs}}" as="t">
         <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
           <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
           <span>{{t.label}}</span>
         </a>
+        <sc-if value="{{t.hasSections}}"><sc-for list="{{t.sections}}" as="rs"><a class="mfp-nav-rail__section" href="{{rs.href}}" aria-current="{{rs.current}}">{{rs.label}}</a></sc-for></sc-if>
       </sc-for>
     </nav>
     <div class="proto-shell__main">
@@ -98,10 +102,10 @@
               <div><div class="mfp-progress mfp-progress--saude" role="progressbar" aria-valuenow="56" aria-valuemin="0" aria-valuemax="100" aria-label="Nadar 1.500 m em 30 min: 56% concluído" style="--mfp-progress-value:56%"><div class="mfp-progress__fill"></div></div>
               <p class="mfp-progress-label" style="display:flex;justify-content:space-between;margin:6px 0 0"><span>56% concluído</span><span>faltam 3,5 min</span></p></div>
             </a><a class="sx-goal" href="{{goalHref}}">
-              <div class="sx-goal__top"><div><h3 class="sx-goal__title">Cintura em 88 cm</h3><p class="sx-goal__meta">Cintura · prazo 28 fev</p></div></div>
+              <div class="sx-goal__top"><div><h3 class="sx-goal__title">Reduzir a cintura para 86 cm</h3><p class="sx-goal__meta">Cintura · prazo 28 fev</p></div></div>
               <span class="sx-goal__now">90,5<small>cm</small></span>
-              <div><div class="mfp-progress mfp-progress--saude" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="Cintura em 88 cm: 38% concluído" style="--mfp-progress-value:38%"><div class="mfp-progress__fill"></div></div>
-              <p class="mfp-progress-label" style="display:flex;justify-content:space-between;margin:6px 0 0"><span>38% concluído</span><span>faltam 2,5 cm</span></p></div>
+              <div><div class="mfp-progress mfp-progress--saude" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Reduzir a cintura para 86 cm: 0% concluído" style="--mfp-progress-value:0%"><div class="mfp-progress__fill"></div></div>
+              <p class="mfp-progress-label" style="display:flex;justify-content:space-between;margin:6px 0 0"><span>0% concluído</span><span>faltam 4,5 cm</span></p></div>
             </a><a class="sx-goal" href="{{reachedHref}}">
               <div class="sx-goal__top"><div><h3 class="sx-goal__title">Nadar 2 km contínuos</h3><p class="sx-goal__meta">Desempenho · sem prazo</p></div><span class="mfp-badge mfp-badge--success">Alvo atingido</span></div>
               <span class="sx-goal__now">2.000<small>m</small></span>
@@ -139,27 +143,27 @@
             <p class="mfp-text-overline mfp-text-secondary" style="margin:0">{{createStep}}</p>
             <sc-if value="{{isCreateType}}">
               <div class="sx-opt" role="radiogroup" aria-label="Tipo de objetivo">
-                <label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="tp" checked><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Peso corporal</span><span class="mfp-checkbox__description">Ex.: chegar a 78 kg</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="tp"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Medida corporal</span><span class="mfp-checkbox__description">Cintura, braço, dobras ou gordura corporal, da lista de medidas</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="tp"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Desempenho</span><span class="mfp-checkbox__description">Nome e unidade livres. Ex.: nadar 1.500 m em 30 min; correr 5 km</span></span></label>
+                <label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="tp" checked><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Peso corporal</span><span class="mfp-checkbox__description">Ex.: chegar a 78 kg</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="tp"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Medida corporal</span><span class="mfp-checkbox__description">Cintura, braço, dobras ou gordura corporal, da lista de medidas</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="tp"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Desempenho</span><span class="mfp-checkbox__description">Nome e unidade livres. Ex.: nadar 1.500 m em 30 min; correr 5 km</span></span></label>
               </div>
             </sc-if>
             <sc-if value="{{isCreateMeasure}}">
               <div class="mfp-field mfp-field--leading"><label class="mfp-visually-hidden" for="qm">Buscar medida</label><div class="mfp-field__control"><span class="mfp-field__leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M21 21l-4.3-4.3"></path></svg></span><input class="mfp-field__input" id="qm" type="search" placeholder="Buscar medida"></div></div>
               <p class="sx-group">Circunferências</p>
               <div class="sx-opt" role="radiogroup" aria-label="Circunferências">
-                <label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="ms" checked><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Cintura</span><span class="mfp-checkbox__description">Último registro: 90,5 cm em 3 dez</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="ms"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Abdômen</span><span class="mfp-checkbox__description">Sem registros</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="ms"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Braço contraído direito</span><span class="mfp-checkbox__description">Último registro: 38,0 cm em 3 dez</span></span></label>
+                <label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="ms" checked><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Cintura</span><span class="mfp-checkbox__description">Último registro: 90,5 cm em 3 dez</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="ms"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Abdômen</span><span class="mfp-checkbox__description">Sem registros</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="ms"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Braço contraído direito</span><span class="mfp-checkbox__description">Último registro: 38,0 cm em 3 dez</span></span></label>
               </div>
               <p class="sx-group">Composição e dobras</p>
               <div class="sx-opt" role="radiogroup" aria-label="Composição e dobras">
-                <label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="ms"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Gordura corporal (%)</span><span class="mfp-checkbox__description">Último: 14,9% estimado pelas dobras em 10 dez</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="ms"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Dobra abdominal</span><span class="mfp-checkbox__description">Último registro: 22,5 mm em 10 dez</span></span></label>
+                <label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="ms"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Gordura corporal (%)</span><span class="mfp-checkbox__description">Último: 14,9% estimado pelas dobras em 8 dez</span></span></label><label class="mfp-checkbox mfp-checkbox--card"><input class="mfp-checkbox__input" type="radio" name="ms"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Dobra abdominal</span><span class="mfp-checkbox__description">Último registro: 22,5 mm em 8 dez</span></span></label>
               </div>
               <a class="mfp-button mfp-button--text" href="{{createMeasureHref}}">Ver as 25 medidas</a>
             </sc-if>
             <sc-if value="{{isCreateValues}}">
               <div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="vi">Valor de partida</label><div class="mfp-field__control"><input class="mfp-field__input" id="vi" inputmode="decimal" value="90,5"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="vi-h">Seu registro mais recente (3 dez). Ele vira o primeiro registro do objetivo.</p></div>
-              <div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="va">Alvo</label><div class="mfp-field__control"><input class="mfp-field__input" id="va" inputmode="decimal" value="88"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="va-h">Reduzir 2,5 cm.</p></div>
-              <div class="mfp-field"><label class="mfp-field__label" for="pz">Prazo <span class="mfp-field__optional">(opcional)</span></label><input class="mfp-field__input" id="pz" type="date" value="2027-02-28" placeholder=""></div>
-              <div class="mfp-field"><label class="mfp-field__label" for="tt">Nome do objetivo</label><input class="mfp-field__input" id="tt" type="text" value="Cintura em 88 cm" placeholder=""></div>
-              <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Os 3 registros anteriores de cintura aparecem no histórico do objetivo.</p>
+              <div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="va">Alvo</label><div class="mfp-field__control"><input class="mfp-field__input" id="va" inputmode="decimal" value="86"><span class="mfp-field__unit">cm</span></div><p class="mfp-field__help" id="va-h">Reduzir 4,5 cm.</p></div>
+              <div class="mfp-field"><span class="mfp-field__label" id="pz-l">Prazo <span class="mfp-field__optional">(opcional)</span></span><button type="button" class="mfp-date-field__button" aria-haspopup="dialog" aria-labelledby="pz-l pz" id="pz" aria-expanded="false"><span class="mfp-date-field__value">28 fev 2027</span><svg class="mfp-date-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg></button></div>
+              <div class="mfp-field"><label class="mfp-field__label" for="tt">Nome do objetivo</label><input class="mfp-field__input" id="tt" type="text" value="Reduzir a cintura para 86 cm" placeholder=""></div>
+              <p class="mfp-text-body-sm mfp-text-secondary" style="margin:0">Os 2 registros anteriores de cintura aparecem no histórico do objetivo.</p>
             </sc-if>
           </div>
         </sc-if>
@@ -168,7 +172,7 @@
           <div class="proto-form-col sx-opt">
             <div class="mfp-field"><label class="mfp-field__label" for="vi2">Valor de partida</label><div class="mfp-field__control"><input class="mfp-field__input" id="vi2" value="86,0 kg" disabled aria-describedby="vi2-h"></div><p class="mfp-field__help" id="vi2-h">Para corrigir, edite o primeiro registro no histórico.</p></div>
             <div class="mfp-field mfp-field--unit"><label class="mfp-field__label" for="va2">Alvo</label><div class="mfp-field__control"><input class="mfp-field__input" id="va2" inputmode="decimal" value="78"><span class="mfp-field__unit">kg</span></div></div>
-            <div class="mfp-field"><label class="mfp-field__label" for="pz2">Prazo <span class="mfp-field__optional">(opcional)</span></label><input class="mfp-field__input" id="pz2" type="date" value="2027-03-31" placeholder=""></div>
+            <div class="mfp-field"><span class="mfp-field__label" id="pz2-l">Prazo <span class="mfp-field__optional">(opcional)</span></span><button type="button" class="mfp-date-field__button" aria-haspopup="dialog" aria-labelledby="pz2-l pz2" id="pz2" aria-expanded="false"><span class="mfp-date-field__value">31 mar 2027</span><svg class="mfp-date-field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg></button></div>
             <div class="mfp-field"><label class="mfp-field__label" for="tt2">Nome do objetivo</label><input class="mfp-field__input" id="tt2" type="text" value="Chegar a 78 kg" placeholder=""></div>
           </div>
         </sc-if>
@@ -194,12 +198,12 @@
       <div class="mfp-scrim mfp-scrim--contained"></div>
       <section class="mfp-sheet mfp-sheet--contained" aria-labelledby="ac-t">
         <span class="mfp-sheet__handle" aria-hidden="true"></span>
-        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="ac-t">Chegar a 78 kg</h2></div>
+        <div class="mfp-sheet__header"><h2 class="mfp-sheet__title" id="ac-t">Chegar a 78 kg</h2><a class="mfp-icon-button" href="{{listHref}}" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></a></div>
         <ul class="mfp-list">
-          <li><a class="mfp-list-item mfp-list-item--interactive" href="{{editHref}}"><span class="mfp-list-item__leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Editar nome, alvo ou prazo</span></span></a></li>
-          <li><a class="mfp-list-item mfp-list-item--interactive" href="{{completedHref}}"><span class="mfp-list-item__leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Concluir</span></span></a></li>
-          <li><a class="mfp-list-item mfp-list-item--interactive" href="{{archivedHref}}"><span class="mfp-list-item__leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Arquivar</span><span class="mfp-list-item__meta">Sai da lista e guarda o histórico</span></span></a></li>
-          <li><a class="mfp-list-item mfp-list-item--interactive" href="{{deleteHref}}" style="color:var(--mfp-danger-fg)"><span class="mfp-list-item__leading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Excluir</span></span></a></li>
+          <li><a class="mfp-list-item mfp-list-item--interactive" href="{{editHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Editar nome, alvo ou prazo</span></span></a></li>
+          <li><a class="mfp-list-item mfp-list-item--interactive" href="{{completedHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Concluir</span></span></a></li>
+          <li><a class="mfp-list-item mfp-list-item--interactive" href="{{archivedHref}}"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Arquivar</span><span class="mfp-list-item__meta">Sai da lista e guarda o histórico</span></span></a></li>
+          <li><a class="mfp-list-item mfp-list-item--interactive" href="{{deleteHref}}" style="color:var(--mfp-danger-fg)"><span class="mfp-list-item__leading"><span class="mfp-list-item__icon" style="color:var(--mfp-danger-fg);background:var(--mfp-danger-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></span></span><span class="mfp-list-item__content"><span class="mfp-list-item__title">Excluir</span></span></a></li>
         </ul>
       </section>
     </sc-if>
@@ -222,7 +226,7 @@
         <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="dl-t" aria-describedby="dl-b">
           <h2 class="mfp-dialog__title" id="dl-t">Excluir “Chegar a 78 kg”?</h2>
           <p class="mfp-dialog__body" id="dl-b">Os 10 registros de peso deste objetivo também serão apagados, e isso não pode ser desfeito. Se quiser só tirar da lista, arquive.</p>
-          <label class="mfp-checkbox" style="margin-top:4px"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Entendo que os 10 registros serão apagados</span></span></label>
+          <label class="mfp-checkbox" style="margin-top:4px"><input class="mfp-checkbox__input" type="checkbox"><span class="mfp-checkbox__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span class="mfp-checkbox__text"><span class="mfp-checkbox__label">Entendo que os 10 registros serão apagados</span></span></label>
           <div class="mfp-dialog__actions">
             <a class="mfp-button mfp-button--text" href="{{archivedHref}}">Arquivar</a>
             <button type="button" class="mfp-button mfp-button--danger" disabled>Excluir</button>
@@ -234,7 +238,7 @@
       <div class="proto-overlay">
         <div class="mfp-scrim mfp-scrim--contained"></div>
         <section class="mfp-dialog" role="dialog" aria-modal="true" aria-labelledby="ds-t" aria-describedby="ds-b">
-          <h2 class="mfp-dialog__title" id="ds-t">Excluir “Cintura em 88 cm”?</h2>
+          <h2 class="mfp-dialog__title" id="ds-t">Excluir “Reduzir a cintura para 86 cm”?</h2>
           <p class="mfp-dialog__body" id="ds-b">O objetivo só tem o registro de partida, que também será apagado.</p>
           <div class="mfp-dialog__actions">
             <a class="mfp-button mfp-button--text" href="{{listHref}}">Cancelar</a>
@@ -354,8 +358,11 @@ class Component extends DCLogic {
     };
     const d = docks[state] || ['', ''];
     const titles = { criarTipo: 'Novo objetivo', criarMedida: 'Novo objetivo', criarValores: 'Novo objetivo', editar: 'Editar objetivo' };
+    // Gaveta (large): seções de Saúde abaixo do destino atual (RF-APP-NAV-007, RN-APP-NAV-008).
+    const railSecs = sections.map((s) => ({ label: s.label, href: s.href, current: s.pressed === 'true' ? 'page' : 'false' }));
+    const railTabs = tabs.map((t) => ({ ...t, hasSections: t.id === 'health', sections: t.id === 'health' ? railSecs : [] }));
     return {
-      ...common, members, sections, statuses,
+      ...common, railTabs, members, sections, statuses,
       tbc: 'SAU-P-06 (tipos), SAU-P-10 (concluir), SAU-P-11 (dependentes), SAU-P-12 (excluir)',
       overline: who === 'theo' ? 'Saúde · Theo' : 'Saúde', title: titles[state] || 'Objetivos',
       backHref: create || state === 'editar' ? self('lista') : '', moreHref: '',
@@ -364,7 +371,7 @@ class Component extends DCLogic {
       isCreate: create, createStep: steps[state] || '', isCreateType: state === 'criarTipo', isCreateMeasure: state === 'criarMedida', isCreateValues: state === 'criarValores',
       isEdit: state === 'editar', isActions: state === 'acoes', isReached: state === 'alvoAtingido', isDelete: state === 'excluir', isDeleteSimple: state === 'excluirSimples',
       isDependentWarning: state === 'avisoDependente',
-      snack: state === 'criado' ? 'Objetivo criado: Cintura em 88 cm.' : '',
+      snack: state === 'criado' ? 'Objetivo criado: Reduzir a cintura para 86 cm.' : '',
       dockLabel: d[0], dockHref: d[1],
       showTabs: isList || state === 'vazio',
       goalHref: go(progF, 'objetivo'), reachedHref: self('alvoAtingido'), listHref: self('lista'), editHref: self('editar'),

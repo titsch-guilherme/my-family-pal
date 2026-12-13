@@ -18,13 +18,14 @@ describe('RF-IDF-AUTH-005 Destino após o login', () => {
 
   it('[RF-IDF-AUTH-005] Login iniciado pelo aceite de convite', async () => {
     const h = await makeHarness();
-    const { familyId } = await h.commands.familyWithMembers();
+    const { familyId, liaId } = await h.commands.familyWithMembers();
     const invite = await h.commands.ok<{ url: string; memberId: string }>(PEOPLE.guilherme, 'CreateInvite', { familyId, invitedName: 'Pedro' });
     await h.commands.ok(PEOPLE.pedro, 'AcceptInvite', { inviteToken: h.commands.tokenOf(invite.url) });
     await h.sync();
     expect(await h.read(PEOPLE.pedro, 'GetMyContext')).toMatchObject({
       family: { familyId, memberId: invite.memberId, kind: 'adult', role: 'member' },
-      guardianOf: [],
+      // Every active adult is guardian of every dependent (RN-IDF-MEMBRO-004, DIV-015).
+      guardianOf: [liaId],
     });
   });
 

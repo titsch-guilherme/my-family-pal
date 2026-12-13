@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Fluxo: aceitar o convite (com os dados simulados, quem aceita já é da família e vê "Você já faz parte desta família")
-# Tela AceitarConvite · estado jaMembro · como chegar: Link de convite → Aceitar convite
+# Flow: accept the invite (with the simulated data, whoever accepts is already in the family and sees "Você já faz parte desta família")
+# Screen AceitarConvite · state jaMembro · how to get there: Invite link → Accept invite
 - runFlow: ../../subflows/entrar.yaml
 - startRecording: ${PLAT}-aceitar-convite-fluxo-compact
 - runFlow:

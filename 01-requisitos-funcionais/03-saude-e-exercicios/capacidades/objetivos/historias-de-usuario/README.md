@@ -47,7 +47,7 @@ Cenário: Medida corporal
   Então o objetivo "Reduzir a cintura para 86 cm" é criado
 
 Cenário: Desempenho
-  Quando escolhe "Outro", nome "Corrida 5 km", unidade "min", valor 36, alvo 28
+  Quando escolhe "Desempenho", nome "Corrida 5 km", unidade "min", valor 36, alvo 28
   Então o objetivo é criado
 
 Cenário: Alvo igual ao valor atual
@@ -106,7 +106,7 @@ Cenário: Tipo e unidade
 ```gherkin
 Cenário: Alvo atingido
   Dado que o último registro atingiu o alvo
-  Então o app avisa "Você atingiu o objetivo" e oferece "Concluir objetivo"
+  Então o app avisa "Você chegou a {alvo}!", com o valor do alvo, e oferece "Concluir objetivo"
   E o objetivo só muda de estado se o usuário aceitar
 
 Cenário: Arquivar

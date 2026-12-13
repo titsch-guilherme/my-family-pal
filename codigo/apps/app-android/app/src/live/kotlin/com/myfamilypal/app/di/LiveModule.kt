@@ -1,0 +1,142 @@
+package com.myfamilypal.app.di
+
+import android.app.Application
+import android.util.Log
+import com.myfamilypal.app.BuildConfig
+import com.myfamilypal.core.auth.CognitoConfig
+import com.myfamilypal.core.auth.CognitoSessionProvider
+import com.myfamilypal.core.auth.CustomTabBrowserLauncher
+import com.myfamilypal.core.auth.HttpTokenEndpoint
+import com.myfamilypal.core.auth.KeystoreTokenStore
+import com.myfamilypal.core.auth.Session
+import com.myfamilypal.core.auth.SessionProvider
+import com.myfamilypal.core.auth.SignInOutcome
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.storage.LocalCache
+import com.myfamilypal.core.navigation.AvailableDestinations
+import com.myfamilypal.core.navigation.MfpDestination
+import com.myfamilypal.feature.account.adapters.outbound.HttpAccountGateway
+import com.myfamilypal.feature.assistant.domain.AssistantGateway
+import com.myfamilypal.feature.foods.domain.FoodRepository
+import com.myfamilypal.feature.menu.domain.MenuRepository
+import com.myfamilypal.feature.recipes.domain.RecipeRepository
+import com.myfamilypal.feature.account.domain.AccountGateway
+import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyGateway
+import com.myfamilypal.feature.family.domain.FamilyGateway
+import com.myfamilypal.feature.home.domain.DayHighlight
+import com.myfamilypal.feature.home.domain.DayHighlightRepository
+import com.myfamilypal.feature.goals.adapters.outbound.HttpHealthGateway
+import com.myfamilypal.feature.goals.domain.HealthGateway
+import com.myfamilypal.feature.workouts.adapters.outbound.HttpHealthStore
+import com.myfamilypal.feature.workouts.adapters.outbound.session.HttpSessionArchive
+import com.myfamilypal.feature.workouts.domain.ExerciseRepository
+import com.myfamilypal.feature.workouts.domain.HealthMembers
+import com.myfamilypal.feature.workouts.domain.WorkoutRepository
+import com.myfamilypal.feature.workouts.domain.session.SessionArchive
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import javax.inject.Singleton
+
+/**
+ * Ligação de dev e prod (ADR-0051): login Google pelo Cognito do ambiente (ADR-0015) e os serviços por HTTP. Nenhum
+ * código simulado está no classpath destas variantes.
+ */
+@Module
+@InstallIn(SingletonComponent::class)
+object LiveModule {
+    @Provides
+    @Singleton
+    fun provideSessionProvider(application: Application): SessionProvider {
+        // Falha fechada: sem o Cognito do ambiente (só possível em debug; o release nem compila) o app não entra.
+        if (BuildConfig.AUTH_DOMAIN.isEmpty() || BuildConfig.AUTH_CLIENT_ID.isEmpty()) return UnconfiguredSessionProvider
+        val config = CognitoConfig(domain = BuildConfig.AUTH_DOMAIN, clientId = BuildConfig.AUTH_CLIENT_ID, redirectUri = BuildConfig.AUTH_REDIRECT_URI)
+        return CognitoSessionProvider(config, HttpTokenEndpoint(config), KeystoreTokenStore(application), CustomTabBrowserLauncher(application))
+    }
+
+    @Provides
+    @Singleton
+    fun provideAccountGateway(http: HttpAccountGateway): AccountGateway = http
+
+    @Provides
+    @Singleton
+    fun provideFamilyGateway(http: HttpFamilyGateway): FamilyGateway = http
+
+    // Health (module 03, B1 of the PR 68 review): every port talks to the health service over HTTP.
+    @Provides
+    @Singleton
+    fun provideHealthGateway(http: HttpHealthGateway): HealthGateway = http
+
+    @Provides
+    fun provideExerciseRepository(http: HttpHealthStore): ExerciseRepository = http.exercises
+
+    @Provides
+    fun provideWorkoutRepository(http: HttpHealthStore): WorkoutRepository = http.workoutRepository
+
+    @Provides
+    fun provideHealthMembers(http: HttpHealthStore): HealthMembers = http.healthMembers
+
+    @Provides
+    @Singleton
+    fun provideSessionArchive(http: HttpHealthStore, cache: LocalCache): SessionArchive = HttpSessionArchive(http, cache)
+
+    /** O Início ainda não tem serviço (07-inicio): sem destaques, em vez de dados de exemplo. */
+    @Provides
+    fun provideDayHighlightRepository(): DayHighlightRepository = NoDayHighlights
+
+    // Sem serviço ainda: portas vazias, e os destinos ficam escondidos (provideAvailableDestinations).
+    @Provides
+    fun provideFoodRepository(): FoodRepository = object : FoodRepository {
+        override suspend fun list() = MfpResult.Success(emptyList<Nothing>())
+    }
+
+    @Provides
+    fun provideRecipeRepository(): RecipeRepository = object : RecipeRepository {
+        override suspend fun list() = MfpResult.Success(emptyList<Nothing>())
+    }
+
+    @Provides
+    fun provideMenuRepository(): MenuRepository = object : MenuRepository {
+        override suspend fun list() = MfpResult.Success(emptyList<Nothing>())
+    }
+
+    @Provides
+    fun provideAssistantGateway(): AssistantGateway = object : AssistantGateway {
+        override suspend fun list() = MfpResult.Success(emptyList<Nothing>())
+    }
+
+    /**
+     * Só o que está implementado de ponta a ponta (decisão 6 do ADR-0051 e pedido do responsável em 2026-12-13): o
+     * Início, base da navegação, e Família (com conta e perfil). Alimentação e Assistente entram quando o serviço
+     * e o adaptador HTTP de cada um existirem.
+     * Health (module 03) has its HTTP adapters wired above, but stays hidden until the servico-saude stack is deployed
+     * in dev (DEC-121): every merge that touches this app ships a dev build to the testers. Add MfpDestination.Health
+     * back here, and in VariantWiringTest, once that stack is live.
+     */
+    @Provides
+    fun provideAvailableDestinations(): AvailableDestinations =
+        AvailableDestinations(setOf(MfpDestination.Home, MfpDestination.Family))
+}
+
+private object NoDayHighlights : DayHighlightRepository {
+    override suspend fun list(): MfpResult<List<DayHighlight>> = MfpResult.Success(emptyList())
+}
+
+/** Sessão de um build sem Cognito configurado: nunca entra e diz por quê no log. */
+private object UnconfiguredSessionProvider : SessionProvider {
+    override val session: StateFlow<Session?> = MutableStateFlow(null)
+    override suspend fun accessToken(): String? = null
+    override suspend fun signIn(): SignInOutcome {
+        Log.e("MfpAuth", "Cognito não configurado para ${BuildConfig.FLAVOR}: AUTH_DOMAIN/AUTH_CLIENT_ID vazios (ADR-0051).")
+        return SignInOutcome.Failed
+    }
+    override suspend fun signOut() = Unit
+}
+
+/** Dev e prod não leem opção nenhuma do intent (ADR-0051). */
+object VariantLaunchOptions : LaunchOptions {
+    override fun read(intent: android.content.Intent?) = Unit
+}

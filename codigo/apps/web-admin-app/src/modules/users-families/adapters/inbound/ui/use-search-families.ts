@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
 import { useUsersFamiliesUseCases } from '../../../di/users-families-dependencies.tsx';
 
-/** Chaves de cache do módulo (só memória; o termo pode ser e-mail e nunca vai para telemetria). */
+/** Cache keys of the module (memory only; the term may be an e-mail and never goes to telemetry). */
 export const usersFamiliesQueryKeys = {
   search: (input: string) => ['users-families', 'search', input] as const,
 };
 
-/** `submitted` é o termo já enviado pelo operador (null = ainda não buscou). */
+/** `submitted` is the term already sent by the operator (null = has not searched yet). */
 export function useSearchFamilies(submitted: string | null) {
   const { searchFamilies } = useUsersFamiliesUseCases();
   return useQuery({

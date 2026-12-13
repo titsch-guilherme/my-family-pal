@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-008
 componente: app-android
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [app-android]
-base: 761686006243c383
-atualizado: 2026-12-11
+base: 731f8b4f140ec47a
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-CONVITE-008 · app-android — Gerar novo convite após expirar
@@ -102,6 +102,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-013** (2026-12-11): O avatar de um membro tem a mesma cor em todas as telas, derivada do id (regra da web); a Ana do MembroPendente fica no tom 2, como na lista da Família
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -142,7 +144,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Gerar novo convite` | `92c328e2a46b4e94` |
 | RN | `RN-IDF-CONVITE-009` | `cc3fe8a0a3f44935` |
 | RN | `RN-IDF-CONVITE-012` | `b7bb1a56aa1b48c3` |
-| Contrato | `codigo/contratos/family/commands/RenewInvite.v1.json` | `a54a456a1fb9ed47` |
+| Contrato | `codigo/contratos/family/commands/RenewInvite.v1.json` | `b55620cef2809798` |
 | Contrato | `codigo/contratos/family/events/InviteCreated.v1.json` | `df66881664bfc5c7` |
 | Tela | `identidade-e-familia/MembroPendente` | `21453ae31220c328` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
@@ -153,10 +155,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Card` | `b02205848c0fef54` |
 | Componente | `Field` | `d52ff7b13a7cc200` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
-| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `8503937857032cd9` |
+| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `4c52b2b7b395e6e6` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -176,3 +178,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-10 | status a atualizar → implementada |  |
 | 2026-12-11 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/MembroPendente` (450bcbb1→21453ae3) |
 | 2026-12-11 | status a atualizar → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` (85039378→4c52b2b7) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/family/commands/RenewInvite.v1.json` (a54a456a→b55620ce) |
+| 2026-12-13 | status a atualizar → implementada |  |

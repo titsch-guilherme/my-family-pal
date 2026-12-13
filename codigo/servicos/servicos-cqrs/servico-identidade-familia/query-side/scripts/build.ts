@@ -1,5 +1,5 @@
-// Empacotamento Lambda: um bundle ESM por função, Node 26, arm64 (ADR-0006/0033).
-// Uso: `pnpm build` -> dist/query-api/, dist/projector/ e dist/cognito-triggers/ (index.mjs). Zip e publicação ficam no IaC/CI.
+// Lambda packaging: one ESM bundle per function, Node 26, arm64 (ADR-0006/0033).
+// Usage: `pnpm build` -> dist/query-api/, dist/projector/ and dist/cognito-triggers/ (index.mjs). Zipping and publishing belong to IaC/CI.
 import { build } from 'esbuild';
 
 const banner = [

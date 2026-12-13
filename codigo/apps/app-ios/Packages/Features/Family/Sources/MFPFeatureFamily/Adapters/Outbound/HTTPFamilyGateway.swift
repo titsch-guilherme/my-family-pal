@@ -2,7 +2,7 @@ import Foundation
 import MFPContracts
 import MFPNetworking
 
-/// Adaptador HTTP do [FamilyGateway] sobre `MFPNetworking`. Links de convite desta execução ficam só em memória.
+/// HTTP adapter of [FamilyGateway] over `MFPNetworking`. Invite links of this run stay in memory only.
 public actor HTTPFamilyGateway: FamilyGateway {
     private let client: APIClient
     private let encoder = JSONEncoder()
@@ -51,7 +51,7 @@ public actor HTTPFamilyGateway: FamilyGateway {
         return try JSONDecoder().decode(T.self, from: data)
     }
 
-    // MARK: Mapeamento (valores desconhecidos caem no padrão mais restritivo)
+    // MARK: Mapping (unknown values fall back to the most restrictive default)
 
     static func kind(_ v: String) -> MemberKind { v == "dependent" ? .dependent : .adult }
     static func role(_ v: String?) -> MemberRole? { v == "admin" ? .admin : v == "member" ? .member : nil }

@@ -120,15 +120,28 @@ public class FamilyActionModel {
         return isOnline
     }
 
+    /// Reload after an optimistic write, once the projection has caught up.
+    static let settledReloadDelay: Duration = .seconds(3)
+
     /// Roda o command; sucesso → recarrega e devolve o valor; falha → `actionError` (se `handle` não tratar).
-    func act<V>(_ block: () async throws -> V, handle: (FamilyError) -> Bool = { _ in false }) async -> V? {
+    /// `optimistic`: the screen already shows what the command guarantees, so only a late reload runs (an immediate
+    /// one could bring back the old projection and undo it).
+    func act<V>(_ block: () async throws -> V, handle: (FamilyError) -> Bool = { _ in false }, optimistic: (() -> Void)? = nil) async -> V? {
         guard !busy, requireOnline() else { return nil }
         busy = true
         actionError = nil
         defer { busy = false }
         do {
             let value = try await block()
-            await refresh()
+            if let optimistic {
+                optimistic()
+                Task { [weak self] in
+                    try? await Task.sleep(for: Self.settledReloadDelay)
+                    await self?.refresh()
+                }
+            } else {
+                await refresh()
+            }
             return value
         } catch {
             let e = asFamilyError(error)
@@ -191,6 +204,20 @@ public final class MemberModel: FamilyActionModel {
         public let profile: MemberProfile
         public var member: MemberItem { profile.member }
         public var own: Bool { member.memberId == data.viewer.memberId }
+
+        /// The same content with a member's new display name, in the profile and in the member list.
+        func renaming(memberId: String, to name: String) -> Content {
+            let rename = { (m: MemberItem) in
+                m.memberId == memberId
+                    ? MemberItem(memberId: m.memberId, displayName: name, kind: m.kind, role: m.role, status: m.status,
+                                 hasLinkedAccount: m.hasLinkedAccount, isGuardianOf: m.isGuardianOf)
+                    : m
+            }
+            let members = data.members.map(rename)
+            return Content(
+                data: FamilyData(context: data.context, viewer: data.viewer, family: data.family, members: members, invites: data.invites),
+                profile: MemberProfile(member: rename(profile.member), email: profile.email))
+        }
     }
 
     public let memberId: String
@@ -234,7 +261,12 @@ public final class MemberModel: FamilyActionModel {
 
     public func rename(_ name: String) async -> Bool {
         guard let c = content else { return false }
-        return await act { try await useCases.rename(c.data.viewer.familyId, memberId: memberId, name: name) } != nil
+        // RF-IDF-MEMBRO-009: the new name shows at once, even while the projection still holds the old one
+        // (manual test of 2026-12-13, B4).
+        return await act({ try await useCases.rename(c.data.viewer.familyId, memberId: memberId, name: name) }, optimistic: { [self] in
+            guard let now = content else { return }
+            state = .ready(now.renaming(memberId: memberId, to: FamilyRules.normalizeName(name)))
+        }) != nil
     }
 
     public func changeRole(_ role: MemberRole) async -> Bool {
@@ -349,7 +381,9 @@ extension MemberModel.Content {
             return (invite.map { [$0.state == .expired ? .renewInvite : .shareInvite] } ?? []) + [.fixName] + (invite == nil ? [] : [.cancelInvite])
         }
         if member.kind == .dependent {
-            guard data.viewer.isAdmin else { return [] }
+            // Every active adult is a guardian of the dependent (RN-IDF-MEMBRO-004, DIV-015). The dependent with a linked
+            // account, on their own profile, can only sign out (RF-IDF-AUTH-008, RN-IDF-AUTH-010, RN-IDF-MEMBRO-007).
+            guard data.viewer.isGuardian else { return own ? [.signOut] : [] }
             let account: [ProfileAction] = switch dependentLink {
             case .none: [.shareLink]
             case .pending: [.shareLinkAgain, .cancelLink]
@@ -388,7 +422,16 @@ public final class AddMemberModel: FamilyActionModel {
 
     public var name = ""
     public var dependent = false
+    /// A member without the admin role adds only dependents, without the "É dependente" checkbox (Convite `membro`, DIV-015).
+    public private(set) var onlyDependent = false
+    public var addsDependent: Bool { onlyDependent || dependent }
     public var valid: Bool { FamilyRules.isValidName(name) }
+
+    /// Reads the role of whoever opens the form (the server decides; the screen only hides the checkbox).
+    public func prepare() async {
+        guard let context = try? await useCases.gateway.getMyContext(), let viewer = FamilyRules.viewer(of: context) else { return }
+        onlyDependent = !viewer.isAdmin
+    }
 
     public func submit() async -> Outcome? {
         guard valid else { return nil }
@@ -397,7 +440,7 @@ public final class AddMemberModel: FamilyActionModel {
         let current: MyContext?
         do { current = try await useCases.gateway.getMyContext() } catch { actionError = asFamilyError(error); return nil }
         guard let context = current, let viewer = FamilyRules.viewer(of: context) else { return nil }
-        if dependent {
+        if dependent || !viewer.isAdmin {
             guard let id = await act({ try await useCases.addDependent(viewer.familyId, name: clean) }) else { return nil }
             flash.toast = T.addDependentCreated(clean)
             return .dependent(memberId: id)

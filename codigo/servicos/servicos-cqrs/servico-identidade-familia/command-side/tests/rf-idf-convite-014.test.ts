@@ -5,8 +5,9 @@ describe('RF-IDF-CONVITE-014 Convite de vínculo de conta do dependente', () => 
   it('[RF-IDF-CONVITE-014] Criar convite de vínculo', async () => {
     const h = await makeHarness();
     const { familyId, liaId } = await h.familyWithMembers();
-    const byMember = await h.send(PEOPLE.marina, 'CreateAccountLinkInvite', { familyId, memberId: liaId });
-    expect(byMember.status).toBe(403);
+    // Every active adult is Lia's guardian (RN-IDF-MEMBRO-004, DIV-015): Marina (member) creates it too.
+    const byMember = await h.ok<{ type: string }>(PEOPLE.marina, 'CreateAccountLinkInvite', { familyId, memberId: liaId });
+    expect(byMember.type).toBe('link');
     const first = await h.ok<{ inviteId: string; type: string; url: string }>(PEOPLE.guilherme, 'CreateAccountLinkInvite', {
       familyId,
       memberId: liaId,

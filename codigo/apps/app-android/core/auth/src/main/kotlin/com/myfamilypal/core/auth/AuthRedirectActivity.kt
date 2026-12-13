@@ -5,8 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 
 /**
- * Recebe a volta do managed login, entrega a URL e devolve o foco ao app: reabrir a activity principal com
- * CLEAR_TOP tira o Custom Tab de cima dela.
+ * Receives the return from the managed login, hands over the URL and gives focus back to the app: reopening the main activity with
+ * CLEAR_TOP removes the Custom Tab on top of it.
  */
 class AuthRedirectActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {

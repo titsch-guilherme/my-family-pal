@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/commands/RateAssistantMessage.v1.json",
+  "title": "RateAssistantMessage",
+  "description": "Avaliação da pessoa sobre uma resposta concluída. Sem `rating`, retira a avaliação (RN-IA-CONVERSA-022).",
+  "x-contract": {
+    "id": "CMD-RateAssistantMessage",
+    "service": "agent",
+    "route": "POST /agent/v1/commands/RateAssistantMessage",
+    "authorization": "self",
+    "requirements": [
+      "RF-IA-CONVERSA-017"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "conversationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "messageId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "rating": {
+      "type": "string",
+      "enum": [
+        "helped",
+        "not_helped"
+      ],
+      "description": "Ausente para retirar a avaliação."
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "not_understood",
+        "wrong_information",
+        "unrequested_action",
+        "other"
+      ],
+      "description": "Motivo, só com `not_helped`."
+    },
+    "shareConversation": {
+      "type": "boolean",
+      "description": "A pessoa escolheu enviar esta conversa para a equipe analisar. Falso por padrão."
+    }
+  },
+  "required": [
+    "conversationId",
+    "messageId"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "ok": {
+        "const": true
+      }
+    },
+    "required": [
+      "ok"
+    ]
+  }
+}

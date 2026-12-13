@@ -3,7 +3,7 @@ id: ARQ-OBS-PADROES
 status: proposto
 deriva_de: [ARQ-OBS, 02-requisitos-nao-funcionais/01-sistema/observabilidade, 02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, api-agente, servicos-cqrs]
-atualizado: 2026-12-07
+atualizado: 2026-12-13
 ---
 
 # Padrões obrigatórios de telemetria
@@ -110,3 +110,20 @@ Namespace `MyFamilyPal/<service>`; dimensões `env`, `service`, mais as indicada
 - [ ] Nenhum dado proibido nos campos (revisão de PR + teste automatizado de redação).
 - [ ] Flags registradas no catálogo, se houver (ver [`feature-toggles.md`](feature-toggles.md)).
 - [ ] Painel do componente no dashboard do ambiente.
+
+## 8. Onde está implementado
+
+Implementação de 2026-12-13 (iteração 39). As decisões tomadas na implementação estão em [`2026-12-13-implementacao-observabilidade.md`](../../../08-governanca/atas-e-decisoes/2026-12-13-implementacao-observabilidade.md).
+
+| Padrão | Onde no código |
+|---|---|
+| Logs JSON, campos obrigatórios, redação, pseudônimos | `codigo/pacotes/service-kit/src/logger.ts`, `plugins/request-context.ts` (inclui `xray_trace_id`), `plugins/error-handler.ts` (erro inesperado registra tipo e pilha, sem a mensagem) |
+| Consumidores assíncronos (projetores) | `service-kit/src/worker.ts` (`createWorker`, `createEventConsumer`): mesmo `trace_id`, span novo, `link_span_id` do produtor, `ProjectionLagSeconds` e `ProjectionFailed` |
+| Métricas EMF com dimensões permitidas | `service-kit/src/metrics.ts`; comandos emitem `CommandAccepted`, `CommandRejected` (`reason`) e `CommandFailed` |
+| `traceId` no problem details | `codigo/contratos` (`ProblemDetails.traceId`), Android `core/contracts`, iOS `MFPContracts` |
+| Retenção, amostragem, proteção de dados dos logs | `codigo/infra/envs/*.ts` (`observability`), `lib/observability-stack.ts`, aspecto `aspects/observability-guard.ts` |
+| Alarmes e dashboards | `codigo/infra/lib/observability/alarms.ts`, `lib/monitoring-stack.ts`, alarmes por serviço em `lib/services/*-stack.ts` |
+| RUM web | `codigo/pacotes/web-telemetry/src/rum`, sink `rum` em `pacotes/web-runtime`, landing em `apps/landing-page/src/app/runtime.ts` |
+| Mobile: `last_trace_id` e redação na origem | Android `core/telemetry` (`SanitizingTelemetry`) e `core/networking` (`MfpHeadersPlugin`); iOS `MFPTelemetry` (`SanitizingTelemetry`) e `MFPNetworking` (`TraceparentMiddleware`) |
+
+Pendentes: adaptadores Firebase (Crashlytics e Performance) quando os apps forem registrados no Firebase (PQ-088, PQ-055); Synthetics quando houver borda de prod; dashboards do assistente (com a `api-agente`) e de custos (PQ-038); logs dos gatilhos do Cognito.

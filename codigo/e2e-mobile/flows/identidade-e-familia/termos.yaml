@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Aceite dos Termos de Uso e da Política de Privacidade no primeiro acesso
-# Tela Termos · estado primeiroAcesso · como chegar: Primeiro login de uma conta nova
+# Acceptance of the Terms of Use and Privacy Policy on first access
+# Screen Termos · state primeiroAcesso · how to get there: First login of a new account
 - runFlow:
     file: ../../subflows/entrar.yaml
     env:

@@ -1,4 +1,4 @@
-// Termos de Uso e Política de Privacidade no primeiro acesso (RF-IDF-AUTH-011). Accepting creates the account
+// Terms of Use and Privacy Policy on first access (RF-IDF-AUTH-011). Accepting creates the account
 // with the accepted version (or records a newer version for an existing account, C03); refusing signs out and nothing
 // is created.
 import { Banner, BrandLogo, Button, EntryScreen, ListItem, ListItemIcon } from '@mfp/ui';

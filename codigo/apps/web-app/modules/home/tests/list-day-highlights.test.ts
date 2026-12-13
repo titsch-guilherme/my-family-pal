@@ -5,7 +5,7 @@ import { createListDayHighlights } from '../src/application/list-day-highlights.
 import featureModule from '../src/module.tsx';
 
 describe('remote home', () => {
-  it('caso de uso listDayHighlights ordena por título', async () => {
+  it('listDayHighlights use case sorts by title', async () => {
     const listDayHighlights = createListDayHighlights({
       repository: createFakeDayHighlightRepository([
         { id: '2', title: 'b' },

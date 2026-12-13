@@ -1,5 +1,5 @@
-// Estado da navegação principal no shell: destinos lançados neste ambiente, ordem do membro, último lugar de cada
-// destino (RN-APP-NAV-004) e selos publicados pelos módulos (RN-APP-NAV-007).
+// Main navigation state in the shell: destinations launched in this environment, member order, last place of each
+// destination (RN-APP-NAV-004) and badges published by the modules (RN-APP-NAV-007).
 
 import { useSession } from '@mfp/web-auth/react';
 import {
@@ -23,8 +23,8 @@ export function NavigationOrderStoreProvider(props: { readonly store: Navigation
 }
 
 /**
- * Destinos lançados neste ambiente (RN-APP-NAV-002: destino que não existe não aparece, nem desativado): um destino
- * entra quando algum módulo dele está no config.json; as seções são as dos módulos configurados.
+ * Destinations launched in this environment (RN-APP-NAV-002: a destination that does not exist does not show, not even disabled): a destination
+ * comes in when one of its modules is in config.json; the sections are those of the configured modules.
  */
 export function useLaunchedDestinations(): readonly Destination[] {
   const states = useRemoteStates();
@@ -42,18 +42,18 @@ export function useLaunchedDestinations(): readonly Destination[] {
   }, [key]);
 }
 
-/** A ordem é do membro (não da família): a chave é a identidade da sessão. */
+/** The order belongs to the member (not to the family): the key is the session identity. */
 function useMemberKey(): string {
   try {
     return useSession().session?.user.subject ?? 'anonymous';
   } catch {
-    // Sem provedor de sessão (só em testes do shell sem runtime): o provedor nunca aparece depois, a ordem dos hooks não muda.
+    // No session provider (only in shell tests without runtime): the provider never shows up later, the hook order does not change.
     return 'anonymous';
   }
 }
 
 export interface NavigationOrder {
-  /** Destinos lançados, na ordem do membro (Início sempre primeiro). */
+  /** Launched destinations, in member order (Home always first). */
   readonly destinations: readonly Destination[];
   readonly order: readonly DestinationId[];
   readonly save: (order: readonly DestinationId[]) => void;

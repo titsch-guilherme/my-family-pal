@@ -27,7 +27,7 @@ describe('parseRuntimeConfig', () => {
     expect(config.telemetry.sampleRate).toBe(0.2);
   });
 
-  it('aplica padrões e aceita localhost fora de prod', () => {
+  it('applies defaults and accepts localhost outside prod', () => {
     const config = parseRuntimeConfig({
       environment: 'local',
       auth: { mode: 'dev' },
@@ -38,7 +38,7 @@ describe('parseRuntimeConfig', () => {
     expect(config.telemetry).toEqual({ sink: 'none', sampleRate: 0 });
   });
 
-  it('rejeita sessão falsa e http em prod, listando todos os problemas', () => {
+  it('rejects a fake session and http in prod, listing all the problems', () => {
     const error = (() => {
       try {
         parseRuntimeConfig({ ...prod, auth: { mode: 'dev' }, remotes: { family: 'http://cdn.example/mf-manifest.json', x: '/a.txt' } });
@@ -49,7 +49,7 @@ describe('parseRuntimeConfig', () => {
     })();
     expect(error).toBeInstanceOf(ConfigError);
     const issues = (error as ConfigError).issues;
-    expect(issues).toContain('auth.mode "dev" é proibido em prod');
+    expect(issues).toContain('auth.mode "dev" is forbidden in prod');
     expect(issues.some((i) => i.startsWith('remotes.family'))).toBe(true);
     expect(issues.some((i) => i.startsWith('remotes.x'))).toBe(true);
   });
@@ -57,14 +57,14 @@ describe('parseRuntimeConfig', () => {
   it('accepts the local OIDC issuer over http on localhost only outside prod', () => {
     const localAuth = { ...prod.auth, domain: 'http://localhost:4000' };
     expect(parseRuntimeConfig({ ...prod, environment: 'local', auth: localAuth }).auth.mode).toBe('cognito');
-    expect(() => parseRuntimeConfig({ ...prod, auth: localAuth })).toThrow(/auth.domain deve usar https/);
+    expect(() => parseRuntimeConfig({ ...prod, auth: localAuth })).toThrow(/auth.domain must use https/);
     expect(() => parseRuntimeConfig({ ...prod, environment: 'local', auth: { ...localAuth, domain: 'http://auth.example' } })).toThrow(
-      /auth.domain deve usar https/,
+      /auth.domain must use https/,
     );
   });
 
   it('exige campos do Cognito', () => {
-    expect(() => parseRuntimeConfig({ ...prod, auth: { mode: 'cognito' } })).toThrow(/auth.clientId obrigatório/);
+    expect(() => parseRuntimeConfig({ ...prod, auth: { mode: 'cognito' } })).toThrow(/auth.clientId is required/);
   });
 });
 
@@ -77,14 +77,14 @@ describe('loadRuntimeConfig', () => {
     expect(fetchMock.mock.calls[0]![1]?.cache).toBe('no-store');
   });
 
-  it('falha com ConfigError se o arquivo não existir', async () => {
+  it('fails with ConfigError if the file does not exist', async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => new Response('', { status: 404 }));
     await expect(loadRuntimeConfig({ url: '/app/config.json', fetch: fetchMock })).rejects.toBeInstanceOf(ConfigError);
   });
 });
 
 describe('flags', () => {
-  it('lê flags com tipo e valor padrão', () => {
+  it('reads flags with type and default value', () => {
     const config = parseRuntimeConfig(prod);
     expect(isFlagEnabled(config, 'family.invites')).toBe(true);
     expect(isFlagEnabled(config, 'inexistente')).toBe(false);

@@ -1,7 +1,7 @@
 import MFPDesignSystem
 import MFPNavigation
 
-/// Aparência de cada destino da navegação principal, como a TabBar aprovada desenha (rótulo, ícone e cor do módulo).
+/// Look of each main navigation destination, as the approved TabBar draws it (label, icon and module color).
 extension MFPNavigation.Tab {
     var label: String {
         switch self {

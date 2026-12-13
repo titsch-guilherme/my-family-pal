@@ -10,10 +10,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.myfamilypal.app.di.DevLaunch
+import com.myfamilypal.app.di.LaunchOptions
 import com.myfamilypal.app.ui.MfpApp
 import com.myfamilypal.core.auth.SessionProvider
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.AvailableDestinations
 import com.myfamilypal.core.navigation.MfpDeepLinks
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.navigation.NavEntryInstaller
@@ -31,12 +32,18 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var navigationOrderStore: NavigationOrderStore
 
+    /** Destinos da variante (ADR-0051). */
+    @Inject lateinit var availableDestinations: AvailableDestinations
+
+    private val launchOptions: LaunchOptions = com.myfamilypal.app.di.VariantLaunchOptions
+
     private var pendingDeepLink by mutableStateOf<MfpRoute?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
-        // Antes do super.onCreate (injeção do Hilt): a persona simulada dos testes E2E escolhe a semente dos fakes.
-        if (BuildConfig.DEBUG) intent?.getStringExtra("mfp.persona")?.let { DevLaunch.persona = it }
+        // Antes do super.onCreate (injeção do Hilt): na variante mock, a persona dos testes E2E escolhe a semente dos
+        // adaptadores em memória; em dev e prod não há opção nenhuma (ADR-0051).
+        launchOptions.read(intent)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         pendingDeepLink = parseDeepLink(intent)
@@ -50,6 +57,7 @@ class MainActivity : ComponentActivity() {
                     deepLink = pendingDeepLink,
                     onDeepLinkConsumed = { pendingDeepLink = null },
                     navigationOrderStore = navigationOrderStore,
+                    available = availableDestinations,
                     // Voltar no Início fecha o app (RN-APP-NAV-011).
                     onExit = { finish() },
                 )

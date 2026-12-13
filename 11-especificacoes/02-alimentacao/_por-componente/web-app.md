@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-ALI
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Fila de `web-app` — 02-alimentacao
@@ -36,12 +36,12 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | MacroSplit | [MacroSplit/web-app.md](../../00-design-system/MacroSplit/web-app.md) | a fazer | pronta |
 | MealCard | [MealCard/web-app.md](../../00-design-system/MealCard/web-app.md) | a fazer | pronta |
 | MealLog | [MealLog/web-app.md](../../00-design-system/MealLog/web-app.md) | a fazer | pronta |
-| NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/web-app.md](../../00-design-system/NavigationRail/web-app.md) | a atualizar | pronta |
 | NutritionFacts | [NutritionFacts/web-app.md](../../00-design-system/NutritionFacts/web-app.md) | a fazer | pronta |
 | ProgressBar | [ProgressBar/web-app.md](../../00-design-system/ProgressBar/web-app.md) | em implementação | pronta |
 | ScannerFrame | [ScannerFrame/web-app.md](../../00-design-system/ScannerFrame/web-app.md) | a fazer | pronta |
 | SegmentedControl | [SegmentedControl/web-app.md](../../00-design-system/SegmentedControl/web-app.md) | a fazer | pronta |
-| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | em implementação | pronta |
+| Sheet | [Sheet/web-app.md](../../00-design-system/Sheet/web-app.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/web-app.md](../../00-design-system/Snackbar/web-app.md) | em implementação | pronta |
 | TabBar | [TabBar/web-app.md](../../00-design-system/TabBar/web-app.md) | em implementação | pronta |
 | TopBar | [TopBar/web-app.md](../../00-design-system/TopBar/web-app.md) | em implementação | pronta |

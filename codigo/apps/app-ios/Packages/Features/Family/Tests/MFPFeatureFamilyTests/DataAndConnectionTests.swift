@@ -4,8 +4,8 @@ import MFPStorage
 import Testing
 @testable import MFPFeatureFamily
 
-/// Dados e conexão na tela Família e nos perfis (00-compartilhado, RF-APP-DADOS-001 a -004; protótipo
-/// compartilhado/DadosEConexao): estado guardado, puxar para atualizar, sem conexão e ações indisponíveis.
+/// Data and connection on the Family screen and on the profiles (00-compartilhado, RF-APP-DADOS-001 to -004; prototype
+/// compartilhado/DadosEConexao): stored state, pull to refresh, offline and unavailable actions.
 @MainActor
 struct DataWorld {
     let w = World()
@@ -20,7 +20,7 @@ struct DataWorld {
 @MainActor @Suite struct DataAndConnectionTests {
     // MARK: RF-APP-DADOS-001
 
-    @Test("[RF-APP-DADOS-001] C01 abre com o que está guardado no aparelho, mesmo sem rede")
+    @Test("[RF-APP-DADOS-001] C01 opens with what is stored on the device, even without network")
     func opensWithSaved() async {
         let d = DataWorld()
         await d.list().load()
@@ -31,7 +31,7 @@ struct DataWorld {
         #expect(again.savedAt == World.now)
     }
 
-    @Test("[RF-APP-DADOS-001] C02 primeira vez sem nada guardado e sem rede mostra o erro, não uma lista vazia")
+    @Test("[RF-APP-DADOS-001] C02 first time with nothing stored and no network shows the error, not an empty list")
     func firstTimeOffline() async {
         let d = DataWorld()
         await d.w.gateway.setNetworkDown(true)
@@ -41,19 +41,19 @@ struct DataWorld {
         #expect(e.kind == .network)
     }
 
-    @Test("[RF-APP-DADOS-001] C03 a atualização substitui o conteúdo sem passar por carregamento")
+    @Test("[RF-APP-DADOS-001] C03 the refresh replaces the content without going through loading")
     func refreshKeepsContent() async {
         let d = DataWorld()
         let model = d.list()
         await model.load()
         await d.w.gateway.setNetworkDown(true)
         await model.refresh()
-        #expect(model.state.value != nil, "falha na atualização mantém os dados na tela")
+        #expect(model.state.value != nil, "a failed refresh keeps the data on screen")
     }
 
     // MARK: RF-APP-DADOS-002
 
-    @Test("[RF-APP-DADOS-002] C01 e C04 puxar busca de novo; C03 a ação Atualizar do VoiceOver usa o mesmo caminho e conta o fim para o anúncio \"Atualizado\"")
+    @Test("[RF-APP-DADOS-002] C01 and C04 pulling fetches again; C03 the VoiceOver Atualizar action uses the same path and reports the end for the \"Atualizado\" announcement")
     func pullRefreshes() async {
         let d = DataWorld()
         let model = d.list()
@@ -66,7 +66,7 @@ struct DataWorld {
         #expect(T.dataRefreshed == "Atualizado" || T.dataRefreshed == "Updated")
     }
 
-    @Test("[RF-APP-DADOS-002] C05 puxar sem conexão avisa com a hora dos dados e não busca")
+    @Test("[RF-APP-DADOS-002] C05 pulling offline warns with the data time and does not fetch")
     func pullOffline() async {
         let d = DataWorld()
         let model = d.list()
@@ -81,7 +81,7 @@ struct DataWorld {
 
     // MARK: RF-APP-DADOS-003
 
-    @Test("[RF-APP-DADOS-003] C01 sem conexão mostra o aviso com a hora; C03 com conexão, nenhum aviso")
+    @Test("[RF-APP-DADOS-003] C01 offline shows the notice with the time; C03 online, no notice")
     func offlineBanner() async {
         let d = DataWorld()
         let model = d.list()
@@ -91,7 +91,7 @@ struct DataWorld {
         #expect(model.offlineText(hasData: true) == T.dataOfflineShowing(dataTime(World.now)))
     }
 
-    @Test("[RF-APP-DADOS-003] C02 a conexão volta: atualiza sozinha e o aviso some")
+    @Test("[RF-APP-DADOS-003] C02 the connection comes back: refreshes on its own and the notice goes away")
     func reconnectRefreshes() async throws {
         let d = DataWorld()
         let model = d.list()
@@ -104,7 +104,7 @@ struct DataWorld {
         #expect(model.offlineText(hasData: true) == nil)
     }
 
-    @Test("[RF-APP-DADOS-003] o perfil guardado continua legível sem conexão")
+    @Test("[RF-APP-DADOS-003] the stored profile stays readable offline")
     func profileOffline() async {
         let d = DataWorld()
         let first = d.member("m-lia")
@@ -120,7 +120,7 @@ struct DataWorld {
 
     // MARK: RF-APP-DADOS-004
 
-    @Test("[RF-APP-DADOS-004] C01 e C02 ação da família sem conexão avisa e não envia nem enfileira")
+    @Test("[RF-APP-DADOS-004] C01 and C02 a family action offline warns and is neither sent nor queued")
     func actionOffline() async {
         let d = DataWorld()
         let model = d.list()
@@ -129,10 +129,10 @@ struct DataWorld {
         #expect(await model.rename("Família Nova") == false)
         #expect(d.w.flash.toast == T.dataOfflineAction)
         d.connectivity.set(true)
-        #expect(await d.w.gateway.families["f-1"]?.name == "Família de Guilherme", "nada enfileirado")
+        #expect(await d.w.gateway.families["f-1"]?.name == "Família de Guilherme", "nothing queued")
     }
 
-    @Test("[RF-APP-DADOS-004] C03 a ação volta com a conexão")
+    @Test("[RF-APP-DADOS-004] C03 the action comes back with the connection")
     func actionBack() async {
         let d = DataWorld()
         let model = d.list()

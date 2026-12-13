@@ -1,18 +1,19 @@
 package com.myfamilypal.core.networking
 
 import com.myfamilypal.core.auth.SessionProvider
+import com.myfamilypal.core.common.TraceObserver
 import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.contracts.PROBLEM_JSON
 import com.myfamilypal.core.contracts.ProblemDetails
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.okhttp.OkHttp
+import io.ktor.client.plugins.HttpResponseValidator
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.ResponseException
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
 import io.ktor.client.plugins.expectSuccess
-import io.ktor.client.plugins.HttpResponseValidator
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
@@ -32,6 +33,8 @@ object MfpHttpClient {
         config: AppConfig,
         session: SessionProvider,
         engine: HttpClientEngine = OkHttp.create(),
+        timeZone: () -> String = { java.time.ZoneId.systemDefault().id },
+        traceObserver: TraceObserver = TraceObserver.None,
     ): HttpClient = HttpClient(engine) {
         expectSuccess = true
 
@@ -40,7 +43,11 @@ object MfpHttpClient {
             connectTimeoutMillis = 10_000
             requestTimeoutMillis = 30_000
         }
-        install(MfpHeadersPlugin) { this.session = session }
+        install(MfpHeadersPlugin) {
+            this.session = session
+            this.timeZone = timeZone
+            this.traceObserver = traceObserver
+        }
 
         defaultRequest {
             url(config.baseUrl)

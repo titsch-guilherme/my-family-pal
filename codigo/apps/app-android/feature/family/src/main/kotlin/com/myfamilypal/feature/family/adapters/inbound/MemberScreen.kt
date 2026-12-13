@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import com.myfamilypal.core.navigation.LocalAvailableDestinations
 import com.myfamilypal.core.designsystem.theme.cssLineBox
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import androidx.compose.runtime.CompositionLocalProvider
@@ -113,10 +114,10 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
             }
         }) else null,
         snackbar = snackbar,
-        dock = if (wide && content!!.data.viewer.isAdmin) ({
+        dock = if (wide && content!!.data.viewer.isGuardian) ({
             MfpActionDock(withTabBar = true) {
                 OfflineGuard(online, viewModel::requireOnline) { enabled ->
-                    MfpButton(stringResource(R.string.family_add), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true, enabled = enabled)
+                    MfpButton(stringResource(if (content.data.viewer.isAdmin) R.string.family_add else R.string.family_add_dependent), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true, enabled = enabled)
                 }
             }
         }) else if (!wide && content?.member?.status == MemberStatus.Pending && pendingInvite != null) ({
@@ -308,7 +309,8 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
     val navigator = LocalMfpNavigator.current
     val m = c.member
     val name = m.displayName
-    val guardian = c.data.viewer.isAdmin
+    // Every active adult is a guardian of the dependent (RN-IDF-MEMBRO-004, DIV-015).
+    val guardian = c.data.viewer.isGuardian
     val link = FamilyRules.inviteOf(c.data.invites, m.memberId, InviteType.Link)
     val linkState = when {
         m.hasLinkedAccount -> "linked"
@@ -327,19 +329,27 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
     Header(c, if (c.own) stringResource(R.string.common_you, name) else name, stringResource(if (guardian) R.string.dependent_meta else R.string.dependent_meta_other), headerFacts) {
         MfpBadge(stringResource(R.string.badge_dependent), tone = MfpTone.Info)
     }
-    if (!guardian) return
-    MfpCard(Modifier.fillMaxWidth()) {
+    if (!guardian) {
+        // A dependent with a linked account signs out from their own profile (RF-IDF-AUTH-008). No "Delete account"
+        // (RN-IDF-AUTH-010) and no "Leave family" (RN-IDF-MEMBRO-007): only the guardian unlinks or removes.
+        if (c.own) {
+            val signOut = Confirm(stringResource(R.string.adult_sign_out_title), stringResource(R.string.common_sign_out), vm::signOut, body = stringResource(R.string.adult_sign_out_body))
+            Actions { MfpButton(stringResource(R.string.common_sign_out), { confirm.value = signOut }, actionWidth(), MfpButtonStyle.Text) }
+        }
+        return
+    }
+    // Shortcuts to the dependent's modules: in dev and prod only the implemented ones (ADR-0051); with none, the card is hidden.
+    val available = LocalAvailableDestinations.current
+    val controls = buildList<@Composable () -> Unit> {
+        if (available.allows(MfpRoute.Goals)) add { MfpListItem(stringResource(R.string.dependent_goals), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.food, module = MfpModule.Alimentacao) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) }
+        if (available.allows(MfpRoute.Goals)) add { MfpListItem(stringResource(R.string.dependent_objectives), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.health, module = MfpModule.Saude) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) }
+        if (available.allows(MfpRoute.Workouts)) add { MfpListItem(stringResource(R.string.dependent_workouts), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.workout, module = MfpModule.Saude) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Workouts) }) }
+    }
+    if (controls.isNotEmpty()) MfpCard(Modifier.fillMaxWidth()) {
         MfpCardTitle(stringResource(R.string.dependent_control_title), display = true)
         MfpCardBody(stringResource(R.string.dependent_control_body, name))
         // mfp-list--divided, 12 above, compact rows with the module icon tile.
-        MfpDividedList(
-            Modifier.padding(top = 8.dp),
-            items = listOf(
-                { MfpListItem(stringResource(R.string.dependent_goals), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.food, module = MfpModule.Alimentacao) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) },
-                { MfpListItem(stringResource(R.string.dependent_objectives), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.health, module = MfpModule.Saude) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) },
-                { MfpListItem(stringResource(R.string.dependent_workouts), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.workout, module = MfpModule.Saude) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Workouts) }) },
-            ),
-        )
+        MfpDividedList(Modifier.padding(top = 8.dp), items = controls)
     }
     val cancelLink = Confirm(stringResource(R.string.dependent_cancel_link_title), stringResource(R.string.pending_cancel), { link?.let { vm.revokeInvite(it, leaveScreen = false) } }, body = stringResource(R.string.dependent_cancel_link_body, name), danger = true)
     val unlink = Confirm(stringResource(R.string.dependent_unlink_title, name), stringResource(R.string.dependent_unlink), vm::unlink, body = stringResource(R.string.dependent_unlink_body, name))

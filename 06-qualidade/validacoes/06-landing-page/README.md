@@ -3,7 +3,7 @@ id: VAL-MOD-LND
 status: rascunho
 deriva_de: [01-requisitos-funcionais/06-landing-page, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # Validações — 06-landing-page

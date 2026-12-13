@@ -10,15 +10,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Há conexão agora? (00-compartilhado, dados e conexão, RF-APP-DADOS-003/-004; ADR-0042). As telas mostram o que está
- * guardado com o aviso "Sem conexão" e bloqueiam as ações que mudam dados da família enquanto [online] é `false`;
- * quando volta a `true`, atualizam sozinhas.
+ * Is there a connection now? (00-compartilhado, data and connection, RF-APP-DADOS-003/-004; ADR-0042). Screens show what is
+ * stored with the "Sem conexão" notice and block the actions that change family data while [online] is `false`;
+ * when it goes back to `true`, they refresh on their own.
  */
 interface ConnectivityMonitor {
     val online: StateFlow<Boolean>
 }
 
-/** Conexão fixa, para testes e previews; [set] simula cair e voltar. */
+/** Fixed connection, for tests and previews; [set] simulates dropping and coming back. */
 class FixedConnectivity(online: Boolean = true) : ConnectivityMonitor {
     private val state = MutableStateFlow(online)
     override val online: StateFlow<Boolean> = state.asStateFlow()
@@ -27,7 +27,7 @@ class FixedConnectivity(online: Boolean = true) : ConnectivityMonitor {
     }
 }
 
-/** Rede do sistema: alguma rede com internet validada. */
+/** System network: some network with validated internet. */
 class AndroidConnectivityMonitor(context: Context) : ConnectivityMonitor {
     private val manager = context.getSystemService(ConnectivityManager::class.java)
     private val networks = mutableSetOf<Network>()
@@ -49,8 +49,8 @@ class AndroidConnectivityMonitor(context: Context) : ConnectivityMonitor {
                 override fun onLost(network: Network) {
                     synchronized(networks) {
                         networks -= network
-                        // Só o conjunto de redes vivas: na hora do `onLost` o `activeNetwork` ainda pode ser a rede que
-                        // caiu (modo avião), e o app ficaria "online" sem rede.
+                        // Only the set of live networks: at `onLost` time `activeNetwork` may still be the network that
+                        // dropped (airplane mode), and the app would stay "online" without a network.
                         state.value = networks.isNotEmpty()
                     }
                 }

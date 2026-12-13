@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { App, AspectPriority, Aspects, Tags } from 'aws-cdk-lib';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
+import { ObservabilityGuard } from '../aspects/observability-guard.ts';
 import { RequiredTags } from '../aspects/required-tags.ts';
 import { validate, type EnvConfig } from '../envs/_schema.ts';
 import { ApiStack } from '../lib/api-stack.ts';
@@ -12,9 +13,15 @@ import { DnsStack } from '../lib/dns-stack.ts';
 import { EdgeStack } from '../lib/edge-stack.ts';
 import { IdentityStack } from '../lib/identity-stack.ts';
 import { MessagingStack } from '../lib/messaging-stack.ts';
+import { MonitoringStack } from '../lib/monitoring-stack.ts';
+import { ObservabilityStack, rumMonitorParameter, type RumApp } from '../lib/observability-stack.ts';
 import { PreviewStack } from '../lib/preview-stack.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
+import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
+import { SaudeStack } from '../lib/services/saude-stack.ts';
+import { ListaDeEsperaDataStack } from '../lib/services/lista-de-espera-data-stack.ts';
+import { ListaDeEsperaStack } from '../lib/services/lista-de-espera-stack.ts';
 
 // Loads the repo `.env` (gitignored) without overriding what is already set.
 try {
@@ -40,7 +47,7 @@ const version = app.node.tryGetContext('version') ?? process.env.MFP_VERSION ?? 
 
 const env = { account: config.account, region: config.region };
 const name = (layer: string) => `mfp-${config.name}-${layer}`;
-type Layer = 'edge' | 'data' | 'messaging' | 'identity' | 'api' | 'service';
+type Layer = 'edge' | 'data' | 'messaging' | 'identity' | 'api' | 'service' | 'observability';
 type Classification = 'public' | 'internal' | 'personal' | 'sensitive-health';
 const stack = <T extends object>(suffix: string, layer: Layer, component: string, classification: Classification, make: (id: string) => T): T => {
   const created = make(name(suffix));
@@ -56,6 +63,7 @@ const stack = <T extends object>(suffix: string, layer: Layer, component: string
 const dns = config.name === 'prod' ? undefined : stack('dns', 'edge', 'platform', 'public', (id) => new DnsStack(app, id, config, { env }));
 const data = stack('data', 'data', 'platform', 'personal', (id) => new DataStack(app, id, config, { env }));
 const messaging = stack('messaging', 'messaging', 'platform', 'internal', (id) => new MessagingStack(app, id, config, { env }));
+const observability = stack('observability', 'observability', 'platform', 'internal', (id) => new ObservabilityStack(app, id, config, { env }));
 const svcData = stack('svc-identidade-familia-data', 'data', 'servico-identidade-familia', 'personal', (id) =>
   new IdentidadeFamiliaDataStack(app, id, config, data.key, { env }),
 );
@@ -75,6 +83,40 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     api: api.api,
     authorizer: api.authorizer,
     version,
+    alarms: observability.alarms,
+  }),
+);
+const saudeData = stack('svc-saude-data', 'data', 'servico-saude', 'sensitive-health', (id) =>
+  new SaudeDataStack(app, id, config, data.key, { env }),
+);
+stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
+  new SaudeStack(app, id, config, {
+    env,
+    key: data.key,
+    writeTable: saudeData.writeTable,
+    readTable: saudeData.readTable,
+    bus: messaging.bus,
+    api: api.api,
+    authorizer: api.authorizer,
+    version,
+    alarms: observability.alarms,
+  }),
+);
+
+// Waitlist of the landing (ADR-0037): public commands, confirmation email through SES, bounces and complaints.
+const waitlistData = stack('svc-lista-de-espera-data', 'data', 'servico-lista-de-espera', 'personal', (id) =>
+  new ListaDeEsperaDataStack(app, id, config, data.key, { env }),
+);
+stack('svc-lista-de-espera', 'service', 'servico-lista-de-espera', 'personal', (id) =>
+  new ListaDeEsperaStack(app, id, config, {
+    env,
+    key: data.key,
+    writeTable: waitlistData.writeTable,
+    bus: messaging.bus,
+    api: api.api,
+    version,
+    alarms: observability.alarms,
+    ...(dns ? { zone: dns.zone } : {}),
   }),
 );
 
@@ -87,9 +129,29 @@ new ssm.StringParameter(identity, 'WebAppClientIdParameter', {
 });
 
 // Files and `config.json` of the web apps, shared by the edge and the preview origin.
+// API alarms and dashboards read the API id from SSM: deployed after the API stack (dependency, no export).
+const monitoring = stack('monitoring', 'observability', 'platform', 'internal', (id) =>
+  new MonitoringStack(app, id, config, { env, alarms: observability.alarms }),
+);
+monitoring.addDependency(api);
+
 const remotes = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'];
-const base = { environment: config.name, apiBaseUrl: '', agentBaseUrl: '', telemetry: { sink: 'console', sampleRate: 0.1 } };
-const runtimeConfig = (auth: { domain: string; clientId: string } = { domain: identity.domainUrl, clientId: identity.clients['web-app'].userPoolClientId }) => {
+const base = { environment: config.name, apiBaseUrl: '', agentBaseUrl: '' };
+// CloudWatch RUM (ADR-0012): the app monitor of each web app; public PutRumEvents (resource policy), no identity pool.
+type RumIds = Readonly<Record<RumApp, string>>;
+const telemetry = (rum: RumIds, app: RumApp) => ({
+  sink: 'rum',
+  sampleRate: config.observability.rumSessionSampleRate,
+  rum: { applicationId: rum[app], region: config.region },
+});
+const stackRumIds: RumIds = {
+  'landing-page': observability.rumMonitors['landing-page'].attrId,
+  'web-app': observability.rumMonitors['web-app'].attrId,
+};
+const runtimeConfig = (
+  auth: { domain: string; clientId: string } = { domain: identity.domainUrl, clientId: identity.clients['web-app'].userPoolClientId },
+  rum: RumIds = stackRumIds,
+) => {
   const cognito = {
     mode: 'cognito',
     domain: auth.domain,
@@ -100,12 +162,14 @@ const runtimeConfig = (auth: { domain: string; clientId: string } = { domain: id
     identityProvider: 'Google',
   };
   return {
-    // The waitlist service does not exist yet: the landing keeps its fake waitlist in dev. The landing has no session,
-    // but its config.json must still pass @mfp/web-config, which refuses `auth.mode: "dev"` in prod (the landing would
-    // then drop every flag of the file and run on its defaults).
-    landing: { ...base, auth: cognito, remotes: {}, flags: { 'dev.fakeAdapters': config.name !== 'prod' } },
+    // The landing calls the real waitlist service (servico-lista-de-espera) and the real QRY-GetInvitePreview of the
+    // invite fallback (`/invite/{token}`, ADR-0023). The landing has no session, but its config.json must still pass
+    // @mfp/web-config, which refuses `auth.mode: "dev"` in prod (the landing would then drop every flag of the file and
+    // run on its defaults).
+    landing: { ...base, telemetry: telemetry(rum, 'landing-page'), auth: cognito, remotes: {}, flags: {} },
     webApp: {
       ...base,
+      telemetry: telemetry(rum, 'web-app'),
       auth: cognito,
       remotes: Object.fromEntries(remotes.map((id) => [id, `/app/remotes/${id}/mf-manifest.json`])),
       flags: {},
@@ -128,18 +192,31 @@ const previewAuth = (scope: import('constructs').Construct) => ({
   clientId: ssm.StringParameter.valueForStringParameter(scope, `/mfp/${config.name}/identity/web-app-client-id`),
 });
 
-// Stopgap web origin on Amplify Hosting while CloudFront is blocked (account verification): `-c preview=true`, by hand.
-if (flag('preview')) {
-  stack('preview', 'edge', 'platform', 'public', (id) =>
+const previewRum = (scope: import('constructs').Construct): RumIds => ({
+  'landing-page': ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'landing-page')),
+  // prod's preview serves no web-app: no parameter that nothing would read.
+  'web-app': config.preview?.webApp ? ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'web-app')) : '',
+});
+
+// Stopgap web origin on Amplify Hosting while CloudFront is blocked (account verification): dev by hand with
+// `-c preview=true`; prod in the pipeline (landing only, on the apex, approved 2026-12-13).
+if (config.preview && (config.preview.inPipeline || flag('preview'))) {
+  const host = new URL(config.domain.origin).hostname;
+  const preview = stack('preview', 'edge', 'platform', 'public', (id) =>
     new PreviewStack(app, id, config, {
       env,
       remotes,
       version,
-      runtimeConfig: (scope) => runtimeConfig(previewAuth(scope)),
-      // dev serves its own domain from Amplify while the edge is blocked (approved 2026-12-13).
-      domain: config.name === 'dev' ? new URL(config.domain.origin).hostname : undefined,
+      webApp: config.preview?.webApp ?? false,
+      runtimeConfig: (scope) => runtimeConfig(previewAuth(scope), previewRum(scope)),
+      // dev serves its own zone from Amplify (approved 2026-12-13); prod's zone is the apex of mfp-shared.
+      ...(dns ? { domain: host } : config.apexZone ? { apexDomain: config.apexZone } : {}),
     }),
   );
+  // Reads the API id and the client ids from SSM at deploy: after the stacks that write them (order only, no export).
+  preview.addStackDependency(api);
+  preview.addStackDependency(identity);
+  preview.addStackDependency(observability);
 }
 
 Tags.of(app).add('project', 'myfamilypal');
@@ -147,3 +224,4 @@ Tags.of(app).add('env', config.name);
 Tags.of(app).add('managed-by', 'cdk');
 Tags.of(app).add('repo', 'myfamilypal');
 Aspects.of(app).add(new RequiredTags(), { priority: AspectPriority.READONLY });
+Aspects.of(app).add(new ObservabilityGuard(), { priority: AspectPriority.READONLY });

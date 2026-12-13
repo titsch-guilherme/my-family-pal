@@ -5,7 +5,7 @@ tags:
   - and
   - ios
 ---
-# Convite da Ana expirado: Família ganha o selo "1" na barra · tela NavegacaoPrincipal · estado selo
+# Ana's invite expired: Family gets the "1" badge in the bar · screen NavegacaoPrincipal · state selo
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - extendedWaitUntil:

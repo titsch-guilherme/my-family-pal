@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Lista de espera (RF-LND-ESPERA-001..006).
+// Waitlist (RF-LND-ESPERA-001..006).
 import { createFetchHttpClient } from '@mfp/web-networking';
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { act } from 'react';
@@ -55,7 +55,7 @@ describe('RF-LND-ESPERA-001 modo lista de espera', () => {
   });
 });
 
-describe('RF-LND-ESPERA-002 inscrição', () => {
+describe('RF-LND-ESPERA-002 sign-up', () => {
   it('[RF-LND-ESPERA-002] Inscrição enviada', async () => {
     const waitlist = createFakeWaitlistGateway();
     await renderSite('/pt-br/', { waitlist });
@@ -110,7 +110,7 @@ describe('RF-LND-ESPERA-002 inscrição', () => {
   });
 });
 
-describe('RF-LND-ESPERA-003 consentimento da inscrição', () => {
+describe('RF-LND-ESPERA-003 sign-up consent', () => {
   it('[RF-LND-ESPERA-003] Texto junto ao campo', async () => {
     await renderSite('/');
     const form = finalForm();
@@ -133,7 +133,7 @@ describe('RF-LND-ESPERA-003 consentimento da inscrição', () => {
   });
 });
 
-describe('RF-LND-ESPERA-004 confirmação', () => {
+describe('RF-LND-ESPERA-004 confirmation', () => {
   it('[RF-LND-ESPERA-004] Confirmar pelo link', async () => {
     await openLink('/waitlist/confirm/', { waitlist: createFakeWaitlistGateway({ validTokens: [TOKEN] }) });
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Done! We’ll let you know when the app launches.');
@@ -174,7 +174,7 @@ describe('RF-LND-ESPERA-005 sair da lista', () => {
   });
 });
 
-describe('RF-LND-ESPERA-006 depois da confirmação', () => {
+describe('RF-LND-ESPERA-006 after confirmation', () => {
   it('[RF-LND-ESPERA-006] Inscrição confirmada sem data de vencimento', async () => {
     await openLink('/waitlist/confirm/', { waitlist: createFakeWaitlistGateway({ validTokens: [TOKEN] }) });
     expect(screen.getByText(/Your sign-up doesn’t expire/)).toBeTruthy();

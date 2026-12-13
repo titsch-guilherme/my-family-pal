@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-007
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: d40b30eabee9e72d
-atualizado: 2026-12-09
+base: cad7109fe6ba5c78
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-MEMBRO-007 · servico-identidade-familia — Converter perfil de dependente em adulto
@@ -44,13 +44,14 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Contrato | Papel neste componente | Schema | Catálogo |
 |---|---|---|---|
 | `CMD-ConvertDependentToAdult` | trata no `command-side` (handler + agregado + outbox) | [ConvertDependentToAdult.v1.json](../../../../codigo/contratos/family/commands/ConvertDependentToAdult.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
-| `EVT-DependentConvertedToAdult` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [DependentConvertedToAdult.v1.json](../../../../codigo/contratos/family/events/DependentConvertedToAdult.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
+| `EVT-DependentConvertedToAdult` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [DependentConvertedToAdult.v1.json](../../../../codigo/contratos/family/events/DependentConvertedToAdult.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
 
 ## 4. Regras de negócio
 
 | Regra | Texto |
 |---|---|
-| `RN-IDF-MEMBRO-009` | Conversão de dependente em adulto: só o responsável, só com conta vinculada, confirmação reforçada, irreversível. Resultado: tipo Adulto, papel Membro, status Ativo; o membro passa a controlar os próprios dados. Não há conversão automática, porque o app não coleta data de nascimento. |
+| `RN-IDF-MEMBRO-004` | **Responsável** por um dependente é todo **adulto ativo** da família, administrador ou membro (adulto pendente ainda não é). Todos têm os mesmos poderes sobre todos os dependentes: adicionar, gerenciar o perfil e os dados, vínculo e desvínculo de conta, conversão em adulto e remoção (revisto em 2026-12-13, DIV-015: qualquer adulto gerencia os dependentes, decidido em 2026-12-12 na revisão r01 do 02). |
+| `RN-IDF-MEMBRO-009` | Conversão de dependente em adulto: só o responsável, só com conta vinculada, confirmação reforçada, irreversível. Resultado: tipo Adulto, papel Membro, status Ativo; o membro passa a controlar os próprios dados. Não há conversão automática: o cadastro do membro não coleta data de nascimento, e a data que um adulto informar no perfil de saúde opcional do módulo 03 (`RN-SAU-PROGRESSO-011`; dependentes não têm perfil de saúde) nunca muda o tipo do membro (revisto em 2026-12-13, DIV-012, decidido em 2026-12-12, ALI-P-25). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio/README.md).
 
@@ -84,7 +85,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Converter com conta vinculada` | `11a4bbcbc0c592c5` |
 | Cenário | `Sem conta vinculada` | `18d3f7d610abd996` |
 | Cenário | `Sem transição automática` | `73f15d4359bcd9cf` |
-| RN | `RN-IDF-MEMBRO-009` | `315184dd515e20a4` |
+| RN | `RN-IDF-MEMBRO-004` | `e4bc9b62279472a6` |
+| RN | `RN-IDF-MEMBRO-009` | `d8bdbecf0e9278a6` |
 | Contrato | `codigo/contratos/family/commands/ConvertDependentToAdult.v1.json` | `18010f9fbbf3bff4` |
 | Contrato | `codigo/contratos/family/events/DependentConvertedToAdult.v1.json` | `96852365dfd44859` |
 <!-- gerado:fim -->
@@ -102,3 +104,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | RN `RN-IDF-MEMBRO-004` (novo); RN `RN-IDF-MEMBRO-009` (315184dd→d8bdbecf) |
+| 2026-12-13 | status a atualizar → implementada |  |

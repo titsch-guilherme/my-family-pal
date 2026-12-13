@@ -4,8 +4,8 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 
 /**
- * Ponto de extensão da navegação: cada módulo `feature` contribui com UM instalador via multibinding Hilt
- * (`@Provides @IntoSet`) no seu pacote `di`; o `:app` coleta o `Set<NavEntryInstaller>` e monta o `NavDisplay`.
+ * Navigation extension point: each `feature` module contributes ONE installer through Hilt multibinding
+ * (`@Provides @IntoSet`) in its `di` package; `:app` collects the `Set<NavEntryInstaller>` and builds the `NavDisplay`.
  */
 fun interface NavEntryInstaller {
     fun install(scope: EntryProviderScope<NavKey>)

@@ -329,9 +329,14 @@ fun MfpListItem(
 
 /** Leading icon tile of a ListItem: 44 dp, radius-md, `bg-subtle` (or the module pair), 22 dp glyph. */
 @Composable
-fun MfpListItemIcon(icon: ImageVector, modifier: Modifier = Modifier, module: MfpModule? = null) {
+fun MfpListItemIcon(icon: ImageVector, modifier: Modifier = Modifier, module: MfpModule? = null, danger: Boolean = false, enabled: Boolean = true) {
     val c = MfpTheme.colors
-    val (bg, fg) = if (module != null) moduleColors(module) else c.bgSubtle to c.textPrimary
+    val (bg, fg) = when {
+        !enabled -> c.bgSubtle to c.textDisabled
+        danger -> c.dangerBg to c.dangerFg
+        module != null -> moduleColors(module)
+        else -> c.bgSubtle to c.textPrimary
+    }
     Box(modifier.size(44.dp).background(bg, RoundedCornerShape(12.dp)).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
         Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(22.dp))
     }

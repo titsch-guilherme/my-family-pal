@@ -30,7 +30,7 @@ export interface Invite {
   readonly type: InviteType;
   readonly targetMemberId: string;
   readonly invitedName: string;
-  /** SHA-256 of the token; the token itself is never stored (catálogo, regras de domínio). */
+  /** SHA-256 of the token; the token itself is never stored (catalog, domain rules). */
   readonly tokenHash: string;
   /**
    * The token encrypted with the service's KMS key (ADR-0041), bound to `familyId` + `tokenHash`: lets the admin
@@ -78,7 +78,7 @@ export const NAME_MAX_LENGTH = 60;
 export const normalizeName = (raw: string, code = 'invalid-name'): string => {
   const name = raw.trim().replace(/\s+/g, ' ');
   if (name.length === 0 || name.length > NAME_MAX_LENGTH) {
-    throw new DomainError(code, `O nome deve ter de 1 a ${NAME_MAX_LENGTH} caracteres.`);
+    throw new DomainError(code, `The name must have 1 to ${NAME_MAX_LENGTH} characters.`);
   }
   return name;
 };

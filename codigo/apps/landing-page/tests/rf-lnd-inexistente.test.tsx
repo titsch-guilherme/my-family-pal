@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Página não encontrada (RF-LND-INEXISTENTE-001/-002).
+// Page not found (RF-LND-INEXISTENTE-001/-002).
 import { cleanup, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { buildHead, buildSitemap } from '../scripts/seo.ts';

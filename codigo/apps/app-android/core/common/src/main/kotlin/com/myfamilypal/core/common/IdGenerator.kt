@@ -2,7 +2,7 @@ package com.myfamilypal.core.common
 
 import java.util.UUID
 
-/** Origem de identificadores (correlação, idempotência). Abstraída para testes determinísticos. */
+/** Source of identifiers (correlation, idempotency). Abstracted for deterministic tests. */
 fun interface IdGenerator {
     fun newId(): String
 }

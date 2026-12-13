@@ -1,4 +1,4 @@
-// Composição do módulo foods. Enquanto não houver contrato HTTP, usa sempre o adaptador fake.
+// Composition of the foods module. While there is no HTTP contract, it always uses the fake adapter.
 
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { createFakeFoodRepository } from '../adapters/outbound/fake-food-repository.ts';

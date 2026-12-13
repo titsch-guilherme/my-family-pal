@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Fluxo: tornar um membro administrador
-# Tela PerfilAdulto · estado confirmarPromover · como chegar: Família → membro adulto → Tornar administrador → confirmar
+# Flow: make a member admin
+# Screen PerfilAdulto · state confirmarPromover · how to get there: Family → adult member → Make admin → confirm
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - startRecording: ${PLAT}-promover-admin-compact

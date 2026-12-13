@@ -5,7 +5,7 @@ import { createListFoods } from '../src/application/list-foods.ts';
 import featureModule from '../src/module.tsx';
 
 describe('remote foods', () => {
-  it('caso de uso listFoods ordena por título', async () => {
+  it('listFoods use case sorts by title', async () => {
     const listFoods = createListFoods({
       repository: createFakeFoodRepository([
         { id: '2', title: 'b' },

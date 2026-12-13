@@ -27,6 +27,20 @@ export const prod: EnvConfig = {
     },
   },
   api: { corsOrigins: [origin] },
+  mail: { domain: 'my-family-pal.com', from: 'My Family Pal <no-reply@my-family-pal.com>' },
+  // Landing only, on the apex, from Amplify while CloudFront is blocked (approved 2026-12-13); deployed by deploy-prod.
+  preview: { inPipeline: true, webApp: false },
+  apexZone: {
+    name: 'my-family-pal.com',
+    writerRoleArn: `arn:aws:iam::${process.env.MFP_AWS_ACCOUNT_SHARED ?? ''}:role/mfp-dns-prod-writer`,
+  },
   data: { retainOnDelete: true, pointInTimeRecovery: true, deletionProtection: true },
-  observability: { logRetentionDays: 30 },
+  observability: {
+    logRetentionDays: 30,
+    traceSampling: { reservoirPerSecond: 1, fixedRate: 0.1 },
+    alarmEmail: process.env.MFP_ALARM_EMAIL_PROD ?? '',
+    dataProtection: true,
+    rumSessionSampleRate: 0.5,
+    synthetics: true,
+  },
 };

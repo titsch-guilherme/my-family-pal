@@ -16,24 +16,31 @@ let package = Package(
         .library(name: "MFPDesignSystem", targets: ["MFPDesignSystem"]),
         .library(name: "MFPStorage", targets: ["MFPStorage"]),
         .library(name: "MFPTelemetry", targets: ["MFPTelemetry"]),
+        .library(name: "MFPNotifications", targets: ["MFPNotifications"]),
         .library(name: "MFPTesting", targets: ["MFPTesting"]),
+        // Código simulado (ADR-0051): só o app MyFamilyPalMock e os testes ligam este produto.
+        .library(name: "MFPAuthFakes", targets: ["MFPAuthFakes"]),
     ],
     targets: [
         .target(name: "MFPCommon"),
         .target(name: "MFPContracts"),
         .target(name: "MFPConfig"),
         .target(name: "MFPAuth", dependencies: ["MFPCommon"]),
+        .target(name: "MFPAuthFakes", dependencies: ["MFPAuth"]),
         .target(name: "MFPNetworking", dependencies: ["MFPCommon", "MFPContracts", "MFPAuth"]),
         .target(name: "MFPNavigation"),
         // Brand fonts (ADR-0029), registered at first use by MfpFont.
         .target(name: "MFPDesignSystem", resources: [.copy("Resources/Fonts")]),
         .target(name: "MFPStorage", dependencies: ["MFPCommon"]),
         .target(name: "MFPTelemetry"),
+        // Avisos locais (ADR-0039): fim do descanso do treino guiado.
+        .target(name: "MFPNotifications"),
         .target(name: "MFPTesting", dependencies: ["MFPCommon", "MFPAuth", "MFPNetworking", "MFPContracts"]),
         .testTarget(name: "MFPNetworkingTests", dependencies: ["MFPNetworking", "MFPTesting", "MFPContracts", "MFPAuth", "MFPCommon"]),
         .testTarget(name: "MFPNavigationTests", dependencies: ["MFPNavigation", "MFPConfig"]),
         .testTarget(name: "MFPAuthTests", dependencies: ["MFPAuth"]),
         .testTarget(name: "MFPDesignSystemTests", dependencies: ["MFPDesignSystem"]),
+        .testTarget(name: "MFPTelemetryTests", dependencies: ["MFPTelemetry"]),
     ],
     swiftLanguageModes: [.v6]
 )

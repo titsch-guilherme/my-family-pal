@@ -21,7 +21,7 @@ function toDomain(dto: InvitePreviewDto): InvitePreview {
   return { state: 'unavailable' };
 }
 
-/** `GET /api/family/v1/queries/GetInvitePreview?inviteToken=...` — única rota pública (sem Authorization). */
+/** `GET /api/family/v1/queries/GetInvitePreview?inviteToken=...`: the only public route (no Authorization). */
 export function createHttpInvitePreviewGateway(http: HttpClient): InvitePreviewGateway {
   return {
     async getPreview(token, signal) {

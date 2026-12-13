@@ -63,7 +63,8 @@ export const familyClaims = (user: UserView | undefined, family: FamilyView | un
   if (!member) return { memberships: '', guardianOf: '' };
   const role = member.kind === 'dependent' ? 'dependent' : member.role;
   if (!role) return { memberships: '', guardianOf: '' };
-  const guardianOf = role === 'admin' ? family.members.filter((m) => m.kind === 'dependent').map((m) => m.memberId) : [];
+  // Every active adult is guardian of every dependent (RN-IDF-MEMBRO-004, revised by DIV-015).
+  const guardianOf = role === 'dependent' ? [] : family.members.filter((m) => m.kind === 'dependent').map((m) => m.memberId);
   return { memberships: `${family.familyId}:${role}`, guardianOf: guardianOf.join(' ') };
 };
 
