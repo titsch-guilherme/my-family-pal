@@ -27,7 +27,10 @@ try {
 
 const app = new App();
 const envName = app.node.tryGetContext('env') ?? 'dev';
-const configs: Record<string, () => Promise<EnvConfig>> = { dev: async () => (await import('../envs/dev.ts')).dev };
+const configs: Record<string, () => Promise<EnvConfig>> = {
+  dev: async () => (await import('../envs/dev.ts')).dev,
+  prod: async () => (await import('../envs/prod.ts')).prod,
+};
 const load = configs[envName];
 if (!load) throw new Error(`Unknown environment "${envName}".`);
 const config = validate(await load());
@@ -46,7 +49,9 @@ const stack = <T extends object>(suffix: string, layer: Layer, component: string
   return created;
 };
 
-const dns = stack('dns', 'edge', 'platform', 'public', (id) => new DnsStack(app, id, config, { env }));
+// dev has a zone of its own, delegated from the apex; prod writes in the apex zone of `mfp-shared` (role
+// `mfp-dns-prod-writer`), so it has no dns stack.
+const dns = config.name === 'prod' ? undefined : stack('dns', 'edge', 'platform', 'public', (id) => new DnsStack(app, id, config, { env }));
 const data = stack('data', 'data', 'platform', 'personal', (id) => new DataStack(app, id, config, { env }));
 const messaging = stack('messaging', 'messaging', 'platform', 'internal', (id) => new MessagingStack(app, id, config, { env }));
 const svcData = stack('svc-identidade-familia-data', 'data', 'servico-identidade-familia', 'personal', (id) =>
@@ -73,6 +78,8 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
 
 // The edge needs the zone delegated by the registrar (certificate by DNS): deployed with `-c edge=true` once it is.
 if (app.node.tryGetContext('edge') === 'true' || app.node.tryGetContext('edge') === true) {
+  // prod's certificate validation and alias records go in the apex zone of another account: not built yet.
+  if (!dns) throw new Error(`The edge of ${config.name} needs its records in the apex zone of mfp-shared (not built yet).`);
   const remotes = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'];
   const base = { environment: config.name, apiBaseUrl: '', agentBaseUrl: '', telemetry: { sink: 'console', sampleRate: 0.1 } };
   stack('edge', 'edge', 'platform', 'public', (id) =>

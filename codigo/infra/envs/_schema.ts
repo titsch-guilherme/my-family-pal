@@ -35,5 +35,8 @@ export const validate = (config: EnvConfig): EnvConfig => {
     throw new Error('prod must retain and protect its data.');
   }
   if (config.name === 'prod' && config.auth.restrictToAllowlist) throw new Error('prod is open to any Google account.');
+  if (!config.auth.googleClientId) {
+    throw new Error(`Google OAuth client of ${config.name} missing: set MFP_GOOGLE_CLIENT_ID_${config.name.toUpperCase()} or envs/${config.name}.ts.`);
+  }
   return config;
 };
