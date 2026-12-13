@@ -3,7 +3,7 @@
   "titulo": "03-saude-e-exercicios",
   "sigla": "SAU",
   "data": "2026-12-12",
-  "gerado_em": "2026-12-12T15:44:35",
+  "gerado_em": "2026-12-12T20:42:07",
   "total_rf": 47,
   "prontos": 47,
   "percentual": 100.0,
@@ -3612,7 +3612,7 @@
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
           "status": "ok",
-          "detalhe": "CMD-DeleteBodyAssessment, CMD-RecordBodyAssessment, EVT-BodyAssessmentDeleted, EVT-BodyAssessmentRecorded, EVT-ProgressEntryDeleted, EVT-ProgressRecorded"
+          "detalhe": "CMD-DeleteBodyAssessment, CMD-RecordBodyAssessment, EVT-BodyAssessmentDeleted, EVT-BodyAssessmentRecorded, EVT-ProgressEntryDeleted, EVT-ProgressRecorded, QRY-ListBodyAssessments"
         },
         {
           "grupo": "Arquitetura",
@@ -3734,7 +3734,7 @@
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
           "status": "ok",
-          "detalhe": "CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded"
+          "detalhe": "CMD-RecordBodyAssessment, EVT-BodyAssessmentRecorded, QRY-ListBodyAssessments"
         },
         {
           "grupo": "Arquitetura",
@@ -5950,14 +5950,14 @@
     "CAP:treinos": "aprovado na rodada 2026-12-09-r02",
     "ART:catalogo-de-exercicios": "aprovado na rodada 2026-12-12-r09",
     "ART:catalogo-de-medidas": "aprovado na rodada 2026-12-10-r03",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-12-r11",
-    "TELA:saude-e-exercicios/AvaliacaoCorporal": "aprovado na rodada 2026-12-12-r11",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-12-r12",
+    "TELA:saude-e-exercicios/AvaliacaoCorporal": "aprovado na rodada 2026-12-12-r12",
     "TELA:saude-e-exercicios/BibliotecaExercicios": "aprovado na rodada 2026-12-12-r11",
-    "TELA:saude-e-exercicios/ExecucaoTreino": "aprovado na rodada 2026-12-12-r11",
-    "TELA:saude-e-exercicios/Objetivos": "aprovado na rodada 2026-12-12-r11",
-    "TELA:saude-e-exercicios/Progresso": "aprovado na rodada 2026-12-12-r11",
-    "TELA:saude-e-exercicios/ResumoTreino": "aprovado na rodada 2026-12-12-r11",
-    "TELA:saude-e-exercicios/TreinosPlano": "aprovado na rodada 2026-12-12-r11",
+    "TELA:saude-e-exercicios/ExecucaoTreino": "aprovado na rodada 2026-12-12-r12",
+    "TELA:saude-e-exercicios/Objetivos": "aprovado na rodada 2026-12-12-r12",
+    "TELA:saude-e-exercicios/Progresso": "aprovado na rodada 2026-12-12-r12",
+    "TELA:saude-e-exercicios/ResumoTreino": "aprovado na rodada 2026-12-12-r12",
+    "TELA:saude-e-exercicios/TreinosPlano": "aprovado na rodada 2026-12-12-r12",
     "FLUXO:saude-e-exercicios/01-montar-plano": "aprovado na rodada 2026-12-11-r08",
     "FLUXO:saude-e-exercicios/02-fazer-treino-guiado": "aprovado na rodada 2026-12-11-r07",
     "COMP:ActionDock": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",

@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-12T18:12:23",
+  "atualizado": "2026-12-12T20:42:07",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -857,14 +857,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "4af4ba6a79d23639"
+        },
+        {
+          "rodada": "2026-12-12-r12",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d6f1473123284210"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r11",
+      "rodada": "2026-12-12-r12",
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "4af4ba6a79d23639",
+      "hash": "d6f1473123284210",
       "rfs_hash": {
         "RF-SAU-EXECUCAO-001": "0532b9c81697e3c3",
         "RF-SAU-EXECUCAO-002": "f81d568c6d16601e",
@@ -921,14 +929,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "25922a8176211719"
+        },
+        {
+          "rodada": "2026-12-12-r12",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2d363f831d9117a5"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r11",
+      "rodada": "2026-12-12-r12",
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "25922a8176211719",
+      "hash": "2d363f831d9117a5",
       "rfs_hash": {
         "RF-SAU-EXECUCAO-007": "66be4503e2284e9f",
         "RF-SAU-EXECUCAO-008": "f2b95ce17d592fd8",
@@ -997,14 +1013,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e25d14f9f3d07237"
+        },
+        {
+          "rodada": "2026-12-12-r12",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "82701b1a7aad9c2d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r11",
+      "rodada": "2026-12-12-r12",
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "e25d14f9f3d07237",
+      "hash": "82701b1a7aad9c2d",
       "rfs_hash": {
         "RF-SAU-EXECUCAO-001": "0532b9c81697e3c3",
         "RF-SAU-TREINO-001": "c33ca4a39aa7db51",
@@ -2669,14 +2693,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "0cb9dd1787c029a4"
+        },
+        {
+          "rodada": "2026-12-12-r12",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "265e760eda908747"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r11",
+      "rodada": "2026-12-12-r12",
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "0cb9dd1787c029a4",
+      "hash": "265e760eda908747",
       "rfs_hash": {
         "RF-SAU-PROGRESSO-007": "5c7408a7943fc3fc",
         "RF-SAU-PROGRESSO-008": "9679c86a9eefa1a9"
@@ -2718,14 +2750,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "6727f7609ed20aed"
+        },
+        {
+          "rodada": "2026-12-12-r12",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2e5e69d468e389ca"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r11",
+      "rodada": "2026-12-12-r12",
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "6727f7609ed20aed",
+      "hash": "2e5e69d468e389ca",
       "rfs_hash": {
         "RF-SAU-OBJETIVO-001": "060df55050e770a8",
         "RF-SAU-OBJETIVO-002": "0113a7f7dfb832d0",
@@ -2771,14 +2811,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "ff7c3913587ec1d5"
+        },
+        {
+          "rodada": "2026-12-12-r12",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6f0f86d0aa9e5b2d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r11",
+      "rodada": "2026-12-12-r12",
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "ff7c3913587ec1d5",
+      "hash": "6f0f86d0aa9e5b2d",
       "rfs_hash": {
         "RF-SAU-OBJETIVO-003": "edf83a745f0e8abd",
         "RF-SAU-OBJETIVO-007": "9f5f041b707d6dd0",
@@ -2839,14 +2887,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7fd35604411cc1ad"
+        },
+        {
+          "rodada": "2026-12-12-r12",
+          "data": "2026-12-12",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b4bf21c88ffccbfe"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r11",
+      "rodada": "2026-12-12-r12",
       "data": "2026-12-12",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7fd35604411cc1ad"
+      "hash": "b4bf21c88ffccbfe"
     },
     "COMP:NavigationRail": {
       "tipo": "COMP",
@@ -3038,7 +3094,15 @@
       "rodada": "2026-12-12-r12",
       "gerada_em": "2026-12-12T18:12:23",
       "itens": 123,
-      "registrada_em": null
+      "registrada_em": "2026-12-12T20:42:07",
+      "revisor": "Guilherme",
+      "aprovados": 7,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-12T20:42:07",
+        "confirmado_por": "Guilherme, thread Projeto para criar app de gestão familiar, 2026-12-12 23:41 UTC (\"Aprovado\", rodada r12 e item 4)"
+      }
     }
   ],
   "auditorias": [
@@ -3104,7 +3168,7 @@
     },
     {
       "data": "2026-12-12",
-      "gerado_em": "2026-12-12T15:44:35",
+      "gerado_em": "2026-12-12T20:42:07",
       "total_rf": 47,
       "prontos": 47,
       "percentual": 100.0,
