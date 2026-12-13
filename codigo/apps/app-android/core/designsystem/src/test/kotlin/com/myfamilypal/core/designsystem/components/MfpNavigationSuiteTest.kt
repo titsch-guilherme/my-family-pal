@@ -1,0 +1,133 @@
+package com.myfamilypal.core.designsystem.components
+
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import kotlin.test.assertEquals
+
+/**
+ * Forma, destino atual e selo da navegação principal (00-compartilhado, navegacao-principal), renderizados na JVM.
+ * O tamanho da janela vem dos qualificadores do Robolectric: a largura decide, não o tipo de aparelho.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
+class MfpNavigationSuiteTest {
+    @get:Rule val compose = createComposeRule()
+
+    private val labels = listOf("Início", "Alimentação", "Saúde", "Assistente", "Família")
+
+    private fun destinations(badge: Pair<Int, String>? = null) = labels.mapIndexed { i, label ->
+        MfpNavDestination(
+            key = label,
+            label = label,
+            icon = Icons.Filled.Home,
+            badge = if (i == 4) badge?.first else null,
+            badgeLabel = if (i == 4) badge?.second else null,
+        )
+    }
+
+    private fun show(selected: String = "Família", badge: Pair<Int, String>? = null, onSelect: (MfpNavDestination) -> Unit = {}) {
+        compose.setContent {
+            MfpTheme {
+                MfpNavigationSuite(destinations = destinations(badge), selected = selected, onSelect = onSelect) { BasicText("conteúdo") }
+            }
+        }
+    }
+
+    private fun assertForm(tabBar: Boolean, rail: Boolean) {
+        assertEquals(tabBar, compose.onAllNodesWithTagCount(MfpNavTags.TAB_BAR) > 0, "barra")
+        assertEquals(rail, compose.onAllNodesWithTagCount(MfpNavTags.RAIL) > 0, "rail")
+        labels.forEach { compose.onNodeWithText(it).assertExists() }
+    }
+
+    private fun androidx.compose.ui.test.junit4.ComposeContentTestRule.onAllNodesWithTagCount(tag: String) =
+        onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.TestTag, tag)).fetchSemanticsNodes().size
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w390dp-h844dp-port")
+    fun `RF-APP-NAV-002 C01 celular em retrato mostra a barra`() {
+        show()
+        assertForm(tabBar = true, rail = false)
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w700dp-h900dp-port")
+    fun `RF-APP-NAV-002 C02 foldable aberto mostra o rail`() {
+        show()
+        assertForm(tabBar = false, rail = true)
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w1280dp-h800dp-land")
+    fun `RF-APP-NAV-002 C03 tela larga mostra a gaveta com os destinos`() {
+        show()
+        assertForm(tabBar = false, rail = false)
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w844dp-h390dp-land")
+    fun `RF-APP-NAV-002 C02 celular em paisagem mostra o rail`() {
+        show()
+        assertForm(tabBar = false, rail = true)
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w420dp-h1000dp-port")
+    fun `RF-APP-NAV-002 C04 a largura decide - tablet em tela dividida com largura compact usa a barra`() {
+        show()
+        assertForm(tabBar = true, rail = false)
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w390dp-h844dp-port")
+    fun `RF-APP-NAV-004 C01 destino atual destacado e C02 anunciado como aba selecionada`() {
+        var picked: String? = null
+        show(selected = "Família") { picked = it.label }
+        compose.onNodeWithText("Família", useUnmergedTree = false).assertIsSelected()
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab))
+        compose.onNodeWithText("Início").assertIsNotSelected()
+        compose.onNodeWithText("Saúde").performClick()
+        assertEquals("Saúde", picked)
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w390dp-h844dp-port", fontScale = 2.0f)
+    fun `RF-APP-NAV-004 C04 fonte grande mostra todos os rótulos`() {
+        show()
+        labels.forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w390dp-h844dp-port")
+    fun `RF-APP-NAV-006 C01 selo com número e texto para o leitor de tela`() {
+        show(badge = 1 to "1 convite falhou")
+        compose.onNodeWithText("1").assertExists()
+        compose.onNodeWithContentDescription("1 convite falhou").assertExists()
+    }
+
+    @Test
+    @Config(qualifiers = "pt-rBR-w390dp-h844dp-port")
+    fun `RF-APP-NAV-006 C02 sem falha nenhum destino leva selo`() {
+        show(badge = null)
+        assertEquals(0, compose.onAllNodesWithText("1").fetchSemanticsNodes().size)
+    }
+}

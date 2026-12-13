@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/LogPlannedMeal.v1.json",
+  "title": "LogPlannedMeal",
+  "description": "\"Comi o planejado\": registra a refeição do cardápio com a porção do membro.",
+  "x-contract": {
+    "id": "CMD-LogPlannedMeal",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/LogPlannedMeal",
+    "authorization": "self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-DiaryEntriesLogged"
+    ],
+    "requirements": [
+      "RF-ALI-DIARIO-006"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "log_planned_meal",
+    "confirmation": "none",
+    "description": "\"Comi o planejado\": registra a refeição do cardápio com a porção do membro."
+  },
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "entryIds": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "minItems": 1,
+        "maxItems": 1
+      }
+    },
+    "required": [
+      "entryIds"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    },
+    "meal": {
+      "type": "string",
+      "enum": [
+        "breakfast",
+        "lunch",
+        "afternoon_snack",
+        "dinner",
+        "late_snack"
+      ],
+      "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+    },
+    "servings": {
+      "type": "number",
+      "maximum": 3,
+      "multipleOf": 0.25,
+      "minimum": 0.25
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "date",
+    "meal"
+  ]
+}

@@ -15,7 +15,7 @@ atualizado: 2026-12-07
 - Pré-condições: aba Alimentação, segmento "Receitas".
 
 **Caminho feliz**
-1. O app lista as receitas da família, com categoria, tempo, porções e macros por porção.
+1. O app lista as receitas da família, com as refeições em que se aplicam, tempo, porções e macros por porção.
 2. O usuário filtra por chip ou digita na busca.
 3. Toca em uma receita e vê o detalhe.
 
@@ -29,7 +29,7 @@ atualizado: 2026-12-07
 - Gatilho: toca em "Nova receita".
 
 **Caminho feliz**
-1. O app abre o formulário: nome, categoria, tempo, porções, modo de preparo.
+1. O app abre o formulário: nome, refeições em que se aplica, tempo, porções, modo de preparo.
 2. O usuário adiciona ingredientes: busca o alimento (nome ou código de barras, `FL-ALI-ALIMENTO-01` e `-03`) e informa a quantidade.
 3. O app mostra calorias e macros por porção atualizando a cada ingrediente.
 4. O usuário toca em "Salvar"; a receita é criada.

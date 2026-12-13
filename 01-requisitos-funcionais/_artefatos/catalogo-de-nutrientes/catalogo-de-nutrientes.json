@@ -1,0 +1,186 @@
+{
+  "$schema": "./catalogo-de-nutrientes.schema.json",
+  "id": "ART-NUTRIENTES",
+  "version": "2026-12-12",
+  "locales": [
+    "pt-BR",
+    "en-US"
+  ],
+  "units": [
+    {
+      "id": "kcal",
+      "symbol": "kcal"
+    },
+    {
+      "id": "g",
+      "symbol": "g"
+    },
+    {
+      "id": "mg",
+      "symbol": "mg"
+    }
+  ],
+  "nutrients": [
+    {
+      "id": "energy",
+      "parent": null,
+      "unit": "kcal",
+      "name": {
+        "pt-BR": "Calorias",
+        "en-US": "Calories"
+      },
+      "core": true,
+      "order": 1,
+      "status": "active"
+    },
+    {
+      "id": "carbohydrate",
+      "parent": null,
+      "unit": "g",
+      "name": {
+        "pt-BR": "Carboidrato",
+        "en-US": "Carbs"
+      },
+      "core": true,
+      "order": 2,
+      "status": "active"
+    },
+    {
+      "id": "fiber",
+      "parent": "carbohydrate",
+      "unit": "g",
+      "name": {
+        "pt-BR": "Fibras",
+        "en-US": "Fiber"
+      },
+      "core": false,
+      "order": 3,
+      "status": "active"
+    },
+    {
+      "id": "sugars",
+      "parent": "carbohydrate",
+      "unit": "g",
+      "name": {
+        "pt-BR": "Açúcares",
+        "en-US": "Sugars"
+      },
+      "core": false,
+      "order": 4,
+      "status": "active"
+    },
+    {
+      "id": "added-sugars",
+      "parent": "sugars",
+      "unit": "g",
+      "name": {
+        "pt-BR": "Açúcares adicionados",
+        "en-US": "Added sugars"
+      },
+      "core": false,
+      "order": 5,
+      "status": "active"
+    },
+    {
+      "id": "protein",
+      "parent": null,
+      "unit": "g",
+      "name": {
+        "pt-BR": "Proteína",
+        "en-US": "Protein"
+      },
+      "core": true,
+      "order": 6,
+      "status": "active"
+    },
+    {
+      "id": "fat",
+      "parent": null,
+      "unit": "g",
+      "name": {
+        "pt-BR": "Gordura",
+        "en-US": "Fat"
+      },
+      "core": true,
+      "order": 7,
+      "status": "active"
+    },
+    {
+      "id": "saturated-fat",
+      "parent": "fat",
+      "unit": "g",
+      "name": {
+        "pt-BR": "Gordura saturada",
+        "en-US": "Saturated fat"
+      },
+      "core": false,
+      "order": 8,
+      "status": "active"
+    },
+    {
+      "id": "unsaturated-fat",
+      "parent": "fat",
+      "unit": "g",
+      "name": {
+        "pt-BR": "Gordura insaturada",
+        "en-US": "Unsaturated fat"
+      },
+      "core": false,
+      "order": 9,
+      "status": "active"
+    },
+    {
+      "id": "trans-fat",
+      "parent": "fat",
+      "unit": "g",
+      "name": {
+        "pt-BR": "Gordura trans",
+        "en-US": "Trans fat"
+      },
+      "core": false,
+      "order": 10,
+      "status": "active"
+    },
+    {
+      "id": "cholesterol",
+      "parent": null,
+      "unit": "mg",
+      "name": {
+        "pt-BR": "Colesterol",
+        "en-US": "Cholesterol"
+      },
+      "core": false,
+      "order": 11,
+      "status": "active"
+    },
+    {
+      "id": "sodium",
+      "parent": null,
+      "unit": "mg",
+      "name": {
+        "pt-BR": "Sódio",
+        "en-US": "Sodium"
+      },
+      "core": false,
+      "order": 12,
+      "status": "active"
+    },
+    {
+      "id": "potassium",
+      "parent": null,
+      "unit": "mg",
+      "name": {
+        "pt-BR": "Potássio",
+        "en-US": "Potassium"
+      },
+      "core": false,
+      "order": 13,
+      "status": "active"
+    }
+  ],
+  "energyFactors": {
+    "carbohydrate": 4,
+    "protein": 4,
+    "fat": 9
+  }
+}

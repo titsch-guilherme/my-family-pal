@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-SAU-TREINO-006-app-android
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-006
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 636e8197968dd288
+base: 6693c683ae867746
 atualizado: 2026-12-12
 ---
 
@@ -87,7 +87,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TreinosPlano | `mfp-badge` | `module-saude`, `success` | `MfpBadge` | ✓ |
 | TreinosPlano | `mfp-banner` | `info`, `success` | `MfpBanner` | ✓ |
 | TreinosPlano | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
-| TreinosPlano | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| TreinosPlano | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
 | TreinosPlano | `mfp-chip` | — | `MfpChip` | ✓ |
 | TreinosPlano | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | TreinosPlano | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
@@ -96,7 +96,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TreinosPlano | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | TreinosPlano | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | TreinosPlano | `mfp-segmented` | — | `MfpSegmented` | ✓ |
-| TreinosPlano | `mfp-set-row` | `current` | `MfpSetRow` | ✓ |
+| TreinosPlano | `mfp-set-row` | — | `MfpSetRow` | ✓ |
 | TreinosPlano | `mfp-set-table` | — | `MfpSetTable` | falta |
 | TreinosPlano | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | TreinosPlano | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
@@ -139,6 +139,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - TreinosPlano: `.tp-ss__label`: gap 6px · margin 4px 0 0 · font 700 12px/1.3 "DM Sans"
 - TreinosPlano: `.tp-ss__label svg`: width 14px · height 14px
 - TreinosPlano: `.tp-sheet-list`: margin 0 · padding 0
+- TreinosPlano: `.tp-copy-dest`: gap 8px
 - TreinosPlano: `.tp-ongoing`: gap 12px
 - TreinosPlano: `.tp-add`: gap 8px
 - TreinosPlano: `.tp-week`: gap 6px · margin 0 · padding 0
@@ -192,7 +193,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR). Onde roda: CI ci-app-android (unidade) · Local emulador (instrumentado) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-006.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-006 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-TREINO-006.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-006.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-006 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-android.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -211,7 +212,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` | `ea72f65be931893b` |
 | Contrato | `codigo/contratos/health/events/WorkoutPlanSet.v1.json` | `6a494985392176fd` |
 | Contrato | `codigo/contratos/health/queries/GetWorkoutPlan.v1.json` | `10db1056aad1bc6e` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `e25d14f9f3d07237` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `82701b1a7aad9c2d` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -245,3 +246,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/commands/SetWorkoutPlan.v1.json` (647ee9cc→ea72f65b); Tela `saude-e-exercicios/TreinosPlano` (2ef98127→e25d14f9) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/TreinosPlano` (e25d14f9→82701b1a) |

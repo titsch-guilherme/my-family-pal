@@ -7,7 +7,7 @@ rf: RF-SAU-TREINO-016
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
-base: 280bc7ec8334545f
+base: b4de85ea00c78646
 atualizado: 2026-12-12
 ---
 
@@ -87,8 +87,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TreinosPlano | `mfp-badge` | `module-saude`, `success` | `MfpBadge` | ✓ |
 | TreinosPlano | `mfp-banner` | `info`, `success` | `MfpBanner` | ✓ |
 | TreinosPlano | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
-| TreinosPlano | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
-| TreinosPlano | `mfp-chip` | — | `MfpChip` | falta |
+| TreinosPlano | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
+| TreinosPlano | `mfp-chip` | — | `MfpChip` | ✓ |
 | TreinosPlano | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | TreinosPlano | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | TreinosPlano | `mfp-field` | `unit` | `MfpField` | ✓ |
@@ -96,7 +96,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TreinosPlano | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | TreinosPlano | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
 | TreinosPlano | `mfp-segmented` | — | `MfpSegmented` | falta |
-| TreinosPlano | `mfp-set-row` | `current` | `MfpSetRow` | falta |
+| TreinosPlano | `mfp-set-row` | — | `MfpSetRow` | ✓ |
 | TreinosPlano | `mfp-set-table` | — | `MfpSetTable` | falta |
 | TreinosPlano | `mfp-sheet` | `contained` | `MfpSheet` | falta |
 | TreinosPlano | `mfp-snackbar` | — | `MfpSnackbar` | falta |
@@ -139,6 +139,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - TreinosPlano: `.tp-ss__label`: gap 6px · margin 4px 0 0 · font 700 12px/1.3 "DM Sans"
 - TreinosPlano: `.tp-ss__label svg`: width 14px · height 14px
 - TreinosPlano: `.tp-sheet-list`: margin 0 · padding 0
+- TreinosPlano: `.tp-copy-dest`: gap 8px
 - TreinosPlano: `.tp-ongoing`: gap 12px
 - TreinosPlano: `.tp-add`: gap 8px
 - TreinosPlano: `.tp-week`: gap 6px · margin 0 · padding 0
@@ -193,7 +194,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-016.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-016 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-TREINO-016.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/treinos/RF-SAU-TREINO-016.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-TREINO-016 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -211,7 +212,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/commands/CopyWorkout.v1.json` | `9b1baae762ffc6e7` |
 | Contrato | `codigo/contratos/health/events/WorkoutCopied.v1.json` | `1ff08d31e3a23e48` |
 | Contrato | `codigo/contratos/health/events/WorkoutCreated.v1.json` | `0bbd9f08658010e3` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `e25d14f9f3d07237` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `82701b1a7aad9c2d` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -245,3 +246,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/commands/CopyWorkout.v1.json` (c0bae479→9b1baae7); Tela `saude-e-exercicios/TreinosPlano` (2ef98127→e25d14f9) |
+| 2026-12-12 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (e25d14f9→82701b1a) |

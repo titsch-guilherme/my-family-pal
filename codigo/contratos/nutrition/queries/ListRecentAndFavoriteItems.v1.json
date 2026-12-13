@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/queries/ListRecentAndFavoriteItems.v1.json",
+  "title": "ListRecentAndFavoriteItems",
+  "description": "Recentes (até 20, últimos 30 dias, com a última quantidade) e favoritos do membro, para a busca do diário.",
+  "x-contract": {
+    "id": "QRY-ListRecentAndFavoriteItems",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/ListRecentAndFavoriteItems",
+    "authorization": "self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "requirements": [
+      "RF-ALI-DIARIO-009",
+      "RF-ALI-DIARIO-017"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Recentes (até 20, últimos 30 dias, com a última quantidade) e favoritos do membro, para a busca do diário."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "recent": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "itemKind": {
+                "type": "string",
+                "enum": [
+                  "food",
+                  "recipe"
+                ]
+              },
+              "itemId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 120 caracteres, sem espaços nas pontas."
+              },
+              "lastQuantity": {
+                "type": "number",
+                "maximum": 10000,
+                "multipleOf": 0.01,
+                "exclusiveMinimum": 0,
+                "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+              },
+              "lastMeasureId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kcal": {
+                    "type": "number",
+                    "maximum": 10000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Calorias (kcal)."
+                  },
+                  "proteinG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "carbsG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "fatG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  }
+                },
+                "required": [
+                  "kcal",
+                  "proteinG",
+                  "carbsG",
+                  "fatG"
+                ],
+                "description": "Calorias e macros."
+              },
+              "verified": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "itemKind",
+              "itemId",
+              "name",
+              "values"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "favorites": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "itemKind": {
+                "type": "string",
+                "enum": [
+                  "food",
+                  "recipe"
+                ]
+              },
+              "itemId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 120 caracteres, sem espaços nas pontas."
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kcal": {
+                    "type": "number",
+                    "maximum": 10000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Calorias (kcal)."
+                  },
+                  "proteinG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "carbsG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "fatG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  }
+                },
+                "required": [
+                  "kcal",
+                  "proteinG",
+                  "carbsG",
+                  "fatG"
+                ],
+                "description": "Calorias e macros."
+              },
+              "verified": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "itemKind",
+              "itemId",
+              "name",
+              "values"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 200
+        }
+      },
+      "required": [
+        "recent",
+        "favorites"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

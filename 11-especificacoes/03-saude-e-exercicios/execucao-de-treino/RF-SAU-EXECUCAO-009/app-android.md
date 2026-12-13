@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-009-app-android
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-009
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 9183230d7c16ba6b
+base: 09d2f9644e5cce4a
 atualizado: 2026-12-12
 ---
 
@@ -142,6 +142,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - ExecucaoTreino: `.ex-chart-x`: gap 10px · font 400 11px/1.2 "DM Sans"
 - ExecucaoTreino: `.ex-dock .mfp-button` (min-width: 600px): min-width 280px
 - ExecucaoTreino: `.ex-wrap` (min-width: 840px): gap 24px
+- ExecucaoTreino: `.ex-side` (min-width: 840px): margin-top 16px
 - ExecucaoTreino: `.ex-side`: padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
 - ExecucaoTreino: `.ex-side ol`: margin 8px 0 0 · padding 0 · gap 2px
 - ExecucaoTreino: `.ex-side li`: gap 8px · padding 8px 10px · border-radius 12px · font 500 14px/1.3 "DM Sans"
@@ -173,6 +174,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - ResumoTreino: `.rs-sets`: width 100% · margin-top 8px · font 400 14px/1.3 "DM Sans"
 - ResumoTreino: `.rs-sets th`: font 500 12px/1.3 "DM Sans" · padding 4px 0
 - ResumoTreino: `.rs-sets td`: padding 6px 0
+- ResumoTreino: `.rs-sets th:first-child`: width 44px
+- ResumoTreino: `.rs-sets th:last-child`: width 112px
 - ResumoTreino: `.rs-list`: gap 10px
 - ResumoTreino: `.rs-swapped`: font 500 12px/1.3 "DM Sans"
 - ResumoTreino: `.rs-dock`: gap 10px
@@ -226,7 +229,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR). Onde roda: CI ci-app-android (unidade) · Local emulador (instrumentado) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-009.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXECUCAO-009 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-EXECUCAO-009.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-009.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXECUCAO-009 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-android.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -245,8 +248,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `9cb2d86809a6ae76` |
 | Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `94003f966a24d6b5` |
 | Contrato | `codigo/contratos/health/queries/GetExerciseHistory.v1.json` | `892e6632005c6063` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `4af4ba6a79d23639` |
-| Tela | `saude-e-exercicios/ResumoTreino` | `25922a8176211719` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `d6f1473123284210` |
+| Tela | `saude-e-exercicios/ResumoTreino` | `2d363f831d9117a5` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -283,3 +286,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (bfbb90bc→28681171); Tela `saude-e-exercicios/ExecucaoTreino` (d9a164d5→4af4ba6a); Tela `saude-e-exercicios/ResumoTreino` (80f30200→25922a81) |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (28681171→55a1f095) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ExecucaoTreino` (4af4ba6a→d6f14731); Tela `saude-e-exercicios/ResumoTreino` (25922a81→2d363f83) |

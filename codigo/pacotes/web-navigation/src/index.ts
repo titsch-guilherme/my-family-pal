@@ -14,6 +14,7 @@ export {
   DESTINATIONS,
   destinationOf,
   FIXED_FIRST,
+  isCurrentInMore,
   isDefaultOrder,
   isDestinationRoot,
   MAX_BAR_ITEMS,

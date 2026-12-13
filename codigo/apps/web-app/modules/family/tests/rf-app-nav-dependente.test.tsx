@@ -1,0 +1,34 @@
+// @vitest-environment jsdom
+// RF-APP-NAV-008 (00-compartilhado) C02 com RF-IDF-MEMBRO-005: a Lia, com a conta vinculada de dependente, vê em
+// Família só os nomes dos membros e nenhuma ação, como no protótipo aprovado InicioDependente (estado `familia`).
+import { cleanup, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { createFakeStateFor } from '../src/adapters/outbound/fake-family-gateway.ts';
+import { NOW, renderFamily } from './harness.tsx';
+
+beforeEach(() => {
+  document.documentElement.lang = 'pt-BR';
+});
+afterEach(() => cleanup());
+
+describe('RF-APP-NAV-008 Mesma navegação para o dependente', () => {
+  it('[RF-APP-NAV-008] C02 a Lia vê só os nomes, sem convites pendentes nem ações de família', async () => {
+    const state = createFakeStateFor('dependente', () => NOW);
+    await renderFamily('/family', { state, as: state.currentUserId });
+    const list = await screen.findByRole('list', { name: 'Membros da família' });
+    expect(screen.getByText('Quem gerencia a família são os administradores. Você vê só os nomes dos membros.')).toBeTruthy();
+    const rows = await within(list).findAllByRole('listitem');
+    expect(rows.map((r) => r.textContent)).toEqual([
+      expect.stringContaining('GuilhermeAdministrador · seu responsável'),
+      expect.stringMatching(/MarinaMembro$/),
+      expect.stringContaining('Lia (você)Dependente · conta vinculada'),
+    ]);
+    // Só a própria Lia leva o Badge "Dependente"; os outros não têm selo de situação.
+    expect(rows[0]!.querySelector('.mfp-badge')).toBeNull();
+    expect(rows[1]!.querySelector('.mfp-badge')).toBeNull();
+    expect(rows[2]!.querySelector('.mfp-badge')).not.toBeNull();
+    expect(within(list).queryByText(/Pedro|Ana/)).toBeNull();
+    expect(screen.queryByRole('link', { name: /Adicionar membro/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Renomear a família' })).toBeNull();
+  });
+});

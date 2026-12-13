@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/queries/GetWeeklyMenu.v1.json",
+  "title": "GetWeeklyMenu",
+  "description": "Cardápio da semana (ou de um dia) com estado, refeições, porções por membro e cobertura das metas.",
+  "x-contract": {
+    "id": "QRY-GetWeeklyMenu",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/GetWeeklyMenu",
+    "authorization": "qualquer membro da família (metas de outros adultos visíveis a adultos; dependente com conta vê a própria cobertura)",
+    "requirements": [
+      "RF-ALI-CARDAPIO-001",
+      "RF-ALI-CARDAPIO-003",
+      "RF-ALI-CARDAPIO-008",
+      "RF-ALI-CARDAPIO-011",
+      "RF-ALI-MACRO-007"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_weekly_menu",
+    "confirmation": "none",
+    "description": "Cardápio da semana (ou de um dia) com estado, refeições, porções por membro e cobertura das metas."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "weekStart": {
+          "type": "string",
+          "format": "date",
+          "description": "Segunda-feira da semana (AAAA-MM-DD)."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "Data local (AAAA-MM-DD)."
+        }
+      },
+      "required": [
+        "familyId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "menu": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "menuId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Identificador opaco (ULID)."
+                },
+                "weekStart": {
+                  "type": "string",
+                  "format": "date",
+                  "description": "Segunda-feira da semana (AAAA-MM-DD)."
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "draft",
+                    "approved"
+                  ]
+                },
+                "meals": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "date": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "Data local (AAAA-MM-DD)."
+                      },
+                      "meal": {
+                        "type": "string",
+                        "enum": [
+                          "breakfast",
+                          "lunch",
+                          "afternoon_snack",
+                          "dinner",
+                          "late_snack"
+                        ],
+                        "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+                      },
+                      "recipeId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "description": "Identificador opaco (ULID)."
+                      },
+                      "recipeName": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120,
+                        "pattern": "^\\S(.*\\S)?$",
+                        "description": "1 a 120 caracteres, sem espaços nas pontas."
+                      },
+                      "servings": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "memberId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "description": "Membro-alvo (ULID)."
+                            },
+                            "servings": {
+                              "type": "number",
+                              "maximum": 3,
+                              "multipleOf": 0.25,
+                              "minimum": 0.5
+                            }
+                          },
+                          "required": [
+                            "memberId",
+                            "servings"
+                          ]
+                        },
+                        "minItems": 0,
+                        "maxItems": 20
+                      },
+                      "leftoverOf": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "date": {
+                                "type": "string",
+                                "format": "date",
+                                "description": "Data local (AAAA-MM-DD)."
+                              },
+                              "meal": {
+                                "type": "string",
+                                "enum": [
+                                  "breakfast",
+                                  "lunch",
+                                  "afternoon_snack",
+                                  "dinner",
+                                  "late_snack"
+                                ],
+                                "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+                              }
+                            },
+                            "required": [
+                              "date",
+                              "meal"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "date",
+                      "meal",
+                      "recipeId",
+                      "servings"
+                    ]
+                  },
+                  "minItems": 0,
+                  "maxItems": 35
+                },
+                "coverage": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "memberId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "description": "Membro-alvo (ULID)."
+                      },
+                      "date": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "Data local (AAAA-MM-DD)."
+                      },
+                      "percent": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "kcal": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 300
+                          },
+                          "protein": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 300
+                          },
+                          "carbs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 300
+                          },
+                          "fat": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 300
+                          }
+                        },
+                        "required": [
+                          "kcal"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "memberId",
+                      "date",
+                      "percent"
+                    ]
+                  },
+                  "minItems": 0,
+                  "maxItems": 140
+                },
+                "warnings": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200,
+                    "pattern": "^\\S(.*\\S)?$",
+                    "description": "1 a 200 caracteres, sem espaços nas pontas."
+                  },
+                  "minItems": 0,
+                  "maxItems": 20
+                }
+              },
+              "required": [
+                "menuId",
+                "weekStart",
+                "status",
+                "meals",
+                "coverage"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "menu"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

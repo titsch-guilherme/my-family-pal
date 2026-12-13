@@ -22,7 +22,7 @@ Princípio de privacidade: o operador trabalha com **metadados e agregados**. Da
 
 | Entra | Não entra (nesta fase) |
 |---|---|
-| Curadoria do catálogo base de alimentos (criar, editar, desativar, importar em lote, revisar sugestões) | Curadoria de receitas pré-cadastradas [sugestão ALI-P-11] |
+| Curadoria do catálogo base de alimentos (criar, editar, desativar, importar em lote, revisar sugestões) | Curadoria de receitas pré-cadastradas (decidido em 2026-12-12, ALI-P-11) |
 | Suporte: buscar e ver usuários e famílias (metadados), bloquear e desbloquear, revogar sessões, cancelar convites | Ver ou editar dados de saúde, receitas, cardápios, conteúdo de conversas das famílias; agir em nome do usuário (impersonation) |
 | Auditoria de ações dos operadores; apoio a pedidos de privacidade | Cobrança, planos pagos, faturamento |
 | Monitoramento do assistente: painel de uso, auditoria de ações, recusas, revisão por amostra | Uso do assistente pelos operadores (`IA-P-12`); alteração de prompts e modelos (é do componente `api-agente`) |

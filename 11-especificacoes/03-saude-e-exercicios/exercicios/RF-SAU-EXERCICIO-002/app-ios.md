@@ -82,13 +82,13 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | BibliotecaExercicios | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | BibliotecaExercicios | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `MfpButton` | ✓ |
 | BibliotecaExercicios | `mfp-card` | — | `MfpCard` | ✓ |
-| BibliotecaExercicios | `mfp-chip` | — | `MfpChip` | falta |
+| BibliotecaExercicios | `mfp-chip` | — | `MfpChip` | ✓ |
 | BibliotecaExercicios | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | BibliotecaExercicios | `mfp-field` | `leading` | `MfpField` | ✓ |
 | BibliotecaExercicios | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | BibliotecaExercicios | `mfp-list-item` | — | `MfpListItem` | ✓ |
-| BibliotecaExercicios | `mfp-muscle-legend` | — | `MfpMuscleLegend` | falta |
-| BibliotecaExercicios | `mfp-muscle-map` | — | `MfpMuscleMap` | falta |
+| BibliotecaExercicios | `mfp-muscle-legend` | — | `MfpMuscleLegend` | ✓ |
+| BibliotecaExercicios | `mfp-muscle-map` | — | `MfpMuscleMap` | ✓ |
 | BibliotecaExercicios | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
 | BibliotecaExercicios | `mfp-segmented` | — | `MfpSegmented` | falta |
 | BibliotecaExercicios | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
@@ -160,7 +160,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXERCICIO-002 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-EXERCICIO-002.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/exercicios/RF-SAU-EXERCICIO-002.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXERCICIO-002 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec

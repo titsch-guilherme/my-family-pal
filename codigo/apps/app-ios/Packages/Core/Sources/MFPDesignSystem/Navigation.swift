@@ -19,6 +19,29 @@ public struct MfpNavItem: Identifiable, Sendable {
     }
 }
 
+/// Como um item da barra aparece (RF-APP-NAV-004), fora da view para ser testado: o atual com a cor do módulo e o
+/// rótulo em negrito (não depende só da cor), marcado como selecionado para o VoiceOver; rótulo de 12 pt em uma linha,
+/// sem encolher, e o rótulo ampliado ao segurar com fonte grande.
+public struct MfpTabBarItemLook: Equatable, Sendable {
+    public let moduleColor: Bool
+    public let boldLabel: Bool
+    public let selectedTrait: Bool
+    public let labelSize: CGFloat
+    public let lineLimit: Int
+    public let minimumScaleFactor: CGFloat
+    public let largeContentViewer: Bool
+
+    public init(item: MfpNavItem, active: Bool) {
+        moduleColor = active && item.module != nil
+        boldLabel = active
+        selectedTrait = active
+        labelSize = 12
+        lineLimit = 1
+        minimumScaleFactor = 1
+        largeContentViewer = true
+    }
+}
+
 /// Ícone do item com a pílula (56 × 30 na barra, 56 × 32 no rail) e o selo.
 private struct NavIcon: View {
     let item: MfpNavItem
@@ -67,14 +90,15 @@ public struct MfpTabBar: View {
         HStack(spacing: 0) {
             ForEach(items) { item in
                 let active = item.id == selected
+                let look = MfpTabBarItemLook(item: item, active: active)
                 Button { onSelect(item) } label: {
                     VStack(spacing: 3) {
                         NavIcon(item: item, active: active, pillHeight: 30, pill: true)
                         Text(item.label)
-                            .font(MfpFont.sans(12, .caption, active ? .bold : .medium))
+                            .font(MfpFont.sans(look.labelSize, .caption, look.boldLabel ? .bold : .medium))
                             .foregroundStyle(active ? MfpColor.textPrimary : MfpColor.textSecondary)
-                            .lineLimit(1)
-                            .minimumScaleFactor(1)
+                            .lineLimit(look.lineLimit)
+                            .minimumScaleFactor(look.minimumScaleFactor)
                     }
                     .padding(.vertical, 4)
                     .padding(.horizontal, 2)
@@ -83,7 +107,7 @@ public struct MfpTabBar: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(item.accessibilityText)
-                .accessibilityAddTraits(active ? [.isSelected, .isButton] : .isButton)
+                .accessibilityAddTraits(look.selectedTrait ? [.isSelected, .isButton] : .isButton)
                 // Fonte grande: segurar mostra o rótulo ampliado (RF-APP-NAV-004).
                 .accessibilityShowsLargeContentViewer { Text(item.label) }
             }

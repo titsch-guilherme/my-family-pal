@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-001-app-android
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
-base: 05a51e47be7a7159
+base: 5ecaff7727e15783
 atualizado: 2026-12-12
 ---
 
@@ -104,7 +104,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TreinosPlano | `mfp-badge` | `module-saude`, `success` | `MfpBadge` | ✓ |
 | TreinosPlano | `mfp-banner` | `info`, `success` | `MfpBanner` | ✓ |
 | TreinosPlano | `mfp-button` | `block`, `danger`, `lg`, `outline`, `primary`, `sm`, `text` | `MfpButton` | ✓ |
-| TreinosPlano | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| TreinosPlano | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
 | TreinosPlano | `mfp-chip` | — | `MfpChip` | ✓ |
 | TreinosPlano | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | TreinosPlano | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
@@ -113,7 +113,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | TreinosPlano | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | TreinosPlano | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | TreinosPlano | `mfp-segmented` | — | `MfpSegmented` | ✓ |
-| TreinosPlano | `mfp-set-row` | `current` | `MfpSetRow` | ✓ |
+| TreinosPlano | `mfp-set-row` | — | `MfpSetRow` | ✓ |
 | TreinosPlano | `mfp-set-table` | — | `MfpSetTable` | falta |
 | TreinosPlano | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | TreinosPlano | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
@@ -143,6 +143,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - ExecucaoTreino: `.ex-chart-x`: gap 10px · font 400 11px/1.2 "DM Sans"
 - ExecucaoTreino: `.ex-dock .mfp-button` (min-width: 600px): min-width 280px
 - ExecucaoTreino: `.ex-wrap` (min-width: 840px): gap 24px
+- ExecucaoTreino: `.ex-side` (min-width: 840px): margin-top 16px
 - ExecucaoTreino: `.ex-side`: padding 16px · border 1px solid var(--mfp-border-default) · border-radius 20px
 - ExecucaoTreino: `.ex-side ol`: margin 8px 0 0 · padding 0 · gap 2px
 - ExecucaoTreino: `.ex-side li`: gap 8px · padding 8px 10px · border-radius 12px · font 500 14px/1.3 "DM Sans"
@@ -195,6 +196,7 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - TreinosPlano: `.tp-ss__label`: gap 6px · margin 4px 0 0 · font 700 12px/1.3 "DM Sans"
 - TreinosPlano: `.tp-ss__label svg`: width 14px · height 14px
 - TreinosPlano: `.tp-sheet-list`: margin 0 · padding 0
+- TreinosPlano: `.tp-copy-dest`: gap 8px
 - TreinosPlano: `.tp-ongoing`: gap 12px
 - TreinosPlano: `.tp-add`: gap 8px
 - TreinosPlano: `.tp-week`: gap 6px · margin 0 · padding 0
@@ -252,7 +254,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 
 - **Níveis:** unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR). Onde roda: CI ci-app-android (unidade) · Local emulador (instrumentado) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
 - **Verificar antes do PR:** `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
-- **Registro de validação:** `06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXECUCAO-001 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
+- **Registro de validação:** [RF-SAU-EXECUCAO-001.md](../../../../06-qualidade/validacoes/03-saude-e-exercicios/execucao-de-treino/RF-SAU-EXECUCAO-001.md). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-SAU-EXECUCAO-001 --componentes sau,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 03-saude-e-exercicios --matriz` (`/validar-requisito`).
 - **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-android.md); marque esta spec como `implementada` com `especificacao.py status`.
 
 ## 8. Base desta spec
@@ -271,8 +273,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/health/commands/StartWorkoutSession.v1.json` | `eaa0a11bff43c46e` |
 | Contrato | `codigo/contratos/health/events/WorkoutSessionStarted.v1.json` | `949aae72263508ea` |
 | Contrato | `codigo/contratos/health/queries/GetActiveWorkoutSession.v1.json` | `94003f966a24d6b5` |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `4af4ba6a79d23639` |
-| Tela | `saude-e-exercicios/TreinosPlano` | `e25d14f9f3d07237` |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `d6f1473123284210` |
+| Tela | `saude-e-exercicios/TreinosPlano` | `82701b1a7aad9c2d` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -310,3 +312,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` (c8f675a7→805dd7df); Tela `saude-e-exercicios/ExecucaoTreino` (d9a164d5→4af4ba6a); Tela `saude-e-exercicios/TreinosPlano` (2ef98127→e25d14f9) |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/StartWorkoutSession.v1.json` (805dd7df→eaa0a11b) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/ExecucaoTreino` (4af4ba6a→d6f14731); Tela `saude-e-exercicios/TreinosPlano` (e25d14f9→82701b1a) |

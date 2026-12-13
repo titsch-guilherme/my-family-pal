@@ -30,7 +30,9 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
   query<{ familyId: string }>('ListPendingInvites', ListPendingInvites, handlers.listPendingInvites);
   query<{ familyId: string; inviteId: string }>('GetInviteShareLink', GetInviteShareLink, handlers.getInviteShareLink);
 
-  // The only query without login (RN-IDF-CONVITE-015): public route, rate limited by the WAF in AWS.
+  // The only query without login (RN-IDF-CONVITE-015): public route. The per-IP rate limit of the security model
+  // (WAF) only exists once the CloudFront edge is up: an HTTP API takes no WAF, so until then only the stage throttle
+  // of `mfp-<env>-api` applies. The 256-bit token keeps guessing out of reach either way.
   app.route({
     method: 'GET',
     url: queryRoutePath({ slug: SERVICE_SLUG, major: API_MAJOR, name: 'GetInvitePreview' }),

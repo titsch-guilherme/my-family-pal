@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+name: "[RF-APP-NAV-006] nav-selo"
+tags:
+  - compartilhado
+  - and
+  - ios
+---
+# Convite da Ana expirado: Família ganha o selo "1" na barra · tela NavegacaoPrincipal · estado selo
+- runFlow: ../../subflows/entrar.yaml
+- runFlow: ../../subflows/abrir-familia.yaml
+- extendedWaitUntil:
+    visible: ".*1 convite falhou.*"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: ${PLAT}-nav-selo-compact

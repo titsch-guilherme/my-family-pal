@@ -72,7 +72,7 @@ class FamilyAndMembersTest {
 
     @Test
     fun `(RF-IDF-FAMILIA-002) C01 lista você primeiro, com pendentes e dependentes`() = runTest(main.dispatcher) {
-        val vm = FamilyViewModel(World().useCases)
+        val vm = World().let { FamilyViewModel(it.useCases, it.data) }
         advanceUntilIdle()
         val data = ready(vm)
         assertEquals("m-guilherme", data.members.first().memberId)
@@ -84,7 +84,7 @@ class FamilyAndMembersTest {
 
     @Test
     fun `(RF-IDF-FAMILIA-002) C02 membro sem papel de administrador não vê convites`() = runTest(main.dispatcher) {
-        val vm = FamilyViewModel(World("u-marina").useCases)
+        val vm = World("u-marina").let { FamilyViewModel(it.useCases, it.data) }
         advanceUntilIdle()
         val data = ready(vm)
         assertFalse(data.viewer.isAdmin)
@@ -94,7 +94,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-FAMILIA-003) C01 administrador renomeia`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = FamilyViewModel(w.useCases)
+        val vm = FamilyViewModel(w.useCases, w.data)
         advanceUntilIdle()
         var done = false
         vm.rename("  Casa   Silva ") { done = true }
@@ -107,7 +107,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-FAMILIA-004) C01 promove membro a administrador`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         vm.load("m-marina1")
         advanceUntilIdle()
         vm.changeRole(MemberRole.Admin)
@@ -118,7 +118,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-FAMILIA-005) C02 único administrador não pode deixar o papel`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         vm.load("m-guilherme")
         advanceUntilIdle()
         val c = content(vm)
@@ -133,7 +133,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-FAMILIA-006) C01 remove membro adulto`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         val effects = effectsOf(vm)
         vm.load("m-marina1")
         advanceUntilIdle()
@@ -146,7 +146,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-FAMILIA-007) C01 remove e exclui o perfil do dependente`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         val effects = effectsOf(vm)
         vm.load("m-lia1")
         advanceUntilIdle()
@@ -160,7 +160,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-FAMILIA-008) C01 membro sai e vê "Criar sua família" com o aviso`() = runTest(main.dispatcher) {
         val w = World("u-marina")
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         val effects = effectsOf(vm)
         vm.load("m-marina1")
         advanceUntilIdle()
@@ -175,7 +175,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-FAMILIA-008) C03 único administrador não sai enquanto houver outros adultos`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         vm.load("m-guilherme")
         advanceUntilIdle()
         val c = content(vm)
@@ -204,7 +204,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-MEMBRO-002) C02 adulto sem papel de administrador não gerencia o dependente`() = runTest(main.dispatcher) {
         val w = World("u-marina")
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         vm.load("m-lia1")
         advanceUntilIdle()
         assertFalse(content(vm).data.viewer.isAdmin)
@@ -217,7 +217,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-MEMBRO-005) convite de vínculo do dependente abre a folha de compartilhamento`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         val effects = effectsOf(vm)
         vm.load("m-lia1")
         advanceUntilIdle()
@@ -233,7 +233,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-MEMBRO-007) C02 sem conta vinculada não dá para converter em adulto`() = runTest(main.dispatcher) {
         val w = World()
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         vm.load("m-lia1")
         advanceUntilIdle()
         vm.convertToAdult()
@@ -247,7 +247,7 @@ class FamilyAndMembersTest {
         val w = World()
         w.member("m-lia1")!!.userId = "u-pedro"
         w.state.users.getValue("u-pedro").familyId = "f-1"
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         vm.load("m-lia1")
         advanceUntilIdle()
         vm.convertToAdult()
@@ -256,7 +256,7 @@ class FamilyAndMembersTest {
 
         val w2 = World()
         w2.member("m-lia1")!!.userId = "u-pedro"
-        val vm2 = MemberViewModel(w2.useCases, w2.session)
+        val vm2 = MemberViewModel(w2.useCases, w2.session, w2.data)
         vm2.load("m-lia1")
         advanceUntilIdle()
         vm2.unlink()
@@ -267,8 +267,8 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-MEMBRO-008) C01 o próprio perfil mostra o e-mail, o de outro adulto não`() = runTest(main.dispatcher) {
         val w = World()
-        val own = MemberViewModel(w.useCases, w.session).apply { load("m-guilherme") }
-        val other = MemberViewModel(w.useCases, w.session).apply { load("m-marina1") }
+        val own = MemberViewModel(w.useCases, w.session, w.data).apply { load("m-guilherme") }
+        val other = MemberViewModel(w.useCases, w.session, w.data).apply { load("m-marina1") }
         advanceUntilIdle()
         assertEquals("guilherme@example.test", content(own).profile.email)
         assertNull(content(other).profile.email)
@@ -277,7 +277,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-MEMBRO-009) C01 edita o próprio nome`() = runTest(main.dispatcher) {
         val w = World("u-marina")
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         vm.load("m-marina1")
         advanceUntilIdle()
         var done = false
@@ -290,7 +290,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-MEMBRO-010) C01 membro sem papel de administrador não muda outros adultos`() = runTest(main.dispatcher) {
         val w = World("u-marina")
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         vm.load("m-guilherme")
         advanceUntilIdle()
         vm.changeRole(MemberRole.Member)
@@ -302,7 +302,7 @@ class FamilyAndMembersTest {
     fun `(RF-IDF-AUTH-010) C04 login antigo pede para entrar de novo`() = runTest(main.dispatcher) {
         val w = World("u-marina")
         w.state.recentSignIn = false
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         vm.load("m-marina1")
         advanceUntilIdle()
         vm.deleteAccount()
@@ -317,7 +317,7 @@ class FamilyAndMembersTest {
     @Test
     fun `(RF-IDF-AUTH-010) C01 excluir a conta encerra a sessão`() = runTest(main.dispatcher) {
         val w = World("u-marina")
-        val vm = MemberViewModel(w.useCases, w.session)
+        val vm = MemberViewModel(w.useCases, w.session, w.data)
         vm.load("m-marina1")
         advanceUntilIdle()
         vm.deleteAccount()

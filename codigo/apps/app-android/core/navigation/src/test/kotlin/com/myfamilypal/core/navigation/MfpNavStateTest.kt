@@ -21,7 +21,7 @@ class MfpNavStateTest {
     }
 
     @Test
-    fun `RF-APP-NAV-010 reordenar com Inicio fixo e Mais acima de cinco`() {
+    fun `RF-APP-NAV-010 C01 reordenar C02 Inicio fixo C03 Mais acima de cinco C04 cinco ou menos C06 gaveta mostra todos`() {
         val order = MfpDestination.move(MfpDestination.move(MfpDestination.defaultOrder, Assistant, -1), Assistant, -1)
         assertEquals(listOf(Home, Assistant, Nutrition, Health, Family), order)
         assertEquals(MfpDestination.defaultOrder, MfpDestination.move(MfpDestination.defaultOrder, Nutrition, -1))
@@ -60,7 +60,7 @@ class MfpNavStateTest {
     }
 
     @Test
-    fun `RF-APP-NAV-007 secoes empilham e o voltar passa por elas`() {
+    fun `RF-APP-NAV-007 C01 secoes de Saude C06 voltar do Android leva a secao anterior C08 na primeira secao vale o voltar principal`() {
         val nav = app()
         nav.select(Health)
         assertEquals(MfpRoute.Workouts, nav.top)
@@ -97,7 +97,7 @@ class MfpNavStateTest {
     }
 
     @Test
-    fun `RF-APP-NAV-009 voltar na raiz vai ao Inicio e no Inicio fecha o app`() {
+    fun `RF-APP-NAV-009 C05 voltar do Android na raiz vai ao Inicio e no Inicio fecha o app`() {
         val nav = app()
         nav.select(Health)
         assertTrue(nav.back())
@@ -106,7 +106,7 @@ class MfpNavStateTest {
     }
 
     @Test
-    fun `RF-APP-NAV-005 fluxos de entrada ficam por cima sem navegacao do app`() {
+    fun `RF-APP-NAV-005 C01 fluxos de entrada ficam por cima sem navegacao do app`() {
         val nav = MfpNavState(MfpRoute.Intro)
         assertTrue(nav.inEntryFlow)
         assertFalse(nav.back())
@@ -128,5 +128,14 @@ class MfpNavStateTest {
         nav.navigate(MfpRoute.NavigationSettings)
         assertEquals(Family, nav.current)
         assertEquals(listOf<Any>(MfpRoute.Family, MfpRoute.NavigationSettings), nav.stackOf(Family))
+    }
+
+    @Test
+    fun `RF-APP-NAV-008 C01 dependente vê os mesmos destinos, na mesma ordem`() {
+        // A navegação não recebe o papel do membro: a ordem vem só da preferência salva (ou da padrão).
+        val adult = MfpDestination.arrange(MfpDestination.normalize(null))
+        val dependent = MfpDestination.arrange(MfpDestination.normalize(null))
+        assertEquals(MfpDestination.defaultOrder, dependent.bar)
+        assertEquals(adult, dependent)
     }
 }

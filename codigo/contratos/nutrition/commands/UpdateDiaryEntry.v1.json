@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/UpdateDiaryEntry.v1.json",
+  "title": "UpdateDiaryEntry",
+  "description": "Muda quantidade, medida ou refeição de um registro do diário.",
+  "x-contract": {
+    "id": "CMD-UpdateDiaryEntry",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/UpdateDiaryEntry",
+    "authorization": "self; outro adulto da família (sem delegação); guardian (dependente); dependent com conta (o próprio)",
+    "events": [
+      "EVT-DiaryEntryUpdated"
+    ],
+    "requirements": [
+      "RF-ALI-DIARIO-008"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "update_diary_entry",
+    "confirmation": "none",
+    "description": "Muda quantidade, medida ou refeição de um registro do diário."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "entryId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "meal": {
+      "type": "string",
+      "enum": [
+        "breakfast",
+        "lunch",
+        "afternoon_snack",
+        "dinner",
+        "late_snack"
+      ],
+      "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+    },
+    "measureId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+    },
+    "quantity": {
+      "type": "number",
+      "maximum": 10000,
+      "multipleOf": 0.01,
+      "exclusiveMinimum": 0,
+      "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+    }
+  },
+  "required": [
+    "familyId",
+    "entryId"
+  ]
+}

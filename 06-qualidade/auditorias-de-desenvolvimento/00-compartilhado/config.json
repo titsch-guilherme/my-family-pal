@@ -1,0 +1,494 @@
+{
+  "descricao": "Suítes que provam o módulo 00-compartilhado (navegação principal e dados e conexão). Mesmo formato da config.json do módulo 01. `modulo_design`: as capturas são comparadas com os protótipos próprios do módulo (compartilhado/NavegacaoPrincipal e compartilhado/DadosEConexao, aprovados na r05, DEC-031).",
+  "aderencia_minima": 0.95,
+  "modulo_design": "compartilhado",
+  "suites": [
+    {
+      "componente": "web-app",
+      "nome": "shell",
+      "pasta": "codigo/apps/web-app/shell",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "web-navigation",
+      "pasta": "codigo/pacotes/web-navigation",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "family",
+      "pasta": "codigo/apps/web-app/modules/family",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "ui-web",
+      "pasta": "codigo/pacotes/ui-web",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "app-android",
+      "nome": "unit-jvm",
+      "pasta": "codigo/apps/app-android",
+      "requer": [
+        "$ANDROID_HOME",
+        "local.properties"
+      ],
+      "comando": "./gradlew --console=plain :core:navigation:testDebugUnitTest :core:designsystem:testDebugUnitTest :feature:family:testDebugUnitTest",
+      "resultados": "**/build/test-results/**/TEST-*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "core",
+      "pasta": "codigo/apps/app-ios/Packages/Core",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "family",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Family",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-android",
+      "nome": "maestro",
+      "pasta": "codigo/e2e-mobile",
+      "requer": "maestro",
+      "comando": "adb=${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb; $adb ${MFP_ANDROID_DEVICE:+-s $MFP_ANDROID_DEVICE} shell pm set-app-links-user-selection --user 0 --package com.myfamilypal.app.dev true dev.my-family-pal.com || true; MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_ANDROID_DEVICE:+--device $MFP_ANDROID_DEVICE} --platform android test flows/compartilhado --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=and --include-tags=and --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "and",
+        "origem": "maestro"
+      }
+    },
+    {
+      "componente": "app-ios",
+      "nome": "maestro",
+      "pasta": "codigo/e2e-mobile",
+      "requer": "maestro",
+      "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_IOS_DEVICE:+--device $MFP_IOS_DEVICE} --platform ios test flows/compartilhado --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=ios --include-tags=ios --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "ios",
+        "origem": "maestro"
+      }
+    }
+  ],
+  "adiamentos": [
+    {
+      "rf": "RF-APP-NAV-010",
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
+      "verificacoes": [
+        "dependencia"
+      ],
+      "decisao": "DEC-032",
+      "gatilho": "início do módulo 07-inicio",
+      "motivo": "A personalização da ordem da navegação fecha no 00; a escolha dos atalhos do Início (RF-INI-ATALHO-001 a -003), ligada a ela, fica para o 07-inicio. Confirmado pelo Guilherme em 2026-12-12."
+    },
+    {
+      "rf": "RF-APP-DADOS-005",
+      "telas": [
+        "DadosEConexao"
+      ],
+      "verificacoes": [
+        "requisito",
+        "specs",
+        "execucao",
+        "status_teste",
+        "criterios",
+        "base",
+        "visual",
+        "design"
+      ],
+      "decisao": "DEC-034",
+      "gatilho": "endpoint de preferências do membro no contrato; C03 com o módulo de Saúde (RN-SAU-EXECUCAO-010)",
+      "motivo": "Enviar a preferência quando a conexão volta e resolver conflito entre aparelhos depende do endpoint de preferências do membro, que ainda não existe. Confirmado pelo Guilherme em 2026-12-12."
+    },
+    {
+      "rf": "RF-APP-NAV-004",
+      "telas": [
+        "NavegacaoPrincipal"
+      ],
+      "verificacoes": [
+        "criterios",
+        "status_teste"
+      ],
+      "decisao": "DEC-035",
+      "gatilho": "teste de fonte grande no web (Playwright com zoom de texto)",
+      "motivo": "O critério C04 (fonte grande) não tem teste automatizado no web; Android e iOS têm. Adiado pelo Guilherme em 2026-12-12."
+    }
+  ],
+  "excecoes_aderencia": [
+    {
+      "arquivo": "and-dados-sem-conexao-compact.png",
+      "tela": "DadosEConexao",
+      "estado": "semConexao",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "9feec32fef256741",
+      "aderencia": 0.9399,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-nav-barra-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.9093,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-nav-dependente-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "dependente",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.9459,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-nav-gaveta-expanded.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.6952,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0374,
+          "x": 0.094,
+          "y": 0.344,
+          "w": 0.352,
+          "h": 0.177
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0363,
+          "x": 0.742,
+          "y": 0.427,
+          "w": 0.234,
+          "h": 0.094
+        }
+      ]
+    },
+    {
+      "arquivo": "and-nav-gaveta-large.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "large",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.6295,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0298,
+          "x": 0,
+          "y": 0.284,
+          "w": 0.211,
+          "h": 0.151
+        }
+      ]
+    },
+    {
+      "arquivo": "and-nav-personalizar-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.8867,
+      "regioes": []
+    },
+    {
+      "arquivo": "and-nav-rail-medium.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.7256,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0381,
+          "x": 0.593,
+          "y": 0.893,
+          "w": 0.404,
+          "h": 0.105
+        }
+      ]
+    },
+    {
+      "arquivo": "and-nav-secoes-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "secoes",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.8079,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0417,
+          "x": 0.058,
+          "y": 0.354,
+          "w": 0.913,
+          "h": 0.066
+        }
+      ]
+    },
+    {
+      "arquivo": "and-nav-selo-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "selo",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.9093,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-dados-sem-conexao-compact.png",
+      "tela": "DadosEConexao",
+      "estado": "semConexao",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "9feec32fef256741",
+      "aderencia": 0.8561,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-nav-gaveta-expanded.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.8965,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0331,
+          "x": 0.094,
+          "y": 0.885,
+          "w": 0.883,
+          "h": 0.115
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-nav-gaveta-large.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "large",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.6692,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0202,
+          "x": 0.244,
+          "y": 0.902,
+          "w": 0.739,
+          "h": 0.098
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-nav-personalizar-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.8476,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-nav-rail-medium.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.6333,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.1269,
+          "x": 0.142,
+          "y": 0.399,
+          "w": 0.831,
+          "h": 0.181
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0279,
+          "x": 0.593,
+          "y": 0.893,
+          "w": 0.404,
+          "h": 0.105
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-nav-secoes-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "secoes",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.7868,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.1086,
+          "x": 0.06,
+          "y": 0.298,
+          "w": 0.915,
+          "h": 0.154
+        }
+      ]
+    },
+    {
+      "arquivo": "web-dados-guardado-large.png",
+      "tela": "DadosEConexao",
+      "estado": "guardado",
+      "tamanho": "large",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "9feec32fef256741",
+      "aderencia": 0.6768,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0278,
+          "x": 0.489,
+          "y": 0.071,
+          "w": 0.328,
+          "h": 0.124
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.0245,
+          "x": 0.489,
+          "y": 0.436,
+          "w": 0.322,
+          "h": 0.089
+        },
+        {
+          "tipo": "a mais",
+          "area": 0.0235,
+          "x": 0.233,
+          "y": 0.507,
+          "w": 0.261,
+          "h": 0.107
+        },
+        {
+          "tipo": "faltando",
+          "area": 0.022,
+          "x": 0.494,
+          "y": 0.356,
+          "w": 0.317,
+          "h": 0.08
+        }
+      ]
+    },
+    {
+      "arquivo": "web-nav-gaveta-expanded.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.8412,
+      "regioes": []
+    },
+    {
+      "arquivo": "web-nav-gaveta-large.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "padrao",
+      "tamanho": "large",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.8501,
+      "regioes": []
+    },
+    {
+      "arquivo": "web-nav-personalizar-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.8827,
+      "regioes": []
+    },
+    {
+      "arquivo": "web-nav-personalizar-expanded.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "personalizar",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.7708,
+      "regioes": []
+    },
+    {
+      "arquivo": "web-nav-secoes-compact.png",
+      "tela": "NavegacaoPrincipal",
+      "estado": "secoes",
+      "tamanho": "compact",
+      "tema": "claro",
+      "decisao": "DEC-042",
+      "prototipo_hash": "bf829e5771e60677",
+      "aderencia": 0.7628,
+      "regioes": []
+    }
+  ],
+  "sem_estado_visual": [
+    {
+      "rf": "RF-APP-NAV-003",
+      "decisao": "DEC-042",
+      "motivo": "o protótipo aprovado NavegacaoPrincipal (r05) não tem estado para manter o lugar, voltar à raiz e rolar ao topo; provado nos testes das 3 plataformas"
+    },
+    {
+      "rf": "RF-APP-NAV-009",
+      "decisao": "DEC-042",
+      "motivo": "endereços do navegador e voltar do Android não têm estado visual no protótipo aprovado (r05); provados nos testes do web e do Android"
+    }
+  ]
+}

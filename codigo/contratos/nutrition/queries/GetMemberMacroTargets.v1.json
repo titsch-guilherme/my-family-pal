@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/queries/GetMemberMacroTargets.v1.json",
+  "title": "GetMemberMacroTargets",
+  "description": "Meta do membro (gramas, calorias, % e origem), aviso de meta sugerida antiga e, se pedido, o histórico de versões.",
+  "x-contract": {
+    "id": "QRY-GetMemberMacroTargets",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/GetMemberMacroTargets",
+    "authorization": "self; outro adulto da família; guardian (dependente); dependent com conta (a própria)",
+    "requirements": [
+      "RF-ALI-MACRO-003",
+      "RF-ALI-MACRO-007",
+      "RF-ALI-MACRO-008",
+      "RF-ALI-MACRO-012"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "get_member_macro_targets",
+    "confirmation": "none",
+    "description": "Meta do membro (gramas, calorias, % e origem), aviso de meta sugerida antiga e, se pedido, o histórico de versões."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        },
+        "includeHistory": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "targets": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "kcal": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 800,
+                      "maximum": 6000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "proteinG": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 500
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "carbsG": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1000
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "fatG": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 400
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "grams",
+                    "percent"
+                  ]
+                },
+                "percent": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "carbs": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "protein": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "fat": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": [
+                        "carbs",
+                        "protein",
+                        "fat"
+                      ],
+                      "description": "% inteiros que somam 100 (RN-ALI-MACRO-012)."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "manual",
+                    "suggested",
+                    "default_split"
+                  ]
+                }
+              },
+              "required": [
+                "proteinG",
+                "carbsG",
+                "fatG",
+                "mode"
+              ],
+              "description": "Meta diária (gramas guardados; % só como modo de edição)."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "staleSuggestion": {
+          "type": "boolean"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "targets": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kcal": {
+                    "oneOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 800,
+                        "maximum": 6000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "proteinG": {
+                    "oneOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 500
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "carbsG": {
+                    "oneOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "fatG": {
+                    "oneOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 400
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "grams",
+                      "percent"
+                    ]
+                  },
+                  "percent": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "carbs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "protein": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "fat": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          }
+                        },
+                        "required": [
+                          "carbs",
+                          "protein",
+                          "fat"
+                        ],
+                        "description": "% inteiros que somam 100 (RN-ALI-MACRO-012)."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "origin": {
+                    "type": "string",
+                    "enum": [
+                      "manual",
+                      "suggested",
+                      "default_split"
+                    ]
+                  }
+                },
+                "required": [
+                  "proteinG",
+                  "carbsG",
+                  "fatG",
+                  "mode"
+                ],
+                "description": "Meta diária (gramas guardados; % só como modo de edição)."
+              },
+              "changedBy": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Membro-alvo (ULID)."
+              },
+              "changedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "targets",
+              "changedBy",
+              "changedAt"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "targets",
+        "staleSuggestion"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

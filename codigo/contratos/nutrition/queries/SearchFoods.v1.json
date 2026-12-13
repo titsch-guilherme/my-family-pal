@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/queries/SearchFoods.v1.json",
+  "title": "SearchFoods",
+  "description": "Busca nos catálogos base e da família por nome ou marca, com filtro de categoria; mostra o selo de verificado.",
+  "x-contract": {
+    "id": "QRY-SearchFoods",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/SearchFoods",
+    "authorization": "qualquer membro da família",
+    "requirements": [
+      "RF-ALI-ALIMENTO-001",
+      "RF-ALI-ALIMENTO-012",
+      "RF-ALI-ALIMENTO-015"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "search_foods",
+    "confirmation": "none",
+    "description": "Busca nos catálogos base e da família por nome ou marca, com filtro de categoria; mostra o selo de verificado."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 80 caracteres, sem espaços nas pontas."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Categoria do ART-CATEGORIAS-ALIMENTOS."
+        },
+        "cursor": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "familyId",
+        "text"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "foodId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "base",
+                  "family"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 120 caracteres, sem espaços nas pontas."
+              },
+              "brand": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "pattern": "^\\S(.*\\S)?$",
+                    "description": "1 a 80 caracteres, sem espaços nas pontas."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "verified": {
+                "type": "boolean"
+              },
+              "defaultMeasure": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 60 caracteres, sem espaços nas pontas."
+              },
+              "perDefault": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kcal": {
+                    "type": "number",
+                    "maximum": 10000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Calorias (kcal)."
+                  },
+                  "proteinG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "carbsG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "fatG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  }
+                },
+                "required": [
+                  "kcal",
+                  "proteinG",
+                  "carbsG",
+                  "fatG"
+                ],
+                "description": "Calorias e macros."
+              }
+            },
+            "required": [
+              "foodId",
+              "source",
+              "name",
+              "verified",
+              "perDefault"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "items",
+        "nextCursor"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

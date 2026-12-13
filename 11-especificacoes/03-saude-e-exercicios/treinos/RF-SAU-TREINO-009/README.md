@@ -17,7 +17,7 @@ Requisito: [RF-SAU-TREINO-009](../../../../01-requisitos-funcionais/03-saude-e-e
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-saude` | [servico-saude.md](servico-saude.md) | a fazer | pronta |
+| `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)
 

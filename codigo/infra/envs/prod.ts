@@ -1,0 +1,32 @@
+import type { EnvConfig } from './_schema.ts';
+
+// prod lives on the apex (07-devops/ambientes): its records go in the apex zone of `mfp-shared`, not in a zone of its own.
+const origin = 'https://my-family-pal.com';
+
+export const prod: EnvConfig = {
+  name: 'prod',
+  account: process.env.MFP_AWS_ACCOUNT_PROD ?? process.env.CDK_DEFAULT_ACCOUNT ?? '',
+  region: 'us-east-1',
+  domain: { origin, cognitoPrefix: 'mfp-prod-auth' },
+  auth: {
+    // Open to any Google account (validate() enforces it); the parameter is not read when the allowlist is off.
+    restrictToAllowlist: false,
+    allowlistParameter: '/mfp/prod/auth/allowed-emails',
+    // Google OAuth Web client `mfp-prod-cognito` of the project `my-family-pal` (public id; created 2026-12-13).
+    googleClientId: '540724368760-fncnndl45nk8ps4omh60a7f8guiqfhfd.apps.googleusercontent.com',
+    googleClientSecretName: 'mfp/prod/identity/google-client-secret',
+    callbacks: {
+      web: [`${origin}/app/auth/callback`],
+      android: [`${origin}/app/auth/callback/android`, 'com.myfamilypal.app:/oauth2redirect'],
+      ios: [`${origin}/app/auth/callback/ios`, 'com.myfamilypal.app:/oauth2redirect'],
+    },
+    logouts: {
+      web: [`${origin}/app/`],
+      android: ['com.myfamilypal.app:/signout'],
+      ios: ['com.myfamilypal.app:/signout'],
+    },
+  },
+  api: { corsOrigins: [origin] },
+  data: { retainOnDelete: true, pointInTimeRecovery: true, deletionProtection: true },
+  observability: { logRetentionDays: 30 },
+};

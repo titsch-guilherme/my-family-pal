@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/commands/AddFoodMeasure.v1.json",
+  "title": "AddFoodMeasure",
+  "description": "Acrescenta uma medida própria a um alimento da família (ou ao vínculo da família com um item do base).",
+  "x-contract": {
+    "id": "CMD-AddFoodMeasure",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/AddFoodMeasure",
+    "authorization": "adulto da família",
+    "events": [
+      "EVT-FoodUpdated"
+    ],
+    "requirements": [
+      "RF-ALI-ALIMENTO-010"
+    ]
+  },
+  "x-assistant": {
+    "exposed": true,
+    "tool": "add_food_measure",
+    "confirmation": "none",
+    "description": "Acrescenta uma medida própria a um alimento da família (ou ao vínculo da família com um item do base)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "foodId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "measure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "measureId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "serving",
+            "unit",
+            "slice",
+            "piece",
+            "small",
+            "medium",
+            "large",
+            "custom"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 40 caracteres, sem espaços nas pontas."
+        },
+        "baseAmount": {
+          "type": "number",
+          "maximum": 5000,
+          "multipleOf": 0.01,
+          "exclusiveMinimum": 0,
+          "description": "Equivalência em g (sólido) ou mL (líquido)."
+        }
+      },
+      "required": [
+        "kind",
+        "baseAmount"
+      ],
+      "description": "Medida própria do alimento (RN-ALI-ALIMENTO-013)."
+    }
+  },
+  "required": [
+    "familyId",
+    "foodId",
+    "measure"
+  ]
+}

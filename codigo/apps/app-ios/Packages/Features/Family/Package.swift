@@ -18,6 +18,7 @@ let package = Package(
                 .product(name: "MFPCommon", package: "Core"),
                 .product(name: "MFPContracts", package: "Core"),
                 .product(name: "MFPNetworking", package: "Core"),
+                .product(name: "MFPStorage", package: "Core"),
                 .product(name: "MFPDesignSystem", package: "Core"),
                 .product(name: "MFPNavigation", package: "Core"),
                 .product(name: "MFPAuth", package: "Core"),
@@ -29,6 +30,8 @@ let package = Package(
             dependencies: [
                 "MFPFeatureFamily",
                 .product(name: "MFPTesting", package: "Core"),
+                .product(name: "MFPNetworking", package: "Core"),
+                .product(name: "MFPStorage", package: "Core"),
                 .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
             ]
         ),
