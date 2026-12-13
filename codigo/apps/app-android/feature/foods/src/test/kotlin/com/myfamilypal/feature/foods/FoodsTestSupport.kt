@@ -34,6 +34,14 @@ import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
 import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsEditRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsHistoryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.RestrictionsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.DietRoute
+import com.myfamilypal.feature.foods.adapters.inbound.AllergiesRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsViewModel
+import com.myfamilypal.feature.foods.adapters.inbound.RestrictionsViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.MealDetailRoute
 import com.myfamilypal.feature.foods.adapters.inbound.NutrientsRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AddFoodViewModel
@@ -100,6 +108,22 @@ class FoodsScreens(private val compose: ComposeContentTestRule, val world: Foods
         DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { MealDetailRoute(member, date, meal, vm) } }
     fun nutrients(member: String = "guilherme", date: String = "2026-12-12") =
         DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { NutrientsRoute(member, date, vm) } }
+    private fun targetsVm() = TargetsViewModel(world.diary, world.useCases, world.changes)
+    private fun restrictionsVm() = RestrictionsViewModel(world.diary, world.useCases, world.changes)
+    fun targets(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsRoute(member, vm) } }
+    fun targetsEdit(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsEditRoute(member, vm) } }
+    fun targetsHistory(member: String = "guilherme") = targetsVm().also { vm -> show { TargetsHistoryRoute(member, vm) } }
+    fun restrictions(member: String = "guilherme") = restrictionsVm().also { vm -> show { RestrictionsRoute(member, vm) } }
+    fun diet(member: String = "guilherme") = restrictionsVm().also { vm -> show { DietRoute(member, vm) } }
+    fun allergies(member: String = "guilherme") = restrictionsVm().also { vm -> show { AllergiesRoute(member, vm) } }
+
+    /** Whether the control with [text] can be used (the "Salvar" of a form). */
+    fun enabled(text: String) = !compose.onAllNodesWithText(text)[0].fetchSemanticsNode().config.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled)
+
+    /** The text in the field whose accessible name starts with [label]. */
+    fun valueOf(label: String) = compose.onAllNodes(hasContentDescription(label, substring = true) and hasSetTextAction())[0].fetchSemanticsNode()
+        .config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.EditableText) { null }?.text.orEmpty()
+
     fun add(member: String = "guilherme", date: String = "2026-12-12", meal: String = "") =
         AddFoodViewModel(world.diary, world.useCases, world.changes).also { vm -> show { AddFoodRoute(member, date, meal, vm) } }
 

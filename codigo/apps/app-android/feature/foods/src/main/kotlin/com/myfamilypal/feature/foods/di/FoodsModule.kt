@@ -14,6 +14,12 @@ import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
 import com.myfamilypal.feature.foods.adapters.inbound.AddFoodRoute
 import com.myfamilypal.feature.foods.adapters.inbound.MealDetailRoute
 import com.myfamilypal.feature.foods.adapters.inbound.NutrientsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsEditRoute
+import com.myfamilypal.feature.foods.adapters.inbound.TargetsHistoryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.RestrictionsRoute
+import com.myfamilypal.feature.foods.adapters.inbound.DietRoute
+import com.myfamilypal.feature.foods.adapters.inbound.AllergiesRoute
 import com.myfamilypal.feature.foods.domain.FoodsGateway
 import dagger.Module
 import dagger.Provides
@@ -49,5 +55,11 @@ object FoodsModule {
         scope.entry<MfpRoute.DiaryAdd> { AddFoodRoute(it.memberId, it.date, it.meal) }
         scope.entry<MfpRoute.DiaryMeal> { MealDetailRoute(it.memberId, it.date, it.meal) }
         scope.entry<MfpRoute.DiaryNutrients> { NutrientsRoute(it.memberId, it.date) }
+        scope.entry<MfpRoute.MacroTargets> { TargetsRoute(it.memberId) }
+        scope.entry<MfpRoute.MacroTargetsEdit> { TargetsEditRoute(it.memberId) }
+        scope.entry<MfpRoute.MacroTargetsHistory> { TargetsHistoryRoute(it.memberId) }
+        scope.entry<MfpRoute.Restrictions> { RestrictionsRoute(it.memberId) }
+        scope.entry<MfpRoute.RestrictionsDiet> { DietRoute(it.memberId) }
+        scope.entry<MfpRoute.RestrictionsAllergies> { AllergiesRoute(it.memberId) }
     }
 }

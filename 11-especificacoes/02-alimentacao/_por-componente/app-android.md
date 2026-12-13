@@ -72,22 +72,22 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 20 | RF-ALI-RECEITA-005 | Excluir receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-005/app-android.md) | a fazer | pronta |  |
 | 21 | RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-008/app-android.md) | a fazer | pronta |  |
 | 22 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-009/app-android.md) | a fazer | pronta |  |
-| 23 | RF-ALI-MACRO-001 | Definir a própria meta de macros | [spec](../macros-por-membro/RF-ALI-MACRO-001/app-android.md) | a fazer | pronta |  |
-| 24 | RF-ALI-MACRO-002 | Definir a meta de macros de um dependente | [spec](../macros-por-membro/RF-ALI-MACRO-002/app-android.md) | a fazer | pronta |  |
-| 25 | RF-ALI-MACRO-003 | Ver meta de macros | [spec](../macros-por-membro/RF-ALI-MACRO-003/app-android.md) | a fazer | pronta |  |
-| 26 | RF-ALI-MACRO-004 | Alterar meta de macros | [spec](../macros-por-membro/RF-ALI-MACRO-004/app-android.md) | a fazer | pronta |  |
-| 27 | RF-ALI-MACRO-005 | Remover meta de macros | [spec](../macros-por-membro/RF-ALI-MACRO-005/app-android.md) | a fazer | pronta |  |
-| 28 | RF-ALI-MACRO-008 | Histórico de alterações da meta | [spec](../macros-por-membro/RF-ALI-MACRO-008/app-android.md) | a fazer | pronta |  |
-| 29 | RF-ALI-MACRO-009 | Definir a meta por calorias e distribuição em % | [spec](../macros-por-membro/RF-ALI-MACRO-009/app-android.md) | a fazer | pronta |  |
+| 23 | RF-ALI-MACRO-001 | Definir a própria meta de macros | [spec](../macros-por-membro/RF-ALI-MACRO-001/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
+| 24 | RF-ALI-MACRO-002 | Definir a meta de macros de um dependente | [spec](../macros-por-membro/RF-ALI-MACRO-002/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
+| 25 | RF-ALI-MACRO-003 | Ver meta de macros | [spec](../macros-por-membro/RF-ALI-MACRO-003/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
+| 26 | RF-ALI-MACRO-004 | Alterar meta de macros | [spec](../macros-por-membro/RF-ALI-MACRO-004/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
+| 27 | RF-ALI-MACRO-005 | Remover meta de macros | [spec](../macros-por-membro/RF-ALI-MACRO-005/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
+| 28 | RF-ALI-MACRO-008 | Histórico de alterações da meta | [spec](../macros-por-membro/RF-ALI-MACRO-008/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
+| 29 | RF-ALI-MACRO-009 | Definir a meta por calorias e distribuição em % | [spec](../macros-por-membro/RF-ALI-MACRO-009/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 30 | RF-ALI-MACRO-010 | Calcular uma meta sugerida a partir do objetivo de peso | [spec](../macros-por-membro/RF-ALI-MACRO-010/app-android.md) | a fazer | pronta |  |
-| 31 | RF-ALI-MACRO-011 | Restaurar a distribuição padrão | [spec](../macros-por-membro/RF-ALI-MACRO-011/app-android.md) | a fazer | pronta |  |
+| 31 | RF-ALI-MACRO-011 | Restaurar a distribuição padrão | [spec](../macros-por-membro/RF-ALI-MACRO-011/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 32 | RF-ALI-MACRO-012 | Avisar quando a meta sugerida ficou antiga | [spec](../macros-por-membro/RF-ALI-MACRO-012/app-android.md) | a fazer | pronta |  |
-| 33 | RF-ALI-RESTRICAO-001 | Definir a dieta do membro | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-001/app-android.md) | a fazer | pronta |  |
-| 34 | RF-ALI-RESTRICAO-002 | Definir alergias e intolerâncias do membro | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-002/app-android.md) | a fazer | pronta |  |
-| 35 | RF-ALI-RESTRICAO-003 | Restrições de um dependente | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-003/app-android.md) | a fazer | pronta |  |
+| 33 | RF-ALI-RESTRICAO-001 | Definir a dieta do membro | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-001/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
+| 34 | RF-ALI-RESTRICAO-002 | Definir alergias e intolerâncias do membro | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-002/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
+| 35 | RF-ALI-RESTRICAO-003 | Restrições de um dependente | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-003/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 36 | RF-ALI-RESTRICAO-004 | Cardápio respeita as restrições de quem come | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-004/app-android.md) | a fazer | pronta |  |
 | 37 | RF-ALI-RESTRICAO-005 | Avisos de restrição no alimento, na receita e no diário | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-005/app-android.md) | a fazer | pronta |  |
-| 38 | RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-006/app-android.md) | a fazer | pronta |  |
+| 38 | RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-006/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 39 | RF-ALI-DIARIO-001 | Ver o diário do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-001/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 40 | RF-ALI-DIARIO-002 | Navegar entre dias (passado e planejado no futuro) | [spec](../diario-alimentar/RF-ALI-DIARIO-002/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |
 | 41 | RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-003/app-android.md) | em implementação | pronta | Thread Implementar módulo de alimentação |

@@ -219,6 +219,9 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
         notice.recipeName,
         DiaryFormat.plannedPortion(context.resources, notice.portion),
     )
+    FoodsNotice.TargetsSaved -> context.getString(R.string.targets_saved)
+    FoodsNotice.TargetsRemoved -> context.getString(R.string.targets_removed)
+    FoodsNotice.RestrictionsSaved -> context.getString(R.string.restrictions_saved)
     is FoodsNotice.Logged -> FoodsFormat.lower(DiaryFormat.mealName(context.resources, notice.meal)).let { meal ->
         if (notice.name != null) context.getString(R.string.add_food_logged_one, notice.name, meal) else context.getString(R.string.add_food_logged_count, notice.count.toString(), meal)
     }

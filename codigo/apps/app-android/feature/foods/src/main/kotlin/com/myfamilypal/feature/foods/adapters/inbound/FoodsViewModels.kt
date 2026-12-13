@@ -53,6 +53,9 @@ sealed interface FoodsNotice {
     data class Copied(val count: Int, val meal: com.myfamilypal.feature.foods.domain.Meal) : FoodsNotice
 
     /** "Pão italiano registrado no café da manhã." or "2 itens registrados no café da manhã." */
+    data object TargetsSaved : FoodsNotice
+    data object TargetsRemoved : FoodsNotice
+    data object RestrictionsSaved : FoodsNotice
     data class Logged(val count: Int, val name: String?, val meal: com.myfamilypal.feature.foods.domain.Meal) : FoodsNotice
 }
 
