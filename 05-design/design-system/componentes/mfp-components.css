@@ -1401,7 +1401,7 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
 .mfp-workout-coach--set, .mfp-workout-coach--rest, .mfp-workout-coach--finish, .mfp-workout-coach--idle { padding-block-end: var(--mfp-space-3); }
 
 /* =====================================================================
-   DataTable (2-em-revisao, 2026-12-13) — tabelas densas do web-admin-app
+   DataTable (aprovado na r02 do 05, 2026-12-13) — tabelas densas do web-admin-app
    ===================================================================== */
 .mfp-data-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--mfp-bg-surface); border: 1px solid var(--mfp-border-default); border-radius: var(--mfp-radius-lg); font: var(--mfp-type-body-sm-weight) var(--mfp-type-body-sm-size)/var(--mfp-type-body-sm-line) var(--mfp-font-sans); color: var(--mfp-text-primary); }
 .mfp-data-table__wrap { width: 100%; overflow-x: auto; }
@@ -1426,7 +1426,7 @@ a.mfp-card:active, button.mfp-card:active, .mfp-card--interactive:active { backg
 .mfp-data-table__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--mfp-space-3); padding: var(--mfp-space-2) 0; color: var(--mfp-text-secondary); font: var(--mfp-type-caption-weight) var(--mfp-type-caption-size)/var(--mfp-type-caption-line) var(--mfp-font-sans); }
 
 /* =====================================================================
-   InlineConfirm (2-em-revisao, 2026-12-13) — confirmação curta presa ao botão
+   InlineConfirm (aprovado na r02 do 05, 2026-12-13) — confirmação curta presa ao botão
    (ações de um clique do backoffice, BKO-P-22)
    ===================================================================== */
 .mfp-inline-confirm { position: relative; display: inline-block; }
