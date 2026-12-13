@@ -41,7 +41,8 @@ defaults:
 jobs:
   dev:
     name: dev → App Distribution
-    if: github.event_name == 'push' || inputs.target == 'dev'
+    # Manual runs only from main: the dev environment secrets must not sign and ship unreviewed branch code.
+    if: github.event_name == 'push' || (inputs.target == 'dev' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     environment: dev

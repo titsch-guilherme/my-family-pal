@@ -152,9 +152,17 @@ targets:
         outputFiles:
           - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist
         script: |
+          # Not versioned, so a fresh worktree has none: simulator builds go on without Firebase (the app only
+          # configures it when the plist is bundled); device builds and archives must carry it.
           if [ ! -f "${SCRIPT_INPUT_FILE_0}" ]; then
-            echo "error: ${SCRIPT_INPUT_FILE_0} não existe. Não é versionado: rode codigo/apps/scripts/firebase-config.sh dev|prod (ADR-0057)."
-            exit 1
+            msg="${SCRIPT_INPUT_FILE_0} is missing. It is not versioned: run codigo/apps/scripts/firebase-config.sh dev|prod (ADR-0057)."
+            if [ "${PLATFORM_NAME}" = "iphoneos" ]; then
+              echo "error: ${msg}"
+              exit 1
+            fi
+            echo "warning: ${msg} Building without Firebase."
+            rm -f "${SCRIPT_OUTPUT_FILE_0}"
+            exit 0
           fi
           cp "${SCRIPT_INPUT_FILE_0}" "${SCRIPT_OUTPUT_FILE_0}"
       # Símbolos (dSYM) para o Crashlytics. Só no Prod (Release, com dSYM); no Dev só sobe quando houver dSYM.
