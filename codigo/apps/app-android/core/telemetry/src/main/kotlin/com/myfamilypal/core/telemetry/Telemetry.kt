@@ -1,34 +1,34 @@
 package com.myfamilypal.core.telemetry
 
 /**
- * Porta de telemetria (ADR-0012, ADR-0014). Regra: NUNCA enviar dado pessoal ou de saúde em `name` ou `params`
- * (nada de nomes, e-mails, pesos, medidas, texto digitado); só códigos, contadores e identificadores opacos.
- * O adaptador Firebase (Crashlytics/Performance) entra atrás desta porta quando os projetos Firebase tiverem os
- * apps registrados (PQ-088); Analytics só com consentimento (PQ-055).
+ * Telemetry port (ADR-0012, ADR-0014). Rule: NEVER send personal or health data in `name` or `params` (no names,
+ * e-mails, weights, measurements, typed text); only codes, counters and opaque ids. The Firebase adapter
+ * (Crashlytics/Performance) goes behind this port once the Firebase projects have the apps registered (PQ-088);
+ * Analytics only with consent (PQ-055).
  */
 interface Telemetry {
     fun event(name: String, params: Map<String, String> = emptyMap())
     fun recordError(throwable: Throwable, correlationId: String? = null)
 
-    /** Último `trace-id` enviado ao back-end (chave `last_trace_id` do Crashlytics). */
+    /** Last `trace-id` sent to the back end (Crashlytics key `last_trace_id`). */
     fun setLastTraceId(traceId: String) = Unit
 
     /**
-     * Identificador do relatório de falhas: um id aleatório da instalação, nunca e-mail, `sub` do Cognito ou nome
-     * (padroes-obrigatorios §5). O app não tem o segredo do HMAC do back-end, então não liga a instalação à conta.
+     * Id of the crash reports: a random installation id, never an e-mail, the Cognito `sub` or a name
+     * (padroes-obrigatorios §5). The app does not hold the back end's HMAC secret, so it does not tie the installation to the account.
      */
     fun setInstallationId(id: String) = Unit
 }
 
-/** Adaptador padrão enquanto não há Firebase. */
+/** Default adapter while there is no Firebase. */
 object NoOpTelemetry : Telemetry {
     override fun event(name: String, params: Map<String, String>) = Unit
     override fun recordError(throwable: Throwable, correlationId: String?) = Unit
 }
 
 /**
- * Allowlist na origem (ADR-0014 §1): nomes em `dominio.acao` snake_case; parâmetros com chave snake_case e valor
- * curto sem `@`, espaços ou dígitos longos (e-mail, telefone, texto livre). O que não passa é descartado, não enviado.
+ * Allowlist at the source (ADR-0014 §1): names in snake_case `domain.action`; parameters with a snake_case key and a
+ * short value without `@`, spaces or long digit runs (e-mail, phone, free text). Anything else is dropped, not sent.
  */
 object TelemetryRules {
     private val EVENT_NAME = Regex("^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$")
@@ -42,7 +42,7 @@ object TelemetryRules {
         params.filter { (key, value) -> PARAM_KEY.matches(key) && PARAM_VALUE.matches(value) && !LONG_DIGITS.containsMatchIn(value) }
 }
 
-/** Aplica [TelemetryRules] antes de qualquer adaptador. A mensagem da exceção nunca sai: só o tipo. */
+/** Applies [TelemetryRules] before any adapter. The exception message never leaves: only its type. */
 class SanitizingTelemetry(private val delegate: Telemetry) : Telemetry {
     override fun event(name: String, params: Map<String, String>) {
         if (TelemetryRules.isValidEventName(name)) delegate.event(name, TelemetryRules.sanitize(params))
@@ -65,7 +65,7 @@ class SanitizingTelemetry(private val delegate: Telemetry) : Telemetry {
     }
 }
 
-/** Exceção com o tipo e a pilha da original, sem a mensagem (que pode ter dados do usuário). */
+/** Exception with the type and stack of the original, without its message (which may carry user data). */
 class RedactedError(original: Throwable) : RuntimeException(original::class.java.name) {
     init {
         stackTrace = original.stackTrace

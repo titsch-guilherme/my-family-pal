@@ -31,7 +31,7 @@ public struct CorrelationIdMiddleware: RequestMiddleware {
     }
 }
 
-/// Recebe o `trace-id` de cada requisição enviada (telemetria: `last_trace_id`, ADR-0012).
+/// Receives the `trace-id` of every request sent (telemetry: `last_trace_id`, ADR-0012).
 public typealias TraceObserver = @Sendable (String) -> Void
 
 /// W3C Trace Context: `00-<trace-id 32 hex>-<parent-id 16 hex>-01`.

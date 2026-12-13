@@ -51,7 +51,7 @@ export function createLandingRuntime(fetchImpl: typeof fetch = (...args) => fetc
   const http: HttpClient = { request: async (request) => (await httpReady).request(request) } as HttpClient;
   const telemetryReady = config.then((c): Telemetry => {
     if (c?.telemetry.sink === 'console') return createConsoleTelemetry();
-    // CloudWatch RUM (ADR-0012): técnico, sem cookies; o SDK só é baixado quando o config.json tem o app monitor.
+    // CloudWatch RUM (ADR-0012): technical, no cookies; the SDK is only downloaded when config.json has the app monitor.
     if (c?.telemetry.sink === 'rum') return createRumTelemetryFromConfig(c, 'landing-page', 'dev') ?? noopTelemetry;
     return noopTelemetry;
   });

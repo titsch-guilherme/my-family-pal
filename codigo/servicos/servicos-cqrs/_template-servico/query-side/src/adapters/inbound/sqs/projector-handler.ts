@@ -21,11 +21,11 @@ export const parseCloudEvent = (body: string): CloudEvent => {
 const silentWorker = (): Worker => createWorker({ service: 'projector', side: 'query', env: 'test', stream: { write() {} } });
 
 /**
- * Adaptador de entrada SQS (projetor), sobre o consumidor de eventos do service-kit: continua o trace do produtor
- * (span ligado), registra uma linha por evento com o resultado e publica `ProjectionLagSeconds`/`ProjectionFailed`
- * (padroes-obrigatorios §2 e §6). Falhas parciais: só as mensagens com erro voltam para a fila
- * (`ReportBatchItemFailures`) e, após as retentativas, vão para a DLQ. Entrega duplicada é segura porque o caso de
- * uso é idempotente.
+ * SQS inbound adapter (projector), on the service kit's event consumer: continues the producer's trace (linked span),
+ * logs one line per event with its outcome and publishes `ProjectionLagSeconds`/`ProjectionFailed`
+ * (padroes-obrigatorios §2 and §6). Partial failures: only the failed messages go back to the queue
+ * (`ReportBatchItemFailures`) and, after the retries, to the DLQ. Duplicate delivery is safe because the use case is
+ * idempotent.
  */
 export const createProjectorHandler = (project: ItemCreatedProjector, worker: Worker = silentWorker()) =>
   createEventConsumer(

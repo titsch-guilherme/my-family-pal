@@ -17,7 +17,7 @@ import java.security.SecureRandom
 class MfpHeadersConfig {
     lateinit var session: SessionProvider
     var ids: IdGenerator = RandomUuidGenerator
-    /** Recebe o trace-id de cada requisição (telemetria: `last_trace_id`). */
+    /** Receives the trace id of every request (telemetry: `last_trace_id`). */
     var traceObserver: TraceObserver = TraceObserver.None
 }
 
@@ -51,7 +51,7 @@ val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
             request.header(MfpHeaders.TRACEPARENT, Traceparent.generate())
         }
         Traceparent.traceIdOf(request.headers[MfpHeaders.TRACEPARENT])?.let { traceId ->
-            runCatching { traceObserver.onTrace(traceId) } // telemetria nunca derruba a requisição
+            runCatching { traceObserver.onTrace(traceId) } // telemetry never breaks a request
         }
         val isCommand = request.method != HttpMethod.Get && ApiPaths.isCommandPath(request.url.build().encodedPath)
         if (isCommand && !request.headers.contains(MfpHeaders.IDEMPOTENCY_KEY)) {
@@ -68,7 +68,7 @@ object Traceparent {
 
     fun generate(): String = "00-${hex(16)}-${hex(8)}-01"
 
-    /** `trace-id` de um `traceparent` válido, ou `null`. */
+    /** `trace-id` of a valid `traceparent`, or `null`. */
     fun traceIdOf(traceparent: String?): String? = traceparent?.takeIf { FORMAT.matches(it) }?.substring(3, 35)
 
     private fun hex(bytes: Int): String {

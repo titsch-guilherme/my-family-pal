@@ -24,9 +24,9 @@ export interface CreateWebRuntimeOptions {
   readonly session?: SessionProvider;
   readonly telemetry?: Telemetry;
   readonly queryClient?: QueryClient;
-  /** Versão implantada do app (release do RUM). */
+  /** Deployed version of the app (RUM release). */
   readonly version?: string;
-  /** Fábrica do cliente RUM (testes). Padrão: `aws-rum-web` importado sob demanda. */
+  /** RUM client factory (tests). Default: `aws-rum-web` imported on demand. */
   readonly rumClientFactory?: RumClientFactory;
 }
 

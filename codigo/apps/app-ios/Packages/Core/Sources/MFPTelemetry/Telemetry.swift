@@ -1,15 +1,15 @@
 import Foundation
 
-/// Porta de telemetria (ADR-0012, ADR-0014). Nunca enviar dados pessoais ou de saúde: só códigos, contadores e
-/// identificadores opacos. O adaptador Firebase (Crashlytics/Performance) entra atrás desta porta quando os projetos
-/// Firebase tiverem os apps registrados (PQ-088); Analytics só com consentimento (PQ-055).
+/// Telemetry port (ADR-0012, ADR-0014). Never send personal or health data: only codes, counters and opaque ids.
+/// The Firebase adapter (Crashlytics/Performance) goes behind this port once the Firebase projects have the apps
+/// registered (PQ-088); Analytics only with consent (PQ-055).
 public protocol Telemetry: Sendable {
     func track(event: String, parameters: [String: String])
     func record(error: any Error, context: String)
-    /// Último `trace-id` enviado ao back-end (chave `last_trace_id` do Crashlytics, padroes-obrigatorios §2).
+    /// Last `trace-id` sent to the back end (Crashlytics key `last_trace_id`, padroes-obrigatorios §2).
     func setLastTraceId(_ traceId: String)
-    /// Id aleatório da instalação para o relatório de falhas; nunca e-mail, `sub` do Cognito ou nome. O app não tem o
-    /// segredo do HMAC do back-end, então não liga a instalação à conta.
+    /// Random installation id of the crash reports; never an e-mail, the Cognito `sub` or a name. The app does not hold
+    /// the back end's HMAC secret, so it does not tie the installation to the account.
     func setInstallationId(_ id: String)
 }
 
@@ -24,8 +24,8 @@ public struct NoopTelemetry: Telemetry {
     public func record(error: any Error, context: String) {}
 }
 
-/// Allowlist na origem (ADR-0014 §1): eventos `dominio.acao` em snake_case; parâmetros com chave snake_case e valor
-/// curto, sem `@`, espaços ou sequências longas de dígitos (e-mail, telefone, texto livre). O resto é descartado.
+/// Allowlist at the source (ADR-0014 §1): events in snake_case `domain.action`; parameters with a snake_case key and
+/// a short value, without `@`, spaces or long digit runs (e-mail, phone, free text). Anything else is dropped.
 public enum TelemetryRules {
     static var eventName: some RegexComponent { #/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/# }
     static var parameterKey: some RegexComponent { #/^[a-z][a-z0-9_]{0,39}$/# }
@@ -47,14 +47,14 @@ public enum TelemetryRules {
     public static func isUUID(_ value: String) -> Bool { value.wholeMatch(of: uuid) != nil }
 }
 
-/// Erro sem a mensagem original (que pode ter dados do usuário): só o tipo.
+/// Error without the original message (which may carry user data): only its type.
 public struct RedactedError: Error, CustomStringConvertible, Sendable {
     public let type: String
     public init(_ original: any Error) { type = String(reflecting: Swift.type(of: original)) }
     public var description: String { type }
 }
 
-/// Aplica `TelemetryRules` antes de qualquer adaptador.
+/// Applies `TelemetryRules` before any adapter.
 public struct SanitizingTelemetry: Telemetry {
     private let delegate: any Telemetry
     public init(_ delegate: any Telemetry) { self.delegate = delegate }

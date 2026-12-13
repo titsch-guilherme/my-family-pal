@@ -14,7 +14,7 @@ object TelemetryModule {
     @Singleton
     fun provideTelemetry(): Telemetry = SanitizingTelemetry(NoOpTelemetry)
 
-    /** O cliente HTTP informa cada `trace-id` enviado; a telemetria guarda o último (`last_trace_id`). */
+    /** The HTTP client reports every `trace-id` it sends; telemetry keeps the last one (`last_trace_id`). */
     @Provides
     @Singleton
     fun provideTraceObserver(telemetry: Telemetry): TraceObserver = TraceObserver { telemetry.setLastTraceId(it) }

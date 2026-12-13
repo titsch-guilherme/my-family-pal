@@ -1,10 +1,10 @@
-// CloudWatch RUM (ADR-0012, ADR-0014): desempenho e erros técnicos dos frontends web. O SDK é importado sob
-// demanda (fora do bundle inicial). Sem cookies, sem X-Ray, sem replay e sem page view automático: a página é
-// registrada pela porta de telemetria com a rota-modelo (`/invite/*`), nunca com a URL real (tokens, ids).
+// CloudWatch RUM (ADR-0012, ADR-0014): performance and technical errors of the web frontends. The SDK is imported on
+// demand (out of the initial bundle). No cookies, no X-Ray, no replay and no automatic page view: the page is recorded
+// by the telemetry port with the route template (`/invite/*`), never with the real URL (tokens, ids).
 import { createRumTelemetry, type RumClientLike } from '../adapters.ts';
 import { createDeferredTelemetry, type Telemetry } from '../telemetry.ts';
 
-/** Requisições que nunca vão para o RUM: carregam tokens na URL (convite, OAuth do Cognito). */
+/** Requests that never go to RUM: they carry tokens in the URL (invite, Cognito OAuth). */
 export const RUM_EXCLUDED_URLS: readonly RegExp[] = [/GetInvitePreview/i, /\/invite\//i, /\/oauth2\//i, /amazoncognito\.com/i, /[?&](code|state|token)=/i];
 
 export interface RumClientOptions {
@@ -15,7 +15,7 @@ export interface RumClientOptions {
   readonly endpoint?: string;
 }
 
-/** Configuração do AwsRum: só telemetria técnica, nada que identifique a pessoa. */
+/** AwsRum configuration: technical telemetry only, nothing that identifies the person. */
 export function rumClientConfig(options: RumClientOptions) {
   return {
     sessionSampleRate: options.sessionSampleRate,
@@ -34,13 +34,13 @@ export function rumClientConfig(options: RumClientOptions) {
 
 export type RumClientFactory = (options: RumClientOptions) => Promise<RumClientLike>;
 
-/** Cria o cliente real a partir do pacote `aws-rum-web`. */
+/** Creates the real client from the `aws-rum-web` package. */
 export const loadAwsRum: RumClientFactory = async (options) => {
   const { AwsRum } = await import('aws-rum-web');
   return new AwsRum(options.applicationId, options.version, options.region, rumClientConfig(options) as never);
 };
 
-/** Subconjunto do `RuntimeConfig` (@mfp/web-config) que o RUM lê. */
+/** Subset of the `RuntimeConfig` (@mfp/web-config) that RUM reads. */
 export interface RumRuntimeConfig {
   readonly environment: string;
   readonly telemetry: {
@@ -49,7 +49,7 @@ export interface RumRuntimeConfig {
   };
 }
 
-/** Telemetria RUM do app; `undefined` se o config não tiver o app monitor. */
+/** RUM telemetry of the app; `undefined` when the config has no app monitor. */
 export function createRumTelemetryFromConfig(
   config: RumRuntimeConfig,
   app: string,

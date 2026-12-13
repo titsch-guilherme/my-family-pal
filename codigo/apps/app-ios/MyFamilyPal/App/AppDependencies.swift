@@ -54,7 +54,7 @@ final class AppDependencies {
         }
         self.config = config
         self.session = session
-        // Redação na origem antes de qualquer adaptador (ADR-0014); o Firebase entra atrás da porta (PQ-088).
+        // Redaction at the source before any adapter (ADR-0014); Firebase goes behind the port (PQ-088).
         let telemetry: any Telemetry = SanitizingTelemetry(NoopTelemetry())
         self.telemetry = telemetry
         self.cache = cache

@@ -37,7 +37,7 @@ public struct ProblemDetails: Codable, Equatable, Sendable {
     public let instance: String?
     public let code: String?
     public let correlationId: String?
-    /// Trace W3C da requisição que falhou: o código que o suporte pede (padroes-obrigatorios §2).
+    /// W3C trace of the failed request: the code support asks for (padroes-obrigatorios §2).
     public let traceId: String?
     public let errors: [FieldError]?
 

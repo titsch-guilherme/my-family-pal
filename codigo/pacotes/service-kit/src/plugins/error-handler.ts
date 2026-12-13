@@ -4,7 +4,7 @@ import { DomainError, ERROR_TYPE_BASE, type ErrorFieldDetail } from '../errors.t
 
 export const PROBLEM_CONTENT_TYPE = 'application/problem+json; charset=utf-8';
 
-/** `ProblemDetails` do contrato (todo erro devolvido ao cliente carrega o trace id; padroes-obrigatorios §2). */
+/** The contract's `ProblemDetails` (every error returned to the client carries the trace id; padroes-obrigatorios §2). */
 export type ServiceProblem = ProblemDetails;
 
 const TITLES: Readonly<Record<number, string>> = {

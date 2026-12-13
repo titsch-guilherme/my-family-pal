@@ -43,9 +43,9 @@ export function combineTelemetry(...sinks: readonly Telemetry[]): Telemetry {
 }
 
 /**
- * Telemetria cujo destino ainda está carregando (ex.: o SDK do RUM, importado sob demanda para não pesar no
- * bundle inicial). Guarda até `limit` chamadas e as repassa quando o destino fica pronto; se o carregamento
- * falhar, descarta tudo em silêncio (telemetria nunca derruba o app).
+ * Telemetry whose destination is still loading (e.g. the RUM SDK, imported on demand to keep it out of the initial
+ * bundle). Keeps up to `limit` calls and replays them when the destination is ready; if loading fails, it silently
+ * drops everything (telemetry never breaks the app).
  */
 export function createDeferredTelemetry(target: Promise<Telemetry>, limit = 100): Telemetry {
   let ready: Telemetry | undefined;
