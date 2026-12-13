@@ -62,6 +62,10 @@ sealed interface MfpRoute : NavKey {
     @Serializable data object RecipeCreate : MfpRoute
     @Serializable data class RecipeEdit(val recipeId: String) : MfpRoute
     @Serializable data object Menu : MfpRoute
+
+    /** Cardápio da família (módulo 02): ajustar uma refeição (`date` ISO, `meal` do contrato) e o cardápio de hoje. */
+    @Serializable data class MenuMeal(val date: String, val meal: String) : MfpRoute
+    @Serializable data object MenuToday : MfpRoute
     @Serializable data object Workouts : MfpRoute
     @Serializable data object Goals : MfpRoute
 

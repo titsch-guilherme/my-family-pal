@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (pt-BR). Não edite à mão. -->
 <resources>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_close">Fechar</string>
+    <string name="common_back">Voltar</string>
+    <string name="common_retry">Tentar de novo</string>
+    <string name="common_network">Não foi possível concluir. Verifique a conexão e tente de novo.</string>
+    <string name="common_loading">Carregando…</string>
     <string name="menu_error">Não foi possível carregar. Tente de novo em instantes.</string>
+    <string name="common_load_error">Não foi possível carregar</string>
+
+    <string name="nav_menu">Alimentação</string>
+    <string name="nav_nutrition">Alimentação</string>
 
     <string name="menu_title">Cardápio da semana</string>
+    <string name="menu_empty">Cardápio da semana vazio</string>
+
+    <string name="nav_menu_section">Cardápio</string>
 
     <string name="nutrition_breakfast">Café da manhã</string>
     <string name="nutrition_lunch">Almoço</string>
@@ -97,6 +110,11 @@
     <string name="menu_protein_coverage">Prot. %1$s%%</string>
     <string name="menu_carbs_coverage">Carb. %1$s%%</string>
     <string name="menu_fat_coverage">Gord. %1$s%%</string>
+
+    <string name="foods_error_adult_required">Só um adulto da família pode mudar o catálogo.</string>
+
+    <string name="diary_diet_warning">Não combina com a dieta %1$s de %2$s</string>
+
     <string name="menu_range_same_month">%1$s a %2$s de %3$s</string>
     <string name="menu_range_two_months">%1$s de %2$s a %3$s de %4$s</string>
     <string name="menu_range_short_same_month">%1$s a %2$s %3$s</string>

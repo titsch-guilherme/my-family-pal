@@ -231,6 +231,36 @@ data class UpdateRecipeBody(
 @Serializable data class RecipeRefBody(val familyId: String, val recipeId: String)
 @Serializable data class RecipeIdResult(val recipeId: String)
 
+// ------------------------------------------------------------------------------------------------- menu
+
+@Serializable data class MenuServingDto(val memberId: String, val servings: Double, val manual: Boolean? = null)
+@Serializable data class MenuMealDto(val date: String, val meal: String, val recipeId: String, val recipeName: String, val servings: List<MenuServingDto> = emptyList(), val perServing: MacrosDto)
+@Serializable data class CoveragePercentDto(val kcal: Double = 0.0, val protein: Double? = null, val carbs: Double? = null, val fat: Double? = null)
+@Serializable data class CoverageDto(val memberId: String, val date: String, val percent: CoveragePercentDto)
+
+@Serializable
+data class WeeklyMenuDto(
+    val menuId: String,
+    val weekStart: String,
+    val status: String,
+    val includeLateSnack: Boolean? = null,
+    val approvedAt: String? = null,
+    val meals: List<MenuMealDto> = emptyList(),
+    val coverage: List<CoverageDto> = emptyList(),
+    val warnings: List<String>? = null,
+)
+
+@Serializable data class WeeklyMenuResponse(val menu: WeeklyMenuDto? = null)
+@Serializable data class GenerateMenuOptionsDto(val includeLateSnack: Boolean)
+@Serializable data class GenerateWeeklyMenuBody(val familyId: String, val weekStart: String, val replaceExisting: Boolean, val options: GenerateMenuOptionsDto)
+@Serializable data class GenerateWeeklyMenuResult(val menuId: String = "", val warnings: List<String> = emptyList())
+@Serializable data class MenuSlotDto(val date: String, val meal: String)
+@Serializable data class ServingChangeDto(val memberId: String, val servings: Double)
+@Serializable data class UpdateMenuMealBody(val familyId: String, val menuId: String, val date: String, val meal: String, val recipeId: String? = null, val servings: List<ServingChangeDto>? = null)
+@Serializable data class ApproveWeeklyMenuBody(val familyId: String, val menuId: String)
+@Serializable data class DuplicateMealBody(val familyId: String, val menuId: String, val from: MenuSlotDto, val to: List<MenuSlotDto>)
+@Serializable data class DuplicateWeeklyMenuBody(val familyId: String, val sourceWeekStart: String, val targetWeekStart: String, val replaceExisting: Boolean)
+
 object NutritionContracts {
     private fun q(name: String) = ApiPaths.query(ServiceSlug.Nutrition, 1, name)
     private fun c(name: String) = ApiPaths.command(ServiceSlug.Nutrition, 1, name)
@@ -263,4 +293,11 @@ object NutritionContracts {
     val createRecipe = c("CreateRecipe")
     val updateRecipe = c("UpdateRecipe")
     val deleteRecipe = c("DeleteRecipe")
+
+    val getWeeklyMenu = q("GetWeeklyMenu")
+    val generateWeeklyMenu = c("GenerateWeeklyMenu")
+    val updateMenuMeal = c("UpdateMenuMeal")
+    val approveWeeklyMenu = c("ApproveWeeklyMenu")
+    val duplicateMeal = c("DuplicateMeal")
+    val duplicateWeeklyMenu = c("DuplicateWeeklyMenu")
 }

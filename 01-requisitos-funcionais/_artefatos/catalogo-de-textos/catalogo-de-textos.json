@@ -427,7 +427,8 @@
         "ios:recipes",
         "web:recipes",
         "web:menu",
-        "android:foods"
+        "android:foods",
+        "android:menu"
       ],
       "chaves": {
         "web:account": "profile.cancel"
@@ -465,7 +466,8 @@
         "ios:recipes",
         "web:recipes",
         "web:menu",
-        "android:foods"
+        "android:foods",
+        "android:menu"
       ]
     },
     "common.back": {
@@ -484,7 +486,8 @@
         "ios:recipes",
         "web:recipes",
         "web:menu",
-        "android:foods"
+        "android:foods",
+        "android:menu"
       ],
       "chaves": {
         "web:account": "profile.back"
@@ -506,7 +509,8 @@
         "ios:recipes",
         "web:recipes",
         "web:menu",
-        "android:foods"
+        "android:foods",
+        "android:menu"
       ],
       "chaves": {
         "web:account": "start.retry"
@@ -569,7 +573,8 @@
         "ios:recipes",
         "web:recipes",
         "web:menu",
-        "android:foods"
+        "android:foods",
+        "android:menu"
       ]
     },
     "common.loading": {
@@ -587,7 +592,8 @@
         "web:assistant",
         "web:family",
         "android:foods",
-        "android:recipes"
+        "android:recipes",
+        "android:menu"
       ]
     },
     "common.signOut": {
@@ -652,7 +658,8 @@
         "web:foods",
         "web:assistant",
         "android:foods",
-        "android:recipes"
+        "android:recipes",
+        "android:menu"
       ]
     },
     "common.mainAction": {
@@ -689,7 +696,8 @@
         "ios:app",
         "ios:menu",
         "web:shell",
-        "web:menu"
+        "web:menu",
+        "android:menu"
       ],
       "nota": "Nome do destino: aba, item de navegação e título da tela (TabBar aprovada: Início, Alimentação, Saúde, Assistente, Família)."
     },
@@ -816,7 +824,8 @@
         "ios:recipes",
         "web:recipes",
         "web:menu",
-        "android:foods"
+        "android:foods",
+        "android:menu"
       ],
       "nota": "Nome do módulo: aba, item de navegação e título da tela."
     },
@@ -3794,7 +3803,8 @@
       "en-US": "This week's menu is empty",
       "pt-BR": "Cardápio da semana vazio",
       "destinos": [
-        "web:menu"
+        "web:menu",
+        "android:menu"
       ]
     },
     "menu.placeholderBody": {
@@ -3953,7 +3963,8 @@
         "android:app",
         "ios:app",
         "web:shell",
-        "web:menu"
+        "web:menu",
+        "android:menu"
       ]
     },
     "nav.more": {
@@ -7916,7 +7927,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "android:menu"
       ],
       "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
     },
@@ -8121,7 +8133,8 @@
         "android:foods",
         "ios:foods",
         "web:foods",
-        "web:menu"
+        "web:menu",
+        "android:menu"
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
     },

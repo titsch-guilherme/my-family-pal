@@ -1,0 +1,47 @@
+package com.myfamilypal.feature.menu
+
+import com.myfamilypal.feature.menu.domain.Meal
+import com.myfamilypal.feature.menu.fake.FAKE_MENU_RECIPES
+import java.time.LocalDate
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+/** RF-ALI-RESTRICAO-004: restrictions in the menu (C01 is the service's: the generator leaves the recipe out). */
+class RfAliRestricao004Test : MenuScreenTest() {
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C02 Dieta de um membro - todas as refeições geradas são compatíveis com a dieta vegetariana`() {
+        val w = MenuWorld().withDraft()
+        val recipes = FAKE_MENU_RECIPES.associateBy { it.recipeId }
+        assertTrue(w.menu(NEXT_WEEK)!!.meals.none { "vegetarian" in recipes.getValue(it.recipeId).notForDiets })
+        val s = screens(w)
+        s.week(NEXT_WEEK)
+        s.click("Seg 14")
+        s.exists("Salada de grão-de-bico")
+        s.absent("Frango ao curry com arroz")
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C03 Poucas receitas compatíveis - avisa e lista as restrições que mais limitaram`() {
+        val s = screens(MenuWorld().withDraft())
+        s.week(NEXT_WEEK)
+        s.exists("Poucas receitas compatíveis com as restrições da família")
+        s.exists("Mais limitaram: ", substring = true)
+        s.exists("vegetariana", substring = true)
+        s.exists("leite", substring = true)
+    }
+
+    @Test
+    fun `(RF-ALI-RESTRICAO-004) C04 Troca manual de receita - avisa a restrição de quem come e pede confirmação antes de trocar`() {
+        val s = screens(MenuWorld().withDraft())
+        s.meal(LocalDate.of(2026, 12, 16), Meal.Dinner)
+        s.click("Trocar a receita")
+        s.clickLast("Frango ao curry com arroz")
+        s.exists("Usar “Frango ao curry com arroz” no jantar?")
+        s.exists("Contém leite (creme de leite): atenção à intolerância à lactose de Guilherme", substring = true)
+        s.exists("Não combina com a dieta vegetariana de Marina", substring = true)
+        assertEquals(listOf("Omelete de legumes"), s.mealNames())
+        s.click("Usar mesmo assim")
+        assertEquals(listOf("Frango ao curry com arroz"), s.mealNames())
+    }
+}

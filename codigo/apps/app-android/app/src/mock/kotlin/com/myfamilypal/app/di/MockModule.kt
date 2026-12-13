@@ -13,8 +13,12 @@ import com.myfamilypal.feature.foods.fake.FAKE_DIARY_NOW
 import com.myfamilypal.feature.foods.fake.FakeFoodsGateway
 import com.myfamilypal.feature.foods.fake.FakeFoodsState
 import com.myfamilypal.feature.foods.fake.FakePersona
-import com.myfamilypal.feature.menu.domain.MenuRepository
-import com.myfamilypal.feature.menu.fake.FakeMenuRepository
+import com.myfamilypal.feature.menu.domain.MenuClock
+import com.myfamilypal.feature.menu.domain.MenuGateway
+import com.myfamilypal.feature.menu.fake.FAKE_MENU_TODAY
+import com.myfamilypal.feature.menu.fake.FakeMenuGateway
+import com.myfamilypal.feature.menu.fake.FakeMenuPersona
+import com.myfamilypal.feature.menu.fake.FakeMenuState
 import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import com.myfamilypal.feature.recipes.fake.FakeRecipesGateway
 import com.myfamilypal.feature.recipes.fake.FakeRecipesPersona
@@ -99,7 +103,19 @@ object MockModule {
     )
 
     @Provides
-    fun provideMenuRepository(): MenuRepository = FakeMenuRepository()
+    @Singleton
+    fun provideMenuGateway(): MenuGateway = FakeMenuGateway(
+        FakeMenuState(
+            when (MockLaunch.persona) {
+                "dependente" -> FakeMenuPersona.Dependent
+                "familia-sem-alimentos" -> FakeMenuPersona.EmptyFamily
+                else -> FakeMenuPersona.Adult
+            },
+        ),
+    )
+
+    @Provides
+    fun provideMenuClock(): MenuClock = MenuClock { FAKE_MENU_TODAY }
 
     @Provides
     fun provideAssistantGateway(): AssistantGateway = FakeAssistantGateway()

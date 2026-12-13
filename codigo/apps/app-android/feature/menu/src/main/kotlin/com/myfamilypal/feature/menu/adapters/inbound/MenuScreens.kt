@@ -1,0 +1,341 @@
+package com.myfamilypal.feature.menu.adapters.inbound
+
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selectableGroup
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpBadge
+import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpCheckbox
+import com.myfamilypal.core.designsystem.components.MfpChip
+import com.myfamilypal.core.designsystem.components.MfpDialog
+import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpIconButton
+import com.myfamilypal.core.designsystem.components.MfpIcons
+import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpModule
+import com.myfamilypal.core.designsystem.components.MfpProgressBar
+import com.myfamilypal.core.designsystem.components.MfpSheet
+import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.menu.R
+import com.myfamilypal.feature.menu.domain.MenuRules
+import com.myfamilypal.feature.menu.domain.MenuStatus
+import com.myfamilypal.feature.menu.domain.WeekPosition
+import com.myfamilypal.feature.menu.domain.WeeklyMenu
+import java.time.LocalDate
+
+// The family's weekly menu (prototype Cardapio, states semana, vazio, gerar, gerando, rascunho, avisos, aprovar,
+// aprovado, duplicarSemana and semanaPassada) and today's menu (state hoje), as the web's WeekPage and TodayPage.
+
+private enum class WeekSheet { Generate, Repeat, More }
+
+@Composable
+fun MenuRoute(viewModel: MenuWeekViewModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    CollectEffects(viewModel.effects, snackbar)
+    ShowNotice(viewModel::takeNotice, snackbar)
+    when (val s = state) {
+        Load.Loading -> MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false) { MenuLoading() }
+        is Load.Failed -> MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false) { MenuLoadError(viewModel::retry) }
+        is Load.Ready -> WeekScreen(s.value, viewModel, snackbar)
+    }
+}
+
+@Composable
+private fun WeekScreen(s: MenuWeekViewModel.State, vm: MenuWeekViewModel, snackbar: SnackbarHostState) {
+    val res = LocalContext.current.resources
+    val busy by vm.busy.collectAsStateWithLifecycle()
+    val error by vm.error.collectAsStateWithLifecycle()
+    val replace by vm.replace.collectAsStateWithLifecycle()
+    var sheet by rememberSaveable { mutableStateOf<WeekSheet?>(null) }
+    var approveOpen by rememberSaveable { mutableStateOf(false) }
+    val menu = (s.menu as? Load.Ready)?.value
+    val ctx = s.context
+    val more: (@Composable () -> Unit)? = if (ctx.canEdit && menu != null && !s.past) {
+        { MfpIconButton(MenuIcons.More, stringResource(R.string.nutrition_more_actions), { sheet = WeekSheet.More }) }
+    } else {
+        null
+    }
+
+    MenuFrame(stringResource(R.string.nav_menu_section), snackbar, back = false, actions = more) {
+        SectionNav()
+        WeekHeader(s, menu, vm)
+        val generating = s.generating
+        when {
+            error == "no-recipes" && !generating -> MfpBanner(
+                // RF-ALI-CARDAPIO-002 C03: without recipes the menu cannot be generated; the banner leads to "Nova receita".
+                stringResource(R.string.menu_no_recipes_body),
+                tone = MfpTone.Warning,
+                title = stringResource(R.string.menu_no_recipes_title),
+                actions = { MfpButton(stringResource(R.string.menu_new_recipe), { vm.navigate(MfpRoute.RecipeCreate) }, style = MfpButtonStyle.Text) },
+            )
+            error != null && !generating -> MfpBanner(commandErrorText(error!!), tone = MfpTone.Danger)
+        }
+        if (s.past && menu != null) {
+            MfpBanner(
+                stringResource(R.string.menu_past_week_banner),
+                tone = MfpTone.Info,
+                actions = if (ctx.canEdit) ({ MfpButton(stringResource(R.string.menu_repeat_this_week), { vm.repeatWeek(s.weekStart, s.repeatTarget, false) }, style = MfpButtonStyle.Secondary) }) else null,
+            )
+        }
+        if (menu?.status == MenuStatus.Draft && !generating) {
+            MfpBanner(
+                stringResource(R.string.menu_draft_banner),
+                tone = MfpTone.Info,
+                actions = if (s.canEdit) ({ MfpButton(stringResource(R.string.menu_approve), { approveOpen = true }, style = MfpButtonStyle.Secondary) }) else null,
+            )
+        }
+        if (!generating && menu != null && !s.past && ctx.canEdit) {
+            val warnings = menu.warnings.mapNotNull(MenuRules::parseWarning)
+            MenuFormat.warningViews(res, warnings, ctx.members, ctx.memberId).forEach { v ->
+                MfpBanner(
+                    v.body,
+                    tone = MfpTone.Warning,
+                    title = v.title,
+                    actions = {
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            if (v.recipes) MfpButton(stringResource(R.string.menu_view_recipes), { vm.navigate(MfpRoute.Recipes) }, style = MfpButtonStyle.Text)
+                            v.targetOf?.let { id ->
+                                val name = ctx.members.firstOrNull { it.memberId == id }?.displayName.orEmpty()
+                                MfpButton(stringResource(R.string.menu_view_target_of, name), { vm.navigate(MfpRoute.MacroTargets(id)) }, style = MfpButtonStyle.Text)
+                            }
+                            if (v.setTargets) MfpButton(stringResource(R.string.menu_set_targets), { vm.navigate(MfpRoute.MacroTargets(ctx.memberId)) }, style = MfpButtonStyle.Text)
+                        }
+                    },
+                )
+            }
+        }
+        when {
+            generating -> GeneratingPanel(s, menu, vm)
+            s.menu is Load.Loading -> MenuLoading()
+            s.menu is Load.Failed -> MenuLoadError(vm::retryWeek)
+            menu == null -> MfpEmptyState(
+                title = stringResource(if (s.past) R.string.menu_empty else R.string.menu_empty_title),
+                body = if (s.past) null else stringResource(R.string.menu_empty_body),
+                icon = MenuIcons.Calendar,
+                module = MfpModule.Alimentacao,
+                actions = if (s.canEdit) ({
+                    MfpButton(stringResource(R.string.menu_generate), { sheet = WeekSheet.Generate })
+                    MfpButton(stringResource(R.string.menu_repeat_week), { vm.loadPastWeeks(); sheet = WeekSheet.Repeat }, style = MfpButtonStyle.Outline)
+                }) else null,
+            )
+            else -> WeekBody(s, menu, vm)
+        }
+    }
+
+    when (sheet) {
+        WeekSheet.Generate -> GenerateSheet(s, menu, vm, onClose = { sheet = null }) { replaceIt, lateSnack ->
+            sheet = null
+            vm.generate(replaceIt, lateSnack)
+        }
+        WeekSheet.Repeat -> RepeatWeekSheet(vm, onClose = { sheet = null }) { source ->
+            sheet = null
+            vm.repeatWeek(source, s.weekStart, false)
+        }
+        WeekSheet.More -> MfpSheet(onDismiss = { sheet = null }, title = stringResource(R.string.nutrition_more_actions), closeLabel = stringResource(R.string.common_close)) {
+            SheetAction(MenuIcons.Swap, stringResource(R.string.menu_generate)) { sheet = WeekSheet.Generate }
+            SheetAction(MenuIcons.Copy, stringResource(R.string.menu_repeat_week)) { vm.loadPastWeeks(); sheet = WeekSheet.Repeat }
+        }
+        null -> Unit
+    }
+    if (approveOpen) {
+        MfpDialog(
+            title = stringResource(R.string.menu_approve_title, MenuFormat.weekRangeShort(res, s.weekStart)),
+            body = stringResource(R.string.menu_approve_body),
+            confirm = stringResource(R.string.menu_approve),
+            dismiss = stringResource(R.string.common_cancel),
+            busy = busy,
+            onConfirm = { vm.approve { approveOpen = false } },
+            onDismiss = { approveOpen = false },
+        )
+    }
+    replace?.let { source ->
+        val target = s.repeatTarget
+        MfpDialog(
+            title = stringResource(R.string.menu_replace_week_title, MenuFormat.weekRangeShort(res, target)),
+            body = stringResource(R.string.menu_replace_week_body),
+            confirm = stringResource(R.string.menu_replace),
+            dismiss = stringResource(R.string.common_cancel),
+            busy = busy,
+            onConfirm = { vm.repeatWeek(source, target, true) },
+            onDismiss = vm::cancelReplace,
+        )
+    }
+}
+
+private fun weekTitle(res: android.content.res.Resources, weekStart: LocalDate, today: LocalDate) = when (MenuRules.weekPosition(weekStart, today)) {
+    WeekPosition.Current -> res.getString(R.string.menu_this_week)
+    WeekPosition.Next -> res.getString(R.string.menu_next_week)
+    WeekPosition.Past -> res.getString(R.string.menu_past_week)
+    else -> res.getString(R.string.menu_week_of, MenuFormat.weekRangeShort(res, weekStart))
+}
+
+@Composable
+private fun WeekHeader(s: MenuWeekViewModel.State, menu: WeeklyMenu?, vm: MenuWeekViewModel) {
+    val res = LocalContext.current.resources
+    val title = weekTitle(res, s.weekStart, s.today)
+    val range = MenuFormat.weekRange(res, s.weekStart)
+    val line = if (menu != null) {
+        stringResource(R.string.menu_week_line, range, res.getString(if (menu.status == MenuStatus.Approved) R.string.menu_status_approved else R.string.menu_status_draft).lowercase())
+    } else {
+        range
+    }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        MfpIconButton(MfpIcons.ChevronLeft, stringResource(R.string.menu_previous_week), { vm.goWeek(s.weekStart.minusWeeks(1)) })
+        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(title, color = MfpTheme.colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text(line, color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
+        }
+        MfpIconButton(MfpIcons.ChevronRight, stringResource(R.string.menu_next_week), { vm.goWeek(s.weekStart.plusWeeks(1)) })
+    }
+}
+
+@Composable
+private fun WeekBody(s: MenuWeekViewModel.State, menu: WeeklyMenu, vm: MenuWeekViewModel) {
+    val res = LocalContext.current.resources
+    val dayLabel = if (s.day == s.today) stringResource(R.string.menu_day_is_today, MenuFormat.dayLong(res, s.day)) else MenuFormat.dayLong(res, s.day)
+    val day = stringResource(R.string.menu_day)
+    Row(
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).semantics { contentDescription = day; selectableGroup() },
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        MenuRules.weekDays(s.weekStart).forEach { d -> MfpChip(MenuFormat.dayChip(d), selected = d == s.day, onClick = { vm.selectDay(d) }, radio = true) }
+    }
+    CoveragePanel(s.context, menu.coverage, s.day, if (s.day == s.today) stringResource(R.string.menu_coverage_today) else dayLabel)
+    val relative = MenuFormat.relativeDay(res, s.day, s.today)
+    val meals = MenuRules.mealsOf(menu, s.day)
+    Column(Modifier.fillMaxWidth().semantics { contentDescription = MenuFormat.dayLong(res, s.day) }, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        GroupHeading(if (relative != null && s.day != s.today) stringResource(R.string.menu_day_group, relative, MenuFormat.dayLong(res, s.day)) else dayLabel)
+        if (meals.isEmpty()) Note(stringResource(R.string.menu_no_meals_day))
+        meals.forEach { m -> FamilyMealCard(m, s.context, onAdjust = if (s.canEdit) ({ vm.adjust(m) }) else null) }
+    }
+}
+
+/** "Gerando o cardápio": the counts the generator works with (prototype Cardapio, `gerando`). */
+@Composable
+private fun GeneratingPanel(s: MenuWeekViewModel.State, menu: WeeklyMenu?, vm: MenuWeekViewModel) {
+    val extras by vm.extras.collectAsStateWithLifecycle()
+    val count = extras?.restrictions.orEmpty().flatMap { it.restrictions + listOfNotNull(it.diet) }.toSet().size
+    Panel {
+        PanelHeading(stringResource(R.string.menu_generating_title))
+        Note(stringResource(R.string.menu_generating_body, (extras?.recipes ?: 0).toString(), s.context.members.size.toString(), "7", MenuRules.plannedMeals(menu).size.toString(), count.toString()))
+        MfpProgressBar(stringResource(R.string.menu_generating))
+    }
+}
+
+@Composable
+private fun GenerateSheet(s: MenuWeekViewModel.State, menu: WeeklyMenu?, vm: MenuWeekViewModel, onClose: () -> Unit, onGenerate: (Boolean, Boolean) -> Unit) {
+    val res = LocalContext.current.resources
+    val extras by vm.extras.collectAsStateWithLifecycle()
+    var lateSnack by rememberSaveable { mutableStateOf(menu?.includeLateSnack ?: false) }
+    var replaceIt by rememberSaveable { mutableStateOf(false) }
+    androidx.compose.runtime.LaunchedEffect(Unit) { vm.loadExtras() }
+    // RN-ALI-RESTRICAO-004: the note names the restrictions the generator respects.
+    val names = extras?.restrictions.orEmpty().flatMap { r -> listOfNotNull(r.diet?.let(MenuFormat::dietName)) + r.excludedAllergens.map(MenuFormat::allergenName) }.distinct()
+    val exists = menu != null
+    MfpSheet(onDismiss = onClose, title = "${stringResource(R.string.menu_generate)} · ${MenuFormat.weekRangeShort(res, s.weekStart)}", closeLabel = stringResource(R.string.common_close)) {
+        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (names.isNotEmpty()) Note(stringResource(R.string.menu_generate_body, names.joinToString(", ")))
+            MfpCheckbox(stringResource(R.string.menu_include_late_snack), lateSnack, { lateSnack = it })
+            if (menu != null) {
+                val draft = menu.status == MenuStatus.Draft
+                MfpCheckbox(
+                    stringResource(if (draft) R.string.menu_replace_draft else R.string.menu_replace_approved),
+                    replaceIt,
+                    { replaceIt = it },
+                    description = stringResource(if (draft) R.string.menu_replace_draft_hint else R.string.menu_replace_approved_hint),
+                )
+            }
+            MfpButton(stringResource(R.string.menu_generate_action), { onGenerate(exists && replaceIt, lateSnack) }, Modifier.fillMaxWidth(), enabled = !exists || replaceIt)
+        }
+    }
+}
+
+@Composable
+private fun RepeatWeekSheet(vm: MenuWeekViewModel, onClose: () -> Unit, onPick: (LocalDate) -> Unit) {
+    val res = LocalContext.current.resources
+    val weeks by vm.pastWeeks.collectAsStateWithLifecycle()
+    MfpSheet(onDismiss = onClose, title = stringResource(R.string.menu_repeat_which_week), closeLabel = stringResource(R.string.common_close)) {
+        when (val w = weeks) {
+            Load.Loading -> MenuLoading()
+            is Load.Failed -> Note(stringResource(R.string.common_load_error), Modifier.padding(horizontal = 16.dp))
+            is Load.Ready -> {
+                if (w.value.isEmpty()) Note(stringResource(R.string.menu_no_past_weeks), Modifier.padding(horizontal = 16.dp))
+                w.value.forEach { m ->
+                    val status = res.getString(if (m.status == MenuStatus.Approved) R.string.menu_status_approved else R.string.menu_status_draft).lowercase()
+                    MfpListItem(
+                        title = MenuFormat.weekRangeShort(res, m.weekStart),
+                        meta = "$status · ${stringResource(R.string.menu_meals_count, m.meals.size.toString())}",
+                        leading = { androidx.compose.material3.Icon(MenuIcons.Calendar, contentDescription = null, tint = MfpTheme.colors.textPrimary) },
+                        onClick = { onPick(m.weekStart) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------- today
+
+@Composable
+fun MenuTodayRoute(viewModel: MenuTodayViewModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    CollectEffects(viewModel.effects, snackbar)
+    MenuFrame(stringResource(R.string.nutrition_today), snackbar) {
+        when (val s = state) {
+            Load.Loading -> MenuLoading()
+            is Load.Failed -> MenuLoadError(viewModel::retry)
+            is Load.Ready -> {
+                val t = s.value
+                val days = listOf(t.today to stringResource(R.string.nutrition_today), t.tomorrow to stringResource(R.string.nutrition_tomorrow))
+                if (days.all { it.first.meals.isEmpty() }) {
+                    MfpEmptyState(
+                        title = stringResource(R.string.menu_no_menu_today),
+                        icon = MenuIcons.Calendar,
+                        module = MfpModule.Alimentacao,
+                        actions = { MfpButton(stringResource(R.string.menu_open_week), viewModel::openWeek) },
+                    )
+                } else {
+                    // RF-ALI-CARDAPIO-011 C02: a draft menu shows with its seal.
+                    if (t.draft) MfpBadge(stringResource(R.string.menu_status_draft), tone = MfpTone.Warning)
+                    days.forEach { (day, whenText) ->
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            GroupHeading("$whenText, ${MenuFormat.weekdayInText(day.date)} ${day.date.dayOfMonth}")
+                            if (day.meals.isEmpty()) Note(stringResource(R.string.menu_no_meals_day)) else day.meals.forEach { FamilyMealCard(it, t.context) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

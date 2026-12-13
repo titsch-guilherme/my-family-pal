@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (en-US). Não edite à mão. -->
 <resources>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_close">Close</string>
+    <string name="common_back">Back</string>
+    <string name="common_retry">Try again</string>
+    <string name="common_network">Couldn\'t finish. Check your connection and try again.</string>
+    <string name="common_loading">Loading…</string>
     <string name="menu_error">Couldn\'t load. Try again in a moment.</string>
+    <string name="common_load_error">Couldn\'t load</string>
+
+    <string name="nav_menu">Food</string>
+    <string name="nav_nutrition">Nutrition</string>
 
     <string name="menu_title">Weekly menu</string>
+    <string name="menu_empty">This week\'s menu is empty</string>
+
+    <string name="nav_menu_section">Menu</string>
 
     <string name="nutrition_breakfast">Breakfast</string>
     <string name="nutrition_lunch">Lunch</string>
@@ -97,6 +110,11 @@
     <string name="menu_protein_coverage">Prot. %1$s%%</string>
     <string name="menu_carbs_coverage">Carbs %1$s%%</string>
     <string name="menu_fat_coverage">Fat %1$s%%</string>
+
+    <string name="foods_error_adult_required">Only an adult in the family can change the catalog.</string>
+
+    <string name="diary_diet_warning">Doesn\'t fit %2$s\'s %1$s diet</string>
+
     <string name="menu_range_same_month">%3$s %1$s to %2$s</string>
     <string name="menu_range_two_months">%2$s %1$s to %4$s %3$s</string>
     <string name="menu_range_short_same_month">%3$s %1$s to %2$s</string>

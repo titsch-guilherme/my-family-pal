@@ -19,8 +19,11 @@ import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
 import com.myfamilypal.feature.foods.domain.FoodsClock
 import com.myfamilypal.feature.foods.domain.FoodsGateway
+import java.time.LocalDate
 import java.time.LocalDateTime
-import com.myfamilypal.feature.menu.domain.MenuRepository
+import com.myfamilypal.feature.menu.adapters.outbound.HttpMenuGateway
+import com.myfamilypal.feature.menu.domain.MenuClock
+import com.myfamilypal.feature.menu.domain.MenuGateway
 import com.myfamilypal.feature.recipes.adapters.outbound.HttpRecipesGateway
 import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import com.myfamilypal.feature.account.domain.AccountGateway
@@ -80,9 +83,11 @@ object LiveModule {
 
 
     @Provides
-    fun provideMenuRepository(): MenuRepository = object : MenuRepository {
-        override suspend fun list() = MfpResult.Success(emptyList<Nothing>())
-    }
+    @Singleton
+    fun provideMenuGateway(http: HttpMenuGateway): MenuGateway = http
+
+    @Provides
+    fun provideMenuClock(): MenuClock = MenuClock { LocalDate.now() }
 
     @Provides
     fun provideAssistantGateway(): AssistantGateway = object : AssistantGateway {
