@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vai e volta no módulo 03 e pacote de implementação</title>
+<meta name="claude:search" content="Relatório de análise de retrabalho na implementação de um módulo de software e proposta de preparação dos insumos antes do código. Mostra indicadores, causas, uma tabela por insumo com a conferência proposta e quatro decisões com recomendação. Usa o modelo das auditorias de prontidão, com cartões de indicador, tabelas e selos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f6f4ef;--surface:#fff;--ink:#1f2a27;--muted:#5d6b66;--line:#e2ded4;--brand:#2f5d50;--brand-soft:#e3eee9;
+--rose:#c97b7b;--rose-soft:#f8e9e7;--ok:#2e7d4f;--ok-soft:#e1f2e7;--warn:#a26a00;--warn-soft:#fbf0d9;--fail:#b3261e;--fail-soft:#fbe4e2;
+--na:#8a948f;--na-soft:#eef0ef;--radius:12px;--font:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141a18;--surface:#1d2522;--ink:#e7ece9;--muted:#9fb0a9;--line:#2f3a36;--brand:#8cc3b0;
+--brand-soft:#23352f;--rose:#e3a3a3;--rose-soft:#3a2828;--ok:#7fd3a0;--ok-soft:#1f3328;--warn:#f0c06a;--warn-soft:#3a3020;--fail:#ff9c94;
+--fail-soft:#3d2422;--na:#8a948f;--na-soft:#252c29}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font)}
+a{color:var(--brand)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--na-soft);padding:.05em .35em;border-radius:5px}
+pre.code{background:var(--na-soft);padding:12px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.45}pre.code code{background:none;padding:0}
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:18px;margin:0;font-weight:700}header.top .sub{color:var(--muted);font-size:13px}
+main{max-width:1320px;margin:0 auto;padding:24px}
+h2{font-size:20px;margin:32px 0 12px}h3{font-size:16px;margin:20px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.kpi .v{font-size:28px;font-weight:700;line-height:1.1}.kpi .l{color:var(--muted);font-size:13px}
+.bar{height:8px;border-radius:99px;background:var(--na-soft);overflow:hidden;display:flex}.bar>span{display:block;height:100%}
+.tw{overflow:auto}table{border-collapse:collapse;width:100%;background:var(--surface);font-size:13.5px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--na-soft);font-weight:600}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent}
+.ok{background:var(--ok-soft);color:var(--ok)}.aviso{background:var(--warn-soft);color:var(--warn)}.falha{background:var(--fail-soft);color:var(--fail)}
+.na{background:var(--na-soft);color:var(--na)}.brand{background:var(--brand-soft);color:var(--brand)}.rose{background:var(--rose-soft);color:var(--rose)}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+td.c{text-align:center;width:34px;padding:4px}td.c span{display:inline-block;width:18px;height:18px;border-radius:5px}
+td.c .ok{background:var(--ok)}td.c .aviso{background:var(--warn)}td.c .falha{background:var(--fail)}td.c .na{background:var(--line)}
+details.rf{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:8px 0;padding:0}
+details.rf>summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.rf>div{padding:0 14px 12px}
+.legend span{margin-right:10px}
+blockquote{margin:8px 0;padding:8px 12px;border-left:4px solid var(--rose);background:var(--rose-soft);border-radius:0 8px 8px 0}
+main{padding:16px}@media(min-width:700px){main{padding:24px}}main{max-width:980px}@media(max-width:699px){header.top{position:static;padding:12px 16px}}ol,ul{padding-left:22px}li{margin:4px 0}table{min-width:520px}</style></head><body><header class='top'><div><h1>Por que o vai e volta continuou no módulo 03, e o pacote de implementação fechado</h1><div class='sub'>Análise e proposta · 2026-12-12 · lida na <code>main</code> <code>c9bd8c8b</code> e na branch do módulo 03 <code>649931e6</code> · só leitura</div></div></header><main><div class='cards'><div class='kpi'><div class='v'>66</div><div class='l'>divergências achadas depois de o módulo 03 ser declarado pronto</div></div><div class='kpi'><div class='v'>40<span class='muted small'> / 66</span></div><div class='l'>achadas pelos apps ao comparar capturas</div><div class='bar' style='margin-top:8px'><span style='width:61%;background:var(--fail)'></span></div></div><div class='kpi'><div class='v'>4</div><div class='l'>rodadas de reaprovação durante o código (r09 a r12)</div></div><div class='kpi'><div class='v'>22<span class='muted small'> / 22</span></div><div class='l'>recomendações aceitas sem mudança</div><div class='bar' style='margin-top:8px'><span style='width:100%;background:var(--ok)'></span></div></div><div class='kpi'><div class='v'>50<span class='muted small'> / 66</span></div><div class='l'>resolvidas por regra que já valia, sem escolha nova</div><div class='bar' style='margin-top:8px'><span style='width:76%;background:var(--warn)'></span></div></div><div class='kpi'><div class='v'>4</div><div class='l'>decisões para você na seção 7</div></div></div>
+<p>Análise pedida pelo responsável em 2026-12-12. Nada aqui é decisão: são um diagnóstico e uma proposta, com quatro decisões para ele na seção 7. Não alterei ferramenta, requisito, protótipo nem código.</p>
+<h2>1. Resumo</h2>
+<p>As travas criadas depois dos módulos 01 e 06 funcionaram para o que foram feitas: no módulo 03 não houve captura de origem errada, aprovação perdida em merge nem trabalho no lugar errado. O vai e volta do 03 veio de outro lugar, que elas não tocavam: <strong>a qualidade dos inputs</strong>.</p>
+<p>O protótipo aprovado é o gabarito do portão de 95%, mas nada testa o gabarito antes do código. O primeiro leitor rigoroso do protótipo é o comparador de capturas, e ele só roda quando o app já existe. Por isso cada defeito do protótipo foi achado por um app, no momento mais caro, e voltou ao responsável como rodada de reaprovação.</p>
+<p>A proposta é inverter isso: montar, antes do código, um <strong>pacote de implementação fechado</strong> por módulo (requisitos, protótipos, catálogo de textos, dados de exemplo, contrato, specs e configuração da auditoria), conferido por máquina, e só então abrir o código, com uma plataforma abrindo caminho. O módulo 02 está hoje no mesmo ponto em que o 03 estava quando foi declarado pronto, então é o lugar para aplicar.</p>
+<h2>2. O que aconteceu no módulo 03</h2>
+<p>O módulo foi declarado pronto em 2026-12-12 às 03:32 UTC (47 de 47 RFs, rodadas r07 e r08 aprovadas), e o código começou dois minutos depois. Vinte e duas horas depois, o iOS ainda estava fechando a aderência.</p>
+<div class='tw'><table><thead><tr><th>Medida</th><th>Valor</th><th>Fonte</th></tr></thead><tbody>
+<tr><td>Divergências registradas antes do código (pré-voo)</td><td>10 (DIV-001 a DIV-010)</td><td><code>divergencias.md</code></td></tr>
+<tr><td>Divergências registradas depois de "pronto"</td><td>66 (DIV-011 a DIV-076), 4 delas fechadas como não procedentes</td><td><code>divergencias.md</code> na branch do 03</td></tr>
+<tr><td>Achadas por leitura, na sincronização da r09</td><td>26</td><td>coluna "Achada em"</td></tr>
+<tr><td>Achadas pelos apps ao comparar capturas</td><td>40 (22 das plataformas depois da r09, 18 do iOS)</td><td>coluna "Achada em"</td></tr>
+<tr><td>Rodadas de reaprovação durante o código</td><td>4 (r09, r10, r11, r12)</td><td><code>10-revisoes-de-requisitos/03-saude-e-exercicios/revisoes</code></td></tr>
+<tr><td>Itens de decisão levados ao responsável</td><td>22 (7 + 11 + 4)</td><td><code>decisoes-do-responsavel.md</code> de cada rodada</td></tr>
+<tr><td>Recomendações aceitas sem mudança</td><td>22 de 22</td><td>thread de implementação</td></tr>
+<tr><td>Divergências resolvidas por regra já vigente (DEC-003 e regras 1 a 6), sem escolha nova</td><td>50 de 66</td><td>coluna "Decisão"</td></tr>
+<tr><td>Espera entre publicar a rodada e registrá-la</td><td>3 h 07 (r09), 2 h 12 (r11), 2 h 29 (r12)</td><td>horários da thread</td></tr>
+<tr><td>Capturas esperadas</td><td>web 95 → 106; Android 178 → 304; iOS 504 → 680</td><td>status da thread</td></tr>
+<tr><td>Tamanho da branch</td><td>281 commits, 920 arquivos</td><td><code>git diff --shortstat main...</code></td></tr>
+</tbody></table></div>
+<p>As 66 divergências por classe:</p>
+<div class='tw'><table><thead><tr><th>Classe</th><th>Quantas</th><th>Exemplos</th></tr></thead><tbody>
+<tr><td>Dados de exemplo e protótipos irmãos que se contradizem</td><td>22</td><td>datas depois de "hoje"; lista que não bate com o filtro; "7 exercícios" depois de remover um; resumo que pula um exercício</td></tr>
+<tr><td>Design system e layout do próprio protótipo</td><td>14</td><td><code>input type=date</code> do navegador; rádio nativo; ícone com tamanho 0 × 0; caixa sem o ícone de check; grade que não cabe no <code>large</code></td></tr>
+<tr><td>Texto (RF contra protótipo ou catálogo)</td><td>10</td><td>"Outro" contra "Desempenho"; "Salvar" contra "Salvar registro"</td></tr>
+<tr><td>Cenário do RF sem estado na tela</td><td>10</td><td>formulário do treino, plano semanal, trocar na hora, treino livre salvo como novo</td></tr>
+<tr><td>Contrato do serviço</td><td>3</td><td>lista de avaliações; id do objetivo criado; datas de criação e edição</td></tr>
+<tr><td>Regra ausente</td><td>2</td><td>resumo de músculos de um treino</td></tr>
+<tr><td>Plataforma, catálogo e sem classe</td><td>5</td><td>rotas do roteiro; chave de texto usada de formas diferentes</td></tr>
+</tbody></table></div>
+<p>No 00-compartilhado o padrão foi parecido, com um agravante: cada reaprovação de protótipo derrubou as exceções de aderência já aceitas (DEC-035, refeitas na DEC-042 para 21 capturas), e o portão precisou ganhar conceitos novos no meio do caminho (<code>sem_estado_visual</code>, verificações adiadas). Li esse módulo pelo resumo da memória do projeto e pela nota do coordenador, não pela thread inteira.</p>
+<h2>3. Por que as travas anteriores não evitaram</h2>
+<p><strong>C1. O gabarito não é testado antes de ser usado.</strong> O protótipo é HTML escrito à mão. O portão exige 95% de aderência a ele, mas a única ferramenta que o examina pixel a pixel é o <code>comparar-design.cjs</code>, que precisa de uma captura do app. Resultado: 40 das 66 divergências foram achadas pelos apps. Um caso concreto: os 7 campos <code>input type="date"</code> que a r12 trocou pelo DatePicker estavam na <code>main</code> no dia em que o módulo foi declarado pronto. Um <code>grep</code> os acharia; foram achados pelo iOS, na terceira rodada.</p>
+<p><strong>C2. "Pronto" mede aprovação, não aptidão.</strong> "47 de 47" quer dizer aprovado e sem mudança depois. O <code>pre-voo</code> confere quatro coisas: tela com item no roteiro, RF que cita tela que não o cita de volta, texto de cenário no catálogo e no protótipo, e dependência de outro módulo. Pelo menos 51 das 66 divergências estavam em classes que ele não olha (dados, irmãos, estados, design system, layout, contrato, regra). O próprio relatório de prontidão avisou que a comparação foi feita só pelo texto, sem abrir cada estado do protótipo.</p>
+<p><strong>C3. O mesmo fato está escrito à mão em vários lugares.</strong> Um texto vive no cenário do RF, no HTML de cada estado e no catálogo. Uma data ou uma contagem vive em cada estado de cada tela. Os protótipos do 03 não leem o arquivo de dados de exemplo (que hoje só tem a família do módulo 01): cada estado repete os valores. Manter isso coerente por leitura não escala para 7 telas, cerca de 15 estados cada, 4 tamanhos e 2 temas. Daí 32 das 66 serem cópias que divergiram (22 de dados e irmãos, 10 de texto).</p>
+<p><strong>C4. Os inputs foram terminados dentro da thread de código, e tudo começou junto.</strong> O catálogo de textos do 03 (458 textos) foi escrito em paralelo com o serviço e os três apps. As specs foram geradas nos primeiros minutos. Sem uma plataforma abrindo caminho, cada app redescobriu os defeitos do gabarito no próprio ritmo: web e Android levaram à r09, Android e iOS à r11, o iOS no tamanho <code>large</code> à r12. Depois da r11, os apps ainda acrescentaram 43 linhas ao catálogo. As três lacunas de contrato só apareceram quando o iOS montou as telas.</p>
+<p><strong>C5. Toda correção de protótipo custa uma rodada, mesmo a mecânica.</strong> Das 66, 50 foram resolvidas por uma regra que já valia (o RF vence, o catálogo vence, o componente aprovado vence). Mesmo assim esperaram rodada, e o <code>--propagar</code> pediu um ok explícito a cada vez. Os 22 itens de decisão foram aceitos como recomendados. Cada rodada custou de duas a três horas de espera.</p>
+<p><strong>C6. A configuração da auditoria muda durante o código.</strong> O roteiro cresceu de 75 para 86 itens e as capturas esperadas quase dobraram no Android. As exceções de aderência são presas ao hash do protótipo (<code>auditoria_dev.py</code>, função que confere <code>prototipo_hash</code>), então caem em toda reaprovação. O que é nativo em cada plataforma (seletor de data, folha, barras do sistema, Live Activity) foi decidido caso a caso. O emulador Android era um só para duas threads, e o web-app usa portas fixas.</p>
+<p><strong>C7. As análises anteriores partiram dos sintomas dos módulos 01 e 06.</strong> Aqueles sintomas eram sobretudo de operação (onde trabalhar, push, merge, origem da captura), e a resposta foi regra para o agente ler e portão no fim. A skill <code>/sincronizar-prototipo</code> até lista as conferências certas ("cenário sem tela", "protótipos irmãos", "dados de exemplo"), mas como leitura manual, sob o título "o que a ferramenta não vê". Na thread de prontidão, a r07 corrigiu só as 10 divergências que o pré-voo e a auditoria tinham achado.</p>
+<p>O que funcionou e deve ficar: o registro de divergências (foi ele que permitiu esta contagem), o dono único dos protótipos, a prova de origem das capturas, o registro de decisões, o merge seguro e o lote do pré-voo.</p>
+<h2>4. A abordagem revista</h2>
+<p>Cinco princípios:</p>
+<ol>
+<li><strong>Testar o gabarito antes de usá-lo.</strong> O protótipo passa por uma auditoria própria, por máquina, antes de qualquer código.</li>
+<li><strong>Um fato, um lugar.</strong> Texto vem do catálogo, dado vem da fixture do módulo, valor calculado vem de uma regra.</li>
+<li><strong>Pronto é um comando que passa</strong>, não uma contagem de aprovações. Sem ele, a thread de código não começa.</li>
+<li><strong>Inputs congelados durante o código.</strong> O que precisar mudar entra por classe: correção mecânica ou decisão.</li>
+<li><strong>Uma plataforma abre caminho.</strong> As outras seguem com o gabarito já exercitado.</li>
+</ol>
+<h3>4.1 O pacote, input por input</h3>
+<div class='tw'><table><thead><tr><th>Input</th><th>O que muda</th><th>Conferência por máquina</th><th>Divergências do 03 nessa classe</th></tr></thead><tbody>
+<tr><td><strong>Requisitos</strong></td><td>Cada cenário declara o estado da tela que o mostra (tabela "cenário → estado" no README da tela), ou "sem estado visual" com motivo. Todo valor calculado que a tela mostra cita a RN que o define</td><td>Cenário sem estado e sem motivo bloqueia. Valor calculado sem RN bloqueia</td><td>10 de estado ausente, 2 de regra ausente</td></tr>
+<tr><td><strong>Protótipos</strong></td><td>Auditoria do protótipo: cada estado, nos 4 tamanhos e 2 temas, aberto no navegador sem app nenhum</td><td>Nenhum controle nativo visível (data, rádio, caixa, seletor); nenhum ícone ou elemento com tamanho zero; nada vazando da tela; só classes que existem no <code>mfp-components.css</code></td><td>14 de design system e layout</td></tr>
+<tr><td><strong>Dados de exemplo</strong></td><td>Uma fixture por módulo (plano, treinos, sessões, objetivos, registros), escrita no formato das respostas do contrato. O protótipo lê a fixture em vez de repetir valores</td><td>Fixture válida contra o JSON Schema do contrato; invariantes (nenhuma data depois de "hoje"; contagem do rótulo igual aos itens; o mesmo ente com os mesmos valores em todos os estados e telas)</td><td>22 de dados e irmãos</td></tr>
+<tr><td><strong>Catálogo de textos</strong></td><td>Completo antes do código, escrito na preparação a partir dos RFs e dos protótipos. Congelado durante o código: o app não acrescenta chave em silêncio</td><td>Todo texto visível do protótipo resolve para uma entrada do catálogo; todo texto de cenário também. No G0, chave nova fora do pacote aparece como mudança a classificar</td><td>10 de texto, 1 de catálogo, e as 43 linhas acrescentadas depois da r11</td></tr>
+<tr><td><strong>Contrato</strong></td><td>Como a fixture tem o formato das respostas, campo que a tela mostra e o contrato não tem falha na validação. Lista de conferência do consumidor: toda lista da tela tem consulta; todo comando que cria devolve o id; toda data mostrada existe na resposta</td><td>Validação da fixture; lista de conferência no pacote</td><td>3 de contrato</td></tr>
+<tr><td><strong>Specs</strong></td><td>Geradas depois que os itens acima passam, uma vez. Cada spec de tela traz os estados, a fatia da fixture e o que é nativo naquela plataforma</td><td><code>especificacao.py verificar</code></td><td>—</td></tr>
+<tr><td><strong>Configuração da auditoria</strong></td><td>Roteiro fechado antes do código como matriz completa (estado × tamanho × plataforma), com os aparelhos. Tabela "o que é nativo" por componente e plataforma, dizendo como se compara (máscara ou só evidência). Exceção de aderência por regra (classe e região da tela), que sobrevive à reaprovação enquanto a diferença ficar na mesma região</td><td>Roteiro cobre todos os estados declarados; exceção revalidada sozinha</td><td>2 de plataforma; as exceções refeitas do 00</td></tr>
+<tr><td><strong>Ambiente</strong></td><td>Um emulador e um simulador por thread; portas do web-app por deslocamento</td><td><code>verificar_ambiente.sh</code></td><td>disputa do <code>emulator-5554</code>; portas 3000 e 3101 a 3109</td></tr>
+</tbody></table></div>
+<p>Para o texto, a conferência reversa (texto visível → entrada do catálogo) dá quase todo o ganho sem reescrever protótipo. Para os dados, a conferência reversa não funciona, porque não dá para deduzir do HTML que dois números são o mesmo ente. Por isso a fixture é a única mudança que mexe na forma de escrever protótipos.</p>
+<p>Na rodada de revisão, a página passa a mostrar uma folha de contato de cada estado nos 4 tamanhos, para o responsável aprovar também o <code>large</code>, que hoje só é visto de verdade quando o app é comparado.</p>
+<h3>4.2 Pronto é um comando</h3>
+<p><code>auditoria_dev.py pronto &lt;modulo&gt;</code> (nome a confirmar) passa só quando: a auditoria do protótipo passa em todos os estados; a fixture é válida e as invariantes fecham; o catálogo cobre todos os textos; a matriz cenário → estado → roteiro está completa; as specs foram geradas e verificadas; a tabela do que é nativo existe; não há divergência nem pergunta aberta; e o ambiente tem aparelho livre. A skill <code>/implementar-rf</code> roda esse comando como primeiro passo e para se ele falhar. O relatório de prontidão passa a ser a saída desse comando.</p>
+<h3>4.3 Ordem do código</h3>
+<ol>
+<li><strong>Preparação</strong>, numa thread só, dona dos protótipos: monta o pacote e leva ao responsável uma rodada única.</li>
+<li><strong>Abrir caminho:</strong> contrato, serviço e web da primeira capacidade (a ordem por capacidade já existe, DEC-030). O web usa o mesmo CSS do protótipo, não depende de emulador e tem o ciclo mais curto. O que ainda escapar do gabarito aparece aqui, de uma vez.</li>
+<li><strong>Seguir:</strong> Android e iOS em paralelo, contra o pacote já exercitado.</li>
+</ol>
+<p>O custo é os nativos começarem mais tarde. O ganho é não descobrir o mesmo defeito três vezes, e gastar menos do limite de uso com três apps refazendo capturas a cada rodada.</p>
+<h3>4.4 Mudança durante o código, por classe</h3>
+<div class='tw'><table><thead><tr><th>Classe</th><th>O que é</th><th>Como entra</th></tr></thead><tbody>
+<tr><td><strong>Mecânica</strong></td><td>Correção que faz o protótipo, o catálogo ou a fixture obedecer a algo já aprovado (RF, componente, catálogo, fixture), sem escolha nova</td><td>Aplica na hora, registra a divergência, recarimba a aprovação com a regra citada, e entra num resumo que o responsável lê depois e pode desfazer</td></tr>
+<tr><td><strong>Decisão</strong></td><td>Escolha que nenhum artefato aprovado faz</td><td>Vai para um lote. O código segue pela opção recomendada, que é reversível, e o lote é decidido de uma vez</td></tr>
+</tbody></table></div>
+<p>No 03, 50 das 66 seriam mecânicas. Hoje a regra 15 do <code>AGENTS.md</code> exige ok explícito para todo <code>--propagar</code>, então essa classe depende de uma decisão do responsável (seção 7).</p>
+<h2>5. O que isso teria mudado no 03</h2>
+<p>As conferências propostas olham para as classes de quase todas as 62 divergências que procediam. A exceção clara é a DIV-034 (rotas do web-app, que só existem com o código). Isso não quer dizer que pegariam todas: ajuste fino de layout (entrelinha, largura de cartão) e regra ausente dependem de julgamento. Minha estimativa, que é um palpite e não uma medida, é que as rodadas r09 a r12 virariam uma rodada antes do código e, no máximo, uma durante.</p>
+<p>Não consegui medir isso. Tentei rodar as conferências de navegador nos protótipos do 03 como estavam no dia do "pronto", mas a execução foi barrada nesta sessão. Só a contagem estática foi feita (os 7 campos de data).</p>
+<h2>6. O módulo 02 está no mesmo ponto</h2>
+<p>O módulo 02 foi aprovado em 2026-12-13 com 71 RFs prontos e 7 telas aprovadas. Na <code>main</code> (<code>c9bd8c8b</code>):</p>
+<ul>
+<li>o catálogo de textos tem 9 entradas com destino <code>foods</code>, 9 <code>recipes</code> e 9 <code>menu</code>;</li>
+<li>não existe <code>11-especificacoes/02-alimentacao</code> nem configuração de auditoria do módulo;</li>
+<li>os dados de exemplo só têm a família do módulo 01;</li>
+<li>os protótipos têm 22 <code>&lt;select&gt;</code>, 9 <code>type="radio"</code> e 37 <code>type="checkbox"</code>. Não verifiquei quais estão dentro de um componente do design system e quais são nativos à mostra.</li>
+</ul>
+<p>É o estado em que o 03 estava antes da implementação.</p>
+<h2>7. Decisões para o responsável</h2>
+<div class='tw'><table><thead><tr><th>#</th><th>Decisão</th><th>Recomendação</th></tr></thead><tbody>
+<tr><td>D1</td><td>Adotar "pronto é um comando que passa" e impedir que a thread de código comece sem ele</td><td><span class='pill ok'>Sim</span></td></tr>
+<tr><td>D2</td><td>Correção mecânica de protótipo, catálogo e fixture sem rodada, com resumo depois e direito de desfazer; o <code>--propagar</code> dessa classe deixa de pedir ok a cada vez</td><td><span class='pill ok'>Sim</span>, restrita ao caso em que um artefato aprovado já decide</td></tr>
+<tr><td>D3</td><td>O web abre caminho em cada capacidade; Android e iOS começam depois</td><td><span class='pill ok'>Sim</span></td></tr>
+<tr><td>D4</td><td>Aplicar no módulo 02 antes de qualquer código: primeiro um PR só de ferramentas (auditoria do protótipo, fixture por módulo, comando <code>pronto</code>, exceção por regra), depois a preparação do pacote do 02 numa thread dona dos protótipos</td><td><span class='pill ok'>Sim</span></td></tr>
+</tbody></table></div>
+<p>Fica fora desta proposta, de propósito: mudar o limiar de 95%. Com o gabarito testado, o que sobrar abaixo de 95% passa a ser diferença real do app. Vale reavaliar o limiar com os números do 02.</p>
+<h2>8. Limites desta análise</h2>
+<ul>
+<li>As contagens vêm do registro de divergências na branch <code>claude/project-thread-22hh4j</code> (<code>649931e6</code>), dos arquivos de decisão das rodadas e das mensagens das threads. Não rodei testes, portão nem auditoria.</li>
+<li>A classificação "mecânica" usa a coluna "Decisão" do registro (regra citada contra item de decisão). Não reli cada divergência.</li>
+<li>O 00-compartilhado foi lido pelo resumo, não pela thread.</li>
+<li>A estimativa da seção 5 é palpite.</li>
+</ul></main></body></html>
