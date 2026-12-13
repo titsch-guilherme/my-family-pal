@@ -11,5 +11,7 @@ tags:
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Pedro"
 - tapOn: "Corrigir nome"
+- inputText: " H."   # the prototype shows the corrected name "Pedro H." (the flow does not save)
+- hideKeyboard
 - waitForAnimationToEnd
 - takeScreenshot: ${PLAT}-pendente-corrigir-nome-compact
