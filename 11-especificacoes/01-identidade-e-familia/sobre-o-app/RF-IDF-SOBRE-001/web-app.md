@@ -1,0 +1,247 @@
+---
+id: ESP-RF-IDF-SOBRE-001-web-app
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-IDF-SOBRE-001
+componente: web-app
+deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
+afeta: [web-app]
+base: f3f0184ae99881d6
+atualizado: 2026-12-13
+---
+
+# RF-IDF-SOBRE-001 · web-app — Link "Sobre o app" na tela Família
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-IDF-SOBRE-001](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario/README.md#rf-idf-sobre-001--link-sobre-o-app-na-tela-família) · capacidade `sobre-o-app` · visão do RF: [README](README.md) · fila: [_por-componente/web-app.md](../../_por-componente/web-app.md)
+
+> Como membro da família, quero um caminho fixo para as informações do app, para achar ajuda, termos e licenças sem procurar em vários lugares.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r13 (2026-12-13) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Familia, FamiliaAdaptativa, InicioDependente, SobreApp |
+| Componentes do design system em `3-aprovado` | ✅ | 17 componentes |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `@mfp/web-app-sobre-o-app` (remote) em `codigo/apps/web-app/modules/sobre-o-app/` (a criar pela receita de 09-modulos-e-camadas §6).
+- **Camadas:** `src/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/web-app](../../../../03-arquitetura/02-por-componente/web-app/README.md) · ficha [04-componentes/web-app](../../../../04-componentes/web-app/README.md).
+
+## 3. Contratos
+
+Sem contrato próprio. Matriz: —.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Familia](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/README.md) | `admin`, `membro`, `carregando`, `aposCompartilhar`, `renomear` | compact, medium, expanded, large | [Familia.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/Familia/Familia.dc.html) | 3-aprovado |
+| [FamiliaAdaptativa](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/README.md) | `nenhum`, `guilherme`, `marina`, `pedro`, `ana`, `lia`, `renomear` | compact, medium, expanded, large | [FamiliaAdaptativa.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/FamiliaAdaptativa/FamiliaAdaptativa.dc.html) | 3-aprovado |
+| [InicioDependente](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/README.md) | `inicio`, `salvo`, `familia`, `editarMeta`, `semPermissao` | compact, medium, expanded, large | [InicioDependente.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/InicioDependente/InicioDependente.dc.html) | 3-aprovado |
+| [SobreApp](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/README.md) | `inicio`, `faq`, `faqAberta`, `licencas`, `licencaDetalhe`, `semConexao` | compact, medium, expanded, large | [SobreApp.dc.html](../../../../05-design/telas/3-aprovado/identidade-e-familia/SobreApp/SobreApp.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| Accordion | [Accordion/web-app.md](../../../00-design-system/Accordion/web-app.md) | 3-aprovado |
+| ActionDock | [ActionDock/web-app.md](../../../00-design-system/ActionDock/web-app.md) | 3-aprovado |
+| Avatar | [Avatar/web-app.md](../../../00-design-system/Avatar/web-app.md) | 3-aprovado |
+| Badge | [Badge/web-app.md](../../../00-design-system/Badge/web-app.md) | 3-aprovado |
+| Banner | [Banner/web-app.md](../../../00-design-system/Banner/web-app.md) | 3-aprovado |
+| Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
+| Card | [Card/web-app.md](../../../00-design-system/Card/web-app.md) | 3-aprovado |
+| EmptyState | [EmptyState/web-app.md](../../../00-design-system/EmptyState/web-app.md) | 3-aprovado |
+| Field | [Field/web-app.md](../../../00-design-system/Field/web-app.md) | 3-aprovado |
+| IconButton | [IconButton/web-app.md](../../../00-design-system/IconButton/web-app.md) | 3-aprovado |
+| ListItem | [ListItem/web-app.md](../../../00-design-system/ListItem/web-app.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
+| ProgressBar | [ProgressBar/web-app.md](../../../00-design-system/ProgressBar/web-app.md) | 3-aprovado |
+| Sheet | [Sheet/web-app.md](../../../00-design-system/Sheet/web-app.md) | 3-aprovado |
+| Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
+| TabBar | [TabBar/web-app.md](../../../00-design-system/TabBar/web-app.md) | 3-aprovado |
+| TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
+
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Familia | `mfp-action-dock` | `with-tabbar` | `ActionDock` | ✓ |
+| Familia | `mfp-avatar` | `tone-` | `Avatar` | ✓ |
+| Familia | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
+| Familia | `mfp-button` | `lg`, `primary`, `text` | `Button` | ✓ |
+| Familia | `mfp-dialog` | — | `Dialog` | ✓ |
+| Familia | `mfp-field` | — | `Field` | ✓ |
+| Familia | `mfp-icon-button` | — | `IconButton` | ✓ |
+| Familia | `mfp-list-item` | — | `ListItem` | ✓ |
+| Familia | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| Familia | `mfp-progress` | `indeterminate` | `ProgressBar` | ✓ |
+| Familia | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| Familia | `mfp-tab-bar` | — | `TabBar` | ✓ |
+| Familia | `mfp-top-bar` | `large` | `TopBar` | ✓ |
+| FamiliaAdaptativa | `mfp-action-dock` | `with-tabbar` | `ActionDock` | ✓ |
+| FamiliaAdaptativa | `mfp-avatar` | `sm`, `tone-`, `tone-1` | `Avatar` | ✓ |
+| FamiliaAdaptativa | `mfp-badge` | `info`, `success`, `warning` | `Badge` | ✓ |
+| FamiliaAdaptativa | `mfp-banner` | `warning` | `Banner` | ✓ |
+| FamiliaAdaptativa | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
+| FamiliaAdaptativa | `mfp-card` | — | `Card` | ✓ |
+| FamiliaAdaptativa | `mfp-dialog` | — | `Dialog` | ✓ |
+| FamiliaAdaptativa | `mfp-empty-state` | — | `EmptyState` | ✓ |
+| FamiliaAdaptativa | `mfp-field` | — | `Field` | ✓ |
+| FamiliaAdaptativa | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| FamiliaAdaptativa | `mfp-list-detail` | — | `Screen (layout lista-detalhe)` | ✓ |
+| FamiliaAdaptativa | `mfp-list-item` | `compact` | `ListItem` | ✓ |
+| FamiliaAdaptativa | `mfp-nav-rail` | — | `NavigationRail` | ✓ |
+| FamiliaAdaptativa | `mfp-segmented` | — | `Segmented` | falta |
+| FamiliaAdaptativa | `mfp-tab-bar` | — | `TabBar` | ✓ |
+| FamiliaAdaptativa | `mfp-top-bar` | `large` | `TopBar` | ✓ |
+| InicioDependente | `mfp-action-dock` | — | `ActionDock` | ✓ |
+| InicioDependente | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `Avatar` | ✓ |
+| InicioDependente | `mfp-badge` | `info` | `Badge` | ✓ |
+| InicioDependente | `mfp-banner` | `info` | `Banner` | ✓ |
+| InicioDependente | `mfp-button` | `lg`, `outline`, `primary`, `sm` | `Button` | ✓ |
+| InicioDependente | `mfp-card` | — | `Card` | ✓ |
+| InicioDependente | `mfp-empty-state` | — | `EmptyState` | ✓ |
+| InicioDependente | `mfp-field` | `unit` | `Field` | ✓ |
+| InicioDependente | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| InicioDependente | `mfp-list-item` | `compact` | `ListItem` | ✓ |
+| InicioDependente | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| InicioDependente | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| InicioDependente | `mfp-tab-bar` | — | `TabBar` | ✓ |
+| InicioDependente | `mfp-top-bar` | `large` | `TopBar` | ✓ |
+| SobreApp | `mfp-accordion` | — | `Accordion` | ✓ |
+| SobreApp | `mfp-button` | `secondary`, `sm`, `text` | `Button` | ✓ |
+| SobreApp | `mfp-card` | — | `Card` | ✓ |
+| SobreApp | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| SobreApp | `mfp-list-item` | — | `ListItem` | ✓ |
+| SobreApp | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| SobreApp | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| SobreApp | `mfp-tab-bar` | — | `TabBar` | ✓ |
+| SobreApp | `mfp-top-bar` | — | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- FamiliaAdaptativa: `.ad-root`: width 100% · height 100vh
+- FamiliaAdaptativa: `.ad-shell`: height 100vh
+- FamiliaAdaptativa: `.ad-root .proto-dock--floating`: width min(360px, calc(100% - 32px))
+- FamiliaAdaptativa: `.ad-main`: min-width 0 · min-height 0
+- FamiliaAdaptativa: `.ad-panes`: min-height 0 · padding 8px 16px 24px
+- FamiliaAdaptativa: `.ad-detail`: gap 16px · max-width 1040px
+- FamiliaAdaptativa: `.ad-panes` (min-width: 600px): padding-inline 24px
+- InicioDependente: `.ini-grid`: gap 16px
+- InicioDependente: `.ini-macros`: gap 8px · margin-top 12px
+- InicioDependente: `.ini-macro`: border 1px solid var(--mfp-border-default) · border-radius 12px · padding 10px
+- InicioDependente: `.ini-macro strong`: font 600 18px/1.2 "DM Sans"
+- InicioDependente: `.ini-macro span`: font 400 12px/1.3 "DM Sans"
+- SobreApp: `.sobre-head`: gap 12px
+- SobreApp: `.sobre-head__symbol`: width 48px · height 48px · border-radius 12px
+- SobreApp: `.sobre-head__symbol img`: width 100% · height 100%
+- SobreApp: `.sobre-links`: gap 8px · margin-top 8px
+- SobreApp: `.sobre-license`: font 400 14px/1.6 "DM Sans" · margin 0
+- SobreApp: `.sobre-more`: gap 8px · padding-top 8px
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-002** (2026-12-11): Família e perfis de membro em `expanded` e `large` (tablet e web) seguem o **FamiliaAdaptativa** (lista à esquerda, perfil à direita, gaveta da navegação no `large`), e a auditoria compara esses tamanhos com ele. As telas avulsas (PerfilAdulto, MembroPendente, Dependente) valem para `compact` e `medium`
+- **DEC-006** (2026-12-11): (a) A captura da folha nativa de compartilhar é só evidência (`so_evidencia`), sem nota; (b) na lista-detalhe, o app segue o FamiliaAdaptativa e usa "Sem conta", que é o texto do catálogo; (c) as margens de 36/32 pt das telas de entrada contam a partir da borda da tela, sem somar a área segura; (d) o PerfilAdulto ga… _(vigente; (c) substituída por DEC-014)_
+- **DEC-012** (2026-12-11): Entre adultos da família, as informações (inclusive medidas) são sempre visíveis e editáveis: o texto de privacidade do FamiliaAdaptativa segue o PerfilAdulto e o catálogo
+- **DEC-015** (2026-12-11): Nos protótipos: a seta de "Personalizar navegação" fica na mesma linha (PerfilAdulto e FamiliaAdaptativa), o PerfilAdulto ganha o estado `confirmarSairContaUltimoAdmin` e os e-mails de exemplo usam `example.test`, como no seed dos apps
+- **DEC-020** (2026-12-12): A tela InicioDependente fica para o módulo 07-inicio e será construída e capturada na implementação do Início. No módulo 01, o RF-IDF-MEMBRO-005 sai na auditoria como "adiado (DEC-020)": não bloqueia o gate e não conta como completo nem como parcial. Specs, registro e testes do RF continuam valendo. Retomar no iníci…
+- **DEC-027** (2026-12-12): Módulo 03 não adia nada por dependência do módulo 01: RF-SAU-EXECUCAO-010, -OBJETIVO-007, -PROGRESSO-006 e -TREINO-008 usam as regras de dependente e permissão que já estão na `main`. Os estados de treino da InicioDependente seguem no módulo 07 (DEC-020) (D4)
+- **DEC-033** (2026-12-12): RF-APP-DADOS-001 a -004 implementados nas telas da família (Família, FamiliaAdaptativa e perfis) dos três apps. Conexão: `ConnectivityMonitor` em `core:networking` (Android, `ConnectivityManager`) e em `MFPNetworking` (iOS, `NWPathMonitor`); no web, eventos `online`/`offline` (`useOnlineStatus` em `@mfp/ui`). Estado…
+- **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
+- **DEC-170** (2026-12-13): Fechamento visual do módulo 01 depois da rodada r14 (protótipos Familia e FamiliaAdaptativa). (1) **Causa corrigida no código, não exceção:** a faixa de 4 dp do indicador discreto de atualização (DadosEConexao) ocupava espaço acima de toda tela de dados no Android e no iOS e empurrava o conteúdo 4 dp para baixo; ago…
+- **DEC-151** (2026-12-13): Recarimbo mecânico do merge da main no PR 72 (DIV-150): as telas `Familia`, `FamiliaAdaptativa` e `InicioDependente`, o catálogo de textos e os dados de exemplo do 01 juntam o que a main aprovou (r14 e dependentes) com o item "Sobre o app" e o grupo `about` aprovados na r13; nenhuma mudança se sobrepõe nem cria esco…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-IDF-SOBRE-001` | O item "Sobre o app" fica no fim da tela Família, depois da lista de membros, para **todos** que veem a tela (administrador, membro adulto, dependente com conta vinculada). A tela Sobre o app não mostra dado da família nem de membros: nada nela depende do papel. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-I18N-001](../../../../02-requisitos-nao-funcionais/01-sistema/internacionalizacao/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** —.
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Link visto por qualquer membro | cobre | unidade + UI | `codigo/apps/web-app/modules/sobre-o-app/tests/rf-idf-sobre-001.test.tsx` |
+| C02 Abrir a tela Sobre o app | cobre | unidade + UI | `codigo/apps/web-app/modules/sobre-o-app/tests/rf-idf-sobre-001.test.tsx` |
+| C03 Telas grandes | cobre | unidade + UI | `codigo/apps/web-app/modules/sobre-o-app/tests/rf-idf-sobre-001.test.tsx` |
+| C04 Carregando ou sem conexão | cobre | unidade + UI | `codigo/apps/web-app/modules/sobre-o-app/tests/rf-idf-sobre-001.test.tsx` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-SOBRE-001] <título do cenário>`, para `grep -r RF-IDF-SOBRE-001 codigo/` achar todos.
+
+- **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/01-identidade-e-familia/sobre-o-app/RF-IDF-SOBRE-001.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IDF-SOBRE-001 --componentes and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 01-identidade-e-familia --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-IDF-SOBRE-001` | `1a32cf56034dc60b` |
+| Cenário | `Abrir a tela Sobre o app` | `3cce27dad0d7c9a5` |
+| Cenário | `Carregando ou sem conexão` | `d4bc001a16dfeef0` |
+| Cenário | `Link visto por qualquer membro` | `909cd4c230c66678` |
+| Cenário | `Telas grandes` | `cf2993229e2fb649` |
+| RN | `RN-IDF-SOBRE-001` | `e46a8a568b8c1cd8` |
+| Tela | `identidade-e-familia/Familia` | `461fe61eb06bf8bc` |
+| Tela | `identidade-e-familia/FamiliaAdaptativa` | `f29d7d815201484e` |
+| Tela | `identidade-e-familia/InicioDependente` | `775ed4c2e0026749` |
+| Tela | `identidade-e-familia/SobreApp` | `e9acc76ec75f5890` |
+| Componente | `Accordion` | `ceea928c8d42482f` |
+| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
+| Componente | `Sheet` | `d93df14393e5f570` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-13 | criada | gerada a partir do RF aprovado |
