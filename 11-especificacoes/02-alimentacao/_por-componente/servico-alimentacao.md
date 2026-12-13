@@ -2,7 +2,7 @@
 id: ESP-FILA-ALI-ALI
 status: gerado
 afeta: [servico-alimentacao]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Fila de `servico-alimentacao` — 02-alimentacao
@@ -19,22 +19,22 @@ Tudo o que `servico-alimentacao` precisa implementar neste módulo, na ordem sug
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-ALI-ALIMENTO-001 | Buscar alimento por nome | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-001/servico-alimentacao.md) | a fazer | pronta |  |
+| 1 | RF-ALI-ALIMENTO-001 | Buscar alimento por nome | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-001/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 2 | RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-002/servico-alimentacao.md) | a fazer | pronta |  |
-| 3 | RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-003/servico-alimentacao.md) | a fazer | pronta |  |
-| 4 | RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-004/servico-alimentacao.md) | a fazer | pronta |  |
-| 5 | RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-005/servico-alimentacao.md) | a fazer | pronta |  |
-| 6 | RF-ALI-ALIMENTO-006 | Editar alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-006/servico-alimentacao.md) | a fazer | pronta |  |
-| 7 | RF-ALI-ALIMENTO-007 | Excluir alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-007/servico-alimentacao.md) | a fazer | pronta |  |
+| 3 | RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-003/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 4 | RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-004/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 5 | RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-005/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 6 | RF-ALI-ALIMENTO-006 | Editar alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-006/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 7 | RF-ALI-ALIMENTO-007 | Excluir alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-007/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 8 | RF-ALI-ALIMENTO-008 | Código de barras não encontrado | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-008/servico-alimentacao.md) | a fazer | pronta |  |
 | 9 | RF-ALI-ALIMENTO-009 | Catálogo base somente leitura para a família | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-009/servico-alimentacao.md) | a fazer | pronta |  |
-| 10 | RF-ALI-ALIMENTO-010 | Medidas do alimento ("Quanto?") | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-010/servico-alimentacao.md) | a fazer | pronta |  |
-| 11 | RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-011/servico-alimentacao.md) | a fazer | pronta |  |
-| 12 | RF-ALI-ALIMENTO-012 | Categoria do alimento | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-012/servico-alimentacao.md) | a fazer | pronta |  |
-| 13 | RF-ALI-ALIMENTO-013 | Informação nutricional completa | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-013/servico-alimentacao.md) | a fazer | pronta |  |
-| 14 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-014/servico-alimentacao.md) | a fazer | pronta |  |
-| 15 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-015/servico-alimentacao.md) | a fazer | pronta |  |
-| 16 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-016/servico-alimentacao.md) | a fazer | pronta |  |
+| 10 | RF-ALI-ALIMENTO-010 | Medidas do alimento ("Quanto?") | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-010/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 11 | RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-011/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 12 | RF-ALI-ALIMENTO-012 | Categoria do alimento | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-012/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 13 | RF-ALI-ALIMENTO-013 | Informação nutricional completa | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-013/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 14 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-014/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 15 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-015/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 16 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-016/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 17 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-017/servico-alimentacao.md) | a fazer | pronta |  |
 | 18 | RF-ALI-RECEITA-001 | Listar e buscar receitas da família | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-001/servico-alimentacao.md) | a fazer | pronta |  |
 | 19 | RF-ALI-RECEITA-002 | Ver receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-002/servico-alimentacao.md) | a fazer | pronta |  |
@@ -61,7 +61,7 @@ Tudo o que `servico-alimentacao` precisa implementar neste módulo, na ordem sug
 | 40 | RF-ALI-RESTRICAO-003 | Restrições de um dependente | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-003/servico-alimentacao.md) | a fazer | pronta |  |
 | 41 | RF-ALI-RESTRICAO-004 | Cardápio respeita as restrições de quem come | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-004/servico-alimentacao.md) | a fazer | pronta |  |
 | 42 | RF-ALI-RESTRICAO-005 | Avisos de restrição no alimento, na receita e no diário | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-005/servico-alimentacao.md) | a fazer | pronta |  |
-| 43 | RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-006/servico-alimentacao.md) | a fazer | pronta |  |
+| 43 | RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-006/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 44 | RF-ALI-DIARIO-001 | Ver o diário do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-001/servico-alimentacao.md) | a fazer | pronta |  |
 | 45 | RF-ALI-DIARIO-002 | Navegar entre dias (passado e planejado no futuro) | [spec](../diario-alimentar/RF-ALI-DIARIO-002/servico-alimentacao.md) | a fazer | pronta |  |
 | 46 | RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-003/servico-alimentacao.md) | a fazer | pronta |  |

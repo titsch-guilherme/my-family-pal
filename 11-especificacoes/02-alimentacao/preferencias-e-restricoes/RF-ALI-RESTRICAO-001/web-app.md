@@ -82,8 +82,8 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Restricoes | `mfp-banner` | `info` | `Banner` | ✓ |
 | Restricoes | `mfp-button` | `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
 | Restricoes | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
-| Restricoes | `mfp-chip` | — | `Chip` | falta |
-| Restricoes | `mfp-fab` | `floating` | `Fab` | falta |
+| Restricoes | `mfp-chip` | — | `Chip` | ✓ |
+| Restricoes | `mfp-fab` | `floating` | `Fab` | ✓ |
 | Restricoes | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | Restricoes | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | Restricoes | `mfp-segmented` | — | `Segmented` | falta |

@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-ALI
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Fila de `web-app` — 02-alimentacao
@@ -50,19 +50,19 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 
 | # | RF | Título | Spec | Status | Prontidão | Responsável |
 |---|---|---|---|---|---|---|
-| 1 | RF-ALI-ALIMENTO-001 | Buscar alimento por nome | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-001/web-app.md) | a fazer | pronta |  |
-| 2 | RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-003/web-app.md) | a fazer | pronta |  |
-| 3 | RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-004/web-app.md) | a fazer | pronta |  |
-| 4 | RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-005/web-app.md) | a fazer | pronta |  |
-| 5 | RF-ALI-ALIMENTO-006 | Editar alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-006/web-app.md) | a fazer | pronta |  |
-| 6 | RF-ALI-ALIMENTO-007 | Excluir alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-007/web-app.md) | a fazer | pronta |  |
-| 7 | RF-ALI-ALIMENTO-010 | Medidas do alimento ("Quanto?") | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-010/web-app.md) | a fazer | pronta |  |
-| 8 | RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-011/web-app.md) | a fazer | pronta |  |
-| 9 | RF-ALI-ALIMENTO-012 | Categoria do alimento | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-012/web-app.md) | a fazer | pronta |  |
-| 10 | RF-ALI-ALIMENTO-013 | Informação nutricional completa | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-013/web-app.md) | a fazer | pronta |  |
-| 11 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-014/web-app.md) | a fazer | pronta |  |
-| 12 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-015/web-app.md) | a fazer | pronta |  |
-| 13 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-016/web-app.md) | a fazer | pronta |  |
+| 1 | RF-ALI-ALIMENTO-001 | Buscar alimento por nome | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-001/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 2 | RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-003/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 3 | RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-004/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 4 | RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-005/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 5 | RF-ALI-ALIMENTO-006 | Editar alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-006/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 6 | RF-ALI-ALIMENTO-007 | Excluir alimento próprio | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-007/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 7 | RF-ALI-ALIMENTO-010 | Medidas do alimento ("Quanto?") | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-010/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 8 | RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-011/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 9 | RF-ALI-ALIMENTO-012 | Categoria do alimento | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-012/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 10 | RF-ALI-ALIMENTO-013 | Informação nutricional completa | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-013/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 11 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-014/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 12 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-015/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 13 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-016/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 14 | RF-ALI-RECEITA-001 | Listar e buscar receitas da família | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-001/web-app.md) | a fazer | pronta |  |
 | 15 | RF-ALI-RECEITA-002 | Ver receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-002/web-app.md) | a fazer | pronta |  |
 | 16 | RF-ALI-RECEITA-003 | Criar receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-003/web-app.md) | a fazer | pronta |  |
@@ -85,7 +85,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 33 | RF-ALI-RESTRICAO-003 | Restrições de um dependente | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-003/web-app.md) | a fazer | pronta |  |
 | 34 | RF-ALI-RESTRICAO-004 | Cardápio respeita as restrições de quem come | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-004/web-app.md) | a fazer | pronta |  |
 | 35 | RF-ALI-RESTRICAO-005 | Avisos de restrição no alimento, na receita e no diário | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-005/web-app.md) | a fazer | pronta |  |
-| 36 | RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-006/web-app.md) | a fazer | pronta |  |
+| 36 | RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-006/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 37 | RF-ALI-DIARIO-001 | Ver o diário do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-001/web-app.md) | a fazer | pronta |  |
 | 38 | RF-ALI-DIARIO-002 | Navegar entre dias (passado e planejado no futuro) | [spec](../diario-alimentar/RF-ALI-DIARIO-002/web-app.md) | a fazer | pronta |  |
 | 39 | RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-003/web-app.md) | a fazer | pronta |  |

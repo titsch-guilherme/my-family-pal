@@ -91,17 +91,17 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Receitas | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
 | Receitas | `mfp-card` | — | `Card` | ✓ |
 | Receitas | `mfp-checkbox` | — | `Checkbox` | ✓ |
-| Receitas | `mfp-chip` | — | `Chip` | falta |
+| Receitas | `mfp-chip` | — | `Chip` | ✓ |
 | Receitas | `mfp-dialog` | — | `Dialog` | ✓ |
 | Receitas | `mfp-empty-state` | — | `EmptyState` | ✓ |
-| Receitas | `mfp-fab` | `floating` | `Fab` | falta |
+| Receitas | `mfp-fab` | `floating` | `Fab` | ✓ |
 | Receitas | `mfp-field` | `leading`, `unit` | `Field` | ✓ |
-| Receitas | `mfp-food-item` | — | `FoodItem` | falta |
+| Receitas | `mfp-food-item` | — | `FoodItem` | ✓ |
 | Receitas | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | Receitas | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
-| Receitas | `mfp-macro-split` | — | `MacroSplit` | falta |
+| Receitas | `mfp-macro-split` | — | `MacroSplit` | ✓ |
 | Receitas | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
-| Receitas | `mfp-nutrition-facts` | — | `NutritionFacts` | falta |
+| Receitas | `mfp-nutrition-facts` | — | `NutritionFacts` | ✓ |
 | Receitas | `mfp-segmented` | — | `Segmented` | falta |
 | Receitas | `mfp-sheet` | `contained` | `Sheet` | ✓ |
 | Receitas | `mfp-snackbar` | — | `Snackbar` | ✓ |

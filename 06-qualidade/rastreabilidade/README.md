@@ -181,22 +181,22 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-ALI-ALIMENTO-001 | Buscar alimento por nome | and, ios, web, ali | QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0020, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
+| RF-ALI-ALIMENTO-001 | Buscar alimento por nome | and, ios, web, ali | QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0020, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | EA 6/6 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-001.md)) |
 | RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | and, ios, ali | QRY-LookupFoodByBarcode | RNF-DESEMP-009, RNF-DISP-005 | ADR-0020, ADR-0046, ADR-0047, ADR-0048 | R1 AdicionarAlimento | NI |
-| RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | and, ios, web, ali | QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0020, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
-| RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | and, ios, web, ali | CMD-AddFoodToFamilyCatalog, EVT-FoodCreated | RNF-CQRS-SEG-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | NI |
-| RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | and, ios, web, ali | CMD-CreateFood, EVT-FoodCreated | RNF-CQRS-SEG-001, RNF-CQRS-DISP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | NI |
-| RF-ALI-ALIMENTO-006 | Editar alimento próprio | and, ios, web, ali | CMD-UpdateFood, EVT-FoodUpdated | RNF-CQRS-SEG-001, RNF-CQRS-CONS-001 | ADR-0018, ADR-0019, ADR-0046, ADR-0047 | R1 Alimentos | NI |
-| RF-ALI-ALIMENTO-007 | Excluir alimento próprio | and, ios, web, ali | CMD-DeleteFood, EVT-FoodDeleted | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-007 | ADR-0017, ADR-0046, ADR-0047 | R1 Alimentos | NI |
+| RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | and, ios, web, ali | QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0020, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | EA 4/4 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-003.md)) |
+| RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | and, ios, web, ali | CMD-AddFoodToFamilyCatalog, EVT-FoodCreated | RNF-CQRS-SEG-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | EA 6/6 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-004.md)) |
+| RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | and, ios, web, ali | CMD-CreateFood, EVT-FoodCreated | RNF-CQRS-SEG-001, RNF-CQRS-DISP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | EA 6/6 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-005.md)) |
+| RF-ALI-ALIMENTO-006 | Editar alimento próprio | and, ios, web, ali | CMD-UpdateFood, EVT-FoodUpdated | RNF-CQRS-SEG-001, RNF-CQRS-CONS-001 | ADR-0018, ADR-0019, ADR-0046, ADR-0047 | R1 Alimentos | EA 4/4 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-006.md)) |
+| RF-ALI-ALIMENTO-007 | Excluir alimento próprio | and, ios, web, ali | CMD-DeleteFood, EVT-FoodDeleted | RNF-CQRS-SEG-001, RNF-AGENTE-SEG-007 | ADR-0017, ADR-0046, ADR-0047 | R1 Alimentos | EA 3/3 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-007.md)) |
 | RF-ALI-ALIMENTO-008 | Código de barras não encontrado | and, ios, ali | CMD-CreateFood, QRY-LookupFoodByBarcode | RNF-USAB-011 | ADR-0020, ADR-0046, ADR-0047, ADR-0048 | R1 AdicionarAlimento, R1 Alimentos | NI |
 | RF-ALI-ALIMENTO-009 | Catálogo base somente leitura para a família | ali | CMD-AddFoodToFamilyCatalog, CMD-DeleteFood, CMD-UpdateFood | RNF-CQRS-SEG-001 | ADR-0018, ADR-0046, ADR-0047 | — | NI |
-| RF-ALI-ALIMENTO-010 | Medidas do alimento ("Quanto?") | and, ios, web, ali | CMD-AddFoodMeasure, QRY-GetFood, EVT-FoodUpdated | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
-| RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | and, ios, web, ali | CMD-CreateFood, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
-| RF-ALI-ALIMENTO-012 | Categoria do alimento | and, ios, web, ali | CMD-CreateFood, CMD-UpdateFood, QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | NI |
-| RF-ALI-ALIMENTO-013 | Informação nutricional completa | and, ios, web, ali | CMD-CreateFood, CMD-UpdateFood, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | NI |
-| RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | and, ios, web, ali | QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
-| RF-ALI-ALIMENTO-015 | Selo de alimento verificado | and, ios, web, ali | QRY-GetFood, QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | NI |
-| RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | and, ios, web, ali | CMD-CreateFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | NI |
+| RF-ALI-ALIMENTO-010 | Medidas do alimento ("Quanto?") | and, ios, web, ali | CMD-AddFoodMeasure, QRY-GetFood, EVT-FoodUpdated | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | EA 5/5 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-010.md)) |
+| RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | and, ios, web, ali | CMD-CreateFood, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | EA 3/3 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-011.md)) |
+| RF-ALI-ALIMENTO-012 | Categoria do alimento | and, ios, web, ali | CMD-CreateFood, CMD-UpdateFood, QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | EA 4/4 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-012.md)) |
+| RF-ALI-ALIMENTO-013 | Informação nutricional completa | and, ios, web, ali | CMD-CreateFood, CMD-UpdateFood, QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | EA 6/6 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-013.md)) |
+| RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | and, ios, web, ali | QRY-GetFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | EA 4/4 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-014.md)) |
+| RF-ALI-ALIMENTO-015 | Selo de alimento verificado | and, ios, web, ali | QRY-GetFood, QRY-SearchFoods | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos, R1 AdicionarAlimento | EA 4/4 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-015.md)) |
+| RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | and, ios, web, ali | CMD-CreateFood | RNF-CQRS-DESEMP-001 | ADR-0018, ADR-0046, ADR-0047 | R1 Alimentos | EA 4/4 ([registro](../validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-016.md)) |
 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | ali | — | RNF-CQRS-DESEMP-001 | ADR-0046, ADR-0047 | — | NI |
 
 #### Catálogo de receitas (`catalogo-de-receitas`)
@@ -276,7 +276,7 @@ Contratos: [`catalogo-alimentacao.md`](../../03-arquitetura/01-sistema/03-cqrs-e
 | RF-ALI-RESTRICAO-003 | Restrições de um dependente | and, ios, web, ali | CMD-SetDietaryRestrictions, QRY-GetDietaryRestrictions | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0050 | R1 Restricoes | NI |
 | RF-ALI-RESTRICAO-004 | Cardápio respeita as restrições de quem come | and, ios, web, ali | CMD-GenerateWeeklyMenu | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0050 | R1 Cardapio | NI |
 | RF-ALI-RESTRICAO-005 | Avisos de restrição no alimento, na receita e no diário | and, ios, web, ali | QRY-GetDietaryRestrictions | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0050 | R1 AdicionarAlimento, R1 Receitas | NI |
-| RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | and, ios, web, ali | CMD-CreateFood, CMD-SetFoodAllergens, EVT-FoodUpdated | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0050 | R1 Alimentos | NI |
+| RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | and, ios, web, ali | CMD-CreateFood, CMD-SetFoodAllergens, EVT-FoodUpdated | RNF-PRIV-002, RNF-PRIV-004 | ADR-0018, ADR-0050 | R1 Alimentos | EA 4/4 ([registro](../validacoes/02-alimentacao/preferencias-e-restricoes/RF-ALI-RESTRICAO-006.md)) |
 
 ### 1.4 Saúde e exercícios (`RF-SAU-*`)
 

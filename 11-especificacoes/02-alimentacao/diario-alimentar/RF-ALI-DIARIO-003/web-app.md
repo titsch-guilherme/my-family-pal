@@ -83,18 +83,18 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AdicionarAlimento | `mfp-action-dock` | — | `ActionDock` | ✓ |
 | AdicionarAlimento | `mfp-avatar` | `sm` | `Avatar` | ✓ |
 | AdicionarAlimento | `mfp-button` | `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
-| AdicionarAlimento | `mfp-chip` | — | `Chip` | falta |
+| AdicionarAlimento | `mfp-chip` | — | `Chip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `Dialog` | ✓ |
 | AdicionarAlimento | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | AdicionarAlimento | `mfp-energy-summary-compact` | — | `EnergySummaryCompact` | falta |
-| AdicionarAlimento | `mfp-fab` | `floating` | `Fab` | falta |
+| AdicionarAlimento | `mfp-fab` | `floating` | `Fab` | ✓ |
 | AdicionarAlimento | `mfp-field` | `leading`, `unit` | `Field` | ✓ |
-| AdicionarAlimento | `mfp-food-item` | `selected` | `FoodItem` | falta |
+| AdicionarAlimento | `mfp-food-item` | `selected` | `FoodItem` | ✓ |
 | AdicionarAlimento | `mfp-icon-button` | `outline`, `tonal` | `IconButton` | ✓ |
 | AdicionarAlimento | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
-| AdicionarAlimento | `mfp-macro-split` | — | `MacroSplit` | falta |
+| AdicionarAlimento | `mfp-macro-split` | — | `MacroSplit` | ✓ |
 | AdicionarAlimento | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
-| AdicionarAlimento | `mfp-nutrition-facts` | — | `NutritionFacts` | falta |
+| AdicionarAlimento | `mfp-nutrition-facts` | — | `NutritionFacts` | ✓ |
 | AdicionarAlimento | `mfp-scanner` | — | `Scanner` | falta |
 | AdicionarAlimento | `mfp-segmented` | — | `Segmented` | falta |
 | AdicionarAlimento | `mfp-sheet` | `contained` | `Sheet` | ✓ |

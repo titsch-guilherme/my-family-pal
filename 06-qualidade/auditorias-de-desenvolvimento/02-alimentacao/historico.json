@@ -1,0 +1,13 @@
+[
+  {
+    "data": "2026-12-13",
+    "sha": "eba8eb4e",
+    "completos": 0,
+    "adiados": 2,
+    "total": 71,
+    "cenarios_ok": 0,
+    "cenarios": 197,
+    "capturas": 44,
+    "relatorio": "2026-12-13-auditoria-dev.html"
+  }
+]

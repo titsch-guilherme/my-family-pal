@@ -95,18 +95,18 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AdicionarAlimento | `mfp-action-dock` | — | `ActionDock` | ✓ |
 | AdicionarAlimento | `mfp-avatar` | `sm` | `Avatar` | ✓ |
 | AdicionarAlimento | `mfp-button` | `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
-| AdicionarAlimento | `mfp-chip` | — | `Chip` | falta |
+| AdicionarAlimento | `mfp-chip` | — | `Chip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `Dialog` | ✓ |
 | AdicionarAlimento | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | AdicionarAlimento | `mfp-energy-summary-compact` | — | `EnergySummaryCompact` | falta |
-| AdicionarAlimento | `mfp-fab` | `floating` | `Fab` | falta |
+| AdicionarAlimento | `mfp-fab` | `floating` | `Fab` | ✓ |
 | AdicionarAlimento | `mfp-field` | `leading`, `unit` | `Field` | ✓ |
-| AdicionarAlimento | `mfp-food-item` | `selected` | `FoodItem` | falta |
+| AdicionarAlimento | `mfp-food-item` | `selected` | `FoodItem` | ✓ |
 | AdicionarAlimento | `mfp-icon-button` | `outline`, `tonal` | `IconButton` | ✓ |
 | AdicionarAlimento | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
-| AdicionarAlimento | `mfp-macro-split` | — | `MacroSplit` | falta |
+| AdicionarAlimento | `mfp-macro-split` | — | `MacroSplit` | ✓ |
 | AdicionarAlimento | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
-| AdicionarAlimento | `mfp-nutrition-facts` | — | `NutritionFacts` | falta |
+| AdicionarAlimento | `mfp-nutrition-facts` | — | `NutritionFacts` | ✓ |
 | AdicionarAlimento | `mfp-scanner` | — | `Scanner` | falta |
 | AdicionarAlimento | `mfp-segmented` | — | `Segmented` | falta |
 | AdicionarAlimento | `mfp-sheet` | `contained` | `Sheet` | ✓ |
@@ -119,16 +119,16 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | `mfp-badge` | `success` | `Badge` | ✓ |
 | Diario | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
 | Diario | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `Button` | ✓ |
-| Diario | `mfp-chip` | — | `Chip` | falta |
+| Diario | `mfp-chip` | — | `Chip` | ✓ |
 | Diario | `mfp-energy-summary` | `over` | `EnergySummary` | falta |
-| Diario | `mfp-fab` | `floating` | `Fab` | falta |
+| Diario | `mfp-fab` | `floating` | `Fab` | ✓ |
 | Diario | `mfp-field` | — | `Field` | ✓ |
 | Diario | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | Diario | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
-| Diario | `mfp-macro-split` | — | `MacroSplit` | falta |
+| Diario | `mfp-macro-split` | — | `MacroSplit` | ✓ |
 | Diario | `mfp-meal-log` | — | `MealLog` | falta |
 | Diario | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
-| Diario | `mfp-nutrition-facts` | — | `NutritionFacts` | falta |
+| Diario | `mfp-nutrition-facts` | — | `NutritionFacts` | ✓ |
 | Diario | `mfp-progress` | — | `ProgressBar` | ✓ |
 | Diario | `mfp-segmented` | — | `Segmented` | falta |
 | Diario | `mfp-sheet` | `contained` | `Sheet` | ✓ |
@@ -142,17 +142,17 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Receitas | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
 | Receitas | `mfp-card` | — | `Card` | ✓ |
 | Receitas | `mfp-checkbox` | — | `Checkbox` | ✓ |
-| Receitas | `mfp-chip` | — | `Chip` | falta |
+| Receitas | `mfp-chip` | — | `Chip` | ✓ |
 | Receitas | `mfp-dialog` | — | `Dialog` | ✓ |
 | Receitas | `mfp-empty-state` | — | `EmptyState` | ✓ |
-| Receitas | `mfp-fab` | `floating` | `Fab` | falta |
+| Receitas | `mfp-fab` | `floating` | `Fab` | ✓ |
 | Receitas | `mfp-field` | `leading`, `unit` | `Field` | ✓ |
-| Receitas | `mfp-food-item` | — | `FoodItem` | falta |
+| Receitas | `mfp-food-item` | — | `FoodItem` | ✓ |
 | Receitas | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | Receitas | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
-| Receitas | `mfp-macro-split` | — | `MacroSplit` | falta |
+| Receitas | `mfp-macro-split` | — | `MacroSplit` | ✓ |
 | Receitas | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
-| Receitas | `mfp-nutrition-facts` | — | `NutritionFacts` | falta |
+| Receitas | `mfp-nutrition-facts` | — | `NutritionFacts` | ✓ |
 | Receitas | `mfp-segmented` | — | `Segmented` | falta |
 | Receitas | `mfp-sheet` | `contained` | `Sheet` | ✓ |
 | Receitas | `mfp-snackbar` | — | `Snackbar` | ✓ |

@@ -3,14 +3,14 @@ id: VAL-MOD-ALI
 status: rascunho
 deriva_de: [01-requisitos-funcionais/02-alimentacao, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Validações — 02-alimentacao
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 0 de 71 RFs; a revalidar: 0.
+Registros: 14 de 71 RFs; a revalidar: 0.
 
 ### `cardapio-semanal`
 
@@ -32,22 +32,22 @@ Registros: 0 de 71 RFs; a revalidar: 0.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-ALI-ALIMENTO-001 | Buscar alimento por nome | não iniciado | — | — | — |
+| RF-ALI-ALIMENTO-001 | Buscar alimento por nome | em andamento | 6/6 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-ALIMENTO-001.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-001.md) |
 | RF-ALI-ALIMENTO-002 | Buscar alimento por código de barras | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-006 | Editar alimento próprio | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-007 | Excluir alimento próprio | não iniciado | — | — | — |
+| RF-ALI-ALIMENTO-003 | Ver detalhes do alimento | em andamento | 4/4 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-ALIMENTO-003.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-003.md) |
+| RF-ALI-ALIMENTO-004 | Adicionar alimento do catálogo base ao catálogo da família | em andamento | 6/6 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-ALIMENTO-004.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-004.md) |
+| RF-ALI-ALIMENTO-005 | Cadastrar alimento próprio | em andamento | 6/6 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-ALIMENTO-005.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-005.md) |
+| RF-ALI-ALIMENTO-006 | Editar alimento próprio | em andamento | 4/4 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-ALIMENTO-006.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-006.md) |
+| RF-ALI-ALIMENTO-007 | Excluir alimento próprio | em andamento | 3/3 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-ALIMENTO-007.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-007.md) |
 | RF-ALI-ALIMENTO-008 | Código de barras não encontrado | não iniciado | — | — | — |
 | RF-ALI-ALIMENTO-009 | Catálogo base somente leitura para a família | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-010 | Medidas do alimento ("Quanto?") | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-012 | Categoria do alimento | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-013 | Informação nutricional completa | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-015 | Selo de alimento verificado | não iniciado | — | — | — |
-| RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | não iniciado | — | — | — |
+| RF-ALI-ALIMENTO-010 | Medidas do alimento ("Quanto?") | em andamento | 5/5 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-ALIMENTO-010.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-010.md) |
+| RF-ALI-ALIMENTO-011 | Alimento líquido em mililitros | em andamento | 3/3 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-ALIMENTO-011.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-011.md) |
+| RF-ALI-ALIMENTO-012 | Categoria do alimento | em andamento | 4/4 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-ALIMENTO-012.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-012.md) |
+| RF-ALI-ALIMENTO-013 | Informação nutricional completa | em andamento | 6/6 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-ALIMENTO-013.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-013.md) |
+| RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | em andamento | 4/4 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-ALIMENTO-014.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-014.md) |
+| RF-ALI-ALIMENTO-015 | Selo de alimento verificado | em andamento | 4/4 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-ALIMENTO-015.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-015.md) |
+| RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | em andamento | 4/4 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-ALIMENTO-016.md](catalogo-de-alimentos/RF-ALI-ALIMENTO-016.md) |
 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | não iniciado | — | — | — |
 
 ### `catalogo-de-receitas`
@@ -111,4 +111,4 @@ Registros: 0 de 71 RFs; a revalidar: 0.
 | RF-ALI-RESTRICAO-003 | Restrições de um dependente | não iniciado | — | — | — |
 | RF-ALI-RESTRICAO-004 | Cardápio respeita as restrições de quem come | não iniciado | — | — | — |
 | RF-ALI-RESTRICAO-005 | Avisos de restrição no alimento, na receita e no diário | não iniciado | — | — | — |
-| RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | não iniciado | — | — | — |
+| RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | em andamento | 4/4 | E1 2026-12-13 `eba8eb4` Local (Vitest): passou | [RF-ALI-RESTRICAO-006.md](preferencias-e-restricoes/RF-ALI-RESTRICAO-006.md) |

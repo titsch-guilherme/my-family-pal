@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-001-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-ALIMENTO-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 1ea02f182c1fcab4
-atualizado: 2026-12-12
+base: 61e7e05fbd8e02b8
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-ALIMENTO-001 · web-app — Buscar alimento por nome
@@ -90,18 +90,18 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AdicionarAlimento | `mfp-action-dock` | — | `ActionDock` | ✓ |
 | AdicionarAlimento | `mfp-avatar` | `sm` | `Avatar` | ✓ |
 | AdicionarAlimento | `mfp-button` | `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
-| AdicionarAlimento | `mfp-chip` | — | `Chip` | falta |
+| AdicionarAlimento | `mfp-chip` | — | `Chip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `Dialog` | ✓ |
 | AdicionarAlimento | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | AdicionarAlimento | `mfp-energy-summary-compact` | — | `EnergySummaryCompact` | falta |
-| AdicionarAlimento | `mfp-fab` | `floating` | `Fab` | falta |
+| AdicionarAlimento | `mfp-fab` | `floating` | `Fab` | ✓ |
 | AdicionarAlimento | `mfp-field` | `leading`, `unit` | `Field` | ✓ |
-| AdicionarAlimento | `mfp-food-item` | `selected` | `FoodItem` | falta |
+| AdicionarAlimento | `mfp-food-item` | `selected` | `FoodItem` | ✓ |
 | AdicionarAlimento | `mfp-icon-button` | `outline`, `tonal` | `IconButton` | ✓ |
 | AdicionarAlimento | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
-| AdicionarAlimento | `mfp-macro-split` | — | `MacroSplit` | falta |
+| AdicionarAlimento | `mfp-macro-split` | — | `MacroSplit` | ✓ |
 | AdicionarAlimento | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
-| AdicionarAlimento | `mfp-nutrition-facts` | — | `NutritionFacts` | falta |
+| AdicionarAlimento | `mfp-nutrition-facts` | — | `NutritionFacts` | ✓ |
 | AdicionarAlimento | `mfp-scanner` | — | `Scanner` | falta |
 | AdicionarAlimento | `mfp-segmented` | — | `Segmented` | falta |
 | AdicionarAlimento | `mfp-sheet` | `contained` | `Sheet` | ✓ |
@@ -115,17 +115,17 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-banner` | `info` | `Banner` | ✓ |
 | Alimentos | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
 | Alimentos | `mfp-checkbox` | — | `Checkbox` | ✓ |
-| Alimentos | `mfp-chip` | — | `Chip` | falta |
+| Alimentos | `mfp-chip` | — | `Chip` | ✓ |
 | Alimentos | `mfp-dialog` | — | `Dialog` | ✓ |
 | Alimentos | `mfp-empty-state` | — | `EmptyState` | ✓ |
-| Alimentos | `mfp-fab` | `floating` | `Fab` | falta |
+| Alimentos | `mfp-fab` | `floating` | `Fab` | ✓ |
 | Alimentos | `mfp-field` | `leading`, `unit` | `Field` | ✓ |
-| Alimentos | `mfp-food-item` | — | `FoodItem` | falta |
+| Alimentos | `mfp-food-item` | — | `FoodItem` | ✓ |
 | Alimentos | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | Alimentos | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
-| Alimentos | `mfp-macro-split` | — | `MacroSplit` | falta |
+| Alimentos | `mfp-macro-split` | — | `MacroSplit` | ✓ |
 | Alimentos | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
-| Alimentos | `mfp-nutrition-facts` | — | `NutritionFacts` | falta |
+| Alimentos | `mfp-nutrition-facts` | — | `NutritionFacts` | ✓ |
 | Alimentos | `mfp-segmented` | — | `Segmented` | falta |
 | Alimentos | `mfp-sheet` | `contained` | `Sheet` | ✓ |
 | Alimentos | `mfp-snackbar` | — | `Snackbar` | ✓ |
@@ -202,6 +202,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
+- **DEC-071** (2026-12-13): **Implementação do catálogo de alimentos (módulo 02).** (1) A seção Alimentos abre com a lista do catálogo sem texto de busca (tela `Alimentos: lista`), mas o `QRY-SearchFoods` exigia texto: o parâmetro `text` passa a ser opcional; sem ele a consulta lista o catálogo (família primeiro, depois o base, com o filtro de…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -248,7 +249,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-001` | `7eb8e5bff4fed9cd` |
 | RN | `RN-ALI-ALIMENTO-007` | `98c21af4c7189b33` |
 | RN | `RN-ALI-ALIMENTO-012` | `e28eee5fdee080a2` |
-| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `b917e689ea94e139` |
+| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `4e5891209fac20b1` |
 | Tela | `alimentacao/AdicionarAlimento` | `c690642d80f89581` |
 | Tela | `alimentacao/Alimentos` | `f586c877ac73d879` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
@@ -288,3 +289,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Busca sem resultado` (b3ddce2f→60afebe5); Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (54c91a0e→b917e689); Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d); Tela `alimentacao/Alimentos` (a6cfd865→f586c877) |
+| 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
+| 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (b917e689→4e589120) |

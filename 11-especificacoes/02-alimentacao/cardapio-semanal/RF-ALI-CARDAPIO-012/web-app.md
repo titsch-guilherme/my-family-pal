@@ -89,10 +89,10 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Cardapio | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
 | Cardapio | `mfp-card` | — | `Card` | ✓ |
 | Cardapio | `mfp-checkbox` | — | `Checkbox` | ✓ |
-| Cardapio | `mfp-chip` | — | `Chip` | falta |
+| Cardapio | `mfp-chip` | — | `Chip` | ✓ |
 | Cardapio | `mfp-dialog` | — | `Dialog` | ✓ |
 | Cardapio | `mfp-empty-state` | — | `EmptyState` | ✓ |
-| Cardapio | `mfp-fab` | `floating` | `Fab` | falta |
+| Cardapio | `mfp-fab` | `floating` | `Fab` | ✓ |
 | Cardapio | `mfp-field` | — | `Field` | ✓ |
 | Cardapio | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | Cardapio | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
