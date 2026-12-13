@@ -1,0 +1,1079 @@
+{
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-13-r03",
+  "gerado_em": "2026-12-13T09:32:25",
+  "itens": {
+    "MOD:04-assistente-ia": {
+      "tipo": "MOD",
+      "id": "MOD-IA",
+      "titulo": "04-assistente-ia",
+      "hash": "c91dcff9d34ed80b",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "PQ:IA-P-01": {
+      "tipo": "PQ",
+      "id": "IA-P-01",
+      "titulo": "O histórico de conversa é guardado? Por quanto tempo e quem vê?",
+      "hash": "bdf9a9714d1fa9f0",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-02": {
+      "tipo": "PQ",
+      "id": "IA-P-02",
+      "titulo": "A confirmação pode ser dada por texto (\"sim\") ou só por botão?",
+      "hash": "7a3e029f256155a9",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-03": {
+      "tipo": "PQ",
+      "id": "IA-P-03",
+      "titulo": "Dependente com conta vinculada usa o assistente?",
+      "hash": "17989bd8969a7514",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-04": {
+      "tipo": "PQ",
+      "id": "IA-P-04",
+      "titulo": "A partir de quantas alterações um pedido vira \"em lote\" e exige confirmação?",
+      "hash": "737e7a80776db344",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-05": {
+      "tipo": "PQ",
+      "id": "IA-P-05",
+      "titulo": "Ações que excluem a família inteira ou apagam dados em massa podem ser feitas pelo assistente?",
+      "hash": "6ccae107a3826c77",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-06": {
+      "tipo": "PQ",
+      "id": "IA-P-06",
+      "titulo": "O assistente pode ler dados de saúde de outro adulto?",
+      "hash": "016a4fb908b62a11",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-07": {
+      "tipo": "PQ",
+      "id": "IA-P-07",
+      "titulo": "O assistente pode iniciar conversas (lembretes, avisos)?",
+      "hash": "ffbc5ef475766971",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-08": {
+      "tipo": "PQ",
+      "id": "IA-P-08",
+      "titulo": "Entradas por voz, foto e código de barras?",
+      "hash": "5063620ed805958c",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-09": {
+      "tipo": "PQ",
+      "id": "IA-P-09",
+      "titulo": "Em que idiomas o assistente conversa na primeira fase?",
+      "hash": "fb39c59709ee1a6b",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-10": {
+      "tipo": "PQ",
+      "id": "IA-P-10",
+      "titulo": "Por quanto tempo uma confirmação pendente vale?",
+      "hash": "1106f1c94138a6ba",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-11": {
+      "tipo": "PQ",
+      "id": "IA-P-11",
+      "titulo": "Quem vê o registro de ações do assistente?",
+      "hash": "f446cab376a258d1",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-12": {
+      "tipo": "PQ",
+      "id": "IA-P-12",
+      "titulo": "Operadores do backoffice usam o assistente?",
+      "hash": "9d546c690c1caae5",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-13": {
+      "tipo": "PQ",
+      "id": "IA-P-13",
+      "titulo": "Como o assistente sugere planos de treino: só a pedido, com quais dados, e com que limites (cargas, dor e lesão, dependentes)? (vem de `SAU-P-14`, 2026-12-09)",
+      "hash": "578dda9577efef2a",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-14": {
+      "tipo": "PQ",
+      "id": "IA-P-14",
+      "titulo": "O registro de refeição por descrição livre entra na primeira versão do assistente? (era `ALI-P-33`, `ADI-013`)",
+      "hash": "4323414fe6e789d1",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-15": {
+      "tipo": "PQ",
+      "id": "IA-P-15",
+      "titulo": "O assistente gera o cardápio da semana com pedidos pontuais? (volta de `BL-ALI-CARDAPIO-01`)",
+      "hash": "5ec484a7df3f85fe",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-16": {
+      "tipo": "PQ",
+      "id": "IA-P-16",
+      "titulo": "O assistente cria receita a partir de foto ou de texto colado? (volta de `BL-ALI-RECEITA-01`)",
+      "hash": "76c0f00583502996",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-17": {
+      "tipo": "PQ",
+      "id": "IA-P-17",
+      "titulo": "O que a pessoa vê quando a família atinge o teto mensal de uso do assistente (`RNF-CUSTOS-006`, PQ-038)?",
+      "hash": "6fb19477270a3954",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-18": {
+      "tipo": "PQ",
+      "id": "IA-P-18",
+      "titulo": "Como o assistente responde a temas de saúde (sintomas, dietas restritivas, remédios, emergência)?",
+      "hash": "7314525c29e34ce7",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-19": {
+      "tipo": "PQ",
+      "id": "IA-P-19",
+      "titulo": "Por quanto tempo uma proposta (plano, refeição, receita) pode ser salva?",
+      "hash": "d58810b7c21c8611",
+      "status_doc": "decidido",
+      "resolvido": "decidida (registrada no módulo)"
+    },
+    "PQ:IA-P-20": {
+      "tipo": "PQ",
+      "id": "IA-P-20",
+      "titulo": "O que a telemetria do assistente pode guardar de texto de conversa? A pessoa pode enviar uma conversa para análise? (PQ-316)",
+      "hash": "1102449394ecf94c",
+      "status_doc": "a confirmar",
+      "resolvido": "sugestão aprovada na rodada 2026-12-13-r02; falta registrar como decidida no módulo"
+    },
+    "PQ:IA-P-21": {
+      "tipo": "PQ",
+      "id": "IA-P-21",
+      "titulo": "O que o assistente faz com uma foto, além de criar receita? (PQ-317)",
+      "hash": "c6098dbfee941477",
+      "status_doc": "a confirmar",
+      "resolvido": "sugestão aprovada na rodada 2026-12-13-r02; falta registrar como decidida no módulo"
+    },
+    "PQ:IA-P-22": {
+      "tipo": "PQ",
+      "id": "IA-P-22",
+      "titulo": "No modo treino, o pedido ditado é enviado ao fim da fala, sem revisão? (PQ-318)",
+      "hash": "4b260956fcb5b430",
+      "status_doc": "a confirmar",
+      "resolvido": "sugestão aprovada na rodada 2026-12-13-r02; falta registrar como decidida no módulo"
+    },
+    "PQ:IA-P-23": {
+      "tipo": "PQ",
+      "id": "IA-P-23",
+      "titulo": "Quais cartões de visualização entram agora? (PQ-319)",
+      "hash": "a76ebb9235b70e61",
+      "status_doc": "a confirmar",
+      "resolvido": "sugestão aprovada na rodada 2026-12-13-r02; falta registrar como decidida no módulo"
+    },
+    "PQ:IA-P-24": {
+      "tipo": "PQ",
+      "id": "IA-P-24",
+      "titulo": "O assistente troca, acrescenta ou pula exercício pela conversa? (PQ-320)",
+      "hash": "02f580f5e2aaba14",
+      "status_doc": "a confirmar",
+      "resolvido": "sugestão aprovada na rodada 2026-12-13-r02; falta registrar como decidida no módulo"
+    },
+    "PQ:IA-P-25": {
+      "tipo": "PQ",
+      "id": "IA-P-25",
+      "titulo": "Quais os limites de tentativas e de passos por pedido? (PQ-321)",
+      "hash": "fa10009c569fc388",
+      "status_doc": "a confirmar",
+      "resolvido": "sugestão aprovada na rodada 2026-12-13-r02; falta registrar como decidida no módulo"
+    },
+    "RF:RF-IA-TREINO-001": {
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-001",
+      "titulo": "Entrar e sair do modo treino",
+      "hash": "11ecc9bef0bd0f69",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-TREINO-002": {
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-002",
+      "titulo": "Painel do treino em andamento",
+      "hash": "c61f2cd28036069d",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-TREINO-003": {
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-003",
+      "titulo": "Registrar a série por toque, por fala ou por texto",
+      "hash": "e6b8d54d24ee6e95",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-TREINO-004": {
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-004",
+      "titulo": "Descanso entre séries",
+      "hash": "eb7472347c3b97c1",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-TREINO-005": {
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-005",
+      "titulo": "Tirar dúvida do exercício",
+      "hash": "e2fb25e60314fc67",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-TREINO-006": {
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-006",
+      "titulo": "Andamento do treino e troca de exercício",
+      "hash": "6aedcc48bce13639",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-TREINO-007": {
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-007",
+      "titulo": "Concluir ou descartar o treino",
+      "hash": "522e6c375f49d36e",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-TREINO-008": {
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-008",
+      "titulo": "Modo treino sem conexão e retomada",
+      "hash": "70c50d07a2904d2d",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "CAP:acompanhamento-de-treino": {
+      "tipo": "CAP",
+      "id": "CAP-IA-TREINO",
+      "titulo": "acompanhamento-de-treino",
+      "hash": "34f335aa746dc521",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CARDAPIO-001": {
+      "tipo": "RF",
+      "id": "RF-IA-CARDAPIO-001",
+      "titulo": "Gerar o cardápio da semana com pedidos",
+      "hash": "dc8096d789c74493",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "CAP:cardapio-por-pedido": {
+      "tipo": "CAP",
+      "id": "CAP-IA-CARDAPIO",
+      "titulo": "cardapio-por-pedido",
+      "hash": "c806f7e6f8661488",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-FERRAMENTAS-001": {
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-001",
+      "titulo": "Cobertura total das funcionalidades",
+      "hash": "806393750de9a788",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-FERRAMENTAS-002": {
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-002",
+      "titulo": "Ficha obrigatória de cada ferramenta",
+      "hash": "02476c066f6972bd",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-FERRAMENTAS-003": {
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-003",
+      "titulo": "Ferramentas espelham commands e queries",
+      "hash": "527b028d63285dc9",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-FERRAMENTAS-004": {
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-004",
+      "titulo": "Ferramentas visíveis conforme o papel do usuário",
+      "hash": "380803c2b638bcc1",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-FERRAMENTAS-005": {
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-005",
+      "titulo": "Membro-alvo nas ferramentas",
+      "hash": "82aaa8008f9b7768",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-FERRAMENTAS-006": {
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-006",
+      "titulo": "Catálogo atualizado junto com a capacidade",
+      "hash": "7cad531e4b5aa18f",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "CAP:catalogo-de-ferramentas": {
+      "tipo": "CAP",
+      "id": "CAP-IA-FERRAMENTAS",
+      "titulo": "catalogo-de-ferramentas",
+      "hash": "929f3ca348bc9b84",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-001": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-001",
+      "titulo": "Agir com as capacidades do usuário autenticado",
+      "hash": "9666fb653ed5be14",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-002": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-002",
+      "titulo": "Paridade com a interface",
+      "hash": "8d6ff92d438a0570",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-003": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-003",
+      "titulo": "Autorização final pelo serviço de destino",
+      "hash": "5467b700653d81f9",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-004": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-004",
+      "titulo": "Níveis de confirmação",
+      "hash": "d8f4ae2479c518ac",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-005": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-005",
+      "titulo": "Como a confirmação acontece",
+      "hash": "7878300e4bdd8736",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-006": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-006",
+      "titulo": "Ações em nome de dependente só pelo responsável",
+      "hash": "e9846c4e32f0977e",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-007": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-007",
+      "titulo": "Dados de outro adulto (sem restrição entre adultos)",
+      "hash": "16ceb729a58252e5",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-008": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-008",
+      "titulo": "Auditoria das ações do assistente",
+      "hash": "06d2030f067a87fb",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-009": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-009",
+      "titulo": "Conteúdo não é instrução",
+      "hash": "fa2adb614af96561",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-010": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-010",
+      "titulo": "Permissões atuais a cada pedido",
+      "hash": "4bd8d2e44622e251",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-011": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-011",
+      "titulo": "Pedidos em lote",
+      "hash": "85de8eedd717831e",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-012": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-012",
+      "titulo": "Não revelar o que o usuário não pode ver",
+      "hash": "106f784525c4585b",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-013": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-013",
+      "titulo": "Tela \"Ações do assistente\"",
+      "hash": "35f5f2fe02c56260",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-014": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-014",
+      "titulo": "Limites em temas de saúde",
+      "hash": "9e79c8847c02e1fd",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-LIMITES-015": {
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-015",
+      "titulo": "Limite de tentativas por pedido",
+      "hash": "f28e03ce5dac81c6",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "CAP:confirmacoes-e-limites": {
+      "tipo": "CAP",
+      "id": "CAP-IA-LIMITES",
+      "titulo": "confirmacoes-e-limites",
+      "hash": "74e8af861e479f07",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-001": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-001",
+      "titulo": "Acesso ao assistente",
+      "hash": "6f2c6c0816c55935",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-002": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-002",
+      "titulo": "Pedido em linguagem natural",
+      "hash": "0e942c8ca4da12ab",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-003": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-003",
+      "titulo": "O assistente sabe quem é o usuário",
+      "hash": "90965909839b2add",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-004": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-004",
+      "titulo": "Referência a membros por nome e desambiguação",
+      "hash": "5368286b4e336a9b",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-005": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-005",
+      "titulo": "Resultado da ação com cartão e atalho",
+      "hash": "c1b621af8060a959",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-006": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-006",
+      "titulo": "Sugestões iniciais conforme permissões",
+      "hash": "a3531ab2aab2d504",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-007": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-007",
+      "titulo": "Pedido fora do que o app faz ou não permitido",
+      "hash": "1506c16f94b9e2a1",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-008": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-008",
+      "titulo": "Falha ao executar",
+      "hash": "78c71936dd5607b6",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-009": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-009",
+      "titulo": "Histórico de conversas",
+      "hash": "cdf41bde8ad6adbb",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-010": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-010",
+      "titulo": "Ações que dependem do dispositivo",
+      "hash": "45a4c27beedd9d6a",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-011": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-011",
+      "titulo": "Resposta em tempo real, com opção de parar",
+      "hash": "523785ceb05b4625",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-012": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-012",
+      "titulo": "Limite de uso atingido e assistente indisponível",
+      "hash": "7c92a8c1c4832f2c",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-013": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-013",
+      "titulo": "Sem conexão",
+      "hash": "aa23733c5d196e0f",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-014": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-014",
+      "titulo": "Foto na conversa",
+      "hash": "de9a913b4c97623f",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-015": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-015",
+      "titulo": "Ditado por voz",
+      "hash": "31fbc9fe3699ef5e",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-016": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-016",
+      "titulo": "Cartões de visualização",
+      "hash": "0f637a7e185ce132",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-CONVERSA-017": {
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-017",
+      "titulo": "Avaliar a resposta",
+      "hash": "fd7f237fe5c9eb21",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "CAP:conversacao": {
+      "tipo": "CAP",
+      "id": "CAP-IA-CONVERSA",
+      "titulo": "conversacao",
+      "hash": "9ad31f6b37d8d448",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-PLANOS-001": {
+      "tipo": "RF",
+      "id": "RF-IA-PLANOS-001",
+      "titulo": "Sugerir e montar um plano de treino",
+      "hash": "1ee141df868a38ee",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "CAP:planos-de-treino": {
+      "tipo": "CAP",
+      "id": "CAP-IA-PLANOS",
+      "titulo": "planos-de-treino",
+      "hash": "661dc91c9c402010",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-RECEITA-001": {
+      "tipo": "RF",
+      "id": "RF-IA-RECEITA-001",
+      "titulo": "Criar uma receita a partir de foto ou de texto",
+      "hash": "cf4acd2d626f3bdd",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "CAP:receita-por-foto-ou-texto": {
+      "tipo": "CAP",
+      "id": "CAP-IA-RECEITA",
+      "titulo": "receita-por-foto-ou-texto",
+      "hash": "3b260a13574b6405",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "RF:RF-IA-REGISTRO-001": {
+      "tipo": "RF",
+      "id": "RF-IA-REGISTRO-001",
+      "titulo": "Registrar uma refeição a partir de uma descrição livre",
+      "hash": "869b538b9a5fe07f",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "CAP:registro-alimentar": {
+      "tipo": "CAP",
+      "id": "CAP-IA-REGISTRO",
+      "titulo": "registro-alimentar",
+      "hash": "1df31ec9b1c75afc",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "ART:catalogo-de-exercicios": {
+      "tipo": "ART",
+      "id": "ART-EXERCICIOS",
+      "titulo": "Catálogo base de exercícios",
+      "hash": "5ddef18d47f3f7eb",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "ART:catalogo-de-textos": {
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "hash": "d39e5cf58f15c2b4",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02"
+    },
+    "ART:dados-de-exemplo": {
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos",
+      "hash": "731b892c7ca41c45",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02"
+    },
+    "TELA:assistente-ia/AcoesDoAssistente": {
+      "tipo": "TELA",
+      "id": "assistente-ia/AcoesDoAssistente",
+      "titulo": "Ações do assistente",
+      "hash": "53c5f03510e8afff",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-12-r01; falta propagar o status"
+    },
+    "TELA:assistente-ia/Assistente": {
+      "tipo": "TELA",
+      "id": "assistente-ia/Assistente",
+      "titulo": "Assistente",
+      "hash": "0bc9a1af310e1def",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "TELA:assistente-ia/HistoricoConversas": {
+      "tipo": "TELA",
+      "id": "assistente-ia/HistoricoConversas",
+      "titulo": "Conversas",
+      "hash": "b9b50dc09bbce222",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-12-r01; falta propagar o status"
+    },
+    "COMP:Avatar": {
+      "tipo": "COMP",
+      "id": "Avatar",
+      "titulo": "Avatar",
+      "hash": "6401c9f0d21fa338",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Badge": {
+      "tipo": "COMP",
+      "id": "Badge",
+      "titulo": "Badge",
+      "hash": "ee6d5a9ea892e214",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Banner": {
+      "tipo": "COMP",
+      "id": "Banner",
+      "titulo": "Banner",
+      "hash": "ccded58ba9b878c6",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Button": {
+      "tipo": "COMP",
+      "id": "Button",
+      "titulo": "Button",
+      "hash": "14619664fcc3d575",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:ChatBubble": {
+      "tipo": "COMP",
+      "id": "ChatBubble",
+      "titulo": "ChatBubble",
+      "hash": "67acb76a2d00f116",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Checkbox": {
+      "tipo": "COMP",
+      "id": "Checkbox",
+      "titulo": "Checkbox",
+      "hash": "ea5728feccf3b51b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Chip": {
+      "tipo": "COMP",
+      "id": "Chip",
+      "titulo": "Chip",
+      "hash": "e8dd6477845bc4e8",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:Composer": {
+      "tipo": "COMP",
+      "id": "Composer",
+      "titulo": "Composer",
+      "hash": "87b07821f778a31d",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:ConfirmCard": {
+      "tipo": "COMP",
+      "id": "ConfirmCard",
+      "titulo": "ConfirmCard",
+      "hash": "ea39d622ca63897c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:EmptyState": {
+      "tipo": "COMP",
+      "id": "EmptyState",
+      "titulo": "EmptyState",
+      "hash": "e81b481a75b072a7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:IconButton": {
+      "tipo": "COMP",
+      "id": "IconButton",
+      "titulo": "IconButton",
+      "hash": "9f61e15a74322502",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:ListItem": {
+      "tipo": "COMP",
+      "id": "ListItem",
+      "titulo": "ListItem (e MemberRow)",
+      "hash": "e28783b7588ad6d2",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "COMP:NavigationRail": {
+      "tipo": "COMP",
+      "id": "NavigationRail",
+      "titulo": "NavigationRail",
+      "hash": "1ef68b25fb714a8e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:ProposalCard": {
+      "tipo": "COMP",
+      "id": "ProposalCard",
+      "titulo": "ProposalCard",
+      "hash": "13e998fd1685dcf7",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-12-r01; falta propagar o status"
+    },
+    "COMP:RestTimer": {
+      "tipo": "COMP",
+      "id": "RestTimer",
+      "titulo": "RestTimer",
+      "hash": "14d6d0372f28a999",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:Snackbar": {
+      "tipo": "COMP",
+      "id": "Snackbar",
+      "titulo": "Snackbar (toast)",
+      "hash": "40edabe787a2d1cc",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:StatGroup": {
+      "tipo": "COMP",
+      "id": "StatGroup",
+      "titulo": "StatGroup",
+      "hash": "cc5cce7564c42049",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:StepProgress": {
+      "tipo": "COMP",
+      "id": "StepProgress",
+      "titulo": "StepProgress",
+      "hash": "84ba4408cd950179",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "COMP:TabBar": {
+      "tipo": "COMP",
+      "id": "TabBar",
+      "titulo": "TabBar",
+      "hash": "09a5d97222cbf08e",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:TopBar": {
+      "tipo": "COMP",
+      "id": "TopBar",
+      "titulo": "TopBar (AppBar)",
+      "hash": "b587f4f3dccd38b7",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "COMP:ViewCard": {
+      "tipo": "COMP",
+      "id": "ViewCard",
+      "titulo": "ViewCard",
+      "hash": "afaced133da0ed21",
+      "status_doc": "rascunho",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "COMP:WorkoutCoach": {
+      "tipo": "COMP",
+      "id": "WorkoutCoach",
+      "titulo": "WorkoutCoach",
+      "hash": "9185ee181e1e1f1e",
+      "status_doc": "rascunho",
+      "resolvido": ""
+    },
+    "ADR:ADR-0003": {
+      "tipo": "ADR",
+      "id": "ADR-0003",
+      "titulo": "Domínio `my-family-pal.com` e roteamento por path no CloudFront",
+      "hash": "f56601d9edb581ee",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "ADR:ADR-0007": {
+      "tipo": "ADR",
+      "id": "ADR-0007",
+      "titulo": "Compute do `api-agente`: Bedrock AgentCore Runtime, com Lambda streaming como plano B",
+      "hash": "09b497354feeb10b",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0010": {
+      "tipo": "ADR",
+      "id": "ADR-0010",
+      "titulo": "Logging estruturado e tracing distribuído",
+      "hash": "b4ff3a50e5a1db05",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0014": {
+      "tipo": "ADR",
+      "id": "ADR-0014",
+      "titulo": "Privacidade, retenção e amostragem da telemetria",
+      "hash": "b1e7c820d7d11bdc",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 06-landing-page"
+    },
+    "ADR:ADR-0015": {
+      "tipo": "ADR",
+      "id": "ADR-0015",
+      "titulo": "Identidade com Amazon Cognito, Google federado e claims de família",
+      "hash": "49fa12e266df3efd",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0017": {
+      "tipo": "ADR",
+      "id": "ADR-0017",
+      "titulo": "O assistente age com as capacidades do usuário (repasse do token no MVP)",
+      "hash": "8cf4ba2b1949b3f1",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0018": {
+      "tipo": "ADR",
+      "id": "ADR-0018",
+      "titulo": "Contratos CQRS: commands e queries RPC sobre HTTP, eventos em CloudEvents, JSON Schema",
+      "hash": "c9a5e832254b1b6c",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0022": {
+      "tipo": "ADR",
+      "id": "ADR-0022",
+      "titulo": "Apps mobile nativos: Kotlin/Compose (minSdk 30) e Swift/SwiftUI (iOS 26), adaptativos",
+      "hash": "58ce35aa93eecab0",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia"
+    },
+    "ADR:ADR-0024": {
+      "tipo": "ADR",
+      "id": "ADR-0024",
+      "titulo": "Provedor de LLM: Amazon Bedrock (proposto)",
+      "hash": "00fd59d002fbe5e5",
+      "status_doc": "adiado",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "ADR:ADR-0030": {
+      "tipo": "ADR",
+      "id": "ADR-0030",
+      "titulo": "Código e testes em `codigo/`, documentação em `04-componentes`",
+      "hash": "95baedf57b39c5db",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado (status `aprovado` no documento)"
+    },
+    "ADR:ADR-0038": {
+      "tipo": "ADR",
+      "id": "ADR-0038",
+      "titulo": "Armazenamento local nos apps: o que fica no aparelho, onde e por quanto tempo",
+      "hash": "17364cbd56b44095",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0039": {
+      "tipo": "ADR",
+      "id": "ADR-0039",
+      "titulo": "Execução em segundo plano nos apps mobile: Live Activity no iOS, worker em primeiro plano com notificação fixa no Android",
+      "hash": "0e03f9a5ce0ce310",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-10-r03 de 03-saude-e-exercicios"
+    },
+    "ADR:ADR-0042": {
+      "tipo": "ADR",
+      "id": "ADR-0042",
+      "titulo": "Offline first para exibir, online first para agir",
+      "hash": "9a65e9cabe7b5052",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-11-r04 de 00-compartilhado"
+    },
+    "ADR:ADR-0050": {
+      "tipo": "ADR",
+      "id": "ADR-0050",
+      "titulo": "Geração do cardápio por otimização determinística no serviço; o assistente só pede e explica",
+      "hash": "906d178b50c97406",
+      "status_doc": "aprovado",
+      "resolvido": "aprovado na rodada 2026-12-12-r02 de 02-alimentacao"
+    },
+    "ADR:ADR-0052": {
+      "tipo": "ADR",
+      "id": "ADR-0052",
+      "titulo": "Laço do agente próprio, em TypeScript, sobre a API Converse",
+      "hash": "67676109e6b7b3f0",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-12-r01; falta propagar o status"
+    },
+    "ADR:ADR-0053": {
+      "tipo": "ADR",
+      "id": "ADR-0053",
+      "titulo": "Qualidade do assistente: testes determinísticos para o sistema, telemetria e observabilidade para o modelo",
+      "hash": "fd992903f4f702ff",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "ADR:ADR-0054": {
+      "tipo": "ADR",
+      "id": "ADR-0054",
+      "titulo": "Propostas do assistente: validadas pelo sistema e salvas de uma vez",
+      "hash": "d92baa118ee0fa27",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-12-r01; falta propagar o status"
+    },
+    "ADR:ADR-0055": {
+      "tipo": "ADR",
+      "id": "ADR-0055",
+      "titulo": "Fotos enviadas ao assistente: envio direto, leitura única e descarte",
+      "hash": "fefb128eb7359dea",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-12-r01; falta propagar o status"
+    },
+    "ADR:ADR-0056": {
+      "tipo": "ADR",
+      "id": "ADR-0056",
+      "titulo": "Conversa por fluxo de eventos tipados; cartões são do sistema, não do modelo",
+      "hash": "f12a5a19ff010583",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-12-r01; falta propagar o status"
+    },
+    "ADR:ADR-0063": {
+      "tipo": "ADR",
+      "id": "ADR-0063",
+      "titulo": "Limite de tentativas e de passos do agente por pedido",
+      "hash": "362fcaa95e62647d",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "ADR:ADR-0064": {
+      "tipo": "ADR",
+      "id": "ADR-0064",
+      "titulo": "Ditado por voz: a fala vira texto no aparelho",
+      "hash": "87ec52131c6e396a",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    },
+    "ADR:ADR-0065": {
+      "tipo": "ADR",
+      "id": "ADR-0065",
+      "titulo": "Modo treino do assistente: o painel é do app e a sessão é a do aparelho",
+      "hash": "875f542094f7c7e5",
+      "status_doc": "proposto",
+      "resolvido": "aprovado na rodada 2026-12-13-r02; falta propagar o status"
+    }
+  }
+}

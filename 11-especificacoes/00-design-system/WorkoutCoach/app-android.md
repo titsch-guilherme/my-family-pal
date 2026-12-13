@@ -7,7 +7,7 @@ componente_ds: WorkoutCoach
 componente: app-android
 deriva_de: [05-design/design-system/componentes/1-rascunho/WorkoutCoach]
 afeta: [app-android]
-base: 1249738954d1178a
+base: adac2129df982b88
 atualizado: 2026-12-13
 ---
 
@@ -31,20 +31,20 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 **Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
 
-- `.mfp-workout-coach`: width 100% · gap 10px · padding 12px 16px 14px · border-radius 20px 20px 0 0
+- `.mfp-workout-coach`: width 100% · gap 8px · padding 10px 16px 12px · border-radius 20px 20px 0 0
 - `.mfp-workout-coach__target`: gap 8px · margin 0 · padding 6px 10px · border-radius 12px · font 700 14px/1.3 "DM Sans"
 - `.mfp-workout-coach__top`: gap 8px
 - `.mfp-workout-coach__workout`: min-width 0 · margin 0 · font 400 13px/1.3 "DM Sans"
 - `.mfp-workout-coach__now`: gap 2px
-- `.mfp-workout-coach__exercise`: margin 0 · font 600 28px/1.15 "Fraunces", Georgia, "Times New Roman", serif
-- `.mfp-workout-coach__set`: margin 0 · font 700 16px/1.3 "DM Sans"
+- `.mfp-workout-coach__exercise`: margin 0 · font 600 22px/1.2 "Fraunces", Georgia, "Times New Roman", serif
+- `.mfp-workout-coach__set`: margin 0 · font 700 15px/1.3 "DM Sans"
 - `.mfp-workout-coach__values`: gap 8px
-- `.mfp-workout-coach__value`: padding 4px · border-radius 16px
-- `.mfp-workout-coach__step`: width 56px · height 56px · padding 0 · border 1.5px solid var(--mfp-border-strong) · border-radius 999px
-- `.mfp-workout-coach__number`: margin 0 · font 500 12px/1.2 "DM Sans"
-- `.mfp-workout-coach__bodyweight`: margin 0 · border-radius 16px · font 600 15px/1.3 "DM Sans"
-- `.mfp-workout-coach__primary`: width 100% · min-height 64px · font-size 18px
-- `.mfp-workout-coach__secondary`: width 100% · min-height 56px
+- `.mfp-workout-coach__value`: gap 6px · padding 8px · border-radius 16px
+- `.mfp-workout-coach__number`: gap 4px · min-width 0 · margin 0 · font 500 13px/1.2 "DM Sans"
+- `.mfp-workout-coach__step`: width 100% · min-width 0 · height 48px · padding 0 · border 1.5px solid var(--mfp-border-strong) · border-radius 12px
+- `.mfp-workout-coach__bodyweight`: margin 0 · padding 8px · border-radius 16px · font 600 15px/1.3 "DM Sans"
+- `.mfp-workout-coach__primary`: width 100% · min-height 56px · font-size 17px
+- `.mfp-workout-coach__secondary`: width 100% · min-height 48px
 - `.mfp-workout-coach__more`: gap 8px
 - `.mfp-workout-coach__compact`: gap 8px
 - `.mfp-workout-coach__compact-text`: min-width 0 · margin 0 · font 400 13px/1.3 "DM Sans"
@@ -66,7 +66,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Tipo | Artefato | Hash |
 |---|---|---|
-| Componente | `WorkoutCoach` | `6fdf5e5c145ef057` |
+| Componente | `WorkoutCoach` | `9185ee181e1e1f1e` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -80,3 +80,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do componente do design system |
+| 2026-12-13 | base alterada | Componente `WorkoutCoach` (6fdf5e5c→9185ee18) |

@@ -352,8 +352,8 @@ def passos(ses: dict) -> str:
 
 def ajuste(rotulo: str, valor: str, unidade: str) -> str:
     return (f'<div class="mfp-workout-coach__value" role="group" aria-label="{rotulo}">'
-            f'<button class="mfp-workout-coach__step" type="button" aria-label="{t("assistant.workout.decrease", field=rotulo.lower())}">{svg(I["minus"])}</button>'
             f'<p class="mfp-workout-coach__number"><strong>{valor}</strong><span>{unidade}</span></p>'
+            f'<button class="mfp-workout-coach__step" type="button" aria-label="{t("assistant.workout.decrease", field=rotulo.lower())}">{svg(I["minus"])}</button>'
             f'<button class="mfp-workout-coach__step" type="button" aria-label="{t("assistant.workout.increase", field=rotulo.lower())}">{svg(I["plus"])}</button></div>')
 
 

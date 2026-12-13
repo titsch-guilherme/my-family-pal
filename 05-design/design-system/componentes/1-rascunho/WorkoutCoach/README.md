@@ -17,8 +17,8 @@ Prévia: [`preview.html`](preview.html) (gerada por `05-design/_ferramentas/gera
 ## Princípios
 
 1. **Uma ação principal por vez.** Série a registrar: "Registrar série". Descanso: o relógio. Tudo feito: "Concluir treino".
-2. **Alvos grandes.** Todo botão tem 56 px ou mais; o principal ocupa a largura e tem 64 px de altura.
-3. **Leitura à distância de um braço.** Exercício em 28 px, carga e repetições em 32 px, descanso em 48 px.
+2. **Alvos grandes.** Todo botão tem 44 px ou mais de altura; os de "−" e "+" têm 48 px e ocupam metade do campo cada um; o principal ocupa a largura e tem 56 px.
+3. **Leitura à distância de um braço, em pouco espaço.** Exercício em 22 px, carga e repetições em 24 px, descanso em 48 px. O painel de série ocupa cerca de 370 px de altura no celular.
 4. **Nada some ao rolar.** O painel é fixo; a conversa rola por trás.
 5. **Sem digitar.** Carga e repetições mudam por "+" e "−"; o resto se faz falando (microfone em destaque no Composer).
 
@@ -32,7 +32,8 @@ Prévia: [`preview.html`](preview.html) (gerada por `05-design/_ferramentas/gera
 │ ━━ ━━ ┄┄ ━━ ━━ ── ──                         │ ← StepProgress (feito, pulado, atual, por fazer)
 │ Puxada na polia                              │ ← exercício
 │ Série 2 de 4                                 │
-│ ┌ (−)  30 kg  (+) ┐ ┌ (−)  10 reps  (+) ┐    │ ← ajustes
+│ ┌     30 kg     ┐ ┌    10 reps    ┐          │ ← ajustes: valor em cima
+│ │ [  −  ][  +  ] │ │ [  −  ][  +  ] │          │   e os dois botões embaixo
 │ [        ✓ Registrar série               ]   │ ← ação principal
 │ [ Como fazer ]        [ Pular ]              │
 └──────────────────────────────────────────────┘
@@ -42,7 +43,7 @@ Prévia: [`preview.html`](preview.html) (gerada por `05-design/_ferramentas/gera
 
 | Estado | Classe | O que muda |
 |---|---|---|
-| Série a registrar | `mfp-workout-coach--set` | Ajustes de carga e repetições; "Registrar série"; "Como fazer" e "Pular" |
+| Série a registrar | `mfp-workout-coach--set` | Ajustes de carga e repetições em duas linhas (valor com a unidade em cima, "−" e "+" embaixo), para o número nunca ficar por baixo dos botões; "Registrar série"; "Como fazer" e "Pular" |
 | Sem carga | `__bodyweight` no lugar do ajuste de carga | Exercício de peso do corpo: só repetições |
 | Descanso | `mfp-workout-coach--rest` | [RestTimer](../../3-aprovado/RestTimer/README.md) com "−15 s" e "+15 s", a próxima série e "Pular descanso" |
 | Tudo feito | `mfp-workout-coach--finish` | "Todas as séries feitas" e "Concluir treino" |

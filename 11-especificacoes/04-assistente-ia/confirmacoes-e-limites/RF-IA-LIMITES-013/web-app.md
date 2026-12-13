@@ -7,7 +7,7 @@ rf: RF-IA-LIMITES-013
 componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
-base: dc4f7a63058daa69
+base: 7bd01c019293f951
 atualizado: 2026-12-13
 ---
 
@@ -225,7 +225,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-LIMITES-015` | `28b2aa4a9231bffe` |
 | Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `b9f489c8a51cf153` |
 | Tela | `assistente-ia/AcoesDoAssistente` | `53c5f03510e8afff` |
-| Tela | `assistente-ia/Assistente` | `4fb9a3bb0a21c549` |
+| Tela | `assistente-ia/Assistente` | `0bc9a1af310e1def` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -246,7 +246,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Componente | `ViewCard` | `afaced133da0ed21` |
-| Componente | `WorkoutCoach` | `6fdf5e5c145ef057` |
+| Componente | `WorkoutCoach` | `9185ee181e1e1f1e` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -264,3 +264,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Componente `Checkbox` (novo); Componente `RestTimer` (novo); Componente `StatGroup` (novo); Componente `StepProgress` (novo); Componente `ViewCard` (novo); Componente `WorkoutCoach` (novo); RF `RF-IA-LIMITES-013` (d71964bd→288bb1bc); Tela `assistente-ia/Assistente` (ca973703→2fe5177e) |
 | 2026-12-13 | base alterada | RF `RF-IA-LIMITES-013` (288bb1bc→83192814) |
 | 2026-12-13 | base alterada | Tela `assistente-ia/Assistente` (2fe5177e→4fb9a3bb) |
+| 2026-12-13 | base alterada | Componente `WorkoutCoach` (6fdf5e5c→9185ee18); Tela `assistente-ia/Assistente` (4fb9a3bb→0bc9a1af) |

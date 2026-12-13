@@ -7,7 +7,7 @@ rf: RF-IA-CONVERSA-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-android]
-base: 092ecc2f4d9ee8ae
+base: c70d52f5a604ec8f
 atualizado: 2026-12-13
 ---
 
@@ -186,7 +186,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Sem sessão ou sem família` | `4329d1998f485a80` |
 | RN | `RN-IA-CONVERSA-001` | `ccdf6832b182fcab` |
 | Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `8a6e3a5ba69a5683` |
-| Tela | `assistente-ia/Assistente` | `4fb9a3bb0a21c549` |
+| Tela | `assistente-ia/Assistente` | `0bc9a1af310e1def` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -206,7 +206,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Componente | `ViewCard` | `afaced133da0ed21` |
-| Componente | `WorkoutCoach` | `6fdf5e5c145ef057` |
+| Componente | `WorkoutCoach` | `9185ee181e1e1f1e` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -223,3 +223,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Tela `assistente-ia/Assistente` (0bbfe71b→ca973703) |
 | 2026-12-13 | base alterada | Componente `Checkbox` (novo); Componente `RestTimer` (novo); Componente `StatGroup` (novo); Componente `StepProgress` (novo); Componente `ViewCard` (novo); Componente `WorkoutCoach` (novo); Contrato `codigo/contratos/agent/queries/GetAssistantStart.v1.json` (129124d9→8a6e3a5b); Tela `assistente-ia/Assistente` (ca973703→2fe5177e) |
 | 2026-12-13 | base alterada | Tela `assistente-ia/Assistente` (2fe5177e→4fb9a3bb) |
+| 2026-12-13 | base alterada | Componente `WorkoutCoach` (6fdf5e5c→9185ee18); Tela `assistente-ia/Assistente` (4fb9a3bb→0bc9a1af) |
