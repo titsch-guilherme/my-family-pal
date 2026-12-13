@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/admin/queries/AdminListFoodSuggestions.v1.json",
+  "title": "AdminListFoodSuggestions",
+  "description": "Fila de produtos cadastrados pelas famílias sem correspondência no código, sem identificar família ou usuário, da mais antiga.",
+  "x-contract": {
+    "id": "QRY-AdminListFoodSuggestions",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/AdminListFoodSuggestions",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Curador",
+    "requirements": [
+      "RF-BKO-CATBASE-006"
+    ],
+    "status": "proposto"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "catalog-curator"
+    ],
+    "reason": "none",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "list_food_suggestions",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Cursor opaco da próxima página."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "suggestionId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "barcode": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]{8,14}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "brand": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "energyKcalPer100": {
+                "type": "number",
+                "minimum": 0
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "solid",
+                  "liquid"
+                ]
+              },
+              "familiesCount": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "firstSeenAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "possibleDuplicateOf": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Identificador opaco (ULID)."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "suggestionId",
+              "name",
+              "state",
+              "familiesCount",
+              "firstSeenAt",
+              "possibleDuplicateOf"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "description": "Cursor opaco da próxima página."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "items",
+        "nextCursor"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

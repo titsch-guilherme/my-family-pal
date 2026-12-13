@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/admin/commands/AdminGenerateWeeklyMenu.v1.json",
+  "title": "AdminGenerateWeeklyMenu",
+  "description": "Espelho administrativo de `CMD-GenerateWeeklyMenu`: Gera o cardápio da semana a partir das receitas da família, equilibrando as metas de cada membro e respeitando as restrições de quem come; substitui um existente com confirmação.",
+  "x-contract": {
+    "id": "CMD-AdminGenerateWeeklyMenu",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/AdminGenerateWeeklyMenu",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-API-003"
+    ],
+    "status": "proposto",
+    "events": [
+      "EVT-WeeklyMenuGenerated"
+    ],
+    "mirrorOf": "CMD-GenerateWeeklyMenu"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support"
+    ],
+    "reason": "required",
+    "confirmation": "two-step",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "admin_generate_weekly_menu",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "weekStart": {
+      "type": "string",
+      "format": "date",
+      "description": "Segunda-feira da semana (AAAA-MM-DD)."
+    },
+    "replaceExisting": {
+      "type": "boolean"
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "includeLateSnack": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "description": "Opções da geração: incluir o lanche da noite (RN-ALI-CARDAPIO-003). Pedidos pontuais ficaram no backlog (BL-ALI-CARDAPIO-01)."
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "support",
+            "privacy",
+            "abuse",
+            "data-correction",
+            "other"
+          ],
+          "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+        }
+      },
+      "required": [
+        "category",
+        "text"
+      ]
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "true: não executa; devolve a prévia com `confirmationId` (RN-BKO-MCP-004)."
+    },
+    "confirmationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório no canal mcp."
+    }
+  },
+  "required": [
+    "familyId",
+    "weekStart",
+    "reason"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "menuId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      },
+      "coverageOk": {
+        "type": "boolean"
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 200 caracteres, sem espaços nas pontas."
+        },
+        "minItems": 0,
+        "maxItems": 20
+      }
+    },
+    "required": [
+      "menuId",
+      "coverageOk",
+      "warnings"
+    ]
+  }
+}

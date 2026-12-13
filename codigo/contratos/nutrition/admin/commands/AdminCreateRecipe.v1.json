@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/admin/commands/AdminCreateRecipe.v1.json",
+  "title": "AdminCreateRecipe",
+  "description": "Espelho administrativo de `CMD-CreateRecipe`: Cria uma receita da família com ingredientes do catálogo em medidas do alimento, porções e refeições em que se aplica.",
+  "x-contract": {
+    "id": "CMD-AdminCreateRecipe",
+    "service": "nutrition",
+    "route": "POST /api/nutrition/v1/commands/AdminCreateRecipe",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-API-004"
+    ],
+    "status": "proposto",
+    "events": [
+      "EVT-RecipeCreated"
+    ],
+    "mirrorOf": "CMD-CreateRecipe"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support"
+    ],
+    "reason": "required",
+    "confirmation": "two-step",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "admin_create_recipe",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 120 caracteres, sem espaços nas pontas."
+    },
+    "servings": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "meals": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "breakfast",
+          "lunch",
+          "afternoon_snack",
+          "dinner",
+          "late_snack"
+        ],
+        "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+      },
+      "minItems": 1,
+      "maxItems": 5,
+      "description": "Refeições em que a receita se aplica (RN-ALI-RECEITA-002): a interface agrupa em Café da manhã (breakfast), Almoço e jantar (lunch, dinner) e Lanches (afternoon_snack, late_snack)."
+    },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "foodId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
+          },
+          "measureId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Medida: id universal do ART-MEDIDAS-PORCAO (ex.: `gram`, `tbsp`) ou id de uma medida própria do alimento."
+          },
+          "quantity": {
+            "type": "number",
+            "maximum": 10000,
+            "multipleOf": 0.01,
+            "exclusiveMinimum": 0,
+            "description": "Quantidade na medida escolhida (positiva, até duas casas)."
+          }
+        },
+        "required": [
+          "foodId",
+          "measureId",
+          "quantity"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 60
+    },
+    "instructions": {
+      "type": "string",
+      "maxLength": 5000
+    },
+    "prepMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600,
+      "description": "Tempo de preparo em minutos (RN-ALI-RECEITA-002)."
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "support",
+            "privacy",
+            "abuse",
+            "data-correction",
+            "other"
+          ],
+          "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+        }
+      },
+      "required": [
+        "category",
+        "text"
+      ]
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "true: não executa; devolve a prévia com `confirmationId` (RN-BKO-MCP-004)."
+    },
+    "confirmationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório no canal mcp."
+    }
+  },
+  "required": [
+    "familyId",
+    "name",
+    "servings",
+    "meals",
+    "ingredients",
+    "reason"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "recipeId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Identificador opaco (ULID)."
+      }
+    },
+    "required": [
+      "recipeId"
+    ]
+  }
+}

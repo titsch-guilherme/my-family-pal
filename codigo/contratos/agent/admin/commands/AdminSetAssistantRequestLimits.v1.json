@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/admin/commands/AdminSetAssistantRequestLimits.v1.json",
+  "title": "AdminSetAssistantRequestLimits",
+  "description": "Altera os limites por pedido do agente (ADR-0063 §7); campos omitidos ficam como estão.",
+  "x-contract": {
+    "id": "CMD-AdminSetAssistantRequestLimits",
+    "service": "agent",
+    "route": "POST /api/agent/v1/commands/AdminSetAssistantRequestLimits",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-USOIA-004"
+    ],
+    "status": "proposto",
+    "events": []
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin"
+    ],
+    "reason": "required",
+    "confirmation": "two-step",
+    "recentPasskey": true,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "set_assistant_request_limits",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "toolCalls": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "modelCalls": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 120
+        },
+        "inputTokens": {
+          "type": "integer",
+          "minimum": 5000,
+          "maximum": 100000
+        },
+        "transientRetries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "corrections": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      },
+      "required": []
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "support",
+            "privacy",
+            "abuse",
+            "data-correction",
+            "other"
+          ],
+          "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+        }
+      },
+      "required": [
+        "category",
+        "text"
+      ]
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "true: não executa; devolve a prévia com `confirmationId` (RN-BKO-MCP-004)."
+    },
+    "confirmationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório no canal mcp."
+    }
+  },
+  "required": [
+    "limits",
+    "reason"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "previous": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "toolCalls": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "modelCalls": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "durationSeconds": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 120
+          },
+          "inputTokens": {
+            "type": "integer",
+            "minimum": 5000,
+            "maximum": 100000
+          },
+          "transientRetries": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "corrections": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "toolCalls",
+          "modelCalls",
+          "durationSeconds",
+          "inputTokens",
+          "transientRetries",
+          "corrections"
+        ]
+      },
+      "current": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "toolCalls": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "modelCalls": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "durationSeconds": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 120
+          },
+          "inputTokens": {
+            "type": "integer",
+            "minimum": 5000,
+            "maximum": 100000
+          },
+          "transientRetries": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "corrections": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          }
+        },
+        "required": [
+          "toolCalls",
+          "modelCalls",
+          "durationSeconds",
+          "inputTokens",
+          "transientRetries",
+          "corrections"
+        ]
+      }
+    },
+    "required": [
+      "previous",
+      "current"
+    ]
+  }
+}

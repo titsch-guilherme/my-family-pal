@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/admin/queries/AdminListBodyAssessments.v1.json",
+  "title": "AdminListBodyAssessments",
+  "description": "Espelho administrativo de `QRY-ListBodyAssessments`: Avaliações corporais do membro, da mais recente para a mais antiga: data, protocolo, quantas medidas e a gordura estimada, quando houver (tela Medidas).",
+  "x-contract": {
+    "id": "QRY-AdminListBodyAssessments",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/AdminListBodyAssessments",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Leitura; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-API-009"
+    ],
+    "status": "proposto",
+    "mirrorOf": "QRY-ListBodyAssessments"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "read-only"
+    ],
+    "reason": "required",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": true,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "admin_list_body_assessments",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        },
+        "reason": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "support",
+                "privacy",
+                "abuse",
+                "data-correction",
+                "other"
+              ],
+              "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+            }
+          },
+          "required": [
+            "category",
+            "text"
+          ]
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId",
+        "reason"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "assessmentId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Gerado pelo cliente (ULID) em CMD-RecordBodyAssessment."
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Data local (AAAA-MM-DD)."
+                  },
+                  "protocolId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "jackson-pollock-3-male",
+                      "jackson-pollock-3-female",
+                      "jackson-pollock-7",
+                      "circumferences-full",
+                      null
+                    ],
+                    "description": "null = avaliação livre."
+                  },
+                  "measureCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 25,
+                    "description": "Medidas registradas na avaliação que ainda existem (sem contar a gordura estimada)."
+                  },
+                  "estimatedBodyFatPercent": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Gordura estimada (Jackson e Pollock + Siri), 0,1%; null sem estimativa (avaliação livre, circunferências, dependente) ou se o registro estimado foi excluído."
+                  }
+                },
+                "required": [
+                  "assessmentId",
+                  "date",
+                  "protocolId",
+                  "measureCount",
+                  "estimatedBodyFatPercent"
+                ]
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "items"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hidden": {
+              "const": true
+            },
+            "reveal": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "command": {
+                  "const": "CMD-AdminRevealSensitiveData"
+                },
+                "memberId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Identificador opaco (ULID)."
+                }
+              },
+              "required": [
+                "command",
+                "memberId"
+              ]
+            }
+          },
+          "required": [
+            "hidden"
+          ]
+        }
+      ],
+      "description": "Sem revelação ativa do operador para o membro, volta `{\"hidden\": true}` (RN-BKO-VISAO-005)."
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

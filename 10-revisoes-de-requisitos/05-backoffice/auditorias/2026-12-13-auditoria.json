@@ -3,10 +3,10 @@
   "titulo": "05-backoffice",
   "sigla": "BKO",
   "data": "2026-12-13",
-  "gerado_em": "2026-12-13T13:52:32",
+  "gerado_em": "2026-12-13T14:10:37",
   "total_rf": 57,
-  "prontos": 0,
-  "percentual": 0.0,
+  "prontos": 57,
+  "percentual": 100.0,
   "rfs": [
     {
       "id": "RF-BKO-ACESSO-001",
@@ -73,14 +73,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (pool do backoffice; API admin → operadores)"
+          "status": "ok",
+          "detalhe": "QRY-AdminGetMyOperator"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -126,9 +126,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACESSO-002",
@@ -195,14 +195,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (pool do backoffice; API admin → operadores)"
+          "status": "ok",
+          "detalhe": "CMD-AdminInviteOperator, QRY-AdminGetMyOperator"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -248,9 +248,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACESSO-003",
@@ -317,14 +317,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (pool do backoffice; API admin → operadores)"
+          "status": "ok",
+          "detalhe": "QRY-AdminGetMyOperator"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -370,9 +370,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACESSO-004",
@@ -439,14 +439,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (pool do backoffice; API admin → operadores)"
+          "status": "ok",
+          "detalhe": "CMD-AdminDeactivateOperator, CMD-AdminDeleteUserAccount, CMD-AdminRemoveMember, CMD-AdminResetOperatorFactors, CMD-AdminSetAssistantMonthlyCap, CMD-AdminSetAssistantRequestLimits, CMD-AdminSetFamilyAssistantCapException"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -492,9 +492,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACESSO-005",
@@ -561,14 +561,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (pool do backoffice; API admin → operadores)"
+          "status": "ok",
+          "detalhe": "CMD-AdminSignOutEverywhere"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -614,9 +614,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACESSO-006",
@@ -683,14 +683,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (pool do backoffice; API admin → operadores)"
+          "status": "ok",
+          "detalhe": "CMD-AdminChangeOperatorRoles, CMD-AdminDeactivateOperator, CMD-AdminInviteOperator, QRY-AdminListOperators"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -736,9 +736,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACESSO-007",
@@ -805,14 +805,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (pool do backoffice; API admin → operadores)"
+          "status": "ok",
+          "detalhe": "CMD-AdminChangeOperatorRoles, QRY-AdminGetMyOperator"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -858,9 +858,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACESSO-008",
@@ -927,14 +927,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (pool do backoffice; API admin → operadores)"
+          "status": "ok",
+          "detalhe": "CMD-AdminResetOperatorFactors"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -980,9 +980,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACAO-001",
@@ -1049,14 +1049,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`)"
+          "status": "ok",
+          "detalhe": "CMD-AdminBlockUser, CMD-AdminUnblockUser"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1102,9 +1102,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACAO-002",
@@ -1171,14 +1171,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`)"
+          "status": "ok",
+          "detalhe": "CMD-AdminBlockFamily, CMD-AdminUnblockFamily"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1224,9 +1224,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACAO-003",
@@ -1293,14 +1293,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`)"
+          "status": "ok",
+          "detalhe": "CMD-AdminEndUserSessions"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1346,9 +1346,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACAO-004",
@@ -1415,14 +1415,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`)"
+          "status": "ok",
+          "detalhe": "CMD-AdminRevokeInvite"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1468,9 +1468,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACAO-005",
@@ -1537,14 +1537,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`)"
+          "status": "ok",
+          "detalhe": "CMD-AdminPromoteMember"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1590,9 +1590,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACAO-006",
@@ -1659,14 +1659,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`)"
+          "status": "ok",
+          "detalhe": "CMD-AdminRemoveMember"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1712,9 +1712,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACAO-007",
@@ -1781,14 +1781,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`)"
+          "status": "ok",
+          "detalhe": "CMD-AdminExportUserData, QRY-AdminGetUserDataExport"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1834,9 +1834,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACAO-008",
@@ -1903,14 +1903,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`)"
+          "status": "ok",
+          "detalhe": "CMD-AdminDeleteUserAccount"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -1956,9 +1956,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-ACAO-009",
@@ -2025,14 +2025,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`)"
+          "status": "ok",
+          "detalhe": "CMD-AdminBlockFamily, CMD-AdminBlockUser, CMD-AdminPromoteMember, CMD-AdminRevokeInvite, CMD-AdminUnblockFamily, CMD-AdminUnblockUser"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2078,9 +2078,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-API-001",
@@ -2147,14 +2147,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin; espelhos dos catálogos públicos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminBlockUser, QRY-AdminGetFamily, QRY-AdminGetMyOperator"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2200,9 +2200,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-API-002",
@@ -2269,14 +2269,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin; espelhos dos catálogos públicos)"
+          "status": "ok",
+          "detalhe": "QRY-AdminGetFamily, QRY-AdminGetMemberData, QRY-AdminGetUser, QRY-AdminSearchAccounts"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2322,9 +2322,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-API-003",
@@ -2391,14 +2391,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin; espelhos dos catálogos públicos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminGenerateWeeklyMenu, CMD-AdminUpdateMenuMeal, QRY-AdminGetWeeklyMenu"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2444,9 +2444,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-API-004",
@@ -2513,14 +2513,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin; espelhos dos catálogos públicos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminCreateRecipe, CMD-AdminDeleteRecipe, CMD-AdminUpdateRecipe, QRY-AdminGetRecipe, QRY-AdminSearchRecipes"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2566,9 +2566,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-API-005",
@@ -2635,14 +2635,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin; espelhos dos catálogos públicos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminCreateFood, CMD-AdminDeleteFood, CMD-AdminSetDietaryRestrictions, CMD-AdminSetMemberMacroTargets, CMD-AdminUpdateFood, QRY-AdminGetDietaryRestrictions, QRY-AdminGetFood, QRY-AdminGetFoodDiary, QRY-AdminGetMemberMacroTargets, QRY-AdminSearchFoods"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2688,9 +2688,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-API-006",
@@ -2757,14 +2757,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin; espelhos dos catálogos públicos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminBlockFamily, CMD-AdminBlockUser, CMD-AdminDeleteUserAccount, CMD-AdminEndUserSessions, CMD-AdminExportUserData, CMD-AdminPromoteMember, CMD-AdminRemoveMember, CMD-AdminRevokeInvite, CMD-AdminUnblockFamily, CMD-AdminUnblockUser"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2810,9 +2810,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-API-007",
@@ -2879,14 +2879,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin; espelhos dos catálogos públicos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminBlockUser, QRY-AdminGetFamily"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -2932,9 +2932,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-API-008",
@@ -3001,14 +3001,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin; espelhos dos catálogos públicos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminBlockUser, QRY-AdminGetFamily"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3054,9 +3054,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-API-009",
@@ -3123,14 +3123,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin; espelhos dos catálogos públicos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminCreateGoal, CMD-AdminCreateWorkout, CMD-AdminDeleteGoal, CMD-AdminDeleteWorkout, CMD-AdminSetWorkoutPlan, CMD-AdminUpdateGoal, CMD-AdminUpdateWorkout, QRY-AdminGetGoal, QRY-AdminGetProgressHistory, QRY-AdminGetWorkout, QRY-AdminGetWorkoutPlan, QRY-AdminListBodyAssessments, QRY-AdminListGoals, QRY-AdminListWorkouts"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3176,9 +3176,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 0,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-CATBASE-001",
@@ -3245,14 +3245,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `servico-alimentacao`; lotes assíncronos)"
+          "status": "ok",
+          "detalhe": "QRY-AdminGetBaseFood, QRY-AdminSearchBaseFoods"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3298,9 +3298,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-CATBASE-002",
@@ -3367,14 +3367,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `servico-alimentacao`; lotes assíncronos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminCreateCatalogBatchUpload, CMD-AdminSubmitCatalogBatch, QRY-AdminGetCatalogBatch"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3420,9 +3420,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-CATBASE-003",
@@ -3489,14 +3489,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `servico-alimentacao`; lotes assíncronos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminApplyCatalogBatch, QRY-AdminGetCatalogBatch, QRY-AdminListCatalogBatches"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3542,9 +3542,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-CATBASE-004",
@@ -3611,14 +3611,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `servico-alimentacao`; lotes assíncronos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminApplyCatalogBatch, CMD-AdminSubmitCatalogBatch, CMD-AdminUpdateBaseFood"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3664,9 +3664,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-CATBASE-005",
@@ -3733,14 +3733,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `servico-alimentacao`; lotes assíncronos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminUpdateBaseFood"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3786,9 +3786,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-CATBASE-006",
@@ -3855,14 +3855,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `servico-alimentacao`; lotes assíncronos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminReviewFoodSuggestions, QRY-AdminListFoodSuggestions"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -3908,9 +3908,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-CATBASE-007",
@@ -3977,14 +3977,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `servico-alimentacao`; lotes assíncronos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminUndoCatalogBatch"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4030,9 +4030,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-CATBASE-008",
@@ -4099,14 +4099,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `servico-alimentacao`; lotes assíncronos)"
+          "status": "ok",
+          "detalhe": "CMD-AdminUpdateBaseFood, QRY-AdminGetBaseFood, QRY-AdminGetCatalogBatch, QRY-AdminListCatalogBatches"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4152,9 +4152,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-MCP-001",
@@ -4221,14 +4221,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (gerado do catálogo administrativo)"
+          "status": "ok",
+          "detalhe": "QRY-AdminGetMyOperator, QRY-AdminListConnectedClients"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4274,9 +4274,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-MCP-002",
@@ -4343,14 +4343,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (gerado do catálogo administrativo)"
+          "status": "ok",
+          "detalhe": "CMD-AdminBlockUser, QRY-AdminGetFamily"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4396,9 +4396,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-MCP-003",
@@ -4465,14 +4465,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (gerado do catálogo administrativo)"
+          "status": "ok",
+          "detalhe": "QRY-AdminGetMyOperator"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4518,9 +4518,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-MCP-004",
@@ -4587,14 +4587,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (gerado do catálogo administrativo)"
+          "status": "ok",
+          "detalhe": "CMD-AdminBlockUser, CMD-AdminRemoveMember"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4640,9 +4640,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-MCP-005",
@@ -4709,14 +4709,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (gerado do catálogo administrativo)"
+          "status": "ok",
+          "detalhe": "CMD-AdminRevealSensitiveData"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4762,9 +4762,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-MCP-006",
@@ -4831,14 +4831,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (gerado do catálogo administrativo)"
+          "status": "ok",
+          "detalhe": "CMD-AdminExportAuditLog, CMD-AdminSubmitCatalogBatch, QRY-AdminGetCatalogBatch, QRY-AdminGetUserDataExport"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -4884,9 +4884,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-MCP-007",
@@ -4953,14 +4953,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (gerado do catálogo administrativo)"
+          "status": "ok",
+          "detalhe": "CMD-AdminDeactivateOperator, CMD-AdminRevokeConnectedClient, QRY-AdminListConnectedClients"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5006,9 +5006,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-MCP-008",
@@ -5075,14 +5075,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (gerado do catálogo administrativo)"
+          "status": "ok",
+          "detalhe": "CMD-AdminBlockUser, QRY-AdminGetFamily"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5128,9 +5128,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-AUDIT-001",
@@ -5197,14 +5197,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin; armazenamento de auditoria na conta de segurança)"
+          "status": "ok",
+          "detalhe": "CMD-AdminBlockUser, QRY-AdminGetFamily, QRY-AdminSearchAuditLog"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5250,9 +5250,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-AUDIT-002",
@@ -5319,14 +5319,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin; armazenamento de auditoria na conta de segurança)"
+          "status": "ok",
+          "detalhe": "CMD-AdminExportAuditLog, QRY-AdminSearchAuditLog"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5372,9 +5372,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-AUDIT-003",
@@ -5441,14 +5441,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin; armazenamento de auditoria na conta de segurança)"
+          "status": "ok",
+          "detalhe": "CMD-AdminExportAuditLog, QRY-AdminSearchAuditLog"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5494,9 +5494,9 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 2,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-USOIA-001",
@@ -5563,14 +5563,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin, rotas administrativas do `api-agente`)"
+          "status": "ok",
+          "detalhe": "QRY-AdminGetAssistantUsageSettings"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5616,9 +5616,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-USOIA-002",
@@ -5685,14 +5685,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin, rotas administrativas do `api-agente`)"
+          "status": "ok",
+          "detalhe": "CMD-AdminSetAssistantMonthlyCap"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5738,9 +5738,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-USOIA-003",
@@ -5807,14 +5807,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin, rotas administrativas do `api-agente`)"
+          "status": "ok",
+          "detalhe": "CMD-AdminRemoveFamilyAssistantCapException, CMD-AdminSetFamilyAssistantCapException"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5860,9 +5860,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-USOIA-004",
@@ -5929,14 +5929,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin, rotas administrativas do `api-agente`)"
+          "status": "ok",
+          "detalhe": "CMD-AdminSetAssistantRequestLimits"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -5982,9 +5982,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-USOIA-005",
@@ -6051,14 +6051,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin, rotas administrativas do `api-agente`)"
+          "status": "ok",
+          "detalhe": "QRY-AdminGetAssistantUsage"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -6104,9 +6104,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-USOIA-006",
@@ -6173,14 +6173,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin, rotas administrativas do `api-agente`)"
+          "status": "ok",
+          "detalhe": "QRY-AdminListAssistantSettingChanges"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -6226,9 +6226,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-VISAO-001",
@@ -6295,14 +6295,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `Admin*` dos três serviços)"
+          "status": "ok",
+          "detalhe": "QRY-AdminSearchAccounts"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -6348,9 +6348,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-VISAO-002",
@@ -6417,14 +6417,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `Admin*` dos três serviços)"
+          "status": "ok",
+          "detalhe": "QRY-AdminGetUser"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -6470,9 +6470,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-VISAO-003",
@@ -6539,14 +6539,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `Admin*` dos três serviços)"
+          "status": "ok",
+          "detalhe": "QRY-AdminGetFamily"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -6592,9 +6592,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-VISAO-004",
@@ -6661,14 +6661,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `Admin*` dos três serviços)"
+          "status": "ok",
+          "detalhe": "QRY-AdminGetMemberData"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -6714,9 +6714,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-VISAO-005",
@@ -6783,14 +6783,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `Admin*` dos três serviços)"
+          "status": "ok",
+          "detalhe": "CMD-AdminRevealSensitiveData"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -6836,9 +6836,9 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     },
     {
       "id": "RF-BKO-VISAO-006",
@@ -6905,14 +6905,14 @@
           "grupo": "Arquitetura",
           "chave": "contratos",
           "rotulo": "Contratos no catálogo",
-          "status": "falha",
-          "detalhe": "pendente (API admin → `Admin*` dos três serviços)"
+          "status": "ok",
+          "detalhe": "QRY-AdminGetFamilyTimeline"
         },
         {
           "grupo": "Arquitetura",
           "chave": "schema",
           "rotulo": "Schema em codigo/contratos",
-          "status": "na",
+          "status": "ok",
           "detalhe": ""
         },
         {
@@ -6958,89 +6958,12 @@
           "detalhe": ""
         }
       ],
-      "falhas": 1,
+      "falhas": 0,
       "avisos": 1,
-      "pronto": false
+      "pronto": true
     }
   ],
-  "bloqueios": [
-    {
-      "chave": "CAT:BKO",
-      "tipo": "CONTRATO",
-      "rotulo": "Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`)",
-      "situacao": "pendente / lacuna",
-      "rfs": [
-        "RF-BKO-ACESSO-001",
-        "RF-BKO-ACESSO-002",
-        "RF-BKO-ACESSO-003",
-        "RF-BKO-ACESSO-004",
-        "RF-BKO-ACESSO-005",
-        "RF-BKO-ACESSO-006",
-        "RF-BKO-ACESSO-007",
-        "RF-BKO-ACESSO-008",
-        "RF-BKO-ACAO-001",
-        "RF-BKO-ACAO-002",
-        "RF-BKO-ACAO-003",
-        "RF-BKO-ACAO-004",
-        "RF-BKO-ACAO-005",
-        "RF-BKO-ACAO-006",
-        "RF-BKO-ACAO-007",
-        "RF-BKO-ACAO-008",
-        "RF-BKO-ACAO-009",
-        "RF-BKO-API-001",
-        "RF-BKO-API-002",
-        "RF-BKO-API-003",
-        "RF-BKO-API-004",
-        "RF-BKO-API-005",
-        "RF-BKO-API-006",
-        "RF-BKO-API-007",
-        "RF-BKO-API-008",
-        "RF-BKO-API-009",
-        "RF-BKO-CATBASE-001",
-        "RF-BKO-CATBASE-002",
-        "RF-BKO-CATBASE-003",
-        "RF-BKO-CATBASE-004",
-        "RF-BKO-CATBASE-005",
-        "RF-BKO-CATBASE-006",
-        "RF-BKO-CATBASE-007",
-        "RF-BKO-CATBASE-008",
-        "RF-BKO-MCP-001",
-        "RF-BKO-MCP-002",
-        "RF-BKO-MCP-003",
-        "RF-BKO-MCP-004",
-        "RF-BKO-MCP-005",
-        "RF-BKO-MCP-006",
-        "RF-BKO-MCP-007",
-        "RF-BKO-MCP-008",
-        "RF-BKO-AUDIT-001",
-        "RF-BKO-AUDIT-002",
-        "RF-BKO-AUDIT-003",
-        "RF-BKO-USOIA-001",
-        "RF-BKO-USOIA-002",
-        "RF-BKO-USOIA-003",
-        "RF-BKO-USOIA-004",
-        "RF-BKO-USOIA-005",
-        "RF-BKO-USOIA-006",
-        "RF-BKO-VISAO-001",
-        "RF-BKO-VISAO-002",
-        "RF-BKO-VISAO-003",
-        "RF-BKO-VISAO-004",
-        "RF-BKO-VISAO-005",
-        "RF-BKO-VISAO-006"
-      ],
-      "ausente": true,
-      "detalhes": [
-        "pendente (pool do backoffice; API admin → operadores)",
-        "pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`)",
-        "pendente (API admin; espelhos dos catálogos públicos)",
-        "pendente (API admin → `servico-alimentacao`; lotes assíncronos)",
-        "pendente (gerado do catálogo administrativo)",
-        "pendente (API admin; armazenamento de auditoria na conta de segurança)",
-        "pendente (API admin, rotas administrativas do `api-agente`)",
-        "pendente (API admin → `Admin*` dos três serviços)"
-      ]
-    }
-  ],
+  "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
@@ -7115,9 +7038,7 @@
       "rev_aprovado": 10
     }
   },
-  "falhas_por_check": {
-    "Contratos no catálogo": 57
-  },
+  "falhas_por_check": {},
   "pqs_abertas": [],
   "adiadas": [
     {
