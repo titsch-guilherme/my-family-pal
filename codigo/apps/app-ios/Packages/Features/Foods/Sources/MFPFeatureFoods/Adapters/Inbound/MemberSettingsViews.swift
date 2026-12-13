@@ -56,6 +56,13 @@ struct TargetsView: View {
     let onNavigate: (FoodsScreen) -> Void
     @State private var removeOpen = false
 
+    /// `removeOpen`: "Remover a meta?" open from the start (capture test of the roteiro).
+    init(model: TargetsModel, snackbar: MfpSnackbarCenter, onBack: @escaping () -> Void, onNavigate: @escaping (FoodsScreen) -> Void,
+         removeOpen: Bool = false) {
+        self.model = model; self.snackbar = snackbar; self.onBack = onBack; self.onNavigate = onNavigate
+        _removeOpen = State(initialValue: removeOpen)
+    }
+
     var body: some View {
         MemberPage(title: T.targetsTitle, model: model, snackbar: snackbar, onBack: onBack) { s in
             TargetsBanner(isSelf: s.isSelf, dependent: s.dependent, name: s.memberName)
@@ -107,6 +114,12 @@ struct TargetsEditView: View {
     let model: TargetsModel
     let onBack: () -> Void
     @State private var form: TargetsForm?
+    private let percentFirst: Bool
+
+    /// `percent`: the form starts in "Por percentual" (capture test of the roteiro).
+    init(model: TargetsModel, onBack: @escaping () -> Void, percent: Bool = false) {
+        self.model = model; self.onBack = onBack; percentFirst = percent
+    }
 
     var body: some View {
         let s = model.current
@@ -124,7 +137,13 @@ struct TargetsEditView: View {
             }
             .disabled(form.map { $0.percentMode && $0.sum != 100 } ?? true)
         }
-        .onChange(of: model.current?.data.targets, initial: true) { _, t in if form == nil, model.current != nil { form = TargetsForm(t) } }
+        .onChange(of: model.current?.data.targets, initial: true) { _, t in
+            if form == nil, model.current != nil {
+                var f = TargetsForm(t)
+                if percentFirst { f.switchMode(toPercent: true) }
+                form = f
+            }
+        }
         .onChange(of: model.saved) { _, saved in if saved { onBack() } }
     }
 

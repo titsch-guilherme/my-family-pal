@@ -135,7 +135,7 @@ public final class MenuWeekModel: MenuCommandModel {
     var current: State? { state.value }
     public var menu: WeeklyMenu? { current?.menu.value ?? nil }
 
-    private func update(_ change: (inout State) -> Void) {
+    func update(_ change: (inout State) -> Void) {
         guard var s = current else { return }
         change(&s)
         state = .ready(s)

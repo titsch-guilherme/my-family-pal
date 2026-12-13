@@ -62,7 +62,8 @@ struct RecipesPage<Content: View, Dock: View>: View {
                 if let fab { MfpFab(fab.label, action: fab.action).padding(MfpSpace.s4) }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                dock()
+                // A real (zero-height) view even without a dock, so the snackbar has a place at the bottom.
+                VStack(spacing: 0) { dock() }
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .top) {
                         if let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }

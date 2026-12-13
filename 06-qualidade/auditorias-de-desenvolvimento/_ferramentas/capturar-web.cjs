@@ -103,7 +103,8 @@ async function localizar(page, alvo) {
 
 async function passo(page, p, base) {
   if (p.clicar) return (await localizar(page, p.clicar)).click();
-  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).first().fill(p.preencher.valor);
+  // Campo de busca (`type="search"`) tem o papel searchbox.
+  if (p.preencher) return page.getByRole('textbox', { name: p.preencher.campo, exact: true }).or(page.getByRole('searchbox', { name: p.preencher.campo, exact: true })).first().fill(p.preencher.valor);
   if (p.marcar) {
     const cb = page.getByRole('checkbox', { name: p.marcar }).or(page.getByRole('switch', { name: p.marcar })).first();
     return cb.check({ force: true }).catch(() => page.getByText(p.marcar, { exact: true }).first().click());

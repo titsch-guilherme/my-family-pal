@@ -4,6 +4,7 @@
 import { calorieSplit, round2, scaleMacros, servingToPer100, type FoodDetail, type FoodState, type FoodSummary, type FoodsContext, type Macros, type Measure } from '../../domain/food.ts';
 import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
 import { createFakeDiaryState, fakeDiaryMethods, type FakeDiaryState } from './fake-diary.ts';
+import { ABOVE_TARGET_ENTRIES } from './fake-diary-data.ts';
 import { DIARY_FOODS } from './fake-diary-foods.ts';
 import { BASE_FOODS, FAMILY_FOODS } from './fake-foods-data.ts';
 
@@ -51,7 +52,8 @@ export const FAKE_MEMBERS = [
   { memberId: 'lia', displayName: 'Lia', kind: 'dependent' },
 ] as const;
 
-export type FakePersona = 'adult' | 'dependent' | 'emptyFamily';
+/** `aboveTarget`: Marina past her target today (prototype Diario, state `acima`); `noTarget`: Guilherme without a target (MetaNutricional, `sem`). */
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily' | 'aboveTarget' | 'noTarget';
 
 export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsState {
   return {
@@ -65,10 +67,17 @@ export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsS
     base: structuredClone(BASE_FOODS),
     family: persona === 'emptyFamily' ? [] : structuredClone(FAMILY_FOODS),
     extra: structuredClone(DIARY_FOODS),
-    diary: createFakeDiaryState(),
+    diary: diaryFor(persona),
     recipesUsing: { 'alimento-pao-de-queijo-da-vo': ['Café colonial de domingo'] },
     nextId: 1,
   };
+}
+
+function diaryFor(persona: FakePersona): FakeDiaryState {
+  const diary = createFakeDiaryState();
+  if (persona === 'aboveTarget') diary.entries.push(...structuredClone(ABOVE_TARGET_ENTRIES));
+  if (persona === 'noTarget') diary.targets['guilherme'] = { targets: null, history: [] };
+  return diary;
 }
 
 const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();

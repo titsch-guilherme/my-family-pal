@@ -20,6 +20,22 @@ struct DiaryDayView: View {
     @State private var copyTo: Meal?
     @State private var pickDate = false
 
+    /// A sheet of the day, open from the start (the capture tests of the roteiro show each one).
+    enum Sheet { case add, more, item(DiaryEntry), edit(DiaryEntry), copy(Meal) }
+
+    init(model: DiaryModel, sectionNav: AnyView?, snackbar: MfpSnackbarCenter, navigator: (any Navigator)?,
+         onNavigate: @escaping (FoodsScreen) -> Void, sheet: Sheet? = nil) {
+        self.model = model; self.sectionNav = sectionNav; self.snackbar = snackbar; self.navigator = navigator; self.onNavigate = onNavigate
+        switch sheet {
+        case .add: _addOpen = State(initialValue: true)
+        case .more: _moreOpen = State(initialValue: true)
+        case .item(let e): _itemOpen = State(initialValue: e)
+        case .edit(let e): _editing = State(initialValue: e)
+        case .copy(let m): _copyTo = State(initialValue: m)
+        case nil: break
+        }
+    }
+
     var body: some View {
         let day = model.day
         FoodsPage(title: T.navDiary, large: true, onMore: day == nil ? nil : { moreOpen = true }, sectionNav: sectionNav,

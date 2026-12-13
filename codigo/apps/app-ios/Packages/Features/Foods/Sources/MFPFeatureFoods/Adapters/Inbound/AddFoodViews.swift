@@ -16,6 +16,25 @@ struct AddFoodView: View {
     @State private var createOpen = false
     @State private var quickOpen = false
     @State private var discardOpen = false
+    private let confirmFirst: Bool
+
+    /// What is open from the start (the capture tests of the roteiro show each one); `confirm`: the restriction
+    /// confirmation of "Quanto?".
+    enum Sheet { case detail(Chosen, confirm: Bool), create, quick, discard }
+
+    init(model: AddFoodModel, snackbar: MfpSnackbarCenter, navigator: (any Navigator)?, onBack: @escaping () -> Void,
+         onNavigate: @escaping (FoodsScreen) -> Void, sheet: Sheet? = nil) {
+        self.model = model; self.snackbar = snackbar; self.navigator = navigator; self.onBack = onBack; self.onNavigate = onNavigate
+        var confirm = false
+        switch sheet {
+        case .detail(let c, let first): _detail = State(initialValue: c); confirm = first
+        case .create: _createOpen = State(initialValue: true)
+        case .quick: _quickOpen = State(initialValue: true)
+        case .discard: _discardOpen = State(initialValue: true)
+        case nil: break
+        }
+        confirmFirst = confirm
+    }
 
     var body: some View {
         let s = model.current
@@ -80,7 +99,7 @@ struct AddFoodView: View {
 
     @ViewBuilder private func sheets(_ s: AddFoodModel.State) -> some View {
         if let item = detail {
-            HowMuchSheet(model: model, s: s, item: s.current(item), close: { detail = nil; model.clearError() })
+            HowMuchSheet(model: model, s: s, item: s.current(item), confirm: confirmFirst, close: { detail = nil; model.clearError() })
         } else if createOpen {
             MfpContainedSheet(T.addFoodCreateWhat, closeLabel: T.commonClose, onDismiss: { createOpen = false }) {
                 VStack(spacing: 4) {
@@ -253,9 +272,10 @@ private struct HowMuchSheet: View {
     @State private var confirm = false
     @State private var picking = false
 
-    init(model: AddFoodModel, s: AddFoodModel.State, item: Chosen, close: @escaping () -> Void) {
+    init(model: AddFoodModel, s: AddFoodModel.State, item: Chosen, confirm: Bool = false, close: @escaping () -> Void) {
         self.model = model; self.s = s; self.item = item; self.close = close
         _quantity = State(initialValue: Fmt.num(item.quantity, 2))
+        _confirm = State(initialValue: confirm)
     }
 
     var body: some View {

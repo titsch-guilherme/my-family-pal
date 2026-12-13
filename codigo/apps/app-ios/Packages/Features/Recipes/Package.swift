@@ -10,7 +10,11 @@ let package = Package(
         // Código simulado (ADR-0051): só o app MyFamilyPalMock e os testes ligam este produto.
         .library(name: "MFPFeatureRecipesFakes", targets: ["MFPFeatureRecipesFakes"]),
     ],
-    dependencies: [.package(path: "../../Core")],
+    dependencies: [
+        .package(path: "../../Core"),
+        // Só nos testes: capturas de tela nativas da auditoria de desenvolvimento (ADR-0044)
+        .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7"),
+    ],
     targets: [
         .target(
             name: "MFPFeatureRecipes",
@@ -33,7 +37,7 @@ let package = Package(
         ),
         .testTarget(
             name: "MFPFeatureRecipesTests",
-            dependencies: ["MFPFeatureRecipes", "MFPFeatureRecipesFakes", .product(name: "MFPTesting", package: "Core")]
+            dependencies: ["MFPFeatureRecipes", "MFPFeatureRecipesFakes", .product(name: "MFPTesting", package: "Core"), .product(name: "SnapshotTesting", package: "swift-snapshot-testing")]
         ),
     ],
     swiftLanguageModes: [.v6]

@@ -69,7 +69,9 @@ struct FoodsPage<Content: View, Dock: View>: View {
                 if let fab { MfpFab(fab.label, action: fab.action).padding(MfpSpace.s4) }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                dock()
+                // A real (zero-height) view even without a dock: with the bare EmptyView the ScrollView lost its height and
+                // the FAB and the snackbar, anchored to its bottom, went up to the top of the screen.
+                VStack(spacing: 0) { dock() }
                     .frame(maxWidth: .infinity)
                     .overlay(alignment: .top) {
                         if let snackbar { Color.clear.frame(height: 0).frame(maxWidth: .infinity).mfpSnackbar(snackbar) }

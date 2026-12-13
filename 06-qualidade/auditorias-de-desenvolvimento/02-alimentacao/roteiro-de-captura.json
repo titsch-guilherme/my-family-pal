@@ -25,7 +25,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary/add",
+    "rota": "diary/add?meal=breakfast",
     "tamanhos": [
      "compact",
      "medium",
@@ -55,7 +55,18 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary/add",
+    "rota": "diary/add?meal=breakfast",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "iogurte"
+      }
+     },
+     {
+      "pausa": 600
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -82,7 +93,12 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary/add",
+    "rota": "diary/add?meal=breakfast",
+    "passos": [
+     {
+      "clicar": "Favoritos"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -109,7 +125,18 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary/add",
+    "rota": "diary/add?meal=breakfast",
+    "passos": [
+     {
+      "clicar": "Escolher Iogurte natural integral"
+     },
+     {
+      "clicar": "Escolher Granola"
+     },
+     {
+      "clicar": "Escolhidos (2)"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -136,7 +163,18 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary/add",
+    "rota": "diary/add?meal=breakfast",
+    "passos": [
+     {
+      "clicar": "Escolher Iogurte natural integral"
+     },
+     {
+      "clicar": "Escolher Granola"
+     },
+     {
+      "clicar": "Voltar"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -164,7 +202,18 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary/add",
+    "rota": "diary/add?meal=breakfast",
+    "passos": [
+     {
+      "clicar": "Escolher Maçã"
+     },
+     {
+      "clicar": "Registrar 1"
+     },
+     {
+      "pausa": 800
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -193,7 +242,15 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary/add",
+    "rota": "diary/add?meal=breakfast",
+    "passos": [
+     {
+      "clicar": {
+       "texto": "Cadastrar",
+       "exato": true
+      }
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -221,7 +278,18 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary/add",
+    "rota": "diary/add?meal=breakfast",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "xyzw"
+      }
+     },
+     {
+      "pausa": 600
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -257,7 +325,24 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary/add",
+    "rota": "diary/add?meal=breakfast",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "iogurte"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": {
+       "texto": "Iogurte natural integral",
+       "exato": true
+      }
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -285,7 +370,24 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary/add",
+    "rota": "diary/add?meal=breakfast",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "suco"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": {
+       "texto": "Suco de laranja",
+       "exato": true
+      }
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -314,7 +416,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary/add",
+    "rota": "diary/add?meal=lunch&recipe=receita-frango-ao-curry-com-arroz",
     "tamanhos": [
      "compact",
      "medium",
@@ -343,7 +445,30 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary/add",
+    "rota": "diary/add?meal=breakfast",
+    "passos": [
+     {
+      "preencher": {
+       "campo": "Buscar alimento ou receita",
+       "valor": "iogurte"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": {
+       "texto": "Iogurte natural integral",
+       "exato": true
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Registrar",
+       "exato": true
+      }
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -388,19 +513,9 @@
    ],
    "descricao": "Digitar o código (web e sem câmera)",
    "plataformas": [
-    "web",
     "and",
     "ios"
    ],
-   "web": {
-    "rota": "foods/diary/add",
-    "tamanhos": [
-     "compact",
-     "medium",
-     "expanded",
-     "large"
-    ]
-   },
    "como_chegar": "AdicionarAlimento, estado `digitarCodigo` do protótipo: Digitar o código (web e sem câmera)"
   },
   {
@@ -417,19 +532,9 @@
    ],
    "descricao": "Código não encontrado",
    "plataformas": [
-    "web",
     "and",
     "ios"
    ],
-   "web": {
-    "rota": "foods/diary/add",
-    "tamanhos": [
-     "compact",
-     "medium",
-     "expanded",
-     "large"
-    ]
-   },
    "como_chegar": "AdicionarAlimento, estado `naoEncontrado` do protótipo: Código não encontrado"
   },
   {
@@ -450,7 +555,12 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary/add",
+    "rota": "diary/add?meal=breakfast",
+    "passos": [
+     {
+      "clicar": "Calorias rápidas"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -985,7 +1095,7 @@
     "ios"
    ],
    "web": {
-    "rota": "menu",
+    "rota": "menu?week=2026-12-14",
     "tamanhos": [
      "compact",
      "medium",
@@ -1018,7 +1128,30 @@
     "ios"
    ],
    "web": {
-    "rota": "menu",
+    "rota": "menu?week=2026-12-14",
+    "passos": [
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "clicar": {
+       "texto": "Gerar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Rascunho. Ajuste o que quiser"
+     },
+     {
+      "clicar": "Mais ações"
+     },
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "esperar": "Substituir o rascunho atual"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1045,7 +1178,21 @@
     "ios"
    ],
    "web": {
-    "rota": "menu",
+    "rota": "menu?week=2026-12-14",
+    "passos": [
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "clicar": {
+       "texto": "Gerar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Gerando o cardápio"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1072,7 +1219,21 @@
     "ios"
    ],
    "web": {
-    "rota": "menu",
+    "rota": "menu?week=2026-12-14",
+    "passos": [
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "clicar": {
+       "texto": "Gerar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Rascunho. Ajuste o que quiser"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1101,7 +1262,21 @@
     "ios"
    ],
    "web": {
-    "rota": "menu",
+    "rota": "menu?week=2026-12-14",
+    "passos": [
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "clicar": {
+       "texto": "Gerar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Rascunho. Ajuste o que quiser"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1128,7 +1303,30 @@
     "ios"
    ],
    "web": {
-    "rota": "menu",
+    "rota": "menu?week=2026-12-14",
+    "passos": [
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "clicar": {
+       "texto": "Gerar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Rascunho. Ajuste o que quiser"
+     },
+     {
+      "clicar": {
+       "texto": "Aprovar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "A família passa a ver este cardápio"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1155,7 +1353,40 @@
     "ios"
    ],
    "web": {
-    "rota": "menu",
+    "rota": "menu?week=2026-12-14",
+    "passos": [
+     {
+      "clicar": "Gerar cardápio"
+     },
+     {
+      "clicar": {
+       "texto": "Gerar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Rascunho. Ajuste o que quiser"
+     },
+     {
+      "clicar": {
+       "texto": "Aprovar",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "A família passa a ver este cardápio"
+     },
+     {
+      "clicar": {
+       "texto": "Aprovar",
+       "exato": true,
+       "ultimo": true
+      }
+     },
+     {
+      "esperar": "aprovado"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1185,7 +1416,7 @@
     "ios"
    ],
    "web": {
-    "rota": "menu",
+    "rota": "menu/meal?date=2026-12-08&meal=lunch",
     "tamanhos": [
      "compact",
      "medium",
@@ -1212,7 +1443,12 @@
     "ios"
    ],
    "web": {
-    "rota": "menu",
+    "rota": "menu/meal?date=2026-12-08&meal=lunch",
+    "passos": [
+     {
+      "clicar": "Repetir em outros dias"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1239,7 +1475,12 @@
     "ios"
    ],
    "web": {
-    "rota": "menu",
+    "rota": "menu?week=2026-12-14",
+    "passos": [
+     {
+      "clicar": "Repetir uma semana"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1266,7 +1507,7 @@
     "ios"
    ],
    "web": {
-    "rota": "menu",
+    "rota": "menu?week=2026-11-30",
     "tamanhos": [
      "compact",
      "medium",
@@ -1293,7 +1534,7 @@
     "ios"
    ],
    "web": {
-    "rota": "menu",
+    "rota": "menu/today",
     "tamanhos": [
      "compact",
      "medium",
@@ -1329,7 +1570,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary",
     "tamanhos": [
      "compact",
      "medium",
@@ -1357,7 +1598,15 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": {
+       "texto": "Adicionar",
+       "exato": true
+      }
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1385,7 +1634,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary/meal/breakfast",
     "tamanhos": [
      "compact",
      "medium",
@@ -1412,7 +1661,12 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": "Requeijão, 1 colher de sopa"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1440,7 +1694,15 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": "Requeijão, 1 colher de sopa"
+     },
+     {
+      "clicar": "Alterar quantidade, medida ou refeição"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1467,7 +1729,21 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": "Requeijão, 1 colher de sopa"
+     },
+     {
+      "clicar": {
+       "texto": "Remover",
+       "exato": true
+      }
+     },
+     {
+      "esperar": "Desfazer"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1494,7 +1770,15 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": "Comi o planejado"
+     },
+     {
+      "pausa": 800
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1522,7 +1806,12 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": "Copiar de outro dia"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1549,7 +1838,18 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": "Copiar de outro dia"
+     },
+     {
+      "clicar": "Ontem · Café da manhã"
+     },
+     {
+      "pausa": 800
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1576,7 +1876,15 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": "Dia anterior"
+     },
+     {
+      "pausa": 600
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1604,7 +1912,15 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": "Próximo dia"
+     },
+     {
+      "pausa": 600
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1633,7 +1949,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary?member=marina&persona=acima",
     "tamanhos": [
      "compact",
      "medium",
@@ -1661,7 +1977,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary/nutrients",
     "tamanhos": [
      "compact",
      "medium",
@@ -1689,7 +2005,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary?member=marina",
     "tamanhos": [
      "compact",
      "medium",
@@ -1725,7 +2041,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary?member=lia",
     "tamanhos": [
      "compact",
      "medium",
@@ -1751,7 +2067,15 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary",
+    "passos": [
+     {
+      "offline": true
+     },
+     {
+      "esperar": "Sem conexão"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1776,7 +2100,12 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/diary",
+    "rota": "diary",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1803,7 +2132,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/targets",
+    "rota": "diary/targets",
     "tamanhos": [
      "compact",
      "medium",
@@ -1831,7 +2160,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/targets",
+    "rota": "diary/targets?persona=sem-meta",
     "tamanhos": [
      "compact",
      "medium",
@@ -1860,7 +2189,12 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/targets",
+    "rota": "diary/targets/edit",
+    "passos": [
+     {
+      "clicar": "Gramas"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -1892,7 +2226,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/targets",
+    "rota": "diary/targets/edit",
     "tamanhos": [
      "compact",
      "medium",
@@ -1924,7 +2258,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/targets",
+    "rota": "diary/targets",
     "tamanhos": [
      "compact",
      "medium",
@@ -1951,7 +2285,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/targets",
+    "rota": "diary/targets",
     "tamanhos": [
      "compact",
      "medium",
@@ -1981,7 +2315,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/targets",
+    "rota": "diary/targets?member=lia",
     "tamanhos": [
      "compact",
      "medium",
@@ -2006,7 +2340,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/targets",
+    "rota": "diary/targets?member=marina",
     "tamanhos": [
      "compact",
      "medium",
@@ -2033,7 +2367,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/targets",
+    "rota": "diary/targets/history",
     "tamanhos": [
      "compact",
      "medium",
@@ -2060,7 +2394,12 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/targets",
+    "rota": "diary/targets",
+    "passos": [
+     {
+      "clicar": "Remover a meta"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -2117,7 +2456,7 @@
     "ios"
    ],
    "web": {
-    "rota": "recipes",
+    "rota": "recipes?persona=vazio",
     "tamanhos": [
      "compact",
      "medium",
@@ -2147,7 +2486,7 @@
     "ios"
    ],
    "web": {
-    "rota": "recipes",
+    "rota": "recipes/receita-frango-ao-curry-com-arroz",
     "tamanhos": [
      "compact",
      "medium",
@@ -2173,7 +2512,12 @@
     "ios"
    ],
    "web": {
-    "rota": "recipes",
+    "rota": "recipes/receita-frango-ao-curry-com-arroz",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -2201,7 +2545,7 @@
     "ios"
    ],
    "web": {
-    "rota": "recipes",
+    "rota": "recipes/new",
     "tamanhos": [
      "compact",
      "medium",
@@ -2228,7 +2572,27 @@
     "ios"
    ],
    "web": {
-    "rota": "recipes",
+    "rota": "recipes/new",
+    "passos": [
+     {
+      "clicar": "Adicionar ingrediente"
+     },
+     {
+      "preencher": {
+       "campo": "Buscar alimento",
+       "valor": "coco"
+      }
+     },
+     {
+      "pausa": 600
+     },
+     {
+      "clicar": {
+       "texto": "Leite de coco",
+       "exato": true
+      }
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -2255,7 +2619,7 @@
     "ios"
    ],
    "web": {
-    "rota": "recipes",
+    "rota": "recipes/receita-frango-ao-curry-com-arroz/edit",
     "tamanhos": [
      "compact",
      "medium",
@@ -2282,7 +2646,18 @@
     "ios"
    ],
    "web": {
-    "rota": "recipes",
+    "rota": "recipes/receita-frango-ao-curry-com-arroz",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     },
+     {
+      "clicar": {
+       "texto": "Excluir",
+       "exato": true
+      }
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -2309,7 +2684,28 @@
     "ios"
    ],
    "web": {
-    "rota": "recipes",
+    "rota": "recipes/receita-frango-ao-curry-com-arroz",
+    "passos": [
+     {
+      "clicar": "Mais ações"
+     },
+     {
+      "clicar": {
+       "texto": "Excluir",
+       "exato": true
+      }
+     },
+     {
+      "clicar": {
+       "texto": "Excluir",
+       "exato": true,
+       "ultimo": true
+      }
+     },
+     {
+      "pausa": 800
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -2337,7 +2733,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/restrictions",
+    "rota": "diary/restrictions",
     "tamanhos": [
      "compact",
      "medium",
@@ -2365,7 +2761,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/restrictions",
+    "rota": "diary/restrictions/diet",
     "tamanhos": [
      "compact",
      "medium",
@@ -2392,7 +2788,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/restrictions",
+    "rota": "diary/restrictions/allergies",
     "tamanhos": [
      "compact",
      "medium",
@@ -2421,7 +2817,15 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/restrictions",
+    "rota": "diary/restrictions/diet",
+    "passos": [
+     {
+      "clicar": "Salvar"
+     },
+     {
+      "pausa": 800
+     }
+    ],
     "tamanhos": [
      "compact",
      "medium",
@@ -2449,7 +2853,7 @@
     "ios"
    ],
    "web": {
-    "rota": "foods/restrictions",
+    "rota": "diary/restrictions?member=lia",
     "tamanhos": [
      "compact",
      "medium",

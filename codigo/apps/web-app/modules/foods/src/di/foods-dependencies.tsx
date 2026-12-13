@@ -16,13 +16,13 @@ export const FAKE_NOW = () => new Date(2026, 11, 12, 16, 10);
 let fake: FoodsGateway | undefined;
 const PERSONA_KEY = 'mfp.dev-fake.foods-persona';
 
-/** `?persona=dependente` or `?persona=vazio` picks the fake data for the tab (sessionStorage), as in the family module. */
+/** `?persona=dependente`, `vazio`, `acima` or `sem-meta` picks the fake data for the tab (sessionStorage), as in the family module. */
 function devPersona(): FakePersona {
   try {
     const asked = new URLSearchParams(globalThis.location?.search ?? '').get('persona');
     if (asked) sessionStorage.setItem(PERSONA_KEY, asked);
     const saved = sessionStorage.getItem(PERSONA_KEY);
-    return saved === 'dependente' ? 'dependent' : saved === 'vazio' ? 'emptyFamily' : 'adult';
+    return saved === 'dependente' ? 'dependent' : saved === 'vazio' ? 'emptyFamily' : saved === 'acima' ? 'aboveTarget' : saved === 'sem-meta' ? 'noTarget' : 'adult';
   } catch {
     return 'adult';
   }

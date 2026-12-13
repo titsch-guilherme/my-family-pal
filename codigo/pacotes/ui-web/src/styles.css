@@ -26,6 +26,9 @@ body,
 }
 .mfp-pane { display: flex; flex-direction: column; height: 100%; min-height: 0; min-width: 0; }
 .mfp-pane > .mfp-top-bar, .mfp-pane > .mfp-action-dock { flex: none; }
+/* Tabs scroll sideways (overflow-x), so in the scrolling column of the body they would shrink to the border line: keep
+   their height. */
+.mfp-tabs { flex: none; }
 .mfp-list-detail { height: 100%; min-height: 0; }
 .mfp-list-detail__list, .mfp-list-detail__detail { height: 100%; min-height: 0; min-width: 0; }
 /* Family list-detail from expanded (FamiliaAdaptativa): one TopBar over both panes; list and profile share one
