@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/commands/DeleteConversation.v1.json",
+  "title": "DeleteConversation",
+  "description": "Apaga uma conversa do usuário do chat. Não desfaz ações nem apaga o registro de ações (RN-IA-CONVERSA-010).",
+  "x-contract": {
+    "id": "CMD-DeleteConversation",
+    "service": "agent",
+    "route": "POST /agent/v1/commands/DeleteConversation",
+    "authorization": "self",
+    "requirements": [
+      "RF-IA-CONVERSA-009"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "conversationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "conversationId"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "ok": {
+        "const": true
+      }
+    },
+    "required": [
+      "ok"
+    ]
+  }
+}

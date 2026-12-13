@@ -83,6 +83,12 @@ Achadas em 2026-12-12 no pré-voo e na leitura da revisão do módulo com refer�
 | DIV-081 | texto | 20 frases entre aspas nos cenários dos RFs do 02 (ex.: "Nenhum alimento encontrado", "Produto não encontrado", "Replicar cardápio", "Sem restrição de dieta", "Nutrientes do dia") | Telas aprovadas e catálogo: outra redação para o mesmo ponto ("Nada encontrado para “{text}”", "Não encontramos o código {code}", "Repetir uma semana", "Sem dieta específica", "Nutrientes de hoje") | 2026-12-13, `pronto` | corrigida | DEC-060 (vale a redação da tela) | 16 frases ajustadas nos cenários de 14 RFs; "Marque ao menos uma refeição" entrou no catálogo; a tela MetaNutricional ganhou "Ajustar" na meta sugerida e o Diario a marca "Planejado" no dia futuro, que os RFs pedem e as telas não tinham (DEC-003). Reaprovado na rodada `2026-12-12-r07` do 02 (2026-12-13). "Prot. 98%" ficou na DIV-082 |
 | DIV-082 | cenário sem estado | `RF-ALI-CARDAPIO-003` e `RN-ALI-CARDAPIO-005`: cobertura **por macro** ("Prot. 98%"), atendido entre 90% e 110% | Tela Cardapio: uma cobertura só por membro ("97% da meta") | 2026-12-13, `pronto` | corrigida | sem decisão (mecânico: DEC-003, vale o RF aprovado; seguido com o responsável ausente, DEC-061) | A tela ganhou a linha "Prot. · Carb. · Gord." abaixo de cada membro, com os valores calculados dos dados de exemplo; 3 chaves no catálogo; `recarimbar` |
 
+## Módulo 04 — assistente
+
+| ID | Tipo | Ponta A | Ponta B | Achada em | Estado | Decisão | Correção |
+|---|---|---|---|---|---|---|---|
+| DIV-088 | tela desatualizada | `RF-IA-LIMITES-013`: a linha escrita pela ferramenta mudou de "Avaliação do assistente: C04, C08" para "Comportamento do modelo, observado em uso: C04, C08" (ADR-0053 reescrito a pedido do responsável na r01); história e cenários iguais | Tela AcoesDoAssistente, aprovada na r01 com a versão anterior do RF | 2026-12-13, `pronto` | corrigida | sem decisão (mecânico: DEC-003, vale o RF aprovado; o RF foi aprovado na r02 já com a linha nova) | Nada muda na tela; `recarimbar` da tela para a versão aprovada do RF |
+
 ## Módulos 01 e 03 — regras decididas na revisão do 02
 
 Achadas e decididas na revisão do módulo 02, que já as aplica. O que falta é o texto das regras nos módulos 01 e 03, com reaprovação e revalidação do código entregue (`DEC-059`); por isso não seguram o código do 02 (`DEC-061`) e ficam aqui até a thread própria.

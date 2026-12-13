@@ -1,0 +1,86 @@
+{
+  "modulo": "04-assistente-ia",
+  "sha": "7909f4cf",
+  "data": "2026-12-13T10:35:02",
+  "pronto": true,
+  "bloqueios": 0,
+  "secoes": [
+    {
+      "chave": "requisitos",
+      "titulo": "Requisitos aprovados e sem mudança depois",
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": "50 de 50 RFs prontos"
+    },
+    {
+      "chave": "prototipo",
+      "titulo": "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)",
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": "408 renderizações em 3 telas"
+    },
+    {
+      "chave": "textos",
+      "titulo": "Catálogo de textos completo",
+      "bloqueios": [],
+      "avisos": [
+        "RF-IA-TREINO-005: \"Pular exercício\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)",
+        "RF-IA-TREINO-006: \"Exercício pulado\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)",
+        "RF-IA-CONVERSA-011: \"Salvando…\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)",
+        "RF-IA-CONVERSA-014: \"Tirar foto\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)",
+        "RF-IA-CONVERSA-014: \"Escolher da galeria\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)",
+        "RF-IA-CONVERSA-014: \"Ler código de barras\" não aparece em nenhum protótipo do módulo (telas do RF: Assistente)"
+      ],
+      "resumo": ""
+    },
+    {
+      "chave": "matriz",
+      "titulo": "Matriz cenário → estado → item do roteiro",
+      "bloqueios": [],
+      "avisos": [
+        "RF-IA-TREINO-003: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-IA-TREINO-004: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-IA-TREINO-005: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-IA-TREINO-006: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-IA-TREINO-007: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento",
+        "RF-IA-TREINO-008: cita regras ou requisitos de SAU (telas: Assistente); se a tela só fecha com esse módulo, registre um adiamento"
+      ],
+      "resumo": "205 de 205 cenários ligados a um estado (29 deles são comportamento do modelo, observado em uso por telemetria)"
+    },
+    {
+      "chave": "dados",
+      "titulo": "Dados de exemplo do módulo, válidos contra o contrato",
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": "4 de 4 consultas com resposta de exemplo"
+    },
+    {
+      "chave": "specs",
+      "titulo": "Specs geradas e verificadas",
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": ""
+    },
+    {
+      "chave": "config",
+      "titulo": "Configuração da auditoria fechada (suítes, roteiro, o que é nativo)",
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": ""
+    },
+    {
+      "chave": "divergencias",
+      "titulo": "Nenhuma divergência aberta",
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": ""
+    },
+    {
+      "chave": "avaliacao",
+      "titulo": "Observação do assistente coerente (sinais de telemetria)",
+      "bloqueios": [],
+      "avisos": [],
+      "resumo": "16 sinais; 149 cenários do módulo observados em uso"
+    }
+  ]
+}

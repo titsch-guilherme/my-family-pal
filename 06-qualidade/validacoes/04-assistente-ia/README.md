@@ -3,14 +3,33 @@ id: VAL-MOD-IA
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia, 06-qualidade/validacoes/README.md]
 afeta: [06-qualidade/rastreabilidade/README.md]
-atualizado: 2026-12-10
+atualizado: 2026-12-13
 ---
 
 # Validações — 04-assistente-ia
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 0 de 29 RFs; a revalidar: 0.
+Registros: 0 de 50 RFs; a revalidar: 0.
+
+### `acompanhamento-de-treino`
+
+| RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
+|---|---|---|---|---|---|
+| RF-IA-TREINO-001 | Entrar e sair do modo treino | não iniciado | — | — | — |
+| RF-IA-TREINO-002 | Painel do treino em andamento | não iniciado | — | — | — |
+| RF-IA-TREINO-003 | Registrar a série por toque, por fala ou por texto | não iniciado | — | — | — |
+| RF-IA-TREINO-004 | Descanso entre séries | não iniciado | — | — | — |
+| RF-IA-TREINO-005 | Tirar dúvida do exercício | não iniciado | — | — | — |
+| RF-IA-TREINO-006 | Andamento do treino e troca de exercício | não iniciado | — | — | — |
+| RF-IA-TREINO-007 | Concluir ou descartar o treino | não iniciado | — | — | — |
+| RF-IA-TREINO-008 | Modo treino sem conexão e retomada | não iniciado | — | — | — |
+
+### `cardapio-por-pedido`
+
+| RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
+|---|---|---|---|---|---|
+| RF-IA-CARDAPIO-001 | Gerar o cardápio da semana com pedidos | não iniciado | — | — | — |
 
 ### `catalogo-de-ferramentas`
 
@@ -39,6 +58,9 @@ Registros: 0 de 29 RFs; a revalidar: 0.
 | RF-IA-LIMITES-010 | Permissões atuais a cada pedido | não iniciado | — | — | — |
 | RF-IA-LIMITES-011 | Pedidos em lote | não iniciado | — | — | — |
 | RF-IA-LIMITES-012 | Não revelar o que o usuário não pode ver | não iniciado | — | — | — |
+| RF-IA-LIMITES-013 | Tela "Ações do assistente" | não iniciado | — | — | — |
+| RF-IA-LIMITES-014 | Limites em temas de saúde | não iniciado | — | — | — |
+| RF-IA-LIMITES-015 | Limite de tentativas por pedido | não iniciado | — | — | — |
 
 ### `conversacao`
 
@@ -52,11 +74,30 @@ Registros: 0 de 29 RFs; a revalidar: 0.
 | RF-IA-CONVERSA-006 | Sugestões iniciais conforme permissões | não iniciado | — | — | — |
 | RF-IA-CONVERSA-007 | Pedido fora do que o app faz ou não permitido | não iniciado | — | — | — |
 | RF-IA-CONVERSA-008 | Falha ao executar | não iniciado | — | — | — |
-| RF-IA-CONVERSA-009 | Histórico da conversa | não iniciado | — | — | — |
+| RF-IA-CONVERSA-009 | Histórico de conversas | não iniciado | — | — | — |
 | RF-IA-CONVERSA-010 | Ações que dependem do dispositivo | não iniciado | — | — | — |
+| RF-IA-CONVERSA-011 | Resposta em tempo real, com opção de parar | não iniciado | — | — | — |
+| RF-IA-CONVERSA-012 | Limite de uso atingido e assistente indisponível | não iniciado | — | — | — |
+| RF-IA-CONVERSA-013 | Sem conexão | não iniciado | — | — | — |
+| RF-IA-CONVERSA-014 | Foto na conversa | não iniciado | — | — | — |
+| RF-IA-CONVERSA-015 | Ditado por voz | não iniciado | — | — | — |
+| RF-IA-CONVERSA-016 | Cartões de visualização | não iniciado | — | — | — |
+| RF-IA-CONVERSA-017 | Avaliar a resposta | não iniciado | — | — | — |
 
 ### `planos-de-treino`
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
 | RF-IA-PLANOS-001 | Sugerir e montar um plano de treino | não iniciado | — | — | — |
+
+### `receita-por-foto-ou-texto`
+
+| RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
+|---|---|---|---|---|---|
+| RF-IA-RECEITA-001 | Criar uma receita a partir de foto ou de texto | não iniciado | — | — | — |
+
+### `registro-alimentar`
+
+| RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
+|---|---|---|---|---|---|
+| RF-IA-REGISTRO-001 | Registrar uma refeição a partir de uma descrição livre | não iniciado | — | — | — |

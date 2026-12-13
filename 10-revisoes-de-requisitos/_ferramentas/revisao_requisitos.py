@@ -593,7 +593,7 @@ def coletar(mod: str) -> dict:
                     if len(c) > 1 and c[0].lower().startswith("requisitos"):
                         req = c[1]
                     if len(c) > 1 and c[0].lower().startswith("estados"):
-                        estados = re.findall(r"`(\w+)`", c[1])
+                        estados = re.findall(r"`([\w-]+)`", c[1])
                     if len(c) > 1 and c[0].lower().startswith("tamanhos de tela"):
                         tamanhos = [z for z in TAMANHOS if re.search(rf"`{z}`", c[1])]
             protos = sorted(glob.glob(os.path.join(R, p, "*.dc.html")))
