@@ -177,7 +177,7 @@ Decisão do responsável (PQ-147, PQ-001): **multi-idioma desde o início** e **
 
 1. Como e quando registrar o consentimento do responsável para dados de dependentes e o consentimento para dados de saúde (texto, versão, revogação)?
 2. Prazos de retenção acima são aceitáveis do ponto de vista jurídico/LGPD? Há obrigação de guarda mínima de algum dado?
-3. O backoffice pode ver conversas do assistente para monitoramento (`01-requisitos-funcionais/05-backoffice/capacidades/monitoramento-do-assistente`)? Se sim, com que anonimização?
+3. O backoffice pode ver conversas do assistente para monitoramento? Se sim, com que anonimização? (O monitoramento do assistente saiu da v1 do backoffice em 2026-12-13 e virou `BL-BKO-01` em `01-requisitos-funcionais/05-backoffice`.)
 4. ~~Residência de dados~~ — **respondida:** região primária `us-east-1` (PQ-067, ADR-0002); dados ficam nos EUA, e para usuários brasileiros há transferência internacional (LGPD art. 33; validação jurídica adiada, PQ-050). Inferência do LLM na região primária (PQ-053).
 5. Quando um membro sai da família (sem excluir a conta), seus dados de saúde vão com ele, ficam com a família ou são apagados? (Na exclusão de conta, são apagados — PQ-030.)
 6. As preferências de idioma e unidade ficam por usuário no servidor (proposta acima) ou só no dispositivo?

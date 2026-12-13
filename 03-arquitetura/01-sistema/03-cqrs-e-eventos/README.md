@@ -84,7 +84,7 @@ Rotas usadas só pelo `web-admin-app` seguem o **mesmo formato** dos contratos p
 
 - `GET https://admin.<domínio>/api/<servico>/v<major>/queries/Admin<Nome>` e `POST .../commands/Admin<Nome>`;
 - o prefixo `Admin` no nome evita colisão com contratos públicos e deixa explícito, no catálogo e nos logs, que a operação é de backoffice (ex.: `QRY-AdminSearchFamilies`);
-- o serviço reautoriza sempre (`actor.type = admin`, papel do operador); ações sobre dados de famílias exigem motivo e são auditadas (`RN-BKO-*`);
+- o serviço reautoriza sempre (`actor.type = operator`, papel do operador, canal web/api/mcp; [ADR-0061](../02-decisoes-adr/0061-api-de-gestao-contrato-unico-espelho-administrativo-e-lotes.md)); ações sobre dados de famílias exigem motivo e são auditadas (`RN-BKO-*`);
 - no serviço, essas rotas são funções e `main/` próprios (`admin-*`), nunca expostas na API pública ([`02-por-componente/servicos-cqrs`](../../02-por-componente/servicos-cqrs/README.md)).
 
 Convenção proposta na fundação do `web-admin-app` (iteração 06); os contratos administrativos ainda não estão no catálogo nem em `codigo/contratos` (pendente: API do backoffice).
