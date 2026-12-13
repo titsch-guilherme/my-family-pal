@@ -13,6 +13,9 @@ on:
       - codigo/pacotes/service-kit/**
       - codigo/contratos/**
       - codigo/pnpm-lock.yaml
+      - .github/workflows/deploy-dev.yml
+      - .github/workflows/_cdk-deploy.yml
+      - .github/actions/infra-setup/**
   workflow_dispatch:
 
 permissions:
@@ -25,7 +28,9 @@ concurrency:
 jobs:
   synth:
     name: synth
-    if: vars.MFP_CI_AWS_READY == 'true'
+    # Only main: a manual run from another branch would deploy unreviewed code to dev and leave a prod assembly that
+    # deploy-prod would accept.
+    if: vars.MFP_CI_AWS_READY == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

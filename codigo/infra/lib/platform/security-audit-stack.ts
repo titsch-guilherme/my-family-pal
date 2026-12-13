@@ -62,6 +62,10 @@ export class SecurityAuditStack extends Stack {
         principals: [new iam.ServicePrincipal('events.amazonaws.com')],
         actions: ['kms:GenerateDataKey*', 'kms:Decrypt'],
         resources: ['*'],
+        // Only for the alert topic of this account (SNS always sends this encryption context): no confused deputy.
+        conditions: {
+          StringEquals: { 'kms:EncryptionContext:aws:sns:topicArn': `arn:${this.partition}:sns:${this.region}:${this.account}:mfp-security-alerts` },
+        },
       }),
     );
 
