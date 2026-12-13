@@ -4,8 +4,11 @@ import getMemberMacroTargets from '@mfp/contracts/nutrition/queries/GetMemberMac
 import listRecentAndFavoriteItems from '@mfp/contracts/nutrition/queries/ListRecentAndFavoriteItems.v1.json' with { type: 'json' };
 import getFood from '@mfp/contracts/nutrition/queries/GetFood.v1.json' with { type: 'json' };
 import lookupFoodByBarcode from '@mfp/contracts/nutrition/queries/LookupFoodByBarcode.v1.json' with { type: 'json' };
+import getRecipe from '@mfp/contracts/nutrition/queries/GetRecipe.v1.json' with { type: 'json' };
+import searchRecipes from '@mfp/contracts/nutrition/queries/SearchRecipes.v1.json' with { type: 'json' };
 import searchFoods from '@mfp/contracts/nutrition/queries/SearchFoods.v1.json' with { type: 'json' };
 import { registerQuery, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
+import type { Meal } from '../../../domain/recipe-view.ts';
 import type { QueryHandlers } from '../../../main/container.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 
@@ -63,5 +66,17 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     name: 'GetDietaryRestrictions',
     querySchema: params(getDietaryRestrictions),
     handler: ({ actor, query }) => handlers.getDietaryRestrictions({ actor, ...query }),
+  });
+  registerQuery<{ familyId: string; text?: string; meal?: Meal; cursor?: string }, unknown>(app, {
+    ...base,
+    name: 'SearchRecipes',
+    querySchema: params(searchRecipes),
+    handler: ({ actor, query }) => handlers.searchRecipes({ actor, ...query }),
+  });
+  registerQuery<{ familyId: string; recipeId: string }, unknown>(app, {
+    ...base,
+    name: 'GetRecipe',
+    querySchema: params(getRecipe),
+    handler: ({ actor, query }) => handlers.getRecipe({ actor, ...query }),
   });
 };

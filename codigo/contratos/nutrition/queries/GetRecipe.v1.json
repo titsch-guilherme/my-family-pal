@@ -95,6 +95,12 @@
                 "maxLength": 64,
                 "description": "Alimento: id do catálogo base ou ULID de um alimento da família."
               },
+              "measureId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Medida do alimento em que o ingrediente foi informado (id de uma medida do alimento ou universal, como `gram` ou `tablespoon`); o formulário de edição a mantém (DEC-089)."
+              },
               "name": {
                 "type": "string",
                 "minLength": 1,

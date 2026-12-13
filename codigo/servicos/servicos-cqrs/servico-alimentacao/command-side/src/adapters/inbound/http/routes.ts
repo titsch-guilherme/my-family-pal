@@ -11,6 +11,9 @@ import AddFoodToFamilyCatalog from '@mfp/contracts/nutrition/commands/AddFoodToF
 import CreateFood from '@mfp/contracts/nutrition/commands/CreateFood.v1.json' with { type: 'json' };
 import DeleteFood from '@mfp/contracts/nutrition/commands/DeleteFood.v1.json' with { type: 'json' };
 import SetFoodAllergens from '@mfp/contracts/nutrition/commands/SetFoodAllergens.v1.json' with { type: 'json' };
+import CreateRecipe from '@mfp/contracts/nutrition/commands/CreateRecipe.v1.json' with { type: 'json' };
+import DeleteRecipe from '@mfp/contracts/nutrition/commands/DeleteRecipe.v1.json' with { type: 'json' };
+import UpdateRecipe from '@mfp/contracts/nutrition/commands/UpdateRecipe.v1.json' with { type: 'json' };
 import UpdateFood from '@mfp/contracts/nutrition/commands/UpdateFood.v1.json' with { type: 'json' };
 import { registerCommand, type CommandContext, type CommandOutput, type ServiceApp } from '@mfp/service-kit';
 import type {
@@ -24,11 +27,12 @@ import type {
 } from '../../../application/food-commands.ts';
 import type { CopyDiaryMealBody, DiaryCommands, EntryRef, LogFoodBody, SetFavoriteItemBody, UpdateDiaryEntryBody } from '../../../application/diary-commands.ts';
 import type { MemberCommands, MemberRef, SetDietaryRestrictionsBody, SetMemberMacroTargetsBody } from '../../../application/member-commands.ts';
+import type { CreateRecipeBody, RecipeCommands, RecipeRef, UpdateRecipeBody } from '../../../application/recipe-commands.ts';
 import type { CommandEnvelope } from '../../../application/run.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 import { routeSchema } from './contract-schema.ts';
 
-export type CommandHandlers = FoodCommands & DiaryCommands & MemberCommands;
+export type CommandHandlers = FoodCommands & DiaryCommands & MemberCommands & RecipeCommands;
 
 const envelope = ({ actor, ctx, idempotency }: CommandContext<unknown>): CommandEnvelope => ({
   actor,
@@ -61,5 +65,8 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
   command<SetFavoriteItemBody>('SetFavoriteItem', SetFavoriteItem, handlers.setFavoriteItem);
   command<SetMemberMacroTargetsBody>('SetMemberMacroTargets', SetMemberMacroTargets, handlers.setMemberMacroTargets);
   command<MemberRef>('DeleteMemberMacroTargets', DeleteMemberMacroTargets, handlers.deleteMemberMacroTargets);
+  command<CreateRecipeBody>('CreateRecipe', CreateRecipe, handlers.createRecipe);
+  command<UpdateRecipeBody>('UpdateRecipe', UpdateRecipe, handlers.updateRecipe);
+  command<RecipeRef>('DeleteRecipe', DeleteRecipe, handlers.deleteRecipe);
   command<SetDietaryRestrictionsBody>('SetDietaryRestrictions', SetDietaryRestrictions, handlers.setDietaryRestrictions);
 };

@@ -88,3 +88,19 @@ describe('projector: family directory from the identity events (DEC-070 item 5)'
     expect(await views.getDirectory(FAMILY)).toBeUndefined();
   });
 });
+
+describe('projector: recipes mirror the write table', () => {
+  it('copies on RecipeCreated/Updated and removes on RecipeDeleted', async () => {
+    const { views, source, project } = setup();
+    const data = { recipeId: 'R1', name: 'Feijoada' };
+    source.putRecord({ familyId: FAMILY, kind: 'recipe', id: 'R1', version: 1, data });
+    expect(await project(event('mfp.nutrition.RecipeCreated.v1', { recipeId: 'R1' }))).toBe('applied');
+    expect(await views.getRecord(FAMILY, 'recipe', 'R1')).toEqual(data);
+    source.putRecord({ familyId: FAMILY, kind: 'recipe', id: 'R1', version: 2, data: { ...data, name: 'Feijoada leve' } });
+    await project(event('mfp.nutrition.RecipeUpdated.v1', { recipeId: 'R1' }));
+    expect(await views.getRecord(FAMILY, 'recipe', 'R1')).toMatchObject({ name: 'Feijoada leve' });
+    source.removeRecord(FAMILY, 'recipe', 'R1');
+    await project(event('mfp.nutrition.RecipeDeleted.v1', { recipeId: 'R1' }));
+    expect(await views.getRecord(FAMILY, 'recipe', 'R1')).toBeUndefined();
+  });
+});

@@ -2,7 +2,7 @@
 // -DeleteFood, -AddFoodToFamilyCatalog, -AddFoodMeasure, -SetFoodAllergens).
 
 import type { CommandOutput } from '@mfp/service-kit';
-import { ConflictError, NotFoundError } from '@mfp/service-kit/errors';
+import { DomainError, NotFoundError, ConflictError } from '@mfp/service-kit/errors';
 import { event } from '../domain/events.ts';
 import {
   addMeasure,
@@ -18,6 +18,8 @@ import {
   type MeasureInput,
 } from '../domain/food.ts';
 import type { BaseCatalog, StoredRecord } from '../ports/write-store.ts';
+import { usesFood } from '../domain/recipe.ts';
+import { listRecipes, recipesAfterFoodChange } from './recipe-commands.ts';
 import { adultMember, run, type CommandEnvelope, type RunDeps } from './run.ts';
 
 export interface FoodDeps extends RunDeps {
@@ -122,6 +124,11 @@ const changed = (deps: FoodDeps, food: FamilyFood, type: 'FoodUpdated' | 'FoodCr
 
 export function foodCommands(deps: FoodDeps) {
   const nextId = () => deps.ids.next();
+  /** The food and the recipes that use it, recomputed in the same transaction (RN-ALI-RECEITA-005). */
+  const updatedPlan = async (food: FamilyFood, expectedVersion: number) => {
+    const recipes = await recipesAfterFoodChange(deps, food);
+    return { puts: [put(food, expectedVersion), ...recipes.puts], events: [changed(deps, food, 'FoodUpdated'), ...recipes.events], aggregateId: food.foodId };
+  };
   return {
     /** CMD-CreateFood. */
     createFood: (env: CommandEnvelope, body: CreateFoodBody): Promise<CommandOutput> => {
@@ -165,18 +172,27 @@ export function foodCommands(deps: FoodDeps) {
         const found = await loadFood(deps, body);
         const food = updateFamilyFood(found.data, body, deps.clock.now(), nextId);
         // The barcode and the base item never change after creation (CMD-UpdateFood has neither), so the guards stay.
-        return { puts: [put(food, found.version)], events: [changed(deps, food, 'FoodUpdated')], aggregateId: food.foodId };
+        return updatedPlan(food, found.version);
       });
     },
 
     /**
-     * CMD-DeleteFood. Diary entries and menus keep their frozen values (ADR-0047). RN-ALI-ALIMENTO-010 (a food
-     * used by a recipe cannot be deleted) is checked here once recipes exist in the write model.
+     * CMD-DeleteFood. Diary entries and menus keep their frozen values (ADR-0047). RN-ALI-ALIMENTO-010: a food used
+     * by a recipe cannot be deleted; the refusal lists the recipes (`errors[].detail`, pointer `/recipes/<recipeId>`).
      */
     deleteFood: (env: CommandEnvelope, body: FoodRef): Promise<CommandOutput> => {
       return run(deps, env, async () => {
         await adultMember(deps, env.actor, body.familyId);
         const found = await loadFood(deps, body);
+        const using = (await listRecipes(deps.store, body.familyId)).filter((r) => usesFood(r.data, body.foodId));
+        if (using.length > 0) {
+          throw new DomainError(
+            'food-in-recipe',
+            'This food is an ingredient of recipes of the family.',
+            409,
+            using.map((r) => ({ pointer: `/recipes/${r.data.recipeId}`, detail: r.data.name })),
+          );
+        }
         return {
           deletes: [
             { familyId: body.familyId, kind: 'food', id: body.foodId, expectedVersion: found.version },
@@ -196,7 +212,7 @@ export function foodCommands(deps: FoodDeps) {
         await adultMember(deps, env.actor, body.familyId);
         const found = await loadFood(deps, body);
         const food = addMeasure(found.data, body.measure, deps.clock.now(), nextId);
-        return { puts: [put(food, found.version)], events: [changed(deps, food, 'FoodUpdated')], aggregateId: food.foodId };
+        return updatedPlan(food, found.version);
       });
     },
 
@@ -206,7 +222,7 @@ export function foodCommands(deps: FoodDeps) {
         await adultMember(deps, env.actor, body.familyId);
         const found = await loadFood(deps, body);
         const food = setAllergens(found.data, body.allergens, body.notForDiets, deps.clock.now());
-        return { puts: [put(food, found.version)], events: [changed(deps, food, 'FoodUpdated')], aggregateId: food.foodId };
+        return updatedPlan(food, found.version);
       });
     },
   };
