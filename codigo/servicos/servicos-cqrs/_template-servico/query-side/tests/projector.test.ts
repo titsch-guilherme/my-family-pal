@@ -30,7 +30,7 @@ describe('projetor ItemCreated (idempotente)', () => {
   it('ignora tipos desconhecidos e rejeita dados inválidos de tipo conhecido', async () => {
     const { project } = setup();
     expect(await project({ ...itemCreated(), type: 'mfp.template.Outro.v1' })).toBe('ignored');
-    await expect(project({ ...itemCreated(), data: { nope: true } })).rejects.toThrow(/inválidos/);
+    await expect(project({ ...itemCreated(), data: { nope: true } })).rejects.toThrow(/invalid data/);
   });
 });
 

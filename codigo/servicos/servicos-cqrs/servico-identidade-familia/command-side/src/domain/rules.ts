@@ -39,28 +39,28 @@ export const actingIn = (d: Draft, userId: string, familyId: string): Acting => 
   const family = d.family;
   const member = family?.members.find((m) => m.memberId === user.memberId && m.status === 'active');
   if (!family || user.familyId !== familyId || family.familyId !== familyId || !member) {
-    throw new ForbiddenError('O usuário não pertence a esta família.', 'not-a-family-member');
+    throw new ForbiddenError('The user does not belong to this family.', 'not-a-family-member');
   }
   return { user, family, member };
 };
 
 const requireAdmin = (acting: Acting): void => {
-  if (!isAdmin(acting.member)) throw new ForbiddenError('Operação restrita a administradores da família.', 'admin-required');
+  if (!isAdmin(acting.member)) throw new ForbiddenError('Operation restricted to family admins.', 'admin-required');
 };
 
 /** Every admin is guardian of every dependent (RN-IDF-MEMBRO-004, PQ-025). */
 export const isGuardianOf = (actor: Member, target: Member): boolean => isAdmin(actor) && target.kind === 'dependent';
 
 const requireGuardian = (acting: Acting, target: Member): void => {
-  if (target.kind !== 'dependent') throw new DomainError('not-a-dependent', 'O membro não é um dependente.');
+  if (target.kind !== 'dependent') throw new DomainError('not-a-dependent', 'The member is not a dependent.');
   if (!isGuardianOf(acting.member, target)) {
-    throw new ForbiddenError('Só o responsável pelo dependente pode fazer isto.', 'guardian-required');
+    throw new ForbiddenError("Only the dependent's guardian can do this.", 'guardian-required');
   }
 };
 
 const memberOf = (family: Family, memberId: string): Member => {
   const member = family.members.find((m) => m.memberId === memberId);
-  if (!member) throw new NotFoundError('Membro não encontrado.', 'member-not-found');
+  if (!member) throw new NotFoundError('Member not found.', 'member-not-found');
   return member;
 };
 
@@ -102,7 +102,7 @@ export const registerUserAccount = (
       return { userId: existing.userId, created: false, termsAcceptedVersion: existing.termsAcceptedVersion };
     }
     if (termsVersion !== currentTermsVersion) {
-      throw new DomainError('terms-version-outdated', 'Aceite a versão vigente dos Termos de Uso e da Política de Privacidade.');
+      throw new DomainError('terms-version-outdated', 'Accept the current version of the Terms of Use and the Privacy Policy.');
     }
     d.putUser({ ...existing, termsAcceptedVersion: termsVersion, termsAcceptedAt: d.now });
     // EVT-UserTermsAccepted: the service projection re-reads the account, so GetMyContext answers the new version.
@@ -110,7 +110,7 @@ export const registerUserAccount = (
     return { userId: existing.userId, created: false, termsAcceptedVersion: termsVersion };
   }
   if (termsVersion !== currentTermsVersion) {
-    throw new DomainError('terms-version-outdated', 'Aceite a versão vigente dos Termos de Uso e da Política de Privacidade.');
+    throw new DomainError('terms-version-outdated', 'Accept the current version of the Terms of Use and the Privacy Policy.');
   }
   const fallback = profile.email.split('@')[0] ?? 'Usuário';
   const name = (profile.name.trim() || fallback).slice(0, 60).trim();
@@ -158,13 +158,13 @@ export const deleteUserAccount = (d: Draft, userId: string, authTime: number | u
   const user = d.requireUser(userId);
   const nowSeconds = Math.floor(d.ctx.now.getTime() / 1000);
   if (authTime === undefined || nowSeconds - authTime > REAUTHENTICATION_WINDOW_SECONDS) {
-    throw new ForbiddenError('Entre de novo com o Google para excluir a conta.', 'reauthentication-required');
+    throw new ForbiddenError('Sign in with Google again to delete the account.', 'reauthentication-required');
   }
   let familyDeleted = false;
   if (user.familyId) {
     const acting = actingIn(d, userId, user.familyId);
     if (acting.member.kind === 'dependent') {
-      throw new ForbiddenError('Perfil de dependente não exclui a própria conta.', 'dependent-cannot-delete-account');
+      throw new ForbiddenError('A dependent profile cannot delete its own account.', 'dependent-cannot-delete-account');
     }
     familyDeleted = leave(d, acting, true).familyDeleted;
   }
@@ -183,7 +183,7 @@ export interface FamilyResult {
 /** CMD-CreateFamily (RF-IDF-FAMILIA-001): only for an account without a family (PQ-022, RN-IDF-FAMILIA-003). */
 export const createFamily = (d: Draft, userId: string, rawName: string): FamilyResult => {
   const user = d.requireUser(userId);
-  if (user.familyId) throw new ConflictError('A conta já participa de uma família.', 'already-in-family');
+  if (user.familyId) throw new ConflictError('The account already belongs to a family.', 'already-in-family');
   const name = normalizeName(rawName);
   const familyId = d.ctx.newId();
   const memberId = d.ctx.newId();
@@ -238,11 +238,11 @@ export const changeMemberRole = (
   requireAdmin(acting);
   const target = memberOf(acting.family, memberId);
   if (!isActiveAdult(target)) {
-    throw new DomainError('invalid-role-target', 'Só adulto ativo com conta Google pode ter o papel alterado.');
+    throw new DomainError('invalid-role-target', 'Only an active adult with a Google account can have the role changed.');
   }
   if (target.role === role) return { role };
   if (role === 'member' && admins(acting.family).length === 1) {
-    throw new ConflictError('A família precisa de pelo menos um administrador.', 'last-admin');
+    throw new ConflictError('The family needs at least one admin.', 'last-admin');
   }
   d.updateMember(memberId, (member) => ({ ...member, role }));
   d.emitFamily('MemberRoleChanged', { memberId, role });
@@ -272,7 +272,7 @@ export const removeMember = (d: Draft, userId: string, familyId: string, memberI
   const acting = actingIn(d, userId, familyId);
   const target = memberOf(acting.family, memberId);
   if (target.memberId === acting.member.memberId) {
-    throw new DomainError('cannot-remove-self', 'Para sair, use "Sair da família".');
+    throw new DomainError('cannot-remove-self', 'To leave, use "Leave family".');
   }
   if (target.kind === 'dependent') requireGuardian(acting, target);
   else requireAdmin(acting);
@@ -288,7 +288,7 @@ export const removeMember = (d: Draft, userId: string, familyId: string, memberI
     return { kind: target.kind };
   }
   if (isAdmin(target) && admins(acting.family).length === 1) {
-    throw new ConflictError('A família precisa de pelo menos um administrador.', 'last-admin');
+    throw new ConflictError('The family needs at least one admin.', 'last-admin');
   }
   d.updateFamily((family) => ({
     ...family,
@@ -309,11 +309,11 @@ export const removeMember = (d: Draft, userId: string, familyId: string, memberI
 export const leaveFamily = (d: Draft, userId: string, familyId: string): { familyDeleted: boolean } => {
   const acting = actingIn(d, userId, familyId);
   if (acting.member.kind === 'dependent') {
-    throw new ForbiddenError('Dependente não sai da família por conta própria.', 'dependent-cannot-leave');
+    throw new ForbiddenError('A dependent does not leave the family on their own.', 'dependent-cannot-leave');
   }
   const otherAdults = activeAdults(acting.family).filter((m) => m.memberId !== acting.member.memberId);
   if (otherAdults.length > 0 && isAdmin(acting.member) && admins(acting.family).length === 1) {
-    throw new ConflictError('Torne outro adulto administrador antes de sair.', 'last-admin-must-promote');
+    throw new ConflictError('Make another adult an admin before leaving.', 'last-admin-must-promote');
   }
   return leave(d, acting, false);
 };
@@ -339,7 +339,7 @@ export const addDependent = (d: Draft, userId: string, familyId: string, rawName
 };
 
 /**
- * CMD-UpdateMemberProfile (RF-IDF-MEMBRO-009, RN-IDF-MEMBRO-010): an active adult edits only his own name; the
+ * CMD-UpdateMemberProfile (RF-IDF-MEMBRO-009, RN-IDF-MEMBRO-010): an active adult edits only their own name; the
  * guardian edits the dependent's; an admin corrects a pending member's name before acceptance (which is also the
  * name the invite shows).
  */
@@ -356,7 +356,7 @@ export const updateMemberProfile = (
   const guardian = isGuardianOf(acting.member, target);
   const pendingByAdmin = target.status === 'pending' && isAdmin(acting.member);
   if (!self && !guardian && !pendingByAdmin) {
-    throw new ForbiddenError('Sem permissão para alterar o nome deste membro.', 'profile-edit-not-allowed');
+    throw new ForbiddenError("Not allowed to change this member's name.", 'profile-edit-not-allowed');
   }
   const displayName = normalizeName(rawName);
   if (displayName === target.displayName) return { displayName };
@@ -378,7 +378,7 @@ export const unlinkAccount = (d: Draft, userId: string, familyId: string, member
   const target = memberOf(acting.family, memberId);
   requireGuardian(acting, target);
   if (target.accountLink !== 'linked' || !target.userId) {
-    throw new DomainError('account-not-linked', 'O perfil não tem conta Google vinculada.');
+    throw new DomainError('account-not-linked', 'The profile has no linked Google account.');
   }
   d.detachUser(target.userId);
   d.updateMember(memberId, ({ userId: _userId, ...member }) => ({ ...member, accountLink: 'none' }));
@@ -391,7 +391,7 @@ export const convertDependentToAdult = (d: Draft, userId: string, familyId: stri
   const target = memberOf(acting.family, memberId);
   requireGuardian(acting, target);
   if (target.accountLink !== 'linked' || !target.userId) {
-    throw new DomainError('account-link-required', 'Vincule uma conta Google ao perfil antes de converter.');
+    throw new DomainError('account-link-required', 'Link a Google account to the profile before converting.');
   }
   const linkedUserId = target.userId;
   d.updateMember(memberId, (member) => ({ ...member, kind: 'adult', role: 'member', status: 'active' }));
@@ -473,10 +473,10 @@ export const renewInvite = (d: Draft, userId: string, familyId: string, memberId
   const acting = actingIn(d, userId, familyId);
   requireAdmin(acting);
   const target = memberOf(acting.family, memberId);
-  if (target.status !== 'pending') throw new DomainError('not-a-pending-member', 'O membro não está pendente.');
+  if (target.status !== 'pending') throw new DomainError('not-a-pending-member', 'The member is not pending.');
   const previous = latestInviteOf(acting.family, memberId);
   if (previous && isInviteValid(previous, d.ctx.now)) {
-    throw new ConflictError('O convite atual ainda é válido; compartilhe o mesmo link.', 'invite-still-valid');
+    throw new ConflictError('The current invite is still valid; share the same link.', 'invite-still-valid');
   }
   if (previous) {
     d.updateFamily((family) => ({
@@ -503,7 +503,7 @@ export const createAccountLinkInvite = (
   const acting = actingIn(d, userId, familyId);
   const target = memberOf(acting.family, memberId);
   requireGuardian(acting, target);
-  if (target.accountLink === 'linked') throw new ConflictError('O perfil já tem conta vinculada.', 'account-already-linked');
+  if (target.accountLink === 'linked') throw new ConflictError('The profile already has a linked account.', 'account-already-linked');
   const previous = acting.family.invites.find((i) => i.targetMemberId === memberId && i.status === 'open');
   d.updateFamily((family) => ({
     ...family,
@@ -515,7 +515,7 @@ export const createAccountLinkInvite = (
   return { inviteId: invite.inviteId, memberId, type: 'link', expiresAt: invite.expiresAt };
 };
 
-const unavailable = () => new DomainError('invite-unavailable', 'Convite indisponível.');
+const unavailable = () => new DomainError('invite-unavailable', 'Invite unavailable.');
 
 export interface AcceptResult {
   readonly familyId: string;
@@ -539,13 +539,13 @@ export const acceptInvite = (d: Draft, userId: string, inviteId: string | undefi
     if (invite.acceptedByUserId === userId && target) {
       return { familyId: family.familyId, memberId: target.memberId, kind: target.kind };
     }
-    throw new ConflictError('Este convite já foi usado.', 'invite-already-used');
+    throw new ConflictError('This invite has already been used.', 'invite-already-used');
   }
   if (user.familyId === family.familyId) {
-    throw new ConflictError('Você já faz parte desta família.', 'already-member-of-this-family');
+    throw new ConflictError('You are already part of this family.', 'already-member-of-this-family');
   }
   if (!isInviteValid(invite, d.ctx.now) || !target) throw unavailable();
-  if (user.familyId) throw new ConflictError('A conta já participa de outra família.', 'already-in-family');
+  if (user.familyId) throw new ConflictError('The account already belongs to another family.', 'already-in-family');
 
   const accepted = (i: Invite): Invite =>
     i.inviteId === invite.inviteId ? { ...i, status: 'accepted', acceptedByUserId: userId } : i;
@@ -583,11 +583,11 @@ export const acceptInvite = (d: Draft, userId: string, inviteId: string | undefi
 export const revokeInvite = (d: Draft, userId: string, familyId: string, inviteId: string): void => {
   const acting = actingIn(d, userId, familyId);
   const invite = acting.family.invites.find((i) => i.inviteId === inviteId);
-  if (!invite) throw new NotFoundError('Convite não encontrado.', 'invite-not-found');
+  if (!invite) throw new NotFoundError('Invite not found.', 'invite-not-found');
   if (invite.type === 'join') requireAdmin(acting);
   else requireGuardian(acting, memberOf(acting.family, invite.targetMemberId));
   if (invite.status !== 'open' && invite.status !== 'expired') {
-    throw new ConflictError('Este convite não pode mais ser cancelado.', 'invite-not-revocable');
+    throw new ConflictError('This invite can no longer be cancelled.', 'invite-not-revocable');
   }
   revokeInviteIn(d, invite);
 };
@@ -598,7 +598,7 @@ export const revokeInvite = (d: Draft, userId: string, familyId: string, inviteI
  */
 export const expireInvite = (d: Draft, inviteId: string): { expired: boolean } => {
   const invite = d.family?.invites.find((i) => i.inviteId === inviteId);
-  if (!invite) throw new NotFoundError('Convite não encontrado.', 'invite-not-found');
+  if (!invite) throw new NotFoundError('Invite not found.', 'invite-not-found');
   if (invite.status !== 'open' || isInviteValid(invite, d.ctx.now)) return { expired: false };
   d.updateFamily((family) => ({
     ...family,

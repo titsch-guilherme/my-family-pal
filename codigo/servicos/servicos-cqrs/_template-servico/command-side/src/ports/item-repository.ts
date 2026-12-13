@@ -1,7 +1,7 @@
 import type { IdempotencyRecord } from '@mfp/service-kit';
 import type { DomainEvent, Item } from '../domain/item.ts';
 
-/** Dados de correlação que acompanham os eventos produzidos por um command. */
+/** Correlation data that goes with the events produced by a command. */
 export interface EventMetadata {
   readonly correlationId: string;
   readonly traceparent: string;
@@ -14,17 +14,17 @@ export interface CreateItemCommit {
   readonly events: ReadonlyArray<DomainEvent>;
   readonly meta: EventMetadata;
   /**
-   * Registro de idempotência a gravar NA MESMA transação do estado e do outbox (ADR-0019/0020).
-   * Adaptadores cujo `IdempotencyStore` é `after-response` (memória) podem ignorá-lo.
+   * Idempotency record to write IN THE SAME transaction as the state and the outbox (ADR-0019/0020).
+   * Adapters whose `IdempotencyStore` is `after-response` (memory) may ignore it.
    */
   readonly idempotency: IdempotencyRecord;
 }
 
-/** Porta de saída do command-side: persiste estado + outbox (+ idempotência) atomicamente. */
+/** Command-side outbound port: persists state + outbox (+ idempotency) atomically. */
 export interface ItemRepository {
   /**
-   * @throws DuplicateRequestError se a Idempotency-Key já foi gravada por outra requisição.
-   * @throws ConflictError se o item já existe.
+   * @throws DuplicateRequestError if the Idempotency-Key was already written by another request.
+   * @throws ConflictError if the item already exists.
    */
   create(commit: CreateItemCommit): Promise<void>;
 }
@@ -34,6 +34,6 @@ export interface Clock {
 }
 
 export interface IdGenerator {
-  /** Identificador ordenável no tempo (ULID). */
+  /** Time-sortable identifier (ULID). */
   next(): string;
 }

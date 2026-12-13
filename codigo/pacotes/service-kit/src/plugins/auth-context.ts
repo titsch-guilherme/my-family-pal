@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import type { Actor, ActorType, FamilyRole } from '../context.ts';
 
-/** Header de desenvolvimento (JSON). Só existe fora de prod; ver `devAuth` em `createServiceApp`. */
+/** Development header (JSON). Only exists outside prod; see `devAuth` in `createServiceApp`. */
 export const DEV_ACTOR_HEADER = 'x-dev-actor';
 export const FAMILY_HEADER = 'x-family-id';
 
@@ -20,8 +20,8 @@ interface LambdaBinding {
 }
 
 /**
- * `mfp:memberships` chega como `01FAM:admin 01OUT:member`; o API Gateway HTTP API pode entregar
- * listas como `[a b]` — ambos os formatos são aceitos.
+ * `mfp:memberships` arrives as `01FAM:admin 01OUT:member`; the API Gateway HTTP API may deliver
+ * lists as `[a b]`; both formats are accepted.
  */
 export const parseMemberships = (raw: unknown): Record<string, FamilyRole> => {
   const text = Array.isArray(raw) ? raw.join(' ') : typeof raw === 'string' ? raw : '';
@@ -85,10 +85,10 @@ export interface AuthContextOptions {
 }
 
 /**
- * Preenche `request.actor` a partir das claims do autorizador JWT do API Gateway HTTP API
- * (`requestContext.authorizer.jwt.claims`, exposto por `@fastify/aws-lambda` em `request.awsLambda`)
- * ou, só em execução local/teste, do header `x-dev-actor`. A exigência de autenticação é feita
- * pelos helpers de rota (`registerCommand`/`registerQuery`); rotas como `/health` ficam públicas.
+ * Fills `request.actor` from the claims of the API Gateway HTTP API JWT authorizer
+ * (`requestContext.authorizer.jwt.claims`, exposed by `@fastify/aws-lambda` in `request.awsLambda`)
+ * or, only in local/test runs, from the `x-dev-actor` header. Authentication is enforced
+ * by the route helpers (`registerCommand`/`registerQuery`); routes such as `/health` stay public.
  */
 export const installAuthContext = (app: FastifyInstance, options: AuthContextOptions): void => {
   app.addHook('onRequest', (request, _reply, done) => {

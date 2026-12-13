@@ -34,7 +34,7 @@ interface Viewing {
 const viewing = async (views: ReadModelRepository, actor: Actor, familyId: string): Promise<Viewing> => {
   const family = await views.getFamily(familyId);
   const viewer = family?.members.find((m) => m.userId === actor.userId && m.status === 'active');
-  if (!family || !viewer) throw new ForbiddenError('O usuário não pertence a esta família.', 'not-a-family-member');
+  if (!family || !viewer) throw new ForbiddenError('The user does not belong to this family.', 'not-a-family-member');
   return { family, viewer };
 };
 
@@ -90,7 +90,7 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
    */
   getMyContext: async (actor: Actor): Promise<MyContext> => {
     const user = await views.getUser(actor.userId);
-    if (!user) throw new NotFoundError('A conta ainda não foi criada.', 'account-not-registered');
+    if (!user) throw new NotFoundError('The account has not been created yet.', 'account-not-registered');
     const family = user.familyId ? await views.getFamily(user.familyId) : undefined;
     const member = family?.members.find((m) => m.memberId === user.memberId && m.status === 'active');
     return {
@@ -130,7 +130,7 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
     if (params.nextToken) {
       const token = decodePageToken(params.nextToken);
       if (!token || token.f !== family.familyId || typeof token.o !== 'number' || token.o < 0) {
-        throw new ValidationError('nextToken inválido.');
+        throw new ValidationError('Invalid nextToken.');
       }
       offset = token.o;
     }
@@ -142,14 +142,14 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
 
   /**
    * QRY-GetMemberProfile (RF-IDF-MEMBRO-002/-004/-008, RN-IDF-MEMBRO-012): no health data. The e-mail is shown to the
-   * account owner and to the guardian of a linked dependent; a dependent sees only his own profile.
+   * account owner and to the guardian of a linked dependent; a dependent sees only their own profile.
    */
   getMemberProfile: async (actor: Actor, params: { familyId: string; memberId: string }) => {
     const { family, viewer } = await viewing(views, actor, params.familyId);
     const target = family.members.find((m) => m.memberId === params.memberId);
     const allowed =
       !!target && visibleTo(viewer, target) && (viewer.kind === 'adult' || target.memberId === viewer.memberId);
-    if (!target || !allowed) throw new NotFoundError('Membro não encontrado.', 'member-not-found');
+    if (!target || !allowed) throw new NotFoundError('Member not found.', 'member-not-found');
     const self = target.memberId === viewer.memberId;
     const guardian = isGuardianOf(viewer, target);
     const account = target.userId && (self || guardian) ? await views.getUser(target.userId) : undefined;
@@ -164,7 +164,7 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
   /** QRY-ListPendingInvites (RF-IDF-CONVITE-003/-005): admins; open and expired invites, never the token. */
   listPendingInvites: async (actor: Actor, params: { familyId: string }) => {
     const { family, viewer } = await viewing(views, actor, params.familyId);
-    if (!isAdmin(viewer)) throw new ForbiddenError('Operação restrita a administradores da família.', 'admin-required');
+    if (!isAdmin(viewer)) throw new ForbiddenError('Operation restricted to family admins.', 'admin-required');
     const now = clock.now();
     const items = family.invites.flatMap((invite) => {
       const state = inviteState(invite, now);
@@ -193,14 +193,14 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
   getInviteShareLink: async (actor: Actor, params: { familyId: string; inviteId: string }) => {
     const { family, viewer } = await viewing(views, actor, params.familyId);
     const invite = family.invites.find((i) => i.inviteId === params.inviteId);
-    if (!invite) throw new NotFoundError('Convite não encontrado.', 'invite-not-found');
+    if (!invite) throw new NotFoundError('Invite not found.', 'invite-not-found');
     const target = family.members.find((m) => m.memberId === invite.targetMemberId);
     const allowed = invite.type === 'join' ? isAdmin(viewer) : !!target && isGuardianOf(viewer, target);
-    if (!allowed) throw new ForbiddenError('Operação restrita a administradores da família.', 'admin-required');
-    if (inviteState(invite, clock.now()) !== 'open') throw new ConflictError('O convite não está mais válido.', 'invite-not-open');
-    if (!invite.tokenCiphertext) throw new ConflictError('Este convite não pode ser compartilhado de novo; gere um novo.', 'invite-link-unavailable');
+    if (!allowed) throw new ForbiddenError('Operation restricted to family admins.', 'admin-required');
+    if (inviteState(invite, clock.now()) !== 'open') throw new ConflictError('The invite is no longer valid.', 'invite-not-open');
+    if (!invite.tokenCiphertext) throw new ConflictError('This invite cannot be shared again; create a new one.', 'invite-link-unavailable');
     const token = await links.opener.open(invite.tokenCiphertext, { familyId: family.familyId, tokenHash: invite.tokenHash });
-    if (hashInviteToken(token) !== invite.tokenHash) throw new ConflictError('Este convite não pode ser compartilhado de novo; gere um novo.', 'invite-link-unavailable');
+    if (hashInviteToken(token) !== invite.tokenHash) throw new ConflictError('This invite cannot be shared again; create a new one.', 'invite-link-unavailable');
     return { inviteId: invite.inviteId, url: `${links.inviteBaseUrl.replace(/\/$/, '')}/invite/${token}`, expiresAt: invite.expiresAt };
   },
 

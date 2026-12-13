@@ -9,11 +9,11 @@ import {
   type IdempotencyStore,
 } from './idempotency.ts';
 
-/** JSON Schema (draft-07, validado pelo Ajv nativo do Fastify). */
+/** JSON Schema (draft-07, validated by Fastify's native Ajv). */
 export type JsonSchema = Readonly<Record<string, unknown>>;
 
 export interface RouteIdentity {
-  /** Slug do serviço no path (`family`, `nutrition`, `health`...). */
+  /** Service slug in the path (`family`, `nutrition`, `health`...). */
   readonly slug: string;
   readonly major: number;
   readonly name: string;
@@ -31,7 +31,7 @@ export interface CommandOutput<TResult = unknown> {
   readonly result?: TResult;
 }
 
-/** Corpo `200` padrão de um command concluído (contrato `CommandAccepted`). */
+/** Default `200` body of a completed command (`CommandAccepted` contract). */
 export const commandResponse = <TResult>(commandId: string, output: CommandOutput<TResult>): CommandAccepted<TResult> => ({
   commandId,
   status: 'completed',
@@ -45,8 +45,8 @@ export interface IdempotencyContext {
   readonly operation: string;
   readonly fingerprint: string;
   /**
-   * Monta o registro a gravar junto com o estado e o outbox (store `transactional`).
-   * Use a MESMA `output` devolvida pelo handler: a repetição reproduz exatamente esta resposta.
+   * Builds the record to write together with the state and the outbox (`transactional` store).
+   * Use the SAME `output` returned by the handler: a retry replays exactly this response.
    */
   recordFor(output: CommandOutput): IdempotencyRecord;
 }
@@ -85,7 +85,7 @@ const requireActor = (request: FastifyRequest): Actor => {
 const replay = (record: IdempotencyRecord, fingerprint: string): IdempotencyRecord => {
   if (record.fingerprint !== fingerprint) {
     throw new ConflictError(
-      'A Idempotency-Key já foi usada com um command ou corpo diferente.',
+      'The Idempotency-Key was already used with a different command or body.',
       'idempotency-key-reuse',
     );
   }
@@ -93,9 +93,9 @@ const replay = (record: IdempotencyRecord, fingerprint: string): IdempotencyReco
 };
 
 /**
- * `POST /api/<slug>/v<major>/commands/<Name>`: exige ator autenticado e `Idempotency-Key`,
- * valida o corpo no JSON Schema, reproduz respostas de repetições (mesma chave + mesmo corpo),
- * rejeita reuso da chave com corpo diferente (409) e responde `200 CommandAccepted`.
+ * `POST /api/<slug>/v<major>/commands/<Name>`: requires an authenticated actor and `Idempotency-Key`,
+ * validates the body against the JSON Schema, replays responses of retries (same key + same body),
+ * rejects reuse of the key with a different body (409) and answers `200 CommandAccepted`.
  */
 export const registerCommand = <TBody, TResult>(app: FastifyInstance, def: CommandDefinition<TBody, TResult>): void => {
   const store: IdempotencyStore = app.mfp.idempotencyStore;
@@ -112,13 +112,13 @@ export const registerCommand = <TBody, TResult>(app: FastifyInstance, def: Comma
       requireActor(request);
       const key = request.headers[Headers.idempotencyKey];
       if (typeof key !== 'string' || key.length === 0) {
-        throw new ValidationError('O cabeçalho Idempotency-Key é obrigatório em commands.', [
+        throw new ValidationError('The Idempotency-Key header is required on commands.', [
           { pointer: `header:${Headers.idempotencyKey}`, detail: 'ausente' },
         ]);
       }
       if (!IDEMPOTENCY_KEY_FORMAT.test(key)) {
-        throw new ValidationError('Idempotency-Key inválida (use UUID/ULID, 8 a 128 caracteres).', [
-          { pointer: `header:${Headers.idempotencyKey}`, detail: 'formato inválido' },
+        throw new ValidationError('Invalid Idempotency-Key (use UUID/ULID, 8 to 128 characters).', [
+          { pointer: `header:${Headers.idempotencyKey}`, detail: 'invalid format' },
         ]);
       }
     },

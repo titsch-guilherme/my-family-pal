@@ -1,29 +1,29 @@
 import { createHash } from 'node:crypto';
 
-/** TTL padrão do registro de idempotência (RNF-CQRS-DISP-001, ADR-0020): 24 h. */
+/** Default TTL of the idempotency record (RNF-CQRS-DISP-001, ADR-0020): 24 h. */
 export const IDEMPOTENCY_TTL_SECONDS = 24 * 60 * 60;
 
-/** Resposta de um command guardada para reprodução idêntica em repetições. */
+/** Response of a command stored to be replayed identically on retries. */
 export interface IdempotencyRecord {
-  /** Escopo da chave: o `userId` do ator (chaves de usuários diferentes nunca colidem). */
+  /** Key scope: the actor's `userId` (keys of different users never collide). */
   readonly scope: string;
   readonly key: string;
   /** Nome do command (`CreateItem`). */
   readonly operation: string;
-  /** Hash do command + corpo; mesmo key com outro corpo => 409. */
+  /** Hash of command + body; same key with another body => 409. */
   readonly fingerprint: string;
   readonly status: number;
   readonly body: unknown;
   readonly createdAt: string;
-  /** Epoch em segundos (atributo TTL do DynamoDB). */
+  /** Epoch in seconds (DynamoDB TTL attribute). */
   readonly expiresAt: number;
 }
 
 /**
- * Porta de idempotência.
- * - `after-response`: o kit chama `save` depois que o handler terminou (ex.: in-memory).
- * - `transactional`: o adaptador do serviço grava o registro NA MESMA transação do estado e do
- *   outbox (ADR-0019/0020); o kit só faz `find` antes e nunca chama `save`.
+ * Idempotency port.
+ * - `after-response`: the kit calls `save` after the handler finished (e.g. in-memory).
+ * - `transactional`: the service adapter writes the record IN THE SAME transaction as the state and the
+ *   outbox (ADR-0019/0020); the kit only calls `find` before and never calls `save`.
  */
 export interface IdempotencyStore {
   readonly mode: 'after-response' | 'transactional';
@@ -43,7 +43,7 @@ export const stableStringify = (value: unknown): string => {
 export const fingerprintOf = (operation: string, body: unknown): string =>
   createHash('sha256').update(operation).update('\n').update(stableStringify(body)).digest('hex');
 
-/** Implementação em memória (testes e execução local). */
+/** In-memory implementation (tests and local runs). */
 export class InMemoryIdempotencyStore implements IdempotencyStore {
   readonly mode = 'after-response' as const;
   readonly #records = new Map<string, IdempotencyRecord>();
