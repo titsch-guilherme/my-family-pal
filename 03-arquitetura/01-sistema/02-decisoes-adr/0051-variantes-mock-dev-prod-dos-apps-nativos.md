@@ -36,7 +36,7 @@ aprovado_em: 2026-12-13   # responsável, no chat do projeto: "sim faça isso po
    - iOS: um produto SwiftPM irmão por pacote (`MFPAuthFakes` em `Core`, `MFPFeature<X>Fakes` em cada feature). Um segundo target de app, `MyFamilyPalMock`, usa as mesmas fontes de `MyFamilyPal` mais a pasta `MyFamilyPalMock/` e é o único que liga os produtos `*Fakes`.
 3. **O app é o único lugar que escolhe adaptador (composition root):**
    - Android: os módulos de feature expõem as portas e os adaptadores reais, mas **não** fazem o `@Provides` da porta. A ligação fica em `app/src/live/` (pasta compartilhada por `dev` e `prod`) e em `app/src/mock/`.
-   - iOS: `AppDependencies.live()` monta só adaptadores reais; `MyFamilyPalMock/MockDependencies.swift` monta os simulados.
+   - iOS: `MyFamilyPal/Live/LiveDependencies.swift` monta só adaptadores reais; `MyFamilyPalMock/MockDependencies.swift` monta os simulados (cada um define `AppDependencies.variant()`).
 4. **Fim do interruptor em tempo de execução:** saem `FAKE_ADAPTERS_DEFAULT`, `-Pmfp.fakeAdapters`, a flag `dev.fakeAdapters`, `MFP_USE_FAKES`/`MFPUseFakes` e as flags de persona. A leitura de `mfp.persona`, `mfp.link` e `mfp.offline` passa para o código da variante `mock`.
 5. **Falha fechada em dev e prod:** sem configuração de Cognito, o build de `release` falha e o de `debug` abre numa tela de erro de configuração. Nunca há queda silenciosa para a sessão simulada.
 6. **Módulo sem serviço em dev e prod:** a porta recebe um adaptador `Unavailable*` (estado "ainda não disponível") e o destino fica escondido da navegação por uma flag de módulo, até o adaptador HTTP existir. O simulado não entra em `dev`/`prod` nem como substituto temporário. *(Opção A do plano, aprovada pelo responsável em 2026-12-13.)*
@@ -58,3 +58,14 @@ aprovado_em: 2026-12-13   # responsável, no chat do projeto: "sim faça isso po
 ## Perguntas em aberto
 
 Nenhuma. A decisão 6 (esconder os módulos sem serviço em `dev`/`prod`) foi aprovada em 2026-12-13.
+
+## Implementação da fase 1 (2026-12-13)
+
+Decisões tomadas na implementação, dentro do que foi aprovado (o responsável pediu para seguir sem depender dele e documentar):
+
+- **Destinos em dev e prod:** Início e Família. O Início fica porque é a base da navegação (fixo em primeiro, RN-APP-NAV-001), mas em dev e prod não mostra destaques simulados e só tem atalhos para destinos disponíveis. Alimentação, Saúde e Assistente saem da barra, do "Mais", do Personalizar e dos atalhos (inclusive "Controle do dependente" no perfil do dependente). Rota para destino escondido é ignorada. Android: `AvailableDestinations` (`:core:navigation`); iOS: `AppRouter(available:)` e `Navigator.allows(_:)`.
+- **Ligação das portas sem serviço:** em vez de um `Unavailable*` com tela própria, a porta recebe um adaptador vazio (Android: objetos em `LiveModule`; iOS: `UnavailableRepository` em `MyFamilyPal/Live`). Como o destino não aparece, ninguém chega à tela; a tela "ainda não disponível" fica para quando um módulo precisar aparecer sem serviço.
+- **Falha fechada:** Android, `preDevReleaseBuild`/`preProdReleaseBuild` param o build sem client id do Cognito, e o debug usa uma sessão que recusa o login. iOS, o script "Cognito configurado" do target `MyFamilyPal` para o build de `Prod` para aparelho ou arquivo; no simulador o build passa (para checar compilação) e o login responde com erro. Nos dois, em vez da tela de erro de configuração prevista na decisão 5, o login falha com a mensagem de erro já existente; nunca há sessão simulada. Hoje o `prodRelease` (Android) e o `Prod` para aparelho (iOS) não compilam, até o pool do Cognito de prod existir.
+- **iOS sem `#if`:** cada target define `AppDependencies.variant()` na própria pasta (`MyFamilyPal/Live` e `MyFamilyPalMock`), e `MyFamilyPal/App` é comum aos dois. Não foi preciso `MFP_MOCK`.
+- **Treinos e Objetivos (módulo 03):** os fakes continuam dentro de `:feature:workouts`/`:feature:goals` e de `MFPFeatureWorkouts`/`MFPFeatureGoals` até o merge do módulo 03, que reescreve esses módulos (fase 2). Os dois ficam escondidos em dev e prod, e as checagens os listam como exceção nomeada.
+- **Ferramentas:** auditorias (`config.json` de 00, 01 e 06) e `codigo/e2e-mobile` passam para `com.myfamilypal.app.mock` e `testMockDebugUnitTest`. O gerador de specs (`11-especificacoes/_ferramentas/especificacao.py`) não mudou: o comando que ele cita (`assembleDevDebug testDevDebugUnitTest verifyArchitecture`) continua válido, e regerar as 80 specs aprovadas só por isso traria ruído.
