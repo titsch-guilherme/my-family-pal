@@ -110,7 +110,7 @@ private func weight(_ value: Double?, _ date: Day = World.today, note: String = 
         #expect(!data.canEditEntries)
         let entry = try #require(data.entries.first)
         #expect(await thrown { try await w.useCases.editEntry(data, entry, value: 36, date: entry.date, note: "") } == .forbidden)
-        #expect(await thrown { try await w.gateway.updateEntry(g.familyId, entryId: entry.entryId, value: 36, date: entry.date, note: "") } == .forbidden)
+        #expect(await thrown { _ = try await w.gateway.updateEntry(g.familyId, entryId: entry.entryId, value: 36, date: entry.date, note: "") } == .forbidden)
     }
 }
 

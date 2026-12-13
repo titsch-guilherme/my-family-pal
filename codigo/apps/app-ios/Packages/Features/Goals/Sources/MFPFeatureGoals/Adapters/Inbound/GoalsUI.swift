@@ -314,10 +314,10 @@ struct GoalCard: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .top, spacing: MfpSpace.s2) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(goal.title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
-                            .mfpLineHeight(1.3, size: 16)
-                        Text(meta).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
-                            .mfpLineHeight(1.35, size: 13)
+                        // Quebra de linha do navegador ("Desempenho · sem / prazo"), sem a do `Text` que evita a última
+                        // palavra sozinha.
+                        MfpParagraph(goal.title, .sans(.bold), size: 16, style: .body, lineHeight: 1.3)
+                        MfpParagraph(meta, size: 13, style: .footnote, lineHeight: 1.35, color: MfpColor.textSecondary)
                     }
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -339,7 +339,8 @@ struct GoalCard: View {
                 GoalProgress(label: T.goalsProgressLabel(goal.title, "\(percent)%"), percent: percent,
                              left: T.goalsPercentDone("\(percent)%"), right: right)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            // Na grade, o cartão estica até a altura da linha (`align-items: stretch`) com o conteúdo no topo.
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .padding(MfpSpace.s4)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
@@ -355,10 +356,41 @@ struct GoalsGrid<Content: View>: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     var body: some View {
         if sizeClass == .regular {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3, alignment: .top), count: 2),
-                      alignment: .leading, spacing: MfpSpace.s3) { content() }
+            TwoColumnRows(spacing: MfpSpace.s3) { content() }
         } else {
             VStack(spacing: MfpSpace.s3) { content() }
+        }
+    }
+}
+
+/// Duas colunas iguais em que cada linha tem a altura do cartão mais alto e os dois a ocupam (a grade CSS estica os
+/// itens da linha).
+struct TwoColumnRows: Layout {
+    var spacing: CGFloat
+
+    private func rows(_ width: CGFloat, _ subviews: Subviews) -> (column: CGFloat, heights: [CGFloat]) {
+        let column = max(0, (width - spacing) / 2)
+        let heights = stride(from: 0, to: subviews.count, by: 2).map { i in
+            subviews[i..<min(i + 2, subviews.count)].map { $0.sizeThatFits(.init(width: column, height: nil)).height }.max() ?? 0
+        }
+        return (column, heights)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 600
+        let r = rows(width, subviews)
+        return CGSize(width: width, height: r.heights.reduce(0, +) + spacing * CGFloat(max(0, r.heights.count - 1)))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let r = rows(bounds.width, subviews)
+        var y = bounds.minY
+        for (row, h) in r.heights.enumerated() {
+            for c in 0..<2 where row * 2 + c < subviews.count {
+                subviews[row * 2 + c].place(at: CGPoint(x: bounds.minX + CGFloat(c) * (r.column + spacing), y: y), anchor: .topLeading,
+                                            proposal: .init(width: r.column, height: h))
+            }
+            y += h + spacing
         }
     }
 }
