@@ -1,7 +1,7 @@
 import type { ModuleId } from '@mfp/web-navigation';
 import { t } from '../texts.ts';
 
-/** Nomes usados pelo shell quando o remote ainda não carregou (ou falhou), do catálogo de textos (nav.*). */
+/** Names used by the shell when the remote has not loaded yet (or failed), from the text catalog (nav.*). */
 const LABELS: Readonly<Record<ModuleId, () => string>> = {
   account: () => t.nav.account,
   family: () => t.nav.family,

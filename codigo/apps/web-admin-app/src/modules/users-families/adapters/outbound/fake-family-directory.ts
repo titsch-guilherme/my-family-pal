@@ -1,4 +1,4 @@
-// Adaptador fake (dev local e testes). Dados fictícios; nenhum dado real.
+// Fake adapter (local dev and tests). Fictitious data; no real data.
 
 import type { FamilyDirectory } from '../../domain/family-directory.ts';
 import type { FamilyRecord } from '../../domain/family-record.ts';

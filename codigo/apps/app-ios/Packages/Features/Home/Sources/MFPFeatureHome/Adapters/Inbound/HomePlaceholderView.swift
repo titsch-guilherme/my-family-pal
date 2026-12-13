@@ -1,7 +1,7 @@
 import MFPDesignSystem
 import SwiftUI
 
-/// Tela placeholder de `Início`.
+/// Placeholder screen of `Início`.
 public struct HomePlaceholderView: View {
     private let title: String
     public init(title: String) { self.title = title }

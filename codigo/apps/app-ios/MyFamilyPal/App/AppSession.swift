@@ -1,7 +1,7 @@
 import MFPAuth
 
-/// Sessão do app: a sessão de desenvolvimento guardada entre aberturas (RF-IDF-AUTH-006) e um aviso ao app quando ela
-/// termina, para voltar à introdução de qualquer tela.
+/// App session: the development session kept between launches (RF-IDF-AUTH-006) and a notice to the app when it
+/// ends, to go back to the intro from any screen.
 struct AppSession: SessionProvider {
     let inner: any SessionProvider
     let onSignOut: @Sendable () async -> Void

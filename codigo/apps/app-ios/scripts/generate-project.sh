@@ -1,6 +1,6 @@
 #!/bin/bash
-# Gera MyFamilyPal.xcodeproj a partir de project.yml. XcodeGen 2.49+ (binário do GitHub; não usar brew).
-# Uso: XCODEGEN=/caminho/xcodegen scripts/generate-project.sh   (ou xcodegen no PATH)
+# Generates MyFamilyPal.xcodeproj from project.yml. XcodeGen 2.49+ (GitHub binary; do not use brew).
+# Usage: XCODEGEN=/path/to/xcodegen scripts/generate-project.sh   (or xcodegen on the PATH)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 "${XCODEGEN:-xcodegen}" generate --spec project.yml

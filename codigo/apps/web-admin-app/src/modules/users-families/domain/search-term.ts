@@ -1,5 +1,5 @@
-// Termo de busca (RN-BKO-USUARIO-003): e-mail exato, identificador ou nome da família.
-// Sem listagem geral: termos curtos ou vazios são rejeitados.
+// Search term (RN-BKO-USUARIO-003): exact e-mail, identifier or family name.
+// No general listing: short or empty terms are rejected.
 
 export type SearchTermKind = 'email' | 'id' | 'name';
 
@@ -13,10 +13,10 @@ export type SearchTermError = 'empty' | 'too-short';
 export type ParsedSearchTerm = { readonly ok: true; readonly term: SearchTerm } | { readonly ok: false; readonly error: SearchTermError };
 
 export const MIN_NAME_LENGTH = 3;
-/** Teto de resultados por busca (RN-BKO-USUARIO-003). */
+/** Cap of results per search (RN-BKO-USUARIO-003). */
 export const SEARCH_LIMIT = 50;
 
-// Formato provisório do identificador de família até o contrato administrativo existir.
+// Provisional format of the family identifier until the administrative contract exists.
 const FAMILY_ID = /^fam_[a-z0-9]{4,}$/i;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

@@ -1,17 +1,17 @@
-// Checagem executável das regras de dependência do web-admin-app (brief §3.3; 09-modulos-e-camadas).
-// Roda via Vitest (`pnpm --filter @mfp/web-admin-app lint`) — sem ESLint porque o TypeScript 7 (nativo)
-// ainda não oferece a API JS que o typescript-eslint usa.
+// Executable check of the web-admin-app dependency rules (brief §3.3; 09-modulos-e-camadas).
+// Runs through Vitest (`pnpm --filter @mfp/web-admin-app lint`), without ESLint because TypeScript 7 (native)
+// does not offer yet the JS API typescript-eslint uses.
 //
-// DÍVIDA: este arquivo é uma adaptação de codigo/apps/web-app/tooling/check-architecture.ts (layout
-// `src/modules/<id>/` em vez de `modules/<id>/src/`). Extrair o núcleo comum (extractImports, camadas) para
-// um pacote de tooling compartilhado quando houver um terceiro consumidor.
+// DEBT: this file is an adaptation of codigo/apps/web-app/tooling/check-architecture.ts (layout
+// `src/modules/<id>/` instead of `modules/<id>/src/`). Extract the common core (extractImports, layers) into
+// a shared tooling package when there is a third consumer.
 //
-// Regras (caminhos relativos à raiz do app, ex.: `src/modules/users-families/domain/x.ts`):
-//  R1 módulo não importa outro módulo nem sai da sua pasta (src/app incluso): só pacotes `@mfp/*` técnicos e libs;
-//  R2 `domain/` só importa `domain/` (sem React, HTTP, adapters, pacotes) e não usa fetch/DOM/storage;
-//  R3 `application/` só importa `domain/` e `application/`;
-//  R4 `adapters/outbound/` não importa UI (`adapters/inbound/`) nem `di/`;
-//  R5 `src/app` só importa módulos pelo `index.ts` público (`../modules/<id>/index.ts`).
+// Rules (paths relative to the app root, e.g. `src/modules/users-families/domain/x.ts`):
+//  R1 a module does not import another module nor leave its folder (src/app included): only technical `@mfp/*` packages and libs;
+//  R2 `domain/` only imports `domain/` (no React, HTTP, adapters, packages) and does not use fetch/DOM/storage;
+//  R3 `application/` only imports `domain/` and `application/`;
+//  R4 `adapters/outbound/` does not import UI (`adapters/inbound/`) or `di/`;
+//  R5 `src/app` only imports modules through the public `index.ts` (`../modules/<id>/index.ts`).
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -60,7 +60,7 @@ export function checkSources(files: readonly SourceFile[]): Violation[] {
         if (!spec.startsWith('.')) continue;
         const target = resolve(spec);
         if (target.startsWith('src/modules/') && !/^src\/modules\/[^/]+\/index\.ts$/.test(target)) {
-          add('R5', file.path, `app importa internals de módulo: ${spec}`);
+          add('R5', file.path, `app imports module internals: ${spec}`);
         }
       }
       continue;
@@ -74,7 +74,7 @@ export function checkSources(files: readonly SourceFile[]): Violation[] {
     for (const spec of specs) {
       const relative = spec.startsWith('.');
       const target = relative ? resolve(spec) : null;
-      if (target && !target.startsWith(moduleRoot)) add('R1', file.path, `caminho sai do módulo: ${spec}`);
+      if (target && !target.startsWith(moduleRoot)) add('R1', file.path, `path leaves the module: ${spec}`);
 
       if (layer === 'domain') {
         if (!relative) add('R2', file.path, `domain importa pacote: ${spec}`);
@@ -88,7 +88,7 @@ export function checkSources(files: readonly SourceFile[]): Violation[] {
       }
       if (layer === 'adapters' && sublayer === 'outbound' && target) {
         if (target.startsWith(`${moduleRoot}adapters/inbound/`) || target.startsWith(`${moduleRoot}di/`)) {
-          add('R4', file.path, `adapter de saída importa UI/DI: ${spec}`);
+          add('R4', file.path, `outbound adapter imports UI/DI: ${spec}`);
         }
       }
     }
@@ -108,7 +108,7 @@ function walk(root: string, dir: string, out: SourceFile[]) {
   }
 }
 
-/** Lê `src/**` (raiz = codigo/apps/web-admin-app). */
+/** Reads `src/**` (root = codigo/apps/web-admin-app). */
 export function collectSources(appDir: string): SourceFile[] {
   const files: SourceFile[] = [];
   walk(appDir, path.join(appDir, 'src'), files);

@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Tela de aceite de convite válido (quem convidou e como a pessoa vai aparecer)
-# Tela AceitarConvite · estado valido · como chegar: Abrir o link de convite do seed (deep link)
+# Valid invite acceptance screen (who invited and how the person will appear)
+# Screen AceitarConvite · state valido · how to get there: Open the seed invite link (deep link)
 - runFlow: ../../subflows/entrar.yaml
 - runFlow:
     file: ../../subflows/abrir-convite.yaml

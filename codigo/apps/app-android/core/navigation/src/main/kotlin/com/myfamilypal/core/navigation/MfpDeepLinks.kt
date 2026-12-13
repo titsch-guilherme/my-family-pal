@@ -1,8 +1,8 @@
 package com.myfamilypal.core.navigation
 
 /**
- * Deep links HTTPS (App Links, ADR-0023). Parser puro (sem `android.net.Uri`) para ser testável na JVM.
- * Suportado: `https://<host>/invite/{token}` com host `my-family-pal.com` ou `dev.my-family-pal.com`.
+ * HTTPS deep links (App Links, ADR-0023). Pure parser (no `android.net.Uri`) to be testable on the JVM.
+ * Supported: `https://<host>/invite/{token}` with host `my-family-pal.com` or `dev.my-family-pal.com`.
  */
 object MfpDeepLinks {
     private val hosts = setOf("my-family-pal.com", "dev.my-family-pal.com")

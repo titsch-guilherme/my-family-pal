@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente
-# Tela Familia · estado admin · como chegar: Aba Família, logado como administrador
+# Family list seen by an admin: you first, pending ones (valid and expired) and dependent
+# Screen Familia · state admin · how to get there: Family tab, signed in as admin
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - waitForAnimationToEnd

@@ -3,10 +3,10 @@ import type { DomainEvent } from '../../../domain/item.ts';
 import type { EventMetadata } from '../../../ports/item-repository.ts';
 import { SERVICE_NAME, SERVICE_SLUG } from '../../../service-info.ts';
 
-/** Retenção do evento no outbox (ADR-0020 / 04-dados): 90 dias, via TTL do DynamoDB. */
+/** Event retention in the outbox (ADR-0020 / 04-dados): 90 days, via DynamoDB TTL. */
 export const OUTBOX_TTL_SECONDS = 90 * 24 * 60 * 60;
 
-/** Evento de domínio -> envelope CloudEvents 1.0 com as extensões do projeto (ADR-0018). */
+/** Domain event -> CloudEvents 1.0 envelope with the project extensions (ADR-0018). */
 export const toCloudEvent = (event: DomainEvent, meta: EventMetadata): CloudEvent<DomainEvent['data']> => ({
   specversion: '1.0',
   id: event.eventId,
@@ -24,7 +24,7 @@ export const toCloudEvent = (event: DomainEvent, meta: EventMetadata): CloudEven
   data: event.data,
 });
 
-/** Item do outbox na tabela `-write`: `PK=FAMILY#<familyId>`, `SK=EVENT#<ulid>`. */
+/** Outbox item in the `-write` table: `PK=FAMILY#<familyId>`, `SK=EVENT#<ulid>`. */
 export interface OutboxItem {
   readonly PK: string;
   readonly SK: string;

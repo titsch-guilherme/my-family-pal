@@ -1,5 +1,5 @@
-// Sessão falsa para desenvolvimento local e testes (remotes standalone, adaptadores fake).
-// Nunca usar em prod: @mfp/web-config rejeita `auth.mode = "dev"` quando `environment = "prod"`.
+// Fake session for local development and tests (standalone remotes, fake adapters).
+// Never use in prod: @mfp/web-config rejects `auth.mode = "dev"` when `environment = "prod"`.
 
 import { createInMemorySessionStore } from './in-memory-session-store.ts';
 import type { Session, SessionProvider, SessionUser } from './session.ts';
@@ -7,12 +7,12 @@ import type { Session, SessionProvider, SessionUser } from './session.ts';
 export interface DevSessionProviderOptions {
   readonly user?: SessionUser;
   readonly accessToken?: string;
-  /** Padrão `true`: já começa autenticada após `initialize()`. */
+  /** Default `true`: starts authenticated after `initialize()`. */
   readonly autoSignIn?: boolean;
   /**
-   * Guarda o "saiu da conta" na sessão da aba (sessionStorage): recarregar a página continua sem sessão até
-   * entrar de novo, como no login real. Usado pelo app em `auth.mode = "dev"` (ex.: capturar o convite sem
-   * sessão); os testes não usam, para um teste não vazar para o outro.
+   * Keeps the "signed out" state in the tab session (sessionStorage): reloading the page stays without a session until
+   * signing in again, as with the real login. Used by the app in `auth.mode = "dev"` (e.g. capturing the invite without
+   * a session); the tests do not use it, so one test does not leak into another.
    */
   readonly persistSignOut?: boolean;
 }
@@ -26,7 +26,7 @@ const storage = (): Storage | null => {
   }
 };
 
-// Persona dos protótipos aprovados (05-design): dados sintéticos.
+// Persona of the approved prototypes (05-design): synthetic data.
 const DEFAULT_USER: SessionUser = { subject: 'dev-user', name: 'Guilherme', email: 'guilherme@exemplo.com' };
 
 export function createDevSessionProvider(options: DevSessionProviderOptions = {}): SessionProvider {

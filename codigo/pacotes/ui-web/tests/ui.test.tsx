@@ -18,7 +18,7 @@ function ThemeProbe() {
 }
 
 describe('ThemeProvider', () => {
-  it('em system não fixa data-theme (vale prefers-color-scheme de tokens.css)', () => {
+  it('in system does not set data-theme (prefers-color-scheme of tokens.css applies)', () => {
     render(
       <ThemeProvider>
         <ThemeProbe />
@@ -66,7 +66,7 @@ describe('componentes', () => {
     );
     expect(screen.getByRole('heading', { name: 'Cardápio' }).className).toBe('mfp-card__title');
     expect(screen.getByText('Almoço').className).toBe('mfp-card__body');
-    // Conteúdo rico vai direto no cartão, como nos protótipos (sem o texto de apoio em volta).
+    // Rich content goes straight in the card, as in the prototypes (without the supporting text around it).
     expect(screen.getByText('Conteúdo rico').parentElement?.className).toContain('mfp-card');
     expect(screen.getByRole('heading', { name: 'Nada aqui' }).className).toBe('mfp-empty-state__title');
     expect(document.querySelector('.mfp-empty-state__illustration--saude')).not.toBeNull();
@@ -90,7 +90,7 @@ describe('getWindowSizeClass (ADR-0028)', () => {
 });
 
 describe('[DS] componentes completados', () => {
-  it('Button google mostra o logotipo e busy troca o ícone pelo indicador', () => {
+  it('Button google shows the logo and busy swaps the icon for the indicator', () => {
     const { container, rerender } = render(<Button variant="google">Continuar com Google</Button>);
     expect(container.querySelector('.mfp-button--google .mfp-button__google-logo')).not.toBeNull();
     rerender(<Button variant="google" busy>Continuar com Google</Button>);
@@ -98,7 +98,7 @@ describe('[DS] componentes completados', () => {
     expect(container.querySelector('.mfp-button__google-logo')).toBeNull();
   });
 
-  it('AvatarStack tem um nome acessível e mostra +N além do máximo', () => {
+  it('AvatarStack has an accessible name and shows +N beyond the maximum', () => {
     const people = ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, name: id.toUpperCase() }));
     render(<AvatarStack people={people} label="A, B e mais 3" max={4} />);
     const group = screen.getByRole('img', { name: 'A, B e mais 3' });
@@ -106,7 +106,7 @@ describe('[DS] componentes completados', () => {
     expect(group.textContent).toContain('+2');
   });
 
-  it('MacroBar divide pela proporção e descreve o total', () => {
+  it('MacroBar splits by proportion and describes the total', () => {
     render(
       <MacroBar
         label="Proteína 30 g, carboidrato 60 g, gordura 10 g"
@@ -122,13 +122,13 @@ describe('[DS] componentes completados', () => {
     expect(segs[1]?.style.getPropertyValue('--mfp-macro-value')).toBe('60%');
   });
 
-  it('ProgressBar mostra o texto visível abaixo da barra', () => {
+  it('ProgressBar shows the visible text below the bar', () => {
     render(<ProgressBar label="Proteína" value={52} caption="62 g de 120 g" captionEnd="52 %" />);
     expect(screen.getByRole('progressbar', { name: 'Proteína' }).getAttribute('aria-valuenow')).toBe('52');
     expect(screen.getByText('62 g de 120 g')).toBeTruthy();
   });
 
-  it('Card interativo e com título de destaque', () => {
+  it('interactive Card with highlight title', () => {
     const { container } = render(<Card interactive displayTitle title="Cardápio" leading={<span>x</span>} />);
     expect(container.querySelector('.mfp-card--interactive .mfp-card__header .mfp-card__title--display')).not.toBeNull();
   });

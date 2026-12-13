@@ -2,7 +2,7 @@ import { GetCommand } from '@aws-sdk/lib-dynamodb';
 import type { IdempotencyRecord, IdempotencyStore } from '@mfp/service-kit';
 import type { DocumentClientLike } from './document-client.ts';
 
-/** `PK=IDEMP#<userId>#<key>`, `SK=IDEMP`. O escopo por usuário evita reaproveitar a resposta de outra pessoa. */
+/** `PK=IDEMP#<userId>#<key>`, `SK=IDEMP`. The per-user scope avoids reusing another person's response. */
 export const idempotencyItem = (record: IdempotencyRecord) => ({
   PK: `IDEMP#${record.scope}#${record.key}`,
   SK: 'IDEMP',
@@ -11,8 +11,8 @@ export const idempotencyItem = (record: IdempotencyRecord) => ({
 });
 
 /**
- * Store `transactional`: só LÊ. A gravação acontece dentro da transação do repositório
- * (estado + outbox + idempotência), então o kit nunca chama `save` (ver `IdempotencyStore`).
+ * `transactional` store: READ only. The write happens inside the repository transaction
+ * (state + outbox + idempotency), so the kit never calls `save` (see `IdempotencyStore`).
  */
 export class DynamoIdempotencyStore implements IdempotencyStore {
   readonly mode = 'transactional' as const;
@@ -35,12 +35,12 @@ export class DynamoIdempotencyStore implements IdempotencyStore {
       }),
     )) as { Item?: IdempotencyRecord } | undefined;
     const record = out?.Item;
-    // O TTL do DynamoDB remove com atraso: confere a expiração na leitura.
+    // DynamoDB TTL deletes late: check expiration on read.
     if (!record || record.expiresAt <= this.#nowSeconds()) return undefined;
     return record;
   }
 
   save(): Promise<void> {
-    return Promise.reject(new Error('DynamoIdempotencyStore é transacional: a gravação é feita pelo repositório.'));
+    return Promise.reject(new Error('DynamoIdempotencyStore is transactional: the repository does the write.'));
   }
 }

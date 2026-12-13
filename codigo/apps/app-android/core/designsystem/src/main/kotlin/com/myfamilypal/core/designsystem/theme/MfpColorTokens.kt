@@ -2,9 +2,9 @@ package com.myfamilypal.core.designsystem.theme
 
 import androidx.compose.ui.graphics.Color
 
-// GERADO a partir de 05-design/design-system/tokens/tokens.json (papéis semânticos).
-// Provisório até a geração automática por Style Dictionary (ADR-0025): não edite à mão;
-// regenere quando os tokens mudarem.
+// GENERATED from 05-design/design-system/tokens/tokens.json (semantic roles).
+// Provisional until automatic generation by Style Dictionary (ADR-0025): do not edit by hand;
+// regenerate when the tokens change.
 
 internal val lightTokens = MfpColors(
     bgApp = Color(0xFFF8F5EE),

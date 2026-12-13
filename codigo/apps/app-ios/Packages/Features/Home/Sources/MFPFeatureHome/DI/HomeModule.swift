@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Composição do módulo: o app chama `makeRootView()` e injeta as portas.
+/// Module composition: the app calls `makeRootView()` and injects the ports.
 public struct HomeModule: Sendable {
     private let repository: any HomeRepository
     public init(repository: any HomeRepository) { self.repository = repository }

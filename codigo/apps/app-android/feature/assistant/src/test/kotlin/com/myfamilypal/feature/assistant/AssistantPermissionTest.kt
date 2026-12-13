@@ -15,9 +15,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 
 /**
- * A regra de permissão é a mesma no assistente (RN-IDF-MEMBRO-012): quem decide é o serviço (api-agente); o app mostra
- * a resposta dele. Aqui, o assistente recusou um pedido que a matriz não concede (Marina, papel Membro, pedindo para
- * remover alguém) e o app exibe a explicação, sem nenhuma ação própria.
+ * The permission rule is the same in the assistant (RN-IDF-MEMBRO-012): the service (api-agente) decides; the app shows
+ * its answer. Here, the assistant refused a request the matrix does not grant (Marina, Member role, asking to
+ * remove someone) and the app shows the explanation, without any action of its own.
  */
 class AssistantPermissionTest {
     @get:Rule val main = MainDispatcherRule()
@@ -36,14 +36,14 @@ class AssistantPermissionTest {
     }
 
     @Test
-    fun `(RF-IDF-MEMBRO-010) C03 o assistente não executa a ação negada e o app mostra o motivo`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-MEMBRO-010) C03 the assistant does not run the denied action and the app shows the reason`() = runTest(main.dispatcher) {
         val gateway = RefusingGateway(conversation)
         val vm = AssistantViewModel(ListAssistantMessages(gateway))
         advanceUntilIdle()
         val items = assertIs<AssistantUiState.Content>(vm.uiState.value).items
         assertEquals(conversation, items)
         assertEquals("Não posso remover membros: só um administrador da família pode fazer isso. Peça ao Guilherme.", items.last().subtitle)
-        // O app só lê a conversa: nenhuma outra chamada ao serviço.
+        // The app only reads the conversation: no other call to the service.
         assertEquals(1, gateway.calls)
     }
 }

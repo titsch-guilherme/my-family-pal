@@ -8,7 +8,7 @@ import { createModuleFederationLoader } from './remotes/mf-loader.ts';
 import { createRemoteRegistry } from './remotes/remote-registry.ts';
 import { applyInitialLanguage } from './site/initial-language.ts';
 
-// Antes do primeiro render: idioma vindo da landing (`?lang=`) e a escolha de cookies da mesma origem.
+// Before the first render: language coming from the landing (`?lang=`) and the same-origin cookie choice.
 const locale = applyInitialLanguage();
 const consentStore = createCookieConsentStore(document, { secure: location.protocol === 'https:' });
 
@@ -21,8 +21,8 @@ void startWebApp({
       configured: Object.keys(runtime.config.remotes),
       telemetry: runtime.telemetry,
     });
-    // Carrega os remotes em segundo plano para a navegação conhecer os navItems; a rota atual
-    // dispara a carga do seu remote imediatamente (RemoteRoutes).
+    // Loads the remotes in the background so the navigation knows the navItems; the current route
+    // triggers loading its remote immediately (RemoteRoutes).
     setTimeout(() => void registry.preloadAll(), 0);
     return <App registry={registry} basePath={DEFAULT_BASE_PATH} locale={locale} consentStore={consentStore} />;
   },

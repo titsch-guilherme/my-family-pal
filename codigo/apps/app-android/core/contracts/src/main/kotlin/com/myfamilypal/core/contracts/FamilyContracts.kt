@@ -2,8 +2,8 @@ package com.myfamilypal.core.contracts
 
 import kotlinx.serialization.Serializable
 
-// Contratos do servico-identidade-familia (`codigo/contratos/family`, v1). Escritos à mão a partir dos schemas
-// até a geração (ADR-0018). Enums ficam como String aberta: o servidor pode ganhar valores novos.
+// Contracts of servico-identidade-familia (`codigo/contratos/family`, v1). Written by hand from the schemas
+// until generation (ADR-0018). Enums stay as open Strings: the server may gain new values.
 
 @Serializable
 data class MyContextFamilyDto(
@@ -71,11 +71,11 @@ data class PendingInviteDto(
 @Serializable
 data class ListPendingInvitesResponse(val items: List<PendingInviteDto> = emptyList())
 
-/** Resultado de `QRY-GetInviteShareLink`: o mesmo link do convite e a mesma validade (RF-IDF-CONVITE-006, ADR-0041). */
+/** Result of `QRY-GetInviteShareLink`: the same invite link and the same validity (RF-IDF-CONVITE-006, ADR-0041). */
 @Serializable
 data class InviteShareLinkDto(val inviteId: String, val url: String, val expiresAt: String)
 
-/** `state = valid` traz os demais campos; `unavailable` só o estado (expirado, usado, cancelado e inexistente são iguais). */
+/** `state = valid` brings the other fields; `unavailable` only the state (expired, used, cancelled and unknown are the same). */
 @Serializable
 data class InvitePreviewDto(
     val state: String,
@@ -112,7 +112,7 @@ data class InviteLinkDto(
 @Serializable data class RegisterUserAccountBody(val termsVersion: String)
 @Serializable class EmptyBody
 
-/** Resposta de command sem campos de interesse (o envelope pode trazer `version` etc.). */
+/** Command response without fields of interest (the envelope may carry `version` etc.). */
 @Serializable class CommandAck
 
 object FamilyContracts {

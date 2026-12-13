@@ -54,7 +54,7 @@ export function ProfilePage() {
         <TopBar
           title={t.profile.title}
           navigation={
-            // Sem família, o voltar leva a "Criar sua família" (protótipo semFamilia).
+            // Without a family, back leads to "Criar sua família" (semFamilia prototype).
             <Link to={routes.family.create()} className={iconButtonClass('outline')} aria-label={t.profile.back}>
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M15 6l-6 6 6 6" />

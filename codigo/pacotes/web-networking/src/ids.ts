@@ -4,19 +4,19 @@ const toHex = (bytes: Uint8Array): string => Array.from(bytes, (b) => b.toString
 
 const randomHex = (byteLength: number): string => {
   const bytes = new Uint8Array(byteLength);
-  // W3C Trace Context proíbe IDs só com zeros; a chance é desprezível, mas garantimos.
+  // W3C Trace Context forbids all-zero IDs; the chance is negligible, but we make sure.
   do {
     globalThis.crypto.getRandomValues(bytes);
   } while (bytes.every((b) => b === 0));
   return toHex(bytes);
 };
 
-/** `traceparent` W3C (versão 00, flag sampled), ex.: `00-<32 hex>-<16 hex>-01`. */
+/** W3C `traceparent` (version 00, sampled flag), e.g. `00-<32 hex>-<16 hex>-01`. */
 export const createTraceparent = (): string => `00-${randomHex(16)}-${randomHex(8)}-01`;
 
 export const createCorrelationId = (): string => globalThis.crypto.randomUUID();
 
-/** Uma chave por tentativa de ação do usuário; reutilize-a nas retentativas da mesma ação. */
+/** One key per user action attempt; reuse it in the retries of the same action. */
 export const newIdempotencyKey = (): string => globalThis.crypto.randomUUID();
 
 export const defaultRequestIds: RequestIdGenerator = {

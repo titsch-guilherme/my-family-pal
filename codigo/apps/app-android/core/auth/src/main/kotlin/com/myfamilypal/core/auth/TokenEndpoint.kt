@@ -10,9 +10,9 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 
-/** Endpoints OAuth do Cognito usados pelo app: `/oauth2/token` e `/oauth2/revoke`. */
+/** Cognito OAuth endpoints used by the app: `/oauth2/token` and `/oauth2/revoke`. */
 interface TokenEndpoint {
-    /** `null` quando o Cognito recusa (código ou refresh token inválido, conta bloqueada). */
+    /** `null` when Cognito refuses (invalid code or refresh token, blocked account). */
     suspend fun token(form: Map<String, String>): TokenResponse?
 
     suspend fun revoke(refreshToken: String)

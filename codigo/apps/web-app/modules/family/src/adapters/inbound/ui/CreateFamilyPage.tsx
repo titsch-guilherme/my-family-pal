@@ -1,4 +1,4 @@
-// Criar sua família (RF-IDF-FAMILIA-001/-003, RF-IDF-AUTH-005/-008): for whoever signs in without a family and
+// Create your family (RF-IDF-FAMILIA-001/-003, RF-IDF-AUTH-005/-008): for whoever signs in without a family and
 // without an invite. The field comes filled with "Família de {primeiro nome}"; empty name disables the button.
 
 import { Avatar, Banner, BrandLogo, Button, Dialog, EntryScreen, Field, ProgressBar } from '@mfp/ui';

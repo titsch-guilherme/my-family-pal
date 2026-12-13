@@ -5,7 +5,7 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
 
-/** Biblioteca Android base: SDKs, Java 17, serialização e dependências de teste padrão. */
+/** Base Android library: SDKs, Java 17, serialization and default test dependencies. */
 class AndroidLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("com.android.library")
