@@ -140,7 +140,8 @@
           "w": 0.841,
           "h": 0.199
         }
-      ]
+      ],
+      "regra": "diálogo nativo do Android (fileira de botões quebra por menos de 1 dp com a métrica de fonte do Robolectric)"
     },
     {
       "arquivo": "and-remover-membro-compact-escuro-nativo.png",
@@ -160,7 +161,8 @@
           "w": 0.841,
           "h": 0.114
         }
-      ]
+      ],
+      "regra": "diálogo nativo do Android (fileira de botões quebra por menos de 1 dp com a métrica de fonte do Robolectric)"
     },
     {
       "arquivo": "and-pendente-valido-medium-nativo.png",
@@ -171,7 +173,8 @@
       "tema": "claro",
       "prototipo_hash": "3cb4674d6ec93e78",
       "aderencia": 0.9416,
-      "regioes": []
+      "regioes": [],
+      "regra": "métrica de fonte do Robolectric: arredondamento das linhas de texto, sem causa de layout"
     },
     {
       "arquivo": "and-pendente-valido-medium-escuro-nativo.png",
@@ -182,7 +185,8 @@
       "tema": "escuro",
       "prototipo_hash": "3cb4674d6ec93e78",
       "aderencia": 0.9445,
-      "regioes": []
+      "regioes": [],
+      "regra": "métrica de fonte do Robolectric: arredondamento das linhas de texto, sem causa de layout"
     },
     {
       "arquivo": "and-aceitar-convite-medium-nativo.png",
@@ -193,7 +197,8 @@
       "tema": "claro",
       "prototipo_hash": "ab0d3b02fffb10a6",
       "aderencia": 0.9448,
-      "regioes": []
+      "regioes": [],
+      "regra": "métrica de fonte do Robolectric: arredondamento das linhas de texto, sem causa de layout"
     },
     {
       "arquivo": "and-adicionar-dependente-compact.png",
@@ -204,7 +209,8 @@
       "tema": "claro",
       "prototipo_hash": "89fbb0446c7f5605",
       "aderencia": 0.9488,
-      "regioes": []
+      "regioes": [],
+      "regra": "Maestro no emulador: recorte e anti-aliasing"
     },
     {
       "arquivo": "and-familia-renomear-compact.png",
@@ -215,7 +221,8 @@
       "tema": "claro",
       "prototipo_hash": "b2d34bd4ffc49ff4",
       "aderencia": 0.9486,
-      "regioes": []
+      "regioes": [],
+      "regra": "Maestro no emulador: recorte e anti-aliasing"
     }
   ],
   "telas_por_plataforma": [
