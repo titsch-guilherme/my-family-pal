@@ -2540,7 +2540,7 @@ def cmd_rebasear(a) -> None:
         print("(simulação: nada foi gravado; use --aplicar)")
 
 
-MECANICA_TIPOS = ("TELA", "FLUXO", "ART", "COMP")   # RF, capacidade, pergunta e ADR nunca: mudar um deles é decisão
+MECANICA_TIPOS = ("TELA", "FLUXO", "ART", "COMP")   # RF, capacidade e ADR nunca; pergunta só para registrar na linha a decisão já aprovada
 DECISOES_MD = "08-governanca/atas-e-decisoes/decisoes-de-implementacao.md"
 DIVERGENCIAS_MD = "08-governanca/backlog/divergencias.md"
 
@@ -2553,6 +2553,7 @@ def cmd_recarimbar(a) -> None:
     """
     mod, inv, est, aud = preparar(a.modulo)
     alterados = {x["chave"]: x for x in aud["alterados_desde_decisao"] if x.get("invalida_aprovacao")}
+    atrasados = {x["chave"] for x in aud.get("telas_a_atualizar", [])}   # tela ou fluxo aprovado antes de uma mudança do RF
     pedidos = [k.strip() for k in a.itens.split(",") if k.strip()]
     divs = [d.strip() for d in a.divergencias.split(",") if d.strip()]
     erros = []
@@ -2568,10 +2569,17 @@ def cmd_recarimbar(a) -> None:
     for k in pedidos:
         if k not in inv["itens"]:
             erros.append(f"{k}: não existe no módulo {mod}")
+        elif inv["itens"][k]["tipo"] == "PQ":
+            # Pergunta aprovada na rodada e depois registrada como decidida na própria linha: o registro muda o texto.
+            # Só isso é mecânico; pergunta ainda a confirmar, ou decidida sem aprovação anterior, não entra.
+            if not inv["itens"][k].get("decidido_doc"):
+                erros.append(f"{k}: a pergunta não está registrada como decidida no módulo; mudar a sugestão é decisão do responsável")
+            elif k not in alterados:
+                erros.append(f"{k}: não está aprovada e alterada depois (nada a recarimbar)")
         elif inv["itens"][k]["tipo"] not in MECANICA_TIPOS:
             erros.append(f"{k}: {TIPO_ROTULO[inv['itens'][k]['tipo']].lower()} não aceita correção mecânica; mudar esse item é decisão do responsável")
-        elif k not in alterados:
-            erros.append(f"{k}: não está aprovado e alterado depois (nada a recarimbar)")
+        elif k not in alterados and k not in atrasados:
+            erros.append(f"{k}: não está aprovado e alterado depois, nem atrás de um RF (nada a recarimbar)")
     if erros:
         sys.exit("Correção mecânica recusada:\n  - " + "\n  - ".join(erros))
     ests = {mod: est}
@@ -2589,6 +2597,9 @@ def cmd_recarimbar(a) -> None:
             "classe": "mecanica", "regra": a.regra, "divergencias": divs, "hash": v["hash"], "hash_anterior": antes,
             "feedback": f"correção mecânica ({a.regra}); {', '.join(divs)}"})
         reg["hash"] = v["hash"]
+        if v["tipo"] in ("TELA", "FLUXO") and v.get("rfs"):
+            # A tela ou o fluxo foi conferido contra os RFs de agora: a comparação "RF mais novo que a tela" recomeça daqui.
+            reg["rfs_hash"] = {rid: (inv["itens"].get(f"RF:{rid}") or {}).get("hash") for rid in v["rfs"]}
         linhas.append(f"| {hoje()} | {TIPO_ROTULO[v['tipo']]} {v['id']} | {', '.join(divs)} | {a.regra.replace('|', '/')} | {a.resumo.replace('|', '/') or '—'} | `{antes[:8]}` → `{v['hash'][:8]}` |")
     if not a.aplicar:
         print("(simulação: nada foi gravado; use --aplicar)")

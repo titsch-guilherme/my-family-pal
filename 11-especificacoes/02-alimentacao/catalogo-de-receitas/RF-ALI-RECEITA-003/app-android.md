@@ -1,0 +1,245 @@
+---
+id: ESP-RF-ALI-RECEITA-003-app-android
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-ALI-RECEITA-003
+componente: app-android
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
+afeta: [app-android]
+base: 921ad61936224254
+atualizado: 2026-12-12
+---
+
+# RF-ALI-RECEITA-003 · app-android — Criar receita
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-ALI-RECEITA-003](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario/README.md#rf-ali-receita-003--criar-receita) · capacidade `catalogo-de-receitas` · visão do RF: [README](README.md) · fila: [_por-componente/app-android.md](../../_por-componente/app-android.md)
+
+> Como membro adulto, quero cadastrar uma receita da família, para que ela entre no planejamento do cardápio.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r03 (2026-12-13) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Receitas |
+| Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
+| Fluxos em `3-aprovado` | ✅ | 02-planejar-a-semana |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: ALI-P-09 |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `:feature:recipes` em `codigo/apps/app-android/feature/recipes/` (já existe na fundação).
+- **Camadas:** `src/main/kotlin/com/myfamilypal/feature/recipes/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-android](../../../../03-arquitetura/02-por-componente/app-android/README.md) · ficha [04-componentes/app-android](../../../../04-componentes/app-android/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-CreateRecipe` | envia (`POST`, com `Idempotency-Key` por tentativa) | [CreateRecipe.v1.json](../../../../codigo/contratos/nutrition/commands/CreateRecipe.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `:core:contracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Receitas](../../../../05-design/telas/3-aprovado/alimentacao/Receitas/README.md) | `lista`, `vazio`, `detalhe`, `acoes`, `criar`, `ingrediente`, `editar`, `excluir`, `excluida` | compact, medium, expanded, large | [Receitas.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Receitas/Receitas.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-android.md](../../../00-design-system/ActionDock/app-android.md) | 3-aprovado |
+| Badge | [Badge/app-android.md](../../../00-design-system/Badge/app-android.md) | 3-aprovado |
+| Banner | [Banner/app-android.md](../../../00-design-system/Banner/app-android.md) | 3-aprovado |
+| Button | [Button/app-android.md](../../../00-design-system/Button/app-android.md) | 3-aprovado |
+| Card | [Card/app-android.md](../../../00-design-system/Card/app-android.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-android.md](../../../00-design-system/Checkbox/app-android.md) | 3-aprovado |
+| Chip | [Chip/app-android.md](../../../00-design-system/Chip/app-android.md) | 3-aprovado |
+| EmptyState | [EmptyState/app-android.md](../../../00-design-system/EmptyState/app-android.md) | 3-aprovado |
+| Fab | [Fab/app-android.md](../../../00-design-system/Fab/app-android.md) | 3-aprovado |
+| Field | [Field/app-android.md](../../../00-design-system/Field/app-android.md) | 3-aprovado |
+| FoodItem | [FoodItem/app-android.md](../../../00-design-system/FoodItem/app-android.md) | 3-aprovado |
+| IconButton | [IconButton/app-android.md](../../../00-design-system/IconButton/app-android.md) | 3-aprovado |
+| ListItem | [ListItem/app-android.md](../../../00-design-system/ListItem/app-android.md) | 3-aprovado |
+| MacroSplit | [MacroSplit/app-android.md](../../../00-design-system/MacroSplit/app-android.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-android.md](../../../00-design-system/NavigationRail/app-android.md) | 3-aprovado |
+| NutritionFacts | [NutritionFacts/app-android.md](../../../00-design-system/NutritionFacts/app-android.md) | 3-aprovado |
+| Sheet | [Sheet/app-android.md](../../../00-design-system/Sheet/app-android.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-android.md](../../../00-design-system/Snackbar/app-android.md) | 3-aprovado |
+| TabBar | [TabBar/app-android.md](../../../00-design-system/TabBar/app-android.md) | 3-aprovado |
+| TopBar | [TopBar/app-android.md](../../../00-design-system/TopBar/app-android.md) | 3-aprovado |
+
+**Mapa da tela para Jetpack Compose** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; dp = px do protótipo; texto em sp):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Receitas | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| Receitas | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
+| Receitas | `mfp-badge` | `warning` | `MfpBadge` | ✓ |
+| Receitas | `mfp-banner` | `warning` | `MfpBanner` | ✓ |
+| Receitas | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
+| Receitas | `mfp-card` | — | `MfpCard` | ✓ |
+| Receitas | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
+| Receitas | `mfp-chip` | — | `MfpChip` | falta |
+| Receitas | `mfp-dialog` | — | `MfpDialog` | ✓ |
+| Receitas | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
+| Receitas | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Receitas | `mfp-field` | `leading`, `unit` | `MfpField` | ✓ |
+| Receitas | `mfp-food-item` | — | `MfpFoodItem` | falta |
+| Receitas | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Receitas | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
+| Receitas | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
+| Receitas | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
+| Receitas | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| Receitas | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Receitas | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
+| Receitas | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
+| Receitas | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
+| Receitas | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
+
+Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Receitas: `.sx-members`: gap 8px · padding 2px 0 4px
+- Receitas: `.sx-section`: width 100%
+- Receitas: `.sx-stack`: gap 12px · min-width 0
+- Receitas: `.sx-split`: gap 16px
+- Receitas: `.sx-grid`: gap 12px
+- Receitas: `.sx-day`: gap 8px
+- Receitas: `.sx-day__label`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Receitas: `.sx-day__label small`: font 400 13px/1.3 "DM Sans"
+- Receitas: `.sx-group`: margin 6px 0 0 · font 700 12px/1.3 "DM Sans"
+- Receitas: `.sx-dock`: gap 10px · width 100%
+- Receitas: `.sx-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- Receitas: `.sx-fields`: gap 16px
+- Receitas: `.sx-panel`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Receitas: `.sx-panel h2, .sx-panel h3`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Receitas: `.sx-note`: margin 0 · font 400 13px/1.4 "DM Sans"
+- Receitas: `.sx-big`: margin 0 · font 600 34px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Receitas: `.sx-big small`: font 500 14px/1 "DM Sans"
+- Receitas: `.sx-chips`: gap 8px
+- Receitas: `.sx-photo`: border-radius 16px
+- Receitas: `.sx-photo svg`: width 40px · height 40px
+- Receitas: `.sx-fieldset`: margin 0 · padding 0 · border 0 · gap 8px
+- Receitas: `.sx-fieldset > legend`: padding 0 · margin-bottom 4px
+- Receitas: `.sx-qty`: gap 12px
+- Receitas: `.sx-row`: gap 12px
+- Receitas: `.sx-fab-space`: height 72px
+
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `adicionar-alimento-cadastrar` | AdicionarAlimento `cadastrar` | compact | — |
+| `receitas-criar` | Receitas `criar` | compact | — |
+
+**Fluxos:** [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-ALI-RECEITA-001` | Uma receita pertence a uma família e é visível a todos os membros. Só membros adultos criam, editam e excluem. O app registra quem criou. |
+| `RN-ALI-RECEITA-002` | Campos: nome (1 a 80 caracteres, obrigatório); **refeições em que se aplica** (ao menos uma, várias permitidas: Café da manhã, Almoço e jantar, Lanches; decidido em 2026-12-12, revisão r02 do módulo 02); tempo de preparo em minutos (inteiro de 1 a 600); **porções** = rendimento (inteiro de 1 a 50); ingredientes; modo de preparo (texto opcional, até 4000 caracteres). |
+| `RN-ALI-RECEITA-003` | Cada **ingrediente** é um alimento (do catálogo base ou da família) com quantidade maior que 0, em gramas (ou mililitros para líquidos) como valor interno; a interface mostra e aceita a unidade configurada no app (conversão só na apresentação, `RN-ALI-ALIMENTO-011`). Mesmo alimento não aparece duas vezes na receita. Mínimo de 1 ingrediente. Medidas do alimento aceitas como entrada, convertidas para g ou mL (`RN-ALI-ALIMENTO-013`, (decidido em 2026-12-12, ALI-P-28)) (antes desta revisão: sem medidas caseiras nesta fase). |
+| `RN-ALI-RECEITA-007` | Uma receita só é considerada pelo cardápio se tem ao menos 1 ingrediente e 1 porção; as **refeições em que se aplica** definem onde ela pode entrar (`RN-ALI-CARDAPIO-003`). |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-CQRS-SEG-001](../../../../02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs/README.md), [RNF-CQRS-DISP-001](../../../../02-requisitos-nao-funcionais/02-por-componente/servicos-cqrs/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0018](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) (aprovado), [ADR-0019](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0019-eventos-com-eventbridge-sqs-e-outbox.md) (aprovado), [ADR-0047](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0047-valores-nutricionais-medidas-e-valores-congelados.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Receita válida | cobre | unidade + UI | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita003Test.kt` |
+| C02 Sem ingredientes | provável N/A | unidade + UI | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita003Test.kt` |
+| C03 Sem refeição marcada | provável N/A | unidade + UI | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita003Test.kt` |
+| C04 Receita em mais de uma refeição | provável N/A | unidade + UI | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita003Test.kt` |
+| C05 Ingrediente inexistente | provável N/A | unidade + UI | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita003Test.kt` |
+| C06 Sem permissão | provável N/A | unidade + UI | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita003Test.kt` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-RECEITA-003] <título do cenário>`, para `grep -r RF-ALI-RECEITA-003 codigo/` achar todos.
+
+- **Níveis:** unidade (casos de uso e ViewModel, JUnit) em `src/test`; UI com Compose Test em `src/androidTest` (instrumentado, local com evidência no PR). Onde roda: CI ci-app-android (unidade) · Local emulador (instrumentado) ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture` (em `codigo/apps/app-android`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/02-alimentacao/catalogo-de-receitas/RF-ALI-RECEITA-003.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-RECEITA-003 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `and`), acrescenta a execução e, no fim, `revalidar` e `indice 02-alimentacao --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-android.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-ALI-RECEITA-003` | `c52332939ffab091` |
+| Cenário | `Ingrediente inexistente` | `6d5b8bf50703233c` |
+| Cenário | `Receita em mais de uma refeição` | `a412deabea9e4d8c` |
+| Cenário | `Receita válida` | `a2dcd4bcbff9d69b` |
+| Cenário | `Sem ingredientes` | `b8e35690b4a6ef75` |
+| Cenário | `Sem permissão` | `8ce672241283a452` |
+| Cenário | `Sem refeição marcada` | `ff5dffd2d4c96ee6` |
+| RN | `RN-ALI-RECEITA-001` | `8cb1187259ac99f1` |
+| RN | `RN-ALI-RECEITA-002` | `1736e8a53488fd98` |
+| RN | `RN-ALI-RECEITA-003` | `bc6f9f5ccc756bae` |
+| RN | `RN-ALI-RECEITA-007` | `4517d3a412af9bbc` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `14214927ee611ab4` |
+| Contrato | `codigo/contratos/nutrition/events/RecipeCreated.v1.json` | `bc8c2e71650df47b` |
+| Tela | `alimentacao/Receitas` | `ad599d63540f9a21` |
+| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `Fab` | `721c3d9673ee8979` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `FoodItem` | `5f00a26c7b5ea326` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `MacroSplit` | `86205948271f3231` |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
+| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `16f825fa588a75da` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (7ec318fb→14214927); Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |

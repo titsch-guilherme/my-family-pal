@@ -1,0 +1,76 @@
+---
+id: ESP-DS-MealLog-web-app
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+componente_ds: MealLog
+componente: web-app
+deriva_de: [05-design/design-system/componentes/3-aprovado/MealLog]
+afeta: [web-app]
+base: 5c0d76fd2707ea91
+atualizado: 2026-12-12
+---
+
+# MealLog · web-app
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas; escreva só em "Notas de implementação"._
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| Componente em `3-aprovado` | ✅ | etapa atual: 3-aprovado |
+| Já existe no código | — | não |
+
+## 2. O que implementar
+
+- **Alvo:** `MealLog` exportado por `@mfp/ui` ([README aprovado do componente](../../../05-design/design-system/componentes/3-aprovado/MealLog/README.md), [preview](../../../05-design/design-system/componentes/3-aprovado/MealLog/preview.html)).
+- **Tokens e mapeamento por plataforma:** [plataformas.md](../../../05-design/design-system/plataformas.md); tamanhos e adaptatividade em [adaptatividade.md](../../../05-design/design-system/adaptatividade.md).
+- **Arquivo sugerido:** `codigo/pacotes/ui-web/src/components.tsx`.
+
+**Medidas do protótipo** (CSS do design system com os tokens resolvidos; a implementação usa os tokens da plataforma, com estes valores):
+
+- `.mfp-meal-log`: border 1px solid var(--mfp-border-default) · border-radius 16px
+- `.mfp-meal-log__head`: gap 2px 12px · padding 16px
+- `.mfp-meal-log__name`: margin 0 · font 700 17px/1.3 "DM Sans"
+- `.mfp-meal-log__range`: margin 0 · font 400 13px/1.35 "DM Sans"
+- `.mfp-meal-log__total`: font 600 17px/1.2 "DM Sans"
+- `.mfp-meal-log__status`: width fit-content · margin-top 4px · padding 2px 8px · border-radius 999px · font 600 12px/1.3 "DM Sans"
+- `.mfp-meal-log__items`: margin 0 · padding 0
+- `.mfp-meal-log__item`: gap 0 12px · min-height 52px · padding 8px 16px
+- `.mfp-meal-log__item-name`: font 500 15px/1.3 "DM Sans"
+- `.mfp-meal-log__item-meta`: font 400 13px/1.3 "DM Sans"
+- `.mfp-meal-log__item-kcal`: font 500 14px/1.2 "DM Sans"
+- `.mfp-meal-log__planned`: gap 12px · padding 10px 16px · font 400 13px/1.35 "DM Sans"
+- `.mfp-meal-log__actions`: gap 8px · padding 8px 12px
+
+## 3. Quem depende
+
+- **Telas:** Diario.
+- **RFs:** RF-ALI-DIARIO-001, RF-ALI-DIARIO-002, RF-ALI-DIARIO-006, RF-ALI-DIARIO-008, RF-ALI-DIARIO-010, RF-ALI-DIARIO-011, RF-ALI-DIARIO-012, RF-ALI-DIARIO-013, RF-ALI-DIARIO-014, RF-ALI-DIARIO-015, RF-ALI-DIARIO-016, RF-ALI-RESTRICAO-005. As specs de tela desses RFs em `web-app` esperam este componente pronto (ou fazem um stub local temporário, registrado nas notas).
+
+## 4. Verificação
+
+- Todas as variantes, estados (padrão, foco, desabilitado, erro quando houver) e temas claro e escuro do README; alvo de toque e contraste (RNF-USAB-001, RNF-USAB-003).
+- Teste de componente ou preview com captura no PR (unidade e componente (Vitest + Testing Library) em `tests/`).
+- `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`).
+
+## 5. Base desta spec
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| Componente | `MealLog` | `576660c6f405db86` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-12 | criada | gerada a partir do componente do design system |

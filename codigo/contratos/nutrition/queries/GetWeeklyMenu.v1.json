@@ -172,6 +172,47 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "perServing": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "kcal": {
+                            "type": "number",
+                            "maximum": 10000,
+                            "multipleOf": 0.1,
+                            "minimum": 0,
+                            "description": "Calorias (kcal)."
+                          },
+                          "proteinG": {
+                            "type": "number",
+                            "maximum": 1000,
+                            "multipleOf": 0.1,
+                            "minimum": 0,
+                            "description": "Gramas."
+                          },
+                          "carbsG": {
+                            "type": "number",
+                            "maximum": 1000,
+                            "multipleOf": 0.1,
+                            "minimum": 0,
+                            "description": "Gramas."
+                          },
+                          "fatG": {
+                            "type": "number",
+                            "maximum": 1000,
+                            "multipleOf": 0.1,
+                            "minimum": 0,
+                            "description": "Gramas."
+                          }
+                        },
+                        "required": [
+                          "kcal",
+                          "proteinG",
+                          "carbsG",
+                          "fatG"
+                        ],
+                        "description": "Calorias e macros por porção, guardados quando a receita entrou no cardápio (RN-ALI-RECEITA-006)."
                       }
                     },
                     "required": [
