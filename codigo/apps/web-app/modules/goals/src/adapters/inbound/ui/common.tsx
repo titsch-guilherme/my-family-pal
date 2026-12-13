@@ -31,8 +31,11 @@ export const TrashIcon = icon('M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v
 export const ChevronIcon = icon('M9 6l6 6-6 6');
 export const ReactivateIcon = icon('M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5');
 
-/** The design-system DatePicker field with this module's texts and the UI locale (record: max = today; deadline: min). */
-export function GoalsDateField(props: Omit<DateFieldProps, 'labels' | 'locale'>) {
+/**
+ * The design-system DatePicker field with this module's texts and the UI locale (record: max = today; deadline: min).
+ * `notes={false}` leaves out the "no future dates" notes (the date of birth's limit is the 18th birthday).
+ */
+export function GoalsDateField({ notes = true, ...props }: Omit<DateFieldProps, 'labels' | 'locale'> & { readonly notes?: boolean }) {
   const d = t.datePicker;
   return (
     <DateField
@@ -54,8 +57,7 @@ export function GoalsDateField(props: Omit<DateFieldProps, 'labels' | 'locale'>)
         mask: d.mask,
         invalid: d.invalid,
         dayToday: d.dayToday,
-        noteMax: d.noteNoFuture,
-        noteMin: d.noteFutureOnly,
+        ...(notes ? { noteMax: d.noteNoFuture, noteMin: d.noteFutureOnly } : {}),
       }}
     />
   );

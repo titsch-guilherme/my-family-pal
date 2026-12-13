@@ -1,33 +1,38 @@
-// The HTTP adapter over the DEC-050 health contract: CreateGoal answers the new goal in `aggregateId`, the body
-// assessments come from QRY-ListBodyAssessments, and goals and entries carry UTC instants (createdAt, statusChangedAt,
-// editedAt) that the screens show in local time.
-import type { HttpClient, HttpRequest } from '@mfp/web-networking';
-import RecordBodyAssessment from '@mfp/contracts/health/commands/RecordBodyAssessment.v1.json' with { type: 'json' };
+// The HTTP adapter over the health contract: CreateGoal answers the new goal in `aggregateId` (DEC-050), the body
+// assessments come from QRY-ListBodyAssessments, goals and entries carry UTC instants that the screens show in local
+// time, every command body follows its JSON Schema (contract test, code review of PR 68), and every health call
+// carries the device's time zone in `X-Time-Zone` (DEC-081).
 import { describe, expect, it } from 'vitest';
 import { createHttpHealthGateway } from '../src/adapters/outbound/http-health-gateway.ts';
+import { deviceTimeZone, localToday } from '../src/adapters/outbound/local-date.ts';
 import { formatTimeOf, localDateOf } from '../src/adapters/inbound/ui/format.ts';
-
-function fakeHttp(answers: Record<string, unknown>) {
-  const calls: HttpRequest[] = [];
-  const http: HttpClient = {
-    async request<T>(request: HttpRequest) {
-      calls.push(request);
-      const name = request.path.split('/').pop()!;
-      if (!(name in answers)) throw new Error(`unexpected ${request.path}`);
-      return { status: 200, headers: new Headers(), data: answers[name] as T, correlationId: 'c' };
-    },
-  };
-  return { http, calls };
-}
+import { contractErrors, expectCommandsFollowContract, expectTimeZoneOnHealthCalls, recordingHttp } from './health-contract.ts';
 
 const context = {
   GetMyContext: { family: { familyId: 'f-1', memberId: 'm-1', kind: 'adult' } },
   ListFamilyMembers: { items: [{ memberId: 'm-1', displayName: 'Guilherme', kind: 'adult', status: 'active' }], nextToken: null },
 };
+const accepted = (aggregateId: string, result?: unknown) => ({ status: 'completed', aggregateId, ...(result ? { result } : {}) });
+const profile = { memberId: 'm-1', sex: 'male', birthDate: '1996-03-14', heightCm: null, activityLevel: null, restingEnergyKcal: null, updatedAt: '2026-12-08T15:00:00Z' };
+
+const everyAnswer = {
+  ...context,
+  CreateGoal: accepted('g-9', { goalId: 'g-9', initialEntryId: 'e-1', status: 'active' }),
+  UpdateGoal: accepted('g-9'),
+  DeleteGoal: accepted('g-9'),
+  RecordProgress: accepted('e-2'),
+  UpdateProgressEntry: accepted('e-2'),
+  DeleteProgressEntry: accepted('e-2'),
+  RecordBodyAssessment: accepted('a-1', { entryIds: ['e-3'], estimatedBodyFatPercent: 14.9, reachedGoalIds: [] }),
+  DeleteBodyAssessment: accepted('a-1'),
+  UpdateHealthProfile: accepted('m-1'),
+  GetHealthProfile: profile,
+  ListGoals: { items: [] },
+};
 
 describe('HTTP health gateway (DEC-050)', () => {
   it('CreateGoal returns the goal id from aggregateId', async () => {
-    const { http, calls } = fakeHttp({ ...context, CreateGoal: { status: 'completed', aggregateId: 'g-9', result: { goalId: 'g-9', initialEntryId: 'e-1', status: 'active' } } });
+    const { http, calls } = recordingHttp({ ...context, CreateGoal: everyAnswer.CreateGoal });
     const gateway = createHttpHealthGateway(http);
     await gateway.getHousehold();
     const created = await gateway.createGoal({ memberId: 'm-1', type: 'body_weight', measureId: 'body-weight', unit: 'kg', title: 'Chegar a 78 kg', initialValue: 86, targetValue: 78 });
@@ -40,27 +45,89 @@ describe('HTTP health gateway (DEC-050)', () => {
       { assessmentId: 'a-2', date: '2026-12-08', protocolId: 'jackson-pollock-3-male', measureCount: 3, estimatedBodyFatPercent: 14.9 },
       { assessmentId: 'a-1', date: '2026-11-02', protocolId: null, measureCount: 2, estimatedBodyFatPercent: null },
     ];
-    const { http, calls } = fakeHttp({ ...context, ListBodyAssessments: { items } });
+    const { http, calls } = recordingHttp({ ...context, ListBodyAssessments: { items } });
     const gateway = createHttpHealthGateway(http);
     await gateway.getHousehold();
     expect(await gateway.listBodyAssessments('m-1')).toEqual(items);
     expect(calls.at(-1)).toMatchObject({ method: 'GET', path: '/api/health/v1/queries/ListBodyAssessments', query: { familyId: 'f-1', memberId: 'm-1' } });
   });
 
-  it('a free assessment goes out with protocolId null, a value of the contract enum (RF-SAU-PROGRESSO-007)', async () => {
-    const allowed = RecordBodyAssessment.properties.protocolId.enum as ReadonlyArray<string | null>;
-    const { http, calls } = fakeHttp({ ...context, RecordBodyAssessment: { status: 'completed', aggregateId: 'a-1', result: { entryIds: ['e-1'], estimatedBodyFatPercent: null, reachedGoalIds: [] } } });
+  it('reads the health profile with QRY-GetHealthProfile (RN-SAU-PROGRESSO-011)', async () => {
+    const { http, calls } = recordingHttp({ ...context, GetHealthProfile: profile });
     const gateway = createHttpHealthGateway(http);
-    await gateway.getHousehold();
-    await gateway.recordBodyAssessment({ assessmentId: 'a-1', memberId: 'm-1', protocolId: 'custom', date: '2026-12-08', measures: [{ measureId: 'circumference-waist', value: 80 }] });
-    const sent = (calls.at(-1)?.body as { protocolId: string | null }).protocolId;
-    expect(sent).toBeNull();
-    expect(allowed).toContain(sent);
+    expect(await gateway.getHealthProfile('m-1')).toEqual(profile);
+    expect(calls.at(-1)).toMatchObject({ method: 'GET', path: '/api/health/v1/queries/GetHealthProfile', query: { familyId: 'f-1', memberId: 'm-1' } });
   });
 
   it('shows createdAt and statusChangedAt in local date and time', () => {
     const instant = new Date('2026-12-01T07:42:00').toISOString();
     expect(localDateOf(instant)).toBe('2026-12-01');
     expect(formatTimeOf(instant)).toBe('7:42');
+  });
+
+  it('B3 today is the local date at 22:30, not the UTC date', () => {
+    expect(localToday(new Date(2026, 11, 8, 22, 30))).toBe('2026-12-08');
+    expect(localToday(new Date(2026, 11, 9, 0, 30))).toBe('2026-12-09');
+  });
+});
+
+describe('HTTP health gateway follows the health contract', () => {
+  it('every command body it sends is valid against codigo/contratos/health/commands', async () => {
+    const { http, calls } = recordingHttp(everyAnswer);
+    const gateway = createHttpHealthGateway(http);
+    await gateway.createGoal({ memberId: 'm-1', type: 'body_measure', measureId: 'circumference-waist', unit: 'cm', title: 'Cintura 86 cm', initialValue: 90.5, targetValue: 86, deadline: '2027-02-28' });
+    await gateway.updateGoal('g-9', { title: 'Cintura 85 cm', targetValue: 85, deadline: null });
+    await gateway.updateGoal('g-9', { status: 'completed' });
+    await gateway.deleteGoal('g-9');
+    await gateway.recordProgress({ memberId: 'm-1', measureId: 'body-weight', unit: 'kg', value: 81.4, date: '2026-12-08', note: 'depois do treino' });
+    await gateway.recordProgress({ memberId: 'm-1', performanceName: 'Nadar 1.500 m', unit: 'min', value: 33.5, date: '2026-12-08' });
+    await gateway.updateProgressEntry('e-2', { value: 81.2, date: '2026-12-07', note: null });
+    await gateway.deleteProgressEntry('e-2');
+    await gateway.recordBodyAssessment({
+      assessmentId: 'a-1',
+      memberId: 'm-1',
+      protocolId: 'jackson-pollock-3-male',
+      date: '2026-12-08',
+      measures: [
+        { measureId: 'skinfold-chest', value: 12 },
+        { measureId: 'skinfold-abdominal', value: 22.5 },
+        { measureId: 'skinfold-thigh', value: 15 },
+      ],
+      estimateInputs: { sex: 'male', birthDate: '1996-03-14' },
+    });
+    await gateway.recordBodyAssessment({ assessmentId: 'a-2', memberId: 'm-1', protocolId: null, date: '2026-12-08', measures: [{ measureId: 'circumference-waist', value: 80.35 }] });
+    await gateway.deleteBodyAssessment('a-1');
+    await gateway.updateHealthProfile('m-1', { sex: 'female', birthDate: null });
+    const checked = expectCommandsFollowContract(calls);
+    expect(new Set(checked)).toEqual(
+      new Set(['CreateGoal', 'UpdateGoal', 'DeleteGoal', 'RecordProgress', 'UpdateProgressEntry', 'DeleteProgressEntry', 'RecordBodyAssessment', 'DeleteBodyAssessment', 'UpdateHealthProfile']),
+    );
+  });
+
+  it('B5 a free assessment goes out with protocolId null (RF-SAU-PROGRESSO-007)', async () => {
+    const { http, calls } = recordingHttp(everyAnswer);
+    await createHttpHealthGateway(http).recordBodyAssessment({ assessmentId: 'a-1', memberId: 'm-1', protocolId: null, date: '2026-12-08', measures: [{ measureId: 'circumference-waist', value: 80 }] });
+    expect((calls.at(-1)?.body as { protocolId: unknown }).protocolId).toBeNull();
+    expect(contractErrors('RecordBodyAssessment', { ...(calls.at(-1)?.body as object), protocolId: 'custom' })).not.toBeNull();
+  });
+
+  it('B10 estimateInputs carry sex and date of birth; the old age field is refused by the contract', async () => {
+    const { http, calls } = recordingHttp(everyAnswer);
+    const body = { assessmentId: 'a-1', memberId: 'm-1', protocolId: 'jackson-pollock-7' as const, date: '2026-12-08', measures: [{ measureId: 'skinfold-chest', value: 12 }], estimateInputs: { sex: 'female' as const, birthDate: '1990-01-31' } };
+    await createHttpHealthGateway(http).recordBodyAssessment(body);
+    expect((calls.at(-1)?.body as { estimateInputs: unknown }).estimateInputs).toEqual({ sex: 'female', birthDate: '1990-01-31' });
+    expect(contractErrors('RecordBodyAssessment', { familyId: 'f-1', ...body, estimateInputs: { sex: 'male', ageYears: 35.5 } })).not.toBeNull();
+  });
+
+  it('every health call carries X-Time-Zone with the device time zone, and family calls do not (DEC-081)', async () => {
+    const { http, calls } = recordingHttp(everyAnswer);
+    const gateway = createHttpHealthGateway(http);
+    await gateway.getHousehold();
+    await gateway.listGoals('m-1', 'active');
+    await gateway.getHealthProfile('m-1');
+    await gateway.createGoal({ memberId: 'm-1', type: 'body_weight', measureId: 'body-weight', unit: 'kg', title: 'Chegar a 78 kg', initialValue: 86, targetValue: 78 });
+    await gateway.updateHealthProfile('m-1', { sex: 'male' });
+    expect(deviceTimeZone()).toBe(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    expectTimeZoneOnHealthCalls(calls, deviceTimeZone());
   });
 });

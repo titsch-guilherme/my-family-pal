@@ -14,6 +14,7 @@ export const keys = {
   history: (q: HistoryQuery) => [ROOT, 'history', q] as const,
   overview: (memberId: string) => [ROOT, 'overview', memberId] as const,
   assessments: (memberId: string) => [ROOT, 'assessments', memberId] as const,
+  profile: (memberId: string) => [ROOT, 'profile', memberId] as const,
 };
 
 export function useHousehold() {
@@ -45,6 +46,12 @@ export function useMeasuresOverview(memberId: string | undefined) {
 export function useAssessments(memberId: string | undefined) {
   const uc = useGoalsUseCases();
   return useQuery({ queryKey: keys.assessments(memberId ?? ''), queryFn: ({ signal }) => uc.listBodyAssessments(memberId!, { signal }), enabled: !!memberId });
+}
+
+/** The adult member's health profile (QRY-GetHealthProfile); undefined `memberId` does not fetch (dependents have none). */
+export function useHealthProfile(memberId: string | undefined) {
+  const uc = useGoalsUseCases();
+  return useQuery({ queryKey: keys.profile(memberId ?? ''), queryFn: ({ signal }) => uc.getHealthProfile(memberId!, { signal }), enabled: !!memberId });
 }
 
 /** Runs a command and refreshes everything the module shows. */

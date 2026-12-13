@@ -21,7 +21,6 @@ describe('RF-SAU-PROGRESSO-007 Registrar uma avaliação corporal', () => {
     for (const label of ['Peitoral', 'Abdominal', 'Coxa']) expect(screen.getByLabelText(label).closest('.mfp-field')?.textContent).toMatch(/mm.*Dobra/);
     fill({ Peitoral: '12,0', Abdominal: '22,5', Coxa: '15,0' });
     await click('Salvar avaliação');
-    type('Idade', '30');
     await click('Calcular e salvar');
     const confirm = await screen.findByRole('dialog');
     fireEvent.click(within(confirm).getByRole('button', { name: 'Salvar' }));
