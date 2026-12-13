@@ -1,6 +1,6 @@
 {
   "modulo": "03-saude-e-exercicios",
-  "atualizado": "2026-12-13T08:21:20",
+  "atualizado": "2026-12-13T08:23:30",
   "itens": {
     "MOD:03-saude-e-exercicios": {
       "tipo": "MOD",
@@ -3157,6 +3157,12 @@
         "em": "2026-12-13T08:21:15",
         "confirmado_por": "Guilherme, thread \"Aplicar DIV-012 e DIV-015\", 2026-12-13 13:20 UTC (\"ambos aprovados\")"
       }
+    },
+    {
+      "rodada": "2026-12-13-r14",
+      "gerada_em": "2026-12-13T08:23:30",
+      "itens": 124,
+      "registrada_em": null
     }
   ],
   "auditorias": [

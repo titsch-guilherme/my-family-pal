@@ -4,6 +4,7 @@ import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@
 import {
   inviteState,
   isAdmin,
+  isActiveAdult,
   isGuardianOf,
   type FamilyView,
   type MemberRole,
@@ -101,7 +102,7 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
           ? { familyId: family.familyId, name: family.name, memberId: member.memberId, kind: member.kind, role: roleOf(member) }
           : null,
       guardianOf:
-        family && member && isAdmin(member)
+        family && member && isActiveAdult(member)
           ? family.members.filter((m) => m.kind === 'dependent' && m.status === 'active').map((m) => m.memberId)
           : [],
       termsAcceptedVersion: user.termsAcceptedVersion,
@@ -157,7 +158,7 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
       ...item(viewer, target),
       ...(account ? { email: account.email } : {}),
       ...(target.joinedAt ? { joinedAt: target.joinedAt } : {}),
-      ...(target.kind === 'dependent' ? { guardians: family.members.filter(isAdmin).map((m) => m.memberId) } : {}),
+      ...(target.kind === 'dependent' ? { guardians: family.members.filter(isActiveAdult).map((m) => m.memberId) } : {}),
     };
   },
 

@@ -74,9 +74,14 @@ Cenário: Autonomia mantida com conta vinculada
   Quando o responsável altera ou exclui um registro de progresso criado pela Lia
   Então a alteração é aceita
 
-Cenário: Adulto que não é responsável
-  Dado que "Marina" tem papel Membro e não é responsável pela Lia (decidido em 2026-12-07, PQ-025)
-  Quando ela tenta alterar as metas da Lia
+Cenário: Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)
+  Dado que "Marina" tem papel Membro
+  Quando ela altera as metas da Lia
+  Então a alteração é salva, porque todo adulto ativo é responsável pela Lia (RN-IDF-MEMBRO-004)
+
+Cenário: Quem não é responsável
+  Dado que "Theo" é dependente com conta vinculada
+  Quando ele tenta alterar as metas da Lia
   Então a ação não está disponível
 ```
 

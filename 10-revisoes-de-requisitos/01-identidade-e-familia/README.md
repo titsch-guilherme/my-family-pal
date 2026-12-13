@@ -16,15 +16,15 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T08:21:34. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T08:23:30. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**44 de 44 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**43 de 44 RFs prontos para desenvolvimento (97.7%)**; 1 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 44 | 44 | 0 |
+| Requisito | 44 | 43 | 0 |
 | Pergunta em aberto | 18 | 18 | 0 |
 | ADR | 13 | 13 | 0 |
 | Componente | 17 | 17 | 0 |
@@ -33,6 +33,7 @@ _Seção gerada por `revisao_requisitos.py` em 2026-12-13T08:21:34. Não edite �
 
 Principais bloqueios:
 
+- RF-IDF-MEMBRO-003 — Autonomia total do responsável sobre os dados do dependente — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -46,6 +47,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-13-r12](revisoes/2026-12-13-r12/) | 2026-12-13 | — | — | — | — | — |
 | [2026-12-12-r11](revisoes/2026-12-12-r11/) | 2026-12-12 | 2026-12-13 | Guilherme | 14 | 0 | 0 |
 | [2026-12-11-r10](revisoes/2026-12-11-r10/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |
 | [2026-12-11-r09](revisoes/2026-12-11-r09/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |

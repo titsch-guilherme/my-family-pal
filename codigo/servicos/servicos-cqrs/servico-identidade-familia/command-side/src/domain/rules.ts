@@ -48,8 +48,12 @@ const requireAdmin = (acting: Acting): void => {
   if (!isAdmin(acting.member)) throw new ForbiddenError('Operação restrita a administradores da família.', 'admin-required');
 };
 
-/** Every admin is guardian of every dependent (RN-IDF-MEMBRO-004, PQ-025). */
-export const isGuardianOf = (actor: Member, target: Member): boolean => isAdmin(actor) && target.kind === 'dependent';
+/** Every active adult (admin or member) is guardian of every dependent (RN-IDF-MEMBRO-004, revised by DIV-015). */
+export const isGuardianOf = (actor: Member, target: Member): boolean => isActiveAdult(actor) && target.kind === 'dependent';
+
+const requireActiveAdult = (acting: Acting): void => {
+  if (!isActiveAdult(acting.member)) throw new ForbiddenError('Operação restrita aos adultos da família.', 'adult-required');
+};
 
 const requireGuardian = (acting: Acting, target: Member): void => {
   if (target.kind !== 'dependent') throw new DomainError('not-a-dependent', 'O membro não é um dependente.');
@@ -265,7 +269,7 @@ const revokeInviteIn = (d: Draft, invite: Invite): void => {
 };
 
 /**
- * CMD-RemoveMember (RF-IDF-FAMILIA-006/-007): admins (the guardians of dependents); nobody removes himself;
+ * CMD-RemoveMember (RF-IDF-FAMILIA-006/-007): admins remove adults, any guardian (active adult) removes a dependent; nobody removes himself;
  * removing a pending member is cancelling the invite (RN-IDF-FAMILIA-006).
  */
 export const removeMember = (d: Draft, userId: string, familyId: string, memberId: string): { kind: MemberKind } => {
@@ -320,10 +324,10 @@ export const leaveFamily = (d: Draft, userId: string, familyId: string): { famil
 
 // ---------------------------------------------------------------- members
 
-/** CMD-AddDependent (RF-IDF-MEMBRO-001): admins only; created active, without invite and without account. */
+/** CMD-AddDependent (RF-IDF-MEMBRO-001): any active adult (RN-IDF-MEMBRO-003); created active, without invite and without account. */
 export const addDependent = (d: Draft, userId: string, familyId: string, rawName: string): { memberId: string } => {
   const acting = actingIn(d, userId, familyId);
-  requireAdmin(acting);
+  requireActiveAdult(acting);
   const displayName = normalizeName(rawName);
   const memberId = d.ctx.newId();
   d.updateFamily((family) => ({
@@ -333,7 +337,7 @@ export const addDependent = (d: Draft, userId: string, familyId: string, rawName
       { memberId, displayName, kind: 'dependent', role: null, status: 'active', accountLink: 'none', createdAt: d.now, joinedAt: d.now },
     ],
   }));
-  d.emitFamily('DependentAdded', { memberId, guardianMemberIds: admins(acting.family).map((m) => m.memberId) });
+  d.emitFamily('DependentAdded', { memberId, guardianMemberIds: activeAdults(acting.family).map((m) => m.memberId) });
   d.emitFamily('MemberJoined', { memberId, kind: 'dependent' });
   return { memberId };
 };

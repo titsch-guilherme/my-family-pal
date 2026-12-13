@@ -142,8 +142,8 @@ Cenário: Dependente não registra de outro
   Quando Theo tenta registrar para outro membro
   Então o acesso é negado
 
-Cenário: Adulto sem relação
-  Dado que o usuário é um adulto que não é responsável pelo Pedro
+Cenário: Quem não é da família
+  Dado que o usuário não é membro da família do Pedro (todo adulto ativo da família é responsável por ele, revisto em 2026-12-13, DIV-015)
   Quando tenta registrar progresso para o Pedro
   Então o acesso é negado
 ```
