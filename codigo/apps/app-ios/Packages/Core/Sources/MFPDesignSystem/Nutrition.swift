@@ -701,3 +701,90 @@ public struct MfpSegmentedControl: View {
         .accessibilityLabel(label)
     }
 }
+
+// MARK: - ScannerFrame
+
+/// The barcode reader's frame (componente ScannerFrame, prototype AdicionarAlimento `leitor`): the camera behind, the
+/// four white corners with the reading line, the hint at the bottom (announced when it changes) and the actions in
+/// white over a dark band. Port of the Android `MfpScannerFrame`.
+public struct MfpScannerFrame<Camera: View, Actions: View>: View {
+    let label: String
+    let hint: String
+    let camera: Camera
+    let actions: Actions
+    private static var background: Color { Color(red: 0x10 / 255, green: 0x14 / 255, blue: 0x12 / 255) }
+    private static var glow: Color { Color(red: 0x2B / 255, green: 0x33 / 255, blue: 0x2F / 255) }
+
+    public init(label: String, hint: String, @ViewBuilder camera: () -> Camera, @ViewBuilder actions: () -> Actions) {
+        self.label = label; self.hint = hint; self.camera = camera(); self.actions = actions()
+    }
+
+    public var body: some View {
+        VStack(spacing: 0) {
+            ZStack {
+                RadialGradient(colors: [Self.glow, Self.background], center: .center, startRadius: 0, endRadius: 260)
+                camera
+                GeometryReader { g in
+                    let width = min(g.size.width * 0.72, 300)
+                    ScannerCorners().frame(width: width, height: width * 9 / 16).position(x: g.size.width / 2, y: g.size.height / 2)
+                }
+                VStack {
+                    Spacer()
+                    Text(hint)
+                        .font(MfpFont.sans(15, .subheadline, .medium))
+                        .foregroundStyle(.white)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 18)
+                        .accessibilityAddTraits(.updatesFrequently)
+                }
+            }
+            .frame(minHeight: 340)
+            .clipped()
+            HStack(spacing: 12) { actions }
+                .frame(maxWidth: .infinity)
+                .padding(16)
+                .background(Color.black.opacity(0.45))
+                .environment(\.colorScheme, .dark)
+        }
+        .frame(minHeight: 420)
+        .background(Self.background)
+        .clipShape(.rect(cornerRadius: 20))
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(label)
+        .onChange(of: hint) { _, text in AccessibilityNotification.Announcement(text).post() }
+    }
+}
+
+/// The four corners (28 pt each, 3 pt white, radius 14) and the reading line, still when Reduce Motion is on.
+private struct ScannerCorners: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var down = false
+    private static var line: Color { Color(red: 0x9F / 255, green: 0xC5 / 255, blue: 0xA8 / 255) }
+
+    var body: some View {
+        GeometryReader { g in
+            let corner: CGFloat = 28
+            ZStack {
+                ForEach(0..<4, id: \.self) { i in
+                    RoundedRectangle(cornerRadius: 14)
+                        .inset(by: 1.5)
+                        .stroke(.white, lineWidth: 3)
+                        .mask(alignment: i < 2 ? (i == 0 ? .topLeading : .topTrailing) : (i == 2 ? .bottomLeading : .bottomTrailing)) {
+                            Rectangle().frame(width: corner, height: corner)
+                        }
+                }
+                let position = reduceMotion ? 0.5 : (down ? 0.85 : 0.15)
+                Rectangle()
+                    .fill(Self.line)
+                    .frame(width: g.size.width * 0.84, height: 2)
+                    .position(x: g.size.width / 2, y: g.size.height * position)
+            }
+        }
+        .accessibilityHidden(true)
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.linear(duration: 2.4).repeatForever(autoreverses: true)) { down = true }
+        }
+    }
+}

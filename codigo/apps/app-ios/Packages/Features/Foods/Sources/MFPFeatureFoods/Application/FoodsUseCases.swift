@@ -105,6 +105,10 @@ public final class FoodsUseCases: Sendable {
         try await gateway.setFavorite(familyId: c.familyId, memberId: member, itemKind: entry.kind == .food ? .food : .recipe,
                                       itemId: entry.sourceId ?? "", favorite: favorite)
     }
+    public func setFavorite(_ c: FoodsContext, member: String, kind: ItemKind, itemId: String, favorite: Bool) async throws {
+        try await gateway.setFavorite(familyId: c.familyId, memberId: member, itemKind: kind, itemId: itemId, favorite: favorite)
+    }
+    public func recipe(_ c: FoodsContext, _ recipeId: String) async throws -> RecipeHit { try await gateway.recipe(familyId: c.familyId, recipeId: recipeId) }
     public func searchRecipes(_ c: FoodsContext, text: String) async throws -> [RecipeHit] {
         let clean = Self.searchText(text)
         return clean.isEmpty ? [] : try await gateway.searchRecipes(familyId: c.familyId, text: clean)

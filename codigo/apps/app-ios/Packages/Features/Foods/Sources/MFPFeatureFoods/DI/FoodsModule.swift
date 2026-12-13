@@ -1,6 +1,7 @@
 import Foundation
 import MFPCommon
 import MFPNetworking
+import MFPNavigation
 import SwiftUI
 
 /// Composition of the Foods module (catalog, diary, targets and restrictions): each app variant picks the gateway
@@ -23,7 +24,8 @@ public final class FoodsModule: Sendable {
     }
 
     /// Food → Diário (the day of a member).
-    @MainActor public func makeDiaryView(sectionNav: AnyView? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
-        DiaryRootView(useCases: useCases, changes: changes, sectionNav: sectionNav, onDepthChange: onDepthChange)
+    @MainActor public func makeDiaryView(sectionNav: AnyView? = nil, navigator: (any Navigator)? = nil,
+                                         onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
+        DiaryRootView(useCases: useCases, changes: changes, sectionNav: sectionNav, navigator: navigator, onDepthChange: onDepthChange)
     }
 }

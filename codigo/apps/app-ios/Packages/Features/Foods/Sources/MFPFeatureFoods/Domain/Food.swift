@@ -10,6 +10,7 @@ public struct Macros: Equatable, Sendable, Codable {
         self.kcal = kcal; self.proteinG = proteinG; self.carbsG = carbsG; self.fatG = fatG
     }
     public static let zero = Macros(0, 0, 0, 0)
+    public static func * (m: Macros, k: Double) -> Macros { Macros(m.kcal * k, m.proteinG * k, m.carbsG * k, m.fatG * k) }
     public static func + (a: Macros, b: Macros) -> Macros { Macros(a.kcal + b.kcal, a.proteinG + b.proteinG, a.carbsG + b.carbsG, a.fatG + b.fatG) }
 }
 

@@ -1,0 +1,286 @@
+import Foundation
+import Observation
+
+// Screen state of "Adicionar alimento" (prototype AdicionarAlimento): the meal, search, recents, favorites, the items
+// chosen to log at once, "Quanto?" of one item, quick calories and the barcode reader. Port of the Android
+// `AddFoodViewModel`.
+
+/// An item on its way to the diary: what LogFood receives plus what the list shows.
+public struct Chosen: Equatable, Sendable, Identifiable {
+    public var kind: ItemKind
+    public var itemId: String
+    public var name: String
+    /// Values of one unit of the measure (per `quantity` = 1).
+    public var unitValues: Macros
+    public var quantity: Double
+    public var measureId: String?
+    public var measureName: String?
+    /// Allergens of a recipe (a food's come from GetFood in "Quanto?").
+    public var allergens: [String] = []
+
+    public var id: String { "\(kind.rawValue)#\(itemId)" }
+    public var values: Macros { unitValues * quantity }
+
+    public var logItem: LogItem { kind == .food ? .food(foodId: itemId, measureId: measureId, quantity: quantity) : .recipe(recipeId: itemId, quantity: quantity) }
+
+    private static func per(_ m: Macros, _ q: Double) -> Macros { m * (q > 0 ? 1 / q : 1) }
+
+    public static func of(_ item: QuickItem) -> Chosen {
+        let q = item.lastQuantity ?? 1
+        return Chosen(kind: item.itemKind, itemId: item.itemId, name: item.name, unitValues: per(item.values, q), quantity: q,
+                      measureId: item.lastMeasureId, measureName: item.measureName)
+    }
+
+    /// A recipe is chosen with 1 serving (RF-ALI-DIARIO-005 C02).
+    public static func of(_ item: RecipeHit) -> Chosen {
+        Chosen(kind: .recipe, itemId: item.recipeId, name: item.name, unitValues: item.perServing, quantity: 1, measureName: "serving", allergens: item.allergens)
+    }
+
+    /// A product found by its code: per 100 g (or mL), the values of the label (RF-ALI-ALIMENTO-002 C01).
+    public static func per100(_ food: FoodDetail) -> Chosen {
+        let universal = food.liquid ? "milliliter" : "gram"
+        return Chosen(kind: .food, itemId: food.foodId, name: food.name, unitValues: food.per100 * 0.01, quantity: 100,
+                      measureId: universal, measureName: universal, allergens: food.allergens)
+    }
+
+    public static func of(_ item: FoodSummary) -> Chosen {
+        if let measure = item.defaultMeasure {
+            let q = item.defaultQuantity ?? 1
+            return Chosen(kind: .food, itemId: item.foodId, name: item.name, unitValues: per(item.perDefault, q), quantity: q, measureName: measure)
+        }
+        // No measure: grams (or milliliters) of the base amount.
+        let universal = item.liquid ? "milliliter" : "gram"
+        return Chosen(kind: .food, itemId: item.foodId, name: item.name, unitValues: per(item.perDefault, item.baseAmount), quantity: item.baseAmount,
+                      measureId: universal, measureName: universal)
+    }
+}
+
+/// The barcode reader inside "Adicionar alimento" (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002, -008; prototype states
+/// `leitor`, `digitarCodigo` and `naoEncontrado`).
+public enum Scan: Equatable, Sendable {
+    /// The camera (or, without access, the explanation and the alternatives).
+    case camera
+    /// "Digitar o código": `tried` shows the format error after "Buscar" (RF-ALI-ALIMENTO-002 C04).
+    case typing(text: String, tried: Bool)
+    /// No food with the code: adults register it with the code filled in, dependents are told why not (C04, C05).
+    case notFound(code: String, canCreate: Bool)
+}
+
+/// RF-ALI-DIARIO-003, -004, -005, -007, -009, -011 C01, -014 C05, -017.
+@Observable @MainActor
+public final class AddFoodModel: FoodsCommandModel {
+    public enum Tab: Int, CaseIterable, Sendable { case recent, favorites, chosen }
+
+    public struct Search: Equatable, Sendable { public let foods: [FoodSummary], recipes: [RecipeHit] }
+
+    public struct State: Equatable, Sendable {
+        public let context: FoodsContext
+        public let memberId: String
+        public let date: DiaryDay
+        public var meal: Meal
+        public let diary: FoodDiary
+        public var quick = RecentAndFavorites(recent: [], favorites: [])
+        public var excluded: [String] = []
+        public var text = ""
+        public var search: Load<Search>?
+        public var tab: Tab = .recent
+        public var chosen: [Chosen] = []
+        public var scan: Scan?
+        /// The food found by a code and the code, for "Produto encontrado · código …" in "Quanto?".
+        public var found: (foodId: String, code: String)?
+
+        public var searching: Bool { !FoodsUseCases.searchText(text).isEmpty }
+        public var memberName: String { context.members.first { $0.memberId == memberId }?.displayName ?? context.memberNames[memberId] ?? "" }
+        public func isChosen(_ key: String) -> Bool { chosen.contains { $0.id == key } }
+        public func current(_ c: Chosen) -> Chosen { chosen.first { $0.id == c.id } ?? c }
+        public func isFavorite(_ key: String) -> Bool { quick.favorites.contains { $0.id == key } }
+
+        public static func == (a: State, b: State) -> Bool {
+            a.context == b.context && a.memberId == b.memberId && a.date == b.date && a.meal == b.meal && a.diary == b.diary && a.quick == b.quick
+                && a.excluded == b.excluded && a.text == b.text && a.search == b.search && a.tab == b.tab && a.chosen == b.chosen && a.scan == b.scan
+                && a.found?.foodId == b.found?.foodId && a.found?.code == b.found?.code
+        }
+    }
+
+    public private(set) var state: Load<State> = .loading
+    /// The food of "Quanto?", for its measures and allergens.
+    public private(set) var detailFood: FoodDetail?
+    /// "Quanto?" to open: the product found by its code, or the recipe of "Registrar no diário" (RF-ALI-RECEITA-002).
+    public var opening: Chosen?
+    /// Set once the items are logged: the view goes back to the diary, which says what was logged.
+    public private(set) var done = false
+    /// Waits between searches while typing (300 ms; tests set 0).
+    public var debounce: Duration = .milliseconds(300)
+    /// Waits between lookups of a code just registered (eventual consistency; tests set 0).
+    public var lookupRetryDelay: Duration = .milliseconds(700)
+    private var searchTask: Task<Void, Never>?
+    private let memberId: String?
+    private let date: DiaryDay?
+    private let meal: Meal?
+    private let recipeId: String?
+
+    public init(useCases: FoodsUseCases, changes: FoodsChanges, memberId: String? = nil, date: DiaryDay? = nil, meal: Meal? = nil, recipeId: String? = nil) {
+        self.memberId = memberId; self.date = date; self.meal = meal; self.recipeId = recipeId
+        super.init(useCases: useCases, changes: changes)
+    }
+
+    public var current: State? { state.value }
+    private func update(_ f: (inout State) -> Void) { if var s = state.value { f(&s); state = .ready(s) } }
+
+    public func load() async {
+        if let s = current {
+            // Back from "Cadastrar com este código": the new food opens in "Quanto?" for the meal (RF-ALI-DIARIO-004 C04).
+            if case .notFound(let code, _) = s.scan, case .createdWithCode(let created) = changes.notice, created == code {
+                _ = changes.take()
+                await lookup(code, retries: 3)
+            }
+            return
+        }
+        state = .loading
+        do {
+            let context = try await useCases.context()
+            let member = useCases.member(context, asked: memberId ?? changes.memberId)
+            let day = date ?? changes.date ?? useCases.today()
+            let diary = try await useCases.day(context, member: member, date: day)
+            state = .ready(State(context: context, memberId: member, date: day, meal: meal ?? Meal.ofHour(useCases.now(), date: day), diary: diary))
+            await refreshQuick()
+            if let r = try? await useCases.restrictions(context, member: member) { update { $0.excluded = r.excludedAllergens } }
+            if let recipeId, !recipeId.isEmpty, let recipe = try? await useCases.recipe(context, recipeId) { opening = .of(recipe) }
+        } catch {
+            state = .failed(asFoodsError(error))
+        }
+    }
+
+    public func retry() async {
+        state = .loading
+        await load()
+    }
+
+    private func refreshQuick() async {
+        guard let s = current, let q = try? await useCases.favorites(s.context, member: s.memberId) else { return }
+        update { $0.quick = q }
+    }
+
+    public func setMeal(_ meal: Meal) { update { $0.meal = meal } }
+
+    public func setTab(_ tab: Tab) { update { $0.tab = tab; $0.text = ""; $0.search = nil } }
+
+    /// RF-ALI-DIARIO-003: foods and family recipes, after 300 ms (2 characters or more).
+    public func setText(_ text: String) {
+        guard let s = current else { return }
+        let needle = FoodsUseCases.searchText(text)
+        update { $0.text = text; $0.search = needle.isEmpty ? nil : $0.search ?? .loading }
+        searchTask?.cancel()
+        if needle.isEmpty { return }
+        let wait = debounce
+        searchTask = Task { [weak self] in
+            if wait > .zero { try? await Task.sleep(for: wait) }
+            guard let self, !Task.isCancelled else { return }
+            await self.runSearch(s.context, text)
+        }
+    }
+
+    /// Runs the pending search now (tests, and the keyboard's search key).
+    func runSearch(_ context: FoodsContext, _ text: String) async {
+        let result: Load<Search>
+        do {
+            let foods = try await useCases.search(context, text: text, category: nil)
+            let recipes = (try? await useCases.searchRecipes(context, text: text)) ?? []
+            result = .ready(Search(foods: foods.items, recipes: recipes))
+        } catch {
+            result = .failed(asFoodsError(error))
+        }
+        guard current?.text == text else { return }
+        update { $0.search = result }
+    }
+
+    /// "+" adds the item to the chosen ones; on a chosen one it takes it out (RF-ALI-DIARIO-017).
+    public func toggle(_ c: Chosen) {
+        update { s in if s.isChosen(c.id) { s.chosen.removeAll { $0.id == c.id } } else { s.chosen.append(c) } }
+    }
+
+    /// "Escolher" of "Quanto?": adds or replaces with the quantity and measure chosen.
+    public func choose(_ c: Chosen) {
+        update { s in
+            if let i = s.chosen.firstIndex(where: { $0.id == c.id }) { s.chosen[i] = c } else { s.chosen.append(c) }
+        }
+    }
+
+    public func openDetail(_ c: Chosen) async {
+        detailFood = nil
+        clearError()
+        guard let s = current, c.kind == .food else { return }
+        detailFood = try? await useCases.food(s.context, c.itemId)
+    }
+
+    /// RF-ALI-DIARIO-009 C01: the heart of "Quanto?".
+    public func setFavorite(_ c: Chosen, _ favorite: Bool) async {
+        guard let s = current else { return }
+        if await run({ try await useCases.setFavorite(s.context, member: s.memberId, kind: c.kind, itemId: c.itemId, favorite: favorite) }) { await refreshQuick() }
+    }
+
+    /// CMD-LogFood with the items; back to the diary, which says what was logged.
+    public func log(_ items: [Chosen], quickName: String? = nil) async {
+        guard let s = current else { return }
+        if await run({ try await useCases.log(s.context, member: s.memberId, date: s.date, meal: s.meal, items: items.map(\.logItem)) }) {
+            finish(s, count: items.count, name: items.count == 1 ? items[0].name : quickName)
+        }
+    }
+
+    /// RF-ALI-DIARIO-007: quick calories (description optional).
+    public func logQuick(_ values: Macros, name: String?, defaultName: String) async {
+        guard let s = current else { return }
+        if await run({ try await useCases.log(s.context, member: s.memberId, date: s.date, meal: s.meal, items: [.quick(values: values, name: name)]) }) {
+            finish(s, count: 1, name: name ?? defaultName)
+        }
+    }
+
+    private func finish(_ s: State, count: Int, name: String?) {
+        changes.changed(.logged(count: count, name: name, meal: s.meal))
+        done = true
+    }
+
+    // MARK: Barcode reader
+
+    public func openScanner() { clearError(); update { $0.scan = .camera } }
+    public func typeCode() { clearError(); update { $0.scan = .typing(text: "", tried: false) } }
+    public func closeScanner() { clearError(); update { $0.scan = nil } }
+
+    public func setCode(_ text: String) {
+        update { s in
+            if case .typing(_, let tried) = s.scan { s.scan = .typing(text: text, tried: tried) } else { s.scan = .typing(text: text, tried: false) }
+        }
+    }
+
+    /// "Buscar" of "Digitar o código": the same search as the camera's (RF-ALI-DIARIO-004 C03).
+    public func searchTyped() async {
+        guard case .typing(let text, _) = current?.scan else { return }
+        guard let code = Barcodes.typed(text) else { update { $0.scan = .typing(text: text, tried: true) }; return }
+        await lookup(code)
+    }
+
+    /// A code read by the camera; misreads (check digit) are ignored and the camera keeps reading.
+    public func scanned(_ raw: String, format: BarcodeFormat) async {
+        guard current?.scan == .camera, !busy, let code = Barcodes.scanned(raw, format: format) else { return }
+        await lookup(code)
+    }
+
+    private func lookup(_ code: String, retries: Int = 0) async {
+        guard let s = current else { return }
+        var result: BarcodeLookup?
+        guard await run({ result = try await useCases.lookup(s.context, barcode: code) }), let r = result else { return }
+        if let foodId = r.foodId {
+            var food: FoodDetail?
+            guard await run({ food = try await useCases.food(s.context, foodId) }), let food else { return }
+            detailFood = food
+            update { $0.scan = nil; $0.found = (foodId, code) }
+            opening = .per100(food)
+        } else if retries > 0 {
+            // The new food may take a moment to reach the query side (eventual consistency).
+            if lookupRetryDelay > .zero { try? await Task.sleep(for: lookupRetryDelay) }
+            await lookup(code, retries: retries - 1)
+        } else {
+            update { $0.scan = .notFound(code: code, canCreate: r.canCreate) }
+        }
+    }
+}
