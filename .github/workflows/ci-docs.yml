@@ -1,6 +1,7 @@
 # Document checks (ADR-0036, 07-devops/ci-cd). Linux runner, standard-library Python only, no secrets.
 # First workflow of the repository: it runs the same read-only checks the agents run locally, so a pull request
-# cannot reach its base with conflict markers or with specs, validation records or the text catalog out of sync.
+# cannot reach its base with conflict markers or with specs, validation records, the text catalog or the
+# navigation map out of sync.
 # Still to come from the planned ci-docs scope (.github/workflows/README.md): relative links and front matter.
 name: ci-docs
 
@@ -34,6 +35,11 @@ jobs:
       - name: Validation records
         if: always()
         run: python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py verificar
+      - name: Navigation map (matches the approved flows and screens)
+        if: always()
+        run: |
+          python3 -I 05-design/_ferramentas/navigation_map.py verificar
+          python3 -I 05-design/_ferramentas/test_navigation_map.py
 
   resultado:
     name: resultado

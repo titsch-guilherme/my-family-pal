@@ -3,7 +3,7 @@ id: DS-COMPONENTES
 status: proposto
 deriva_de: [05-design/design-system/README, 05-design/_arquivo/backup-claude-artifacts/design-system/components, 05-design/_arquivo/0-prototipo-inicial, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, web-admin-app, landing-page, 05-design/telas]
-atualizado: 2026-12-08
+atualizado: 2026-12-13
 ---
 
 # componentes
@@ -50,7 +50,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | SegmentedControl (ver Navegação) | | | |
 | Switch | — | Checkbox (alternância imediata) | planejado |
 | Select / Menu | (Field com `select`; menu de opções a definir) | protótipo inicial (Permissão) | planejado |
-| DatePicker | (nativo do sistema) | Objetivo (data do registro) | planejado |
+| [DatePicker](3-aprovado/DatePicker/README.md) | `mfp-date-field`, `mfp-date-popover`, `mfp-calendar` | Objetivo (data do registro) | — |
 
 ### Conteúdo e dados
 
@@ -63,10 +63,37 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [MealCard](3-aprovado/MealCard/README.md) | `mfp-meal-card` (com `mfp-card`); `__time`, `__name`, `__kcal`, `__action`, `__servings`, `__serving` | backup | — |
 | [ProgressBar](3-aprovado/ProgressBar/README.md) (inclui MacroBar e Spinner) | `mfp-progress` + `--lg`, `--saude`, `--assistente`, `--indeterminate`; `__fill`; `mfp-progress-label`; `mfp-macro-bar` + `__seg--proteina|carboidrato|gordura`; `mfp-macro-legend` + `__item--*`; `mfp-spinner` | backup (barra de nutrientes), protótipo (objetivo) | — |
 | [EmptyState](3-aprovado/EmptyState/README.md) | `mfp-empty-state`; `__illustration` (`--alimentacao|saude|assistente|success|danger`), `__title`, `__body`, `__actions` | protótipo 1 (convite indisponível) | — |
+| [ProgressChart](3-aprovado/ProgressChart/README.md) | `mfp-progress-chart` | Objetivos e medidas | — |
 | Chart (barras de progresso semanal) | — | protótipo inicial (Objetivo) | planejado |
 | DayStrip (seletor de dia da semana) | — | protótipo inicial (Cardápio) | planejado |
 | Skeleton | — | carregamento de listas | planejado |
-| BarcodeScanner (moldura da câmera) | — | protótipo inicial (Alimento) | planejado |
+
+### Treinos
+
+| Componente | Classes principais | Origem | Situação |
+|---|---|---|---|
+| [StepProgress](3-aprovado/StepProgress/README.md) | `mfp-step-progress` | execução guiada | — |
+| [SetRow](3-aprovado/SetRow/README.md) | `mfp-set-table`, `mfp-set-row` | alvo e registro de séries | — |
+| [RestTimer](3-aprovado/RestTimer/README.md) | `mfp-rest-timer` | descanso entre séries | — |
+| [MuscleMap](3-aprovado/MuscleMap/README.md) | `mfp-muscle-map`, `mfp-muscle-legend` | resumo do treino | — |
+| [StatGroup](3-aprovado/StatGroup/README.md) | `mfp-stat-group`, `mfp-stat` | resumo do treino | — |
+
+### Alimentação
+
+| Componente | Classes principais | Origem | Situação |
+|---|---|---|---|
+| [EnergySummary](3-aprovado/EnergySummary/README.md) | seção "Alimentação" do CSS | diário | — |
+| [EnergySummaryCompact](3-aprovado/EnergySummaryCompact/README.md) | seção "Alimentação" do CSS | Adicionar alimento | — |
+| [MealLog](3-aprovado/MealLog/README.md) | seção "Alimentação" do CSS | diário | — |
+| [FoodItem](3-aprovado/FoodItem/README.md) | seção "Alimentação" do CSS | busca de alimentos | — |
+| [NutritionFacts](3-aprovado/NutritionFacts/README.md) | seção "Alimentação" do CSS | detalhe do alimento | — |
+| [MacroSplit](3-aprovado/MacroSplit/README.md) | seção "Alimentação" do CSS | detalhe do alimento e da refeição | — |
+| [ScannerFrame](3-aprovado/ScannerFrame/README.md) | seção "Alimentação" do CSS | leitor de código de barras | — |
+
+### Backoffice
+
+| Componente | Classes principais | Origem | Situação |
+|---|---|---|---|
 | [DataTable](3-aprovado/DataTable/README.md) | `mfp-data-table` + `--compact`; `__wrap`, `__num`, `__muted`, `__row-link`, `__diff-old`, `__diff-new`, `__footer` | backoffice v1 (busca, catálogo, lotes, trilha); só `web-admin-app` | aprovado |
 | [InlineConfirm](3-aprovado/InlineConfirm/README.md) | `mfp-inline-confirm` + `--danger`, `--end`; `__panel`, `__title`, `__body`, `__actions`, `__passkey` | backoffice v1 (ações de um clique, BKO-P-22); só `web-admin-app` | aprovado |
 
@@ -86,7 +113,7 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 |---|---|---|---|
 | [Banner](3-aprovado/Banner/README.md) | `mfp-banner` + `--info`, `--success`, `--warning`, `--danger`; `__icon`, `__content`, `__title`, `__body`, `__actions`, `__close` | protótipo 1 (nota do convite) | — |
 | [Snackbar](3-aprovado/Snackbar/README.md) | `mfp-snackbar`; `__icon`, `__text`, `__action`, `__close`; `mfp-snackbar-host` | novo | — |
-| [ConsentBanner](3-aprovado/ConsentBanner/README.md) | composição de `mfp-banner` (`role="region"`) + `mfp-button`; só nos frontends web (consentimento do GA4) | decisão do responsável (iteração 07) | especificação |
+| [ConsentBanner](3-aprovado/ConsentBanner/README.md) | composição de `mfp-banner` (`role="region"`) + `mfp-button`; só nos frontends web (consentimento do GA4) | decisão do responsável (iteração 07) | — |
 | [Sheet](3-aprovado/Sheet/README.md) (inclui Dialog) | `mfp-scrim` (`--contained`); `mfp-sheet` + `--contained`, `--static`, `--side`; `__handle`, `__header`, `__title`, `__body`, `__actions`; `mfp-dialog`; `__icon`, `__title`, `__body`, `__actions` | protótipo 1 (compartilhar) | — |
 
 ### Assistente
@@ -104,10 +131,10 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 
 | Componente | Classes principais | Origem | Situação |
 |---|---|---|---|
-| [SiteHeader](3-aprovado/SiteHeader/README.md) | `mfp-site-header`; `__skip`, `__inner`, `__brand`, `__nav`, `__list`, `__link` (`aria-current`), `__actions`, `__lang`, `__menu`, `__panel`; `mfp-brand-logo` (`__light`, `__dark`) | telas da landing-page (2026-12-08) | rascunho |
-| [SiteFooter](3-aprovado/SiteFooter/README.md) | `mfp-site-footer`; `__inner`, `__brand`, `__tagline`, `__cols`, `__title`, `__list`, `__link`, `__legal` | telas da landing-page | rascunho |
-| [StoreBadge](3-aprovado/StoreBadge/README.md) | `mfp-store-badges`; `mfp-store-badge`, `__icon`, `__small` (marcador do selo oficial) | `proto-store-badge` (ConviteWeb) | rascunho |
-| [Accordion](3-aprovado/Accordion/README.md) | `mfp-accordion`; `__item` (`<details>`), `__summary`, `__icon`, `__panel` | perguntas frequentes e sumário da landing | rascunho |
+| [SiteHeader](3-aprovado/SiteHeader/README.md) | `mfp-site-header`; `__skip`, `__inner`, `__brand`, `__nav`, `__list`, `__link` (`aria-current`), `__actions`, `__lang`, `__menu`, `__panel`; `mfp-brand-logo` (`__light`, `__dark`) | telas da landing-page (2026-12-08) | — |
+| [SiteFooter](3-aprovado/SiteFooter/README.md) | `mfp-site-footer`; `__inner`, `__brand`, `__tagline`, `__cols`, `__title`, `__list`, `__link`, `__legal` | telas da landing-page | — |
+| [StoreBadge](3-aprovado/StoreBadge/README.md) | `mfp-store-badges`; `mfp-store-badge`, `__icon`, `__small` (marcador do selo oficial) | `proto-store-badge` (ConviteWeb) | — |
+| [Accordion](3-aprovado/Accordion/README.md) | `mfp-accordion`; `__item` (`<details>`), `__summary`, `__icon`, `__panel` | perguntas frequentes da landing e do app (Sobre o app), sumário da landing | — |
 
 ### Marca
 
