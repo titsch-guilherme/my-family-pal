@@ -5,6 +5,7 @@ import MFPNavigation
 import MFPTesting
 import Testing
 @testable import MFPFeatureAccount
+import MFPFeatureAccountFakes
 
 /// Introdução e login Google (TELA-IDF-LOGIN, RF-IDF-AUTH-002/-007) e a orientação a quem tem convite
 /// (RF-IDF-CONVITE-004). O conteúdo da tela é o do catálogo de textos (`A`), que a `IntroView` mostra.

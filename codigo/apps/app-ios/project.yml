@@ -9,8 +9,11 @@ options:
   createIntermediateGroups: true
   generateEmptyDirectories: false
 
-# Dois ambientes: Dev (Debug, bundle .dev, dev.my-family-pal.com) e Prod (Release).
+# Três variantes (ADR-0051): Mock (Debug, bundle .mock, tudo em memória, só com o target MyFamilyPalMock), Dev (Debug,
+# bundle .dev, login real e dev.my-family-pal.com) e Prod (Release). Dev e Prod usam o target MyFamilyPal, que não liga
+# nenhum produto *Fakes.
 configs:
+  Mock: debug
   Dev: debug
   Prod: release
 
@@ -22,6 +25,16 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
   configs:
+    Mock:
+      PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app.mock
+      MFP_ENVIRONMENT: dev
+      MFP_APPLINKS_HOST: dev.my-family-pal.com
+      # Sem Cognito: a sessão é a simulada do target MyFamilyPalMock.
+      MFP_AUTH_DOMAIN: ""
+      MFP_AUTH_CLIENT_ID: ""
+      MFP_AUTH_REDIRECT_URI: "com.myfamilypal.app.mock:/oauth2redirect"
+      MFP_API_BASE_URL: ""
+      PRODUCT_NAME: "My Family Pal Mock"
     Dev:
       PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app.dev
       MFP_ENVIRONMENT: dev
@@ -30,8 +43,6 @@ settings:
       MFP_AUTH_DOMAIN: "https://mfp-dev-auth.auth.us-east-1.amazoncognito.com"
       MFP_AUTH_CLIENT_ID: 2acru92ip3drqgno4818622n3f
       MFP_AUTH_REDIRECT_URI: "com.myfamilypal.app.dev:/oauth2redirect"
-      # YES: Account e Family em memória com a sessão falsa; NO: login real e o serviço em dev.
-      MFP_USE_FAKES: "YES"
       # Empty: the API at dev.my-family-pal.com. For local tests: http://localhost:4000 (local edge) or the dev API
       # Gateway URL (codigo/ambiente-local/config/hybrid-dev.json); pass it to xcodebuild as MFP_API_BASE_URL=...
       MFP_API_BASE_URL: ""
@@ -43,7 +54,6 @@ settings:
       MFP_AUTH_DOMAIN: ""
       MFP_AUTH_CLIENT_ID: ""
       MFP_AUTH_REDIRECT_URI: "com.myfamilypal.app:/oauth2redirect"
-      MFP_USE_FAKES: "NO"
       MFP_API_BASE_URL: ""
       PRODUCT_NAME: "My Family Pal"
 
@@ -60,20 +70,19 @@ packages:
   Goals: { path: Packages/Features/Goals }
   Assistant: { path: Packages/Features/Assistant }
 
-targets:
-  MyFamilyPal:
+# Partes comuns aos dois apps (Info.plist, entitlements e módulos). Cada target diz suas fontes e o caminho dos gerados.
+targetTemplates:
+  MFPApp:
     type: application
     platform: iOS
-    sources: [MyFamilyPal]
     info:
-      path: MyFamilyPal/Info.plist
+      path: ${infoPath}
       properties:
-        CFBundleDisplayName: My Family Pal
+        CFBundleDisplayName: ${displayName}
         MFPEnvironment: $(MFP_ENVIRONMENT)
         MFPAuthDomain: $(MFP_AUTH_DOMAIN)
         MFPAuthClientId: $(MFP_AUTH_CLIENT_ID)
         MFPAuthRedirectURI: $(MFP_AUTH_REDIRECT_URI)
-        MFPUseFakes: $(MFP_USE_FAKES)
         MFPApiBaseURL: $(MFP_API_BASE_URL)
         # Only loopback and local-network hosts may use plain http (the local edge at http://localhost:4000).
         NSAppTransportSecurity:
@@ -91,7 +100,7 @@ targets:
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
     entitlements:
-      path: MyFamilyPal/MyFamilyPal.entitlements
+      path: ${entitlementsPath}
       properties:
         com.apple.developer.associated-domains:
           - applinks:$(MFP_APPLINKS_HOST)
@@ -114,7 +123,49 @@ targets:
       - { package: Goals, product: MFPFeatureGoals }
       - { package: Assistant, product: MFPFeatureAssistant }
 
+targets:
+  # Dev e Prod: adaptadores reais (MyFamilyPal/Live). Nenhum produto *Fakes.
+  MyFamilyPal:
+    templates: [MFPApp]
+    templateAttributes:
+      infoPath: MyFamilyPal/Info.plist
+      entitlementsPath: MyFamilyPal/MyFamilyPal.entitlements
+      displayName: My Family Pal
+    sources: [MyFamilyPal]
+    preBuildScripts:
+      # Falha fechada (ADR-0051): build de Prod para aparelho ou arquivo sem Cognito não sai. No simulador o build passa
+      # e o login responde com erro (UnconfiguredSessionProvider), nunca com a sessão simulada.
+      - name: Cognito configurado
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "${CONFIGURATION}" = "Prod" ] && [ -z "${MFP_AUTH_CLIENT_ID}" ] && { [ "${PLATFORM_NAME}" = "iphoneos" ] || [ "${ACTION}" = "install" ]; }; then
+            echo "error: Prod sem Cognito configurado (MFP_AUTH_DOMAIN e MFP_AUTH_CLIENT_ID em project.yml). Ver ADR-0051."
+            exit 1
+          fi
+
+  # Mock: as mesmas telas (MyFamilyPal/App) com os adaptadores simulados (MyFamilyPalMock). Único que liga os *Fakes.
+  MyFamilyPalMock:
+    templates: [MFPApp]
+    templateAttributes:
+      infoPath: MyFamilyPalMock/Info.plist
+      entitlementsPath: MyFamilyPalMock/MyFamilyPalMock.entitlements
+      displayName: My Family Pal (mock)
+    sources: [MyFamilyPal/App, MyFamilyPalMock]
+    dependencies:
+      - { package: Core, product: MFPAuthFakes }
+      - { package: Account, product: MFPFeatureAccountFakes }
+      - { package: Family, product: MFPFeatureFamilyFakes }
+      - { package: Home, product: MFPFeatureHomeFakes }
+      - { package: Foods, product: MFPFeatureFoodsFakes }
+      - { package: Recipes, product: MFPFeatureRecipesFakes }
+      - { package: Menu, product: MFPFeatureMenuFakes }
+      - { package: Assistant, product: MFPFeatureAssistantFakes }
+
 schemes:
+  MyFamilyPal-Mock:
+    build: { targets: { MyFamilyPalMock: all } }
+    run: { config: Mock }
+    archive: { config: Mock }
   MyFamilyPal-Dev:
     build: { targets: { MyFamilyPal: all } }
     run: { config: Dev }

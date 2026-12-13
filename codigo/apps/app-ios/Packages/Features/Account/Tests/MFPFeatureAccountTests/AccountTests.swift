@@ -5,6 +5,8 @@ import MFPNavigation
 import MFPTesting
 import Testing
 @testable import MFPFeatureAccount
+import MFPFeatureAccountFakes
+import MFPAuthFakes
 
 @MainActor @Suite struct AccountTests {
     let noFamily = AccountContext(userId: "u-1", displayName: "Casey Lima", familyName: nil)

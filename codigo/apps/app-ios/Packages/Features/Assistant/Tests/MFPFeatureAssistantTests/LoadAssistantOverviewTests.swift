@@ -1,5 +1,6 @@
 import Testing
 @testable import MFPFeatureAssistant
+import MFPFeatureAssistantFakes
 
 @Suite struct LoadAssistantOverviewTests {
     @Test func returnsOverviewFromRepository() async throws {

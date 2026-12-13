@@ -9,6 +9,7 @@ import SwiftUI
 import Testing
 import UIKit
 @testable import MFPFeatureAccount
+import MFPFeatureAccountFakes
 
 /// Testes de captura nativos da conta (módulo 01, ADR-0044): introdução sem sessão e Termos no primeiro acesso, com
 /// os adaptadores simulados, nos tamanhos compact, medium e expanded, claro e escuro. Grava

@@ -8,6 +8,7 @@ import SwiftUI
 import Testing
 import UIKit
 @testable import MFPFeatureFamily
+import MFPFeatureFamilyFakes
 
 /// Testes de captura nativos do módulo 01 no iOS (ADR-0044): cada estado de tela do `roteiro-de-captura.json`
 /// (plataforma `ios`) com os adaptadores simulados (família semente de Guilherme, data fixa), nos tamanhos compact,

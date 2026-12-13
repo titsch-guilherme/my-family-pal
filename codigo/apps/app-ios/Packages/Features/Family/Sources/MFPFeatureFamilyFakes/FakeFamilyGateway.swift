@@ -1,6 +1,7 @@
 import Foundation
+import MFPFeatureFamily
 
-/// Serviço em memória (dev sem back-end e testes): mesma família semente do web-app e do Android, com as regras
+/// Serviço em memória da variante Mock e dos testes (ADR-0051): mesma família semente do web-app e do Android, com as regras
 /// principais e os códigos de erro do servico-identidade-familia, que continua sendo a autoridade.
 public actor FakeFamilyGateway: FamilyGateway {
     public final class User: @unchecked Sendable {
