@@ -170,8 +170,9 @@ targets:
       base:
         DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
       configs:
-        # Só o Dev compila o login de teste por e-mail e senha e a leitura do Remote Config (ADR-0066). No Prod esse
-        # código não existe no binário.
+        # Só o Dev compila a fiação do login de teste por e-mail e senha e a leitura do Remote Config (ADR-0066). No
+        # Prod essa fiação não existe: o adaptador de senha do MFPAuth e a biblioteca do Remote Config ficam ligados
+        # ao binário, mas nada os chama.
         Dev:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) MFP_TEST_SIGN_IN"
     templateAttributes:
