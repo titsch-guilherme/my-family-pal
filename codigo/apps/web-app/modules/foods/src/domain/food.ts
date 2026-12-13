@@ -191,7 +191,7 @@ export function validateFoodForm(form: FoodForm): { errors: FormErrors; input?: 
   const barcode = form.barcode.trim();
   if (barcode && !/^[0-9]{8,14}$/.test(barcode)) errors.barcode = 'barcode';
   if (Object.keys(errors).length > 0) return { errors };
-  const values: Macros = { kcal: kcalTyped ?? kcalFromMacros({ carbsG, proteinG, fatG }), proteinG: round1(proteinG), carbsG: round1(carbsG), fatG: round1(fatG) };
+  const values: Macros = { kcal: round1(kcalTyped ?? kcalFromMacros({ carbsG, proteinG, fatG })), proteinG: round1(proteinG), carbsG: round1(carbsG), fatG: round1(fatG) };
   const nutrients: Record<string, number> = {};
   for (const [id, text] of Object.entries(form.nutrients)) {
     const v = parseDecimal(text);
