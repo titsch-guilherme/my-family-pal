@@ -236,7 +236,7 @@ op(kind="C", svc="nutrition", name="AdminCreateCatalogBatchUpload", desc="Pede u
    body=obj({"fileName": s(200), "contentType": enum("text/csv", "application/x-ndjson"), "sizeBytes": {"type": "integer", "minimum": 1, "maximum": 20971520}}),
    result=obj({"uploadId": ID, "uploadUrl": {"type": "string", "format": "uri"}, "expiresAt": DT}), events=[], rfs=["RF-BKO-CATBASE-002"])
 op(kind="C", svc="nutrition", name="AdminSubmitCatalogBatch", desc="Envia um lote (até 10.000 linhas, por `uploadId` ou conteúdo) e gera a prévia linha a linha, sem efeito; a prévia vale 24 horas. É a primeira etapa do lote.", roles=R_CA, reason=True, cls="no-undo", tool="submit_catalog_batch",
-   body=obj({"uploadId": ID, "lines": arr(d("batchLine"), 10000, 1)}, ["operation"]),
+   body={**obj({"uploadId": ID, "lines": arr(d("batchLine"), 10000, 1)}, []), "oneOf": [{"required": ["uploadId"]}, {"required": ["lines"]}]},
    result=obj({"batchId": ID, "state": enum("validating")}), events=[], rfs=["RF-BKO-CATBASE-002", "RF-BKO-CATBASE-004", "RF-BKO-MCP-006"], extra_desc="`uploadId` ou `lines` (um dos dois).")
 op(kind="Q", svc="nutrition", name="AdminListCatalogBatches", desc="Lotes dos últimos 30 dias, do mais recente.", roles=R_CAL, reason=False, cls="read", tool="list_catalog_batches",
    params=obj({"state": BATCH_STATE, "cursor": d("cursor")}, []), result=obj({"items": arr(BATCH, 100), "nextCursor": nullable(d("cursor"))}), rfs=["RF-BKO-CATBASE-003", "RF-BKO-CATBASE-008"])
@@ -427,6 +427,9 @@ def build(op):
         base["properties"] = props
         if req:
             base["required"] = req
+        # One of several bodies (e.g. a batch by `uploadId` or by `lines`): kept beside `required`.
+        if pub is None and op["body"].get("oneOf"):
+            base["oneOf"] = copy.deepcopy(op["body"]["oneOf"])
         if op.get("result"):
             base["x-result"] = copy.deepcopy(op["result"])
         elif pub is not None and pub.get("x-result"):

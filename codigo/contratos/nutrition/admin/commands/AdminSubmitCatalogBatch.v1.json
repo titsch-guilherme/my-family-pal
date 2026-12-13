@@ -318,8 +318,19 @@
     }
   },
   "required": [
-    "operation",
     "reason"
+  ],
+  "oneOf": [
+    {
+      "required": [
+        "uploadId"
+      ]
+    },
+    {
+      "required": [
+        "lines"
+      ]
+    }
   ],
   "x-result": {
     "type": "object",
