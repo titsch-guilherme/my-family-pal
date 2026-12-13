@@ -203,7 +203,7 @@ class SessionScreenshotTest(private val v: SessionVariant) {
             s = sets(s, 0, listOf(6 to null, 5 to null, 7 to null))
             s = sessions.swap(s, 1, store.exercise("seated-cable-row")!!)
             s = sets(s, 1, listOf(10 to 50.0, 10 to 50.0, 9 to 50.0))
-            s = sets(s, 2, List(3) { 12 to 24.0 })
+            s = sets(s, 2, List(3) { 10 to 22.0 })
             s = sets(s, 3, listOf(14 to 14.0, 12 to 14.0, 12 to 14.0))
             s = sets(s, 4, listOf(12 to 55.0, 10 to 55.0, 10 to 55.0))
             s = sets(s, 5, listOf(12 to 25.0, 10 to 25.0, 10 to 25.0))

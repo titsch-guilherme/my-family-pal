@@ -6251,6 +6251,14 @@
       ],
       "nota": "A forma com dois-pontos não depende do gênero; o protótipo a usa desde a rodada r09."
     },
+    "session.sideSkipped": {
+      "en-US": "skipped",
+      "pt-BR": "pulado",
+      "destinos": [
+        "android:workouts"
+      ],
+      "nota": "Progresso de um exercício pulado na lista lateral da sessão (expanded e maiores), no lugar de \"1 de 3\" (ExecucaoTreino superset, rodada r12)."
+    },
     "session.stepItemSkipped": {
       "en-US": "Exercise {n} of {total}: {name} (skipped)",
       "pt-BR": "Exercício {n} de {total}: {name} (pulado)",
@@ -7799,6 +7807,22 @@
         "ios:goals",
         "web:goals"
       ]
+    },
+    "goals.dateToday": {
+      "en-US": "Today",
+      "pt-BR": "Hoje",
+      "destinos": [
+        "android:goals"
+      ],
+      "nota": "Prefixo em 700 do campo de data (DatePicker) quando a data é hoje: \"Hoje · 8 dez 2026\" (DIV-066, rodada r12)."
+    },
+    "goals.dateYesterday": {
+      "en-US": "Yesterday",
+      "pt-BR": "Ontem",
+      "destinos": [
+        "android:goals"
+      ],
+      "nota": "Prefixo em 700 do campo de data (DatePicker) quando a data é ontem (DIV-066, rodada r12)."
     },
     "goals.daysLeft": {
       "en-US": "{count} days left",

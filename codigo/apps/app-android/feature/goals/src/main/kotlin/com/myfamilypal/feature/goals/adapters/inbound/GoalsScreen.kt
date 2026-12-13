@@ -1,5 +1,7 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -459,6 +461,9 @@ private fun ValuesStep(form: GoalForm, metric: Metric?, title: String, s: Health
         optionalLabel = stringResource(R.string.common_optional),
         error = fieldError(form.errors["deadline"]),
         dismissLabel = stringResource(R.string.common_cancel),
+        today = s.today,
+        todayLabel = stringResource(R.string.goals_date_today),
+        yesterdayLabel = stringResource(R.string.goals_date_yesterday),
     )
     MfpField(
         label = stringResource(R.string.goals_name),
@@ -517,16 +522,21 @@ internal fun EditFields(form: GoalForm, goal: Goal, update: ((GoalForm) -> GoalF
 
 /** One option of an actions sheet: outlined row (radius 16), title and optional help; delete in danger. */
 @Composable
-internal fun SheetOption(title: String, onClick: () -> Unit, help: String? = null, danger: Boolean = false) {
+internal fun SheetOption(title: String, onClick: () -> Unit, help: String? = null, danger: Boolean = false, icon: ImageVector? = null) {
     val c = MfpTheme.colors
     val shape = RoundedCornerShape(16.dp)
-    Column(
+    Row(
         Modifier.fillMaxWidth().heightIn(min = 64.dp).background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape)
-            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 26.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.Center,
+            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = if (icon != null) 15.dp else 26.dp, vertical = 11.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = if (danger) c.dangerFg else c.textPrimary)
-        if (help != null) Text(help, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+        // mfp-list-item__icon: the 44dp tile with the 22dp glyph; danger-bg and danger-fg for deleting.
+        if (icon != null) MfpListItemIcon(icon, danger = danger)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold, lineHeight = 20.8.sp), color = if (danger) c.dangerFg else c.textPrimary)
+            if (help != null) Text(help, style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal), color = c.textSecondary)
+        }
     }
 }
 
@@ -537,14 +547,14 @@ internal fun GoalActionsSheet(goal: Goal, vm: HealthViewModel) {
     MfpSheet(onDismiss = vm::closeActions, dimBehind = false, title = goal.title, closeLabel = stringResource(R.string.common_close)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (goal.status == GoalStatus.Active) {
-                SheetOption(stringResource(R.string.goals_action_edit), { vm.startEdit(goal.id) })
-                SheetOption(stringResource(R.string.goals_complete), { vm.complete(goal.id) })
-                SheetOption(stringResource(R.string.goals_archive), { vm.archive(goal.id) }, help = stringResource(R.string.goals_archive_help))
+                SheetOption(stringResource(R.string.goals_action_edit), { vm.startEdit(goal.id) }, icon = EditGlyph)
+                SheetOption(stringResource(R.string.goals_complete), { vm.complete(goal.id) }, icon = CompleteGlyph)
+                SheetOption(stringResource(R.string.goals_archive), { vm.archive(goal.id) }, help = stringResource(R.string.goals_archive_help), icon = ArchiveGlyph)
             } else {
-                SheetOption(stringResource(R.string.goals_reactivate), { vm.reactivate(goal.id) })
+                SheetOption(stringResource(R.string.goals_reactivate), { vm.reactivate(goal.id) }, icon = ReactivateGlyph)
             }
             if (vm.ready()?.let { HealthAccess.canDeleteGoal(it.viewer, it.member(goal.memberId) ?: it.viewer) } == true) {
-                SheetOption(stringResource(R.string.common_delete), { vm.requestDelete(goal.id) }, danger = true)
+                SheetOption(stringResource(R.string.common_delete), { vm.requestDelete(goal.id) }, danger = true, icon = SheetTrashGlyph)
             }
         }
     }

@@ -237,6 +237,7 @@
     <string name="session_step_item_done">Exercício %1$s de %2$s: %3$s (feito)</string>
     <string name="session_step">Exercício %1$s de %2$s</string>
     <string name="session_skipped">Pulado: %1$s</string>
+    <string name="session_side_skipped">pulado</string>
     <string name="session_step_item_skipped">Exercício %1$s de %2$s: %3$s (pulado)</string>
     <string name="session_sets_done">%1$s de %2$s</string>
     <string name="session_side_skipped">pulado</string>

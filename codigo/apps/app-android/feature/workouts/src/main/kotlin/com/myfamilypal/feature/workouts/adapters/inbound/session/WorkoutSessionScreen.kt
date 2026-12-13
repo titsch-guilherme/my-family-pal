@@ -242,7 +242,8 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             val wide = maxWidth >= 840.dp
             Row(
-                Modifier.fillMaxHeight().widthIn(max = if (wide) 1104.dp else 720.dp).fillMaxWidth(),
+                // ex-wrap: the side list takes the screen margin on the end (r12).
+                Modifier.fillMaxHeight().widthIn(max = if (wide) 1104.dp else 720.dp).fillMaxWidth().padding(end = if (wide) 24.dp else 0.dp),
                 horizontalArrangement = Arrangement.spacedBy(24.dp),
             ) {
                 Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
@@ -258,7 +259,7 @@ private fun SessionContent(ui: SessionScreenUi, vm: WorkoutSessionViewModel) {
                         ExerciseBlock(ui, e, vm)
                     }
                 }
-                if (wide && s.exercises.isNotEmpty()) SidePanel(ui, Modifier.width(360.dp).padding(top = 8.dp))
+                if (wide && s.exercises.isNotEmpty()) SidePanel(ui, Modifier.width(360.dp).padding(top = 25.dp))  // ex-side margin-top 16 below the section start (the header sits 9 lower)
             }
         }
         Bottom(ui, vm, compact)
@@ -383,8 +384,8 @@ private fun SidePanel(ui: SessionScreenUi, modifier: Modifier) {
                     Modifier.fillMaxWidth().background(if (current) c.actionSecondaryBg else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(12.dp)).padding(horizontal = 10.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text(x.item.name, Modifier.weight(1f), color = if (current) c.actionSecondaryFg else c.textPrimary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = if (current) FontWeight.Bold else FontWeight.Medium))
-                    Text(stringResource(R.string.session_sets_done, x.doneSets, x.sets.size), color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.2.sp, fontWeight = FontWeight.Normal))
+                    Text(x.item.name, Modifier.weight(1f), color = if (current) c.actionSecondaryFg else c.textPrimary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = mfpLineHeight(18.2f), fontWeight = if (current) FontWeight.Bold else FontWeight.Medium))
+                    Text(if (x.skipped) stringResource(R.string.session_side_skipped) else stringResource(R.string.session_sets_done, x.doneSets, x.sets.size), color = c.textSecondary, style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = mfpLineHeight(18.2f), fontWeight = FontWeight.Normal))
                 }
             }
         }

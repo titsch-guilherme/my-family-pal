@@ -275,6 +275,9 @@ private fun ColumnScope.FieldsStep(form: AssessmentForm, vm: AssessmentViewModel
         error = form.date?.takeIf { it.isAfter(s.today) }?.let { stringResource(R.string.progress_error_future_date) },
         dismissLabel = stringResource(R.string.common_cancel),
         modifier = Modifier.then(if (windowWidth() >= 600) Modifier.fillMaxWidth(0.5f) else Modifier),
+        today = s.today,
+        todayLabel = stringResource(R.string.goals_date_today),
+        yesterdayLabel = stringResource(R.string.goals_date_yesterday),
     )
     if (form.required.isNotEmpty()) {
         StartTextButton(stringResource(R.string.assessment_save_as_free), vm::saveAsFree, small = false)

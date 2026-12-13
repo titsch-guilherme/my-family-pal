@@ -259,6 +259,13 @@ internal val MoreGlyph: ImageVector by lazy { mfpStrokeIcon("HealthMore", "M5 12
 /** Chevron of the interactive rows of the history. */
 internal val ChevronGlyph: ImageVector by lazy { mfpStrokeIcon("HealthChevron", "M9 6l6 6-6 6") }
 
+/** Glyphs of the goal actions sheet (Objetivos acoes, Progresso acoesDependente). */
+internal val EditGlyph: ImageVector by lazy { mfpStrokeIcon("HealthEdit", "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4") }
+internal val CompleteGlyph: ImageVector by lazy { mfpStrokeIcon("HealthComplete", "M5 12.5l4.5 4.5L19 7") }
+internal val ArchiveGlyph: ImageVector by lazy { mfpStrokeIcon("HealthArchive", "M5 4h14v16H5zM9 9h6M9 13h6M9 17h3") }
+internal val ReactivateGlyph: ImageVector by lazy { mfpStrokeIcon("HealthReactivate", "M3 12a9 9 0 1 0 3-6.7M3 4v5h5") }
+internal val SheetTrashGlyph: ImageVector by lazy { mfpStrokeIcon("HealthSheetTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
+
 /** Bars glyph of the empty state and of the "create a goal" banner. */
 internal val ChartGlyph: ImageVector by lazy { mfpStrokeIcon("HealthChart", "M4 20V10M10 20V4M16 20v-7M22 20H2") }
 
