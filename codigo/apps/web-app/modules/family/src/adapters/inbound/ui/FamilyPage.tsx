@@ -154,7 +154,7 @@ export function FamilyPage() {
     />
   ) : (
     <PullToRefresh onRefresh={data.refresh} refreshing={data.refreshing} label={t.data.refreshing}>
-      <p className="mfp-text-body-sm mfp-text-secondary" style={wide ? { marginBottom: 12 } : undefined}>
+      <p className="mfp-text-body-sm mfp-text-secondary">
         {viewer.isAdmin ? t.family.adminHelp : viewer.isDependent ? t.family.dependentViewIntro : t.family.memberHelp}
       </p>
       <ul className="mfp-list" aria-label={t.family.listLabel}>

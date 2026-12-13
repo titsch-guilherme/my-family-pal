@@ -5,7 +5,7 @@ import MFPFeatureWorkouts
 /// módulo 03: família semente de Guilherme (Guilherme, Marina e o dependente Theo), "hoje" = 8 de dezembro de 2026, o
 /// plano "Empurrar, puxar e pernas" e o histórico do "Pullover com halter".
 public actor FakeWorkoutsGateway: WorkoutsGateway {
-    public static let guilherme = "m-guilherme", marina = "m-marina", theo = "m-theo"
+    public static let guilherme = "m-guilherme", marina = "m-marina1", theo = "m-theo"
     public static let familyId = "f-1"
 
     /// Fuso e calendário dos dados de exemplo (Brasília).

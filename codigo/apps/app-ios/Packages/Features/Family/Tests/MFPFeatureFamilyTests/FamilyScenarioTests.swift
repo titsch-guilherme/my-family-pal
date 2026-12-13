@@ -63,7 +63,7 @@ private func content(_ model: MemberModel) throws -> MemberModel.Content { try #
 @MainActor
 private func liaSignedIn() async -> World {
     let w = World()
-    await w.gateway.linkAccount(memberId: "m-lia", userId: "u-pedro")
+    await w.gateway.linkAccount(memberId: "m-lia1", userId: "u-pedro")
     await w.gateway.setCurrentUser("u-pedro")
     return w
 }
@@ -120,7 +120,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         #expect(T.adultDeleteFamilyConfirm == "Excluir conta e família")
         // Quem não é o único administrador nem o único adulto tem a confirmação simples.
         let marina = World("u-marina")
-        #expect(try content(await marina.loaded("m-marina")).deleteFamilyItems == nil)
+        #expect(try content(await marina.loaded("m-marina1")).deleteFamilyItems == nil)
 
         await me.deleteAccount()
         #expect(await w.session.signOuts == 1)
@@ -168,7 +168,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
 
     @Test("(RF-IDF-MEMBRO-002) C01 perfil do dependente: meta, selo, \"Você controla tudo\", atalhos, conta e ações")
     func dependentProfileContent() async throws {
-        let c = try content(await World().loaded("m-lia"))
+        let c = try content(await World().loaded("m-lia1"))
         #expect(c.member.displayName == "Lia" && c.member.kind == .dependent && c.member.isGuardianOf)
         #expect(T.dependentMeta == "Menor de idade · gerenciado por você")
         #expect(T.badgeDependent == "Dependente")
@@ -183,7 +183,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
 
     @Test("(RF-IDF-MEMBRO-004) C01 perfil sem conta explica o convite de vínculo e oferece compartilhá-lo")
     func dependentWithoutAccount() async throws {
-        let c = try content(await World().loaded("m-lia"))
+        let c = try content(await World().loaded("m-lia1"))
         #expect(c.dependentLink == .none && c.actions.contains(.shareLink))
         #expect(T.dependentNoAccountBody("Lia") == "Se Lia tiver uma conta Google, compartilhe um convite de vínculo. Com a própria conta, Lia entra no app e você continua gerenciando o perfil.")
         #expect(T.dependentShareLink == "Compartilhar convite de vínculo")
@@ -192,7 +192,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
     @Test("(RF-IDF-MEMBRO-004) C02 vínculo pendente mostra \"Compartilhar de novo\" e cancelar")
     func dependentLinkPending() async throws {
         let w = World()
-        let lia = await w.loaded("m-lia")
+        let lia = await w.loaded("m-lia1")
         await lia.inviteAccountLink()
         let c = try content(lia)
         #expect(c.dependentLink == .pending)
@@ -207,8 +207,8 @@ private func code(_ block: () async throws -> Void) async -> String? {
     @Test("(RF-IDF-MEMBRO-004) C03 conta vinculada mostra o e-mail e \"Desvincular\"; o selo continua Dependente")
     func dependentLinked() async throws {
         let w = World()
-        await w.gateway.linkAccount(memberId: "m-lia", userId: "u-pedro")
-        let c = try content(await w.loaded("m-lia"))
+        await w.gateway.linkAccount(memberId: "m-lia1", userId: "u-pedro")
+        let c = try content(await w.loaded("m-lia1"))
         #expect(c.dependentLink == .linked)
         #expect(c.linkedEmail == "pedro@example.test")
         #expect(c.actions.contains(.unlink) && T.dependentUnlink == "Desvincular")
@@ -219,13 +219,13 @@ private func code(_ block: () async throws -> Void) async -> String? {
     func dependentSees() async throws {
         let w = await liaSignedIn()
         let data = try await list(w)
-        #expect(data.viewer.isDependent && data.viewer.memberId == "m-lia")
+        #expect(data.viewer.isDependent && data.viewer.memberId == "m-lia1")
         #expect(Set(Tab.allCases).isSuperset(of: [.home, .nutrition, .health]))
-        let lia = try #require(data.members.first { $0.memberId == "m-lia" })
-        let marina = try #require(data.members.first { $0.memberId == "m-marina" })
+        let lia = try #require(data.members.first { $0.memberId == "m-lia1" })
+        let marina = try #require(data.members.first { $0.memberId == "m-marina1" })
         #expect(FamilyRules.canOpen(data.viewer, lia) && !FamilyRules.canOpen(data.viewer, marina))
-        #expect(try content(await w.loaded("m-lia")).own)
-        let other = await w.loaded("m-marina")
+        #expect(try content(await w.loaded("m-lia1")).own)
+        let other = await w.loaded("m-marina1")
         #expect(other.state == .failed(FamilyError(.forbidden, "not-allowed")))
         #expect(data.invites.isEmpty)
     }
@@ -233,14 +233,14 @@ private func code(_ block: () async throws -> Void) async -> String? {
     @Test("(RF-IDF-MEMBRO-005) C02 o dependente não convida, não adiciona, não remove e não sai da família")
     func dependentDoes() async throws {
         let w = await liaSignedIn()
-        let own = await w.loaded("m-lia")
+        let own = await w.loaded("m-lia1")
         // Só "Sair da conta" (RF-IDF-AUTH-008): nem "Sair da família" (RN-IDF-MEMBRO-007) nem "Excluir conta"
         // (RN-IDF-AUTH-010).
         #expect(try content(own).actions == [.signOut])
         let add = AddMemberModel(useCases: w.useCases, flash: w.flash)
         add.name = "Rafa"
         #expect(await add.submit() == nil && add.actionError?.code == "adult-required")
-        let refused1 = await code { try await w.useCases.removeMember("f-1", memberId: "m-marina") }
+        let refused1 = await code { try await w.useCases.removeMember("f-1", memberId: "m-marina1") }
         #expect(refused1 == "admin-required")
         #expect(!(await own.leave()))
         #expect(own.actionError?.code == "dependent-cannot-leave")
@@ -253,24 +253,24 @@ private func code(_ block: () async throws -> Void) async -> String? {
     func guardianKeepsControl() async throws {
         let w = await liaSignedIn()
         await w.gateway.setCurrentUser("u-guilherme")
-        let lia = await w.loaded("m-lia")
+        let lia = await w.loaded("m-lia1")
         let c = try content(lia)
         #expect(c.member.isGuardianOf && c.dependentLink == .linked)
         #expect(Set(c.actions).isSuperset(of: [.editName, .remove, .unlink]))
         #expect(await lia.rename("Lia M."))
-        #expect(await w.gateway.member("m-lia")?.displayName == "Lia M.")
+        #expect(await w.gateway.member("m-lia1")?.displayName == "Lia M.")
     }
 
     @Test("(RF-IDF-MEMBRO-005) C04 o dependente não vê nem altera dados de outros membros")
     func dependentCannotTouchOthers() async throws {
         let w = await liaSignedIn()
-        let refused2 = await code { _ = try await w.gateway.getMemberProfile("f-1", memberId: "m-marina") }
+        let refused2 = await code { _ = try await w.gateway.getMemberProfile("f-1", memberId: "m-marina1") }
         #expect(refused2 == "not-allowed")
-        let refused3 = await code { try await w.useCases.rename("f-1", memberId: "m-marina", name: "Mari") }
+        let refused3 = await code { try await w.useCases.rename("f-1", memberId: "m-marina1", name: "Mari") }
         #expect(refused3 == "profile-edit-not-allowed")
-        let refused4 = await code { try await w.useCases.changeRole("f-1", memberId: "m-marina", role: .admin) }
+        let refused4 = await code { try await w.useCases.changeRole("f-1", memberId: "m-marina1", role: .admin) }
         #expect(refused4 == "admin-required")
-        #expect(await w.gateway.member("m-marina")?.displayName == "Marina")
+        #expect(await w.gateway.member("m-marina1")?.displayName == "Marina")
     }
 
     @Test("(RF-APP-NAV-008) C02 a Lia, com a conta vinculada, vê em Família só os nomes")
@@ -291,7 +291,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         let later = World.now.addingTimeInterval(20 * 365 * 86_400)
         let gateway = FakeFamilyGateway(now: { later })
         let data = try #require(try await FamilyUseCases(gateway: gateway).loadFamily())
-        let lia = try #require(data.members.first { $0.memberId == "m-lia" })
+        let lia = try #require(data.members.first { $0.memberId == "m-lia1" })
         #expect(lia.kind == .dependent && lia.role == nil)
         #expect(!Mirror(reflecting: lia).children.contains { ($0.label ?? "").lowercased().contains("birth") })
     }
@@ -299,17 +299,17 @@ private func code(_ block: () async throws -> Void) async -> String? {
     @Test("(RF-IDF-MEMBRO-009) C02 o administrador não edita o nome de outro adulto ativo")
     func adminCannotRenameAdult() async throws {
         let w = World()
-        let marina = await w.loaded("m-marina")
+        let marina = await w.loaded("m-marina1")
         #expect(!(try content(marina).actions.contains(.editName)))
         #expect(!(await marina.rename("Mari")))
         #expect(marina.actionError?.code == "profile-edit-not-allowed")
-        #expect(await w.gateway.member("m-marina")?.displayName == "Marina")
+        #expect(await w.gateway.member("m-marina1")?.displayName == "Marina")
     }
 
     @Test("(RF-IDF-MEMBRO-009) C03 corrigir o nome do pendente muda o que o aceite mostra")
     func adminFixesPendingName() async throws {
         let w = World()
-        let pedro = await w.loaded("m-pedro")
+        let pedro = await w.loaded("m-pedro2")
         #expect(try content(pedro).actions.contains(.fixName))
         #expect(await pedro.rename("Pedro H."))
         // Pedro abre o link (ainda sem sessão).
@@ -343,11 +343,11 @@ private func code(_ block: () async throws -> Void) async -> String? {
         let w = World("u-marina")
         let renamed = await code { try await w.useCases.renameFamily("f-1", name: "Casa da Marina") }
         #expect(renamed == "admin-required")
-        let removed = await code { try await w.useCases.removeMember("f-1", memberId: "m-pedro") }
+        let removed = await code { try await w.useCases.removeMember("f-1", memberId: "m-pedro2") }
         #expect(removed == "admin-required")
         let after = try await list(w)
         #expect(after.family.name == "Família de Guilherme")
-        #expect(after.members.contains { $0.memberId == "m-pedro" })
+        #expect(after.members.contains { $0.memberId == "m-pedro2" })
     }
 }
 
@@ -436,7 +436,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
     @Test("(RF-IDF-CONVITE-007) C02 link de convite cancelado mostra \"convite indisponível\"")
     func cancelledLink() async throws {
         let w = World()
-        let pedro = await w.loaded("m-pedro")
+        let pedro = await w.loaded("m-pedro2")
         #expect(await pedro.revokeInvite(try #require(try content(pedro).joinInvite), leaveScreen: true))
         await w.gateway.setCurrentUser("u-casey")
         let model = w.invite(FakeFamilyGateway.pedroToken)
@@ -453,7 +453,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
         guard case .ready = model.state else { Issue.record("esperava o aceite, veio \(model.state)"); return }
         // A tela só tem "Aceitar convite" e fechar; ao fechar, o convite continua aberto e Pedro, pendente.
         #expect(!model.accepted)
-        #expect(await w.gateway.member("m-pedro")?.status == .pending)
+        #expect(await w.gateway.member("m-pedro2")?.status == .pending)
         #expect(await w.gateway.familyId(ofUser: "u-casey") == nil)
         let again = w.invite(FakeFamilyGateway.pedroToken)
         await again.refresh()
@@ -508,23 +508,23 @@ private func code(_ block: () async throws -> Void) async -> String? {
     @Test("(RF-IDF-FAMILIA-004) C02 dependente ou pendente não tem \"Tornar administrador\"")
     func invalidPromotionTarget() async throws {
         let w = World()
-        for id in ["m-lia", "m-pedro"] {
+        for id in ["m-lia1", "m-pedro2"] {
             #expect(!(try content(await w.loaded(id)).actions.contains(.promote)), "\(id)")
             let refused7 = await code { try await w.useCases.changeRole("f-1", memberId: id, role: .admin) }
             #expect(refused7 == "not-an-active-adult")
         }
-        #expect(try content(await w.loaded("m-marina")).actions.contains(.promote))
+        #expect(try content(await w.loaded("m-marina1")).actions.contains(.promote))
     }
 
     @Test("(RF-IDF-FAMILIA-005) C01 rebaixar outro administrador")
     func demotesOtherAdmin() async throws {
         let w = World()
-        try await w.useCases.changeRole("f-1", memberId: "m-marina", role: .admin)
-        let marina = await w.loaded("m-marina")
+        try await w.useCases.changeRole("f-1", memberId: "m-marina1", role: .admin)
+        let marina = await w.loaded("m-marina1")
         #expect(try content(marina).actions == [.demote, .remove])
         #expect(T.adultDemote == "Remover papel de administrador")
         #expect(await marina.changeRole(.member))
-        #expect(await w.gateway.member("m-marina")?.role == .member)
+        #expect(await w.gateway.member("m-marina1")?.role == .member)
         #expect(try content(marina).member.role == .member)
     }
 
@@ -540,8 +540,8 @@ private func code(_ block: () async throws -> Void) async -> String? {
     @Test("(RF-IDF-FAMILIA-006) C03 com dois administradores, um remove o outro")
     func removesOtherAdmin() async throws {
         let w = World()
-        try await w.useCases.changeRole("f-1", memberId: "m-marina", role: .admin)
-        let marina = await w.loaded("m-marina")
+        try await w.useCases.changeRole("f-1", memberId: "m-marina1", role: .admin)
+        let marina = await w.loaded("m-marina1")
         #expect(try content(marina).actions.contains(.remove))
         #expect(await marina.remove())
         #expect(await w.gateway.familyId(ofUser: "u-marina") == nil)
@@ -550,7 +550,7 @@ private func code(_ block: () async throws -> Void) async -> String? {
 
     @Test("(RF-IDF-FAMILIA-006) C04 para o pendente, a ação é \"Cancelar convite\"")
     func pendingCancels() async throws {
-        let c = try content(await World().loaded("m-pedro"))
+        let c = try content(await World().loaded("m-pedro2"))
         #expect(c.actions.contains(.cancelInvite) && !c.actions.contains(.remove))
         #expect(T.pendingCancel == "Cancelar convite")
     }
@@ -558,12 +558,12 @@ private func code(_ block: () async throws -> Void) async -> String? {
     @Test("(RF-IDF-FAMILIA-008) C04 dependente com conta vinculada não tem \"Sair da família\"")
     func linkedDependentCannotLeave() async throws {
         let w = await liaSignedIn()
-        let lia = await w.loaded("m-lia")
+        let lia = await w.loaded("m-lia1")
         let c = try content(lia)
         #expect(c.own && c.member.kind == .dependent)
         #expect(!c.actions.contains(.leave))
         #expect(!(await lia.leave()))
         #expect(lia.actionError?.code == "dependent-cannot-leave")
-        #expect(await w.gateway.member("m-lia")?.userId == "u-pedro")
+        #expect(await w.gateway.member("m-lia1")?.userId == "u-pedro")
     }
 }

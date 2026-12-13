@@ -64,7 +64,7 @@ struct World {
         #expect(data.members.first?.memberId == "m-guilherme")
         #expect(data.members.contains { $0.status == .pending })
         #expect(data.members.contains { $0.kind == .dependent })
-        #expect(FamilyRules.invite(of: data.invites, memberId: "m-ana", type: .join)?.state == .expired)
+        #expect(FamilyRules.invite(of: data.invites, memberId: "m-ana3", type: .join)?.state == .expired)
     }
 
     @Test("[RF-IDF-FAMILIA-002] C02 membro sem papel de administrador não vê convites")
@@ -87,9 +87,9 @@ struct World {
     @Test("[RF-IDF-FAMILIA-004] C01 promove membro a administrador")
     func promotes() async {
         let w = World()
-        let model = await w.loaded("m-marina")
+        let model = await w.loaded("m-marina1")
         #expect(await model.changeRole(.admin))
-        #expect(await w.gateway.member("m-marina")?.role == .admin)
+        #expect(await w.gateway.member("m-marina1")?.role == .admin)
     }
 
     @Test("[RF-IDF-FAMILIA-005] C02 único administrador não pode deixar o papel")
@@ -105,7 +105,7 @@ struct World {
     @Test("[RF-IDF-FAMILIA-006] C01 remove membro adulto")
     func removesAdult() async {
         let w = World()
-        let model = await w.loaded("m-marina")
+        let model = await w.loaded("m-marina1")
         #expect(await model.remove())
         #expect(await w.gateway.familyId(ofUser: "u-marina") == nil)
     }
@@ -113,16 +113,16 @@ struct World {
     @Test("[RF-IDF-FAMILIA-007] C01 remove e exclui o perfil do dependente")
     func removesDependent() async {
         let w = World()
-        let model = await w.loaded("m-lia")
+        let model = await w.loaded("m-lia1")
         #expect(await model.remove())
         #expect(w.flash.toast == T.dependentRemoved("Lia"))
-        #expect(await w.gateway.member("m-lia") == nil)
+        #expect(await w.gateway.member("m-lia1") == nil)
     }
 
     @Test("[RF-IDF-FAMILIA-008] C01 membro sai e vê \"Criar sua família\" com o aviso")
     func leaves() async {
         let w = World("u-marina")
-        let model = await w.loaded("m-marina")
+        let model = await w.loaded("m-marina1")
         #expect(await model.leave())
         #expect(model.noFamily)
         let create = CreateFamilyModel(useCases: w.useCases, flash: w.flash, session: w.session)
@@ -152,16 +152,16 @@ struct World {
     @Test("[RF-IDF-MEMBRO-002] C02 an adult member is also a guardian and manages the dependent (DIV-015)")
     func memberManagesDependent() async {
         let w = World("u-marina")
-        let model = await w.loaded("m-lia")
+        let model = await w.loaded("m-lia1")
         #expect(await model.remove())
         #expect(model.actionError == nil)
-        #expect(await w.gateway.member("m-lia") == nil)
+        #expect(await w.gateway.member("m-lia1") == nil)
     }
 
     @Test("[RF-IDF-MEMBRO-005] convite de vínculo do dependente abre a folha de compartilhamento")
     func linkInvite() async throws {
         let w = World()
-        let model = await w.loaded("m-lia")
+        let model = await w.loaded("m-lia1")
         await model.inviteAccountLink()
         let share = try #require(model.share)
         #expect(share.name == "Lia" && share.inviter == "Guilherme")
@@ -172,34 +172,34 @@ struct World {
     @Test("[RF-IDF-MEMBRO-006, RF-IDF-MEMBRO-007] desvincula; converte só com conta vinculada")
     func unlinkAndConvert() async {
         let w = World()
-        let model = await w.loaded("m-lia")
+        let model = await w.loaded("m-lia1")
         await model.convertToAdult()
         #expect(model.actionError?.code == "account-not-linked")
-        await w.gateway.linkAccount(memberId: "m-lia", userId: "u-pedro")
+        await w.gateway.linkAccount(memberId: "m-lia1", userId: "u-pedro")
         await model.refresh()
         await model.convertToAdult()
-        #expect(await w.gateway.member("m-lia")?.kind == .adult)
+        #expect(await w.gateway.member("m-lia1")?.kind == .adult)
 
         let w2 = World()
-        await w2.gateway.linkAccount(memberId: "m-lia", userId: "u-pedro")
-        let other = await w2.loaded("m-lia")
+        await w2.gateway.linkAccount(memberId: "m-lia1", userId: "u-pedro")
+        let other = await w2.loaded("m-lia1")
         await other.unlink()
-        #expect(await w2.gateway.member("m-lia")?.userId == nil)
+        #expect(await w2.gateway.member("m-lia1")?.userId == nil)
     }
 
     @Test("[RF-IDF-MEMBRO-008] C01/C02 o próprio perfil mostra o e-mail, o de outro adulto não")
     func email() async {
         let w = World()
         #expect(await w.loaded("m-guilherme").state.value?.profile.email == "guilherme@example.test")
-        #expect(await w.loaded("m-marina").state.value?.profile.email == nil)
+        #expect(await w.loaded("m-marina1").state.value?.profile.email == nil)
     }
 
     @Test("[RF-IDF-MEMBRO-009] C01 edita o próprio nome")
     func renamesSelf() async {
         let w = World("u-marina")
-        let model = await w.loaded("m-marina")
+        let model = await w.loaded("m-marina1")
         #expect(await model.rename("Mari"))
-        #expect(await w.gateway.member("m-marina")?.displayName == "Mari")
+        #expect(await w.gateway.member("m-marina1")?.displayName == "Mari")
     }
 
     @Test("[RF-IDF-MEMBRO-009] C01 o nome novo aparece na hora, no perfil e na lista, sem esperar a projeção")
@@ -207,11 +207,11 @@ struct World {
         // Manual test of 2026-12-13 (B4): the screen kept the old name until the read model caught up.
         // The command is accepted but the projection has not caught up: every read still returns the old name.
         let w = World("u-marina")
-        let model = MemberModel(memberId: "m-marina", useCases: FamilyUseCases(gateway: LaggingRenameGateway(base: w.gateway)), flash: w.flash, session: w.session)
+        let model = MemberModel(memberId: "m-marina1", useCases: FamilyUseCases(gateway: LaggingRenameGateway(base: w.gateway)), flash: w.flash, session: w.session)
         await model.refresh()
         #expect(await model.rename("  Mari  "))
         #expect(model.state.value?.member.displayName == "Mari")
-        #expect(model.state.value?.data.members.first { $0.memberId == "m-marina" }?.displayName == "Mari")
+        #expect(model.state.value?.data.members.first { $0.memberId == "m-marina1" }?.displayName == "Mari")
     }
 
     @Test("[RF-IDF-MEMBRO-010] C01 membro sem papel de administrador não muda outros adultos")
@@ -225,7 +225,7 @@ struct World {
     @Test("[RF-IDF-AUTH-010] C01 excluir a conta encerra a sessão")
     func deletesAccount() async {
         let w = World("u-marina")
-        let model = await w.loaded("m-marina")
+        let model = await w.loaded("m-marina1")
         await model.deleteAccount()
         #expect(await w.session.signOuts == 1)
         #expect(await w.gateway.familyId(ofUser: "u-marina") == nil)
@@ -235,7 +235,7 @@ struct World {
     func reauth() async {
         let w = World("u-marina")
         await w.gateway.setRecentSignIn(false)
-        let model = await w.loaded("m-marina")
+        let model = await w.loaded("m-marina1")
         await model.deleteAccount()
         #expect(model.needsReauth)
         #expect(model.actionError == nil)
@@ -267,8 +267,8 @@ struct World {
     @Test("[RF-IDF-CONVITE-003, RF-IDF-CONVITE-006] C01 pendente mostra a validade; reenviar devolve o mesmo link, criado em outra sessão, sem mudar a validade")
     func pendingInvite() async throws {
         let w = World()
-        let model = await w.loaded("m-pedro")
-        let invite = try #require(FamilyRules.invite(of: model.state.value!.data.invites, memberId: "m-pedro", type: .join))
+        let model = await w.loaded("m-pedro2")
+        let invite = try #require(FamilyRules.invite(of: model.state.value!.data.invites, memberId: "m-pedro2", type: .join))
         #expect(invite.state == .open)
         await model.shareAgain(invite)
         #expect(model.share?.url == URL(string: "https://dev.my-family-pal.com/invite/\(FakeFamilyGateway.pedroToken)"))
@@ -279,20 +279,20 @@ struct World {
     @Test("[RF-IDF-CONVITE-007] C01 cancela e o membro sai da lista")
     func revokes() async throws {
         let w = World()
-        let model = await w.loaded("m-pedro")
-        let invite = try #require(FamilyRules.invite(of: model.state.value!.data.invites, memberId: "m-pedro"))
+        let model = await w.loaded("m-pedro2")
+        let invite = try #require(FamilyRules.invite(of: model.state.value!.data.invites, memberId: "m-pedro2"))
         #expect(await model.revokeInvite(invite, leaveScreen: true))
         #expect(w.flash.toast == T.pendingCancelled)
-        #expect(await w.gateway.member("m-pedro") == nil)
+        #expect(await w.gateway.member("m-pedro2") == nil)
     }
 
     @Test("[RF-IDF-CONVITE-008] C01 expirado gera um novo link")
     func renews() async {
         let w = World()
-        let model = await w.loaded("m-ana")
+        let model = await w.loaded("m-ana3")
         await model.renewInvite()
         #expect(model.share?.url != nil)
-        #expect(FamilyRules.invite(of: model.state.value!.data.invites, memberId: "m-ana", type: .join)?.state == .open)
+        #expect(FamilyRules.invite(of: model.state.value!.data.invites, memberId: "m-ana3", type: .join)?.state == .open)
     }
 
     @Test("[RF-IDF-CONVITE-009] C01 sem sessão mostra quem convidou e o nome")
@@ -310,7 +310,7 @@ struct World {
         await model.refresh()
         await model.accept()
         #expect(model.accepted)
-        #expect(await w.gateway.member("m-pedro")?.status == .active)
+        #expect(await w.gateway.member("m-pedro2")?.status == .active)
     }
 
     @Test("[RF-IDF-CONVITE-010] C02 entrar com Google aceita sem segundo toque")
@@ -390,7 +390,7 @@ struct World {
 @MainActor @Suite struct AccountLinkInviteTests {
     /// Cria o convite de vínculo de Lia como Guilherme e devolve o token do link compartilhado.
     private func linkToken(_ w: World) async throws -> String {
-        let lia = await w.loaded("m-lia")
+        let lia = await w.loaded("m-lia1")
         await lia.inviteAccountLink()
         let url = try #require(lia.share?.url)
         return url.lastPathComponent
@@ -399,12 +399,12 @@ struct World {
     @Test("[RF-IDF-CONVITE-014] C01 criar convite de vínculo abre o compartilhamento e o perfil mostra vínculo pendente")
     func createsLinkInvite() async throws {
         let w = World()
-        let lia = await w.loaded("m-lia")
-        #expect(FamilyRules.invite(of: lia.state.value?.data.invites ?? [], memberId: "m-lia", type: .link) == nil)
+        let lia = await w.loaded("m-lia1")
+        #expect(FamilyRules.invite(of: lia.state.value?.data.invites ?? [], memberId: "m-lia1", type: .link) == nil)
         await lia.inviteAccountLink()
         #expect(lia.share?.name == "Lia")
         await lia.refresh()
-        let invite = try #require(FamilyRules.invite(of: lia.state.value?.data.invites ?? [], memberId: "m-lia", type: .link))
+        let invite = try #require(FamilyRules.invite(of: lia.state.value?.data.invites ?? [], memberId: "m-lia1", type: .link))
         #expect(invite.state == .open)
         #expect(lia.state.value?.member.hasLinkedAccount == false)
     }
@@ -421,7 +421,7 @@ struct World {
         #expect(T.acceptLinkTitle(invited) == "Vincular sua conta Google ao perfil de Lia")
         await model.accept()
         #expect(model.accepted)
-        let lia = try #require(await w.gateway.member("m-lia"))
+        let lia = try #require(await w.gateway.member("m-lia1"))
         #expect(lia.userId == "u-pedro" && lia.kind == .dependent)
     }
 
@@ -433,7 +433,7 @@ struct World {
         let model = w.invite(token)
         await model.refresh()
         guard case .linkInFamily = model.state else { Issue.record("esperava conta já em família, veio \(model.state)"); return }
-        #expect(await w.gateway.member("m-lia")?.userId == nil)
+        #expect(await w.gateway.member("m-lia1")?.userId == nil)
     }
 }
 

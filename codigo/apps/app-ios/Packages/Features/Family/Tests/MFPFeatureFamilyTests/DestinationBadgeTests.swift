@@ -46,7 +46,7 @@ import Testing
         await model.load()
         #expect(out.badge?.count == 1)
         let familyId = try #require(model.state.value?.viewer.familyId)
-        _ = try await w.useCases.renewInvite(familyId, memberId: "m-ana")
+        _ = try await w.useCases.renewInvite(familyId, memberId: "m-ana3")
         await model.refresh()
         #expect(out.badge == nil)
     }
