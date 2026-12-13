@@ -1,0 +1,653 @@
+package com.myfamilypal.core.designsystem.components
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+
+// Components of the nutrition screens (module 02): FoodItem, FoodBadge, MacroSplit, NutritionFacts, Fab, EnergySummary,
+// EnergySummaryCompact, MealLog, MealCard, Chip and SegmentedControl (filter variant). Measures from
+// mfp-components.css (05-design/design-system/componentes/3-aprovado/<Name>; specs in
+// 11-especificacoes/00-design-system/<Name>/app-android.md). Texts always come from the caller (catalog).
+
+@Composable
+private fun sans(size: Float, line: Float, weight: FontWeight = FontWeight.Normal, tabular: Boolean = false): TextStyle =
+    MaterialTheme.typography.bodyMedium.copy(fontSize = size.sp, lineHeight = (size * line).sp, fontWeight = weight, fontFeatureSettings = if (tabular) "tnum" else null)
+
+@Composable
+private fun display(size: Float, line: Float): TextStyle =
+    MaterialTheme.typography.headlineMedium.copy(fontSize = size.sp, lineHeight = (size * line).sp, fontFeatureSettings = "tnum")
+
+@Composable
+internal fun macroColor(kind: MfpMacro.Kind): Color = when (kind) {
+    MfpMacro.Kind.Proteina -> MfpTheme.colors.macroProteina
+    MfpMacro.Kind.Carboidrato -> MfpTheme.colors.macroCarboidrato
+    MfpMacro.Kind.Gordura -> MfpTheme.colors.macroGordura
+}
+
+private val Verified = mfpStrokeIcon("Verified", "M12 3l2.4 1.8 3-.2.8 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.8 2.9-3-.2L12 21l-2.4-1.8-3 .2-.8-2.9-2.4-1.8 1-2.8-1-2.8 2.4-1.8.8-2.9 3 .2zM8.5 12l2.5 2.5 4.5-5")
+private val Favorite = mfpStrokeIcon("Favorite", "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z")
+
+// ------------------------------------------------------------------------------------------------ FoodBadge
+
+enum class MfpFoodBadgeKind { Verified, Favorite, Recipe }
+
+/** Seal inside the FoodItem meta line or a detail header: "Verificado", "Favorito", "Receita" (11 sp 600, pill). */
+@Composable
+fun MfpFoodBadge(kind: MfpFoodBadgeKind, text: String, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    val (bg, fg) = when (kind) {
+        MfpFoodBadgeKind.Verified -> c.infoBg to c.infoFg
+        MfpFoodBadgeKind.Favorite -> c.accentBg to c.accentFg
+        MfpFoodBadgeKind.Recipe -> c.moduleAlimentacaoBg to c.moduleAlimentacaoFg
+    }
+    Row(
+        modifier.background(bg, CircleShape).padding(horizontal = 6.dp, vertical = 1.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (kind != MfpFoodBadgeKind.Recipe) Icon(if (kind == MfpFoodBadgeKind.Verified) Verified else Favorite, contentDescription = null, tint = fg, modifier = Modifier.size(12.dp))
+        Text(text, color = fg, style = sans(11f, 1.4f, FontWeight.SemiBold))
+    }
+}
+
+// ------------------------------------------------------------------------------------------------- FoodItem
+
+/** One nutrient of the FoodItem macro line: colored dot for the three macros, neutral for others ("Fibras 2 g"). */
+data class MfpFoodMacro(val text: String, val kind: MfpMacro.Kind? = null)
+
+/**
+ * A food or recipe in a search, recents or favorites list: name, meta ("1 unidade · 40 g · 120 kcal") with badges and
+ * the macro line. The whole card is one target ([onClick]); [action] is the optional trailing button ("+").
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun MfpFoodItem(
+    name: String,
+    meta: String,
+    macros: List<MfpFoodMacro>,
+    modifier: Modifier = Modifier,
+    badges: List<Pair<MfpFoodBadgeKind, String>> = emptyList(),
+    onClick: (() -> Unit)? = null,
+    action: (@Composable () -> Unit)? = null,
+    selected: Boolean = false,
+) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        modifier
+            .fillMaxWidth()
+            .background(c.bgSurface, shape)
+            .border(if (selected) 2.dp else 1.dp, if (selected) c.actionPrimaryBg else c.borderDefault, shape)
+            .clip(shape)
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+            .padding(horizontal = 17.dp, vertical = 13.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(name, style = sans(15f, 1.3f, FontWeight.Bold), color = c.textPrimary)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                Text(meta, style = sans(13f, 1.35f, tabular = true), color = c.textSecondary)
+                badges.forEach { (kind, text) -> MfpFoodBadge(kind, text) }
+            }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                macros.forEach { m ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(8.dp).background(if (m.kind != null) macroColor(m.kind) else c.borderStrong, CircleShape))
+                        Text(m.text, style = sans(12f, 1.3f, FontWeight.Medium, tabular = true), color = c.textPrimary)
+                    }
+                }
+            }
+        }
+        action?.invoke()
+    }
+}
+
+// ----------------------------------------------------------------------------------------------- MacroSplit
+
+/** One row of the MacroSplit legend: the macro, its whole percent of the calories and the written texts. */
+data class MfpMacroSplitRow(val kind: MfpMacro.Kind, val label: String, val percent: Int, val percentText: String, val amount: String)
+
+/** Donut of the calorie split per macro (96 dp) with its legend. Hide it when the three are 0 (RF-ALI-ALIMENTO-014 C02). */
+@Composable
+fun MfpMacroSplit(rows: List<MfpMacroSplitRow>, label: String, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    val order = listOf(MfpMacro.Kind.Carboidrato, MfpMacro.Kind.Proteina, MfpMacro.Kind.Gordura)
+    val colors = order.associateWith { macroColor(it) }
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Canvas(Modifier.size(96.dp).semantics { contentDescription = label; role = Role.Image }) {
+            // mask radial-gradient(circle, transparent 54%, #000 55%): the hole is 54% of the distance to the corner.
+            val outer = size.minDimension / 2
+            val thickness = outer * (1f - 0.545f * 1.4142f)
+            var start = -90f
+            order.forEach { kind ->
+                val sweep = (rows.firstOrNull { it.kind == kind }?.percent ?: 0) * 3.6f
+                if (sweep > 0f) {
+                    drawArc(colors.getValue(kind), start, sweep, useCenter = false, topLeft = Offset(thickness / 2, thickness / 2), size = Size(size.width - thickness, size.height - thickness), style = Stroke(thickness))
+                }
+                start += sweep
+            }
+        }
+        Column(Modifier.weight(1f).clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            rows.forEach { r ->
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(10.dp).background(macroColor(r.kind), CircleShape))
+                        Text(r.label, style = sans(14f, 1.3f, FontWeight.Medium), color = c.textPrimary)
+                    }
+                    Text(r.percentText, style = sans(14f, 1.3f, FontWeight.Medium, tabular = true), color = c.textPrimary, textAlign = TextAlign.End)
+                    Text(r.amount, style = sans(14f, 1.3f, FontWeight.Medium, tabular = true), color = c.textSecondary, textAlign = TextAlign.End)
+                }
+            }
+        }
+    }
+}
+
+// ------------------------------------------------------------------------------------------- NutritionFacts
+
+enum class MfpNutritionLevel { Normal, Core, Child, Grandchild }
+
+/** One line of the nutrient table; [partial] adds " *" (value missing in some ingredient or entry). */
+data class MfpNutritionRow(val id: String, val label: String, val value: String, val level: MfpNutritionLevel = MfpNutritionLevel.Normal, val partial: Boolean = false)
+
+/** Nutrient table: calories and macros in bold, children indented with a dotted rule, optional note below. */
+@Composable
+fun MfpNutritionFacts(rows: List<MfpNutritionRow>, modifier: Modifier = Modifier, note: String? = null) {
+    val c = MfpTheme.colors
+    Column(modifier.fillMaxWidth()) {
+        rows.forEach { r ->
+            val core = r.level == MfpNutritionLevel.Core
+            val child = r.level == MfpNutritionLevel.Child || r.level == MfpNutritionLevel.Grandchild
+            val style = sans(if (core) 15f else 14f, 1.35f, if (core) FontWeight.Bold else FontWeight.Normal, tabular = true)
+            val color = if (child) c.textSecondary else c.textPrimary
+            val indent = when (r.level) { MfpNutritionLevel.Child -> 16.dp; MfpNutritionLevel.Grandchild -> 32.dp; else -> 0.dp }
+            Column(Modifier.semantics(mergeDescendants = true) {}) {
+                Canvas(Modifier.fillMaxWidth().height(1.dp)) {
+                    drawLine(c.borderDefault, Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = size.height, pathEffect = if (child) PathEffect.dashPathEffect(floatArrayOf(1.5f, 2.5f)) else null)
+                }
+                Row(Modifier.fillMaxWidth().padding(vertical = 7.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(r.label + if (r.partial) " *" else "", style = style, color = color, modifier = Modifier.weight(1f).padding(start = indent))
+                    Text(r.value, style = style, color = color, textAlign = TextAlign.End)
+                }
+            }
+        }
+        if (note != null) Text(note, style = sans(12f, 1.4f), color = c.textSecondary, modifier = Modifier.padding(top = 8.dp))
+    }
+}
+
+// ------------------------------------------------------------------------------------------------------ Fab
+
+/** Main creation action of a screen (56 dp, radius-lg, raised). When creating is not possible, hide it. */
+@Composable
+fun MfpFab(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector = MfpGlyphs.Add, iconOnly: Boolean = false) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(16.dp)
+    androidx.compose.material3.Surface(
+        onClick = onClick,
+        modifier = modifier.heightIn(min = 56.dp).then(if (iconOnly) Modifier.width(56.dp).semantics { contentDescription = label } else Modifier),
+        shape = shape,
+        color = c.actionPrimaryBg,
+        contentColor = c.actionPrimaryFg,
+        shadowElevation = 6.dp,
+    ) {
+        Row(
+            Modifier.heightIn(min = 56.dp).padding(start = if (iconOnly) 0.dp else 16.dp, end = if (iconOnly) 0.dp else 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp))
+            if (!iconOnly) Text(label, style = sans(15f, 1.2f, FontWeight.Bold))
+        }
+    }
+}
+
+// ------------------------------------------------------------------------------------------- EnergySummary
+
+/** One macro bar of the EnergySummary: label, written text ("172 / 248 g"), consumed share of the target (0–100+). */
+data class MfpEnergyMacro(val kind: MfpMacro.Kind, val label: String, val text: String, val percent: Int, val description: String, val short: String = "")
+
+@Composable
+private fun EnergyRing(value: Float, track: Color, inner: Dp, ringSize: Dp, modifier: Modifier = Modifier) {
+    val fill = MfpTheme.colors.actionPrimaryBg
+    Canvas(modifier.size(ringSize)) {
+        val stroke = inner.toPx()
+        val tl = Offset(stroke / 2, stroke / 2)
+        val sz = Size(size.width - stroke, size.height - stroke)
+        drawArc(track, 0f, 360f, useCenter = false, topLeft = tl, size = sz, style = Stroke(stroke))
+        if (value > 0f) drawArc(fill, -90f, 360f * value.coerceAtMost(1f), useCenter = false, topLeft = tl, size = sz, style = Stroke(stroke))
+    }
+}
+
+private typealias Dp = androidx.compose.ui.unit.Dp
+
+@Composable
+private fun MacroBarTrack(percent: Int, color: Color, height: Dp, description: String) {
+    val c = MfpTheme.colors
+    val v = percent.coerceIn(0, 100)
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(height)
+            .clip(CircleShape)
+            .background(c.progressTrack)
+            .semantics { contentDescription = description; progressBarRangeInfo = ProgressBarRangeInfo(v / 100f, 0f..1f) },
+    ) {
+        if (v > 0) Box(Modifier.fillMaxWidth(v / 100f).fillMaxHeight().clip(CircleShape).background(color))
+    }
+}
+
+/**
+ * Day summary of the diary (EnergySummary, 3-aprovado): the calorie ring (148 dp, 112 in a box up to 360 dp) between
+ * "Consumido" and "Meta", one bar per macro of the target, and the hint and action. Without a target there are no sides
+ * and no bars, and the center shows "Consumido". Past the target the ring is full, with no error color (RN-ALI-DIARIO-003).
+ */
+@Composable
+fun MfpEnergySummary(
+    label: String,
+    progress: Float,
+    centerLabel: String,
+    centerValue: String,
+    centerUnit: String,
+    modifier: Modifier = Modifier,
+    ringLabel: String? = null,
+    sides: Pair<Pair<String, String>, Pair<String, String>>? = null,
+    over: Boolean = false,
+    macros: List<MfpEnergyMacro> = emptyList(),
+    hint: String? = null,
+    action: (@Composable () -> Unit)? = null,
+) {
+    val c = MfpTheme.colors
+    BoxWithConstraints(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(c.moduleAlimentacaoBg)
+            .semantics { contentDescription = label }
+            .padding(horizontal = 16.dp, vertical = 20.dp),
+    ) {
+        val narrow = maxWidth + 32.dp <= 360.dp
+        val value = if (sides == null) 0f else if (over) 1f else progress.coerceIn(0f, 1f)
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Side(sides?.first, narrow, Modifier.weight(1f))
+                val ringSize = if (narrow) 112.dp else 148.dp
+                Box(Modifier.size(ringSize).then(if (ringLabel != null) Modifier.semantics { contentDescription = ringLabel; role = Role.Image } else Modifier), contentAlignment = Alignment.Center) {
+                    EnergyRing(value, c.progressTrack, 12.dp, ringSize)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.clearAndSetSemantics {}) {
+                        Text(centerLabel.uppercase(), style = sans(12f, 1.3f, FontWeight.SemiBold).copy(letterSpacing = 0.72.sp), color = c.moduleAlimentacaoFg)
+                        Text(centerValue, style = display(if (narrow) 26f else 34f, 1.05f), color = c.textPrimary)
+                        Text(centerUnit, style = sans(12f, 1.3f, FontWeight.Medium), color = c.moduleAlimentacaoFg, modifier = Modifier.padding(top = 2.dp))
+                    }
+                }
+                Side(sides?.second, narrow, Modifier.weight(1f))
+            }
+            if (macros.isNotEmpty()) {
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(if (narrow) 6.dp else 8.dp)) {
+                    macros.forEach { m ->
+                        Column(
+                            Modifier.weight(1f).fillMaxHeight().background(c.bgSurface, RoundedCornerShape(12.dp)).padding(if (narrow) 8.dp else 10.dp),
+                        ) {
+                            Text(m.label, style = sans(13f, 1.3f, FontWeight.Medium), color = c.textSecondary)
+                            Text(m.text, style = sans(if (narrow) 13f else 14f, 1.25f, FontWeight.SemiBold, tabular = true), color = c.textPrimary, modifier = Modifier.padding(top = 2.dp, bottom = 8.dp))
+                            Spacer(Modifier.weight(1f))
+                            MacroBarTrack(m.percent, macroColor(m.kind), 6.dp, m.description)
+                        }
+                    }
+                }
+            }
+            if (hint != null) Text(hint, style = sans(14f, 1.4f), color = c.moduleAlimentacaoFg, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            if (action != null) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { action() }
+        }
+    }
+}
+
+@Composable
+private fun Side(side: Pair<String, String>?, narrow: Boolean, modifier: Modifier) {
+    val c = MfpTheme.colors
+    Column(modifier.semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
+        if (side != null) {
+            Text(side.first, style = sans(13f, 1.3f, FontWeight.Medium), color = c.moduleAlimentacaoFg, textAlign = TextAlign.Center)
+            Text(side.second, style = display(if (narrow) 18f else 22f, 1.2f), color = c.textPrimary)
+        }
+    }
+}
+
+/** One-line day summary at the top of "Adicionar alimento" (RF-ALI-DIARIO-014 C05): 44 dp ring, text and bars only. */
+@Composable
+fun MfpEnergySummaryCompact(
+    label: String,
+    progress: Float,
+    main: AnnotatedString,
+    modifier: Modifier = Modifier,
+    ringLabel: String? = null,
+    sub: String? = null,
+    over: Boolean = false,
+    macros: List<MfpEnergyMacro> = emptyList(),
+) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(16.dp)
+    BoxWithConstraints(
+        modifier
+            .fillMaxWidth()
+            .background(c.bgSurface, shape)
+            .border(1.dp, c.borderDefault, shape)
+            .semantics { contentDescription = label }
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+    ) {
+    val barsWidth = maxOf(88.dp, maxWidth * 0.34f)
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(if (ringLabel != null) Modifier.semantics { contentDescription = ringLabel; role = Role.Image } else Modifier) {
+            EnergyRing(if (over) 1f else progress.coerceIn(0f, 1f), c.progressTrack, 6.dp, 44.dp)
+        }
+        Column(Modifier.weight(1f)) {
+            Text(main, style = sans(14f, 1.3f, FontWeight.Medium), color = c.textPrimary)
+            if (sub != null) Text(sub, style = sans(12f, 1.3f, tabular = true), color = c.textSecondary, modifier = Modifier.padding(top = 2.dp))
+        }
+        if (macros.isNotEmpty()) {
+            Column(Modifier.width(barsWidth), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                macros.forEach { m ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(m.short, style = sans(10f, 1f, FontWeight.SemiBold), color = c.textSecondary, modifier = Modifier.width(10.dp).clearAndSetSemantics {})
+                        MacroBarTrack(m.percent, macroColor(m.kind), 5.dp, m.description)
+                    }
+                }
+            }
+        }
+    }
+    }
+}
+
+/** Display style of the strong part of the compact summary main line ("Restam **953** kcal"): Fraunces 20 sp. */
+@Composable
+fun mfpEnergyCompactStrong(): androidx.compose.ui.text.SpanStyle = display(20f, 1.1f).toSpanStyle()
+
+// ------------------------------------------------------------------------------------------------- MealLog
+
+/** One item of a MealLog: name, meta ("2 fatias · 100 g"), calories; [onClick] opens the item actions. */
+data class MfpMealLogItem(val id: String, val name: String, val kcal: String, val meta: String? = null, val onClick: (() -> Unit)? = null)
+
+/** Situation of a meal against its range: "Dentro da faixa" in the success pair, the others neutral. */
+data class MfpMealStatus(val text: String, val within: Boolean)
+
+/**
+ * One meal of the diary (MealLog, 3-aprovado): name (heading), recommended range, total, situation, items, the planned
+ * strip ("No cardápio: Omelete · 1 porção · 410 kcal" with "Comi o planejado") and the bottom actions.
+ */
+@Composable
+fun MfpMealLog(
+    name: String,
+    total: String,
+    unit: String,
+    items: List<MfpMealLogItem>,
+    modifier: Modifier = Modifier,
+    range: String? = null,
+    status: MfpMealStatus? = null,
+    onHeadClick: (() -> Unit)? = null,
+    planned: AnnotatedString? = null,
+    plannedAction: (@Composable () -> Unit)? = null,
+    actions: (@Composable () -> Unit)? = null,
+) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(16.dp)
+    Column(modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).clip(shape)) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .then(if (onHeadClick != null) Modifier.clickable(role = Role.Button, onClick = onHeadClick) else Modifier)
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(name, style = sans(17f, 1.3f, FontWeight.Bold), color = c.textPrimary, modifier = Modifier.semantics { heading() })
+                if (range != null) Text(range, style = sans(13f, 1.35f), color = c.textSecondary)
+                if (status != null) {
+                    Text(
+                        status.text,
+                        style = sans(12f, 1.3f, FontWeight.SemiBold),
+                        color = if (status.within) c.successFg else c.textSecondary,
+                        modifier = Modifier.padding(top = 4.dp).background(if (status.within) c.successBg else c.bgSubtle, CircleShape).padding(horizontal = 8.dp, vertical = 2.dp),
+                    )
+                }
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                Text(total, style = sans(17f, 1.2f, FontWeight.SemiBold, tabular = true), color = c.textPrimary)
+                Text(unit, style = sans(12f, 1.3f), color = c.textSecondary)
+            }
+        }
+        if (items.isNotEmpty()) {
+            Rule(c.borderDefault)
+            MfpMealLogItems(items)
+        }
+        if (planned != null) {
+            Canvas(Modifier.fillMaxWidth().height(1.dp)) {
+                drawLine(c.borderStrong, Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = size.height, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4f, 3f)))
+            }
+            Row(
+                Modifier.fillMaxWidth().background(c.bgSubtle).padding(horizontal = 16.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(planned, style = sans(13f, 1.35f), color = c.textSecondary, modifier = Modifier.weight(1f))
+                plannedAction?.invoke()
+            }
+        }
+        if (actions != null) {
+            Rule(c.borderDefault)
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { actions() }
+        }
+    }
+}
+
+@Composable
+private fun Rule(color: Color) = Box(Modifier.fillMaxWidth().height(1.dp).background(color))
+
+/** Item list of a MealLog (also used alone on the meal detail): 52 dp rows divided by a 1 dp rule. */
+@Composable
+fun MfpMealLogItems(items: List<MfpMealLogItem>, modifier: Modifier = Modifier) {
+    val c = MfpTheme.colors
+    Column(modifier.fillMaxWidth()) {
+        items.forEachIndexed { index, item ->
+            if (index > 0) Rule(c.borderDefault)
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 52.dp)
+                    .then(if (item.onClick != null) Modifier.clickable(role = Role.Button, onClick = item.onClick) else Modifier)
+                    .semantics(mergeDescendants = true) {}
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(item.name, style = sans(15f, 1.3f, FontWeight.Medium), color = c.textPrimary)
+                    if (item.meta != null) Text(item.meta, style = sans(13f, 1.3f), color = c.textSecondary)
+                }
+                Text(item.kcal, style = sans(14f, 1.2f, FontWeight.Medium, tabular = true), color = c.textPrimary)
+            }
+        }
+    }
+}
+
+// ------------------------------------------------------------------------------------------------ MealCard
+
+/** Serving of one member on a MealCard chip: avatar initial and the written serving ("1,5"). */
+data class MfpMealServing(val name: String, val servings: String, val tone: Int = 1, val label: String? = null)
+
+/**
+ * A meal of the weekly menu (MealCard, DS-COMP-MEALCARD): overline with the meal, recipe name, calories per serving, the
+ * macro bar and the servings of each member. [action] is the swap/adjust button; absent when the menu is read-only.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun MfpMealCard(
+    time: String,
+    name: String,
+    kcal: String,
+    modifier: Modifier = Modifier,
+    macros: List<MfpMacro> = emptyList(),
+    macrosLabel: String? = null,
+    servings: List<MfpMealServing> = emptyList(),
+    action: (@Composable () -> Unit)? = null,
+    onClick: (() -> Unit)? = null,
+) {
+    val c = MfpTheme.colors
+    MfpCard(modifier = modifier.fillMaxWidth(), onClick = onClick) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.weight(1f)) {
+                Text(time.uppercase(), style = sans(12f, 1.3f, FontWeight.Bold).copy(letterSpacing = 0.72.sp), color = c.textSecondary)
+                Text(name, style = sans(17f, 1.3f, FontWeight.Bold), color = c.textPrimary, modifier = Modifier.padding(top = 3.dp, bottom = 4.dp).semantics { heading() })
+                Text(kcal, style = sans(13f, 1.4f, FontWeight.Medium), color = c.textSecondary)
+            }
+            action?.invoke()
+        }
+        if (macros.isNotEmpty()) {
+            val total = macros.sumOf { it.fraction.toDouble().coerceAtLeast(0.0) }.toFloat().takeIf { it > 0f } ?: 1f
+            Row(
+                Modifier.padding(top = 8.dp).fillMaxWidth().height(8.dp).clip(CircleShape).semantics { if (macrosLabel != null) contentDescription = macrosLabel; role = Role.Image },
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                macros.filter { it.fraction > 0f }.forEach { Box(Modifier.weight(it.fraction / total).fillMaxHeight().background(macroColor(it.kind))) }
+            }
+        }
+        if (servings.isNotEmpty()) {
+            FlowRow(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                servings.forEach { s ->
+                    Row(
+                        Modifier
+                            .background(c.bgSubtle, CircleShape)
+                            .then(if (s.label != null) Modifier.clearAndSetSemantics { contentDescription = s.label } else Modifier)
+                            .padding(start = 2.dp, end = 10.dp, top = 2.dp, bottom = 2.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        MfpAvatar(s.name, tone = s.tone, size = MfpAvatarSize.Small, modifier = Modifier.size(24.dp))
+                        Text(s.servings, style = sans(13f, 1.4f, FontWeight.Medium), color = c.textPrimary)
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------- Chip
+
+/**
+ * Filter or choice chip (mfp-chip): 40 dp pill (48 dp target), 1.5 dp border; selected in the secondary pair with a
+ * check and bold text. Disabled is dashed on `bg-subtle`.
+ */
+@Composable
+fun MfpChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, icon: ImageVector? = null, radio: Boolean = false) {
+    val c = MfpTheme.colors
+    val border = when {
+        !enabled -> c.borderStrong
+        selected -> c.actionPrimaryBg
+        else -> c.borderStrong
+    }
+    val select = if (radio) Modifier.selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
+    else Modifier.toggleable(value = selected, enabled = enabled, role = Role.Checkbox, onValueChange = { onClick() })
+    Box(modifier.heightIn(min = 48.dp), contentAlignment = Alignment.Center) {
+        Row(
+            Modifier
+                .heightIn(min = 40.dp)
+                .clip(CircleShape)
+                .background(if (!enabled) c.bgSubtle else if (selected) c.actionSecondaryBg else c.bgSurface)
+                .then(if (!enabled) Modifier.dashedPill(border) else Modifier.border(1.5.dp, border, CircleShape))
+                .then(select)
+                .padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val fg = if (!enabled) c.textDisabled else if (selected) c.actionSecondaryFg else c.textPrimary
+            if (icon != null) Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(18.dp))
+            if (selected) Icon(MfpGlyphs.Check, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
+            Text(text, style = sans(14f, 1.2f, if (selected) FontWeight.Bold else FontWeight.Medium), color = fg, maxLines = 1)
+        }
+    }
+}
+
+// -------------------------------------------------------------------------------------- SegmentedControl
+
+/**
+ * SegmentedControl, filter variant (mfp-segmented): mutually exclusive options on a `bg-subtle` pill; [inline] keeps the
+ * natural width instead of filling the row. The navigation variant is [MfpSectionNav].
+ */
+@Composable
+fun MfpSegmentedControl(label: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, inline: Boolean = false) {
+    val c = MfpTheme.colors
+    Row(
+        modifier
+            .then(if (inline) Modifier else Modifier.fillMaxWidth())
+            .background(c.bgSubtle, CircleShape)
+            .padding(4.dp)
+            .semantics { contentDescription = label }
+            .selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        options.forEachIndexed { index, text ->
+            val on = index == selected
+            Box(
+                (if (inline) Modifier else Modifier.weight(1f))
+                    .heightIn(min = 40.dp)
+                    .clip(CircleShape)
+                    .background(if (on) c.actionSecondaryBg else Color.Transparent)
+                    .selectable(selected = on, onClick = { onSelect(index) }, role = Role.RadioButton)
+                    .padding(horizontal = 16.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(text, style = sans(14f, 1.2f, if (on) FontWeight.Bold else FontWeight.Medium), color = if (on) c.actionSecondaryFg else c.textSecondary, maxLines = 1)
+            }
+        }
+    }
+}
