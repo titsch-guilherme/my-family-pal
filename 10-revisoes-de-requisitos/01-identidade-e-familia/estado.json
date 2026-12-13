@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T14:29:23",
+  "atualizado": "2026-12-13T17:49:38",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -4187,14 +4187,23 @@
           "hash": "d06f43a6bbef42fc",
           "hash_anterior": "8327a82152b377cd",
           "feedback": "correção mecânica (DEC-151: o merge junta duas versões aprovadas sem sobreposição); DIV-150"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-13",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "13f97b8aead9aff0",
+          "confirmado_por": "Guilherme, cartão de decisão 'Sincronizar o protót. SobreApp' no chat do projeto, 2026-12-13 22:48 UTC",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-13-r13 (d06f43a6 → 13f97b8a)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-13-r13",
       "data": "2026-12-13",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "d06f43a6bbef42fc"
+      "feedback": "aprovação de 2026-12-13-r13 invalidada por alteração",
+      "hash": "13f97b8aead9aff0"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -4504,14 +4513,23 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "e9acc76ec75f5890"
+        },
+        {
+          "rodada": "",
+          "data": "2026-12-13",
+          "revisor": "",
+          "decisao": "invalidado",
+          "hash": "65fa328c165cfe67",
+          "confirmado_por": "Guilherme, cartão de decisão 'Sincronizar o protót. SobreApp' no chat do projeto, 2026-12-13 22:48 UTC",
+          "feedback": "conteúdo alterado depois da aprovação na rodada 2026-12-13-r13 (e9acc76e → 65fa328c)"
         }
       ],
-      "decisao": "aprovado",
+      "decisao": "invalidado",
       "rodada": "2026-12-13-r13",
       "data": "2026-12-13",
       "revisor": "Guilherme",
-      "feedback": "",
-      "hash": "e9acc76ec75f5890",
+      "feedback": "aprovação de 2026-12-13-r13 invalidada por alteração",
+      "hash": "65fa328c165cfe67",
       "rfs_hash": {
         "RF-IDF-SOBRE-001": "1251bf011d860e52",
         "RF-IDF-SOBRE-002": "2992d877f875ea71",
@@ -4701,6 +4719,12 @@
         "em": "2026-12-13T14:29:23",
         "confirmado_por": "Guilherme, 'aprovado' na thread Adicionar 'Sobre o app' na tela Família em 2026-12-13 19:29 UTC"
       }
+    },
+    {
+      "rodada": "2026-12-13-r16",
+      "gerada_em": "2026-12-13T17:49:38",
+      "itens": 131,
+      "registrada_em": null
     }
   ],
   "auditorias": [

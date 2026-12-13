@@ -23,7 +23,7 @@ Protótipo: [`InicioDependente.dc.html`](InicioDependente.dc.html) (abrir por um
 
 Revisão r01 (2026-12-08): o dependente com conta vinculada pode alterar as próprias metas, objetivos e treinos; o responsável também pode, vale a última alteração e o histórico guarda quem alterou (`RN-IDF-MEMBRO-005`, `RN-IDF-MEMBRO-007`). Na aba Família, a Lia vê só os nomes dos membros e nenhuma ação de família. Os dados reais de metas, cardápio e treinos pertencem aos módulos 02 e 03; aqui eles aparecem como exemplo.
 
-**2026-12-13 (`sobre-o-app`):** item "Sobre o app" no fim da lista de membros, para todos que veem a tela (`RF-IDF-SOBRE-001`), que abre a tela [SobreApp](../SobreApp/README.md). Volta para reaprovação na próxima rodada do módulo 01.
+**2026-12-13 (`sobre-o-app`):** item "Sobre o app" no fim da lista de membros, para todos que veem a tela (`RF-IDF-SOBRE-001`), que abre a tela [SobreApp](../../../2-em-revisao/identidade-e-familia/SobreApp/README.md). Volta para reaprovação na próxima rodada do módulo 01.
 
 Visão do módulo, rastreabilidade e pontos a confirmar: [`identidade-e-familia.md`](../../../identidade-e-familia.md).
 
