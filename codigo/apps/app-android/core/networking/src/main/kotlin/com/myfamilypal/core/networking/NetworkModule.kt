@@ -2,6 +2,7 @@ package com.myfamilypal.core.networking
 
 import android.content.Context
 import com.myfamilypal.core.auth.SessionProvider
+import com.myfamilypal.core.common.TraceObserver
 import com.myfamilypal.core.config.AppConfig
 import dagger.Module
 import dagger.Provides
@@ -16,8 +17,8 @@ import javax.inject.Singleton
 object NetworkModule {
     @Provides
     @Singleton
-    fun provideHttpClient(config: AppConfig, session: SessionProvider): HttpClient =
-        MfpHttpClient.create(config, session)
+    fun provideHttpClient(config: AppConfig, session: SessionProvider, traceObserver: TraceObserver): HttpClient =
+        MfpHttpClient.create(config, session, traceObserver = traceObserver)
 
     @Provides
     @Singleton

@@ -11,27 +11,27 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-/** Regras da navegação principal no Android que o `:app` aplica (RF-APP-NAV-001, -002, -003, -005, -007, -009, -010). */
+/** Main navigation rules on Android that `:app` applies (RF-APP-NAV-001, -002, -003, -005, -007, -009, -010). */
 class MfpNavigationRulesTest {
     private fun app() = MfpNavState(MfpRoute.AccountStart).apply { reset(MfpRoute.Home) }
 
     @Test
     fun `RF-APP-NAV-001 C02 mesma ordem em todas as formas`() {
         val arranged = MfpDestination.arrange(MfpDestination.normalize(null))
-        // Barra e rail usam `bar`; a gaveta usa `drawer`: com cinco destinos, a mesma lista na mesma ordem.
+        // Bar and rail use `bar`; the drawer uses `drawer`: with five destinations, the same list in the same order.
         assertEquals(arranged.bar, arranged.drawer)
         assertEquals(listOf(Home, Nutrition, Health, Assistant, Family), arranged.drawer)
     }
 
     @Test
-    fun `RF-APP-NAV-001 C03 modulo que ainda nao existe nao aparece`() {
+    fun `RF-APP-NAV-001 C03 a module that does not exist yet does not show`() {
         assertEquals(MfpDestination.defaultOrder, MfpDestination.normalize(listOf("Home", "Calendar", "Shopping")))
         assertFalse(MfpDestination.entries.any { it.name == "Calendar" })
     }
 
     @Test
-    fun `RF-APP-NAV-001 C04 modulo novo entra no fim da ordem salva`() {
-        // Ordem salva antes de Família existir: Família entra depois dos outros.
+    fun `RF-APP-NAV-001 C04 a new module goes at the end of the saved order`() {
+        // Order saved before Family existed: Family comes after the others.
         assertEquals(listOf(Home, Assistant, Nutrition, Health, Family), MfpDestination.normalize(listOf("Home", "Assistant", "Nutrition", "Health")))
     }
 
@@ -40,7 +40,7 @@ class MfpNavigationRulesTest {
         val nav = app()
         nav.select(Family)
         nav.navigate(MfpRoute.FamilyMember("m-lia"))
-        // A forma (barra, rail, gaveta) só muda o desenho; o estado sobrevive à recriação (dobrar, girar).
+        // The form (bar, rail, drawer) only changes the drawing; the state survives recreation (fold, rotate).
         val saved = with(MfpNavState.Saver) { androidx.compose.runtime.saveable.SaverScope { true }.save(nav) }!!
         val restored = MfpNavState.Saver.restore(saved)!!
         assertEquals(Family, restored.current)
@@ -48,18 +48,18 @@ class MfpNavigationRulesTest {
     }
 
     @Test
-    fun `RF-APP-NAV-003 C02 rascunho nao se perde ao trocar de destino`() {
+    fun `RF-APP-NAV-003 C02 a draft is not lost when switching destination`() {
         val nav = app()
         nav.select(Assistant)
         nav.select(Family)
-        // A entrada do Assistente continua no NavDisplay (por baixo), com o estado salvo dela (o texto do campo).
+        // The Assistant entry stays in the NavDisplay (below), with its saved state (the field text).
         assertTrue(MfpRoute.Assistant in nav.backStack)
         nav.select(Assistant)
         assertEquals(MfpRoute.Assistant, nav.top)
     }
 
     @Test
-    fun `RF-APP-NAV-005 C02 telas raiz com navegacao C03 tela interna no celular sem a barra`() {
+    fun `RF-APP-NAV-005 C02 root screens with navigation C03 inner screen on the phone without the bar`() {
         val nav = app()
         nav.select(Family)
         assertTrue(nav.showsTabBar(imeVisible = false))
@@ -72,7 +72,7 @@ class MfpNavigationRulesTest {
         val nav = app()
         nav.select(Family)
         nav.navigate(MfpRoute.FamilyMember("m-lia"))
-        // `visible` (rail e gaveta) depende só de não estar num fluxo de entrada; `showTabBar` vale só para a barra.
+        // `visible` (rail and drawer) depends only on not being in an entry flow; `showTabBar` applies only to the bar.
         assertFalse(nav.inEntryFlow)
         assertFalse(nav.showsTabBar(imeVisible = false))
     }
@@ -85,13 +85,13 @@ class MfpNavigationRulesTest {
     }
 
     @Test
-    fun `RF-APP-NAV-007 C04 secoes na gaveta abrem o destino na secao C05 secoes de Alimentacao`() {
+    fun `RF-APP-NAV-007 C04 sections in the drawer open the destination on the section C05 Food sections`() {
         val nav = app()
         nav.select(Nutrition)
         assertEquals(listOf(MfpRoute.Menu, MfpRoute.Recipes, MfpRoute.Foods), Nutrition.sections)
         assertEquals(MfpRoute.Menu, nav.top)
         nav.select(Home)
-        nav.navigate(MfpRoute.Goals) // toque na seção Objetivos, abaixo de Saúde na gaveta
+        nav.navigate(MfpRoute.Goals) // tap on the Goals section, below Health in the drawer
         assertEquals(Health, nav.current)
         assertEquals(MfpRoute.Goals, nav.top)
     }
@@ -115,18 +115,18 @@ class MfpNavigationRulesTest {
 
     @Test
     fun `RF-APP-NAV-010 C07 restaurar a ordem padrao`() {
-        // "Restaurar padrão" salva `null`; a ordem lida volta à padrão.
+        // "Restaurar padrão" saves `null`; the order read goes back to the default.
         assertEquals(MfpDestination.defaultOrder, MfpDestination.normalize(null))
     }
 
     @Test
-    fun `RF-APP-NAV-010 C08 a ordem e de cada membro`() = kotlinx.coroutines.runBlocking {
+    fun `RF-APP-NAV-010 C08 the order belongs to each member`() = kotlinx.coroutines.runBlocking {
         val store = object : NavigationOrderStore {
             override val order = kotlinx.coroutines.flow.MutableStateFlow<List<String>?>(null)
             override suspend fun save(order: List<String>?) { this.order.value = order }
         }
         store.save(listOf("Home", "Assistant", "Nutrition", "Health", "Family")) // Guilherme
-        store.onSessionChange(signedIn = false) // ele sai; a Jessica entra no mesmo aparelho
+        store.onSessionChange(signedIn = false) // he signs out; Jessica signs in on the same device
         assertEquals(MfpDestination.defaultOrder, MfpDestination.normalize(store.order.value))
     }
 }

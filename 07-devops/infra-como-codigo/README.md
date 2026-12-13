@@ -131,7 +131,10 @@ Para um ambiente (cada linha é uma ou mais pilhas `mfp-<env>-<camada>`):
 | 8 | `web` (buckets e `config.json`) | us-east-1 | 4 |
 | 9 | `edge` (distribuições, funções, registros ALIAS) | us-east-1 | 2, 5, 7, 8 |
 | 10 | `identity-domain` (domínios `auth.D` e `auth.admin.D`) | us-east-1 | 9 (exige registro A do domínio pai) |
-| 11 | `observability` | us-east-1 | todas |
+| 11 | `observability` (tópico de alarmes, regra de amostragem X-Ray, política de proteção de dados dos logs, monitores RUM) | us-east-1 | - (implantada logo depois de `messaging`; as pilhas de serviço recebem o tópico) |
+| 12 | `monitoring` (alarmes da API e dos gatilhos do Cognito, dashboards) | us-east-1 | 5, 6 |
+
+A pilha de observabilidade não depende de nenhuma outra para evitar ciclo (a `api` depende dos serviços, que dependem do tópico de alarmes); a `monitoring` lê o id da API em `/mfp/<env>/api/id`. O e-mail que assina o tópico vem de `MFP_ALARM_EMAIL_<ENV>` no `.env` (e no segredo `MFP_DOTENV` do CI); vazio, o tópico fica sem assinatura. O aspecto `ObservabilityGuard` falha o `synth` se uma Lambda nascer sem tracing ativo ou sem log group próprio, ou se um log group nascer sem retenção.
 
 Com a região única (`us-east-1`), certificado, web ACL, distribuição e origens ficam na mesma região; a separação entre `edge-global` e `edge` continua por ciclo de vida. Referências entre pilhas usam parâmetros SSM exportados por pilha, não `Fn::ImportValue` direto, para não travar atualizações.
 

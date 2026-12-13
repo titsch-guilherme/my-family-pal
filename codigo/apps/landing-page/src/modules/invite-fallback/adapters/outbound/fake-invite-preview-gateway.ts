@@ -1,7 +1,7 @@
 import type { InvitePreviewGateway } from '../../application/invite-preview-gateway.ts';
 import type { InvitePreview } from '../../domain/invite-preview.ts';
 
-/** Fake para testes e `dev.fakeAdapters`: devolve a prévia configurada (ou `unavailable`); `failWith` simula falha técnica. */
+/** Fake for tests and `dev.fakeAdapters`: returns the configured preview (or `unavailable`); `failWith` simulates a technical failure. */
 export function createFakeInvitePreviewGateway(options: { preview?: InvitePreview; failWith?: Error } = {}): InvitePreviewGateway & {
   readonly calls: string[];
 } {

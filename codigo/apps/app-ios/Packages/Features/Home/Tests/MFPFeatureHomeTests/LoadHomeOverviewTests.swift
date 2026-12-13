@@ -1,5 +1,6 @@
 import Testing
 @testable import MFPFeatureHome
+import MFPFeatureHomeFakes
 
 @Suite struct LoadHomeOverviewTests {
     @Test func returnsOverviewFromRepository() async throws {

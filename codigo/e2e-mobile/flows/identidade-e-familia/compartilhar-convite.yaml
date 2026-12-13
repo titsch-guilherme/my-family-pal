@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Fluxo: adicionar adulto e compartilhar o convite (Copiar link no web; folha nativa nos apps)
-# Tela Compartilhar · estado web · como chegar: Família → Adicionar membro → nome → Compartilhar convite (gravar a folha nativa)
+# Flow: add an adult and share the invite (Copy link on the web; native sheet on the apps)
+# Screen Compartilhar · state web · how to get there: Family → Add member → name → Share invite (record the native sheet)
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - startRecording: ${PLAT}-compartilhar-convite-compact

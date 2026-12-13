@@ -9,10 +9,11 @@ import SwiftUI
 import Testing
 import UIKit
 @testable import MFPFeatureAccount
+import MFPFeatureAccountFakes
 
-/// Testes de captura nativos da conta (módulo 01, ADR-0044): introdução sem sessão e Termos no primeiro acesso, com
-/// os adaptadores simulados, nos tamanhos compact, medium e expanded, claro e escuro. Grava
-/// `ios-<id>-<tamanho>[-escuro].png` na pasta de `MFP_SNAPSHOTS_DIR`. Rodam no simulador: `scripts/snapshots.sh`.
+/// Native capture tests of the account (module 01, ADR-0044): intro without a session and Terms on first access, with
+/// the simulated adapters, in the compact, medium and expanded sizes, light and dark. Writes
+/// `ios-<id>-<tamanho>[-escuro].png` to the `MFP_SNAPSHOTS_DIR` folder. They run on the simulator: `scripts/snapshots.sh`.
 @MainActor @Suite(.serialized) struct AccountSnapshotTests {
     init() { A.portuguese = true }
 
@@ -24,11 +25,11 @@ import UIKit
         try await Captura.gravar("login") { IntroView(model: model, legal: legal, navigator: SemNavegacao()) }
     }
 
-    /// Conta nova: sem termos aceitos e sem família.
+    /// New account: no accepted terms and no family.
     @Test("[RF-IDF-AUTH-011] termos")
     func termos() async throws {
         let model = TermsModel(useCases: AccountUseCases(gateway: FakeAccountGateway(context: nil)), session: FakeSessionProvider())
-        await model.load()   // saudação com o primeiro nome, como o .task da tela faz
+        await model.load()   // greeting with the first name, as the screen's .task does
         try await Captura.gravar("termos") { TermsView(model: model, legal: legal, navigator: SemNavegacao()) }
     }
 }
@@ -37,12 +38,12 @@ private struct SemNavegacao: Navigator {
     func go(to route: Route) {}
 }
 
-/// Renderiza uma tela (numa `NavigationStack`, como no app) com swift-snapshot-testing em cada tamanho e tema.
+/// Renders a screen (in a `NavigationStack`, as in the app) with swift-snapshot-testing in each size and theme.
 @MainActor
 enum Captura {
     enum Tamanho: String, CaseIterable {
         case compact, medium, expanded
-        /// Mesmas medidas do comparar-design.cjs; iPhone em compact e iPad (largura regular) nos demais.
+        /// Same measurements as comparar-design.cjs; iPhone in compact and iPad (regular width) in the others.
         var tela: CGSize {
             switch self {
             case .compact: CGSize(width: 390, height: 844)
@@ -50,8 +51,8 @@ enum Captura {
             case .expanded: CGSize(width: 1024, height: 768)
             }
         }
-        /// Sem área segura, como o Roborazzi no Android: a moldura do protótipo (390×844 etc.) é a área do app, sem barra
-        /// de status nem de gestos. As capturas do aparelho (Maestro) mostram o app com as barras reais.
+        /// No safe area, like Roborazzi on Android: the prototype frame (390×844 etc.) is the app area, without status
+        /// or gesture bars. The device captures (Maestro) show the app with the real bars.
         var safeArea: UIEdgeInsets { .zero }
     }
 

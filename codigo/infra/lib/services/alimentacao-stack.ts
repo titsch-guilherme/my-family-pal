@@ -20,6 +20,7 @@ import type { EnvConfig } from '../../envs/_schema.ts';
 import { pseudonymSecretName } from '../data-stack.ts';
 import { infraFunction, serviceDist } from '../paths.ts';
 import { SERVICE } from './alimentacao-data-stack.ts';
+import { dlqAlarm, lambdaAlarms, queueAgeAlarm, ruleAlarm, tableAlarms, type AlarmTarget } from '../observability/alarms.ts';
 
 export interface AlimentacaoStackProps extends StackProps {
   readonly key: kms.IKey;
@@ -29,6 +30,8 @@ export interface AlimentacaoStackProps extends StackProps {
   readonly api: apigw.HttpApi;
   readonly authorizer: HttpJwtAuthorizer;
   readonly version: string;
+  /** Alarm topic of the environment (`mfp-<env>-observability`). */
+  readonly alarms: AlarmTarget;
 }
 
 const SLUG = 'nutrition';
@@ -50,6 +53,7 @@ export class AlimentacaoStack extends Stack {
         functionName: `${prefix}-${name.toLowerCase()}`,
         runtime: lambda.Runtime.NODEJS_26_X,
         architecture: lambda.Architecture.ARM_64,
+        tracing: lambda.Tracing.ACTIVE,
         code: lambda.Code.fromAsset(code),
         handler,
         memorySize: 512,
@@ -87,7 +91,8 @@ export class AlimentacaoStack extends Stack {
       'Projector',
       serviceDist(SERVICE, 'query-side', 'projector'),
       'index.handler',
-      { TABLE_NAME: props.readTable.tableName, WRITE_TABLE_NAME: props.writeTable.tableName },
+      // The projector logs `family_hash` too, so it needs the same HMAC key (refuses to start in prod without it).
+      { TABLE_NAME: props.readTable.tableName, WRITE_TABLE_NAME: props.writeTable.tableName, ...pseudonym },
       30,
     );
     props.readTable.grantReadWriteData(projector);
@@ -105,7 +110,7 @@ export class AlimentacaoStack extends Stack {
       deadLetterQueue: { queue: dlq, maxReceiveCount: 5 },
     });
     projector.addEventSource(new SqsEventSource(queue, { batchSize: 10, reportBatchItemFailures: true }));
-    new events.Rule(this, 'NutritionEvents', {
+    const projectorRule = new events.Rule(this, 'NutritionEvents', {
       ruleName: `${prefix}-projector`,
       eventBus: props.bus,
       eventPattern: { source: [SOURCE], detailType: [{ prefix: `mfp.${SLUG}.` }] as unknown as string[] },
@@ -118,6 +123,7 @@ export class AlimentacaoStack extends Stack {
       functionName: `${prefix}-outbox-enricher`,
       runtime: lambda.Runtime.NODEJS_26_X,
       architecture: lambda.Architecture.ARM_64,
+      tracing: lambda.Tracing.ACTIVE,
       code: lambda.Code.fromAsset(infraFunction('outbox-enricher')),
       handler: 'index.handler',
       memorySize: 128,
@@ -166,6 +172,23 @@ export class AlimentacaoStack extends Stack {
     // Pipes checks the dead-letter queue by sending to it while the pipe stabilizes: the role's policy and the queue
     // (with its policy) must exist first, or the create/update fails with "Error occurred while sending message to SQS".
     pipe.node.addDependency(pipeRole, outboxDlq);
+
+    // Minimum alarms of the service (ADR-0011; alertas-e-slos §2).
+    const target = props.alarms;
+    for (const [id, f, name] of [
+      ['Command', command, 'command'],
+      ['Query', query, 'query'],
+      ['Projector', projector, 'projector'],
+      ['OutboxEnricher', enricher, 'outbox-enricher'],
+    ] as const) {
+      lambdaAlarms(this, target, `${id}Alarms`, f, `${SERVICE}-${name}`);
+    }
+    dlqAlarm(this, target, 'ProjectorDlqAlarm', dlq, `${SERVICE}-projector`);
+    dlqAlarm(this, target, 'OutboxDlqAlarm', outboxDlq, `${SERVICE}-outbox`);
+    queueAgeAlarm(this, target, 'ProjectorQueueAge', queue, `${SERVICE}-projector`);
+    ruleAlarm(this, target, 'ProjectorRuleAlarm', projectorRule.ruleName, props.bus.eventBusName);
+    tableAlarms(this, target, 'WriteTableAlarms', props.writeTable, `${SERVICE}-write`);
+    tableAlarms(this, target, 'ReadTableAlarms', props.readTable, `${SERVICE}-read`);
 
     // Routes (ADR-0018 paths), all behind the JWT authorizer.
     const commands = new HttpLambdaIntegration('CommandIntegration', command);

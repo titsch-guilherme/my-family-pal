@@ -2,7 +2,7 @@ import type { CloudEvent } from '@mfp/contracts';
 import type { ItemViewRepository } from '../ports/item-view-repository.ts';
 import { SERVICE_SLUG } from '../service-info.ts';
 
-/** Tipo do evento consumido (publicado pelo command-side do mesmo serviço neste exemplo). */
+/** Consumed event type (published by the command-side of the same service in this sample). */
 export const ITEM_CREATED_TYPE = `mfp.${SERVICE_SLUG}.ItemCreated.v1`;
 
 export type ProjectionOutcome = 'applied' | 'skipped' | 'ignored';
@@ -26,15 +26,15 @@ const isItemCreatedData = (data: unknown): data is ItemCreatedData => {
 };
 
 /**
- * Projetor idempotente: aplica `ItemCreated` na projeção. Reentrega ou evento mais antigo => `skipped`;
- * tipo desconhecido => `ignored` (confirma a mensagem sem erro, evitando DLQ por evento irrelevante).
- * Dado inválido de um tipo conhecido lança (a mensagem vai para retentativa/DLQ).
+ * Idempotent projector: applies `ItemCreated` to the projection. Redelivery or older event => `skipped`;
+ * unknown type => `ignored` (acknowledges the message without error, avoiding a DLQ for an irrelevant event).
+ * Invalid data of a known type throws (the message goes to retry/DLQ).
  */
 export const projectItemCreated =
   (items: ItemViewRepository) =>
   async (event: CloudEvent): Promise<ProjectionOutcome> => {
     if (event.type !== ITEM_CREATED_TYPE) return 'ignored';
-    if (!isItemCreatedData(event.data)) throw new Error(`Evento ${event.id} com dados inválidos para ${event.type}.`);
+    if (!isItemCreatedData(event.data)) throw new Error(`Event ${event.id} has invalid data for ${event.type}.`);
     return items.upsertIfNewer({
       itemId: event.data.itemId,
       familyId: event.familyid,

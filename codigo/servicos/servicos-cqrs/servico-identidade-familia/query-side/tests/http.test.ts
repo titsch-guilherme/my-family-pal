@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { PEOPLE, makeHarness, queryUrl } from './helpers.ts';
 
 describe('HTTP do lado query', () => {
-  it('exige autenticação, exceto na prévia do convite, e devolve cabeçalhos de correlação', async () => {
+  it('requires authentication, except for the invite preview, and returns correlation headers', async () => {
     const h = await makeHarness();
     const anonymous = await h.get(null, 'GetMyContext');
     expect(anonymous.status).toBe(401);

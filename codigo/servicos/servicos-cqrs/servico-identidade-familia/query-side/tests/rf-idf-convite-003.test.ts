@@ -30,7 +30,7 @@ describe('RF-IDF-CONVITE-003 Membro pendente na lista', () => {
     expect(pending.items).toEqual([expect.objectContaining({ targetMemberId: invite.memberId, state: 'open' })]);
   });
 
-  it('[RF-IDF-CONVITE-003] convite expirado aparece como expirado (RN-IDF-CONVITE-012)', async () => {
+  it('[RF-IDF-CONVITE-003] an expired invite shows as expired (RN-IDF-CONVITE-012)', async () => {
     const h = await makeHarness();
     const { familyId } = await h.commands.familyWithMembers();
     await h.commands.ok(PEOPLE.guilherme, 'CreateInvite', { familyId, invitedName: 'Pedro' });

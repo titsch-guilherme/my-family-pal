@@ -14,13 +14,13 @@ import {
 } from '../src/index.ts';
 
 describe('contratos de rota', () => {
-  it('codifica parâmetros e mantém o deep link de convite em /invite/:token', () => {
+  it('encodes parameters and keeps the invite deep link at /invite/:token', () => {
     expect(routes.family.acceptInvite('a b/c')).toBe('/invite/a%20b%2Fc');
     expect(routes.family.member('m-1')).toBe('/family/members/m-1');
     expect(routes.auth.signIn('/invite/x')).toBe('/auth/sign-in?returnTo=%2Finvite%2Fx');
   });
 
-  it('todo módulo tem ao menos uma montagem e nenhuma montagem é compartilhada', () => {
+  it('every module has at least one mount and no mount is shared', () => {
     const all = MODULE_IDS.flatMap((id) => MODULE_MOUNTS[id]);
     expect(new Set(all).size).toBe(all.length);
     for (const id of MODULE_IDS) expect(MODULE_MOUNTS[id].length).toBeGreaterThan(0);
@@ -29,7 +29,7 @@ describe('contratos de rota', () => {
     expect(ownerOf('/desconhecido')).toBeNull();
   });
 
-  it('normaliza URLs para telemetria sem tokens nem ids', () => {
+  it('normalizes URLs for telemetry without tokens or ids', () => {
     expect(toRouteTemplate('/invite/segredo123?x=1')).toBe('/invite/:token');
     expect(toRouteTemplate('/family/members/01JF8X')).toBe('/family/members/:memberId');
     expect(toRouteTemplate('/family')).toBe('/family');
@@ -48,7 +48,7 @@ describe('base path', () => {
     expect(stripBasePath('/admin/x')).toBeNull();
   });
 
-  it('converte links recebidos em caminhos do app', () => {
+  it('converts received links into app paths', () => {
     const origins = ['https://my-family-pal.com'];
     expect(parseDeepLink('https://my-family-pal.com/invite/tok', { origins })).toBe('/invite/tok');
     expect(parseDeepLink('https://my-family-pal.com/app/family?tab=1', { origins })).toBe('/family?tab=1');
@@ -59,7 +59,7 @@ describe('base path', () => {
 });
 
 describe('arrangeNavItems', () => {
-  it('limita a 5 destinos primários, em ordem', () => {
+  it('limits to 5 primary destinations, in order', () => {
     const items: NavItem[] = MODULE_IDS.map((id, i) => ({
       id,
       moduleId: id,

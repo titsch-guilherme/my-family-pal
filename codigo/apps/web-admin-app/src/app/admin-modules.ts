@@ -1,4 +1,4 @@
-// Registro estático dos módulos do backoffice: só o app (esta pasta) conhece todos os módulos (regra 4 do §3.3).
+// Static registry of the backoffice modules: only the app (this folder) knows all the modules (rule 4 of §3.3).
 
 import { assertFeatureModule, type FeatureModule } from '@mfp/web-navigation/react';
 import {
@@ -29,7 +29,7 @@ export interface AdminModuleRegistration {
   readonly nav: AdminNavEntry;
 }
 
-/** Montagens explícitas: `MODULE_MOUNTS` de @mfp/web-navigation descreve só os módulos do web-app. */
+/** Explicit mounts: `MODULE_MOUNTS` from @mfp/web-navigation only describes the web-app modules. */
 const register = (id: AdminModuleId, mount: string, value: FeatureModule<AdminModuleId>, nav: AdminNavEntry): AdminModuleRegistration => ({
   module: assertFeatureModule(value, { id, mounts: [mount] }),
   nav,

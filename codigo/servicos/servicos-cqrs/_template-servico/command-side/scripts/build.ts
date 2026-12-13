@@ -1,5 +1,5 @@
-// Empacotamento Lambda: bundle ESM único, Node 26, arm64 (ADR-0006/0033).
-// Uso: `pnpm build` -> dist/lambda/index.mjs (+ sourcemap). Zip e publicação ficam no IaC/CI.
+// Lambda packaging: single ESM bundle, Node 26, arm64 (ADR-0006/0033).
+// Usage: `pnpm build` -> dist/lambda/index.mjs (+ sourcemap). Zipping and publishing belong to IaC/CI.
 import { build } from 'esbuild';
 
 const entries = { index: 'src/main/lambda.ts' };
@@ -14,7 +14,7 @@ await build({
   format: 'esm',
   sourcemap: true,
   minify: false,
-  // Dependências CJS (pino, fastify...) usam require/__dirname dentro do bundle ESM.
+  // CJS dependencies (pino, fastify...) use require/__dirname inside the ESM bundle.
   banner: {
     js: [
       "import { createRequire as __mfpCreateRequire } from 'node:module';",

@@ -11,8 +11,8 @@ beforeEach(() => {
   Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
 });
 
-describe('RF-IDF-CONVITE-001/-015 Adicionar membro e compartilhar no web-app', () => {
-  it('[RF-IDF-CONVITE-001] C01 cria o convite e [RF-IDF-CONVITE-015] C01 copia o link', async () => {
+describe('RF-IDF-CONVITE-001/-015 add member and share on the web-app', () => {
+  it('[RF-IDF-CONVITE-001] C01 creates the invite and [RF-IDF-CONVITE-015] C01 copies the link', async () => {
     const { state } = await renderFamily('/family/add');
     fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: 'Bia' } });
     fireEvent.click(await button(/Compartilhar convite/));
@@ -41,14 +41,14 @@ describe('RF-IDF-CONVITE-001/-015 Adicionar membro e compartilhar no web-app', (
 });
 
 describe('RF-IDF-CONVITE-003 Membro pendente', () => {
-  it('[RF-IDF-CONVITE-003] C01 pendente aparece com validade e sem link guardado', async () => {
+  it('[RF-IDF-CONVITE-003] C01 pending shows with validity and without a stored link', async () => {
     await renderFamily('/family/members/m-pedro2');
     expect(await screen.findByText(/Vale até/)).toBeTruthy();
     expect(screen.getByText(/por segurança, não fica guardado/)).toBeTruthy();
   });
 });
 
-describe('RF-IDF-CONVITE-006 Compartilhar de novo', () => {
+describe('RF-IDF-CONVITE-006 share again', () => {
   it('[RF-IDF-CONVITE-006] C01 Reenviar convite válido: o mesmo link, mesmo criado em outra sessão, e a validade não muda', async () => {
     const { state } = await renderFamily('/family/members/m-pedro2');
     const before = family(state).invites.find((i) => i.targetMemberId === 'm-pedro2' && i.status === 'open');
@@ -62,7 +62,7 @@ describe('RF-IDF-CONVITE-006 Compartilhar de novo', () => {
 });
 
 describe('RF-IDF-CONVITE-007 Cancelar convite', () => {
-  it('[RF-IDF-CONVITE-007] C01 cancela e o membro sai da lista', async () => {
+  it('[RF-IDF-CONVITE-007] C01 cancels and the member leaves the list', async () => {
     const { state } = await renderFamily('/family/members/m-pedro2');
     fireEvent.click(await button('Cancelar convite'));
     fireEvent.click(within(await dialog()).getByRole('button', { name: 'Cancelar convite' }));
@@ -71,7 +71,7 @@ describe('RF-IDF-CONVITE-007 Cancelar convite', () => {
 });
 
 describe('RF-IDF-CONVITE-008 Gerar novo convite após expirar', () => {
-  it('[RF-IDF-CONVITE-008] C01 expirado mostra o aviso e gera um novo link', async () => {
+  it('[RF-IDF-CONVITE-008] C01 expired shows the notice and creates a new link', async () => {
     const { state } = await renderFamily('/family/members/m-ana3');
     expect(await screen.findByText('Convite expirado')).toBeTruthy();
     fireEvent.click(await button(/Gerar novo convite/));
@@ -81,8 +81,8 @@ describe('RF-IDF-CONVITE-008 Gerar novo convite após expirar', () => {
   });
 });
 
-describe('RF-IDF-CONVITE-001 Aviso de dependente e permissão', () => {
-  it('[RF-IDF-CONVITE-001] C04 Aviso ao marcar "É dependente": disclaimer sobre dados de dependentes com link para a Política de Privacidade', async () => {
+describe('RF-IDF-CONVITE-001 dependent notice and permission', () => {
+  it('[RF-IDF-CONVITE-001] C04 Aviso ao marcar "É dependente": disclaimer about dependent data with a link to the Privacy Policy', async () => {
     await renderFamily('/family/add');
     await screen.findByLabelText('Nome');
     expect(screen.queryByText('Dados de dependentes')).toBeNull();
@@ -104,7 +104,7 @@ describe('RF-IDF-CONVITE-001 Aviso de dependente e permissão', () => {
   });
 });
 
-describe('RF-IDF-CONVITE-003 Folha de compartilhamento fechada', () => {
+describe('RF-IDF-CONVITE-003 share sheet closed', () => {
   it('[RF-IDF-CONVITE-003] C02 Folha de compartilhamento fechada sem enviar: Pedro continua Pendente e o convite pode ser compartilhado de novo', async () => {
     const { createFakeState } = await import('../src/adapters/outbound/fake-family-gateway.ts');
     const { NOW } = await import('./harness.tsx');

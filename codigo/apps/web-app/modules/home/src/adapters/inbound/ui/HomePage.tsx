@@ -2,7 +2,7 @@ import { Card, EmptyState } from '@mfp/ui';
 import { useDayHighlights } from './use-day-highlights.ts';
 import { t } from './texts.ts';
 
-/** Página placeholder do módulo home. */
+/** Placeholder page of the home module. */
 export function HomePage() {
   const { data, isPending, isError } = useDayHighlights();
   if (isPending) return <p role="status">{t.common.loading}</p>;

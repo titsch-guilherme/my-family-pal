@@ -5,6 +5,8 @@ import MFPNavigation
 import MFPTesting
 import Testing
 @testable import MFPFeatureAccount
+import MFPFeatureAccountFakes
+import MFPAuthFakes
 
 @MainActor @Suite struct AccountTests {
     let noFamily = AccountContext(userId: "u-1", displayName: "Casey Lima", familyName: nil)
@@ -24,6 +26,16 @@ import Testing
         #expect(AccountRules.startDestination(try await gateway.getMyContext()) == .home)
         let current = AccountContext(userId: "u-guilherme", displayName: "Guilherme", familyName: nil, termsAcceptedVersion: currentTermsVersion)
         #expect(AccountRules.startDestination(current) == .createFamily)
+    }
+
+    @Test("[RF-IDF-AUTH-011] C01 aceitar espera a leitura alcançar a conta nova antes de seguir")
+    func acceptWaitsForTheReadModel() async throws {
+        // Manual test of 2026-12-13 (B8): GetMyContext still had no account right after RegisterUserAccount.
+        let gateway = LaggingAccountGateway(readsUntilVisible: 3)
+        let waits = WaitLog()
+        try await AccountUseCases(gateway: gateway, wait: { await waits.add($0) }).acceptTerms()
+        #expect(await gateway.reads == 3)
+        #expect(await waits.count == 2)
     }
 
     @Test("[RF-IDF-AUTH-003] C01 entrar com Google segue para o destino da conta")
@@ -200,4 +212,24 @@ private actor EndedSession: SessionProvider {
         #expect(intro.next == .accountStart)
         #expect(await home(after: await AppLaunch.route(session)) == .home)
     }
+}
+
+/// The read model sees the new account only after some reads (eventual consistency).
+private actor LaggingAccountGateway: AccountGateway {
+    let readsUntilVisible: Int
+    private(set) var reads = 0
+    private var registered = false
+    init(readsUntilVisible: Int) { self.readsUntilVisible = readsUntilVisible }
+    func getMyContext() async throws -> AccountContext? {
+        guard registered else { return nil }
+        reads += 1
+        return reads >= readsUntilVisible ? AccountContext(userId: "u-1", displayName: "Guilherme", familyName: nil, termsAcceptedVersion: currentTermsVersion) : nil
+    }
+    func registerUserAccount(termsVersion: String) async throws { registered = true }
+    func deleteUserAccount() async throws {}
+}
+
+private actor WaitLog {
+    private(set) var count = 0
+    func add(_: Duration) { count += 1 }
 }

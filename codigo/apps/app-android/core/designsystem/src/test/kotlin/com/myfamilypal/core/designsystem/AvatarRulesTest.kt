@@ -8,7 +8,7 @@ import kotlin.test.assertEquals
 /** Avatar rules shared by Android, iOS and web (05-design/design-system/componentes/3-aprovado/Avatar). */
 class AvatarRulesTest {
     @Test
-    fun `tom do avatar e o mesmo do avatarToneFor de @mfp-ui`() {
+    fun `avatar tone is the same as avatarToneFor in @mfp-ui`() {
         // Expected values computed with the web implementation (pacotes/ui-web/src/display.tsx).
         assertEquals(1, avatarToneFor("01JFAM0000000000000000ADM1"))
         assertEquals(1, avatarToneFor(""))
@@ -18,7 +18,7 @@ class AvatarRulesTest {
     }
 
     @Test
-    fun `inicial e a primeira letra do nome em maiuscula`() {
+    fun `initial is the first letter of the name in uppercase`() {
         assertEquals("G", avatarInitial("  guilherme"))
         assertEquals("?", avatarInitial(" "))
     }

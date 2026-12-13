@@ -3,7 +3,7 @@ import MFPAuth
 import MFPCommon
 import MFPNetworking
 
-/// Transporte que devolve respostas pré-definidas e registra os pedidos recebidos.
+/// Transport that returns predefined responses and records the requests received.
 public final class StubTransport: HTTPTransport, @unchecked Sendable {
     private let lock = NSLock()
     private var _requests: [URLRequest] = []
@@ -32,7 +32,7 @@ public struct FixedSession: SessionProvider {
     public func signOut() async {}
 }
 
-/// IDs previsíveis para asserções.
+/// Predictable IDs for assertions.
 public struct SequentialIDGenerator: IDGenerator {
     public init() {}
     public func uuid() -> String { "00000000-0000-4000-8000-000000000001" }
@@ -44,7 +44,7 @@ public struct FixedClock: MFPClock {
     public init(now: Date = Date(timeIntervalSince1970: 0)) { self.now = now }
 }
 
-/// Sessão controlável nos testes: o próximo login responde `nextSignIn`; conta as saídas.
+/// Controllable session in tests: the next login answers `nextSignIn`; counts sign-outs.
 public actor FakeSessionProvider: SessionProvider {
     public private(set) var session: Session?
     public var nextSignIn: SignInOutcome = .success

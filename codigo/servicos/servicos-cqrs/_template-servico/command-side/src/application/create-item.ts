@@ -24,11 +24,11 @@ export interface CreateItemDeps {
   readonly ids: IdGenerator;
 }
 
-/** Caso de uso do command `CreateItem`: autoriza, aplica a regra de domínio e persiste atomicamente. */
+/** Use case of the `CreateItem` command: authorizes, applies the domain rule and persists atomically. */
 export const createItemHandler =
   (deps: CreateItemDeps) =>
   async (cmd: CreateItemCommand): Promise<CommandOutput<CreateItemResult>> => {
-    // Autorização no handler (nunca só na borda): pertença à família do corpo.
+    // Authorization in the handler (never only at the edge): membership in the body's family.
     assertFamilyMember(cmd.actor, cmd.familyId);
 
     const { item, events } = newItem({

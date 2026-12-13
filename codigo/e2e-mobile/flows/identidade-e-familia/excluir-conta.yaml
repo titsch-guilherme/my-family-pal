@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Confirmação de excluir conta
-# Tela PerfilAdulto · estado confirmarExcluirConta · como chegar: Seu perfil → Excluir conta
+# Delete account confirmation
+# Screen PerfilAdulto · state confirmarExcluirConta · how to get there: Your profile → Delete account
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Guilherme \\(você\\)"

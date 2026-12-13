@@ -1,11 +1,11 @@
 import { ANONYMOUS, UNKNOWN, type Session, type SessionSnapshot } from './session.ts';
 
-/** Guarda a sessão só em memória (nada em localStorage/sessionStorage) e notifica assinantes. */
+/** Keeps the session in memory only (nothing in localStorage/sessionStorage) and notifies subscribers. */
 export interface InMemorySessionStore {
   getSnapshot(): SessionSnapshot;
   subscribe(listener: () => void): () => void;
   set(session: Session | null): void;
-  /** Volta ao estado `unknown` (ex.: antes de restaurar). */
+  /** Goes back to the `unknown` state (e.g. before restoring). */
   reset(): void;
 }
 

@@ -4,8 +4,8 @@ const isTextField = (el: Element | null): boolean =>
   !!el && (el instanceof HTMLTextAreaElement || (el instanceof HTMLElement && el.isContentEditable) || (el instanceof HTMLInputElement && !['checkbox', 'radio', 'button', 'submit', 'range', 'color', 'file'].includes(el.type)));
 
 /**
- * Teclado virtual aberto (RN-APP-NAV-006 d): o viewport visual encolhe com um campo de texto em foco. Sem
- * `visualViewport` (desktop antigo), nunca está aberto.
+ * Virtual keyboard open (RN-APP-NAV-006 d): the visual viewport shrinks with a text field in focus. Without
+ * `visualViewport` (old desktop), it is never open.
  */
 export function useKeyboardOpen(): boolean {
   const [open, setOpen] = useState(false);

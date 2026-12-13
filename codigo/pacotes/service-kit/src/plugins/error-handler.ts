@@ -4,8 +4,8 @@ import { DomainError, ERROR_TYPE_BASE, type ErrorFieldDetail } from '../errors.t
 
 export const PROBLEM_CONTENT_TYPE = 'application/problem+json; charset=utf-8';
 
-/** `ProblemDetails` do contrato + `traceId` (todo erro devolvido ao cliente carrega o trace id; padroes-obrigatorios §2). */
-export type ServiceProblem = ProblemDetails & { readonly traceId?: string };
+/** The contract's `ProblemDetails` (every error returned to the client carries the trace id; padroes-obrigatorios §2). */
+export type ServiceProblem = ProblemDetails;
 
 const TITLES: Readonly<Record<number, string>> = {
   400: 'Requisição inválida',
@@ -19,6 +19,16 @@ const TITLES: Readonly<Record<number, string>> = {
   422: 'Regra de negócio violada',
   429: 'Muitas requisições',
 };
+
+/**
+ * Only the `at ...` frames of the stack: the header (`Name: message`) may carry user data, and a multi-line message
+ * spans more than the first line.
+ */
+const stackFrames = (error: Error): string | undefined =>
+  error.stack
+    ?.split('\n')
+    .filter((line) => /^\s+at /.test(line))
+    .join('\n') || undefined;
 
 const titleFor = (status: number): string => TITLES[status] ?? (status >= 500 ? 'Erro interno' : 'Erro');
 
@@ -72,12 +82,14 @@ export const installErrorHandler = (app: FastifyInstance): void => {
     const operation = request.operation ?? 'unknown';
 
     if (error instanceof DomainError) {
+      request.errorCode = error.code;
       log.warn({ operation, outcome: 'rejected', error_code: error.code }, 'request rejected');
       return sendProblem(reply, buildProblem(request, error.status, error.code, error.message, error.errors));
     }
 
     const fe = error as FastifyError;
     if (fe.validation) {
+      request.errorCode = 'validation-failed';
       log.warn({ operation, outcome: 'rejected', error_code: 'validation-failed' }, 'request rejected');
       return sendProblem(
         reply,
@@ -88,11 +100,14 @@ export const installErrorHandler = (app: FastifyInstance): void => {
     const status = fe.statusCode ?? 500;
     if (status >= 400 && status < 500) {
       const code = (fe.code ?? 'bad-request').toLowerCase().replace(/^fst_err_/, '').replace(/_/g, '-');
+      request.errorCode = code;
       log.warn({ operation, outcome: 'rejected', error_code: code }, 'request rejected');
       return sendProblem(reply, buildProblem(request, status, code, fe.message));
     }
 
-    log.error({ operation, outcome: 'error', error_code: 'internal-error', err: error }, 'unhandled error');
+    request.errorCode = 'internal-error';
+    // Only the error type and stack go to the log: the message may carry user data (padroes-obrigatorios §5).
+    log.error({ operation, outcome: 'error', error_code: 'internal-error', error_type: error.name, stack: stackFrames(error) }, 'unhandled error');
     return sendProblem(reply, buildProblem(request, 500, 'internal-error', 'Erro interno. Informe o código de correlação ao suporte.'));
   });
 

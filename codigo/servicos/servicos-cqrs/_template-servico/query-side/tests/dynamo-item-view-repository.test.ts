@@ -36,14 +36,14 @@ const view: ItemView = {
 };
 
 describe('DynamoItemViewRepository (client mockado)', () => {
-  it('get usa PK=FAMILY#<familyId>, SK=ITEM#<id> e remove as chaves técnicas do resultado', async () => {
+  it('get uses PK=FAMILY#<familyId>, SK=ITEM#<id> and strips the technical keys from the result', async () => {
     const client = fakeClient(() => ({ Item: { PK: `FAMILY#${FAMILY}`, SK: 'ITEM#ITEM1', ...view } }));
     const repo = new DynamoItemViewRepository(client, 'mfp-dev-x-read');
     expect(await repo.get(FAMILY, 'ITEM1')).toEqual(view);
     expect(client.sent[0]!.input).toMatchObject({ TableName: 'mfp-dev-x-read', Key: { PK: `FAMILY#${FAMILY}`, SK: 'ITEM#ITEM1' } });
   });
 
-  it('list consulta só a partição da família e devolve nextToken a partir de LastEvaluatedKey', async () => {
+  it('list queries only the family partition and returns nextToken from LastEvaluatedKey', async () => {
     const last = { PK: `FAMILY#${FAMILY}`, SK: 'ITEM#ITEM1' };
     const client = fakeClient(() => ({ Items: [{ ...last, ...view }], LastEvaluatedKey: last }));
     const repo = new DynamoItemViewRepository(client, 't');
@@ -56,12 +56,12 @@ describe('DynamoItemViewRepository (client mockado)', () => {
       Limit: 1,
     });
 
-    // próxima página repassa o cursor como ExclusiveStartKey
+    // next page passes the cursor on as ExclusiveStartKey
     await repo.list(FAMILY, { limit: 1, nextToken: page.nextToken });
     expect(client.sent[1]!.input.ExclusiveStartKey).toEqual(last);
   });
 
-  it('rejeita cursor de outra família ou malformado (nunca consulta)', async () => {
+  it("rejects another family's or a malformed cursor (never queries)", async () => {
     const client = fakeClient();
     const repo = new DynamoItemViewRepository(client, 't');
     const foreign = encodePageToken({ PK: `FAMILY#${OTHER_FAMILY}`, SK: 'ITEM#X' });
@@ -70,7 +70,7 @@ describe('DynamoItemViewRepository (client mockado)', () => {
     expect(client.sent).toHaveLength(0);
   });
 
-  it('upsertIfNewer é condicional por versão e trata ConditionalCheckFailed como skipped', async () => {
+  it('upsertIfNewer is conditional on version and treats ConditionalCheckFailed as skipped', async () => {
     const client = fakeClient();
     const repo = new DynamoItemViewRepository(client, 't');
     expect(await repo.upsertIfNewer(view)).toBe('applied');
