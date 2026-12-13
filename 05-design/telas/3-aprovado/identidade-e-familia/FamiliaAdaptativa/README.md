@@ -6,8 +6,7 @@ componentes: [Button, IconButton, Field, Sheet, Badge, Avatar, ListItem, Card, E
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
 atualizado: 2026-12-13
-aprovado_em: 2026-12-08
-reaprovar: "2026-12-13: selo \"1\" em Família (RF-APP-NAV-006, DEC-036); botão \"Atualizar\" na TopBar a partir de 840 px, só no web-app (RF-APP-DADOS-002, APP-P-09, como no DadosEConexao); ícone de compartilhar em \"Compartilhar convite\" e \"Gerar novo convite\" (como no MembroPendente); perfil da Lia com o texto do catálogo e a nota \"Para converter em perfil adulto, vincule uma conta Google antes.\" (como no Dependente); entra na rodada de sincronização do protótipo com o código"
+aprovado_em: 2026-12-13
 ---
 
 # 9. Família adaptativa: TabBar → NavigationRail → lista-detalhe
@@ -41,4 +40,4 @@ O código do web-app ganhou, depois da aprovação, o que outros protótipos apr
 | Ícone de compartilhar em "Compartilhar convite" (Pedro) e "Gerar novo convite" (Ana) | MembroPendente (mesma ação no celular) |
 | Perfil da Lia: "Com uma conta vinculada, Lia também pode alterar as próprias metas, objetivos e treinos." e a nota "Para converter em perfil adulto, vincule uma conta Google antes." | Dependente (r11 a r15, DIV-012/DIV-015) e catálogo de textos |
 
-A tela continua em `3-aprovado` enquanto as threads de plataforma comparam com este caminho; a reaprovação é pela rodada de revisão do módulo.
+Reaprovado na rodada 2026-12-13-r14 (Guilherme, 2026-12-13 16:32 UTC).
