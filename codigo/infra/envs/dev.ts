@@ -1,6 +1,8 @@
 import type { EnvConfig } from './_schema.ts';
 
 const origin = 'https://dev.my-family-pal.com';
+// Stopgap origin on Amplify Hosting (`mfp-dev-preview`) while CloudFront is blocked; drop it with that stack.
+const preview = 'https://main.d3gddjzca9fp6i.amplifyapp.com';
 
 export const dev: EnvConfig = {
   name: 'dev',
@@ -14,18 +16,18 @@ export const dev: EnvConfig = {
     googleClientSecretName: 'mfp/dev/identity/google-client-secret',
     callbacks: {
       // Local web-app against dev (ADR-0035 profile `--against dev`) plus the environment's own origin.
-      web: [`${origin}/app/auth/callback`, 'http://localhost:4000/app/auth/callback'],
+      web: [`${origin}/app/auth/callback`, `${preview}/app/auth/callback`, 'http://localhost:4000/app/auth/callback'],
       // HTTPS App Link / universal link of the environment; the custom scheme is the documented fallback.
       android: [`${origin}/app/auth/callback/android`, 'com.myfamilypal.app.dev:/oauth2redirect'],
       ios: [`${origin}/app/auth/callback/ios`, 'com.myfamilypal.app.dev:/oauth2redirect'],
     },
     logouts: {
-      web: [`${origin}/app/`, 'http://localhost:4000/app/'],
+      web: [`${origin}/app/`, `${preview}/app/`, 'http://localhost:4000/app/'],
       android: ['com.myfamilypal.app.dev:/signout'],
       ios: ['com.myfamilypal.app.dev:/signout'],
     },
   },
-  api: { corsOrigins: [origin, 'http://localhost:4000'] },
+  api: { corsOrigins: [origin, preview, 'http://localhost:4000'] },
   data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
   observability: {
     logRetentionDays: 14,

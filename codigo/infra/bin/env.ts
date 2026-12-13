@@ -162,7 +162,14 @@ const previewRum = (scope: import('constructs').Construct): RumIds => ({
 // Stopgap web origin on Amplify Hosting while CloudFront is blocked (account verification): `-c preview=true`, by hand.
 if (flag('preview')) {
   stack('preview', 'edge', 'platform', 'public', (id) =>
-    new PreviewStack(app, id, config, { env, remotes, version, runtimeConfig: (scope) => runtimeConfig(previewAuth(scope), previewRum(scope)) }),
+    new PreviewStack(app, id, config, {
+      env,
+      remotes,
+      version,
+      runtimeConfig: (scope) => runtimeConfig(previewAuth(scope), previewRum(scope)),
+      // dev serves its own domain from Amplify while the edge is blocked (approved 2026-12-13).
+      domain: config.name === 'dev' ? new URL(config.domain.origin).hostname : undefined,
+    }),
   );
 }
 

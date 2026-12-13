@@ -154,7 +154,7 @@ export class IdentidadeFamiliaStack extends Stack {
     props.bus.grantPutEventsTo(pipeRole);
     const streamArn = props.writeTable.tableStreamArn;
     if (!streamArn) throw new Error('write table without stream');
-    new pipes.CfnPipe(this, 'OutboxPipe', {
+    const pipe = new pipes.CfnPipe(this, 'OutboxPipe', {
       name: `${prefix}-outbox`,
       roleArn: pipeRole.roleArn,
       source: streamArn,
@@ -173,6 +173,9 @@ export class IdentidadeFamiliaStack extends Stack {
       target: props.bus.eventBusArn,
       targetParameters: { eventBridgeEventBusParameters: { source: SOURCE, detailType: '$.type' } },
     });
+    // Pipes checks the dead-letter queue by sending to it while the pipe stabilizes: the role's policy and the queue
+    // (with its policy) must exist first, or the create/update fails with "Error occurred while sending message to SQS".
+    pipe.node.addDependency(pipeRole, outboxDlq);
 
     // Minimum alarms of the service (ADR-0011; alertas-e-slos §2).
     const target = props.alarms;
