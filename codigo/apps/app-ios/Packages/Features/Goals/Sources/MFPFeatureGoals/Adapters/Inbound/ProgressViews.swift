@@ -384,6 +384,7 @@ public struct ProgressDetailView: View {
                              help: entry == nil ? model.goal.map { T.progressCountsFor($0.title) } : nil,
                              error: model.valueInvalid ? T.progressErrorPositive : nil, kind: .decimal, unit: model.unit)
                     DateFieldRow(label: T.progressDate, day: Binding(get: { model.form?.date }, set: { if let d = $0 { model.form?.date = d } }),
+                                 today: model.data?.today,
                                  error: model.dateInFuture ? T.progressErrorFutureDate : nil)
                     if !initial {
                         MfpField(T.healthNote, text: Binding(get: { model.form?.note ?? "" }, set: { model.form?.note = $0 }),

@@ -98,7 +98,8 @@ public struct AssessmentView: View {
 
     @ViewBuilder private var protocolStep: some View {
         StepLabel(T.healthStep(1, 2, T.assessmentStepProtocol))
-        VStack(spacing: 10) {
+        // sx-opt: as opções e a dica com 10 entre si; a dica em body-sm (14/1.45).
+        VStack(alignment: .leading, spacing: 10) {
             if !dependent {
                 option(T.assessmentProtocolSkinfold3, T.assessmentProtocolSkinfold3Help, MeasureCatalog.jp3Male)
                 option(catalog.protocol(MeasureCatalog.jp7)?.name(portuguese: T.portuguese) ?? "", T.assessmentProtocolSkinfold7Help, MeasureCatalog.jp7)
@@ -106,10 +107,9 @@ public struct AssessmentView: View {
             option(catalog.protocol(MeasureCatalog.circumferencesFull)?.name(portuguese: T.portuguese) ?? "", T.assessmentProtocolCircumferencesHelp,
                    MeasureCatalog.circumferencesFull)
             option(T.assessmentProtocolCustom, T.assessmentProtocolCustomHelp(catalog.measures.count), AssessmentModel.free)
+            Text(T.assessmentSkinfoldHint).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
+                .fixedSize(horizontal: false, vertical: true)
         }
-        Text(T.assessmentSkinfoldHint).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 14)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.top, -6)  // sx-opt: 10 abaixo das opções
     }
 
     private func field(_ id: String) -> some View {
@@ -138,7 +138,7 @@ public struct AssessmentView: View {
         } else {
             valuesFields
         }
-        DateFieldRow(label: T.assessmentDate, day: Binding(get: { model.date }, set: { if let d = $0 { model.date = d } }),
+        DateFieldRow(label: T.assessmentDate, day: Binding(get: { model.date }, set: { if let d = $0 { model.date = d } }), today: model.data?.today,
                      error: model.issues.contains(.futureDate) ? T.progressErrorFutureDate : nil)
     }
 

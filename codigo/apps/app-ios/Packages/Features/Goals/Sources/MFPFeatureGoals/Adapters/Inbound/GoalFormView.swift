@@ -144,7 +144,7 @@ public struct GoalFormView: View {
     }
 
     private var deadlineField: some View {
-        DateFieldRow(label: T.goalsDeadline, optional: true, day: $model.deadline)
+        DateFieldRow(label: T.goalsDeadline, optional: true, day: $model.deadline, today: model.data?.today)
     }
 
     private var nameField: some View {
