@@ -34,9 +34,11 @@ const aws = (...args: string[]): unknown =>
 
 const bus = `mfp-${env}-bus`;
 const archiveName = `mfp-${env}-bus-archive`;
-const archive = aws('events', 'describe-archive', '--archive-name', archiveName) as { ArchiveArn: string; EventSourceArn: string; CreationTime: string };
+const archive = aws('events', 'describe-archive', '--archive-name', archiveName) as { ArchiveArn: string; EventSourceArn: string; CreationTime: string | number };
 const ruleArns = rules.map((name) => (aws('events', 'describe-rule', '--name', name, '--event-bus-name', bus) as { Arn: string }).Arn);
-const from = values.from ?? new Date(archive.CreationTime).toISOString();
+// The CLI prints timestamps as ISO 8601 by default, or as epoch seconds when `cli_timestamp_format` is `none`.
+const created = typeof archive.CreationTime === 'number' ? archive.CreationTime * 1000 : archive.CreationTime;
+const from = values.from ?? new Date(created).toISOString();
 const to = values.to ?? new Date().toISOString();
 const replayName = `${env}-replay-${Date.now()}`.slice(0, 64);
 const destination = JSON.stringify({ Arn: archive.EventSourceArn, FilterArns: ruleArns });
