@@ -1,0 +1,205 @@
+---
+id: ESP-RF-ALI-RESTRICAO-002-app-ios
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-ALI-RESTRICAO-002
+componente: app-ios
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
+afeta: [app-ios]
+base: 061b18a5280c4d49
+atualizado: 2026-12-12
+---
+
+# RF-ALI-RESTRICAO-002 · app-ios — Definir alergias e intolerâncias do membro
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-ALI-RESTRICAO-002](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario/README.md#rf-ali-restricao-002--definir-alergias-e-intolerâncias-do-membro) · capacidade `preferencias-e-restricoes` · visão do RF: [README](README.md) · fila: [_por-componente/app-ios.md](../../_por-componente/app-ios.md)
+
+> Como membro adulto, quero marcar que sou intolerante à lactose, para ser avisado e não receber receitas com leite no cardápio.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Restricoes |
+| Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
+| Fluxos em `3-aprovado` | ✅ | 03-meta-restricoes-e-catalogo |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `MFPFeatureFoods` em `codigo/apps/app-ios/Packages/Features/Foods/` (já existe na fundação).
+- **Camadas:** `Sources/MFPFeatureFoods/{Domain,Application,Adapters/Outbound,Adapters/Inbound,DI}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/app-ios](../../../../03-arquitetura/02-por-componente/app-ios/README.md) · ficha [04-componentes/app-ios](../../../../04-componentes/app-ios/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-SetDietaryRestrictions` | envia (`POST`, com `Idempotency-Key` por tentativa) | [SetDietaryRestrictions.v1.json](../../../../codigo/contratos/nutrition/commands/SetDietaryRestrictions.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+| `QRY-GetDietaryRestrictions` | consulta (`GET`); respeita a consistência eventual | [GetDietaryRestrictions.v1.json](../../../../codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `MFPContracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Restricoes](../../../../05-design/telas/3-aprovado/alimentacao/Restricoes/README.md) | `ver`, `dieta`, `alergias`, `salvo`, `dependente` | compact, medium, expanded, large | [Restricoes.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/app-ios.md](../../../00-design-system/ActionDock/app-ios.md) | 3-aprovado |
+| Avatar | [Avatar/app-ios.md](../../../00-design-system/Avatar/app-ios.md) | 3-aprovado |
+| Badge | [Badge/app-ios.md](../../../00-design-system/Badge/app-ios.md) | 3-aprovado |
+| Banner | [Banner/app-ios.md](../../../00-design-system/Banner/app-ios.md) | 3-aprovado |
+| Button | [Button/app-ios.md](../../../00-design-system/Button/app-ios.md) | 3-aprovado |
+| Checkbox | [Checkbox/app-ios.md](../../../00-design-system/Checkbox/app-ios.md) | 3-aprovado |
+| Chip | [Chip/app-ios.md](../../../00-design-system/Chip/app-ios.md) | 3-aprovado |
+| IconButton | [IconButton/app-ios.md](../../../00-design-system/IconButton/app-ios.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/app-ios.md](../../../00-design-system/NavigationRail/app-ios.md) | 3-aprovado |
+| Snackbar | [Snackbar/app-ios.md](../../../00-design-system/Snackbar/app-ios.md) | 3-aprovado |
+| TabBar | [TabBar/app-ios.md](../../../00-design-system/TabBar/app-ios.md) | 3-aprovado |
+| TopBar | [TopBar/app-ios.md](../../../00-design-system/TopBar/app-ios.md) | 3-aprovado |
+
+**Mapa da tela para SwiftUI** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; pt = px do protótipo):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Restricoes | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
+| Restricoes | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
+| Restricoes | `mfp-badge` | `warning` | `MfpBadge` | ✓ |
+| Restricoes | `mfp-banner` | `info` | `MfpBanner` | ✓ |
+| Restricoes | `mfp-button` | `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
+| Restricoes | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
+| Restricoes | `mfp-chip` | — | `MfpChip` | falta |
+| Restricoes | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Restricoes | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
+| Restricoes | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
+| Restricoes | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Restricoes | `mfp-snackbar` | — | `MfpSnackbar` | falta |
+| Restricoes | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
+| Restricoes | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
+
+Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha do componente). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Restricoes: `.sx-members`: gap 8px · padding 2px 0 4px
+- Restricoes: `.sx-section`: width 100%
+- Restricoes: `.sx-stack`: gap 12px · min-width 0
+- Restricoes: `.sx-split`: gap 16px
+- Restricoes: `.sx-grid`: gap 12px
+- Restricoes: `.sx-day`: gap 8px
+- Restricoes: `.sx-day__label`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Restricoes: `.sx-day__label small`: font 400 13px/1.3 "DM Sans"
+- Restricoes: `.sx-group`: margin 6px 0 0 · font 700 12px/1.3 "DM Sans"
+- Restricoes: `.sx-dock`: gap 10px · width 100%
+- Restricoes: `.sx-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- Restricoes: `.sx-fields`: gap 16px
+- Restricoes: `.sx-panel`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Restricoes: `.sx-panel h2, .sx-panel h3`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Restricoes: `.sx-note`: margin 0 · font 400 13px/1.4 "DM Sans"
+- Restricoes: `.sx-big`: margin 0 · font 600 34px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Restricoes: `.sx-big small`: font 500 14px/1 "DM Sans"
+- Restricoes: `.sx-chips`: gap 8px
+- Restricoes: `.sx-photo`: border-radius 16px
+- Restricoes: `.sx-photo svg`: width 40px · height 40px
+- Restricoes: `.sx-fieldset`: margin 0 · padding 0 · border 0 · gap 8px
+- Restricoes: `.sx-fieldset > legend`: padding 0 · margin-bottom 4px
+- Restricoes: `.sx-qty`: gap 12px
+- Restricoes: `.sx-row`: gap 12px
+- Restricoes: `.sx-fab-space`: height 72px
+
+**Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
+- **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-ALI-RESTRICAO-001` | As **restrições** de um membro são: no máximo **uma dieta** e **zero ou mais alergias e intolerâncias**, sempre escolhidas do artefato `_artefatos/catalogo-de-restricoes-alimentares` (sem texto livre nesta fase). |
+| `RN-ALI-RESTRICAO-002` | Cada dieta do catálogo diz o que exclui (por exemplo, vegetariana exclui carnes, aves, peixes e frutos do mar). Uma alergia ou intolerância aponta para um ou mais alérgenos (intolerância à lactose → leite; doença celíaca ou intolerância ao glúten → trigo, centeio e cevada). |
+| `RN-ALI-RESTRICAO-007` | **Quem vê e altera:** o próprio membro adulto; outro adulto (regra de adultos, decidida em 2026-12-07); o responsável (qualquer adulto da família (decidido em 2026-12-12, revisão r01 do 02)), no caso de dependente; dependente com conta vinculada vê e altera as próprias (mesma regra da meta, `RN-ALI-MACRO-003`). A primeira abertura mostra o aviso de saúde. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-PRIV-002](../../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md), [RNF-PRIV-004](../../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0018](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) (aprovado), [ADR-0050](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0050-geracao-do-cardapio-por-otimizacao-no-servico.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Marcar alergias | provável N/A | unidade + UI | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao002Tests.swift` |
+| C02 Salvar só quando muda | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao002Tests.swift` |
+| C03 Aviso de saúde | cobre | unidade + UI | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliRestricao002Tests.swift` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-RESTRICAO-002] <título do cenário>`, para `grep -r RF-ALI-RESTRICAO-002 codigo/` achar todos.
+
+- **Níveis:** unidade (Swift Testing) em `Tests/`; UI no simulador (local, MCP do Xcode, evidência no PR). Onde roda: Local simulador iOS ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `scripts/verify.sh` e testes no simulador (em `codigo/apps/app-ios`, Mac) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/02-alimentacao/preferencias-e-restricoes/RF-ALI-RESTRICAO-002.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-RESTRICAO-002 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `ios`), acrescenta a execução e, no fim, `revalidar` e `indice 02-alimentacao --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/app-ios.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-ALI-RESTRICAO-002` | `410fa7cf261057f5` |
+| Cenário | `Aviso de saúde` | `bd730008bd7e839d` |
+| Cenário | `Marcar alergias` | `b0199f7bbe239cb1` |
+| Cenário | `Salvar só quando muda` | `4f045d33260970e9` |
+| RN | `RN-ALI-RESTRICAO-001` | `fe03be968454af33` |
+| RN | `RN-ALI-RESTRICAO-002` | `56907ebd36cc55fd` |
+| RN | `RN-ALI-RESTRICAO-007` | `4d0ad4cb3200d9d3` |
+| Contrato | `codigo/contratos/nutrition/commands/SetDietaryRestrictions.v1.json` | `f75b9fceb963dc73` |
+| Contrato | `codigo/contratos/nutrition/events/DietaryRestrictionsSet.v1.json` | `cfb19f52fd0ef4f3` |
+| Contrato | `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` | `7f323bbd548ddbb0` |
+| Tela | `alimentacao/Restricoes` | `b0b100c09eef6c26` |
+| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Fluxo | `alimentacao/03-meta-restricoes-e-catalogo` | `87786323bf578564` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-12 | criada | gerada a partir do RF aprovado |

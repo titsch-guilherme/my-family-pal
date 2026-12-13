@@ -1,0 +1,5820 @@
+{
+ "$comment": "Synthetic data only. One response per prototype state, in the shape of the nutrition contract. Generated values follow the approved prototypes of 05-design/telas/3-aprovado/alimentacao.",
+ "contrato": "nutrition",
+ "data_de_referencia": "2026-12-12",
+ "familia": "familia-guilherme",
+ "membros": {
+  "guilherme": "Você (Guilherme)",
+  "marina": "Marina",
+  "lia": "Lia"
+ },
+ "respostas": {
+  "GetFoodDiary": [
+   {
+    "caso": "hoje",
+    "telas": [
+     "Diario: hoje, refeicao, nutrientes, editar, itemAcoes, menuAdd, maisAcoes, copiarRefeicao, comiPlanejado, semConexao",
+     "AdicionarAlimento: cabeçalho"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "date": "2026-12-12"
+    },
+    "result": {
+     "date": "2026-12-12",
+     "entries": [
+      {
+       "entryId": "registro-001",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Pão italiano",
+       "quantity": 2,
+       "measureName": "fatias",
+       "baseAmount": 100,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 228,
+        "proteinG": 8,
+        "carbsG": 46,
+        "fatG": 1
+       },
+       "nutrients": {
+        "fiber": 2,
+        "sugars": 2,
+        "saturated-fat": 0.3,
+        "sodium": 480
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-12T07:42:00-03:00"
+      },
+      {
+       "entryId": "registro-002",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Requeijão",
+       "quantity": 1,
+       "measureName": "colher de sopa",
+       "baseAmount": 15,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 64,
+        "proteinG": 1.5,
+        "carbsG": 1,
+        "fatG": 5
+       },
+       "nutrients": {
+        "fiber": 0,
+        "sugars": 1,
+        "saturated-fat": 3.2,
+        "sodium": 80
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-12T07:42:00-03:00"
+      },
+      {
+       "entryId": "registro-003",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Café com leite",
+       "quantity": 1,
+       "measureName": "xícara",
+       "baseAmount": 200,
+       "baseUnit": "mL",
+       "values": {
+        "kcal": 90,
+        "proteinG": 5,
+        "carbsG": 9,
+        "fatG": 4
+       },
+       "nutrients": {
+        "fiber": 0,
+        "sugars": 9,
+        "saturated-fat": 2.5,
+        "sodium": 65
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-12T07:44:00-03:00"
+      },
+      {
+       "entryId": "registro-004",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Banana",
+       "quantity": 1,
+       "measureName": "média",
+       "values": {
+        "kcal": 80,
+        "proteinG": 1,
+        "carbsG": 21,
+        "fatG": 0
+       },
+       "nutrients": {
+        "fiber": 2,
+        "sugars": 12,
+        "saturated-fat": 0,
+        "sodium": 1
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-12T07:45:00-03:00"
+      },
+      {
+       "entryId": "registro-005",
+       "meal": "lunch",
+       "kind": "planned",
+       "name": "Frango ao curry com arroz",
+       "quantity": 1,
+       "measureName": "porção",
+       "values": {
+        "kcal": 620,
+        "proteinG": 43,
+        "carbsG": 65,
+        "fatG": 19
+       },
+       "nutrients": {
+        "fiber": 2.1,
+        "saturated-fat": 11,
+        "sodium": 310
+       },
+       "warnings": [
+        "Contém leite: atenção à intolerância à lactose de Guilherme."
+       ],
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-12T12:35:00-03:00"
+      },
+      {
+       "entryId": "registro-006",
+       "meal": "lunch",
+       "kind": "food",
+       "name": "Salada de folhas com azeite",
+       "quantity": 1,
+       "measureName": "prato",
+       "values": {
+        "kcal": 70,
+        "proteinG": 1,
+        "carbsG": 5,
+        "fatG": 5
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-12T12:36:00-03:00"
+      },
+      {
+       "entryId": "registro-007",
+       "meal": "afternoon_snack",
+       "kind": "food",
+       "name": "Maçã",
+       "quantity": 1,
+       "measureName": "média",
+       "values": {
+        "kcal": 95,
+        "proteinG": 0.5,
+        "carbsG": 25,
+        "fatG": 0.3
+       },
+       "nutrients": {
+        "fiber": 4.4,
+        "sugars": 19,
+        "saturated-fat": 0.1,
+        "sodium": 2
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-12T16:02:00-03:00"
+      }
+     ],
+     "totals": {
+      "kcal": 1247,
+      "proteinG": 60.0,
+      "carbsG": 172,
+      "fatG": 34.3
+     },
+     "targets": {
+      "kcal": 2200,
+      "proteinG": 138,
+      "carbsG": 248,
+      "fatG": 73,
+      "mode": "percent",
+      "percent": {
+       "carbs": 45,
+       "protein": 25,
+       "fat": 30
+      },
+      "origin": "suggested"
+     },
+     "remainingKcal": 953,
+     "meals": [
+      {
+       "meal": "breakfast",
+       "totalKcal": 462,
+       "range": {
+        "minKcal": 440,
+        "maxKcal": 660
+       },
+       "status": "within"
+      },
+      {
+       "meal": "lunch",
+       "totalKcal": 690,
+       "range": {
+        "minKcal": 660,
+        "maxKcal": 880
+       },
+       "status": "within"
+      },
+      {
+       "meal": "afternoon_snack",
+       "totalKcal": 95,
+       "range": {
+        "minKcal": 110,
+        "maxKcal": 330
+       },
+       "status": "below"
+      },
+      {
+       "meal": "dinner",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 550,
+        "maxKcal": 770
+       },
+       "status": null
+      },
+      {
+       "meal": "late_snack",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 0,
+        "maxKcal": 220
+       },
+       "status": null
+      }
+     ],
+     "nutrients": {
+      "fiber": 14,
+      "sugars": 38,
+      "saturated-fat": 15,
+      "unsaturated-fat": 17,
+      "cholesterol": 160,
+      "sodium": 1480,
+      "potassium": 1920
+     },
+     "partialNutrients": [
+      "fiber",
+      "sugars",
+      "saturated-fat",
+      "unsaturated-fat",
+      "cholesterol",
+      "sodium",
+      "potassium"
+     ],
+     "plannedMeals": [
+      {
+       "meal": "dinner",
+       "recipeId": "receita-omelete-de-legumes",
+       "recipeName": "Omelete de legumes",
+       "portion": 1,
+       "kcal": 410
+      }
+     ]
+    }
+   },
+   {
+    "caso": "ontem",
+    "telas": [
+     "Diario: ontem, copiarRefeicao (origem)"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "date": "2026-12-11"
+    },
+    "result": {
+     "date": "2026-12-11",
+     "entries": [
+      {
+       "entryId": "registro-008",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Tapioca com queijo",
+       "quantity": 1,
+       "measureName": "unidade",
+       "values": {
+        "kcal": 290,
+        "proteinG": 11,
+        "carbsG": 38,
+        "fatG": 10
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-11T07:30:00-03:00"
+      },
+      {
+       "entryId": "registro-009",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Suco de laranja",
+       "quantity": 1,
+       "measureName": "copo",
+       "baseAmount": 250,
+       "baseUnit": "mL",
+       "values": {
+        "kcal": 112,
+        "proteinG": 1.7,
+        "carbsG": 26,
+        "fatG": 0.5
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-11T07:31:00-03:00"
+      },
+      {
+       "entryId": "registro-010",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Mamão",
+       "quantity": 2,
+       "measureName": "fatias",
+       "values": {
+        "kcal": 110,
+        "proteinG": 1,
+        "carbsG": 27,
+        "fatG": 0.4
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-11T07:31:00-03:00"
+      },
+      {
+       "entryId": "registro-011",
+       "meal": "lunch",
+       "kind": "planned",
+       "name": "Feijoada",
+       "quantity": 1,
+       "measureName": "porção",
+       "values": {
+        "kcal": 810,
+        "proteinG": 48,
+        "carbsG": 62,
+        "fatG": 40
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-11T12:50:00-03:00"
+      },
+      {
+       "entryId": "registro-012",
+       "meal": "afternoon_snack",
+       "kind": "food",
+       "name": "Iogurte natural integral",
+       "quantity": 1,
+       "measureName": "pote",
+       "baseAmount": 170,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 104,
+        "proteinG": 6,
+        "carbsG": 8,
+        "fatG": 5
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-11T16:10:00-03:00"
+      },
+      {
+       "entryId": "registro-013",
+       "meal": "afternoon_snack",
+       "kind": "food",
+       "name": "Granola",
+       "quantity": 3,
+       "measureName": "colheres de sopa",
+       "baseAmount": 30,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 130,
+        "proteinG": 3,
+        "carbsG": 20,
+        "fatG": 4
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-11T16:10:00-03:00"
+      },
+      {
+       "entryId": "registro-014",
+       "meal": "dinner",
+       "kind": "quick",
+       "name": "Jantar fora",
+       "values": {
+        "kcal": 584,
+        "proteinG": 60.3,
+        "carbsG": 60,
+        "fatG": 12.1
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-11T20:40:00-03:00"
+      }
+     ],
+     "totals": {
+      "kcal": 2140,
+      "proteinG": 131,
+      "carbsG": 241,
+      "fatG": 72
+     },
+     "targets": {
+      "kcal": 2200,
+      "proteinG": 138,
+      "carbsG": 248,
+      "fatG": 73,
+      "mode": "percent",
+      "percent": {
+       "carbs": 45,
+       "protein": 25,
+       "fat": 30
+      },
+      "origin": "suggested"
+     },
+     "remainingKcal": 60,
+     "meals": [
+      {
+       "meal": "breakfast",
+       "totalKcal": 512,
+       "range": {
+        "minKcal": 440,
+        "maxKcal": 660
+       },
+       "status": "within"
+      },
+      {
+       "meal": "lunch",
+       "totalKcal": 810,
+       "range": {
+        "minKcal": 660,
+        "maxKcal": 880
+       },
+       "status": "within"
+      },
+      {
+       "meal": "afternoon_snack",
+       "totalKcal": 234,
+       "range": {
+        "minKcal": 110,
+        "maxKcal": 330
+       },
+       "status": "within"
+      },
+      {
+       "meal": "dinner",
+       "totalKcal": 584,
+       "range": {
+        "minKcal": 550,
+        "maxKcal": 770
+       },
+       "status": "within"
+      },
+      {
+       "meal": "late_snack",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 0,
+        "maxKcal": 220
+       },
+       "status": null
+      }
+     ]
+    }
+   },
+   {
+    "caso": "futuro",
+    "telas": [
+     "Diario: futuro"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "date": "2026-12-13"
+    },
+    "result": {
+     "date": "2026-12-13",
+     "entries": [],
+     "totals": {
+      "kcal": 2165,
+      "proteinG": 136,
+      "carbsG": 244,
+      "fatG": 68
+     },
+     "targets": {
+      "kcal": 2200,
+      "proteinG": 138,
+      "carbsG": 248,
+      "fatG": 73,
+      "mode": "percent",
+      "percent": {
+       "carbs": 45,
+       "protein": 25,
+       "fat": 30
+      },
+      "origin": "suggested"
+     },
+     "remainingKcal": 35,
+     "estimated": true,
+     "meals": [
+      {
+       "meal": "breakfast",
+       "totalKcal": 410,
+       "range": {
+        "minKcal": 440,
+        "maxKcal": 660
+       },
+       "status": null
+      },
+      {
+       "meal": "lunch",
+       "totalKcal": 930,
+       "range": {
+        "minKcal": 660,
+        "maxKcal": 880
+       },
+       "status": null
+      },
+      {
+       "meal": "afternoon_snack",
+       "totalKcal": 210,
+       "range": {
+        "minKcal": 110,
+        "maxKcal": 330
+       },
+       "status": null
+      },
+      {
+       "meal": "dinner",
+       "totalKcal": 615,
+       "range": {
+        "minKcal": 550,
+        "maxKcal": 770
+       },
+       "status": null
+      },
+      {
+       "meal": "late_snack",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 0,
+        "maxKcal": 220
+       },
+       "status": null
+      }
+     ],
+     "plannedMeals": [
+      {
+       "meal": "breakfast",
+       "recipeId": "receita-pao-integral-com-ovos-mexidos",
+       "recipeName": "Pão integral com ovos mexidos",
+       "portion": 1,
+       "kcal": 410
+      },
+      {
+       "meal": "lunch",
+       "recipeId": "receita-arroz-com-frango-grelhado",
+       "recipeName": "Arroz com frango grelhado",
+       "portion": 1.5,
+       "kcal": 930
+      },
+      {
+       "meal": "afternoon_snack",
+       "recipeId": "receita-mamao-com-aveia",
+       "recipeName": "Mamão com aveia",
+       "portion": 1,
+       "kcal": 210
+      },
+      {
+       "meal": "dinner",
+       "recipeId": "receita-omelete-de-legumes",
+       "recipeName": "Omelete de legumes",
+       "portion": 1.5,
+       "kcal": 615
+      }
+     ]
+    }
+   },
+   {
+    "caso": "marina",
+    "telas": [
+     "Diario: marina"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "marina",
+     "date": "2026-12-12"
+    },
+    "result": {
+     "date": "2026-12-12",
+     "entries": [
+      {
+       "entryId": "registro-015",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Iogurte natural integral",
+       "quantity": 1,
+       "measureName": "pote",
+       "baseAmount": 170,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 104,
+        "proteinG": 6,
+        "carbsG": 8,
+        "fatG": 5
+       },
+       "recordedBy": "marina",
+       "recordedAt": "2026-12-12T08:05:00-03:00"
+      },
+      {
+       "entryId": "registro-016",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Granola",
+       "quantity": 3,
+       "measureName": "colheres de sopa",
+       "baseAmount": 30,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 130,
+        "proteinG": 3,
+        "carbsG": 20,
+        "fatG": 4
+       },
+       "recordedBy": "marina",
+       "recordedAt": "2026-12-12T08:05:00-03:00"
+      },
+      {
+       "entryId": "registro-017",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Mamão",
+       "quantity": 1,
+       "measureName": "fatia média",
+       "values": {
+        "kcal": 56,
+        "proteinG": 0.5,
+        "carbsG": 14,
+        "fatG": 0.2
+       },
+       "recordedBy": "marina",
+       "recordedAt": "2026-12-12T08:06:00-03:00"
+      },
+      {
+       "entryId": "registro-018",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Pão de queijo",
+       "quantity": 1,
+       "measureName": "unidade",
+       "baseAmount": 40,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 130,
+        "proteinG": 3,
+        "carbsG": 14,
+        "fatG": 7
+       },
+       "recordedBy": "marina",
+       "recordedAt": "2026-12-12T08:07:00-03:00"
+      }
+     ],
+     "totals": {
+      "kcal": 420,
+      "proteinG": 12.5,
+      "carbsG": 56,
+      "fatG": 16.2
+     },
+     "targets": {
+      "kcal": 1800,
+      "proteinG": 110,
+      "carbsG": 200,
+      "fatG": 62,
+      "mode": "grams",
+      "percent": null,
+      "origin": "manual"
+     },
+     "remainingKcal": 1380,
+     "meals": [
+      {
+       "meal": "breakfast",
+       "totalKcal": 420,
+       "range": {
+        "minKcal": 360,
+        "maxKcal": 540
+       },
+       "status": "within"
+      },
+      {
+       "meal": "lunch",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 540,
+        "maxKcal": 720
+       },
+       "status": null
+      },
+      {
+       "meal": "afternoon_snack",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 90,
+        "maxKcal": 270
+       },
+       "status": null
+      },
+      {
+       "meal": "dinner",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 450,
+        "maxKcal": 630
+       },
+       "status": null
+      },
+      {
+       "meal": "late_snack",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 0,
+        "maxKcal": 180
+       },
+       "status": null
+      }
+     ],
+     "plannedMeals": [
+      {
+       "meal": "lunch",
+       "recipeId": "receita-frango-ao-curry-com-arroz",
+       "recipeName": "Frango ao curry com arroz",
+       "portion": 1,
+       "kcal": 620
+      },
+      {
+       "meal": "dinner",
+       "recipeId": "receita-omelete-de-legumes",
+       "recipeName": "Omelete de legumes",
+       "portion": 1,
+       "kcal": 410
+      }
+     ]
+    }
+   },
+   {
+    "caso": "acima",
+    "telas": [
+     "Diario: acima"
+    ],
+    "nota": "Variação do dia da Marina para o estado acima da meta.",
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "marina",
+     "date": "2026-12-12"
+    },
+    "result": {
+     "date": "2026-12-12",
+     "entries": [
+      {
+       "entryId": "registro-015",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Iogurte natural integral",
+       "quantity": 1,
+       "measureName": "pote",
+       "baseAmount": 170,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 104,
+        "proteinG": 6,
+        "carbsG": 8,
+        "fatG": 5
+       },
+       "recordedBy": "marina",
+       "recordedAt": "2026-12-12T08:05:00-03:00"
+      },
+      {
+       "entryId": "registro-016",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Granola",
+       "quantity": 3,
+       "measureName": "colheres de sopa",
+       "baseAmount": 30,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 130,
+        "proteinG": 3,
+        "carbsG": 20,
+        "fatG": 4
+       },
+       "recordedBy": "marina",
+       "recordedAt": "2026-12-12T08:05:00-03:00"
+      },
+      {
+       "entryId": "registro-017",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Mamão",
+       "quantity": 1,
+       "measureName": "fatia média",
+       "values": {
+        "kcal": 56,
+        "proteinG": 0.5,
+        "carbsG": 14,
+        "fatG": 0.2
+       },
+       "recordedBy": "marina",
+       "recordedAt": "2026-12-12T08:06:00-03:00"
+      },
+      {
+       "entryId": "registro-018",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Pão de queijo",
+       "quantity": 1,
+       "measureName": "unidade",
+       "baseAmount": 40,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 130,
+        "proteinG": 3,
+        "carbsG": 14,
+        "fatG": 7
+       },
+       "recordedBy": "marina",
+       "recordedAt": "2026-12-12T08:07:00-03:00"
+      },
+      {
+       "entryId": "registro-019",
+       "meal": "lunch",
+       "kind": "quick",
+       "name": "Almoço no restaurante",
+       "values": {
+        "kcal": 700,
+        "proteinG": 56.5,
+        "carbsG": 46,
+        "fatG": 20.6
+       },
+       "recordedBy": "marina",
+       "recordedAt": "2026-12-12T12:40:00-03:00"
+      },
+      {
+       "entryId": "registro-020",
+       "meal": "dinner",
+       "kind": "food",
+       "name": "Pizza de muçarela",
+       "quantity": 2,
+       "measureName": "fatias",
+       "values": {
+        "kcal": 562,
+        "proteinG": 24,
+        "carbsG": 66,
+        "fatG": 22
+       },
+       "recordedBy": "marina",
+       "recordedAt": "2026-12-12T20:10:00-03:00"
+      },
+      {
+       "entryId": "registro-021",
+       "meal": "dinner",
+       "kind": "food",
+       "name": "Suco de uva",
+       "quantity": 1,
+       "measureName": "copo",
+       "baseAmount": 250,
+       "baseUnit": "mL",
+       "values": {
+        "kcal": 168,
+        "proteinG": 1,
+        "carbsG": 41,
+        "fatG": 0.2
+       },
+       "recordedBy": "marina",
+       "recordedAt": "2026-12-12T20:10:00-03:00"
+      },
+      {
+       "entryId": "registro-022",
+       "meal": "dinner",
+       "kind": "food",
+       "name": "Sorvete",
+       "quantity": 1,
+       "measureName": "bola",
+       "values": {
+        "kcal": 100,
+        "proteinG": 2,
+        "carbsG": 12,
+        "fatG": 5
+       },
+       "recordedBy": "marina",
+       "recordedAt": "2026-12-12T20:30:00-03:00"
+      }
+     ],
+     "totals": {
+      "kcal": 1950,
+      "proteinG": 96.0,
+      "carbsG": 221,
+      "fatG": 64.0
+     },
+     "targets": {
+      "kcal": 1800,
+      "proteinG": 110,
+      "carbsG": 200,
+      "fatG": 62,
+      "mode": "grams",
+      "percent": null,
+      "origin": "manual"
+     },
+     "remainingKcal": -150,
+     "meals": [
+      {
+       "meal": "breakfast",
+       "totalKcal": 420,
+       "range": {
+        "minKcal": 360,
+        "maxKcal": 540
+       },
+       "status": "within"
+      },
+      {
+       "meal": "lunch",
+       "totalKcal": 700,
+       "range": {
+        "minKcal": 540,
+        "maxKcal": 720
+       },
+       "status": "within"
+      },
+      {
+       "meal": "afternoon_snack",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 90,
+        "maxKcal": 270
+       },
+       "status": null
+      },
+      {
+       "meal": "dinner",
+       "totalKcal": 830,
+       "range": {
+        "minKcal": 450,
+        "maxKcal": 630
+       },
+       "status": "above"
+      },
+      {
+       "meal": "late_snack",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 0,
+        "maxKcal": 180
+       },
+       "status": null
+      }
+     ]
+    }
+   },
+   {
+    "caso": "lia",
+    "telas": [
+     "Diario: lia"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "lia",
+     "date": "2026-12-12"
+    },
+    "result": {
+     "date": "2026-12-12",
+     "entries": [
+      {
+       "entryId": "registro-023",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Leite com achocolatado",
+       "quantity": 1,
+       "measureName": "copo",
+       "baseAmount": 250,
+       "baseUnit": "mL",
+       "values": {
+        "kcal": 190,
+        "proteinG": 8,
+        "carbsG": 28,
+        "fatG": 5
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-12T07:20:00-03:00"
+      },
+      {
+       "entryId": "registro-024",
+       "meal": "breakfast",
+       "kind": "food",
+       "name": "Pão francês com manteiga",
+       "quantity": 1,
+       "measureName": "unidade",
+       "values": {
+        "kcal": 120,
+        "proteinG": 3,
+        "carbsG": 15,
+        "fatG": 5
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-12T07:20:00-03:00"
+      },
+      {
+       "entryId": "registro-025",
+       "meal": "afternoon_snack",
+       "kind": "food",
+       "name": "Paçoca",
+       "quantity": 1,
+       "measureName": "unidade",
+       "baseAmount": 20,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 100,
+        "proteinG": 3,
+        "carbsG": 10,
+        "fatG": 5.5
+       },
+       "warnings": [
+        "Contém amendoim: atenção à alergia a amendoim de Lia."
+       ],
+       "recordedBy": "marina",
+       "recordedAt": "2026-12-12T15:30:00-03:00"
+      },
+      {
+       "entryId": "registro-026",
+       "meal": "afternoon_snack",
+       "kind": "quick",
+       "name": "Festa na escola",
+       "values": {
+        "kcal": 200,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 0
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-12T17:10:00-03:00"
+      }
+     ],
+     "totals": {
+      "kcal": 610,
+      "proteinG": 14,
+      "carbsG": 53,
+      "fatG": 15.5
+     },
+     "targets": null,
+     "remainingKcal": null,
+     "meals": [
+      {
+       "meal": "breakfast",
+       "totalKcal": 310,
+       "range": null,
+       "status": null
+      },
+      {
+       "meal": "lunch",
+       "totalKcal": 0,
+       "range": null,
+       "status": null
+      },
+      {
+       "meal": "afternoon_snack",
+       "totalKcal": 300,
+       "range": null,
+       "status": null
+      },
+      {
+       "meal": "dinner",
+       "totalKcal": 0,
+       "range": null,
+       "status": null
+      },
+      {
+       "meal": "late_snack",
+       "totalKcal": 0,
+       "range": null,
+       "status": null
+      }
+     ]
+    }
+   },
+   {
+    "caso": "quinta",
+    "telas": [
+     "Diario: copiarRefeicao (origem)"
+    ],
+    "nota": "Só o lanche da tarde, para a folha de copiar refeição.",
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "date": "2026-12-10"
+    },
+    "result": {
+     "date": "2026-12-10",
+     "entries": [
+      {
+       "entryId": "registro-027",
+       "meal": "afternoon_snack",
+       "kind": "food",
+       "name": "Pão de queijo",
+       "quantity": 1,
+       "measureName": "unidade",
+       "baseAmount": 40,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 130,
+        "proteinG": 3,
+        "carbsG": 14,
+        "fatG": 7
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-10T16:20:00-03:00"
+      },
+      {
+       "entryId": "registro-028",
+       "meal": "afternoon_snack",
+       "kind": "food",
+       "name": "Café",
+       "quantity": 1,
+       "measureName": "xícara",
+       "baseAmount": 200,
+       "baseUnit": "mL",
+       "values": {
+        "kcal": 80,
+        "proteinG": 4,
+        "carbsG": 9,
+        "fatG": 3
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-10T16:20:00-03:00"
+      }
+     ],
+     "totals": {
+      "kcal": 210,
+      "proteinG": 7,
+      "carbsG": 23,
+      "fatG": 10
+     },
+     "targets": {
+      "kcal": 2200,
+      "proteinG": 138,
+      "carbsG": 248,
+      "fatG": 73,
+      "mode": "percent",
+      "percent": {
+       "carbs": 45,
+       "protein": 25,
+       "fat": 30
+      },
+      "origin": "suggested"
+     },
+     "remainingKcal": 1990,
+     "meals": [
+      {
+       "meal": "breakfast",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 440,
+        "maxKcal": 660
+       },
+       "status": null
+      },
+      {
+       "meal": "lunch",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 660,
+        "maxKcal": 880
+       },
+       "status": null
+      },
+      {
+       "meal": "afternoon_snack",
+       "totalKcal": 210,
+       "range": {
+        "minKcal": 110,
+        "maxKcal": 330
+       },
+       "status": "within"
+      },
+      {
+       "meal": "dinner",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 550,
+        "maxKcal": 770
+       },
+       "status": null
+      },
+      {
+       "meal": "late_snack",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 0,
+        "maxKcal": 220
+       },
+       "status": null
+      }
+     ]
+    }
+   },
+   {
+    "caso": "quarta",
+    "telas": [
+     "Diario: copiarRefeicao (origem)"
+    ],
+    "nota": "Só o lanche da tarde, para a folha de copiar refeição.",
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "date": "2026-12-09"
+    },
+    "result": {
+     "date": "2026-12-09",
+     "entries": [
+      {
+       "entryId": "registro-029",
+       "meal": "afternoon_snack",
+       "kind": "food",
+       "name": "Banana",
+       "quantity": 1,
+       "measureName": "média",
+       "values": {
+        "kcal": 80,
+        "proteinG": 1,
+        "carbsG": 21,
+        "fatG": 0
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-09T15:50:00-03:00"
+      },
+      {
+       "entryId": "registro-030",
+       "meal": "afternoon_snack",
+       "kind": "food",
+       "name": "Castanhas",
+       "quantity": 1,
+       "measureName": "punhado",
+       "baseAmount": 20,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 125,
+        "proteinG": 3,
+        "carbsG": 4,
+        "fatG": 11
+       },
+       "recordedBy": "guilherme",
+       "recordedAt": "2026-12-09T15:50:00-03:00"
+      }
+     ],
+     "totals": {
+      "kcal": 205,
+      "proteinG": 4,
+      "carbsG": 25,
+      "fatG": 11
+     },
+     "targets": {
+      "kcal": 2200,
+      "proteinG": 138,
+      "carbsG": 248,
+      "fatG": 73,
+      "mode": "percent",
+      "percent": {
+       "carbs": 45,
+       "protein": 25,
+       "fat": 30
+      },
+      "origin": "suggested"
+     },
+     "remainingKcal": 1995,
+     "meals": [
+      {
+       "meal": "breakfast",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 440,
+        "maxKcal": 660
+       },
+       "status": null
+      },
+      {
+       "meal": "lunch",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 660,
+        "maxKcal": 880
+       },
+       "status": null
+      },
+      {
+       "meal": "afternoon_snack",
+       "totalKcal": 205,
+       "range": {
+        "minKcal": 110,
+        "maxKcal": 330
+       },
+       "status": "within"
+      },
+      {
+       "meal": "dinner",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 550,
+        "maxKcal": 770
+       },
+       "status": null
+      },
+      {
+       "meal": "late_snack",
+       "totalKcal": 0,
+       "range": {
+        "minKcal": 0,
+        "maxKcal": 220
+       },
+       "status": null
+      }
+     ]
+    }
+   }
+  ],
+  "ListRecentAndFavoriteItems": [
+   {
+    "caso": "guilherme",
+    "telas": [
+     "AdicionarAlimento: busca, favoritos, escolhidos, registrado, cadastrar"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "recent": [
+      {
+       "itemKind": "food",
+       "itemId": "alimento-pao-italiano",
+       "name": "Pão italiano",
+       "lastQuantity": 2,
+       "measureName": "fatias",
+       "baseAmount": 100,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 228,
+        "proteinG": 8,
+        "carbsG": 46,
+        "fatG": 1
+       },
+       "nutrients": {
+        "fiber": 2
+       },
+       "verified": true
+      },
+      {
+       "itemKind": "food",
+       "itemId": "alimento-iogurte-natural-integral",
+       "name": "Iogurte natural integral",
+       "lastQuantity": 1,
+       "measureName": "pote",
+       "baseAmount": 170,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 104,
+        "proteinG": 6,
+        "carbsG": 8,
+        "fatG": 5
+       },
+       "verified": true
+      },
+      {
+       "itemKind": "food",
+       "itemId": "alimento-requeijao",
+       "name": "Requeijão",
+       "lastQuantity": 1,
+       "measureName": "colher de sopa",
+       "baseAmount": 15,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 64,
+        "proteinG": 1.5,
+        "carbsG": 1,
+        "fatG": 5
+       },
+       "verified": true
+      },
+      {
+       "itemKind": "recipe",
+       "itemId": "receita-frango-ao-curry-com-arroz",
+       "name": "Frango ao curry com arroz",
+       "lastQuantity": 1,
+       "measureName": "porção",
+       "values": {
+        "kcal": 620,
+        "proteinG": 43,
+        "carbsG": 65,
+        "fatG": 19
+       }
+      },
+      {
+       "itemKind": "food",
+       "itemId": "alimento-banana",
+       "name": "Banana",
+       "lastQuantity": 1,
+       "measureName": "média",
+       "values": {
+        "kcal": 80,
+        "proteinG": 1,
+        "carbsG": 21,
+        "fatG": 0
+       },
+       "nutrients": {
+        "fiber": 2
+       },
+       "verified": true
+      }
+     ],
+     "favorites": [
+      {
+       "itemKind": "food",
+       "itemId": "alimento-pao-italiano",
+       "name": "Pão italiano",
+       "lastQuantity": 2,
+       "measureName": "fatias",
+       "baseAmount": 100,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 228,
+        "proteinG": 8,
+        "carbsG": 46,
+        "fatG": 1
+       },
+       "nutrients": {
+        "fiber": 2
+       },
+       "verified": true
+      },
+      {
+       "itemKind": "food",
+       "itemId": "alimento-iogurte-natural-integral",
+       "name": "Iogurte natural integral",
+       "lastQuantity": 1,
+       "measureName": "pote",
+       "baseAmount": 170,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 104,
+        "proteinG": 6,
+        "carbsG": 8,
+        "fatG": 5
+       },
+       "verified": true
+      },
+      {
+       "itemKind": "food",
+       "itemId": "alimento-granola",
+       "name": "Granola",
+       "lastQuantity": 3,
+       "measureName": "colheres de sopa",
+       "baseAmount": 30,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 130,
+        "proteinG": 3,
+        "carbsG": 20,
+        "fatG": 4
+       },
+       "nutrients": {
+        "fiber": 2
+       },
+       "verified": false
+      }
+     ]
+    }
+   }
+  ],
+  "SearchFoods": [
+   {
+    "caso": "iogurte",
+    "telas": [
+     "AdicionarAlimento: resultados"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "text": "iogurte"
+    },
+    "result": {
+     "items": [
+      {
+       "foodId": "alimento-iogurte-de-morango-da-lia",
+       "source": "family",
+       "name": "Iogurte de morango da Lia",
+       "verified": false,
+       "defaultMeasure": "copo",
+       "defaultQuantity": 1,
+       "perDefault": {
+        "kcal": 135,
+        "proteinG": 4,
+        "carbsG": 21,
+        "fatG": 3
+       },
+       "baseAmount": 150,
+       "baseUnit": "g"
+      },
+      {
+       "foodId": "alimento-iogurte-natural-integral",
+       "source": "base",
+       "name": "Iogurte natural integral",
+       "verified": true,
+       "defaultMeasure": "pote",
+       "defaultQuantity": 1,
+       "perDefault": {
+        "kcal": 104,
+        "proteinG": 6,
+        "carbsG": 8,
+        "fatG": 5
+       },
+       "baseAmount": 170,
+       "baseUnit": "g"
+      },
+      {
+       "foodId": "alimento-iogurte-grego-natural",
+       "source": "base",
+       "name": "Iogurte grego natural",
+       "verified": true,
+       "defaultMeasure": "pote",
+       "defaultQuantity": 1,
+       "perDefault": {
+        "kcal": 97,
+        "proteinG": 9,
+        "carbsG": 4,
+        "fatG": 5
+       },
+       "baseAmount": 100,
+       "baseUnit": "g"
+      },
+      {
+       "foodId": "alimento-iogurte-desnatado",
+       "source": "base",
+       "name": "Iogurte desnatado",
+       "verified": true,
+       "defaultMeasure": "pote",
+       "defaultQuantity": 1,
+       "perDefault": {
+        "kcal": 70,
+        "proteinG": 7,
+        "carbsG": 10,
+        "fatG": 0
+       },
+       "baseAmount": 170,
+       "baseUnit": "g"
+      }
+     ],
+     "nextCursor": null
+    }
+   },
+   {
+    "caso": "lista",
+    "telas": [
+     "Alimentos: lista"
+    ],
+    "nota": "A lista da seção Alimentos sem texto de busca usa os mesmos itens; a busca exige ao menos 2 caracteres (RN-ALI-ALIMENTO-007).",
+    "params": {
+     "familyId": "familia-guilherme",
+     "text": "ar"
+    },
+    "result": {
+     "items": [
+      {
+       "foodId": "alimento-pao-de-queijo-da-vo",
+       "source": "family",
+       "name": "Pão de queijo da vó",
+       "verified": false,
+       "defaultMeasure": "unidade",
+       "defaultQuantity": 1,
+       "perDefault": {
+        "kcal": 120,
+        "proteinG": 3,
+        "carbsG": 14,
+        "fatG": 6
+       },
+       "baseAmount": 40,
+       "baseUnit": "g"
+      },
+      {
+       "foodId": "alimento-iogurte-de-morango-da-lia",
+       "source": "family",
+       "name": "Iogurte de morango da Lia",
+       "verified": false,
+       "defaultMeasure": "copo",
+       "defaultQuantity": 1,
+       "perDefault": {
+        "kcal": 135,
+        "proteinG": 4,
+        "carbsG": 21,
+        "fatG": 3
+       },
+       "baseAmount": 150,
+       "baseUnit": "g"
+      },
+      {
+       "foodId": "alimento-granola-caseira",
+       "source": "family",
+       "name": "Granola caseira",
+       "verified": false,
+       "defaultMeasure": "colheres de sopa",
+       "defaultQuantity": 3,
+       "perDefault": {
+        "kcal": 130,
+        "proteinG": 3,
+        "carbsG": 20,
+        "fatG": 4
+       },
+       "baseAmount": 30,
+       "baseUnit": "g",
+       "nutrients": {
+        "fiber": 2
+       }
+      },
+      {
+       "foodId": "alimento-arroz-branco-cozido",
+       "source": "base",
+       "name": "Arroz branco cozido",
+       "verified": true,
+       "defaultMeasure": "escumadeira",
+       "defaultQuantity": 1,
+       "perDefault": {
+        "kcal": 115,
+        "proteinG": 2,
+        "carbsG": 25,
+        "fatG": 0
+       },
+       "baseAmount": 90,
+       "baseUnit": "g"
+      },
+      {
+       "foodId": "alimento-feijao-carioca-cozido",
+       "source": "base",
+       "name": "Feijão carioca cozido",
+       "verified": true,
+       "defaultMeasure": "concha",
+       "defaultQuantity": 1,
+       "perDefault": {
+        "kcal": 65,
+        "proteinG": 4,
+        "carbsG": 12,
+        "fatG": 0
+       },
+       "baseAmount": 86,
+       "baseUnit": "g",
+       "nutrients": {
+        "fiber": 7
+       }
+      },
+      {
+       "foodId": "alimento-peito-de-frango-grelhado",
+       "source": "base",
+       "name": "Peito de frango grelhado",
+       "verified": true,
+       "defaultMeasure": "filé",
+       "defaultQuantity": 1,
+       "perDefault": {
+        "kcal": 165,
+        "proteinG": 31,
+        "carbsG": 0,
+        "fatG": 4
+       },
+       "baseAmount": 100,
+       "baseUnit": "g"
+      }
+     ],
+     "nextCursor": null
+    }
+   },
+   {
+    "caso": "semResultado",
+    "telas": [
+     "AdicionarAlimento: semResultado"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "text": "bolo de fubá da tia"
+    },
+    "result": {
+     "items": [],
+     "nextCursor": null
+    }
+   },
+   {
+    "caso": "vazioFamilia",
+    "telas": [
+     "Alimentos: vazioFamilia"
+    ],
+    "nota": "Família sem alimento próprio: só itens do catálogo base.",
+    "params": {
+     "familyId": "familia-guilherme",
+     "text": "arroz"
+    },
+    "result": {
+     "items": [
+      {
+       "foodId": "alimento-arroz-branco-cozido",
+       "source": "base",
+       "name": "Arroz branco cozido",
+       "verified": true,
+       "defaultMeasure": "escumadeira",
+       "defaultQuantity": 1,
+       "perDefault": {
+        "kcal": 115,
+        "proteinG": 2,
+        "carbsG": 25,
+        "fatG": 0
+       },
+       "baseAmount": 90,
+       "baseUnit": "g"
+      }
+     ],
+     "nextCursor": null
+    }
+   }
+  ],
+  "GetFood": [
+   {
+    "caso": "iogurte",
+    "telas": [
+     "AdicionarAlimento: detalhe, aviso"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "foodId": "alimento-iogurte-natural-integral"
+    },
+    "result": {
+     "foodId": "alimento-iogurte-natural-integral",
+     "source": "base",
+     "name": "Iogurte natural integral",
+     "brand": null,
+     "state": "solid",
+     "category": "dairy",
+     "per100": {
+      "kcal": 61,
+      "proteinG": 3.5,
+      "carbsG": 4.7,
+      "fatG": 2.9
+     },
+     "nutrientsPer100": {
+      "fiber": 0,
+      "sugars": 4.7,
+      "saturated-fat": 1.88,
+      "unsaturated-fat": 0.82,
+      "cholesterol": 12.94,
+      "sodium": 50,
+      "potassium": 152.94
+     },
+     "measures": [
+      {
+       "kind": "serving",
+       "baseAmount": 170,
+       "measureId": "medida-pote",
+       "name": "pote"
+      },
+      {
+       "kind": "custom",
+       "baseAmount": 15,
+       "measureId": "medida-colher-de-sopa",
+       "name": "colher de sopa"
+      },
+      {
+       "kind": "custom",
+       "baseAmount": 240,
+       "measureId": "medida-xicara",
+       "name": "xícara"
+      }
+     ],
+     "split": {
+      "carbs": 31,
+      "protein": 23,
+      "fat": 46
+     },
+     "allergens": [
+      "milk"
+     ],
+     "verified": true,
+     "barcode": null
+    }
+   },
+   {
+    "caso": "sucoDeLaranja",
+    "telas": [
+     "AdicionarAlimento: liquido"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "foodId": "alimento-suco-de-laranja"
+    },
+    "result": {
+     "foodId": "alimento-suco-de-laranja",
+     "source": "base",
+     "name": "Suco de laranja",
+     "brand": null,
+     "state": "liquid",
+     "category": "beverages",
+     "per100": {
+      "kcal": 45,
+      "proteinG": 0.7,
+      "carbsG": 10.4,
+      "fatG": 0.2
+     },
+     "nutrientsPer100": {
+      "sugars": 8.4,
+      "potassium": 200
+     },
+     "measures": [
+      {
+       "kind": "serving",
+       "baseAmount": 250,
+       "measureId": "medida-copo",
+       "name": "copo"
+      },
+      {
+       "kind": "custom",
+       "baseAmount": 240,
+       "measureId": "medida-xicara",
+       "name": "xícara"
+      }
+     ],
+     "split": {
+      "carbs": 91,
+      "protein": 6,
+      "fat": 3
+     },
+     "allergens": [],
+     "verified": false,
+     "barcode": null
+    }
+   },
+   {
+    "caso": "arrozBase",
+    "telas": [
+     "Alimentos: detalheBase, adicionado"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "foodId": "alimento-arroz-branco-cozido"
+    },
+    "result": {
+     "foodId": "alimento-arroz-branco-cozido",
+     "source": "base",
+     "name": "Arroz branco cozido",
+     "brand": null,
+     "state": "solid",
+     "category": "grains-and-cereals",
+     "per100": {
+      "kcal": 128,
+      "proteinG": 2.5,
+      "carbsG": 28,
+      "fatG": 0.2
+     },
+     "nutrientsPer100": {
+      "fiber": 1.6,
+      "sodium": 1
+     },
+     "measures": [
+      {
+       "kind": "serving",
+       "baseAmount": 90,
+       "measureId": "medida-escumadeira",
+       "name": "escumadeira"
+      },
+      {
+       "kind": "custom",
+       "baseAmount": 25,
+       "measureId": "medida-colher-de-sopa",
+       "name": "colher de sopa"
+      }
+     ],
+     "split": {
+      "carbs": 89,
+      "protein": 8,
+      "fat": 3
+     },
+     "allergens": [],
+     "verified": true,
+     "barcode": null
+    }
+   },
+   {
+    "caso": "paoDeQueijoDaVo",
+    "telas": [
+     "Alimentos: detalheFamilia, acoes, medidas, alergenos, excluir"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "foodId": "alimento-pao-de-queijo-da-vo"
+    },
+    "result": {
+     "foodId": "alimento-pao-de-queijo-da-vo",
+     "source": "family",
+     "name": "Pão de queijo da vó",
+     "brand": null,
+     "state": "solid",
+     "category": "bread-and-bakery",
+     "per100": {
+      "kcal": 300,
+      "proteinG": 7.5,
+      "carbsG": 35,
+      "fatG": 15
+     },
+     "measures": [
+      {
+       "kind": "unit",
+       "baseAmount": 40,
+       "measureId": "medida-unidade",
+       "name": "unidade"
+      },
+      {
+       "kind": "small",
+       "baseAmount": 20,
+       "measureId": "medida-unidade-pequena",
+       "name": "unidade pequena"
+      }
+     ],
+     "split": {
+      "carbs": 47,
+      "protein": 10,
+      "fat": 43
+     },
+     "allergens": [
+      "milk",
+      "egg"
+     ],
+     "notForDiets": [
+      "vegan"
+     ],
+     "verified": false,
+     "barcode": null,
+     "createdBy": "marina",
+     "createdAt": "2026-11-03T19:20:00-03:00"
+    }
+   }
+  ],
+  "LookupFoodByBarcode": [
+   {
+    "caso": "naoEncontrado",
+    "telas": [
+     "AdicionarAlimento: naoEncontrado"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "barcode": "7891000100103"
+    },
+    "result": {
+     "foodId": null,
+     "canCreate": true
+    }
+   },
+   {
+    "caso": "encontrado",
+    "telas": [
+     "AdicionarAlimento: leitor, digitarCodigo (depois de ler, abre o detalhe)"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "barcode": "7891234567895"
+    },
+    "result": {
+     "foodId": "alimento-iogurte-natural-integral",
+     "canCreate": false
+    }
+   }
+  ],
+  "SearchRecipes": [
+   {
+    "caso": "lista",
+    "telas": [
+     "Receitas: lista, excluida"
+    ],
+    "params": {
+     "familyId": "familia-guilherme"
+    },
+    "result": {
+     "items": [
+      {
+       "recipeId": "receita-frango-ao-curry-com-arroz",
+       "name": "Frango ao curry com arroz",
+       "perServing": {
+        "kcal": 620,
+        "proteinG": 43,
+        "carbsG": 65,
+        "fatG": 19
+       },
+       "servings": 4,
+       "prepMinutes": 40,
+       "allergens": [
+        "milk"
+       ]
+      },
+      {
+       "recipeId": "receita-omelete-de-legumes",
+       "name": "Omelete de legumes",
+       "perServing": {
+        "kcal": 410,
+        "proteinG": 26,
+        "carbsG": 12,
+        "fatG": 28
+       },
+       "servings": 2,
+       "prepMinutes": 15,
+       "allergens": [
+        "egg"
+       ]
+      },
+      {
+       "recipeId": "receita-feijoada",
+       "name": "Feijoada",
+       "perServing": {
+        "kcal": 810,
+        "proteinG": 48,
+        "carbsG": 62,
+        "fatG": 40
+       },
+       "servings": 8,
+       "prepMinutes": 180
+      },
+      {
+       "recipeId": "receita-salada-de-grao-de-bico",
+       "name": "Salada de grão-de-bico",
+       "perServing": {
+        "kcal": 350,
+        "proteinG": 15,
+        "carbsG": 42,
+        "fatG": 13
+       },
+       "servings": 3,
+       "prepMinutes": 20
+      }
+     ],
+     "nextCursor": null
+    }
+   },
+   {
+    "caso": "vazio",
+    "telas": [
+     "Receitas: vazio"
+    ],
+    "nota": "Família sem receitas.",
+    "params": {
+     "familyId": "familia-guilherme"
+    },
+    "result": {
+     "items": [],
+     "nextCursor": null
+    }
+   }
+  ],
+  "GetRecipe": [
+   {
+    "caso": "frangoAoCurry",
+    "telas": [
+     "Receitas: detalhe, acoes, editar, excluir",
+     "AdicionarAlimento: receita",
+     "Cardapio: refeicao"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "recipeId": "receita-frango-ao-curry-com-arroz"
+    },
+    "result": {
+     "recipeId": "receita-frango-ao-curry-com-arroz",
+     "name": "Frango ao curry com arroz",
+     "servings": 4,
+     "prepMinutes": 40,
+     "meals": [
+      "lunch",
+      "dinner"
+     ],
+     "ingredients": [
+      {
+       "foodId": "alimento-peito-de-frango",
+       "name": "Peito de frango",
+       "quantity": 500,
+       "baseAmount": 500,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 825,
+        "proteinG": 155,
+        "carbsG": 0,
+        "fatG": 18
+       }
+      },
+      {
+       "foodId": "alimento-arroz-branco-cru",
+       "name": "Arroz branco cru",
+       "quantity": 1,
+       "measureName": "xícara",
+       "baseAmount": 185,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 670,
+        "proteinG": 13,
+        "carbsG": 148,
+        "fatG": 1
+       }
+      },
+      {
+       "foodId": "alimento-leite-de-coco",
+       "name": "Leite de coco",
+       "quantity": 200,
+       "baseAmount": 200,
+       "baseUnit": "mL",
+       "values": {
+        "kcal": 380,
+        "proteinG": 4,
+        "carbsG": 6,
+        "fatG": 38
+       }
+      },
+      {
+       "foodId": "alimento-creme-de-leite",
+       "name": "Creme de leite",
+       "quantity": 1,
+       "measureName": "caixinha",
+       "baseAmount": 200,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 400,
+        "proteinG": 5,
+        "carbsG": 9,
+        "fatG": 40
+       }
+      },
+      {
+       "foodId": "alimento-cebola",
+       "name": "Cebola",
+       "quantity": 1,
+       "measureName": "grande",
+       "baseAmount": 175,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 70,
+        "proteinG": 2,
+        "carbsG": 16,
+        "fatG": 0.2
+       }
+      },
+      {
+       "foodId": "alimento-curry-em-po",
+       "name": "Curry em pó",
+       "quantity": 1,
+       "measureName": "colher de sopa",
+       "baseAmount": 6,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 20,
+        "proteinG": 0.8,
+        "carbsG": 3.5,
+        "fatG": 0.8
+       }
+      },
+      {
+       "foodId": "alimento-azeite",
+       "name": "Azeite",
+       "quantity": 1,
+       "measureName": "colher de sopa",
+       "baseAmount": 13,
+       "baseUnit": "g",
+       "values": {
+        "kcal": 115,
+        "proteinG": 0,
+        "carbsG": 0,
+        "fatG": 13
+       }
+      }
+     ],
+     "perServing": {
+      "kcal": 620,
+      "proteinG": 43,
+      "carbsG": 65,
+      "fatG": 19
+     },
+     "nutrientsPerServing": {
+      "fiber": 2.1,
+      "saturated-fat": 11,
+      "sodium": 310
+     },
+     "partialNutrients": [
+      "fiber",
+      "saturated-fat",
+      "sodium"
+     ],
+     "allergens": [
+      "milk"
+     ],
+     "notForDiets": [
+      "vegetarian",
+      "vegan",
+      "pescatarian"
+     ],
+     "createdBy": "marina",
+     "instructions": "1. Doure a cebola no azeite. 2. Junte o frango em cubos e o curry. 3. Acrescente o leite de coco e cozinhe 15 min. 4. Sirva com o arroz."
+    }
+   }
+  ],
+  "GetWeeklyMenu": [
+   {
+    "caso": "semana",
+    "telas": [
+     "Cardapio: semana, hoje, refeicao, duplicarRefeicao",
+     "Diario: plano do dia"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "weekStart": "2026-12-07"
+    },
+    "result": {
+     "menu": {
+      "menuId": "cardapio-2026-12-07",
+      "weekStart": "2026-12-07",
+      "status": "approved",
+      "meals": [
+       {
+        "date": "2026-12-07",
+        "meal": "breakfast",
+        "recipeId": "receita-tapioca-com-queijo",
+        "recipeName": "Tapioca com queijo",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 290,
+         "proteinG": 11,
+         "carbsG": 38,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-07",
+        "meal": "lunch",
+        "recipeId": "receita-macarrao-ao-sugo",
+        "recipeName": "Macarrão ao sugo",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 540,
+         "proteinG": 18,
+         "carbsG": 82,
+         "fatG": 14
+        }
+       },
+       {
+        "date": "2026-12-07",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-iogurte-com-granola",
+        "recipeName": "Iogurte com granola",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 234,
+         "proteinG": 9,
+         "carbsG": 28,
+         "fatG": 9
+        }
+       },
+       {
+        "date": "2026-12-07",
+        "meal": "dinner",
+        "recipeId": "receita-sopa-de-legumes",
+        "recipeName": "Sopa de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 320,
+         "proteinG": 14,
+         "carbsG": 40,
+         "fatG": 11
+        }
+       },
+       {
+        "date": "2026-12-08",
+        "meal": "breakfast",
+        "recipeId": "receita-iogurte-com-frutas",
+        "recipeName": "Iogurte com frutas",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 220,
+         "proteinG": 9,
+         "carbsG": 30,
+         "fatG": 7
+        }
+       },
+       {
+        "date": "2026-12-08",
+        "meal": "lunch",
+        "recipeId": "receita-frango-ao-curry-com-arroz",
+        "recipeName": "Frango ao curry com arroz",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 43,
+         "carbsG": 65,
+         "fatG": 19
+        }
+       },
+       {
+        "date": "2026-12-08",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-sanduiche-natural",
+        "recipeName": "Sanduíche natural",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 280,
+         "proteinG": 14,
+         "carbsG": 32,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-08",
+        "meal": "dinner",
+        "recipeId": "receita-salada-de-grao-de-bico",
+        "recipeName": "Salada de grão-de-bico",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 350,
+         "proteinG": 15,
+         "carbsG": 42,
+         "fatG": 13
+        }
+       },
+       {
+        "date": "2026-12-09",
+        "meal": "breakfast",
+        "recipeId": "receita-pao-integral-com-ovos-mexidos",
+        "recipeName": "Pão integral com ovos mexidos",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 24,
+         "carbsG": 36,
+         "fatG": 18
+        }
+       },
+       {
+        "date": "2026-12-09",
+        "meal": "lunch",
+        "recipeId": "receita-arroz-com-frango-grelhado",
+        "recipeName": "Arroz com frango grelhado",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 45,
+         "carbsG": 70,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-09",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-mamao-com-aveia",
+        "recipeName": "Mamão com aveia",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 210,
+         "proteinG": 6,
+         "carbsG": 38,
+         "fatG": 4
+        }
+       },
+       {
+        "date": "2026-12-09",
+        "meal": "dinner",
+        "recipeId": "receita-wrap-de-frango",
+        "recipeName": "Wrap de frango",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 430,
+         "proteinG": 30,
+         "carbsG": 40,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-10",
+        "meal": "breakfast",
+        "recipeId": "receita-iogurte-com-frutas",
+        "recipeName": "Iogurte com frutas",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 220,
+         "proteinG": 9,
+         "carbsG": 30,
+         "fatG": 7
+        }
+       },
+       {
+        "date": "2026-12-10",
+        "meal": "lunch",
+        "recipeId": "receita-peixe-assado-com-legumes",
+        "recipeName": "Peixe assado com legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 480,
+         "proteinG": 42,
+         "carbsG": 30,
+         "fatG": 20
+        }
+       },
+       {
+        "date": "2026-12-10",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-sanduiche-natural",
+        "recipeName": "Sanduíche natural",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 280,
+         "proteinG": 14,
+         "carbsG": 32,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-10",
+        "meal": "dinner",
+        "recipeId": "receita-sopa-de-legumes",
+        "recipeName": "Sopa de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 320,
+         "proteinG": 14,
+         "carbsG": 40,
+         "fatG": 11
+        }
+       },
+       {
+        "date": "2026-12-11",
+        "meal": "breakfast",
+        "recipeId": "receita-tapioca-com-queijo",
+        "recipeName": "Tapioca com queijo",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 290,
+         "proteinG": 11,
+         "carbsG": 38,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-11",
+        "meal": "lunch",
+        "recipeId": "receita-feijoada",
+        "recipeName": "Feijoada",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 810,
+         "proteinG": 48,
+         "carbsG": 62,
+         "fatG": 40
+        }
+       },
+       {
+        "date": "2026-12-11",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-vitamina-de-banana",
+        "recipeName": "Vitamina de banana",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 240,
+         "proteinG": 9,
+         "carbsG": 40,
+         "fatG": 5
+        }
+       },
+       {
+        "date": "2026-12-11",
+        "meal": "dinner",
+        "recipeId": "receita-salada-de-grao-de-bico",
+        "recipeName": "Salada de grão-de-bico",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 350,
+         "proteinG": 15,
+         "carbsG": 42,
+         "fatG": 13
+        }
+       },
+       {
+        "date": "2026-12-12",
+        "meal": "breakfast",
+        "recipeId": "receita-pao-com-ovos-mexidos",
+        "recipeName": "Pão com ovos mexidos",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 2
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 380,
+         "proteinG": 20,
+         "carbsG": 38,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-12",
+        "meal": "lunch",
+        "recipeId": "receita-frango-ao-curry-com-arroz",
+        "recipeName": "Frango ao curry com arroz",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 43,
+         "carbsG": 65,
+         "fatG": 19
+        }
+       },
+       {
+        "date": "2026-12-12",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-iogurte-com-granola",
+        "recipeName": "Iogurte com granola",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1.75
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 234,
+         "proteinG": 9,
+         "carbsG": 28,
+         "fatG": 9
+        }
+       },
+       {
+        "date": "2026-12-12",
+        "meal": "dinner",
+        "recipeId": "receita-omelete-de-legumes",
+        "recipeName": "Omelete de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 26,
+         "carbsG": 12,
+         "fatG": 28
+        }
+       },
+       {
+        "date": "2026-12-13",
+        "meal": "breakfast",
+        "recipeId": "receita-pao-integral-com-ovos-mexidos",
+        "recipeName": "Pão integral com ovos mexidos",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 24,
+         "carbsG": 36,
+         "fatG": 18
+        }
+       },
+       {
+        "date": "2026-12-13",
+        "meal": "lunch",
+        "recipeId": "receita-arroz-com-frango-grelhado",
+        "recipeName": "Arroz com frango grelhado",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 45,
+         "carbsG": 70,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-13",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-mamao-com-aveia",
+        "recipeName": "Mamão com aveia",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 210,
+         "proteinG": 6,
+         "carbsG": 38,
+         "fatG": 4
+        }
+       },
+       {
+        "date": "2026-12-13",
+        "meal": "dinner",
+        "recipeId": "receita-omelete-de-legumes",
+        "recipeName": "Omelete de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 26,
+         "carbsG": 12,
+         "fatG": 28
+        }
+       }
+      ],
+      "coverage": [
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-07",
+        "percent": {
+         "kcal": 94
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-07",
+        "percent": {
+         "kcal": 77
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-08",
+        "percent": {
+         "kcal": 86
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-08",
+        "percent": {
+         "kcal": 82
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-09",
+        "percent": {
+         "kcal": 114
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-09",
+        "percent": {
+         "kcal": 93
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-10",
+        "percent": {
+         "kcal": 89
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-10",
+        "percent": {
+         "kcal": 72
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-11",
+        "percent": {
+         "kcal": 97
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-11",
+        "percent": {
+         "kcal": 94
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-12",
+        "percent": {
+         "kcal": 97
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-12",
+        "percent": {
+         "kcal": 101
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-13",
+        "percent": {
+         "kcal": 98
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-13",
+        "percent": {
+         "kcal": 92
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "caso": "vazio",
+    "telas": [
+     "Cardapio: vazio, gerar, gerando, duplicarSemana"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "weekStart": "2026-12-14"
+    },
+    "result": {
+     "menu": null
+    }
+   },
+   {
+    "caso": "rascunho",
+    "telas": [
+     "Cardapio: rascunho, aprovar, aprovado"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "weekStart": "2026-12-14"
+    },
+    "result": {
+     "menu": {
+      "menuId": "cardapio-2026-12-14",
+      "weekStart": "2026-12-14",
+      "status": "draft",
+      "meals": [
+       {
+        "date": "2026-12-14",
+        "meal": "breakfast",
+        "recipeId": "receita-tapioca-com-queijo",
+        "recipeName": "Tapioca com queijo",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 290,
+         "proteinG": 11,
+         "carbsG": 38,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-14",
+        "meal": "lunch",
+        "recipeId": "receita-macarrao-ao-sugo",
+        "recipeName": "Macarrão ao sugo",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 540,
+         "proteinG": 18,
+         "carbsG": 82,
+         "fatG": 14
+        }
+       },
+       {
+        "date": "2026-12-14",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-iogurte-com-granola",
+        "recipeName": "Iogurte com granola",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 234,
+         "proteinG": 9,
+         "carbsG": 28,
+         "fatG": 9
+        }
+       },
+       {
+        "date": "2026-12-14",
+        "meal": "dinner",
+        "recipeId": "receita-sopa-de-legumes",
+        "recipeName": "Sopa de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 320,
+         "proteinG": 14,
+         "carbsG": 40,
+         "fatG": 11
+        }
+       },
+       {
+        "date": "2026-12-15",
+        "meal": "breakfast",
+        "recipeId": "receita-iogurte-com-frutas",
+        "recipeName": "Iogurte com frutas",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 220,
+         "proteinG": 9,
+         "carbsG": 30,
+         "fatG": 7
+        }
+       },
+       {
+        "date": "2026-12-15",
+        "meal": "lunch",
+        "recipeId": "receita-frango-ao-curry-com-arroz",
+        "recipeName": "Frango ao curry com arroz",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 43,
+         "carbsG": 65,
+         "fatG": 19
+        }
+       },
+       {
+        "date": "2026-12-15",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-sanduiche-natural",
+        "recipeName": "Sanduíche natural",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 280,
+         "proteinG": 14,
+         "carbsG": 32,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-15",
+        "meal": "dinner",
+        "recipeId": "receita-salada-de-grao-de-bico",
+        "recipeName": "Salada de grão-de-bico",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 350,
+         "proteinG": 15,
+         "carbsG": 42,
+         "fatG": 13
+        }
+       },
+       {
+        "date": "2026-12-16",
+        "meal": "breakfast",
+        "recipeId": "receita-pao-integral-com-ovos-mexidos",
+        "recipeName": "Pão integral com ovos mexidos",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 24,
+         "carbsG": 36,
+         "fatG": 18
+        }
+       },
+       {
+        "date": "2026-12-16",
+        "meal": "lunch",
+        "recipeId": "receita-arroz-com-frango-grelhado",
+        "recipeName": "Arroz com frango grelhado",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 45,
+         "carbsG": 70,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-16",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-mamao-com-aveia",
+        "recipeName": "Mamão com aveia",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 210,
+         "proteinG": 6,
+         "carbsG": 38,
+         "fatG": 4
+        }
+       },
+       {
+        "date": "2026-12-16",
+        "meal": "dinner",
+        "recipeId": "receita-wrap-de-frango",
+        "recipeName": "Wrap de frango",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 430,
+         "proteinG": 30,
+         "carbsG": 40,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-17",
+        "meal": "breakfast",
+        "recipeId": "receita-iogurte-com-frutas",
+        "recipeName": "Iogurte com frutas",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 220,
+         "proteinG": 9,
+         "carbsG": 30,
+         "fatG": 7
+        }
+       },
+       {
+        "date": "2026-12-17",
+        "meal": "lunch",
+        "recipeId": "receita-peixe-assado-com-legumes",
+        "recipeName": "Peixe assado com legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 480,
+         "proteinG": 42,
+         "carbsG": 30,
+         "fatG": 20
+        }
+       },
+       {
+        "date": "2026-12-17",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-sanduiche-natural",
+        "recipeName": "Sanduíche natural",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 280,
+         "proteinG": 14,
+         "carbsG": 32,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-17",
+        "meal": "dinner",
+        "recipeId": "receita-sopa-de-legumes",
+        "recipeName": "Sopa de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 320,
+         "proteinG": 14,
+         "carbsG": 40,
+         "fatG": 11
+        }
+       },
+       {
+        "date": "2026-12-18",
+        "meal": "breakfast",
+        "recipeId": "receita-tapioca-com-queijo",
+        "recipeName": "Tapioca com queijo",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 290,
+         "proteinG": 11,
+         "carbsG": 38,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-18",
+        "meal": "lunch",
+        "recipeId": "receita-feijoada",
+        "recipeName": "Feijoada",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 810,
+         "proteinG": 48,
+         "carbsG": 62,
+         "fatG": 40
+        }
+       },
+       {
+        "date": "2026-12-18",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-vitamina-de-banana",
+        "recipeName": "Vitamina de banana",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 240,
+         "proteinG": 9,
+         "carbsG": 40,
+         "fatG": 5
+        }
+       },
+       {
+        "date": "2026-12-18",
+        "meal": "dinner",
+        "recipeId": "receita-salada-de-grao-de-bico",
+        "recipeName": "Salada de grão-de-bico",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 350,
+         "proteinG": 15,
+         "carbsG": 42,
+         "fatG": 13
+        }
+       },
+       {
+        "date": "2026-12-19",
+        "meal": "breakfast",
+        "recipeId": "receita-pao-com-ovos-mexidos",
+        "recipeName": "Pão com ovos mexidos",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 380,
+         "proteinG": 20,
+         "carbsG": 38,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-19",
+        "meal": "lunch",
+        "recipeId": "receita-frango-ao-curry-com-arroz",
+        "recipeName": "Frango ao curry com arroz",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 43,
+         "carbsG": 65,
+         "fatG": 19
+        }
+       },
+       {
+        "date": "2026-12-19",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-iogurte-com-granola",
+        "recipeName": "Iogurte com granola",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 234,
+         "proteinG": 9,
+         "carbsG": 28,
+         "fatG": 9
+        }
+       },
+       {
+        "date": "2026-12-19",
+        "meal": "dinner",
+        "recipeId": "receita-omelete-de-legumes",
+        "recipeName": "Omelete de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 26,
+         "carbsG": 12,
+         "fatG": 28
+        }
+       },
+       {
+        "date": "2026-12-20",
+        "meal": "breakfast",
+        "recipeId": "receita-pao-integral-com-ovos-mexidos",
+        "recipeName": "Pão integral com ovos mexidos",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 24,
+         "carbsG": 36,
+         "fatG": 18
+        }
+       },
+       {
+        "date": "2026-12-20",
+        "meal": "lunch",
+        "recipeId": "receita-arroz-com-frango-grelhado",
+        "recipeName": "Arroz com frango grelhado",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 45,
+         "carbsG": 70,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-20",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-mamao-com-aveia",
+        "recipeName": "Mamão com aveia",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 210,
+         "proteinG": 6,
+         "carbsG": 38,
+         "fatG": 4
+        }
+       },
+       {
+        "date": "2026-12-20",
+        "meal": "dinner",
+        "recipeId": "receita-omelete-de-legumes",
+        "recipeName": "Omelete de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 26,
+         "carbsG": 12,
+         "fatG": 28
+        }
+       }
+      ],
+      "coverage": [
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-14",
+        "percent": {
+         "kcal": 94
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-14",
+        "percent": {
+         "kcal": 77
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-15",
+        "percent": {
+         "kcal": 100
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-15",
+        "percent": {
+         "kcal": 82
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-16",
+        "percent": {
+         "kcal": 114
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-16",
+        "percent": {
+         "kcal": 93
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-17",
+        "percent": {
+         "kcal": 89
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-17",
+        "percent": {
+         "kcal": 72
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-18",
+        "percent": {
+         "kcal": 115
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-18",
+        "percent": {
+         "kcal": 94
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-19",
+        "percent": {
+         "kcal": 112
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-19",
+        "percent": {
+         "kcal": 91
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-20",
+        "percent": {
+         "kcal": 112
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-20",
+        "percent": {
+         "kcal": 92
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "caso": "avisos",
+    "telas": [
+     "Cardapio: avisos"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "weekStart": "2026-12-14"
+    },
+    "result": {
+     "menu": {
+      "menuId": "cardapio-2026-12-14",
+      "weekStart": "2026-12-14",
+      "status": "draft",
+      "meals": [
+       {
+        "date": "2026-12-14",
+        "meal": "breakfast",
+        "recipeId": "receita-tapioca-com-queijo",
+        "recipeName": "Tapioca com queijo",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 290,
+         "proteinG": 11,
+         "carbsG": 38,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-14",
+        "meal": "lunch",
+        "recipeId": "receita-macarrao-ao-sugo",
+        "recipeName": "Macarrão ao sugo",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 540,
+         "proteinG": 18,
+         "carbsG": 82,
+         "fatG": 14
+        }
+       },
+       {
+        "date": "2026-12-14",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-iogurte-com-granola",
+        "recipeName": "Iogurte com granola",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 234,
+         "proteinG": 9,
+         "carbsG": 28,
+         "fatG": 9
+        }
+       },
+       {
+        "date": "2026-12-14",
+        "meal": "dinner",
+        "recipeId": "receita-sopa-de-legumes",
+        "recipeName": "Sopa de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 320,
+         "proteinG": 14,
+         "carbsG": 40,
+         "fatG": 11
+        }
+       },
+       {
+        "date": "2026-12-15",
+        "meal": "breakfast",
+        "recipeId": "receita-iogurte-com-frutas",
+        "recipeName": "Iogurte com frutas",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 220,
+         "proteinG": 9,
+         "carbsG": 30,
+         "fatG": 7
+        }
+       },
+       {
+        "date": "2026-12-15",
+        "meal": "lunch",
+        "recipeId": "receita-frango-ao-curry-com-arroz",
+        "recipeName": "Frango ao curry com arroz",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 43,
+         "carbsG": 65,
+         "fatG": 19
+        }
+       },
+       {
+        "date": "2026-12-15",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-sanduiche-natural",
+        "recipeName": "Sanduíche natural",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 280,
+         "proteinG": 14,
+         "carbsG": 32,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-15",
+        "meal": "dinner",
+        "recipeId": "receita-salada-de-grao-de-bico",
+        "recipeName": "Salada de grão-de-bico",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 350,
+         "proteinG": 15,
+         "carbsG": 42,
+         "fatG": 13
+        }
+       },
+       {
+        "date": "2026-12-16",
+        "meal": "breakfast",
+        "recipeId": "receita-pao-integral-com-ovos-mexidos",
+        "recipeName": "Pão integral com ovos mexidos",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 24,
+         "carbsG": 36,
+         "fatG": 18
+        }
+       },
+       {
+        "date": "2026-12-16",
+        "meal": "lunch",
+        "recipeId": "receita-arroz-com-frango-grelhado",
+        "recipeName": "Arroz com frango grelhado",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 45,
+         "carbsG": 70,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-16",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-mamao-com-aveia",
+        "recipeName": "Mamão com aveia",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 210,
+         "proteinG": 6,
+         "carbsG": 38,
+         "fatG": 4
+        }
+       },
+       {
+        "date": "2026-12-16",
+        "meal": "dinner",
+        "recipeId": "receita-wrap-de-frango",
+        "recipeName": "Wrap de frango",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 430,
+         "proteinG": 30,
+         "carbsG": 40,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-17",
+        "meal": "breakfast",
+        "recipeId": "receita-iogurte-com-frutas",
+        "recipeName": "Iogurte com frutas",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 220,
+         "proteinG": 9,
+         "carbsG": 30,
+         "fatG": 7
+        }
+       },
+       {
+        "date": "2026-12-17",
+        "meal": "lunch",
+        "recipeId": "receita-peixe-assado-com-legumes",
+        "recipeName": "Peixe assado com legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 480,
+         "proteinG": 42,
+         "carbsG": 30,
+         "fatG": 20
+        }
+       },
+       {
+        "date": "2026-12-17",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-sanduiche-natural",
+        "recipeName": "Sanduíche natural",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 280,
+         "proteinG": 14,
+         "carbsG": 32,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-17",
+        "meal": "dinner",
+        "recipeId": "receita-sopa-de-legumes",
+        "recipeName": "Sopa de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 320,
+         "proteinG": 14,
+         "carbsG": 40,
+         "fatG": 11
+        }
+       },
+       {
+        "date": "2026-12-18",
+        "meal": "breakfast",
+        "recipeId": "receita-tapioca-com-queijo",
+        "recipeName": "Tapioca com queijo",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 290,
+         "proteinG": 11,
+         "carbsG": 38,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-18",
+        "meal": "lunch",
+        "recipeId": "receita-feijoada",
+        "recipeName": "Feijoada",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 810,
+         "proteinG": 48,
+         "carbsG": 62,
+         "fatG": 40
+        }
+       },
+       {
+        "date": "2026-12-18",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-vitamina-de-banana",
+        "recipeName": "Vitamina de banana",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 240,
+         "proteinG": 9,
+         "carbsG": 40,
+         "fatG": 5
+        }
+       },
+       {
+        "date": "2026-12-18",
+        "meal": "dinner",
+        "recipeId": "receita-salada-de-grao-de-bico",
+        "recipeName": "Salada de grão-de-bico",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 350,
+         "proteinG": 15,
+         "carbsG": 42,
+         "fatG": 13
+        }
+       },
+       {
+        "date": "2026-12-19",
+        "meal": "breakfast",
+        "recipeId": "receita-pao-com-ovos-mexidos",
+        "recipeName": "Pão com ovos mexidos",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 380,
+         "proteinG": 20,
+         "carbsG": 38,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-19",
+        "meal": "lunch",
+        "recipeId": "receita-frango-ao-curry-com-arroz",
+        "recipeName": "Frango ao curry com arroz",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 43,
+         "carbsG": 65,
+         "fatG": 19
+        }
+       },
+       {
+        "date": "2026-12-19",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-iogurte-com-granola",
+        "recipeName": "Iogurte com granola",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 234,
+         "proteinG": 9,
+         "carbsG": 28,
+         "fatG": 9
+        }
+       },
+       {
+        "date": "2026-12-19",
+        "meal": "dinner",
+        "recipeId": "receita-omelete-de-legumes",
+        "recipeName": "Omelete de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 26,
+         "carbsG": 12,
+         "fatG": 28
+        }
+       },
+       {
+        "date": "2026-12-20",
+        "meal": "breakfast",
+        "recipeId": "receita-pao-integral-com-ovos-mexidos",
+        "recipeName": "Pão integral com ovos mexidos",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 24,
+         "carbsG": 36,
+         "fatG": 18
+        }
+       },
+       {
+        "date": "2026-12-20",
+        "meal": "lunch",
+        "recipeId": "receita-arroz-com-frango-grelhado",
+        "recipeName": "Arroz com frango grelhado",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 45,
+         "carbsG": 70,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-20",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-mamao-com-aveia",
+        "recipeName": "Mamão com aveia",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 210,
+         "proteinG": 6,
+         "carbsG": 38,
+         "fatG": 4
+        }
+       },
+       {
+        "date": "2026-12-20",
+        "meal": "dinner",
+        "recipeId": "receita-omelete-de-legumes",
+        "recipeName": "Omelete de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 26,
+         "carbsG": 12,
+         "fatG": 28
+        }
+       }
+      ],
+      "coverage": [
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-14",
+        "percent": {
+         "kcal": 94
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-14",
+        "percent": {
+         "kcal": 77,
+         "protein": 82
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-15",
+        "percent": {
+         "kcal": 100
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-15",
+        "percent": {
+         "kcal": 82,
+         "protein": 96
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-16",
+        "percent": {
+         "kcal": 114
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-16",
+        "percent": {
+         "kcal": 93,
+         "protein": 85
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-17",
+        "percent": {
+         "kcal": 89
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-17",
+        "percent": {
+         "kcal": 72,
+         "protein": 96
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-18",
+        "percent": {
+         "kcal": 115
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-18",
+        "percent": {
+         "kcal": 94,
+         "protein": 88
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-19",
+        "percent": {
+         "kcal": 112
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-19",
+        "percent": {
+         "kcal": 91,
+         "protein": 96
+        }
+       },
+       {
+        "memberId": "guilherme",
+        "date": "2026-12-20",
+        "percent": {
+         "kcal": 112
+        }
+       },
+       {
+        "memberId": "marina",
+        "date": "2026-12-20",
+        "percent": {
+         "kcal": 92,
+         "protein": 96
+        }
+       }
+      ],
+      "warnings": [
+       "Não deu para atender a meta de proteína da Marina em 3 dias com as receitas vegetarianas da família. A cobertura ficou entre 82% e 88%. Cadastre mais receitas ou ajuste a meta."
+      ]
+     }
+    }
+   },
+   {
+    "caso": "semanaPassada",
+    "telas": [
+     "Cardapio: semanaPassada"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "weekStart": "2026-11-30"
+    },
+    "result": {
+     "menu": {
+      "menuId": "cardapio-2026-11-30",
+      "weekStart": "2026-11-30",
+      "status": "approved",
+      "meals": [
+       {
+        "date": "2026-11-30",
+        "meal": "breakfast",
+        "recipeId": "receita-tapioca-com-queijo",
+        "recipeName": "Tapioca com queijo",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 290,
+         "proteinG": 11,
+         "carbsG": 38,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-11-30",
+        "meal": "lunch",
+        "recipeId": "receita-macarrao-ao-sugo",
+        "recipeName": "Macarrão ao sugo",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 540,
+         "proteinG": 18,
+         "carbsG": 82,
+         "fatG": 14
+        }
+       },
+       {
+        "date": "2026-11-30",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-iogurte-com-granola",
+        "recipeName": "Iogurte com granola",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 234,
+         "proteinG": 9,
+         "carbsG": 28,
+         "fatG": 9
+        }
+       },
+       {
+        "date": "2026-11-30",
+        "meal": "dinner",
+        "recipeId": "receita-sopa-de-legumes",
+        "recipeName": "Sopa de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 320,
+         "proteinG": 14,
+         "carbsG": 40,
+         "fatG": 11
+        }
+       },
+       {
+        "date": "2026-12-01",
+        "meal": "breakfast",
+        "recipeId": "receita-iogurte-com-frutas",
+        "recipeName": "Iogurte com frutas",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 220,
+         "proteinG": 9,
+         "carbsG": 30,
+         "fatG": 7
+        }
+       },
+       {
+        "date": "2026-12-01",
+        "meal": "lunch",
+        "recipeId": "receita-frango-ao-curry-com-arroz",
+        "recipeName": "Frango ao curry com arroz",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 43,
+         "carbsG": 65,
+         "fatG": 19
+        }
+       },
+       {
+        "date": "2026-12-01",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-sanduiche-natural",
+        "recipeName": "Sanduíche natural",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 280,
+         "proteinG": 14,
+         "carbsG": 32,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-01",
+        "meal": "dinner",
+        "recipeId": "receita-salada-de-grao-de-bico",
+        "recipeName": "Salada de grão-de-bico",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 350,
+         "proteinG": 15,
+         "carbsG": 42,
+         "fatG": 13
+        }
+       },
+       {
+        "date": "2026-12-02",
+        "meal": "breakfast",
+        "recipeId": "receita-pao-integral-com-ovos-mexidos",
+        "recipeName": "Pão integral com ovos mexidos",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 24,
+         "carbsG": 36,
+         "fatG": 18
+        }
+       },
+       {
+        "date": "2026-12-02",
+        "meal": "lunch",
+        "recipeId": "receita-arroz-com-frango-grelhado",
+        "recipeName": "Arroz com frango grelhado",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 45,
+         "carbsG": 70,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-02",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-mamao-com-aveia",
+        "recipeName": "Mamão com aveia",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 210,
+         "proteinG": 6,
+         "carbsG": 38,
+         "fatG": 4
+        }
+       },
+       {
+        "date": "2026-12-02",
+        "meal": "dinner",
+        "recipeId": "receita-wrap-de-frango",
+        "recipeName": "Wrap de frango",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 430,
+         "proteinG": 30,
+         "carbsG": 40,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-03",
+        "meal": "breakfast",
+        "recipeId": "receita-iogurte-com-frutas",
+        "recipeName": "Iogurte com frutas",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 220,
+         "proteinG": 9,
+         "carbsG": 30,
+         "fatG": 7
+        }
+       },
+       {
+        "date": "2026-12-03",
+        "meal": "lunch",
+        "recipeId": "receita-peixe-assado-com-legumes",
+        "recipeName": "Peixe assado com legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 480,
+         "proteinG": 42,
+         "carbsG": 30,
+         "fatG": 20
+        }
+       },
+       {
+        "date": "2026-12-03",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-sanduiche-natural",
+        "recipeName": "Sanduíche natural",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 280,
+         "proteinG": 14,
+         "carbsG": 32,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-03",
+        "meal": "dinner",
+        "recipeId": "receita-sopa-de-legumes",
+        "recipeName": "Sopa de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 320,
+         "proteinG": 14,
+         "carbsG": 40,
+         "fatG": 11
+        }
+       },
+       {
+        "date": "2026-12-04",
+        "meal": "breakfast",
+        "recipeId": "receita-tapioca-com-queijo",
+        "recipeName": "Tapioca com queijo",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 290,
+         "proteinG": 11,
+         "carbsG": 38,
+         "fatG": 10
+        }
+       },
+       {
+        "date": "2026-12-04",
+        "meal": "lunch",
+        "recipeId": "receita-feijoada",
+        "recipeName": "Feijoada",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 810,
+         "proteinG": 48,
+         "carbsG": 62,
+         "fatG": 40
+        }
+       },
+       {
+        "date": "2026-12-04",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-vitamina-de-banana",
+        "recipeName": "Vitamina de banana",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 240,
+         "proteinG": 9,
+         "carbsG": 40,
+         "fatG": 5
+        }
+       },
+       {
+        "date": "2026-12-04",
+        "meal": "dinner",
+        "recipeId": "receita-salada-de-grao-de-bico",
+        "recipeName": "Salada de grão-de-bico",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 350,
+         "proteinG": 15,
+         "carbsG": 42,
+         "fatG": 13
+        }
+       },
+       {
+        "date": "2026-12-05",
+        "meal": "breakfast",
+        "recipeId": "receita-pao-com-ovos-mexidos",
+        "recipeName": "Pão com ovos mexidos",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 380,
+         "proteinG": 20,
+         "carbsG": 38,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-05",
+        "meal": "lunch",
+        "recipeId": "receita-frango-ao-curry-com-arroz",
+        "recipeName": "Frango ao curry com arroz",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 43,
+         "carbsG": 65,
+         "fatG": 19
+        }
+       },
+       {
+        "date": "2026-12-05",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-iogurte-com-granola",
+        "recipeName": "Iogurte com granola",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 234,
+         "proteinG": 9,
+         "carbsG": 28,
+         "fatG": 9
+        }
+       },
+       {
+        "date": "2026-12-05",
+        "meal": "dinner",
+        "recipeId": "receita-omelete-de-legumes",
+        "recipeName": "Omelete de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 26,
+         "carbsG": 12,
+         "fatG": 28
+        }
+       },
+       {
+        "date": "2026-12-06",
+        "meal": "breakfast",
+        "recipeId": "receita-pao-integral-com-ovos-mexidos",
+        "recipeName": "Pão integral com ovos mexidos",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 24,
+         "carbsG": 36,
+         "fatG": 18
+        }
+       },
+       {
+        "date": "2026-12-06",
+        "meal": "lunch",
+        "recipeId": "receita-arroz-com-frango-grelhado",
+        "recipeName": "Arroz com frango grelhado",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 620,
+         "proteinG": 45,
+         "carbsG": 70,
+         "fatG": 16
+        }
+       },
+       {
+        "date": "2026-12-06",
+        "meal": "afternoon_snack",
+        "recipeId": "receita-mamao-com-aveia",
+        "recipeName": "Mamão com aveia",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 210,
+         "proteinG": 6,
+         "carbsG": 38,
+         "fatG": 4
+        }
+       },
+       {
+        "date": "2026-12-06",
+        "meal": "dinner",
+        "recipeId": "receita-omelete-de-legumes",
+        "recipeName": "Omelete de legumes",
+        "servings": [
+         {
+          "memberId": "guilherme",
+          "servings": 1.5
+         },
+         {
+          "memberId": "marina",
+          "servings": 1
+         },
+         {
+          "memberId": "lia",
+          "servings": 1
+         }
+        ],
+        "perServing": {
+         "kcal": 410,
+         "proteinG": 26,
+         "carbsG": 12,
+         "fatG": 28
+        }
+       }
+      ],
+      "coverage": []
+     }
+    }
+   }
+  ],
+  "GetMemberMacroTargets": [
+   {
+    "caso": "guilherme",
+    "telas": [
+     "MetaNutricional: ver, gramas, percentual, historico, remover"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "includeHistory": true
+    },
+    "result": {
+     "targets": {
+      "kcal": 2200,
+      "proteinG": 138,
+      "carbsG": 248,
+      "fatG": 73,
+      "mode": "percent",
+      "percent": {
+       "carbs": 45,
+       "protein": 25,
+       "fat": 30
+      },
+      "origin": "suggested"
+     },
+     "staleSuggestion": false,
+     "history": [
+      {
+       "targets": {
+        "kcal": 2200,
+        "proteinG": 138,
+        "carbsG": 248,
+        "fatG": 73,
+        "mode": "percent",
+        "percent": {
+         "carbs": 45,
+         "protein": 25,
+         "fat": 30
+        },
+        "origin": "suggested"
+       },
+       "changedBy": "guilherme",
+       "changedAt": "2026-11-20T08:10:00-03:00"
+      },
+      {
+       "targets": {
+        "kcal": 2400,
+        "proteinG": 120,
+        "carbsG": 300,
+        "fatG": 80,
+        "mode": "percent",
+        "percent": {
+         "carbs": 50,
+         "protein": 20,
+         "fat": 30
+        },
+        "origin": "manual"
+       },
+       "changedBy": "guilherme",
+       "changedAt": "2026-10-02T21:05:00-03:00"
+      },
+      {
+       "targets": {
+        "kcal": null,
+        "proteinG": 120,
+        "carbsG": 250,
+        "fatG": 80,
+        "mode": "grams",
+        "percent": null,
+        "origin": "manual"
+       },
+       "changedBy": "marina",
+       "changedAt": "2026-09-14T19:30:00-03:00"
+      }
+     ]
+    }
+   },
+   {
+    "caso": "antiga",
+    "telas": [
+     "MetaNutricional: antiga"
+    ],
+    "nota": "Peso registrado mudou mais de 2 kg desde a sugestão (84 kg em 20 nov, 81,4 kg hoje; os pesos vêm do módulo 03).",
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "targets": {
+      "kcal": 2200,
+      "proteinG": 138,
+      "carbsG": 248,
+      "fatG": 73,
+      "mode": "percent",
+      "percent": {
+       "carbs": 45,
+       "protein": 25,
+       "fat": 30
+      },
+      "origin": "suggested"
+     },
+     "staleSuggestion": true
+    }
+   },
+   {
+    "caso": "sem",
+    "telas": [
+     "MetaNutricional: sem"
+    ],
+    "nota": "Guilherme antes de definir a meta.",
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "targets": null,
+     "staleSuggestion": false
+    }
+   },
+   {
+    "caso": "marina",
+    "telas": [
+     "MetaNutricional: outroAdulto"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "marina"
+    },
+    "result": {
+     "targets": {
+      "kcal": 1800,
+      "proteinG": 110,
+      "carbsG": 200,
+      "fatG": 62,
+      "mode": "grams",
+      "percent": null,
+      "origin": "manual"
+     },
+     "staleSuggestion": false
+    }
+   },
+   {
+    "caso": "lia",
+    "telas": [
+     "MetaNutricional: dependente"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "lia"
+    },
+    "result": {
+     "targets": null,
+     "staleSuggestion": false
+    }
+   }
+  ],
+  "CalculateSuggestedMacroTargets": [
+   {
+    "caso": "perderPeso",
+    "telas": [
+     "MetaNutricional: sugerida"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme",
+     "goal": "lose",
+     "pacePercentPerWeek": 0.5,
+     "activityLevel": "moderate"
+    },
+    "result": {
+     "suggested": {
+      "kcal": 2200,
+      "proteinG": 138,
+      "carbsG": 248,
+      "fatG": 73,
+      "mode": "percent",
+      "percent": {
+       "carbs": 45,
+       "protein": 25,
+       "fat": 30
+      },
+      "origin": "suggested"
+     },
+     "explanation": {
+      "bmrKcal": 1703,
+      "factor": 1.55,
+      "adjustmentKcal": -440,
+      "floorApplied": false
+     },
+     "missingProfile": []
+    }
+   },
+   {
+    "caso": "perfilIncompleto",
+    "telas": [],
+    "nota": "Sem estado no protótipo: perfil de saúde sem altura e data de nascimento (RF-ALI-MACRO-010).",
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "marina",
+     "goal": "maintain",
+     "activityLevel": "light"
+    },
+    "result": {
+     "missingProfile": [
+      "height",
+      "birthDate"
+     ]
+    }
+   }
+  ],
+  "GetDietaryRestrictions": [
+   {
+    "caso": "guilherme",
+    "telas": [
+     "Restricoes: ver, dieta, alergias, salvo"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "guilherme"
+    },
+    "result": {
+     "diet": null,
+     "restrictions": [
+      "lactose-intolerance",
+      "allergy-peanut"
+     ],
+     "excludedAllergens": [
+      "milk",
+      "peanut"
+     ]
+    }
+   },
+   {
+    "caso": "marina",
+    "telas": [
+     "Cardapio: gerar, avisos"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "marina"
+    },
+    "result": {
+     "diet": "vegetarian",
+     "restrictions": [],
+     "excludedAllergens": []
+    }
+   },
+   {
+    "caso": "lia",
+    "telas": [
+     "Restricoes: dependente",
+     "Diario: lia"
+    ],
+    "params": {
+     "familyId": "familia-guilherme",
+     "memberId": "lia"
+    },
+    "result": {
+     "diet": null,
+     "restrictions": [
+      "allergy-peanut"
+     ],
+     "excludedAllergens": [
+      "peanut"
+     ]
+    }
+   }
+  ]
+ },
+ "nomes_dos_cenarios": {
+  "$comment": "Nomes de alimentos, receitas e objetivos citados nos cenários dos RFs do módulo e que não aparecem nas respostas acima. São dados de exemplo, não textos de interface.",
+  "nomes": [
+   "Iogurte grego da casa",
+   "Pão da padaria da esquina",
+   "Pão da padaria",
+   "Panqueca de banana e aveia",
+   "Molho de tomate",
+   "Suco de laranja integral",
+   "Filé de frango",
+   "Frango grelhado, arroz e feijão",
+   "Strogonoff leve de carne",
+   "Strogonoff leve de frango",
+   "Molho inglês",
+   "Frango xadrez com amendoim",
+   "Frango ao curry com arroz integral",
+   "Café na padaria",
+   "Manteiga",
+   "Sopa de legumes com frango",
+   "Chegar a 68 kg"
+  ]
+ }
+}
