@@ -82,4 +82,10 @@ jobs:
           mask-aws-account-id: true
       - name: cdk deploy
         working-directory: codigo/infra
-        run: npx cdk deploy --app cdk.out ${{ inputs.stacks }} --require-approval never --progress events --no-color
+        env:
+          STACKS: ${{ inputs.stacks }}
+        run: |
+          # Stack names or --all only: the value comes from a workflow_dispatch input and must not reach the shell as code.
+          if ! printf '%s' "$STACKS" | grep -qE '^(--all|[A-Za-z0-9*-]+( [A-Za-z0-9*-]+)*)$'; then echo "::error::Invalid stacks: $STACKS"; exit 1; fi
+          # shellcheck disable=SC2086 # word splitting of the validated list is intended
+          npx cdk deploy --app cdk.out $STACKS --require-approval never --progress events --no-color
