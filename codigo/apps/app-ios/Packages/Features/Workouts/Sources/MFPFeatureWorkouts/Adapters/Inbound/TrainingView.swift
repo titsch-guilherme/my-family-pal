@@ -567,9 +567,9 @@ public struct TrainingView: View {
         MfpContainedSheet(w.name, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
                 // O protótipo (r09) desenha estas três linhas sem ícone.
-                HealthActionRow(glyph: nil, title: T.workoutsEditWorkout) { model.sheet = nil; model.flow.push(.editWorkout(w.id)) }
-                HealthActionRow(glyph: nil, title: T.workoutsCopyTo) { model.sheet = .copyWorkout }
-                HealthActionRow(glyph: nil, title: T.workoutsDeleteWorkout, danger: true) { model.sheet = .deleteWorkout }
+                HealthActionRow(glyph: HealthGlyph.edit, title: T.workoutsEditWorkout) { model.sheet = nil; model.flow.push(.editWorkout(w.id)) }
+                HealthActionRow(glyph: HealthGlyph.copy, title: T.workoutsCopyTo) { model.sheet = .copyWorkout }
+                HealthActionRow(glyph: HealthGlyph.trash, title: T.workoutsDeleteWorkout, danger: true) { model.sheet = .deleteWorkout }
             }
             .padding(.horizontal, MfpSpace.s5).padding(.top, 6)  // .tp-sheet-list alinhada ao cabeçalho, gap 16 da folha
         }
@@ -676,30 +676,14 @@ public struct TrainingView: View {
         ], onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 MfpDialogBody(T.workoutsCopyBody)
-                ForEach(targets) { m in
-                    let on = (copyTarget ?? targets.first?.id) == m.id
-                    Button { copyTarget = m.id } label: {
-                        // Cartão de escolha do protótipo: avatar, nome e o efeito da cópia, o rádio à direita.
-                        HStack(spacing: MfpSpace.s3) {
-                            MfpAvatar(m.name, tone: m.avatarTone, size: .medium)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(m.name).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
-                                Text(T.healthJoinDot(m.isDependent ? T.workoutsCopyRoleDependent : T.workoutsCopyRoleAdult,
-                                                     m.isDependent ? T.workoutsCopyBlankWeights : T.workoutsCopyReplacesPlan))
-                                    .font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-                                    .mfpLineHeight(1.4, size: 14)
-                            }
-                            Spacer(minLength: 0)
-                            Circle().strokeBorder(on ? MfpColor.actionPrimaryBg : MfpColor.borderControl, lineWidth: on ? 5 : 1.5)
-                                .frame(width: 18, height: 18)
-                        }
-                        .padding(.vertical, MfpSpace.s3).padding(.horizontal, 14)
-                        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
-                        .overlay(RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault))
-                        .contentShape(.rect)
+                // Destinos como cartões de escolha do Checkbox com semântica de rádio, como Objetivos `criarTipo` (DIV-066).
+                VStack(spacing: 10) {
+                    ForEach(targets) { m in
+                        MfpCheckbox(m.name, isOn: Binding(get: { (copyTarget ?? targets.first?.id) == m.id }, set: { if $0 { copyTarget = m.id } }),
+                                    description: T.healthJoinDot(m.isDependent ? T.workoutsCopyRoleDependent : T.workoutsCopyRoleAdult,
+                                                                 m.isDependent ? T.workoutsCopyBlankWeights : T.workoutsCopyReplacesPlan),
+                                    card: true)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
         }
@@ -775,7 +759,7 @@ struct SetsSheet: View {
                 }
                 .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
                 // O cabeçalho da folha do protótipo deixa mais respiro abaixo do título que o MfpContainedSheet.
-                .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 6)
+                .padding(.horizontal, 16).padding(.top, 14.5).padding(.bottom, 10)
                 ForEach(loads.indices, id: \.self) { i in
                     HStack(spacing: MfpSpace.s3) {
                         Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 40, alignment: .leading)
@@ -786,10 +770,8 @@ struct SetsSheet: View {
                             .frame(width: 44)
                             .accessibilityLabel(T.workoutsRemoveSet(i + 1))
                     }
-                    .padding(.horizontal, 14).frame(minHeight: 56)
-                    // Retângulo explícito: o fundo só com a cor herdava o canto arredondado da folha.
-                    .background(i == 0 ? MfpColor.actionSecondaryBg : .clear, in: Rectangle())
-                    .overlay(alignment: .leading) { if i == 0 { Rectangle().fill(MfpColor.actionPrimaryBg).frame(width: 4) } }
+                    // Sem série "atual": isso é estado da execução, não do alvo (DIV-075).
+                    .padding(.horizontal, 16).frame(minHeight: 56)
                     .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
                 }
                 Button {
@@ -798,7 +780,7 @@ struct SetsSheet: View {
                     HStack(spacing: MfpSpace.s2) { MfpStrokeIcon(HealthGlyph.plus, size: 20); Text(T.healthAddSet) }
                         .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.actionPrimaryBg)
                         .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                        .padding(.horizontal, 14)
+                        .padding(.horizontal, 16)
                         .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
                         .contentShape(.rect)
                 }

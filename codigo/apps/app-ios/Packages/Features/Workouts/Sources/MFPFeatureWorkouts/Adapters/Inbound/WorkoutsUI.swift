@@ -149,29 +149,22 @@ extension View {
 /// Ação de uma folha de Treinos como o protótipo a desenha: `mfp-list-item` em cartão (ícone em quadro de 44, título
 /// 16/700, meta 13), um embaixo do outro com 8 pt entre eles. `danger` pinta o quadro do ícone em `danger`.
 struct HealthActionRow: View {
-    /// Sem ícone (`nil`): a linha só com o texto, como as ações do treino no protótipo.
-    let glyph: String?
+    let glyph: String
     let title: String
     var meta: String?
     var danger = false
     let action: () -> Void
     var body: some View {
-        // `mfp-list-item` em cartão. No protótipo o próprio <svg> leva a classe `mfp-list-item__icon` (44 × 44, fundo
-        // `bg-subtle`): o traço de 2 no viewBox de 24 sai com 44 pt (3,67 pt). A ação de risco pinta o rótulo em
-        // `danger-fg`.
+        // `mfp-list-item` em cartão, com o ícone na caixa `mfp-list-item__icon` (44 × 44, `bg-subtle`, desenho de 22,
+        // DIV-067). A ação de risco pinta o rótulo em `danger-fg` e a caixa em `danger-bg` com o ícone em `danger-fg`.
         let tint = danger ? MfpColor.dangerFg : MfpColor.textPrimary
         Button(action: action) {
             HStack(spacing: MfpSpace.s3) {
-                if let glyph {
-                    // O ícone fica em text-primary mesmo na ação de risco (só o rótulo vai em danger-fg, r11).
-                    MfpStrokeIcon(glyph, size: 44, lineWidth: 44 / 12)
-                        .foregroundStyle(MfpColor.textPrimary)
-                        .background(MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
-                        .accessibilityHidden(true)
-                } else {
-                    // No protótipo o <svg> sem tamanho sai com 0 pt e só sobra o gap de 12 do __leading.
-                    Color.clear.frame(width: 0, height: 0)
-                }
+                MfpStrokeIcon(glyph, size: 22, lineWidth: 22 / 12)
+                    .foregroundStyle(tint)
+                    .frame(width: 44, height: 44)
+                    .background(danger ? MfpColor.dangerBg : MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(tint).lineLimit(1)
                     if let meta {
