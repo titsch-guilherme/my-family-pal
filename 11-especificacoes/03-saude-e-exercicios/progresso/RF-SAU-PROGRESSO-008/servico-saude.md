@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-PROGRESSO-008-servico-saude
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-PROGRESSO-008
@@ -114,3 +114,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Falta sexo ou data de nascimento` (novo); Cenário `Falta sexo ou idade` (removido); Cenário `Perfil de saúde já preenchido` (novo); RF `RF-SAU-PROGRESSO-008` (50e014ef→441d7c1e); RN `RN-SAU-PROGRESSO-010` (2d9d1716→8c4410a9); RN `RN-SAU-PROGRESSO-011` (novo) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` (29744d43→5cb28cdf) |
+| 2026-12-13 | status a atualizar → implementada |  |
