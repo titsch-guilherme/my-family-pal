@@ -18,6 +18,7 @@ import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
 import { pseudonymSecretName } from '../data-stack.ts';
+import { dlqAlarm, lambdaAlarms, queueAgeAlarm, ruleAlarm, tableAlarms, type AlarmTarget } from '../observability/alarms.ts';
 import { infraFunction, serviceDist } from '../paths.ts';
 import { SERVICE } from './identidade-familia-data-stack.ts';
 
@@ -29,6 +30,8 @@ export interface IdentidadeFamiliaStackProps extends StackProps {
   readonly api: apigw.HttpApi;
   readonly authorizer: HttpJwtAuthorizer;
   readonly version: string;
+  /** Alarm topic of the environment (`mfp-<env>-observability`). */
+  readonly alarms: AlarmTarget;
 }
 
 const SLUG = 'family';
@@ -53,6 +56,7 @@ export class IdentidadeFamiliaStack extends Stack {
         functionName: `${prefix}-${name.toLowerCase()}`,
         runtime: lambda.Runtime.NODEJS_26_X,
         architecture: lambda.Architecture.ARM_64,
+        tracing: lambda.Tracing.ACTIVE,
         code: lambda.Code.fromAsset(code),
         handler,
         memorySize: 512,
@@ -91,7 +95,8 @@ export class IdentidadeFamiliaStack extends Stack {
       'Projector',
       serviceDist(SERVICE, 'query-side', 'projector'),
       'index.handler',
-      { TABLE_NAME: props.readTable.tableName, WRITE_TABLE_NAME: props.writeTable.tableName },
+      // The projector logs `family_hash` too, so it needs the same HMAC key (refuses to start in prod without it).
+      { TABLE_NAME: props.readTable.tableName, WRITE_TABLE_NAME: props.writeTable.tableName, ...pseudonym },
       30,
     );
     props.readTable.grantReadWriteData(projector);
@@ -109,7 +114,7 @@ export class IdentidadeFamiliaStack extends Stack {
       deadLetterQueue: { queue: dlq, maxReceiveCount: 5 },
     });
     projector.addEventSource(new SqsEventSource(queue, { batchSize: 10, reportBatchItemFailures: true }));
-    new events.Rule(this, 'FamilyEvents', {
+    const projectorRule = new events.Rule(this, 'FamilyEvents', {
       ruleName: `${prefix}-projector`,
       eventBus: props.bus,
       eventPattern: { source: [SOURCE], detailType: [{ prefix: `mfp.${SLUG}.` }] as unknown as string[] },
@@ -122,6 +127,7 @@ export class IdentidadeFamiliaStack extends Stack {
       functionName: `${prefix}-outbox-enricher`,
       runtime: lambda.Runtime.NODEJS_26_X,
       architecture: lambda.Architecture.ARM_64,
+      tracing: lambda.Tracing.ACTIVE,
       code: lambda.Code.fromAsset(infraFunction('outbox-enricher')),
       handler: 'index.handler',
       memorySize: 128,
@@ -167,6 +173,23 @@ export class IdentidadeFamiliaStack extends Stack {
       target: props.bus.eventBusArn,
       targetParameters: { eventBridgeEventBusParameters: { source: SOURCE, detailType: '$.type' } },
     });
+
+    // Minimum alarms of the service (ADR-0011; alertas-e-slos §2).
+    const target = props.alarms;
+    for (const [id, f, name] of [
+      ['Command', command, 'command'],
+      ['Query', query, 'query'],
+      ['Projector', projector, 'projector'],
+      ['OutboxEnricher', enricher, 'outbox-enricher'],
+    ] as const) {
+      lambdaAlarms(this, target, `${id}Alarms`, f, `${SERVICE}-${name}`);
+    }
+    dlqAlarm(this, target, 'ProjectorDlqAlarm', dlq, `${SERVICE}-projector`);
+    dlqAlarm(this, target, 'OutboxDlqAlarm', outboxDlq, `${SERVICE}-outbox`);
+    queueAgeAlarm(this, target, 'ProjectorQueueAge', queue, `${SERVICE}-projector`);
+    ruleAlarm(this, target, 'ProjectorRuleAlarm', projectorRule.ruleName, props.bus.eventBusName);
+    tableAlarms(this, target, 'WriteTableAlarms', props.writeTable, `${SERVICE}-write`);
+    tableAlarms(this, target, 'ReadTableAlarms', props.readTable, `${SERVICE}-read`);
 
     // Routes (ADR-0018 paths). GetInvitePreview is the only query without login (RN-IDF-CONVITE-015).
     const commands = new HttpLambdaIntegration('CommandIntegration', command);

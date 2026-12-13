@@ -27,5 +27,12 @@ export const dev: EnvConfig = {
   },
   api: { corsOrigins: [origin, 'http://localhost:4000'] },
   data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
-  observability: { logRetentionDays: 14 },
+  observability: {
+    logRetentionDays: 14,
+    traceSampling: { reservoirPerSecond: 1, fixedRate: 1 },
+    alarmEmail: process.env.MFP_ALARM_EMAIL_DEV ?? '',
+    dataProtection: false,
+    rumSessionSampleRate: 1,
+    synthetics: false,
+  },
 };

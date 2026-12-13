@@ -28,5 +28,12 @@ export const prod: EnvConfig = {
   },
   api: { corsOrigins: [origin] },
   data: { retainOnDelete: true, pointInTimeRecovery: true, deletionProtection: true },
-  observability: { logRetentionDays: 30 },
+  observability: {
+    logRetentionDays: 30,
+    traceSampling: { reservoirPerSecond: 1, fixedRate: 0.1 },
+    alarmEmail: process.env.MFP_ALARM_EMAIL_PROD ?? '',
+    dataProtection: true,
+    rumSessionSampleRate: 0.5,
+    synthetics: true,
+  },
 };
