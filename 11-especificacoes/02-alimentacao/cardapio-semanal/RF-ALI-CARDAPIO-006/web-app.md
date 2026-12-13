@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-006-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-CARDAPIO-006
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
 base: a4f9522efb788a83
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-CARDAPIO-006 · web-app — Gerar de novo, substituindo o cardápio existente
@@ -97,7 +97,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Cardapio | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | Cardapio | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
 | Cardapio | `mfp-macro-bar` | — | `MacroBar` | ✓ |
-| Cardapio | `mfp-meal-card` | — | `MealCard` | falta |
+| Cardapio | `mfp-meal-card` | — | `MealCard` | ✓ |
 | Cardapio | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
 | Cardapio | `mfp-progress` | `indeterminate` | `ProgressBar` | ✓ |
 | Cardapio | `mfp-segmented` | — | `Segmented` | falta |
@@ -228,3 +228,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Tela `alimentacao/Cardapio` (c06c94a4→bf4d544a) |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |

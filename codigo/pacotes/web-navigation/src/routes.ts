@@ -46,8 +46,12 @@ export const routes = {
     root: () => '/recipes',
     recipe: (recipeId: string) => `/recipes/${seg(recipeId)}`,
   },
+  /** Weekly menu (module 02): `?week=` (a Monday) and `?day=` pick what the screen shows. */
   menu: {
     root: () => '/menu',
+    week: (weekStart: string, day?: string) => `/menu?week=${seg(weekStart)}${day ? `&day=${seg(day)}` : ''}`,
+    /** Today's and tomorrow's meals of the family menu (RF-ALI-CARDAPIO-011). */
+    today: () => '/menu/today',
   },
   workouts: {
     root: (memberId?: string) => forMember('/workouts', memberId),

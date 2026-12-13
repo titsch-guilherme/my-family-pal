@@ -425,7 +425,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:menu"
       ],
       "chaves": {
         "web:account": "profile.cancel"
@@ -460,7 +461,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:menu"
       ]
     },
     "common.back": {
@@ -477,7 +479,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:menu"
       ],
       "chaves": {
         "web:account": "profile.back"
@@ -497,7 +500,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:menu"
       ],
       "chaves": {
         "web:account": "start.retry"
@@ -558,7 +562,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:menu"
       ]
     },
     "common.loading": {
@@ -761,7 +766,8 @@
         "ios:recipes",
         "web:shell",
         "web:recipes",
-        "android:app"
+        "android:app",
+        "web:menu"
       ],
       "chaves": {
         "android:home": "home_recipes",
@@ -797,7 +803,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:menu"
       ],
       "nota": "Nome do módulo: aba, item de navegação e título da tela."
     },
@@ -3931,7 +3938,8 @@
       "destinos": [
         "android:app",
         "ios:app",
-        "web:shell"
+        "web:shell",
+        "web:menu"
       ]
     },
     "nav.more": {
@@ -4802,7 +4810,8 @@
         "web:shell",
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:menu"
       ]
     },
     "addFood.title": {
@@ -7892,7 +7901,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:menu"
       ],
       "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
     },
@@ -8096,7 +8106,8 @@
       "destinos": [
         "android:foods",
         "ios:foods",
-        "web:foods"
+        "web:foods",
+        "web:menu"
       ],
       "nota": "Diário alimentar (módulo 02), implementação do web-app (DEC-102)."
     },
@@ -8682,7 +8693,8 @@
       "destinos": [
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "web:menu"
       ],
       "nota": "Receitas da família (módulo 02), implementação do web-app (DEC-103)."
     },
@@ -10688,6 +10700,632 @@
         "web:assistant"
       ],
       "nota": "Texto de apoio do campo quando os botões de foto e de ditado estão visíveis; o rótulo acessível continua sendo assistant.inputLabel."
+    },
+    "menu.rangeSameMonth": {
+      "en-US": "{month} {start} to {end}",
+      "pt-BR": "{start} a {end} de {month}",
+      "parametros": [
+        "start",
+        "end",
+        "month"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.rangeTwoMonths": {
+      "en-US": "{startMonth} {start} to {endMonth} {end}",
+      "pt-BR": "{start} de {startMonth} a {end} de {endMonth}",
+      "parametros": [
+        "start",
+        "startMonth",
+        "end",
+        "endMonth"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.rangeShortSameMonth": {
+      "en-US": "{month} {start} to {end}",
+      "pt-BR": "{start} a {end} {month}",
+      "parametros": [
+        "start",
+        "end",
+        "month"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.rangeShortTwoMonths": {
+      "en-US": "{startMonth} {start} to {endMonth} {end}",
+      "pt-BR": "{start} {startMonth} a {end} {endMonth}",
+      "parametros": [
+        "start",
+        "startMonth",
+        "end",
+        "endMonth"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.dayGroup": {
+      "en-US": "{when}, {day}",
+      "pt-BR": "{when}, {day}",
+      "parametros": [
+        "when",
+        "day"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noMealsDay": {
+      "en-US": "No meals planned for this day.",
+      "pt-BR": "Sem refeições planejadas neste dia.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noMenuToday": {
+      "en-US": "There is no menu for today yet.",
+      "pt-BR": "Ainda não há cardápio para hoje.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.openWeek": {
+      "en-US": "See the week",
+      "pt-BR": "Ver a semana",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.todayMenu": {
+      "en-US": "Today's menu",
+      "pt-BR": "Cardápio de hoje",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.targetNotMetTitle": {
+      "en-US": "{name}'s {macro} target not met",
+      "pt-BR": "Meta de {macro} de {name} não atendida",
+      "parametros": [
+        "macro",
+        "name"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.targetNotMetBody": {
+      "en-US": "{name}'s {macro} target was at {percent}% on {day}.",
+      "pt-BR": "A meta de {macro} de {name} ficou em {percent}% em {day}.",
+      "parametros": [
+        "macro",
+        "name",
+        "percent",
+        "day"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.targetNotMetHint": {
+      "en-US": "Add more recipes or adjust the target.",
+      "pt-BR": "Cadastre mais receitas ou ajuste a meta.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.moreDaysNotMet": {
+      "en-US": "{count} more days with a target out of range.",
+      "pt-BR": "Mais {count} dias com meta fora da faixa.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noTargetsTitle": {
+      "en-US": "Nobody in the family has a target",
+      "pt-BR": "Ninguém da família tem meta",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noTargetsBody": {
+      "en-US": "The menu uses 1 serving for everyone and there is no coverage to compute.",
+      "pt-BR": "O cardápio usa 1 porção para cada um e não há cobertura a calcular.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.setTargets": {
+      "en-US": "Daily macro targets",
+      "pt-BR": "Metas diárias de macros",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noRecipesForMeal": {
+      "en-US": "There are no recipes for {meal}: the meal was left empty.",
+      "pt-BR": "Não há receitas para {meal}: a refeição ficou vazia.",
+      "parametros": [
+        "meal"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.repeatedRecipes": {
+      "en-US": "There are few recipes to vary: some repeat more than twice in the week.",
+      "pt-BR": "Há poucas receitas para variar: algumas se repetem mais de duas vezes na semana.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.restrictionsLimited": {
+      "en-US": "Most limiting: {restrictions}.",
+      "pt-BR": "Mais limitaram: {restrictions}.",
+      "parametros": [
+        "restrictions"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noRecipesTitle": {
+      "en-US": "Recipes are needed",
+      "pt-BR": "É preciso cadastrar receitas",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noRecipesBody": {
+      "en-US": "The menu uses the family recipes. Add at least one to generate it.",
+      "pt-BR": "O cardápio usa as receitas da família. Cadastre pelo menos uma para gerar.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.newRecipe": {
+      "en-US": "New recipe",
+      "pt-BR": "Nova receita",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.replaceApproved": {
+      "en-US": "Replace the approved menu",
+      "pt-BR": "Substituir o cardápio aprovado",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.replaceApprovedHint": {
+      "en-US": "The current menu is discarded and the new one starts as a draft.",
+      "pt-BR": "O cardápio de agora é descartado e o novo nasce em rascunho.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.replaceWeekTitle": {
+      "en-US": "Replace the menu of {range}?",
+      "pt-BR": "Substituir o cardápio de {range}?",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.replaceWeekBody": {
+      "en-US": "The current menu is discarded and the copy starts as a draft.",
+      "pt-BR": "O cardápio de agora é descartado e a cópia nasce em rascunho.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.replace": {
+      "en-US": "Replace",
+      "pt-BR": "Substituir",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.weekRepeated": {
+      "en-US": "Week repeated on {range}.",
+      "pt-BR": "Semana repetida em {range}.",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.noPastWeeks": {
+      "en-US": "No previous week with a menu.",
+      "pt-BR": "Nenhuma semana anterior com cardápio.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.mealSaved": {
+      "en-US": "Meal saved.",
+      "pt-BR": "Refeição salva.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.mealCleared": {
+      "en-US": "The meal was left empty.",
+      "pt-BR": "A refeição ficou vazia.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.mealRepeated": {
+      "en-US": "Meal repeated on {count} day.",
+      "pt-BR": "Refeição repetida em {count} dia.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.mealRepeatedPlural": {
+      "en-US": "Meal repeated on {count} days.",
+      "pt-BR": "Refeição repetida em {count} dias.",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.repeatInDaysPlural": {
+      "en-US": "Repeat on {count} days",
+      "pt-BR": "Repetir em {count} dias",
+      "parametros": [
+        "count"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.generated": {
+      "en-US": "Menu of {range} generated as a draft.",
+      "pt-BR": "Cardápio de {range} gerado em rascunho.",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.chooseRecipe": {
+      "en-US": "Choose the recipe",
+      "pt-BR": "Escolher a receita",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.searchRecipes": {
+      "en-US": "Search recipe",
+      "pt-BR": "Buscar receita",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.incompatibleTitle": {
+      "en-US": "Use “{recipe}” for {meal}?",
+      "pt-BR": "Usar “{recipe}” no {meal}?",
+      "parametros": [
+        "recipe",
+        "meal"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.incompatibleMeal": {
+      "en-US": "The recipe is for {meals}: the category does not match {meal}.",
+      "pt-BR": "A receita é de {meals}: a categoria não combina com o {meal}.",
+      "parametros": [
+        "meals",
+        "meal"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.useAnyway": {
+      "en-US": "Use anyway",
+      "pt-BR": "Usar mesmo assim",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.manualServing": {
+      "en-US": "set by hand",
+      "pt-BR": "ajustada à mão",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.memberServing": {
+      "en-US": "{name}: {count} {unit}",
+      "pt-BR": "{name}: {count} {unit}",
+      "parametros": [
+        "name",
+        "count",
+        "unit"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.save": {
+      "en-US": "Save",
+      "pt-BR": "Salvar",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.mealNotFound": {
+      "en-US": "This meal is no longer in the menu.",
+      "pt-BR": "Esta refeição não está mais no cardápio.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.errorPastWeek": {
+      "en-US": "Past week: read only.",
+      "pt-BR": "Semana passada: só consulta.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.errorMenuExists": {
+      "en-US": "The week already has a menu. Confirm the replacement.",
+      "pt-BR": "A semana já tem cardápio. Confirme a substituição.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.errorGeneric": {
+      "en-US": "Could not save. Try again.",
+      "pt-BR": "Não foi possível salvar. Tente de novo.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.loggedPlanned": {
+      "en-US": "Logged from the menu.",
+      "pt-BR": "Registrado do cardápio.",
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.macroBarLabel": {
+      "en-US": "Protein {protein}%, carbs {carbs}%, fat {fat}%",
+      "pt-BR": "Proteína {protein}%, carboidrato {carbs}%, gordura {fat}%",
+      "parametros": [
+        "protein",
+        "carbs",
+        "fat"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.dayIsToday": {
+      "en-US": "{day} · today",
+      "pt-BR": "{day} · hoje",
+      "parametros": [
+        "day"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.weekLine": {
+      "en-US": "{range} · {status}",
+      "pt-BR": "{range} · {status}",
+      "parametros": [
+        "range",
+        "status"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.servingChip": {
+      "en-US": "{name}, {count} {unit}",
+      "pt-BR": "{name}, {count} {unit}",
+      "parametros": [
+        "name",
+        "count",
+        "unit"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
+    },
+    "menu.weekOf": {
+      "en-US": "Week of {range}",
+      "pt-BR": "Semana de {range}",
+      "parametros": [
+        "range"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ],
+      "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     }
   }
 }

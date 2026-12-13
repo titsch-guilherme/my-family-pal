@@ -1,0 +1,150 @@
+// The family's weekly menu as the screens see it (capability cardapio-semanal; QRY-GetWeeklyMenu and the menu
+// commands). Pure: dates, the week's shape and the warning codes the service sends (DEC-104).
+
+export const MEALS = ['breakfast', 'lunch', 'afternoon_snack', 'dinner', 'late_snack'] as const;
+export type Meal = (typeof MEALS)[number];
+
+export interface Macros {
+  readonly kcal: number;
+  readonly proteinG: number;
+  readonly carbsG: number;
+  readonly fatG: number;
+}
+
+export interface MenuServing {
+  readonly memberId: string;
+  readonly servings: number;
+  /** Set by hand (RF-ALI-CARDAPIO-004 C02). */
+  readonly manual?: boolean | undefined;
+}
+
+export interface MenuMeal {
+  readonly date: string;
+  readonly meal: Meal;
+  readonly recipeId: string;
+  readonly recipeName: string;
+  readonly servings: ReadonlyArray<MenuServing>;
+  readonly perServing: Macros;
+}
+
+export interface Coverage {
+  readonly memberId: string;
+  readonly date: string;
+  readonly percent: { readonly kcal: number; readonly protein?: number; readonly carbs?: number; readonly fat?: number };
+}
+
+export interface WeeklyMenu {
+  readonly menuId: string;
+  readonly weekStart: string;
+  readonly status: 'draft' | 'approved';
+  readonly includeLateSnack?: boolean | undefined;
+  readonly approvedAt?: string | null | undefined;
+  readonly meals: ReadonlyArray<MenuMeal>;
+  readonly coverage: ReadonlyArray<Coverage>;
+  readonly warnings?: ReadonlyArray<string> | undefined;
+}
+
+export interface Member {
+  readonly memberId: string;
+  readonly displayName: string;
+  readonly kind: 'adult' | 'dependent';
+}
+
+export interface MenuContext {
+  readonly familyId: string;
+  readonly memberId: string;
+  /** Adults generate, adjust and approve; dependents only view (RN-ALI-CARDAPIO-013). */
+  readonly canEdit: boolean;
+  /** Active members, in the family's order. */
+  readonly members: ReadonlyArray<Member>;
+}
+
+/** A family recipe in the swap list. */
+export interface RecipeOption {
+  readonly recipeId: string;
+  readonly name: string;
+  readonly meals: ReadonlyArray<Meal>;
+  readonly kcal: number;
+}
+
+/** What the adjust screen needs of the recipe in the meal (RN-ALI-RESTRICAO-006). */
+export interface RecipeInfo {
+  readonly recipeId: string;
+  readonly name: string;
+  readonly meals: ReadonlyArray<Meal>;
+  readonly allergens: ReadonlyArray<string>;
+  readonly notForDiets: ReadonlyArray<string>;
+  /** Ingredient names by allergen, for "Contém leite (creme de leite)". */
+  readonly allergenSources?: Readonly<Record<string, ReadonlyArray<string>>> | undefined;
+}
+
+export interface MemberRestrictions {
+  readonly memberId: string;
+  readonly diet: string | null;
+  readonly restrictions: ReadonlyArray<string>;
+  readonly excludedAllergens: ReadonlyArray<string>;
+}
+
+const pad = (n: number) => String(n).padStart(2, '0');
+/** The client's local date (AAAA-MM-DD): "today" of the screens. */
+export const localDate = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+export const isDate = (v: string | null | undefined): v is string => !!v && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`));
+export const addDays = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
+export const weekdayOf = (date: string) => new Date(`${date}T00:00:00Z`).getUTCDay();
+/** Monday of the week of a date (RN-ALI-CARDAPIO-001: Monday to Sunday). */
+export const mondayOf = (date: string) => addDays(date, -((weekdayOf(date) + 6) % 7));
+export const weekDays = (weekStart: string) => Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
+export const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
+
+/** Where a week stands from today: past weeks are read-only (RN-ALI-CARDAPIO-011). */
+export type WeekPosition = 'past' | 'current' | 'next' | 'later' | 'earlier';
+export function weekPosition(weekStart: string, today: string): WeekPosition {
+  const diff = daysBetween(mondayOf(today), weekStart) / 7;
+  return diff === 0 ? 'current' : diff === 1 ? 'next' : diff === -1 ? 'past' : diff > 1 ? 'later' : 'earlier';
+}
+export const isPastWeek = (weekStart: string, today: string) => addDays(weekStart, 6) < today;
+
+/** Meals of the menu's day plan (RN-ALI-CARDAPIO-003). */
+export const plannedMeals = (menu: Pick<WeeklyMenu, 'includeLateSnack' | 'meals'> | null | undefined): Meal[] =>
+  MEALS.filter((m) => m !== 'late_snack' || menu?.includeLateSnack || menu?.meals.some((x) => x.meal === 'late_snack'));
+
+export const mealsOf = (menu: WeeklyMenu | null | undefined, date: string): MenuMeal[] =>
+  (menu?.meals ?? []).filter((m) => m.date === date).sort((a, b) => MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal));
+
+export const servingOf = (meal: MenuMeal, memberId: string): number => meal.servings.find((s) => s.memberId === memberId)?.servings ?? 1;
+
+/** Warning codes of the service (DEC-104), parsed. */
+export type MenuWarning =
+  | { readonly kind: 'no-targets' }
+  | { readonly kind: 'no-recipes'; readonly meal: Meal }
+  | { readonly kind: 'repeated-recipes' }
+  | { readonly kind: 'restrictions'; readonly codes: ReadonlyArray<string> }
+  | { readonly kind: 'coverage'; readonly memberId: string; readonly date: string; readonly macro: 'kcal' | 'protein' | 'carbs' | 'fat'; readonly percent: number };
+
+export function parseWarning(code: string): MenuWarning | null {
+  if (code === 'no-targets') return { kind: 'no-targets' };
+  if (code === 'repeated-recipes') return { kind: 'repeated-recipes' };
+  if (code.startsWith('no-recipes:')) {
+    const meal = code.slice('no-recipes:'.length) as Meal;
+    return MEALS.includes(meal) ? { kind: 'no-recipes', meal } : null;
+  }
+  if (code.startsWith('restrictions:')) return { kind: 'restrictions', codes: code.slice('restrictions:'.length).split(',').filter(Boolean) };
+  if (code.startsWith('coverage:')) {
+    const [, memberId, date, macro, percent] = code.split(':');
+    if (!memberId || !isDate(date) || !['kcal', 'protein', 'carbs', 'fat'].includes(macro ?? '') || !Number.isFinite(Number(percent))) return null;
+    return { kind: 'coverage', memberId, date, macro: macro as 'kcal', percent: Number(percent) };
+  }
+  return null;
+}
+
+/** RN-ALI-CARDAPIO-005: a macro is met between 90% and 110%. */
+export const isMet = (percent: number) => percent >= 90 && percent <= 110;
+
+/** Servings move in steps of 0.25 between 0.5 and 3 (RN-ALI-CARDAPIO-004). */
+export const SERVING_MIN = 0.5;
+export const SERVING_MAX = 3;
+export function parseServing(text: string): number | null {
+  const n = Number(text.trim().replace(',', '.'));
+  if (!Number.isFinite(n) || n < SERVING_MIN || n > SERVING_MAX || Math.round(n * 4) / 4 !== n) return null;
+  return n;
+}

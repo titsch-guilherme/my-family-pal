@@ -1,0 +1,129 @@
+// Words and numbers of the menu screens in the UI language: meal and day names, the week range, servings, the
+// macro bar and the service's warning codes (DEC-104).
+
+import type { Macro } from '@mfp/ui';
+import { uiLocale } from '@mfp/web-navigation';
+import { addDays, daysBetween, type Macros, type Meal, type MenuWarning, type Member } from '../../../domain/menu.ts';
+import { ALLERGENS, DIETS, RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
+import { t } from './texts.ts';
+
+const lang = () => uiLocale();
+const at = (date: string) => new Date(`${date}T12:00:00Z`);
+const fmt = (date: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(lang(), { ...options, timeZone: 'UTC' }).format(at(date));
+const capital = (s: string) => s.charAt(0).toLocaleUpperCase(lang()) + s.slice(1);
+const nameIn = (list: ReadonlyArray<{ id: string; 'pt-BR': string; 'en-US': string }>, id: string) => list.find((x) => x.id === id)?.[lang() === 'en-US' ? 'en-US' : 'pt-BR'] ?? id;
+
+export const mealName = (meal: Meal): string =>
+  ({ breakfast: t.nutrition.breakfast, lunch: t.nutrition.lunch, afternoon_snack: t.nutrition.afternoonSnack, dinner: t.nutrition.dinner, late_snack: t.nutrition.lateSnack })[meal];
+/** Meal name inside a sentence ("o almoço"): lower case in pt-BR, as written in en-US. */
+export const mealInText = (meal: Meal) => (lang() === 'en-US' ? mealName(meal).toLocaleLowerCase('en-US') : mealName(meal).toLocaleLowerCase('pt-BR'));
+
+export const num = (value: number, digits = 2) => new Intl.NumberFormat(lang(), { maximumFractionDigits: digits }).format(value);
+export const kcalText = (value: number) => num(Math.round(value), 0);
+
+/** "Seg 7" (day chip). */
+export const dayChip = (date: string) => `${capital(fmt(date, { weekday: 'short' }).replace('.', '').replace('-feira', ''))} ${Number(date.slice(8))}`;
+/** "Sábado, 12" (day group, the adjust note and the repeat list). */
+export const dayLong = (date: string) => t.menu.dayGroup(capital(fmt(date, { weekday: 'long' }).replace('-feira', '')), String(Number(date.slice(8))));
+/** "terça" (inside a sentence). */
+export const weekdayInText = (date: string) => fmt(date, { weekday: 'long' }).replace('-feira', '').toLocaleLowerCase(lang());
+const month = (date: string, form: 'long' | 'short') => fmt(date, { month: form }).replace('.', '');
+
+/** "7 a 13 de dezembro" or "30 de novembro a 6 de dezembro". */
+export function weekRange(weekStart: string): string {
+  const end = addDays(weekStart, 6);
+  const d = (x: string) => String(Number(x.slice(8)));
+  return weekStart.slice(5, 7) === end.slice(5, 7)
+    ? t.menu.rangeSameMonth(d(weekStart), d(end), month(end, 'long'))
+    : t.menu.rangeTwoMonths(d(weekStart), month(weekStart, 'long'), d(end), month(end, 'long'));
+}
+/** "14 a 20 dez" or "30 nov a 6 dez" (sheet titles and snackbars). */
+export function weekRangeShort(weekStart: string): string {
+  const end = addDays(weekStart, 6);
+  const d = (x: string) => String(Number(x.slice(8)));
+  return weekStart.slice(5, 7) === end.slice(5, 7)
+    ? t.menu.rangeShortSameMonth(d(weekStart), d(end), month(end, 'short'))
+    : t.menu.rangeShortTwoMonths(d(weekStart), month(weekStart, 'short'), d(end), month(end, 'short'));
+}
+
+/** "Hoje", "Amanhã", "Esta semana"… */
+export function relativeDay(date: string, today: string): string | null {
+  const diff = daysBetween(today, date);
+  return diff === 0 ? t.nutrition.today : diff === 1 ? t.nutrition.tomorrow : diff === -1 ? t.nutrition.yesterday : null;
+}
+
+export const servingText = (servings: number) => num(servings);
+export const servingUnit = (servings: number) => (servings === 1 ? t.nutrition.serving : t.nutrition.servings);
+
+/** The bar of the meal card: share of the calories of protein, carbs and fat (as the prototype's aria-label). */
+export function macroShares(m: Macros): { readonly macros: Macro[]; readonly label: string } {
+  const p = m.proteinG * 4;
+  const c = m.carbsG * 4;
+  const f = m.fatG * 9;
+  const total = p + c + f || 1;
+  const pp = Math.round((p / total) * 100);
+  const cp = Math.round((c / total) * 100);
+  const fp = Math.max(0, 100 - pp - cp);
+  return {
+    macros: [
+      { kind: 'proteina', label: `${t.nutrition.protein} ${pp}%`, grams: pp },
+      { kind: 'carboidrato', label: `${t.nutrition.carbs} ${cp}%`, grams: cp },
+      { kind: 'gordura', label: `${t.nutrition.fat} ${fp}%`, grams: fp },
+    ],
+    label: t.menu.macroBarLabel(String(pp), String(cp), String(fp)),
+  };
+}
+
+export const macroName = (macro: 'kcal' | 'protein' | 'carbs' | 'fat') =>
+  ({ kcal: t.nutrition.calories, protein: t.nutrition.protein, carbs: t.nutrition.carbs, fat: t.nutrition.fat })[macro].toLocaleLowerCase(lang());
+
+/** "alergia a amendoim", "dieta vegetariana" of `restrictions:allergen:x,diet:y`. */
+export function restrictionCodeName(code: string): string {
+  const [kind, id = ''] = code.split(':');
+  if (kind === 'allergen') return nameIn(ALLERGENS, id).toLocaleLowerCase(lang());
+  if (kind === 'diet') return nameIn(DIETS, id).toLocaleLowerCase(lang());
+  return code;
+}
+
+export const allergenName = (id: string) => nameIn(ALLERGENS, id).toLocaleLowerCase(lang());
+export const dietName = (id: string) => nameIn(DIETS, id).toLocaleLowerCase(lang());
+export const restrictionName = (id: string) => nameIn(RESTRICTIONS, id).toLocaleLowerCase(lang());
+
+export const memberName = (members: ReadonlyArray<Member>, memberId: string, me: string) =>
+  memberId === me ? t.nutrition.you : (members.find((m) => m.memberId === memberId)?.displayName ?? memberId);
+
+/** One banner per kind of warning, the coverage ones grouped by member and macro (prototype Cardapio, `avisos`). */
+export interface WarningView {
+  readonly key: string;
+  readonly title: string;
+  readonly body: string;
+  readonly targetOf?: string | undefined;
+  readonly recipes?: boolean | undefined;
+}
+
+export function warningViews(warnings: ReadonlyArray<MenuWarning>, members: ReadonlyArray<Member>, me: string): WarningView[] {
+  const out: WarningView[] = [];
+  const coverage = new Map<string, Extract<MenuWarning, { kind: 'coverage' }>[]>();
+  for (const w of warnings) if (w.kind === 'coverage') coverage.set(`${w.memberId}:${w.macro}`, [...(coverage.get(`${w.memberId}:${w.macro}`) ?? []), w]);
+  for (const [key, list] of coverage) {
+    const first = list[0]!;
+    const name = memberName(members, first.memberId, '');
+    const days = list.map((w) => t.menu.targetNotMetBody(macroName(w.macro), name, String(Math.round(w.percent)), dayLong(w.date)));
+    out.push({
+      key: `coverage:${key}`,
+      title: t.menu.targetNotMetTitle(macroName(first.macro), name),
+      body: [days[0], list.length > 1 ? t.menu.moreDaysNotMet(String(list.length - 1)) : null, t.menu.targetNotMetHint].filter(Boolean).join(' '),
+      targetOf: first.memberId === me ? undefined : first.memberId,
+      recipes: true,
+    });
+  }
+  const restrictions = warnings.find((w) => w.kind === 'restrictions');
+  if (restrictions && restrictions.kind === 'restrictions') {
+    out.push({ key: 'restrictions', title: t.menu.fewCompatibleRecipes, body: t.menu.restrictionsLimited(restrictions.codes.map(restrictionCodeName).join(', ')), recipes: true });
+  }
+  const empty = warnings.filter((w): w is Extract<MenuWarning, { kind: 'no-recipes' }> => w.kind === 'no-recipes');
+  for (const w of empty) out.push({ key: `no-recipes:${w.meal}`, title: t.menu.fewCompatibleRecipes, body: t.menu.noRecipesForMeal(mealInText(w.meal)), recipes: true });
+  if (warnings.some((w) => w.kind === 'repeated-recipes')) out.push({ key: 'repeated', title: t.menu.fewCompatibleRecipes, body: t.menu.repeatedRecipes, recipes: true });
+  if (warnings.some((w) => w.kind === 'no-targets')) out.push({ key: 'no-targets', title: t.menu.noTargetsTitle, body: t.menu.noTargetsBody });
+  return out;
+}

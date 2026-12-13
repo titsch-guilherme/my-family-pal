@@ -1,0 +1,287 @@
+// Fake MenuGateway (dev with `dev.fakeAdapters` and the tests): the example family of the prototype Cardapio
+// (Guilherme, Marina and Lia; "today" Saturday 12 December 2026), the approved week of 7 to 13 December, the past
+// weeks and an empty next week. Generating copies the family's pattern into the week, as a draft, with the coverage
+// warnings of the prototype's `avisos` state; the commands follow the service's rules (DEC-104).
+
+import { addDays, mondayOf, weekDays, type Coverage, type Meal, type MemberRestrictions, type MenuContext, type MenuMeal, type RecipeInfo, type RecipeOption, type WeeklyMenu } from '../../domain/menu.ts';
+import { MenuError, type MenuGateway, type Slot } from '../../domain/menu-gateway.ts';
+
+export type FakePersona = 'adult' | 'dependent' | 'emptyFamily';
+
+export const FAKE_TODAY = '2026-12-12';
+const FAMILY = 'familia-exemplo';
+const MEMBERS = [
+  { memberId: 'guilherme', displayName: 'Guilherme', kind: 'adult' as const },
+  { memberId: 'marina', displayName: 'Marina', kind: 'adult' as const },
+  { memberId: 'lia', displayName: 'Lia', kind: 'dependent' as const },
+];
+
+interface FakeRecipe extends RecipeOption {
+  readonly protein: number;
+  readonly carbs: number;
+  readonly fat: number;
+  readonly allergens: ReadonlyArray<string>;
+  readonly notForDiets: ReadonlyArray<string>;
+  readonly allergenSources?: Readonly<Record<string, ReadonlyArray<string>>>;
+}
+
+const recipe = (recipeId: string, name: string, meals: Meal[], kcal: number, [protein, carbs, fat]: [number, number, number], extra: Partial<FakeRecipe> = {}): FakeRecipe => ({
+  recipeId,
+  name,
+  meals,
+  kcal,
+  protein,
+  carbs,
+  fat,
+  allergens: [],
+  notForDiets: [],
+  ...extra,
+});
+
+export const FAKE_MENU_RECIPES: ReadonlyArray<FakeRecipe> = [
+  recipe('receita-pao-com-ovos-mexidos', 'Pão com ovos mexidos', ['breakfast'], 380, [20, 40, 15], { allergens: ['egg', 'wheat', 'gluten-cereals'] }),
+  recipe('receita-frango-ao-curry-com-arroz', 'Frango ao curry com arroz', ['lunch', 'dinner'], 620, [43, 65, 19], {
+    allergens: ['milk'],
+    notForDiets: ['vegetarian', 'vegan'],
+    allergenSources: { milk: ['creme de leite'] },
+  }),
+  recipe('receita-iogurte-com-granola', 'Iogurte com granola', ['afternoon_snack'], 234, [12, 30, 7], { allergens: ['milk', 'gluten-cereals'], allergenSources: { milk: ['iogurte natural'] } }),
+  recipe('receita-omelete-de-legumes', 'Omelete de legumes', ['breakfast', 'dinner'], 410, [27, 6, 31], { allergens: ['egg'] }),
+  recipe('receita-arroz-com-frango-grelhado', 'Arroz com frango grelhado', ['lunch', 'dinner'], 620, [46, 70, 14], { notForDiets: ['vegetarian', 'vegan'] }),
+  recipe('receita-sopa-de-legumes-com-frango', 'Sopa de legumes com frango', ['dinner'], 350, [28, 32, 11], { notForDiets: ['vegetarian', 'vegan'] }),
+  recipe('receita-salada-de-grao-de-bico', 'Salada de grão-de-bico', ['lunch', 'dinner'], 350, [16, 44, 12]),
+  recipe('receita-mamao-com-aveia', 'Mamão com aveia', ['breakfast', 'afternoon_snack'], 210, [7, 38, 4], { allergens: ['gluten-cereals'] }),
+];
+
+const RESTRICTIONS: Record<string, MemberRestrictions> = {
+  guilherme: { memberId: 'guilherme', diet: null, restrictions: ['lactose-intolerance', 'allergy-peanut'], excludedAllergens: ['milk', 'peanut'] },
+  marina: { memberId: 'marina', diet: 'vegetarian', restrictions: [], excludedAllergens: [] },
+  lia: { memberId: 'lia', diet: null, restrictions: ['allergy-peanut'], excludedAllergens: ['peanut'] },
+};
+
+const byId = (id: string) => FAKE_MENU_RECIPES.find((r) => r.recipeId === id);
+
+const mealOf = (date: string, meal: Meal, recipeId: string, servings: [number, number, number]): MenuMeal => {
+  const r = byId(recipeId)!;
+  return {
+    date,
+    meal,
+    recipeId,
+    recipeName: r.name,
+    servings: MEMBERS.map((m, i) => ({ memberId: m.memberId, servings: servings[i]!, manual: false })),
+    perServing: { kcal: r.kcal, proteinG: r.protein, carbsG: r.carbs, fatG: r.fat },
+  };
+};
+
+/** The family's usual day (prototype Cardapio, state `semana`). */
+const usualDay = (date: string): MenuMeal[] => [
+  mealOf(date, 'breakfast', 'receita-pao-com-ovos-mexidos', [2, 1, 1]),
+  mealOf(date, 'lunch', 'receita-frango-ao-curry-com-arroz', [1, 1, 1]),
+  mealOf(date, 'afternoon_snack', 'receita-iogurte-com-granola', [1.5, 1.75, 1]),
+  mealOf(date, 'dinner', 'receita-omelete-de-legumes', [1, 1, 1]),
+];
+
+const coverageOf = (weekStart: string): Coverage[] =>
+  weekDays(weekStart).flatMap((date) => [
+    { memberId: 'guilherme', date, percent: { kcal: 97, protein: 89, carbs: 79, fat: 127 } },
+    { memberId: 'marina', date, percent: { kcal: 101, protein: 95, carbs: 82, fat: 127 } },
+  ]);
+
+const week = (weekStart: string, menuId: string, mealCount = 28): WeeklyMenu => {
+  const days = weekDays(weekStart);
+  let meals = days.flatMap(usualDay);
+  if (weekStart === '2026-12-07') meals = [...days.slice(0, 6).flatMap(usualDay), mealOf(days[6]!, 'lunch', 'receita-arroz-com-frango-grelhado', [1.5, 1, 1])];
+  return { menuId, weekStart, status: 'approved', includeLateSnack: false, approvedAt: `${addDays(weekStart, -1)}T20:00:00.000Z`, meals: meals.slice(0, mealCount), coverage: coverageOf(weekStart), warnings: [] };
+};
+
+/** The service's rule in small (DEC-104 items 2 and 5): per day and meal, the least used recipe compatible with every
+ * member's restrictions (at most twice a week while there is another), then the name; none leaves the meal empty. */
+function planWeek(recipes: ReadonlyArray<FakeRecipe>, days: ReadonlyArray<string>, lateSnack: boolean): { meals: MenuMeal[]; warnings: string[] } {
+  const excluded = new Set(Object.values(RESTRICTIONS).flatMap((r) => r.excludedAllergens));
+  const diets = new Set(Object.values(RESTRICTIONS).flatMap((r) => (r.diet ? [r.diet] : [])));
+  const limiting = new Map<string, number>();
+  const compatible = (r: FakeRecipe) => {
+    const allergens = r.allergens.filter((a) => excluded.has(a));
+    const notFor = r.notForDiets.filter((d) => diets.has(d));
+    for (const a of allergens) limiting.set(`allergen:${a}`, (limiting.get(`allergen:${a}`) ?? 0) + 1);
+    for (const d of notFor) limiting.set(`diet:${d}`, (limiting.get(`diet:${d}`) ?? 0) + 1);
+    return allergens.length === 0 && notFor.length === 0;
+  };
+  const eligible = recipes.filter(compatible);
+  const uses = new Map<string, number>();
+  const meals: MenuMeal[] = [];
+  const warnings = new Set<string>();
+  const slots: Meal[] = ['breakfast', 'lunch', 'afternoon_snack', 'dinner', ...(lateSnack ? (['late_snack'] as Meal[]) : [])];
+  for (const date of days) {
+    for (const meal of slots) {
+      const options = eligible.filter((r) => r.meals.includes(meal) || (meal === 'late_snack' && r.meals.includes('afternoon_snack')));
+      if (options.length === 0) {
+        warnings.add(`no-recipes:${meal}`);
+        continue;
+      }
+      const pick = [...options].sort((a, b) => (uses.get(a.recipeId) ?? 0) - (uses.get(b.recipeId) ?? 0) || a.name.localeCompare(b.name))[0]!;
+      const used = (uses.get(pick.recipeId) ?? 0) + 1;
+      uses.set(pick.recipeId, used);
+      if (used > 2) warnings.add('repeated-recipes');
+      meals.push(mealOf(date, meal, pick.recipeId, [meal === 'breakfast' ? 2 : 1, meal === 'afternoon_snack' ? 1.75 : 1, 1]));
+    }
+  }
+  if (warnings.size > 0 && limiting.size > 0) {
+    const top = [...limiting.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([code]) => code);
+    warnings.add(`restrictions:${top.join(',')}`);
+  }
+  return { meals, warnings: [...warnings] };
+}
+
+export interface FakeMenuState {
+  readonly persona: FakePersona;
+  menus: Record<string, WeeklyMenu>;
+  recipes: ReadonlyArray<FakeRecipe>;
+  seq: number;
+}
+
+export function createFakeMenuState(persona: FakePersona = 'adult'): FakeMenuState {
+  const empty = persona === 'emptyFamily';
+  return {
+    persona,
+    recipes: empty ? [] : FAKE_MENU_RECIPES,
+    menus: empty
+      ? {}
+      : {
+          '2026-11-16': week('2026-11-16', 'cardapio-2026-11-16', 26),
+          '2026-11-23': week('2026-11-23', 'cardapio-2026-11-23'),
+          '2026-11-30': week('2026-11-30', 'cardapio-2026-11-30'),
+          '2026-12-07': week('2026-12-07', 'cardapio-2026-12-07'),
+        },
+    seq: 0,
+  };
+}
+
+const wait = (ms: number) => (ms > 0 ? new Promise((r) => setTimeout(r, ms)) : Promise.resolve());
+
+export function createFakeMenuGateway(state: FakeMenuState = createFakeMenuState(), latency = 0): MenuGateway {
+  const today = FAKE_TODAY;
+  const isPast = (weekStart: string) => addDays(weekStart, 6) < addDays(today, -1);
+  const adult = () => {
+    if (state.persona === 'dependent') throw new MenuError('adult-required');
+  };
+  const find = (menuId: string) => {
+    const menu = Object.values(state.menus).find((m) => m.menuId === menuId);
+    if (!menu) throw new MenuError('menu-not-found');
+    if (isPast(menu.weekStart)) throw new MenuError('past-week');
+    return menu;
+  };
+  const save = (menu: WeeklyMenu) => {
+    state.menus = { ...state.menus, [menu.weekStart]: menu };
+  };
+  const recover = (menu: WeeklyMenu, meals: MenuMeal[]): WeeklyMenu => ({ ...menu, meals: [...meals].sort((a, b) => a.date.localeCompare(b.date) || order(a.meal) - order(b.meal)) });
+  const order = (m: Meal) => ['breakfast', 'lunch', 'afternoon_snack', 'dinner', 'late_snack'].indexOf(m);
+  const same = (a: Slot, b: Slot) => a.date === b.date && a.meal === b.meal;
+
+  return {
+    async getContext() {
+      await wait(latency);
+      const me = state.persona === 'dependent' ? 'lia' : 'guilherme';
+      const context: MenuContext = { familyId: FAMILY, memberId: me, canEdit: state.persona !== 'dependent', members: MEMBERS };
+      return context;
+    },
+    async getWeeklyMenu(_familyId, weekStart) {
+      await wait(latency);
+      const menu = state.menus[mondayOf(weekStart)] ?? null;
+      if (!menu || state.persona !== 'dependent') return menu ? structuredClone(menu) : null;
+      return { ...structuredClone(menu), coverage: [], warnings: (menu.warnings ?? []).filter((w) => !w.startsWith('coverage:')) };
+    },
+    async generateMenu(_familyId, weekStart, options) {
+      await wait(latency * 4);
+      adult();
+      if (isPast(weekStart)) throw new MenuError('past-week');
+      if (state.recipes.length === 0) throw new MenuError('no-recipes');
+      if (state.menus[weekStart] && !options.replaceExisting) throw new MenuError('menu-exists');
+      const { meals, warnings } = planWeek(state.recipes, weekDays(weekStart), options.includeLateSnack);
+      const menu: WeeklyMenu = {
+        menuId: `cardapio-gerado-${++state.seq}`,
+        weekStart,
+        status: 'draft',
+        includeLateSnack: options.includeLateSnack,
+        approvedAt: null,
+        meals,
+        coverage: coverageOf(weekStart),
+        warnings: [...warnings, ...[1, 3, 5].map((d, i) => `coverage:marina:${addDays(weekStart, d)}:protein:${[82, 85, 88][i]}`)],
+      };
+      save(recover(menu, menu.meals as MenuMeal[]));
+      return { menuId: menu.menuId, warnings: menu.warnings ?? [] };
+    },
+    async updateMeal(_familyId, menuId, input) {
+      await wait(latency);
+      adult();
+      const menu = find(menuId);
+      const current = menu.meals.find((m) => same(m, input));
+      let meals = menu.meals.filter((m) => m !== current);
+      if (input.recipeId || input.servings?.length) {
+        const base = input.recipeId ? mealOf(input.date, input.meal, input.recipeId, [1, 1, 1]) : current;
+        if (!base) throw new MenuError('recipe-required');
+        if (input.recipeId && !byId(input.recipeId)) throw new MenuError('recipe-not-found');
+        const servings = MEMBERS.map((m) => {
+          const manual = input.servings?.find((s) => s.memberId === m.memberId);
+          const kept = current?.servings.find((s) => s.memberId === m.memberId && s.manual);
+          const auto = input.recipeId ? base.servings.find((s) => s.memberId === m.memberId)! : (current?.servings.find((s) => s.memberId === m.memberId) ?? { memberId: m.memberId, servings: 1, manual: false });
+          return manual ? { memberId: m.memberId, servings: manual.servings, manual: true } : (kept ?? auto);
+        });
+        meals = [...meals, { ...base, servings }];
+      } else if (!current) {
+        throw new MenuError('meal-not-found');
+      }
+      save(recover(menu, meals));
+    },
+    async approveMenu(_familyId, menuId) {
+      await wait(latency);
+      adult();
+      const menu = find(menuId);
+      if (menu.status === 'approved') throw new MenuError('already-approved');
+      save({ ...menu, status: 'approved', approvedAt: `${today}T16:10:00.000Z` });
+    },
+    async duplicateMeal(_familyId, menuId, from, to) {
+      await wait(latency);
+      adult();
+      const menu = find(menuId);
+      const source = menu.meals.find((m) => same(m, from));
+      if (!source) throw new MenuError('meal-not-found');
+      const meals = [...menu.meals.filter((m) => !to.some((t) => same(t, m))), ...to.map((t) => ({ ...source, date: t.date, meal: t.meal, servings: source.servings.map((s) => ({ ...s })) }))];
+      save(recover(menu, meals));
+    },
+    async duplicateWeek(_familyId, sourceWeekStart, targetWeekStart, replaceExisting) {
+      await wait(latency);
+      adult();
+      if (isPast(targetWeekStart)) throw new MenuError('past-week');
+      const source = state.menus[sourceWeekStart];
+      if (!source) throw new MenuError('menu-not-found');
+      if (state.menus[targetWeekStart] && !replaceExisting) throw new MenuError('menu-exists');
+      const offset = Math.round((Date.parse(targetWeekStart) - Date.parse(sourceWeekStart)) / 86_400_000);
+      save({
+        menuId: `cardapio-copia-${++state.seq}`,
+        weekStart: targetWeekStart,
+        status: 'draft',
+        includeLateSnack: source.includeLateSnack,
+        approvedAt: null,
+        meals: source.meals.map((m) => ({ ...m, date: addDays(m.date, offset) })),
+        coverage: coverageOf(targetWeekStart),
+        warnings: [],
+      });
+    },
+    async listRecipes() {
+      await wait(latency);
+      return state.recipes.map(({ recipeId, name, meals, kcal }) => ({ recipeId, name, meals, kcal }));
+    },
+    async getRecipe(_familyId, recipeId) {
+      await wait(latency);
+      const r = state.recipes.find((x) => x.recipeId === recipeId);
+      if (!r) throw new MenuError('recipe-not-found');
+      const info: RecipeInfo = { recipeId: r.recipeId, name: r.name, meals: r.meals, allergens: r.allergens, notForDiets: r.notForDiets, allergenSources: r.allergenSources };
+      return info;
+    },
+    async getRestrictions(_familyId, memberId) {
+      await wait(latency);
+      return RESTRICTIONS[memberId] ?? null;
+    },
+  };
+}

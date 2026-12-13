@@ -1,0 +1,36 @@
+// Port of the menu screens: the family context, the weekly menu and its commands, the recipes to swap with and the
+// restrictions for the warnings. Adapters: HTTP (servico-alimentacao and identity) and fake (dev and tests).
+
+import type { Meal, MemberRestrictions, MenuContext, RecipeInfo, RecipeOption, WeeklyMenu } from './menu.ts';
+
+export interface Call {
+  readonly signal?: AbortSignal;
+}
+
+export interface Slot {
+  readonly date: string;
+  readonly meal: Meal;
+}
+
+export interface MenuGateway {
+  getContext(call?: Call): Promise<MenuContext | null>;
+  getWeeklyMenu(familyId: string, weekStart: string, call?: Call): Promise<WeeklyMenu | null>;
+  generateMenu(familyId: string, weekStart: string, options: { readonly replaceExisting: boolean; readonly includeLateSnack: boolean }): Promise<{ readonly menuId: string; readonly warnings: ReadonlyArray<string> }>;
+  updateMeal(familyId: string, menuId: string, input: Slot & { readonly recipeId?: string; readonly servings?: ReadonlyArray<{ readonly memberId: string; readonly servings: number }> }): Promise<void>;
+  approveMenu(familyId: string, menuId: string): Promise<void>;
+  duplicateMeal(familyId: string, menuId: string, from: Slot, to: ReadonlyArray<Slot>): Promise<void>;
+  duplicateWeek(familyId: string, sourceWeekStart: string, targetWeekStart: string, replaceExisting: boolean): Promise<void>;
+  listRecipes(familyId: string, call?: Call): Promise<ReadonlyArray<RecipeOption>>;
+  getRecipe(familyId: string, recipeId: string, call?: Call): Promise<RecipeInfo>;
+  getRestrictions(familyId: string, memberId: string, call?: Call): Promise<MemberRestrictions | null>;
+}
+
+/** A command refused by the service: `code` of its problem+json (`menu-exists`, `past-week`, `no-recipes`…) or `network`. */
+export class MenuError extends Error {
+  readonly code: string;
+  constructor(code: string) {
+    super(code);
+    this.code = code;
+    this.name = 'MenuError';
+  }
+}

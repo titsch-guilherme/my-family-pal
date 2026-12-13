@@ -1,8 +1,9 @@
 // Components of the nutrition screens (module 02) over the `mfp-*` classes of mfp-components.css: FoodItem, FoodBadge,
-// MacroSplit, NutritionFacts and Fab (05-design/design-system/componentes/3-aprovado/<Name>/README.md; specs in
+// MacroSplit, NutritionFacts, Fab and MealCard (05-design/design-system/componentes/3-aprovado/<Name>/README.md; specs in
 // 11-especificacoes/00-design-system/<Name>/web-app.md). Texts always come from the caller (catalog).
 
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import { Avatar, type AvatarTone, type Macro } from './display.tsx';
 
 const cx = (...parts: ReadonlyArray<string | false | null | undefined>) => parts.filter(Boolean).join(' ');
 
@@ -419,5 +420,77 @@ export function MealLogItems({ items, style }: { readonly items: ReadonlyArray<M
         );
       })}
     </ul>
+  );
+}
+
+export interface MealCardServing {
+  /** Member name: initial of the avatar. */
+  readonly name: string;
+  /** Written serving, e.g. "1,5" (the caller formats it in the UI language). */
+  readonly servings: ReactNode;
+  readonly tone?: AvatarTone;
+  /** Accessible text of the chip, e.g. "Guilherme, 1,5 porção". */
+  readonly label?: string;
+}
+
+export interface MealCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  /** Meal (overline), e.g. "Almoço". */
+  readonly time: ReactNode;
+  /** Recipe name (a link to the recipe may be passed). */
+  readonly name: ReactNode;
+  /** Calories per serving, e.g. "620 kcal por porção". */
+  readonly kcal: ReactNode;
+  /** Protein, carbs and fat (grams or %), with the accessible label of the bar. */
+  readonly macros?: ReadonlyArray<Macro>;
+  readonly macrosLabel?: string;
+  /** Legend under the bar (the prototype's family menu shows only the bar). */
+  readonly legend?: boolean;
+  /** Servings of each member (family menu variant). */
+  readonly servings?: ReadonlyArray<MealCardServing>;
+  /** Swap/adjust button (`mfp-meal-card__action`); absent when the menu is read-only. */
+  readonly action?: ReactNode;
+  readonly nameAs?: 'h2' | 'h3' | 'h4';
+}
+
+/** MealCard (DS-COMP-MEALCARD): a meal of the weekly menu, `.mfp-card.mfp-meal-card`. */
+export function MealCard({ time, name, kcal, macros, macrosLabel, legend = false, servings, action, nameAs: Name = 'h3', className, ...rest }: MealCardProps) {
+  return (
+    <article className={cx('mfp-card', 'mfp-meal-card', className)} {...rest}>
+      <div>
+        <p className="mfp-meal-card__time">{time}</p>
+        <Name className="mfp-meal-card__name">{name}</Name>
+        <p className="mfp-meal-card__kcal">{kcal}</p>
+      </div>
+      {action ?? <span />}
+      {macros && macros.length > 0 ? (
+        <>
+          <div className="mfp-macro-bar" role="img" aria-label={macrosLabel}>
+            {macros.map((m) => {
+              const total = macros.reduce((sum, x) => sum + Math.max(x.grams, 0), 0) || 1;
+              return <span key={m.kind} className={`mfp-macro-bar__seg mfp-macro-bar__seg--${m.kind}`} style={{ ['--mfp-macro-value' as string]: `${(Math.max(m.grams, 0) / total) * 100}%` }} />;
+            })}
+          </div>
+          {legend ? (
+            <ul className="mfp-macro-legend" aria-hidden="true">
+              {macros.map((m) => (
+                <li key={m.kind} className={`mfp-macro-legend__item mfp-macro-legend__item--${m.kind}`}>
+                  {m.label}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </>
+      ) : null}
+      {servings && servings.length > 0 ? (
+        <div className="mfp-meal-card__servings">
+          {servings.map((s) => (
+            <span key={s.name} className="mfp-meal-card__serving" aria-label={s.label}>
+              <Avatar name={s.name} size="sm" {...(s.tone ? { tone: s.tone } : {})} />
+              <span aria-hidden={s.label ? true : undefined}>{s.servings}</span>
+            </span>
+          ))}
+        </div>
+      ) : null}
+    </article>
   );
 }
