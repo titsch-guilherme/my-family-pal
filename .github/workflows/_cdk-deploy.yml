@@ -42,7 +42,8 @@ jobs:
   deploy:
     name: deploy (${{ inputs.environment }})
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # Up to 2 hours for the Amplify domain certificate of the preview stack (Provider totalTimeout), plus the rest.
+    timeout-minutes: 150
     environment: ${{ inputs.environment }}
     concurrency:
       group: cdk-deploy-${{ inputs.environment }}-${{ inputs.account-key }}

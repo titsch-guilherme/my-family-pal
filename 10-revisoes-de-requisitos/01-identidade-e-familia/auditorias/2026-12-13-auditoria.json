@@ -3,9 +3,9 @@
   "titulo": "01-identidade-e-familia",
   "sigla": "IDF",
   "data": "2026-12-13",
-  "gerado_em": "2026-12-13T09:06:09",
-  "total_rf": 44,
-  "prontos": 44,
+  "gerado_em": "2026-12-13T14:02:18",
+  "total_rf": 50,
+  "prontos": 50,
   "percentual": 100.0,
   "rfs": [
     {
@@ -5375,41 +5375,774 @@
       "falhas": 0,
       "avisos": 0,
       "pronto": true
+    },
+    {
+      "id": "RF-IDF-SOBRE-001",
+      "titulo": "Link \"Sobre o app\" na tela Família",
+      "capacidade": "sobre-o-app",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-SOBRE-001"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-I18N-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Familia, FamiliaAdaptativa, InicioDependente, SobreApp"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 2,
+      "pronto": true
+    },
+    {
+      "id": "RF-IDF-SOBRE-002",
+      "titulo": "Tela Sobre o app",
+      "capacidade": "sobre-o-app",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-SOBRE-001, RN-IDF-SOBRE-002, RN-IDF-SOBRE-008"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-I18N-001, RNF-I18N-002"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "SobreApp"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 2,
+      "pronto": true
+    },
+    {
+      "id": "RF-IDF-SOBRE-003",
+      "titulo": "Termos de Uso e Política de Privacidade a partir do app",
+      "capacidade": "sobre-o-app",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-SOBRE-003, RN-IDF-SOBRE-004, RN-IDF-SOBRE-008"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-I18N-010, RNF-PRIV-011"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "SobreApp"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 2,
+      "pronto": true
+    },
+    {
+      "id": "RF-IDF-SOBRE-004",
+      "titulo": "Licenças de código aberto",
+      "capacidade": "sobre-o-app",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-SOBRE-005, RN-IDF-SOBRE-008"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0029"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "SobreApp"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-IDF-SOBRE-005",
+      "titulo": "Atribuições de dados e conteúdo",
+      "capacidade": "sobre-o-app",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-SOBRE-006, RN-IDF-SOBRE-008"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0046"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "SobreApp"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 1,
+      "pronto": true
+    },
+    {
+      "id": "RF-IDF-SOBRE-006",
+      "titulo": "Perguntas frequentes sobre as funcionalidades",
+      "capacidade": "sobre-o-app",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "ok",
+          "detalhe": "status `aprovado`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IDF-SOBRE-007, RN-IDF-SOBRE-008"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "aviso",
+          "detalhe": "Nenhum ADR na matriz."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-I18N-001, RNF-I18N-002"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "SobreApp"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 0,
+      "avisos": 2,
+      "pronto": true
     }
   ],
   "bloqueios": [],
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 1,
-      "em_revisao": 0,
+      "aprovado": 0,
+      "em_revisao": 1,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 1
+      "rev_aprovado": 0,
+      "invalidado": 1
     },
     "PQ": {
-      "total": 18,
-      "aprovado": 18,
+      "total": 21,
+      "aprovado": 21,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 18
+      "rev_aprovado": 21
     },
     "RF": {
-      "total": 44,
-      "aprovado": 44,
+      "total": 50,
+      "aprovado": 50,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 44
+      "rev_aprovado": 50
     },
     "CAP": {
-      "total": 4,
-      "aprovado": 4,
+      "total": 5,
+      "aprovado": 5,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 4
+      "rev_aprovado": 5
     },
     "ART": {
       "total": 2,
@@ -5420,12 +6153,12 @@
       "rev_aprovado": 2
     },
     "TELA": {
-      "total": 13,
-      "aprovado": 13,
+      "total": 14,
+      "aprovado": 14,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 13
+      "rev_aprovado": 14
     },
     "FLUXO": {
       "total": 4,
@@ -5436,20 +6169,20 @@
       "rev_aprovado": 4
     },
     "COMP": {
-      "total": 17,
-      "aprovado": 17,
+      "total": 18,
+      "aprovado": 18,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 17
+      "rev_aprovado": 18
     },
     "ADR": {
-      "total": 13,
-      "aprovado": 13,
+      "total": 15,
+      "aprovado": 15,
       "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 11
+      "rev_aprovado": 12
     }
   },
   "falhas_por_check": {},
@@ -5466,7 +6199,7 @@
       "id": "ADI-008",
       "item": "PQ-063: administradores e IdP do backoffice",
       "falta": "Quem são os administradores iniciais; IdP (usuário e senha + MFA no pool, ou Google corporativo federado); papéis de operador; capacidade `gestao-de-operadores`",
-      "estado": "adiado (2026-12-07)",
+      "estado": "respondido (2026-12-13): ADR-0060 aprovado e BKO-P-16/BKO-P-18 decididas na rodada r01 do 05",
       "retomar": "`IMPL:web-admin-app`"
     },
     {
@@ -5479,7 +6212,17 @@
   ],
   "avisos": [],
   "revisao_adiada": false,
-  "alterados_desde_decisao": [],
+  "alterados_desde_decisao": [
+    {
+      "chave": "MOD:01-identidade-e-familia",
+      "tipo": "MOD",
+      "id": "MOD-IDF",
+      "titulo": "01-identidade-e-familia",
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "invalida_aprovacao": true
+    }
+  ],
   "telas_a_atualizar": [
     {
       "chave": "TELA:identidade-e-familia/AceitarConvite",
@@ -5503,13 +6246,6 @@
       "motivo": "RF aprovado em 2026-12-13-r12, depois da tela (2026-12-08-r02)"
     },
     {
-      "chave": "TELA:identidade-e-familia/FamiliaAdaptativa",
-      "tipo": "TELA",
-      "id": "identidade-e-familia/FamiliaAdaptativa",
-      "rf": "RF-IDF-FAMILIA-002",
-      "motivo": "RF alterado depois da aprovação da tela (aceee69b → a52c7f3a)"
-    },
-    {
       "chave": "FLUXO:identidade-e-familia/02-adicionar-membro-e-convidar",
       "tipo": "FLUXO",
       "id": "identidade-e-familia/02-adicionar-membro-e-convidar",
@@ -5525,7 +6261,6 @@
     }
   ],
   "resolvidos": {
-    "MOD:01-identidade-e-familia": "aprovado na rodada 2026-12-12-r11",
     "PQ:IDF-P-01": "decidida (registrada no módulo)",
     "PQ:IDF-P-02": "decidida (registrada no módulo)",
     "PQ:IDF-P-03": "decidida (registrada no módulo)",
@@ -5544,6 +6279,9 @@
     "PQ:IDF-P-16": "decidida (registrada no módulo)",
     "PQ:IDF-P-17": "decidida (registrada no módulo)",
     "PQ:IDF-P-18": "decidida (registrada no módulo)",
+    "PQ:IDF-P-19": "decidida (registrada no módulo)",
+    "PQ:IDF-P-20": "decidida (registrada no módulo)",
+    "PQ:IDF-P-21": "decidida (registrada no módulo)",
     "RF:RF-IDF-AUTH-001": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-AUTH-002": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-AUTH-003": "aprovado na rodada 2026-12-08-r02",
@@ -5592,25 +6330,34 @@
     "RF:RF-IDF-FAMILIA-007": "aprovado na rodada 2026-12-08-r02",
     "RF:RF-IDF-FAMILIA-008": "aprovado na rodada 2026-12-08-r02",
     "CAP:gestao-de-familia": "aprovado na rodada 2026-12-12-r11",
-    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-12-r13 de 03-saude-e-exercicios",
-    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-12-r11",
+    "RF:RF-IDF-SOBRE-001": "aprovado na rodada 2026-12-13-r13",
+    "RF:RF-IDF-SOBRE-002": "aprovado na rodada 2026-12-13-r13",
+    "RF:RF-IDF-SOBRE-003": "aprovado na rodada 2026-12-13-r13",
+    "RF:RF-IDF-SOBRE-004": "aprovado na rodada 2026-12-13-r13",
+    "RF:RF-IDF-SOBRE-005": "aprovado na rodada 2026-12-13-r13",
+    "RF:RF-IDF-SOBRE-006": "aprovado na rodada 2026-12-13-r13",
+    "CAP:sobre-o-app": "aprovado na rodada 2026-12-13-r13",
+    "ART:catalogo-de-textos": "aprovado na rodada 2026-12-13-r13",
+    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-13-r13",
     "TELA:identidade-e-familia/AceitarConvite": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/Compartilhar": "aprovado na rodada 2026-12-11-r05",
     "TELA:identidade-e-familia/Convite": "aprovado na rodada 2026-12-12-r11",
     "TELA:identidade-e-familia/ConviteWeb": "aprovado na rodada 2026-12-11-r10",
     "TELA:identidade-e-familia/CriarFamilia": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/Dependente": "aprovado na rodada 2026-12-08-r02",
-    "TELA:identidade-e-familia/Familia": "aprovado na rodada 2026-12-12-r11",
-    "TELA:identidade-e-familia/FamiliaAdaptativa": "aprovado na rodada 2026-12-11-r06",
-    "TELA:identidade-e-familia/InicioDependente": "aprovado na rodada 2026-12-12-r11",
+    "TELA:identidade-e-familia/Familia": "aprovado na rodada 2026-12-13-r13",
+    "TELA:identidade-e-familia/FamiliaAdaptativa": "aprovado na rodada 2026-12-13-r13",
+    "TELA:identidade-e-familia/InicioDependente": "aprovado na rodada 2026-12-13-r13",
     "TELA:identidade-e-familia/Login": "aprovado na rodada 2026-12-08-r02",
     "TELA:identidade-e-familia/MembroPendente": "aprovado na rodada 2026-12-11-r06",
     "TELA:identidade-e-familia/PerfilAdulto": "aprovado na rodada 2026-12-12-r11",
+    "TELA:identidade-e-familia/SobreApp": "aprovado na rodada 2026-12-13-r13",
     "TELA:identidade-e-familia/Termos": "aprovado na rodada 2026-12-08-r02",
     "FLUXO:identidade-e-familia/01-entrada": "aprovado na rodada 2026-12-08-r02",
     "FLUXO:identidade-e-familia/02-adicionar-membro-e-convidar": "aprovado na rodada 2026-12-12-r11",
     "FLUXO:identidade-e-familia/03-aceitar-convite": "aprovado na rodada 2026-12-08-r02",
     "FLUXO:identidade-e-familia/04-perfil-sair-e-excluir-conta": "aprovado na rodada 2026-12-08-r02",
+    "COMP:Accordion": "aprovado na rodada 2026-12-13-r13",
     "COMP:ActionDock": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
@@ -5637,9 +6384,11 @@
     "ADR:ADR-0022": "aprovado na rodada 2026-12-08-r02",
     "ADR:ADR-0023": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "ADR:ADR-0026": "aprovado na rodada 2026-12-08-r02",
+    "ADR:ADR-0029": "aprovado (status `aprovado` no documento)",
     "ADR:ADR-0032": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "ADR:ADR-0041": "aprovado (status `aprovado` no documento)",
     "ADR:ADR-0043": "aprovado na rodada 2026-12-10-r03",
-    "ADR:ADR-0044": "aprovado (status `aprovado` no documento)"
+    "ADR:ADR-0044": "aprovado (status `aprovado` no documento)",
+    "ADR:ADR-0046": "aprovado na rodada 2026-12-12-r03 de 02-alimentacao"
   }
 }

@@ -450,7 +450,8 @@ Capacidades futuras pedidas numa revisão de outro módulo, para um módulo já 
 
 | ID | Capacidade futura | Módulo dono | Origem | Estado |
 |---|---|---|---|---|
-| BL-IDF-LIC-01 | **Área de licenças** no app: licenças de código aberto e atribuições de dados (Open Food Facts sob a ODbL, USDA FoodData Central) | `01-identidade-e-familia` | Revisão r01 do 02 (2026-12-12), feedback do ADR-0046 | proposto; precisa estar pronta antes de o catálogo com Open Food Facts ir para produção |
+| BL-IDF-LIC-01 | **Área de licenças** no app: licenças de código aberto e atribuições de dados (Open Food Facts sob a ODbL, USDA FoodData Central) | `01-identidade-e-familia` | Revisão r01 do 02 (2026-12-12), feedback do ADR-0046 | **virou requisito em 2026-12-13:** `RF-IDF-SOBRE-004` e `RF-IDF-SOBRE-005` (capacidade `sobre-o-app`); precisa estar pronta antes de o catálogo com Open Food Facts ir para produção |
+| BL-IDF-SOBRE-01 | **FAQ remoto** editável no backoffice, sem nova versão do app | `01-identidade-e-familia` | Sugestão de IDF-P-20 (2026-12-13) | proposto; só se a rodada aceitar o FAQ dentro do app |
 
 ## Módulos aprovados depois da Fase 0 (revisão geral, 2026-12-13)
 

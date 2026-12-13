@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/admin/commands/AdminSetAssistantMonthlyCap.v1.json",
+  "title": "AdminSetAssistantMonthlyCap",
+  "description": "Altera o teto mensal padrão por família (USD 0,50 a 20,00); vale em até 1 minuto. A prévia (`dryRun`) diz quantas famílias ficam sem o assistente.",
+  "x-contract": {
+    "id": "CMD-AdminSetAssistantMonthlyCap",
+    "service": "agent",
+    "route": "POST /api/agent/v1/commands/AdminSetAssistantMonthlyCap",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-USOIA-002"
+    ],
+    "status": "proposto",
+    "events": []
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin"
+    ],
+    "reason": "required",
+    "confirmation": "two-step",
+    "recentPasskey": true,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "set_assistant_monthly_cap",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "monthlyCapUsd": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 20,
+      "description": "Dólares por família por mês (RN-BKO-USOIA-003)."
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "support",
+            "privacy",
+            "abuse",
+            "data-correction",
+            "other"
+          ],
+          "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+        }
+      },
+      "required": [
+        "category",
+        "text"
+      ]
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "true: não executa; devolve a prévia com `confirmationId` (RN-BKO-MCP-004)."
+    },
+    "confirmationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório para executar, em todos os canais (DEC-181)."
+    }
+  },
+  "required": [
+    "monthlyCapUsd",
+    "reason"
+  ],
+  "if": {
+    "properties": {
+      "dryRun": {
+        "const": true
+      }
+    },
+    "required": [
+      "dryRun"
+    ]
+  },
+  "then": {
+    "not": {
+      "required": [
+        "confirmationId"
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "confirmationId"
+    ]
+  },
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "previous": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 20,
+        "description": "Dólares por família por mês (RN-BKO-USOIA-003)."
+      },
+      "current": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 20,
+        "description": "Dólares por família por mês (RN-BKO-USOIA-003)."
+      },
+      "familiesOverCap": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "required": [
+      "previous",
+      "current",
+      "familiesOverCap"
+    ]
+  }
+}

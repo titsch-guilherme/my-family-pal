@@ -52,3 +52,4 @@ Tudo o que `servico-identidade-familia` precisa implementar neste módulo, na or
 | 31 | RF-IDF-CONVITE-012 | Convidado já é membro desta família | [spec](../convites/RF-IDF-CONVITE-012/servico-identidade-familia.md) | implementada | pronta |  |
 | 32 | RF-IDF-CONVITE-013 | Convidado já é membro de outra família | [spec](../convites/RF-IDF-CONVITE-013/servico-identidade-familia.md) | implementada | pronta |  |
 | 33 | RF-IDF-CONVITE-014 | Convite de vínculo de conta Google a perfil de dependente | [spec](../convites/RF-IDF-CONVITE-014/servico-identidade-familia.md) | implementada | pronta |  |
+| 34 | RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | [spec](../sobre-o-app/RF-IDF-SOBRE-003/servico-identidade-familia.md) | a fazer | pronta |  |

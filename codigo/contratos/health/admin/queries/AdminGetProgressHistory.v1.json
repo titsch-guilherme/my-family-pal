@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/admin/queries/AdminGetProgressHistory.v1.json",
+  "title": "AdminGetProgressHistory",
+  "description": "Espelho administrativo de `QRY-GetProgressHistory`: Registros de uma medida ou de um objetivo, por data, para o histórico e o gráfico (padrão: últimos 2 meses).",
+  "x-contract": {
+    "id": "QRY-AdminGetProgressHistory",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/AdminGetProgressHistory",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Leitura; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-API-009"
+    ],
+    "status": "proposto",
+    "mirrorOf": "QRY-GetProgressHistory"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "read-only"
+    ],
+    "reason": "required",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": true,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "admin_get_progress_history",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        },
+        "goalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "measureId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Medida: id do catálogo ART-MEDIDAS (ex.: `body-weight`, `circumference-waist-right`)."
+        },
+        "performanceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 60 caracteres, sem espaços nas pontas."
+        },
+        "from": {
+          "type": "string",
+          "format": "date",
+          "description": "Data local (AAAA-MM-DD)."
+        },
+        "to": {
+          "type": "string",
+          "format": "date",
+          "description": "Data local (AAAA-MM-DD)."
+        },
+        "reason": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "support",
+                "privacy",
+                "abuse",
+                "data-correction",
+                "other"
+              ],
+              "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+            }
+          },
+          "required": [
+            "category",
+            "text"
+          ]
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId",
+        "reason"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "entryId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Identificador opaco (ULID)."
+                  },
+                  "measureId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "performanceName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "value": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 100000,
+                    "multipleOf": 0.01,
+                    "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+                  },
+                  "unit": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 16,
+                    "description": "Unidade: a da medida do catálogo, ou livre no desempenho (ex.: min, m)."
+                  },
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "description": "Data local (AAAA-MM-DD)."
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 200,
+                    "description": "Até 200 caracteres."
+                  },
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "manual",
+                      "assessment",
+                      "estimated_from_skinfolds"
+                    ]
+                  },
+                  "assessmentId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "isGoalInitial": {
+                    "type": "boolean"
+                  },
+                  "createdBy": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Membro-alvo (ULID)."
+                  },
+                  "editedBy": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Instante UTC (ISO 8601) em que o registro foi criado; a edição não o altera (RN-SAU-PROGRESSO-006)."
+                  },
+                  "editedAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time",
+                    "description": "Instante UTC (ISO 8601) da última edição; null se nunca editado (RN-SAU-PROGRESSO-006)."
+                  }
+                },
+                "required": [
+                  "entryId",
+                  "value",
+                  "unit",
+                  "date",
+                  "source",
+                  "createdBy",
+                  "createdAt",
+                  "editedAt"
+                ]
+              },
+              "minItems": 0
+            },
+            "targetValue": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "items"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hidden": {
+              "const": true
+            },
+            "reveal": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "command": {
+                  "const": "CMD-AdminRevealSensitiveData"
+                },
+                "memberId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Identificador opaco (ULID)."
+                }
+              },
+              "required": [
+                "command",
+                "memberId"
+              ]
+            }
+          },
+          "required": [
+            "hidden"
+          ]
+        }
+      ],
+      "description": "Sem revelação ativa do operador para o membro, volta `{\"hidden\": true}` (RN-BKO-VISAO-005)."
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

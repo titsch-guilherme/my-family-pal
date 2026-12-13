@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/admin/queries/AdminGetMemberData.v1.json",
+  "title": "AdminGetMemberData",
+  "description": "Resumo dos dados do membro neste módulo, para a ficha da família; os itens sensíveis voltam escondidos até a revelação.",
+  "x-contract": {
+    "id": "QRY-AdminGetMemberData",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/AdminGetMemberData",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Leitura; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-VISAO-004",
+      "RF-BKO-API-002"
+    ],
+    "status": "proposto"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "read-only"
+    ],
+    "reason": "required",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "get_member_data (module = nutrition)",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "reason": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "support",
+                "privacy",
+                "abuse",
+                "data-correction",
+                "other"
+              ],
+              "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+            }
+          },
+          "required": [
+            "category",
+            "text"
+          ]
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId",
+        "reason"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "module": {
+          "type": "string",
+          "enum": [
+            "nutrition"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "key": {
+                "type": "string",
+                "enum": [
+                  "weeklyMenu",
+                  "recipes",
+                  "familyFoods",
+                  "macroTargets",
+                  "dietaryRestrictions",
+                  "foodDiaryToday"
+                ]
+              },
+              "sensitive": {
+                "type": "boolean"
+              },
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "hidden": {
+                        "const": true
+                      },
+                      "reveal": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "command": {
+                            "const": "CMD-AdminRevealSensitiveData"
+                          },
+                          "memberId": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64,
+                            "description": "Identificador opaco (ULID)."
+                          }
+                        },
+                        "required": [
+                          "command",
+                          "memberId"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "hidden"
+                    ]
+                  },
+                  {
+                    "description": "Resumo do item (forma do contrato público do módulo)."
+                  }
+                ]
+              }
+            },
+            "required": [
+              "key",
+              "sensitive",
+              "value"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 6
+        }
+      },
+      "required": [
+        "module",
+        "items"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}
