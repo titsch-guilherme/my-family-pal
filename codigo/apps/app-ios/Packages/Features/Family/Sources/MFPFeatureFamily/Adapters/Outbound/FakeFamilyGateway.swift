@@ -1,7 +1,7 @@
 import Foundation
 
-/// Serviço em memória (dev sem back-end e testes): mesma família semente do web-app e do Android, com as regras
-/// principais e os códigos de erro do servico-identidade-familia, que continua sendo a autoridade.
+/// In-memory service (dev without back end, and tests): the same seed family as the web-app and Android, with the main
+/// rules and the error codes of servico-identidade-familia, which remains the authority.
 public actor FakeFamilyGateway: FamilyGateway {
     public final class User: @unchecked Sendable {
         public let userId: String, name: String, email: String
@@ -35,9 +35,9 @@ public actor FakeFamilyGateway: FamilyGateway {
         }
     }
 
-    /// Usuário da persona "nova" dos testes E2E e das capturas: Guilherme ainda sem família.
+    /// User of the "nova" persona of the E2E tests and captures: Guilherme still without a family.
     public static let personaNova = "u-persona-nova"
-    /// Usuário da persona "dependente" (RF-APP-NAV-008): a Lia com a conta vinculada de dependente.
+    /// User of the "dependente" persona (RF-APP-NAV-008): Lia with the linked dependent account.
     public static let personaDependente = "u-lia"
     public static let pedroToken = "token-pedro-0000000000000"
     public static let anaToken = "token-ana-00000000000000000"
@@ -49,10 +49,10 @@ public actor FakeFamilyGateway: FamilyGateway {
     private let now: @Sendable () -> Date
     private var sequence = 0
 
-    /// Família de Guilherme: Guilherme (admin, logado), Marina, Pedro (pendente), Ana (expirado), Lia (dependente).
-    /// Relógio da família semente no app sem serviço: o "hoje" dos protótipos aprovados (8 de dezembro de 2026, meio-dia
-    /// em Brasília), que corre a partir da abertura. Assim o convite do Pedro "Vale até 13 de dezembro" e o da Ana
-    /// "Expirou em 5 de dezembro", como no MembroPendente, e a captura compara a mesma data.
+    /// Guilherme's family: Guilherme (admin, signed in), Marina, Pedro (pending), Ana (expired), Lia (dependent).
+    /// Clock of the seed family in the app without a service: the "today" of the approved prototypes (December 8, 2026, noon
+    /// in Brasília), which runs from launch. So Pedro's invite "Vale até 13 de dezembro" and Ana's
+    /// "Expirou em 5 de dezembro", as in MembroPendente, and the capture compares the same date.
     public static func prototypeClock() -> @Sendable () -> Date {
         let start = Date(), base = Date(timeIntervalSince1970: 1_796_742_000) // 2026-12-08T15:00:00Z
         return { base.addingTimeInterval(Date().timeIntervalSince(start)) }
@@ -69,7 +69,7 @@ public actor FakeFamilyGateway: FamilyGateway {
             "u-casey": User("u-casey", "Casey Lima", "casey@example.test"),
             "u-pedro": User("u-pedro", "Pedro Alves", "pedro@example.test"),
         ]
-        // Persona "nova" dos testes E2E (ADR-0044): pessoa sem família (os termos ficam com o FakeAccountGateway).
+        // "nova" persona of the E2E tests (ADR-0044): person without a family (the terms stay with FakeAccountGateway).
         if currentUserId == Self.personaNova { users[Self.personaNova] = User(Self.personaNova, "Guilherme Silva", "nova@example.test") }
         let liaLinked = currentUserId == Self.personaDependente
         if liaLinked { users[Self.personaDependente] = User(Self.personaDependente, "Lia Silva", "lia@example.test", familyId: "f-1") }
@@ -85,11 +85,11 @@ public actor FakeFamilyGateway: FamilyGateway {
         ])]
     }
 
-    // MARK: Ajustes para testes
+    // MARK: Test helpers
 
     public func setCurrentUser(_ id: String) { currentUserId = id }
     public func setRecentSignIn(_ value: Bool) { recentSignIn = value }
-    /// Leituras da família (cada carga começa por `getMyContext`) e queda de rede simulada (RF-APP-DADOS, testes).
+    /// Family reads (each load starts with `getMyContext`) and simulated network drop (RF-APP-DADOS, tests).
     public private(set) var contextReads = 0
     public var networkDown = false
     public func setNetworkDown(_ value: Bool) { networkDown = value }
@@ -100,7 +100,7 @@ public actor FakeFamilyGateway: FamilyGateway {
         users[userId]?.familyId = "f-1"
     }
 
-    // MARK: Regras
+    // MARK: Rules
 
     private func nextId(_ prefix: String) -> String { sequence += 1; return "\(prefix)-new-\(sequence)" }
     private func me() throws -> User { guard let u = users[currentUserId] else { throw FamilyError(.notFound, "account-not-registered") }; return u }
@@ -187,7 +187,7 @@ public actor FakeFamilyGateway: FamilyGateway {
         let v = try viewer(in: f)
         let m = try memberOf(f, memberId)
         if v.kind == .dependent && v.memberId != memberId { throw FamilyError(.forbidden, "not-allowed") }
-        // E-mail: o do próprio perfil e, para o responsável, o da conta vinculada ao dependente.
+        // E-mail: the one of the profile itself and, for the guardian, the one of the account linked to the dependent.
         let showsEmail = m.memberId == v.memberId || (isAdmin(v) && m.kind == .dependent)
         return MemberProfile(member: item(v, m), email: showsEmail ? m.userId.flatMap { users[$0]?.email } : nil)
     }
@@ -270,7 +270,7 @@ public actor FakeFamilyGateway: FamilyGateway {
         let f = try family(familyId)
         let v = try viewer(in: f)
         let target = try memberOf(f, memberId)
-        // O adulto ativo edita o próprio nome; o administrador, o do dependente e o do pendente (RN-IDF-MEMBRO-010).
+        // The active adult edits their own name; the admin, the dependent's and the pending one's (RN-IDF-MEMBRO-010).
         let own = v.memberId == memberId && v.kind == .adult
         if !own && !(isAdmin(v) && (target.kind == .dependent || target.status == .pending)) {
             throw FamilyError(.forbidden, "profile-edit-not-allowed")

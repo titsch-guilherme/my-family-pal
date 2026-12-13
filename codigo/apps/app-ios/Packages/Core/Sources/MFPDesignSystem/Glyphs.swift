@@ -9,7 +9,7 @@ public enum MfpGlyph {
     public static let home = "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"
     public static let food = "M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5"
     public static let health = "M3 12h4l2-6 4 12 2-6h6"
-    /// Halter (Treinos), como o protótipo do Dependente desenha.
+    /// Dumbbell (Workouts), as the Dependent prototype draws it.
     public static let workout = "M6.5 6.5 17.5 17.5M4 9l5-5M15 20l5-5M2 11l2-2M13 22l2-2M11 2l-2 2M22 13l-2 2"
     public static let assistant = "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"
     public static let family = "M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6"
@@ -26,12 +26,12 @@ public enum MfpGlyph {
     public static let wifiOff = "M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"
     public static let link = "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"
     /// No icon (banners drawn without one).
-    /// Escudo (Banner "Perfil gerenciado por você" do Convite).
+    /// Shield (the Invite "Perfil gerenciado por você" Banner).
     public static let shield = "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"
-    /// Compartilhar (seta para cima saindo da caixa): Banner "Convite por link" e botão "Compartilhar convite".
+    /// Share (arrow up out of the box): "Convite por link" Banner and "Compartilhar convite" button.
     public static let share = "M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"
     public static let none = ""
-    /// Alça de arrastar (seis pontos), como o protótipo de Personalizar navegação.
+    /// Drag handle (six dots), as in the Customize navigation prototype.
     public static let dragHandle = "M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"
     public static let info = "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 11v5M12 7.5v.5"
     public static let clock = "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 7v5l3 2"

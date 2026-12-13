@@ -3,8 +3,8 @@ import MFPDesignSystem
 import MFPNavigation
 import SwiftUI
 
-/// Aceitar convite pelo link (RF-IDF-CONVITE-004 e -009 a -014). Expirado, usado, cancelado e inexistente
-/// aparecem iguais; quem já está em outra família precisa sair antes (uma família por conta).
+/// Accept invite from the link (RF-IDF-CONVITE-004 and -009 to -014). Expired, used, cancelled and unknown
+/// look the same; whoever is already in another family must leave first (one family per account).
 struct InviteView: View {
     @State var model: InviteModel
     let legal: LegalLinks
@@ -18,8 +18,8 @@ struct InviteView: View {
             .confirmHost($confirm)
     }
 
-    /// Layout de entrada do protótipo (AceitarConvite): logotipo em cima, o convite ou o estado vazio no meio e as
-    /// ações (com o aviso legal quando é preciso entrar) ancoradas embaixo.
+    /// Prototype entry layout (AceitarConvite): logo on top, the invite or the empty state in the middle and the
+    /// actions (with the legal notice when sign-in is needed) anchored at the bottom.
     @ViewBuilder private var content: some View {
         switch model.state {
         case .loading:
@@ -108,8 +108,8 @@ struct InviteView: View {
         if case let .valid(type, _, _, _) = preview { type == .link } else { false }
     }
 
-    /// Convite (`accept-hero`): os dois avatares de 72 pt sobrepostos (o convidado tracejado com "?"), a sobrelinha, o título
-    /// em Fraunces 30 e o texto com o nome do convidado em negrito, tudo centralizado e 20 pt abaixo dos avatares.
+    /// Invite (`accept-hero`): the two overlapped 72 pt avatars (the invitee dashed with "?"), the overline, the title
+    /// in Fraunces 30 and the text with the invitee's name in bold, all centered and 20 pt below the avatars.
     @ViewBuilder private func hero(_ preview: InvitePreview, short: Bool = false) -> some View {
         if case let .valid(type, _, inviter, invited) = preview {
             let link = type == .link
@@ -123,7 +123,7 @@ struct InviteView: View {
                 .accessibilityHidden(true)
                 VStack(spacing: 0) {
                     Text(link ? T.acceptLinkOverline(inviter) : T.acceptOverline(inviter)).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
-                    // h1 em 30/1.15; MfpParagraph quebra como o navegador ("Entre na família de / Guilherme").
+                    // h1 at 30/1.15; MfpParagraph breaks like the browser ("Entre na família de / Guilherme").
                     MfpParagraph(link ? T.acceptLinkTitle(invited) : T.acceptTitle(inviter), .serif, size: 30, style: .title,
                                  lineHeight: 1.15, alignment: .center)
                         .padding(.top, 6)

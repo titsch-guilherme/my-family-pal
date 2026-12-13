@@ -1,14 +1,14 @@
 import Foundation
 
-/// Identidade da sessão atual (sem tokens).
+/// Identity of the current session (no tokens).
 public struct Session: Equatable, Sendable, Codable {
     public let userId: String
-    /// Família e papel vindos das claims do access token (`mfp:memberships`), quando houver.
+    /// Family and role from the access token claims (`mfp:memberships`), when present.
     public let familyId: String?
     public let role: String?
-    /// Nome da conta Google (claim `name` do ID token), para a saudação das telas de entrada antes do cadastro.
+    /// Name of the Google account (`name` claim of the ID token), for the greeting of the entry screens before sign-up.
     public let name: String?
-    /// E-mail da conta Google (claim `email` do ID token), mostrado no perfil.
+    /// E-mail of the Google account (`email` claim of the ID token), shown on the profile.
     public let email: String?
     public init(userId: String, familyId: String? = nil, role: String? = nil, name: String? = nil, email: String? = nil) {
         self.userId = userId
@@ -19,17 +19,17 @@ public struct Session: Equatable, Sendable, Codable {
     }
 }
 
-/// Resultado do login com a conta Google (RF-IDF-AUTH-003). Cancelar não é erro (RF-IDF-AUTH-007).
+/// Result of the login with the Google account (RF-IDF-AUTH-003). Cancelling is not an error (RF-IDF-AUTH-007).
 public enum SignInOutcome: Equatable, Sendable {
     case success, cancelled, failed
-    /// Conta não convidada no ambiente dev (allowlist do Cognito).
+    /// Account not invited in the dev environment (Cognito allowlist).
     case restricted
 }
 
-/// Porta de sessão consumida pelo networking e pelas telas. O adaptador real é `CognitoSessionProvider`
+/// Session port consumed by networking and the screens. The real adapter is `CognitoSessionProvider`
 /// (ASWebAuthenticationSession + PKCE + Keychain + refresh).
 public protocol SessionProvider: Sendable {
-    /// Token de acesso válido (renova se preciso) ou `nil` se não autenticado.
+    /// Valid access token (refreshes if needed) or `nil` if not authenticated.
     func accessToken() async -> String?
     func currentSession() async -> Session?
     func signIn() async -> SignInOutcome
@@ -41,12 +41,12 @@ extension SessionProvider {
     public func signIn() async -> SignInOutcome { .failed }
 }
 
-/// Sessão de desenvolvimento: "Continuar com Google" entra como a pessoa de teste do ambiente local, sem rede, e
-/// a sessão fica guardada entre aberturas quando há `defaultsKey` (RF-IDF-AUTH-006).
+/// Development session: "Continuar com Google" signs in as the test person of the local environment, without network, and
+/// the session is kept between launches when there is a `defaultsKey` (RF-IDF-AUTH-006).
 public actor InMemorySessionProvider: SessionProvider {
     public static let devUser = "dev-user"
     public static let devToken = "dev-access-token"
-    /// Nome da pessoa de teste (o mesmo da família semente).
+    /// Name of the test person (the same as the seed family).
     public static let devName = "Guilherme Silva"
     public static let devEmail = "guilherme@example.test"
 

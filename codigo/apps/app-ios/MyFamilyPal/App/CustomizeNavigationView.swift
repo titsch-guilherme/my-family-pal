@@ -4,10 +4,10 @@ import SwiftUI
 
 private typealias Destination = MFPNavigation.Tab
 
-/// Personalizar navegação (RF-APP-NAV-010, RN-APP-NAV-013): o membro muda a ordem dos destinos, com o Início fixo em
-/// primeiro, por arrastar ou pelos botões subir/descer (e ações do VoiceOver); "Restaurar padrão" pede confirmação.
-/// A ordem só vale depois de "Salvar" (desligado sem mudança). Segue o protótipo aprovado NavegacaoPrincipal
-/// (estado `personalizar`, r05): Início com "Sempre em primeiro", subir, descer e alça; "Na barra"/"Em Mais" só com "Mais".
+/// Customize navigation (RF-APP-NAV-010, RN-APP-NAV-013): the member changes the destination order, with Home fixed
+/// first, by dragging or with the up/down buttons (and VoiceOver actions); "Restaurar padrão" asks for confirmation.
+/// The order only applies after "Salvar" (disabled without changes). Follows the approved NavegacaoPrincipal prototype
+/// (`personalizar` state, r05): Home with "Sempre em primeiro", up, down and handle; "Na barra"/"Em Mais" only with "Mais".
 struct CustomizeNavigationView: View {
     let router: AppRouter
     @State private var order: [Destination]
@@ -90,7 +90,7 @@ struct CustomizeNavigationView: View {
         move(d, by: max(to, 1) - from)
     }
 
-    /// Avisa a nova posição ao VoiceOver (região educada da web, RF-APP-NAV-010).
+    /// Announces the new position to VoiceOver (polite region on the web, RF-APP-NAV-010).
     private func announce(_ text: String) {
         #if os(iOS)
         UIAccessibility.post(notification: .announcement, argument: text)
@@ -98,7 +98,7 @@ struct CustomizeNavigationView: View {
     }
 }
 
-/// Arrastar uma linha sobre outra leva a arrastada para a posição dela (o Início não sai do primeiro lugar).
+/// Dragging a row over another moves the dragged one to its position (Home does not leave the first place).
 private struct DragToReorder: ViewModifier {
     let enabled: Bool
     let item: Destination

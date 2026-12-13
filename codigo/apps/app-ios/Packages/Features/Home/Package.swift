@@ -1,5 +1,5 @@
 // swift-tools-version: 6.2
-// Feature `Home`: depende SÓ de Core. Nunca declare dependência de outra feature.
+// Feature `Home`: depends ONLY on Core. Never declare a dependency on another feature.
 import PackageDescription
 
 let package = Package(

@@ -2,7 +2,7 @@ import Foundation
 import MFPContracts
 import MFPNetworking
 
-/// Adaptador HTTP. GetMyContext responde 404 `account-not-registered` sem conta.
+/// HTTP adapter. GetMyContext answers 404 `account-not-registered` without an account.
 public struct HTTPAccountGateway: AccountGateway {
     private let client: APIClient
     public init(client: APIClient) { self.client = client }
@@ -35,8 +35,8 @@ public struct HTTPAccountGateway: AccountGateway {
     public func deleteUserAccount() async throws { try await command(FamilyContracts.deleteUserAccount, Data("{}".utf8)) }
 }
 
-/// Conta em memória (dev sem serviço e testes). Começa igual à semente do módulo família: a pessoa de teste já
-/// tem conta e família.
+/// In-memory account (dev without a service, and tests). Starts like the family module seed: the test person already
+/// has an account and a family.
 public actor FakeAccountGateway: AccountGateway {
     public private(set) var context: AccountContext?
     public private(set) var recentSignIn: Bool
