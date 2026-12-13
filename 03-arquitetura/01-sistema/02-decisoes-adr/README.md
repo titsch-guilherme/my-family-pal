@@ -151,7 +151,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 | ADR | Título | Status |
 |---|---|---|
-| [ADR-0051](0051-variantes-mock-dev-prod-dos-apps-nativos.md) | Variantes `mock`, `dev` e `prod` nos apps nativos: adaptadores simulados fora do binário de dev e prod | `proposto` |
+| [ADR-0051](0051-variantes-mock-dev-prod-dos-apps-nativos.md) | Variantes `mock`, `dev` e `prod` nos apps nativos: adaptadores simulados fora do binário de dev e prod | `aprovado` (2026-12-13) |
 
 ## Relações importantes entre ADRs
 

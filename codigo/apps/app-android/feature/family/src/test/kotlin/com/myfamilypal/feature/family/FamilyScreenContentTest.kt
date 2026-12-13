@@ -25,7 +25,7 @@ import com.myfamilypal.feature.family.adapters.inbound.InviteRoute
 import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel
 import com.myfamilypal.feature.family.adapters.inbound.MemberRoute
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
-import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
+import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
 import com.myfamilypal.feature.family.domain.MemberRole
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule

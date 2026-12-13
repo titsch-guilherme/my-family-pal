@@ -1,6 +1,6 @@
 ---
 id: ATA-2026-12-13-variantes-mock-dev-prod
-status: proposto
+status: aprovado
 deriva_de: [ADR-0051, ADR-0015, ADR-0031, ADR-0044, 98-prompt/2026-12-13-002-variantes-mock-dev-prod-dos-apps.md]
 atualizado: 2026-12-13
 ---
@@ -176,7 +176,9 @@ Pela regra "ferramenta primeiro" do `AGENTS.md`, a configuração da auditoria e
 
 Como a auditoria e as capturas rodam na variante `mock`, a prova de que `dev` funciona de verdade é outra: um fluxo Maestro curto de fumaça na variante `dev` (abrir, entrar com Google, ver a família), rodado à mão com uma conta convidada. O login Google numa aba do navegador não é automatizável de forma estável, então esse fluxo para na tela do Google e o resto é manual.
 
-## 7. Decisão sua: módulos sem serviço em dev e prod
+## 7. Decisão: módulos sem serviço em dev e prod
+
+**Decidido em 2026-12-13:** opção A (esconder). O responsável aprovou o plano e a recomendação no chat do projeto ("sim faça isso pode seguir com o plano").
 
 Hoje só conta e família têm serviço. Num APK `dev` com login real, as outras abas não têm de onde tirar dados.
 
@@ -216,4 +218,4 @@ A fase 1 move arquivos com `git mv`, para que o merge com outras branches acompa
 
 ## 11. Próximo passo
 
-Aprovar o ADR-0051 e a opção da seção 7. Com isso, a fase 0 pode começar já; a fase 1 pode correr em paralelo com o módulo 03, porque não toca `workouts` nem `goals`.
+ADR-0051 e opção A aprovados em 2026-12-13. Fases 0 e 1 em implementação na mesma branch; a fase 2 espera o merge do módulo 03.

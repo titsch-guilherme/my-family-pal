@@ -1,9 +1,10 @@
 ---
 id: ADR-0051
-status: proposto
+status: aprovado
 deriva_de: [ADR-0015, ADR-0031, ADR-0035, ADR-0036, ADR-0044, AGENTS.md (ambientes dev e prod; ambiente é parâmetro)]
 afeta: [app-android, app-ios, codigo/e2e-mobile, 06-qualidade/auditorias-de-desenvolvimento, 11-especificacoes (comandos de build nas specs)]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # responsável, no chat do projeto: "sim faça isso pode seguir com o plano" (com a opção A da decisão 6)
 ---
 
 # ADR-0051 — Variantes `mock`, `dev` e `prod` nos apps nativos: adaptadores simulados fora do binário de dev e prod
@@ -38,7 +39,7 @@ atualizado: 2026-12-13
    - iOS: `AppDependencies.live()` monta só adaptadores reais; `MyFamilyPalMock/MockDependencies.swift` monta os simulados.
 4. **Fim do interruptor em tempo de execução:** saem `FAKE_ADAPTERS_DEFAULT`, `-Pmfp.fakeAdapters`, a flag `dev.fakeAdapters`, `MFP_USE_FAKES`/`MFPUseFakes` e as flags de persona. A leitura de `mfp.persona`, `mfp.link` e `mfp.offline` passa para o código da variante `mock`.
 5. **Falha fechada em dev e prod:** sem configuração de Cognito, o build de `release` falha e o de `debug` abre numa tela de erro de configuração. Nunca há queda silenciosa para a sessão simulada.
-6. **Módulo sem serviço em dev e prod:** a porta recebe um adaptador `Unavailable*` (estado "ainda não disponível") e o destino fica escondido da navegação por uma flag de módulo, até o adaptador HTTP existir. O simulado não entra em `dev`/`prod` nem como substituto temporário. *(Ponto a confirmar pelo responsável; ver o plano.)*
+6. **Módulo sem serviço em dev e prod:** a porta recebe um adaptador `Unavailable*` (estado "ainda não disponível") e o destino fica escondido da navegação por uma flag de módulo, até o adaptador HTTP existir. O simulado não entra em `dev`/`prod` nem como substituto temporário. *(Opção A do plano, aprovada pelo responsável em 2026-12-13.)*
 7. **Checagem automática:** `./gradlew verifyArchitecture` e `scripts/verify.sh` reprovam `Fake*`/`InMemorySession*` fora dos módulos e produtos `fake`, e qualquer dependência de `dev`/`prod` num módulo ou produto `fake`.
 
 ## Alternativas consideradas
@@ -56,4 +57,4 @@ atualizado: 2026-12-13
 
 ## Perguntas em aberto
 
-- Comportamento em `dev`/`prod` dos módulos ainda sem serviço (decisão 6): esconder (recomendado) ou mostrar dados de demonstração com um selo.
+Nenhuma. A decisão 6 (esconder os módulos sem serviço em `dev`/`prod`) foi aprovada em 2026-12-13.

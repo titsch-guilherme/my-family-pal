@@ -17,7 +17,7 @@ import com.myfamilypal.feature.account.adapters.inbound.AccountStartViewModel
 import com.myfamilypal.feature.account.adapters.inbound.IntroViewModel
 import com.myfamilypal.feature.account.adapters.inbound.ProfileViewModel
 import com.myfamilypal.feature.account.adapters.inbound.TermsViewModel
-import com.myfamilypal.feature.account.adapters.outbound.FakeAccountGateway
+import com.myfamilypal.feature.account.fake.FakeAccountGateway
 import com.myfamilypal.feature.account.application.AccountUseCases
 import com.myfamilypal.feature.account.domain.AccountContext
 import com.myfamilypal.feature.account.domain.CURRENT_TERMS_VERSION

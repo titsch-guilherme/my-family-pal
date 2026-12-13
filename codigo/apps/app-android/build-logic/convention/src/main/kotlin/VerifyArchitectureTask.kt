@@ -13,6 +13,9 @@ import java.io.File
  * 3. `feature` depende só de módulos `core`, nunca de outra `feature` (nem no Gradle, nem em imports).
  * 4. `core` nunca depende de `feature`; nenhum módulo (exceto `:app`) depende de `:app`.
  * 5. `adapters.inbound` (UI) não importa `adapters.outbound`; só `di` e o `:app` ligam as pontas.
+ * 6. Código simulado (ADR-0051): `Fake*` e `InMemory*SessionProvider` só existem em módulos `:fake` e em `:core:testing`;
+ *    esses módulos só entram no `:app` por `mockImplementation` e nos outros por `testImplementation`;
+ *    nenhum módulo de feature liga a própria porta de saída a um adaptador (quem escolhe é o `:app`, por variante).
  */
 @DisableCachingByDefault(because = "Verificação leve, sempre executa")
 abstract class VerifyArchitectureTask : DefaultTask() {
@@ -23,6 +26,10 @@ abstract class VerifyArchitectureTask : DefaultTask() {
     @get:Input
     abstract val projectDirs: MapProperty<String, String>
 
+    /** `projeto -> :modulo:fake` → configurações (ex.: `mockImplementation`) em que o módulo simulado aparece. */
+    @get:Input
+    abstract val fakeUsages: MapProperty<String, List<String>>
+
     @TaskAction
     fun verify() {
         val violations = mutableListOf<String>()
@@ -31,7 +38,8 @@ abstract class VerifyArchitectureTask : DefaultTask() {
         // Regras de dependência entre módulos Gradle
         deps.forEach { (project, targets) ->
             targets.forEach { dep ->
-                if (project.startsWith(":feature:") && dep.startsWith(":feature:") && dep != project) {
+                // O módulo simulado (`:feature:x:fake`) é do mesmo dono que `:feature:x` (ADR-0051).
+                if (project.startsWith(":feature:") && dep.startsWith(":feature:") && dep.removeSuffix(":fake") != project.removeSuffix(":fake")) {
                     violations += "$project depende de $dep: módulo feature não pode depender de outro feature (use :core:navigation)."
                 }
                 if (project.startsWith(":core:") && dep.startsWith(":feature:")) {
@@ -43,8 +51,11 @@ abstract class VerifyArchitectureTask : DefaultTask() {
             }
         }
 
+        // Regra 6: o código simulado fica isolado (ADR-0051)
+        violations += fakeViolations()
+
         // Regras de camadas por imports, nos módulos feature
-        projectDirs.get().filterKeys { it.startsWith(":feature:") }.forEach { (project, dir) ->
+        projectDirs.get().filterKeys { it.startsWith(":feature:") && !it.endsWith(":fake") }.forEach { (project, dir) ->
             val name = project.removePrefix(":feature:")
             val base = File(dir, "src/main/kotlin/com/myfamilypal/feature/$name")
             if (!base.isDirectory) {
@@ -82,6 +93,45 @@ abstract class VerifyArchitectureTask : DefaultTask() {
             )
         }
         logger.lifecycle("verifyArchitecture: ${projectDirs.get().keys.count { it.startsWith(":feature:") && it.count { c -> c == ':' } == 2 }} módulos feature e ${deps.size} projetos Gradle verificados, nenhuma violação.")
+    }
+
+    /**
+     * Fase 2 do plano do ADR-0051: `workouts` e `goals` ganham o módulo `:fake` depois do merge do módulo 03, que está
+     * reescrevendo os dois. Até lá ficam fora da regra 6 (e escondidos em dev e prod pela navegação).
+     */
+    private val pendingModule03 = setOf(":feature:workouts", ":feature:goals")
+
+    private fun fakeViolations(): List<String> {
+        val out = mutableListOf<String>()
+        fakeUsages.get().forEach { (usage, configurations) ->
+            val (project, fake) = usage.split(" -> ")
+            if (project == fake) return@forEach
+            // Só as configurações declaradas (implementation, testImplementation…); os classpaths derivam delas.
+            configurations.filterNot { it.endsWith("Classpath") || it.endsWith("Elements") }.forEach { cfg ->
+                val allowed = cfg.startsWith("test") || (project == ":app" && cfg.startsWith("mock")) ||
+                    (project.endsWith(":fake") && (cfg == "api" || cfg == "implementation"))
+                if (!allowed) out += "$project depende de $fake em '$cfg': módulo simulado só entra em mockImplementation (no :app) ou testImplementation."
+            }
+        }
+        val fakeName = Regex("^(class|object|interface)\\s+(Fake\\w+|InMemory\\w*SessionProvider)\\b")
+        val portBinding = Regex("fun\\s+provide\\w*(Gateway|Repository)\\(")
+        projectDirs.get().filterKeys { !it.endsWith(":fake") && it != ":core:testing" && it !in pendingModule03 }.forEach { (project, dir) ->
+            val main = File(dir, "src/main")
+            main.walkTopDown().filter { it.extension == "kt" }.forEach { file ->
+                file.readLines().forEachIndexed { i, line ->
+                    val decl = line.trim().removePrefix("internal ").removePrefix("private ").removePrefix("data ")
+                    fakeName.find(decl)?.let { out += "${rel(file)}:${i + 1} declara ${it.groupValues[2]} em $project: código simulado vai num módulo :fake (ADR-0051)." }
+                }
+            }
+            if (project.startsWith(":feature:")) {
+                main.walkTopDown().filter { it.extension == "kt" && it.path.contains("/di/") }.forEach { file ->
+                    portBinding.find(file.readText())?.let {
+                        out += "${rel(file)}: o módulo de feature liga a própria porta de saída; a escolha do adaptador é do :app, por variante (ADR-0051)."
+                    }
+                }
+            }
+        }
+        return out
     }
 
     private fun rel(file: File): String = file.absolutePath.substringAfter("/src/main/kotlin/")
