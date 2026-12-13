@@ -3,6 +3,8 @@
 // and copying a meal from another day. Prototype 05-design/telas/3-aprovado/alimentacao/Diario.
 
 import {
+  Avatar,
+  type AvatarTone,
   Badge,
   Banner,
   Button,
@@ -366,8 +368,10 @@ export function DiaryPage() {
       <DestinationSectionNav className="mfp-nutri-sections" />
       {members.length > 1 ? (
         <ChipGroup label={t.nutrition.whoseData} single className="mfp-nutri-members">
-          {members.map((m) => (
+          {members.map((m, i) => (
             <Chip key={m.memberId} mode="radio" selected={m.memberId === memberId} onClick={() => go({ member: m.memberId })}>
+              {/* Avatar tone by the member's place in the list, as in the health sections (prototype Diario). */}
+              <Avatar name={m.displayName} size="sm" tone={((i % 4) + 1) as AvatarTone} />
               {m.memberId === context.memberId ? t.nutrition.you : m.displayName}
             </Chip>
           ))}
@@ -405,11 +409,6 @@ export function DiaryPage() {
           {t.diary.noMenuForDay}
         </Banner>
       ) : null}
-      {warnings.map((w) => (
-        <Banner key={w.key} tone="warning">
-          {w.text}
-        </Banner>
-      ))}
       {action.error ? (
         <Banner tone="danger" role="alert">
           {commandErrorText(action.error)}
@@ -421,6 +420,12 @@ export function DiaryPage() {
         </div>
         <div className="mfp-nutri-stack" aria-label={memberName}>
           {meals}
+          {/* Restriction notes of the day's items come after the meals (prototype Diario). */}
+          {warnings.map((w) => (
+            <Banner key={w.key} tone="warning">
+              {w.text}
+            </Banner>
+          ))}
           {canLog ? <div className="mfp-nutri-fab-space" /> : null}
         </div>
       </div>

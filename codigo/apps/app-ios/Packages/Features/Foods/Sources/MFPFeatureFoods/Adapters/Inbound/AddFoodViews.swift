@@ -134,13 +134,11 @@ private struct AddFoodContent: View {
         CompactSummary(s: s)
         PickerField(label: T.nutritionMeal, value: s.meal.rawValue, options: Meal.allCases.map { (id: $0.rawValue, name: DiaryFmt.mealName($0)) }) { pickingMeal = true }
         MfpSearchField(T.addFoodSearchPlaceholder, text: Binding(get: { s.text }, set: { model.setText($0) }), placeholder: T.addFoodSearchPlaceholder)
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: MfpSpace.s2) {
-                // RF-ALI-DIARIO-004: the reader is the app's (the web only types the code, ADR-0048).
-                MfpChip(T.addFoodBarcode, action: { model.openScanner() }) { MfpStrokeIcon(FoodGlyph.barcode, size: 18, lineWidth: 2) }
-                MfpChip(T.addFoodQuickCalories, action: onQuick)
-                if s.context.canEdit { MfpChip(T.addFoodCreate, action: onCreate) }
-            }
+        MfpCluster(spacing: MfpSpace.s2) {
+            // RF-ALI-DIARIO-004: the reader is the app's (the web only types the code, ADR-0048).
+            MfpChip(T.addFoodBarcode, action: { model.openScanner() }) { MfpStrokeIcon(FoodGlyph.barcode, size: 18, lineWidth: 2) }
+            MfpChip(T.addFoodQuickCalories, action: onQuick)
+            if s.context.canEdit { MfpChip(T.addFoodCreate, action: onCreate) }
         }
         if showError, let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         let tabs = [T.addFoodTabRecent, T.addFoodTabFavorites, s.chosen.isEmpty ? T.addFoodTabChosen : T.addFoodTabChosenCount(String(s.chosen.count))]

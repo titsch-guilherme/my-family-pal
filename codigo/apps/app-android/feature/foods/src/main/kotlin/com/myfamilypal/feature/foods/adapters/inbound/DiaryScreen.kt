@@ -36,6 +36,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpMiniAvatar
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonSize
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
@@ -271,12 +272,14 @@ private fun DayContent(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup().semantics { contentDescription = whose },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            members.forEach { m ->
+            // Avatar tone by the member's place in the list, as in the health sections (prototype Diario).
+            members.forEachIndexed { i, m ->
                 MfpChip(
                     text = if (m.memberId == day.context.memberId) stringResource(R.string.nutrition_you) else m.displayName,
                     selected = m.memberId == day.memberId,
                     onClick = { actions.go(null, m.memberId) },
                     radio = true,
+                    avatar = { MfpMiniAvatar(m.displayName, tone = i % 4 + 1) },
                 )
             }
         }
@@ -297,12 +300,13 @@ private fun DayContent(
                     MfpButton(stringResource(R.string.diary_view_menu), { navigator.navigate(MfpRoute.Menu) }, style = MfpButtonStyle.Text, size = MfpButtonSize.Small)
                 })
             }
-            d.entries.forEach { e ->
-                e.warnings.forEach { w -> MfpBanner(DiaryFormat.warningNote(res, e.name, w, day.memberName), tone = MfpTone.Warning) }
-            }
             if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
             DaySummary(d, day, onTargets = { navigator.navigate(MfpRoute.MacroTargets(day.memberId)) })
             Meal.entries.forEach { meal -> MealBlock(day, d, meal, busy, actions, onOpen, onCopy) }
+            // Restriction notes of the day's items come after the meals (prototype Diario).
+            d.entries.forEach { e ->
+                e.warnings.forEach { w -> MfpBanner(DiaryFormat.warningNote(res, e.name, w, day.memberName), tone = MfpTone.Warning) }
+            }
         }
     }
 }

@@ -586,10 +586,22 @@ fun MfpMealCard(
 
 /**
  * Filter or choice chip (mfp-chip): 40 dp pill (48 dp target), 1.5 dp border; selected in the secondary pair with a
- * check and bold text. Disabled is dashed on `bg-subtle`.
+ * check and bold text. Disabled is dashed on `bg-subtle`. [check] false marks the selection by the fill only (the
+ * Alimentação filters, `.mfp-nutri-chips .mfp-chip__check { display: none }`); [avatar] is the 22 dp avatar of a member
+ * chip, which shows no check either.
  */
 @Composable
-fun MfpChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, icon: ImageVector? = null, radio: Boolean = false) {
+fun MfpChip(
+    text: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    icon: ImageVector? = null,
+    radio: Boolean = false,
+    check: Boolean = true,
+    avatar: (@Composable () -> Unit)? = null,
+) {
     val c = MfpTheme.colors
     val border = when {
         !enabled -> c.borderStrong
@@ -612,9 +624,25 @@ fun MfpChip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modi
         ) {
             val fg = if (!enabled) c.textDisabled else if (selected) c.actionSecondaryFg else c.textPrimary
             if (icon != null) Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(18.dp))
-            if (selected) Icon(MfpGlyphs.Check, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
+            if (selected && check && avatar == null) Icon(MfpGlyphs.Check, contentDescription = null, tint = fg, modifier = Modifier.size(16.dp))
+            avatar?.invoke()
             Text(text, style = sans(14f, 1.2f, if (selected) FontWeight.Bold else FontWeight.Medium), color = fg, maxLines = 1)
         }
+    }
+}
+
+/** 22 dp avatar inside a member chip (`.mfp-nutri-members .mfp-avatar`), in the tone of [MfpAvatar]. */
+@Composable
+fun MfpMiniAvatar(name: String, tone: Int) {
+    val c = MfpTheme.colors
+    val (bg, fg) = when (tone) {
+        2 -> c.avatar2Bg to c.avatar2Fg
+        3 -> c.avatar3Bg to c.avatar3Fg
+        4 -> c.avatar4Bg to c.avatar4Fg
+        else -> c.avatar1Bg to c.avatar1Fg
+    }
+    Box(Modifier.size(22.dp).background(bg, CircleShape).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+        Text(avatarInitial(name), color = fg, style = sans(11f, 1f, FontWeight.Bold))
     }
 }
 

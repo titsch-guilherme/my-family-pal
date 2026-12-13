@@ -68,14 +68,12 @@ struct RecipesListView: View {
             }
         } else {
             MfpSearchField(T.recipesSearchPlaceholder, text: Binding(get: { s.text }, set: { model.setText($0) }), placeholder: T.recipesSearchPlaceholder)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: MfpSpace.s2) {
-                    MfpChip(T.recipesAll, selected: s.filter == nil) { model.setFilter(nil) }
-                    ForEach(recipeChips, id: \.self) { g in
-                        MfpChip(RFmt.groupName(g), selected: s.filter == .group(g)) { model.setFilter(.group(g)) }
-                    }
-                    MfpChip(T.recipesFavorites, selected: s.filter == .favorites) { model.setFilter(.favorites) }
+            MfpCluster(spacing: MfpSpace.s2) {
+                MfpChip(T.recipesAll, selected: s.filter == nil, check: false) { model.setFilter(nil) }
+                ForEach(recipeChips, id: \.self) { g in
+                    MfpChip(RFmt.groupName(g), selected: s.filter == .group(g)) { model.setFilter(.group(g)) }
                 }
+                MfpChip(T.recipesFavorites, selected: s.filter == .favorites, check: false) { model.setFilter(.favorites) }
             }
             .accessibilityElement(children: .contain)
             .accessibilityLabel(T.recipesMealGroup)
@@ -104,11 +102,14 @@ struct RecipeCard: View {
     var body: some View {
         Button(action: action) {
             MfpCard {
-                VStack(alignment: .leading, spacing: MfpSpace.s2) {
-                    Text(recipe.name).font(MfpFont.sans(17, .headline, .semibold)).foregroundStyle(MfpColor.textPrimary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Note(summaryNote(recipe))
-                    Note(mealsAndMacros(recipe))
+                // As in `.mfp-nutri-card-link`: the title and the two notes stacked tight, 10 pt above the badges.
+                VStack(alignment: .leading, spacing: 10) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(recipe.name).font(MfpFont.sans(17, .headline, .semibold)).foregroundStyle(MfpColor.textPrimary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Note(summaryNote(recipe))
+                        Note(mealsAndMacros(recipe))
+                    }
                     AllergenBadges(allergens: recipe.allergens, excluded: excluded, member: member)
                 }
             }

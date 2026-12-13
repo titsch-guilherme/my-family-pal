@@ -139,9 +139,12 @@ private struct DiaryDayContent: View {
         if members.count > 1 {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: MfpSpace.s2) {
-                    ForEach(members, id: \.memberId) { m in
+                    // Avatar tone by the member's place in the list, as in the health sections (prototype Diario).
+                    ForEach(Array(members.enumerated()), id: \.element.memberId) { i, m in
                         MfpChip(m.memberId == day.context.memberId ? T.nutritionYou : m.displayName, selected: m.memberId == day.memberId) {
                             Task { await model.go(memberId: m.memberId) }
+                        } leading: {
+                            MfpMiniAvatar(m.displayName, tone: i % 4 + 1)
                         }
                         .accessibilityAddTraits(m.memberId == day.memberId ? .isSelected : [])
                     }
@@ -166,13 +169,14 @@ private struct DiaryDayContent: View {
                     }
                 }
             }
-            ForEach(d.entries) { e in
-                ForEach(e.warnings, id: \.self) { w in MfpBanner(DiaryFmt.warningNote(e.name, code: w, member: day.memberName), tone: .warning) }
-            }
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
             DaySummary(diary: d, day: day) { onNavigate(.targets) }
             ForEach(Meal.allCases, id: \.self) { meal in
                 MealBlock(model: model, day: day, diary: d, meal: meal, onNavigate: onNavigate, onOpen: onOpen, onCopy: onCopy)
+            }
+            // Restriction notes of the day's items come after the meals (prototype Diario).
+            ForEach(d.entries) { e in
+                ForEach(e.warnings, id: \.self) { w in MfpBanner(DiaryFmt.warningNote(e.name, code: w, member: day.memberName), tone: .warning) }
             }
         }
     }

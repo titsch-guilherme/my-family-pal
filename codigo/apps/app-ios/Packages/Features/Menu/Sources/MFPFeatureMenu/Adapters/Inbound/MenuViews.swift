@@ -142,10 +142,8 @@ struct MenuWeekView: View {
     }
 
     @ViewBuilder private func body(_ s: MenuWeekModel.State, _ menu: WeeklyMenu) -> some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: MfpSpace.s2) {
-                ForEach(MenuRules.weekDays(s.weekStart), id: \.self) { d in MfpChip(MFmt.dayChip(d), selected: d == s.day) { model.selectDay(d) } }
-            }
+        MfpCluster(spacing: MfpSpace.s2) {
+            ForEach(MenuRules.weekDays(s.weekStart), id: \.self) { d in MfpChip(MFmt.dayChip(d), selected: d == s.day, check: false) { model.selectDay(d) } }
         }
         .accessibilityLabel(T.menuDay)
         CoveragePanel(rows: coverageRows(s.context, menu.coverage, date: s.day), title: s.day == s.today ? T.menuCoverageToday : dayLabel(s))

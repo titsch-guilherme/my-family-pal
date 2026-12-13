@@ -2820,6 +2820,9 @@
     "rota": "diary/restrictions/diet",
     "passos": [
      {
+      "clicar": "Vegetariana"
+     },
+     {
       "clicar": "Salvar"
      },
      {

@@ -32,12 +32,10 @@ struct FoodsListView: View {
     @ViewBuilder private func body(_ s: FoodsListModel.State) -> some View {
         MfpSearchField(T.foodsSearchPlaceholder, text: Binding(get: { s.text }, set: { model.setText($0) }), placeholder: T.foodsSearchPlaceholder)
         if !s.emptyFamily {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: MfpSpace.s2) {
-                    MfpChip(T.foodsAll, selected: s.category.isEmpty) { Task { await model.setCategory("") } }
-                    ForEach(categoryChips, id: \.self) { id in
-                        MfpChip(Fmt.categoryName(id), selected: s.category == id) { Task { await model.setCategory(id) } }
-                    }
+            MfpCluster(spacing: MfpSpace.s2) {
+                MfpChip(T.foodsAll, selected: s.category.isEmpty, check: false) { Task { await model.setCategory("") } }
+                ForEach(categoryChips, id: \.self) { id in
+                    MfpChip(Fmt.categoryName(id), selected: s.category == id, check: false) { Task { await model.setCategory(id) } }
                 }
             }
             .accessibilityElement(children: .contain)

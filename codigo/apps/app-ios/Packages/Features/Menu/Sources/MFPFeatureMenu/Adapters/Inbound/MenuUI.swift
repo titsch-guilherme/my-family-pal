@@ -33,13 +33,13 @@ struct MenuPage<Content: View, Dock: View>: View {
         VStack(spacing: 0) {
             Group {
                 if let onMore {
-                    MfpTopBar(title, large: true, backLabel: T.commonBack, onBack: onBack) {
+                    MfpTopBar(title, overline: T.navNutrition, large: true, backLabel: T.commonBack, onBack: onBack) {
                         Button(action: onMore) { MfpStrokeIcon(MenuGlyph.more, size: 24, lineWidth: 2.5) }
                             .buttonStyle(.mfpIcon())
                             .accessibilityLabel(T.nutritionMoreActions)
                     }
                 } else {
-                    MfpTopBar(title, large: true, backLabel: T.commonBack, onBack: onBack)
+                    MfpTopBar(title, overline: T.navNutrition, large: true, backLabel: T.commonBack, onBack: onBack)
                 }
             }
             .frame(maxWidth: 720 + 2 * margin)
@@ -109,8 +109,10 @@ struct GroupHeading: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(MfpFont.sans(14, .subheadline, .semibold)).foregroundStyle(MfpColor.textSecondary)
-            .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 4)
+        // `.mfp-nutri-group`: 700 12/1.3, .06em, upper case, secondary, 6 pt above.
+        Text(text.uppercased(with: Locale(identifier: "pt_BR"))).font(MfpFont.sans(12, .caption, .bold)).tracking(0.72)
+            .foregroundStyle(MfpColor.textSecondary)
+            .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 6)
             .accessibilityAddTraits(.isHeader)
     }
 }
