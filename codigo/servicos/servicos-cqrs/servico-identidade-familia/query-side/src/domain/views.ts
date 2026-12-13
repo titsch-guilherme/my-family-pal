@@ -46,6 +46,8 @@ export interface UserView {
   readonly displayName: string;
   readonly pictureUrl?: string | undefined;
   readonly termsAcceptedVersion: string;
+  /** When the version above was accepted (RN-IDF-AUTH-011; shown in About the app, RN-IDF-SOBRE-004). */
+  readonly termsAcceptedAt?: string | undefined;
   readonly familyId?: string | undefined;
   readonly memberId?: string | undefined;
   readonly version: number;
