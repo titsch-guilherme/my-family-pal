@@ -6337,16 +6337,20 @@
       "rfs": [
         "RF-IDF-FAMILIA-002",
         "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-005"
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-SOBRE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-SOBRE-001:C01",
+        "RF-IDF-SOBRE-001:C03"
+      ],
       "tamanho": "compact",
       "tema": "claro",
-      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
+      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 84824)",
-      "sha": "19112714",
-      "capturado_em": "2026-12-13T12:45:15",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:05:05",
       "origem": "playwright"
     },
     {
@@ -6379,16 +6383,20 @@
       "rfs": [
         "RF-IDF-FAMILIA-002",
         "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-005"
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-SOBRE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-SOBRE-001:C01",
+        "RF-IDF-SOBRE-001:C03"
+      ],
       "tamanho": "expanded",
       "tema": "claro",
-      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
+      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 84824)",
-      "sha": "19112714",
-      "capturado_em": "2026-12-13T12:45:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:05:11",
       "origem": "playwright"
     },
     {
@@ -6421,16 +6429,20 @@
       "rfs": [
         "RF-IDF-FAMILIA-002",
         "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-005"
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-SOBRE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-SOBRE-001:C01",
+        "RF-IDF-SOBRE-001:C03"
+      ],
       "tamanho": "large",
       "tema": "claro",
-      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
+      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 84824)",
-      "sha": "19112714",
-      "capturado_em": "2026-12-13T12:45:22",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:05:13",
       "origem": "playwright"
     },
     {
@@ -6463,16 +6475,20 @@
       "rfs": [
         "RF-IDF-FAMILIA-002",
         "RF-IDF-CONVITE-003",
-        "RF-IDF-CONVITE-005"
+        "RF-IDF-CONVITE-005",
+        "RF-IDF-SOBRE-001"
       ],
-      "criterios": [],
+      "criterios": [
+        "RF-IDF-SOBRE-001:C01",
+        "RF-IDF-SOBRE-001:C03"
+      ],
       "tamanho": "medium",
       "tema": "claro",
-      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente",
+      "descricao": "Lista da família vista por administrador: você primeiro, pendentes (válido e expirado) e dependente; no fim, o item \"Sobre o app\"",
       "roteiro": "familia-admin",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 84824)",
-      "sha": "19112714",
-      "capturado_em": "2026-12-13T12:45:18",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:05:07",
       "origem": "playwright"
     },
     {
@@ -7228,6 +7244,284 @@
       "origem": "playwright"
     },
     {
+      "arquivo": "web-sobre-faq-aberta-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "faqAberta",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C02"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
+      "roteiro": "sobre-faq-aberta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:05:33",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-sobre-faq-aberta-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "faqAberta",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C02"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Perguntas frequentes com a resposta \"De onde vêm os dados nutricionais?\" aberta",
+      "roteiro": "sobre-faq-aberta",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:05:37",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-sobre-faq-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "faq",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C01",
+        "RF-IDF-SOBRE-006:C05"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
+      "roteiro": "sobre-faq",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:05:24",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-sobre-faq-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "faq",
+      "rfs": [
+        "RF-IDF-SOBRE-006"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-006:C01",
+        "RF-IDF-SOBRE-006:C05"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Perguntas frequentes por assunto, todas fechadas, e o fim da lista com assistente e e-mail",
+      "roteiro": "sobre-faq",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:05:28",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-sobre-inicio-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IDF-SOBRE-001",
+        "RF-IDF-SOBRE-002",
+        "RF-IDF-SOBRE-003"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-001:C02",
+        "RF-IDF-SOBRE-002:C01",
+        "RF-IDF-SOBRE-002:C03",
+        "RF-IDF-SOBRE-003:C01"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
+      "roteiro": "sobre-inicio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:05:17",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-sobre-inicio-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "inicio",
+      "rfs": [
+        "RF-IDF-SOBRE-001",
+        "RF-IDF-SOBRE-002",
+        "RF-IDF-SOBRE-003"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-001:C02",
+        "RF-IDF-SOBRE-002:C01",
+        "RF-IDF-SOBRE-002:C03",
+        "RF-IDF-SOBRE-003:C01"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Sobre o app: logotipo, nome, versão e os quatro itens, com a versão aceita dos termos e da política",
+      "roteiro": "sobre-inicio",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:05:20",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-sobre-licenca-detalhe-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "licencaDetalhe",
+      "rfs": [
+        "RF-IDF-SOBRE-004"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Texto completo da licença do Lucide (ISC)",
+      "roteiro": "sobre-licenca-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:06:58",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-sobre-licenca-detalhe-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "licencaDetalhe",
+      "rfs": [
+        "RF-IDF-SOBRE-004"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Texto completo da licença do Lucide (ISC)",
+      "roteiro": "sobre-licenca-detalhe",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:07:05",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-sobre-licencas-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "licencas",
+      "rfs": [
+        "RF-IDF-SOBRE-004",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C01",
+        "RF-IDF-SOBRE-004:C02",
+        "RF-IDF-SOBRE-005:C01",
+        "RF-IDF-SOBRE-005:C02",
+        "RF-IDF-SOBRE-005:C03"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
+      "roteiro": "sobre-licencas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:05:45",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-sobre-licencas-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "licencas",
+      "rfs": [
+        "RF-IDF-SOBRE-004",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-004:C01",
+        "RF-IDF-SOBRE-004:C02",
+        "RF-IDF-SOBRE-005:C01",
+        "RF-IDF-SOBRE-005:C02",
+        "RF-IDF-SOBRE-005:C03"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Licenças e atribuições: dados e conteúdo (Open Food Facts, USDA) antes das bibliotecas de código aberto",
+      "roteiro": "sobre-licencas",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:05:50",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-sobre-sem-conexao-compact.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-IDF-SOBRE-003",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-003:C05",
+        "RF-IDF-SOBRE-005:C04"
+      ],
+      "tamanho": "compact",
+      "tema": "claro",
+      "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
+      "roteiro": "sobre-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:06:02",
+      "origem": "playwright"
+    },
+    {
+      "arquivo": "web-sobre-sem-conexao-medium.png",
+      "tipo": "imagem",
+      "plataforma": "web",
+      "tela": "SobreApp",
+      "estado": "semConexao",
+      "rfs": [
+        "RF-IDF-SOBRE-003",
+        "RF-IDF-SOBRE-005"
+      ],
+      "criterios": [
+        "RF-IDF-SOBRE-003:C05",
+        "RF-IDF-SOBRE-005:C04"
+      ],
+      "tamanho": "medium",
+      "tema": "claro",
+      "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
+      "roteiro": "sobre-sem-conexao",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3700: servidor desta worktree (pid 85255)",
+      "sha": "a90309e1",
+      "capturado_em": "2026-12-13T15:06:06",
+      "origem": "playwright"
+    },
+    {
       "arquivo": "web-termos-compact-escuro.png",
       "tipo": "imagem",
       "plataforma": "web",
@@ -7304,5 +7598,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-13T13:18:50"
+  "atualizado": "2026-12-13T15:07:05"
 }
