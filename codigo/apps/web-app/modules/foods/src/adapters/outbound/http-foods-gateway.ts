@@ -2,7 +2,7 @@
 // role come from the identity service (QRY-GetMyContext), as the account module reads them.
 
 import { command, isHttpError, query, type HttpClient } from '@mfp/web-networking';
-import type { DietaryRestrictions, FoodDiary, MemberTargets, RecentAndFavorites } from '../../domain/diary.ts';
+import type { DietaryRestrictions, FoodDiary, MemberTargets, RecentAndFavorites, RecipeHit } from '../../domain/diary.ts';
 import type { FoodDetail, FoodPage, FoodsContext } from '../../domain/food.ts';
 import { FoodsError, type Call, type FoodsGateway } from '../../domain/foods-gateway.ts';
 
@@ -26,8 +26,10 @@ export function createHttpFoodsGateway(http: HttpClient): FoodsGateway {
     try {
       return ((await command<T>(http, { service: 'nutrition', name, body })).result ?? {}) as T;
     } catch (error) {
-      const code = isHttpError(error) ? (error.problem?.code as string | undefined) : undefined;
-      throw code ? new FoodsError(code) : error;
+      const problem = isHttpError(error) ? error.problem : undefined;
+      const code = problem?.code as string | undefined;
+      const details = Array.isArray(problem?.errors) ? (problem.errors as Array<{ detail?: unknown }>).map((e) => e.detail).filter((d): d is string => typeof d === 'string') : [];
+      throw code ? new FoodsError(code, code, details) : error;
     }
   };
 
@@ -79,6 +81,8 @@ export function createHttpFoodsGateway(http: HttpClient): FoodsGateway {
       get<MemberTargets>('nutrition', 'GetMemberMacroTargets', { familyId, memberId, ...(includeHistory ? { includeHistory: 'true' } : {}) }, call),
     setMemberMacroTargets: async (familyId, memberId, targets) => void (await send('SetMemberMacroTargets', { familyId, memberId, targets })),
     deleteMemberMacroTargets: async (familyId, memberId) => void (await send('DeleteMemberMacroTargets', { familyId, memberId })),
+    searchRecipes: (familyId, text, call) => get<{ items: RecipeHit[] }>('nutrition', 'SearchRecipes', { familyId, text }, call),
+    getRecipe: (familyId, recipeId, call) => get<RecipeHit>('nutrition', 'GetRecipe', { familyId, recipeId }, call),
     getDietaryRestrictions: (familyId, memberId, call) => get<DietaryRestrictions>('nutrition', 'GetDietaryRestrictions', { familyId, memberId }, call),
     setDietaryRestrictions: async (familyId, memberId, diet, restrictions) =>
       void (await send('SetDietaryRestrictions', { familyId, memberId, diet, restrictions: [...restrictions] })),

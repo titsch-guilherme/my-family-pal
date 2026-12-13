@@ -177,6 +177,18 @@
                   "mL"
                 ],
                 "description": "Unidade de `baseAmount`."
+              },
+              "allergens": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40,
+                  "description": "Alérgeno do ART-RESTRICOES."
+                },
+                "minItems": 0,
+                "maxItems": 11,
+                "description": "Alérgenos do alimento do ingrediente (catálogo de restrições), para o aviso que cita o ingrediente (RF-ALI-RESTRICAO-005 C02; DEC-089)."
               }
             },
             "required": [

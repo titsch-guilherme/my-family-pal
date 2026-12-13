@@ -336,4 +336,6 @@
     <string name="targets_last_change">Última alteração: %1$s · %2$s</string>
 
     <string name="restrictions_health_notice">Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.</string>
+
+    <string name="foods_error_in_recipes">Este alimento está nas receitas %1$s. Tire-o delas antes de excluir.</string>
 </resources>

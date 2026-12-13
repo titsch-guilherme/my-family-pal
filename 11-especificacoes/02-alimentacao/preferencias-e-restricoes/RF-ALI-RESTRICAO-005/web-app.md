@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-RESTRICAO-005-web-app
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-RESTRICAO-005
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
 base: f7904d8437d8e36f
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RESTRICAO-005 · web-app — Avisos de restrição no alimento, na receita e no diário
@@ -256,6 +256,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
 - **DEC-071** (2026-12-13): **Implementação do catálogo de alimentos (módulo 02).** (1) A seção Alimentos abre com a lista do catálogo sem texto de busca (tela `Alimentos: lista`), mas o `QRY-SearchFoods` exigia texto: o parâmetro `text` passa a ser opcional; sem ele a consulta lista o catálogo (família primeiro, depois o base, com o filtro de…
 - **DEC-088** (2026-12-13): **Diário alimentar no web (módulo 02).** (1) Contrato: as entradas do `QRY-GetFoodDiary` ganham `sourceId` (alimento ou receita de origem) e `measureId` (medida usada), opcionais, para que as ações do item (ver o alimento, favoritar, trocar a medida, desfazer a remoção) funcionem sem nova consulta. (2) Remover (RF-A… _(vigente; a confirmar com o responsável)_
+- **DEC-089** (2026-12-13): **Receitas da família no serviço e no web (módulo 02).** (1) Contrato, mudanças aditivas na v1: os ingredientes do `QRY-GetRecipe` ganham `measureId` (medida usada, para editar a receita) e `allergens` (do alimento, para o aviso citar o ingrediente); os itens do `QRY-SearchRecipes` ganham `meals`. (2) Os valores de… _(vigente; a confirmar com o responsável)_
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -347,3 +348,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d); Tela `alimentacao/Diario` (17e9d37d→c656e297); Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |
+| 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |

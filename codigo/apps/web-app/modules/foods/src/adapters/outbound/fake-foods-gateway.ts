@@ -38,6 +38,8 @@ export interface FakeFoodsState {
   /** Base foods of the diary's example data, found only by text (fake-diary-foods.ts). */
   extra: FakeFood[];
   diary: FakeDiaryState;
+  /** Family recipes that use a food, by food id: a food in use cannot be deleted (RF-ALI-ALIMENTO-007 C02). */
+  recipesUsing: Record<string, string[]>;
   nextId: number;
 }
 
@@ -64,6 +66,7 @@ export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsS
     family: persona === 'emptyFamily' ? [] : structuredClone(FAMILY_FOODS),
     extra: structuredClone(DIARY_FOODS),
     diary: createFakeDiaryState(),
+    recipesUsing: { 'alimento-pao-de-queijo-da-vo': ['Café colonial de domingo'] },
     nextId: 1,
   };
 }
@@ -207,6 +210,8 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
     async deleteFood(_familyId, foodId) {
       await wait(latencyMs);
       family(foodId);
+      const using = state.recipesUsing[foodId] ?? [];
+      if (using.length > 0) throw new FoodsError('food-in-recipe', 'food-in-recipe', using);
       state.family = state.family.filter((f) => f.foodId !== foodId);
     },
     async addFoodMeasure(_familyId, foodId, measure) {

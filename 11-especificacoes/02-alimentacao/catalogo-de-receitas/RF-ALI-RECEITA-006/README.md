@@ -17,7 +17,7 @@ Requisito: [RF-ALI-RECEITA-006](../../../../01-requisitos-funcionais/02-alimenta
 
 | Componente | Spec | Status | Prontidão |
 |---|---|---|---|
-| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
+| `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a atualizar | pronta |
 
 ## Contratos (costura entre componentes)
 

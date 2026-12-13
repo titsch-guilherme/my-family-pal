@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-RECEITA-001-servico-alimentacao
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-RECEITA-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 0184c92aa4f7e0d8
-atualizado: 2026-12-12
+base: e47cf31797bc5f97
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RECEITA-001 · servico-alimentacao — Listar e buscar receitas da família
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Lista com filtro` | `c1999485dc7c8e6e` |
 | RN | `RN-ALI-RECEITA-001` | `8cb1187259ac99f1` |
 | RN | `RN-ALI-RECEITA-008` | `b1d633e6e50f8b91` |
-| Contrato | `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` | `79685563e9d6f208` |
+| Contrato | `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` | `30e7b7d91cbfb24e` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -100,3 +100,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (c4dcfe33→79685563) |
+| 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
+| 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/SearchRecipes.v1.json` (79685563→30e7b7d9) |

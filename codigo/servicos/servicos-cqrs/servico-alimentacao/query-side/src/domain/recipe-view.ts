@@ -22,6 +22,7 @@ export interface RecipeRecord {
     readonly baseUnit: 'g' | 'mL';
     readonly values: Macros;
     readonly nutrients: Readonly<Record<string, number>>;
+    readonly allergens?: ReadonlyArray<string>;
   }>;
   readonly perServing: Macros;
   readonly nutrientsPerServing: Readonly<Record<string, number>>;
@@ -51,6 +52,7 @@ export const recipeDetail = (r: RecipeRecord) => ({
     values: i.values,
     baseAmount: i.baseAmount,
     baseUnit: i.baseUnit,
+    allergens: [...(i.allergens ?? [])],
   })),
   perServing: r.perServing,
   nutrientsPerServing: r.nutrientsPerServing,

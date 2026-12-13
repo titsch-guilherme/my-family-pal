@@ -1,5 +1,5 @@
 // Adicionar alimento (RF-ALI-DIARIO-003, -007, -009, -014 C05, -017): compact summary, the meal, search, the tabs
-// Recentes · Favoritos · Escolhidos, "+" to choose several and log them at once, "Quanto?" of one item with the
+// Recentes · Favoritos · Escolhidos, family recipes in the search (RF-ALI-DIARIO-005), "+" to choose several and log them at once, "Quanto?" of one item with the
 // heart, quick calories and "Cadastrar". Prototype 05-design/telas/3-aprovado/alimentacao/AdicionarAlimento.
 // The barcode reader (RF-ALI-DIARIO-004) is a mobile requirement: the web shows no "Código de barras" chip.
 
@@ -24,10 +24,10 @@ import {
   type FoodItemMacro,
 } from '@mfp/ui';
 import { routes } from '@mfp/web-navigation';
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router';
 import { useFoodsGateway } from '../../../../di/foods-dependencies.tsx';
-import { MEALS, type LogItem, type Meal, type QuickItem } from '../../../../domain/diary.ts';
+import { MEALS, type LogItem, type Meal, type QuickItem, type RecipeHit } from '../../../../domain/diary.ts';
 import type { FoodSummary, Macros } from '../../../../domain/food.ts';
 import { commandErrorText } from '../error-text.ts';
 import { FoodBar, Loading } from '../FoodBar.tsx';
@@ -35,7 +35,7 @@ import { foodMacros, foodMeta } from '../FoodsListPage.tsx';
 import { allergenName, joinNames, lower, num } from '../format.ts';
 import { SearchIcon } from '../icons.tsx';
 import { t } from '../texts.ts';
-import { searchText, useFood, useFoodAction, useFoodSearch } from '../use-foods.ts';
+import { searchText, useFood, useFoodAction, useFoodSearch, useRecipeHit, useRecipeSearch } from '../use-foods.ts';
 import { kcal, macroLines, macroPercent, mealName, measureLabel, summaryNumbers } from './diary-format.ts';
 import { measureOption, parseQuantity, recordableMeasures } from './EditEntrySheet.tsx';
 import { useDiaryParams, useFoodDiary, useQuickItems, useRestrictions } from './use-diary.ts';
@@ -53,6 +53,8 @@ export interface Chosen {
   readonly quantity: number;
   readonly measureId?: string;
   readonly measureName?: string;
+  /** Allergens of a recipe (a food's come from GetFood in "Quanto?"). */
+  readonly allergens?: readonly string[];
 }
 
 const HeartIcon = ({ filled }: { readonly filled: boolean }) => (
@@ -87,6 +89,18 @@ export const chosenFromQuick = (item: QuickItem): Chosen => {
     ...(item.measureName ? { measureName: item.measureName } : {}),
   };
 };
+
+/** A recipe is chosen with 1 serving (RF-ALI-DIARIO-005 C02). */
+export const chosenFromRecipe = (item: RecipeHit): Chosen => ({
+  key: `recipe#${item.recipeId}`,
+  kind: 'recipe',
+  id: item.recipeId,
+  name: item.name,
+  unitValues: item.perServing,
+  quantity: 1,
+  measureName: 'serving',
+  allergens: item.allergens ?? [],
+});
 
 export const chosenFromSearch = (item: FoodSummary): Chosen => {
   const base = { key: `food#${item.foodId}`, kind: 'food' as const, id: item.foodId, name: item.name };
@@ -131,6 +145,9 @@ export function AddFoodPage() {
   const [meal, setMeal] = useState<Meal>(initialMeal);
   const [text, setText] = useState('');
   const search = useFoodSearch(context, text, '');
+  const recipes = useRecipeSearch(context, text);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const fromRecipe = useRecipeHit(context, searchParams.get('recipe') ?? '');
   const [tab, setTab] = useState<Tab>('recent');
   const [chosen, setChosen] = useState<readonly Chosen[]>([]);
   const [detail, setDetail] = useState<Chosen | null>(null);
@@ -138,6 +155,15 @@ export function AddFoodPage() {
   const [quickOpen, setQuickOpen] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);
   const diaryLink = `${routes.diary.root()}${params.query()}`;
+  // Opened from a recipe ("Registrar no diário"): its "Quanto?" opens with 1 serving.
+  useEffect(() => {
+    if (!fromRecipe.data) return;
+    setDetail(chosenFromRecipe(fromRecipe.data));
+    setSearchParams((p) => {
+      p.delete('recipe');
+      return p;
+    }, { replace: true });
+  }, [fromRecipe.data, setSearchParams]);
 
   const back = () => (chosen.length > 0 ? setDiscardOpen(true) : void navigate(diaryLink));
   const topBar = (
@@ -255,17 +281,43 @@ export function AddFoodPage() {
     );
   };
 
+  const recipeRow = (item: RecipeHit) => {
+    const c = chosenFromRecipe(item);
+    const current = chosen.find((x) => x.key === c.key) ?? c;
+    return (
+      <FoodItem
+        key={c.key}
+        name={item.name}
+        meta={`${num(1)} ${t.nutrition.serving} · ${kcal(item.perServing.kcal)} kcal`}
+        badges={<FoodBadge kind="recipe">{t.nutrition.recipe}</FoodBadge>}
+        macrosLabel={t.nutrition.macros}
+        macros={macrosOf(item.perServing)}
+        selected={isChosen(c.key)}
+        link={(content) => (
+          <button type="button" style={{ ...foodItemLinkStyle, background: 'none', border: 0, padding: 0, font: 'inherit', textAlign: 'start', cursor: 'pointer' }} onClick={() => setDetail(current)}>
+            {content}
+          </button>
+        )}
+        action={chooseButton(current)}
+      />
+    );
+  };
+
   const searching = searchText(text) !== '';
   let list;
   if (searching) {
     const items = search.data?.items ?? [];
+    const recipeItems = recipes.data?.items ?? [];
     list =
       search.isPending ? (
         <Loading />
-      ) : items.length === 0 ? (
+      ) : items.length === 0 && recipeItems.length === 0 ? (
         <EmptyState title={t.addFood.nothingFound(text.trim())} body={t.addFood.nothingFoundBody} actions={<Button onClick={() => setCreateOpen(true)}>{t.addFood.create}</Button>} />
       ) : (
-        <div className="mfp-nutri-stack">{items.map(searchRow)}</div>
+        <div className="mfp-nutri-stack">
+          {recipeItems.map(recipeRow)}
+          {items.map(searchRow)}
+        </div>
       );
   } else if (tab === 'chosen') {
     const total = chosen.reduce((a, c) => a + c.unitValues.kcal * c.quantity, 0);
@@ -430,7 +482,7 @@ function HowMuchSheet(props: {
   const q = parseQuantity(quantity);
   const unitValues = food.data && measure ? scale(food.data.per100, measure.baseAmount / 100) : item.unitValues;
   const values = scale(unitValues, q ?? 0);
-  const conflicts = (food.data?.allergens ?? []).filter((a) => excluded.includes(a));
+  const conflicts = (food.data?.allergens ?? item.allergens ?? []).filter((a) => excluded.includes(a));
   const next = (): Chosen => ({
     ...item,
     unitValues,

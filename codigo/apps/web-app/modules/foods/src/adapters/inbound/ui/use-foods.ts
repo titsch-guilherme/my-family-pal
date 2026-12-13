@@ -13,6 +13,8 @@ export const foodsKeys = {
   context: ['foods', 'context'] as const,
   search: (familyId: string, text: string, category: string) => ['foods', familyId, 'search', text, category] as const,
   food: (familyId: string, foodId: string) => ['foods', familyId, 'food', foodId] as const,
+  recipes: (familyId: string, text: string) => ['foods', familyId, 'recipes', text] as const,
+  recipe: (familyId: string, recipeId: string) => ['foods', familyId, 'recipe', recipeId] as const,
 };
 
 /** Error code of a command or query (problem+json `code`, `network`, or the HTTP status). */
@@ -69,10 +71,12 @@ export function useFoodAction() {
   const client = useQueryClient();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
+  const [details, setDetails] = useState<readonly string[]>([]);
   const run = useCallback(
     async <T>(action: () => Promise<T>): Promise<T | undefined> => {
       setBusy(true);
       setError(undefined);
+      setDetails([]);
       try {
         const result = await action();
         await client.invalidateQueries({ queryKey: foodsKeys.all });
@@ -80,6 +84,7 @@ export function useFoodAction() {
         return result;
       } catch (e) {
         setError(errorCode(e) ?? 'network');
+        setDetails(e instanceof FoodsError ? e.details : []);
         return undefined;
       } finally {
         setBusy(false);
@@ -87,5 +92,29 @@ export function useFoodAction() {
     },
     [client],
   );
-  return { run, busy, error, setError } as const;
+  return { run, busy, error, details, setError } as const;
+}
+
+/** Family recipes for the search of "Adicionar alimento" (RF-ALI-DIARIO-005 C02): same text as the foods. */
+export function useRecipeSearch(context: FoodsContext | null | undefined, text: string) {
+  const gateway = useFoodsGateway();
+  const familyId = context?.familyId ?? '';
+  const q = searchText(text);
+  return useQuery({
+    queryKey: foodsKeys.recipes(familyId, q),
+    queryFn: ({ signal }) => gateway.searchRecipes(familyId, q, { signal }),
+    enabled: !!familyId && !!q,
+    placeholderData: keepPreviousData,
+  });
+}
+
+/** One recipe, when the diary is opened from it (`?recipe=`, "Registrar no diário" of the recipe). */
+export function useRecipeHit(context: FoodsContext | null | undefined, recipeId: string) {
+  const gateway = useFoodsGateway();
+  const familyId = context?.familyId ?? '';
+  return useQuery({
+    queryKey: foodsKeys.recipe(familyId, recipeId),
+    queryFn: ({ signal }) => gateway.getRecipe(familyId, recipeId, { signal }),
+    enabled: !!familyId && !!recipeId,
+  });
 }

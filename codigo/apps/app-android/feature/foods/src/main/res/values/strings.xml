@@ -336,4 +336,6 @@
     <string name="targets_last_change">Last change: %1$s · %2$s</string>
 
     <string name="restrictions_health_notice">Warnings depend on the data entered for each food and do not replace medical guidance.</string>
+
+    <string name="foods_error_in_recipes">This food is in the recipes %1$s. Take it out of them before deleting.</string>
 </resources>

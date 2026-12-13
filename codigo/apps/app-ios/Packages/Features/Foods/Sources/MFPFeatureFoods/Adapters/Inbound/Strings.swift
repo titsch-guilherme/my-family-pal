@@ -321,4 +321,5 @@ enum T {
     static var targetsHealthNotice: String { pick("A meta é um ponto de partida e não substitui a orientação de um profissional de saúde.", "The target is a starting point and does not replace the guidance of a health professional.") }
     static func targetsLastChange(_ date: String, _ member: String) -> String { pick("Última alteração: \(date) · \(member)", "Last change: \(date) · \(member)") }
     static var restrictionsHealthNotice: String { pick("Os avisos dependem dos dados informados em cada alimento e não substituem orientação médica.", "Warnings depend on the data entered for each food and do not replace medical guidance.") }
+    static func foodsErrorInRecipes(_ names: String) -> String { pick("Este alimento está nas receitas \(names). Tire-o delas antes de excluir.", "This food is in the recipes \(names). Take it out of them before deleting.") }
 }

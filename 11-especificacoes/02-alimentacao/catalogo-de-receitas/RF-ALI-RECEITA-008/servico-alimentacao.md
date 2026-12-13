@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-RECEITA-008-servico-alimentacao
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: thread Implementar módulo de alimentação
 rf: RF-ALI-RECEITA-008
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
 base: 04ce8bdc1a2fceb1
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RECEITA-008 · servico-alimentacao — Ingrediente numa medida do alimento
@@ -94,3 +94,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (7ec318fb→14214927); Contrato `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` (1d9ea413→95ef1fbc) |
+| 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |

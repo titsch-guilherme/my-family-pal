@@ -28,11 +28,15 @@ export interface FakeRecipe {
   readonly name: string;
   readonly perServing: Macros;
   readonly allergens: readonly string[];
+  readonly servings: number;
 }
 
 /** Recipes the diary can record before the recipe catalog exists in the fake (servings only). */
 export const FAKE_DIARY_RECIPES: FakeRecipe[] = [
-  { recipeId: 'receita-frango-ao-curry-com-arroz', name: 'Frango ao curry com arroz', perServing: { kcal: 620, proteinG: 43, carbsG: 65, fatG: 19 }, allergens: ['milk'] },
+  { recipeId: 'receita-frango-ao-curry-com-arroz', name: 'Frango ao curry com arroz', perServing: { kcal: 620, proteinG: 43, carbsG: 65, fatG: 19 }, allergens: ['milk'], servings: 4 },
+  { recipeId: 'receita-omelete-de-legumes', name: 'Omelete de legumes', perServing: { kcal: 410, proteinG: 27, carbsG: 6, fatG: 31 }, allergens: ['egg'], servings: 2 },
+  { recipeId: 'receita-feijoada', name: 'Feijoada', perServing: { kcal: 810, proteinG: 48, carbsG: 62, fatG: 40 }, allergens: [], servings: 8 },
+  { recipeId: 'receita-salada-de-grao-de-bico', name: 'Salada de grão-de-bico', perServing: { kcal: 350, proteinG: 14, carbsG: 45, fatG: 12 }, allergens: [], servings: 3 },
 ];
 
 export interface FakeDiaryState {
@@ -94,6 +98,8 @@ export function recordableMeasures(food: FakeFood): Measure[] {
   return [...own, ...universal];
 }
 
+const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+
 export function fakeDiaryMethods(
   state: FakeDiaryState,
   deps: { readonly self: () => { memberId: string; dependent: boolean } | null; readonly foods: () => readonly FakeFood[]; readonly wait: () => Promise<void> },
@@ -106,6 +112,8 @@ export function fakeDiaryMethods(
   | 'deleteDiaryEntry'
   | 'copyDiaryMeal'
   | 'setFavoriteItem'
+  | 'searchRecipes'
+  | 'getRecipe'
   | 'getMemberMacroTargets'
   | 'setMemberMacroTargets'
   | 'deleteMemberMacroTargets'
@@ -344,6 +352,17 @@ export function fakeDiaryMethods(
       const current = state.targets[memberId];
       if (!current?.targets) throw new FoodsError('targets-not-found');
       state.targets[memberId] = { targets: null, history: current.history };
+    },
+    async searchRecipes(_familyId, text) {
+      await wait();
+      const needle = normalize(text);
+      return { items: FAKE_DIARY_RECIPES.filter((r) => normalize(r.name).includes(needle)).map((r) => ({ ...r })) };
+    },
+    async getRecipe(_familyId, recipeId) {
+      await wait();
+      const recipe = FAKE_DIARY_RECIPES.find((r) => r.recipeId === recipeId);
+      if (!recipe) throw new FoodsError('recipe-not-found');
+      return { ...recipe };
     },
     async getDietaryRestrictions(_familyId, memberId) {
       await wait();

@@ -63,13 +63,13 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 11 | RF-ALI-ALIMENTO-014 | Distribuição das calorias por macro | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-014/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 12 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-015/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 13 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-016/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 14 | RF-ALI-RECEITA-001 | Listar e buscar receitas da família | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-001/web-app.md) | a fazer | pronta |  |
-| 15 | RF-ALI-RECEITA-002 | Ver receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-002/web-app.md) | a fazer | pronta |  |
-| 16 | RF-ALI-RECEITA-003 | Criar receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-003/web-app.md) | a fazer | pronta |  |
-| 17 | RF-ALI-RECEITA-004 | Editar receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-004/web-app.md) | a fazer | pronta |  |
-| 18 | RF-ALI-RECEITA-005 | Excluir receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-005/web-app.md) | a fazer | pronta |  |
-| 19 | RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-008/web-app.md) | a fazer | pronta |  |
-| 20 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-009/web-app.md) | a fazer | pronta |  |
+| 14 | RF-ALI-RECEITA-001 | Listar e buscar receitas da família | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-001/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 15 | RF-ALI-RECEITA-002 | Ver receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-002/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 16 | RF-ALI-RECEITA-003 | Criar receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-003/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 17 | RF-ALI-RECEITA-004 | Editar receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-004/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 18 | RF-ALI-RECEITA-005 | Excluir receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-005/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 19 | RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-008/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 20 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-009/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 21 | RF-ALI-MACRO-001 | Definir a própria meta de macros | [spec](../macros-por-membro/RF-ALI-MACRO-001/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 22 | RF-ALI-MACRO-002 | Definir a meta de macros de um dependente | [spec](../macros-por-membro/RF-ALI-MACRO-002/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 23 | RF-ALI-MACRO-003 | Ver meta de macros | [spec](../macros-por-membro/RF-ALI-MACRO-003/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
@@ -84,12 +84,12 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | 32 | RF-ALI-RESTRICAO-002 | Definir alergias e intolerâncias do membro | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-002/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 33 | RF-ALI-RESTRICAO-003 | Restrições de um dependente | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-003/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 34 | RF-ALI-RESTRICAO-004 | Cardápio respeita as restrições de quem come | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-004/web-app.md) | a fazer | pronta |  |
-| 35 | RF-ALI-RESTRICAO-005 | Avisos de restrição no alimento, na receita e no diário | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-005/web-app.md) | a fazer | pronta |  |
+| 35 | RF-ALI-RESTRICAO-005 | Avisos de restrição no alimento, na receita e no diário | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-005/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 36 | RF-ALI-RESTRICAO-006 | Marcar alérgenos e dietas de um alimento da família | [spec](../preferencias-e-restricoes/RF-ALI-RESTRICAO-006/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 37 | RF-ALI-DIARIO-001 | Ver o diário do dia | [spec](../diario-alimentar/RF-ALI-DIARIO-001/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 38 | RF-ALI-DIARIO-002 | Navegar entre dias (passado e planejado no futuro) | [spec](../diario-alimentar/RF-ALI-DIARIO-002/web-app.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 39 | RF-ALI-DIARIO-003 | Registrar um alimento numa refeição | [spec](../diario-alimentar/RF-ALI-DIARIO-003/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
-| 40 | RF-ALI-DIARIO-005 | Registrar uma receita da família | [spec](../diario-alimentar/RF-ALI-DIARIO-005/web-app.md) | a fazer | pronta |  |
+| 40 | RF-ALI-DIARIO-005 | Registrar uma receita da família | [spec](../diario-alimentar/RF-ALI-DIARIO-005/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 41 | RF-ALI-DIARIO-006 | Registrar a refeição planejada no cardápio ("Comi o planejado") | [spec](../diario-alimentar/RF-ALI-DIARIO-006/web-app.md) | a fazer | pronta |  |
 | 42 | RF-ALI-DIARIO-007 | Registrar calorias rápidas | [spec](../diario-alimentar/RF-ALI-DIARIO-007/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 43 | RF-ALI-DIARIO-008 | Editar e remover um registro | [spec](../diario-alimentar/RF-ALI-DIARIO-008/web-app.md) | em implementação | pronta | thread Implementar módulo de alimentação |

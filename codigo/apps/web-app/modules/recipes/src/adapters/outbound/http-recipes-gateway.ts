@@ -1,0 +1,54 @@
+// HTTP adapter of RecipesGateway: servico-alimentacao (slug nutrition) over @mfp/web-networking; the user's family,
+// role and name come from the identity service (QRY-GetMyContext, QRY-ListFamilyMembers).
+
+import { command, isHttpError, query, type HttpClient } from '@mfp/web-networking';
+import type { FoodDetail, MemberRestrictions, RecipeDetail, RecipePage, RecipesContext } from '../../domain/recipe.ts';
+import { RecipesError, type Call, type RecipesGateway } from '../../domain/recipes-gateway.ts';
+
+interface MyContext {
+  readonly family: { readonly familyId: string; readonly memberId: string; readonly kind: string; readonly role: string | null } | null;
+}
+
+export function createHttpRecipesGateway(http: HttpClient): RecipesGateway {
+  const signal = (call?: Call) => (call?.signal ? { signal: call.signal } : {});
+  const get = <T>(service: 'nutrition' | 'family', name: string, params: Record<string, string>, call?: Call) => query<T>(http, { service, name, params, ...signal(call) });
+  const send = async <T = Record<string, unknown>>(name: string, body: object): Promise<T> => {
+    try {
+      return ((await command<T>(http, { service: 'nutrition', name, body })).result ?? {}) as T;
+    } catch (error) {
+      const code = isHttpError(error) ? (error.problem?.code as string | undefined) : undefined;
+      throw code ? new RecipesError(code) : error;
+    }
+  };
+  const defined = (params: Record<string, string | undefined>) => Object.fromEntries(Object.entries(params).filter((e): e is [string, string] => !!e[1]));
+
+  return {
+    async getContext(call) {
+      const me = await get<MyContext>('family', 'GetMyContext', {}, call);
+      if (!me.family) return null;
+      const { familyId, memberId, kind, role } = me.family;
+      let displayName = '';
+      try {
+        const page = await get<{ items: Array<{ memberId: string; displayName: string }> }>('family', 'ListFamilyMembers', { familyId, limit: '100' }, call);
+        displayName = page.items.find((m) => m.memberId === memberId)?.displayName ?? '';
+      } catch {
+        // The name only decorates the restriction warning.
+      }
+      const context: RecipesContext = { familyId, memberId, displayName, canEdit: kind !== 'dependent' && role !== null };
+      return context;
+    },
+    searchRecipes: (familyId, params, call) => get<RecipePage>('nutrition', 'SearchRecipes', defined({ familyId, text: params.text, meal: params.meal, cursor: params.cursor }), call),
+    getRecipe: (familyId, recipeId, call) => get<RecipeDetail>('nutrition', 'GetRecipe', { familyId, recipeId }, call),
+    createRecipe: (familyId, input) => send<{ recipeId: string }>('CreateRecipe', { familyId, ...input }),
+    updateRecipe: async (familyId, recipeId, changes) => void (await send('UpdateRecipe', { familyId, recipeId, ...changes })),
+    deleteRecipe: async (familyId, recipeId) => void (await send('DeleteRecipe', { familyId, recipeId })),
+    searchFoods: (familyId, text, call) => get('nutrition', 'SearchFoods', { familyId, text }, call),
+    getFood: (familyId, foodId, call) => get<FoodDetail>('nutrition', 'GetFood', { familyId, foodId }, call),
+    async listFavoriteRecipes(familyId, memberId, call) {
+      const page = await get<{ favorites: Array<{ itemKind: string; itemId: string }> }>('nutrition', 'ListRecentAndFavoriteItems', { familyId, memberId }, call);
+      return page.favorites.filter((f) => f.itemKind === 'recipe').map((f) => f.itemId);
+    },
+    setFavoriteRecipe: async (familyId, memberId, recipeId, favorite) => void (await send('SetFavoriteItem', { familyId, memberId, itemKind: 'recipe', itemId: recipeId, favorite })),
+    getDietaryRestrictions: (familyId, memberId, call) => get<MemberRestrictions>('nutrition', 'GetDietaryRestrictions', { familyId, memberId }, call),
+  };
+}

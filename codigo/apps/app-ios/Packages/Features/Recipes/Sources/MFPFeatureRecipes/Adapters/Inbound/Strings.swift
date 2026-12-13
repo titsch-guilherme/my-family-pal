@@ -8,7 +8,14 @@ enum T {
     nonisolated(unsafe) static var portuguese: Bool = Locale.preferredLanguages.first?.hasPrefix("pt") ?? false
     private static func pick(_ pt: String, _ en: String) -> String { portuguese ? pt : en }
 
+    static var commonCancel: String { pick("Cancelar", "Cancel") }
+    static var commonSave: String { pick("Salvar", "Save") }
+    static var commonClose: String { pick("Fechar", "Close") }
+    static var commonBack: String { pick("Voltar", "Back") }
+    static var commonRetry: String { pick("Tentar de novo", "Try again") }
+    static var commonNetwork: String { pick("Não foi possível concluir. Verifique a conexão e tente de novo.", "Couldn't finish. Check your connection and try again.") }
     static var recipesTitle: String { pick("Receitas", "Recipes") }
+    static var navNutrition: String { pick("Alimentação", "Nutrition") }
     static var recipesPlaceholderBody: String { pick("Catálogo de receitas.", "Recipe catalog.") }
     static var nutritionBreakfast: String { pick("Café da manhã", "Breakfast") }
     static var nutritionLunch: String { pick("Almoço", "Lunch") }
@@ -49,7 +56,15 @@ enum T {
     static var nutritionYesterday: String { pick("Ontem", "Yesterday") }
     static var nutritionTomorrow: String { pick("Amanhã", "Tomorrow") }
     static var addFoodNewRecipe: String { pick("Nova receita", "New recipe") }
+    static func addFoodNothingFound(_ text: String) -> String { pick("Nada encontrado para “\(text)”", "Nothing found for “\(text)”") }
+    static var addFoodNothingFoundBody: String { pick("Cadastre o alimento ou crie a receita para a família usar sempre.", "Create the food or the recipe so the family can always use it.") }
     static var addFoodCreateRecipe: String { pick("Criar receita", "Create recipe") }
+    static var addFoodHowMuch: String { pick("Quanto?", "How much?") }
+    static var foodsBaseCatalog: String { pick("Catálogo base", "Base catalog") }
+    static var foodsVerified: String { pick("Verificado", "Verified") }
+    static var foodsSearchPlaceholder: String { pick("Buscar alimento", "Search food") }
+    static var foodsCreateFood: String { pick("Cadastrar alimento", "Create food") }
+    static var diaryRemove: String { pick("Remover", "Remove") }
     static var recipesSearchPlaceholder: String { pick("Buscar receita", "Search recipe") }
     static var recipesAll: String { pick("Todas", "All") }
     static var recipesLunchAndDinner: String { pick("Almoço e jantar", "Lunch and dinner") }
@@ -80,4 +95,36 @@ enum T {
     static var nutritionServing: String { pick("porção", "serving") }
     static var nutritionServings: String { pick("porções", "servings") }
     static var recipesPickOneMeal: String { pick("Marque ao menos uma refeição", "Pick at least one meal") }
+    static var foodsLoadMore: String { pick("Carregar mais", "Load more") }
+    static var foodsErrorAdultRequired: String { pick("Só um adulto da família pode mudar o catálogo.", "Only an adult in the family can change the catalog.") }
+    static var foodsErrorGeneric: String { pick("Não foi possível concluir. Tente de novo.", "Couldn't finish. Try again.") }
+    static func foodsCarbsShort(_ grams: String) -> String { pick("C \(grams) g", "C \(grams) g") }
+    static func foodsProteinShort(_ grams: String) -> String { pick("P \(grams) g", "P \(grams) g") }
+    static func foodsFatShort(_ grams: String) -> String { pick("G \(grams) g", "F \(grams) g") }
+    static var addFoodQuantityInvalid: String { pick("Informe uma quantidade maior que 0.", "Enter a quantity greater than 0.") }
+    static func recipesMinutes(_ count: String) -> String { pick("\(count) min", "\(count) min") }
+    static func recipesHours(_ count: String) -> String { pick("\(count) h", "\(count) h") }
+    static func recipesHoursMinutes(_ hours: String, _ minutes: String) -> String { pick("\(hours) h \(minutes) min", "\(hours) h \(minutes) min") }
+    static var recipesPerServingUnit: String { pick("kcal por porção", "kcal per serving") }
+    static func recipesContainsFor(_ allergen: String, _ member: String) -> String { pick("Contém \(allergen) · \(member)", "Contains \(allergen) · \(member)") }
+    static func recipesMacroLine(_ protein: String, _ carbs: String, _ fat: String) -> String { pick("P \(protein) g · C \(carbs) g · G \(fat) g", "P \(protein) g · C \(carbs) g · F \(fat) g") }
+    static var recipesUnmarkFavorite: String { pick("Tirar das favoritas", "Remove from favorites") }
+    static var recipesDeleteBodyPlain: String { pick("Os cardápios já planejados não mudam, e os registros do diário guardam os valores.", "Menus already planned don't change, and diary entries keep their values.") }
+    static var recipesSaved: String { pick("Receita salva.", "Recipe saved.") }
+    static var recipesNameRequired: String { pick("Digite o nome da receita, até 80 caracteres.", "Enter the recipe name, up to 80 characters.") }
+    static var recipesServingsInvalid: String { pick("Informe de 1 a 50 porções.", "Enter 1 to 50 servings.") }
+    static var recipesPrepInvalid: String { pick("Informe de 1 a 600 minutos.", "Enter 1 to 600 minutes.") }
+    static func recipesIngredientPerServing(_ amount: String, _ kcal: String, _ carbs: String, _ protein: String, _ fat: String) -> String { pick("Por porção: \(amount) · \(kcal) kcal · C \(carbs) g · P \(protein) g · G \(fat) g", "Per serving: \(amount) · \(kcal) kcal · C \(carbs) g · P \(protein) g · F \(fat) g") }
+    static func recipesIngredientValues(_ amount: String, _ kcal: String, _ carbs: String, _ protein: String, _ fat: String) -> String { pick("\(amount) = \(kcal) kcal · C \(carbs) g · P \(protein) g · G \(fat) g", "\(amount) = \(kcal) kcal · C \(carbs) g · P \(protein) g · F \(fat) g") }
+    static var recipesRemoveIngredient: String { pick("Tirar da receita", "Remove from the recipe") }
+    static func recipesFoodLine(_ source: String, _ amount: String, _ kcal: String) -> String { pick("\(source) · \(amount) · \(kcal) kcal", "\(source) · \(amount) · \(kcal) kcal") }
+    static var recipesFamilyCatalog: String { pick("Da família", "Family") }
+    static var recipesDuplicateIngredient: String { pick("Este alimento já está na receita.", "This food is already in the recipe.") }
+    static var recipesNotFound: String { pick("Esta receita não está mais na família.", "This recipe is no longer in the family.") }
+    static func recipesMealsLine(_ meals: String) -> String { pick("Para \(meals)", "For \(meals)") }
+    static var recipesChooseIngredient: String { pick("Escolha o ingrediente", "Choose the ingredient") }
+    static var recipesSaveChanges: String { pick("Salvar", "Save") }
+    static var recipesNewRecipeTitle: String { pick("Nova receita", "New recipe") }
+    static var recipesPartialNote: String { pick("* Parcial: algum ingrediente não informa este dado.", "* Partial: some ingredient does not inform this value.") }
+    static var recipesMealGroup: String { pick("Refeição", "Meal") }
 }

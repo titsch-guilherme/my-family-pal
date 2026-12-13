@@ -175,3 +175,8 @@ body,
 }
 /* Banner without a title: the body starts at the top, as the prototype draws it (margin only separates it from a title). */
 .mfp-banner__body:first-child { margin-top: 0; }
+/* Recipes (prototype Receitas, `sx-grid`): cards in one column on the phone, two from medium and three on the web. */
+.mfp-nutri-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--mfp-space-3); }
+.mfp-nutri-card-link { display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; }
+@media (min-width: 600px) { .mfp-nutri-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .mfp-nutri-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

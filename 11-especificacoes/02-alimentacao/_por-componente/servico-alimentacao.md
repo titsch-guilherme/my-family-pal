@@ -36,14 +36,14 @@ Tudo o que `servico-alimentacao` precisa implementar neste módulo, na ordem sug
 | 15 | RF-ALI-ALIMENTO-015 | Selo de alimento verificado | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-015/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 16 | RF-ALI-ALIMENTO-016 | Cadastrar alimento com os valores de uma porção do rótulo | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-016/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 17 | RF-ALI-ALIMENTO-017 | Gerar o catálogo inicial de alimentos (carga única) | [spec](../catalogo-de-alimentos/RF-ALI-ALIMENTO-017/servico-alimentacao.md) | a fazer | pronta |  |
-| 18 | RF-ALI-RECEITA-001 | Listar e buscar receitas da família | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-001/servico-alimentacao.md) | a fazer | pronta |  |
-| 19 | RF-ALI-RECEITA-002 | Ver receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-002/servico-alimentacao.md) | a fazer | pronta |  |
-| 20 | RF-ALI-RECEITA-003 | Criar receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-003/servico-alimentacao.md) | a fazer | pronta |  |
-| 21 | RF-ALI-RECEITA-004 | Editar receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-004/servico-alimentacao.md) | a fazer | pronta |  |
-| 22 | RF-ALI-RECEITA-005 | Excluir receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-005/servico-alimentacao.md) | a fazer | pronta |  |
-| 23 | RF-ALI-RECEITA-006 | Macros calculados da receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-006/servico-alimentacao.md) | a fazer | pronta |  |
-| 24 | RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-008/servico-alimentacao.md) | a fazer | pronta |  |
-| 25 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-009/servico-alimentacao.md) | a fazer | pronta |  |
+| 18 | RF-ALI-RECEITA-001 | Listar e buscar receitas da família | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-001/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 19 | RF-ALI-RECEITA-002 | Ver receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-002/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 20 | RF-ALI-RECEITA-003 | Criar receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-003/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 21 | RF-ALI-RECEITA-004 | Editar receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-004/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 22 | RF-ALI-RECEITA-005 | Excluir receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-005/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 23 | RF-ALI-RECEITA-006 | Macros calculados da receita | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-006/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
+| 24 | RF-ALI-RECEITA-008 | Ingrediente numa medida do alimento | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-008/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
+| 25 | RF-ALI-RECEITA-009 | Valores por ingrediente e nutrientes por porção | [spec](../catalogo-de-receitas/RF-ALI-RECEITA-009/servico-alimentacao.md) | a atualizar | pronta | thread Implementar módulo de alimentação |
 | 26 | RF-ALI-MACRO-001 | Definir a própria meta de macros | [spec](../macros-por-membro/RF-ALI-MACRO-001/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 27 | RF-ALI-MACRO-002 | Definir a meta de macros de um dependente | [spec](../macros-por-membro/RF-ALI-MACRO-002/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |
 | 28 | RF-ALI-MACRO-003 | Ver meta de macros | [spec](../macros-por-membro/RF-ALI-MACRO-003/servico-alimentacao.md) | em implementação | pronta | thread Implementar módulo de alimentação |

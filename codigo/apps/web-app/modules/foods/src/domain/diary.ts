@@ -82,6 +82,15 @@ export interface QuickItem {
   readonly nutrients?: Readonly<Record<string, number>>;
 }
 
+/** A family recipe in the diary search (QRY-SearchRecipes, QRY-GetRecipe): recorded by servings (RF-ALI-DIARIO-005). */
+export interface RecipeHit {
+  readonly recipeId: string;
+  readonly name: string;
+  readonly perServing: Macros;
+  readonly servings?: number;
+  readonly allergens?: readonly string[];
+}
+
 export interface RecentAndFavorites {
   readonly recent: readonly QuickItem[];
   readonly favorites: readonly QuickItem[];

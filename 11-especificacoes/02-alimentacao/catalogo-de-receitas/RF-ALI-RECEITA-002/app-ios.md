@@ -7,8 +7,8 @@ rf: RF-ALI-RECEITA-002
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 2f88a973c3555ff1
-atualizado: 2026-12-12
+base: 2af5afdc0d31ae72
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RECEITA-002 · app-ios — Ver receita
@@ -189,7 +189,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Dependente com conta vinculada` | `078eefc928eb26ac` |
 | Cenário | `Detalhe` | `ca796d7cb7483c73` |
 | RN | `RN-ALI-RECEITA-002` | `1736e8a53488fd98` |
-| Contrato | `codigo/contratos/nutrition/queries/GetRecipe.v1.json` | `5ba6ab8a078cea10` |
+| Contrato | `codigo/contratos/nutrition/queries/GetRecipe.v1.json` | `aa5986231c5eed1d` |
 | Tela | `alimentacao/Receitas` | `ad599d63540f9a21` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -226,3 +226,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (b3f44244→5ba6ab8a); Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (5ba6ab8a→aa598623) |

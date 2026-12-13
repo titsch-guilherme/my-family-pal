@@ -28,6 +28,8 @@ export interface Ingredient extends IngredientInput {
   readonly baseUnit: 'g' | 'mL';
   readonly values: Macros;
   readonly nutrients: Readonly<Record<string, number>>;
+  /** Allergens of the food, for the warning that names the ingredient (RF-ALI-RESTRICAO-005 C02). */
+  readonly allergens: ReadonlyArray<string>;
 }
 
 export interface Recipe extends RecipeSnapshot {
@@ -118,6 +120,7 @@ export function ingredientOf(food: IngredientFood, input: IngredientInput): Ingr
     baseUnit: computed.baseUnit as 'g' | 'mL',
     values: computed.values,
     nutrients: computed.nutrients,
+    allergens: [...food.allergens],
   };
 }
 

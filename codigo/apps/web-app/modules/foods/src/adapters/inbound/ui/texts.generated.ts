@@ -94,6 +94,7 @@ export const PT_BR = {
     detailNoteFamily: (category: string, createdBy: string) => `${category} · ${createdBy}`,
     errorMeasureName: 'Dê um nome à medida personalizada.',
     barcodeLine: (code: string) => `Código de barras ${code}`,
+    errorInRecipes: (names: string) => `Este alimento está nas receitas ${names}. Tire-o delas antes de excluir.`,
   },
   navigation: {
     nutritionSections: 'Seções de alimentação',
@@ -442,6 +443,7 @@ export const EN_US: Texts = {
     detailNoteFamily: (category: string, createdBy: string) => `${category} · ${createdBy}`,
     errorMeasureName: 'Give the custom measure a name.',
     barcodeLine: (code: string) => `Barcode ${code}`,
+    errorInRecipes: (names: string) => `This food is in the recipes ${names}. Take it out of them before deleting.`,
   },
   navigation: {
     nutritionSections: 'Food sections',

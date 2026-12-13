@@ -143,7 +143,7 @@ export function FoodDetailPage() {
           </>
         }
       >
-        {action.error && confirmDelete ? <p className="mfp-field__error" role="alert">{commandErrorText(action.error)}</p> : null}
+        {action.error && confirmDelete ? <p className="mfp-field__error" role="alert">{commandErrorText(action.error, action.details)}</p> : null}
       </Dialog>
     </>
   );

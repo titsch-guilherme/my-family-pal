@@ -1,4 +1,4 @@
-import type { DietaryRestrictions, FoodDiary, LogItem, Meal, MemberTargets, RecentAndFavorites, TargetsInput } from './diary.ts';
+import type { DietaryRestrictions, FoodDiary, LogItem, Meal, MemberTargets, RecentAndFavorites, RecipeHit, TargetsInput } from './diary.ts';
 import type { FoodDetail, FoodInput, FoodPage, FoodsContext, Macros, MeasureKind } from './food.ts';
 
 export interface NewMeasure {
@@ -33,6 +33,9 @@ export interface FoodsGateway {
   updateDiaryEntry(familyId: string, entryId: string, changes: { readonly meal?: Meal; readonly measureId?: string; readonly quantity?: number }): Promise<void>;
   deleteDiaryEntry(familyId: string, entryId: string): Promise<void>;
   copyDiaryMeal(familyId: string, input: { readonly memberId: string; readonly fromDate: string; readonly fromMeal: Meal; readonly toDate: string; readonly toMeal: Meal }): Promise<{ entryIds: string[] }>;
+  /** Family recipes in the search of "Adicionar alimento" (RF-ALI-DIARIO-005 C02). */
+  searchRecipes(familyId: string, text: string, call?: Call): Promise<{ readonly items: readonly RecipeHit[] }>;
+  getRecipe(familyId: string, recipeId: string, call?: Call): Promise<RecipeHit>;
   setFavoriteItem(familyId: string, memberId: string, itemKind: 'food' | 'recipe', itemId: string, favorite: boolean): Promise<void>;
   getMemberMacroTargets(familyId: string, memberId: string, includeHistory: boolean, call?: Call): Promise<MemberTargets>;
   setMemberMacroTargets(familyId: string, memberId: string, targets: TargetsInput): Promise<void>;
@@ -44,8 +47,11 @@ export interface FoodsGateway {
 /** Error codes of the service the screens explain (problem+json `code`). */
 export class FoodsError extends Error {
   readonly code: string;
-  constructor(code: string, message = code) {
+  /** What the refusal names (problem+json `errors[].detail`), e.g. the recipes that use a food. */
+  readonly details: readonly string[];
+  constructor(code: string, message = code, details: readonly string[] = []) {
     super(message);
     this.code = code;
+    this.details = details;
   }
 }
