@@ -5,7 +5,7 @@ import { ADMIN_HOME_PATH, ADMIN_MODULES, type AdminModuleRegistration } from './
 import { AdminLayout } from './AdminLayout.tsx';
 import { AuthCallbackPage, CALLBACK_PATH, RequireSession, SIGN_IN_PATH, SignInPage } from './auth-pages.tsx';
 
-/** Rotas do app: login/callback + layout protegido com as rotas compostas de cada módulo. */
+/** App routes: login/callback + protected layout with the routes composed from each module. */
 export function createAdminRoutes(modules: readonly AdminModuleRegistration[] = ADMIN_MODULES): RouteObject[] {
   return [
     { path: CALLBACK_PATH, element: <AuthCallbackPage /> },

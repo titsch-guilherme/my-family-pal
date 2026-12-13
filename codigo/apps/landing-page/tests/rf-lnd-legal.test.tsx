@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Conteúdo legal (RF-LND-LEGAL-001..004): política, termos, versão e exclusão de conta.
+// Legal content (RF-LND-LEGAL-001..004): policy, terms, version and account deletion.
 import { cleanup, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { PAGES } from '../src/app/pages.tsx';
@@ -10,7 +10,7 @@ import { renderSite } from './helpers.tsx';
 
 afterEach(cleanup);
 
-describe('RF-LND-LEGAL-001 política de privacidade', () => {
+describe('RF-LND-LEGAL-001 privacy policy', () => {
   it('[RF-LND-LEGAL-001] Página pública', async () => {
     await renderSite('/privacy/');
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Privacy Policy');
@@ -56,7 +56,7 @@ describe('RF-LND-LEGAL-002 termos de uso', () => {
   });
 });
 
-describe('RF-LND-LEGAL-003 versão dos documentos', () => {
+describe('RF-LND-LEGAL-003 document version', () => {
   it('[RF-LND-LEGAL-003] Versão visível', async () => {
     await renderSite('/terms/');
     expect(document.querySelector('[data-legal-version]')?.textContent).toBe(`Version ${LEGAL_VERSIONS.terms.version} (draft). Effective December 8, 2026.`);
@@ -75,7 +75,7 @@ describe('RF-LND-LEGAL-003 versão dos documentos', () => {
   });
 });
 
-describe('RF-LND-LEGAL-004 exclusão de conta', () => {
+describe('RF-LND-LEGAL-004 account deletion', () => {
   const t = DELETE_ACCOUNT['en-US'];
 
   it('[RF-LND-LEGAL-004] Conteúdo da página', async () => {

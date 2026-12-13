@@ -5,7 +5,7 @@ import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-/** Selo de atenção (RF-APP-NAV-006, RN-APP-NAV-007): o módulo dono publica; o app só desenha o que está publicado. */
+/** Attention badge (RF-APP-NAV-006, RN-APP-NAV-007): the owning module publishes; the app only draws what is published. */
 class MfpDestinationBadgesTest {
     @After fun clear() = MfpDestinationBadges.publish(MfpDestination.Family, null)
 
@@ -16,7 +16,7 @@ class MfpDestinationBadgesTest {
     }
 
     @Test
-    fun `RF-APP-NAV-006 C02 novidade comum (contagem zero) não leva selo`() {
+    fun `RF-APP-NAV-006 C02 a common update (zero count) gets no badge`() {
         MfpDestinationBadges.publish(MfpDestination.Family, DestinationBadge(0, "nada"))
         assertNull(MfpDestinationBadges.badges.value[MfpDestination.Family])
     }

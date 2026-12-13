@@ -3,7 +3,9 @@ import { assertFeatureModule } from '@mfp/web-navigation/react';
 import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createFakeAccountState } from '../src/adapters/outbound/fake-account-gateway.ts';
-import { CURRENT_TERMS_VERSION } from '../src/domain/account.ts';
+import { createAccountUseCases } from '../src/application/account-use-cases.ts';
+import { CURRENT_TERMS_VERSION, type AccountContext } from '../src/domain/account.ts';
+import type { AccountGateway } from '../src/domain/account-gateway.ts';
 import accountModule from '../src/module.tsx';
 import { renderAccount } from './harness.tsx';
 
@@ -40,6 +42,26 @@ describe('RF-IDF-AUTH-011 Aceitar termos no primeiro acesso', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Aceitar e criar conta' }));
     expect(await where()).toBe('/family/create');
     expect(state.acceptedTerms).toBe(CURRENT_TERMS_VERSION);
+  });
+
+  it('[RF-IDF-AUTH-011] C01 aceitar espera a leitura alcançar a conta nova antes de seguir', async () => {
+    // Manual test of 2026-12-13 (B8): GetMyContext still answered 404 right after RegisterUserAccount, and the
+    // person was sent back to the terms; only a second click went on.
+    const account: AccountContext = { userId: 'u-1', displayName: 'Guilherme', family: null, termsAcceptedVersion: CURRENT_TERMS_VERSION };
+    let registered = false;
+    let readsAfter = 0;
+    const gateway: AccountGateway = {
+      getMyContext: async () => (registered && ++readsAfter > 2 ? account : null),
+      registerUserAccount: async () => {
+        registered = true;
+      },
+      deleteUserAccount: async () => undefined,
+    };
+    const waits: number[] = [];
+    const next = await createAccountUseCases(gateway, async (ms) => void waits.push(ms)).acceptTerms();
+    expect(next).toBe('create-family');
+    expect(readsAfter).toBe(3);
+    expect(waits).toHaveLength(2);
   });
 
   it('[RF-LND-LEGAL-002] C02 o link dos termos abre a página pública no idioma do app', async () => {

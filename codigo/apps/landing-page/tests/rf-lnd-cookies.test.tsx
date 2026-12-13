@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Consentimento de cookies na landing (RF-LND-COOKIES-001..006). The cookie and GA4 adapter themselves are
+// Cookie consent on the landing (RF-LND-COOKIES-001..006). The cookie and GA4 adapter themselves are
 // covered in pacotes/web-consent/tests.
 import { decide } from '@mfp/web-consent';
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
@@ -68,7 +68,7 @@ describe('RF-LND-COOKIES-002 escolha', () => {
   });
 });
 
-describe('RF-LND-COOKIES-003 medição', () => {
+describe('RF-LND-COOKIES-003 measurement', () => {
   it('[RF-LND-COOKIES-003] Antes da escolha', async () => {
     const { analytics } = await renderSite('/', { settings: { mode: 'launch' } });
     fireEvent.click(screen.getAllByRole('link', { name: 'Use in your browser' })[0]!);
@@ -88,7 +88,7 @@ describe('RF-LND-COOKIES-003 medição', () => {
   });
 });
 
-describe('RF-LND-COOKIES-004 preferências', () => {
+describe('RF-LND-COOKIES-004 preferences', () => {
   const openPanel = async () => {
     fireEvent.click(within(document.querySelector('footer')!).getByRole('button', { name: 'Cookie preferences' }));
     return screen.getByRole('dialog', { name: 'Cookie preferences' });

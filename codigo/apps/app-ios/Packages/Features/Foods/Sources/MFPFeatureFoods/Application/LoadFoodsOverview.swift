@@ -1,4 +1,4 @@
-/// Caso de uso placeholder (um por intenção do usuário).
+/// Placeholder use case (one per user intent).
 public struct LoadFoodsOverview: Sendable {
     private let repository: any FoodsRepository
     public init(repository: any FoodsRepository) { self.repository = repository }

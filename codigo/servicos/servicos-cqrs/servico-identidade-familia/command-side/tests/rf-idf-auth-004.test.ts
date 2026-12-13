@@ -23,7 +23,7 @@ describe('RF-IDF-AUTH-004 Criação da conta no primeiro acesso', () => {
     });
   });
 
-  it('[RF-IDF-AUTH-004] sem nome no token, usa a parte local do e-mail', async () => {
+  it('[RF-IDF-AUTH-004] without a name in the token, uses the local part of the e-mail', async () => {
     const h = await makeHarness();
     await h.register({ userId: 'U-NONAME', email: 'quem@example.test', name: '' });
     expect(h.repo.users.get('U-NONAME')?.displayName).toBe('quem');

@@ -33,7 +33,7 @@ describe('claims do autorizador JWT (API Gateway HTTP API) via @fastify/aws-lamb
     return { app, handler: awsLambdaFastify(app) };
   };
 
-  it('expõe request.actor a partir de mfp:uid e mfp:memberships', async () => {
+  it('exposes request.actor from mfp:uid and mfp:memberships', async () => {
     const { handler } = build();
     const res = (await handler(eventFor({ 'mfp:uid': 'u-1', 'mfp:memberships': 'fam-1:admin fam-2:member' }), context)) as {
       statusCode: number;
@@ -49,7 +49,7 @@ describe('claims do autorizador JWT (API Gateway HTTP API) via @fastify/aws-lamb
     expect(actor.familyId).toBeUndefined();
   });
 
-  it('família ativa pelo header X-Family-Id (validado contra as pertenças) ou pertença única', async () => {
+  it('active family from the X-Family-Id header (checked against the memberships) or single membership', async () => {
     const { handler } = build();
     const active = (await handler(
       eventFor({ 'mfp:uid': 'u-1', 'mfp:memberships': '[fam-1:admin fam-2:member]' }, { 'x-family-id': 'fam-2' }),
@@ -67,7 +67,7 @@ describe('claims do autorizador JWT (API Gateway HTTP API) via @fastify/aws-lamb
     expect(JSON.parse(single.body)).toMatchObject({ familyId: 'fam-1', roles: ['dependent'] });
   });
 
-  it('sem claims -> 401, e o header x-dev-actor nunca vale em prod', async () => {
+  it('no claims -> 401, and the x-dev-actor header never counts in prod', async () => {
     const { handler } = build();
     const res = (await handler(
       eventFor({}, { 'x-dev-actor': JSON.stringify({ userId: 'hacker', memberships: { f: 'admin' } }) }),
@@ -76,7 +76,7 @@ describe('claims do autorizador JWT (API Gateway HTTP API) via @fastify/aws-lamb
     expect(res.statusCode).toBe(401);
   });
 
-  it('parseMemberships ignora papéis desconhecidos', () => {
+  it('parseMemberships ignores unknown roles', () => {
     expect(parseMemberships('a:admin b:owner c')).toEqual({ a: 'admin' });
   });
 });

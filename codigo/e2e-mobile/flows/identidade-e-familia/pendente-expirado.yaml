@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Convite expirado: gerar novo convite sem recadastrar
-# Tela MembroPendente · estado expirado · como chegar: Família → membro pendente com convite expirado
+# Expired invite: create a new invite without registering again
+# Screen MembroPendente · state expirado · how to get there: Family → pending member with an expired invite
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Ana"

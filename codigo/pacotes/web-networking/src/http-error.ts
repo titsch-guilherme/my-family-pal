@@ -1,11 +1,11 @@
 import type { ProblemDetails } from '@mfp/contracts';
 
 /**
- * - `http`: resposta não-2xx (com `problem` RFC 9457, real ou sintetizado);
- * - `network`: falha de rede/CORS/DNS;
- * - `timeout`: estourou o tempo limite do cliente;
- * - `aborted`: cancelada por quem chamou (ex.: TanStack Query desmontou);
- * - `invalid-response`: 2xx com corpo que não é JSON válido.
+ * - `http`: non-2xx response (with an RFC 9457 `problem`, real or synthesized);
+ * - `network`: network/CORS/DNS failure;
+ * - `timeout`: the client timeout ran out;
+ * - `aborted`: cancelled by the caller (e.g. TanStack Query unmounted);
+ * - `invalid-response`: 2xx with a body that is not valid JSON.
  */
 export type HttpErrorKind = 'http' | 'network' | 'timeout' | 'aborted' | 'invalid-response';
 
@@ -32,7 +32,7 @@ export class HttpError extends Error {
     this.correlationId = init.correlationId;
   }
 
-  /** 4xx: não adianta repetir a mesma requisição (exceto 408/429). */
+  /** 4xx: repeating the same request does not help (except 408/429). */
   get isClientError(): boolean {
     return this.status !== undefined && this.status >= 400 && this.status < 500 && this.status !== 408 && this.status !== 429;
   }
@@ -46,7 +46,7 @@ export const isHttpError = (value: unknown): value is HttpError => value instanc
 
 function describe(init: HttpErrorInit): string {
   if (init.kind === 'http') {
-    // Sem `detail`: pode conter dado pessoal; o título é genérico por contrato.
+    // No `detail`: it may hold personal data; the title is generic by contract.
     return `HTTP ${init.status ?? '?'}: ${init.problem?.title ?? 'erro'}`;
   }
   return `HTTP ${init.kind}`;

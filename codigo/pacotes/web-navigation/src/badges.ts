@@ -1,7 +1,7 @@
-// Selo de atenção num destino (RF-APP-NAV-006, RN-APP-NAV-007): o módulo dono publica quantos itens falharam e
-// exigem ação (ex.: Família, convite que falhou) e o texto para o leitor de tela; o shell só desenha. Nunca leva
-// conteúdo: o texto diz o que falhou, não de quem. `null` apaga o selo (resolvido).
-// Vive aqui (e não no shell) porque os remotes publicam e o shell lê; `@mfp/web-navigation` é singleton no web-app.
+// Attention badge on a destination (RF-APP-NAV-006, RN-APP-NAV-007): the owning module publishes how many items failed and
+// need action (e.g. Family, an invite that failed) and the text for the screen reader; the shell only draws. Never carries
+// content: the text says what failed, not whose. `null` clears the badge (resolved).
+// Lives here (and not in the shell) because the remotes publish and the shell reads; `@mfp/web-navigation` is a singleton in the web-app.
 
 import type { DestinationId } from './destinations.ts';
 

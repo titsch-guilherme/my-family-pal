@@ -15,7 +15,7 @@ describe('RF-IDF-CONVITE-006 Compartilhar de novo um convite pendente (QRY-GetIn
     return { h, familyId, liaId, invite };
   };
 
-  it('[RF-IDF-CONVITE-006] Compartilhar de novo devolve o mesmo link e a mesma validade', async () => {
+  it('[RF-IDF-CONVITE-006] sharing again returns the same link and the same validity', async () => {
     const { h, familyId, invite } = await setup();
     h.commands.clock.current = new Date(h.commands.clock.current.getTime() + days(3));
     const again = await h.read<{ inviteId: string; url: string; expiresAt: string }>(PEOPLE.guilherme, 'GetInviteShareLink', {
@@ -25,7 +25,7 @@ describe('RF-IDF-CONVITE-006 Compartilhar de novo um convite pendente (QRY-GetIn
     expect(again).toEqual({ inviteId: invite.inviteId, url: invite.url, expiresAt: invite.expiresAt });
   });
 
-  it('[RF-IDF-CONVITE-006] Só administrador (adesão) ou responsável (vínculo) recupera o link', async () => {
+  it('[RF-IDF-CONVITE-006] only an admin (join) or guardian (link) gets the link back', async () => {
     const { h, familyId, liaId, invite } = await setup();
     const byMember = await h.get(PEOPLE.marina, 'GetInviteShareLink', { familyId, inviteId: invite.inviteId });
     expect(byMember.status).toBe(403);
@@ -54,7 +54,7 @@ describe('RF-IDF-CONVITE-006 Compartilhar de novo um convite pendente (QRY-GetIn
     expect(unknown.status).toBe(404);
   });
 
-  it('[RF-IDF-CONVITE-006] O read model guarda só a cifra; o link não vaza na resposta de pendentes', async () => {
+  it('[RF-IDF-CONVITE-006] the read model keeps only the ciphertext; the link does not leak in the pending members response', async () => {
     const { h, familyId, invite } = await setup();
     const token = h.commands.tokenOf(invite.url);
     const view = await h.views.getFamily(familyId);

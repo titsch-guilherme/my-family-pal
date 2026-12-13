@@ -1,10 +1,10 @@
 import type { JsonSchema } from '@mfp/service-kit';
 
 /**
- * JSON Schema do command `CreateItem`, validado pelo Ajv nativo do Fastify (ADR-0018: JSON Schema é a
- * fonte dos contratos). Quando existir `codigo/contratos/<servico>/commands/CreateItem.json`, importe-o
- * aqui (`import schema from '...json' with { type: 'json' }`) e apague esta cópia; o teste de contrato
- * compara o schema com o contrato publicado.
+ * JSON Schema of the `CreateItem` command, validated by Fastify's native Ajv (ADR-0018: JSON Schema is the
+ * source of the contracts). When `codigo/contratos/<servico>/commands/CreateItem.json` exists, import it
+ * here (`import schema from '...json' with { type: 'json' }`) and delete this copy; the contract test
+ * compares the schema with the published contract.
  */
 export const createItemBodySchema: JsonSchema = {
   type: 'object',
@@ -19,7 +19,7 @@ export const createItemBodySchema: JsonSchema = {
     exposed: true,
     tool: 'create_item',
     confirmation: 'none',
-    description: 'Cria um item na família do usuário.',
+    description: "Creates an item in the user's family.",
   },
 };
 

@@ -1,4 +1,4 @@
-// Composição do módulo recipes. Enquanto não houver contrato HTTP, usa sempre o adaptador fake.
+// Composition of the recipes module. While there is no HTTP contract, it always uses the fake adapter.
 
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { createFakeRecipeRepository } from '../adapters/outbound/fake-recipe-repository.ts';

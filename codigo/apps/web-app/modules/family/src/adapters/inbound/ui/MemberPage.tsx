@@ -31,6 +31,7 @@ import {
   inviteOf,
   isOnlyActiveAdult,
   isOnlyAdmin,
+  normalizeName,
   otherActiveAdults,
   viewerOf,
   type FamilySummary,
@@ -44,7 +45,7 @@ import { DataStatusProvider, DataStatusSlot, useDataScreen } from './data-screen
 import { DetailBar } from './DetailBar.tsx';
 import { ConfirmDialog, NameDialog, ShareInviteDialog, type ConfirmSpec } from './dialogs.tsx';
 import { FoodIcon, HealthIcon, ShareIcon, WorkoutIcon } from './icons.tsx';
-import { forgetFamily, problemCode, useAction, useFamilySummary, useMemberProfile, useMembers, useMyContext, usePendingInvites, type Outcome } from './state.ts';
+import { forgetFamily, problemCode, useAction, useFamilySummary, useMemberProfile, useMembers, useMyContext, usePendingInvites, writeMemberName, type Outcome } from './state.ts';
 import { formatDate, t } from './texts.ts';
 
 interface Shared {
@@ -123,7 +124,9 @@ function Header(props: { readonly member: MemberItem; readonly name: string; rea
 /** Edit-name dialog shared by the three profiles (RF-IDF-MEMBRO-009, RF-IDF-CONVITE-005). */
 function useRename(familyId: string, member: MemberItem, title: string, help: (value: string) => string) {
   const { rename } = useFamilyUseCases();
-  const action = useAction(rename);
+  const action = useAction(rename, undefined, {
+    optimistic: (client, familyId: string, memberId: string, name: string) => writeMemberName(client, familyId, memberId, normalizeName(name)),
+  });
   const [open, setOpen] = useState(false);
   const dialog = (
     <NameDialog
@@ -417,6 +420,8 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   const remove = useAction(useCases.removeMember);
   const [failure, setFailure] = useState<string | undefined>();
   const rename = useRename(family.familyId, profile, t.adult.editName, () => t.adult.editNameHelp);
+  const session = useSessionProvider();
+  const self = profile.memberId === viewer.memberId;
 
   const run = async (outcome: Promise<Outcome<unknown>>, done: () => void = () => undefined) => {
     setFailure(undefined);
@@ -532,7 +537,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
     }
   }
 
-  const title = profile.memberId === viewer.memberId ? `${name} ${t.common.you}` : name;
+  const title = self ? `${name} ${t.common.you}` : name;
   const meta = guardian ? t.dependent.meta : t.dependent.metaOther;
   const badge = <Badge tone="info">{t.badge.dependent}</Badge>;
   // "Você controla tudo" (Dependente): display title, body and the three areas, with the module icons on the
@@ -540,15 +545,20 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   const control = guardian ? (
     <Card titleAs="h2" displayTitle title={t.dependent.controlTitle} body={t.dependent.controlBody(name)}>
       <ul className="mfp-list mfp-list--divided" aria-label={t.dependent.manages} style={{ marginTop: 12 }}>
-        <li>
-          <ListItem as="a" href={`/app${routes.goals.root()}`} leading={wide ? undefined : <ListItemIcon module="alimentacao"><FoodIcon /></ListItemIcon>} title={t.dependent.goals} chevron compact />
-        </li>
-        <li>
-          <ListItem as="a" href={`/app${routes.goals.root()}`} leading={wide ? undefined : <ListItemIcon module="saude"><HealthIcon /></ListItemIcon>} title={t.dependent.objectives} chevron compact />
-        </li>
-        <li>
-          <ListItem as="a" href={`/app${routes.workouts.root()}`} leading={wide ? undefined : <ListItemIcon module="saude"><WorkoutIcon /></ListItemIcon>} title={t.dependent.workouts} chevron compact />
-        </li>
+        {/* Router links (a plain href reloaded the page and lost the session), each filtered to the dependent
+            (FL-IDF-MEMBRO-02). Macro goals have no web screen yet (MetaNutricional, module 02): they open Goals
+            filtered to the dependent until it exists (ata 2026-12-13-correcao-bugs-teste-modulo-01, D1). */}
+        {[
+          { key: 'goals', to: routes.goals.root(profile.memberId), module: 'alimentacao' as const, icon: <FoodIcon />, title: t.dependent.goals },
+          { key: 'objectives', to: routes.goals.root(profile.memberId), module: 'saude' as const, icon: <HealthIcon />, title: t.dependent.objectives },
+          { key: 'workouts', to: routes.workouts.root(profile.memberId), module: 'saude' as const, icon: <WorkoutIcon />, title: t.dependent.workouts },
+        ].map((item) => (
+          <li key={item.key}>
+            <Link to={item.to} className={listItemClass(true)}>
+              <ListItemContent leading={wide ? undefined : <ListItemIcon module={item.module}>{item.icon}</ListItemIcon>} title={item.title} chevron />
+            </Link>
+          </li>
+        ))}
       </ul>
     </Card>
   ) : null;
@@ -557,7 +567,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
       {failure}
     </Banner>
   ) : null;
-  const profileActions = guardian
+  const profileActions: ReactNode[] = guardian
     ? [
         <Button key="name" variant="outline" block={!wide} onClick={rename.open}>
           {t.adult.editName}
@@ -583,6 +593,20 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
         </Button>,
       ]
     : [];
+  // A dependent with a linked account signs out from their own profile (RF-IDF-AUTH-008). They do not delete the
+  // account (RN-IDF-AUTH-010) nor leave the family (RN-IDF-MEMBRO-007): only the guardian unlinks or removes.
+  if (self && !guardian) {
+    profileActions.push(
+      <Button
+        key="signout"
+        variant="text"
+        block={!wide}
+        onClick={() => confirm({ title: t.adult.signOutTitle, body: t.adult.signOutBody, confirm: t.common.signOut, onConfirm: () => session.signOut() })}
+      >
+        {t.common.signOut}
+      </Button>,
+    );
+  }
 
   if (wide) {
     // FamiliaAdaptativa: the account situation is a fact of the profile card; its actions join the profile's.
@@ -789,7 +813,7 @@ export function MemberPage() {
   const members = useMembers(familyId);
   const invites = usePendingInvites(familyId, viewer?.isAdmin ?? false);
   const profile = useMemberProfile(familyId, memberId);
-  const data = useDataScreen([profile, members, summary, invites]);
+  const data = useDataScreen([profile, members, summary, invites, context]);
   const [dialog, setDialog] = useState<ConfirmSpec | null>(null);
   const [shared, setShared] = useState<{ name: string; url: string | null; validityDays?: number; title?: string } | null>(null);
 

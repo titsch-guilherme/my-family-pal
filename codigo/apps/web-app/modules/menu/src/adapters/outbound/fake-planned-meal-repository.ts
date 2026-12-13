@@ -1,4 +1,4 @@
-// Adaptador fake (dev local, standalone e testes). Dados fictícios.
+// Fake adapter (local dev, standalone and tests). Fictitious data.
 
 import type { PlannedMeal } from '../../domain/planned-meal.ts';
 import type { PlannedMealRepository } from '../../domain/planned-meal-repository.ts';

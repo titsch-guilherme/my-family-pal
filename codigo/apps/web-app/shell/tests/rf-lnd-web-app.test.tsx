@@ -68,7 +68,7 @@ describe('RF-LND-COOKIES-005 Escolha lembrada e renovada', () => {
     expect(jar.values.get(CONSENT_COOKIE)).toBe(landingChoice('rejected', 0));
   });
 
-  it('personalizar grava só o que a pessoa ligou; análise começa desligada', () => {
+  it('customizing saves only what the person turned on; analytics starts off', () => {
     const jar = cookieJar();
     renderNotice(jar, 'en-US');
     fireEvent.click(screen.getByRole('button', { name: 'Customize' }));
@@ -86,11 +86,11 @@ describe('RF-LND-IDIOMA-005 Idioma levado ao app', () => {
     expect(webAppEntry('pt-BR')).toBe('/app/?lang=pt-BR');
     expect(resolveInitialLanguage({ search: '?lang=pt-BR', jar, languages: ['en-US'], secure: true })).toBe('pt-BR');
     expect(jar.values.get(LANGUAGE_COOKIE)).toBe('pt-BR');
-    // Recarregar sem ?lang= mantém a escolha, mesmo com o navegador em inglês.
+    // Reloading without ?lang= keeps the choice, even with the browser in English.
     expect(resolveInitialLanguage({ search: '', jar, languages: ['en-US'], secure: true })).toBe('pt-BR');
   });
 
-  it('valor de ?lang= desconhecido é ignorado; sem nada, vale o idioma do navegador', () => {
+  it('unknown ?lang= value is ignored; with nothing, the browser language applies', () => {
     const jar = cookieJar();
     expect(resolveInitialLanguage({ search: '?lang=fr-FR', jar, languages: ['pt-BR'], secure: false })).toBe('pt-BR');
     expect(jar.values.has(LANGUAGE_COOKIE)).toBe(false);
@@ -115,9 +115,9 @@ function renderRoutes(path: string) {
   );
 }
 
-describe('Entrada do web-app em /app/', () => {
-  it('[RF-LND-INICIO-001] C03/C04 [RF-LND-INICIO-003] C05 [RF-LND-LEGAL-004] C02 o web-app atende em /app/ do mesmo ambiente', () => {
-    // O endereço é relativo à origem: my-family-pal.com/app/ em prod e dev.my-family-pal.com/app/ em dev.
+describe('web-app entry at /app/', () => {
+  it('[RF-LND-INICIO-001] C03/C04 [RF-LND-INICIO-003] C05 [RF-LND-LEGAL-004] C02 the web-app serves at /app/ of the same environment', () => {
+    // The address is relative to the origin: my-family-pal.com/app/ in prod and dev.my-family-pal.com/app/ in dev.
     expect(DEFAULT_BASE_PATH).toBe('/app/');
     expect(webAppEntry('en-US')).toBe('/app/?lang=en-US');
   });

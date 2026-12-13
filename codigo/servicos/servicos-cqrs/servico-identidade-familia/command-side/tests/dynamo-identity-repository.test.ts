@@ -59,7 +59,7 @@ const canceled = (codes: Array<string | undefined>) =>
   });
 
 describe('DynamoIdentityRepository (tabela -write, uma TransactWriteItems)', () => {
-  it('grava família, membro, conta, outbox e idempotência na mesma transação, com condições de versão', async () => {
+  it('writes family, member, account, outbox and idempotency in the same transaction, with version conditions', async () => {
     const { client, sent } = recorder();
     await new DynamoIdentityRepository(client, 'mfp-test-identidade-familia-write', () => NOW).commit(commitOfCreateFamily());
     const items = sent[0]?.input.TransactItems ?? [];
@@ -81,7 +81,7 @@ describe('DynamoIdentityRepository (tabela -write, uma TransactWriteItems)', () 
     expect(items[5]?.Put?.ExpressionAttributeValues).toEqual({ ':nowSeconds': Math.floor(NOW.getTime() / 1000) });
   });
 
-  it('mapeia o cancelamento: idempotência -> DuplicateRequestError; versão -> ConcurrentUpdateError', async () => {
+  it('maps the cancellation: idempotency -> DuplicateRequestError; version -> ConcurrentUpdateError', async () => {
     const commit = commitOfCreateFamily();
     const dup = recorder(canceled([undefined, undefined, undefined, undefined, undefined, 'ConditionalCheckFailed']));
     await expect(new DynamoIdentityRepository(dup.client, 't').commit(commit)).rejects.toBeInstanceOf(DuplicateRequestError);

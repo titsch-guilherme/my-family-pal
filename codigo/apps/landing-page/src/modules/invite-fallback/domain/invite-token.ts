@@ -1,6 +1,6 @@
-// O token do convite é segredo de uso único (ADR-0023). Aqui só se valida o FORMATO, para não chamar a API
-// com lixo; a validade real (expirado, usado, cancelado, inexistente) é decidida pelo serviço.
-// Premissa (ver README do app): token opaco URL-safe, 16 a 128 caracteres de [A-Za-z0-9_-].
+// The invite token is a single-use secret (ADR-0023). Only its FORMAT is validated here, so the API is not called
+// with junk; the real validity (expired, used, cancelled, unknown) is decided by the service.
+// Assumption (see app README): opaque URL-safe token, 16 to 128 characters of [A-Za-z0-9_-].
 
 declare const inviteTokenBrand: unique symbol;
 export type InviteToken = string & { readonly [inviteTokenBrand]: true };

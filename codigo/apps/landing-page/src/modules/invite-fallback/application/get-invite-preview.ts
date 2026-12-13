@@ -2,12 +2,12 @@ import type { InvitePreview } from '../domain/invite-preview.ts';
 import { parseInviteToken } from '../domain/invite-token.ts';
 import type { InvitePreviewGateway } from './invite-preview-gateway.ts';
 
-/** `error` = falha técnica ao consultar (o usuário pode tentar de novo); `unavailable` = convite não utilizável. */
+/** `error` = technical failure while querying (the user can try again); `unavailable` = invite not usable. */
 export type InvitePreviewResult = InvitePreview | { readonly state: 'error' };
 
 export type GetInvitePreview = (rawToken: string | null | undefined, signal?: AbortSignal) => Promise<InvitePreviewResult>;
 
-/** Caso de uso: token com formato inválido nem chega à API. */
+/** Use case: a token with an invalid format does not even reach the API. */
 export function createGetInvitePreview(gateway: InvitePreviewGateway): GetInvitePreview {
   return async (rawToken, signal) => {
     const token = parseInviteToken(rawToken);

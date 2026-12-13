@@ -1,15 +1,15 @@
 import Foundation
 
-// Conta da pessoa logada no servico-identidade-familia (RF-IDF-AUTH-005/-008/-010/-011). A família em si é do
-// módulo família; aqui só importa saber se há uma.
+// Account of the signed-in person in servico-identidade-familia (RF-IDF-AUTH-005/-008/-010/-011). The family itself belongs to the
+// family module; here it only matters whether there is one.
 
 public struct AccountContext: Equatable, Sendable {
     public let userId: String
     public let displayName: String
     public let familyName: String?
-    /// Perfil de membro na família, quando há uma.
+    /// Member profile in the family, when there is one.
     public let memberId: String?
-    /// Versão dos termos aceita (GetMyContext). `nil` = desconhecida: não pede o aceite de novo.
+    /// Accepted terms version (GetMyContext). `nil` = unknown: does not ask for acceptance again.
     public let termsAcceptedVersion: String?
     public init(userId: String, displayName: String, familyName: String?, memberId: String? = nil, termsAcceptedVersion: String? = nil) {
         self.userId = userId; self.displayName = displayName; self.familyName = familyName; self.memberId = memberId
@@ -17,10 +17,10 @@ public struct AccountContext: Equatable, Sendable {
     }
 }
 
-/// Versão dos Termos de Uso e da Política de Privacidade aceita ao criar a conta (PQ-051: textos a definir).
+/// Version of the Terms of Use and Privacy Policy accepted when creating the account (PQ-051: texts to be defined).
 public let currentTermsVersion = "terms-0.1+privacy-0.1"
 
-/// Para onde a pessoa vai depois do login (RF-IDF-AUTH-005).
+/// Where the person goes after login (RF-IDF-AUTH-005).
 public enum StartDestination: Equatable, Sendable { case terms, createFamily, home }
 
 public struct AccountError: Error, Equatable, Sendable {
@@ -32,7 +32,7 @@ public struct AccountError: Error, Equatable, Sendable {
 public enum AccountRules {
     public static func startDestination(_ context: AccountContext?) -> StartDestination {
         guard let context else { return .terms }
-        // Nova versão dos termos (RF-IDF-AUTH-011 C03): precisa aceitar de novo para continuar.
+        // New version of the terms (RF-IDF-AUTH-011 C03): must accept again to continue.
         if let accepted = context.termsAcceptedVersion, accepted != currentTermsVersion { return .terms }
         return context.familyName == nil ? .createFamily : .home
     }
@@ -40,7 +40,7 @@ public enum AccountRules {
     public static func firstName(_ name: String) -> String { name.split(whereSeparator: \.isWhitespace).first.map(String.init) ?? "" }
 }
 
-/// Porta para o serviço. `getMyContext` devolve `nil` quando ainda não há conta.
+/// Port to the service. `getMyContext` returns `nil` when there is no account yet.
 public protocol AccountGateway: Sendable {
     func getMyContext() async throws -> AccountContext?
     func registerUserAccount(termsVersion: String) async throws

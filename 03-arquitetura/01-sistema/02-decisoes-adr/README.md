@@ -16,7 +16,7 @@ Status possíveis: `proposto` → `aprovado` → (`substituido` | `obsoleto`).
 
 ## Faixas reservadas (iteração 4)
 
-Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. O módulo 02 (alimentação, 2026-12-12) usou ADR-0046 a ADR-0050 (ADR-0045 está reservado na branch da auditoria de desenvolvimento). **Próximo número livre: ADR-0056.**
+Para permitir escrita em paralelo, os números foram reservados por tema. Novos ADRs depois da iteração 4 seguem a sequência a partir de **ADR-0031**, sem faixas. A iteração 06 usou ADR-0031 a ADR-0034; a iteração 07, ADR-0035 e ADR-0036; a iteração da landing page (2026-12-08), ADR-0037. A implementação de identidade e família (2026-12-09) usou ADR-0041 (renumerado de 0038); o módulo 03, ADR-0038 a ADR-0040; os requisitos compartilhados (2026-12-10), ADR-0042; a auditoria de desenvolvimento (2026-12-10), ADR-0043 e ADR-0044. O módulo 02 (alimentação, 2026-12-12) usou ADR-0046 a ADR-0050 (ADR-0045 está reservado na branch da auditoria de desenvolvimento). As variantes dos apps nativos (2026-12-13) usaram ADR-0051. O módulo 04 (assistente, 2026-12-13) usou ADR-0052 a ADR-0056 e ADR-0063 a ADR-0065; ADR-0057 a ADR-0062 estão em uso por outras frentes ainda não mescladas (ADR-0060 a ADR-0062 são do backoffice). **Próximo número livre: ADR-0066.**
 
 | Faixa | Tema | Onde o detalhe mora |
 |---|---|---|
@@ -154,6 +154,12 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0063](0063-limite-de-tentativas-e-de-passos-do-agente.md) | Limite de tentativas e de passos do agente por pedido, para conter custo | `proposto` (módulo 04, rodada r02) |
 | [ADR-0064](0064-ditado-por-voz-com-transcricao-no-aparelho.md) | Ditado por voz: a fala vira texto no aparelho; o servidor só recebe texto | `proposto` (módulo 04, rodada r02) |
 | [ADR-0065](0065-modo-treino-do-assistente-sobre-a-sessao-do-aparelho.md) | Modo treino do assistente: o painel é do app e a sessão é a do aparelho | `proposto` (módulo 04, rodada r02) |
+
+### Apps nativos (2026-12-13)
+
+| ADR | Título | Status |
+|---|---|---|
+| [ADR-0051](0051-variantes-mock-dev-prod-dos-apps-nativos.md) | Variantes `mock`, `dev` e `prod` nos apps nativos: adaptadores simulados fora do binário de dev e prod | `aprovado` (2026-12-13) |
 
 ## Relações importantes entre ADRs
 

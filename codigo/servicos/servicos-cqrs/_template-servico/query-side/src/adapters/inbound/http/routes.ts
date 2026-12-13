@@ -14,7 +14,7 @@ export interface HttpHandlers {
   readonly listItems: ListItemsHandler;
 }
 
-/** Adaptador de entrada HTTP: traduz query string -> caso de uso. Sem regra de negócio aqui. */
+/** HTTP inbound adapter: translates query string -> use case. No business rule here. */
 export const registerQueryRoutes = (app: ServiceApp, handlers: HttpHandlers): void => {
   registerQuery<GetItemParams, GetItemResult>(app, {
     slug: SERVICE_SLUG,

@@ -1,4 +1,4 @@
-/* Aviso de cookies do web-app: preso embaixo, sem bloquear o app (RN-LND-COOKIES-004), igual ao da landing. */
+/* Cookie notice of the web-app: pinned at the bottom, without blocking the app (RN-LND-COOKIES-004), same as the landing's. */
 .mfp-consent-dock { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; max-height: calc(100vh - 24px); overflow-y: auto; border-radius: var(--mfp-radius-lg); }
 .mfp-consent-dock .mfp-banner { box-shadow: var(--mfp-shadow-overlay); background-color: var(--mfp-bg-surface-raised); background-image: linear-gradient(var(--_bg), var(--_bg)); }
 .mfp-consent-dock .mfp-checkbox { align-items: flex-start; margin-top: var(--mfp-space-2); }

@@ -2,7 +2,7 @@ import { createHmac } from 'node:crypto';
 import type { FastifyServerOptions } from 'fastify';
 import type { ServiceSide } from './context.ts';
 
-/** Allowlist-first: o access log só contém campos nomeados; a redação abaixo é a rede de proteção. */
+/** Allowlist-first: the access log only holds named fields; the redaction below is the safety net. */
 export const REDACT_PATHS: ReadonlyArray<string> = [
   'req.headers.authorization',
   'req.headers.cookie',
@@ -23,7 +23,7 @@ export const REDACT_PATHS: ReadonlyArray<string> = [
   '*.body',
 ];
 
-/** HMAC com segredo por ambiente: `actor_hash` / `family_hash` (padroes-obrigatorios, seção 1). */
+/** HMAC with a per-environment secret: `actor_hash` / `family_hash` (padroes-obrigatorios, section 1). */
 export const createPseudonymizer =
   (secret: string) =>
   (value: string): string =>

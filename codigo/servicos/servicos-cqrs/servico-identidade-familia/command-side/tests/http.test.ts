@@ -6,11 +6,11 @@ import { PEOPLE, TERMS, commandUrl, makeHarness } from './helpers.ts';
 const actor = (who: { userId: string; email: string; name: string }) => JSON.stringify({ ...who, memberships: {} });
 
 describe('HTTP do lado command', () => {
-  it('usa o formato de path do contrato', () => {
+  it('uses the contract path format', () => {
     expect(commandUrl('CreateFamily')).toBe(commandPath(SERVICE_SLUG as 'family', API_MAJOR, 'CreateFamily'));
   });
 
-  it('responde 200 CommandAccepted com cabeçalhos de correlação', async () => {
+  it('answers 200 CommandAccepted with correlation headers', async () => {
     const { app, repo } = await makeHarness();
     const res = await app.inject({
       method: 'POST',
@@ -24,7 +24,7 @@ describe('HTTP do lado command', () => {
     expect(repo.outbox[0]?.correlationid).toBe('corr-9');
   });
 
-  it('repetição idempotente não duplica estado nem evento', async () => {
+  it('idempotent retry does not duplicate state or event', async () => {
     const h = await makeHarness();
     await h.register(PEOPLE.guilherme);
     const a = await h.send(PEOPLE.guilherme, 'CreateFamily', { name: 'Casa' }, { key: 'same-key-0001' });
@@ -34,7 +34,7 @@ describe('HTTP do lado command', () => {
     expect(h.eventTypes()).toEqual(['UserAccountRegistered', 'FamilyCreated', 'MemberJoined']);
   });
 
-  it('sem Idempotency-Key -> 400; sem autenticação -> 401; corpo fora do contrato -> 400', async () => {
+  it('no Idempotency-Key -> 400; no authentication -> 401; body outside the contract -> 400', async () => {
     const { app } = await makeHarness();
     const noKey = await app.inject({
       method: 'POST',
@@ -61,7 +61,7 @@ describe('HTTP do lado command', () => {
     expect(invalid.json<ProblemDetails>().errors?.length).toBeGreaterThanOrEqual(2);
   });
 
-  it('operador do backoffice (`admin`) não executa commands de família', async () => {
+  it('backoffice operator (`admin`) does not run family commands', async () => {
     const h = await makeHarness();
     const reply = await h.send({ ...PEOPLE.guilherme, type: 'admin' }, 'RegisterUserAccount', { termsVersion: TERMS });
     expect(reply.status).toBe(403);

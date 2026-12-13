@@ -19,7 +19,7 @@ describe('createRemoteRegistry', () => {
     expect(listener).toHaveBeenCalledTimes(2); // loading → ready
   });
 
-  it('isola a falha de um remote e permite nova tentativa', async () => {
+  it('isolates the failure of a remote and allows a new attempt', async () => {
     let fail = true;
     const telemetry = { event: vi.fn(), error: vi.fn(), pageView: vi.fn(), measure: vi.fn() };
     const loader: RemoteLoader = {
@@ -42,7 +42,7 @@ describe('createRemoteRegistry', () => {
     expect(registry.getSnapshot().menu.status).toBe('ready');
   });
 
-  it('falha por contrato quando o remote exporta outra coisa', async () => {
+  it('fails by contract when the remote exports something else', async () => {
     const registry = createRemoteRegistry({ loader: { load: async () => ({ id: 'family' }) }, configured: ['home'] });
     await expect(registry.load('home')).rejects.toMatchObject({ reason: 'contract' });
   });
@@ -60,7 +60,7 @@ describe('createRemoteRegistry', () => {
     }
   });
 
-  it('não tenta carregar remote ausente do config.json', async () => {
+  it('does not try to load a remote missing from config.json', async () => {
     const loader: RemoteLoader = { load: vi.fn() };
     const registry = createRemoteRegistry({ loader, configured: [] });
     await expect(registry.load('family')).rejects.toMatchObject({ reason: 'unconfigured' });

@@ -14,7 +14,7 @@ afterEach(cleanup);
 const devConfig = parseRuntimeConfig({ environment: 'local', auth: { mode: 'dev' }, apiBaseUrl: 'http://localhost:9999' });
 
 describe('createWebRuntime', () => {
-  it('liga sessão dev ao cliente HTTP da API', async () => {
+  it('binds the dev session to the API HTTP client', async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => Response.json({ items: [] }));
     const runtime = createWebRuntime(devConfig, { app: 'web-app', origin: 'http://localhost:3000', fetch: fetchMock });
     await runtime.session.initialize();
@@ -40,7 +40,7 @@ describe('createWebRuntime', () => {
     expect(runtime.session.getSnapshot().status).toBe('unknown');
   });
 
-  it('não repete queries com erro 4xx', () => {
+  it('does not retry queries with a 4xx error', () => {
     const client = createDefaultQueryClient();
     const retry = client.getDefaultOptions().queries?.retry as (n: number, e: unknown) => boolean;
     const forbidden = new HttpError({ kind: 'http', status: 403, correlationId: 'c' });

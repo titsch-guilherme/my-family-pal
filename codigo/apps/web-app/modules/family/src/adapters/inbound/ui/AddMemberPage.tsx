@@ -1,4 +1,4 @@
-// Adicionar membro (RF-IDF-CONVITE-001/-015, RF-IDF-MEMBRO-001): name + "É dependente". Adult: creates the
+// Add member (RF-IDF-CONVITE-001/-015, RF-IDF-MEMBRO-001): name + "É dependente". Adult: creates the
 // invite and opens "Copiar link" (the web-app has no system share sheet). Dependent: adds the profile and opens it.
 
 import { ActionDock, Banner, BannerIcon, Button, Checkbox, Field, Screen, useSnackbar } from '@mfp/ui';

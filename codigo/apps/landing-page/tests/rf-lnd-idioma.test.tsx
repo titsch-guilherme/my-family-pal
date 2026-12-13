@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// Idioma e região (RF-LND-IDIOMA-001..006).
+// Language and region (RF-LND-IDIOMA-001..006).
 import { LANGUAGE_COOKIE } from '@mfp/web-navigation';
 import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -96,7 +96,7 @@ describe('RF-LND-IDIOMA-003 troca de idioma', () => {
   });
 });
 
-describe('RF-LND-IDIOMA-004 endereços e indexação', () => {
+describe('RF-LND-IDIOMA-004 addresses and indexing', () => {
   it('[RF-LND-IDIOMA-004] Um endereço por idioma', () => {
     const indexable = PAGES.filter((p) => p.prerender && !p.noindex).map((p) => p.prerender);
     expect(new Set(indexable).size).toBe(indexable.length);

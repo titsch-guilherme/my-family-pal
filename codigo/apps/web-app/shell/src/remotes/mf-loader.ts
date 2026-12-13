@@ -1,5 +1,5 @@
-// Adaptador Module Federation da porta RemoteLoader: registra os remotes do config.json em runtime
-// (URLs de mf-manifest.json) — trocar a URL de um remote não exige rebuild do shell.
+// Module Federation adapter of the RemoteLoader port: registers the config.json remotes at runtime
+// (mf-manifest.json URLs); changing a remote URL needs no shell rebuild.
 
 import { loadRemote, registerRemotes } from '@module-federation/enhanced/runtime';
 import { isModuleId, type ModuleId } from '@mfp/web-navigation';
@@ -15,7 +15,7 @@ export function createModuleFederationLoader(remotes: Readonly<Record<string, st
   return {
     async load(id: ModuleId) {
       const exported = await loadRemote<{ default?: unknown }>(`${containerName(id)}/${EXPOSED_MODULE}`);
-      if (!exported) throw new Error(`loadRemote(${id}) não devolveu módulo`);
+      if (!exported) throw new Error(`loadRemote(${id}) returned no module`);
       return exported.default ?? exported;
     },
   };
