@@ -1,9 +1,12 @@
 import type { AnyDomainEvent, EventDataMap, EventName } from './events.ts';
+import { localNow, type LocalNow } from './local-date.ts';
 import type { AnyDoc, DocKey, DocKind, DocMap } from './model.ts';
 
-/** Clock and id source of one command (injected; the domain does no I/O). */
+/** Clock, client time zone and id source of one command (injected; the domain does no I/O). */
 export interface Ctx {
   readonly now: Date;
+  /** IANA time zone of the client (`X-Time-Zone`, DEC-081): the reference of "today" and of the plan's local clock. */
+  readonly timeZone: string;
   readonly newId: () => string;
 }
 
@@ -45,9 +48,14 @@ export class Work {
     return this.ctx.now.toISOString();
   }
 
-  /** Today's date (UTC), the service's reference for "today" and "future date". */
+  /** The client's local calendar now: date, weekday and clock in its time zone. */
+  get local(): LocalNow {
+    return localNow(this.ctx.now, this.ctx.timeZone);
+  }
+
+  /** Today's local date of the client (YYYY-MM-DD), the reference for "today" and "future date" (DEC-081). */
   get today(): string {
-    return this.now.slice(0, 10);
+    return this.local.date;
   }
 
   get<K extends DocKind>(kind: K, id: string): DocMap[K] | undefined {

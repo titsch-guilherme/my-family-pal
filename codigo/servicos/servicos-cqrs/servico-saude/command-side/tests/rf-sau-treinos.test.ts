@@ -216,11 +216,22 @@ describe('RF-SAU-TREINO-008 Treinos do dependente pelo responsável', () => {
   it('[RF-SAU-TREINO-008] C02 Não responsável', async () => {
     const h = await makeHarness();
     const create = { memberId: THEO, name: 'X', exercises: [{ exerciseId: EX.bench, sets: [{ reps: 5 }] }] };
-    expect(await h.refused(PEOPLE.marina, 'CreateWorkout', create, 403)).toBe('guardian-required');
+    // Every active adult is guardian (DIV-015): only someone outside the family is refused.
+    expect(await h.refused(PEOPLE.outsider, 'CreateWorkout', create, 403)).toBe('not-a-family-member');
     const workoutId = await h.simpleWorkout(THEO, 'Treino do Theo');
     const { memberId: _m, ...update } = create;
-    expect(await h.refused(PEOPLE.marina, 'UpdateWorkout', { workoutId, ...update }, 403)).toBe('guardian-required');
-    expect(await h.refused(PEOPLE.marina, 'DeleteWorkout', { workoutId }, 403)).toBe('guardian-required');
+    expect(await h.refused(PEOPLE.outsider, 'UpdateWorkout', { workoutId, ...update }, 403)).toBe('not-a-family-member');
+    expect(await h.refused(PEOPLE.outsider, 'DeleteWorkout', { workoutId }, 403)).toBe('not-a-family-member');
+  });
+
+  it('DIV-015 an adult member who is not admin manages the dependent workouts', async () => {
+    const h = await makeHarness();
+    const create = { memberId: THEO, name: 'X', exercises: [{ exerciseId: EX.bench, sets: [{ reps: 5 }] }] };
+    const workoutId = await h.created(PEOPLE.marina, 'CreateWorkout', create);
+    expect(h.doc<Workout>('WORKOUT', workoutId)).toMatchObject({ memberId: THEO, createdBy: 'marina' });
+    const { memberId: _m, ...update } = create;
+    await h.ok(PEOPLE.marina, 'UpdateWorkout', { workoutId, ...update, name: 'Y' });
+    await h.ok(PEOPLE.marina, 'DeleteWorkout', { workoutId });
   });
 });
 
@@ -545,7 +556,8 @@ describe('RF-SAU-TREINO-016 Copiar treino ou plano', () => {
     await h.ok(PEOPLE.lia, 'CopyWorkout', { scope: 'workout', sourceId: own, targetMemberId: 'lia' });
     const theirs = await h.simpleWorkout('guilherme', 'Treino G');
     expect(await h.refused(PEOPLE.lia, 'CopyWorkout', { scope: 'workout', sourceId: theirs, targetMemberId: 'lia' }, 403)).toBe('dependent-own-data-only');
-    // Adulto que não é responsável não copia para o dependente.
-    expect(await h.refused(PEOPLE.marina, 'CopyWorkout', { scope: 'workout', sourceId: theirs, targetMemberId: THEO }, 403)).toBe('guardian-required');
+    // Every active adult is guardian (DIV-015): an adult member copies to the dependent; outsiders never.
+    await h.ok(PEOPLE.marina, 'CopyWorkout', { scope: 'workout', sourceId: theirs, targetMemberId: THEO });
+    expect(await h.refused(PEOPLE.outsider, 'CopyWorkout', { scope: 'workout', sourceId: theirs, targetMemberId: THEO }, 403)).toBe('not-a-family-member');
   });
 });
