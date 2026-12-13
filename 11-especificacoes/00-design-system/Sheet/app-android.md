@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/Sheet]
 afeta: [app-android]
 base: faec97b41724f705
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Sheet · app-android
@@ -70,4 +70,4 @@ Falta: folha lateral em `expanded`+ (`SupportingPaneScaffold`) e teste de UI ins
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-10 | status a fazer → em implementação |  |
-| 2026-12-12 | base alterada; status em implementação → a atualizar | Componente `Sheet` (893ee580→d93df143) |
+| 2026-12-13 | base alterada; status em implementação → a atualizar | Componente `Sheet` (893ee580→d93df143) |

@@ -66,7 +66,9 @@ export function createHttpHealthGateway(http: HttpClient): HealthGateway {
     recordProgress: (entry) => send('RecordProgress', entry),
     updateProgressEntry: (entryId, changes) => send('UpdateProgressEntry', { entryId, ...changes }),
     deleteProgressEntry: (entryId) => send('DeleteProgressEntry', { entryId }),
-    recordBodyAssessment: (assessment) => send('RecordBodyAssessment', assessment),
+    // A free assessment is `protocolId: null` in the contract (the screens call it 'custom'); 'custom' is refused with 400.
+    recordBodyAssessment: (assessment) =>
+      send('RecordBodyAssessment', { ...assessment, protocolId: assessment.protocolId === 'custom' ? null : assessment.protocolId }),
     deleteBodyAssessment: (assessmentId) => send('DeleteBodyAssessment', { assessmentId }),
     listBodyAssessments: async (memberId, call) =>
       (await get<{ items: BodyAssessmentSummary[] }>('health', 'ListBodyAssessments', { familyId: await family(call), memberId }, call)).items,

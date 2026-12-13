@@ -7,8 +7,8 @@ rf: RF-APP-NAV-004
 componente: web-app
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [web-app]
-base: adc0018e9925bb66
-atualizado: 2026-12-12
+base: dc7f5fd9447153db
+atualizado: 2026-12-13
 ---
 
 # RF-APP-NAV-004 · web-app — Destino atual visível e anunciado
@@ -152,7 +152,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Leitor de tela` | `b6026d789d82584e` |
 | Cenário | `Teclado no navegador` | `ccddf52c44a3464b` |
 | RN | `RN-APP-NAV-012` | `2abf0201d7836dfe` |
-| Tela | `compartilhado/NavegacaoPrincipal` | `6c0eaae22aa11020` |
+| Tela | `compartilhado/NavegacaoPrincipal` | `97ced48c0f758264` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -181,3 +181,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `ActionDock` (novo); Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Button` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `SegmentedControl` (novo); Componente `Sheet` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `compartilhado/NavegacaoPrincipal` (novo) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `compartilhado/NavegacaoPrincipal` (0902a098→6c0eaae2) |
+| 2026-12-13 | base alterada | Tela `compartilhado/NavegacaoPrincipal` (6c0eaae2→97ced48c) |

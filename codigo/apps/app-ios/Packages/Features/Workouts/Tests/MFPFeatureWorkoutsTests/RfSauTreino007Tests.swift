@@ -28,7 +28,7 @@ import Testing
     }
 
     @Test("[RF-SAU-TREINO-007] C03 Dependente com conta vinculada")
-    func dependentWithAccount() async throws {
+    func treino007DependentWithAccount() async throws {
         let w = await World(withLia: true)
         await w.gateway.setViewer(World.lia)
         let lia = try await w.member(World.lia)

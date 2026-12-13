@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-OBJETIVO-004-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-OBJETIVO-004
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
 base: e7fb1c2e18a343c0
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-SAU-OBJETIVO-004 · app-ios — Editar objetivo
@@ -142,6 +142,7 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-037** (2026-12-12): Módulo 03, textos da r09: (a) o tipo de objetivo de nome e unidade livres chama-se "Desempenho" (RF-SAU-OBJETIVO-002 muda; protótipo Objetivos e `goals.typePerformance` voltam a "Desempenho"); (b) o diálogo de alvo atingido diz "Você chegou a {alvo}!" (RF-SAU-OBJETIVO-005 e RN de mensagens mudam; título `goals.reach…
 - **DEC-048** (2026-12-12): NavigationRail ganha linhas de seção (Saúde: Treinos, Objetivos, Medidas) no tamanho large, conforme RF-APP-NAV-007
 - **DEC-052** (2026-12-12): Rodada r12 do módulo 03 aprovada (6 telas e catálogo de textos; DIV-066..076): datas no formato do DatePicker ("Hoje · 8 dez 2026"), Objetivos em 2 colunas a partir de medium (inclusive large), espaço da dica de AvaliacaoCorporal corrigido no iOS, e aprovações propagadas.
+- **DEC-067** (2026-12-13): (DEC-062 a DEC-066 estão em outras branches.) Fechamento visual do módulo 03. (1) Exceção de aderência para 6 capturas iOS de Goals abaixo de 95% ou com divergência localizada. **avaliacao-corporal-protocolo** (expanded e large claro, 94,3 e 94,9): a DM Sans fica cerca de 1 pt mais baixa no iOS e cada cartão cresce…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -222,3 +223,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/events/GoalUpdated.v1.json` (5eb77109→7c24eb80); Tela `saude-e-exercicios/Objetivos` (60836eb1→6727f760) |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/UpdateGoal.v1.json` (14b73bd7→a708c794) |
 | 2026-12-12 | base alterada | Tela `saude-e-exercicios/Objetivos` (6727f760→2e5e69d4) |
+| 2026-12-13 | status a fazer → implementada |  |

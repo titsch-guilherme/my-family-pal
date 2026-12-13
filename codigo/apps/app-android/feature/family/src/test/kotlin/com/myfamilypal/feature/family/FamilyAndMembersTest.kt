@@ -5,12 +5,14 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.testing.MainDispatcherRule
 import com.myfamilypal.feature.family.adapters.inbound.AddMemberViewModel
+import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.adapters.inbound.CreateFamilyViewModel
 import com.myfamilypal.feature.family.adapters.inbound.FamilyEffect
 import com.myfamilypal.feature.family.adapters.inbound.FamilyViewModel
 import com.myfamilypal.feature.family.adapters.inbound.Load
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
 import com.myfamilypal.feature.family.adapters.inbound.Message
+import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyRules
 import com.myfamilypal.feature.family.domain.InviteState
 import com.myfamilypal.feature.family.domain.InviteType
@@ -18,6 +20,7 @@ import com.myfamilypal.feature.family.domain.MemberKind
 import com.myfamilypal.feature.family.domain.MemberRole
 import com.myfamilypal.feature.family.domain.MemberStatus
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import kotlin.test.Test
@@ -298,6 +301,22 @@ class FamilyAndMembersTest {
         advanceUntilIdle()
         assertTrue(done)
         assertEquals("Mari", w.member("m-marina1")?.displayName)
+    }
+
+    @Test
+    fun `(RF-IDF-MEMBRO-009) C01 o nome novo aparece na hora, mesmo com a projeção atrasada`() = runTest(main.dispatcher) {
+        // Manual test of 2026-12-13 (B4): the command answered 200 and the screen kept the old name.
+        val w = World("u-marina")
+        val lagging = object : FamilyGateway by w.gateway {
+            override suspend fun updateMemberProfile(familyId: String, memberId: String, displayName: String): MfpResult<Unit> = MfpResult.Success(Unit)
+        }
+        val vm = MemberViewModel(FamilyUseCases(lagging), w.session, w.data)
+        vm.load("m-marina1")
+        advanceUntilIdle()
+        vm.rename("  Mari  ") {}
+        runCurrent()
+        assertEquals("Mari", content(vm).member.displayName)
+        assertEquals("Mari", content(vm).data.members.first { it.memberId == "m-marina1" }.displayName)
     }
 
     @Test

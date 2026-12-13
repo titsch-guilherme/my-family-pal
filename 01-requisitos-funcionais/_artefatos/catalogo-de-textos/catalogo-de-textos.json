@@ -1119,6 +1119,25 @@
         "ios:account"
       ]
     },
+    "intro.legalParts": {
+      "en-US": [
+        "By continuing, you agree to the ",
+        "Terms of Use",
+        " and the ",
+        "Privacy Policy",
+        "."
+      ],
+      "pt-BR": [
+        "Ao continuar, você concorda com os ",
+        "Termos de Uso",
+        " e a ",
+        "Política de Privacidade",
+        "."
+      ],
+      "destinos": [
+        "web:shell"
+      ]
+    },
     "intro.failed": {
       "en-US": "Couldn't sign in. Try again.",
       "pt-BR": "Não foi possível entrar. Tente de novo.",
@@ -6453,7 +6472,7 @@
         "ios:workouts",
         "web:workouts"
       ],
-      "nota": "Progresso de um exercício pulado na lista lateral (r12)."
+      "nota": "Exercício pulado na lista lateral, no lugar de \"N de M\" (RF-SAU-EXECUCAO-005 C04; protótipo ExecucaoTreino `superset`, r12)."
     },
     "session.supersetBanner": {
       "en-US": "Superset · {pos} of {count}: {current} → {next}. Rest starts after {next} and adds up both: {rest}.",
@@ -7969,7 +7988,8 @@
       "en-US": "Today",
       "pt-BR": "Hoje",
       "destinos": [
-        "android:goals"
+        "android:goals",
+        "ios:goals"
       ],
       "nota": "Prefixo em 700 do campo de data (DatePicker) quando a data é hoje: \"Hoje · 8 dez 2026\" (DIV-066, rodada r12)."
     },
@@ -7977,7 +7997,8 @@
       "en-US": "Yesterday",
       "pt-BR": "Ontem",
       "destinos": [
-        "android:goals"
+        "android:goals",
+        "ios:goals"
       ],
       "nota": "Prefixo em 700 do campo de data (DatePicker) quando a data é ontem (DIV-066, rodada r12)."
     },
@@ -13455,6 +13476,69 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "diary.planned": {
+      "en-US": "Planned",
+      "pt-BR": "Planejado",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.adjust": {
+      "en-US": "Adjust",
+      "pt-BR": "Ajustar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "recipes.pickOneMeal": {
+      "en-US": "Pick at least one meal",
+      "pt-BR": "Marque ao menos uma refeição",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "menu.proteinCoverage": {
+      "en-US": "Prot. {percent}%",
+      "pt-BR": "Prot. {percent}%",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.carbsCoverage": {
+      "en-US": "Carbs {percent}%",
+      "pt-BR": "Carb. {percent}%",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.fatCoverage": {
+      "en-US": "Fat {percent}%",
+      "pt-BR": "Gord. {percent}%",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
         "android:menu",
         "ios:menu",
         "web:menu"

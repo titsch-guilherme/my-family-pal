@@ -219,7 +219,7 @@ type Show = (message: SnackbarMessage) => void;
 const SnackbarContext = createContext<Show | null>(null);
 
 /** One snackbar at a time; a new one replaces the current. */
-export function SnackbarProvider({ children }: { readonly children: ReactNode }) {
+export function SnackbarProvider({ children, closeLabel }: { readonly children: ReactNode; readonly closeLabel?: string }) {
   const [current, setCurrent] = useState<(SnackbarMessage & { key: number }) | null>(null);
   const show = useCallback<Show>((message) => setCurrent({ ...message, key: Date.now() }), []);
   useEffect(() => {
@@ -233,7 +233,7 @@ export function SnackbarProvider({ children }: { readonly children: ReactNode })
   return (
     <SnackbarContext.Provider value={value}>
       {children}
-      <div className="mfp-snackbar-host">{current ? <Snackbar {...current} key={current.key} closable={current.tone === 'error'} onClose={() => setCurrent(null)} /> : null}</div>
+      <div className="mfp-snackbar-host">{current ? <Snackbar {...current} key={current.key} closable={current.tone === 'error'} onClose={() => setCurrent(null)} {...(closeLabel ? { closeLabel } : {})} /> : null}</div>
     </SnackbarContext.Provider>
   );
 }

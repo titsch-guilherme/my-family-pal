@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-012
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 6c81244048d5e1e8
-atualizado: 2026-12-12
+base: 1e435d201f1c1418
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-DIARIO-012 · app-ios — Nutrientes do dia
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Diario |
 | Componentes do design system em `3-aprovado` | ✅ | 21 componentes |
@@ -90,7 +90,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | `mfp-badge` | `success` | `MfpBadge` | ✓ |
 | Diario | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Diario | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
-| Diario | `mfp-chip` | — | `MfpChip` | falta |
+| Diario | `mfp-chip` | — | `MfpChip` | ✓ |
 | Diario | `mfp-energy-summary` | `over` | `MfpEnergySummary` | falta |
 | Diario | `mfp-fab` | `floating` | `MfpFab` | falta |
 | Diario | `mfp-field` | — | `MfpField` | ✓ |
@@ -137,12 +137,19 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - Diario: `.sx-row`: gap 12px
 - Diario: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `diario-nutrientes` | Diario `nutrientes` | compact | — |
+
 **Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -180,11 +187,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-ALI-DIARIO-012` | `8c9ebf3d7f8152fd` |
-| Cenário | `Nutriente com dado parcial` | `4071ed5743460907` |
-| Cenário | `Nutrientes somados` | `2abc3cea6a7b71fc` |
+| Cenário | `Nutriente com dado parcial` | `b4cc63e5358e7a8b` |
+| Cenário | `Nutrientes somados` | `ccc573b45a097193` |
 | RN | `RN-ALI-DIARIO-013` | `f97fabe4a6a8568c` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `2cc213c7413567da` |
-| Tela | `alimentacao/Diario` | `17e9d37df2ee9c69` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `22bc12114cb59ffd` |
+| Tela | `alimentacao/Diario` | `c656e297b6f462f2` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -198,11 +205,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
 | Componente | `MealLog` | `576660c6f405db86` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -220,3 +227,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Cenário `Nutriente com dado parcial` (4071ed57→b4cc63e5); Cenário `Nutrientes somados` (2abc3cea→ccc573b4); Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (2cc213c7→22bc1211); Tela `alimentacao/Diario` (17e9d37d→c656e297) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

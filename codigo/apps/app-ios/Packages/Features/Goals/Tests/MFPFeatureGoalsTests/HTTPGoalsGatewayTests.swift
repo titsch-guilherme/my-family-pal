@@ -4,7 +4,8 @@ import Testing
 @testable import MFPFeatureGoals
 
 /// Adaptador HTTP com o contrato do servico-saude depois da DEC-050: `ListBodyAssessments`, o `aggregateId` de
-/// `CommandAccepted` nos commands que criam e os instantes `createdAt`/`statusChangedAt`/`editedAt`.
+/// `CommandAccepted` nos commands que criam, os instantes `createdAt`/`statusChangedAt`/`editedAt` e os `x-result` de
+/// UpdateGoal (`{status, targetReached}`), RecordProgress, UpdateProgressEntry e RecordBodyAssessment (`reachedGoalIds`).
 @Suite struct HTTPGoalsGatewayTests {
     /// Transporte que responde por caminho (`/api/health/v1/queries/ListGoals` → corpo) e guarda os pedidos.
     final class RoutedTransport: HTTPTransport, @unchecked Sendable {
@@ -56,21 +57,47 @@ import Testing
     @Test("[RF-SAU-PROGRESSO-001] RecordProgress devolve o entryId no aggregateId e o result com os objetivos")
     func recordProgressAggregateId() async throws {
         let (gw, _) = gateway(["/RecordProgress": """
-            {"commandId":"c-2","status":"completed","aggregateId":"entry-7","result":{"entryId":"entry-7","goalIds":["goal-1"],"suggestCreateGoal":false}}
+            {"commandId":"c-2","status":"completed","aggregateId":"entry-7","result":{"entryId":"entry-7","goalIds":["goal-1"],"reachedGoalIds":["goal-1"],"suggestCreateGoal":false}}
             """])
         let r = try await gw.recordProgress("f-1", EntryDraft(memberId: "m-1", measure: .bodyWeight, unit: "kg", value: 80.9,
                                                               date: Day(2026, 12, 8), note: ""))
         #expect(r.entryId == "entry-7" && r.goalIds == ["goal-1"] && !r.suggestCreateGoal)
+        // x-result: o novo valor atingiu o alvo do objetivo (RN-SAU-OBJETIVO-005).
+        #expect(r.reachedGoalIds == ["goal-1"])
     }
 
     @Test("[RF-SAU-PROGRESSO-007] RecordBodyAssessment devolve o assessmentId no aggregateId")
     func recordAssessmentAggregateId() async throws {
         let (gw, _) = gateway(["/RecordBodyAssessment": """
-            {"commandId":"c-3","status":"completed","aggregateId":"assess-4","result":{"entryIds":["e-1","e-2","e-3","e-4"],"estimatedBodyFatPercent":14.9}}
+            {"commandId":"c-3","status":"completed","aggregateId":"assess-4","result":{"entryIds":["e-1","e-2","e-3","e-4"],"estimatedBodyFatPercent":14.9,"reachedGoalIds":["goal-fat"]}}
             """])
         let a = try await gw.recordAssessment("f-1", AssessmentDraft(memberId: "m-1", protocolId: MeasureCatalog.jp3Male, date: Day(2026, 12, 8),
                                                                      values: ["skinfold-chest": 12, "skinfold-abdominal": 22.5, "skinfold-thigh": 15]))
         #expect(a.assessmentId == "assess-4" && a.entryIds.count == 4 && a.estimatedBodyFat == 14.9 && a.measureCount == 3)
+        #expect(a.reachedGoalIds == ["goal-fat"])
+    }
+
+    @Test("[RF-SAU-OBJETIVO-004] UpdateGoal devolve {status, targetReached} no result")
+    func updateGoalResult() async throws {
+        let (gw, _) = gateway(["/UpdateGoal": """
+            {"commandId":"c-4","status":"completed","aggregateId":"goal-1","result":{"status":"active","targetReached":true}}
+            """])
+        let r = try await gw.updateGoal("f-1", goalId: "goal-1", GoalChange(targetValue: 82))
+        #expect(r == GoalUpdateResult(status: .active, targetReached: true))
+    }
+
+    @Test("[RF-SAU-OBJETIVO-004] UpdateGoal sem o result do contrato é erro de rede, não um estado inventado")
+    func updateGoalWithoutResult() async throws {
+        let (gw, _) = gateway(["/UpdateGoal": #"{"commandId":"c-5","status":"completed"}"#])
+        await #expect(throws: GoalsError.self) { try await gw.updateGoal("f-1", goalId: "goal-1", GoalChange(targetValue: 82)) }
+    }
+
+    @Test("[RF-SAU-PROGRESSO-003] UpdateProgressEntry devolve os objetivos atingidos (reachedGoalIds)")
+    func updateEntryReached() async throws {
+        let (gw, _) = gateway(["/UpdateProgressEntry": """
+            {"commandId":"c-6","status":"completed","aggregateId":"entry-7","result":{"reachedGoalIds":["goal-1","goal-2"]}}
+            """])
+        #expect(try await gw.updateEntry("f-1", entryId: "entry-7", value: 77.9, date: Day(2026, 12, 8), note: "") == ["goal-1", "goal-2"])
     }
 
     @Test("[RF-SAU-OBJETIVO-005] ListGoals traz createdAt e statusChangedAt: \"arquivado em 2 out\" sai do statusChangedAt")

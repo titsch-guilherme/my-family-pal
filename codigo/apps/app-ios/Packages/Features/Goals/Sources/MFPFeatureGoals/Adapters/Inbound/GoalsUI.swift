@@ -90,6 +90,26 @@ enum GFmt {
     }
 
     static func dateField(_ d: Day?) -> String { d?.iso ?? "" }
+
+    /// Data do campo do DatePicker: a data com mês abreviado do idioma, pelo padrão do sistema (`dMMMy`), sem as
+    /// preposições e o ponto da abreviação do pt-BR ("8 dez 2026"; en: "Dec 8, 2026").
+    static func fieldDate(_ d: Day) -> String {
+        let f = DateFormatter()
+        f.locale = locale
+        f.timeZone = TimeZone(identifier: "UTC")
+        f.dateFormat = DateFormatter.dateFormat(fromTemplate: "dMMMy", options: 0, locale: locale)
+        return f.string(from: d.date)
+            .replacingOccurrences(of: " de ", with: " ")
+            .replacingOccurrences(of: ".", with: "")
+    }
+
+    /// "Hoje"/"Ontem" quando o dia é hoje ou ontem (DatePicker: data relativa em 700 antes da data curta).
+    static func relativeDay(_ d: Day, today: Day?) -> String? {
+        guard let today else { return nil }
+        if d == today { return T.goalsDateToday }
+        if d == Day(today.date.addingTimeInterval(-86_400), timeZone: TimeZone(identifier: "UTC")!) { return T.goalsDateYesterday }
+        return nil
+    }
 }
 
 // MARK: - Moldura das telas de Saúde
@@ -185,15 +205,7 @@ struct HealthPage<Content: View, Dock: View>: View {
         }
         .background(MfpColor.bgApp)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-        // `@container proto (min-width: 1200px)` mede a janela; a tela fica ao lado da navegação (rail de 80, gaveta de
-        // 256): 1.100 pt de tela separa o `expanded` (944) do `large` (1.184).
-        .environment(\.goalsGridColumns, !regular ? 1 : width >= 1100 ? 3 : 2)
     }
-}
-
-extension EnvironmentValues {
-    /// Colunas do `sx-grid`: 1 no celular, 2 a partir de 600 pt, 3 a partir de 1200 pt.
-    @Entry var goalsGridColumns = 2
 }
 
 /// `sx-dock`: no celular, o botão ocupa a largura; a partir de 600 pt, alinhado ao fim com no mínimo 280 pt.
@@ -250,6 +262,9 @@ struct StepLabel: View {
         Text(text.uppercased(with: GFmt.locale))
             .font(MfpFont.sans(12, .caption, .bold)).tracking(0.72)
             .foregroundStyle(MfpColor.textSecondary)
+            // As maiúsculas do DM Sans a 12 saem 2 pt abaixo das do navegador na mesma caixa de 15,6 (medido em todos
+            // os passos de Objetivos e Avaliação corporal); só o desenho sobe, a caixa fica onde está.
+            .offset(y: -2)
     }
 }
 
@@ -302,10 +317,10 @@ struct GoalCard: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .top, spacing: MfpSpace.s2) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(goal.title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
-                            .mfpLineHeight(1.3, size: 16)
-                        Text(meta).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
-                            .mfpLineHeight(1.35, size: 13)
+                        // Quebra de linha do navegador ("Desempenho · sem / prazo"), sem a do `Text` que evita a última
+                        // palavra sozinha.
+                        MfpParagraph(goal.title, .sans(.bold), size: 16, style: .body, lineHeight: 1.3)
+                        MfpParagraph(meta, size: 13, style: .footnote, lineHeight: 1.35, color: MfpColor.textSecondary)
                     }
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -327,7 +342,8 @@ struct GoalCard: View {
                 GoalProgress(label: T.goalsProgressLabel(goal.title, "\(percent)%"), percent: percent,
                              left: T.goalsPercentDone("\(percent)%"), right: right)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            // Na grade, o cartão estica até a altura da linha (`align-items: stretch`) com o conteúdo no topo.
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .padding(MfpSpace.s4)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }
@@ -337,17 +353,47 @@ struct GoalCard: View {
     }
 }
 
-/// `sx-grid`: uma coluna; duas a partir de 600 pt de área útil.
+/// `sx-grid`: uma coluna; duas a partir de 600 pt de área útil, também no `large` (cartões de 354 pt, r12).
 struct GoalsGrid<Content: View>: View {
     @ViewBuilder let content: () -> Content
     @Environment(\.horizontalSizeClass) private var sizeClass
-    @Environment(\.goalsGridColumns) private var columns
     var body: some View {
         if sizeClass == .regular {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3, alignment: .top), count: max(columns, 2)),
-                      alignment: .leading, spacing: MfpSpace.s3) { content() }
+            TwoColumnRows(spacing: MfpSpace.s3) { content() }
         } else {
             VStack(spacing: MfpSpace.s3) { content() }
+        }
+    }
+}
+
+/// Duas colunas iguais em que cada linha tem a altura do cartão mais alto e os dois a ocupam (a grade CSS estica os
+/// itens da linha).
+struct TwoColumnRows: Layout {
+    var spacing: CGFloat
+
+    private func rows(_ width: CGFloat, _ subviews: Subviews) -> (column: CGFloat, heights: [CGFloat]) {
+        let column = max(0, (width - spacing) / 2)
+        let heights = stride(from: 0, to: subviews.count, by: 2).map { i in
+            subviews[i..<min(i + 2, subviews.count)].map { $0.sizeThatFits(.init(width: column, height: nil)).height }.max() ?? 0
+        }
+        return (column, heights)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 600
+        let r = rows(width, subviews)
+        return CGSize(width: width, height: r.heights.reduce(0, +) + spacing * CGFloat(max(0, r.heights.count - 1)))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let r = rows(bounds.width, subviews)
+        var y = bounds.minY
+        for (row, h) in r.heights.enumerated() {
+            for c in 0..<2 where row * 2 + c < subviews.count {
+                subviews[row * 2 + c].place(at: CGPoint(x: bounds.minX + CGFloat(c) * (r.column + spacing), y: y), anchor: .topLeading,
+                                            proposal: .init(width: r.column, height: h))
+            }
+            y += h + spacing
         }
     }
 }
@@ -430,18 +476,24 @@ struct DividedList<Item: Identifiable, Row: View>: View {
     }
 }
 
-/// Campo de data (`input type=date`): rótulo 13/700 e o controle de 48 pt, mostrado como o navegador do protótipo
-/// ("12/10/2026" com o ícone de calendário).
+/// Campo do DatePicker (`mfp-date-field__button`): rótulo 13/700 e o botão com a aparência do Field (48 pt, borda,
+/// 14 de respiro), a data curta do idioma em 16/1.4 com "Hoje"/"Ontem" em 700 na frente e o ícone de calendário de 20 pt
+/// em `text-secondary`, a 10 pt do texto. Tocar abre o calendário do sistema.
 struct DateFieldRow: View {
     let label: String
     var optional = false
     @Binding var day: Day?
+    var today: Day?
     var error: String?
     @State private var picking = false
 
-    private var text: String {
-        guard let d = day else { return "" }
-        return String(format: "%02d/%02d/%04d", d.month, d.day, d.year)
+    private var value: AttributedString {
+        guard let d = day else { return AttributedString() }
+        let date = GFmt.fieldDate(d)
+        guard let relative = GFmt.relativeDay(d, today: today) else { return AttributedString(date) }
+        var text = AttributedString(T.healthJoinDot(relative, date))
+        if let r = text.range(of: relative) { text[r].font = MfpFont.sans(16, .body, .bold) }
+        return text
     }
 
     var body: some View {
@@ -450,26 +502,27 @@ struct DateFieldRow: View {
                 Text(label).font(MfpFont.label).foregroundStyle(MfpColor.textPrimary)
                 if optional { Text(T.commonOptional).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary) }
             }
-            HStack {
-                Text(text).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary).monospacedDigit()
-                Spacer(minLength: 0)
-                MfpStrokeIcon("M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z", size: 18, lineWidth: 2)
-                    .foregroundStyle(MfpColor.textPrimary)
+            HStack(spacing: 10) {
+                Text(value).font(MfpFont.body).foregroundStyle(MfpColor.textPrimary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                MfpStrokeIcon("M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18", size: 20, lineWidth: 2)
+                    .foregroundStyle(MfpColor.textSecondary)
             }
             .padding(.horizontal, 14)
             .frame(minHeight: 48)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
             .overlay {
                 RoundedRectangle(cornerRadius: MfpRadius.md)
-                    .strokeBorder(error == nil ? MfpColor.borderControl : MfpColor.dangerFg, lineWidth: 1)
+                    .strokeBorder(error == nil ? MfpColor.borderControl : MfpColor.dangerFg, lineWidth: 1)  // o erro só muda a cor
             }
             .contentShape(.rect)
             .onTapGesture { picking.toggle() }
             .accessibilityElement(children: .combine)
             .accessibilityLabel(label)
-            .accessibilityValue(day.map(GFmt.day) ?? "")
+            .accessibilityValue(String(value.characters))
+            .accessibilityAddTraits(.isButton)
             if picking {
-                DatePicker("", selection: Binding(get: { (day ?? Day(Date())).date }, set: { day = Day($0, timeZone: TimeZone(identifier: "UTC")!) }),
+                DatePicker("", selection: Binding(get: { (day ?? today ?? Day(Date())).date }, set: { day = Day($0, timeZone: TimeZone(identifier: "UTC")!) }),
                            displayedComponents: .date)
                     .datePickerStyle(.graphical)
                     .environment(\.timeZone, TimeZone(identifier: "UTC")!)
@@ -492,29 +545,44 @@ struct GoalActionsSheet: View {
     var body: some View {
         MfpContainedSheet(goal.title, closeLabel: T.commonClose, onDismiss: onClose) {
             VStack(spacing: MfpSpace.s2) {
-                item(T.goalsActionEdit) { onAction(.edit) }
+                item(T.goalsActionEdit, icon: Self.editIcon) { onAction(.edit) }
                 if goal.status == .active {
-                    item(T.goalsComplete) { onAction(.complete) }
-                    item(T.goalsArchive, meta: T.goalsArchiveHelp) { onAction(.archive) }
+                    item(T.goalsComplete, icon: Self.completeIcon) { onAction(.complete) }
+                    item(T.goalsArchive, meta: T.goalsArchiveHelp, icon: Self.archiveIcon) { onAction(.archive) }
                 } else {
-                    item(T.goalsTabActive) { onAction(.reactivate) }
+                    item(T.goalsTabActive, icon: Self.reactivateIcon) { onAction(.reactivate) }
                 }
-                item(T.commonDelete, danger: true) { onAction(.delete) }
+                item(T.commonDelete, icon: Self.deleteIcon, danger: true) { onAction(.delete) }
             }
             .padding(.horizontal, MfpSpace.s5)
             .padding(.top, MfpSpace.s2)
         }
     }
 
-    private func item(_ title: String, meta: String? = nil, danger: Bool = false, action: @escaping () -> Void) -> some View {
+    static let editIcon = "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"
+    static let completeIcon = "M5 12.5l4.5 4.5L19 7"
+    static let archiveIcon = "M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"
+    static let reactivateIcon = "M3 12a9 9 0 1 0 3-6.7M3 4v5h5"  // o mesmo desenho do app Android
+    static let deleteIcon = "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"
+
+    /// `mfp-list-item` em cartão: ícone na caixa `__icon` de 44 pt (desenho de 22, `bg-subtle`; excluir em `danger-bg`
+    /// com `danger-fg`), vão de 12, título 700 16/1.3 e meta 13/1.4.
+    private func item(_ title: String, meta: String? = nil, icon: String, danger: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)
-                if let meta { Text(meta).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
+            HStack(spacing: MfpSpace.s3) {
+                MfpStrokeIcon(icon, size: 22, lineWidth: 2)
+                    .foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)
+                    .frame(width: 44, height: 44)
+                    .background(danger ? MfpColor.dangerBg : MfpColor.bgSubtle, in: .rect(cornerRadius: MfpRadius.md))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(danger ? MfpColor.dangerFg : MfpColor.textPrimary)
+                        .mfpLineHeight(1.3, size: 16)
+                    if let meta { Text(meta).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            // mfp-list-item: 10/14 + borda; o __leading do protótipo não tem largura, mas o gap de 12 fica.
-            .padding(.leading, 27).padding(.trailing, 15).padding(.vertical, 11)
+            // mfp-list-item: 10/14 de respiro dentro da borda de 1.
+            .padding(.horizontal, 15).padding(.vertical, 11)
             .frame(minHeight: 64)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay { RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault) }

@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-004
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: afa879ccd2846700
-atualizado: 2026-12-12
+base: eb85a0bbddbd99f9
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-MACRO-004 · web-app — Alterar meta de macros
@@ -84,7 +84,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | MetaNutricional | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
 | MetaNutricional | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
 | MetaNutricional | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
-| MetaNutricional | `mfp-chip` | — | `Chip` | falta |
+| MetaNutricional | `mfp-chip` | — | `Chip` | ✓ |
 | MetaNutricional | `mfp-dialog` | — | `Dialog` | ✓ |
 | MetaNutricional | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | MetaNutricional | `mfp-fab` | `floating` | `Fab` | falta |
@@ -128,11 +128,18 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - MetaNutricional: `.sx-row`: gap 12px
 - MetaNutricional: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `meta-nutricional-gramas` | MetaNutricional `gramas` | compact, medium, expanded, large | — |
+
 **Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
+- **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -175,7 +182,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-MACRO-010` | `5be9b09ff5e38516` |
 | Contrato | `codigo/contratos/nutrition/commands/SetMemberMacroTargets.v1.json` | `b4d8d4a6db6bbc96` |
 | Contrato | `codigo/contratos/nutrition/events/MacroTargetsSet.v1.json` | `8e40950a16d0fe7f` |
-| Tela | `alimentacao/MetaNutricional` | `315604a1e6cc2652` |
+| Tela | `alimentacao/MetaNutricional` | `e807c5f860c0e0c5` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -187,7 +194,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -205,3 +212,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Tela `alimentacao/MetaNutricional` (315604a1→e807c5f8) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |

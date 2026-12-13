@@ -4,7 +4,7 @@ import Testing
 
 @Suite struct RfSauTreino008Tests {
     @Test("[RF-SAU-TREINO-008] C01 Responsável")
-    func guardian() async throws {
+    func treino008Guardian() async throws {
         let w = await World()
         let theo = try await w.member(World.t)
         let created = try await w.uc.createWorkout(name: "Corpo todo C", items: [WorkoutRules.newItem(id: "a", exercise: ex("goblet-squat"))],

@@ -271,7 +271,8 @@ public struct MfpField: View {
                 }
             }
             .background(readOnly || !enabled ? MfpColor.bgSubtle : MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.md))
-            .overlay { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(border, lineWidth: focused || error != nil ? 2 : 1) }
+            // O erro só muda a cor da borda (`.mfp-field--error .mfp-field__input { border-color }`); o foco engrossa.
+            .overlay { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(border, lineWidth: focused ? 2 : 1) }
             if let error { MfpFieldMessage(error, error: true) }
             else if let help { MfpFieldMessage(help) }
         }

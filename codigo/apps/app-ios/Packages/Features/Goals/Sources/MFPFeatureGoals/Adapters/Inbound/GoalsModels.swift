@@ -467,7 +467,7 @@ public final class AssessmentModel: GoalsActionModel {
 
     public func save() async -> Bool {
         let a = await act { try await useCases.recordAssessment($0, draft) }
-        if let a { saved = a; step = .result }
+        if let a { saved = a.assessment; step = .result }
         return a != nil
     }
 

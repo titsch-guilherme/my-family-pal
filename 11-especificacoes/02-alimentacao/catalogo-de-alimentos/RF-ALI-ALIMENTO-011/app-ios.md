@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-011
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 62e7457c743e8a14
-atualizado: 2026-12-12
+base: 1895ef6b8080422e
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-ALIMENTO-011 · app-ios — Alimento líquido em mililitros
@@ -90,7 +90,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AdicionarAlimento | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | AdicionarAlimento | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
 | AdicionarAlimento | `mfp-button` | `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
-| AdicionarAlimento | `mfp-chip` | — | `MfpChip` | falta |
+| AdicionarAlimento | `mfp-chip` | — | `MfpChip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | AdicionarAlimento | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | AdicionarAlimento | `mfp-energy-summary-compact` | — | `MfpEnergySummaryCompact` | falta |
@@ -115,7 +115,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | Alimentos | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | Alimentos | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
-| Alimentos | `mfp-chip` | — | `MfpChip` | falta |
+| Alimentos | `mfp-chip` | — | `MfpChip` | ✓ |
 | Alimentos | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | Alimentos | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | Alimentos | `mfp-fab` | `floating` | `MfpFab` | falta |
@@ -187,6 +187,14 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - Alimentos: `.sx-row`: gap 12px
 - Alimentos: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `adicionar-alimento-liquido` | AdicionarAlimento `liquido` | compact | — |
+| `alimentos-detalhe-base` | Alimentos `detalheBase` | compact | — |
+| `alimentos-criar` | Alimentos `criar` | compact | — |
+
 **Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
@@ -234,9 +242,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Unidade imperial` | `f80883f0a885bbdb` |
 | RN | `RN-ALI-ALIMENTO-013` | `02675badadaf9368` |
 | Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `afa92dcbd8d74f05` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `e0cdf747d2eb13cc` |
-| Tela | `alimentacao/AdicionarAlimento` | `67ff5eca4a0603cb` |
-| Tela | `alimentacao/Alimentos` | `a6cfd8656839caf5` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `b3d20e8dd70fddfa` |
+| Tela | `alimentacao/AdicionarAlimento` | `c690642d80f89581` |
+| Tela | `alimentacao/Alimentos` | `f586c877ac73d879` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -251,11 +259,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
 | Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -273,3 +281,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (e0cdf747→b3d20e8d); Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d); Tela `alimentacao/Alimentos` (a6cfd865→f586c877) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

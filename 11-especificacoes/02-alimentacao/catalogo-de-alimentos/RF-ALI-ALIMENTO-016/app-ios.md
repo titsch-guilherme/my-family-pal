@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-016
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: ba7c090f78ce7d13
-atualizado: 2026-12-12
+base: 76200f05ff16ba1b
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-ALIMENTO-016 · app-ios — Cadastrar alimento com os valores de uma porção do rótulo
@@ -89,7 +89,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | Alimentos | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | Alimentos | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
-| Alimentos | `mfp-chip` | — | `MfpChip` | falta |
+| Alimentos | `mfp-chip` | — | `MfpChip` | ✓ |
 | Alimentos | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | Alimentos | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | Alimentos | `mfp-fab` | `floating` | `MfpFab` | falta |
@@ -135,6 +135,12 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - Alimentos: `.sx-qty`: gap 12px
 - Alimentos: `.sx-row`: gap 12px
 - Alimentos: `.sx-fab-space`: height 72px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `alimentos-criar-porcao` | Alimentos `criarPorcao` | compact | — |
 
 **Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
@@ -187,7 +193,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-013` | `02675badadaf9368` |
 | RN | `RN-ALI-ALIMENTO-018` | `453723f377d562fd` |
 | Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `afa92dcbd8d74f05` |
-| Tela | `alimentacao/Alimentos` | `a6cfd8656839caf5` |
+| Tela | `alimentacao/Alimentos` | `f586c877ac73d879` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -201,10 +207,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -222,3 +228,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Tela `alimentacao/Alimentos` (a6cfd865→f586c877) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

@@ -2,7 +2,7 @@
 id: ESP-FILA-IOS-APP
 status: gerado
 afeta: [app-ios]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Fila de `app-ios` — 00-compartilhado

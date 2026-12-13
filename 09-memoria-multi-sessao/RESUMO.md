@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Resumo do estado do projeto
@@ -108,4 +108,6 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 36 | 2026-12-12 | Pacote de implementação fechado implementado (`DEC-053` a `DEC-056`): `auditar-prototipo.cjs`, `auditoria_dev.py pronto` e `pacote`, `revisao_requisitos.py recarimbar`, regras 20 a 22 do `AGENTS.md`. Revisão do módulo 02: protótipos sem bloqueio, 24 bloqueios no resto do pacote | [log](logs/2026-12-12-36-pacote-de-implementacao-e-revisao-do-02.md) |
 | 37 | 2026-12-13 | Code review retroativo dos 53 PRs mergeados: 10 achados corrigidos num PR (segredo de pseudonimização que faltava e derrubaria o serviço em prod, DLQ do outbox, config da landing em prod, papel de DNS de prod, deploy fora da main, injeção no input `stacks`) e 7 registrados (código em português, logs faltando) | [log](logs/2026-12-13-37-code-review-retroativo.md) |
 | 38 | 2026-12-13 | Pacote de implementação do módulo 02: specs, dados de exemplo no formato do contrato, 9 schemas completados, 7 protótipos corrigidos como mecânica, 322 textos no catálogo, roteiro e configuração da auditoria; `pronto` passa em 6 de 8 seções; `DEC-057` a `DEC-059`; faltam DIV-081 e as regras do 00, 01 e 03 | [log](logs/2026-12-13-38-fechar-o-pacote-do-modulo-02.md) |
+| 39 | 2026-12-13 | Correção dos bugs do teste manual do módulo 01 no web-app de dev: Família voltando ao Início, link de convite indisponível na landing de dev, atalhos do dependente recarregando a página, nome próprio que não atualizava (também no Android e no iOS) e textos pt-BR na interface en-US; na segunda rodada, aceite dos termos em dois cliques, papel antigo depois de promover ou rebaixar e "Sair da conta" para o dependente vinculado; três escolhas a confirmar na [ata](../08-governanca/atas-e-decisoes/2026-12-13-correcao-bugs-teste-modulo-01.md) | [log](logs/2026-12-13-39-corrigir-bugs-teste-modulo-01.md) |
 | 39 | 2026-12-13 | DIV-012 e DIV-015 aplicadas nos requisitos e protótipos do 01 e do 03 (qualquer adulto gerencia dependentes; perfil de saúde opcional em `RN-SAU-PROGRESSO-011`); rodadas r11 do 01 e r13 do 03 aguardando o responsável | [log](logs/2026-12-13-39-dependentes-e-perfil-de-saude.md) |
+| 41 | 2026-12-13 | Implementação do módulo 03 (saúde e exercícios) em servico-saude, web, Android e iOS; rodadas r09 a r12 aprovadas; gate de fechamento da auditoria de dev passou com 47/47 RFs; `DEC-067` (exceção de aderência de 6 capturas iOS e decisões de plataforma) | [log](logs/2026-12-13-41-implementacao-modulo-03.md) |

@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-PROGRESSO-002
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-12
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-13
 ---
 
 # Validação — RF-SAU-PROGRESSO-002 Ver histórico e gráfico de progresso
@@ -19,31 +19,31 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-SAU-PROGRESSO-002` | `322f9110f69b4bba` | — |
-| Cenário | `Gráfico` | `03df3165ec64c26a` | — |
-| Cenário | `Lista` | `248f27e82b2b2638` | — |
-| Cenário | `Poucos dados` | `6d144b6286f740be` | — |
-| RN | `RN-SAU-PROGRESSO-005` | `150ab7132407c802` | — |
-| Contrato | `codigo/contratos/health/queries/GetProgressHistory.v1.json` | `5b030b7413a53874` | — |
-| Tela | `saude-e-exercicios/Progresso` | `ff7c3913587ec1d5` | — |
-| Componente | `ActionDock` | `8b6041c420c15255` | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Card` | `b02205848c0fef54` | — |
-| Componente | `Chip` | `e8dd6477845bc4e8` | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `NavigationRail` | `4feab1921408b8f9` | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | — |
-| Componente | `ProgressChart` | `ef28c8f9dbbe13b6` | — |
-| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | — |
-| Componente | `Sheet` | `d93df14393e5f570` | — |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | — |
-| Componente | `StatGroup` | `cc5cce7564c42049` | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-SAU-PROGRESSO-002` | `322f9110f69b4bba` | E2 |
+| Cenário | `Gráfico` | `03df3165ec64c26a` | E2 |
+| Cenário | `Lista` | `248f27e82b2b2638` | E2 |
+| Cenário | `Poucos dados` | `6d144b6286f740be` | E2 |
+| RN | `RN-SAU-PROGRESSO-005` | `150ab7132407c802` | E2 |
+| Contrato | `codigo/contratos/health/queries/GetProgressHistory.v1.json` | `5b030b7413a53874` | E2 |
+| Tela | `saude-e-exercicios/Progresso` | `6f0f86d0aa9e5b2d` | E2 |
+| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Card` | `b02205848c0fef54` | E2 |
+| Componente | `Chip` | `e8dd6477845bc4e8` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `4feab1921408b8f9` | E2 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
+| Componente | `ProgressChart` | `ef28c8f9dbbe13b6` | E2 |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` | E2 |
+| Componente | `Sheet` | `d93df14393e5f570` | E2 |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
+| Componente | `StatGroup` | `cc5cce7564c42049` | E2 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -60,6 +60,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 Poucos dados | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-sau-objetivos-progresso.test.ts` | Local (Vitest) | E1 | passou |
 | C03 Poucos dados | and | unidade | `codigo/apps/app-android/feature/goals/src/test/kotlin/com/myfamilypal/feature/goals/RfSauProgresso002Test.kt` | Local (JVM, Gradle) | E1 | passou |
 | C03 Poucos dados | web | unidade | `codigo/apps/web-app/modules/goals/tests/rf-sau-progresso-002.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Gráfico | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Lista | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Poucos dados | ios | unidade | `codigo/apps/app-ios/Packages/Features/Goals/Tests/MFPFeatureGoalsTests/RfSauProgresso002Tests.swift` | Local (swift test, macOS) | E2 | passou |
 
 ## 2. Execuções
 
@@ -68,6 +71,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-12 | `23ebc0cd` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android) | passou | branch `claude/project-thread-22hh4j` (serviço, web-app e app-android do módulo 03 integrados); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+38, Android 376 JVM com 200 capturas Roborazzi; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+| E2 | 2026-12-13 | `0e9525a1` | Local (swift test, macOS) | passou | branch `claude/project-thread-22hh4j` (módulo 03 completo: serviço, web-app, app-android e app-ios; auditoria final de desenvolvimento); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+48, Android 385 JVM (200 Roborazzi) e 2 Maestro, iOS 42+124+69 swift test, 85 snapshots (680 capturas) e 3 Maestro; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -80,6 +84,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-13 | validação inicial | C01, C02, C03 | — | E2 |
 
 ## 5. Critérios retirados
 

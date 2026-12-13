@@ -42,11 +42,11 @@ public struct SummaryView: View {
                 .background(MfpColor.bgApp)
             }
         }
-        // No protótipo o snackbar fica centrado na janela inteira (rail ou gaveta incluídos) e 12 acima do rodapé do
-        // dock: desloca metade do que a navegação ocupa à esquerda.
+        // No protótipo o snackbar fica centrado na janela inteira (rail ou gaveta incluídos) e a 24 da borda de baixo
+        // (`.proto-snackbar--no-tabbar`) em todos os tamanhos: desloca metade do que a navegação ocupa à esquerda.
         .overlay {
             Color.clear.mfpSnackbar(snackbar)
-                .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0, y: sizeClass == .regular ? -12 : 0)
+                .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0, y: -12)
                 .allowsHitTesting(snackbar.current != nil)
         }
         .mfpDialog(isPresented: Binding(get: { model.dialog != nil }, set: { if !$0 { model.dialog = nil } })) { dialog }
@@ -62,8 +62,9 @@ public struct SummaryView: View {
         }
         let canSave = s.canSave
         VStack(alignment: .leading, spacing: 6) {
-            Text(canSave ? T.summaryTitle : T.summaryEmptyTitle).font(MfpFont.serif(30, .largeTitle)).foregroundStyle(MfpColor.textPrimary)
-                .mfpLineHeight(1.1, size: 30, serif: true).accessibilityAddTraits(.isHeader)
+            // Quebra como o navegador ("Nenhuma série / registrada"); o Text evitaria a palavra sozinha na última linha.
+            MfpParagraph(canSave ? T.summaryTitle : T.summaryEmptyTitle, .serif, size: 30, style: .largeTitle, lineHeight: 1.1)
+                .accessibilityAddTraits(.isHeader)
             Text(subtitle(s, sum)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 14)
         }
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3), count: regular ? 4 : 2), spacing: MfpSpace.s3) {
@@ -121,8 +122,11 @@ public struct SummaryView: View {
 
     private func stat(_ title: String, _ value: String, accent: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 2) {
+            // `.mfp-stat`: dt 500 12/1.3, dd 600 22/1.2 (68 pt com os 12 de respiro).
             Text(title).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(accent ? MfpColor.accentFg : MfpColor.textSecondary)
+                .mfpLineHeight(1.3, size: 12)
             Text(value).font(MfpFont.serif(22, .title2)).monospacedDigit().foregroundStyle(accent ? MfpColor.accentFg : MfpColor.textPrimary)
+                .mfpLineHeight(1.2, size: 22, serif: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(MfpSpace.s3)
@@ -139,13 +143,15 @@ public struct SummaryView: View {
     }
 
     private func exercises(_ s: WorkoutSession, _ sum: SessionSummary) -> some View {
-        let shown = showAll ? sum.exercises : Array(sum.exercises.prefix(3))
+        // Os quatro primeiros, na ordem do treino; o resto atrás de "Ver os outros N exercícios" (r12).
+        let shown = showAll ? sum.exercises : Array(sum.exercises.prefix(4))
         return VStack(alignment: .leading, spacing: 10) {
-            // O título conta os exercícios do treino; a lista traz só os que têm série feita (RN-SAU-EXECUCAO-008).
-            Text(Fmt.exercises(s.exercises.count)).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+            // A lista traz só os que têm série feita (RN-SAU-EXECUCAO-008) e o título conta os da lista (r12, `incompleto`:
+            // "6 exercícios").
+            Text(Fmt.exercises(sum.exercises.count)).font(MfpFont.title).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
             ForEach(Array(shown.enumerated()), id: \.offset) { _, row in exerciseCard(row) }
-            if !showAll && sum.exercises.count > 3 {
-                Button(T.summaryViewOthers(sum.exercises.count - 3)) { showAll = true }.buttonStyle(.mfp(.text, fullWidth: false))
+            if !showAll && sum.exercises.count > 4 {
+                Button(T.summaryViewOthers(sum.exercises.count - 4)) { showAll = true }.buttonStyle(.mfp(.text, fullWidth: false))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -169,16 +175,17 @@ public struct SummaryView: View {
                     .padding(.top, 12).padding(.bottom, 4)
             }
             VStack(spacing: 0) {
-                HStack {
-                    Text(T.healthColSet).frame(width: 64, alignment: .leading)
+                HStack(spacing: 0) {
+                    // Colunas fixas como o SetRow (DIV-069): Série 44, 1RM 112, carga × repetições com o resto.
+                    Text(T.healthColSet).frame(width: 44, alignment: .leading)
                     Text(T.summaryColWeightReps).frame(maxWidth: .infinity, alignment: .leading)
-                    Text(T.summaryCol1rm)
+                    Text(T.summaryCol1rm).frame(width: 112, alignment: .trailing)
                 }
                 .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
                 .mfpLineHeight(1.3, size: 12).padding(.vertical, 4)  // .rs-sets th: 500 12/1.3, 4 de respiro
                 ForEach(Array(row.rows.enumerated()), id: \.offset) { i, r in
-                    HStack {
-                        Text("\(i + 1)").frame(width: 64, alignment: .leading)
+                    HStack(spacing: 0) {
+                        Text("\(i + 1)").frame(width: 44, alignment: .leading)
                         HStack(spacing: 6) {
                             Text(value(r.set.value, e.exercise))
                             if r.set.record {
@@ -188,10 +195,11 @@ public struct SummaryView: View {
                             }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        Text(oneRm(r, e.exercise))
+                        Text(oneRm(r, e.exercise)).frame(width: 112, alignment: .trailing)
                     }
                     .font(MfpFont.sans(14, .subheadline)).monospacedDigit().foregroundStyle(MfpColor.textPrimary)
-                    .mfpLineHeight(1.3, size: 14).padding(.vertical, 6)  // .rs-sets td: 14/1.3, 6 de respiro
+                    // .rs-sets td: 14/1.3, 6 de respiro, mais o 1 da borda de cima (a sobreposição não ocupa lugar).
+                    .mfpLineHeight(1.3, size: 14).padding(.top, 7).padding(.bottom, 6)
                     .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
                 }
             }

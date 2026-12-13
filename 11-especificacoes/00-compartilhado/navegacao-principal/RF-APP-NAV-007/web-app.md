@@ -7,8 +7,8 @@ rf: RF-APP-NAV-007
 componente: web-app
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario, 10-revisoes-de-requisitos/00-compartilhado]
 afeta: [web-app]
-base: f567f327a4fa741d
-atualizado: 2026-12-12
+base: df652d3fd3885232
+atualizado: 2026-12-13
 ---
 
 # RF-APP-NAV-007 · web-app — Seções dentro de um destino, com voltar entre seções
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-10-r02 (2026-12-10) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r08 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | NavegacaoPrincipal |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
@@ -114,7 +114,7 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 
 | Regra | Texto |
 |---|---|
-| `RN-APP-NAV-008` | Um destino com partes distintas mostra um **seletor de seção** no topo da tela raiz, em vez de ganhar destinos novos. Abre na primeira seção na primeira visita e, depois, na última seção usada; o membro escolhido (quando o destino filtra por membro) acompanha a troca de seção. Em `large`/`xlarge`, a gaveta pode listar as seções do destino atual. Seções vigentes: **Saúde** → Treinos · Objetivos · Medidas (módulo 03). **Alimentação** → Cardápio · Receitas · Alimentos (decidido em 2026-12-10, APP-P-03). **Voltar entre seções:** cada troca de seção entra na pilha do destino; o voltar do Android e do navegador volta à seção anterior; só na primeira seção aberta vale o voltar da navegação principal (`RN-APP-NAV-011`). |
+| `RN-APP-NAV-008` | Um destino com partes distintas mostra um **seletor de seção** no topo da tela raiz, em vez de ganhar destinos novos. Abre na primeira seção na primeira visita e, depois, na última seção usada; o membro escolhido (quando o destino filtra por membro) acompanha a troca de seção. Em `large`/`xlarge`, a gaveta pode listar as seções do destino atual. Seções vigentes: **Saúde** → Treinos · Objetivos · Medidas (módulo 03). **Alimentação** → Cardápio · Diário · Receitas · Alimentos, abrindo em Cardápio (decidido em 2026-12-10, APP-P-03; quarta seção "Diário" decidida em 2026-12-12, ALI-P-35 do módulo 02, `DIV-014`). **Voltar entre seções:** cada troca de seção entra na pilha do destino; o voltar do Android e do navegador volta à seção anterior; só na primeira seção aberta vale o voltar da navegação principal (`RN-APP-NAV-011`). |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/regras-de-negocio/README.md).
 
@@ -131,7 +131,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C02 O membro escolhido acompanha a troca de seção | cobre | unidade + UI | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
 | C03 Seção lembrada ao voltar ao destino | cobre | unidade + UI | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
 | C04 Seções na gaveta | cobre | unidade + UI | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
-| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03) | cobre | unidade + UI | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
+| C05 Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35) | cobre | unidade + UI | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
 | C06 Voltar do Android leva à seção anterior | cobre | unidade + UI | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
 | C07 Voltar do navegador leva à seção anterior | cobre | unidade + UI | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
 | C08 Na primeira seção aberta, vale o voltar da navegação principal | cobre | unidade + UI | `codigo/apps/web-app/modules/navegacao-principal/tests/rf-app-nav-007.test.tsx` |
@@ -154,14 +154,14 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Na primeira seção aberta, vale o voltar da navegação principal` | `9bc6c8b08bb993b5` |
 | Cenário | `O membro escolhido acompanha a troca de seção` | `a8ba002a418112b9` |
 | Cenário | `Seção lembrada ao voltar ao destino` | `8b1be822f137e55e` |
-| Cenário | `Seções de Alimentação (decidido em 2026-12-10, APP-P-03)` | `f92caf2a7d30387f` |
+| Cenário | `Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)` | `f8b6f81ae03e4d6a` |
 | Cenário | `Seções de Saúde` | `33a6145ce2f01dc3` |
 | Cenário | `Seções na gaveta` | `0bddceef923c40e8` |
 | Cenário | `Trocar de seção pelo seletor também empilha` | `849ca74a066e51af` |
 | Cenário | `Voltar do Android leva à seção anterior` | `3154bc15cdb50537` |
 | Cenário | `Voltar do navegador leva à seção anterior` | `5ed18dab879d5235` |
-| RN | `RN-APP-NAV-008` | `8a300cd56f90f6bb` |
-| Tela | `compartilhado/NavegacaoPrincipal` | `6c0eaae22aa11020` |
+| RN | `RN-APP-NAV-008` | `1574ec40bb350fde` |
+| Tela | `compartilhado/NavegacaoPrincipal` | `97ced48c0f758264` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -190,3 +190,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `ActionDock` (novo); Componente `Avatar` (novo); Componente `Badge` (novo); Componente `Button` (novo); Componente `IconButton` (novo); Componente `ListItem` (novo); Componente `NavigationRail` (novo); Componente `SegmentedControl` (novo); Componente `Sheet` (novo); Componente `Snackbar` (novo); Componente `TabBar` (novo); Componente `TopBar` (novo); Tela `compartilhado/NavegacaoPrincipal` (novo) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `compartilhado/NavegacaoPrincipal` (0902a098→6c0eaae2) |
+| 2026-12-13 | base alterada | Cenário `Seções de Alimentação (decidido em 2026-12-10, APP-P-03)` (removido); Cenário `Seções de Alimentação (decidido em 2026-12-10, APP-P-03; Diário decidido em 2026-12-12, ALI-P-35)` (novo); RN `RN-APP-NAV-008` (8a300cd5→1574ec40); Tela `compartilhado/NavegacaoPrincipal` (6c0eaae2→97ced48c) |

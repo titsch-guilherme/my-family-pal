@@ -1,9 +1,9 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "3634de81",
-  "data": "2026-12-12T23:02:50",
-  "pronto": false,
-  "bloqueios": 4,
+  "sha": "2cf150e1",
+  "data": "2026-12-12T23:26:38",
+  "pronto": true,
+  "bloqueios": 0,
   "secoes": [
     {
       "chave": "requisitos",
@@ -22,16 +22,14 @@
     {
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
-      "bloqueios": [
-        "22 texto(s) de cenário fora do catálogo, ex.: RF-ALI-ALIMENTO-001: \"Nenhum alimento encontrado\" não está no catálogo de textos (pt-BR)"
-      ],
+      "bloqueios": [],
       "avisos": [
-        "RF-ALI-ALIMENTO-001: \"Nenhum alimento encontrado\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento, Alimentos)",
+        "RF-ALI-ALIMENTO-001: \"Nada encontrado para “xyzw”\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento, Alimentos)",
         "RF-ALI-ALIMENTO-002: \"Produto encontrado · código 7891234567895\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento)",
         "RF-ALI-ALIMENTO-003: \"Valores por 100 g\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento, Alimentos)",
         "RF-ALI-ALIMENTO-004: \"Já está no catálogo da família\" não aparece em nenhum protótipo do módulo (telas do RF: Alimentos)",
-        "RF-ALI-ALIMENTO-008: \"Produto não encontrado\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento)",
-        "RF-ALI-ALIMENTO-008: \"Cadastrar este produto\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento)"
+        "RF-ALI-ALIMENTO-008: \"Não encontramos o código 7890000000017\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento)",
+        "RF-ALI-ALIMENTO-011: \"6,8 fl oz\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento, Alimentos)"
       ],
       "resumo": ""
     },
@@ -72,11 +70,7 @@
     {
       "chave": "divergencias",
       "titulo": "Nenhuma divergência aberta",
-      "bloqueios": [
-        "divergência DIV-012 (decidida): `RN-IDF-MEMBRO-009` (aprovada): o app não coleta data de nascimento",
-        "divergência DIV-015 (decidida): `PQ-025` e `IDF-P-07` (módulo 01, aprovado): responsáveis pelos dependentes são os adminis",
-        "divergência DIV-081 (aberta): 20 frases entre aspas nos cenários dos RFs do 02 (ex.: \"Nenhum alimento encontrado\", \"Prod"
-      ],
+      "bloqueios": [],
       "avisos": [],
       "resumo": ""
     }

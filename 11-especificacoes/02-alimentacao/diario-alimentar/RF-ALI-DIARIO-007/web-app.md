@@ -7,8 +7,8 @@ rf: RF-ALI-DIARIO-007
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: b7a952570ce49dd0
-atualizado: 2026-12-12
+base: eb02b02403ee0b14
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-DIARIO-007 · web-app — Registrar calorias rápidas
@@ -83,7 +83,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AdicionarAlimento | `mfp-action-dock` | — | `ActionDock` | ✓ |
 | AdicionarAlimento | `mfp-avatar` | `sm` | `Avatar` | ✓ |
 | AdicionarAlimento | `mfp-button` | `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
-| AdicionarAlimento | `mfp-chip` | — | `Chip` | falta |
+| AdicionarAlimento | `mfp-chip` | — | `Chip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `Dialog` | ✓ |
 | AdicionarAlimento | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | AdicionarAlimento | `mfp-energy-summary-compact` | — | `EnergySummaryCompact` | falta |
@@ -133,6 +133,12 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - AdicionarAlimento: `.sx-row`: gap 12px
 - AdicionarAlimento: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `adicionar-alimento-calorias-rapidas` | AdicionarAlimento `caloriasRapidas` | compact, medium, expanded, large | — |
+
 **Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
@@ -181,7 +187,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Valor fora do limite` | `ef96601c5f675e5e` |
 | RN | `RN-ALI-DIARIO-011` | `d4301582a541c795` |
 | Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `f8bab0cf0a46df0a` |
-| Tela | `alimentacao/AdicionarAlimento` | `67ff5eca4a0603cb` |
+| Tela | `alimentacao/AdicionarAlimento` | `c690642d80f89581` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -193,10 +199,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
 | Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
 | Fluxo | `alimentacao/01-registrar-no-diario` | `13ded2057ccde397` |
@@ -213,3 +219,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

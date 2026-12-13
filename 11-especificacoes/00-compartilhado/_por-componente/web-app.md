@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-APP
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Fila de `web-app` — 00-compartilhado

@@ -7,8 +7,8 @@ rf: RF-ALI-RESTRICAO-006
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 42004ffc8cfddc95
-atualizado: 2026-12-12
+base: c2481c1d67c285e8
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RESTRICAO-006 · web-app — Marcar alérgenos e dietas de um alimento da família
@@ -90,7 +90,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-banner` | `info` | `Banner` | ✓ |
 | Alimentos | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
 | Alimentos | `mfp-checkbox` | — | `Checkbox` | ✓ |
-| Alimentos | `mfp-chip` | — | `Chip` | falta |
+| Alimentos | `mfp-chip` | — | `Chip` | ✓ |
 | Alimentos | `mfp-dialog` | — | `Dialog` | ✓ |
 | Alimentos | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | Alimentos | `mfp-fab` | `floating` | `Fab` | falta |
@@ -136,6 +136,14 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Alimentos: `.sx-qty`: gap 12px
 - Alimentos: `.sx-row`: gap 12px
 - Alimentos: `.sx-fab-space`: height 72px
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `alimentos-detalhe-base` | Alimentos `detalheBase` | compact, medium, expanded, large | — |
+| `alimentos-detalhe-familia` | Alimentos `detalheFamilia` | compact, medium, expanded, large | — |
+| `alimentos-alergenos` | Alimentos `alergenos` | compact, medium, expanded, large | — |
 
 **Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
@@ -185,7 +193,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `afa92dcbd8d74f05` |
 | Contrato | `codigo/contratos/nutrition/commands/SetFoodAllergens.v1.json` | `c7f06da8f081d202` |
 | Contrato | `codigo/contratos/nutrition/events/FoodUpdated.v1.json` | `a087d11024ea4bf7` |
-| Tela | `alimentacao/Alimentos` | `a6cfd8656839caf5` |
+| Tela | `alimentacao/Alimentos` | `f586c877ac73d879` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -199,10 +207,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -220,3 +228,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Tela `alimentacao/Alimentos` (a6cfd865→f586c877) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

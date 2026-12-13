@@ -4,8 +4,8 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario]
 afeta: [servico-saude, app-android, app-ios, web-app]
 rf: RF-SAU-EXECUCAO-003
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-12
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+atualizado: 2026-12-13
 ---
 
 # Validação — RF-SAU-EXECUCAO-003 Ajustar séries durante a sessão
@@ -19,28 +19,28 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-SAU-EXECUCAO-003` | `960315523eac452c` | — |
-| Cenário | `Acrescentar série` | `75de4a330a5601ec` | — |
-| Cenário | `Remover série` | `c39138a6c051d09f` | — |
-| Cenário | `O treino não muda sozinho` | `a79166b7e0b7b350` | — |
-| RN | `RN-SAU-EXECUCAO-004` | `c6bb68277c4da4df` | — |
-| RN | `RN-SAU-EXECUCAO-006` | `2e982da600ef8ba7` | — |
-| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `f1697900965aa96c` | — |
-| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `9cb2d86809a6ae76` | — |
-| Tela | `saude-e-exercicios/ExecucaoTreino` | `4af4ba6a79d23639` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Chip` | `e8dd6477845bc4e8` | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `NavigationRail` | `4feab1921408b8f9` | — |
-| Componente | `RestTimer` | `14d6d0372f28a999` | — |
-| Componente | `SetRow` | `9b27b89f868bc0ca` | — |
-| Componente | `Sheet` | `d93df14393e5f570` | — |
-| Componente | `StepProgress` | `84ba4408cd950179` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
-| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `b75e6d900e4aae70` | — |
+| RF | `RF-SAU-EXECUCAO-003` | `960315523eac452c` | E2 |
+| Cenário | `Acrescentar série` | `75de4a330a5601ec` | E2 |
+| Cenário | `Remover série` | `c39138a6c051d09f` | E2 |
+| Cenário | `O treino não muda sozinho` | `a79166b7e0b7b350` | E2 |
+| RN | `RN-SAU-EXECUCAO-004` | `c6bb68277c4da4df` | E2 |
+| RN | `RN-SAU-EXECUCAO-006` | `2e982da600ef8ba7` | E2 |
+| Contrato | `codigo/contratos/health/commands/LogWorkoutSet.v1.json` | `f1697900965aa96c` | E2 |
+| Contrato | `codigo/contratos/health/commands/UpdateWorkoutSessionDraft.v1.json` | `9cb2d86809a6ae76` | E2 |
+| Tela | `saude-e-exercicios/ExecucaoTreino` | `d6f1473123284210` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Chip` | `e8dd6477845bc4e8` | E2 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `4feab1921408b8f9` | E2 |
+| Componente | `RestTimer` | `14d6d0372f28a999` | E2 |
+| Componente | `SetRow` | `9b27b89f868bc0ca` | E2 |
+| Componente | `Sheet` | `d93df14393e5f570` | E2 |
+| Componente | `StepProgress` | `84ba4408cd950179` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
+| Fluxo | `saude-e-exercicios/02-fazer-treino-guiado` | `b75e6d900e4aae70` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -57,6 +57,9 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | C03 O treino não muda sozinho | sau | unidade | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-execucao.test.ts` | Local (Vitest) | E1 | passou |
 | C03 O treino não muda sozinho | and | unidade | `codigo/apps/app-android/feature/workouts/src/test/kotlin/com/myfamilypal/feature/workouts/sessao/RfSauExecucao003Test.kt` | Local (JVM, Gradle) | E1 | passou |
 | C03 O treino não muda sozinho | web | unidade | `codigo/apps/web-app/modules/workouts/tests/rf-sau-execucao-003.test.tsx` | Local (Vitest) | E1 | passou |
+| C01 Acrescentar série | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Remover série | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 O treino não muda sozinho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Workouts/Tests/MFPFeatureWorkoutsTests/RfSauExecucao003Tests.swift` | Local (swift test, macOS) | E2 | passou |
 
 ## 2. Execuções
 
@@ -65,6 +68,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-12 | `23ebc0cd` | Local macOS: Vitest (serviço, web-app), Gradle JVM e Roborazzi (Android) | passou | branch `claude/project-thread-22hh4j` (serviço, web-app e app-android do módulo 03 integrados); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+38, Android 376 JVM com 200 capturas Roborazzi; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
+| E2 | 2026-12-13 | `0e9525a1` | Local (swift test, macOS) | passou | branch `claude/project-thread-22hh4j` (módulo 03 completo: serviço, web-app, app-android e app-ios; auditoria final de desenvolvimento); ainda sem PR. Suítes: serviço 162+72, web-app 116+59+48, Android 385 JVM (200 Roborazzi) e 2 Maestro, iOS 42+124+69 swift test, 85 snapshots (680 capturas) e 3 Maestro; todas passaram; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/`; anexos em `06-qualidade/auditorias-de-desenvolvimento/03-saude-e-exercicios/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -77,6 +81,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-13 | validação inicial | C01, C02, C03 | — | E2 |
 
 ## 5. Critérios retirados
 

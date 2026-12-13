@@ -19,7 +19,7 @@ Requisito: [RF-SAU-EXERCICIO-001](../../../../01-requisitos-funcionais/03-saude-
 |---|---|---|---|
 | `servico-saude` | [servico-saude.md](servico-saude.md) | implementada | pronta |
 | `app-android` | [app-android.md](app-android.md) | implementada | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | implementada | pronta |
 | `web-app` | [web-app.md](web-app.md) | implementada | pronta |
 
 ## Contratos (costura entre componentes)

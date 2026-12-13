@@ -7,8 +7,8 @@ rf: RF-ALI-MACRO-003
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: f6aab75260ea4a88
-atualizado: 2026-12-12
+base: cb7d46979c3c202c
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-MACRO-003 · app-android — Ver meta de macros
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | MetaNutricional |
 | Componentes do design system em `3-aprovado` | ✅ | 15 componentes |
@@ -83,7 +83,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | MetaNutricional | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | MetaNutricional | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | MetaNutricional | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
-| MetaNutricional | `mfp-chip` | — | `MfpChip` | falta |
+| MetaNutricional | `mfp-chip` | — | `MfpChip` | ✓ |
 | MetaNutricional | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | MetaNutricional | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | MetaNutricional | `mfp-fab` | `floating` | `MfpFab` | falta |
@@ -92,7 +92,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | MetaNutricional | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
 | MetaNutricional | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
 | MetaNutricional | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| MetaNutricional | `mfp-segmented` | — | `MfpSegmented` | falta |
+| MetaNutricional | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | MetaNutricional | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
 | MetaNutricional | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
 | MetaNutricional | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
@@ -127,12 +127,21 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - MetaNutricional: `.sx-row`: gap 12px
 - MetaNutricional: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `meta-nutricional-ver` | MetaNutricional `ver` | compact | — |
+| `meta-nutricional-sem` | MetaNutricional `sem` | compact | — |
+| `meta-nutricional-outro-adulto` | MetaNutricional `outroAdulto` | compact | — |
+
 **Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
+- **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -171,12 +180,12 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-ALI-MACRO-003` | `69f74d6ad53da62a` |
-| Cenário | `Sem meta` | `538dc789bc60bcd3` |
+| Cenário | `Sem meta` | `dffff2f2af7513ea` |
 | Cenário | `Ver a própria meta` | `1845babafed89aaa` |
 | RN | `RN-ALI-MACRO-003` | `99e072aa8f789c9b` |
 | RN | `RN-ALI-MACRO-005` | `78df2c0c0643e034` |
 | Contrato | `codigo/contratos/nutrition/queries/GetMemberMacroTargets.v1.json` | `b3159f1a81386462` |
-| Tela | `alimentacao/MetaNutricional` | `315604a1e6cc2652` |
+| Tela | `alimentacao/MetaNutricional` | `e807c5f860c0e0c5` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -188,7 +197,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -206,3 +215,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Cenário `Sem meta` (538dc789→dffff2f2); Tela `alimentacao/MetaNutricional` (315604a1→e807c5f8) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |

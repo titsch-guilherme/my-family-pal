@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXERCICIO-003-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXERCICIO-003
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
 base: 6cd633d04e7cb570
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-SAU-EXERCICIO-003 · app-ios — Criar exercício personalizado da família
@@ -209,3 +209,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Contrato `codigo/contratos/health/commands/CreateCustomExercise.v1.json` (3a4b3bde→f1e4bf55); Tela `saude-e-exercicios/BibliotecaExercicios` (226358cf→2d2bab5f) |
+| 2026-12-13 | status a fazer → implementada |  |

@@ -89,6 +89,8 @@ enum T {
     static var goalsErrorDeadlinePast: String { pick("O prazo precisa ser depois de hoje.", "The deadline must be after today.") }
     static func goalsIncreaseBy(_ value: String) -> String { pick("Aumentar \(value).", "Up \(value).") }
     static var goalsDeadline: String { pick("Prazo", "Deadline") }
+    static var goalsDateToday: String { pick("Hoje", "Today") }
+    static var goalsDateYesterday: String { pick("Ontem", "Yesterday") }
     static func goalsDaysLeft(_ count: Int) -> String { pick("faltam \(count) dias", "\(count) days left") }
     static var goalsDaysLeftOne: String { pick("falta 1 dia", "1 day left") }
     static var goalsName: String { pick("Nome do objetivo", "Goal name") }

@@ -83,7 +83,7 @@ export function FamilyPage() {
   const adding = useMatch({ path: '/family/add' });
   const size = useWindowSizeClass();
   const wide = size !== 'compact' && size !== 'medium';
-  const data = useDataScreen([members, summary, invites]);
+  const data = useDataScreen([members, summary, invites, context]);
   useFamilyBadge(invites.data, viewer?.isAdmin ?? false);
 
   if (context.isPending) return <ProgressBar label={t.family.loading} />;

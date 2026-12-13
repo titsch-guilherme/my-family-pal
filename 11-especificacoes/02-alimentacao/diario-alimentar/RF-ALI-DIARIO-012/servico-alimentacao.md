@@ -7,7 +7,7 @@ rf: RF-ALI-DIARIO-012
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: a62227fccabbdb97
+base: af411837d3a25629
 atualizado: 2026-12-12
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -79,10 +79,10 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-ALI-DIARIO-012` | `8c9ebf3d7f8152fd` |
-| Cenário | `Nutriente com dado parcial` | `4071ed5743460907` |
-| Cenário | `Nutrientes somados` | `2abc3cea6a7b71fc` |
+| Cenário | `Nutriente com dado parcial` | `b4cc63e5358e7a8b` |
+| Cenário | `Nutrientes somados` | `ccc573b45a097193` |
 | RN | `RN-ALI-DIARIO-013` | `f97fabe4a6a8568c` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `2cc213c7413567da` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `22bc12114cb59ffd` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -96,3 +96,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Cenário `Nutriente com dado parcial` (4071ed57→b4cc63e5); Cenário `Nutrientes somados` (2abc3cea→ccc573b4); Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (2cc213c7→22bc1211) |

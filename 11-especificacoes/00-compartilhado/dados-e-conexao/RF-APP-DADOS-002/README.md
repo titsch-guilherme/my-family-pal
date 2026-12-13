@@ -4,7 +4,7 @@ status: gerado
 rf: RF-APP-DADOS-002
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/dados-e-conexao]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-APP-DADOS-002 — Puxar para atualizar

@@ -2,6 +2,11 @@ import Foundation
 import Testing
 @testable import MFPFeatureWorkouts
 
+/// Exemplos do C03 (estrutura e tamanho do ciclo), fora do @Test para o nome do cenário ficar legível pela auditoria.
+private let cycleSizes: [(String, Int)] = [
+    ("A B C folga A B C folga", 8), ("A B C D folga A B C D folga", 10), ("A B C D E", 5),
+]
+
 @Suite struct RfSauTreino010Tests {
     static let abc: [CycleSlot] = [.workout("A"), .workout("B"), .workout("C"), .rest, .workout("A"), .workout("B"), .workout("C"), .rest]
 
@@ -27,9 +32,7 @@ import Testing
         #expect(PlanRules.cycle(from: "A B C folga A B C folga", workouts: ids, restWord: "folga") == Self.abc)
     }
 
-    @Test("[RF-SAU-TREINO-010] C03 ciclo de <tamanho> dias", arguments: [
-        ("A B C folga A B C folga", 8), ("A B C D folga A B C D folga", 10), ("A B C D E", 5),
-    ])
+    @Test("[RF-SAU-TREINO-010] C03 ciclo de <tamanho> dias", arguments: cycleSizes)
     func cycleSize(structure: String, size: Int) {
         #expect(PlanRules.cycle(from: structure, workouts: [:], restWord: "folga").count == size)
     }

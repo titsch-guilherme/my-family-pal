@@ -106,6 +106,32 @@ describe('RF-IDF-FAMILIA-004/-005/-006 Papéis e remoção', () => {
     await waitFor(() => expect(member(state, 'm-marina1')?.role).toBe('admin'));
   });
 
+  it('[RF-IDF-FAMILIA-004] C01 quem foi promovido por outro adulto ganha as ações de administrador ao abrir uma tela', async () => {
+    // Manual test of 2026-12-13 (B9): the list said Admin, but the admin actions only came after a new sign-in.
+    const { state } = await renderFamily('/family', { as: 'u-marina' });
+    await screen.findByText('Marina (você)');
+    expect(screen.queryByRole('link', { name: /Adicionar membro/ })).toBeNull();
+    member(state, 'm-marina1')!.role = 'admin'; // Guilherme promotes Marina in his own session
+    fireEvent.click(screen.getByRole('link', { name: /Marina \(você\)/ }));
+    expect(await button('Remover meu papel de administrador')).toBeTruthy();
+    // The list beside the profile now offers what an admin can do.
+    expect(await screen.findByRole('link', { name: /Adicionar membro/ })).toBeTruthy();
+  });
+
+  it('[RF-IDF-FAMILIA-005] C01 quem foi rebaixado por outro adulto vê o papel novo na lista e no perfil', async () => {
+    // Manual test of 2026-12-13 (B9): demoted, the list kept saying Admin while the profile said Member.
+    const state = (await renderFamily('/family', { as: 'u-marina' })).state;
+    cleanup();
+    member(state, 'm-marina1')!.role = 'admin';
+    await renderFamily('/family', { as: 'u-marina', state });
+    await screen.findByText('Marina (você)');
+    member(state, 'm-marina1')!.role = 'member'; // Guilherme demotes Marina in his own session
+    fireEvent.click(screen.getByRole('link', { name: /Marina \(você\)/ }));
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Remover meu papel de administrador' })).toBeNull());
+    const row = screen.getByRole('link', { name: /Marina \(você\)/ });
+    await waitFor(() => expect(row.textContent).not.toContain('Administrador'));
+  });
+
   it('[RF-IDF-FAMILIA-005] C02 único administrador não vê a opção de deixar o papel', async () => {
     await renderFamily('/family/members/m-guilherme');
     await screen.findByText(/Você é o único administrador/);

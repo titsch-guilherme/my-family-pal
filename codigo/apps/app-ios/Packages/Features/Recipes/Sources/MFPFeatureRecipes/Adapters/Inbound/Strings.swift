@@ -79,4 +79,5 @@ enum T {
     static var recipesAddOneIngredient: String { pick("Adicione ao menos um ingrediente.", "Add at least one ingredient.") }
     static var nutritionServing: String { pick("porção", "serving") }
     static var nutritionServings: String { pick("porções", "servings") }
+    static var recipesPickOneMeal: String { pick("Marque ao menos uma refeição", "Pick at least one meal") }
 }

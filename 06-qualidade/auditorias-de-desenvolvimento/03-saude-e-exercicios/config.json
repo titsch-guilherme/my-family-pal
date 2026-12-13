@@ -109,7 +109,101 @@
       }
     }
   ],
-  "excecoes_aderencia": [],
+  "excecoes_aderencia": [
+    {
+      "arquivo": "ios-avaliacao-corporal-protocolo-expanded-nativo.png",
+      "tela": "AvaliacaoCorporal",
+      "estado": "protocolo",
+      "tamanho": "expanded",
+      "tema": "claro",
+      "decisao": "DEC-067",
+      "prototipo_hash": "08c6207630e4114e",
+      "aderencia": 0.9435,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-avaliacao-corporal-protocolo-large-nativo.png",
+      "tela": "AvaliacaoCorporal",
+      "estado": "protocolo",
+      "tamanho": "large",
+      "tema": "claro",
+      "decisao": "DEC-067",
+      "prototipo_hash": "08c6207630e4114e",
+      "aderencia": 0.949,
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-progresso-erro-medium-nativo.png",
+      "tela": "Progresso",
+      "estado": "erro",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-067",
+      "prototipo_hash": "35fa431d143251b0",
+      "aderencia": 0.9381,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0273,
+          "x": 0.142,
+          "y": 0.532,
+          "w": 0.76,
+          "h": 0.048
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-progresso-registrar-medium-nativo.png",
+      "tela": "Progresso",
+      "estado": "registrar",
+      "tamanho": "medium",
+      "tema": "claro",
+      "decisao": "DEC-067",
+      "prototipo_hash": "35fa431d143251b0",
+      "aderencia": 0.9512,
+      "regioes": [
+        {
+          "tipo": "faltando",
+          "area": 0.0243,
+          "x": 0.131,
+          "y": 0.57,
+          "w": 0.653,
+          "h": 0.048
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-progresso-um-registro-medium-escuro-nativo.png",
+      "tela": "Progresso",
+      "estado": "umRegistro",
+      "tamanho": "medium",
+      "tema": "escuro",
+      "decisao": "DEC-067",
+      "prototipo_hash": "35fa431d143251b0",
+      "aderencia": 0.9688,
+      "regioes": [
+        {
+          "tipo": "a mais",
+          "area": 0.0231,
+          "x": 0.273,
+          "y": 0.675,
+          "w": 0.677,
+          "h": 0.048
+        }
+      ]
+    },
+    {
+      "arquivo": "ios-progresso-medidas-compact-escuro-nativo.png",
+      "tela": "Progresso",
+      "estado": "medidas",
+      "tamanho": "compact",
+      "tema": "escuro",
+      "decisao": "DEC-067",
+      "prototipo_hash": "35fa431d143251b0",
+      "aderencia": 0.9498,
+      "regioes": []
+    }
+  ],
   "telas_por_plataforma": [],
   "adiamentos": []
 }

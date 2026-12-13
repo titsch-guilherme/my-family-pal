@@ -7,8 +7,8 @@ rf: RF-ALI-RECEITA-009
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 5bd1fa762ad8c819
-atualizado: 2026-12-12
+base: a51e7f753105155a
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RECEITA-009 · app-ios — Valores por ingrediente e nutrientes por porção
@@ -91,7 +91,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Receitas | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
 | Receitas | `mfp-card` | — | `MfpCard` | ✓ |
 | Receitas | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
-| Receitas | `mfp-chip` | — | `MfpChip` | falta |
+| Receitas | `mfp-chip` | — | `MfpChip` | ✓ |
 | Receitas | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | Receitas | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | Receitas | `mfp-fab` | `floating` | `MfpFab` | falta |
@@ -137,6 +137,12 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - Receitas: `.sx-qty`: gap 12px
 - Receitas: `.sx-row`: gap 12px
 - Receitas: `.sx-fab-space`: height 72px
+
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `receitas-detalhe` | Receitas `detalhe` | compact | — |
 
 **Fluxos:** [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).
 
@@ -184,8 +190,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Conteúdo por porção` | `1c05d3de251880b3` |
 | Cenário | `Nutrientes por porção` | `d7459c4fc65ba8ce` |
 | RN | `RN-ALI-RECEITA-010` | `174421a1594ad27f` |
-| Contrato | `codigo/contratos/nutrition/queries/GetRecipe.v1.json` | `b3f4424458e2377a` |
-| Tela | `alimentacao/Receitas` | `40ee9cb1f7c7cd38` |
+| Contrato | `codigo/contratos/nutrition/queries/GetRecipe.v1.json` | `5ba6ab8a078cea10` |
+| Tela | `alimentacao/Receitas` | `ad599d63540f9a21` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -200,9 +206,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -220,3 +226,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (b3f44244→5ba6ab8a); Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

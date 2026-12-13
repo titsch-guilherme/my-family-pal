@@ -4,7 +4,7 @@ import Testing
 
 @Suite struct RfSauTreino005Tests {
     @Test("[RF-SAU-TREINO-005] C01 Exclusão")
-    func delete() async throws {
+    func treino005Delete() async throws {
         let w = await World()
         let history = try await w.gateway.history(memberId: World.g, exerciseId: "dumbbell-pullover")
         try await w.uc.deleteWorkout(w.workout("w-push2"), member: w.member(World.g), viewer: w.viewer())

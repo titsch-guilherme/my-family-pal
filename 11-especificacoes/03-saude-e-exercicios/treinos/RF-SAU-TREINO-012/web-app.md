@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-TREINO-012-web-app
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-012
@@ -8,7 +8,7 @@ componente: web-app
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [web-app]
 base: 121ba538addf63cf
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-SAU-TREINO-012 · web-app — Reordenar exercícios do treino
@@ -243,3 +243,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `saude-e-exercicios/TreinosPlano` (2ef98127→e25d14f9) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/TreinosPlano` (e25d14f9→82701b1a) |
+| 2026-12-13 | status a atualizar → implementada |  |

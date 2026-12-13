@@ -4,7 +4,7 @@ import Testing
 
 @Suite struct RfSauTreino013Tests {
     @Test("[RF-SAU-TREINO-013] C01 Criar superset")
-    func create() async throws {
+    func treino013Create() async throws {
         let legs = await World().workout("w-legs1")
         let items = try #require(WorkoutRules.makeSuperset(legs.items, legs.items[2].id, with: legs.items[3].id, groupId: "ss-new"))
         #expect(items[2].supersetId == "ss-new" && items[3].supersetId == "ss-new")

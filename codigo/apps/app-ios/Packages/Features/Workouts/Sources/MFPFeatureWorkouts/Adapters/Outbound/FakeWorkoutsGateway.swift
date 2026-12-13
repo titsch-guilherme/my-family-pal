@@ -179,9 +179,9 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
 
     public private(set) var finishOptions: [String: SaveOptions] = [:]
 
-    public func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws {
+    public func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish {
         try check()
-        guard !finished.contains(where: { $0.id == s.id }) else { return } // idempotente por sessão
+        guard !finished.contains(where: { $0.id == s.id }) else { return SessionFinish() } // idempotente por sessão
         finished.append(s)
         finishOptions[s.id] = options
         let end = s.endedAt ?? Self.now
@@ -190,15 +190,20 @@ public actor FakeWorkoutsGateway: WorkoutsGateway {
                                              sets: ex.sets.filter(\.done).map(\.value), note: ex.note.isEmpty ? nil : ex.note)
             histories[s.memberId, default: [:]][ex.exercise.id, default: []].append(entry)
         }
+        var created: String?
         if let id = s.workoutId, var w = workoutsById[id] {
             w.lastSessionAt = end
             w = SessionRules.updatedWorkout(w, from: s, applyChanges: options.updateWorkout, useLoads: options.useTodayLoads)
             workoutsById[id] = w
         } else if let name = options.newWorkoutName {
             let w = SessionRules.newWorkout(from: s, id: newId("w"), name: name)
-            workoutsById[w.id] = w; workoutOrder.append(w.id)
+            workoutsById[w.id] = w; workoutOrder.append(w.id); created = w.id
         }
-        if let p = plans[s.memberId] { plans[s.memberId] = PlanRules.advance(p, doneWorkoutId: s.workoutId) }
+        guard let p = plans[s.memberId] else { return SessionFinish(createdWorkoutId: created) }
+        let advanced = PlanRules.advance(p, doneWorkoutId: s.workoutId)
+        plans[s.memberId] = advanced
+        let next = PlanRules.next(advanced.cycle, lastDone: advanced.lastDonePosition).flatMap { advanced.cycle[$0.position].workoutId }
+        return SessionFinish(nextWorkoutId: next, createdWorkoutId: created)
     }
 
     public func discardSession(id: String) async throws { try check(); discarded.append(id) }

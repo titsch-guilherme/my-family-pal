@@ -7,8 +7,8 @@ rf: RF-ALI-RECEITA-005
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 3fada9ca5525ad0f
-atualizado: 2026-12-12
+base: 9c49aa9afe28de13
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RECEITA-005 · web-app — Excluir receita
@@ -90,7 +90,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Receitas | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
 | Receitas | `mfp-card` | — | `Card` | ✓ |
 | Receitas | `mfp-checkbox` | — | `Checkbox` | ✓ |
-| Receitas | `mfp-chip` | — | `Chip` | falta |
+| Receitas | `mfp-chip` | — | `Chip` | ✓ |
 | Receitas | `mfp-dialog` | — | `Dialog` | ✓ |
 | Receitas | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | Receitas | `mfp-fab` | `floating` | `Fab` | falta |
@@ -136,6 +136,14 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Receitas: `.sx-qty`: gap 12px
 - Receitas: `.sx-row`: gap 12px
 - Receitas: `.sx-fab-space`: height 72px
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `receitas-acoes` | Receitas `acoes` | compact, medium, expanded, large | — |
+| `receitas-excluir` | Receitas `excluir` | compact, medium, expanded, large | — |
+| `receitas-excluida` | Receitas `excluida` | compact, medium, expanded, large | — |
 
 **Fluxos:** [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).
 
@@ -186,7 +194,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-RECEITA-006` | `c1e45dd9f577e6ab` |
 | Contrato | `codigo/contratos/nutrition/commands/DeleteRecipe.v1.json` | `4d5dd5d371299c97` |
 | Contrato | `codigo/contratos/nutrition/events/RecipeDeleted.v1.json` | `7671dd518f71dedc` |
-| Tela | `alimentacao/Receitas` | `40ee9cb1f7c7cd38` |
+| Tela | `alimentacao/Receitas` | `ad599d63540f9a21` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -201,9 +209,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -221,3 +229,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

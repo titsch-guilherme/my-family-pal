@@ -35,4 +35,19 @@ import Testing
         let old = Data(#"{"commandId":"c-4","status":"completed","result":{"scope":"workout","createdIds":["x"],"targetMemberId":"m"}}"#.utf8)
         #expect(throws: WorkoutsError.self) { try HTTPWorkoutsGateway.copyResult(old) }
     }
+
+    @Test("[RF-SAU-EXECUCAO-008] FinishWorkoutSession devolve o próximo treino do plano e o treino criado")
+    func finishResult() throws {
+        let saved = Data(#"""
+        {"commandId":"c-5","status":"completed","aggregateId":"01JS","result":{"durationMinutes":58,"setCount":21,"volumeKg":6748,
+        "musclesPrimary":["back"],"musclesSecondary":["biceps"],"records":[],"nextWorkoutId":"01JW-PERNAS","createdWorkoutId":null}}
+        """#.utf8)
+        #expect(try HTTPWorkoutsGateway.finishResult(saved) == SessionFinish(nextWorkoutId: "01JW-PERNAS", createdWorkoutId: nil))
+        let free = Data(#"""
+        {"commandId":"c-6","status":"completed","result":{"durationMinutes":20,"setCount":3,"volumeKg":0,"musclesPrimary":[],
+        "musclesSecondary":[],"records":[],"nextWorkoutId":null,"createdWorkoutId":"01JW-NOVO"}}
+        """#.utf8)
+        #expect(try HTTPWorkoutsGateway.finishResult(free) == SessionFinish(nextWorkoutId: nil, createdWorkoutId: "01JW-NOVO"))
+        #expect(throws: WorkoutsError.self) { try HTTPWorkoutsGateway.finishResult(Data("{}".utf8)) }
+    }
 }

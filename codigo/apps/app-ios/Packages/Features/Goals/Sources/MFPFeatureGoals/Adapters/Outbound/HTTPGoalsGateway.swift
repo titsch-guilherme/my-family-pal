@@ -65,9 +65,13 @@ struct ProgressEntryDTO: Codable, Equatable, Sendable {
 }
 
 struct ProgressHistoryResponse: Codable, Sendable { let items: [ProgressEntryDTO]; let targetValue: Double? }
-struct RecordProgressResult: Codable, Sendable { let entryId: String; let goalIds: [String]; let suggestCreateGoal: Bool }
+struct RecordProgressResult: Codable, Sendable {
+    let entryId: String; let goalIds: [String]; let suggestCreateGoal: Bool; let reachedGoalIds: [String]?
+}
+struct UpdateGoalResult: Codable, Sendable { let status: String; let targetReached: Bool }
+struct ReachedGoalsResult: Codable, Sendable { let reachedGoalIds: [String] }
 struct CreateGoalResult: Codable, Sendable { let goalId: String; let initialEntryId: String?; let status: String? }
-struct RecordAssessmentResult: Codable, Sendable { let entryIds: [String]; let estimatedBodyFatPercent: Double? }
+struct RecordAssessmentResult: Codable, Sendable { let entryIds: [String]; let estimatedBodyFatPercent: Double?; let reachedGoalIds: [String]? }
 
 struct BodyAssessmentDTO: Codable, Equatable, Sendable {
     let assessmentId: String
@@ -243,13 +247,18 @@ public actor HTTPGoalsGateway: GoalsGateway {
         return id
     }
 
-    public func updateGoal(_ familyId: String, goalId: String, _ change: GoalChange) async throws {
+    public func updateGoal(_ familyId: String, goalId: String, _ change: GoalChange) async throws -> GoalUpdateResult {
         var body: [String: JSONValue] = ["familyId": .string(familyId), "goalId": .string(goalId)]
         if let t = change.targetValue { body["targetValue"] = .number(t) }
         if let t = change.title { body["title"] = .string(t) }
         if let s = change.status { body["status"] = .string(s.rawValue) }
         if let d = change.deadline { body["deadline"] = d.map { .string($0.iso) } ?? .null }
-        try await command(HealthGoalsPath.updateGoal, body)
+        let data = try await command(HealthGoalsPath.updateGoal, body)
+        // x-result: `{status, targetReached}`.
+        guard let r = Self.accepted(data, as: UpdateGoalResult.self).result, let status = GoalStatus(rawValue: r.status) else {
+            throw GoalsError(.network)
+        }
+        return GoalUpdateResult(status: status, targetReached: r.targetReached)
     }
 
     public func deleteGoal(_ familyId: String, goalId: String) async throws {
@@ -264,19 +273,22 @@ public actor HTTPGoalsGateway: GoalsGateway {
         let data = try await command(HealthGoalsPath.recordProgress, body)
         let a = Self.accepted(data, as: RecordProgressResult.self)
         guard let r = a.result else { throw GoalsError(.network) }
-        return RecordResult(entryId: a.aggregateId ?? r.entryId, goalIds: r.goalIds, suggestCreateGoal: r.suggestCreateGoal)
+        return RecordResult(entryId: a.aggregateId ?? r.entryId, goalIds: r.goalIds, suggestCreateGoal: r.suggestCreateGoal,
+                            reachedGoalIds: r.reachedGoalIds ?? [])
     }
 
-    public func updateEntry(_ familyId: String, entryId: String, value: Double, date: Day, note: String) async throws {
-        try await command(HealthGoalsPath.updateProgressEntry, ["familyId": .string(familyId), "entryId": .string(entryId), "value": .number(value),
+    public func updateEntry(_ familyId: String, entryId: String, value: Double, date: Day, note: String) async throws -> [String] {
+        let data = try await command(HealthGoalsPath.updateProgressEntry, ["familyId": .string(familyId), "entryId": .string(entryId), "value": .number(value),
                                                                 "date": .string(date.iso), "note": note.isEmpty ? .null : .string(note)])
+        // x-result: `{reachedGoalIds}`.
+        return Self.accepted(data, as: ReachedGoalsResult.self).result?.reachedGoalIds ?? []
     }
 
     public func deleteEntry(_ familyId: String, entryId: String) async throws {
         try await command(HealthGoalsPath.deleteProgressEntry, ["familyId": .string(familyId), "entryId": .string(entryId)])
     }
 
-    public func recordAssessment(_ familyId: String, _ draft: AssessmentDraft) async throws -> BodyAssessment {
+    public func recordAssessment(_ familyId: String, _ draft: AssessmentDraft) async throws -> AssessmentRecorded {
         let assessmentId = UUID().uuidString.lowercased()
         var body: [String: JSONValue] = [
             "familyId": .string(familyId), "memberId": .string(draft.memberId), "assessmentId": .string(assessmentId),
@@ -289,8 +301,9 @@ public actor HTTPGoalsGateway: GoalsGateway {
         let data = try await command(HealthGoalsPath.recordBodyAssessment, body)
         let a = Self.accepted(data, as: RecordAssessmentResult.self)
         guard let r = a.result else { throw GoalsError(.network) }
-        return BodyAssessment(assessmentId: a.aggregateId ?? assessmentId, memberId: draft.memberId, protocolId: draft.protocolId, date: draft.date,
-                              entryIds: r.entryIds, estimatedBodyFat: r.estimatedBodyFatPercent)
+        let assessment = BodyAssessment(assessmentId: a.aggregateId ?? assessmentId, memberId: draft.memberId, protocolId: draft.protocolId,
+                                        date: draft.date, entryIds: r.entryIds, estimatedBodyFat: r.estimatedBodyFatPercent)
+        return AssessmentRecorded(assessment, reachedGoalIds: r.reachedGoalIds ?? [])
     }
 
     public func deleteAssessment(_ familyId: String, assessmentId: String) async throws {

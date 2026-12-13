@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 12ca6cbad52233af
-atualizado: 2026-12-12
+base: 807e154a5645e2d8
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-ALIMENTO-001 · web-app — Buscar alimento por nome
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | AdicionarAlimento, Alimentos |
 | Componentes do design system em `3-aprovado` | ✅ | 22 componentes |
@@ -90,7 +90,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AdicionarAlimento | `mfp-action-dock` | — | `ActionDock` | ✓ |
 | AdicionarAlimento | `mfp-avatar` | `sm` | `Avatar` | ✓ |
 | AdicionarAlimento | `mfp-button` | `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
-| AdicionarAlimento | `mfp-chip` | — | `Chip` | falta |
+| AdicionarAlimento | `mfp-chip` | — | `Chip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `Dialog` | ✓ |
 | AdicionarAlimento | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | AdicionarAlimento | `mfp-energy-summary-compact` | — | `EnergySummaryCompact` | falta |
@@ -115,7 +115,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-banner` | `info` | `Banner` | ✓ |
 | Alimentos | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
 | Alimentos | `mfp-checkbox` | — | `Checkbox` | ✓ |
-| Alimentos | `mfp-chip` | — | `Chip` | falta |
+| Alimentos | `mfp-chip` | — | `Chip` | ✓ |
 | Alimentos | `mfp-dialog` | — | `Dialog` | ✓ |
 | Alimentos | `mfp-empty-state` | — | `EmptyState` | ✓ |
 | Alimentos | `mfp-fab` | `floating` | `Fab` | falta |
@@ -187,6 +187,16 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Alimentos: `.sx-row`: gap 12px
 - Alimentos: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `adicionar-alimento-busca` | AdicionarAlimento `busca` | compact, medium, expanded, large | — |
+| `adicionar-alimento-resultados` | AdicionarAlimento `resultados` | compact, medium, expanded, large | — |
+| `adicionar-alimento-sem-resultado` | AdicionarAlimento `semResultado` | compact, medium, expanded, large | — |
+| `alimentos-lista` | Alimentos `lista` | compact, medium, expanded, large | — |
+| `alimentos-vazio-familia` | Alimentos `vazioFamilia` | compact, medium, expanded, large | — |
+
 **Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
@@ -234,13 +244,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-ALI-ALIMENTO-001` | `9922dc281abb55a1` |
 | Cenário | `Busca curta demais` | `651d5ab7c64f10f7` |
 | Cenário | `Busca encontra itens do catálogo base e da família` | `e5df137646406fdc` |
-| Cenário | `Busca sem resultado` | `b3ddce2fd61ce76f` |
+| Cenário | `Busca sem resultado` | `60afebe51f0e1275` |
 | RN | `RN-ALI-ALIMENTO-001` | `7eb8e5bff4fed9cd` |
 | RN | `RN-ALI-ALIMENTO-007` | `98c21af4c7189b33` |
 | RN | `RN-ALI-ALIMENTO-012` | `e28eee5fdee080a2` |
-| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `54c91a0ecf6b204e` |
-| Tela | `alimentacao/AdicionarAlimento` | `67ff5eca4a0603cb` |
-| Tela | `alimentacao/Alimentos` | `a6cfd8656839caf5` |
+| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `b917e689ea94e139` |
+| Tela | `alimentacao/AdicionarAlimento` | `c690642d80f89581` |
+| Tela | `alimentacao/Alimentos` | `f586c877ac73d879` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -255,11 +265,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
 | Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -277,3 +287,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Cenário `Busca sem resultado` (b3ddce2f→60afebe5); Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (54c91a0e→b917e689); Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d); Tela `alimentacao/Alimentos` (a6cfd865→f586c877) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

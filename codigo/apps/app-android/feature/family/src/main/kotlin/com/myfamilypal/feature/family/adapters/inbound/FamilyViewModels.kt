@@ -178,8 +178,17 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
         _actionError.value = null
     }
 
-    /** Roda um command; sucesso → [onSuccess] e recarga dupla; falha → [actionError] (e o resultado volta). */
-    protected fun <T> act(block: suspend () -> MfpResult<T>, onFailure: (MfpError) -> Boolean = { false }, onSuccess: (T) -> Unit = {}) {
+    /**
+     * Roda um command; sucesso → [onSuccess] e recarga dupla; falha → [actionError] (e o resultado volta).
+     * [optimistic]: the screen already shows what the command guarantees, so only the late reload runs (an immediate
+     * one could bring back the old projection and undo it).
+     */
+    protected fun <T> act(
+        block: suspend () -> MfpResult<T>,
+        onFailure: (MfpError) -> Boolean = { false },
+        optimistic: Boolean = false,
+        onSuccess: (T) -> Unit = {},
+    ) {
         if (_busy.value || !requireOnline()) return
         viewModelScope.launch {
             _busy.value = true
@@ -189,9 +198,14 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
             when (result) {
                 is MfpResult.Success -> {
                     onSuccess(result.value)
-                    refresh()
-                    delay(REFRESH_AGAIN_MS)
-                    refresh()
+                    if (optimistic) {
+                        delay(REFRESH_SETTLED_MS)
+                        refresh()
+                    } else {
+                        refresh()
+                        delay(REFRESH_AGAIN_MS)
+                        refresh()
+                    }
                 }
                 is MfpResult.Failure -> if (!onFailure(result.error)) _actionError.value = result.error
             }
@@ -200,6 +214,8 @@ abstract class FamilyBaseViewModel(protected val useCases: FamilyUseCases, prote
 
     companion object {
         const val REFRESH_AGAIN_MS = 1_000L
+        /** Reload after an optimistic write, once the projection has caught up. */
+        const val REFRESH_SETTLED_MS = 3_000L
     }
 }
 
@@ -306,7 +322,17 @@ class MemberViewModel @Inject constructor(useCases: FamilyUseCases, private val 
 
     fun rename(name: String, onDone: () -> Unit) {
         val c = content ?: return
-        act({ useCases.rename(c.data.viewer.familyId, c.member.memberId, name) }) { onDone() }
+        // RF-IDF-MEMBRO-009: the new name shows at once, even while the projection still holds the old one
+        // (manual test of 2026-12-13, B4).
+        act({ useCases.rename(c.data.viewer.familyId, c.member.memberId, name) }, optimistic = true) {
+            val renamed = FamilyRules.normalizeName(name)
+            (state.value as? Load.Ready)?.value?.let { now ->
+                val member = now.member.copy(displayName = renamed)
+                val members = now.data.members.map { if (it.memberId == member.memberId) it.copy(displayName = renamed) else it }
+                _state.value = Load.Ready(now.copy(data = now.data.copy(members = members), profile = now.profile.copy(member = member)))
+            }
+            onDone()
+        }
     }
 
     /** Renomear a família pelo lápis da TopBar da lista-detalhe (FamiliaAdaptativa · renomear, RF-IDF-FAMILIA-003). */

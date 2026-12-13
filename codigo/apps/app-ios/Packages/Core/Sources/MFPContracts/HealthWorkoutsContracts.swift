@@ -250,6 +250,25 @@ public struct CopyWorkoutAccepted: Codable, Equatable, Sendable {
     }
 }
 
+/// `CommandAccepted` do FinishWorkoutSession: o `x-result` do contrato traz o resumo e, para o app, o próximo treino do
+/// plano (`nextWorkoutId`) e o treino criado com `saveAsNewWorkoutName` (`createdWorkoutId`); os dois podem ser nulos.
+public struct FinishWorkoutSessionAccepted: Codable, Equatable, Sendable {
+    public let commandId: String
+    public let status: String
+    public let result: FinishWorkoutSessionResultDTO?
+    public init(commandId: String, status: String, result: FinishWorkoutSessionResultDTO?) {
+        self.commandId = commandId; self.status = status; self.result = result
+    }
+}
+
+public struct FinishWorkoutSessionResultDTO: Codable, Equatable, Sendable {
+    public let nextWorkoutId: String?
+    public let createdWorkoutId: String?
+    public init(nextWorkoutId: String?, createdWorkoutId: String?) {
+        self.nextWorkoutId = nextWorkoutId; self.createdWorkoutId = createdWorkoutId
+    }
+}
+
 public struct CopyWorkoutResultDTO: Codable, Equatable, Sendable {
     public let workoutIds: [String]
     public let planId: String?

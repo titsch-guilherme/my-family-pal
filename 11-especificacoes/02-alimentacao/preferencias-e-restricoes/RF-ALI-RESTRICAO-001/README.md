@@ -4,14 +4,14 @@ status: gerado
 rf: RF-ALI-RESTRICAO-001
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RESTRICAO-001 — Definir a dieta do membro
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-ALI-RESTRICAO-001](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario/README.md#rf-ali-restricao-001--definir-a-dieta-do-membro) · capacidade `preferencias-e-restricoes` · revisão: aprovado em 2026-12-12-r02 · registro de validação: `06-qualidade/validacoes/02-alimentacao/preferencias-e-restricoes/RF-ALI-RESTRICAO-001.md`
+Requisito: [RF-ALI-RESTRICAO-001](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario/README.md#rf-ali-restricao-001--definir-a-dieta-do-membro) · capacidade `preferencias-e-restricoes` · revisão: aprovado em 2026-12-12-r07 · registro de validação: `06-qualidade/validacoes/02-alimentacao/preferencias-e-restricoes/RF-ALI-RESTRICAO-001.md`
 
 ## Specs por componente
 

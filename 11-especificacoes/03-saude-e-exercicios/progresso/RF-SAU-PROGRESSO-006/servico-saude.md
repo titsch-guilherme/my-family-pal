@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-SAU-PROGRESSO-006-servico-saude
-status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-SAU-PROGRESSO-006
 componente: servico-saude
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [servico-saude]
-base: b22d962161278acf
-atualizado: 2026-12-12
+base: f7bb6e479e5e741f
+atualizado: 2026-12-13
 ---
 
 # RF-SAU-PROGRESSO-006 · servico-saude — Registrar progresso de um dependente e do próprio dependente com conta
@@ -24,12 +24,12 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-09-r02 (2026-12-10) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-09-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`). |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-saude health` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
 
-**Pronta**, depois de tratar os avisos ⚠️ acima.
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -65,7 +65,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | C01 Responsável registra | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-progresso-006.test.ts` |
 | C02 Dependente com conta registra o próprio | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-progresso-006.test.ts` |
 | C03 Dependente não registra de outro | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-progresso-006.test.ts` |
-| C04 Adulto sem relação | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-progresso-006.test.ts` |
+| C04 Quem não é da família | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/command-side/tests/rf-sau-progresso-006.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-SAU-PROGRESSO-006] <título do cenário>`, para `grep -r RF-SAU-PROGRESSO-006 codigo/` achar todos.
 
@@ -81,9 +81,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-SAU-PROGRESSO-006` | `0fd503f6a2a0d38b` |
-| Cenário | `Adulto sem relação` | `e1505750a221e46e` |
 | Cenário | `Dependente com conta registra o próprio` | `7855553fcdab4008` |
 | Cenário | `Dependente não registra de outro` | `a868b5e1566101fb` |
+| Cenário | `Quem não é da família` | `a9ef3b4a9cd2b345` |
 | Cenário | `Responsável registra` | `bfe0864e925ee34f` |
 | RN | `RN-SAU-PROGRESSO-002` | `4ffbdd612eff59aa` |
 | Contrato | `codigo/contratos/health/commands/RecordProgress.v1.json` | `b950d6865f63c9cb` |
@@ -103,3 +103,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/RecordProgress.v1.json` (94b2ca95→30699862) |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/RecordProgress.v1.json` (30699862→b950d686) |
 | 2026-12-12 | status a fazer → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Adulto sem relação` (removido); Cenário `Quem não é da família` (novo) |

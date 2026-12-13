@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-TREINO-001-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-TREINO-001
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/treinos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
 base: 9a39c265055134e8
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-SAU-TREINO-001 · app-ios — Listar os treinos do membro
@@ -242,3 +242,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Tela `saude-e-exercicios/TreinosPlano` (2ef98127→e25d14f9) |
 | 2026-12-12 | base alterada | Tela `saude-e-exercicios/TreinosPlano` (e25d14f9→82701b1a) |
+| 2026-12-13 | status a fazer → implementada |  |

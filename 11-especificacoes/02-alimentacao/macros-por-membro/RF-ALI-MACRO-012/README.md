@@ -4,14 +4,14 @@ status: gerado
 rf: RF-ALI-MACRO-012
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-MACRO-012 — Avisar quando a meta sugerida ficou antiga
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-ALI-MACRO-012](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario/README.md#rf-ali-macro-012--avisar-quando-a-meta-sugerida-ficou-antiga) · capacidade `macros-por-membro` · revisão: aprovado em 2026-12-12-r02 · registro de validação: `06-qualidade/validacoes/02-alimentacao/macros-por-membro/RF-ALI-MACRO-012.md`
+Requisito: [RF-ALI-MACRO-012](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario/README.md#rf-ali-macro-012--avisar-quando-a-meta-sugerida-ficou-antiga) · capacidade `macros-por-membro` · revisão: aprovado em 2026-12-12-r07 · registro de validação: `06-qualidade/validacoes/02-alimentacao/macros-por-membro/RF-ALI-MACRO-012.md`
 
 ## Specs por componente
 

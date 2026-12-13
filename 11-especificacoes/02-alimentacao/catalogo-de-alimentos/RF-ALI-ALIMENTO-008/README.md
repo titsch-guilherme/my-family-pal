@@ -4,14 +4,14 @@ status: gerado
 rf: RF-ALI-ALIMENTO-008
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos]
 afeta: [servico-alimentacao, app-android, app-ios]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-ALIMENTO-008 — Código de barras não encontrado
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-ALI-ALIMENTO-008](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario/README.md#rf-ali-alimento-008--código-de-barras-não-encontrado) · capacidade `catalogo-de-alimentos` · revisão: aprovado em 2026-12-12-r02 · registro de validação: `06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-008.md`
+Requisito: [RF-ALI-ALIMENTO-008](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario/README.md#rf-ali-alimento-008--código-de-barras-não-encontrado) · capacidade `catalogo-de-alimentos` · revisão: aprovado em 2026-12-12-r07 · registro de validação: `06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-008.md`
 
 ## Specs por componente
 

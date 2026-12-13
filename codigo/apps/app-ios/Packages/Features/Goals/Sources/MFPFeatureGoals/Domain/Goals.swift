@@ -339,14 +339,33 @@ public struct EntryDraft: Equatable, Sendable {
     }
 }
 
-/// Resultado de um registro (x-result de CMD-RecordProgress).
+/// Resultado de um registro (x-result de CMD-RecordProgress): `reachedGoalIds`, os objetivos cujo alvo o novo valor
+/// atingiu (RN-SAU-OBJETIVO-005).
 public struct RecordResult: Equatable, Sendable {
     public let entryId: String
     public let goalIds: [String]
     public let suggestCreateGoal: Bool
-    public init(entryId: String, goalIds: [String], suggestCreateGoal: Bool) {
-        self.entryId = entryId; self.goalIds = goalIds; self.suggestCreateGoal = suggestCreateGoal
+    public let reachedGoalIds: [String]
+    public init(entryId: String, goalIds: [String], suggestCreateGoal: Bool, reachedGoalIds: [String] = []) {
+        self.entryId = entryId; self.goalIds = goalIds; self.suggestCreateGoal = suggestCreateGoal; self.reachedGoalIds = reachedGoalIds
     }
+}
+
+/// Resultado de uma mudança no objetivo (x-result de CMD-UpdateGoal): o estado e se o valor atual atinge o alvo
+/// (o app oferece concluir, RN-SAU-OBJETIVO-005).
+public struct GoalUpdateResult: Equatable, Sendable {
+    public let status: GoalStatus
+    public let targetReached: Bool
+    public init(status: GoalStatus, targetReached: Bool) { self.status = status; self.targetReached = targetReached }
+}
+
+/// Avaliação gravada (x-result de CMD-RecordBodyAssessment) com os objetivos cujo alvo ela atingiu.
+@dynamicMemberLookup
+public struct AssessmentRecorded: Equatable, Sendable {
+    public let assessment: BodyAssessment
+    public let reachedGoalIds: [String]
+    public init(_ assessment: BodyAssessment, reachedGoalIds: [String] = []) { self.assessment = assessment; self.reachedGoalIds = reachedGoalIds }
+    public subscript<V>(dynamicMember path: KeyPath<BodyAssessment, V>) -> V { assessment[keyPath: path] }
 }
 
 /// RN-SAU-PROGRESSO-001 a -008.

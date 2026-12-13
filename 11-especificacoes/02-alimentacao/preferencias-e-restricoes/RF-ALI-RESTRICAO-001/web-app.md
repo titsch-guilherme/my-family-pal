@@ -7,8 +7,8 @@ rf: RF-ALI-RESTRICAO-001
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: da6e725edb7442d8
-atualizado: 2026-12-12
+base: 20471a13f01b5068
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RESTRICAO-001 · web-app — Definir a dieta do membro
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Restricoes |
 | Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
@@ -82,7 +82,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Restricoes | `mfp-banner` | `info` | `Banner` | ✓ |
 | Restricoes | `mfp-button` | `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
 | Restricoes | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
-| Restricoes | `mfp-chip` | — | `Chip` | falta |
+| Restricoes | `mfp-chip` | — | `Chip` | ✓ |
 | Restricoes | `mfp-fab` | `floating` | `Fab` | falta |
 | Restricoes | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | Restricoes | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
@@ -120,6 +120,14 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Restricoes: `.sx-qty`: gap 12px
 - Restricoes: `.sx-row`: gap 12px
 - Restricoes: `.sx-fab-space`: height 72px
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `restricoes-ver` | Restricoes `ver` | compact, medium, expanded, large | — |
+| `restricoes-dieta` | Restricoes `dieta` | compact, medium, expanded, large | — |
+| `restricoes-salvo` | Restricoes `salvo` | compact, medium, expanded, large | — |
 
 **Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
@@ -167,7 +175,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-ALI-RESTRICAO-001` | `4b5edcf8c7d0f7af` |
 | Cenário | `Escolher uma dieta` | `f5fe1ff700474f38` |
-| Cenário | `Sem dieta` | `06bc5d763bfa9b0b` |
+| Cenário | `Sem dieta` | `3cedef10717ccc27` |
 | Cenário | `Uma dieta por vez` | `0674fa499340c9ea` |
 | RN | `RN-ALI-RESTRICAO-001` | `fe03be968454af33` |
 | RN | `RN-ALI-RESTRICAO-002` | `56907ebd36cc55fd` |
@@ -175,7 +183,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/commands/SetDietaryRestrictions.v1.json` | `f75b9fceb963dc73` |
 | Contrato | `codigo/contratos/nutrition/events/DietaryRestrictionsSet.v1.json` | `cfb19f52fd0ef4f3` |
 | Contrato | `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` | `7f323bbd548ddbb0` |
-| Tela | `alimentacao/Restricoes` | `b0b100c09eef6c26` |
+| Tela | `alimentacao/Restricoes` | `311a96b6e98dc832` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -184,7 +192,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -202,3 +210,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Cenário `Sem dieta` (06bc5d76→3cedef10); Tela `alimentacao/Restricoes` (b0b100c0→311a96b6) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |

@@ -192,7 +192,7 @@ struct MemberView: View {
         let accountFact = linkState == .linked ? T.dependentLinked : linkState == .none ? T.dependentNoAccount : T.dependentLinkPending
         header(c, name: c.own ? T.commonYou(name) : name, meta: guardian ? T.dependentMeta : T.dependentMetaOther,
                badge: MfpBadge(T.badgeDependent, tone: .info), facts: pane ? [(T.dependentAccountTitleShort, accountFact)] : [])
-        if !c.actions.isEmpty {
+        if guardian {
             MfpCard {
                 VStack(alignment: .leading, spacing: 0) {
                     // mfp-card__title--display e mfp-card__body (6 pt abaixo); lista dividida e compacta 12 pt abaixo.
@@ -220,6 +220,14 @@ struct MemberView: View {
                     confirm = Confirm(title: T.dependentRemoveTitle(name), confirm: T.dependentRemoveConfirm,
                                       items: [T.dependentRemoveItem1(name), T.dependentRemoveItem2, T.dependentRemoveItem3], destructive: true,
                                       action: run({ await model.remove() }, thenBack: true))
+                }
+            }
+        } else if c.actions.contains(.signOut) {
+            // Dependente com conta vinculada sai da conta pelo próprio perfil (RF-IDF-AUTH-008). Sem "Excluir conta"
+            // (RN-IDF-AUTH-010) nem "Sair da família" (RN-IDF-MEMBRO-007): só o responsável desvincula ou remove.
+            actions {
+                MfpButton(T.commonSignOut, variant: .text) {
+                    confirm = Confirm(title: T.adultSignOutTitle, confirm: T.commonSignOut, body: T.adultSignOutBody, action: { await model.signOut() })
                 }
             }
         }

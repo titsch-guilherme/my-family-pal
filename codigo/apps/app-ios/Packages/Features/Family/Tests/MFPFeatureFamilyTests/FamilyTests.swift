@@ -201,6 +201,18 @@ struct World {
         #expect(await w.gateway.member("m-marina")?.displayName == "Mari")
     }
 
+    @Test("[RF-IDF-MEMBRO-009] C01 o nome novo aparece na hora, no perfil e na lista, sem esperar a projeção")
+    func renameShowsAtOnce() async {
+        // Manual test of 2026-12-13 (B4): the screen kept the old name until the read model caught up.
+        // The command is accepted but the projection has not caught up: every read still returns the old name.
+        let w = World("u-marina")
+        let model = MemberModel(memberId: "m-marina", useCases: FamilyUseCases(gateway: LaggingRenameGateway(base: w.gateway)), flash: w.flash, session: w.session)
+        await model.refresh()
+        #expect(await model.rename("  Mari  "))
+        #expect(model.state.value?.member.displayName == "Mari")
+        #expect(model.state.value?.data.members.first { $0.memberId == "m-marina" }?.displayName == "Mari")
+    }
+
     @Test("[RF-IDF-MEMBRO-010] C01 membro sem papel de administrador não muda outros adultos")
     func memberCannotChangeRoles() async {
         let w = World("u-marina")
@@ -422,4 +434,32 @@ struct World {
         guard case .linkInFamily = model.state else { Issue.record("esperava conta já em família, veio \(model.state)"); return }
         #expect(await w.gateway.member("m-lia")?.userId == nil)
     }
+}
+
+/// Accepts CMD-UpdateMemberProfile without changing the read model, like a projection that has not caught up yet.
+private struct LaggingRenameGateway: FamilyGateway {
+    let base: FakeFamilyGateway
+    func getMyContext() async throws -> MyContext? { try await base.getMyContext() }
+    func getFamily(_ familyId: String) async throws -> FamilySummary { try await base.getFamily(familyId) }
+    func listMembers(_ familyId: String) async throws -> [MemberItem] { try await base.listMembers(familyId) }
+    func getMemberProfile(_ familyId: String, memberId: String) async throws -> MemberProfile { try await base.getMemberProfile(familyId, memberId: memberId) }
+    func listPendingInvites(_ familyId: String) async throws -> [PendingInvite] { try await base.listPendingInvites(familyId) }
+    func getInvitePreview(_ token: String) async throws -> InvitePreview { try await base.getInvitePreview(token) }
+    func getInviteShareLink(_ familyId: String, inviteId: String) async throws -> URL { try await base.getInviteShareLink(familyId, inviteId: inviteId) }
+    func createFamily(name: String) async throws -> String { try await base.createFamily(name: name) }
+    func renameFamily(_ familyId: String, name: String) async throws { try await base.renameFamily(familyId, name: name) }
+    func changeMemberRole(_ familyId: String, memberId: String, role: MemberRole) async throws { try await base.changeMemberRole(familyId, memberId: memberId, role: role) }
+    func removeMember(_ familyId: String, memberId: String) async throws { try await base.removeMember(familyId, memberId: memberId) }
+    func leaveFamily(_ familyId: String) async throws { try await base.leaveFamily(familyId) }
+    func addDependent(_ familyId: String, displayName: String) async throws -> String { try await base.addDependent(familyId, displayName: displayName) }
+    func updateMemberProfile(_ familyId: String, memberId: String, displayName: String) async throws {}
+    func unlinkAccount(_ familyId: String, memberId: String) async throws { try await base.unlinkAccount(familyId, memberId: memberId) }
+    func convertDependentToAdult(_ familyId: String, memberId: String) async throws { try await base.convertDependentToAdult(familyId, memberId: memberId) }
+    func createInvite(_ familyId: String, invitedName: String) async throws -> InviteLink { try await base.createInvite(familyId, invitedName: invitedName) }
+    func renewInvite(_ familyId: String, memberId: String) async throws -> InviteLink { try await base.renewInvite(familyId, memberId: memberId) }
+    func createAccountLinkInvite(_ familyId: String, memberId: String) async throws -> InviteLink { try await base.createAccountLinkInvite(familyId, memberId: memberId) }
+    func revokeInvite(_ familyId: String, inviteId: String) async throws { try await base.revokeInvite(familyId, inviteId: inviteId) }
+    func acceptInvite(token: String) async throws { try await base.acceptInvite(token: token) }
+    func registerUserAccount(termsVersion: String) async throws { try await base.registerUserAccount(termsVersion: termsVersion) }
+    func deleteUserAccount() async throws { try await base.deleteUserAccount() }
 }

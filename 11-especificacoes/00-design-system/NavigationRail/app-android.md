@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [05-design/design-system/componentes/3-aprovado/NavigationRail]
 afeta: [app-android]
 base: dc204dae12bbb6f0
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # NavigationRail · app-android
@@ -72,4 +72,4 @@ Falta: FAB no cabeçalho do rail e avatar do perfil no rodapé (a API do `Naviga
 |---|---|---|
 | 2026-12-08 | criada | gerada a partir do componente do design system |
 | 2026-12-10 | status a fazer → em implementação |  |
-| 2026-12-12 | base alterada; status em implementação → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192) |
+| 2026-12-13 | base alterada; status em implementação → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192) |

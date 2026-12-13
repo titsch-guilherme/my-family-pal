@@ -7,8 +7,8 @@ rf: RF-ALI-RESTRICAO-003
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 9f367b7578799c86
-atualizado: 2026-12-12
+base: fed97d3b9cc510b9
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RESTRICAO-003 · web-app — Restrições de um dependente
@@ -82,7 +82,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Restricoes | `mfp-banner` | `info` | `Banner` | ✓ |
 | Restricoes | `mfp-button` | `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
 | Restricoes | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
-| Restricoes | `mfp-chip` | — | `Chip` | falta |
+| Restricoes | `mfp-chip` | — | `Chip` | ✓ |
 | Restricoes | `mfp-fab` | `floating` | `Fab` | falta |
 | Restricoes | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
 | Restricoes | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
@@ -120,6 +120,12 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Restricoes: `.sx-qty`: gap 12px
 - Restricoes: `.sx-row`: gap 12px
 - Restricoes: `.sx-fab-space`: height 72px
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `restricoes-dependente` | Restricoes `dependente` | compact, medium, expanded, large | — |
 
 **Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
@@ -168,7 +174,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-RESTRICAO-007` | `4d0ad4cb3200d9d3` |
 | Contrato | `codigo/contratos/nutrition/commands/SetDietaryRestrictions.v1.json` | `f75b9fceb963dc73` |
 | Contrato | `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` | `7f323bbd548ddbb0` |
-| Tela | `alimentacao/Restricoes` | `b0b100c09eef6c26` |
+| Tela | `alimentacao/Restricoes` | `311a96b6e98dc832` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -177,7 +183,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Checkbox` | `ea5728feccf3b51b` |
 | Componente | `Chip` | `e8dd6477845bc4e8` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -195,3 +201,5 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Tela `alimentacao/Restricoes` (b0b100c0→311a96b6) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |

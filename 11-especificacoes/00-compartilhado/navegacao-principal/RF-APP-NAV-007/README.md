@@ -4,14 +4,14 @@ status: gerado
 rf: RF-APP-NAV-007
 deriva_de: [01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-APP-NAV-007 — Seções dentro de um destino, com voltar entre seções
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-APP-NAV-007](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario/README.md#rf-app-nav-007--seções-dentro-de-um-destino-com-voltar-entre-seções) · capacidade `navegacao-principal` · revisão: aprovado em 2026-12-10-r02 · registro de validação: `06-qualidade/validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-007.md`
+Requisito: [RF-APP-NAV-007](../../../../01-requisitos-funcionais/00-compartilhado/capacidades/navegacao-principal/historias-de-usuario/README.md#rf-app-nav-007--seções-dentro-de-um-destino-com-voltar-entre-seções) · capacidade `navegacao-principal` · revisão: aprovado em 2026-12-12-r08 · registro de validação: `06-qualidade/validacoes/00-compartilhado/navegacao-principal/RF-APP-NAV-007.md`
 
 ## Specs por componente
 

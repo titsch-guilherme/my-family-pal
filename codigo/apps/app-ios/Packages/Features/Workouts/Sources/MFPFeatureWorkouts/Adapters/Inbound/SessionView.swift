@@ -62,17 +62,19 @@ public struct SessionView: View {
             }
             ScrollView {
                 if wide {
-                    // `.ex-wrap`: a coluna principal já tem o respiro de 16 pt; a lista do treino encosta na borda.
+                    // `.ex-wrap`: a coluna principal já tem o respiro de 16 pt; a lista do treino fica a 24 pt da borda
+                    // direita (DIV-071, r12), na largura toda da área de conteúdo.
                     HStack(alignment: .top, spacing: MfpSpace.s6) {
                         main(s)
                         // Treino livre ainda vazio: a coluna da lista fica vazia (protótipo `livre`, r11).
                         if s.exercises.isEmpty { Color.clear.frame(width: 360, height: 1) } else { side(s).frame(width: 360) }
                     }
+                    .padding(.trailing, MfpSpace.s6)
                 } else {
                     main(s)
                 }
             }
-            .frame(maxWidth: wide ? 1100 : 720)
+            .frame(maxWidth: wide ? .infinity : 720)
             .frame(maxWidth: .infinity)
             bottom(s, regular: regular)
         }
@@ -164,7 +166,9 @@ public struct SessionView: View {
 
     private func head(_ e: SessionExercise) -> some View {
         HStack(spacing: 14) {
-            LibraryView.art(e.exercise, size: 72, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg)
+            // `.ex-art`: o desenho de 40 com o traço de 2 no viewBox de 24 (3,33 pt).
+            LibraryView.art(e.exercise, size: 72, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg,
+                            lineWidth: 40 / 12)
             VStack(alignment: .leading, spacing: 4) {
                 // Quebra como o navegador ("Remada unilateral com / halter"); o Text evitaria a palavra sozinha.
                 MfpParagraph(e.exercise.name(Fmt.language), .serif, size: 24, style: .title, lineHeight: 1.15)
@@ -254,7 +258,7 @@ public struct SessionView: View {
                         Text(e.exercise.name(Fmt.language)).font(MfpFont.sans(14, .subheadline, on ? .bold : .medium))
                             .foregroundStyle(on ? MfpColor.actionSecondaryFg : MfpColor.textPrimary)
                         Spacer(minLength: MfpSpace.s2)
-                        Text(T.sessionSetsDone(e.doneCount, e.sets.count)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
+                        Text(e.skipped ? T.sessionSideSkipped : T.sessionSetsDone(e.doneCount, e.sets.count)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
                     }
                     .padding(.vertical, 8).padding(.horizontal, 10)
                     .background(on ? MfpColor.actionSecondaryBg : .clear, in: .rect(cornerRadius: MfpRadius.md))
@@ -266,7 +270,8 @@ public struct SessionView: View {
         // `.ex-side`: borda de 1 pt e `--mfp-radius-xl` (20 px no CSS dos protótipos).
         .background(MfpColor.bgSurface, in: .rect(cornerRadius: 20))
         .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(MfpColor.borderDefault, lineWidth: 1))
-        .padding(.top, MfpSpace.s2)
+        // 16 pt acima da lista (margin-top do `.ex-side`, r12), além dos 8 do topo da coluna.
+        .padding(.top, MfpSpace.s2 + MfpSpace.s4)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(T.sessionExercises)
     }
@@ -347,7 +352,8 @@ public struct SessionView: View {
                 HealthActionRow(glyph: HealthGlyph.chart, title: T.sessionViewHistory) { model.sheet = .history }
                 HealthActionRow(glyph: HealthGlyph.check, title: T.sessionFinishNow, meta: T.sessionFinishNowHelp) { model.finish() }
             }
-            .padding(.horizontal, MfpSpace.s4)
+            // Alinhada ao cabeçalho da folha (20 pt), 7,5 abaixo dele como no protótipo (r12).
+            .padding(.horizontal, MfpSpace.s5).padding(.top, 7.5)
         }
     }
 
@@ -443,7 +449,9 @@ public struct SessionView: View {
                 ForEach(Array(list.enumerated()), id: \.element.id) { i, x in
                     Button { pick(x) } label: {
                         MfpListItem(x.name(Fmt.language), meta: LibraryView.meta(x), divided: true) {
-                            LibraryView.art(x, size: 44, icon: 24, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg)
+                            // `.ex-art` de 44 com o desenho de 40 do CSS da tela (r12).
+                            LibraryView.art(x, size: 44, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg,
+                                            lineWidth: 40 / 12)
                         } trailing: {
                             if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
                         }

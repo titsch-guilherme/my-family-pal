@@ -7,7 +7,7 @@ rf: RF-ALI-RECEITA-008
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 7388beae5110d38a
+base: 04ce8bdc1a2fceb1
 atualizado: 2026-12-12
 ---
 
@@ -78,8 +78,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RF | `RF-ALI-RECEITA-008` | `a0436c7b4d211df6` |
 | Cenário | `Ingrediente em colher de sopa` | `a33c6370b5d27266` |
 | Cenário | `Medida que o alimento não tem` | `3999895a13a331c2` |
-| Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `7ec318fb95c7511e` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` | `1d9ea4132ebe42ca` |
+| Contrato | `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` | `14214927ee611ab4` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` | `95ef1fbc9d1dfc1a` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -93,3 +93,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateRecipe.v1.json` (7ec318fb→14214927); Contrato `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` (1d9ea413→95ef1fbc) |

@@ -11,6 +11,7 @@ public struct TrainingView: View {
     let editing: String?
     let onBack: () -> Void
     @State private var snackbar: MfpSnackbarCenter
+    @Environment(\.mfpLeadingNavigationWidth) private var leadingInset
     @State private var editName: String
     @State private var planName: String
     @State private var planWeekly = false
@@ -73,7 +74,11 @@ public struct TrainingView: View {
             // `.proto-snackbar`: 84 pt acima da borda de baixo da tela; no compact a TabBar (fora desta view) já ocupa
             // a maior parte disso, no medium/expanded o respiro fica aqui (acima da barra de ação).
             // `.tp-snack--dock`: acima da barra de ação (164 pt da borda no celular, contando a TabBar; 104 pt nos demais).
-            .overlay { Color.clear.mfpSnackbar(snackbar).padding(.bottom, sizeClass == .regular ? 92 : 88) }
+            // Centrada na janela, não na área de conteúdo: o protótipo a põe no meio da tela (rail e gaveta incluídos).
+            .overlay {
+                Color.clear.mfpSnackbar(snackbar).padding(.bottom, sizeClass == .regular ? 92 : 88)
+                    .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0)
+            }
         }
         .task { if model.state == .loading { await model.refresh() } }
         .onChange(of: model.flow.flash) { _, flash in show(flash) }
@@ -355,12 +360,14 @@ public struct TrainingView: View {
             ForEach(d.days) { day in
                 let on = day.workout != nil
                 VStack(spacing: 2) {
-                    Text(day.weekday.map(Fmt.weekdayShort) ?? "").font(MfpFont.sans(12, .caption))
+                    Text(day.weekday.map(Fmt.weekdayShort) ?? "").font(MfpFont.sans(12, .caption)).mfpLineHeight(1.2, size: 12)
                     Text(day.workout.map { String($0.name.prefix(1)) } ?? "–").font(MfpFont.serif(18, .title3))
+                        .mfpLineHeight(1.1, size: 18, serif: true)
                 }
                 .foregroundStyle(on ? MfpColor.moduleSaudeFg : MfpColor.textSecondary)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
+                // 8 de padding + 1 da borda tracejada: a linha da grade tem a altura do item com borda (54,2).
+                .padding(.vertical, 8 + 1)
                 .background(on ? MfpColor.moduleSaudeBg : .clear, in: .rect(cornerRadius: MfpRadius.md))
                 .overlay {
                     if !on { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderDefault, style: StrokeStyle(lineWidth: 1, dash: [3, 3])) }
@@ -413,7 +420,8 @@ public struct TrainingView: View {
                     }
                 }
             }
-            .padding(.vertical, 12).padding(.leading, 6).padding(.trailing, 12)
+            // A borda de 1,5 do protótipo fica fora do padding (box-sizing content); o strokeBorder desenha por dentro.
+            .padding(.vertical, 12 + 1.5).padding(.leading, 6 + 1.5).padding(.trailing, 12 + 1.5)
             .background(day.isRest ? Color.clear : MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay {
                 RoundedRectangle(cornerRadius: MfpRadius.lg)
@@ -441,7 +449,7 @@ public struct TrainingView: View {
                 HStack(alignment: .top, spacing: MfpSpace.s3) {
                     dayNumber(day)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(w.name).font(MfpFont.serif(22, .title2)).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.2, size: 22, serif: true)
+                        MfpParagraph(w.name, .serif, size: 22, style: .title2, lineHeight: 1.2)
                         Text(T.workoutsDayDetailMeta(Fmt.duration(minutes: w.estimatedMinutes), Fmt.exercises(w.exerciseCount),
                                                      Fmt.clock(WorkoutRules.defaultRestSeconds)))
                             .font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
@@ -499,12 +507,16 @@ public struct TrainingView: View {
         let breakdown = rests.dropFirst().reduce(rests.first ?? "") { T.healthPlus($0, $1) }
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
-                MfpStrokeIcon(HealthGlyph.link, size: 14)
+                // No protótipo o <svg> sem tamanho encolhe para 6 pt ao lado do rótulo; o rótulo fica com o resto da
+                // linha e quebra em três ("SUPERSET · / DESCANSO NO FIM: / 3:00 (1:30 + 1:30)").
+                MfpStrokeIcon(HealthGlyph.link, size: 6, lineWidth: 0.5)
                 Text(T.workoutsSupersetRest(Fmt.clock(WorkoutRules.supersetRest(group)), breakdown).uppercased())
-                    .font(MfpFont.sans(12, .caption, .bold)).tracking(0.5)
+                    .font(MfpFont.sans(12, .caption, .bold)).tracking(0.48)
                 Spacer(minLength: 0)
                 Button(T.workoutsUndoSuperset) { Task { await model.ungroup(id) } }
                     .buttonStyle(.mfp(.text, size: .small, fullWidth: false))
+                    // O botão não quebra: quem quebra é o rótulo do superset, como no protótipo (coluna estreita).
+                    .fixedSize()
             }
             .foregroundStyle(MfpColor.moduleSaudeFg)
             .padding(.top, 4)
@@ -567,9 +579,9 @@ public struct TrainingView: View {
         MfpContainedSheet(w.name, closeLabel: T.commonClose, onDismiss: { model.sheet = nil }) {
             VStack(spacing: MfpSpace.s2) {
                 // O protótipo (r09) desenha estas três linhas sem ícone.
-                HealthActionRow(glyph: nil, title: T.workoutsEditWorkout) { model.sheet = nil; model.flow.push(.editWorkout(w.id)) }
-                HealthActionRow(glyph: nil, title: T.workoutsCopyTo) { model.sheet = .copyWorkout }
-                HealthActionRow(glyph: nil, title: T.workoutsDeleteWorkout, danger: true) { model.sheet = .deleteWorkout }
+                HealthActionRow(glyph: HealthGlyph.edit, title: T.workoutsEditWorkout) { model.sheet = nil; model.flow.push(.editWorkout(w.id)) }
+                HealthActionRow(glyph: HealthGlyph.copy, title: T.workoutsCopyTo) { model.sheet = .copyWorkout }
+                HealthActionRow(glyph: HealthGlyph.trash, title: T.workoutsDeleteWorkout, danger: true) { model.sheet = .deleteWorkout }
             }
             .padding(.horizontal, MfpSpace.s5).padding(.top, 6)  // .tp-sheet-list alinhada ao cabeçalho, gap 16 da folha
         }
@@ -599,7 +611,7 @@ public struct TrainingView: View {
                     .buttonStyle(.plain)
                 }
             }
-            .padding(.horizontal, MfpSpace.s5)  // alinhado ao cabeçalho da folha (20 pt)
+            .padding(.horizontal, MfpSpace.s5).padding(.top, 6)  // .tp-sheet-list: alinhada ao cabeçalho, como as outras folhas
         }
     }
 
@@ -676,30 +688,14 @@ public struct TrainingView: View {
         ], onDismiss: { model.sheet = nil }) {
             VStack(alignment: .leading, spacing: MfpSpace.s3) {
                 MfpDialogBody(T.workoutsCopyBody)
-                ForEach(targets) { m in
-                    let on = (copyTarget ?? targets.first?.id) == m.id
-                    Button { copyTarget = m.id } label: {
-                        // Cartão de escolha do protótipo: avatar, nome e o efeito da cópia, o rádio à direita.
-                        HStack(spacing: MfpSpace.s3) {
-                            MfpAvatar(m.name, tone: m.avatarTone, size: .medium)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(m.name).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)
-                                Text(T.healthJoinDot(m.isDependent ? T.workoutsCopyRoleDependent : T.workoutsCopyRoleAdult,
-                                                     m.isDependent ? T.workoutsCopyBlankWeights : T.workoutsCopyReplacesPlan))
-                                    .font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-                                    .mfpLineHeight(1.4, size: 14)
-                            }
-                            Spacer(minLength: 0)
-                            Circle().strokeBorder(on ? MfpColor.actionPrimaryBg : MfpColor.borderControl, lineWidth: on ? 5 : 1.5)
-                                .frame(width: 18, height: 18)
-                        }
-                        .padding(.vertical, MfpSpace.s3).padding(.horizontal, 14)
-                        .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
-                        .overlay(RoundedRectangle(cornerRadius: MfpRadius.lg).strokeBorder(MfpColor.borderDefault))
-                        .contentShape(.rect)
+                // Destinos como cartões de escolha do Checkbox com semântica de rádio, como Objetivos `criarTipo` (DIV-066).
+                VStack(spacing: 10) {
+                    ForEach(targets) { m in
+                        MfpCheckbox(m.name, isOn: Binding(get: { (copyTarget ?? targets.first?.id) == m.id }, set: { if $0 { copyTarget = m.id } }),
+                                    description: T.healthJoinDot(m.isDependent ? T.workoutsCopyRoleDependent : T.workoutsCopyRoleAdult,
+                                                                 m.isDependent ? T.workoutsCopyBlankWeights : T.workoutsCopyReplacesPlan),
+                                    card: true)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
         }
@@ -775,7 +771,7 @@ struct SetsSheet: View {
                 }
                 .font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(MfpColor.textSecondary)
                 // O cabeçalho da folha do protótipo deixa mais respiro abaixo do título que o MfpContainedSheet.
-                .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 6)
+                .padding(.horizontal, 16).padding(.top, 14.5).padding(.bottom, 10)
                 ForEach(loads.indices, id: \.self) { i in
                     HStack(spacing: MfpSpace.s3) {
                         Text("\(i + 1)").font(MfpFont.sans(15, .subheadline, .bold)).foregroundStyle(MfpColor.textPrimary).frame(width: 40, alignment: .leading)
@@ -786,10 +782,8 @@ struct SetsSheet: View {
                             .frame(width: 44)
                             .accessibilityLabel(T.workoutsRemoveSet(i + 1))
                     }
-                    .padding(.horizontal, 14).frame(minHeight: 56)
-                    // Retângulo explícito: o fundo só com a cor herdava o canto arredondado da folha.
-                    .background(i == 0 ? MfpColor.actionSecondaryBg : .clear, in: Rectangle())
-                    .overlay(alignment: .leading) { if i == 0 { Rectangle().fill(MfpColor.actionPrimaryBg).frame(width: 4) } }
+                    // Sem série "atual": isso é estado da execução, não do alvo (DIV-075).
+                    .padding(.horizontal, 16).frame(minHeight: 56)
                     .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
                 }
                 Button {
@@ -798,7 +792,7 @@ struct SetsSheet: View {
                     HStack(spacing: MfpSpace.s2) { MfpStrokeIcon(HealthGlyph.plus, size: 20); Text(T.healthAddSet) }
                         .font(MfpFont.sans(15, .subheadline, .semibold)).foregroundStyle(MfpColor.actionPrimaryBg)
                         .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-                        .padding(.horizontal, 14)
+                        .padding(.horizontal, 16)
                         .overlay(alignment: .top) { Rectangle().fill(MfpColor.borderDefault).frame(height: 1) }
                         .contentShape(.rect)
                 }

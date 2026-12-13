@@ -7,7 +7,7 @@ rf: RF-ALI-RECEITA-004
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: b0f1b234d668a9bf
+base: 9540e79210875d0e
 atualizado: 2026-12-12
 ---
 
@@ -87,7 +87,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-RECEITA-001` | `8cb1187259ac99f1` |
 | RN | `RN-ALI-RECEITA-005` | `85c05d7c9268bee6` |
 | RN | `RN-ALI-RECEITA-006` | `c1e45dd9f577e6ab` |
-| Contrato | `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` | `1d9ea4132ebe42ca` |
+| Contrato | `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` | `95ef1fbc9d1dfc1a` |
 | Contrato | `codigo/contratos/nutrition/events/RecipeUpdated.v1.json` | `a3664b4cb3945fda` |
 <!-- gerado:fim -->
 
@@ -102,3 +102,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/commands/UpdateRecipe.v1.json` (1d9ea413→95ef1fbc) |

@@ -11,7 +11,7 @@ import Testing
     }
 
     @Test("[RF-SAU-TREINO-015] C02 Duração estimada")
-    func estimate() {
+    func treino015Estimate() {
         // 3 × 10 com 90 s: 3 × (30 + 90) + 60 = 420 s = 7 min.
         let a = WorkoutItem(id: "a", exercise: ex("leg-extension"), sets: Array(repeating: SetTarget(reps: 10), count: 3))
         #expect(WorkoutRules.estimatedMinutes([a]) == 7)
