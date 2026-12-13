@@ -1,6 +1,7 @@
 package com.myfamilypal.core.networking
 
 import com.myfamilypal.core.auth.SessionProvider
+import com.myfamilypal.core.common.TraceObserver
 import com.myfamilypal.core.config.AppConfig
 import com.myfamilypal.core.contracts.PROBLEM_JSON
 import com.myfamilypal.core.contracts.ProblemDetails
@@ -32,6 +33,7 @@ object MfpHttpClient {
         config: AppConfig,
         session: SessionProvider,
         engine: HttpClientEngine = OkHttp.create(),
+        traceObserver: TraceObserver = TraceObserver.None,
     ): HttpClient = HttpClient(engine) {
         expectSuccess = true
 
@@ -40,7 +42,10 @@ object MfpHttpClient {
             connectTimeoutMillis = 10_000
             requestTimeoutMillis = 30_000
         }
-        install(MfpHeadersPlugin) { this.session = session }
+        install(MfpHeadersPlugin) {
+            this.session = session
+            this.traceObserver = traceObserver
+        }
 
         defaultRequest {
             url(config.baseUrl)

@@ -41,3 +41,46 @@ export function combineTelemetry(...sinks: readonly Telemetry[]): Telemetry {
     measure: (name, value, attributes) => each((t) => t.measure(name, value, attributes)),
   };
 }
+
+/**
+ * Telemetry whose destination is still loading (e.g. the RUM SDK, imported on demand to keep it out of the initial
+ * bundle). Keeps up to `limit` calls and replays them when the destination is ready; if loading fails, it silently
+ * drops everything (telemetry never breaks the app).
+ */
+export function createDeferredTelemetry(target: Promise<Telemetry>, limit = 100): Telemetry {
+  let ready: Telemetry | undefined;
+  let queue: Array<(t: Telemetry) => void> | undefined = [];
+  target.then(
+    (t) => {
+      ready = t;
+      const pending = queue ?? [];
+      queue = undefined;
+      for (const call of pending) {
+        try {
+          call(t);
+        } catch {
+          // idem
+        }
+      }
+    },
+    () => {
+      ready = noopTelemetry;
+      queue = undefined;
+    },
+  );
+  const each = (call: (t: Telemetry) => void) => {
+    if (ready) {
+      try {
+        call(ready);
+      } catch {
+        // idem
+      }
+    } else if (queue && queue.length < limit) queue.push(call);
+  };
+  return {
+    event: (name, attributes) => each((t) => t.event(name, attributes)),
+    error: (error, attributes) => each((t) => t.error(error, attributes)),
+    pageView: (route, attributes) => each((t) => t.pageView(route, attributes)),
+    measure: (name, value, attributes) => each((t) => t.measure(name, value, attributes)),
+  };
+}

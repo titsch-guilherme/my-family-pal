@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { App, AspectPriority, Aspects, Tags } from 'aws-cdk-lib';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
+import { ObservabilityGuard } from '../aspects/observability-guard.ts';
 import { RequiredTags } from '../aspects/required-tags.ts';
 import { validate, type EnvConfig } from '../envs/_schema.ts';
 import { ApiStack } from '../lib/api-stack.ts';
@@ -12,6 +13,8 @@ import { DnsStack } from '../lib/dns-stack.ts';
 import { EdgeStack } from '../lib/edge-stack.ts';
 import { IdentityStack } from '../lib/identity-stack.ts';
 import { MessagingStack } from '../lib/messaging-stack.ts';
+import { MonitoringStack } from '../lib/monitoring-stack.ts';
+import { ObservabilityStack, rumMonitorParameter, type RumApp } from '../lib/observability-stack.ts';
 import { PreviewStack } from '../lib/preview-stack.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
@@ -40,7 +43,7 @@ const version = app.node.tryGetContext('version') ?? process.env.MFP_VERSION ?? 
 
 const env = { account: config.account, region: config.region };
 const name = (layer: string) => `mfp-${config.name}-${layer}`;
-type Layer = 'edge' | 'data' | 'messaging' | 'identity' | 'api' | 'service';
+type Layer = 'edge' | 'data' | 'messaging' | 'identity' | 'api' | 'service' | 'observability';
 type Classification = 'public' | 'internal' | 'personal' | 'sensitive-health';
 const stack = <T extends object>(suffix: string, layer: Layer, component: string, classification: Classification, make: (id: string) => T): T => {
   const created = make(name(suffix));
@@ -56,6 +59,7 @@ const stack = <T extends object>(suffix: string, layer: Layer, component: string
 const dns = config.name === 'prod' ? undefined : stack('dns', 'edge', 'platform', 'public', (id) => new DnsStack(app, id, config, { env }));
 const data = stack('data', 'data', 'platform', 'personal', (id) => new DataStack(app, id, config, { env }));
 const messaging = stack('messaging', 'messaging', 'platform', 'internal', (id) => new MessagingStack(app, id, config, { env }));
+const observability = stack('observability', 'observability', 'platform', 'internal', (id) => new ObservabilityStack(app, id, config, { env }));
 const svcData = stack('svc-identidade-familia-data', 'data', 'servico-identidade-familia', 'personal', (id) =>
   new IdentidadeFamiliaDataStack(app, id, config, data.key, { env }),
 );
@@ -75,6 +79,7 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     api: api.api,
     authorizer: api.authorizer,
     version,
+    alarms: observability.alarms,
   }),
 );
 
@@ -87,9 +92,29 @@ new ssm.StringParameter(identity, 'WebAppClientIdParameter', {
 });
 
 // Files and `config.json` of the web apps, shared by the edge and the preview origin.
+// API alarms and dashboards read the API id from SSM: deployed after the API stack (dependency, no export).
+const monitoring = stack('monitoring', 'observability', 'platform', 'internal', (id) =>
+  new MonitoringStack(app, id, config, { env, alarms: observability.alarms }),
+);
+monitoring.addDependency(api);
+
 const remotes = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'];
-const base = { environment: config.name, apiBaseUrl: '', agentBaseUrl: '', telemetry: { sink: 'console', sampleRate: 0.1 } };
-const runtimeConfig = (auth: { domain: string; clientId: string } = { domain: identity.domainUrl, clientId: identity.clients['web-app'].userPoolClientId }) => {
+const base = { environment: config.name, apiBaseUrl: '', agentBaseUrl: '' };
+// CloudWatch RUM (ADR-0012): the app monitor of each web app; public PutRumEvents (resource policy), no identity pool.
+type RumIds = Readonly<Record<RumApp, string>>;
+const telemetry = (rum: RumIds, app: RumApp) => ({
+  sink: 'rum',
+  sampleRate: config.observability.rumSessionSampleRate,
+  rum: { applicationId: rum[app], region: config.region },
+});
+const stackRumIds: RumIds = {
+  'landing-page': observability.rumMonitors['landing-page'].attrId,
+  'web-app': observability.rumMonitors['web-app'].attrId,
+};
+const runtimeConfig = (
+  auth: { domain: string; clientId: string } = { domain: identity.domainUrl, clientId: identity.clients['web-app'].userPoolClientId },
+  rum: RumIds = stackRumIds,
+) => {
   const cognito = {
     mode: 'cognito',
     domain: auth.domain,
@@ -105,9 +130,10 @@ const runtimeConfig = (auth: { domain: string; clientId: string } = { domain: id
     // fake, each real invite showed as unavailable. The landing has no session, but its config.json must still pass
     // @mfp/web-config, which refuses `auth.mode: "dev"` in prod (the landing would then drop every flag of the file and
     // run on its defaults).
-    landing: { ...base, auth: cognito, remotes: {}, flags: { 'dev.fakeWaitlist': config.name !== 'prod' } },
+    landing: { ...base, telemetry: telemetry(rum, 'landing-page'), auth: cognito, remotes: {}, flags: { 'dev.fakeWaitlist': config.name !== 'prod' } },
     webApp: {
       ...base,
+      telemetry: telemetry(rum, 'web-app'),
       auth: cognito,
       remotes: Object.fromEntries(remotes.map((id) => [id, `/app/remotes/${id}/mf-manifest.json`])),
       flags: {},
@@ -130,6 +156,11 @@ const previewAuth = (scope: import('constructs').Construct) => ({
   clientId: ssm.StringParameter.valueForStringParameter(scope, `/mfp/${config.name}/identity/web-app-client-id`),
 });
 
+const previewRum = (scope: import('constructs').Construct): RumIds => ({
+  'landing-page': ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'landing-page')),
+  'web-app': ssm.StringParameter.valueForStringParameter(scope, rumMonitorParameter(config.name, 'web-app')),
+});
+
 // Stopgap web origin on Amplify Hosting while CloudFront is blocked (account verification): `-c preview=true`, by hand.
 if (flag('preview')) {
   stack('preview', 'edge', 'platform', 'public', (id) =>
@@ -137,7 +168,7 @@ if (flag('preview')) {
       env,
       remotes,
       version,
-      runtimeConfig: (scope) => runtimeConfig(previewAuth(scope)),
+      runtimeConfig: (scope) => runtimeConfig(previewAuth(scope), previewRum(scope)),
       // dev serves its own domain from Amplify while the edge is blocked (approved 2026-12-13).
       domain: config.name === 'dev' ? new URL(config.domain.origin).hostname : undefined,
     }),
@@ -149,3 +180,4 @@ Tags.of(app).add('env', config.name);
 Tags.of(app).add('managed-by', 'cdk');
 Tags.of(app).add('repo', 'myfamilypal');
 Aspects.of(app).add(new RequiredTags(), { priority: AspectPriority.READONLY });
+Aspects.of(app).add(new ObservabilityGuard(), { priority: AspectPriority.READONLY });

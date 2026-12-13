@@ -23,6 +23,20 @@ export {
 } from './idempotency.ts';
 export { formatTraceparent, newSpanId, newTraceId, parseTraceparent, ulid, uuid } from './ids.ts';
 export { REDACT_PATHS, createPseudonymizer } from './logging.ts';
+export { METRIC_DIMENSIONS, createMetrics, noopMetrics, type MetricDimension, type MetricDimensions, type MetricUnit, type Metrics, type MetricsConfig } from './metrics.ts';
+export { traceFromMessage, traceLogFields, xrayTraceId, type TraceContext } from './tracing.ts';
+export {
+  createEventConsumer,
+  createWorker,
+  type EventConsumerOptions,
+  type EventScope,
+  type LambdaContextLike,
+  type SqsBatchResponseLike,
+  type SqsEventLike,
+  type Worker,
+  type WorkerLogger,
+  type WorkerOptions,
+} from './worker.ts';
 export { CLAIM_MEMBERSHIPS, CLAIM_UID, DEV_ACTOR_HEADER, FAMILY_HEADER, buildActor, parseMemberships } from './plugins/auth-context.ts';
 export { PROBLEM_CONTENT_TYPE, buildProblem, sendProblem, type ServiceProblem } from './plugins/error-handler.ts';
 export {
