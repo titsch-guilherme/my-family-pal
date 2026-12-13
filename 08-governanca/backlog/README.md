@@ -184,16 +184,23 @@ Depende de: EP-04, EP-05. Bloqueado por: região/inferência do Bedrock, modelo 
 
 Depende de: EP-02. Bloqueado por: canal de alerta/plantão, Firebase Analytics e consentimento, projetos Firebase.
 
-### EP-11 — Backoffice mínimo
+### EP-11 — Backoffice v1
+
+Reescrito em 2026-12-13 com a nova estratégia do módulo 05 (aguarda a revisão r01).
 
 | Item | Origem |
 |---|---|
-| `web-admin-app` em `admin.my-family-pal.com` com MFA obrigatório, papéis de operador e trilha de auditoria | RNF-ADMIN-*, `01-requisitos-funcionais/05-backoffice` |
-| Gestão de usuários e famílias (busca, bloqueio, revogação de sessões, pedidos de privacidade) | `RF-BKO-USUARIO-001..008` |
-| Monitoramento do assistente (indicadores e auditoria minimizada, sem ler conversas) | `RF-BKO-ASSIST-001..005` |
-| Busca de usuários e famílias com acesso mínimo e auditado | RNF-PRIV-013 |
+| Login dos operadores com passkey e MFA no pool do backoffice, papéis e gestão de operadores | `RF-BKO-ACESSO-001..008`; ADR-0060; RNF-ADMIN-SEG-* |
+| `web-admin-app` em `admin.my-family-pal.com`: visão do usuário e da família | `RF-BKO-VISAO-001..006`; RNF-PRIV-013 |
+| Ações de um clique na família (bloquear, revogar sessões, convites, papéis, pedidos de privacidade) | `RF-BKO-ACAO-001..009` |
+| API de gestão (dados dos membros: cardápio, receitas, metas) com espelho administrativo | `RF-BKO-API-001..009`; ADR-0061; RNF-ADMIN-API-* |
+| Catálogo base e lotes (prévia, aplicação, desfazer) | `RF-BKO-CATBASE-001..008` |
+| Servidor MCP com paridade total | `RF-BKO-MCP-001..008`; ADR-0062; RNF-MCPBKO-*; componente `mcp-backoffice` |
+| Trilha de auditoria | `RF-BKO-AUDIT-001..003` |
 
-Depende de: EP-04, EP-05. Bloqueado por: administradores iniciais, IdP e papéis de operador (PQ-063), restrição de rede (PQ-064), o que o backoffice pode ver (PQ-065), ações de suporte e bloqueio (PQ-133, PQ-134, PQ-136). A gestão do catálogo base (`RF-BKO-CATBASE-*`) entra com a Fase 1.
+Fora da v1: monitoramento do assistente e dashboard de custos (`BL-BKO-01`, `BL-BKO-02`).
+
+Depende de: EP-04, EP-05. Bloqueado por: decisões da rodada r01 do 05 (PQ-300 a PQ-309), restrição de rede (PQ-064) e RF da tela de conta bloqueada no módulo 01 (PQ-309).
 
 ### EP-12 — Privacidade e conformidade (transversal)
 

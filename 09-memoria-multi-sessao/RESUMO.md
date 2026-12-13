@@ -45,6 +45,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 
 ## Propostas aguardando aprovação
 
+- **Backoffice v1 (2026-12-13):** módulo 05 reescrito (51 RFs), ADR-0060 a ADR-0062 e `BKO-P-14` a `BKO-P-23`, na rodada r01 do 05 ([log 42](logs/2026-12-13-42-backoffice-v1.md)).
 - **Aguardando revisão:** ADRs 0031–0034 (iteração 06) e 0035–0036 (ambiente local; workflows e templates de PR), além das 20 escolhas técnicas da ata da iteração 06. ADR-0038 e ADR-0039 foram aprovados na revisão do módulo 03; ADR-0040 (privacidade do treino em segundo plano, it. 24) foi aprovado na r04. Próximo número livre: **ADR-0041**.
 - **Adiados com gatilho:** ADR-0024 (provedor de LLM) e outros itens em `decisoes-adiadas.md`.
 
@@ -108,3 +109,4 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 36 | 2026-12-12 | Pacote de implementação fechado implementado (`DEC-053` a `DEC-056`): `auditar-prototipo.cjs`, `auditoria_dev.py pronto` e `pacote`, `revisao_requisitos.py recarimbar`, regras 20 a 22 do `AGENTS.md`. Revisão do módulo 02: protótipos sem bloqueio, 24 bloqueios no resto do pacote | [log](logs/2026-12-12-36-pacote-de-implementacao-e-revisao-do-02.md) |
 | 37 | 2026-12-13 | Code review retroativo dos 53 PRs mergeados: 10 achados corrigidos num PR (segredo de pseudonimização que faltava e derrubaria o serviço em prod, DLQ do outbox, config da landing em prod, papel de DNS de prod, deploy fora da main, injeção no input `stacks`) e 7 registrados (código em português, logs faltando) | [log](logs/2026-12-13-37-code-review-retroativo.md) |
 | 38 | 2026-12-13 | Pacote de implementação do módulo 02: specs, dados de exemplo no formato do contrato, 9 schemas completados, 7 protótipos corrigidos como mecânica, 322 textos no catálogo, roteiro e configuração da auditoria; `pronto` passa em 6 de 8 seções; `DEC-057` a `DEC-059`; faltam DIV-081 e as regras do 00, 01 e 03 | [log](logs/2026-12-13-38-fechar-o-pacote-do-modulo-02.md) |
+| 42 | 2026-12-13 | Backoffice v1: módulo 05 reescrito (frontend com ações de um clique, API de gestão com lotes, servidor MCP com paridade; 51 RFs em 7 capacidades), ADR-0060 a ADR-0062, componente `mcp-backoffice`, rodada r01 | [log](logs/2026-12-13-42-backoffice-v1.md) | ativo |

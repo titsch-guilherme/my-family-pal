@@ -146,6 +146,9 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 | [ADR-0048](0048-leitor-de-codigo-de-barras.md) | Leitor de código de barras no aparelho, sem enviar imagem, e digitação na web | `aprovado` (2026-12-12, revisão holística) |
 | [ADR-0049](0049-registro-do-diario-sem-conexao.md) | Registro no próprio diário sem conexão (exceção ao ADR-0042) | `rejeitado` (2026-12-12, ALI-P-36: ações online first, offline só leitura) |
 | [ADR-0050](0050-geracao-do-cardapio-por-otimizacao-no-servico.md) | Geração do cardápio por otimização determinística no serviço; o assistente só pede e explica | `aprovado` (2026-12-12, revisão holística) |
+| [ADR-0060](0060-identidade-dos-operadores-sso-passkey-e-mfa.md) | Identidade dos operadores: pool do backoffice com SSO entre frontend, API e MCP, passkey preferida e MFA obrigatório | `proposto` (2026-12-13, backoffice v1) |
+| [ADR-0061](0061-api-de-gestao-contrato-unico-espelho-administrativo-e-lotes.md) | API de gestão: contrato administrativo único, espelho dos comandos do app e lotes assíncronos | `proposto` (2026-12-13, backoffice v1) |
+| [ADR-0062](0062-servidor-mcp-do-backoffice.md) | Servidor MCP do backoffice: componente próprio, recurso OAuth do pool do backoffice e ferramentas geradas do contrato administrativo | `proposto` (2026-12-13, backoffice v1) |
 
 ## Relações importantes entre ADRs
 
@@ -180,6 +183,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0045**).
+1. Pegue o próximo número livre (hoje **ADR-0063**; ADR-0051 a ADR-0059 estão em branches abertas de outras frentes e ADR-0060 a ADR-0062 foram reservados pelo backoffice v1).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

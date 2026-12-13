@@ -1,112 +1,186 @@
 ---
 id: MOD-BKO
-status: rascunho
-deriva_de: [00-visao/proposta-de-valor, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 01-requisitos-funcionais/04-assistente-ia]
-afeta: [web-admin-app, servico-identidade-familia, servico-alimentacao, api-agente]
-atualizado: 2026-12-07
+status: proposto
+deriva_de: [98-prompt/2026-12-13-007-backoffice-v1.md, 00-visao/proposta-de-valor, 00-visao/roadmap, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios]
+afeta: [web-admin-app, mcp-backoffice, servico-identidade-familia, servico-alimentacao, servico-saude]
+atualizado: 2026-12-13
 ---
 
 # 05-backoffice
 
-> **Revisão do módulo adiada pelo responsável em 2026-12-07; revisitar perto da implementação — ver `09-memoria-multi-sessao/decisoes-adiadas.md`.** As decisões das perguntas em aberto (PQ) tomadas em 2026-12-07 foram aplicadas mesmo assim.
+> **Reescrito em 2026-12-13 para a v1, a partir da nova estratégia do responsável** (`98-prompt/2026-12-13-007-backoffice-v1.md`). A versão de 2026-12-07 (rascunho, revisão adiada em `ADI-007`) foi substituída: veja [Diferenças em relação à versão de 2026-12-07](#diferenças-em-relação-à-versão-de-2026-12-07). Os textos antigos continuam no histórico do git.
 
-Funcionalidades do **web-admin-app**, o backoffice em React usado pela equipe do My Family Pal para operar o produto. Disponível em `admin.my-family-pal.com` (e `admin.dev.my-family-pal.com` no ambiente de desenvolvimento). Fase `VIS-FASE-0` em diante: cresce junto com os módulos (roadmap: "o backoffice ganha o que for preciso para operar o módulo").
+Funcionalidades do backoffice do My Family Pal, usado pela equipe do produto (o **operador**) para atender usuários e famílias e manter os dados do sistema. O backoffice tem **três canais** para as mesmas operações:
+
+| Canal | Para quê | Onde |
+|---|---|---|
+| **Frontend** (`web-admin-app`) | Ver com facilidade as informações de um usuário e da família dele e fazer as ações de administração de família com **um clique** | `admin.my-family-pal.com` (dev: `admin.dev.my-family-pal.com`) |
+| **API de gestão** | Integração: gerir dados dos membros (cardápio, receitas, alimentos, metas, treinos) e fazer **alterações em lote** em dados do sistema, como o catálogo base de alimentos | `admin.my-family-pal.com/api/*` |
+| **Servidor MCP** (`mcp-backoffice`) | Fazer **tudo** o que o backoffice faz a partir de um cliente de IA (Claude Code, Claude Desktop e outros clientes MCP) | `admin.my-family-pal.com/mcp` |
+
+Os três canais usam o **mesmo login** (SSO no pool do backoffice no Amazon Cognito, com MFA obrigatório e passkey como forma preferida), os **mesmos papéis** e as **mesmas operações**: o frontend e o MCP chamam a API de gestão, e a auditoria registra o canal de cada ação.
 
 ## Visão do módulo
 
-Dar à equipe do produto as ferramentas mínimas para manter o produto saudável: curar o **catálogo base de alimentos** que todas as famílias usam, apoiar usuários e famílias no **suporte** (inclusive bloquear contas) e **monitorar o assistente** (uso, qualidade e ações auditadas). O backoffice é **independente do app da família**: tem identidade, usuários, papéis e domínio próprios. **Não é para a família** e **não é o administrador de família** (esse é um papel do app, ver `00-visao/glossario`): quem usa o backoffice é o **operador**.
+O operador precisa entender a situação de uma família em segundos e resolver o problema dela sem abrir um terminal. Para isso, o frontend junta numa tela os dados da conta, da família e dos membros, e cada ação de administração comum (bloquear, encerrar sessões, cancelar convite, promover administrador) é um botão. O que é repetitivo ou em volume (corrigir o cardápio de uma família, importar milhares de alimentos) vai pela API, e o que o operador quer pedir em linguagem natural vai pelo MCP, que tem paridade total com o resto do backoffice.
 
-Princípio de privacidade: o operador trabalha com **metadados e agregados**. Dados de saúde (metas, treinos, objetivos, progresso) e conteúdo de dependentes **não são exibidos** no backoffice (`RN-BKO-USUARIO-002`).
+**O backoffice não é o app da família** e o operador não é o administrador da família (papéis diferentes, `00-visao/glossario`). O operador age **como operador**, nunca em nome do usuário: toda leitura de dado pessoal e toda alteração ficam na trilha de auditoria com quem fez, por qual canal e por quê.
+
+## Princípios da v1
+
+| # | Princípio | Onde |
+|---|---|---|
+| P1 | **Uma operação, três canais.** Toda operação do backoffice existe uma vez na API de gestão; o frontend mostra as de visualização e as ações de um clique; o MCP expõe todas. Uma operação sem ferramenta MCP correspondente é defeito | `RF-BKO-MCP-002`, ADR-0062 |
+| P2 | **Login único e forte.** SSO no pool do backoffice, MFA sempre, passkey preferida; o mesmo login vale para o frontend, a API e o MCP | `acesso-de-operadores`, ADR-0060 |
+| P3 | **Motivo e trilha.** Ver dado pessoal ou mudar qualquer coisa exige motivo e gera registro imutável | `trilha-de-auditoria` |
+| P4 | **Dado sensível escondido até ser preciso.** Dados de saúde e de dependentes aparecem só quando o operador os revela, com motivo [sugestão BKO-P-14] | `RF-BKO-VISAO-005` |
+| P5 | **Lote com prévia.** Alteração em lote só é aplicada depois de uma prévia validada, e pode ser desfeita | `gestao-de-catalogo-base`, ADR-0061 |
+| P6 | **Mesmas regras do domínio.** Uma alteração feita pelo backoffice passa pelas mesmas validações e eventos que a feita pelo app; o backoffice nunca escreve direto no banco | ADR-0061 |
 
 ## Escopo
 
-| Entra | Não entra (nesta fase) |
+| Entra na v1 | Não entra na v1 |
 |---|---|
-| Curadoria do catálogo base de alimentos (criar, editar, desativar, importar em lote, revisar sugestões) | Curadoria de receitas pré-cadastradas (decidido em 2026-12-12, ALI-P-11) |
-| Suporte: buscar e ver usuários e famílias (metadados), bloquear e desbloquear, revogar sessões, cancelar convites | Ver ou editar dados de saúde, receitas, cardápios, conteúdo de conversas das famílias; agir em nome do usuário (impersonation) |
-| Auditoria de ações dos operadores; apoio a pedidos de privacidade | Cobrança, planos pagos, faturamento |
-| Monitoramento do assistente: painel de uso, auditoria de ações, recusas, revisão por amostra | Uso do assistente pelos operadores (`IA-P-12`); alteração de prompts e modelos (é do componente `api-agente`) |
-| Gestão dos próprios operadores e papéis (decisão adiada, PQ-063) [sugestão BKO-P-01; decisão adiada pelo responsável, PQ-063] | Painéis de negócio (métricas de produto, funil), observabilidade técnica (exceção proposta: dashboard de custos, `monitoramento-de-custos`) (ver `02-requisitos-nao-funcionais/01-sistema/observabilidade`) |
+| Login com SSO, MFA obrigatório e passkey; gestão de operadores e papéis | Federação com o Google Workspace ou outro IdP corporativo (evolução, BKO-P-16) |
+| Busca, ficha do usuário, ficha da família, dados de cada membro por módulo e linha do tempo | Agir em nome do usuário (impersonation); ver o conteúdo das conversas com o assistente |
+| Ações de um clique: bloquear e desbloquear usuário e família, encerrar sessões, cancelar convite, promover administrador, remover membro, exportar dados e excluir conta a pedido do titular | Cobrança, planos pagos, faturamento |
+| API de gestão com o login do operador: dados dos membros (cardápio, receitas, alimentos, metas, restrições, treinos e objetivos) e as ações de família | Contas de serviço (máquina a máquina) sem uma pessoa por trás [sugestão BKO-P-17] |
+| Catálogo base de alimentos: consulta, correção, alterações em lote com prévia, desativação, selo "Verificado", sugestões das famílias e desfazer lote | Catálogo de receitas da plataforma (decidido em 2026-12-12, ALI-P-11); curadoria da biblioteca de exercícios base (fica para quando o módulo 03 pedir) |
+| Servidor MCP com paridade total, com o mesmo login e confirmação em duas etapas para o que muda dados | Uso do assistente da família pelo operador (decidido em 2026-12-07, IA-P-12) |
+| Trilha de auditoria de todos os canais | Monitoramento do assistente e dashboard de custos (saem da v1, BKO-P-19); painéis de negócio |
 
-Tecnologia, autenticação do backoffice (pool de identidade separado do app) e domínio estão em `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`, `03-arquitetura/01-sistema/07-infraestrutura` e `03-arquitetura/02-por-componente/web-admin-app`. Este módulo descreve só o comportamento.
+Tecnologia (pool do Cognito, API administrativa, servidor MCP) está nos ADR-0060, ADR-0061 e ADR-0062 e em `03-arquitetura`. Este módulo descreve só o comportamento.
 
 ## Atores
 
 | Ator | Quem é | O que faz neste módulo |
 |---|---|---|
-| Operador | Pessoa da equipe com acesso ao backoffice. Não faz parte de nenhuma família por esse papel | Usa as capacidades conforme o papel de operador |
-| Curador de catálogo (papel) | Operador | Gere o catálogo base de alimentos |
-| Suporte (papel) | Operador | Atende usuários e famílias: consulta, bloqueio, sessões, convites |
-| Auditor do assistente (papel) | Operador | Consulta a auditoria e a qualidade do assistente |
-| Administrador da plataforma (papel) | Operador | Tudo o que os demais fazem, mais gestão dos operadores e leitura da trilha de auditoria |
+| Operador | Pessoa da equipe com conta no pool do backoffice. Não faz parte de nenhuma família por esse papel | Usa os três canais conforme o papel |
+| Administrador da plataforma (`platform-admin`) | Operador | Tudo, inclusive gerir operadores, exportar dados e excluir contas a pedido do titular |
+| Suporte (`support`) | Operador | Ver usuários e famílias, ações de família, dados dos membros pela API |
+| Curador de catálogo (`catalog-curator`) | Operador | Catálogo base de alimentos, inclusive lotes |
+| Leitura (`viewer`) | Operador | Só consulta: fichas (sem revelar dado sensível), catálogo e trilha |
+| Cliente MCP | Programa de IA usado pelo operador (Claude Code, Claude Desktop) | Chama as ferramentas com o token do operador; nunca tem acesso próprio |
+| Integração | Script ou sistema que chama a API de gestão com o token de um operador | Mesmo acesso do operador que o autorizou |
 
-Papéis e matriz são **sugestão** [sugestão BKO-P-01; decisão adiada pelo responsável, PQ-063]:
+### Papéis e permissões [sugestão BKO-P-18]
 
-| Capacidade / ação | Curador | Suporte | Auditor | Admin da plataforma |
+| Ação | Admin da plataforma | Suporte | Curador | Leitura |
 |---|---|---|---|---|
-| Catálogo base: ver | ✓ | ✓ | ✗ | ✓ |
-| Catálogo base: criar, editar, desativar, importar, revisar sugestões | ✓ | ✗ | ✗ | ✓ |
-| Usuários e famílias: buscar, ver ficha | ✗ | ✓ | ✗ | ✓ |
-| Usuários e famílias: bloquear, revogar sessões, cancelar convite | ✗ | ✓ | ✗ | ✓ |
-| Pedidos de privacidade: executar exportação ou exclusão | ✗ | ✗ | ✗ | ✓ (PQ-030) |
-| Assistente: painel agregado | ✗ | ✓ | ✓ | ✓ |
-| Assistente: auditoria detalhada, recusas, revisão por amostra | ✗ | ✗ | ✓ | ✓ |
-| Trilha de auditoria dos operadores | ✗ | ✗ | ✓ | ✓ |
-| Gerir operadores e papéis | ✗ | ✗ | ✗ | ✓ |
-
-## Custos (proposto)
-
-Decidido em 2026-12-07 (PQ-038): além da meta de custo de LLM (US$ 1,00/família/mês, teto US$ 3,00, `RNF-CUSTOS-006`), o produto terá um **dashboard de monitoramento de custos** (custo AWS e custo de LLM). Onde ele fica (neste backoffice ou num app de infraestrutura próprio) está em aberto (`BKO-P-13`). Enquanto isso, está especificado como capacidade proposta [`monitoramento-de-custos`](capacidades/monitoramento-de-custos/README.md).
+| Buscar e ver fichas (usuário, família, membros) | ✓ | ✓ | ✗ | ✓ |
+| Revelar dado de saúde ou de dependente | ✓ | ✓ | ✗ | ✗ |
+| Bloquear, encerrar sessões, cancelar convite, promover administrador, remover membro | ✓ | ✓ | ✗ | ✗ |
+| Alterar dados de membros pela API ou MCP (cardápio, receitas, alimentos, metas, treinos) | ✓ | ✓ | ✗ | ✗ |
+| Exportar dados e excluir conta a pedido do titular | ✓ | ✗ | ✗ | ✗ |
+| Catálogo base: consultar | ✓ | ✓ | ✓ | ✓ |
+| Catálogo base: corrigir, lotes, desativar, verificar, sugestões, desfazer lote | ✓ | ✗ | ✓ | ✗ |
+| Trilha de auditoria: consultar | ✓ | só as próprias ações | só as próprias ações | ✓ |
+| Gerir operadores e papéis | ✓ | ✗ | ✗ | ✗ |
 
 ## Capacidades
 
 | Capacidade | Resumo | Requisitos |
 |---|---|---|
-| [gestao-de-catalogo-base](capacidades/gestao-de-catalogo-base/README.md) | Curadoria do catálogo base de alimentos usado por todas as famílias | `RF-BKO-CATBASE-001` a `-007` |
-| [gestao-de-usuarios-e-familias](capacidades/gestao-de-usuarios-e-familias/README.md) | Suporte, bloqueio, auditoria de contas e apoio a pedidos de privacidade | `RF-BKO-USUARIO-001` a `-008` |
-| [monitoramento-do-assistente](capacidades/monitoramento-do-assistente/README.md) | Uso, auditoria de ações e qualidade do assistente | `RF-BKO-ASSIST-001` a `-005` |
-| [monitoramento-de-custos](capacidades/monitoramento-de-custos/README.md) (proposta) | Dashboard de custos de nuvem (AWS) e de LLM, por ambiente e por família | `RF-BKO-CUSTO-001` a `-003` (propostos) |
+| [acesso-de-operadores](capacidades/acesso-de-operadores/README.md) | Login SSO com passkey e MFA, sessão única para os três canais, reautenticação, operadores e papéis | `RF-BKO-ACESSO-001` a `-008` |
+| [visao-do-usuario-e-da-familia](capacidades/visao-do-usuario-e-da-familia/README.md) | Busca, fichas, dados de cada membro por módulo, dado sensível revelado com motivo, linha do tempo | `RF-BKO-VISAO-001` a `-006` |
+| [acoes-de-familia](capacidades/acoes-de-familia/README.md) | Ações de administração de família com um clique, inclusive pedidos de privacidade | `RF-BKO-ACAO-001` a `-009` |
+| [api-de-gestao](capacidades/api-de-gestao/README.md) | Integração por API com o login do operador para dados dos membros e ações | `RF-BKO-API-001` a `-009` |
+| [gestao-de-catalogo-base](capacidades/gestao-de-catalogo-base/README.md) | Catálogo base de alimentos, com alterações em lote, prévia e desfazer | `RF-BKO-CATBASE-001` a `-008` |
+| [servidor-mcp](capacidades/servidor-mcp/README.md) | Todas as operações do backoffice por MCP, com o mesmo login e confirmação em duas etapas | `RF-BKO-MCP-001` a `-008` |
+| [trilha-de-auditoria](capacidades/trilha-de-auditoria/README.md) | Registro imutável de leituras e ações de todos os canais, com consulta | `RF-BKO-AUDIT-001` a `-003` |
 
 ## Estados e termos do módulo
 
 | Termo | Definição curta | Casa da definição |
 |---|---|---|
-| Operador | Pessoa da equipe com acesso ao backoffice (glossário) | `00-visao/glossario` |
-| Item do catálogo base | Alimento pré-cadastrado; estados **Ativo** e **Inativo** | `RN-BKO-CATBASE-005` |
-| Sugestão de produto | Alimento cadastrado por uma família quando o código de barras não foi encontrado, enviado à curadoria | `RN-BKO-CATBASE-007` |
-| Conta/usuário bloqueado | Estados do usuário no suporte: **Ativo**, **Bloqueado** | `RN-BKO-USUARIO-004` |
-| Registro de auditoria do assistente | Evento por ação do assistente (`RN-IA-LIMITES-010`), consumido aqui | `RN-BKO-ASSIST-001` |
-| Trilha de auditoria do backoffice | Registro imutável das ações dos operadores | `RN-BKO-USUARIO-007` |
+| Operador | Pessoa da equipe com acesso ao backoffice | `00-visao/glossario` |
+| Canal | Por onde a operação chegou: `web`, `api` ou `mcp` | `RN-BKO-AUDIT-001` |
+| Motivo | Texto curto (e categoria) que justifica uma leitura de dado pessoal ou uma ação | `RN-BKO-VISAO-002` |
+| Ação de um clique | Ação de administração de família disparada por um botão, com uma única confirmação | `RN-BKO-ACAO-001` |
+| Lote | Conjunto de alterações enviadas juntas (arquivo ou lista), com prévia, aplicação e desfazer | `RN-BKO-CATBASE-006` |
+| Prévia | Resultado da validação de um lote ou de uma ação do MCP, ainda sem efeito | `RN-BKO-CATBASE-006`, `RN-BKO-MCP-004` |
+| Usuário e família bloqueados | Estados **Ativo** e **Bloqueado** | `RN-BKO-ACAO-003` |
+
+## Diferenças em relação à versão de 2026-12-07
+
+A versão anterior (rascunho, nunca revisada) tinha quatro capacidades. O que mudou com a nova estratégia:
+
+| Tema | Antes (2026-12-07) | Agora (v1) |
+|---|---|---|
+| Canais | Só o frontend | Frontend, API de gestão e servidor MCP, com as mesmas operações (P1) |
+| Login | Pool separado, MFA (TOTP ou passkey), IdP em aberto (PQ-063, adiada) | SSO no pool do backoffice, MFA sempre, **passkey preferida**, mesmo login nos três canais (ADR-0060) |
+| O que o operador vê | Só metadados; nunca dados de saúde, receitas ou cardápios (`RN-BKO-USUARIO-002`) | Fácil visualização das informações do usuário: ficha completa por módulo; saúde e dependentes escondidos até serem revelados com motivo [sugestão BKO-P-14] |
+| Alterar dados da família | Proibido ("sem editar dados da família") | Permitido pela API e pelo MCP para cardápio, receitas, alimentos, metas, restrições e treinos, como operador e com motivo [sugestão BKO-P-15] |
+| Ações de suporte | Bloquear, revogar sessões, cancelar convite | As mesmas, com um clique, mais promover administrador e remover membro |
+| Catálogo base | Criação e edição item a item; importação CSV como sugestão | Alterações em lote pela API e pelo MCP (CSV ou JSON Lines), prévia obrigatória, acompanhamento e desfazer; tela para consulta e correção pontual |
+| Monitoramento do assistente | Capacidade própria (`RF-BKO-ASSIST-*`) | Fora da v1 [sugestão BKO-P-19] |
+| Dashboard de custos | Capacidade proposta (`RF-BKO-CUSTO-*`) | Fora da v1 [sugestão BKO-P-19]; segue no RNF-CUSTOS-011 |
+| Papéis | Curador, Suporte, Auditor do assistente, Administrador da plataforma | Administrador da plataforma, Suporte, Curador e Leitura [sugestão BKO-P-18] |
+| Assistente de IA | Operador não usa o assistente (IA-P-12) | Continua: o MCP é um canal do operador, separado do assistente da família e do `api-agente` (ADR-0062) |
+
+### Para onde foram os requisitos antigos
+
+| Antes | Agora |
+|---|---|
+| `RF-BKO-USUARIO-001` (buscar) | `RF-BKO-VISAO-001` |
+| `RF-BKO-USUARIO-002`, `-003` (fichas de metadados) | `RF-BKO-VISAO-002`, `-003`, `-004` |
+| `RF-BKO-USUARIO-004`, `-005` (bloquear usuário e família) | `RF-BKO-ACAO-001`, `-002` |
+| `RF-BKO-USUARIO-006` (revogar sessões, cancelar convite) | `RF-BKO-ACAO-003`, `-004` |
+| `RF-BKO-USUARIO-007` (trilha dos operadores) | `RF-BKO-AUDIT-001` a `-003` |
+| `RF-BKO-USUARIO-008` (pedidos de privacidade) | `RF-BKO-ACAO-007`, `-008` |
+| `RF-BKO-CATBASE-001` a `-007` | `RF-BKO-CATBASE-001` a `-008` (reescritos; `-006` continua sendo a fila de sugestões, citada pelo módulo 02) |
+| `RF-BKO-ASSIST-001` a `-005`, `RF-BKO-CUSTO-001` a `-003` | Fora da v1 (backlog `BL-BKO-01` e `BL-BKO-02`) |
+
+## Impacto em outros módulos e documentos
+
+| Onde | O que muda | Como |
+|---|---|---|
+| `RN-ALI-MACRO-006` (módulo 02, aprovado) diz "operadores do backoffice não veem metas" | Contradiz a ficha por módulo da v1 | Se a BKO-P-14 for aceita, a regra é reaberta na próxima rodada do módulo 02 (não editada aqui) |
+| `RN-ALI-ALIMENTO-009` e `-017` (módulo 02) | Correção e selo do catálogo base continuam no backoffice | Sem mudança: a capacidade `gestao-de-catalogo-base` e o `RF-BKO-CATBASE-006` mantêm caminho e id |
+| Módulo 04 (assistente, em revisão) | O MCP do backoffice não é o assistente da família; o catálogo de ferramentas do 04 continua sem ferramenta de operador (IA-P-12) | Sem mudança no 04; a semelhança (ferramentas geradas dos contratos) é aproveitada no ADR-0062 |
+| Módulo 04: `IA-P-11` e `confirmacoes-e-limites` apontam para a capacidade `monitoramento-do-assistente`, que saiu da v1 | Link quebrado; o backoffice não vê a auditoria do assistente na v1 | Corrigir na próxima rodada do 04 (não editado aqui para não mexer na rodada r01 em andamento); a capacidade volta com `BL-BKO-01` |
+| `03-arquitetura/01-sistema/05-seguranca-e-autenticacao` §3 | Pool do backoffice, papéis, assistente | Detalhado pelos ADR-0060 a ADR-0062 (propostos) |
+| `02-requisitos-nao-funcionais/02-por-componente/web-admin-app` | Papéis, passkey, sessão | RNF atualizados nesta versão |
+| Módulo 01 (aprovado) | Não tem a tela de conta ou família bloqueada | Se a BKO-P-23 for aceita, um RF novo entra no módulo 01, na rodada dele |
+| Código da fundação do `web-admin-app` | Comentários citam `RF-BKO-USUARIO-001` e módulos `catalog` e `assistant-monitoring` | Ajustar quando a implementação da v1 começar |
 
 ## Dependências
 
-- Módulo `02-alimentacao`: o catálogo base é consumido por `catalogo-de-alimentos` (`RN-ALI-ALIMENTO-001`, `-003`, `-008`).
-- Módulo `01-identidade-e-familia`: modelo de família, membro, estados, convites (`RN-IDF-MEMBRO-001`, `RN-IDF-CONVITE-*`); exclusão de conta (`IDF-P-13`).
-- Módulo `04-assistente-ia`: auditoria `RN-IA-LIMITES-010`, `IA-P-11`, `IA-P-12`.
-- RNF: `02-requisitos-nao-funcionais/01-sistema/seguranca` (acesso de operadores, MFA), `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` (minimização, retenção, LGPD), `02-requisitos-nao-funcionais/01-sistema/observabilidade` (auditoria), `02-requisitos-nao-funcionais/02-por-componente/web-admin-app`, `02-requisitos-nao-funcionais/02-por-componente/api-agente/seguranca-do-agente`.
-- Arquitetura: `03-arquitetura/02-por-componente/web-admin-app`, `03-arquitetura/01-sistema/05-seguranca-e-autenticacao`.
-- Design: sem protótipo do backoffice ainda (lacuna).
+- Módulo `01-identidade-e-familia`: família, membro, papéis, convites, estados, saída da família e exclusão de conta (`RN-IDF-MEMBRO-*`, `RN-IDF-CONVITE-*`, `RN-IDF-AUTH-010`).
+- Módulo `02-alimentacao`: catálogo base, alimentos, receitas, cardápio, metas, restrições e diário (`RN-ALI-*`).
+- Módulo `03-saude-e-exercicios`: treinos, objetivos e progresso (`RN-SAU-*`).
+- RNF: `seguranca` (RNF-SEG-004, -015), `privacidade-e-conformidade` (RNF-PRIV-013), `observabilidade` (RNF-OBS-007), `02-por-componente/web-admin-app`, `02-por-componente/mcp-backoffice`.
+- Arquitetura: ADR-0015 (Cognito), ADR-0060, ADR-0061, ADR-0062; `03-arquitetura/02-por-componente/web-admin-app` e `mcp-backoffice`.
+- Design: sem protótipo do backoffice v1 (próximo passo depois da aprovação dos RFs).
 
 ## Dados sensíveis
 
-O backoffice acessa **dados pessoais** (nome, e-mail da conta Google, identificadores) e **registros de auditoria** que referenciam ações sobre dados de saúde e de dependentes. Regras: acesso mínimo por papel, motivo registrado para consultas individuais, mascaramento de dados de saúde e de dependentes, trilha imutável e retenção: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade` e `seguranca`.
+O backoffice acessa dados pessoais (nome, e-mail, identificadores) e, quando revelados, dados de saúde e de dependentes: `02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade`. Regras: acesso por papel, motivo em toda leitura de dado pessoal, dado sensível escondido até ser revelado, trilha imutável.
+
+## Backlog do módulo
+
+| ID | Item | Origem |
+|---|---|---|
+| BL-BKO-01 | Monitoramento do assistente (uso, auditoria das ações, recusas, revisão por amostra) | versão de 2026-12-07 (`RF-BKO-ASSIST-*`) |
+| BL-BKO-02 | Dashboard de custos de AWS e de LLM | PQ-038, versão de 2026-12-07 (`RF-BKO-CUSTO-*`) |
+| BL-BKO-03 | Federação com o Google Workspace (SSO corporativo) | BKO-P-16 |
+| BL-BKO-04 | Contas de serviço para integrações sem pessoa | BKO-P-17 |
+| BL-BKO-05 | Curadoria da biblioteca de exercícios base | módulo 03 |
 
 ## Perguntas em aberto
 
-As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (revisão da iteração 07). As demais não estão decididas: as sugestões foram usadas nos requisitos marcados com **[sugestão BKO-P-NN]** e precisam de confirmação do responsável pelo produto.
+As sugestões abaixo foram usadas nos requisitos marcados **[sugestão BKO-P-NN]** e precisam da decisão do responsável. As perguntas BKO-P-01 a BKO-P-13 da versão de 2026-12-07 foram substituídas pela nova estratégia (a BKO-P-01, adiada como PQ-063, é respondida pelas BKO-P-16 e BKO-P-18), menos a BKO-P-06, que já estava decidida e continua valendo.
 
 | # | Pergunta | Sugestão registrada | Afeta |
 |---|---|---|---|
-| BKO-P-01 | Como operadores entram e quais papéis existem? Falta uma capacidade de gestão de operadores? | **Decisão adiada pelo responsável em 2026-12-07 (PQ-063; administradores e IdP do backoffice)**; sugestão mantida: pool de identidade próprio do backoffice, MFA obrigatório; os quatro papéis acima; capacidade `gestao-de-operadores` a especificar | `RN-BKO-USUARIO-001`, matriz acima |
-| BKO-P-02 | De onde vêm os dados do catálogo base e há importação em lote (planilha)? (`ALI-P-12`) | Importação por arquivo CSV com prévia e validação; fonte registrada por item | `RF-BKO-CATBASE-005`, `RN-BKO-CATBASE-006` |
-| BKO-P-03 | Uma correção no catálogo base afeta famílias que já usam o item? Precisa de aprovação de um segundo operador? | Itens copiados para o catálogo da família não mudam; receitas que usam o item base diretamente são recalculadas; cardápios guardam instantâneo. Sem dupla aprovação nesta fase, com histórico | `RF-BKO-CATBASE-003`, `RN-BKO-CATBASE-004` |
-| BKO-P-04 | Sugestões de produtos das famílias chegam à curadoria? | Sim, em fila "Sugestões de produtos", sem identificar a família | `RF-BKO-CATBASE-006`, `RN-BKO-CATBASE-007` |
-| BKO-P-05 | Quais ações de suporte são permitidas? | Bloquear e desbloquear usuário, revogar sessões, cancelar convite pendente. Sem impersonation e sem editar dados da família | `RF-BKO-USUARIO-004`, `-006`, `RN-BKO-USUARIO-006` |
-| BKO-P-06 | O backoffice executa pedidos de privacidade (exportar e excluir dados, direitos do titular na LGPD)? | **Decidido em 2026-12-07 (PQ-030):** sim, só o administrador da plataforma, com confirmação reforçada e prazo registrado; o usuário também pode excluir a própria conta pelo app (`RF-IDF-AUTH-010`); fluxo definido em privacidade (`IDF-P-13`) | `RF-BKO-USUARIO-008`, `RN-BKO-USUARIO-008` |
-| BKO-P-07 | O que o operador vê de uma conta e de uma família? | Metadados: identificador, nome, e-mail, datas, estados, papéis, contagens por tipo de membro, convites pendentes. Dependentes só como "Dependente" + identificador. Nada de saúde | `RF-BKO-USUARIO-002`, `-003`, `RN-BKO-USUARIO-002` |
-| BKO-P-08 | O operador pode ler conversas do assistente para avaliar qualidade? | Não. Só registros de auditoria minimizados. Revisão de conteúdo de conversas só com consentimento do usuário, em fase futura | `RF-BKO-ASSIST-004`, `RN-BKO-ASSIST-003` |
-| BKO-P-09 | Bloquear uma família é necessário e o que acontece com os membros? | Sim, para abuso; membros adultos perdem o acesso, dados preservados, papéis intactos; sempre com motivo | `RF-BKO-USUARIO-005`, `RN-BKO-USUARIO-005` |
-| BKO-P-10 | Retenção da trilha de auditoria dos operadores e da auditoria do assistente | Definir em privacidade e observabilidade; sugestão de 12 meses | `RN-BKO-USUARIO-007`, `RN-BKO-ASSIST-008` |
-| BKO-P-11 | Quais indicadores de qualidade do assistente? | Volume, taxas de sucesso, recusa e erro por ferramenta, confirmações (apresentadas, aceitas, recusadas, expiradas), latência e custo estimado | `RF-BKO-ASSIST-001`, `RN-BKO-ASSIST-004` |
-| BKO-P-12 | O usuário é avisado quando é bloqueado, e como contesta? | O app mostra mensagem de conta bloqueada com contato do suporte; canal e prazo de contestação a definir | `RF-BKO-USUARIO-004` |
-| BKO-P-13 | Onde fica o dashboard de custos (AWS e LLM): no backoffice (`web-admin-app`), que hoje exclui painéis de negócio e observabilidade técnica, ou num app de infraestrutura próprio? Quem vê (só o administrador da plataforma?) | Sugestão: no backoffice, como capacidade `monitoramento-de-custos`, restrita ao Administrador da plataforma; mover para app de infra se o escopo crescer | `RF-BKO-CUSTO-001` a `-003` |
+| BKO-P-06 | O backoffice executa pedidos de privacidade (exportar e excluir dados do titular)? | **Decidido em 2026-12-07 (PQ-030):** sim, só o administrador da plataforma, com confirmação reforçada e prazo registrado; o usuário também pode excluir a própria conta pelo app (`RF-IDF-AUTH-010`) | `RF-BKO-ACAO-007`, `-008` |
+| BKO-P-14 | O operador vê dados de saúde (metas, restrições, diário, treinos, objetivos, progresso) e dados de dependentes? | Sim, na ficha do membro, mas escondidos por padrão: o operador clica em "Revelar", escolhe o motivo, e a revelação vale para aquela família por 30 minutos e fica na trilha. O papel Leitura não revela. Exige reabrir `RN-ALI-MACRO-006` no módulo 02 | `RF-BKO-VISAO-004`, `-005`, `RF-BKO-API-002` |
+| BKO-P-15 | Quando a equipe altera dados da família (cardápio, receitas, metas), a família fica sabendo? | Na v1, não há aviso no app: a alteração entra na trilha com o motivo e o caso de atendimento, e o contato com a família é feito pelo canal de suporte. O registro de quem alterou guarda "Equipe My Family Pal" como autor, sem o nome do operador | `RF-BKO-API-003` a `-005`, `-009` |
+| BKO-P-16 | "SSO" é login próprio no pool do backoffice ou federação com o Google Workspace? | Login próprio no pool do backoffice, com passkey como fator principal (passkey com verificação do usuário conta como MFA) e TOTP como segundo método de reserva; o mesmo login vale para frontend, API e MCP. Federação com o Workspace fica para depois (`BL-BKO-03`): no Cognito, o MFA de usuários federados é do IdP, não do pool | `RF-BKO-ACESSO-001` a `-003`, ADR-0060 |
+| BKO-P-17 | A API aceita contas de serviço (máquina a máquina, sem pessoa)? | Não na v1: toda chamada tem um operador com MFA por trás; scripts entram com o login do operador (navegador abre uma vez, o token dura 1 hora e é renovado até o fim da sessão). Contas de serviço ficam no backlog (`BL-BKO-04`) | `RF-BKO-API-001` |
+| BKO-P-18 | Quais papéis existem na v1? | Administrador da plataforma, Suporte, Curador de catálogo e Leitura, com a matriz acima. Um operador pode ter mais de um papel | matriz de papéis, `RF-BKO-ACESSO-006`, `-007` |
+| BKO-P-19 | Monitoramento do assistente e dashboard de custos saem da v1? | Sim: a v1 se concentra nos três critérios do pedido. Os dois viram `BL-BKO-01` e `BL-BKO-02` | escopo |
+| BKO-P-20 | Quais clientes MCP podem se conectar? | Lista fechada de clientes cadastrados no pool (Claude Code e Claude Desktop/claude.ai na v1), cada um com o próprio endereço de retorno. Cadastro automático de clientes desconhecidos não é aceito | `RF-BKO-MCP-001`, ADR-0062 |
+| BKO-P-21 | Como funciona um lote: tamanho e aprovação? | Até 10.000 linhas por lote, em CSV ou JSON Lines; prévia obrigatória e aplicação só pelo id da prévia, válida por 24 horas; sem aprovação de um segundo operador na v1; qualquer lote aplicado pode ser desfeito por 30 dias | `RF-BKO-CATBASE-002` a `-004`, `-007` |
+| BKO-P-22 | O que é "um clique" nas ações de família? | Um clique abre uma confirmação curta no próprio botão, com o motivo (lista com "Outro") e "Confirmar"; ações reversíveis não pedem mais nada e oferecem "Desfazer" por 10 segundos; ações irreversíveis (remover membro, excluir conta) pedem reautenticação com a passkey | `RF-BKO-ACAO-009`, `RF-BKO-ACESSO-004` |
+| BKO-P-23 | O que o usuário bloqueado vê no app da família? | Uma tela única "Sua conta está bloqueada" com o contato support@my-family-pal.com, sem acesso a nenhum dado; vale também para a família bloqueada. Precisa de um RF novo no módulo 01 (próxima rodada do 01) | `RF-BKO-ACAO-001`, `-002` |

@@ -155,7 +155,7 @@ Seguem de perto: PQ-204 (excluir conta do único administrador; nova, Alta), PQ-
 | PQ-060 | **[respondida — Cognito managed login (aba do navegador) é aceitável. Decidido em 2026-12-07 pelo responsável.]** A UX de login em aba de navegador (Cognito managed login → Google) é aceitável ou o seletor nativo de contas Google é requisito? | ARQ-S/06-integracoes #1 | VIS-FASE-0 | Alta |
 | PQ-061 <a id="pq-061"></a> | **[respondida — Aceita a proposta: Cognito plano Essentials. Decidido em 2026-12-07 pelo responsável.]** Plano do Cognito (Essentials) e custo por MAU aceitos? (sem ele, claims de família só no ID token) | ARQ-S/05-seguranca #1 | VIS-FASE-0 | Alta |
 | PQ-062 | web-app: token handler (cookie HttpOnly para refresh) já no MVP ou novo login a cada recarga? PWA instalável/offline? Paridade total com os apps ou subconjunto no MVP? | ARQ-S/05-seguranca #2; ARQ-C/web-app #1, #2; RNF-C/web-app #1, #2 | VIS-FASE-0 | Média |
-| PQ-063 <a id="pq-063"></a> | **[adiada — retomar: ver `09-memoria-multi-sessao/decisoes-adiadas.md`. Adiada em 2026-12-07 pelo responsável.]** Quem são os administradores iniciais do backoffice e qual IdP (usuário/senha + MFA no pool, ou Google corporativo federado)? Pool separado (`auth.admin.<ambiente>`) ou único com app clients separados? Quais papéis de operador existem e falta uma capacidade `gestao-de-operadores`? (ADR-0015 já propõe pool separado com MFA) | BKO-P-01 (sugestão: pool próprio, MFA, quatro papéis de operador); RNF-C/web-admin-app #1; ARQ-S/05-seguranca #5; ARQ-S/07-infraestrutura (dominio-e-roteamento) #1 | VIS-FASE-0 | Alta |
+| PQ-063 <a id="pq-063"></a> | **[encaminhada — retomada em 2026-12-13 pelo backoffice v1: proposta no ADR-0060 (pool próprio, passkey + TOTP) e nas PQ-302/PQ-304; aguarda a revisão do módulo 05.]** Quem são os administradores iniciais do backoffice e qual IdP (usuário/senha + MFA no pool, ou Google corporativo federado)? Pool separado (`auth.admin.<ambiente>`) ou único com app clients separados? Quais papéis de operador existem e falta uma capacidade `gestao-de-operadores`? (ADR-0015 já propõe pool separado com MFA) | BKO-P-01 (sugestão: pool próprio, MFA, quatro papéis de operador); RNF-C/web-admin-app #1; ARQ-S/05-seguranca #5; ARQ-S/07-infraestrutura (dominio-e-roteamento) #1 | VIS-FASE-0 | Alta |
 | PQ-064 | Restrição de IP/geografia (allowlist/VPN) para `admin.` já no MVP? | RNF-C/web-admin-app #2; ARQ-C/web-admin-app #2; ARQ-S/07-infraestrutura (dominio-e-roteamento) #2 | VIS-FASE-0 | Média |
 | PQ-065 | Quais dados de famílias o backoffice vê e com que anonimização (saúde, dependentes, conversas)? | ARQ-C/web-admin-app #1; BKO-P-07 (sugestão: só metadados; dependentes como "Dependente" + identificador; nada de saúde; alinhado a RNF-PRIV-013) | VIS-FASE-0 | Média |
 | PQ-066 | Play Integrity (Android) e App Attest (iOS) entram no MVP? | RNF-C/app-android #2 | VIS-FASE-0 | Baixa |
@@ -295,6 +295,8 @@ Já consolidadas em outras linhas: `SAU-P-01` (PQ-028), `SAU-P-02` (PQ-122), `SA
 
 ### 13. Backoffice (`05-backoffice`)
 
+**Versão v1 (2026-12-13):** o módulo foi reescrito com nova estratégia (frontend com ações de um clique, API de gestão com lotes, servidor MCP). PQ-132 a PQ-136 ficam como histórico da versão de 2026-12-07; as perguntas vigentes são PQ-300 a PQ-309 (`BKO-P-14` a `BKO-P-23`). PQ-063 foi retomada e é tratada pelo ADR-0060 e pela PQ-302.
+
 Já consolidadas em outras linhas: `BKO-P-01` (PQ-063), `BKO-P-02` (PQ-019), `BKO-P-03` (PQ-117), `BKO-P-06` (PQ-030), `BKO-P-07` (PQ-065), `BKO-P-08` (PQ-042), `BKO-P-10` (PQ-052).
 
 | PQ | Pergunta | Origem | Sugestão registrada | Bloqueia | Prioridade |
@@ -304,6 +306,16 @@ Já consolidadas em outras linhas: `BKO-P-01` (PQ-063), `BKO-P-02` (PQ-019), `BK
 | PQ-134 | Bloquear uma família é necessário? O que acontece com os membros? | BKO-P-09 | Sim, para abuso; adultos perdem acesso, dados e papéis preservados; sempre com motivo | VIS-FASE-0 | Média |
 | PQ-135 | Quais indicadores de qualidade do assistente o backoffice mostra? | BKO-P-11; ligada a `06-qualidade/avaliacao-do-assistente` | Volume, sucesso/recusa/erro por ferramenta, confirmações (apresentadas, aceitas, recusadas, expiradas), latência e custo estimado | VIS-FASE-0 | Baixa |
 | PQ-136 | O usuário é avisado quando é bloqueado? Como contesta (canal e prazo)? | BKO-P-12; ligada a RNF-PRIV-012 (canal do titular) | Mensagem de conta bloqueada com contato do suporte; canal e prazo a definir | VIS-FASE-0 | Média |
+| PQ-300 | O operador vê dados de saúde e de dependentes? | BKO-P-14; conflita com `RN-ALI-MACRO-006` (módulo 02, aprovado) | Sim, escondidos por padrão; "Revelar" com motivo, vale 30 minutos e fica na trilha | VIS-FASE-0 | Alta |
+| PQ-301 | A família é avisada quando a equipe altera seus dados? | BKO-P-15 | Não na v1; motivo e caso na trilha; autor exibido como "Equipe My Family Pal" | VIS-FASE-0 | Média |
+| PQ-302 | "SSO" é login próprio no pool do backoffice ou federação com o Google Workspace? | BKO-P-16; ADR-0060 | Pool próprio com passkey (conta como MFA) e TOTP de reserva; federação depois | VIS-FASE-0 | Alta |
+| PQ-303 | A API aceita contas de serviço? | BKO-P-17; ADR-0061 | Não na v1: toda chamada tem um operador com MFA | VIS-FASE-0 | Média |
+| PQ-304 | Quais papéis de operador existem na v1? | BKO-P-18 | Administrador da plataforma, Suporte, Curador de catálogo, Leitura | VIS-FASE-0 | Alta |
+| PQ-305 | Monitoramento do assistente e dashboard de custos saem da v1? | BKO-P-19; substitui PQ-135 na v1 | Sim, viram `BL-BKO-01` e `BL-BKO-02` | — | Média |
+| PQ-306 | Quais clientes MCP podem se conectar? | BKO-P-20; ADR-0062 | Lista fechada de clientes cadastrados no pool | VIS-FASE-0 | Média |
+| PQ-307 | Tamanho e aprovação dos lotes? | BKO-P-21; ADR-0061 | Até 10.000 linhas, prévia obrigatória válida 24 h, desfazer em 30 dias, sem segundo aprovador | VIS-FASE-0 | Média |
+| PQ-308 | O que é "um clique" nas ações de família? | BKO-P-22 | Confirmação curta com motivo; "Desfazer" por 10 s nas reversíveis; passkey nas irreversíveis | VIS-FASE-0 | Média |
+| PQ-309 | O que o usuário bloqueado vê no app? | BKO-P-23; substitui PQ-136; pede RF novo no módulo 01 | Tela única "Sua conta está bloqueada" com o contato do suporte | VIS-FASE-0 | Média |
 
 ### 14. Iteração 06: arquitetura dos apps, frontends e microsserviços
 
