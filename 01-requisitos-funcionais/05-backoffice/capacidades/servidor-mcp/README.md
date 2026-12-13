@@ -1,6 +1,6 @@
 ---
 id: CAP-BKO-MCP
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice, 98-prompt/2026-12-13-007-backoffice-v1.md]
 afeta: [mcp-backoffice, web-admin-app]
 atualizado: 2026-12-13
@@ -22,14 +22,14 @@ Operador (qualquer papel, com as ferramentas do papel); cliente MCP cadastrado.
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-BKO-MCP-001 | Conectar um cliente MCP com o login do operador | pedido (2026-12-13); [sugestão BKO-P-20] | proposto |
-| RF-BKO-MCP-002 | Toda operação do backoffice é uma ferramenta | pedido (2026-12-13): "tudo que puder ser feito no backoffice o MCP deve suportar" | proposto |
-| RF-BKO-MCP-003 | Ferramentas conforme o papel | derivado; `RN-BKO-ACESSO-007` | proposto |
-| RF-BKO-MCP-004 | Confirmação em duas etapas para o que muda dados | derivado (segurança de agentes) | proposto |
-| RF-BKO-MCP-005 | Motivo e dado sensível pelo MCP | derivado; `RN-BKO-VISAO-002`, `-005` | proposto |
-| RF-BKO-MCP-006 | Lotes e resultados longos pelo MCP | pedido (2026-12-13); [sugestão BKO-P-21] | proposto |
-| RF-BKO-MCP-007 | Ver e desconectar clientes MCP | derivado | proposto |
-| RF-BKO-MCP-008 | Erros e limites claros para o cliente | derivado | proposto |
+| RF-BKO-MCP-001 | Conectar um cliente MCP com o login do operador | pedido (2026-12-13); | aprovado |
+| RF-BKO-MCP-002 | Toda operação do backoffice é uma ferramenta | pedido (2026-12-13): "tudo que puder ser feito no backoffice o MCP deve suportar" | aprovado |
+| RF-BKO-MCP-003 | Ferramentas conforme o papel | derivado; `RN-BKO-ACESSO-007` | aprovado |
+| RF-BKO-MCP-004 | Confirmação em duas etapas para o que muda dados | derivado (segurança de agentes) | aprovado |
+| RF-BKO-MCP-005 | Motivo e dado sensível pelo MCP | derivado; `RN-BKO-VISAO-002`, `-005` | aprovado |
+| RF-BKO-MCP-006 | Lotes e resultados longos pelo MCP | pedido (2026-12-13); | aprovado |
+| RF-BKO-MCP-007 | Ver e desconectar clientes MCP | derivado | aprovado |
+| RF-BKO-MCP-008 | Erros e limites claros para o cliente | derivado | aprovado |
 
 ## Documentos
 

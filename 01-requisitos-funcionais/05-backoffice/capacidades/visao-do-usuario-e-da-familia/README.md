@@ -1,6 +1,6 @@
 ---
 id: CAP-BKO-VISAO
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice, 98-prompt/2026-12-13-007-backoffice-v1.md]
 afeta: [web-admin-app, mcp-backoffice, servico-identidade-familia, servico-alimentacao, servico-saude]
 atualizado: 2026-12-13
@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 ## Resumo
 
-Ver com facilidade as informações de um usuário e da família dele (pedido: "frontend para a fácil visualização das informações do usuário"). O operador busca por e-mail, nome ou identificador e chega a uma **ficha** que junta conta, família, membros e os dados de cada membro em cada módulo (alimentação e saúde), além de uma **linha do tempo** com o que aconteceu na conta e na família. Dados de saúde e de dependentes ficam escondidos até o operador revelá-los com um motivo [sugestão BKO-P-14].
+Ver com facilidade as informações de um usuário e da família dele (pedido: "frontend para a fácil visualização das informações do usuário"). O operador busca por e-mail, nome ou identificador e chega a uma **ficha** que junta conta, família, membros e os dados de cada membro em cada módulo (alimentação e saúde), além de uma **linha do tempo** com o que aconteceu na conta e na família. Dados de saúde e de dependentes ficam escondidos até o operador revelá-los com um motivo.
 
 Muda a versão de 2026-12-07, que só mostrava metadados e proibia dados de saúde, receitas e cardápios.
 
@@ -22,12 +22,12 @@ Operador com papel Suporte, Administrador da plataforma ou Leitura (o Leitura n�
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-BKO-VISAO-001 | Buscar usuário ou família | pedido (2026-12-13); versão de 2026-12-07 (`RF-BKO-USUARIO-001`) | proposto |
-| RF-BKO-VISAO-002 | Ficha do usuário | pedido (2026-12-13) | proposto |
-| RF-BKO-VISAO-003 | Ficha da família | pedido (2026-12-13) | proposto |
-| RF-BKO-VISAO-004 | Dados do membro em cada módulo | pedido (2026-12-13); [sugestão BKO-P-14] | proposto |
-| RF-BKO-VISAO-005 | Revelar dado sensível com motivo | derivado; [sugestão BKO-P-14] | proposto |
-| RF-BKO-VISAO-006 | Linha do tempo da conta e da família | derivado | proposto |
+| RF-BKO-VISAO-001 | Buscar usuário ou família | pedido (2026-12-13); versão de 2026-12-07 (`RF-BKO-USUARIO-001`) | aprovado |
+| RF-BKO-VISAO-002 | Ficha do usuário | pedido (2026-12-13) | aprovado |
+| RF-BKO-VISAO-003 | Ficha da família | pedido (2026-12-13) | aprovado |
+| RF-BKO-VISAO-004 | Dados do membro em cada módulo | pedido (2026-12-13); | aprovado |
+| RF-BKO-VISAO-005 | Revelar dado sensível com motivo | derivado; | aprovado |
+| RF-BKO-VISAO-006 | Linha do tempo da conta e da família | derivado | aprovado |
 
 ## Documentos
 

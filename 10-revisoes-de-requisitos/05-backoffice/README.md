@@ -16,43 +16,42 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T09:03:25. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T13:17:08. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**0 de 57 RFs prontos para desenvolvimento (0.0%)**; 32 artefatos bloqueando.
+**0 de 57 RFs prontos para desenvolvimento (0.0%)**; 9 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 57 | 0 | 0 |
-| Pergunta em aberto | 13 | 1 | 0 |
-| ADR | 9 | 6 | 0 |
+| Requisito | 57 | 57 | 0 |
+| Pergunta em aberto | 13 | 13 | 0 |
+| ADR | 9 | 9 | 0 |
 
 Principais bloqueios:
 
 - Contratos CQRS no catálogo (`03-arquitetura/01-sistema/03-cqrs-e-eventos`) — pendente / lacuna (57 RF)
-- ADR-0061 — API de gestão: contrato administrativo único, espelho dos comandos do app e lotes assíncronos — proposto (41 RF)
-- ADR-0060 — Identidade dos operadores: pool do backoffice com SSO entre canais, passkey preferida e MFA obrigatório — proposto (34 RF)
-- Aprovação dos RFs da capacidade acoes-de-familia — não aprovados (9 RF)
-- Aprovação dos RFs da capacidade api-de-gestao — não aprovados (9 RF)
 - Telas da capacidade acoes-de-familia (não desenhadas) — ausentes (9 RF)
 - Telas da capacidade api-de-gestao (não desenhadas) — ausentes (9 RF)
-- Aprovação dos RFs da capacidade acesso-de-operadores — não aprovados (8 RF)
-- Aprovação dos RFs da capacidade gestao-de-catalogo-base — não aprovados (8 RF)
-- Aprovação dos RFs da capacidade servidor-mcp — não aprovados (8 RF)
+- Telas da capacidade acesso-de-operadores (não desenhadas) — ausentes (8 RF)
+- Telas da capacidade gestao-de-catalogo-base (não desenhadas) — ausentes (8 RF)
+- Telas da capacidade servidor-mcp (não desenhadas) — ausentes (8 RF)
+- Telas da capacidade uso-do-assistente (não desenhadas) — ausentes (6 RF)
+- Telas da capacidade visao-do-usuario-e-da-familia (não desenhadas) — ausentes (6 RF)
+- Telas da capacidade trilha-de-auditoria (não desenhadas) — ausentes (3 RF)
 
 ## Auditorias
 
 | Data | RFs prontos | % | Bloqueios | Relatório |
 |---|---|---|---|---|
-| 2026-12-13 | 0 / 57 | 0.0% | 32 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
+| 2026-12-13 | 0 / 57 | 0.0% | 9 | [2026-12-13-auditoria.html](auditorias/2026-12-13-auditoria.html) |
 
 ## Rodadas de revisão
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-13-r01](revisoes/2026-12-13-r01/) | 2026-12-13 | — | — | — | — | — |
-| [2026-12-13-r01](revisoes/2026-12-13-r01/) | 2026-12-13 | — | — | — | — | — |
-| [2026-12-13-r01](revisoes/2026-12-13-r01/) | 2026-12-13 | — | — | — | — | — |
+| [2026-12-13-r01](revisoes/2026-12-13-r01/) | 2026-12-13 | 2026-12-13 | Guilherme | 82 | 0 | 0 |
+| [2026-12-13-r01](revisoes/2026-12-13-r01/) | 2026-12-13 | 2026-12-13 | Guilherme | 82 | 0 | 0 |
+| [2026-12-13-r01](revisoes/2026-12-13-r01/) | 2026-12-13 | 2026-12-13 | Guilherme | 82 | 0 | 0 |
 
 <!-- gerado:fim -->

@@ -14,7 +14,7 @@ Operadores: **Bia** (suporte), **Caio** (curador) e **Rafa** (administrador da p
 
 **Como** operadora, **quero** conectar o Claude Code ao backoffice com o meu login, **para** pedir as ações em linguagem natural.
 
-- Origem: pedido (2026-12-13): "também com login via SSO e MFA"; [sugestão BKO-P-20]. Regras: `RN-BKO-MCP-001`, `RN-BKO-ACESSO-003`. Fluxo: `FL-BKO-ACESSO-03`.
+- Origem: pedido (2026-12-13): "também com login via SSO e MFA";. Regras: `RN-BKO-MCP-001`, `RN-BKO-ACESSO-003`. Fluxo: `FL-BKO-ACESSO-03`.
 
 ```gherkin
 Cenário: Conectar
@@ -125,7 +125,7 @@ Cenário: Revelar pelo MCP
 
 **Como** curador, **quero** enviar um lote do catálogo pelo MCP e receber o relatório, **para** fazer a atualização trimestral numa conversa.
 
-- Origem: pedido (2026-12-13); [sugestão BKO-P-21]. Regras: `RN-BKO-MCP-006`.
+- Origem: pedido (2026-12-13);. Regras: `RN-BKO-MCP-006`.
 
 ```gherkin
 Cenário: Enviar o lote

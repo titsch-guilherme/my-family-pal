@@ -33,7 +33,7 @@ Cenário: Leitura não pode alterar
 
 **Como** administrador da plataforma, **quero** mudar o teto mensal padrão sem depender de deploy, **para** ajustar o custo do assistente ao que as famílias realmente usam.
 
-- Origem: IA-P-17 (pedido do responsável na r01 do módulo 04); RNF-CUSTOS-006. Regras: `RN-BKO-USOIA-002` a `-005`. [sugestão BKO-P-25]
+- Origem: IA-P-17 (pedido do responsável na r01 do módulo 04); RNF-CUSTOS-006. Regras: `RN-BKO-USOIA-002` a `-005`.
 
 ```gherkin
 Cenário: Aumentar o teto
@@ -60,7 +60,7 @@ Cenário: A família não vê valor em dinheiro
 
 **Como** administrador da plataforma, **quero** dar a uma família um teto diferente do padrão, **para** resolver um caso de atendimento ou um teste sem mudar o valor de todo mundo.
 
-- Origem: IA-P-17. Regras: `RN-BKO-USOIA-003`, `-004`, `-006`. [sugestão BKO-P-25]
+- Origem: IA-P-17. Regras: `RN-BKO-USOIA-003`, `-004`, `-006`.
 
 ```gherkin
 Cenário: Exceção com prazo

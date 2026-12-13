@@ -1,6 +1,6 @@
 ---
 id: CAP-BKO-API
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice, 98-prompt/2026-12-13-007-backoffice-v1.md]
 afeta: [web-admin-app, mcp-backoffice, servico-identidade-familia, servico-alimentacao, servico-saude]
 atualizado: 2026-12-13
@@ -22,15 +22,15 @@ Operador (Suporte ou Administrador da plataforma para alterar dados de membros; 
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-BKO-API-001 | Acessar a API com o login do operador | pedido (2026-12-13); [sugestão BKO-P-17] | proposto |
-| RF-BKO-API-002 | Consultar usuários, famílias e dados dos membros pela API | pedido (2026-12-13); [sugestão BKO-P-14] | proposto |
-| RF-BKO-API-003 | Gerir o cardápio de uma família pela API | pedido (2026-12-13): "cardápio"; [sugestão BKO-P-15] | proposto |
-| RF-BKO-API-004 | Gerir as receitas de uma família pela API | pedido (2026-12-13): "receitas"; [sugestão BKO-P-15] | proposto |
-| RF-BKO-API-005 | Gerir alimentos, metas e restrições pela API | pedido (2026-12-13): "etc."; [sugestão BKO-P-15] | proposto |
-| RF-BKO-API-006 | Executar as ações de família pela API | princípio P1 | proposto |
-| RF-BKO-API-007 | Contrato publicado e versionado | derivado (integração) | proposto |
-| RF-BKO-API-008 | Erros, limites e repetição segura | derivado (integração) | proposto |
-| RF-BKO-API-009 | Gerir treinos e objetivos de um membro pela API | pedido (2026-12-13): "etc."; [sugestão BKO-P-14], [sugestão BKO-P-15] | proposto |
+| RF-BKO-API-001 | Acessar a API com o login do operador | pedido (2026-12-13); | aprovado |
+| RF-BKO-API-002 | Consultar usuários, famílias e dados dos membros pela API | pedido (2026-12-13); | aprovado |
+| RF-BKO-API-003 | Gerir o cardápio de uma família pela API | pedido (2026-12-13): "cardápio"; | aprovado |
+| RF-BKO-API-004 | Gerir as receitas de uma família pela API | pedido (2026-12-13): "receitas"; | aprovado |
+| RF-BKO-API-005 | Gerir alimentos, metas e restrições pela API | pedido (2026-12-13): "etc."; | aprovado |
+| RF-BKO-API-006 | Executar as ações de família pela API | princípio P1 | aprovado |
+| RF-BKO-API-007 | Contrato publicado e versionado | derivado (integração) | aprovado |
+| RF-BKO-API-008 | Erros, limites e repetição segura | derivado (integração) | aprovado |
+| RF-BKO-API-009 | Gerir treinos e objetivos de um membro pela API | pedido (2026-12-13): "etc.";, | aprovado |
 
 ## Documentos
 

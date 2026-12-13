@@ -37,7 +37,7 @@ Como ler:
 | **Convidado** | Pessoa que recebeu um link de convite e ainda não aceitou. | | Lead, prospect |
 | **Membro pendente** | Membro adulto com status **Pendente**: o convite foi compartilhado e ainda não foi aceito (inclusive quando o convite expirou). Cancelar o convite remove o membro pendente (`RN-IDF-CONVITE-011`). | Aparece na lista da família com o rótulo "Pendente" (ou "Convite expirado"). | Inativo |
 | **Operador** (`Operator`) | Pessoa da equipe do My Family Pal que usa o backoffice para administrar o produto (ex.: catálogo base de alimentos, suporte). Não faz parte de nenhuma família por esse papel. | Diferente do administrador de uma família. | Admin (sem qualificar), administrador do sistema |
-| **Papéis de operador** | Papéis do backoffice (`01-requisitos-funcionais/05-backoffice`, v1, sugestão `BKO-P-18`): **Administrador da plataforma** (`platform-admin`), **Suporte** (`support`), **Curador de catálogo** (`catalog-curator`) e **Leitura** (`viewer`). | Não se misturam com os papéis da família: um operador não é Administrador de família por ser operador. | Admin (sem qualificar) |
+| **Papéis de operador** | Papéis do backoffice (`01-requisitos-funcionais/05-backoffice`, v1, decidido em 2026-12-13, `BKO-P-18`): **Administrador da plataforma** (`platform-admin`), **Suporte** (`support`), **Curador de catálogo** (`catalog-curator`) e **Leitura** (`viewer`). | Não se misturam com os papéis da família: um operador não é Administrador de família por ser operador. | Admin (sem qualificar) |
 
 ## 2. Produto e assistente
 

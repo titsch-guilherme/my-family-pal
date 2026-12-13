@@ -1,6 +1,6 @@
 ---
 id: CAP-BKO-ACESSO
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice, 98-prompt/2026-12-13-007-backoffice-v1.md]
 afeta: [web-admin-app, mcp-backoffice]
 atualizado: 2026-12-13
@@ -22,14 +22,14 @@ Operador (qualquer papel); administrador da plataforma (gere operadores e papéi
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-BKO-ACESSO-001 | Entrar com passkey | pedido (2026-12-13); [sugestão BKO-P-16] | proposto |
-| RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | pedido (2026-12-13); [sugestão BKO-P-16] | proposto |
-| RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | pedido (2026-12-13) | proposto |
-| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | derivado; [sugestão BKO-P-22] | proposto |
-| RF-BKO-ACESSO-005 | Sessão com prazo e saída | derivado; RNF-ADMIN-SEG-002 | proposto |
-| RF-BKO-ACESSO-006 | Gerir operadores | derivado (sem cadastro aberto, PQ-063); [sugestão BKO-P-18] | proposto |
-| RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | derivado; [sugestão BKO-P-18] | proposto |
-| RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | derivado | proposto |
+| RF-BKO-ACESSO-001 | Entrar com passkey | pedido (2026-12-13); | aprovado |
+| RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | pedido (2026-12-13); | aprovado |
+| RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | pedido (2026-12-13) | aprovado |
+| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | derivado; | aprovado |
+| RF-BKO-ACESSO-005 | Sessão com prazo e saída | derivado; RNF-ADMIN-SEG-002 | aprovado |
+| RF-BKO-ACESSO-006 | Gerir operadores | derivado (sem cadastro aberto, PQ-063); | aprovado |
+| RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | derivado; | aprovado |
+| RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | derivado | aprovado |
 
 ## Documentos
 

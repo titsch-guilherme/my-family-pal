@@ -1,9 +1,10 @@
 ---
 id: ADR-0062
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice (RF-BKO-MCP-001 a -008; BKO-P-20), 98-prompt/2026-12-13-007-backoffice-v1.md, ADR-0003, ADR-0005, ADR-0006, ADR-0017, ADR-0033, ADR-0060, ADR-0061, 01-requisitos-funcionais/04-assistente-ia (IA-P-12)]
 afeta: [mcp-backoffice, web-admin-app, codigo/contratos, codigo/infra]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (05-backoffice)
 ---
 
 # ADR-0062 — Servidor MCP do backoffice: componente próprio, recurso OAuth do pool do backoffice e ferramentas geradas do contrato administrativo

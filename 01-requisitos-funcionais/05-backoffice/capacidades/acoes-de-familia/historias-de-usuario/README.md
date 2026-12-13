@@ -14,7 +14,7 @@ Família dos exemplos: a dos [dados de exemplo](../../../../_artefatos/dados-de-
 
 **Como** operadora de suporte, **quero** bloquear uma conta que viola as regras de uso, **para** proteger a plataforma e as famílias.
 
-- Origem: versão de 2026-12-07 (`RF-BKO-USUARIO-004`); [sugestão BKO-P-23]. Regras: `RN-BKO-ACAO-001`, `-003`. Fluxo: `FL-BKO-ACAO-01`.
+- Origem: versão de 2026-12-07 (`RF-BKO-USUARIO-004`);. Regras: `RN-BKO-ACAO-001`, `-003`. Fluxo: `FL-BKO-ACAO-01`.
 
 ```gherkin
 Cenário: Bloquear com um clique
@@ -172,7 +172,7 @@ Cenário: Sem desfazer
 
 **Como** operadora de suporte, **quero** que cada ação seja um botão com uma confirmação curta, **para** resolver o atendimento rápido sem errar.
 
-- Origem: pedido (2026-12-13): "ações de 1 click"; [sugestão BKO-P-22]. Regras: `RN-BKO-ACAO-001`, `-002`.
+- Origem: pedido (2026-12-13): "ações de 1 click";. Regras: `RN-BKO-ACAO-001`, `-002`.
 
 ```gherkin
 Cenário: Confirmação no próprio botão

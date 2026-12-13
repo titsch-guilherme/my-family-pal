@@ -1,9 +1,10 @@
 ---
 id: ADR-0061
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice (RF-BKO-API-001 a -009, RF-BKO-CATBASE-002 a -004, -007, RF-BKO-ACAO-*, RF-BKO-AUDIT-001; BKO-P-15, BKO-P-21), 98-prompt/2026-12-13-007-backoffice-v1.md, ADR-0003, ADR-0015, ADR-0018, ADR-0019, ADR-0020, ADR-0033, ADR-0046, ADR-0060, 03-arquitetura/01-sistema/03-cqrs-e-eventos (seção 2.2)]
 afeta: [servico-identidade-familia, servico-alimentacao, servico-saude, web-admin-app, mcp-backoffice, codigo/contratos, codigo/infra]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (05-backoffice)
 ---
 
 # ADR-0061 — API de gestão: contrato administrativo único, espelho dos comandos do app e lotes assíncronos

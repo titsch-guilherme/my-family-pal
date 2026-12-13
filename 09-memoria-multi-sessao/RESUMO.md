@@ -45,7 +45,7 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 
 ## Propostas aguardando aprovação
 
-- **Backoffice v1 (2026-12-13):** módulo 05 reescrito (57 RFs, com o teto do assistente configurável pedido na r01 do 04), ADR-0060 a ADR-0062 e `BKO-P-14` a `BKO-P-25`, na rodada r01 do 05 ([log 42](logs/2026-12-13-42-backoffice-v1.md)).
+- **Backoffice v1 (2026-12-13):** módulo 05 reescrito (57 RFs, com o teto do assistente configurável pedido na r01 do 04), ADR-0060 a ADR-0062 e `BKO-P-14` a `BKO-P-25`, aprovados na rodada r01 do 05 em 2026-12-13 ([log 42](logs/2026-12-13-42-backoffice-v1.md)).
 - **Aguardando revisão:** ADRs 0031–0034 (iteração 06) e 0035–0036 (ambiente local; workflows e templates de PR), além das 20 escolhas técnicas da ata da iteração 06. ADR-0038 e ADR-0039 foram aprovados na revisão do módulo 03; ADR-0040 (privacidade do treino em segundo plano, it. 24) foi aprovado na r04. Próximo número livre: **ADR-0041**.
 - **Adiados com gatilho:** ADR-0024 (provedor de LLM) e outros itens em `decisoes-adiadas.md`.
 

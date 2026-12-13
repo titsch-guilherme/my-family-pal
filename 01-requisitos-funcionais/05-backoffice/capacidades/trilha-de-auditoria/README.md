@@ -1,6 +1,6 @@
 ---
 id: CAP-BKO-AUDIT
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice]
 afeta: [web-admin-app, mcp-backoffice, servico-identidade-familia, servico-alimentacao, servico-saude]
 atualizado: 2026-12-13
@@ -20,9 +20,9 @@ Administrador da plataforma e Leitura (toda a trilha); Suporte e Curador (só as
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-BKO-AUDIT-001 | Registrar leituras e ações de todos os canais | versão de 2026-12-07 (`RF-BKO-USUARIO-007`); RNF-PRIV-013 | proposto |
-| RF-BKO-AUDIT-002 | Consultar a trilha | versão de 2026-12-07 (`RF-BKO-USUARIO-007`) | proposto |
-| RF-BKO-AUDIT-003 | Trilha imutável e com retenção definida | RNF-OBS-007 | proposto |
+| RF-BKO-AUDIT-001 | Registrar leituras e ações de todos os canais | versão de 2026-12-07 (`RF-BKO-USUARIO-007`); RNF-PRIV-013 | aprovado |
+| RF-BKO-AUDIT-002 | Consultar a trilha | versão de 2026-12-07 (`RF-BKO-USUARIO-007`) | aprovado |
+| RF-BKO-AUDIT-003 | Trilha imutável e com retenção definida | RNF-OBS-007 | aprovado |
 
 ## Documentos
 

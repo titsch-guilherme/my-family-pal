@@ -85,7 +85,7 @@ Cenário: Família sem administrador ativo
 
 **Como** operadora de suporte, **quero** ver o que um membro tem em cada módulo, **para** entender a dúvida dele sem pedir prints.
 
-- Origem: pedido (2026-12-13): "fácil visualização das informações do usuário"; [sugestão BKO-P-14]. Regras: `RN-BKO-VISAO-004`, `-005`.
+- Origem: pedido (2026-12-13): "fácil visualização das informações do usuário";. Regras: `RN-BKO-VISAO-004`, `-005`.
 
 ```gherkin
 Cenário: Alimentação da família
@@ -111,7 +111,7 @@ Cenário: Conteúdo de conversa nunca aparece
 
 **Como** operadora de suporte, **quero** revelar um dado de saúde ou de dependente só quando preciso, **para** atender sem expor o que não é necessário.
 
-- Origem: derivado; [sugestão BKO-P-14]. Regras: `RN-BKO-VISAO-005`.
+- Origem: derivado;. Regras: `RN-BKO-VISAO-005`.
 
 ```gherkin
 Cenário: Revelar

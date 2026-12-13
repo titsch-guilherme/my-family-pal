@@ -1,6 +1,6 @@
 ---
 id: CAP-BKO-CATBASE
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice, 98-prompt/2026-12-13-007-backoffice-v1.md, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos, ADR-0046]
 afeta: [web-admin-app, mcp-backoffice, servico-alimentacao]
 atualizado: 2026-12-13
@@ -22,14 +22,14 @@ Curador de catálogo e Administrador da plataforma (alteram); Suporte e Leitura 
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-BKO-CATBASE-001 | Consultar o catálogo base | versão de 2026-12-07 | proposto |
-| RF-BKO-CATBASE-002 | Enviar um lote e ver a prévia | pedido (2026-12-13): "alterações em bulk"; [sugestão BKO-P-21] | proposto |
-| RF-BKO-CATBASE-003 | Aplicar o lote e acompanhar o processamento | pedido (2026-12-13); [sugestão BKO-P-21] | proposto |
-| RF-BKO-CATBASE-004 | Desativar, reativar e verificar itens em lote | pedido (2026-12-13); (decidido em 2026-12-12, ALI-P-32) | proposto |
-| RF-BKO-CATBASE-005 | Corrigir um item pela tela | versão de 2026-12-07 | proposto |
-| RF-BKO-CATBASE-006 | Revisar sugestões de produtos das famílias | versão de 2026-12-07; `RN-ALI-ALIMENTO-008` | proposto |
-| RF-BKO-CATBASE-007 | Desfazer um lote aplicado | derivado; [sugestão BKO-P-21] | proposto |
-| RF-BKO-CATBASE-008 | Histórico do item e dos lotes | versão de 2026-12-07 | proposto |
+| RF-BKO-CATBASE-001 | Consultar o catálogo base | versão de 2026-12-07 | aprovado |
+| RF-BKO-CATBASE-002 | Enviar um lote e ver a prévia | pedido (2026-12-13): "alterações em bulk"; | aprovado |
+| RF-BKO-CATBASE-003 | Aplicar o lote e acompanhar o processamento | pedido (2026-12-13); | aprovado |
+| RF-BKO-CATBASE-004 | Desativar, reativar e verificar itens em lote | pedido (2026-12-13); (decidido em 2026-12-12, ALI-P-32) | aprovado |
+| RF-BKO-CATBASE-005 | Corrigir um item pela tela | versão de 2026-12-07 | aprovado |
+| RF-BKO-CATBASE-006 | Revisar sugestões de produtos das famílias | versão de 2026-12-07; `RN-ALI-ALIMENTO-008` | aprovado |
+| RF-BKO-CATBASE-007 | Desfazer um lote aplicado | derivado; | aprovado |
+| RF-BKO-CATBASE-008 | Histórico do item e dos lotes | versão de 2026-12-07 | aprovado |
 
 ## Documentos
 

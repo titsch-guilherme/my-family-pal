@@ -1,6 +1,6 @@
 ---
 id: CAP-BKO-ACAO
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice, 98-prompt/2026-12-13-007-backoffice-v1.md, 01-requisitos-funcionais/01-identidade-e-familia]
 afeta: [web-admin-app, mcp-backoffice, servico-identidade-familia, servico-alimentacao, servico-saude]
 atualizado: 2026-12-13
@@ -22,15 +22,15 @@ Operador com papel Suporte ou Administrador da plataforma (exportar dados e excl
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-BKO-ACAO-001 | Bloquear e desbloquear usuário | versão de 2026-12-07 (`RF-BKO-USUARIO-004`); [sugestão BKO-P-23] | proposto |
-| RF-BKO-ACAO-002 | Bloquear e desbloquear família | versão de 2026-12-07 (`RF-BKO-USUARIO-005`) | proposto |
-| RF-BKO-ACAO-003 | Encerrar as sessões do usuário | versão de 2026-12-07 (`RF-BKO-USUARIO-006`) | proposto |
-| RF-BKO-ACAO-004 | Cancelar convite pendente | versão de 2026-12-07 (`RF-BKO-USUARIO-006`); `RF-IDF-CONVITE-007` | proposto |
-| RF-BKO-ACAO-005 | Promover adulto a administrador da família | pedido (2026-12-13); `RF-IDF-FAMILIA-004` | proposto |
-| RF-BKO-ACAO-006 | Remover membro da família | pedido (2026-12-13); `RF-IDF-FAMILIA-006`, `-007` | proposto |
-| RF-BKO-ACAO-007 | Exportar os dados de um usuário a pedido do titular | (decidido em 2026-12-07, PQ-030) | proposto |
-| RF-BKO-ACAO-008 | Excluir a conta a pedido do titular | (decidido em 2026-12-07, PQ-030); `RF-IDF-AUTH-010` | proposto |
-| RF-BKO-ACAO-009 | Confirmação de um clique, resultado e desfazer | pedido (2026-12-13); [sugestão BKO-P-22] | proposto |
+| RF-BKO-ACAO-001 | Bloquear e desbloquear usuário | versão de 2026-12-07 (`RF-BKO-USUARIO-004`); | aprovado |
+| RF-BKO-ACAO-002 | Bloquear e desbloquear família | versão de 2026-12-07 (`RF-BKO-USUARIO-005`) | aprovado |
+| RF-BKO-ACAO-003 | Encerrar as sessões do usuário | versão de 2026-12-07 (`RF-BKO-USUARIO-006`) | aprovado |
+| RF-BKO-ACAO-004 | Cancelar convite pendente | versão de 2026-12-07 (`RF-BKO-USUARIO-006`); `RF-IDF-CONVITE-007` | aprovado |
+| RF-BKO-ACAO-005 | Promover adulto a administrador da família | pedido (2026-12-13); `RF-IDF-FAMILIA-004` | aprovado |
+| RF-BKO-ACAO-006 | Remover membro da família | pedido (2026-12-13); `RF-IDF-FAMILIA-006`, `-007` | aprovado |
+| RF-BKO-ACAO-007 | Exportar os dados de um usuário a pedido do titular | (decidido em 2026-12-07, PQ-030) | aprovado |
+| RF-BKO-ACAO-008 | Excluir a conta a pedido do titular | (decidido em 2026-12-07, PQ-030); `RF-IDF-AUTH-010` | aprovado |
+| RF-BKO-ACAO-009 | Confirmação de um clique, resultado e desfazer | pedido (2026-12-13); | aprovado |
 
 ## Documentos
 

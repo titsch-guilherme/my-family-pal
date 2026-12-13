@@ -3,7 +3,7 @@
   "titulo": "05-backoffice",
   "sigla": "BKO",
   "data": "2026-12-13",
-  "gerado_em": "2026-12-13T09:03:19",
+  "gerado_em": "2026-12-13T13:17:08",
   "total_rf": 57,
   "prontos": 0,
   "percentual": 0.0,
@@ -24,15 +24,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-16"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -66,8 +66,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0060"
         },
         {
           "grupo": "Arquitetura",
@@ -126,7 +126,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -146,15 +146,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-16"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -188,8 +188,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0060"
         },
         {
           "grupo": "Arquitetura",
@@ -248,7 +248,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -268,8 +268,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -310,8 +310,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0060"
         },
         {
           "grupo": "Arquitetura",
@@ -370,7 +370,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -390,15 +390,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-22"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -432,8 +432,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0060"
         },
         {
           "grupo": "Arquitetura",
@@ -492,7 +492,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -512,8 +512,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -554,8 +554,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0060"
         },
         {
           "grupo": "Arquitetura",
@@ -614,7 +614,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -634,15 +634,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-18"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -676,8 +676,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0060"
         },
         {
           "grupo": "Arquitetura",
@@ -736,7 +736,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -756,15 +756,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-18"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -798,8 +798,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0060"
         },
         {
           "grupo": "Arquitetura",
@@ -858,7 +858,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -878,8 +878,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -920,8 +920,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0060"
         },
         {
           "grupo": "Arquitetura",
@@ -980,7 +980,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -1000,15 +1000,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-23"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -1042,8 +1042,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -1102,7 +1102,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -1122,8 +1122,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1164,8 +1164,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -1224,7 +1224,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -1244,8 +1244,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1286,8 +1286,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -1346,7 +1346,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 3,
       "pronto": false
     },
@@ -1366,8 +1366,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1408,8 +1408,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -1468,7 +1468,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -1488,8 +1488,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1530,8 +1530,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -1590,7 +1590,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -1610,8 +1610,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1652,8 +1652,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -1712,7 +1712,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -1732,8 +1732,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1774,8 +1774,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -1834,7 +1834,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -1854,8 +1854,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -1896,8 +1896,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -1956,7 +1956,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -1976,15 +1976,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-22"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2018,8 +2018,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -2078,7 +2078,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -2098,15 +2098,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-17"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2140,8 +2140,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -2200,7 +2200,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2220,15 +2220,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-14"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2262,8 +2262,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -2322,7 +2322,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2342,15 +2342,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-15"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2384,8 +2384,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -2444,7 +2444,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2464,15 +2464,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-15"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2506,8 +2506,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -2566,7 +2566,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2586,15 +2586,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-15"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -2628,8 +2628,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -2688,7 +2688,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2708,8 +2708,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2750,8 +2750,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -2810,7 +2810,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2830,8 +2830,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2872,8 +2872,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -2932,7 +2932,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -2952,8 +2952,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -2994,8 +2994,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -3054,7 +3054,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3074,15 +3074,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-14, BKO-P-15"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -3116,8 +3116,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -3176,7 +3176,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 1,
       "pronto": false
     },
@@ -3196,8 +3196,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -3238,8 +3238,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0046, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -3298,7 +3298,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -3318,15 +3318,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-21"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -3360,8 +3360,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0046, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -3420,7 +3420,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -3440,15 +3440,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-21"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -3482,8 +3482,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0046, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -3542,7 +3542,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -3562,8 +3562,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -3604,8 +3604,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0046, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -3664,7 +3664,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -3684,8 +3684,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -3726,8 +3726,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0046, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -3786,7 +3786,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -3806,8 +3806,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -3848,8 +3848,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0046, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -3908,7 +3908,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -3928,15 +3928,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-21"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -3970,8 +3970,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0046, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -4030,7 +4030,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -4050,8 +4050,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4092,8 +4092,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0046, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -4152,7 +4152,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -4172,15 +4172,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-20"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -4214,8 +4214,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0062 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0062"
         },
         {
           "grupo": "Arquitetura",
@@ -4274,7 +4274,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -4294,8 +4294,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4336,8 +4336,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0062 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0062"
         },
         {
           "grupo": "Arquitetura",
@@ -4396,7 +4396,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -4416,8 +4416,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4458,8 +4458,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0062 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0062"
         },
         {
           "grupo": "Arquitetura",
@@ -4518,7 +4518,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -4538,8 +4538,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4580,8 +4580,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0062 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0062"
         },
         {
           "grupo": "Arquitetura",
@@ -4640,7 +4640,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -4660,8 +4660,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4702,8 +4702,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0062 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0062"
         },
         {
           "grupo": "Arquitetura",
@@ -4762,7 +4762,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -4782,15 +4782,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-21"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -4824,8 +4824,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0062 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0062"
         },
         {
           "grupo": "Arquitetura",
@@ -4884,7 +4884,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -4904,8 +4904,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -4946,8 +4946,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0062 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0062"
         },
         {
           "grupo": "Arquitetura",
@@ -5006,7 +5006,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -5026,8 +5026,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5068,8 +5068,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0060 (proposto), ADR-0062 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0060, ADR-0062"
         },
         {
           "grupo": "Arquitetura",
@@ -5128,7 +5128,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -5148,8 +5148,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5190,8 +5190,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0010, ADR-0014, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -5250,7 +5250,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -5270,8 +5270,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5312,8 +5312,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0010, ADR-0014, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -5372,7 +5372,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -5392,8 +5392,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5434,8 +5434,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0010, ADR-0014, ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -5494,7 +5494,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -5514,8 +5514,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5556,8 +5556,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -5616,7 +5616,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -5636,15 +5636,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-25"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -5678,8 +5678,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -5738,7 +5738,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -5758,15 +5758,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-25"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -5800,8 +5800,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -5860,7 +5860,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -5880,8 +5880,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -5922,8 +5922,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -5982,7 +5982,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -6002,8 +6002,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -6044,8 +6044,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -6104,7 +6104,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -6124,8 +6124,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -6166,8 +6166,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -6226,7 +6226,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -6246,8 +6246,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -6288,8 +6288,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -6348,7 +6348,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -6368,8 +6368,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -6410,8 +6410,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -6470,7 +6470,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -6490,8 +6490,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -6532,8 +6532,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -6592,7 +6592,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -6612,15 +6612,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-14"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -6654,8 +6654,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -6714,7 +6714,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -6734,15 +6734,15 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
           "chave": "sugestoes",
           "rotulo": "Sem sugestão a confirmar",
-          "status": "falha",
-          "detalhe": "BKO-P-14"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Requisito",
@@ -6776,8 +6776,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -6836,7 +6836,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 5,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     },
@@ -6856,8 +6856,8 @@
           "grupo": "Requisito",
           "chave": "aprovado",
           "rotulo": "Requisito aprovado",
-          "status": "falha",
-          "detalhe": "status `proposto`"
+          "status": "ok",
+          "detalhe": "status `aprovado`"
         },
         {
           "grupo": "Requisito",
@@ -6898,8 +6898,8 @@
           "grupo": "Arquitetura",
           "chave": "adr",
           "rotulo": "ADRs aprovados",
-          "status": "falha",
-          "detalhe": "ADR-0061 (proposto)"
+          "status": "ok",
+          "detalhe": "ADR-0061"
         },
         {
           "grupo": "Arquitetura",
@@ -6958,7 +6958,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 4,
+      "falhas": 2,
       "avisos": 2,
       "pronto": false
     }
@@ -7041,159 +7041,6 @@
       ]
     },
     {
-      "chave": "ADR:ADR-0061",
-      "tipo": "ADR",
-      "rotulo": "ADR-0061 — API de gestão: contrato administrativo único, espelho dos comandos do app e lotes assíncronos",
-      "situacao": "proposto",
-      "rfs": [
-        "RF-BKO-ACAO-001",
-        "RF-BKO-ACAO-002",
-        "RF-BKO-ACAO-003",
-        "RF-BKO-ACAO-004",
-        "RF-BKO-ACAO-005",
-        "RF-BKO-ACAO-006",
-        "RF-BKO-ACAO-007",
-        "RF-BKO-ACAO-008",
-        "RF-BKO-ACAO-009",
-        "RF-BKO-API-001",
-        "RF-BKO-API-002",
-        "RF-BKO-API-003",
-        "RF-BKO-API-004",
-        "RF-BKO-API-005",
-        "RF-BKO-API-006",
-        "RF-BKO-API-007",
-        "RF-BKO-API-008",
-        "RF-BKO-API-009",
-        "RF-BKO-CATBASE-001",
-        "RF-BKO-CATBASE-002",
-        "RF-BKO-CATBASE-003",
-        "RF-BKO-CATBASE-004",
-        "RF-BKO-CATBASE-005",
-        "RF-BKO-CATBASE-006",
-        "RF-BKO-CATBASE-007",
-        "RF-BKO-CATBASE-008",
-        "RF-BKO-AUDIT-001",
-        "RF-BKO-AUDIT-002",
-        "RF-BKO-AUDIT-003",
-        "RF-BKO-USOIA-001",
-        "RF-BKO-USOIA-002",
-        "RF-BKO-USOIA-003",
-        "RF-BKO-USOIA-004",
-        "RF-BKO-USOIA-005",
-        "RF-BKO-USOIA-006",
-        "RF-BKO-VISAO-001",
-        "RF-BKO-VISAO-002",
-        "RF-BKO-VISAO-003",
-        "RF-BKO-VISAO-004",
-        "RF-BKO-VISAO-005",
-        "RF-BKO-VISAO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "ADR:ADR-0060",
-      "tipo": "ADR",
-      "rotulo": "ADR-0060 — Identidade dos operadores: pool do backoffice com SSO entre canais, passkey preferida e MFA obrigatório",
-      "situacao": "proposto",
-      "rfs": [
-        "RF-BKO-ACESSO-001",
-        "RF-BKO-ACESSO-002",
-        "RF-BKO-ACESSO-003",
-        "RF-BKO-ACESSO-004",
-        "RF-BKO-ACESSO-005",
-        "RF-BKO-ACESSO-006",
-        "RF-BKO-ACESSO-007",
-        "RF-BKO-ACESSO-008",
-        "RF-BKO-ACAO-001",
-        "RF-BKO-ACAO-002",
-        "RF-BKO-ACAO-003",
-        "RF-BKO-ACAO-004",
-        "RF-BKO-ACAO-005",
-        "RF-BKO-ACAO-006",
-        "RF-BKO-ACAO-007",
-        "RF-BKO-ACAO-008",
-        "RF-BKO-ACAO-009",
-        "RF-BKO-API-001",
-        "RF-BKO-API-002",
-        "RF-BKO-API-003",
-        "RF-BKO-API-004",
-        "RF-BKO-API-005",
-        "RF-BKO-API-006",
-        "RF-BKO-API-007",
-        "RF-BKO-API-008",
-        "RF-BKO-API-009",
-        "RF-BKO-MCP-001",
-        "RF-BKO-MCP-002",
-        "RF-BKO-MCP-003",
-        "RF-BKO-MCP-004",
-        "RF-BKO-MCP-005",
-        "RF-BKO-MCP-006",
-        "RF-BKO-MCP-007",
-        "RF-BKO-MCP-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:acoes-de-familia",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade acoes-de-familia",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-BKO-ACAO-001",
-        "RF-BKO-ACAO-002",
-        "RF-BKO-ACAO-003",
-        "RF-BKO-ACAO-004",
-        "RF-BKO-ACAO-005",
-        "RF-BKO-ACAO-006",
-        "RF-BKO-ACAO-007",
-        "RF-BKO-ACAO-008",
-        "RF-BKO-ACAO-009"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "ACAO-001 `proposto`",
-        "ACAO-002 `proposto`",
-        "ACAO-003 `proposto`",
-        "ACAO-004 `proposto`",
-        "ACAO-005 `proposto`",
-        "ACAO-006 `proposto`",
-        "ACAO-007 `proposto`",
-        "ACAO-008 `proposto`",
-        "ACAO-009 `proposto`"
-      ]
-    },
-    {
-      "chave": "RFCAP:api-de-gestao",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade api-de-gestao",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-BKO-API-001",
-        "RF-BKO-API-002",
-        "RF-BKO-API-003",
-        "RF-BKO-API-004",
-        "RF-BKO-API-005",
-        "RF-BKO-API-006",
-        "RF-BKO-API-007",
-        "RF-BKO-API-008",
-        "RF-BKO-API-009"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "API-001 `proposto`",
-        "API-002 `proposto`",
-        "API-003 `proposto`",
-        "API-004 `proposto`",
-        "API-005 `proposto`",
-        "API-006 `proposto`",
-        "API-007 `proposto`",
-        "API-008 `proposto`",
-        "API-009 `proposto`"
-      ]
-    },
-    {
       "chave": "TELA-AUSENTE:acoes-de-familia",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade acoes-de-familia (não desenhadas)",
@@ -7250,105 +7097,6 @@
         "API-008 Erros, limites e repetição segura",
         "API-009 Gerir treinos e objetivos de um membro pela API"
       ]
-    },
-    {
-      "chave": "RFCAP:acesso-de-operadores",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade acesso-de-operadores",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-BKO-ACESSO-001",
-        "RF-BKO-ACESSO-002",
-        "RF-BKO-ACESSO-003",
-        "RF-BKO-ACESSO-004",
-        "RF-BKO-ACESSO-005",
-        "RF-BKO-ACESSO-006",
-        "RF-BKO-ACESSO-007",
-        "RF-BKO-ACESSO-008"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "ACESSO-001 `proposto`",
-        "ACESSO-002 `proposto`",
-        "ACESSO-003 `proposto`",
-        "ACESSO-004 `proposto`",
-        "ACESSO-005 `proposto`",
-        "ACESSO-006 `proposto`",
-        "ACESSO-007 `proposto`",
-        "ACESSO-008 `proposto`"
-      ]
-    },
-    {
-      "chave": "RFCAP:gestao-de-catalogo-base",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade gestao-de-catalogo-base",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-BKO-CATBASE-001",
-        "RF-BKO-CATBASE-002",
-        "RF-BKO-CATBASE-003",
-        "RF-BKO-CATBASE-004",
-        "RF-BKO-CATBASE-005",
-        "RF-BKO-CATBASE-006",
-        "RF-BKO-CATBASE-007",
-        "RF-BKO-CATBASE-008"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "CATBASE-001 `proposto`",
-        "CATBASE-002 `proposto`",
-        "CATBASE-003 `proposto`",
-        "CATBASE-004 `proposto`",
-        "CATBASE-005 `proposto`",
-        "CATBASE-006 `proposto`",
-        "CATBASE-007 `proposto`",
-        "CATBASE-008 `proposto`"
-      ]
-    },
-    {
-      "chave": "RFCAP:servidor-mcp",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade servidor-mcp",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-BKO-MCP-001",
-        "RF-BKO-MCP-002",
-        "RF-BKO-MCP-003",
-        "RF-BKO-MCP-004",
-        "RF-BKO-MCP-005",
-        "RF-BKO-MCP-006",
-        "RF-BKO-MCP-007",
-        "RF-BKO-MCP-008"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "MCP-001 `proposto`",
-        "MCP-002 `proposto`",
-        "MCP-003 `proposto`",
-        "MCP-004 `proposto`",
-        "MCP-005 `proposto`",
-        "MCP-006 `proposto`",
-        "MCP-007 `proposto`",
-        "MCP-008 `proposto`"
-      ]
-    },
-    {
-      "chave": "ADR:ADR-0062",
-      "tipo": "ADR",
-      "rotulo": "ADR-0062 — Servidor MCP do backoffice: componente próprio, recurso OAuth do pool do backoffice e ferramentas geradas do contrato administrativo",
-      "situacao": "proposto",
-      "rfs": [
-        "RF-BKO-MCP-001",
-        "RF-BKO-MCP-002",
-        "RF-BKO-MCP-003",
-        "RF-BKO-MCP-004",
-        "RF-BKO-MCP-005",
-        "RF-BKO-MCP-006",
-        "RF-BKO-MCP-007",
-        "RF-BKO-MCP-008"
-      ],
-      "ausente": false,
-      "detalhes": []
     },
     {
       "chave": "TELA-AUSENTE:acesso-de-operadores",
@@ -7432,52 +7180,6 @@
       ]
     },
     {
-      "chave": "RFCAP:uso-do-assistente",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade uso-do-assistente",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-BKO-USOIA-001",
-        "RF-BKO-USOIA-002",
-        "RF-BKO-USOIA-003",
-        "RF-BKO-USOIA-004",
-        "RF-BKO-USOIA-005",
-        "RF-BKO-USOIA-006"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "USOIA-001 `proposto`",
-        "USOIA-002 `proposto`",
-        "USOIA-003 `proposto`",
-        "USOIA-004 `proposto`",
-        "USOIA-005 `proposto`",
-        "USOIA-006 `proposto`"
-      ]
-    },
-    {
-      "chave": "RFCAP:visao-do-usuario-e-da-familia",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade visao-do-usuario-e-da-familia",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-BKO-VISAO-001",
-        "RF-BKO-VISAO-002",
-        "RF-BKO-VISAO-003",
-        "RF-BKO-VISAO-004",
-        "RF-BKO-VISAO-005",
-        "RF-BKO-VISAO-006"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "VISAO-001 `proposto`",
-        "VISAO-002 `proposto`",
-        "VISAO-003 `proposto`",
-        "VISAO-004 `proposto`",
-        "VISAO-005 `proposto`",
-        "VISAO-006 `proposto`"
-      ]
-    },
-    {
       "chave": "TELA-AUSENTE:uso-do-assistente",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade uso-do-assistente (não desenhadas)",
@@ -7524,65 +7226,6 @@
       ]
     },
     {
-      "chave": "PQ:BKO-P-14",
-      "tipo": "PQ",
-      "rotulo": "BKO-P-14 — O operador vê dados de saúde (metas, restrições, diário, treinos, objetivos, progresso) e ",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-BKO-API-002",
-        "RF-BKO-API-009",
-        "RF-BKO-VISAO-004",
-        "RF-BKO-VISAO-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:BKO-P-15",
-      "tipo": "PQ",
-      "rotulo": "BKO-P-15 — Quando a equipe altera dados da família (cardápio, receitas, metas), a família fica sabend",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-BKO-API-003",
-        "RF-BKO-API-004",
-        "RF-BKO-API-005",
-        "RF-BKO-API-009"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:BKO-P-21",
-      "tipo": "PQ",
-      "rotulo": "BKO-P-21 — Como funciona um lote: tamanho e aprovação?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-BKO-CATBASE-002",
-        "RF-BKO-CATBASE-003",
-        "RF-BKO-CATBASE-007",
-        "RF-BKO-MCP-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "RFCAP:trilha-de-auditoria",
-      "tipo": "RF",
-      "rotulo": "Aprovação dos RFs da capacidade trilha-de-auditoria",
-      "situacao": "não aprovados",
-      "rfs": [
-        "RF-BKO-AUDIT-001",
-        "RF-BKO-AUDIT-002",
-        "RF-BKO-AUDIT-003"
-      ],
-      "ausente": false,
-      "detalhes": [
-        "AUDIT-001 `proposto`",
-        "AUDIT-002 `proposto`",
-        "AUDIT-003 `proposto`"
-      ]
-    },
-    {
       "chave": "TELA-AUSENTE:trilha-de-auditoria",
       "tipo": "TELA",
       "rotulo": "Telas da capacidade trilha-de-auditoria (não desenhadas)",
@@ -7598,265 +7241,173 @@
         "AUDIT-002 Consultar a trilha",
         "AUDIT-003 Trilha imutável e com retenção definida"
       ]
-    },
-    {
-      "chave": "PQ:BKO-P-16",
-      "tipo": "PQ",
-      "rotulo": "BKO-P-16 — \"SSO\" é login próprio no pool do backoffice ou federação com o Google Workspace?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-BKO-ACESSO-001",
-        "RF-BKO-ACESSO-002"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:BKO-P-18",
-      "tipo": "PQ",
-      "rotulo": "BKO-P-18 — Quais papéis existem na v1?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-BKO-ACESSO-006",
-        "RF-BKO-ACESSO-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:BKO-P-22",
-      "tipo": "PQ",
-      "rotulo": "BKO-P-22 — O que é \"um clique\" nas ações de família?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-BKO-ACESSO-004",
-        "RF-BKO-ACAO-009"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:BKO-P-25",
-      "tipo": "PQ",
-      "rotulo": "BKO-P-25 — Como o teto do assistente é configurado: unidade, faixa, quem altera e exceção por família",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-BKO-USOIA-002",
-        "RF-BKO-USOIA-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:BKO-P-17",
-      "tipo": "PQ",
-      "rotulo": "BKO-P-17 — A API aceita contas de serviço (máquina a máquina, sem pessoa)?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-BKO-API-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:BKO-P-20",
-      "tipo": "PQ",
-      "rotulo": "BKO-P-20 — Quais clientes MCP podem se conectar?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-BKO-MCP-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:BKO-P-23",
-      "tipo": "PQ",
-      "rotulo": "BKO-P-23 — O que o usuário bloqueado vê no app da família?",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-BKO-ACAO-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "PQ:BKO-P-24",
-      "tipo": "PQ",
-      "rotulo": "BKO-P-24 — O painel de monitoramento do assistente com os 16 sinais (`SIN-IA-01` a `-16`) entra na v1",
-      "situacao": "a confirmar",
-      "rfs": [
-        "RF-BKO-USOIA-005"
-      ],
-      "ausente": false
-    },
-    {
-      "chave": "PQ:BKO-P-19",
-      "tipo": "PQ",
-      "rotulo": "BKO-P-19 — Monitoramento do assistente e dashboard de custos saem da v1?",
-      "situacao": "a confirmar",
-      "rfs": [],
-      "ausente": false
     }
   ],
   "por_tipo": {
     "MOD": {
       "total": 1,
-      "aprovado": 0,
-      "em_revisao": 1,
+      "aprovado": 1,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 1
     },
     "PQ": {
       "total": 13,
-      "aprovado": 1,
-      "em_revisao": 12,
+      "aprovado": 13,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 12
     },
     "RF": {
       "total": 57,
-      "aprovado": 0,
-      "em_revisao": 57,
+      "aprovado": 57,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 57
     },
     "CAP": {
       "total": 8,
-      "aprovado": 0,
-      "em_revisao": 8,
+      "aprovado": 8,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 8
     },
     "ART": {
       "total": 2,
-      "aprovado": 1,
-      "em_revisao": 1,
+      "aprovado": 2,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 1,
-      "invalidado": 1
+      "rev_aprovado": 2
     },
     "ADR": {
       "total": 9,
-      "aprovado": 6,
-      "em_revisao": 3,
+      "aprovado": 9,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 5
+      "rev_aprovado": 8
     }
   },
   "falhas_por_check": {
-    "Requisito aprovado": 57,
-    "Sem sugestão a confirmar": 22,
-    "ADRs aprovados": 57,
     "Contratos no catálogo": 57,
     "Tela desenhada": 57
   },
-  "pqs_abertas": [
-    {
-      "id": "BKO-P-14",
-      "titulo": "O operador vê dados de saúde (metas, restrições, diário, treinos, objetivos, progresso) e dados de dependentes?",
-      "sugestao": "Sim, na ficha do membro, mas escondidos por padrão: o operador clica em \"Revelar\", escolhe o motivo, e a revelação vale para aquela família por 30 minutos e fica na trilha. O papel Leitura não revela. Exige reabrir `RN-ALI-MACRO-006` no módulo 02"
-    },
-    {
-      "id": "BKO-P-15",
-      "titulo": "Quando a equipe altera dados da família (cardápio, receitas, metas), a família fica sabendo?",
-      "sugestao": "Na v1, não há aviso no app: a alteração entra na trilha com o motivo e o caso de atendimento, e o contato com a família é feito pelo canal de suporte. O registro de quem alterou guarda \"Equipe My Family Pal\" como autor, sem o nome do operador"
-    },
-    {
-      "id": "BKO-P-16",
-      "titulo": "\"SSO\" é login próprio no pool do backoffice ou federação com o Google Workspace?",
-      "sugestao": "Login próprio no pool do backoffice, com passkey como fator principal (passkey com verificação do usuário conta como MFA) e TOTP como segundo método de reserva; o mesmo login vale para frontend, API e MCP. Federação com o Workspace fica para depois (`BL-BKO-03`): no Cognito, o MFA de usuários federados é do IdP, não do pool"
-    },
-    {
-      "id": "BKO-P-17",
-      "titulo": "A API aceita contas de serviço (máquina a máquina, sem pessoa)?",
-      "sugestao": "Não na v1: toda chamada tem um operador com MFA por trás; scripts entram com o login do operador (navegador abre uma vez, o token dura 1 hora e é renovado até o fim da sessão). Contas de serviço ficam no backlog (`BL-BKO-04`)"
-    },
-    {
-      "id": "BKO-P-18",
-      "titulo": "Quais papéis existem na v1?",
-      "sugestao": "Administrador da plataforma, Suporte, Curador de catálogo e Leitura, com a matriz acima. Um operador pode ter mais de um papel"
-    },
-    {
-      "id": "BKO-P-19",
-      "titulo": "Monitoramento do assistente e dashboard de custos saem da v1?",
-      "sugestao": "Sim: a v1 se concentra nos três critérios do pedido. Os dois viram `BL-BKO-01` e `BL-BKO-02`. Exceção: o uso do assistente por família entra na v1 (pedido na r01 do 04, ver BKO-P-24)"
-    },
-    {
-      "id": "BKO-P-20",
-      "titulo": "Quais clientes MCP podem se conectar?",
-      "sugestao": "Lista fechada de clientes cadastrados no pool (Claude Code e Claude Desktop/claude.ai na v1), cada um com o próprio endereço de retorno. Cadastro automático de clientes desconhecidos não é aceito"
-    },
-    {
-      "id": "BKO-P-21",
-      "titulo": "Como funciona um lote: tamanho e aprovação?",
-      "sugestao": "Até 10.000 linhas por lote, em CSV ou JSON Lines; prévia obrigatória e aplicação só pelo id da prévia, válida por 24 horas; sem aprovação de um segundo operador na v1; qualquer lote aplicado pode ser desfeito por 30 dias"
-    },
-    {
-      "id": "BKO-P-22",
-      "titulo": "O que é \"um clique\" nas ações de família?",
-      "sugestao": "Um clique abre uma confirmação curta no próprio botão, com o motivo (lista com \"Outro\") e \"Confirmar\"; ações reversíveis não pedem mais nada e oferecem \"Desfazer\" por 10 segundos; ações irreversíveis (remover membro, excluir conta) pedem reautenticação com a passkey"
-    },
-    {
-      "id": "BKO-P-23",
-      "titulo": "O que o usuário bloqueado vê no app da família?",
-      "sugestao": "Uma tela única \"Sua conta está bloqueada\" com o contato support@my-family-pal.com, sem acesso a nenhum dado; vale também para a família bloqueada. Precisa de um RF novo no módulo 01 (próxima rodada do 01)"
-    },
-    {
-      "id": "BKO-P-24",
-      "titulo": "O painel de monitoramento do assistente com os 16 sinais (`SIN-IA-01` a `-16`) entra na v1?",
-      "sugestao": "Não: entram na v1 só o consumo e os cortes por família (`SIN-IA-15` e `SIN-IA-14`), que o teto configurável precisa; o painel completo fica no `BL-BKO-01`, para começar quando o assistente tiver uso real em dev"
-    },
-    {
-      "id": "BKO-P-25",
-      "titulo": "Como o teto do assistente é configurado: unidade, faixa, quem altera e exceção por família?",
-      "sugestao": "Em dólares por família por mês (como o RNF-CUSTOS-006), entre USD 0,50 e USD 20,00, partida em USD 3,00; só o Administrador da plataforma altera, com passkey e motivo; exceção por família com data final opcional; a família nunca vê o valor; os limites por pedido do ADR-0063 ficam na mesma tela, com faixa"
-    }
-  ],
+  "pqs_abertas": [],
   "adiadas": [
     {
       "id": "ADI-007",
       "item": "Revisão do módulo 05: backoffice (RFs)",
       "falta": "Aprovar os RFs (catálogo base, usuários e famílias, monitoramento do assistente, dashboard de custos da PQ-038); perguntas BKO-P-* abertas",
-      "estado": "retomado (2026-12-13): módulo reescrito para a v1 (frontend com ações de um clique, API de gestão e lotes, servidor MCP; 57 RFs em 8 capacidades, inclusive o teto do assistente configurável) e rodada r01 gerada (`10-revisoes-de-requisitos/05-backoffice`)",
+      "estado": "aprovado (2026-12-13): módulo v1 reescrito (57 RFs em 8 capacidades, inclusive o teto do assistente configurável) e aprovado inteiro na rodada r01, com ADR-0060 a ADR-0062 (`10-revisoes-de-requisitos/05-backoffice`)",
       "retomar": "`IMPL:web-admin-app`"
     },
     {
       "id": "ADI-008",
       "item": "PQ-063: administradores e IdP do backoffice",
       "falta": "Quem são os administradores iniciais; IdP (usuário e senha + MFA no pool, ou Google corporativo federado); papéis de operador; capacidade `gestao-de-operadores`",
-      "estado": "retomado (2026-12-13): proposta no ADR-0060 (pool próprio, passkey + TOTP) e em BKO-P-16/BKO-P-18 (PQ-302/PQ-304), na rodada r01 do 05",
+      "estado": "respondido (2026-12-13): ADR-0060 aprovado e BKO-P-16/BKO-P-18 decididas na rodada r01 do 05",
       "retomar": "`IMPL:web-admin-app`"
     }
   ],
   "avisos": [],
   "revisao_adiada": false,
-  "alterados_desde_decisao": [
-    {
-      "chave": "ART:dados-de-exemplo",
-      "tipo": "ART",
-      "id": "ART-DADOS-EXEMPLO",
-      "titulo": "Dados de exemplo canônicos",
-      "decisao": "aprovado",
-      "rodada": "2026-12-11-r06",
-      "invalida_aprovacao": true
-    }
-  ],
+  "alterados_desde_decisao": [],
   "telas_a_atualizar": [],
   "resolvidos": {
+    "MOD:05-backoffice": "aprovado na rodada 2026-12-13-r01",
     "PQ:BKO-P-06": "decidida (registrada no módulo)",
+    "PQ:BKO-P-14": "decidida (registrada no módulo)",
+    "PQ:BKO-P-15": "decidida (registrada no módulo)",
+    "PQ:BKO-P-16": "decidida (registrada no módulo)",
+    "PQ:BKO-P-17": "decidida (registrada no módulo)",
+    "PQ:BKO-P-18": "decidida (registrada no módulo)",
+    "PQ:BKO-P-19": "decidida (registrada no módulo)",
+    "PQ:BKO-P-20": "decidida (registrada no módulo)",
+    "PQ:BKO-P-21": "decidida (registrada no módulo)",
+    "PQ:BKO-P-22": "decidida (registrada no módulo)",
+    "PQ:BKO-P-23": "decidida (registrada no módulo)",
+    "PQ:BKO-P-24": "decidida (registrada no módulo)",
+    "PQ:BKO-P-25": "decidida (registrada no módulo)",
+    "RF:RF-BKO-ACESSO-001": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACESSO-002": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACESSO-003": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACESSO-004": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACESSO-005": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACESSO-006": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACESSO-007": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACESSO-008": "aprovado na rodada 2026-12-13-r01",
+    "CAP:acesso-de-operadores": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACAO-001": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACAO-002": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACAO-003": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACAO-004": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACAO-005": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACAO-006": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACAO-007": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACAO-008": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-ACAO-009": "aprovado na rodada 2026-12-13-r01",
+    "CAP:acoes-de-familia": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-API-001": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-API-002": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-API-003": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-API-004": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-API-005": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-API-006": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-API-007": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-API-008": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-API-009": "aprovado na rodada 2026-12-13-r01",
+    "CAP:api-de-gestao": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-CATBASE-001": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-CATBASE-002": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-CATBASE-003": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-CATBASE-004": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-CATBASE-005": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-CATBASE-006": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-CATBASE-007": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-CATBASE-008": "aprovado na rodada 2026-12-13-r01",
+    "CAP:gestao-de-catalogo-base": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-MCP-001": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-MCP-002": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-MCP-003": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-MCP-004": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-MCP-005": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-MCP-006": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-MCP-007": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-MCP-008": "aprovado na rodada 2026-12-13-r01",
+    "CAP:servidor-mcp": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-AUDIT-001": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-AUDIT-002": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-AUDIT-003": "aprovado na rodada 2026-12-13-r01",
+    "CAP:trilha-de-auditoria": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-USOIA-001": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-USOIA-002": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-USOIA-003": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-USOIA-004": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-USOIA-005": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-USOIA-006": "aprovado na rodada 2026-12-13-r01",
+    "CAP:uso-do-assistente": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-VISAO-001": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-VISAO-002": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-VISAO-003": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-VISAO-004": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-VISAO-005": "aprovado na rodada 2026-12-13-r01",
+    "RF:RF-BKO-VISAO-006": "aprovado na rodada 2026-12-13-r01",
+    "CAP:visao-do-usuario-e-da-familia": "aprovado na rodada 2026-12-13-r01",
     "ART:catalogo-de-textos": "aprovado na rodada 2026-12-12-r07 de 02-alimentacao",
+    "ART:dados-de-exemplo": "aprovado na rodada 2026-12-13-r01",
     "ADR:ADR-0010": "aprovado (status `aprovado` no documento)",
     "ADR:ADR-0014": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "ADR:ADR-0015": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios",
     "ADR:ADR-0017": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios",
     "ADR:ADR-0018": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios",
-    "ADR:ADR-0046": "aprovado na rodada 2026-12-12-r03 de 02-alimentacao"
+    "ADR:ADR-0046": "aprovado na rodada 2026-12-12-r03 de 02-alimentacao",
+    "ADR:ADR-0060": "aprovado na rodada 2026-12-13-r01",
+    "ADR:ADR-0061": "aprovado na rodada 2026-12-13-r01",
+    "ADR:ADR-0062": "aprovado na rodada 2026-12-13-r01"
   }
 }

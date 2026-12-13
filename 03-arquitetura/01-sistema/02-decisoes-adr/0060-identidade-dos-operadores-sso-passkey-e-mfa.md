@@ -1,9 +1,10 @@
 ---
 id: ADR-0060
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice (RF-BKO-ACESSO-001 a -008, RF-BKO-MCP-001, RF-BKO-API-001; BKO-P-16, BKO-P-17, BKO-P-20), 98-prompt/2026-12-13-007-backoffice-v1.md, ADR-0015, ADR-0003, 08-governanca/backlog/perguntas-em-aberto.md (PQ-063)]
 afeta: [web-admin-app, mcp-backoffice, servicos-cqrs, codigo/infra]
 atualizado: 2026-12-13
+aprovado_em: 2026-12-13   # revisão holística (05-backoffice)
 ---
 
 # ADR-0060 — Identidade dos operadores: pool do backoffice com SSO entre canais, passkey preferida e MFA obrigatório

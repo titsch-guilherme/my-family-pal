@@ -14,7 +14,7 @@ Família dos exemplos: a dos [dados de exemplo](../../../../_artefatos/dados-de-
 
 **Como** operadora, **quero** que meu script use o meu login do backoffice, **para** integrar sem criar uma credencial que ninguém vigia.
 
-- Origem: pedido (2026-12-13); [sugestão BKO-P-17]. Regras: `RN-BKO-API-001`. Fluxo: `FL-BKO-ACESSO-03`.
+- Origem: pedido (2026-12-13);. Regras: `RN-BKO-API-001`. Fluxo: `FL-BKO-ACESSO-03`.
 
 ```gherkin
 Cenário: Token do operador
@@ -37,7 +37,7 @@ Cenário: Sem conta de serviço
 
 **Como** operadora, **quero** ler pela API o mesmo que vejo nas fichas, **para** automatizar diagnósticos e relatórios de atendimento.
 
-- Origem: pedido (2026-12-13); [sugestão BKO-P-14]. Regras: `RN-BKO-API-002`, `RN-BKO-VISAO-002`, `-005`.
+- Origem: pedido (2026-12-13);. Regras: `RN-BKO-API-002`, `RN-BKO-VISAO-002`, `-005`.
 
 ```gherkin
 Cenário: Ficha da família
@@ -61,7 +61,7 @@ Cenário: Revelado
 
 **Como** operadora, **quero** ler e corrigir o cardápio de uma família pela API, **para** resolver um problema de cardápio sem pedir que a família refaça tudo.
 
-- Origem: pedido (2026-12-13): "gerir dados dos membros, como cardápio"; [sugestão BKO-P-15]. Regras: `RN-BKO-API-002`, `-003`, `-004`.
+- Origem: pedido (2026-12-13): "gerir dados dos membros, como cardápio";. Regras: `RN-BKO-API-002`, `-003`, `-004`.
 
 ```gherkin
 Cenário: Ler o cardápio
@@ -86,7 +86,7 @@ Cenário: Regra do domínio recusa
 
 **Como** operadora, **quero** criar, corrigir e excluir receitas de uma família pela API, **para** ajudar quem não consegue cadastrar sozinho.
 
-- Origem: pedido (2026-12-13): "receitas"; [sugestão BKO-P-15]. Regras: `RN-BKO-API-002`, `-003`, `-004`.
+- Origem: pedido (2026-12-13): "receitas";. Regras: `RN-BKO-API-002`, `-003`, `-004`.
 
 ```gherkin
 Cenário: Corrigir ingrediente
@@ -106,7 +106,7 @@ Cenário: Excluir
 
 **Como** operadora, **quero** corrigir alimentos da família, metas de macros e restrições de um membro pela API, **para** consertar dados cadastrados errado.
 
-- Origem: pedido (2026-12-13): "etc."; [sugestão BKO-P-15]. Regras: `RN-BKO-API-002`, `-003`, `-004`, `RN-BKO-VISAO-005`.
+- Origem: pedido (2026-12-13): "etc.";. Regras: `RN-BKO-API-002`, `-003`, `-004`, `RN-BKO-VISAO-005`.
 
 ```gherkin
 Cenário: Corrigir um alimento da família
@@ -182,7 +182,7 @@ Cenário: Formato de erro
 
 **Como** operadora, **quero** ler e corrigir o plano de treino e os objetivos de um membro pela API, **para** atender problemas do módulo de saúde.
 
-- Origem: pedido (2026-12-13): "etc."; [sugestão BKO-P-14], [sugestão BKO-P-15]. Regras: `RN-BKO-API-002`, `-003`, `-004`, `RN-BKO-VISAO-005`.
+- Origem: pedido (2026-12-13): "etc.";,. Regras: `RN-BKO-API-002`, `-003`, `-004`, `RN-BKO-VISAO-005`.
 
 ```gherkin
 Cenário: Corrigir um treino do plano

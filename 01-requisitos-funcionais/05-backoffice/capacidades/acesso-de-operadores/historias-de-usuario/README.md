@@ -14,7 +14,7 @@ Nos exemplos, os operadores são **Rafa** (administrador da plataforma) e **Bia*
 
 **Como** operador, **quero** entrar no backoffice com a passkey do meu aparelho, **para** ter um login rápido e resistente a phishing.
 
-- Origem: pedido (2026-12-13): "SSO com MFA, preferencialmente passkey"; [sugestão BKO-P-16]. Regras: `RN-BKO-ACESSO-001`, `-002`, `-003`. Fluxo: `FL-BKO-ACESSO-01`.
+- Origem: pedido (2026-12-13): "SSO com MFA, preferencialmente passkey";. Regras: `RN-BKO-ACESSO-001`, `-002`, `-003`. Fluxo: `FL-BKO-ACESSO-01`.
 
 ```gherkin
 Cenário: Entrar com passkey
@@ -40,7 +40,7 @@ Cenário: Página de login de outro pool
 
 **Como** operador novo, **quero** configurar meu acesso no primeiro login, **para** que minha conta já nasça protegida.
 
-- Origem: pedido (2026-12-13); [sugestão BKO-P-16]. Regras: `RN-BKO-ACESSO-002`, `-006`. Fluxo: `FL-BKO-ACESSO-02`.
+- Origem: pedido (2026-12-13);. Regras: `RN-BKO-ACESSO-002`, `-006`. Fluxo: `FL-BKO-ACESSO-02`.
 
 ```gherkin
 Cenário: Configuração obrigatória
@@ -88,7 +88,7 @@ Cenário: Sair de tudo
 
 **Como** administrador da plataforma, **quero** que ações irreversíveis peçam a passkey de novo, **para** que uma sessão esquecida aberta não permita estragos.
 
-- Origem: derivado; [sugestão BKO-P-22]. Regras: `RN-BKO-ACESSO-005`.
+- Origem: derivado;. Regras: `RN-BKO-ACESSO-005`.
 
 ```gherkin
 Cenário: Excluir conta pede a passkey
@@ -134,7 +134,7 @@ Cenário: Sair
 
 **Como** administrador da plataforma, **quero** convidar, mudar o papel e desativar operadores, **para** controlar quem acessa o backoffice.
 
-- Origem: derivado (sem cadastro aberto; PQ-063); [sugestão BKO-P-18]. Regras: `RN-BKO-ACESSO-006`, `-007`.
+- Origem: derivado (sem cadastro aberto; PQ-063);. Regras: `RN-BKO-ACESSO-006`, `-007`.
 
 ```gherkin
 Cenário: Convidar operador
@@ -164,7 +164,7 @@ Cenário: Sem permissão
 
 **Como** administrador da plataforma, **quero** que cada operador só veja e faça o que o papel permite, nos três canais, **para** dar a cada um o mínimo necessário.
 
-- Origem: derivado; [sugestão BKO-P-18]. Regras: `RN-BKO-ACESSO-007`.
+- Origem: derivado;. Regras: `RN-BKO-ACESSO-007`.
 
 ```gherkin
 Cenário: Frontend esconde o que o papel não permite

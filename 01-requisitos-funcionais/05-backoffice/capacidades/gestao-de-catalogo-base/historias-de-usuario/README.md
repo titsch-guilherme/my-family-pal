@@ -34,7 +34,7 @@ Cenário: Exportar o resultado
 
 **Como** curador, **quero** enviar milhares de alterações de uma vez e ver o efeito antes, **para** atualizar o catálogo sem medo de estragar.
 
-- Origem: pedido (2026-12-13): "alterações em bulk das informações do sistema como catálogo de alimentos"; [sugestão BKO-P-21]. Regras: `RN-BKO-CATBASE-002`, `-003`, `-006`. Fluxo: `FL-BKO-CATBASE-02`.
+- Origem: pedido (2026-12-13): "alterações em bulk das informações do sistema como catálogo de alimentos";. Regras: `RN-BKO-CATBASE-002`, `-003`, `-006`. Fluxo: `FL-BKO-CATBASE-02`.
 
 ```gherkin
 Cenário: Prévia
@@ -60,7 +60,7 @@ Cenário: Fora do modelo
 
 **Como** curador, **quero** aplicar a prévia e acompanhar o andamento, **para** saber quando terminou e o que falhou.
 
-- Origem: pedido (2026-12-13); [sugestão BKO-P-21]. Regras: `RN-BKO-CATBASE-006`, `-008`.
+- Origem: pedido (2026-12-13);. Regras: `RN-BKO-CATBASE-006`, `-008`.
 
 ```gherkin
 Cenário: Aplicar
@@ -156,7 +156,7 @@ Cenário: Em lote
 
 **Como** curador, **quero** desfazer um lote que saiu errado, **para** voltar o catálogo ao que era sem corrigir item por item.
 
-- Origem: derivado; [sugestão BKO-P-21]. Regras: `RN-BKO-CATBASE-010`.
+- Origem: derivado;. Regras: `RN-BKO-CATBASE-010`.
 
 ```gherkin
 Cenário: Desfazer

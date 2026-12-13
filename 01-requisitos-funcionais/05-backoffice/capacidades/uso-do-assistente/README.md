@@ -1,6 +1,6 @@
 ---
 id: CAP-BKO-USOIA
-status: proposto
+status: aprovado
 deriva_de: [01-requisitos-funcionais/05-backoffice, 10-revisoes-de-requisitos/04-assistente-ia (r01, IA-P-17 e IA-P-25)]
 afeta: [web-admin-app, mcp-backoffice, api-agente]
 atualizado: 2026-12-13
@@ -14,18 +14,18 @@ Onde a equipe controla quanto o assistente da família pode consumir: o **teto m
 
 ## Atores
 
-Administrador da plataforma (altera); Suporte e Leitura (consultam) [sugestão BKO-P-25].
+Administrador da plataforma (altera); Suporte e Leitura (consultam).
 
 ## Requisitos
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-BKO-USOIA-001 | Ver os parâmetros de uso do assistente em vigor | IA-P-17; ADR-0063 §7 | proposto |
-| RF-BKO-USOIA-002 | Alterar o teto mensal padrão por família | IA-P-17 (pedido do responsável na r01 do 04); RNF-CUSTOS-006 | proposto |
-| RF-BKO-USOIA-003 | Definir uma exceção de teto para uma família | IA-P-17 | proposto |
-| RF-BKO-USOIA-004 | Alterar os limites por pedido do agente | IA-P-25; ADR-0063 | proposto |
-| RF-BKO-USOIA-005 | Ver o consumo do assistente por família | IA-P-17; sinais `SIN-IA-14` e `SIN-IA-15` | proposto |
-| RF-BKO-USOIA-006 | Histórico das mudanças de parâmetro e volta ao valor anterior | IA-P-17 ("com registro de quem mudou") | proposto |
+| RF-BKO-USOIA-001 | Ver os parâmetros de uso do assistente em vigor | IA-P-17; ADR-0063 §7 | aprovado |
+| RF-BKO-USOIA-002 | Alterar o teto mensal padrão por família | IA-P-17 (pedido do responsável na r01 do 04); RNF-CUSTOS-006 | aprovado |
+| RF-BKO-USOIA-003 | Definir uma exceção de teto para uma família | IA-P-17 | aprovado |
+| RF-BKO-USOIA-004 | Alterar os limites por pedido do agente | IA-P-25; ADR-0063 | aprovado |
+| RF-BKO-USOIA-005 | Ver o consumo do assistente por família | IA-P-17; sinais `SIN-IA-14` e `SIN-IA-15` | aprovado |
+| RF-BKO-USOIA-006 | Histórico das mudanças de parâmetro e volta ao valor anterior | IA-P-17 ("com registro de quem mudou") | aprovado |
 
 ## Documentos
 
