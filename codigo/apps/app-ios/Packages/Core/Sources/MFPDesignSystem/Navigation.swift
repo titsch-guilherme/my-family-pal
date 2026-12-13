@@ -225,13 +225,28 @@ public struct MfpTopBar<Actions: View>: View {
                 if let overline { Text(overline).font(MfpFont.sans(13, .footnote, .medium)).foregroundStyle(MfpColor.textSecondary) }
                 // Título vazio (só a linha de contexto, como no ResumoTreino): a linha fica centrada no botão voltar.
                 if !title.isEmpty {
-                    Text(title)
-                        .font(large ? MfpFont.h1 : MfpFont.h2)
-                        .foregroundStyle(MfpColor.textPrimary)
-                        .lineLimit(large ? 2 : 1)
-                        .allowsTightening(true)
-                        .mfpLineHeight(large ? 1.15 : 1.2, size: large ? 28 : 22, serif: true)
+                    if large {
+                        // Cabe numa linha: o Text de sempre. Quebra: o MfpParagraph, que quebra como o navegador
+                        // ("Novo exercício da / família"); o Text evitaria a palavra sozinha na última linha.
+                        ViewThatFits(in: .horizontal) {
+                            Text(title)
+                                .font(MfpFont.h1)
+                                .foregroundStyle(MfpColor.textPrimary)
+                                .lineLimit(1)
+                                .fixedSize(horizontal: true, vertical: false)
+                                .mfpLineHeight(1.15, size: 28, serif: true)
+                            MfpParagraph(title, .serif, size: 28, style: .title, lineHeight: 1.15)
+                        }
                         .accessibilityAddTraits(.isHeader)
+                    } else {
+                        Text(title)
+                            .font(MfpFont.h2)
+                            .foregroundStyle(MfpColor.textPrimary)
+                            .lineLimit(1)
+                            .allowsTightening(true)
+                            .mfpLineHeight(1.2, size: 22, serif: true)
+                            .accessibilityAddTraits(.isHeader)
+                    }
                 }
                 if let subtitle { Text(subtitle).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary).padding(.top, 2) }
             }
