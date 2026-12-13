@@ -139,4 +139,10 @@ describe('platform', () => {
     const t = template((app) => new SharedDnsStack(app, 'd', config, { env: { account: config.accounts.shared, region: 'us-east-1' } }));
     t.hasResourceProperties('AWS::Route53::RecordSet', { Name: 'dev.my-family-pal.com.', Type: 'NS' });
   });
+  it('marks the domain as sending no e-mail', () => {
+    const t = template((app) => new SharedDnsStack(app, 'd', config, { env: { account: config.accounts.shared, region: 'us-east-1' } }));
+    t.hasResourceProperties('AWS::Route53::RecordSet', { Name: 'my-family-pal.com.', Type: 'MX', ResourceRecords: ['0 .'] });
+    t.hasResourceProperties('AWS::Route53::RecordSet', { Name: 'my-family-pal.com.', Type: 'TXT', ResourceRecords: ['"v=spf1 -all"'] });
+    t.hasResourceProperties('AWS::Route53::RecordSet', { Name: '_dmarc.my-family-pal.com.', Type: 'TXT' });
+  });
 });
