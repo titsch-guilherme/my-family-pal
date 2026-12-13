@@ -18,14 +18,16 @@ public final class FoodsModule: Sendable {
     /// Real service: HTTP over the `nutrition` contracts.
     public convenience init(client: APIClient) { self.init(gateway: HTTPFoodsGateway(client: client)) }
 
-    /// Food → Alimentos (the catalog).
-    @MainActor public func makeRootView(sectionNav: AnyView? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
-        FoodsRootView(useCases: useCases, changes: changes, sectionNav: sectionNav, onDepthChange: onDepthChange)
+    /// Food → Alimentos (the catalog); `initial` opens screens over the list (Cadastrar alimento from a recipe).
+    @MainActor public func makeRootView(sectionNav: AnyView? = nil, initial: [FoodsScreen] = [],
+                                        onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
+        FoodsRootView(useCases: useCases, changes: changes, flow: FoodsFlow(stack: initial), sectionNav: sectionNav, onDepthChange: onDepthChange)
     }
 
     /// Food → Diário (the day of a member).
-    @MainActor public func makeDiaryView(sectionNav: AnyView? = nil, navigator: (any Navigator)? = nil,
+    @MainActor public func makeDiaryView(sectionNav: AnyView? = nil, navigator: (any Navigator)? = nil, initial: [FoodsScreen] = [],
                                          onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
-        DiaryRootView(useCases: useCases, changes: changes, sectionNav: sectionNav, navigator: navigator, onDepthChange: onDepthChange)
+        DiaryRootView(useCases: useCases, changes: changes, flow: FoodsFlow(stack: initial), sectionNav: sectionNav, navigator: navigator,
+                      onDepthChange: onDepthChange)
     }
 }

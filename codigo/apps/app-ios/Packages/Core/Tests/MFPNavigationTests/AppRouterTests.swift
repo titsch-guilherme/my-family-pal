@@ -139,4 +139,29 @@ import Testing
         #expect(Tab.barCurrent("calendar", in: seven) == nil, "Calendar opened from More: the bar marks More")
         #expect(Tab.barCurrent("health", in: seven) == "health")
     }
+
+    @Test("[RF-ALI-RECEITA-002] C01 Registrar no diário: a receita abre o Diário em Adicionar alimento, e a barra some")
+    func logRecipeOpensDiary() {
+        let r = router()
+        r.go(to: .recipes)
+        r.go(to: .diaryLogRecipe(recipeId: "receita-x"))
+        #expect(r.selectedTab == .nutrition)
+        #expect(r.section(of: .nutrition) == .diary)
+        #expect(r.nutritionEntry == .diaryLogRecipe(recipeId: "receita-x"))
+        r.foodsDeep = true
+        #expect(!r.atRoot)
+        // Back in Receitas by the section selector: nothing opens by itself any more.
+        r.go(to: .recipes)
+        #expect(r.nutritionEntry == nil)
+    }
+
+    @Test("[RF-ALI-RECEITA-003] C05 Cadastrar alimento: a receita abre Alimentos no cadastro, e outro destino esquece o pedido")
+    func createFoodOpensFoods() {
+        let r = router()
+        r.go(to: .foodCreate)
+        #expect(r.section(of: .nutrition) == .foods)
+        #expect(r.nutritionEntry == .foodCreate)
+        r.select(.home)
+        #expect(r.nutritionEntry == nil)
+    }
 }

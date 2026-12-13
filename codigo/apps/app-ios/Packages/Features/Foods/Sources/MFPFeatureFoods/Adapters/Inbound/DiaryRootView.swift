@@ -45,7 +45,9 @@ public struct DiaryRootView: View {
         models.prepare(flow.screen, useCases: useCases, changes: changes)
         if case .add(let meal) = flow.screen {
             if add == nil { add = AddFoodModel(useCases: useCases, changes: changes, meal: meal) }
-        } else if !flow.stack.contains(where: { if case .add = $0 { true } else { false } }) {
+        } else if case .logRecipe(let id) = flow.screen {
+            if add == nil { add = AddFoodModel(useCases: useCases, changes: changes, recipeId: id) }
+        } else if !flow.stack.contains(where: { switch $0 { case .add, .logRecipe: true; default: false } }) {
             add = nil
         }
         // Each settings screen keeps its model while it is on the stack; an edit screen starts fresh each time.
@@ -67,7 +69,7 @@ public struct DiaryRootView: View {
             DiaryDayView(model: model, sectionNav: sectionNav, snackbar: snackbar, navigator: navigator, onNavigate: { flow.push($0) })
         case .meal(let meal):
             MealDetailView(model: model, meal: meal, onBack: { flow.pop() }, onNavigate: { flow.push($0) })
-        case .add:
+        case .add, .logRecipe:
             if let add {
                 AddFoodView(model: add, snackbar: snackbar, navigator: navigator, onBack: { flow.pop() }, onNavigate: { flow.push($0) })
             }

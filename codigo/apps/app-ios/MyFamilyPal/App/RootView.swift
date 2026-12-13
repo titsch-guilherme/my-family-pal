@@ -1,4 +1,5 @@
 import MFPDesignSystem
+import MFPFeatureFoods
 import MFPNavigation
 import SwiftUI
 
@@ -154,17 +155,29 @@ struct RootView: View {
                     .id(router.section(of: .health))
                     .toolbar(.hidden, for: .navigationBar)
             }
-        case .nutrition where [.diary, .foods].contains(router.section(of: .nutrition)):
-            // Diário e Alimentos desenham a própria TopBar com o seletor de seção abaixo dela (prototype Diario, Alimentos).
+        case .nutrition where [.diary, .foods, .recipes].contains(router.section(of: .nutrition)):
+            // Diário, Alimentos e Receitas desenham a própria TopBar com o seletor de seção abaixo dela (prototypes Diario,
+            // Alimentos, Receitas). Uma seção aberta por outra (Registrar no diário, Cadastrar alimento) entra na tela pedida.
             NavigationStack {
                 Group {
-                    if router.section(of: .nutrition) == .diary {
-                        dependencies.foods.makeDiaryView(sectionNav: AnyView(nutritionSections), navigator: router, onDepthChange: { router.foodsDeep = $0 })
-                    } else {
-                        dependencies.foods.makeRootView(sectionNav: AnyView(nutritionSections), onDepthChange: { router.foodsDeep = $0 })
+                    switch router.section(of: .nutrition) {
+                    case .diary:
+                        let initial: [FoodsScreen] = if case .diaryLogRecipe(let id) = router.nutritionEntry { [.logRecipe(id)] } else { [] }
+                        dependencies.foods.makeDiaryView(sectionNav: AnyView(nutritionSections), navigator: router, initial: initial,
+                                                         onDepthChange: { router.foodsDeep = $0 })
+                    case .recipes:
+                        dependencies.recipes.makeRootView(
+                            sectionNav: AnyView(nutritionSections),
+                            onLog: router.allows(.diary) ? { router.go(to: .diaryLogRecipe(recipeId: $0)) } : nil,
+                            onCreateFood: router.allows(.foods) ? { router.go(to: .foodCreate) } : nil,
+                            onDepthChange: { router.foodsDeep = $0 })
+                    default:
+                        dependencies.foods.makeRootView(sectionNav: AnyView(nutritionSections),
+                                                        initial: router.nutritionEntry == .foodCreate ? [.create(barcode: nil)] : [],
+                                                        onDepthChange: { router.foodsDeep = $0 })
                     }
                 }
-                .id(router.section(of: .nutrition))
+                .id("\(router.section(of: .nutrition))-\(router.nutritionEntry.map { "\($0)" } ?? "")")
                 .toolbar(.hidden, for: .navigationBar)
             }
         case .nutrition, .health:

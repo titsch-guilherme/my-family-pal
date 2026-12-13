@@ -57,6 +57,8 @@ public enum FoodsScreen: Hashable, Sendable {
     case allergens(String)
     // Diary (RF-ALI-DIARIO-*)
     case add(meal: Meal?)
+    /// Adicionar alimento with the recipe of "Registrar no diário" in "Quanto?" (RF-ALI-RECEITA-002).
+    case logRecipe(String)
     case meal(Meal)
     case nutrients
     case targets

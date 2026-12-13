@@ -1,0 +1,77 @@
+import MFPDesignSystem
+import SwiftUI
+
+/// Root of Food → Receitas: the list with the section selector, and the detail and the form stacked over it.
+/// `onDepthChange` tells the app when it leaves the root (the TabBar hides on stacked screens, RN-APP-NAV-006).
+public struct RecipesRootView: View {
+    let useCases: RecipesUseCases
+    let changes: RecipesChanges
+    let flow: RecipesFlow
+    let sectionNav: AnyView?
+    let onLog: ((String) -> Void)?
+    let onCreateFood: (() -> Void)?
+    let onDepthChange: (Bool) -> Void
+    @State private var list: RecipesListModel
+    @State private var models = RecipesScreenModels()
+    @State private var snackbar = MfpSnackbarCenter()
+
+    /// - Parameters:
+    ///   - onLog: "Registrar no diário" with the recipe (nil hides it).
+    ///   - onCreateFood: "Cadastrar alimento" while choosing an ingredient (nil hides it).
+    public init(useCases: RecipesUseCases, changes: RecipesChanges, flow: RecipesFlow = RecipesFlow(), sectionNav: AnyView? = nil,
+                onLog: ((String) -> Void)? = nil, onCreateFood: (() -> Void)? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+        self.useCases = useCases; self.changes = changes; self.flow = flow; self.sectionNav = sectionNav
+        self.onLog = onLog; self.onCreateFood = onCreateFood; self.onDepthChange = onDepthChange
+        _list = State(initialValue: RecipesListModel(useCases: useCases, changes: changes))
+    }
+
+    public var body: some View {
+        screen
+            .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
+            .onAppear { prepare(); onDepthChange(!flow.stack.isEmpty) }
+    }
+
+    private func prepare() {
+        models.prepare(flow.stack, useCases: useCases, changes: changes)
+        if let notice = changes.take() { snackbar.show(MfpSnackbarMessage(noticeText(notice))) }
+    }
+
+    @ViewBuilder private var screen: some View {
+        switch flow.screen {
+        case nil:
+            RecipesListView(model: list, sectionNav: sectionNav, snackbar: snackbar, onOpen: { flow.push(.detail($0)) }, onCreate: { flow.push(.create) })
+        case .detail(let id):
+            if let m = models.details[id] {
+                RecipeDetailView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onEdit: { flow.push(.edit(id)) },
+                                 onLog: onLog.map { log in { log(id) } })
+            }
+        case .create, .edit:
+            if let m = models.form {
+                RecipeFormView(model: m, snackbar: snackbar, onBack: { flow.pop() }, onCreated: { flow.replace(.detail($0)) }, onCreateFood: onCreateFood)
+            }
+        }
+    }
+}
+
+/// Models of the stacked screens, created on entering and kept while their screen is on the stack.
+@MainActor @Observable
+final class RecipesScreenModels {
+    var details: [String: RecipeDetailModel] = [:]
+    var form: RecipeFormModel?
+
+    func prepare(_ stack: [RecipesScreen], useCases: RecipesUseCases, changes: RecipesChanges) {
+        var keep: Set<String> = []
+        for screen in stack {
+            if case .detail(let id) = screen {
+                keep.insert(id)
+                if details[id] == nil { details[id] = RecipeDetailModel(recipeId: id, useCases: useCases, changes: changes) }
+            }
+        }
+        details = details.filter { keep.contains($0.key) }
+        switch stack.last {
+        case .create: if form == nil || form?.recipeId != nil { form = RecipeFormModel(recipeId: nil, useCases: useCases, changes: changes) }
+        case .edit(let id): if form?.recipeId != id { form = RecipeFormModel(recipeId: id, useCases: useCases, changes: changes) }
+        default: form = nil
+        }
+    }
+}
