@@ -89,16 +89,16 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | `mfp-badge` | `success` | `MfpBadge` | ✓ |
 | Diario | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Diario | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
-| Diario | `mfp-chip` | — | `MfpChip` | falta |
-| Diario | `mfp-energy-summary` | `over` | `MfpEnergySummary` | falta |
-| Diario | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Diario | `mfp-chip` | — | `MfpChip` | ✓ |
+| Diario | `mfp-energy-summary` | `over` | `MfpEnergySummary` | ✓ |
+| Diario | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Diario | `mfp-field` | — | `MfpField` | ✓ |
 | Diario | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | Diario | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
-| Diario | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
-| Diario | `mfp-meal-log` | — | `MfpMealLog` | falta |
+| Diario | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
+| Diario | `mfp-meal-log` | — | `MfpMealLog` | ✓ |
 | Diario | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| Diario | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| Diario | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
 | Diario | `mfp-progress` | — | `MfpProgressBar` | ✓ |
 | Diario | `mfp-segmented` | — | `MfpSegmented` | falta |
 | Diario | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |

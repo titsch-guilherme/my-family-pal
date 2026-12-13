@@ -1,14 +1,14 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-004-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-ALIMENTO-004
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
 base: 5747762bcfecceb3
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-ALIMENTO-004 · app-android — Adicionar alimento do catálogo base ao catálogo da família
@@ -90,17 +90,17 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | Alimentos | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | Alimentos | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
-| Alimentos | `mfp-chip` | — | `MfpChip` | falta |
+| Alimentos | `mfp-chip` | — | `MfpChip` | ✓ |
 | Alimentos | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | Alimentos | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| Alimentos | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Alimentos | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Alimentos | `mfp-field` | `leading`, `unit` | `MfpField` | ✓ |
-| Alimentos | `mfp-food-item` | — | `MfpFoodItem` | falta |
+| Alimentos | `mfp-food-item` | — | `MfpFoodItem` | ✓ |
 | Alimentos | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | Alimentos | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
-| Alimentos | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
+| Alimentos | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
 | Alimentos | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| Alimentos | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| Alimentos | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
 | Alimentos | `mfp-segmented` | — | `MfpSegmented` | falta |
 | Alimentos | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | Alimentos | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
@@ -229,3 +229,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Tela `alimentacao/Alimentos` (a6cfd865→f586c877) |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |

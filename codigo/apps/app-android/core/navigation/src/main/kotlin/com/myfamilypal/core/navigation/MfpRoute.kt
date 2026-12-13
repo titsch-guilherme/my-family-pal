@@ -27,6 +27,13 @@ sealed interface MfpRoute : NavKey {
     @Serializable data object FamilyAdd : MfpRoute
     @Serializable data class FamilyMember(val memberId: String) : MfpRoute
     @Serializable data object Foods : MfpRoute
+
+    /** Alimentos (módulo 02): detalhe, cadastro, edição, medidas e alérgenos de um alimento. */
+    @Serializable data class FoodDetail(val foodId: String) : MfpRoute
+    @Serializable data object FoodCreate : MfpRoute
+    @Serializable data class FoodEdit(val foodId: String) : MfpRoute
+    @Serializable data class FoodMeasures(val foodId: String) : MfpRoute
+    @Serializable data class FoodAllergens(val foodId: String) : MfpRoute
     @Serializable data object Recipes : MfpRoute
     @Serializable data object Menu : MfpRoute
     @Serializable data object Workouts : MfpRoute

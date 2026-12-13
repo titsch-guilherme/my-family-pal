@@ -7,8 +7,10 @@ import com.myfamilypal.feature.account.domain.AccountGateway
 import com.myfamilypal.feature.account.fake.FakeAccountGateway
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.fake.FakeAssistantGateway
-import com.myfamilypal.feature.foods.domain.FoodRepository
-import com.myfamilypal.feature.foods.fake.FakeFoodRepository
+import com.myfamilypal.feature.foods.domain.FoodsGateway
+import com.myfamilypal.feature.foods.fake.FakeFoodsGateway
+import com.myfamilypal.feature.foods.fake.FakeFoodsState
+import com.myfamilypal.feature.foods.fake.FakePersona
 import com.myfamilypal.feature.menu.domain.MenuRepository
 import com.myfamilypal.feature.menu.fake.FakeMenuRepository
 import com.myfamilypal.feature.recipes.domain.RecipeRepository
@@ -63,8 +65,18 @@ object MockModule {
     @Provides
     fun provideDayHighlightRepository(): DayHighlightRepository = FakeDayHighlightRepository()
 
+    /** Alimentação (02): a família semente; a Lia vê só o próprio diário e não edita o catálogo (DEC-101). */
     @Provides
-    fun provideFoodRepository(): FoodRepository = FakeFoodRepository()
+    @Singleton
+    fun provideFoodsGateway(): FoodsGateway = FakeFoodsGateway(
+        FakeFoodsState(
+            when (MockLaunch.persona) {
+                "dependente" -> FakePersona.Dependent
+                "familia-sem-alimentos" -> FakePersona.EmptyFamily
+                else -> FakePersona.Adult
+            },
+        ),
+    )
 
     @Provides
     fun provideRecipeRepository(): RecipeRepository = FakeRecipeRepository()

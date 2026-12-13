@@ -31,7 +31,7 @@
     <string name="nutrition_facts">Informação nutricional</string>
     <string name="nutrition_facts_per">Informação nutricional (por %1$s)</string>
     <string name="nutrition_values_per">Valores por %1$s</string>
-    <string name="nutrition_split_label">Carboidrato %1$s%, proteína %2$s%, gordura %3$s% das calorias</string>
+    <string name="nutrition_split_label">Carboidrato %1$s%%, proteína %2$s%%, gordura %3$s%% das calorias</string>
     <string name="nutrition_kcal_per_serving">%1$s kcal por porção</string>
     <string name="nutrition_contains">Contém %1$s</string>
     <string name="nutrition_restriction_warning">Contém %1$s: atenção à %2$s de %3$s</string>

@@ -83,14 +83,14 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | MetaNutricional | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | MetaNutricional | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | MetaNutricional | `mfp-checkbox` | `card` | `MfpCheckbox` | ✓ |
-| MetaNutricional | `mfp-chip` | — | `MfpChip` | falta |
+| MetaNutricional | `mfp-chip` | — | `MfpChip` | ✓ |
 | MetaNutricional | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | MetaNutricional | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| MetaNutricional | `mfp-fab` | `floating` | `MfpFab` | falta |
+| MetaNutricional | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | MetaNutricional | `mfp-field` | `unit` | `MfpField` | ✓ |
 | MetaNutricional | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | MetaNutricional | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
-| MetaNutricional | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
+| MetaNutricional | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
 | MetaNutricional | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | MetaNutricional | `mfp-segmented` | — | `MfpSegmented` | falta |
 | MetaNutricional | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |

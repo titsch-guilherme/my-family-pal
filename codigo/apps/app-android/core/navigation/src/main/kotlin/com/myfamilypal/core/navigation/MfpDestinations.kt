@@ -46,7 +46,7 @@ enum class MfpDestination {
         /** Destino dono de uma rota; `null` nos fluxos de entrada e no convite. Perfil, conta e preferências ficam em Família (APP-P-06). */
         fun of(route: NavKey?): MfpDestination? = when (route) {
             MfpRoute.Home -> Home
-            MfpRoute.Menu, MfpRoute.Recipes, MfpRoute.Foods -> Nutrition
+            MfpRoute.Menu, MfpRoute.Recipes, MfpRoute.Foods, MfpRoute.FoodCreate, is MfpRoute.FoodDetail, is MfpRoute.FoodEdit, is MfpRoute.FoodMeasures, is MfpRoute.FoodAllergens -> Nutrition
             MfpRoute.Workouts, MfpRoute.Goals, MfpRoute.Measurements -> Health
             MfpRoute.Assistant -> Assistant
             MfpRoute.Family, MfpRoute.FamilyAdd, is MfpRoute.FamilyMember, MfpRoute.Account, MfpRoute.NavigationSettings -> Family

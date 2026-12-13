@@ -90,15 +90,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Cardapio | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
 | Cardapio | `mfp-card` | — | `MfpCard` | ✓ |
 | Cardapio | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
-| Cardapio | `mfp-chip` | — | `MfpChip` | falta |
+| Cardapio | `mfp-chip` | — | `MfpChip` | ✓ |
 | Cardapio | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | Cardapio | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| Cardapio | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Cardapio | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Cardapio | `mfp-field` | — | `MfpField` | ✓ |
 | Cardapio | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | Cardapio | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
 | Cardapio | `mfp-macro-bar` | — | `MfpMacroBar` | ✓ |
-| Cardapio | `mfp-meal-card` | — | `MfpMealCard` | falta |
+| Cardapio | `mfp-meal-card` | — | `MfpMealCard` | ✓ |
 | Cardapio | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | Cardapio | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
 | Cardapio | `mfp-segmented` | — | `MfpSegmented` | falta |

@@ -31,7 +31,7 @@
     <string name="nutrition_facts">Nutrition facts</string>
     <string name="nutrition_facts_per">Nutrition facts (per %1$s)</string>
     <string name="nutrition_values_per">Values per %1$s</string>
-    <string name="nutrition_split_label">Carbs %1$s%, protein %2$s%, fat %3$s% of calories</string>
+    <string name="nutrition_split_label">Carbs %1$s%%, protein %2$s%%, fat %3$s%% of calories</string>
     <string name="nutrition_kcal_per_serving">%1$s kcal per serving</string>
     <string name="nutrition_contains">Contains %1$s</string>
     <string name="nutrition_restriction_warning">Contains %1$s: mind %3$s\'s %2$s</string>

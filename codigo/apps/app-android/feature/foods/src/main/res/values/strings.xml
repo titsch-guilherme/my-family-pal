@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- GERADO por 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py a partir de 01-requisitos-funcionais/_artefatos/catalogo-de-textos/catalogo-de-textos.json (en-US). Não edite à mão. -->
 <resources>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_save">Save</string>
+    <string name="common_close">Close</string>
+    <string name="common_back">Back</string>
+    <string name="common_retry">Try again</string>
+    <string name="common_network">Couldn\'t finish. Check your connection and try again.</string>
+    <string name="common_loading">Loading…</string>
     <string name="foods_error">Couldn\'t load. Try again in a moment.</string>
+    <string name="common_load_error">Couldn\'t load</string>
+    <string name="common_main_action">Main action</string>
 
     <string name="foods_title">Foods</string>
+    <string name="nav_nutrition">Nutrition</string>
+
+    <string name="foods_empty">No foods yet</string>
 
     <string name="nutrition_breakfast">Breakfast</string>
     <string name="nutrition_lunch">Lunch</string>
@@ -24,7 +36,7 @@
     <string name="nutrition_facts">Nutrition facts</string>
     <string name="nutrition_facts_per">Nutrition facts (per %1$s)</string>
     <string name="nutrition_values_per">Values per %1$s</string>
-    <string name="nutrition_split_label">Carbs %1$s%, protein %2$s%, fat %3$s% of calories</string>
+    <string name="nutrition_split_label">Carbs %1$s%%, protein %2$s%%, fat %3$s%% of calories</string>
     <string name="nutrition_kcal_per_serving">%1$s kcal per serving</string>
     <string name="nutrition_contains">Contains %1$s</string>
     <string name="nutrition_restriction_warning">Contains %1$s: mind %3$s\'s %2$s</string>
@@ -199,7 +211,7 @@
     <string name="restrictions_title">Diet and allergies</string>
 
     <string name="targets_daily">Daily target</string>
-    <string name="targets_defined_by_percent_suggested">Set by calories and %. Suggested on %1$s from the goal “%2$s”.</string>
+    <string name="targets_defined_by_percent_suggested">Set by calories and %%. Suggested on %1$s from the goal “%2$s”.</string>
     <string name="targets_who_sees">Who can see</string>
     <string name="targets_who_sees_body">Adults in the family see and change each other\'s targets. Dependents only see their own.</string>
     <string name="targets_change">Change the target</string>
@@ -216,21 +228,21 @@
     <string name="targets_total_kcal">Total: %1$s kcal (4 kcal per g of carbs and protein, 9 of fat).</string>
     <string name="targets_how_to_set">How to set</string>
     <string name="targets_kcal_per_day_field">Calories per day</string>
-    <string name="targets_sum100">Adds up to 100%. In grams: %1$s g · %2$s g · %3$s g.</string>
+    <string name="targets_sum100">Adds up to 100%%. In grams: %1$s g · %2$s g · %3$s g.</string>
     <string name="targets_restore_split">Restore the goal\'s split (%1$s)</string>
     <string name="targets_calculate_title">Calculate target</string>
     <string name="targets_suggestion_intro">The suggestion uses your weight goal from the health area and what\'s in your profile. It\'s a starting point, not professional advice.</string>
     <string name="targets_goal">Goal</string>
     <string name="targets_pace_per_week">Pace per week</string>
-    <string name="targets_pace_of_weight">%1$s% of body weight</string>
-    <string name="targets_recommended_pace">%1$s% of body weight per week is the recommended pace.</string>
+    <string name="targets_pace_of_weight">%1$s%% of body weight</string>
+    <string name="targets_recommended_pace">%1$s%% of body weight per week is the recommended pace.</string>
     <string name="targets_resting_energy">Resting energy</string>
     <string name="targets_from_profile">Calculate from profile</string>
     <string name="targets_from_profile_hint">Weight, height, age and sex from the health profile.</string>
     <string name="targets_enter_resting">Enter my resting energy</string>
     <string name="targets_enter_resting_hint">For example, from a test or a professional.</string>
     <string name="targets_activity_level">Activity level</string>
-    <string name="targets_estimate">Estimated energy use %1$s kcal a day (%2$s at rest × %3$s, %4$s), minus %5$s kcal for the pace (%6$s% of %7$s kg = %8$s kg a week)</string>
+    <string name="targets_estimate">Estimated energy use %1$s kcal a day (%2$s at rest × %3$s, %4$s), minus %5$s kcal for the pace (%6$s%% of %7$s kg = %8$s kg a week)</string>
     <string name="targets_suggested">Suggested target</string>
     <string name="targets_kcal_per_day">kcal a day</string>
     <string name="targets_use_this">Use this target</string>

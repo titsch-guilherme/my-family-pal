@@ -90,17 +90,17 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | Alimentos | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | Alimentos | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
-| Alimentos | `mfp-chip` | — | `MfpChip` | falta |
+| Alimentos | `mfp-chip` | — | `MfpChip` | ✓ |
 | Alimentos | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | Alimentos | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| Alimentos | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Alimentos | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Alimentos | `mfp-field` | `leading`, `unit` | `MfpField` | ✓ |
-| Alimentos | `mfp-food-item` | — | `MfpFoodItem` | falta |
+| Alimentos | `mfp-food-item` | — | `MfpFoodItem` | ✓ |
 | Alimentos | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | Alimentos | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
-| Alimentos | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
+| Alimentos | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
 | Alimentos | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
-| Alimentos | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| Alimentos | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
 | Alimentos | `mfp-segmented` | — | `MfpSegmented` | falta |
 | Alimentos | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | Alimentos | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |

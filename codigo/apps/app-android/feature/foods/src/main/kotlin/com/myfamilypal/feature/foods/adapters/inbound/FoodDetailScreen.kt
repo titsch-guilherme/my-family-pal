@@ -1,0 +1,318 @@
+package com.myfamilypal.feature.foods.adapters.inbound
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.common.code
+import com.myfamilypal.core.designsystem.components.MfpActionDock
+import com.myfamilypal.core.designsystem.components.MfpBadge
+import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpDialog
+import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpFoodBadge
+import com.myfamilypal.core.designsystem.components.MfpFoodBadgeKind
+import com.myfamilypal.core.designsystem.components.MfpIconButton
+import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpMacro
+import com.myfamilypal.core.designsystem.components.MfpMacroSplit
+import com.myfamilypal.core.designsystem.components.MfpMacroSplitRow
+import com.myfamilypal.core.designsystem.components.MfpModule
+import com.myfamilypal.core.designsystem.components.MfpNutritionFacts
+import com.myfamilypal.core.designsystem.components.MfpNutritionLevel
+import com.myfamilypal.core.designsystem.components.MfpNutritionRow
+import com.myfamilypal.core.designsystem.components.MfpSheet
+import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.foods.R
+import com.myfamilypal.feature.foods.domain.FoodDetail
+import com.myfamilypal.feature.foods.domain.FoodRules
+import com.myfamilypal.feature.foods.domain.Measure
+
+/**
+ * Food detail (RF-ALI-ALIMENTO-003, -004, -007, -009, -013, -014; RF-ALI-RESTRICAO-006): a base item is read only and
+ * can be added to the family; a family food has the actions sheet. Prototype Alimentos, states `detalheBase`,
+ * `detalheFamilia`, `acoes` and `excluir`.
+ */
+@Composable
+fun FoodDetailRoute(foodId: String, viewModel: FoodDetailViewModel = hiltViewModel()) {
+    LaunchedEffect(foodId) { viewModel.load(foodId) }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val busy by viewModel.busy.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    CollectEffects(viewModel.effects, snackbar)
+    ShowNotice(viewModel::takeNotice, snackbar)
+    val navigator = LocalMfpNavigator.current
+    FoodDetailScreen(
+        state = state,
+        busy = busy,
+        error = error,
+        snackbar = snackbar,
+        onChoose = viewModel::choose,
+        onAdd = viewModel::addToFamily,
+        onDelete = viewModel::delete,
+        onClearError = viewModel::clearError,
+        onRetry = { viewModel.refresh() },
+        onNavigate = navigator::navigate,
+    )
+}
+
+@Composable
+internal fun FoodDetailScreen(
+    state: Load<FoodDetailViewModel.Content>,
+    busy: Boolean,
+    error: ActionError?,
+    snackbar: SnackbarHostState,
+    onChoose: (String) -> Unit,
+    onAdd: () -> Unit,
+    onDelete: (onDone: () -> Unit) -> Unit,
+    onClearError: () -> Unit,
+    onRetry: () -> Unit,
+    onNavigate: (MfpRoute) -> Unit,
+    initialSheet: Boolean = false,
+    initialDelete: Boolean = false,
+) {
+    var sheet by remember { mutableStateOf(initialSheet) }
+    var confirmDelete by remember { mutableStateOf(initialDelete) }
+    val c = (state as? Load.Ready)?.value
+    val title = c?.food?.name ?: stringResource(R.string.foods_title)
+    val moreLabel = stringResource(R.string.nutrition_more_actions)
+    val mainLabel = stringResource(R.string.common_main_action)
+    FoodsFrame(
+        title = title,
+        snackbar = snackbar,
+        actions = if (c != null && c.family && c.canEdit) ({ MfpIconButton(FoodIcons.More, moreLabel, { sheet = true }) }) else null,
+        dock = if (c != null && !c.family && c.canEdit && !c.alreadyInFamily) ({
+            MfpActionDock(Modifier.semantics { contentDescription = mainLabel }) {
+                MfpButton(stringResource(R.string.foods_add_to_family), onAdd, large = true, busy = busy)
+            }
+        }) else null,
+    ) {
+        when (state) {
+            Load.Loading -> FoodsLoading()
+            is Load.Failed -> if (state.error.code == "food-not-found") {
+                MfpEmptyState(title = stringResource(R.string.foods_not_found), module = MfpModule.Alimentacao)
+            } else {
+                FoodsLoadError(onRetry)
+            }
+            is Load.Ready -> DetailBody(state.value, error, onChoose)
+        }
+    }
+    if (c == null) return
+    if (sheet) {
+        MfpSheet(onDismiss = { sheet = false }, title = c.food.name, closeLabel = stringResource(R.string.common_close)) {
+            SheetAction(FoodIcons.Edit, stringResource(R.string.nutrition_edit)) {
+                sheet = false
+                onNavigate(MfpRoute.FoodEdit(c.food.foodId))
+            }
+            SheetAction(FoodIcons.Measure, stringResource(R.string.foods_measures)) {
+                sheet = false
+                onNavigate(MfpRoute.FoodMeasures(c.food.foodId))
+            }
+            SheetAction(FoodIcons.Leaf, stringResource(R.string.foods_allergens_and_diets)) {
+                sheet = false
+                onNavigate(MfpRoute.FoodAllergens(c.food.foodId))
+            }
+            SheetAction(FoodIcons.Trash, stringResource(R.string.nutrition_delete), danger = true) {
+                sheet = false
+                onClearError()
+                confirmDelete = true
+            }
+        }
+    }
+    if (confirmDelete) {
+        MfpDialog(
+            title = stringResource(R.string.nutrition_delete_named, c.food.name),
+            body = stringResource(R.string.foods_delete_body),
+            confirm = stringResource(R.string.nutrition_delete),
+            dismiss = stringResource(R.string.common_cancel),
+            danger = true,
+            busy = busy,
+            onConfirm = { onDelete { confirmDelete = false } },
+            onDismiss = { confirmDelete = false },
+            content = error?.let { e -> { Text(commandErrorText(e), color = MfpTheme.colors.dangerFg, fontSize = 14.sp) } },
+        )
+    }
+}
+
+@Composable
+private fun SheetAction(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, danger: Boolean = false, onClick: () -> Unit) {
+    val tint = if (danger) MfpTheme.colors.dangerFg else MfpTheme.colors.textPrimary
+    MfpListItem(title = title, leading = { Icon(icon, contentDescription = null, tint = tint) }, onClick = onClick)
+}
+
+@Composable
+private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: ActionError?, onChoose: (String) -> Unit) {
+    val f = c.food
+    if (c.family) {
+        val createdBy = f.createdBy?.let { stringResource(R.string.foods_created_by, c.context.memberNames[it] ?: it, FoodsFormat.shortDate(f.createdAt.orEmpty())) }
+        val barcode = f.barcode?.let { stringResource(R.string.foods_barcode_line, it) }
+        Note(listOfNotNull(f.category?.let { FoodsFormat.categoryName(it) }, createdBy, barcode).joinToString(" · "))
+        RestrictionBadges(f)
+    } else {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            val note = stringResource(R.string.foods_detail_note_base, FoodsFormat.categoryName(f.category)) + (f.barcode?.let { " · " + stringResource(R.string.foods_barcode_line, it) } ?: "")
+            Text(note + if (f.verified) " ·" else "", color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
+            if (f.verified) MfpFoodBadge(MfpFoodBadgeKind.Verified, stringResource(R.string.foods_verified))
+        }
+        if (c.alreadyInFamily) {
+            MfpBanner(stringResource(R.string.foods_already_in_family), tone = MfpTone.Success)
+        } else {
+            MfpBanner(stringResource(R.string.foods_base_read_only), tone = MfpTone.Info)
+        }
+        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+    }
+    CaloriePanel(f, c.shownMeasure)
+    if (!c.family) {
+        Panel {
+            PanelHeading(stringResource(R.string.foods_measures))
+            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                val unit = FoodsFormat.unit(f.liquid)
+                f.measures.forEach { m ->
+                    MfpListItem(
+                        title = stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(m)),
+                        meta = FoodsFormat.amount(m.baseAmount, unit),
+                        selected = c.canEdit && c.selectedId == m.measureId,
+                        onClick = if (c.canEdit) ({ onChoose(m.measureId) }) else null,
+                    )
+                }
+                MfpListItem(
+                    title = FoodsFormat.amount(100.0, unit),
+                    meta = "${FoodsFormat.num(f.per100.kcal, 0)} kcal",
+                    selected = c.canEdit && c.chosen == GRAMS_100,
+                    onClick = if (c.canEdit) ({ onChoose(GRAMS_100) }) else null,
+                )
+            }
+        }
+    }
+    val note = when {
+        c.family -> if (f.nutrientsPer100.isEmpty()) stringResource(R.string.foods_other_nutrients_missing) else null
+        f.verified -> stringResource(R.string.foods_source_base_verified)
+        else -> stringResource(R.string.foods_source_base)
+    }
+    Panel {
+        PanelHeading(stringResource(R.string.nutrition_facts_per, FoodsFormat.amount(100.0, FoodsFormat.unit(f.liquid))))
+        MfpNutritionFacts(factsRows(f), note = note)
+    }
+}
+
+/** Surface block of the detail (mfp-nutri-panel): 16 dp corners, 1 dp border, padding 16, gap 12. */
+@Composable
+internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    val c = MfpTheme.colors
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier.fillMaxWidth().background(c.bgSurface, shape).border(1.dp, c.borderDefault, shape).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        content = content,
+    )
+}
+
+@Composable
+internal fun PanelHeading(text: String) {
+    Text(text, Modifier.semantics { heading() }, color = MfpTheme.colors.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+}
+
+/** Big calories of the default measure, its line, and the split (hidden when no macro has calories, RF-014 C02). */
+@Composable
+internal fun CaloriePanel(food: FoodDetail, measure: Measure?) {
+    val unit = FoodsFormat.unit(food.liquid)
+    val base = measure?.baseAmount ?: 100.0
+    val values = FoodRules.scale(food.per100, base)
+    val line = if (measure != null) {
+        stringResource(R.string.foods_measure_with_amount, stringResource(R.string.foods_measure_line, "1", FoodsFormat.measureName(measure)), FoodsFormat.amount(base, unit))
+    } else {
+        FoodsFormat.amount(100.0, unit)
+    }
+    val s = food.split
+    val caloriesLabel = stringResource(R.string.nutrition_calories)
+    Panel(Modifier.semantics { contentDescription = caloriesLabel }) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
+            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(FoodsFormat.num(values.kcal, 0), color = MfpTheme.colors.textPrimary, fontSize = 34.sp, fontWeight = FontWeight.Bold, lineHeight = 38.sp)
+                Text("kcal", Modifier.padding(bottom = 5.dp), color = MfpTheme.colors.textSecondary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            }
+            Text(line, color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
+        }
+        if (s.any) {
+            MfpMacroSplit(
+                label = stringResource(R.string.nutrition_split_label, s.carbs.toString(), s.protein.toString(), s.fat.toString()),
+                rows = listOf(
+                    MfpMacroSplitRow(MfpMacro.Kind.Carboidrato, stringResource(R.string.nutrition_carbs), s.carbs, FoodsFormat.percent(s.carbs), "${FoodsFormat.grams(values.carbsG)} g"),
+                    MfpMacroSplitRow(MfpMacro.Kind.Proteina, stringResource(R.string.nutrition_protein), s.protein, FoodsFormat.percent(s.protein), "${FoodsFormat.grams(values.proteinG)} g"),
+                    MfpMacroSplitRow(MfpMacro.Kind.Gordura, stringResource(R.string.nutrition_fat), s.fat, FoodsFormat.percent(s.fat), "${FoodsFormat.grams(values.fatG)} g"),
+                ),
+            )
+        }
+    }
+}
+
+private val CORE_ORDER = listOf("carbohydrate", "protein", "fat")
+
+/**
+ * Rows of "Informação nutricional (por 100 g)": calories and macros in bold, children right under their parent, and
+ * only the nutrients the food informs (RF-ALI-ALIMENTO-013 C02: never a 0 for a missing one).
+ */
+@Composable
+internal fun factsRows(food: FoodDetail): List<MfpNutritionRow> {
+    val informed = food.nutrientsPer100
+    fun value(id: String, n: Double) = "${FoodsFormat.num(n)} ${FoodsFormat.nutrientUnit(id)}"
+    fun children(parent: String) = informed.keys.filter { FoodsFormat.nutrientParent(it) == parent }
+        .map { MfpNutritionRow(it, FoodsFormat.nutrientName(it), value(it, informed.getValue(it)), MfpNutritionLevel.Child) }
+    val core = mapOf("carbohydrate" to food.per100.carbsG, "protein" to food.per100.proteinG, "fat" to food.per100.fatG)
+    val rows = mutableListOf(MfpNutritionRow("energy", stringResource(R.string.nutrition_calories), "${FoodsFormat.num(food.per100.kcal, 0)} kcal", MfpNutritionLevel.Core))
+    for (id in CORE_ORDER) {
+        rows += MfpNutritionRow(id, FoodsFormat.nutrientName(id), value(id, core.getValue(id)), MfpNutritionLevel.Core)
+        rows += children(id)
+    }
+    informed.keys.filter { FoodsFormat.nutrientParent(it) == null && it !in CORE_ORDER && it != "energy" }
+        .forEach { rows += MfpNutritionRow(it, FoodsFormat.nutrientName(it), value(it, informed.getValue(it))) }
+    return rows
+}
+
+/** "Contém leite", "Contém ovo" and the most permissive diet the food serves ("Vegano", else "Vegetariano"). */
+@Composable
+internal fun RestrictionBadges(food: FoodDetail) {
+    if (food.allergens.isEmpty() && food.notForDiets.isEmpty()) return
+    val fits = FamilyFoodViewModel.fitsDiets(food)
+    val diet = when {
+        "vegan" in fits -> stringResource(R.string.foods_diet_badge_vegan)
+        "vegetarian" in fits -> stringResource(R.string.foods_diet_badge_vegetarian)
+        else -> null
+    }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        food.allergens.forEach { MfpBadge(stringResource(R.string.nutrition_contains, FoodsFormat.lower(FoodsFormat.allergenName(it))), tone = MfpTone.Warning) }
+        if (diet != null) MfpBadge(diet, tone = MfpTone.Success)
+    }
+}

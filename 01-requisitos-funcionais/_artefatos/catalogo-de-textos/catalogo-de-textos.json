@@ -426,7 +426,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "android:foods"
       ],
       "chaves": {
         "web:account": "profile.cancel"
@@ -445,7 +446,8 @@
         "web:foods",
         "android:recipes",
         "ios:recipes",
-        "web:recipes"
+        "web:recipes",
+        "android:foods"
       ]
     },
     "common.close": {
@@ -462,7 +464,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "android:foods"
       ]
     },
     "common.back": {
@@ -480,7 +483,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "android:foods"
       ],
       "chaves": {
         "web:account": "profile.back"
@@ -501,7 +505,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "android:foods"
       ],
       "chaves": {
         "web:account": "start.retry"
@@ -563,7 +568,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "android:foods"
       ]
     },
     "common.loading": {
@@ -579,7 +585,8 @@
         "web:recipes",
         "web:foods",
         "web:assistant",
-        "web:family"
+        "web:family",
+        "android:foods"
       ]
     },
     "common.signOut": {
@@ -642,7 +649,8 @@
         "web:goals",
         "web:recipes",
         "web:foods",
-        "web:assistant"
+        "web:assistant",
+        "android:foods"
       ]
     },
     "common.mainAction": {
@@ -650,7 +658,8 @@
       "pt-BR": "Ação principal",
       "destinos": [
         "web:family",
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ],
       "nota": "Rótulo acessível (aria-label) do ActionDock."
     },
@@ -804,7 +813,8 @@
         "android:recipes",
         "ios:recipes",
         "web:recipes",
-        "web:menu"
+        "web:menu",
+        "android:foods"
       ],
       "nota": "Nome do módulo: aba, item de navegação e título da tela."
     },
@@ -3874,7 +3884,8 @@
       "en-US": "No foods yet",
       "pt-BR": "Nenhum alimento cadastrado",
       "destinos": [
-        "web:foods"
+        "web:foods",
+        "android:foods"
       ]
     },
     "foods.placeholderBody": {

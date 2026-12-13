@@ -1,0 +1,234 @@
+package com.myfamilypal.feature.foods.adapters.inbound
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpField
+import com.myfamilypal.core.designsystem.components.MfpIcons
+import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpSectionNav
+import com.myfamilypal.core.designsystem.components.MfpSheet
+import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
+import com.myfamilypal.core.designsystem.components.MfpSpinner
+import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.components.MfpTopBar
+import com.myfamilypal.core.designsystem.components.mfpCompactWindow
+import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalDestinationSections
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.feature.foods.R
+import kotlinx.coroutines.flow.Flow
+
+// Pieces shared by the food screens: frame, icons, effects and error texts.
+
+/** Line icons of the Alimentos prototype (24x24, stroke 2). */
+internal object FoodIcons {
+    val More: ImageVector by lazy { mfpStrokeIcon("FoodMore", "M5 12h.01M12 12h.01M19 12h.01", 2.5f) }
+    val Search: ImageVector by lazy { mfpStrokeIcon("FoodSearch", "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4") }
+    val Edit: ImageVector by lazy { mfpStrokeIcon("FoodEdit", "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4") }
+    val Measure: ImageVector by lazy { mfpStrokeIcon("FoodMeasure", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2") }
+    val Leaf: ImageVector by lazy { mfpStrokeIcon("FoodLeaf", "M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7") }
+    val Trash: ImageVector by lazy { mfpStrokeIcon("FoodTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
+}
+
+internal const val FOODS_SPINNER_TAG = "foods-spinner"
+
+/**
+ * Frame of a food screen: fixed TopBar, scrollable body (16 dp margins on the phone, 24 dp from 600 dp) in a 720 dp
+ * reading column, optional dock at the bottom and floating action.
+ */
+@Composable
+internal fun FoodsFrame(
+    title: String,
+    snackbar: SnackbarHostState,
+    modifier: Modifier = Modifier,
+    back: Boolean = true,
+    large: Boolean = false,
+    actions: (@Composable () -> Unit)? = null,
+    dock: (@Composable () -> Unit)? = null,
+    fab: (@Composable () -> Unit)? = null,
+    gap: Dp = 16.dp,
+    maxWidth: Dp = 720.dp,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val navigator = LocalMfpNavigator.current
+    Scaffold(
+        modifier = modifier,
+        containerColor = MfpTheme.colors.bgApp,
+        topBar = {
+            MfpTopBar(
+                title = title,
+                large = large,
+                onBack = if (back) navigator::back else null,
+                backLabel = stringResource(R.string.common_back),
+                actions = actions,
+            )
+        },
+        bottomBar = { dock?.invoke() },
+        floatingActionButton = { fab?.invoke() },
+        snackbarHost = { MfpSnackbarHost(snackbar) },
+    ) { padding ->
+        BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
+            val margin = if (mfpCompactWindow()) 16.dp else 24.dp
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = margin, end = margin, top = 8.dp, bottom = if (fab != null) 96.dp else 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Column(Modifier.widthIn(max = maxWidth).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap), content = content)
+            }
+        }
+    }
+}
+
+@Composable
+internal fun FoodsLoading() {
+    Box(Modifier.fillMaxWidth().padding(vertical = 48.dp), contentAlignment = Alignment.Center) {
+        val label = stringResource(R.string.common_loading)
+        MfpSpinner(Modifier.size(32.dp).semantics { contentDescription = label }.testTag(FOODS_SPINNER_TAG))
+    }
+}
+
+@Composable
+internal fun FoodsLoadError(onRetry: (() -> Unit)?) {
+    MfpEmptyState(
+        title = stringResource(R.string.common_load_error),
+        tone = MfpTone.Danger,
+        actions = onRetry?.let { retry -> { MfpButton(stringResource(R.string.common_retry), retry, style = MfpButtonStyle.Outline) } },
+    )
+}
+
+/** Group heading of a list ("Da família (3)", "Catálogo base"): 14 sp 600, secondary. */
+@Composable
+internal fun GroupHeading(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        modifier.fillMaxWidth().padding(top = 4.dp).semantics { heading() },
+        color = MfpTheme.colors.textSecondary,
+        fontSize = 14.sp,
+        fontWeight = FontWeight.SemiBold,
+    )
+}
+
+/** Small note under a block ("Fonte: catálogo base…"): 13 sp, secondary. */
+@Composable
+internal fun Note(text: String, modifier: Modifier = Modifier) {
+    Text(text, modifier.fillMaxWidth(), color = MfpTheme.colors.textSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+}
+
+/** Destination section selector (RN-APP-NAV-008), provided by the shell. */
+@Composable
+internal fun SectionNav() {
+    val sections = LocalDestinationSections.current ?: return
+    val navigator = LocalMfpNavigator.current
+    MfpSectionNav(sections.label, sections.items.map { it.label to it.selected }, { navigator.navigate(sections.items[it].route) })
+}
+
+/** Receives the ViewModel effects: navigation and the Snackbar. */
+@Composable
+internal fun CollectEffects(effects: Flow<FoodsEffect>, snackbar: SnackbarHostState) {
+    val navigator = LocalMfpNavigator.current
+    val context = LocalContext.current
+    LaunchedEffect(effects) {
+        effects.collect { effect ->
+            when (effect) {
+                is FoodsEffect.Navigate -> navigator.navigate(effect.route)
+                FoodsEffect.Back -> navigator.back()
+                is FoodsEffect.Snackbar -> snackbar.showSnackbar(noticeText(context, effect.notice))
+            }
+        }
+    }
+}
+
+/** Shows the message another screen left (e.g. "Alimento salvo." after going back). */
+@Composable
+internal fun ShowNotice(take: () -> FoodsNotice?, snackbar: SnackbarHostState) {
+    val context = LocalContext.current
+    LaunchedEffect(Unit) { take()?.let { snackbar.showSnackbar(noticeText(context, it)) } }
+}
+
+internal fun noticeText(context: android.content.Context, notice: FoodsNotice): String = when (notice) {
+    is FoodsNotice.AddedToFamily -> context.getString(R.string.foods_added_to_family, notice.name)
+    FoodsNotice.Saved -> context.getString(R.string.foods_saved)
+    FoodsNotice.Deleted -> context.getString(R.string.foods_deleted)
+    FoodsNotice.MeasureAdded -> context.getString(R.string.foods_measure_added)
+    FoodsNotice.AllergensSaved -> context.getString(R.string.foods_allergens_saved)
+}
+
+/** Text of a refused command (problem+json `code`); anything unknown is a generic failure, as the web's `error-text.ts`. */
+@Composable
+internal fun commandErrorText(error: ActionError): String = when (error.code) {
+    "network" -> stringResource(R.string.common_network)
+    "adult-required", "user-required" -> stringResource(R.string.foods_error_adult_required)
+    "macros-over-100" -> stringResource(R.string.foods_error_macros_over100)
+    "too-many-measures" -> stringResource(R.string.foods_error_too_many_measures)
+    "measure-exists" -> stringResource(R.string.foods_error_measure_exists)
+    "base-food-inactive", "base-food-not-found" -> stringResource(R.string.foods_error_base_food_inactive)
+    "food-not-found" -> stringResource(R.string.foods_not_found)
+    "concurrent-update" -> stringResource(R.string.foods_error_concurrent)
+    "barcode-in-family" -> stringResource(R.string.foods_error_barcode_taken)
+    "food-in-recipe" -> stringResource(R.string.foods_error_in_recipes, FoodsFormat.joinNames(error.details.map { "“$it”" }))
+    "already-in-family" -> stringResource(R.string.foods_already_in_family)
+    else -> stringResource(R.string.foods_error_generic)
+}
+
+/** A choice field (category, kind of measure): read-only field that opens a sheet with the options. */
+@Composable
+internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier) {
+    var open by remember { mutableStateOf(false) }
+    val shown = options.firstOrNull { it.first == value }?.second.orEmpty()
+    Box(modifier) {
+        MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, trailing = {
+            androidx.compose.material3.Icon(MfpIcons.ChevronRight, contentDescription = null, tint = MfpTheme.colors.textSecondary)
+        })
+        // Covers the field so a tap opens the options (the field itself is read-only).
+        Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { open = true })
+    }
+    if (open) {
+        MfpSheet(onDismiss = { open = false }, title = label, closeLabel = stringResource(R.string.common_close)) {
+            options.forEach { (id, name) ->
+                MfpListItem(title = name.ifEmpty { "—" }, selected = id == value, onClick = {
+                    onPick(id)
+                    open = false
+                })
+            }
+        }
+    }
+}
+
