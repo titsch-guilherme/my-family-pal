@@ -549,8 +549,9 @@ describe('RF-SAU-EXECUCAO-010 Quem executa', () => {
     await logSet(h, { exerciseIndex: 0, setIndex: 0, reps: 10, loadKg: 40 }, 'S-THEO');
     await finishStored(h, 'S-THEO', {}, THEO);
     expect(h.doc<Session>('SESSION', 'S-THEO')).toMatchObject({ memberId: THEO, recordedBy: 'guilherme' });
-    // Adulto que não é responsável não conduz a sessão do dependente.
-    expect(await h.refused(PEOPLE.marina, 'StartWorkoutSession', { memberId: THEO, sessionId: 'S-X', workoutId: null }, 403)).toBe('guardian-required');
+    // Every active adult is guardian (DIV-015): an adult member also conducts it; outsiders never.
+    await h.ok(PEOPLE.marina, 'StartWorkoutSession', { memberId: THEO, sessionId: 'S-X', workoutId: null });
+    expect(await h.refused(PEOPLE.outsider, 'StartWorkoutSession', { memberId: THEO, sessionId: 'S-Y', workoutId: null }, 403)).toBe('not-a-family-member');
   });
 
   it('[RF-SAU-EXECUCAO-010] C02 Dependente com conta', async () => {

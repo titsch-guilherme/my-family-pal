@@ -7,6 +7,7 @@ import type {
   CustomExercise,
   FamilyDirectory,
   Goal,
+  HealthProfile,
   Plan,
   ProgressEntry,
   Session,
@@ -219,6 +220,19 @@ export const customExercise = (id: string, name: string, extra: Partial<CustomEx
   ...extra,
 });
 
+export const healthProfile = (memberId: string, extra: Partial<HealthProfile> = {}): HealthProfile => ({
+  ...base('PROFILE', memberId, memberId),
+  memberId,
+  sex: null,
+  birthDate: null,
+  heightCm: null,
+  activityLevel: null,
+  restingEnergyKcal: null,
+  updatedBy: memberId,
+  updatedAt: '2026-12-08T10:00:00.000Z',
+  ...extra,
+});
+
 /** Event that makes the projector re-read a document of the given kind. */
 const eventFor = (doc: AnyDoc): [string, Record<string, unknown>] => {
   switch (doc.kind) {
@@ -229,6 +243,7 @@ const eventFor = (doc: AnyDoc): [string, Record<string, unknown>] => {
     case 'GOAL': return ['GoalCreated', { goalId: doc.id, memberId: doc.memberId }];
     case 'ENTRY': return ['ProgressRecorded', { entryId: doc.id, memberId: doc.memberId }];
     case 'ASSESSMENT': return ['BodyAssessmentRecorded', { assessmentId: doc.id, memberId: doc.memberId, entryIds: doc.entryIds }];
+    case 'PROFILE': return ['HealthProfileUpdated', { memberId: doc.memberId, updatedBy: doc.updatedBy, updatedAt: doc.updatedAt }];
   }
 };
 
@@ -236,6 +251,8 @@ export const makeHarness = async () => {
   const read = new MemoryReadModel([DIRECTORY]);
   const source = new MemoryWriteModelSource();
   const clock = { current: new Date(NOW), now: () => new Date(clock.current) };
+  /** Extra headers of every request (e.g. `x-time-zone`). */
+  const headers: Record<string, string> = {};
   const container = await createContainer(testConfig, { read, source, clock });
   const app = buildApp(container);
 
@@ -250,12 +267,12 @@ export const makeHarness = async () => {
     }
   };
 
-  const get = async <T = Record<string, unknown>>(who: Persona, name: string, params: Record<string, string | number> = {}, headers: Record<string, string> = {}) => {
+  const get = async <T = Record<string, unknown>>(who: Persona, name: string, params: Record<string, string | number> = {}, extra: Record<string, string> = {}) => {
     const qs = new URLSearchParams(Object.entries({ familyId: FAMILY, ...params }).map(([k, v]) => [k, String(v)])).toString();
     const res = await app.inject({
       method: 'GET',
       url: `${queryUrl(name)}?${qs}`,
-      headers: { 'x-dev-actor': JSON.stringify({ userId: who.userId, memberships: { [FAMILY]: 'member' }, type: who.type ?? 'user' }), ...headers },
+      headers: { 'x-dev-actor': JSON.stringify({ userId: who.userId, memberships: { [FAMILY]: 'member' }, type: who.type ?? 'user' }), ...headers, ...extra },
     });
     return { status: res.statusCode, body: res.json() as T & { code?: string } };
   };
@@ -272,7 +289,7 @@ export const makeHarness = async () => {
     return reply.body.code;
   };
 
-  return { app, read, source, clock, container, save, get, ok, refused };
+  return { app, read, source, clock, headers, container, save, get, ok, refused };
 };
 
 export type Harness = Awaited<ReturnType<typeof makeHarness>>;

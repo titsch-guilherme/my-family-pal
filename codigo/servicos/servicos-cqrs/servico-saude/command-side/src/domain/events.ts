@@ -88,6 +88,8 @@ export interface EventDataMap {
     readonly memberId: string;
     readonly deletedEntryIds: ReadonlyArray<string>;
   };
+  /** References only: never a value of the profile. */
+  readonly HealthProfileUpdated: { readonly memberId: string; readonly updatedBy: string; readonly updatedAt: string };
 }
 
 export type EventName = keyof EventDataMap;

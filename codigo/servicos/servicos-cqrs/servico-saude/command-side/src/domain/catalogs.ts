@@ -3,6 +3,7 @@
 // RN-SAU-PROGRESSO-009). The service loads the published version; esbuild bundles the JSON into the Lambda.
 import EXERCISES from '../../../../../../../01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/catalogo-de-exercicios.json' with { type: 'json' };
 import MEASURES from '../../../../../../../01-requisitos-funcionais/_artefatos/catalogo-de-medidas/catalogo-de-medidas.json' with { type: 'json' };
+import NUTRITION_GOALS from '../../../../../../../01-requisitos-funcionais/_artefatos/catalogo-de-objetivos-nutricionais/catalogo-de-objetivos-nutricionais.json' with { type: 'json' };
 
 export type Locale = 'pt-BR' | 'en-US';
 export type MuscleGroup =
@@ -47,6 +48,11 @@ const measureById = new Map(MEASURE_LIST.map((m) => [m.id, m]));
 export const baseExercise = (id: string): BaseExercise | undefined => baseById.get(id);
 export const measure = (id: string): Measure | undefined => measureById.get(id);
 export const protocol = (id: string): Protocol | undefined => PROTOCOLS.find((p) => p.id === id);
+
+/** Weekly physical activity levels of the health profile (RN-SAU-PROGRESSO-011): ids of the nutrition goals catalog. */
+export const ACTIVITY_LEVELS: ReadonlySet<string> = new Set(
+  (NUTRITION_GOALS as unknown as { activityLevels: Array<{ id: string }> }).activityLevels.map((a) => a.id),
+);
 
 export const BODY_WEIGHT = 'body-weight';
 export const BODY_FAT = 'body-fat-percentage';

@@ -1,7 +1,8 @@
 import type { Actor } from '@mfp/service-kit';
-import { ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
+import { DomainError, ForbiddenError, NotFoundError, ValidationError } from '@mfp/service-kit/errors';
 import { actingMember, assertAccess } from '../domain/access.ts';
 import type { Equipment, Locale, MuscleGroup } from '../domain/catalogs.ts';
+import { localNow } from '../domain/local-date.ts';
 import { statusChangedAtOf, type CustomExercise, type DirectoryMember, type FamilyDirectory, type ProgressEntry, type Session, type SessionExercise, type Workout } from '../domain/model.ts';
 import {
   assessmentSummary,
@@ -18,6 +19,7 @@ import {
   isStale,
   library,
   nextWorkout,
+  workoutsDoneToday,
   recordEvents,
   search,
   sessionOneRepMax,
@@ -37,6 +39,8 @@ export interface QueryDeps {
 export interface Caller {
   readonly actor: Actor;
   readonly locale: Locale;
+  /** IANA time zone of the client (`X-Time-Zone`, DEC-081): the plan's local weekday and clock. */
+  readonly timeZone: string;
 }
 
 const DEFAULT_LIMIT = 50;
@@ -248,11 +252,13 @@ export const createQueryHandlers = (deps: QueryDeps) => {
       return workoutView(q.familyId, workout, locale);
     },
 
-    getWorkoutPlan: async ({ actor }: Caller, q: { familyId: string; memberId: string }) => {
+    getWorkoutPlan: async ({ actor, timeZone }: Caller, q: { familyId: string; memberId: string }) => {
       await reader(deps, actor, q.familyId, q.memberId);
       const plans = await read.list(q.familyId, 'PLAN', q.memberId);
       const active = plans.find((p) => p.active);
-      const next = active ? nextWorkout(active, deps.clock.now()) : null;
+      const local = localNow(deps.clock.now(), timeZone);
+      const doneToday = active?.model === 'weekly' ? workoutsDoneToday(await completed(q.familyId, q.memberId), local, timeZone) : new Set<string>();
+      const next = active ? nextWorkout(active, local, doneToday) : null;
       const nextName = next ? (await read.get(q.familyId, 'WORKOUT', next.workoutId))?.name : undefined;
       return {
         active: active
@@ -388,7 +394,8 @@ export const createQueryHandlers = (deps: QueryDeps) => {
         const goal = await goalView(q.familyId, q.goalId);
         if (goal.memberId !== q.memberId) throw new NotFoundError('Objetivo não encontrado.', 'goal-not-found');
         targetValue = goal.targetValue;
-        const start = goal.createdAt.slice(0, 10);
+        // The goal starts on the local date of its initial entry (B3: never the UTC date of `createdAt`).
+        const start = entries.find((e) => e.id === goal.initialEntryId)?.date ?? sortEntries(entries.filter((e) => e.goalIds.includes(goal.id)))[0]?.date ?? '';
         const sameMeasure = (e: ProgressEntry) =>
           goal.measureId ? e.measureId === goal.measureId : e.performanceName?.toLowerCase() === goal.performanceName?.toLowerCase() && e.unit === goal.unit;
         selected = entries.filter((e) => e.goalIds.includes(goal.id) || (sameMeasure(e) && e.date < start && !e.goalIds.includes(goal.id)));
@@ -432,6 +439,27 @@ export const createQueryHandlers = (deps: QueryDeps) => {
       await reader(deps, actor, q.familyId, q.memberId);
       const [assessments, entries] = await Promise.all([read.list(q.familyId, 'ASSESSMENT', q.memberId), read.list(q.familyId, 'ENTRY', q.memberId)]);
       return { items: [...assessments].sort(byAssessmentRecency).map((a) => assessmentSummary(a, entries)) };
+    },
+
+    // --- perfil de saúde ---------------------------------------------------------------------------------------
+    /**
+     * Health profile of an adult member (RN-SAU-PROGRESSO-011, DEC-082): read by whoever reads the member's health data;
+     * `null` in what was not informed. Dependents have no profile (422).
+     */
+    getHealthProfile: async ({ actor }: Caller, q: { familyId: string; memberId: string }) => {
+      const { directory, me } = await membership(deps, actor, q.familyId);
+      const target = assertAccess(directory, me, q.memberId);
+      if (target.kind !== 'adult') throw new DomainError('dependent-no-health-profile', 'Dependents have no health profile.', 422);
+      const profile = await read.get(q.familyId, 'PROFILE', q.memberId);
+      return {
+        memberId: q.memberId,
+        sex: profile?.sex ?? null,
+        birthDate: profile?.birthDate ?? null,
+        heightCm: profile?.heightCm ?? null,
+        activityLevel: profile?.activityLevel ?? null,
+        restingEnergyKcal: profile?.restingEnergyKcal ?? null,
+        updatedAt: profile?.updatedAt ?? null,
+      };
     },
   };
 };

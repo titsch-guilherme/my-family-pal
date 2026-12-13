@@ -1,7 +1,13 @@
 import { GetCommand, QueryCommand, TransactWriteCommand } from '@aws-sdk/lib-dynamodb';
 import { DuplicateRequestError } from '@mfp/service-kit/errors';
 import type { AnyDoc, DocKind, DocMap, FamilyDirectory } from '../../../domain/model.ts';
-import { ConcurrentUpdateError, type Commit, type HealthRepository, type MemberDirectory } from '../../../ports/health-repository.ts';
+import {
+  ConcurrentUpdateError,
+  assertFitsOneTransaction,
+  type Commit,
+  type HealthRepository,
+  type MemberDirectory,
+} from '../../../ports/health-repository.ts';
 import { toCloudEvent, toOutboxItem } from '../outbox/cloud-event.ts';
 import type { DocumentClientLike } from './document-client.ts';
 import { idempotencyItem } from './dynamo-idempotency-store.ts';
@@ -24,7 +30,9 @@ export const fromItem = <D>(item: Record<string, unknown> | undefined): D | unde
  *   documents   PK=FAMILY#<familyId>  SK=<KIND>#<id>     (optimistic `version`)
  *   outbox      PK=FAMILY#<familyId>  SK=EVENT#<ulid>    (TTL 90 days; Streams -> EventBridge)
  *   idempotency PK=IDEMP#<userId>#<key> SK=IDEMP          (TTL 24 h)
- * A command is one `TransactWriteItems` (documents + outbox + idempotency). Health data: table with CMK (IaC).
+ * A command is one `TransactWriteItems` (documents + outbox + idempotency), at most 100 items and 4 MB: a bigger
+ * commit is refused before the call (the application splits big commands in batches, B6). Health data: table with
+ * CMK (IaC).
  */
 export class DynamoHealthRepository implements HealthRepository {
   readonly #client: DocumentClientLike;
@@ -66,7 +74,9 @@ export class DynamoHealthRepository implements HealthRepository {
     return docs;
   }
 
-  async commit({ familyId, change, meta, idempotency }: Commit): Promise<void> {
+  async commit(commit: Commit): Promise<void> {
+    assertFitsOneTransaction(commit);
+    const { familyId, change, meta, idempotency } = commit;
     const table = this.#tableName;
     const pk = familyPk(familyId);
     const versionOf = (kind: DocKind, id: string) => change.expected.find((e) => e.kind === kind && e.id === id)?.version;
@@ -83,16 +93,20 @@ export class DynamoHealthRepository implements HealthRepository {
         Delete: { TableName: table, Key: { PK: pk, SK: docSk(ref.kind, ref.id) }, ...guard(versionOf(ref.kind, ref.id)) },
       })),
       ...change.events.map((event) => ({ Put: { TableName: table, Item: toOutboxItem(toCloudEvent(event, meta), now) } })),
-      {
-        Put: {
-          TableName: table,
-          Item: idempotencyItem(idempotency),
-          ConditionExpression: 'attribute_not_exists(PK) OR expiresAt <= :nowSeconds',
-          ExpressionAttributeValues: { ':nowSeconds': Math.floor(now.getTime() / 1000) },
-        },
-      },
+      ...(idempotency
+        ? [
+            {
+              Put: {
+                TableName: table,
+                Item: idempotencyItem(idempotency),
+                ConditionExpression: 'attribute_not_exists(PK) OR expiresAt <= :nowSeconds',
+                ExpressionAttributeValues: { ':nowSeconds': Math.floor(now.getTime() / 1000) },
+              },
+            },
+          ]
+        : []),
     ];
-    const idempotencyIndex = items.length - 1;
+    const idempotencyIndex = idempotency ? items.length - 1 : -1;
     const stateCount = change.puts.length + change.deletes.length;
     try {
       await this.#client.send(new TransactWriteCommand({ TransactItems: items }));
