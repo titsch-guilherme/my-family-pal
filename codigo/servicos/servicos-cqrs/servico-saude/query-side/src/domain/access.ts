@@ -27,9 +27,9 @@ export const familyMember = (directory: FamilyDirectory, memberId: string): Dire
   return member;
 };
 
-/** Every active admin is guardian of every dependent (PQ-025). */
+/** Every active adult of the family, admin or not, is guardian of every dependent (RN-IDF-MEMBRO-004, DIV-015). */
 export const isGuardian = (actor: DirectoryMember, target: DirectoryMember): boolean =>
-  target.kind === 'dependent' && actor.kind === 'adult' && actor.role === 'admin';
+  target.kind === 'dependent' && actor.kind === 'adult' && actor.status === 'active';
 
 /** Checks the access and returns the target member. */
 export const assertAccess = (

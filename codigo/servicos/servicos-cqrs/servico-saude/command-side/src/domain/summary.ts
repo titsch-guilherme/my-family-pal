@@ -2,6 +2,7 @@
 // (RF-SAU-EXECUCAO-007) and the next workout of the plan (RN-SAU-EXECUCAO-008). Same rules as the query side's
 // GetWorkoutSessionSummary and GetWorkoutPlan, computed on the documents the command already holds.
 import { baseExercise, type Locale, type MuscleGroup } from './catalogs.ts';
+import { localDateOf, type LocalNow } from './local-date.ts';
 import { WEEKDAYS, type Plan, type Session, type SessionExercise, type SessionSet, type Weekday } from './model.ts';
 import { doneSets, volumeKg } from './sessions.ts';
 import type { Work } from './work.ts';
@@ -79,9 +80,10 @@ const recordsOf = (sessions: ReadonlyArray<Session>, sessionId: string): Array<O
 
 /**
  * Next workout of the active plan (RN-SAU-TREINO-005, -010): cycle, the first workout after the last one done;
- * weekly, the next day with a workout from now on.
+ * weekly, the next day with a workout from now on, on the client's local calendar (B4, DEC-081). Today's slot is
+ * already done when the member completed that workout today, so the workout just finished is never the next (B9).
  */
-const nextWorkoutId = (plan: Plan | undefined, now: Date): string | null => {
+export const nextWorkoutId = (plan: Plan | undefined, local: LocalNow, doneToday: ReadonlySet<string>): string | null => {
   if (!plan) return null;
   if (plan.model === 'cycle') {
     const cycle = plan.cycle ?? [];
@@ -93,17 +95,24 @@ const nextWorkoutId = (plan: Plan | undefined, now: Date): string | null => {
     return null;
   }
   const days = plan.days ?? [];
-  const today = (now.getUTCDay() + 6) % 7; // 0 = monday
-  const clock = now.toISOString().slice(11, 16);
-  for (let step = 0; step < 7; step += 1) {
-    const weekday = WEEKDAYS[(today + step) % 7] as Weekday;
+  // Steps 0 (today) to 7 (the same weekday next week, for a plan whose only workout is today's).
+  for (let step = 0; step <= 7; step += 1) {
+    const weekday = WEEKDAYS[(local.weekday + step) % 7] as Weekday;
     const day = days.find((d) => d.weekday === weekday);
     if (!day?.workoutId) continue;
-    if (step === 0 && day.time && day.time < clock) continue;
+    if (step === 0 && ((day.time && day.time < local.time) || doneToday.has(day.workoutId))) continue;
     return day.workoutId;
   }
-  return days.find((d) => d.workoutId)?.workoutId ?? null;
+  return null;
 };
+
+/** Workouts the member completed today (local date of `performedAt`). */
+export const workoutsDoneToday = (sessions: ReadonlyArray<Session>, local: LocalNow, timeZone: string): Set<string> =>
+  new Set(
+    sessions
+      .filter((s) => s.status === 'completed' && s.workoutId !== null && localDateOf(s.performedAt, timeZone) === local.date)
+      .map((s) => s.workoutId as string),
+  );
 
 export interface FinishSummary {
   readonly durationMinutes: number;
@@ -127,6 +136,8 @@ export const finishSummary = (work: Work, session: Session, locale: Locale, crea
   };
   const records = recordsOf(work.all('SESSION', session.memberId), session.id).map((r) => ({ ...r, exerciseName: nameOf(r.exerciseId) }));
   const plan = work.all('PLAN', session.memberId).find((p) => p.active);
+  const local = work.local;
+  const doneToday = workoutsDoneToday(work.all('SESSION', session.memberId), local, work.ctx.timeZone);
   return {
     durationMinutes: session.durationMinutes ?? 0,
     setCount: doneSets(session),
@@ -134,7 +145,7 @@ export const finishSummary = (work: Work, session: Session, locale: Locale, crea
     musclesPrimary: primary,
     musclesSecondary: secondary,
     records,
-    nextWorkoutId: nextWorkoutId(plan, work.ctx.now),
+    nextWorkoutId: nextWorkoutId(plan, local, doneToday),
     createdWorkoutId,
   };
 };

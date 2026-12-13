@@ -1,17 +1,22 @@
 import type { Actor, CommandOutput, IdempotencyContext } from '@mfp/service-kit';
-import { ConflictError, ForbiddenError } from '@mfp/service-kit/errors';
+import { ConflictError, DomainError, ForbiddenError } from '@mfp/service-kit/errors';
 import { actingMember } from '../domain/access.ts';
 import * as exercises from '../domain/exercises.ts';
 import * as goals from '../domain/goals.ts';
 import type { Locale } from '../domain/catalogs.ts';
-import type { AnyDoc, DirectoryMember, FamilyDirectory, Session, SessionExercise, SessionSet } from '../domain/model.ts';
+import type { AnyDoc, DirectoryMember, DocKey, DocKind, FamilyDirectory, Session, SessionExercise, SessionSet } from '../domain/model.ts';
+import * as profiles from '../domain/profile.ts';
 import * as sessions from '../domain/sessions.ts';
 import { finishSummary } from '../domain/summary.ts';
-import { Work } from '../domain/work.ts';
+import { Work, type Change } from '../domain/work.ts';
 import * as workouts from '../domain/workouts.ts';
 import {
   ConcurrentUpdateError,
+  MAX_TRANSACTION_BYTES,
+  MAX_TRANSACTION_ITEMS,
+  transactionSize,
   type Clock,
+  type Commit,
   type HealthRepository,
   type IdGenerator,
   type MemberDirectory,
@@ -32,6 +37,8 @@ export interface CommandEnvelope {
   readonly idempotency: IdempotencyContext;
   /** Language of the names in the answer (base exercises in a session summary). */
   readonly locale: Locale;
+  /** IANA time zone of the client (`X-Time-Zone`, DEC-081): "today" and the plan's local clock. */
+  readonly timeZone: string;
 }
 
 const MAX_ATTEMPTS = 3;
@@ -51,7 +58,63 @@ interface Plan<R> {
    * no `x-result` (the contract is the source of truth; the rule's own return may carry more).
    */
   readonly result: (result: R) => object | undefined;
+  /**
+   * Kind of the aggregate of a command that may touch more documents than one transaction holds (DeleteGoal,
+   * DeleteCustomExercise; B6): the other documents go first, in batches, and the aggregate, the events and the
+   * idempotency record go in the last one. Commands without it answer 422 `command-too-large` instead.
+   */
+  readonly batchable?: DocKind;
 }
+
+const fits = (commit: Pick<Commit, 'change' | 'idempotency'>): boolean => {
+  const size = transactionSize(commit);
+  return size.items <= MAX_TRANSACTION_ITEMS && size.bytes <= MAX_TRANSACTION_BYTES;
+};
+
+const tooLarge = (): DomainError =>
+  new DomainError('command-too-large', 'This change touches more records than one operation can save; split it in smaller changes.', 422);
+
+const keyOf = (ref: DocKey): string => `${ref.kind}#${ref.id}`;
+
+/** Part of a change with only the given documents (and their expected versions), without events. */
+const slice = (change: Change, keys: ReadonlySet<string>, events: Change['events']): Change => ({
+  expected: change.expected.filter((e) => keys.has(keyOf(e))),
+  puts: change.puts.filter((d) => keys.has(keyOf(d))),
+  deletes: change.deletes.filter((d) => keys.has(keyOf(d))),
+  events,
+});
+
+/**
+ * Commits a change in one transaction or, when it is too big and the command allows it, in batches: the documents
+ * other than the aggregate first, then the aggregate with the events and the idempotency record (B6). A retry after a
+ * failed batch reads again and continues from what was saved.
+ */
+const commitChange = async (
+  repo: HealthRepository,
+  base: Omit<Commit, 'change' | 'idempotency'>,
+  change: Change,
+  idempotency: Commit['idempotency'],
+  aggregate: DocKey | undefined,
+): Promise<void> => {
+  if (fits({ change, idempotency })) return repo.commit({ ...base, change, idempotency });
+  if (!aggregate) throw tooLarge();
+  const lastKey = keyOf(aggregate);
+  const last = slice(change, new Set([lastKey]), change.events);
+  if (!fits({ change: last, idempotency })) throw tooLarge();
+  const others = [...change.puts, ...change.deletes].map(keyOf).filter((k) => k !== lastKey);
+  let batch = new Set<string>();
+  for (const key of others) {
+    const next = new Set([...batch, key]);
+    if (batch.size > 0 && !fits({ change: slice(change, next, []), idempotency: undefined })) {
+      await repo.commit({ ...base, change: slice(change, batch, []), idempotency: undefined });
+      batch = new Set([key]);
+    } else {
+      batch = next;
+    }
+  }
+  if (batch.size > 0) await repo.commit({ ...base, change: slice(change, batch, []), idempotency: undefined });
+  await repo.commit({ ...base, change: last, idempotency });
+};
 
 /** For commands whose contract answers only `aggregateId`. */
 const none = (): undefined => undefined;
@@ -70,23 +133,20 @@ const run = async <R>(deps: CommandDeps, envelope: CommandEnvelope, plan: Plan<R
     const directory = await deps.directory.get(plan.familyId);
     const member = actingMember(directory, actor.userId);
     const docs = (await plan.load(deps.repo)).filter((d): d is AnyDoc => d !== undefined);
-    const work = new Work({ now: deps.clock.now(), newId: () => deps.ids.next() }, plan.familyId, docs);
+    const work = new Work({ now: deps.clock.now(), timeZone: envelope.timeZone, newId: () => deps.ids.next() }, plan.familyId, docs);
     const result = plan.apply(work, directory as FamilyDirectory, member);
     const change = work.change();
     const answer = plan.result(result);
     const output: CommandOutput = { aggregateId: plan.aggregateId(result), ...(answer !== undefined ? { result: answer } : {}) };
     try {
-      await deps.repo.commit({
-        familyId: plan.familyId,
-        change,
-        meta: {
-          correlationId: envelope.correlationId,
-          traceparent: envelope.traceparent,
-          causationId: envelope.idempotency.key,
-          actorType: actor.type,
-        },
-        idempotency: envelope.idempotency.recordFor(output),
-      });
+      const meta = {
+        correlationId: envelope.correlationId,
+        traceparent: envelope.traceparent,
+        causationId: envelope.idempotency.key,
+        actorType: actor.type,
+      };
+      const aggregate = plan.batchable ? { kind: plan.batchable, id: plan.aggregateId(result) } : undefined;
+      await commitChange(deps.repo, { familyId: plan.familyId, meta }, change, envelope.idempotency.recordFor(output), aggregate);
       return output;
     } catch (error) {
       if (!(error instanceof ConcurrentUpdateError)) throw error;
@@ -170,6 +230,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         apply: (work, _dir, actor) => exercises.deleteCustomExercise(work, actor, body.exerciseId),
         aggregateId: (r) => r.exerciseId,
         result: none,
+        batchable: 'EXERCISE',
       }),
 
     // --- treinos e plano --------------------------------------------------------------------------------------
@@ -369,6 +430,7 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         apply: (work, dir, actor) => goals.deleteGoal(work, dir, actor, body.goalId),
         aggregateId: (r) => r.goalId,
         result: none,
+        batchable: 'GOAL',
       }),
 
     recordProgress: (env: CommandEnvelope, body: Fam & goals.ProgressInput) =>
@@ -409,10 +471,19 @@ export const createCommandHandlers = (deps: CommandDeps) => {
     recordBodyAssessment: (env: CommandEnvelope, body: Fam & goals.AssessmentInput) =>
       run(deps, env, {
         familyId: body.familyId,
-        load: async (r) => [await r.get(body.familyId, 'ASSESSMENT', body.assessmentId), ...(await memberProgress(r, body.familyId, body.memberId))],
+        load: async (r) => [
+          await r.get(body.familyId, 'ASSESSMENT', body.assessmentId),
+          await r.get(body.familyId, 'PROFILE', body.memberId),
+          ...(await memberProgress(r, body.familyId, body.memberId)),
+        ],
         apply: (work, dir, actor) => goals.recordAssessment(work, dir, actor, body),
         aggregateId: (r) => r.assessmentId,
-        result: (r) => ({ entryIds: r.entryIds, estimatedBodyFatPercent: r.estimatedBodyFatPercent, reachedGoalIds: r.reachedGoalIds }),
+        result: (r) => ({
+          entryIds: r.entryIds,
+          estimatedBodyFatPercent: r.estimatedBodyFatPercent,
+          reachedGoalIds: r.reachedGoalIds,
+          missingProfile: r.missingProfile,
+        }),
       }),
 
     deleteBodyAssessment: (env: CommandEnvelope, body: Fam & { assessmentId: string }) =>
@@ -424,6 +495,16 @@ export const createCommandHandlers = (deps: CommandDeps) => {
         },
         apply: (work, dir, actor) => goals.deleteAssessment(work, dir, actor, body.assessmentId),
         aggregateId: (r) => r.assessmentId,
+        result: none,
+      }),
+
+    // --- perfil de saúde ---------------------------------------------------------------------------------------
+    updateHealthProfile: (env: CommandEnvelope, body: Fam & { memberId: string } & profiles.HealthProfilePatch) =>
+      run(deps, env, {
+        familyId: body.familyId,
+        load: async (r) => [await r.get(body.familyId, 'PROFILE', body.memberId)],
+        apply: (work, dir, actor) => profiles.updateHealthProfile(work, dir, actor, body),
+        aggregateId: (r) => r.memberId,
         result: none,
       }),
   };

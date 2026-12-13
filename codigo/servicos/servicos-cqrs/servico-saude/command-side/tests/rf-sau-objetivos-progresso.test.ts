@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { BodyAssessment, Goal, ProgressEntry } from '../src/domain/model.ts';
+import type { BodyAssessment, Goal, HealthProfile, ProgressEntry } from '../src/domain/model.ts';
 import { PEOPLE, START, THEO, makeHarness, type Harness, type Persona } from './helpers.ts';
 
 const weightGoal = (h: Harness, memberId = 'guilherme', who: Persona = PEOPLE.guilherme, initialValue = 86, targetValue = 78) =>
@@ -193,7 +193,9 @@ describe('RF-SAU-OBJETIVO-007 Objetivos do dependente', () => {
     const h = await makeHarness();
     const { goalId } = await h.ok<{ goalId: string }>(PEOPLE.guilherme, 'CreateGoal', { memberId: THEO, type: 'body_weight', unit: 'kg', title: 'Ganhar massa: 56 kg', initialValue: 52, targetValue: 56 });
     expect(h.doc<Goal>('GOAL', goalId)).toMatchObject({ memberId: THEO, createdBy: 'guilherme', title: 'Ganhar massa: 56 kg', status: 'active' });
-    expect(await h.refused(PEOPLE.marina, 'CreateGoal', { memberId: THEO, type: 'body_weight', unit: 'kg', initialValue: 52, targetValue: 56 }, 403)).toBe('guardian-required');
+    // Every active adult is guardian (DIV-015).
+    const byMarina = await h.ok<{ goalId: string }>(PEOPLE.marina, 'CreateGoal', { memberId: THEO, type: 'performance', performanceName: 'Corrida', unit: 'min', initialValue: 30, targetValue: 25 });
+    expect(h.doc<Goal>('GOAL', byMarina.goalId)).toMatchObject({ memberId: THEO, createdBy: 'marina' });
   });
 
   it('[RF-SAU-OBJETIVO-007] C02 Aviso de saúde', async () => {
@@ -362,8 +364,9 @@ describe('RF-SAU-PROGRESSO-006 Quem registra', () => {
 
   it('[RF-SAU-PROGRESSO-006] C04 Adulto sem relação', async () => {
     const h = await makeHarness();
-    expect(await h.refused(PEOPLE.marina, 'RecordProgress', { memberId: THEO, measureId: 'body-weight', value: 54 }, 403)).toBe('guardian-required');
+    // Every active adult of the family is guardian (DIV-015): the adult without relation is outside the family.
     expect(await h.refused(PEOPLE.outsider, 'RecordProgress', { memberId: THEO, measureId: 'body-weight', value: 54 }, 403)).toBe('not-a-family-member');
+    await h.ok(PEOPLE.marina, 'RecordProgress', { memberId: THEO, measureId: 'body-weight', value: 54 });
   });
 });
 
@@ -373,8 +376,10 @@ const JP3 = [
   { measureId: 'skinfold-thigh', value: 15 },
 ];
 
+const JP7 = ['skinfold-chest', 'skinfold-midaxillary', 'skinfold-triceps', 'skinfold-subscapular', 'skinfold-abdominal', 'skinfold-suprailiac', 'skinfold-thigh'].map((measureId) => ({ measureId, value: 10 }));
+
 const assess = (h: Harness, body: object, memberId = 'guilherme', who: Persona = PEOPLE.guilherme) =>
-  h.ok<{ entryIds: string[]; estimatedBodyFatPercent: number | null; reachedGoalIds: string[] }>(who, 'RecordBodyAssessment', {
+  h.ok<{ entryIds: string[]; estimatedBodyFatPercent: number | null; reachedGoalIds: string[]; missingProfile: string[] }>(who, 'RecordBodyAssessment', {
     memberId,
     assessmentId: 'A-1',
     date: '2026-12-08',
@@ -452,10 +457,15 @@ describe('RF-SAU-PROGRESSO-007 Avaliação física', () => {
 });
 
 describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada', () => {
+  type Answer = { entryIds: string[]; estimatedBodyFatPercent: number | null; reachedGoalIds: string[]; missingProfile: string[] };
+  /** A man aged 30 on the assessment date (2026-12-08). */
+  const MAN_30 = { sex: 'male', birthDate: '1996-03-14' };
+  const profileOf = (h: Harness, memberId = 'guilherme') => h.doc<HealthProfile>('PROFILE', memberId);
+
   it('[RF-SAU-PROGRESSO-008] C01 Estimativa a partir de 3 dobras', async () => {
     const h = await makeHarness();
-    const result = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 30 } });
-    expect(result).toMatchObject({ estimatedBodyFatPercent: 14.9 });
+    const result = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: MAN_30 });
+    expect(result).toMatchObject({ estimatedBodyFatPercent: 14.9, missingProfile: [] });
     expect(h.doc<BodyAssessment>('ASSESSMENT', 'A-1')?.hasEstimate).toBe(true);
     const estimate = entries(h, 'guilherme').find((e) => e.measureId === 'body-fat-percentage');
     expect(estimate).toMatchObject({ value: 14.9, unit: 'percent', source: 'estimated_from_skinfolds', assessmentId: 'A-1' });
@@ -463,7 +473,7 @@ describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada', () => {
 
   it('[RF-SAU-PROGRESSO-008] C01 Estimativa a partir de 3 dobras: reenvio da mesma avaliação devolve a mesma resposta', async () => {
     const h = await makeHarness();
-    const body = { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 30 } };
+    const body = { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: MAN_30 };
     const first = await assess(h, body);
     // Reenvio offline com outra chave de idempotência: o service responde pelo que já salvou, no formato do contrato.
     const again = await assess(h, body);
@@ -471,31 +481,81 @@ describe('RF-SAU-PROGRESSO-008 Gordura corporal estimada', () => {
     expect(again.estimatedBodyFatPercent).toBe(14.9);
   });
 
-  it('[RF-SAU-PROGRESSO-008] C02 Falta sexo ou idade', async () => {
+  it('[RF-SAU-PROGRESSO-008] C01 Estimativa a partir de 3 dobras: the age is the one on the assessment date', async () => {
     const h = await makeHarness();
-    // Sem sexo e idade (perguntados só para o cálculo), as dobras são salvas e não há estimativa.
-    const result = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3 });
-    expect(result).toMatchObject({ estimatedBodyFatPercent: null });
-    expect(h.doc<BodyAssessment>('ASSESSMENT', 'A-1')?.hasEstimate).toBe(false);
-    // Idade e sexo não ficam guardados no service.
-    await assess(h, { assessmentId: 'A-2', protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 30 } });
-    expect(JSON.stringify([...h.repo.docs.values()])).not.toMatch(/ageYears|"sex"/);
+    // Born 1996-12-09: 29 on 2026-12-08 (the day before the birthday), so the estimate differs from the 30-year one.
+    const result = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', birthDate: '1996-12-09' } });
+    expect(result.estimatedBodyFatPercent).toBe(14.8);
   });
 
-  it('[RF-SAU-PROGRESSO-008] C03 Dependente', async () => {
+  it('[RF-SAU-PROGRESSO-008] C02 Falta sexo ou data de nascimento', async () => {
     const h = await makeHarness();
-    const result = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 18 } }, THEO);
-    expect(result).toMatchObject({ estimatedBodyFatPercent: null });
+    // Empty profile and nothing informed: the skinfolds are saved without the estimate and the answer says what is missing.
+    const result = await h.ok<Answer>(PEOPLE.guilherme, 'RecordBodyAssessment', { memberId: 'guilherme', assessmentId: 'A-1', date: '2026-12-08', protocolId: 'jackson-pollock-3-male', measures: JP3 });
+    expect(result).toMatchObject({ estimatedBodyFatPercent: null, missingProfile: ['sex', 'birthDate'] });
+    expect(result.entryIds).toHaveLength(3);
+    expect(h.doc<BodyAssessment>('ASSESSMENT', 'A-1')?.hasEstimate).toBe(false);
+    expect(profileOf(h)).toBeUndefined();
+    // What the person informs before calculating is kept in the health profile, in the same transaction.
+    const informed = await assess(h, { assessmentId: 'A-2', protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: MAN_30 });
+    expect(informed).toMatchObject({ estimatedBodyFatPercent: 14.9, missingProfile: [] });
+    expect(profileOf(h)).toMatchObject({ sex: 'male', birthDate: '1996-03-14', heightCm: null, updatedBy: 'guilherme' });
+    expect(h.events().slice(-1)).toEqual(['BodyAssessmentRecorded']);
+    expect(h.events()).toContain('HealthProfileUpdated');
+  });
+
+  it('[RF-SAU-PROGRESSO-008] C02 Falta sexo ou data de nascimento: only the missing one is named', async () => {
+    const h = await makeHarness();
+    await h.ok(PEOPLE.guilherme, 'UpdateHealthProfile', { memberId: 'guilherme', sex: 'male' });
+    const result = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3 });
+    expect(result).toMatchObject({ estimatedBodyFatPercent: null, missingProfile: ['birthDate'] });
+    // A free assessment (no skinfold protocol) never names a missing profile.
+    const free = await assess(h, { assessmentId: 'A-2', protocolId: null, measures: [{ measureId: 'circumference-waist', value: 92 }] });
+    expect(free.missingProfile).toEqual([]);
+  });
+
+  it('[RF-SAU-PROGRESSO-008] C02 Falta sexo ou data de nascimento: under 18 on the assessment date is refused (B10)', async () => {
+    const h = await makeHarness();
+    const reply = await h.send(PEOPLE.guilherme, 'RecordBodyAssessment', {
+      memberId: 'guilherme', assessmentId: 'A-1', date: '2026-12-08', protocolId: 'jackson-pollock-3-male', measures: JP3,
+      estimateInputs: { sex: 'male', birthDate: '2008-12-09' },
+    });
+    expect(reply.status).toBe(422);
+    expect(reply.body.code).toBe('estimate-adult-only');
+    expect(h.repo.docs.size).toBe(0);
+    // The old shape (age instead of birth date) is out of the contract.
+    expect((await h.send(PEOPLE.guilherme, 'RecordBodyAssessment', { memberId: 'guilherme', assessmentId: 'A-1', date: '2026-12-08', protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 30 } })).status).toBe(400);
+  });
+
+  it('[RF-SAU-PROGRESSO-008] C03 Perfil de saúde já preenchido', async () => {
+    const h = await makeHarness();
+    await h.ok(PEOPLE.guilherme, 'UpdateHealthProfile', { memberId: 'guilherme', sex: 'male', birthDate: '1996-03-14', heightCm: 178 });
+    // Without estimateInputs the stored profile is used.
+    const fromProfile = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3 });
+    expect(fromProfile).toMatchObject({ estimatedBodyFatPercent: 14.9, missingProfile: [] });
+    // A change made in the assessment step is kept in the profile; the other fields stay.
+    await assess(h, { assessmentId: 'A-2', protocolId: 'jackson-pollock-7', measures: JP7, estimateInputs: { sex: 'female', birthDate: '1990-01-20' } });
+    expect(profileOf(h)).toMatchObject({ sex: 'female', birthDate: '1990-01-20', heightCm: 178 });
+  });
+
+  it('[RF-SAU-PROGRESSO-008] C04 Dependente', async () => {
+    const h = await makeHarness();
+    const result = await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', birthDate: '2000-01-01' } }, THEO);
+    expect(result).toMatchObject({ estimatedBodyFatPercent: null, missingProfile: [] });
     expect(h.doc<BodyAssessment>('ASSESSMENT', 'A-1')?.hasEstimate).toBe(false);
     expect(result.entryIds).toHaveLength(3);
+    // Dependents have no health profile: nothing is kept.
+    expect(profileOf(h, THEO)).toBeUndefined();
   });
 
-  it('[RF-SAU-PROGRESSO-008] C04 Sempre estimado', async () => {
+  it('[RF-SAU-PROGRESSO-008] C05 Sempre estimado', async () => {
     const h = await makeHarness();
-    await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: { sex: 'male', ageYears: 30 } });
+    await assess(h, { protocolId: 'jackson-pollock-3-male', measures: JP3, estimateInputs: MAN_30 });
     // O valor calculado fica marcado como estimado na origem; nenhuma interpretação de saúde é gravada.
     const estimate = entries(h, 'guilherme').find((e) => e.measureId === 'body-fat-percentage') as ProgressEntry;
     expect(estimate.source).toBe('estimated_from_skinfolds');
     expect(Object.keys(estimate)).not.toContain('classification');
+    // Events carry references only: never the sex, the birth date nor a measure.
+    expect(JSON.stringify(h.repo.outbox.map((e) => e.data))).not.toMatch(/1996|"sex"|birthDate|14\.9/);
   });
 });

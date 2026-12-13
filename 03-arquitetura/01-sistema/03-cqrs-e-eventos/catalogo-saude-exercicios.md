@@ -3,7 +3,7 @@ id: ARQ-CATALOGO-SAUDE
 status: proposto
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios, 01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas, 01-requisitos-funcionais/_artefatos/catalogo-de-exercicios, 01-requisitos-funcionais/_artefatos/catalogo-de-medidas, 05-design/telas/saude-e-exercicios.md, 03-arquitetura/01-sistema/03-cqrs-e-eventos, ADR-0038, ADR-0039, ADR-0040]
 afeta: [servico-saude, api-agente, web-app, app-android, app-ios]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Catálogo — `servico-saude`
@@ -17,6 +17,8 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/health/`](../../.
 ## Regras comuns
 
 - **Sujeitos** (nomes do [catálogo de identidade e família](catalogo-identidade-familia.md#sujeitos-usados-nas-colunas-de-autorização)): `self`; **outro adulto da família**, que vê e altera treinos, objetivos e progresso de outro adulto, sem delegação, com o autor registrado (`RN-SAU-TREINO-002`, `RN-SAU-TREINO-008`); `guardian` (dependente); `dependent` com conta (só o próprio, com as exceções de cada linha).
+- **Fuso do cliente (DEC-081):** toda chamada leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; o serviço calcula nesse fuso o "hoje" (data futura, registro inicial e prazo do objetivo), o dia da semana e a hora local do `PlanDay.time` (próximo treino). Sem o cabeçalho, `America/Sao_Paulo`; fuso inválido → 400 `invalid-time-zone`.
+- **Perfil de saúde (`RN-SAU-PROGRESSO-011`, DEC-082):** por membro adulto, todos os campos opcionais (`sex`, `birthDate`, `heightCm`, `activityLevel`, `restingEnergyKcal`); dependente não tem perfil (422 `dependent-no-health-profile`). Quem lê e altera é quem lê e altera os dados de saúde do membro; sai com os demais dados do membro quando ele sai da família.
 - **Unidades:** os valores trafegam em SI (kg, cm, mm, %, m, s); a conversão para imperial é só na apresentação (PQ-147).
 - **Bibliotecas nos requisitos:** `exerciseId` é o id do catálogo base [`ART-EXERCICIOS`](../../../01-requisitos-funcionais/_artefatos/catalogo-de-exercicios/README.md) ou o ULID de um personalizado; `measureId` e `protocolId` vêm de [`ART-MEDIDAS`](../../../01-requisitos-funcionais/_artefatos/catalogo-de-medidas/README.md). O serviço carrega os dois catálogos da versão publicada.
 - **Idempotência por id do cliente:** `sessionId` (sessão) e `assessmentId` (avaliação) são ULIDs gerados no aparelho; repetir o envio devolve o mesmo resultado (`RN-SAU-EXECUCAO-010`), além do `Idempotency-Key` de todo command.
@@ -25,7 +27,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/health/`](../../.
 - **Agregado criado (DEC-050):** todo command que cria um agregado responde `CommandAccepted` com `aggregateId` obrigatório, o id criado: `CMD-CreateGoal` → `goalId`, `CMD-CreateWorkout` → `workoutId`, `CMD-CreateCustomExercise` → `exerciseId`, `CMD-SetWorkoutPlan` → `planId`, `CMD-CopyWorkout` → o plano copiado (escopo `plan`) ou o treino copiado (escopo `workout`), `CMD-LogWorkoutSession`/`CMD-StartWorkoutSession`/`CMD-FinishWorkoutSession` → `sessionId`, `CMD-RecordProgress` → `entryId`, `CMD-RecordBodyAssessment` → `assessmentId`. O schema declara em `x-contract.aggregateId`.
 - **Resposta dos commands (`x-result`):** o `result` de `CommandAccepted` tem exatamente os campos do `x-result` do schema (`additionalProperties: false`); command sem `x-result` responde só `commandId`, `status` e, quando cria um agregado, `aggregateId`. O contrato é a fonte: os testes do serviço validam cada resposta contra ele. Trazem `result`:
   - `CMD-CreateGoal`: `goalId`, `initialEntryId`, `status`; `CMD-UpdateGoal`: `status` e `targetReached` (o alvo atingido oferece concluir, `RN-SAU-OBJETIVO-005`).
-  - `CMD-RecordProgress`: `entryId`, `goalIds`, `reachedGoalIds`, `suggestCreateGoal`; `CMD-UpdateProgressEntry`: `reachedGoalIds`; `CMD-RecordBodyAssessment`: `entryIds`, `estimatedBodyFatPercent` (null sem estimativa) e `reachedGoalIds`, iguais no reenvio do mesmo `assessmentId`.
+  - `CMD-RecordProgress`: `entryId`, `goalIds`, `reachedGoalIds`, `suggestCreateGoal`; `CMD-UpdateProgressEntry`: `reachedGoalIds`; `CMD-RecordBodyAssessment`: `entryIds`, `estimatedBodyFatPercent` (null sem estimativa), `reachedGoalIds` e `missingProfile` (dados do perfil de saúde que faltaram para estimar, vazio nos demais casos), iguais no reenvio do mesmo `assessmentId`.
   - `CMD-CopyWorkout`: `workoutIds` e `planId`.
   - `CMD-StartWorkoutSession`: `sessionId`, `revision` e os exercícios no formato de `QRY-GetActiveWorkoutSession`; `CMD-LogWorkoutSet`: `revision` (a base do próximo `CMD-UpdateWorkoutSessionDraft`) e `restSeconds` (o descanso a cronometrar).
   - `CMD-FinishWorkoutSession`: o resumo da sessão salva, com o mesmo cálculo de `QRY-GetWorkoutSessionSummary` (`durationMinutes`, `setCount`, `volumeKg`, `musclesPrimary`, `musclesSecondary`, `records`), mais `nextWorkoutId` (próximo treino do plano ativo, `RN-SAU-EXECUCAO-008`) e `createdWorkoutId` (treino criado com `saveAsNewWorkoutName`). O nome do exercício nos recordes segue o `Accept-Language` do pedido.
@@ -58,8 +60,9 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/health/`](../../.
 | `CMD-RecordProgress` | self; outro adulto da família; guardian (dependente); dependent com conta (o próprio) | `memberId`, `measureId?`, `performanceName?`, `unit?`, `value`, `date?`, `note?` | `EVT-ProgressRecorded` | `record_progress` | nenhuma | RF-SAU-PROGRESSO-001, RF-SAU-PROGRESSO-005, RF-SAU-PROGRESSO-006 |
 | `CMD-UpdateProgressEntry` | self; outro adulto da família; guardian (dependente). Dependente com conta não edita | `entryId`, `value?`, `date?`, `note?` | `EVT-ProgressEntryUpdated` | `update_progress_entry` | nenhuma | RF-SAU-PROGRESSO-003 |
 | `CMD-DeleteProgressEntry` | self; outro adulto da família; guardian (dependente). Dependente com conta não exclui | `entryId` | `EVT-ProgressEntryDeleted` | `delete_progress_entry` | simples | RF-SAU-PROGRESSO-004 |
-| `CMD-RecordBodyAssessment` | self; outro adulto da família; guardian (dependente); dependent com conta (o próprio) | `memberId`, `assessmentId`, `protocolId`, `date`, `measures`, `estimateInputs?`, `note?` | `EVT-BodyAssessmentRecorded`, `EVT-ProgressRecorded` | `record_body_assessment` | simples | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 |
+| `CMD-RecordBodyAssessment` | self; outro adulto da família; guardian (dependente); dependent com conta (o próprio) | `memberId`, `assessmentId`, `protocolId`, `date`, `measures`, `estimateInputs?` (`sex`, `birthDate`: gravados no perfil de saúde; idade na data da avaliação de 18 anos ou mais, senão 422 `estimate-adult-only`; sem eles, usa o perfil), `note?` | `EVT-BodyAssessmentRecorded`, `EVT-ProgressRecorded`, `EVT-HealthProfileUpdated` | `record_body_assessment` | simples | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 |
 | `CMD-DeleteBodyAssessment` | self; outro adulto da família; guardian (dependente). Dependente com conta não exclui | `assessmentId` | `EVT-BodyAssessmentDeleted`, `EVT-ProgressEntryDeleted` | não exposto | simples | RF-SAU-PROGRESSO-007 |
+| `CMD-UpdateHealthProfile` | self; outro adulto ativo da família (DIV-015). Dependente não tem perfil | `memberId`, `sex?`, `birthDate?`, `heightCm?`, `activityLevel?`, `restingEnergyKcal?` (ausente não muda; `null` apaga; `birthDate` até hoje no fuso do cliente) | `EVT-HealthProfileUpdated` | não exposto | nenhuma | RF-SAU-PROGRESSO-008 |
 
 ## Queries
 
@@ -78,6 +81,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/health/`](../../.
 | `QRY-GetGoal` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Objetivo com andamento, prazo, `createdAt` e `statusChangedAt` (DEC-050). | `get_goal` | RF-SAU-OBJETIVO-003 |
 | `QRY-GetProgressHistory` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Registros de uma medida ou de um objetivo, por data, para o histórico e o gráfico (padrão: últimos 2 meses); cada um com autor, `createdAt`, quem editou e `editedAt` (RN-SAU-PROGRESSO-006, DEC-050). | `get_progress_history` | RF-SAU-PROGRESSO-002 |
 | `QRY-ListBodyAssessments` | self; outro adulto da família (RN-SAU-TREINO-002, sem delegação); guardian (dependente); dependent com conta (o próprio) | Avaliações corporais do membro, da mais recente para a mais antiga: `assessmentId`, `date`, `protocolId`, `measureCount` e `estimatedBodyFatPercent` (null sem estimativa). Os valores de cada medida ficam em `QRY-GetProgressHistory` (DEC-050). | não exposto | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 |
+| `QRY-GetHealthProfile` | self; outro adulto ativo da família (DIV-015). Dependente: 422 `dependent-no-health-profile` | Perfil de saúde do membro: `sex`, `birthDate`, `heightCm`, `activityLevel`, `restingEnergyKcal` e `updatedAt`, com `null` no que não foi informado. | não exposto | RF-SAU-PROGRESSO-008 |
 
 ## Eventos
 
@@ -104,6 +108,7 @@ Schemas executáveis (JSON Schema 2020-12): [`codigo/contratos/health/`](../../.
 | `EVT-ProgressEntryDeleted` | Registro excluído. | `entryId`, `memberId` | projeções |
 | `EVT-BodyAssessmentRecorded` | Avaliação corporal registrada. | `assessmentId`, `memberId`, `protocolId`, `date`, `entryIds`, `hasEstimate` | projeções |
 | `EVT-BodyAssessmentDeleted` | Avaliação e registros excluídos. | `assessmentId`, `memberId`, `deletedEntryIds` | projeções |
+| `EVT-HealthProfileUpdated` | Perfil de saúde alterado (pelo command próprio ou pela avaliação de dobras); sem valores. | `memberId`, `updatedBy`, `updatedAt` | projeções |
 
 ## Requisitos sem contrato próprio
 

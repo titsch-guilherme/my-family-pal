@@ -34,9 +34,9 @@ describe('RF-SAU-TREINO-001 Lista de treinos', () => {
     const h = await makeHarness();
     await brunoWorkouts(h, 'guilherme');
     expect(await list(h, 'guilherme', PEOPLE.marina)).toHaveLength(2);
-    // Dependente vê só o próprio; adulto não responsável não vê o dependente.
+    // Dependente vê só o próprio; every active adult is guardian of the dependent (DIV-015).
     expect(await h.refused(PEOPLE.lia, 'ListWorkouts', { memberId: 'guilherme' })).toBe('dependent-own-data-only');
-    expect(await h.refused(PEOPLE.marina, 'ListWorkouts', { memberId: THEO })).toBe('guardian-required');
+    expect(await list(h, THEO, PEOPLE.marina)).toEqual([]);
     expect(await h.refused(PEOPLE.outsider, 'ListWorkouts', { memberId: 'guilherme' })).toBe('not-a-family-member');
   });
 });
