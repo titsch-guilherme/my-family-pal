@@ -1,8 +1,8 @@
 {
   "modulo": "03-saude-e-exercicios",
   "titulo": "03-saude-e-exercicios",
-  "gerado_em": "2026-12-13T00:59:47",
-  "sha": "0e9525a1",
+  "gerado_em": "2026-12-13T01:01:01",
+  "sha": "ce7868b7",
   "rfs": [
     {
       "id": "RF-SAU-EXERCICIO-001",
@@ -23493,13 +23493,13 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 97% em 33 comparação(ões); reprovadas: ios-progresso-registrar-medium-nativo.png 95% (1 divergência(s) localizada(s))"
+          "status": "ok",
+          "detalhe": "média 97% em 33 comparação(ões)"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
-      "veredito": "parcial"
+      "veredito": "completo"
     },
     {
       "id": "RF-SAU-PROGRESSO-002",
@@ -24197,13 +24197,13 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 98% em 62 comparação(ões); reprovadas: ios-progresso-medidas-compact-escuro-nativo.png 95%, ios-progresso-um-registro-medium-escuro-nativo.png 97% (1 divergência(s) localizada(s))"
+          "status": "ok",
+          "detalhe": "média 98% em 62 comparação(ões)"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
-      "veredito": "parcial"
+      "veredito": "completo"
     },
     {
       "id": "RF-SAU-PROGRESSO-003",
@@ -25636,13 +25636,13 @@
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "falha",
-          "detalhe": "média 97% em 29 comparação(ões); reprovadas: ios-progresso-medidas-compact-escuro-nativo.png 95%"
+          "status": "ok",
+          "detalhe": "média 97% em 29 comparação(ões)"
         }
       ],
       "sem_linha": [],
       "adiamento": null,
-      "veredito": "parcial"
+      "veredito": "completo"
     },
     {
       "id": "RF-SAU-PROGRESSO-006",
@@ -28117,9 +28117,9 @@
   ],
   "resumo": {
     "total": 47,
-    "completos": 44,
+    "completos": 47,
     "adiados": 0,
-    "parciais": 3,
+    "parciais": 0,
     "nao_iniciados": 0,
     "cenarios": 157,
     "cenarios_ok": 157,
@@ -28190,9 +28190,9 @@
       },
       "design": {
         "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-        "ok": 43,
+        "ok": 46,
         "aviso": 0,
-        "falha": 3,
+        "falha": 0,
         "na": 1,
         "adiado": 0
       }
@@ -61514,9 +61514,10 @@
         "deslocamento": 0,
         "regioes": [],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "0e9525a1",
-        "comparado_em": "2026-12-13T05:52:35"
+        "comparado_em": "2026-12-13T05:52:35",
+        "excecao": "DEC-067"
       },
       {
         "arquivo": "ios-progresso-medidas-compact-nativo.png",
@@ -62420,9 +62421,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "0e9525a1",
-        "comparado_em": "2026-12-13T05:53:23"
+        "comparado_em": "2026-12-13T05:53:23",
+        "excecao": "DEC-067"
       },
       {
         "arquivo": "ios-progresso-registro-compact-escuro-nativo.png",
@@ -63142,9 +63144,10 @@
           }
         ],
         "limiar": 0.95,
-        "status": "abaixo",
+        "status": "excecao",
         "sha": "0e9525a1",
-        "comparado_em": "2026-12-13T05:54:02"
+        "comparado_em": "2026-12-13T05:54:02",
+        "excecao": "DEC-067"
       },
       {
         "arquivo": "ios-progresso-um-registro-medium-nativo.png",
