@@ -7,7 +7,7 @@ import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { NoLocalModeGuard } from '../aspects/no-local-mode-guard.ts';
 import { ObservabilityGuard } from '../aspects/observability-guard.ts';
 import { RequiredTags } from '../aspects/required-tags.ts';
-import { validate, type EnvConfig } from '../envs/_schema.ts';
+import { launchedWebAppModules, validate, type EnvConfig } from '../envs/_schema.ts';
 import { ApiStack } from '../lib/api-stack.ts';
 import { DataStack } from '../lib/data-stack.ts';
 import { DnsStack } from '../lib/dns-stack.ts';
@@ -136,7 +136,8 @@ const monitoring = stack('monitoring', 'observability', 'platform', 'internal', 
 );
 monitoring.addDependency(api);
 
-const remotes = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'];
+// Hidden modules (envs/<env>.ts `webApp.hiddenModules`, ADR-0051) are neither in config.json nor published.
+const remotes = launchedWebAppModules(config);
 const base = { environment: config.name, apiBaseUrl: '', agentBaseUrl: '' };
 // CloudWatch RUM (ADR-0012): the app monitor of each web app; public PutRumEvents (resource policy), no identity pool.
 type RumIds = Readonly<Record<RumApp, string>>;
