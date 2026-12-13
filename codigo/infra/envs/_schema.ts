@@ -37,8 +37,8 @@ export interface EnvConfig {
   };
   /**
    * Stopgap web origin on Amplify Hosting while CloudFront is blocked (account verification). Both are part of the
-   * pipeline: dev with the web-app, prod with the landing only (waitlist mode). `-c preview=true` still synthesizes it
-   * when `inPipeline` is false.
+   * pipeline, with the landing and the web-app (prod since DEC-166). `-c preview=true` still synthesizes it when
+   * `inPipeline` is false.
    */
   readonly preview?: {
     readonly inPipeline: boolean;
