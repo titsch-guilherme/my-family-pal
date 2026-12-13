@@ -481,6 +481,9 @@ fun MfpTopBar(
                 Text(
                     title,
                     style = titleStyle,
+                    // Explicit: without a Surface above (HealthFrame is a Box), LocalContentColor is black and the title
+                    // vanished on the dark theme (DEC-191).
+                    color = c.textPrimary,
                     // Fraunces is taller than line-height 1.15/1.2: the CSS line box, not the font's (mfp-top-bar 65 / 64).
                     modifier = Modifier.semantics { heading() }.cssLineBox(titleStyle.lineHeight),
                     maxLines = 2,
