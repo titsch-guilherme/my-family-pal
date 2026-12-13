@@ -25,10 +25,11 @@ export const metaOf = (member: MemberItem, viewer: Viewer, invites: ReadonlyArra
   if (viewer.isDependent) {
     if (member.memberId === viewer.memberId) return t.family.metaDependentLinkedSelf;
     if (member.kind === 'dependent') return t.family.metaDependent;
-    return member.role === 'admin' ? t.family.metaYourGuardian : t.badge.member;
+    // Every active adult is the dependent's guardian (RN-IDF-MEMBRO-004, DIV-015).
+    return member.role === 'admin' ? t.family.metaYourGuardian : t.family.metaMemberGuardian;
   }
   if (member.status === 'pending') return inviteOf(invites, member.memberId, 'join')?.state === 'expired' ? t.family.metaPendingExpired : t.family.metaPendingOpen;
-  if (member.kind === 'dependent') return member.isGuardianOf || viewer.isAdmin ? t.family.metaDependentGuardian : t.family.metaDependent;
+  if (member.kind === 'dependent') return member.isGuardianOf || viewer.isGuardian ? t.family.metaDependentGuardian : t.family.metaDependent;
   return t.family.metaAdult(member.role === 'admin' ? t.badge.admin : t.badge.member);
 };
 
@@ -74,7 +75,7 @@ export function FamilyPage() {
   const familyId = viewer?.familyId;
   const summary = useFamilySummary(familyId);
   const members = useMembers(familyId);
-  const invites = usePendingInvites(familyId, viewer?.isAdmin ?? false);
+  const invites = usePendingInvites(familyId, viewer?.isGuardian ?? false);
   const useCases = useFamilyUseCases();
   const rename = useAction(useCases.renameFamily);
   const [renaming, setRenaming] = useState(false);
@@ -82,7 +83,7 @@ export function FamilyPage() {
   const adding = useMatch({ path: '/family/add' });
   const size = useWindowSizeClass();
   const wide = size !== 'compact' && size !== 'medium';
-  const data = useDataScreen([members, summary, invites]);
+  const data = useDataScreen([members, summary, invites, context]);
   useFamilyBadge(invites.data, viewer?.isAdmin ?? false);
 
   if (context.isPending) return <ProgressBar label={t.family.loading} />;
@@ -123,21 +124,23 @@ export function FamilyPage() {
     />
   );
   // FamiliaAdaptativa: "Adicionar membro" in the bottom dock at every size (`--with-tabbar`), right-aligned from medium.
-  const dock = viewer.isAdmin ? (
+  // A member without the admin role adds only dependents: "Adicionar dependente" (Familia `membro`, DIV-015).
+  const addLabel = viewer.isAdmin ? t.family.add : t.family.addDependent;
+  const dock = viewer.isGuardian ? (
     <ActionDock aria-label={t.common.mainAction} role="group" withTabBar>
       {data.online ? (
         <Link to={routes.family.add()} className="mfp-button mfp-button--primary mfp-button--lg">
           <span className="mfp-button__icon" aria-hidden="true">
             <PlusIcon />
           </span>
-          {t.family.add}
+          {addLabel}
         </Link>
       ) : (
         <button type="button" className="mfp-button mfp-button--primary mfp-button--lg" aria-disabled="true" onClick={data.guard(() => undefined)}>
           <span className="mfp-button__icon" aria-hidden="true">
             <PlusIcon />
           </span>
-          {t.family.add}
+          {addLabel}
         </button>
       )}
     </ActionDock>
@@ -151,11 +154,9 @@ export function FamilyPage() {
     />
   ) : (
     <PullToRefresh onRefresh={data.refresh} refreshing={data.refreshing} label={t.data.refreshing}>
-      {viewer.isAdmin || viewer.isDependent ? (
-        <p className="mfp-text-body-sm mfp-text-secondary" style={wide ? { marginBottom: 12 } : undefined}>
-          {viewer.isAdmin ? t.family.adminHelp : t.family.dependentViewIntro}
-        </p>
-      ) : null}
+      <p className="mfp-text-body-sm mfp-text-secondary">
+        {viewer.isAdmin ? t.family.adminHelp : viewer.isDependent ? t.family.dependentViewIntro : t.family.memberHelp}
+      </p>
       <ul className="mfp-list" aria-label={t.family.listLabel}>
         {list.map((member) => (
           <MemberRow key={member.memberId} member={member} viewer={viewer} invites={invites.data ?? []} />

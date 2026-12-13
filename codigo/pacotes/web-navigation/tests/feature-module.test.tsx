@@ -30,16 +30,16 @@ const familyModule: FeatureModule = {
 };
 
 describe('FeatureModule', () => {
-  it('valida o contrato vindo de um remote', () => {
+  it('validates the contract coming from a remote', () => {
     expect(assertFeatureModule(familyModule, { id: 'family' })).toBe(familyModule);
     expect(() => assertFeatureModule({ ...familyModule, id: 'goals' }, { id: 'family' })).toThrow(FeatureModuleContractError);
     expect(() =>
       assertFeatureModule({ ...familyModule, routes: [{ path: 'recipes', children: [] }] }, { id: 'family' }),
-    ).toThrow(/não é montagem/);
+    ).toThrow(/is not a mount/);
     expect(() => assertFeatureModule(null, { id: 'family' })).toThrow(FeatureModuleContractError);
   });
 
-  it('renderiza as rotas de cada montagem com parâmetros e layout', () => {
+  it('renders the routes of each mount with parameters and layout', () => {
     render(
       <MemoryRouter initialEntries={['/invite/tok-1']}>
         <StandaloneModuleRoutes module={familyModule} />
@@ -48,7 +48,7 @@ describe('FeatureModule', () => {
     expect(screen.getByText('convite tok-1')).toBeTruthy();
   });
 
-  it('redireciona caminhos desconhecidos para o primeiro destino do módulo', () => {
+  it('redirects unknown paths to the first destination of the module', () => {
     render(
       <MemoryRouter initialEntries={['/qualquer']}>
         <StandaloneModuleRoutes module={familyModule} />

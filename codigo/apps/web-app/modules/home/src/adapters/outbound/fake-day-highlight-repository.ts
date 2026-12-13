@@ -1,4 +1,4 @@
-// Adaptador fake (dev local, standalone e testes). Dados fictícios.
+// Fake adapter (local dev, standalone and tests). Fictitious data.
 
 import type { DayHighlight } from '../../domain/day-highlight.ts';
 import type { DayHighlightRepository } from '../../domain/day-highlight-repository.ts';

@@ -47,6 +47,7 @@ import com.myfamilypal.core.designsystem.components.MfpListItemIcon
 import com.myfamilypal.core.designsystem.components.MfpTopBar
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.MfpDestination
+import com.myfamilypal.core.navigation.AvailableDestinations
 import com.myfamilypal.core.navigation.NavigationOrderStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -57,13 +58,14 @@ import kotlinx.coroutines.launch
  * fábrica, com confirmação. Sem protótipo aprovado ainda: TopBar, ListItem, IconButton, Button, ActionDock e Dialog.
  */
 @Composable
-internal fun CustomizeNavigationScreen(store: NavigationOrderStore?, onBack: () -> Unit) {
+internal fun CustomizeNavigationScreen(store: NavigationOrderStore?, available: AvailableDestinations = AvailableDestinations.All, onBack: () -> Unit) {
+    val factory = available.ordered
     val c = MfpTheme.colors
     val fallback = remember { MutableStateFlow<List<String>?>(null) }
     val saved by (store?.order ?: fallback).collectAsStateWithLifecycle()
-    val order = MfpDestination.normalize(saved)
+    val order = MfpDestination.normalize(saved, factory)
     var draft by remember { mutableStateOf(order) }
-    LaunchedEffect(saved) { draft = MfpDestination.normalize(saved) }
+    LaunchedEffect(saved) { draft = MfpDestination.normalize(saved, factory) }
     var confirming by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val arranged = MfpDestination.arrange(draft)
@@ -140,7 +142,7 @@ internal fun CustomizeNavigationScreen(store: NavigationOrderStore?, onBack: () 
                 stringResource(R.string.navigation_restore),
                 { confirming = true },
                 style = MfpButtonStyle.Secondary,
-                enabled = draft != MfpDestination.defaultOrder || order != MfpDestination.defaultOrder,
+                enabled = draft != factory || order != factory,
                 modifier = Modifier.widthIn(min = 0.dp),
             )
             Text(announcement, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.size(1.dp))

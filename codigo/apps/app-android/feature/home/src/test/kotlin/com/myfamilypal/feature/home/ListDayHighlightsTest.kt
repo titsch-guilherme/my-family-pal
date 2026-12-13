@@ -1,7 +1,7 @@
 package com.myfamilypal.feature.home
 
 import com.myfamilypal.core.common.MfpResult
-import com.myfamilypal.feature.home.adapters.outbound.FakeDayHighlightRepository
+import com.myfamilypal.feature.home.fake.FakeDayHighlightRepository
 import com.myfamilypal.feature.home.application.ListDayHighlights
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test

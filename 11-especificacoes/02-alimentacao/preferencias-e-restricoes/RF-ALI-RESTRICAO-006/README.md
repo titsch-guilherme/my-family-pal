@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-RESTRICAO-006
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RESTRICAO-006 — Marcar alérgenos e dietas de um alimento da família

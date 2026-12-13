@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/admin/commands/AdminCreateGoal.v1.json",
+  "title": "AdminCreateGoal",
+  "description": "Espelho administrativo de `CMD-CreateGoal`: Cria um objetivo (peso, medida do catálogo ou desempenho); o valor inicial vira o primeiro registro.",
+  "x-contract": {
+    "id": "CMD-AdminCreateGoal",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/AdminCreateGoal",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-API-009"
+    ],
+    "status": "proposto",
+    "events": [
+      "EVT-GoalCreated",
+      "EVT-ProgressRecorded"
+    ],
+    "mirrorOf": "CMD-CreateGoal"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support"
+    ],
+    "reason": "required",
+    "confirmation": "two-step",
+    "recentPasskey": false,
+    "sensitive": true,
+    "requiresActiveReveal": true,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "admin_create_goal",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "body_weight",
+        "body_measure",
+        "performance"
+      ]
+    },
+    "measureId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Medida: id do catálogo ART-MEDIDAS (ex.: `body-weight`, `circumference-waist-right`)."
+    },
+    "performanceName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16,
+      "description": "Unidade: a da medida do catálogo, ou livre no desempenho (ex.: min, m)."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 80 caracteres, sem espaços nas pontas."
+    },
+    "initialValue": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "multipleOf": 0.01,
+      "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+    },
+    "targetValue": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "multipleOf": 0.01,
+      "description": "Valor positivo, até duas casas decimais, na unidade SI da medida."
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date",
+      "description": "Data local (AAAA-MM-DD)."
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "support",
+            "privacy",
+            "abuse",
+            "data-correction",
+            "other"
+          ],
+          "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+        }
+      },
+      "required": [
+        "category",
+        "text"
+      ]
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "true: não executa; devolve a prévia com `confirmationId` (RN-BKO-MCP-004)."
+    },
+    "confirmationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório para executar, em todos os canais (DEC-181)."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId",
+    "type",
+    "unit",
+    "initialValue",
+    "targetValue",
+    "reason"
+  ],
+  "if": {
+    "properties": {
+      "dryRun": {
+        "const": true
+      }
+    },
+    "required": [
+      "dryRun"
+    ]
+  },
+  "then": {
+    "not": {
+      "required": [
+        "confirmationId"
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "confirmationId"
+    ]
+  },
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "goalId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Objetivo criado; o mesmo valor de `aggregateId` (DEC-050)."
+      },
+      "initialEntryId": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "Registro inicial (o valor atual informado, na data de hoje)."
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "active"
+        ]
+      }
+    },
+    "required": [
+      "goalId",
+      "initialEntryId",
+      "status"
+    ]
+  }
+}

@@ -4,7 +4,7 @@ plugins {
 }
 
 dependencies {
-    // Tokens e componentes expõem tipos de Compose/Material 3 na API pública
+    // Tokens and components expose Compose/Material 3 types in the public API
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.ui)
     api(libs.androidx.compose.foundation)
@@ -15,7 +15,7 @@ dependencies {
 }
 
 android {
-    // Testes de UI da navegação (RF-APP-NAV-002, -004, -006) na JVM, com Robolectric
+    // Navigation UI tests (RF-APP-NAV-002, -004, -006) on the JVM, with Robolectric
     testOptions.unitTests.isIncludeAndroidResources = true
 }
 

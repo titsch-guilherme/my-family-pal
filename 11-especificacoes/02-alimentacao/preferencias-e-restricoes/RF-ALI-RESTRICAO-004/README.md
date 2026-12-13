@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-RESTRICAO-004
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RESTRICAO-004 — Cardápio respeita as restrições de quem come

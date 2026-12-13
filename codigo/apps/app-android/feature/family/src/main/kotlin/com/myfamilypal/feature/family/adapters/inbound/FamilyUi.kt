@@ -67,15 +67,15 @@ import androidx.compose.ui.platform.testTag
 import com.myfamilypal.core.designsystem.components.MfpProgressBar
 import java.util.Date
 
-// Peças compartilhadas pelas telas de família: efeitos, moldura, diálogos de nome e de confirmação.
+// Pieces shared by the family screens: effects, frame, name and confirmation dialogs.
 
-/** "14 de dezembro" em pt-BR, "December 14" nos demais (en-US é o idioma primário, RNF-I18N-003). */
+/** "14 de dezembro" in pt-BR, "December 14" in the others (en-US is the primary language, RNF-I18N-003). */
 internal fun formatDate(iso: String, locale: Locale = Locale.getDefault()): String = runCatching {
     val pattern = if (locale.language == "pt") "d 'de' MMMM" else "MMMM d"
     DateTimeFormatter.ofPattern(pattern, locale).format(Instant.parse(iso).atZone(ZoneId.systemDefault()))
 }.getOrDefault(iso)
 
-/** Recebe os efeitos do ViewModel: navegação, folha nativa de compartilhamento (RF-IDF-CONVITE-002) e Snackbar. */
+/** Receives the ViewModel effects: navigation, native share sheet (RF-IDF-CONVITE-002) and Snackbar. */
 @Composable
 internal fun CollectEffects(effects: Flow<FamilyEffect>, snackbar: SnackbarHostState, onShareUnknown: () -> Unit = {}, messageArg: () -> String = { "" }) {
     val navigator = LocalMfpNavigator.current
@@ -108,9 +108,9 @@ internal fun CollectEffects(effects: Flow<FamilyEffect>, snackbar: SnackbarHostS
 }
 
 /**
- * Moldura de uma tela, como nos protótipos aprovados: TopBar fixa, corpo rolável (8/16/24 dp no celular, margens de
- * 24 dp a partir de 600 dp) e dock opcional ancorado embaixo. `gap` é o espaçamento do corpo (12 nas telas principais,
- * 16 no detalhe, 20 nos formulários) e `maxWidth` a coluna de leitura (560 dp de formulário/lista, 720 dp de detalhe).
+ * Frame of a screen, as in the approved prototypes: fixed TopBar, scrollable body (8/16/24 dp on the phone, 24 dp
+ * margins from 600 dp) and optional dock anchored at the bottom. `gap` is the body spacing (12 on the main screens,
+ * 16 on the detail, 20 on forms) and `maxWidth` the reading column (560 dp for form/list, 720 dp for detail).
  */
 @Composable
 internal fun FamilyFrame(
@@ -126,7 +126,7 @@ internal fun FamilyFrame(
     maxWidth: Dp = 720.dp,
     /** List-detail from 840 dp (FamiliaAdaptativa): the 360 dp family list beside [content], 24 apart. */
     side: (@Composable ColumnScope.() -> Unit)? = null,
-    /** Dados e conexão (RF-APP-DADOS-001 a -003): puxar para atualizar, indicador discreto e aviso sem conexão. */
+    /** Data and connection (RF-APP-DADOS-001 to -003): pull to refresh, subtle indicator and offline notice. */
     data: FamilyDataUi? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -173,10 +173,10 @@ internal fun FamilyFrame(
     }
 }
 
-/** Estado de dados e conexão de uma tela da família, já em texto. */
+/** Data and connection state of a family screen, already as text. */
 internal class FamilyDataUi(
     val refreshing: Boolean,
-    /** "Sem conexão, mostrando dados de 14:32" quando offline com dados na tela; `null` com conexão. */
+    /** "Sem conexão, mostrando dados de 14:32" when offline with data on screen; `null` when online. */
     val offlineText: String?,
     val refreshLabel: String,
     val refreshingLabel: String,
@@ -185,7 +185,7 @@ internal class FamilyDataUi(
     val onRefresh: () -> Unit,
 )
 
-/** Hora dos dados guardados, no formato do aparelho (14:32 ou 2:32 PM). */
+/** Time of the stored data, in the device format (14:32 or 2:32 PM). */
 internal fun dataTime(context: android.content.Context, savedAt: Long?): String =
     savedAt?.let { android.text.format.DateFormat.getTimeFormat(context).format(Date(it)) } ?: ""
 
@@ -208,8 +208,8 @@ internal fun rememberFamilyDataUi(vm: FamilyBaseViewModel, hasData: Boolean): Fa
 }
 
 /**
- * Puxar para atualizar no topo do conteúdo, com a ação "Atualizar" para leitores de tela; acima do conteúdo, a faixa
- * de 4 dp do indicador discreto e o aviso sem conexão; "Atualizado" anunciado ao terminar (protótipo DadosEConexao).
+ * Pull to refresh at the top of the content, with the "Atualizar" action for screen readers; above the content, the
+ * 4 dp strip of the subtle indicator and the offline notice; "Atualizado" announced when done (DadosEConexao prototype).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -223,23 +223,27 @@ private fun DataFrame(data: FamilyDataUi?, modifier: Modifier, content: @Composa
             announce = false
         }
     }
-    Column(modifier) {
-        Box(Modifier.fillMaxWidth().height(4.dp).testTag(DATA_PROGRESS_TAG)) {
+    Box(modifier) {
+        Column(Modifier.fillMaxSize()) {
+            data.offlineText?.let { MfpBanner(it, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), tone = MfpTone.Warning) }
+            if (announce) Text(data.refreshedLabel, Modifier.semantics { liveRegion = LiveRegionMode.Polite }.height(0.dp))
+            PullToRefreshBox(
+                isRefreshing = data.refreshing,
+                onRefresh = data.onRefresh,
+                modifier = Modifier.weight(1f).fillMaxWidth().semantics {
+                    customActions = listOf(CustomAccessibilityAction(data.refreshLabel) { data.onRefresh(); true })
+                },
+            ) { content() }
+        }
+        // The 4 dp strip lies over the top of the content and takes no room, as in the prototype and the web
+        // (`.mfp-data-progress` is absolute): an in-flow slot pushed every data screen 4 dp down.
+        Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(4.dp).testTag(DATA_PROGRESS_TAG)) {
             if (data.refreshing) MfpProgressBar(data.refreshingLabel, Modifier.fillMaxWidth())
         }
-        data.offlineText?.let { MfpBanner(it, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), tone = MfpTone.Warning) }
-        if (announce) Text(data.refreshedLabel, Modifier.semantics { liveRegion = LiveRegionMode.Polite }.height(0.dp))
-        PullToRefreshBox(
-            isRefreshing = data.refreshing,
-            onRefresh = data.onRefresh,
-            modifier = Modifier.weight(1f).fillMaxWidth().semantics {
-                customActions = listOf(CustomAccessibilityAction(data.refreshLabel) { data.onRefresh(); true })
-            },
-        ) { content() }
     }
 }
 
-/** Ação que muda dados da família, sem conexão: aparece indisponível e, ao tocar, explica (RF-APP-DADOS-004 C01). */
+/** Action that changes family data, offline: shows as unavailable and, when tapped, explains (RF-APP-DADOS-004 C01). */
 @Composable
 internal fun OfflineGuard(online: Boolean, onBlocked: () -> Unit, content: @Composable (enabled: Boolean) -> Unit) {
     // Passes the dock's full width on to the button at compact sizes (ActionDock: one button fills the row).
@@ -264,7 +268,7 @@ internal fun ErrorBanner(error: MfpError?) {
     errorText(error)?.let { MfpBanner(it, tone = MfpTone.Danger) }
 }
 
-/** Diálogo de nome (renomear família, editar nome, corrigir nome do convite). */
+/** Name dialog (rename family, edit name, correct the invite name). */
 @Composable
 internal fun NameDialog(
     title: String,
@@ -292,13 +296,13 @@ internal fun NameDialog(
             help = help(value.trim().ifEmpty { "…" }).ifEmpty { null },
             error = errorText(error),
             maxLength = NAME_MAX_LENGTH,
-            // Envio pelo teclado: "Concluído" salva, como o botão; nome inválido não envia nada.
+            // Sending from the keyboard: "Concluído" saves, like the button; an invalid name sends nothing.
             onSubmit = { if (!busy && FamilyRules.isValidName(value)) onSave(value) },
         )
     }
 }
 
-/** Uma confirmação pendente (simples ou reforçada). */
+/** A pending confirmation (simple or reinforced). */
 data class Confirm(
     val title: String,
     val confirm: String,
@@ -307,7 +311,7 @@ data class Confirm(
     val items: List<String> = emptyList(),
     val dismiss: String? = null,
     val danger: Boolean = items.isNotEmpty(),
-    /** Ícone de 28 dp do Dialog (reforçada: triângulo de alerta; trocar de família: sair). */
+    /** 28 dp Dialog icon (reinforced: warning triangle; switching family: exit). */
     val icon: androidx.compose.ui.graphics.vector.ImageVector? = if (items.isNotEmpty()) com.myfamilypal.core.designsystem.components.MfpGlyphs.Warning else null,
 )
 
@@ -335,8 +339,8 @@ internal fun ConfirmHost(state: androidx.compose.runtime.MutableState<Confirm?>,
 }
 
 /**
- * proto-facts: grade de duas colunas, a das chaves com a largura da maior chave (`text-secondary`), 16 dp entre as
- * colunas e 6 entre as linhas, 14/1,45.
+ * proto-facts: two-column grid, the key column as wide as the widest key (`text-secondary`), 16 dp between the
+ * columns and 6 between the rows, 14/1.45.
  */
 @Composable
 internal fun Facts(rows: List<Pair<String, String>>, modifier: Modifier = Modifier) {

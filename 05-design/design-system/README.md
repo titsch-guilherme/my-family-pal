@@ -17,7 +17,7 @@ Design é suporte de nível 4: este material não cria requisitos, apenas dá fo
 |---|---|
 | [`tokens/tokens.json`](tokens/tokens.json) | **Fonte única** dos tokens, formato W3C Design Tokens (DTCG): cores, papéis semânticos claro/escuro, tipografia, espaço, raios, tamanhos, sombras, movimento, opacidades, breakpoints e grade. |
 | [`tokens/tokens.css`](tokens/tokens.css) | Os mesmos tokens como variáveis CSS (`--mfp-*`), com tema claro e escuro (automático ou por `data-theme` na raiz ou em qualquer trecho). |
-| [`componentes/`](componentes/README.md) | **Base de componentes**: 43 componentes com guia (`README.md`) e prévia claro/escuro (`preview.html`), mais o CSS de referência [`mfp-components.css`](componentes/mfp-components.css). |
+| [`componentes/`](componentes/README.md) | **Base de componentes**: 48 componentes com guia (`README.md`) e prévia claro/escuro (`preview.html`), mais o CSS de referência [`mfp-components.css`](componentes/mfp-components.css). |
 | [`adaptatividade.md`](adaptatividade.md) | Tema escuro (regras, elevação, imagens), classes de largura de janela, navegação barra → rail → gaveta, lista-detalhe, foldables, orientação, escala de fonte e alvos de toque. |
 | [`internacionalizacao.md`](internacionalizacao.md) | Diretrizes de i18n: en-US e pt-BR desde o início, expansão de texto (~30%), formatos locais, seletor de unidade (métrico/imperial), sem texto em imagens. |
 | [`plataformas.md`](plataformas.md) | Recomendações por plataforma: Android `minSdk 30` e Material 3 sem cor dinâmica, iOS 26 e Liquid Glass, web; edge-to-edge, splash, ícones, fontes empacotadas, iconografia. |

@@ -18,8 +18,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myfamilypal.core.designsystem.R
 
-// Fontes da marca empacotadas (ADR-0029): Fraunces 600 (títulos) e DM Sans 400/500/700 (texto), as mesmas instâncias
-// que os protótipos aprovados carregam. Licença SIL OFL 1.1 em assets/licenses.
+// Bundled brand fonts (ADR-0029): Fraunces 600 (headings) and DM Sans 400/500/700 (text), the same instances
+// the approved prototypes load. SIL OFL 1.1 license in assets/licenses.
 private val Display = FontFamily(Font(R.font.fraunces_semibold, FontWeight.SemiBold))
 private val Sans = FontFamily(
     Font(R.font.dm_sans_regular, FontWeight.Normal),
@@ -42,7 +42,7 @@ private fun style(family: FontFamily, size: Int, lineHeight: Double, weight: Int
  */
 val CssLineHeight = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
 
-// Escala de tokens.json > typography mapeada para os papéis do M3.
+// tokens.json > typography scale mapped to the M3 roles.
 internal val MfpTypography = Typography(
     displayLarge = style(Display, 38, 1.1, 600),
     headlineLarge = style(Display, 28, 1.15, 600),
@@ -67,7 +67,7 @@ internal val MfpShapes = Shapes(
     extraLarge = RoundedCornerShape(28.dp),
 )
 
-/** Botões são pílulas (`radius-full`). */
+/** Buttons are pills (`radius-full`). */
 val MfpButtonShape = CircleShape
 
 /**

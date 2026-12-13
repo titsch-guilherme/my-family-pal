@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/admin/queries/AdminListAssistantSettingChanges.v1.json",
+  "title": "AdminListAssistantSettingChanges",
+  "description": "Histórico das mudanças de parâmetro (valor anterior, novo, operador ou sistema, canal, motivo), para voltar a um valor anterior.",
+  "x-contract": {
+    "id": "QRY-AdminListAssistantSettingChanges",
+    "service": "agent",
+    "route": "GET /api/agent/v1/queries/AdminListAssistantSettingChanges",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Leitura",
+    "requirements": [
+      "RF-BKO-USOIA-006"
+    ],
+    "status": "proposto"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "read-only"
+    ],
+    "reason": "none",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "list_assistant_setting_changes",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Cursor opaco da próxima página."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "setting": {
+                "type": "string",
+                "enum": [
+                  "monthlyCap",
+                  "familyException",
+                  "requestLimit"
+                ]
+              },
+              "familyId": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Identificador opaco (ULID)."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "field": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "previous": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ]
+              },
+              "current": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ]
+              },
+              "by": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "channel": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "web",
+                      "api",
+                      "mcp"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reason": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "at",
+              "setting",
+              "previous",
+              "current",
+              "by"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "description": "Cursor opaco da próxima página."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "items",
+        "nextCursor"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

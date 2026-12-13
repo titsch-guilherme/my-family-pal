@@ -16,7 +16,7 @@
 ## Definition of Done
 
 **Código e arquitetura**
-- [ ] `./gradlew assembleDevDebug testDevDebugUnitTest verifyArchitecture lintDevDebug` verde localmente; `ci-app-android` verde
+- [ ] `./gradlew assembleMockDebug assembleDevDebug testMockDebugUnitTest testDevDebugUnitTest verifyArchitecture lintDevDebug` verde localmente; `ci-app-android` verde
 - [ ] Domínio novo segue a receita de `09-modulos-e-camadas` §6 (nenhum `:feature:*` depende de outro; `domain`/`application` sem Android/Compose/Ktor/Hilt)
 - [ ] Dependência ou versão nova: exata no `gradle/libs.versions.toml` e registrada em `09-modulos-e-camadas` §7
 - [ ] Testes de unidade (domínio, casos de uso, ViewModel) e, quando há UI, testes do Compose na JVM (Robolectric/Roborazzi)

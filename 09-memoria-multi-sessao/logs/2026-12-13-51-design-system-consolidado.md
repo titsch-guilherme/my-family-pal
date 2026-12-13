@@ -14,10 +14,10 @@ atualizado: 2026-12-13
 
 | Área | Entrega |
 |---|---|
-| Artefato | [design system consolidado](https://claude.ai/artifact/3aZJFY21Pzyoev1gTB4i6q): tokens, 43 componentes, marca e navegação entre telas; derivado do repositório |
+| Artefato | [design system consolidado](https://claude.ai/artifact/3aZJFY21Pzyoev1gTB4i6q): tokens, 48 componentes, marca e navegação entre telas; derivado do repositório (`main@7ef3c036`) |
 | Notas | READMEs de componentes, fluxos e `plataformas.md` alinhados ao estado real (componentes aprovados, fontes empacotadas, fluxos de alimentação) |
-| Navegação | `05-design/fluxos/mapa-geral.html`, gerado por `05-design/_ferramentas/navigation_map.py` (grafo transcrito dos 12 fluxos aprovados) |
-| Conferência | Os 55 papéis de cor de Android e iOS batem com `tokens.json` |
+| Navegação | `05-design/fluxos/mapa-geral.html`, gerado por `05-design/_ferramentas/navigation_map.py`: grafo transcrito dos 15 fluxos aprovados e das telas do Assistente, que ainda não tem fluxo |
+| Conferência | Papéis de cor de Android e iOS comparados com `tokens.json`; só cores |
 
 ## Pendências
 

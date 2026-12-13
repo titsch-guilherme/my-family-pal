@@ -15,8 +15,8 @@ import com.myfamilypal.feature.family.adapters.inbound.InviteViewModel.State
 import com.myfamilypal.feature.family.adapters.inbound.Load
 import com.myfamilypal.feature.family.adapters.inbound.MemberViewModel
 import com.myfamilypal.feature.family.adapters.inbound.Message
-import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway
-import com.myfamilypal.feature.family.adapters.outbound.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
+import com.myfamilypal.feature.family.fake.FakeFamilyGateway
+import com.myfamilypal.feature.family.fake.FakeFamilyGateway.FakeState.Companion.PEDRO_TOKEN
 import com.myfamilypal.feature.family.application.FamilyUseCases
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyRules
@@ -110,7 +110,7 @@ class FamilyRulesScenariosTest {
     }
 
     @Test
-    fun `(RF-IDF-MEMBRO-005) C02 o dependente altera o próprio perfil, mas não convida, adiciona, remove nem sai da família`() = runTest(main.dispatcher) {
+    fun `(RF-IDF-MEMBRO-005, RF-IDF-MEMBRO-001) C02 o dependente altera o próprio perfil, mas não convida, adiciona, remove nem sai da família`() = runTest(main.dispatcher) {
         val w = liaSignedIn()
         val own = MemberViewModel(w.useCases, w.session, w.data).apply { load("m-lia1") }
         advanceUntilIdle()
@@ -121,7 +121,7 @@ class FamilyRulesScenariosTest {
         assertEquals("Lia M.", w.member("m-lia1")?.displayName)
         assertEquals("Marina", w.member("m-marina1")?.displayName)
         assertEquals(MfpError.Forbidden("admin-required"), failure(w.useCases.inviteAdult("f-1", "Rafa")))
-        assertEquals(MfpError.Forbidden("admin-required"), failure(w.useCases.addDependent("f-1", "Bia")))
+        assertEquals(MfpError.Forbidden("adult-required"), failure(w.useCases.addDependent("f-1", "Bia")))
         assertEquals(MfpError.Forbidden("admin-required"), failure(w.useCases.removeMember("f-1", "m-marina1")))
         own.leave()
         advanceUntilIdle()
@@ -153,7 +153,7 @@ class FamilyRulesScenariosTest {
         val w = liaSignedIn()
         assertEquals(MfpError.Forbidden("not-allowed"), failure(w.gateway.getMemberProfile("f-1", "m-marina1")))
         assertEquals(MfpError.Forbidden("not-allowed"), failure(w.gateway.getMemberProfile("f-1", "m-guilherme")))
-        assertEquals(MfpError.Forbidden("admin-required"), failure(w.useCases.rename("f-1", "m-marina1", "Mari")))
+        assertEquals(MfpError.Forbidden("profile-edit-not-allowed"), failure(w.useCases.rename("f-1", "m-marina1", "Mari")))
         assertEquals(MfpError.Forbidden("admin-required"), failure(w.useCases.changeRole("f-1", "m-marina1", MemberRole.Admin)))
         assertEquals("Marina", w.member("m-marina1")?.displayName)
         assertEquals(MemberRole.Member, w.member("m-marina1")?.role)
@@ -183,7 +183,7 @@ class FamilyRulesScenariosTest {
         assertEquals(MfpError.Forbidden("admin-required"), failure(g.changeMemberRole("f-1", "m-marina1", MemberRole.Admin)))
         assertEquals(MfpError.Forbidden("admin-required"), failure(g.createInvite("f-1", "Rafa")))
         assertEquals(MfpError.Forbidden("admin-required"), failure(g.revokeInvite("f-1", "i-pedro")))
-        assertEquals(MfpError.Forbidden("admin-required"), failure(g.updateMemberProfile("f-1", "m-guilherme", "Gui")))
+        assertEquals(MfpError.Forbidden("profile-edit-not-allowed"), failure(g.updateMemberProfile("f-1", "m-guilherme", "Gui")))
         assertEquals("Família de Guilherme", w.family().name)
         assertEquals(5, w.family().members.size)
         assertEquals(MemberRole.Member, w.member("m-marina1")?.role)

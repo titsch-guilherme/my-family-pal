@@ -23,19 +23,33 @@ public final class AppRouter: Navigator {
     /// Ordem dos destinos do membro (RN-APP-NAV-013), guardada no aparelho. Valer em todos os aparelhos dele depende do
     /// endpoint de preferências do membro (adaptador remoto a fazer).
     public var navigationOrder: [Tab]
+    /// Destinos que esta variante do app mostra (ADR-0051): a Mock mostra todos; Dev e Prod só os que têm serviço
+    /// implementado. Os demais não aparecem na navegação, no "Mais", no Personalizar nem nos atalhos.
+    public let available: [Tab]
     @ObservationIgnored private let defaults: UserDefaults
 
-    /// `defaults` guarda a ordem dos destinos no aparelho (testes passam um domínio próprio).
-    public init(defaults: UserDefaults = .standard) {
+    /// `defaults` guarda a ordem dos destinos no aparelho (testes passam um domínio próprio); `available` são os destinos
+    /// da variante, na ordem padrão.
+    public init(defaults: UserDefaults = .standard, available: [Tab] = Tab.defaultOrder) {
         self.defaults = defaults
-        navigationOrder = Tab.normalize(defaults.stringArray(forKey: AppRouter.orderKey))
+        self.available = Tab.defaultOrder.filter(available.contains)
+        navigationOrder = Tab.normalize(defaults.stringArray(forKey: AppRouter.orderKey), available: self.available)
+    }
+
+    /// Ordem padrão só com os destinos da variante (o "Restaurar padrão" do Personalizar volta a ela).
+    public var defaultOrder: [Tab] { available }
+
+    /// A rota pertence a um destino desta variante? Fluxos de entrada e convite não têm destino e são sempre permitidos.
+    public func allows(_ route: Route) -> Bool {
+        guard let tab = Tab.of(route) else { return true }
+        return available.contains(tab)
     }
 
     public static let orderKey = "mfp.navigation.order"
 
     public func saveNavigationOrder(_ order: [Tab]?) {
         if let order { defaults.set(order.map(\.rawValue), forKey: Self.orderKey) } else { defaults.removeObject(forKey: Self.orderKey) }
-        navigationOrder = Tab.normalize(order?.map(\.rawValue))
+        navigationOrder = Tab.normalize(order?.map(\.rawValue), available: available)
     }
 
     /// Seção atual de um destino com seções.
@@ -44,12 +58,25 @@ public final class AppRouter: Navigator {
     /// Toque num destino da navegação (RF-APP-NAV-003): troca, preservando o estado; no atual, volta à raiz ou rola ao topo.
     public func select(_ tab: Tab) {
         showingMore = false
+        guard available.contains(tab) else { return }
         guard tab == selectedTab else { selectedTab = tab; return }
         if tab == .family && !familyPath.isEmpty { familyPath = [] } else { reselections += 1 }
     }
 
+    /// Treinos fora da tela raiz (biblioteca, execução, resumo): a barra some, como nas telas empilhadas.
+    public var workoutsDeep = false
+    /// Objetivos ou Medidas fora da tela raiz (progresso, formulário, avaliação).
+    public var goalsDeep = false
+
     /// Tela raiz do destino atual (a barra aparece só nela, RN-APP-NAV-006).
-    public var atRoot: Bool { selectedTab != .family || familyPath.isEmpty }
+    public var atRoot: Bool {
+        switch selectedTab {
+        case .family: familyPath.isEmpty
+        case .health: !(workoutsDeep && section(of: .health) == .workouts)
+            && !(goalsDeep && [.goals, .measurements].contains(section(of: .health)))
+        default: true
+        }
+    }
 
     /// RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto; o rail e a gaveta ficam sempre.
     public func showsBar(form: NavigationForm, keyboardOpen: Bool) -> Bool { form == .bar && atRoot && !keyboardOpen }
@@ -74,6 +101,8 @@ public final class AppRouter: Navigator {
         default:
             break
         }
+        // Destino que a variante não mostra (ADR-0051): a navegação é ignorada, como se o link não existisse.
+        guard allows(route) else { return }
         // Saindo do destino da conta (abertura com sessão), um convite recebido na abertura (link frio) continua na
         // frente; nas demais navegações (inclusive as do próprio convite) ele fecha.
         if entry != .accountStart { pendingInviteToken = nil }

@@ -70,5 +70,27 @@
   "required": [
     "familyId",
     "goalId"
-  ]
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "active",
+          "completed",
+          "archived"
+        ]
+      },
+      "targetReached": {
+        "type": "boolean",
+        "description": "Alvo atingido pelo valor atual: o app oferece concluir (RN-SAU-OBJETIVO-005)."
+      }
+    },
+    "required": [
+      "status",
+      "targetReached"
+    ]
+  }
 }

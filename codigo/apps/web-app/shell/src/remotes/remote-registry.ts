@@ -1,5 +1,5 @@
-// Registro dos remotes: carrega cada módulo uma vez, valida o contrato, isola falhas (um remote fora
-// não derruba o shell) e expõe um snapshot imutável para a UI (useSyncExternalStore).
+// Remote registry: loads each module once, validates the contract, isolates failures (one remote down
+// does not bring down the shell) and exposes an immutable snapshot to the UI (useSyncExternalStore).
 
 import { MODULE_IDS, type ModuleId } from '@mfp/web-navigation';
 import { assertFeatureModule, type FeatureModule } from '@mfp/web-navigation/react';
@@ -14,9 +14,9 @@ export type RemoteState =
 
 export type RemoteStates = Readonly<Record<ModuleId, RemoteState>>;
 
-/** Porta de carga de um remote (adaptador real: Module Federation; testes: fake). */
+/** Loading port of a remote (real adapter: Module Federation; tests: fake). */
 export interface RemoteLoader {
-  /** Devolve o export do `./Module` (o `default` ou o próprio namespace). */
+  /** Returns the export of `./Module` (the `default` or the namespace itself). */
   load(id: ModuleId): Promise<unknown>;
 }
 
@@ -24,9 +24,9 @@ export interface RemoteRegistry {
   getSnapshot(): RemoteStates;
   subscribe(listener: () => void): () => void;
   load(id: ModuleId): Promise<FeatureModule>;
-  /** Nova tentativa após falha (botão "Tentar de novo"). */
+  /** New attempt after a failure ("Tentar de novo" button). */
   retry(id: ModuleId): Promise<FeatureModule>;
-  /** Carrega todos os configurados em paralelo, sem lançar (para a navegação conhecer os navItems). */
+  /** Loads all the configured ones in parallel, without throwing (so the navigation knows the navItems). */
   preloadAll(): Promise<void>;
 }
 
@@ -44,10 +44,10 @@ export class RemoteLoadError extends Error {
 
 export interface RemoteRegistryOptions {
   readonly loader: RemoteLoader;
-  /** ids presentes em `config.remotes`. */
+  /** ids present in `config.remotes`. */
   readonly configured: readonly string[];
   readonly telemetry?: Telemetry;
-  /** Padrão 10 s. */
+  /** Default 10 s. */
   readonly timeoutMs?: number;
   readonly now?: () => number;
 }

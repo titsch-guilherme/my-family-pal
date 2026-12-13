@@ -93,16 +93,6 @@ body,
 .mfp-accept-hero .mfp-avatar-stack { align-self: center; }
 .mfp-accept-hero .mfp-avatar--xl { font-size: 28px; }
 
-/* Gaveta (NavigationRail --expanded): seções do destino atual listadas abaixo dele (adaptatividade.md §3.1,
-   RN-APP-NAV-008). Linha de 48 px alinhada ao rótulo do destino; a seção atual em text-primary 700. */
-.mfp-nav-rail__section {
-  display: flex; align-items: center; min-height: 48px; padding: 0 var(--mfp-space-4) 0 52px; border-radius: var(--mfp-radius-full);
-  color: var(--mfp-text-secondary); font: 500 14px/1.2 var(--mfp-font-sans); text-decoration: none;
-}
-.mfp-nav-rail__section:hover { background-color: var(--mfp-state-hover); }
-.mfp-nav-rail__section:focus-visible { outline: 2px solid var(--mfp-border-focus); outline-offset: -2px; }
-.mfp-nav-rail__section[aria-current="page"] { color: var(--mfp-text-primary); font-weight: 700; }
-
 /* Fact list of the profile cards (term · value), the `proto-facts` of the approved prototypes
    (05-design/telas/_compartilhado/proto.css): 14 px, term in the secondary color. */
 .mfp-facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font: 400 14px/1.45 var(--mfp-font-sans); color: var(--mfp-text-primary); }
@@ -120,6 +110,15 @@ body,
 .mfp-entry__wordmark { margin: 0; font: 600 44px/.95 var(--mfp-font-display); color: var(--mfp-text-primary); }
 .mfp-entry__hint { margin: 0; text-align: center; }
 @media (min-width: 840px) { .mfp-entry__lockup { gap: var(--mfp-space-4); } .mfp-entry__wordmark { font-size: 56px; } }
+
+/* Sheet with an illustration (a question to the person, e.g. the notice permission of ExecucaoTreino): the
+   illustration and the title are centered, as the prototype draws it; the close button stays at the top corner. */
+.mfp-sheet__illustration { display: flex; justify-content: center; }
+.mfp-sheet__header--centered .mfp-sheet__title { text-align: center; }
+.mfp-sheet__header--centered > .mfp-icon-button { position: absolute; top: var(--mfp-space-3); right: var(--mfp-space-3); }
+
+/* Stat: a caption line under the value (prototype Progresso, deadline with the days left). */
+.mfp-stat dd.mfp-stat__detail { margin: 2px 0 0; font: 500 12px/1.3 var(--mfp-font-sans); color: var(--mfp-text-secondary); }
 
 /* Data and connection (00-compartilhado/DadosEConexao): the quiet progress bar lies over the top padding of the
    screen body, out of the flow, so the content neither jumps when a refresh starts or ends nor sits lower than in

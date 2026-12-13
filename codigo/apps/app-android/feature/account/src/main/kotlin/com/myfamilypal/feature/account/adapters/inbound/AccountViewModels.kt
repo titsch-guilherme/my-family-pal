@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** Navegação pedida pelo ViewModel: troca a tela atual, ou recomeça a pilha com `reset`. */
+/** Navigation requested by the ViewModel: replaces the current screen, or starts the stack over with `reset`. */
 data class AccountNav(val route: MfpRoute, val reset: Boolean = false)
 
 abstract class AccountBaseViewModel : ViewModel() {
@@ -32,17 +32,17 @@ abstract class AccountBaseViewModel : ViewModel() {
     }
 }
 
-/** Introdução e login (RF-IDF-AUTH-002/-003/-007/-009). Cancelar volta para cá sem mensagem de erro. */
+/** Intro and login (RF-IDF-AUTH-002/-003/-007/-009). Cancelling comes back here without an error message. */
 @HiltViewModel
 class IntroViewModel @Inject constructor(private val session: SessionProvider, config: AppConfig) : AccountBaseViewModel() {
-    /** Links da nota legal: páginas públicas do mesmo ambiente (RF-LND-LEGAL-002). */
+    /** Links of the legal note: public pages of the same environment (RF-LND-LEGAL-002). */
     val termsUrl: String = config.legalUrl(LegalPage.Terms)
     val policyUrl: String = config.legalUrl(LegalPage.Privacy)
 
     private val _busy = MutableStateFlow(false)
     val busy: StateFlow<Boolean> = _busy.asStateFlow()
     private val _outcome = MutableStateFlow<SignInOutcome?>(null)
-    /** Último resultado com aviso (Failed ou Restricted); `null` sem aviso. */
+    /** Last result with a notice (Failed or Restricted); `null` without a notice. */
     val outcome: StateFlow<SignInOutcome?> = _outcome.asStateFlow()
 
     fun signIn() {
@@ -61,7 +61,7 @@ class IntroViewModel @Inject constructor(private val session: SessionProvider, c
     }
 }
 
-/** Destino depois do login (RF-IDF-AUTH-005): termos, criar família ou início. */
+/** Destination after login (RF-IDF-AUTH-005): terms, create family or home. */
 @HiltViewModel
 class AccountStartViewModel @Inject constructor(private val useCases: AccountUseCases) : AccountBaseViewModel() {
     private val _failed = MutableStateFlow(false)
@@ -89,18 +89,18 @@ class AccountStartViewModel @Inject constructor(private val useCases: AccountUse
     }
 }
 
-/** Termos de Uso e Política de Privacidade no primeiro acesso (RF-IDF-AUTH-011). */
+/** Terms of Use and Privacy Policy on first access (RF-IDF-AUTH-011). */
 @HiltViewModel
 class TermsViewModel @Inject constructor(
     private val useCases: AccountUseCases,
     private val session: SessionProvider,
     config: AppConfig,
 ) : AccountBaseViewModel() {
-    /** Links "Termos de Uso" e "Política de Privacidade": páginas públicas do mesmo ambiente (RF-LND-LEGAL-002). */
+    /** "Termos de Uso" and "Política de Privacidade" links: public pages of the same environment (RF-LND-LEGAL-002). */
     val termsUrl: String = config.legalUrl(LegalPage.Terms)
     val policyUrl: String = config.legalUrl(LegalPage.Privacy)
 
-    /** Primeiro nome do ID token do Google ("Olá, Guilherme"); vazio se o provedor não mandou o nome. */
+    /** First name from the Google ID token ("Olá, Guilherme"); empty if the provider did not send the name. */
     val firstName: String = com.myfamilypal.feature.account.domain.AccountRules.firstName(session.session.value?.displayName.orEmpty())
 
     private val _busy = MutableStateFlow(false)
@@ -121,7 +121,7 @@ class TermsViewModel @Inject constructor(
         }
     }
 
-    /** Recusar não cria conta; a sessão termina e a pessoa volta à introdução. */
+    /** Refusing does not create an account; the session ends and the person goes back to the intro. */
     fun refuse() {
         _refused.value = true
     }
@@ -134,10 +134,10 @@ class TermsViewModel @Inject constructor(
     }
 }
 
-/** Perfil da conta (RF-IDF-AUTH-008 e -010). Com família, o perfil é o de membro (módulo família). */
+/** Account profile (RF-IDF-AUTH-008 and -010). With a family, the profile is the member one (family module). */
 @HiltViewModel
 class ProfileViewModel @Inject constructor(private val useCases: AccountUseCases, private val session: SessionProvider) : AccountBaseViewModel() {
-    /** E-mail da conta Google (ID token), mostrado no perfil sem família. */
+    /** E-mail of the Google account (ID token), shown on the profile without family. */
     val email: String? get() = session.session.value?.email
 
     sealed interface State {

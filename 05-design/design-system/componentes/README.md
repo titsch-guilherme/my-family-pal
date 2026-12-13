@@ -90,6 +90,13 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 | [MacroSplit](3-aprovado/MacroSplit/README.md) | seção "Alimentação" do CSS | detalhe do alimento e da refeição | — |
 | [ScannerFrame](3-aprovado/ScannerFrame/README.md) | seção "Alimentação" do CSS | leitor de código de barras | — |
 
+### Backoffice
+
+| Componente | Classes principais | Origem | Situação |
+|---|---|---|---|
+| [DataTable](3-aprovado/DataTable/README.md) | `mfp-data-table` + `--compact`; `__wrap`, `__num`, `__muted`, `__row-link`, `__diff-old`, `__diff-new`, `__footer` | backoffice v1 (busca, catálogo, lotes, trilha); só `web-admin-app` | aprovado |
+| [InlineConfirm](3-aprovado/InlineConfirm/README.md) | `mfp-inline-confirm` + `--danger`, `--end`; `__panel`, `__title`, `__body`, `__actions`, `__passkey` | backoffice v1 (ações de um clique, BKO-P-22); só `web-admin-app` | aprovado |
+
 ### Navegação
 
 | Componente | Classes principais | Origem | Situação |
@@ -115,6 +122,9 @@ A etapa de cada componente é a pasta do link (`2-em-revisao/…`, `3-aprovado/�
 |---|---|---|---|
 | [ChatBubble](3-aprovado/ChatBubble/README.md) | `mfp-chat`; `mfp-chat-bubble` + `--user`, `--assistant`, `--error`, `--streaming`; `__text`, `__meta`; `mfp-typing`; `mfp-chat-status`; `mfp-chat-result` (`__icon` `--saude`, `__content`, `__title`, `__meta`) | protótipo inicial (Assistente) | — |
 | [ConfirmCard](3-aprovado/ConfirmCard/README.md) | `mfp-confirm-card` + `--destructive`, `--resolved`; `__header`, `__title`, `__details`, `__actor`, `__actions` | ADR-0017 (`PendingAction`) | — |
+| [ProposalCard](3-aprovado/ProposalCard/README.md) | `mfp-proposal-card` + `--resolved`; `__header`, `__title`, `__subtitle`, `__target`, `__items`, `__item` (`--attention`), `__item-title`, `__item-detail`, `__lines`, `__total`, `__notice` (`--emphasis`), `__actions` | ADR-0054 |
+| [ViewCard](3-aprovado/ViewCard/README.md) | `mfp-view-card` + `--day-summary`, `--week-menu`, `--todays-workout`, `--exercise-guide`, `--workout-summary`, `--measure-trend`; `__header`, `__title`, `__subtitle`, `__target`, `__energy`, `__macros`, `__rows`, `__steps`, `__spark`, `__actions`. Avaliação da resposta: `mfp-chat-feedback`, `__panel`, `__reasons` | ADR-0056; `RF-IA-CONVERSA-016`, `-017` |
+| [WorkoutCoach](3-aprovado/WorkoutCoach/README.md) | `mfp-workout-coach` + `--set`, `--rest`, `--finish`, `--idle`, `--collapsed`, `--strip`; `__target`, `__top`, `__workout`, `__exercise`, `__set`, `__values`, `__value`, `__step`, `__number`, `__bodyweight`, `__primary`, `__secondary`, `__more`, `__compact` | ADR-0065; `RF-IA-TREINO-001` a `-008` |
 | [Composer](3-aprovado/Composer/README.md) | `mfp-composer` + `--entry`; `__suggestions`, `__bar`, `__input`, `__context`, `__placeholder`, `__spark` | protótipo inicial (Assistente, Início) | — |
 
 ### Site público (landing-page)

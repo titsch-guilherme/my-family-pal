@@ -4,7 +4,7 @@ status: gerado
 rf: RF-ALI-RECEITA-001
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas]
 afeta: [servico-alimentacao, app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-RECEITA-001 — Listar e buscar receitas da família

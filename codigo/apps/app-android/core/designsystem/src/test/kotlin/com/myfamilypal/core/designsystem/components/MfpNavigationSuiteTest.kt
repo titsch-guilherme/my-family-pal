@@ -25,8 +25,8 @@ import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 
 /**
- * Forma, destino atual e selo da navegação principal (00-compartilhado, navegacao-principal), renderizados na JVM.
- * O tamanho da janela vem dos qualificadores do Robolectric: a largura decide, não o tipo de aparelho.
+ * Shape, current destination and badge of the main navigation (00-compartilhado, navegacao-principal), rendered on the JVM.
+ * The window size comes from the Robolectric qualifiers: the width decides, not the device type.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
@@ -92,7 +92,7 @@ class MfpNavigationSuiteTest {
 
     @Test
     @Config(qualifiers = "pt-rBR-w420dp-h1000dp-port")
-    fun `RF-APP-NAV-002 C04 a largura decide - tablet em tela dividida com largura compact usa a barra`() {
+    fun `RF-APP-NAV-002 C04 the width decides - tablet in split screen with compact width uses the bar`() {
         show()
         assertForm(tabBar = true, rail = false)
     }
@@ -118,7 +118,7 @@ class MfpNavigationSuiteTest {
 
     @Test
     @Config(qualifiers = "pt-rBR-w390dp-h844dp-port")
-    fun `RF-APP-NAV-006 C01 selo com número e texto para o leitor de tela`() {
+    fun `RF-APP-NAV-006 C01 badge with number and text for the screen reader`() {
         show(badge = 1 to "1 convite falhou")
         compose.onNodeWithText("1").assertExists()
         compose.onNodeWithContentDescription("1 convite falhou").assertExists()

@@ -1,10 +1,10 @@
 appId: ${APP_ID}
 name: entrar (adaptadores simulados)
 ---
-# Abre o app limpo e entra com a sessão simulada da variante dev (sem conta real).
-# PERSONA: "admin" (padrão; Guilherme, administrador da família do seed) ou "nova" (conta sem termos aceitos e sem família).
-# A persona chega ao app como argumento de lançamento `mfp.persona` (lido só pela wiring dos adaptadores simulados).
-# Com a persona "nova", o app para nos Termos: o fluxo que chama decide se aceita.
+# Opens the app clean and signs in with the simulated session of the dev variant (no real account).
+# PERSONA: "admin" (default; Guilherme, admin of the seed family) or "nova" (account without accepted terms and without family).
+# The persona reaches the app as the `mfp.persona` launch argument (read only by the simulated adapters wiring).
+# With the "nova" persona, the app stops at the Terms: the calling flow decides whether to accept.
 - launchApp:
     appId: ${APP_ID}
     clearState: true

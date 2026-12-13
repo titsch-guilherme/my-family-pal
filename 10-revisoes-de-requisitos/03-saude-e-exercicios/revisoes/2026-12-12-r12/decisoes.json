@@ -1,0 +1,67 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-12-r12",
+  "gerado_em": "2026-12-12T18:12:23",
+  "exportado_em": "2026-12-12T23:41:44.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread: \"Aprovado\" (2026-12-12 23:41 UTC), em resposta à rodada r12 e às 4 recomendações de decisoes-do-responsavel.md, inclusive o ok para reabrir e propagar. Arquivo montado a partir de itens.json porque a aprovação veio por mensagem.",
+  "itens": {
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "b4bf21c88ffccbfe",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "TELA:saude-e-exercicios/AvaliacaoCorporal": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "265e760eda908747",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/AvaliacaoCorporal",
+      "titulo": "Avaliação corporal"
+    },
+    "TELA:saude-e-exercicios/ExecucaoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d6f1473123284210",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ExecucaoTreino",
+      "titulo": "Execução guiada do treino"
+    },
+    "TELA:saude-e-exercicios/Objetivos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2e5e69d468e389ca",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Objetivos",
+      "titulo": "Objetivos"
+    },
+    "TELA:saude-e-exercicios/Progresso": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6f0f86d0aa9e5b2d",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Progresso",
+      "titulo": "Progresso e medidas"
+    },
+    "TELA:saude-e-exercicios/ResumoTreino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2d363f831d9117a5",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/ResumoTreino",
+      "titulo": "Resumo do treino concluído"
+    },
+    "TELA:saude-e-exercicios/TreinosPlano": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "82701b1a7aad9c2d",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/TreinosPlano",
+      "titulo": "Treinos: plano e dias"
+    }
+  }
+}

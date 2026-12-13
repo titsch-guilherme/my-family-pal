@@ -1,7 +1,7 @@
 package com.myfamilypal.feature.assistant
 
 import com.myfamilypal.core.common.MfpResult
-import com.myfamilypal.feature.assistant.adapters.outbound.FakeAssistantGateway
+import com.myfamilypal.feature.assistant.fake.FakeAssistantGateway
 import com.myfamilypal.feature.assistant.application.ListAssistantMessages
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test

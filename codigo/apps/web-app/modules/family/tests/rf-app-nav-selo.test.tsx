@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// RF-APP-NAV-006 (00-compartilhado, navegação principal): o módulo Família publica o selo de convites que falharam,
-// que a navegação do shell mostra (o shell testa o desenho do selo em navegacao-principal.test.tsx).
+// RF-APP-NAV-006 (00-compartilhado, main navigation): the Family module publishes the badge of failed invites,
+// which the shell navigation shows (the shell tests drawing the badge in navegacao-principal.test.tsx).
 import { cleanup, screen, waitFor } from '@testing-library/react';
 import { getDestinationBadges, publishDestinationBadge } from '@mfp/web-navigation';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -21,7 +21,7 @@ describe('RF-APP-NAV-006 Selo de atenção num destino', () => {
     await waitFor(() => expect(getDestinationBadges().family).toEqual({ count: 1, label: '1 convite falhou' }));
   });
 
-  it('[RF-APP-NAV-006] C01 com mais de um convite que falhou, o texto vai para o plural', () => {
+  it('[RF-APP-NAV-006] C01 with more than one failed invite, the text goes plural', () => {
     const invites = [
       { inviteId: 'a', type: 'join', targetMemberId: 'm-a', invitedName: 'A', state: 'expired', expiresAt: '' },
       { inviteId: 'b', type: 'link', targetMemberId: 'm-b', invitedName: 'B', state: 'expired', expiresAt: '' },
@@ -30,14 +30,14 @@ describe('RF-APP-NAV-006 Selo de atenção num destino', () => {
     expect(failedInviteCount(invites, true)).toBe(2);
   });
 
-  it('[RF-APP-NAV-006] C02 convite em aberto e quem não é administrador não levam selo', async () => {
+  it('[RF-APP-NAV-006] C02 an open invite and a non-admin get no badge', async () => {
     expect(failedInviteCount([{ inviteId: 'a', type: 'join', targetMemberId: 'm-a', invitedName: 'A', state: 'expired', expiresAt: '' }], false)).toBe(0);
     await renderFamily('/family', { as: 'u-marina' });
     await screen.findByRole('list', { name: 'Membros da família' });
     expect(getDestinationBadges().family).toBeUndefined();
   });
 
-  it('[RF-APP-NAV-006] C03 o selo some quando o convite é resolvido', async () => {
+  it('[RF-APP-NAV-006] C03 the badge goes away when the invite is resolved', async () => {
     const state = createFakeState(() => NOW);
     for (const f of state.families.values()) f.invites = f.invites.filter((i) => i.inviteId !== 'i-ana');
     publishDestinationBadge('family', { count: 1, label: '1 convite falhou' });

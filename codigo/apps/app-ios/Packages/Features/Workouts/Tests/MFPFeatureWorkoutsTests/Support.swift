@@ -1,0 +1,69 @@
+import Foundation
+import MFPCommon
+@testable import MFPFeatureWorkouts
+@testable import MFPFeatureWorkoutsFakes
+
+// Mundo dos cenários do módulo 03 (treinos) no iOS: a família semente dos protótipos (Guilherme, Marina e o dependente
+// Theo) no serviço em memória, com "hoje" = terça, 8 de dezembro de 2026.
+
+/// Relógio que o teste adianta.
+final class TestClock: MFPClock, @unchecked Sendable {
+    private let lock = NSLock()
+    private var value: Date
+    init(_ now: Date = FakeWorkoutsGateway.now) { value = now }
+    var now: Date { lock.withLock { value } }
+    func advance(_ seconds: TimeInterval) { lock.withLock { value = value.addingTimeInterval(seconds) } }
+}
+
+/// Ids previsíveis e únicos.
+final class CountingIDs: IDGenerator, @unchecked Sendable {
+    private let lock = NSLock()
+    private var n = 0
+    func uuid() -> String { lock.withLock { n += 1; return "id-\(n)" } }
+    func randomHex(byteCount: Int) -> String { String(repeating: "ab", count: byteCount) }
+}
+
+struct World {
+    static let g = FakeWorkoutsGateway.guilherme, m = FakeWorkoutsGateway.marina, t = FakeWorkoutsGateway.theo
+    static let lia = "m-lia1"
+
+    let gateway: FakeWorkoutsGateway
+    let store: InMemorySessionStore
+    let alerts: RecordingRestAlerts
+    let clock: TestClock
+    let uc: WorkoutsUseCases
+
+    init(viewer: String = World.g, seed: FakeWorkoutsGateway.Seed = .prototype, withLia: Bool = false, decided: Bool = true) async {
+        gateway = FakeWorkoutsGateway(viewer: viewer, seed: seed)
+        if withLia {
+            await gateway.addMember(HealthMember(id: World.lia, name: "Lia", kind: .dependent, hasAccount: true, guardians: [World.g], avatarTone: 4))
+        }
+        store = InMemorySessionStore()
+        alerts = RecordingRestAlerts(decided: decided)
+        clock = TestClock()
+        uc = WorkoutsUseCases(gateway: gateway, store: store, alerts: alerts, clock: clock, ids: CountingIDs())
+    }
+
+    func viewer() async throws -> Viewer { try await gateway.viewer() }
+    func member(_ id: String) async throws -> HealthMember { try await gateway.members().first { $0.id == id }! }
+    func workout(_ id: String) async -> Workout { await gateway.workout(id)! }
+    func workout(named name: String, of member: String = World.g) async throws -> Workout {
+        try await gateway.workouts(memberId: member).first { $0.name == name }!
+    }
+
+    /// Inicia um treino do membro como o usuário atual.
+    func start(_ workoutId: String?, member: String = World.g, replacing: Bool = false) async throws -> WorkoutSession {
+        let w: Workout? = if let workoutId { await workout(workoutId) } else { nil }
+        let target = try await self.member(member)
+        return try await uc.start(workout: w, member: target, viewer: viewer(), freeName: "Treino livre", replacing: replacing)
+    }
+}
+
+/// Exercício do catálogo do serviço semente.
+func ex(_ id: String) -> Exercise { FakeWorkoutsGateway.exercises.first { $0.id == id }! }
+
+func at(_ month: Int, _ day: Int, _ hour: Int = 9, _ minute: Int = 0) -> Date { FakeWorkoutsGateway.at(month, day, hour, minute) }
+
+extension WorkoutSession {
+    func index(of exerciseId: String) -> Int { exercises.firstIndex { $0.exercise.id == exerciseId }! }
+}

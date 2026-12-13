@@ -26,20 +26,20 @@ async function renderApp(path: string, options: { anonymous?: boolean } = {}) {
   );
 }
 
-describe('composição do app', () => {
-  it('registra os três módulos com menu ordenado', () => {
+describe('app composition', () => {
+  it('registers the three modules with a sorted menu', () => {
     expect(ADMIN_MODULES.map((m) => m.module.id)).toEqual(['users-families', 'catalog', 'assistant-monitoring']);
     expect(adminNavEntries().map((e) => e.to)).toEqual(['/families', '/catalog', '/assistant-monitoring']);
   });
 
-  it('raiz redireciona para usuários e famílias, com navegação lateral', async () => {
+  it('root redirects to users and families, with side navigation', async () => {
     await renderApp('/');
     expect(await screen.findByRole('heading', { name: 'Usuários e famílias' })).toBeTruthy();
     const nav = screen.getByRole('navigation', { name: 'Navegação do backoffice' });
     expect(nav.textContent).toContain('Catálogo base');
   });
 
-  it('monta os módulos placeholder', async () => {
+  it('mounts the placeholder modules', async () => {
     await renderApp('/catalog');
     expect(await screen.findByText(/1200 alimentos/)).toBeTruthy();
     cleanup();
@@ -47,19 +47,19 @@ describe('composição do app', () => {
     expect(await screen.findByText(/320 ações/)).toBeTruthy();
   });
 
-  it('anônimo vai para o login', async () => {
+  it('an anonymous visitor goes to login', async () => {
     await renderApp('/catalog', { anonymous: true });
     expect(await screen.findByText('Backoffice My Family Pal')).toBeTruthy();
   });
 
-  it('rota desconhecida mostra página não encontrada', async () => {
+  it('an unknown route shows the not found page', async () => {
     await renderApp('/nada');
     expect(await screen.findByText('Página não encontrada')).toBeTruthy();
   });
 });
 
 describe('safeReturnTo', () => {
-  it('aceita só caminhos internos fora de /auth', () => {
+  it('accepts only internal paths outside /auth', () => {
     expect(safeReturnTo('/catalog')).toBe('/catalog');
     expect(safeReturnTo('//evil.com')).toBe('/');
     expect(safeReturnTo('/\\evil.com')).toBe('/');

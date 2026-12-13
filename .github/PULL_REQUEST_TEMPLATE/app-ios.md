@@ -17,7 +17,7 @@
 
 **Build e arquitetura (locais, no Mac — a CI só roda o que não depende de Mac)**
 - [ ] `scripts/verify.sh` verde (regras de dependência + `swift build`/`swift test` de todos os pacotes)
-- [ ] `scripts/generate-project.sh` + `xcodebuild` dos esquemas `MyFamilyPal-Dev` e `MyFamilyPal-Prod` para simulador
+- [ ] `scripts/generate-project.sh` + `xcodebuild` dos esquemas `MyFamilyPal-Mock`, `MyFamilyPal-Dev` e `MyFamilyPal-Prod` para simulador; `scripts/verify.sh` sem fake fora de `*Fakes` (ADR-0051)
 - [ ] `ci-app-ios` verde (regras e lint na CI Linux)
 - [ ] Domínio novo segue a receita de `09-modulos-e-camadas` §6 (manifest de feature só aponta para `../../Core`; `Domain`/`Application` sem SwiftUI, UIKit, SwiftData, URLSession)
 - [ ] Mudança de projeto feita no `project.yml` (o `.xcodeproj` é gerado e não versionado); versão nova registrada em `09-modulos-e-camadas` §7

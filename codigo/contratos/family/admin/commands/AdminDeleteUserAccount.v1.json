@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/family/admin/commands/AdminDeleteUserAccount.v1.json",
+  "title": "AdminDeleteUserAccount",
+  "description": "Espelho administrativo de `CMD-DeleteUserAccount`. Pedido do titular: exclui a conta com as regras do módulo 01 (`RN-IDF-AUTH-010`); os dados pessoais são apagados em todos os serviços.",
+  "x-contract": {
+    "id": "CMD-AdminDeleteUserAccount",
+    "service": "family",
+    "route": "POST /api/family/v1/commands/AdminDeleteUserAccount",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-ACAO-008",
+      "RF-BKO-API-006",
+      "RF-BKO-ACESSO-004"
+    ],
+    "status": "proposto",
+    "events": [
+      "EVT-MemberLeft",
+      "EVT-FamilyDeleted",
+      "EVT-UserAccountDeleted"
+    ],
+    "mirrorOf": "CMD-DeleteUserAccount"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin"
+    ],
+    "reason": "required",
+    "confirmation": "two-step",
+    "recentPasskey": true,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "delete_user_account",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "userId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "privacyRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "receivedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "dueAt": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "number",
+        "receivedAt"
+      ]
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "support",
+            "privacy",
+            "abuse",
+            "data-correction",
+            "other"
+          ],
+          "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+        }
+      },
+      "required": [
+        "category",
+        "text"
+      ]
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "true: não executa; devolve a prévia com `confirmationId` (RN-BKO-MCP-004)."
+    },
+    "confirmationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório para executar, em todos os canais (DEC-181)."
+    }
+  },
+  "required": [
+    "userId",
+    "privacyRequest",
+    "reason"
+  ],
+  "if": {
+    "properties": {
+      "dryRun": {
+        "const": true
+      }
+    },
+    "required": [
+      "dryRun"
+    ]
+  },
+  "then": {
+    "not": {
+      "required": [
+        "confirmationId"
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "confirmationId"
+    ]
+  }
+}

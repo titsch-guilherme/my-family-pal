@@ -4,8 +4,8 @@
     python3 -I 05-design/_ferramentas/navigation_map.py                    writes 05-design/fluxos/mapa-geral.html
     python3 -I 05-design/_ferramentas/navigation_map.py --previews DIR     also writes design system preview pages
 
-The graph below is transcribed from 05-design/fluxos/3-aprovado/*/*/README.md and RF-APP-NAV. When a flow changes,
-change it here and run again. Text shown to readers is Portuguese, like the rest of the design documentation.
+The graph below is transcribed from 05-design/fluxos/3-aprovado/*/*/README.md and RF-APP-NAV; the assistant has no flow yet
+and comes from 05-design/telas/assistente-ia.md. When a flow changes, change it here and run again. Text shown to readers is Portuguese, like the rest of the design documentation.
 """
 import html
 import sys
@@ -14,6 +14,7 @@ from pathlib import Path
 DESIGN = Path(__file__).resolve().parents[1]
 SCREENS = DESIGN / "telas/3-aprovado"
 IDF, ALI, SAU, LND, APP = "identidade-e-familia", "alimentacao", "saude-e-exercicios", "landing-page", "compartilhado"
+IA, BKO = "assistente-ia", "backoffice"
 
 NODE_W, NODE_H, COL_W, ROW_H, PAD = 176, 54, 306, 80, 16
 
@@ -42,7 +43,7 @@ DIAGRAMS = [
         S("home", 4, 0, "Início", "dependente: InicioDependente", f"{IDF}/InicioDependente"),
         S("food", 4, 2, "Alimentação", "abre em Cardápio", f"{ALI}/Cardapio"),
         S("health", 4, 3, "Saúde", "abre em Treinos", f"{SAU}/TreinosPlano"),
-        X("assistant", 4, 4, "Assistente", "sem protótipo ainda"),
+        S("assistant", 4, 4, "Assistente", "conversa", f"{IA}/Assistente"),
         S("family", 4, 5, "Família", "", f"{IDF}/Familia"),
     ], [
         ("open", "login", "sem sessão"), ("open", "nav", "sessão válida"), ("login", "create", "1º acesso"),
@@ -59,7 +60,7 @@ DIAGRAMS = [
         ("google", "intro", "falhou"), ("google", "terms", "1º acesso"), ("google", "home", "já tem família"),
         ("terms", "create", "aceitar"), ("terms", "intro", "não aceito"), ("create", "home", ""),
     ]),
-    ("Identidade", "02. Adicionar membro e convidar", "Só administradores (PQ-024).", [
+    ("Identidade", "02. Adicionar membro e convidar", "Convidar adulto: só administradores (PQ-024). Adicionar dependente: qualquer adulto da família (PQ-025).", [
         S("family", 0, 0, "Família", "lista de membros", f"{IDF}/Familia"),
         S("add", 1, 0, "Adicionar membro", "nome, é dependente?", f"{IDF}/Convite"),
         X("share", 2, 0, "Folha nativa", "compartilhar link"),
@@ -158,9 +159,9 @@ DIAGRAMS = [
         S("features", 1, 0, "Recursos", "/features/", f"{LND}/LandingRecursos"),
         S("privacy", 1, 1, "Privacidade e termos", "/privacy/ /terms/", f"{LND}/LandingPrivacidade"),
         S("delete", 1, 2, "Excluir conta", "/delete-account/", f"{LND}/LandingExcluirConta"),
-        S("notfound", 1, 3, "404", "endereço inexistente", f"{LND}/Landing404"),
+        S("notfound", 1, 4, "404", "endereço inexistente", f"{LND}/Landing404"),
         X("stores", 2, 0, "Lojas", "depois do lançamento"),
-        S("login", 2, 2, "Introdução do web-app", "/app", f"{IDF}/Login"),
+        S("login", 1, 3, "Introdução do web-app", "/app", f"{IDF}/Login"),
     ], [
         ("home", "features", "saiba mais"), ("home", "privacy", "política"), ("home", "delete", "excluir"),
         ("features", "stores", "selo"), ("delete", "login", "abrir"), ("notfound", "home", "início"), ("home", "login", "Entrar"),
@@ -184,6 +185,53 @@ DIAGRAMS = [
     ], [
         ("form", "mail", "enviar"), ("mail", "confirmed", "confirmar"), ("mail", "expired", "vencido"),
         ("mail", "left", "sair"), ("expired", "mail", "de novo"),
+    ]),
+    ("Assistente", "Conversa, histórico e ações", "Ainda sem fluxo documentado: transcrito das telas (05-design/telas/assistente-ia.md).", [
+        S("chat", 0, 0.5, "Assistente", "conversa e cartões", f"{IA}/Assistente"),
+        S("history", 1, 0, "Conversas", "abrir, apagar", f"{IA}/HistoricoConversas"),
+        S("actions", 2, 0, "Ações do assistente", "últimos 90 dias", f"{IA}/AcoesDoAssistente"),
+        X("app", 1, 1.5, "Telas do app", "“Abrir”, leitor, convite"),
+    ], [
+        ("chat", "history", "histórico"), ("history", "actions", "ações"), ("history", "chat", "abrir"), ("chat", "app", "cartão"),
+    ]),
+    ("Backoffice", "Visão geral", "Painel web de operação, separado do app da família. A navegação lateral mostra os destinos que o papel permite.", [
+        S("signin", 0, 3, "Entrar", "passkey", f"{BKO}/Entrar"),
+        S("search", 1, 0, "Busca", "usuários e famílias", f"{BKO}/Busca"),
+        S("catalog", 1, 1, "Catálogo", "base de alimentos", f"{BKO}/Catalogo"),
+        S("batches", 1, 2, "Lotes", "envio em massa", f"{BKO}/Lotes"),
+        S("usage", 1, 3, "Uso do assistente", "custo e limites", f"{BKO}/UsoDoAssistente"),
+        S("trail", 1, 4, "Trilha", "auditoria", f"{BKO}/Trilha"),
+        S("operators", 1, 5, "Operadores", "equipe e clientes", f"{BKO}/Operadores"),
+    ], [("signin", k, "") for k in ("search", "catalog", "batches", "usage", "trail", "operators")]),
+    ("Backoffice", "01. Atender um pedido de suporte", "Cada busca e cada ação entram na trilha.", [
+        S("search", 0, 0, "Busca", "", f"{BKO}/Busca"),
+        S("family", 1, 0, "Ficha da família", "membros, linha do tempo", f"{BKO}/FichaFamilia"),
+        S("reveal", 2, 0, "Revelar dados", "motivo, por 30 min", f"{BKO}/FichaFamilia"),
+        S("actions", 2, 1, "Ações na família", "promover, remover, bloquear", f"{BKO}/FichaFamilia"),
+        S("user", 2, 2, "Ficha do usuário", "bloquear, excluir", f"{BKO}/FichaUsuario"),
+        S("trail", 3, 1, "Trilha", "o que foi feito no caso", f"{BKO}/Trilha"),
+    ], [
+        ("search", "family", "abrir"), ("family", "reveal", "membro"), ("family", "actions", ""), ("family", "user", "conta"),
+        ("actions", "trail", ""), ("user", "trail", ""),
+    ]),
+    ("Backoffice", "02. Corrigir o catálogo em lote", "", [
+        S("catalog", 0, 0, "Catálogo", "buscar, corrigir", f"{BKO}/Catalogo"),
+        S("send", 1, 0, "Enviar lote", "CSV ou JSON Lines", f"{BKO}/Lotes"),
+        S("preview", 2, 0, "Prévia", "antes e depois", f"{BKO}/Lotes"),
+        S("applied", 3, 0, "Aplicado", "desfazer em até 30 dias", f"{BKO}/Lotes"),
+        S("expired", 2, 1, "Prévia vencida", "mais de 24 horas", f"{BKO}/Lotes"),
+    ], [
+        ("catalog", "send", "enviar"), ("send", "preview", "validar"), ("preview", "applied", "aplicar"),
+        ("preview", "expired", "vence"), ("applied", "preview", "desfazer"),
+    ]),
+    ("Backoffice", "03. Calibrar o uso do assistente", "", [
+        S("panel", 0, 0.5, "Uso do assistente", "custo do mês", f"{BKO}/UsoDoAssistente"),
+        S("config", 1, 0, "Teto e limites", "", f"{BKO}/UsoDoAssistente"),
+        S("impact", 2, 0, "Impacto", "salvar com passkey", f"{BKO}/UsoDoAssistente"),
+        S("families", 1, 1, "Por família", "exceções ativas", f"{BKO}/UsoDoAssistente"),
+        S("family", 2, 1, "Ficha da família", "exceção de teto", f"{BKO}/FichaFamilia"),
+    ], [
+        ("panel", "config", ""), ("config", "impact", "baixou"), ("panel", "families", ""), ("families", "family", "abrir"),
     ]),
 ]
 
@@ -266,7 +314,7 @@ def sections(group, linked):
     for g, title, note, nodes, edges in DIAGRAMS:
         if group and g != group:
             continue
-        heading = title if group else f"{g} · {title}" if g != "Geral" else title
+        heading = title if group or g == "Geral" else f"{g} · {title}"
         out.append(f"<h2>{esc(heading)}</h2>" + (f"<p>{esc(note)}</p>" if note else "") + f'<div class="wrap">{draw(nodes, edges, linked)}</div>')
     return "\n".join(out)
 
@@ -283,7 +331,8 @@ def main():
     if "--previews" in sys.argv:
         out = Path(sys.argv[sys.argv.index("--previews") + 1])
         for folder, group in (("FlowOverview", "Geral"), ("FlowIdentity", "Identidade"), ("FlowFood", "Alimentação"),
-                              ("FlowHealth", "Saúde"), ("FlowLanding", "Landing")):
+                              ("FlowHealth", "Saúde"), ("FlowAssistant", "Assistente"), ("FlowLanding", "Landing"),
+                              ("FlowBackoffice", "Backoffice")):
             target = out / folder
             target.mkdir(parents=True, exist_ok=True)
             (target / "preview.html").write_text(

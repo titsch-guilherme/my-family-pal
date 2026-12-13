@@ -103,7 +103,7 @@ Para não travar essa evolução, desde já: serviços validam escopo por rota (
 - Nenhuma ferramenta genérica (HTTP, SQL, shell). Cada ferramenta = um command ou query do catálogo.
 - `familyId` e identidade do usuário nunca vêm do modelo.
 - Toda ferramenta nova declara `x-assistant.confirmation` (`none`/`simple`/`reinforced`/`conditional`) no schema; revisão de segurança aprova a lista (ver `01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites`).
-- Testes de avaliação do assistente (`06-qualidade`) incluem casos de prompt injection direta e indireta e tentativas de acesso entre famílias.
+- As barreiras contra prompt injection direta e indireta e contra acesso entre famílias são do serviço e têm teste determinístico do `api-agente`. O que o modelo tenta fazer é observado em uso pelos sinais `SIN-IA-01`, `SIN-IA-02` e `SIN-IA-04` (`06-qualidade/avaliacao-do-assistente`, ADR-0053); os casos de ataque escritos ficam guardados para a esteira automatizada (`BKL-036`).
 
 ## Perguntas em aberto
 

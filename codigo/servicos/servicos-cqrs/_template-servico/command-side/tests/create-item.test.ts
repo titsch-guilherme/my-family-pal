@@ -41,8 +41,8 @@ const setup = () => {
   return { items, handler, command };
 };
 
-describe('CreateItem (caso de uso com adaptadores em memória)', () => {
-  it('persiste o estado e grava o evento no outbox em envelope CloudEvent', async () => {
+describe('CreateItem (use case with in-memory adapters)', () => {
+  it('persists the state and writes the event to the outbox in a CloudEvent envelope', async () => {
     const { items, handler, command } = setup();
     const out = await handler(command(FAMILY));
     expect(out).toEqual({ aggregateId: 'ID1', result: { version: 1, eventIds: ['ID2'] } });
@@ -67,7 +67,7 @@ describe('CreateItem (caso de uso com adaptadores em memória)', () => {
     ]);
   });
 
-  it('nega quando o ator não pertence à família e não grava nada', async () => {
+  it('denies when the actor does not belong to the family and writes nothing', async () => {
     const { items, handler, command } = setup();
     await expect(handler(command(OTHER_FAMILY))).rejects.toBeInstanceOf(ForbiddenError);
     expect(items.items.size).toBe(0);

@@ -52,7 +52,7 @@
         "$ANDROID_HOME",
         "local.properties"
       ],
-      "comando": "./gradlew --console=plain testDevDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test -Proborazzi.test.record=true",
+      "comando": "./gradlew --console=plain testMockDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test -Proborazzi.test.record=true",
       "resultados": "**/build/test-results/**/TEST-*.xml",
       "capturas": {
         "pasta": "feature",
@@ -101,7 +101,7 @@
       "nome": "maestro",
       "pasta": "codigo/e2e-mobile",
       "requer": "maestro",
-      "comando": "adb=${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb; $adb ${MFP_ANDROID_DEVICE:+-s $MFP_ANDROID_DEVICE} shell pm set-app-links-user-selection --user 0 --package com.myfamilypal.app.dev true dev.my-family-pal.com || true; MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_ANDROID_DEVICE:+--device $MFP_ANDROID_DEVICE} --platform android test flows/identidade-e-familia --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=and --include-tags=and --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+      "comando": "adb=${ANDROID_HOME:-$HOME/Library/Android/sdk}/platform-tools/adb; $adb ${MFP_ANDROID_DEVICE:+-s $MFP_ANDROID_DEVICE} shell pm set-app-links-user-selection --user 0 --package com.myfamilypal.app.mock true dev.my-family-pal.com || true; MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_ANDROID_DEVICE:+--device $MFP_ANDROID_DEVICE} --platform android test flows/identidade-e-familia --config config.yaml -e APP_ID=com.myfamilypal.app.mock -e PLAT=and --include-tags=and --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
       "capturas": {
         "pasta": "{saida_dir}",
         "plataforma": "and",
@@ -113,7 +113,7 @@
       "nome": "maestro",
       "pasta": "codigo/e2e-mobile",
       "requer": "maestro",
-      "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_IOS_DEVICE:+--device $MFP_IOS_DEVICE} --platform ios test flows/identidade-e-familia --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=ios --include-tags=ios --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+      "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_IOS_DEVICE:+--device $MFP_IOS_DEVICE} --platform ios test flows/identidade-e-familia --config config.yaml -e APP_ID=com.myfamilypal.app.mock -e PLAT=ios --include-tags=ios --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
       "capturas": {
         "pasta": "{saida_dir}",
         "plataforma": "ios",
@@ -140,7 +140,8 @@
           "w": 0.841,
           "h": 0.199
         }
-      ]
+      ],
+      "regra": "diálogo nativo do Android (fileira de botões quebra por menos de 1 dp com a métrica de fonte do Robolectric)"
     },
     {
       "arquivo": "and-remover-membro-compact-escuro-nativo.png",
@@ -160,7 +161,8 @@
           "w": 0.841,
           "h": 0.114
         }
-      ]
+      ],
+      "regra": "diálogo nativo do Android (fileira de botões quebra por menos de 1 dp com a métrica de fonte do Robolectric)"
     },
     {
       "arquivo": "and-pendente-valido-medium-nativo.png",
@@ -171,7 +173,8 @@
       "tema": "claro",
       "prototipo_hash": "3cb4674d6ec93e78",
       "aderencia": 0.9416,
-      "regioes": []
+      "regioes": [],
+      "regra": "métrica de fonte do Robolectric: arredondamento das linhas de texto, sem causa de layout"
     },
     {
       "arquivo": "and-pendente-valido-medium-escuro-nativo.png",
@@ -182,7 +185,8 @@
       "tema": "escuro",
       "prototipo_hash": "3cb4674d6ec93e78",
       "aderencia": 0.9445,
-      "regioes": []
+      "regioes": [],
+      "regra": "métrica de fonte do Robolectric: arredondamento das linhas de texto, sem causa de layout"
     },
     {
       "arquivo": "and-aceitar-convite-medium-nativo.png",
@@ -193,18 +197,8 @@
       "tema": "claro",
       "prototipo_hash": "ab0d3b02fffb10a6",
       "aderencia": 0.9448,
-      "regioes": []
-    },
-    {
-      "arquivo": "and-adicionar-dependente-compact.png",
-      "decisao": "DEC-018",
-      "tela": "Convite",
-      "estado": "dependente",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "89fbb0446c7f5605",
-      "aderencia": 0.9488,
-      "regioes": []
+      "regioes": [],
+      "regra": "métrica de fonte do Robolectric: arredondamento das linhas de texto, sem causa de layout"
     },
     {
       "arquivo": "and-familia-renomear-compact.png",
@@ -215,6 +209,31 @@
       "tema": "claro",
       "prototipo_hash": "b2d34bd4ffc49ff4",
       "aderencia": 0.9486,
+      "regioes": [],
+      "regra": "Maestro no emulador: recorte e anti-aliasing"
+    },
+    {
+      "arquivo": "and-adicionar-dependente-compact.png",
+      "tamanho": "compact",
+      "aderencia": 0.9324,
+      "regra": "Maestro no emulador: recorte, barras do sistema e anti-aliasing do texto, sem causa de layout (layout 99,9%)",
+      "tela": "Convite",
+      "estado": "dependente",
+      "tema": "claro",
+      "decisao": "DEC-170",
+      "prototipo_hash": "e34cebc125e4a1d6",
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-adicionar-dependente-medium-nativo.png",
+      "tamanho": "medium",
+      "aderencia": 0.9468,
+      "regra": "métrica da fonte DM Sans no iOS: texto meio ponto mais alto ou mais baixo que no protótipo, sem causa de layout (layout 100%)",
+      "tela": "Convite",
+      "estado": "dependente",
+      "tema": "claro",
+      "decisao": "DEC-170",
+      "prototipo_hash": "e34cebc125e4a1d6",
       "regioes": []
     }
   ],

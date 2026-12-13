@@ -23,7 +23,7 @@ import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.feature.assistant.R
 import com.myfamilypal.feature.assistant.domain.AssistantMessage
 
-/** Tela placeholder do módulo `assistant`: mostra o estado do ViewModel (UDF). */
+/** Placeholder screen of the `assistant` module: shows the ViewModel state (UDF). */
 @Composable
 fun AssistantRoute(viewModel: AssistantViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()

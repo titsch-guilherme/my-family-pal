@@ -1,6 +1,6 @@
 import type { DayHighlight } from './day-highlight.ts';
 
-/** Porta de saída do módulo home. O adaptador HTTP entra quando o contrato existir em codigo/contratos. */
+/** Outbound port of the home module. The HTTP adapter comes when the contract exists in codigo/contratos. */
 export interface DayHighlightRepository {
   list(options?: { readonly signal?: AbortSignal }): Promise<readonly DayHighlight[]>;
 }

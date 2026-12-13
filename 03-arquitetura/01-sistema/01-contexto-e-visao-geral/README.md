@@ -86,6 +86,7 @@ flowchart LR
 | `landing-page` | React 19 + Vite com pré-renderização, S3 + CloudFront (ADR-0021) | `my-family-pal.com` | Página comercial (SEO); fallback dos links de convite | [`03-arquitetura/02-por-componente/landing-page`](../../02-por-componente/landing-page/README.md) |
 | `web-app` | React 19 (SPA) em microfrontends: shell + remotes por domínio com webpack 5 + Module Federation 2, S3 + CloudFront (ADR-0032) | `my-family-pal.com/app` | Funcionalidades equivalentes aos apps; aceite de convite pela web | [`03-arquitetura/02-por-componente/web-app`](../../02-por-componente/web-app/README.md) |
 | `web-admin-app` | React 19 + Vite (SPA), S3 + CloudFront (ADR-0021) | `admin.my-family-pal.com` | Backoffice | [`03-arquitetura/02-por-componente/web-admin-app`](../../02-por-componente/web-admin-app/README.md) |
+| `mcp-backoffice` (proposto) | Node 26 + Fastify em Lambda, MCP Streamable HTTP (ADR-0062) | `admin.my-family-pal.com/mcp` | Servidor MCP do backoffice: todas as operações da API de gestão para clientes de IA dos operadores | [`03-arquitetura/02-por-componente/mcp-backoffice`](../../02-por-componente/mcp-backoffice/README.md) |
 | `app-android` | Kotlin 2.5 + Jetpack Compose, multi-módulo (`core` + `feature`), minSdk 30 (ADR-0022, ADR-0031) | Google Play | App nativo (telefone, foldable, tablet) | [`03-arquitetura/02-por-componente/app-android`](../../02-por-componente/app-android/README.md) |
 | `app-ios` | Swift 6.4.3 + SwiftUI, pacotes SwiftPM `core` + `feature`, iOS 26+ (ADR-0022, ADR-0031) | App Store | App nativo (iPhone, iPad) | [`03-arquitetura/02-por-componente/app-ios`](../../02-por-componente/app-ios/README.md) |
 | Edge | CloudFront + AWS WAF + ACM | apex e `admin.` | TLS, cache, roteamento por path, proteção | `03-arquitetura/01-sistema/07-infraestrutura` |
@@ -152,6 +153,7 @@ flowchart TB
   end
 
   agente[api-agente<br/>/agent]
+  mcpbko[mcp-backoffice<br/>admin./mcp - proposto]
   bedrock[Amazon Bedrock<br/>+ Guardrails]
   eb[[EventBridge<br/>barramento do ambiente]]
   sqs[[SQS por consumidor + DLQ]]
@@ -171,6 +173,8 @@ flowchart TB
   cfadm --> s3a
   apigwadm[API Gateway HTTP API<br/>administrativa]
   cfadm -->|/api| apigwadm
+  cfadm -->|/mcp| mcpbko
+  mcpbko -->|token do operador| apigwadm
   apigwadm --> idf & ali & sau
   apigw --> idf & ali & sau
   agente -->|token do usuário| apigw

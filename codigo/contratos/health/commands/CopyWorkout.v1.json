@@ -13,6 +13,7 @@
       "EVT-WorkoutCreated",
       "EVT-WorkoutPlanSet"
     ],
+    "aggregateId": "planId da cópia (scope plan) ou workoutId da cópia (scope workout)",
     "requirements": [
       "RF-SAU-TREINO-016"
     ]

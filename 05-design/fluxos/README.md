@@ -27,7 +27,7 @@ O `README.md` de cada fluxo lista, no front matter, as telas de que depende (`te
 
 ## Mapa de navegação
 
-[`mapa-geral.html`](mapa-geral.html) mostra a navegação entre as telas de todos os fluxos aprovados, com cada tela ligada ao seu protótipo. É gerado por [`../_ferramentas/navigation_map.py`](../_ferramentas/navigation_map.py): ao mudar um fluxo, atualize o grafo no script e rode `python3 -I 05-design/_ferramentas/navigation_map.py`.
+[`mapa-geral.html`](mapa-geral.html) mostra a navegação entre as telas de todos os fluxos aprovados (e das telas do Assistente, que ainda não tem fluxo), com cada tela ligada ao seu protótipo. É gerado por [`../_ferramentas/navigation_map.py`](../_ferramentas/navigation_map.py): ao mudar um fluxo, atualize o grafo no script e rode `python3 -I 05-design/_ferramentas/navigation_map.py`.
 
 ## Fluxos
 
@@ -45,7 +45,11 @@ O `README.md` de cada fluxo lista, no front matter, as telas de que depende (`te
 | [01. Registrar o que comeu](3-aprovado/alimentacao/01-registrar-no-diario/README.md) | Alimentação |
 | [02. Planejar a semana da família](3-aprovado/alimentacao/02-planejar-a-semana/README.md) | Alimentação |
 | [03. Metas, restrições e catálogo](3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md) | Alimentação |
-| Objetivos e progresso, assistente (sem fluxo ainda; só o esboço do [protótipo inicial](../_arquivo/0-prototipo-inicial/README.md)) | Saúde, Assistente |
+| [01. Atender um pedido de suporte](3-aprovado/backoffice/01-atender-suporte/README.md) | Backoffice |
+| [02. Corrigir o catálogo em lote](3-aprovado/backoffice/02-lote-do-catalogo/README.md) | Backoffice |
+| [03. Calibrar o uso do assistente](3-aprovado/backoffice/03-calibrar-assistente/README.md) | Backoffice |
+| Objetivos e progresso (sem fluxo ainda; só o esboço do [protótipo inicial](../_arquivo/0-prototipo-inicial/README.md)) | Saúde |
+| Assistente (sem fluxo ainda; telas em [`../telas/assistente-ia.md`](../telas/assistente-ia.md)) | Assistente |
 
 A etapa de cada fluxo é a pasta onde ele está (aparece no próprio link). Para a lista sempre atual, rode `python3 -I 05-design/_ferramentas/design_status.py listar`.
 

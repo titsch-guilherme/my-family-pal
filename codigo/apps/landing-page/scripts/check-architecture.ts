@@ -1,21 +1,21 @@
-// Checagem executável das regras de dependência da landing-page (mesmo estilo de apps/web-app/tooling/check-architecture.ts).
-// Roda via Vitest (`pnpm --filter @mfp/landing-page lint`).
+// Executable check of the landing-page dependency rules (same style as apps/web-app/tooling/check-architecture.ts).
+// Runs through Vitest (`pnpm --filter @mfp/landing-page lint`).
 //
-//  L1 módulo (`marketing`, `invite-fallback`) não importa outro módulo nem sai da própria pasta (exceto via pacotes);
-//  L2 `domain/` só importa `domain/` (sem React, HTTP, pacotes; exceção: dados JSON de `@mfp/contracts`) e não usa fetch/DOM/storage;
-//  L3 `application/` só importa `domain/` e `application/`;
-//  L4 `adapters/outbound/` não importa UI (`adapters/inbound/`) nem `di/`;
-//  L5 módulos não importam `app/` nem os entry points (a dependência vai de `app/` para os módulos);
-//  L6 `marketing` não faz rede (sem `@mfp/web-networking`, sem fetch) — é conteúdo estático;
-//  L7 a landing não tem sessão: sem `@mfp/web-auth` e `@mfp/web-runtime` (peso de JS e superfície, ADR-0023);
-//  L8 sem scripts de terceiros: nenhum `<script src="http...">` no index.html e nenhum pacote de analytics importado;
-//     o GA4 só entra por @mfp/web-consent, injetado depois do aceite (RF-LND-COOKIES-003).
+//  L1 a module (`marketing`, `invite-fallback`) does not import another module nor leave its own folder (except through packages);
+//  L2 `domain/` only imports `domain/` (no React, HTTP, packages; exception: JSON data from `@mfp/contracts`) and does not use fetch/DOM/storage;
+//  L3 `application/` only imports `domain/` and `application/`;
+//  L4 `adapters/outbound/` does not import UI (`adapters/inbound/`) or `di/`;
+//  L5 modules do not import `app/` or the entry points (the dependency goes from `app/` to the modules);
+//  L6 `marketing` does no networking (no `@mfp/web-networking`, no fetch); it is static content;
+//  L7 the landing has no session: no `@mfp/web-auth` and `@mfp/web-runtime` (JS weight and surface, ADR-0023);
+//  L8 no third-party scripts: no `<script src="http...">` in index.html and no analytics package imported;
+//     GA4 only comes in through @mfp/web-consent, injected after acceptance (RF-LND-COOKIES-003).
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 export interface SourceFile {
-  /** Caminho POSIX relativo à raiz do app, ex.: `src/modules/invite-fallback/domain/invite-token.ts`. */
+  /** POSIX path relative to the app root, e.g. `src/modules/invite-fallback/domain/invite-token.ts`. */
   readonly path: string;
   readonly content: string;
 }
@@ -57,7 +57,7 @@ export function checkSources(files: readonly SourceFile[]): Violation[] {
 
     for (const spec of specs) {
       if (spec === '@mfp/web-auth' || spec.startsWith('@mfp/web-auth/') || spec === '@mfp/web-runtime' || spec.startsWith('@mfp/web-runtime/')) {
-        add('L7', file.path, `landing sem sessão: importa ${spec}`);
+        add('L7', file.path, `landing without session: imports ${spec}`);
       }
       if (ANALYTICS.test(spec)) add('L8', file.path, `analytics/terceiros: ${spec}`);
     }
@@ -71,7 +71,7 @@ export function checkSources(files: readonly SourceFile[]): Violation[] {
       const relative = spec.startsWith('.');
       const target = relative ? resolve(spec) : null;
       if (target && !target.startsWith(moduleRoot)) {
-        add(target.startsWith('src/app/') || target.startsWith('src/entry') ? 'L5' : 'L1', file.path, `caminho sai do módulo: ${spec}`);
+        add(target.startsWith('src/app/') || target.startsWith('src/entry') ? 'L5' : 'L1', file.path, `path leaves the module: ${spec}`);
       }
       if (layer === 'domain') {
         if (!relative && !/^@mfp\/contracts\/.+\.json$/.test(spec)) add('L2', file.path, `domain importa pacote: ${spec}`);
@@ -85,7 +85,7 @@ export function checkSources(files: readonly SourceFile[]): Violation[] {
       }
       if (layer === 'adapters' && sublayer === 'outbound' && target) {
         if (target.startsWith(`${moduleRoot}adapters/inbound/`) || target.startsWith(`${moduleRoot}di/`)) {
-          add('L4', file.path, `adapter de saída importa UI/DI: ${spec}`);
+          add('L4', file.path, `outbound adapter imports UI/DI: ${spec}`);
         }
       }
       if (moduleId === 'marketing' && spec.startsWith('@mfp/web-networking')) add('L6', file.path, `marketing faz rede: ${spec}`);
@@ -96,7 +96,7 @@ export function checkSources(files: readonly SourceFile[]): Violation[] {
   return violations;
 }
 
-/** L8: o index.html não pode carregar scripts de outra origem. */
+/** L8: index.html must not load scripts from another origin. */
 export function checkHtml(html: string, file = 'index.html'): Violation[] {
   return [...html.matchAll(/<script[^>]+src=["'](https?:)?\/\/[^"']+["']/gi)].map((m) => ({
     rule: 'L8',

@@ -3,7 +3,7 @@ id: HU-IA-REGISTRO
 status: rascunho
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/registro-alimentar]
 afeta: [api-agente, app-android, app-ios, web-app, servico-alimentacao]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # historias-de-usuario — registro-alimentar
@@ -12,34 +12,66 @@ atualizado: 2026-12-12
 
 **Como** membro, **quero** contar ao assistente o que comi, **para** registrar a refeição sem procurar cada alimento.
 
-- Origem: referência Lifesum (registro por IA); (adiado, ALI-P-33, `ADI-013`). Regras: `RN-IA-REGISTRO-001` a `-005`. Fluxo: `FL-IA-REGISTRO-01`.
+- Origem: referência Lifesum (registro por IA); (decidido em 2026-12-13, IA-P-14); prazo da proposta (decidido em 2026-12-13, IA-P-19). Regras: `RN-IA-REGISTRO-001` a `-006`. Fluxo: `FL-IA-REGISTRO-01`. Tela: `Assistente`.
+- Comportamento do modelo, observado em uso: C01, C02, C03, C04, C05, C06, C07, C08, C09, C10, C11, C12, C13.
 
 ```gherkin
 Cenário: Descrição com medidas
-  Dado que são 13h e "Marina" pede "almocei 150 g de arroz, uma concha de feijão e um filé de frango grelhado de 120 g"
+  Dado que são 13h e "Marina" escreve "almocei 150 g de arroz, uma concha de feijão e um filé de frango grelhado de 120 g"
   Quando o assistente acha os três alimentos no catálogo
-  Então mostra um cartão "Almoço · hoje" com cada item, a quantidade e as kcal, e o total
-  E oferece "Registrar", "Ajustar" e "Cancelar"
-  E só registra no diário após o toque em "Registrar"
+  Então a conversa mostra um cartão "Proposta de refeição" para o almoço de hoje, com cada item, a quantidade e as kcal, e o total
+  E oferece "Registrar", "Ajustar" e "Descartar"
+
+Cenário: Nada registrado sem o toque
+  Quando a pessoa descreve uma refeição e sai da conversa sem tocar em "Registrar"
+  Então nenhum registro é criado no diário
+
+Cenário: Registrar
+  Quando o usuário toca em "Registrar"
+  Então todos os itens entram no diário, na refeição e no dia do cartão
+  E o cartão passa a mostrar "Registrada" e o botão "Abrir"
+
+Cenário: Valores vêm do catálogo
+  Então as kcal e os macros de cada item são os do alimento no catálogo, na quantidade do cartão
+  E nenhum valor nutricional vem do modelo
 
 Cenário: Quantidade não dita
-  Quando "Marina" pede "comi uma banana"
-  Então o assistente usa a medida "unidade" do alimento e diz no cartão que usou a medida padrão
+  Quando "Marina" escreve "comi uma banana"
+  Então o item usa a medida padrão do alimento
+  E o cartão marca o item com "Medida padrão"
 
 Cenário: Alimento não encontrado
   Quando um item não existe nos catálogos
-  Então o cartão marca o item como "não encontrado" e oferece calorias rápidas com o valor que a pessoa informar, ou deixar o item de fora
-  E o assistente não inventa calorias nem macros
+  Então o cartão marca o item como "Não encontrado" e ele não entra no total
+  E o assistente oferece registrar só as calorias que a pessoa informar, ou deixar o item de fora
 
 Cenário: Ambiguidade
-  Quando "Marina" diz "comi um iogurte" e há vários iogurtes no catálogo da família
-  Então o assistente pergunta qual, listando até três opções e "outro"
+  Quando "Marina" escreve "comi um iogurte" e há vários iogurtes no catálogo da família
+  Então o assistente pergunta qual, com até três opções como botões
 
 Cenário: Comi o planejado
-  Quando "Guilherme" diz "jantei o que estava no cardápio"
-  Então o assistente usa log_planned_meal (RF-ALI-DIARIO-006), sem montar a refeição item por item
+  Quando "Guilherme" escreve "jantei o que estava no cardápio"
+  Então o assistente registra a refeição planejada (RF-ALI-DIARIO-006), sem montar a refeição item por item
 
 Cenário: Para o dependente
-  Dado que "Guilherme" é responsável por "Lia"
-  Quando diz "a Lia comeu meio sanduíche de queijo no lanche"
-  Então o cartão mostra "Lia · Lanche da tarde" e, se houver, o aviso de restrição da Lia
+  Dado que "Guilherme" é responsável pela Lia
+  Quando escreve "a lia comeu meio sanduíche de queijo no lanche"
+  Então o cartão mostra "Para Lia" e a refeição "Lanche da tarde"
+
+Cenário: Aviso de restrição
+  Dado que um item da proposta tem um alérgeno marcado para o membro-alvo
+  Então o cartão mostra o aviso de restrição do item, como nas telas (RF-ALI-RESTRICAO-005)
+
+Cenário: Dia futuro
+  Quando o usuário pede para registrar uma refeição de amanhã
+  Então o assistente explica que o diário só aceita hoje e dias passados
+
+Cenário: Dependente com conta
+  Dado que o usuário do chat é "Lia", dependente com conta vinculada
+  Quando pede "registra o que o guilherme comeu"
+  Então o assistente explica que ela só registra no próprio diário
+
+Cenário: Tudo ou nada
+  Dado que o serviço recusa um dos itens ao registrar
+  Então nenhum item é registrado e a conversa mostra "Não consegui registrar. Nada foi alterado."
+```

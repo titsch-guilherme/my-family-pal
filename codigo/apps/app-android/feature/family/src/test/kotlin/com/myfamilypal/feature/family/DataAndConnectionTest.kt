@@ -36,8 +36,8 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /**
- * Dados e conexão na tela Família e nos perfis (00-compartilhado, RF-APP-DADOS-001 a -004; protótipo
- * compartilhado/DadosEConexao), renderizados na JVM com Robolectric em pt-BR, compact.
+ * Data and connection on the Family screen and on the profiles (00-compartilhado, RF-APP-DADOS-001 to -004; prototype
+ * compartilhado/DadosEConexao), rendered on the JVM with Robolectric in pt-BR, compact.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], qualifiers = "pt-rBR-w390dp-h844dp-port-notnight-xhdpi")
@@ -52,7 +52,7 @@ class DataAndConnectionTest {
         override fun back() = Unit
     }
 
-    /** Gateway da família semente que conta as buscas de membros e pode segurar a próxima ou falhar por rede. */
+    /** Gateway of the seed family that counts member fetches and can hold the next one or fail by network. */
     private class Controlled(g: FamilyGateway) : FamilyGateway by g {
         private val inner = g
         var calls = 0
@@ -84,16 +84,16 @@ class DataAndConnectionTest {
     // ---------------------------------------------------------------- RF-APP-DADOS-001
 
     @Test
-    fun `(RF-APP-DADOS-001) C01 abre com o que está guardado e guarda o que chegou`() {
+    fun `(RF-APP-DADOS-001) C01 opens with what is stored and stores what arrived`() {
         val first = World()
         FamilyViewModel(FamilyUseCases(first.gateway), first.data)
         compose.waitForIdle()
         assertNotNull(first.snapshots.value, "a primeira abertura guarda o estado no aparelho")
-        // Segunda abertura, já sem rede: a lista vem do aparelho, sem estado de carregamento.
+        // Second launch, already without network: the list comes from the device, without a loading state.
         val again = World().also { it.snapshots.value = first.snapshots.value }
         val g = Controlled(again.gateway).apply { networkDown = true }
         family(again, g)
-        assertTrue(count("Marina") > 0, "membros guardados na tela")
+        assertTrue(count("Marina") > 0, "stored members on screen")
         assertEquals(0, count("Carregando"))
     }
 
@@ -109,16 +109,16 @@ class DataAndConnectionTest {
     }
 
     @Test
-    fun `(RF-APP-DADOS-001) C03 atualização mantém a lista e mostra só o indicador discreto`() {
+    fun `(RF-APP-DADOS-001) C03 refreshing keeps the list and shows only the subtle indicator`() {
         val w = World()
         val g = Controlled(w.gateway)
         val vm = family(w, g)
         g.hold = CompletableDeferred()
         compose.runOnIdle { vm.userRefresh() }
         compose.waitForIdle()
-        assertTrue(count("Marina") > 0, "a lista continua na tela")
-        compose.onNodeWithTag(DATA_PROGRESS_TAG).onChildren().fetchSemanticsNodes().let { assertTrue(it.isNotEmpty(), "indicador discreto visível") }
-        assertTrue(!bannerShown(), "com conexão não há aviso")
+        assertTrue(count("Marina") > 0, "the list stays on screen")
+        compose.onNodeWithTag(DATA_PROGRESS_TAG).onChildren().fetchSemanticsNodes().let { assertTrue(it.isNotEmpty(), "subtle indicator visible") }
+        assertTrue(!bannerShown(), "online there is no notice")
         g.hold!!.complete(Unit)
         compose.waitForIdle()
         assertEquals(false, vm.refreshing.value)
@@ -127,12 +127,12 @@ class DataAndConnectionTest {
     // ---------------------------------------------------------------- RF-APP-DADOS-002
 
     @Test
-    fun `(RF-APP-DADOS-002) C01 e C03 atualizar (gesto ou ação de acessibilidade "Atualizar") busca de novo`() {
+    fun `(RF-APP-DADOS-002) C01 and C03 refreshing (gesture or the "Atualizar" accessibility action) fetches again`() {
         val w = World()
         val g = Controlled(w.gateway)
         family(w, g)
         val before = g.calls
-        // A ação "Atualizar" para leitores de tela fica no conteúdo rolável (o gesto chama a mesma função).
+        // The "Atualizar" action for screen readers sits on the scrollable content (the gesture calls the same function).
         refreshByAccessibility()
         compose.waitForIdle()
         assertEquals(before + 1, g.calls)
@@ -151,7 +151,7 @@ class DataAndConnectionTest {
     }
 
     @Test
-    fun `(RF-APP-DADOS-002) uma atualização em andamento não começa outra`() {
+    fun `(RF-APP-DADOS-002) a refresh in progress does not start another one`() {
         val w = World()
         val g = Controlled(w.gateway)
         val vm = family(w, g)
@@ -167,7 +167,7 @@ class DataAndConnectionTest {
     }
 
     @Test
-    fun `(RF-APP-DADOS-002) C05 puxar sem conexão avisa com a hora dos dados e mantém a lista`() {
+    fun `(RF-APP-DADOS-002) C05 pulling offline warns with the data time and keeps the list`() {
         val w = World()
         val g = Controlled(w.gateway)
         val vm = family(w, g)
@@ -184,17 +184,17 @@ class DataAndConnectionTest {
     // ---------------------------------------------------------------- RF-APP-DADOS-003
 
     @Test
-    fun `(RF-APP-DADOS-003) C01 sem conexão a tela continua legível, com o aviso e a hora`() {
+    fun `(RF-APP-DADOS-003) C01 offline the screen stays readable, with the notice and the time`() {
         val w = World()
         family(w)
         w.connectivity.set(false)
         compose.waitForIdle()
-        assertTrue(bannerShown(), "aviso com a hora dos dados")
+        assertTrue(bannerShown(), "notice with the data time")
         assertTrue(count("Marina") > 0)
     }
 
     @Test
-    fun `(RF-APP-DADOS-003) C02 a conexão volta, atualiza sozinha e o aviso some`() {
+    fun `(RF-APP-DADOS-003) C02 the connection comes back, refreshes on its own and the notice goes away`() {
         val w = World()
         val g = Controlled(w.gateway)
         family(w, g)
@@ -204,18 +204,18 @@ class DataAndConnectionTest {
         w.connectivity.set(true)
         compose.waitForIdle()
         assertTrue(!bannerShown())
-        assertTrue(g.calls > before, "buscou de novo ao reconectar")
+        assertTrue(g.calls > before, "fetched again on reconnect")
     }
 
     @Test
-    fun `(RF-APP-DADOS-003) C03 com conexão não há aviso de dado antigo`() {
+    fun `(RF-APP-DADOS-003) C03 online there is no stale data notice`() {
         family(World())
         assertTrue(!bannerShown())
         assertEquals(0, count("Sem conexão"))
     }
 
     @Test
-    fun `(RF-APP-DADOS-003) o perfil guardado continua legível sem conexão`() {
+    fun `(RF-APP-DADOS-003) the stored profile stays readable offline`() {
         val w = World()
         val vm = MemberViewModel(w.useCases, w.session, w.data)
         compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides navigator) { MfpTheme { MemberRoute("m-lia1", vm) } } }
@@ -229,19 +229,19 @@ class DataAndConnectionTest {
     // ---------------------------------------------------------------- RF-APP-DADOS-004
 
     @Test
-    fun `(RF-APP-DADOS-004) C01 e C02 "Adicionar membro" indisponível sem conexão, com o aviso, e nada acontece`() {
+    fun `(RF-APP-DADOS-004) C01 and C02 "Adicionar membro" unavailable offline, with the notice, and nothing happens`() {
         val w = World()
         family(w)
         w.connectivity.set(false)
         compose.waitForIdle()
         compose.onNodeWithText("Adicionar membro").performClick()
         compose.waitForIdle()
-        assertTrue(navigated.isEmpty(), "não abriu Adicionar membro")
+        assertTrue(navigated.isEmpty(), "did not open Add member")
         assertTrue(count("Sem conexão. Tente quando estiver online") > 0)
     }
 
     @Test
-    fun `(RF-APP-DADOS-004) C02 ação da família sem conexão não é enviada nem enfileirada`() = runBlocking {
+    fun `(RF-APP-DADOS-004) C02 a family action offline is neither sent nor queued`() = runBlocking {
         val w = World()
         val vm = family(w)
         w.connectivity.set(false)
@@ -251,11 +251,11 @@ class DataAndConnectionTest {
         assertEquals("Família de Guilherme", w.family().name)
         w.connectivity.set(true)
         compose.waitForIdle()
-        assertEquals("Família de Guilherme", w.family().name, "nada enfileirado para quando a conexão voltar")
+        assertEquals("Família de Guilherme", w.family().name, "nothing queued for when the connection comes back")
     }
 
     @Test
-    fun `(RF-APP-DADOS-004) C03 a ação volta com a conexão, sem sair da tela`() {
+    fun `(RF-APP-DADOS-004) C03 the action comes back with the connection, without leaving the screen`() {
         val w = World()
         family(w)
         w.connectivity.set(false)
@@ -269,10 +269,10 @@ class DataAndConnectionTest {
     }
 
     private fun refreshByAccessibility() {
-        val nodes = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("tem a ação Atualizar") { n ->
+        val nodes = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("has the Atualizar action") { n ->
             n.config.getOrElseNullable(SemanticsActions.CustomActions) { null }?.any { it.label == "Atualizar" } == true
         }).fetchSemanticsNodes()
-        assertTrue(nodes.isNotEmpty(), "ação de acessibilidade \"Atualizar\"")
+        assertTrue(nodes.isNotEmpty(), "\"Atualizar\" accessibility action")
         val action = nodes.first().config[SemanticsActions.CustomActions].first { it.label == "Atualizar" }
         compose.runOnIdle { action.action() }
     }

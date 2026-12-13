@@ -20,7 +20,7 @@ O produto é **multi-idioma desde o início** (PQ-147, PQ-001): **en-US (primár
 | RNF-I18N-002 | Estrutura pronta para novos idiomas | Esforço de adicionar idioma | Adicionar idioma = novos arquivos de tradução + revisão, sem alteração de código de feature | Adicionar idioma de teste (pseudo-locale) no CI | apps, web | proposto |
 | RNF-I18N-003 | Formatos de data, hora, número, moeda e unidades seguem o locale | Formatadores | Uso de APIs de locale da plataforma; datas e números no formato do locale (ex.: MM/DD/YYYY e 1,234.5 em en-US; DD/MM/YYYY e 1.234,5 em pt-BR); calendário e início da semana conforme locale | Testes com pseudo-locale, en-US e pt-BR | apps, web, servicos-cqrs | proposto |
 | RNF-I18N-004 | Layout tolera expansão de texto e, no futuro, RTL | Pseudo-localização | Sem truncamento com +40% de texto; layouts usam start/end (não left/right) | Teste com pseudo-locale | apps, web | proposto |
-| RNF-I18N-005 | Assistente responde no idioma do usuário | Idioma da resposta | Idioma do perfil do usuário (en-US ou pt-BR) por padrão; segue o idioma da mensagem se diferente | Conjunto de avaliação do assistente em `06-qualidade` | api-agente | proposto |
+| RNF-I18N-005 | Assistente responde no idioma do usuário | Idioma da resposta | Idioma do perfil do usuário (en-US ou pt-BR) por padrão; segue o idioma da mensagem se diferente | Sinal `SIN-IA-12` (idioma da resposta), lido na telemetria de dev e prod (`06-qualidade/avaliacao-do-assistente`) | api-agente | proposto |
 | RNF-I18N-006 | Mensagens de erro de API são códigos estáveis, traduzidos no cliente | Mensagens fixas no backend | Backend retorna código + parâmetros; texto no cliente | Revisão de contrato | servicos-cqrs | proposto |
 | RNF-I18N-007 | Datas e horários armazenados em UTC, exibidos no fuso do usuário/família | Formato | ISO 8601 UTC no backend; fuso da família configurável (padrão pelo fuso do dispositivo no cadastro; sem padrão fixo por país) | Testes de fuso e horário de verão | servicos-cqrs, apps | proposto |
 | RNF-I18N-008 | Unidade de medida configurável pelo usuário (PQ-147) | Preferência e conversão | Preferência por usuário (métrico/imperial; padrão pelo locale); 100% dos valores armazenados e trafegados em SI (kg, cm, g, ml, kcal) com conversão só na apresentação e na entrada; ida e volta sem perda além de arredondamento definido (<= 0,5% ou 1 unidade de exibição) | Testes de conversão ida e volta; revisão de contratos (sem unidade imperial no backend) | apps, web, servicos-cqrs, api-agente | proposto |
@@ -36,7 +36,7 @@ O produto é **multi-idioma desde o início** (PQ-147, PQ-001): **en-US (primár
 
 ## Estratégia de verificação
 
-Lint de strings no CI, pseudo-locale em testes de UI, avaliação do assistente por idioma.
+Lint de strings no CI, pseudo-locale em testes de UI, idioma da resposta do assistente observado em uso (`SIN-IA-12`).
 
 ## Componentes afetados
 

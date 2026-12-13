@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/admin/commands/AdminUpdateWorkout.v1.json",
+  "title": "AdminUpdateWorkout",
+  "description": "Espelho administrativo de `CMD-UpdateWorkout`: Substitui nome, duração e a lista ordenada de exercícios do treino (alvos, reordenar, superset, trocar, descanso). Não altera sessões registradas.",
+  "x-contract": {
+    "id": "CMD-AdminUpdateWorkout",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/AdminUpdateWorkout",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-API-009"
+    ],
+    "status": "proposto",
+    "events": [
+      "EVT-WorkoutUpdated"
+    ],
+    "mirrorOf": "CMD-UpdateWorkout"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support"
+    ],
+    "reason": "required",
+    "confirmation": "two-step",
+    "recentPasskey": false,
+    "sensitive": true,
+    "requiresActiveReveal": true,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "admin_update_workout",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "workoutId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "1 a 60 caracteres, sem espaços nas pontas."
+    },
+    "estimatedMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 300,
+      "description": "Duração informada à mão; sem ela, vale a calculada (RN-SAU-TREINO-015)."
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "exerciseId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "Exercício da biblioteca: id do catálogo base (ART-EXERCICIOS, kebab-case) ou ULID de um personalizado da família."
+          },
+          "sets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "reps": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 200
+                },
+                "durationSeconds": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 7200,
+                  "description": "Duração em segundos."
+                },
+                "loadKg": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 999,
+                  "multipleOf": 0.1,
+                  "description": "Carga em kg (SI), uma casa decimal; por halter em par de halteres (RN-SAU-TREINO-003)."
+                }
+              },
+              "required": [],
+              "description": "Alvo de uma série: repetições ou duração, conforme o tipo de registro do exercício, e carga opcional."
+            },
+            "minItems": 1,
+            "maxItems": 20
+          },
+          "restSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 600,
+            "description": "Descanso entre séries, em segundos (padrão 90)."
+          },
+          "supersetGroup": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "Exercícios consecutivos com o mesmo número formam um superset (2 a 4; RN-SAU-TREINO-013)."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Até 500 caracteres."
+          }
+        },
+        "required": [
+          "exerciseId",
+          "sets"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "support",
+            "privacy",
+            "abuse",
+            "data-correction",
+            "other"
+          ],
+          "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+        }
+      },
+      "required": [
+        "category",
+        "text"
+      ]
+    },
+    "dryRun": {
+      "type": "boolean",
+      "description": "true: não executa; devolve a prévia com `confirmationId` (RN-BKO-MCP-004)."
+    },
+    "confirmationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Id da prévia (uso único, 5 minutos, mesmo operador e mesmos parâmetros). Obrigatório para executar, em todos os canais (DEC-181)."
+    }
+  },
+  "required": [
+    "familyId",
+    "workoutId",
+    "name",
+    "exercises",
+    "reason"
+  ],
+  "if": {
+    "properties": {
+      "dryRun": {
+        "const": true
+      }
+    },
+    "required": [
+      "dryRun"
+    ]
+  },
+  "then": {
+    "not": {
+      "required": [
+        "confirmationId"
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "confirmationId"
+    ]
+  }
+}

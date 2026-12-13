@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/admin/events/CatalogBatchApplied.v1.json",
+  "title": "CatalogBatchApplied",
+  "description": "Lote do catálogo base terminou de aplicar (inclui o lote inverso do desfazer). Schema do campo `data` do envelope.",
+  "x-contract": {
+    "id": "EVT-CatalogBatchApplied",
+    "service": "nutrition",
+    "type": "mfp.nutrition.CatalogBatchApplied.v1",
+    "envelope": "CloudEvents 1.0 (03-arquitetura/01-sistema/03-cqrs-e-eventos, seção 4), com `actor.type = operator`",
+    "consumers": [
+      "servico-alimentacao (relatório do lote)"
+    ],
+    "requirements": [
+      "RF-BKO-CATBASE-003",
+      "RF-BKO-CATBASE-007"
+    ],
+    "status": "proposto"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "batchId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "change",
+        "undo",
+        "suggestions"
+      ]
+    },
+    "applied": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skipped": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "batchId",
+    "kind",
+    "applied",
+    "skipped"
+  ]
+}

@@ -8,7 +8,7 @@ import { savedLanguage } from './language.ts';
 import type { LandingRuntime } from './runtime.ts';
 import { DEFAULT_SETTINGS, SettingsContext, type LandingSettings } from './settings.ts';
 
-/** Composição das dependências: o runtime (HTTP anônimo, telemetria, consentimento) liga as portas dos módulos. */
+/** Dependency composition: the runtime (anonymous HTTP, telemetry, consent) wires the module ports. */
 export function Providers({ runtime, children }: { readonly runtime: LandingRuntime; readonly children: ReactNode }) {
   // Pre-rendered pages use the defaults; the environment config may switch the mode after hydration.
   const [settings, setSettings] = useState<LandingSettings>(DEFAULT_SETTINGS);

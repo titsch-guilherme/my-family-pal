@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Criar sua família (quem entra sem convite), com o nome sugerido
-# Tela CriarFamilia · estado padrao · como chegar: Primeiro acesso sem convite, depois dos termos
+# Create your family (whoever signs in without an invite), with the suggested name
+# Screen CriarFamilia · state padrao · how to get there: First access without an invite, after the terms
 - runFlow:
     file: ../../subflows/entrar.yaml
     env:

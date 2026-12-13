@@ -7,8 +7,8 @@ rf: RF-IDF-MEMBRO-003
 componente: servico-identidade-familia
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [servico-identidade-familia]
-base: cb62f9e3e5bc5d74
-atualizado: 2026-12-09
+base: 6a83fa331dca4389
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-MEMBRO-003 · servico-identidade-familia — Autonomia total do responsável sobre os dados do dependente
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-08-r02 (2026-12-08) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r12 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-identidade-familia family` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -49,7 +49,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Regra | Texto |
 |---|---|
-| `RN-IDF-MEMBRO-004` | **Responsável** por um dependente é todo administrador da família. |
+| `RN-IDF-MEMBRO-004` | **Responsável** por um dependente é todo **adulto ativo** da família, administrador ou membro (adulto pendente ainda não é). Todos têm os mesmos poderes sobre todos os dependentes: adicionar, gerenciar o perfil e os dados, vínculo e desvínculo de conta, conversão em adulto e remoção (revisto em 2026-12-13, DIV-015: qualquer adulto gerencia os dependentes, decidido em 2026-12-12 na revisão r01 do 02). |
 | `RN-IDF-MEMBRO-005` | O responsável tem **autonomia total** sobre o perfil e os dados do dependente em todos os módulos (metas de macros, participação no cardápio, treinos, objetivos, progresso): cria, altera e exclui sem aprovação do dependente, mesmo com conta vinculada. Somente responsáveis agem em nome do dependente, inclusive pelo assistente. |
 
 Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/cadastro-de-membros/regras-de-negocio/README.md).
@@ -65,7 +65,8 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 |---|---|---|---|
 | C01 Editar dados do dependente em outro módulo | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-003.test.ts` |
 | C02 Autonomia mantida com conta vinculada | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-003.test.ts` |
-| C03 Adulto que não é responsável | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-003.test.ts` |
+| C03 Membro adulto também é responsável (revisto em 2026-12-13, DIV-015) | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-003.test.ts` |
+| C04 Quem não é responsável | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-identidade-familia/command-side/tests/rf-idf-membro-003.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IDF-MEMBRO-003] <título do cenário>`, para `grep -r RF-IDF-MEMBRO-003 codigo/` achar todos.
 
@@ -81,10 +82,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-IDF-MEMBRO-003` | `c9b1007f6493f772` |
-| Cenário | `Adulto que não é responsável` | `13fa8cf37c678586` |
 | Cenário | `Autonomia mantida com conta vinculada` | `6433cf57d7766a15` |
 | Cenário | `Editar dados do dependente em outro módulo` | `3be2216ecb83463c` |
-| RN | `RN-IDF-MEMBRO-004` | `cbedc6aafab24430` |
+| Cenário | `Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)` | `c059c89f18c67812` |
+| Cenário | `Quem não é responsável` | `bfb58b01193a8e67` |
+| RN | `RN-IDF-MEMBRO-004` | `e4bc9b62279472a6` |
 | RN | `RN-IDF-MEMBRO-005` | `5d7b906bb180b129` |
 | Contrato | `codigo/contratos/family/commands/UpdateMemberProfile.v1.json` | `7a060f738496c00f` |
 <!-- gerado:fim -->
@@ -102,3 +104,6 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-08 | criada | gerada a partir do RF aprovado |
 | 2026-12-09 | status a fazer → implementada |  |
 | 2026-12-09 | status implementada → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | RN `RN-IDF-MEMBRO-004` (cbedc6aa→e4bc9b62) |
+| 2026-12-13 | base alterada | Cenário `Adulto que não é responsável` (removido); Cenário `Membro adulto também é responsável (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Quem não é responsável` (novo) |
+| 2026-12-13 | status a atualizar → implementada |  |

@@ -9,12 +9,12 @@ import com.myfamilypal.core.designsystem.components.mfpStrokeIcon
 import com.myfamilypal.core.navigation.MfpDestination
 import com.myfamilypal.core.navigation.MfpRoute
 
-/** Aparência de cada destino: rótulo, ícone de traço do protótipo aprovado (TabBar e NavigationRail) e par do módulo. */
+/** Look of each destination: label, stroke icon from the approved prototype (TabBar and NavigationRail) and module pair. */
 enum class TopLevelDestination(
     val destination: MfpDestination,
     @StringRes val label: Int,
     private val path: String,
-    /** Par de cores da pílula ativa (TabBar aprovada); Início e Família não têm módulo. */
+    /** Color pair of the active pill (approved TabBar); Home and Family have no module. */
     val module: MfpModule? = null,
 ) {
     Home(MfpDestination.Home, R.string.nav_home, MfpNavGlyphs.HOME),
@@ -30,7 +30,7 @@ enum class TopLevelDestination(
     companion object {
         fun of(destination: MfpDestination): TopLevelDestination = entries.first { it.destination == destination }
 
-        /** Rótulo de uma seção (Treinos · Objetivos · Medidas; Cardápio · Receitas · Alimentos). */
+        /** Label of a section (Workouts · Goals · Measurements; Menu · Recipes · Foods). */
         @StringRes
         fun sectionLabel(route: MfpRoute): Int = when (route) {
             MfpRoute.Menu -> R.string.nav_menu_section
@@ -43,5 +43,5 @@ enum class TopLevelDestination(
     }
 }
 
-/** Chave do item "Mais" na barra e no rail. */
+/** Key of the "More" item in the bar and in the rail. */
 object MoreKey

@@ -1,4 +1,4 @@
-// Composição do módulo menu. Enquanto não houver contrato HTTP, usa sempre o adaptador fake.
+// Composition of the menu module. While there is no HTTP contract, it always uses the fake adapter.
 
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { createFakePlannedMealRepository } from '../adapters/outbound/fake-planned-meal-repository.ts';

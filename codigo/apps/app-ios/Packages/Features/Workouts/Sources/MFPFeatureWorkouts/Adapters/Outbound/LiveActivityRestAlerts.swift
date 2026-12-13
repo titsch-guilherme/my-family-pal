@@ -1,0 +1,71 @@
+import Foundation
+import MFPNotifications
+
+// Avisos fora do app durante a sessão (ADR-0039, DEC-024/026): Live Activity com o exercício, a série e a contagem do
+// descanso; aviso local 3 s antes do fim do descanso, com o som de contagem, reagendado ou cancelado quando o descanso
+// muda; tudo encerrado ao concluir ou descartar.
+
+/// Quem mostra a sessão fora do app (Live Activity no iOS).
+public protocol SessionActivityPresenting: Sendable {
+    func show(_ glance: SessionGlance, sessionId: String) async
+    func end() async
+}
+
+/// Avisos do descanso: notificação local + Live Activity.
+public actor LiveActivityRestAlerts: RestAlerts {
+    /// Id do aviso do fim do descanso (um por vez).
+    public static let restAlertId = "workouts.rest-end"
+    /// Som de contagem (05-design/design-system/sons/rest-countdown.wav, copiado para o app).
+    public static let sound = "rest-countdown.wav"
+    /// Antecedência do aviso: os três pulsos dos últimos 3 s (RN-SAU-EXECUCAO-005).
+    public static let lead: TimeInterval = 3
+
+    let notifier: any LocalNotifier
+    let presenter: any SessionActivityPresenting
+    let now: @Sendable () -> Date
+
+    public init(notifier: any LocalNotifier, presenter: any SessionActivityPresenting, now: @escaping @Sendable () -> Date = { Date() }) {
+        self.notifier = notifier; self.presenter = presenter; self.now = now
+    }
+
+    public func notificationsDecided() async -> Bool { await notifier.authorizationDecided() }
+    public func requestNotifications() async -> Bool { await notifier.requestAuthorization() }
+
+    public func sessionChanged(_ s: WorkoutSession, language: AppLanguage) async {
+        // O relógio do módulo pode não ser o do aparelho (dados de exemplo com o "hoje" dos protótipos): o sistema conta
+        // o descanso pelo relógio do aparelho, então o fim vai para "agora + o que falta".
+        var local = s
+        if let ends = s.rest?.endsAt { local.rest?.endsAt = Date().addingTimeInterval(ends.timeIntervalSince(now())) }
+        guard let glance = SessionGlance(local, language: language) else { await sessionEnded(); return }
+        await presenter.show(glance, sessionId: s.id)
+        if let ends = glance.restEndsAt, ends.timeIntervalSinceNow > Self.lead {
+            await notifier.schedule(LocalAlert(id: Self.restAlertId, title: glance.workoutName,
+                                               body: Self.restDoneText(glance, language: language),
+                                               fireAt: ends.addingTimeInterval(-Self.lead), sound: Self.sound))
+        } else {
+            await notifier.cancel(id: Self.restAlertId)
+        }
+    }
+
+    public func sessionEnded() async {
+        await notifier.cancel(id: Self.restAlertId)
+        await presenter.end()
+    }
+
+    /// "Descanso acabou: série 3 de Pullover com halter" (a série que vem depois do descanso).
+    static func restDoneText(_ g: SessionGlance, language: AppLanguage) -> String {
+        let pt = T.portuguese
+        T.portuguese = language == .ptBR
+        defer { T.portuguese = pt }
+        return T.sessionRestDoneNotification(g.setNumber, g.exerciseName)
+    }
+}
+
+/// Registra o que seria mostrado (testes e capturas).
+public actor RecordingActivityPresenter: SessionActivityPresenting {
+    public private(set) var shown: [SessionGlance] = []
+    public private(set) var ended = 0
+    public init() {}
+    public func show(_ glance: SessionGlance, sessionId: String) async { shown.append(glance) }
+    public func end() async { ended += 1 }
+}

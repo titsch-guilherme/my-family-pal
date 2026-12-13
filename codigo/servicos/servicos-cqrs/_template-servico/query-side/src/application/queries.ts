@@ -11,7 +11,7 @@ export interface GetItemQuery {
   readonly actor: Actor;
   readonly familyId: string;
   readonly itemId: string;
-  /** Read-your-writes: versão devolvida pelo command; se a projeção ainda estiver atrás, 409 e o cliente repete. */
+  /** Read-your-writes: version returned by the command; if the projection is still behind, 409 and the client retries. */
   readonly minVersion?: number | undefined;
 }
 
@@ -27,20 +27,20 @@ export interface ListItemsQuery {
   readonly nextToken?: string | undefined;
 }
 
-/** `GetItem`: autoriza pela pertença à família e lê só a projeção do próprio serviço. */
+/** `GetItem`: authorizes by family membership and reads only the service's own projection. */
 export const getItemHandler =
   (items: ItemViewRepository) =>
   async (query: GetItemQuery): Promise<GetItemResult> => {
     assertFamilyMember(query.actor, query.familyId);
     const item = await items.get(query.familyId, query.itemId);
-    if (!item) throw new NotFoundError('Item não encontrado.', 'item-not-found');
+    if (!item) throw new NotFoundError('Item not found.', 'item-not-found');
     if (query.minVersion !== undefined && item.version < query.minVersion) {
-      throw new ConflictError('A projeção ainda não reflete a versão pedida; tente novamente.', 'projection-behind');
+      throw new ConflictError('The projection does not reflect the requested version yet; try again.', 'projection-behind');
     }
     return { item, asOfVersion: item.version };
   };
 
-/** `ListItems`: paginação por cursor opaco (`nextToken`), limite padrão 50. */
+/** `ListItems`: pagination by opaque cursor (`nextToken`), default limit 50. */
 export const listItemsHandler =
   (items: ItemViewRepository) =>
   async (query: ListItemsQuery): Promise<ItemPage> => {

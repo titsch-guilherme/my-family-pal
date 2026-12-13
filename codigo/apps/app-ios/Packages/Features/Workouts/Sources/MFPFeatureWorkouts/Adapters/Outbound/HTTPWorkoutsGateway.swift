@@ -1,0 +1,349 @@
+import Foundation
+import MFPContracts
+import MFPNetworking
+
+/// Adaptador HTTP do [WorkoutsGateway] sobre `MFPNetworking` e os contratos `codigo/contratos/health` (quem é o
+/// membro e a família vem do servico-identidade-familia). O catálogo base (ART-EXERCICIOS) do app completa músculos
+/// secundários e passos que a busca não traz.
+public actor HTTPWorkoutsGateway: WorkoutsGateway {
+    private let client: APIClient
+    private let locale: String
+    private let encoder = JSONEncoder()
+    private var context: Viewer?
+    private var exerciseCache: [String: Exercise] = [:]
+
+    /// `timeZone`: the device zone sent in `X-Time-Zone` on every health call (DEC-120), whatever chain the client has.
+    public init(client: APIClient, locale: String = "pt-BR", timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
+        self.client = client.adding([TimeZoneMiddleware(timeZone: timeZone)])
+        self.locale = locale
+    }
+
+    // MARK: Transporte
+
+    private func mapped<T>(_ block: () async throws -> T) async throws -> T {
+        do { return try await block() } catch let error as APIError { throw Self.domainError(error) }
+    }
+
+    static func domainError(_ error: APIError) -> WorkoutsError {
+        switch error {
+        case .problem(let p):
+            let kind: WorkoutsError.Kind = switch p.status {
+            case 403: .forbidden
+            case 404: .notFound
+            case 409: .conflict
+            case 400, 422: .validation
+            default: .network
+            }
+            return WorkoutsError(kind, p.code)
+        case .unexpectedStatus(403): return WorkoutsError(.forbidden)
+        case .unexpectedStatus(404): return WorkoutsError(.notFound)
+        case .unexpectedStatus(409): return WorkoutsError(.conflict)
+        default: return WorkoutsError(.network)
+        }
+    }
+
+    private func query<T: Decodable & Sendable>(_ path: String, _ params: [String: String]) async throws -> T {
+        try await mapped {
+            try await client.send(.query(path, queryItems: params.sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }))
+        }
+    }
+
+    @discardableResult
+    private func command<B: Encodable>(_ path: String, _ body: B, idempotencyKey: String? = nil) async throws -> Data {
+        let data = try encoder.encode(body)
+        return try await mapped { try await client.sendRaw(.command(path, body: data, idempotencyKey: idempotencyKey)) }
+    }
+
+    private func familyId() async throws -> String { try await viewer().familyId }
+
+    /// `aggregateId` do `CommandAccepted`: vem sempre nos commands que criam (DEC-050); sem ele, a resposta é inválida.
+    static func aggregateId(_ data: Data) throws -> String {
+        guard let id = (try? JSONDecoder().decode(CommandAccepted.self, from: data))?.aggregateId, !id.isEmpty else {
+            throw WorkoutsError(.network, "CommandAccepted sem aggregateId")
+        }
+        return id
+    }
+
+    /// Resposta do CopyWorkout (DEC-050): a cópia em `aggregateId` e os treinos e o plano novos em `result`.
+    static func copyResult(_ data: Data) throws -> WorkoutCopy {
+        guard let a = try? JSONDecoder().decode(CopyWorkoutAccepted.self, from: data) else {
+            throw WorkoutsError(.network, "CopyWorkout sem result")
+        }
+        return WorkoutCopy(workoutIds: a.result.workoutIds, planId: a.result.planId)
+    }
+
+    /// Resposta do FinishWorkoutSession (`x-result`): próximo treino e treino criado. Os commands StartWorkoutSession e
+    /// LogWorkoutSet não saem do iOS: a sessão em andamento vive no aparelho (ADR-0038) e só o fim é enviado.
+    static func finishResult(_ data: Data) throws -> SessionFinish {
+        guard let a = try? JSONDecoder().decode(FinishWorkoutSessionAccepted.self, from: data) else {
+            throw WorkoutsError(.network, "FinishWorkoutSession sem CommandAccepted")
+        }
+        return SessionFinish(nextWorkoutId: a.result?.nextWorkoutId, createdWorkoutId: a.result?.createdWorkoutId)
+    }
+
+    // MARK: Mapeamento (valores desconhecidos caem em `other`/peso e repetições)
+
+    static func muscle(_ v: String) -> MuscleGroup? { MuscleGroup(rawValue: v) }
+    static func equipment(_ v: String) -> Equipment { Equipment(rawValue: v) ?? .other }
+    static func logType(_ v: String) -> LogType { LogType(rawValue: v) ?? .weightReps }
+    static func date(_ v: String?) -> Date? {
+        guard let v else { return nil }
+        return (try? Date.ISO8601FormatStyle(includingFractionalSeconds: true).parse(v)) ?? (try? Date.ISO8601FormatStyle().parse(v))
+    }
+    static func iso(_ d: Date) -> String { d.formatted(Date.ISO8601FormatStyle(includingFractionalSeconds: true)) }
+    static func group(_ v: Int?) -> String? { v.map { "ss-\($0)" } }
+
+    /// Números de superset do corpo do command: 1, 2, … por ordem de aparição.
+    static func groups(_ ids: [String?]) -> [Int?] {
+        var map: [String: Int] = [:]
+        return ids.map { id in
+            guard let id else { return nil }
+            if let n = map[id] { return n }
+            map[id] = map.count + 1
+            return map[id]
+        }
+    }
+
+    func exercise(_ d: ExerciseListItemDTO) -> Exercise {
+        let base = BaseExerciseCatalog.all.first { $0.id == d.exerciseId }
+        let family = d.origin == "family"
+        return Exercise(id: d.exerciseId, names: family ? .init(d.name) : (base?.names ?? .init(d.name)), synonyms: base?.synonyms ?? .init([]),
+                        primary: d.primaryMuscles.compactMap(Self.muscle), secondary: base?.secondary ?? [],
+                        equipment: Self.equipment(d.equipment), logType: Self.logType(d.logType), origin: family ? .family : .base,
+                        steps: base?.steps ?? .init([]))
+    }
+
+    static func body(_ items: [WorkoutItem]) -> [WorkoutExerciseInputDTO] {
+        let g = groups(items.map(\.supersetId))
+        return items.enumerated().map { i, it in
+            WorkoutExerciseInputDTO(exerciseId: it.exercise.id,
+                                    sets: it.sets.map { WorkoutSetTargetDTO(reps: $0.reps, durationSeconds: $0.durationSeconds, loadKg: $0.loadKg) },
+                                    restSeconds: it.restSeconds, supersetGroup: g[i])
+        }
+    }
+
+    // MARK: Quem é o membro
+
+    public func viewer() async throws -> Viewer {
+        if let context { return context }
+        let d: MyContextDTO = try await query(FamilyContracts.getMyContextPath, [:])
+        guard let f = d.family else { throw WorkoutsError(.forbidden) }
+        let v = Viewer(familyId: f.familyId, memberId: f.memberId, kind: f.kind == "dependent" ? .dependent : .adult, isAdmin: f.role == "admin")
+        context = v
+        return v
+    }
+
+    public func members() async throws -> [HealthMember] {
+        let v = try await viewer()
+        var out: [HealthMember] = []
+        var next: String?
+        repeat {
+            var params = ["familyId": v.familyId, "limit": "100"]
+            if let next { params["nextToken"] = next }
+            let page: ListFamilyMembersResponse = try await query(FamilyContracts.listFamilyMembersPath, params)
+            for m in page.items where m.status == "active" {
+                out.append(HealthMember(id: m.memberId, name: m.displayName, kind: m.kind == "dependent" ? .dependent : .adult,
+                                        hasAccount: m.hasLinkedAccount ?? (m.kind != "dependent"),
+                                        guardians: (m.isGuardianOf ?? false) ? [v.memberId] : [], avatarTone: out.count % 4 + 1))
+            }
+            next = page.nextToken
+        } while next != nil
+        return out
+    }
+
+    // MARK: Biblioteca
+
+    public func exercises() async throws -> [Exercise] {
+        let v = try await viewer()
+        var out: [Exercise] = []
+        var next: String?
+        repeat {
+            var params = ["familyId": v.familyId, "locale": locale, "limit": "100"]
+            if let next { params["nextToken"] = next }
+            let page: SearchExercisesResponse = try await query(HealthWorkoutsContracts.searchExercisesPath, params)
+            out += page.items.map(exercise)
+            next = page.nextToken
+        } while next != nil
+        for e in out { exerciseCache[e.id] = e }
+        return out
+    }
+
+    public func recentExerciseIds(memberId: String) async throws -> [String] {
+        let fid = try await familyId()
+        let page: SearchExercisesResponse = try await query(HealthWorkoutsContracts.searchExercisesPath,
+                                                            ["familyId": fid, "memberId": memberId, "locale": locale, "limit": "100"])
+        return page.items.filter { $0.lastUsedAt != nil }
+            .sorted { (Self.date($0.lastUsedAt) ?? .distantPast) > (Self.date($1.lastUsedAt) ?? .distantPast) }.map(\.exerciseId)
+    }
+
+    public func createCustomExercise(_ e: Exercise) async throws -> Exercise {
+        let fid = try await familyId()
+        let data = try await command(HealthWorkoutsContracts.createCustomExercisePath, CreateCustomExerciseRequest(
+            familyId: fid, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue), secondaryMuscles: e.secondary.map(\.rawValue),
+            equipment: e.equipment.rawValue, logType: e.logType.rawValue, duplicatedFrom: nil), idempotencyKey: e.id)
+        let id = try Self.aggregateId(data)
+        var created = e
+        created = Exercise(id: id, names: e.names, primary: e.primary, secondary: e.secondary, equipment: e.equipment, logType: e.logType,
+                           origin: .family, steps: e.steps, createdBy: e.createdBy)
+        exerciseCache[id] = created
+        return created
+    }
+
+    public func updateCustomExercise(_ e: Exercise) async throws {
+        let fid = try await familyId()
+        try await command(HealthWorkoutsContracts.updateCustomExercisePath, UpdateCustomExerciseRequest(
+            familyId: fid, exerciseId: e.id, name: e.names.pt, primaryMuscles: e.primary.map(\.rawValue),
+            secondaryMuscles: e.secondary.map(\.rawValue), equipment: e.equipment.rawValue, logType: e.logType.rawValue))
+    }
+
+    public func deleteCustomExercise(id: String) async throws {
+        let fid = try await familyId()
+        try await command(HealthWorkoutsContracts.deleteCustomExercisePath, ["familyId": fid, "exerciseId": id])
+    }
+
+    public func workoutsUsing(exerciseId: String) async throws -> Int {
+        // O contrato não tem uma query de uso; conta nos treinos dos membros visíveis.
+        var count = 0
+        for m in try await members() {
+            count += try await workouts(memberId: m.id).filter { $0.items.contains { $0.exercise.id == exerciseId } }.count
+        }
+        return count
+    }
+
+    public func history(memberId: String, exerciseId: String) async throws -> [ExerciseHistoryEntry] {
+        let fid = try await familyId()
+        var out: [ExerciseHistoryEntry] = []
+        var next: String?
+        repeat {
+            var params = ["familyId": fid, "memberId": memberId, "exerciseId": exerciseId, "limit": "100"]
+            if let next { params["nextToken"] = next }
+            let page: ExerciseHistoryResponse = try await query(HealthWorkoutsContracts.getExerciseHistoryPath, params)
+            out += page.items.map { h in
+                ExerciseHistoryEntry(sessionId: h.sessionId, date: Self.date(h.performedAt) ?? .distantPast, workoutName: h.workoutName ?? "",
+                                     sets: h.sets.sorted { $0.setIndex < $1.setIndex }.map { LoggedSet(loadKg: $0.loadKg, reps: $0.reps, durationSeconds: $0.durationSeconds) },
+                                     note: h.note)
+            }
+            next = page.nextToken
+        } while next != nil
+        return out
+    }
+
+    // MARK: Treinos e plano
+
+    public func workouts(memberId: String) async throws -> [Workout] {
+        let fid = try await familyId()
+        if exerciseCache.isEmpty { _ = try await exercises() }
+        let list: ListWorkoutsResponse = try await query(HealthWorkoutsContracts.listWorkoutsPath, ["familyId": fid, "memberId": memberId, "limit": "100"])
+        var out: [Workout] = []
+        for item in list.items {
+            let d: WorkoutDTO = try await query(HealthWorkoutsContracts.getWorkoutPath, ["familyId": fid, "workoutId": item.workoutId])
+            let items = d.exercises.enumerated().map { i, x in
+                let e = exerciseCache[x.exerciseId] ?? Exercise(id: x.exerciseId, names: .init(x.exerciseName), primary: [],
+                                                                 equipment: Self.equipment(x.equipment), logType: Self.logType(x.logType), origin: .family)
+                return WorkoutItem(id: "\(d.workoutId)-\(i)", exercise: e,
+                                   sets: x.sets.map { SetTarget(reps: $0.reps, durationSeconds: $0.durationSeconds, loadKg: $0.loadKg) },
+                                   restSeconds: x.restSeconds, supersetId: Self.group(x.supersetGroup))
+            }
+            out.append(Workout(id: d.workoutId, memberId: d.memberId, name: d.name,
+                               manualMinutes: d.estimatedMinutesSource == "manual" ? d.estimatedMinutes : nil, items: items,
+                               lastSessionAt: Self.date(item.lastSessionAt), copiedFrom: d.copiedFrom))
+        }
+        return out
+    }
+
+    @discardableResult
+    public func saveWorkout(_ w: Workout) async throws -> String {
+        let fid = try await familyId()
+        let existing = try await workouts(memberId: w.memberId).contains { $0.id == w.id }
+        if existing {
+            try await command(HealthWorkoutsContracts.updateWorkoutPath, UpdateWorkoutRequest(
+                familyId: fid, workoutId: w.id, name: w.name, estimatedMinutes: w.manualMinutes, exercises: Self.body(w.items)))
+            return w.id
+        }
+        // O id provisório só serve de chave de idempotência; o treino fica com o do serviço.
+        return try Self.aggregateId(try await command(HealthWorkoutsContracts.createWorkoutPath, CreateWorkoutRequest(
+            familyId: fid, memberId: w.memberId, name: w.name, estimatedMinutes: w.manualMinutes, exercises: Self.body(w.items)),
+            idempotencyKey: w.id))
+    }
+
+    public func deleteWorkout(id: String) async throws {
+        let fid = try await familyId()
+        try await command(HealthWorkoutsContracts.deleteWorkoutPath, ["familyId": fid, "workoutId": id])
+    }
+
+    public func plan(memberId: String) async throws -> WorkoutPlan? {
+        let fid = try await familyId()
+        let d: GetWorkoutPlanResponse = try await query(HealthWorkoutsContracts.getWorkoutPlanPath, ["familyId": fid, "memberId": memberId])
+        guard let a = d.active else { return nil }
+        if a.model == "weekly" {
+            var days: [Weekday: WeeklySlot] = [:]
+            for day in a.days ?? [] { if let wd = Weekday(rawValue: day.weekday) { days[wd] = WeeklySlot(workoutId: day.workoutId, time: day.time) } }
+            return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .weekly(PlanRules.weekly([:]).merging(days) { $1 }))
+        }
+        let cycle = (a.cycle ?? []).map { $0.workoutId.map(CycleSlot.workout) ?? .rest }
+        var lastDone: Int?
+        if let p = d.next?.position, !cycle.isEmpty {
+            let back = (d.next?.restSuggestedBefore ?? 0) + 1
+            lastDone = d.next?.restSuggestedBefore == nil && p == 0 ? nil : ((p - back) % cycle.count + cycle.count) % cycle.count
+        }
+        return WorkoutPlan(id: a.planId, memberId: memberId, name: a.name, model: .cycle(cycle), lastDonePosition: lastDone)
+    }
+
+    @discardableResult
+    public func savePlan(_ p: WorkoutPlan) async throws -> String {
+        let fid = try await familyId()
+        let body: WorkoutPlanBodyDTO = switch p.model {
+        case .cycle(let c): WorkoutPlanBodyDTO(name: p.name, model: "cycle", days: nil, cycle: c.map { PlanCycleSlotDTO(workoutId: $0.workoutId) })
+        case .weekly(let d): WorkoutPlanBodyDTO(name: p.name, model: "weekly",
+                                                days: Weekday.allCases.map { PlanDayDTO(weekday: $0.rawValue, workoutId: d[$0]?.workoutId, time: d[$0]?.time) },
+                                                cycle: nil)
+        }
+        return try Self.aggregateId(try await command(HealthWorkoutsContracts.setWorkoutPlanPath,
+                                                      SetWorkoutPlanRequest(familyId: fid, memberId: p.memberId, planId: p.id, plan: body)))
+    }
+
+    @discardableResult
+    public func copyPlan(_ planId: String, to memberId: String) async throws -> WorkoutCopy {
+        let fid = try await familyId()
+        return try Self.copyResult(try await command(HealthWorkoutsContracts.copyWorkoutPath,
+                                                     CopyWorkoutRequest(familyId: fid, scope: "plan", sourceId: planId, targetMemberId: memberId)))
+    }
+
+    @discardableResult
+    public func copyWorkout(_ workoutId: String, to memberId: String) async throws -> WorkoutCopy {
+        let fid = try await familyId()
+        return try Self.copyResult(try await command(HealthWorkoutsContracts.copyWorkoutPath,
+                                                     CopyWorkoutRequest(familyId: fid, scope: "workout", sourceId: workoutId, targetMemberId: memberId)))
+    }
+
+    // MARK: Sessões
+
+    static func finishRequest(_ s: WorkoutSession, familyId: String, options: SaveOptions) -> FinishWorkoutSessionRequest {
+        let g = groups(s.exercises.map(\.supersetId))
+        let exercises = s.exercises.enumerated().map { i, ex in
+            FinishSessionExerciseDTO(exerciseId: ex.exercise.id, exerciseName: ex.exercise.names.pt,
+                                     sets: ex.sets.enumerated().filter { $0.element.done }.map { k, set in
+                                         HistorySetDTO(setIndex: k, reps: set.value.reps, durationSeconds: set.value.durationSeconds, loadKg: set.value.loadKg)
+                                     },
+                                     restSeconds: ex.restSeconds, supersetGroup: g[i], note: ex.note.isEmpty ? nil : ex.note,
+                                     skipped: ex.skipped ? true : nil)
+        }
+        return FinishWorkoutSessionRequest(familyId: familyId, memberId: s.memberId, sessionId: s.id, workoutId: s.workoutId,
+                                           startedAt: iso(s.startedAt), finishedAt: iso(s.endedAt ?? s.lastActivityAt), exercises: exercises,
+                                           note: s.note.isEmpty ? nil : s.note,
+                                           updateWorkout: options.updateWorkout ? true : nil, useTodayLoadsAsTargets: options.useTodayLoads ? true : nil,
+                                           saveAsNewWorkoutName: options.newWorkoutName,
+                                           recordedBy: s.recordedBy == s.memberId ? nil : s.recordedBy)
+    }
+
+    public func finishSession(_ s: WorkoutSession, options: SaveOptions) async throws -> SessionFinish {
+        let fid = try await familyId()
+        // A chave de idempotência é a própria sessão: retomada e envio sem rede não duplicam (RN-SAU-EXECUCAO-010).
+        return try Self.finishResult(try await command(HealthWorkoutsContracts.finishWorkoutSessionPath, Self.finishRequest(s, familyId: fid, options: options), idempotencyKey: s.id))
+    }
+
+    public func discardSession(id: String) async throws {
+        let fid = try await familyId()
+        try await command(HealthWorkoutsContracts.discardWorkoutSessionPath, ["familyId": fid, "sessionId": id])
+    }
+}

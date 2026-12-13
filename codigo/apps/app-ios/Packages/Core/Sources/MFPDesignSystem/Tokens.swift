@@ -4,9 +4,9 @@ import CoreText
 import UIKit
 #endif
 
-// Valores transcritos de 05-design/design-system/tokens/tokens.json (semantic.light/dark).
-// TODO(ADR-0025): substituir por geração automática com Style Dictionary.
-// Sem cor dinâmica do sistema (ADR-0027): a paleta é sempre a da marca; claro/escuro seguem a aparência.
+// Values transcribed from 05-design/design-system/tokens/tokens.json (semantic.light/dark).
+// TODO(ADR-0025): replace with automatic generation by Style Dictionary.
+// No system dynamic color (ADR-0027): the palette is always the brand one; light/dark follow the appearance.
 
 extension Color {
     fileprivate init(hexLight: UInt32, hexDark: UInt32, alphaLight: UInt32 = 0xFF, alphaDark: UInt32 = 0xFF) {
@@ -39,7 +39,7 @@ extension NSColor {
 }
 #endif
 
-/// Papéis semânticos de cor (claro/escuro).
+/// Semantic color roles (light/dark).
 public enum MfpColor {
     public static let bgApp = Color(hexLight: 0xF8F5EE, hexDark: 0x14140F)
     public static let bgSurface = Color(hexLight: 0xFFFFFF, hexDark: 0x201F18)
@@ -98,7 +98,7 @@ public enum MfpColor {
     public static let avatar4Fg = Color(hexLight: 0x1B3626, hexDark: 0xD0E0D5)
 }
 
-/// Escala de espaçamento (`space.*`, em pt).
+/// Spacing scale (`space.*`, in pt).
 public enum MfpSpace {
     public static let s1: CGFloat = 4
     public static let s2: CGFloat = 8
@@ -117,9 +117,9 @@ public enum MfpRadius {
     public static let xl: CGFloat = 28
 }
 
-/// Tipografia: DM Sans (texto) e Fraunces (títulos), escalando com Dynamic Type. As fontes da marca vêm no pacote
-/// (ADR-0029: DM Sans 400/500/700 e Fraunces 600, as mesmas instâncias dos protótipos; licença OFL ao lado) e são
-/// registradas no primeiro uso. Se o registro falhar, cai para a fonte do sistema no mesmo tamanho e peso.
+/// Typography: DM Sans (text) and Fraunces (headings), scaling with Dynamic Type. The brand fonts ship in the package
+/// (ADR-0029: DM Sans 400/500/700 and Fraunces 600, the same instances as the prototypes; OFL license alongside) and are
+/// registered on first use. If registration fails, it falls back to the system font at the same size and weight.
 public enum MfpFont {
     public static var display: Font { serif(38, .largeTitle) }
     public static var h1: Font { serif(28, .title) }
@@ -130,18 +130,18 @@ public enum MfpFont {
     public static var bodySm: Font { sans(14, .subheadline) }
     public static var label: Font { sans(13, .footnote, .bold) }
     public static var caption: Font { sans(12, .caption, .medium) }
-    /// Rótulo de botão (15 pt 700; 16 pt no grande) e textos de apoio dos componentes.
+    /// Button label (15 pt 700; 16 pt in large) and supporting texts of the components.
     public static var button: Font { sans(15, .body, .bold) }
     public static var buttonLarge: Font { sans(16, .body, .bold) }
     public static var meta: Font { sans(13, .footnote) }
     public static var badge: Font { sans(12, .caption, .bold) }
 
-    /// Altura de linha natural da DM Sans (ascendente 992 + descendente 310, sem lineGap, em 1000 unidades).
+    /// Natural line height of DM Sans (ascender 992 + descender 310, no lineGap, in 1000 units).
     public static let sansNaturalLineHeight: CGFloat = 1.302
-    /// Altura de linha natural da Fraunces (ascendente 1956 + descendente 510, sem lineGap, em 2000 unidades).
+    /// Natural line height of Fraunces (ascender 1956 + descender 510, no lineGap, in 2000 units).
     public static let serifNaturalLineHeight: CGFloat = 1.233
 
-    /// DM Sans no tamanho do token, escalado pelo estilo de texto (pesos empacotados: 400, 500 e 700).
+    /// DM Sans at the token size, scaled by the text style (bundled weights: 400, 500 and 700).
     public static func sans(_ size: CGFloat, _ style: Font.TextStyle, _ weight: Font.Weight = .regular) -> Font {
         if registered {
             let name = switch weight {
@@ -154,7 +154,7 @@ public enum MfpFont {
         return Font.system(size: scaled(size, style), weight: weight)
     }
 
-    /// Fraunces 600 no tamanho do token, escalado pelo estilo de texto.
+    /// Fraunces 600 at the token size, scaled by the text style.
     public static func serif(_ size: CGFloat, _ style: Font.TextStyle) -> Font {
         if registered { return Font.custom("Fraunces-SemiBold", size: size, relativeTo: style) }
         return Font.system(size: scaled(size, style), weight: .semibold, design: .serif)
@@ -198,10 +198,10 @@ public enum MfpFont {
 }
 
 public extension View {
-    /// `line-height` do CSS para um texto em DM Sans de `size` pt: o espaço a mais vai entre as linhas e, pela metade,
-    /// em cima e embaixo da primeira e da última (a meia entrelinha do navegador), que o `lineSpacing` sozinho não põe.
-    /// Com `serif`, mede pela Fraunces; quando o CSS pede menos que a altura natural (títulos 1.15–1.2), a caixa encolhe
-    /// como no navegador (meia entrelinha negativa).
+    /// CSS `line-height` for a DM Sans text of `size` pt: the extra space goes between the lines and, halved,
+    /// above the first and below the last (the browser's half-leading), which `lineSpacing` alone does not add.
+    /// With `serif`, measures by Fraunces; when the CSS asks for less than the natural height (headings 1.15–1.2), the box shrinks
+    /// like in the browser (negative half-leading).
     func mfpLineHeight(_ ratio: CGFloat, size: CGFloat, serif: Bool = false) -> some View {
         let extra = size * (ratio - (serif ? MfpFont.serifNaturalLineHeight : MfpFont.sansNaturalLineHeight))
         return lineSpacing(max(0, extra)).padding(.vertical, extra / 2)

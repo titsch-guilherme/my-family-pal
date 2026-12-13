@@ -3,7 +3,7 @@ id: GOV-BACKLOG-REVISOES
 status: rascunho
 deriva_de: [08-governanca/backlog/README.md, 08-governanca/backlog/perguntas-em-aberto.md, 09-memoria-multi-sessao/decisoes-adiadas.md, 10-revisoes-de-requisitos]
 afeta: [08-governanca/backlog]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # Revisões do backlog
@@ -38,8 +38,13 @@ Cada arquivo `AAAA-MM-DD-revisao-do-backlog.md` é uma **fotografia datada** de 
 6. **Melhorias pedidas** (ferramentas e processo).
 7. **Inconsistências encontradas** nos próprios registros, com a correção feita ou proposta.
 
+## Situação dos requisitos
+
+Além da fotografia do que está em aberto, uma revisão pode classificar **cada RF, RNF e ADR** em implementado, em progresso ou a fazer (`AAAA-MM-DD-situacao-dos-requisitos.md`, com uma versão HTML para ler no celular). O RF segue o veredito da auditoria de desenvolvimento do módulo; RNF e ADR, enquanto não houver registro de validação em `06-qualidade/validacoes/rnf/`, seguem a leitura do código e da IaC, com a evidência em cada linha.
+
 ## Revisões
 
 | Data | Arquivo |
 |---|---|
 | 2026-12-11 | [2026-12-11-revisao-do-backlog.md](2026-12-11-revisao-do-backlog.md) |
+| 2026-12-13 | [2026-12-13-situacao-dos-requisitos.md](2026-12-13-situacao-dos-requisitos.md) (e [HTML](2026-12-13-situacao-dos-requisitos.html)): situação de implementação de cada RF, RNF e ADR |

@@ -8,8 +8,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 
 /**
- * Ordem dos destinos no aparelho (DataStore). A regra pede a mesma ordem em todos os aparelhos do membro (RN-APP-NAV-013):
- * falta o endpoint de preferências do membro; quando existir, um adaptador remoto envia e recebe (vale a mais recente).
+ * Destination order on the device (DataStore). The rule asks for the same order on all the member's devices (RN-APP-NAV-013):
+ * the member preferences endpoint is missing; when it exists, a remote adapter sends and receives (the latest wins).
  */
 class PreferencesNavigationOrderStore(private val preferences: UserPreferences, scope: CoroutineScope) : NavigationOrderStore {
     override val order: StateFlow<List<String>?> = preferences.navigationOrder.stateIn(scope, SharingStarted.Eagerly, null)

@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Confirmação de cancelar convite pendente
-# Tela MembroPendente · estado cancelar · como chegar: Membro pendente → Cancelar convite
+# Cancel pending invite confirmation
+# Screen MembroPendente · state cancelar · how to get there: Pending member → Cancel invite
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Pedro"

@@ -10,8 +10,10 @@ on:
     paths:
       - codigo/infra/**
       - codigo/servicos/servicos-cqrs/**
-      - codigo/pacotes/service-kit/**
+      - codigo/pacotes/**
       - codigo/contratos/**
+      # prod's stopgap Amplify origin serves the landing built in the synth (mfp-prod-preview).
+      - codigo/apps/landing-page/**
       - codigo/pnpm-lock.yaml
       - .github/workflows/deploy-dev.yml
       - .github/workflows/_cdk-deploy.yml

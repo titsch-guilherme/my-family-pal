@@ -142,6 +142,13 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
     if (!isAdmin(viewer)) fail(403, 'admin-required');
     return viewer;
   };
+  // Every active adult is guardian of every dependent (RN-IDF-MEMBRO-004, DIV-015).
+  const isGuardian = (m: FakeMember) => m.kind === 'adult' && m.status === 'active';
+  const requireGuardian = (family: FakeFamily) => {
+    const viewer = viewerIn(family);
+    if (!isGuardian(viewer)) fail(403, 'adult-required');
+    return viewer;
+  };
   const memberOf = (family: FakeFamily, memberId: string) =>
     family.members.find((m) => m.memberId === memberId) ?? fail(404, 'member-not-found');
   const linkOf = (token: string) => `https://dev.my-family-pal.com/invite/${token}`;
@@ -153,7 +160,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
     role: m.kind === 'adult' ? m.role : null,
     status: m.status,
     hasLinkedAccount: !!m.userId,
-    isGuardianOf: isAdmin(viewer) && m.kind === 'dependent',
+    isGuardianOf: isGuardian(viewer) && m.kind === 'dependent',
   });
   const name = (value: string) => {
     const normalized = normalizeName(value);
@@ -206,7 +213,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
           family && member
             ? { familyId: family.familyId, name: family.name, memberId: member.memberId, kind: member.kind, role: member.kind === 'adult' ? member.role : null }
             : null,
-        guardianOf: family && member && isAdmin(member) ? family.members.filter((m) => m.kind === 'dependent').map((m) => m.memberId) : [],
+        guardianOf: family && member && isGuardian(member) ? family.members.filter((m) => m.kind === 'dependent').map((m) => m.memberId) : [],
         termsAcceptedVersion: 'terms-0.1+privacy-0.1',
       };
       return context;
@@ -235,21 +242,21 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       const viewer = viewerIn(family);
       const target = memberOf(family, memberId);
       if ((target.status === 'pending' && !isAdmin(viewer)) || (viewer.kind === 'dependent' && target !== viewer)) fail(404, 'member-not-found');
-      const guardian = isAdmin(viewer) && target.kind === 'dependent';
+      const guardian = isGuardian(viewer) && target.kind === 'dependent';
       const email = target.userId && (target === viewer || guardian) ? state.users.get(target.userId)?.email : undefined;
       return {
         ...item(viewer, target),
         joinedAt: target.joinedAt,
         ...(email ? { email } : {}),
-        ...(target.kind === 'dependent' ? { guardians: family.members.filter(isAdmin).map((m) => m.memberId) } : {}),
+        ...(target.kind === 'dependent' ? { guardians: family.members.filter(isGuardian).map((m) => m.memberId) } : {}),
       };
     },
     async listPendingInvites(familyId) {
       await wait();
       const family = familyOf(familyId);
-      requireAdmin(family);
+      const viewer = requireGuardian(family);
       return family.invites
-        .filter((i) => i.status === 'open')
+        .filter((i) => i.status === 'open' && (isAdmin(viewer) || i.type === 'link'))
         .map(
           (i): PendingInvite => ({
             inviteId: i.inviteId,
@@ -277,8 +284,9 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
     async getInviteShareLink(familyId, inviteId) {
       await wait();
       const family = familyOf(familyId);
-      requireAdmin(family);
       const invite = family.invites.find((i) => i.inviteId === inviteId) ?? fail(404, 'invite-not-found');
+      if (invite.type === 'join') requireAdmin(family);
+      else requireGuardian(family);
       if (!isOpen(invite)) fail(409, 'invite-not-open');
       return { inviteId, url: linkOf(invite.token), expiresAt: invite.expiresAt };
     },
@@ -316,8 +324,8 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
     async removeMember(familyId, memberId) {
       await wait();
       const family = familyOf(familyId);
-      const viewer = requireAdmin(family);
       const target = memberOf(family, memberId);
+      const viewer = target.kind === 'dependent' ? requireGuardian(family) : requireAdmin(family);
       if (target === viewer) fail(409, 'cannot-remove-self');
       for (const invite of family.invites) if (invite.targetMemberId === memberId && invite.status === 'open') invite.status = 'revoked';
       leave(family, target);
@@ -334,7 +342,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
     async addDependent(familyId, displayName) {
       await wait();
       const family = familyOf(familyId);
-      requireAdmin(family);
+      requireGuardian(family);
       const member: FakeMember = { memberId: nextId('m'), displayName: name(displayName), kind: 'dependent', role: null, status: 'active', joinedAt: state.now().toISOString() };
       family.members.push(member);
       return { memberId: member.memberId };
@@ -344,13 +352,15 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
       const family = familyOf(familyId);
       const viewer = viewerIn(family);
       const target = memberOf(family, memberId);
-      if (target !== viewer && !isAdmin(viewer)) fail(403, 'profile-edit-not-allowed');
+      // RN-IDF-MEMBRO-010: own name; any guardian (active adult) the dependent's; an admin a pending member's.
+      const guardian = target.kind === 'dependent' && isGuardian(viewer);
+      if (target !== viewer && !guardian && !(target.status === 'pending' && isAdmin(viewer))) fail(403, 'profile-edit-not-allowed');
       target.displayName = name(displayName);
     },
     async unlinkAccount(familyId, memberId) {
       await wait();
       const family = familyOf(familyId);
-      requireAdmin(family);
+      requireGuardian(family);
       const target = memberOf(family, memberId);
       if (target.kind !== 'dependent') fail(422, 'not-a-dependent');
       const linked = target.userId;
@@ -361,7 +371,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
     async convertDependentToAdult(familyId, memberId) {
       await wait();
       const family = familyOf(familyId);
-      requireAdmin(family);
+      requireGuardian(family);
       const target = memberOf(family, memberId);
       if (target.kind !== 'dependent') fail(422, 'not-a-dependent');
       if (!target.userId) fail(409, 'account-link-required');
@@ -379,8 +389,8 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
     async renewInvite(familyId, memberId) {
       await wait();
       const family = familyOf(familyId);
-      const viewer = requireAdmin(family);
       const target = memberOf(family, memberId);
+      const viewer = target.kind === 'dependent' ? requireGuardian(family) : requireAdmin(family);
       const current = family.invites.find((i) => i.targetMemberId === memberId && i.status === 'open');
       if (current && isOpen(current)) fail(409, 'invite-still-valid');
       return issue(family, target.kind === 'dependent' ? 'link' : 'join', memberId, viewer.memberId);
@@ -388,7 +398,7 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
     async createAccountLinkInvite(familyId, memberId) {
       await wait();
       const family = familyOf(familyId);
-      const viewer = requireAdmin(family);
+      const viewer = requireGuardian(family);
       const target = memberOf(family, memberId);
       if (target.kind !== 'dependent') fail(422, 'not-a-dependent');
       if (target.userId) fail(409, 'account-already-linked');
@@ -397,8 +407,9 @@ export function createFakeFamilyGateway(state: FakeState = createFakeState(), de
     async revokeInvite(familyId, inviteId) {
       await wait();
       const family = familyOf(familyId);
-      requireAdmin(family);
       const invite = family.invites.find((i) => i.inviteId === inviteId) ?? fail(404, 'invite-not-found');
+      if (invite.type === 'join') requireAdmin(family);
+      else requireGuardian(family);
       if (invite.status !== 'open') fail(409, 'invite-not-revocable');
       invite.status = 'revoked';
       if (invite.type === 'join') family.members = family.members.filter((m) => m.memberId !== invite.targetMemberId);

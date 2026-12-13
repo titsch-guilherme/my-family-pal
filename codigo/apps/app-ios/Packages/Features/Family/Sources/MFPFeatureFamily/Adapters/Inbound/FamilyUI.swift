@@ -5,7 +5,7 @@ import LinkPresentation
 import UIKit
 #endif
 
-// Peças compartilhadas pelas telas de família: confirmações, diálogo de nome, folha de compartilhamento e aviso rápido.
+// Pieces shared by the family screens: confirmations, name dialog, share sheet and quick notice.
 
 func formatDate(_ date: Date) -> String {
     date.formatted(.dateTime.day().month(.wide).locale(Locale(identifier: T.portuguese ? "pt_BR" : "en_US")))
@@ -16,7 +16,7 @@ func errorText(_ error: FamilyError?) -> String? {
     return error.code == FamilyError.invalidName.code ? T.commonNameInvalid : T.commonNetwork
 }
 
-/// Uma confirmação pendente (simples ou reforçada, com itens).
+/// A pending confirmation (simple or reinforced, with items).
 struct Confirm: Identifiable {
     let title: String
     let confirm: String
@@ -30,12 +30,12 @@ struct Confirm: Identifiable {
 }
 
 extension View {
-    /// Mostra a confirmação pendente no Dialog do design system, como nos protótipos: título, corpo ou lista de
-    /// consequências, "Cancelar" e a ação (perigo quando é destrutiva; com o ícone de alerta quando há consequências).
+    /// Shows the pending confirmation in the design system Dialog, as in the prototypes: title, body or list of
+    /// consequences, "Cancelar" and the action (danger when destructive; with the warning icon when there are consequences).
     func confirmHost(_ confirm: Binding<Confirm?>) -> some View {
         mfpDialog(item: confirm) { spec in
-            // Ícone de alerta só nos destrutivos com lista de consequências (PerfilAdulto, Dependente: `danger`);
-            // os de corpo curto (cancelar convite, cancelar vínculo) têm só o botão de perigo, como no protótipo.
+            // Warning icon only on destructive ones with a list of consequences (PerfilAdulto, Dependente: `danger`);
+            // the short-body ones (cancel invite, cancel link) only have the danger button, as in the prototype.
             MfpDialog(spec.title, danger: spec.destructive && !spec.items.isEmpty, actions: [
                 MfpDialogAction(spec.dismiss) { confirm.wrappedValue = nil },
                 MfpDialogAction(spec.confirm, variant: spec.destructive ? .danger : .primary) {
@@ -49,7 +49,7 @@ extension View {
         }
     }
 
-    /// Diálogo de nome (renomear família, editar nome, corrigir nome do convite): Dialog com o Field "Nome" e a ajuda.
+    /// Name dialog (rename family, edit name, correct the invite name): Dialog with the "Nome" Field and the help.
     func nameDialog(_ title: String, isPresented: Binding<Bool>, initial: String, help: String, save: @escaping (String) async -> Bool) -> some View {
         mfpDialog(isPresented: isPresented) {
             NameDialog(title: title, isPresented: isPresented, initial: initial, help: help, save: save)
@@ -84,9 +84,9 @@ private struct NameDialog: View {
     }
 }
 
-/// Folha de compartilhamento do convite (RF-IDF-CONVITE-002; protótipo Compartilhar, estado `nativo`): a folha nativa
-/// do sistema, não desenhada pelo app, com a prévia do link ("Convite para a família de … · vale por 7 dias") e a
-/// mensagem pronta. Sem o link (criado em outro aparelho), um aviso.
+/// Invite share sheet (RF-IDF-CONVITE-002; Compartilhar prototype, `nativo` state): the native system sheet,
+/// not drawn by the app, with the link preview ("Convite para a família de … · vale por 7 dias") and the
+/// ready message. Without the link (created on another device), a notice.
 struct ShareInviteSheet: View {
     let request: ShareRequest
 
@@ -143,7 +143,7 @@ private final class InviteItem: NSObject, UIActivityItemSource {
 }
 #endif
 
-/// Aviso rápido (Snackbar) no rodapé, some sozinho.
+/// Quick notice (Snackbar) at the bottom, goes away on its own.
 struct ToastOverlay: ViewModifier {
     @Bindable var flash: FamilyFlash
 
@@ -168,12 +168,12 @@ struct ToastOverlay: ViewModifier {
     }
 }
 
-/// Linhas "chave: valor" de um cartão.
+/// "key: value" rows of a card.
 struct Facts: View {
     let rows: [(String, String)]
     var body: some View {
-        // proto-facts: grade `auto 1fr` (a coluna do rótulo tem a largura do maior), 6/16 pt, 14 pt com altura 1,45.
-        // Linha de 20,3 pt: 6 pt de espaço + a meia entrelinha de cima e de baixo (8 pt entre linhas e 1 pt nas bordas).
+        // proto-facts: `auto 1fr` grid (the label column as wide as the widest), 6/16 pt, 14 pt with height 1.45.
+        // 20.3 pt row: 6 pt of space + the half-leading above and below (8 pt between rows and 1 pt at the edges).
         Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: MfpSpace.s4, verticalSpacing: 8) {
             ForEach(rows, id: \.0) { key, value in
                 GridRow {
@@ -188,27 +188,26 @@ struct Facts: View {
 }
 
 func memberMeta(_ member: MemberItem, viewer: Viewer, invites: [PendingInvite]) -> String {
-    // Dependente com conta vinculada (InicioDependente, estado `familia`).
+    // Dependent with a linked account (InicioDependente, `familia` state).
     if viewer.isDependent {
         if member.memberId == viewer.memberId { return T.familyMetaDependentLinkedSelf }
         if member.kind == .dependent { return T.familyMetaDependent }
-        return member.role == .admin ? T.familyMetaYourGuardian : T.roleMember
+        // Every active adult is a guardian of the dependent (RN-IDF-MEMBRO-004, DIV-015).
+        return member.role == .admin ? T.familyMetaYourGuardian : T.familyMetaMemberGuardian
     }
     if member.status == .pending {
         return FamilyRules.invite(of: invites, memberId: member.memberId, type: .join)?.state == .expired ? T.familyMetaPendingExpired : T.familyMetaPendingOpen
     }
-    if member.kind == .dependent { return member.isGuardianOf || viewer.isAdmin ? T.familyMetaDependentGuardian : T.familyMetaDependent }
+    if member.kind == .dependent { return member.isGuardianOf || viewer.isGuardian ? T.familyMetaDependentGuardian : T.familyMetaDependent }
     return T.familyMetaAdult(member.role == .admin ? T.roleAdmin : T.roleMember)
 }
 
-/// Texto de apoio da lista: o do administrador ou, para o dependente, que ele vê só os nomes.
+/// Supporting text of the list: the admin one, the member one (manages the dependents) or the dependent one.
 struct FamilyHelp: View {
     let viewer: Viewer
     var body: some View {
-        if viewer.isAdmin || viewer.isDependent {
-            Text(viewer.isAdmin ? T.familyAdminHelp : T.familyDependentViewIntro)
-                .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
-        }
+        Text(viewer.isAdmin ? T.familyAdminHelp : viewer.isDependent ? T.familyDependentViewIntro : T.familyMemberHelp)
+            .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
     }
 }
 
@@ -223,9 +222,9 @@ struct StatusBadge: View {
     }
 }
 
-/// Dados e conexão acima do conteúdo (protótipo DadosEConexao, RF-APP-DADOS-001 a -003): a faixa de 4 pt do indicador
-/// discreto enquanto atualiza, o aviso sem conexão com a hora dos dados, a ação "Atualizar" do VoiceOver e o anúncio
-/// "Atualizado" ao terminar.
+/// Data and connection above the content (DadosEConexao prototype, RF-APP-DADOS-001 to -003): the 4 pt strip of the subtle
+/// indicator while refreshing, the offline notice with the data time, the VoiceOver "Atualizar" action and the
+/// "Atualizado" announcement when done.
 struct DataStatus: ViewModifier {
     let model: FamilyActionModel
     let hasData: Bool
@@ -234,19 +233,25 @@ struct DataStatus: ViewModifier {
         content
             .safeAreaInset(edge: .top, spacing: 0) {
                 VStack(spacing: 0) {
-                    ZStack {
-                        if model.refreshing { MfpProgressBar(T.dataRefreshing, showLabel: false) }
-                    }
-                    .frame(height: 4)
                     if let text = model.offlineText(hasData: hasData) {
                         MfpBanner(text, tone: .warning, glyph: MfpGlyph.warning)
                             .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
                             .accessibilityIdentifier("mfp-offline-banner")
                     }
                 }
+                .frame(maxWidth: .infinity)
                 .background(MfpColor.bgApp)
+                // The 4 pt strip lies over the top of the content and takes no room, as in the prototype and the web
+                // (`.mfp-data-progress` is absolute): an in-flow slot pushed every data screen 4 pt down.
+                .overlay(alignment: .top) {
+                    ZStack {
+                        if model.refreshing { MfpProgressBar(T.dataRefreshing, showLabel: false) }
+                    }
+                    .frame(height: 4)
+                    .padding(.horizontal, MfpSpace.s4)
+                }
             }
-            // Leitor de tela: "Atualizar" sem o gesto de puxar (RF-APP-DADOS-002 C03).
+            // Screen reader: "Atualizar" without the pull gesture (RF-APP-DADOS-002 C03).
             .accessibilityAction(named: Text(T.dataRefresh)) { Task { await model.userRefresh() } }
             .onChange(of: model.refreshedCount) { _, _ in
                 AccessibilityNotification.Announcement(T.dataRefreshed).post()

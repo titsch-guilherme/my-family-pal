@@ -18,7 +18,7 @@ private final class FakeEndpoint: TokenEndpoint, @unchecked Sendable {
     func revoke(refreshToken: String) async { revoked.append(refreshToken) }
 }
 
-/// Devolve a URL de volta montada a partir da URL de login (para copiar o `state`).
+/// Returns the callback URL built from the login URL (to copy the `state`).
 private struct FakeBrowser: WebAuthenticator {
     let reply: @Sendable (URLComponents) -> URL?
     func authenticate(url: URL, callbackScheme: String) async throws -> URL? { reply(URLComponents(url: url, resolvingAgainstBaseURL: false)!) }
@@ -59,7 +59,7 @@ private let config = CognitoConfig(domain: URL(string: "https://auth.example.com
         #expect(await restricted.currentSession() == nil)
     }
 
-    @Test("[RF-IDF-AUTH-006] C01/C02 token vencido é renovado; renovação recusada (revogada) encerra a sessão")
+    @Test("[RF-IDF-AUTH-006] C01/C02 an expired token is refreshed; a refused (revoked) refresh ends the session")
     func expiredTokenIsRefreshedAndARefusedRefreshEndsTheSession() async {
         let old = Tokens(accessToken: jwt(#"{"sub":"u-1","exp":1}"#), idToken: nil, refreshToken: "r-1", expiresAt: Date(timeIntervalSince1970: 1))
         let fresh = jwt(#"{"sub":"u-1","exp":4102444800}"#)

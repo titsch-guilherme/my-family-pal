@@ -250,7 +250,10 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
     // `prototipo_ocultar` (no item do roteiro): seletores de anotações do protótipo que não são a tela (ex.: a nota de
     // que o selo da loja é um marcador). Ficam ocultas só na imagem do protótipo; a lista fica declarada no roteiro.
     const ocultar = (item.prototipo_ocultar || []).join(',');
-    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}${nav ? `-nav${nav.prototipo}` : ''}${tela_app ? `-${tela_app.join('x')}` : ''}${ocultar ? `-${item.id}` : ''}`;
+    // O protótipo recebe a plataforma da captura (`plataforma=web|and|ios`): o que só uma plataforma desenha (ex.: o
+    // botão "Atualizar" da TopBar larga, só no web-app, APP-P-09) aparece só na comparação dela. Protótipo que não lê o
+    // parâmetro desenha igual para as três.
+    const chave = `${tela}-${estado || 'padrao'}-${tamanho}-${tema}-${c.plataforma}${nav ? `-nav${nav.prototipo}` : ''}${tela_app ? `-${tela_app.join('x')}` : ''}${ocultar ? `-${item.id}` : ''}`;
     const pPng = path.join(saida, `proto-${chave}.png`);
     if (!cacheProto.has(chave)) {
       const protoPng = pPng;
@@ -259,7 +262,7 @@ async function compararNoNavegador({ protoUrl, implUrl, largura, busca, corte, m
       // regras @media (min-width: 600px) da folha de referência valem até no tamanho compacto (margens de 24 px).
       const page = await ctxProto.newPage();
       await page.setViewportSize({ width: w + 80, height: h + 400 });
-      const q = new URLSearchParams({ state: estado, size: tamanho, theme: tema });
+      const q = new URLSearchParams({ state: estado, size: tamanho, theme: tema, plataforma: c.plataforma });
       await page.goto(url.pathToFileURL(proto).href + '?' + q.toString(), { waitUntil: 'load' });
       // Captura do aparelho: a moldura do protótipo toma a largura lógica do aparelho e a altura da área do app.
       if (tela_app) await page.addStyleTag({ content: `.proto--adaptive[data-size] { --proto-w: ${tela_app[0]}px !important; --proto-h: ${tela_app[1]}px !important; }` });
