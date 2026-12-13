@@ -27,6 +27,7 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | RN | `RN-IDF-TESTE-003` | `2af804d667c99f5f` | E1 |
 | RN | `RN-IDF-TESTE-010` | `627f53e40cd0a844` | E1 |
 | RN | `RN-IDF-TESTE-011` | `c41f5e5a0fb6943e` | E1 |
+| Contrato | `codigo/contratos/family/commands/DeleteTestAccount.v1.json` | `48f161fdeb29274a` | E1 |
 
 ## 1. Critérios de aceite → testes
 
@@ -61,6 +62,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-13 | validação inicial | C01, C02, C03, C04 | — | E1 |
+| V2 | 2026-12-13 | Contrato `codigo/contratos/family/commands/DeleteTestAccount.v1.json` novo | C01, C02, C03, C04 | — | E1 |
 
 ## 5. Critérios retirados
 

@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 48 de 54 RFs; a revalidar: 9.
+Registros: 48 de 54 RFs; a revalidar: 5.
 
 ### `autenticacao-google`
 
@@ -80,10 +80,10 @@ Registros: 48 de 54 RFs; a revalidar: 9.
 
 | RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
 |---|---|---|---|---|---|
-| RF-IDF-TESTE-001 | Criar conta de teste por API | em andamento ⚠ revalidar (1 artefato(s)) | 8/8 | E1 2026-12-13 `f13a346` Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-TESTE-001.md](login-de-teste/RF-IDF-TESTE-001.md) |
-| RF-IDF-TESTE-002 | Entrar com e-mail e senha na build de dev | em andamento ⚠ revalidar (1 artefato(s)) | 32/32 | E1 2026-12-13 `f13a346` Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-TESTE-002.md](login-de-teste/RF-IDF-TESTE-002.md) |
-| RF-IDF-TESTE-003 | Recusa no servidor fora de dev ou com o toggle desligado | em andamento ⚠ revalidar (2 artefato(s)) | 8/8 | E1 2026-12-13 `f13a346` Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-TESTE-003.md](login-de-teste/RF-IDF-TESTE-003.md) |
-| RF-IDF-TESTE-004 | Apagar contas de teste | em andamento ⚠ revalidar (1 artefato(s)) | 6/6 | E1 2026-12-13 `f13a346` Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-TESTE-004.md](login-de-teste/RF-IDF-TESTE-004.md) |
+| RF-IDF-TESTE-001 | Criar conta de teste por API | em andamento | 8/8 | E1 2026-12-13 `f13a346` Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-TESTE-001.md](login-de-teste/RF-IDF-TESTE-001.md) |
+| RF-IDF-TESTE-002 | Entrar com e-mail e senha na build de dev | em andamento | 32/32 | E1 2026-12-13 `f13a346` Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-TESTE-002.md](login-de-teste/RF-IDF-TESTE-002.md) |
+| RF-IDF-TESTE-003 | Recusa no servidor fora de dev ou com o toggle desligado | em andamento | 8/8 | E1 2026-12-13 `f13a346` Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-TESTE-003.md](login-de-teste/RF-IDF-TESTE-003.md) |
+| RF-IDF-TESTE-004 | Apagar contas de teste | em andamento | 6/6 | E1 2026-12-13 `f13a346` Local macOS: Vitest (serviço, infra, web-auth, web-app), Gradle JVM (Android), swift test (iOS): passou | [RF-IDF-TESTE-004.md](login-de-teste/RF-IDF-TESTE-004.md) |
 
 ### `sobre-o-app`
 
