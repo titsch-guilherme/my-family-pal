@@ -171,6 +171,7 @@ enum T {
     static var workoutsRestSuggestedCycleEnd: String { pick("Folga sugerida; depois, o ciclo recomeça no Dia 1", "Suggested rest; then the cycle starts over at Day 1") }
     static var workoutsAddWorkout: String { pick("Adicionar treino", "Add workout") }
     static var workoutsAddRest: String { pick("Adicionar folga", "Add rest day") }
+    static var workoutsOtherWorkouts: String { pick("Outros treinos", "Other workouts") }
     static func workoutsNextWorkout(_ when: String) -> String { pick("Próximo treino · \(when)", "Next workout · \(when)") }
     static func workoutsTomorrowAt(_ time: String) -> String { pick("amanhã \(time)", "tomorrow \(time)") }
     static var workoutsDayDetail: String { pick("Detalhe do dia", "Day details") }

@@ -78,5 +78,6 @@ export const isComplete = async (event) => {
   // UPSERT is idempotent: the records are written as soon as Amplify shows them and kept while it verifies.
   await change(p.role, p.domain, 'UPSERT', recordSets(current, p.domain));
   console.log(JSON.stringify({ level: 'INFO', message: 'amplify domain status', domain: p.domain, status: current.domainStatus }));
-  return { IsComplete: current.domainStatus === 'AVAILABLE', Data: { Status: current.domainStatus } };
+  // The Provider framework only accepts `Data` together with `IsComplete: true`.
+  return current.domainStatus === 'AVAILABLE' ? { IsComplete: true, Data: { Status: current.domainStatus } } : { IsComplete: false };
 };

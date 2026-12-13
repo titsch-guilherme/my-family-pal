@@ -31,11 +31,11 @@ public struct LibraryView: View {
 
     private var swapItem: WorkoutItem? {
         guard let s = swapping else { return nil }
-        return training?.data?.days.first { $0.position == s.position }?.workout?.items.first { $0.id == s.itemId }
+        return training?.data?.day(at: s.position)?.workout?.items.first { $0.id == s.itemId }
     }
 
     private var overline: String {
-        if let item = swapItem, let s = swapping, let w = training?.data?.days.first(where: { $0.position == s.position })?.workout {
+        if let item = swapItem, let s = swapping, let w = training?.data?.day(at: s.position)?.workout {
             return T.healthJoinDot(item.exercise.name(Fmt.language), w.name)
         }
         return T.healthOverlineWorkouts

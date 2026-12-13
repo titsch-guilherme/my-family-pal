@@ -2,6 +2,7 @@ package com.myfamilypal.core.designsystem.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -66,7 +67,10 @@ fun MfpTheme(
             colorScheme = tokens.toColorScheme(darkTheme),
             typography = MfpTypography,
             shapes = MfpShapes,
-            content = content,
-        )
+        ) {
+            // Text without an explicit color outside a Surface (screens drawn on a Box with bgApp) takes textPrimary,
+            // not Compose's default black, which vanished on the dark theme (DEC-191).
+            CompositionLocalProvider(LocalContentColor provides tokens.textPrimary, content = content)
+        }
     }
 }

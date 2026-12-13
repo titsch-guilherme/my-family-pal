@@ -161,4 +161,22 @@ class RfSauTreinoPlanStatesTest {
         assertEquals(sources.single().plan.id, copy.copiedFrom)
         assertTrue(copy.weekly.values.filterNotNull().map(world::workout).all { it.memberId == GUILHERME && it.lastSessionOn == null }, "no session history")
     }
+
+    @Test
+    fun `(RF-SAU-TREINO-001) Treinos sem plano - a visao geral lista os treinos e abre o detalhe (DEC-192)`() = runTest(main.dispatcher) {
+        val world = HealthWorld()
+        world.store.plans.remove(GUILHERME)
+        val vm = WorkoutsPlanViewModel(world.workouts, world.exercises)
+        vm.load()
+        advanceUntilIdle()
+        val o = ui(vm).overview
+        assertNull(o.plan)
+        assertFalse(o.empty, "workouts without a plan are not the empty state")
+        assertEquals(o.workouts.map { it.id }, o.others.map { it.id }, "every workout is listed under Treinos")
+        assertNull(ui(vm).day, "nothing opened yet")
+        vm.openWorkout(LEGS1)
+        assertEquals(LEGS1, ui(vm).day?.id)
+        assertNull(ui(vm).dayNumber, "a workout outside the plan has no day number")
+        assertTrue(ui(vm).dayTab)
+    }
 }

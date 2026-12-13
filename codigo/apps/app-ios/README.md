@@ -19,7 +19,8 @@ Packages/Core/             módulos técnicos: MFPDesignSystem, MFPNetworking, M
 Packages/Features/<Nome>/  Account, Family, Home, Foods, Recipes, Menu, Workouts, Goals, Assistant
                             (target MFPFeature<Nome>: Domain / Application / Adapters/{Outbound,Inbound} / DI)
 scripts/verify.sh           regras de dependência + swift build/test de todos os pacotes
-scripts/generate-project.sh gera o .xcodeproj
+scripts/generate-project.sh gera o .xcodeproj (MFP_DEVELOPMENT_TEAM=<id> liga project.personal-team.yml)
+scripts/run-on-mac.sh       Dev no Mac como app de iPad, assinado pelo Apple ID gratuito (DEC-200)
 ```
 
 ## Comandos
@@ -55,6 +56,10 @@ Os adaptadores simulados ficam em produtos SwiftPM irmãos (`MFPAuthFakes`, `MFP
 ## Textos e traduções
 
 Os `Strings.swift` de cada pacote (e `MyFamilyPal/App/Strings.swift`) são **gerados** do catálogo único de textos, [`01-requisitos-funcionais/_artefatos/catalogo-de-textos`](../../../01-requisitos-funcionais/_artefatos/catalogo-de-textos/README.md), em en-US (primário) e pt-BR. Não edite esses arquivos: mude o catálogo e rode `python3 -I 01-requisitos-funcionais/_artefatos/_ferramentas/catalogo_de_textos.py gerar` na raiz do repositório. Texto de UI não se escreve direto no código (RNF-I18N-001).
+
+## No Mac sem conta paga (DEC-200)
+
+`scripts/run-on-mac.sh` compila o `MyFamilyPal-Dev` para "My Mac (Designed for iPad)" com o Personal Team do Apple ID no Xcode, instala em `~/Applications` e abre; o perfil vale 7 dias. Esse build vai sem Associated Domains. Runbook: [`app-ios-no-mac-com-apple-id-gratuito`](../../../07-devops/ci-cd/app-ios-no-mac-com-apple-id-gratuito.md).
 
 ## Firebase (ADR-0057)
 

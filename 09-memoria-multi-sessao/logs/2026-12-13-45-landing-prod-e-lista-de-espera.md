@@ -52,3 +52,14 @@ Publicar a landing em `my-family-pal.com` com a mesma ponte do Amplify usada em 
 - O run 49131446401 subiu todas as pilhas de prod menos `mfp-prod-preview`. A associação do domínio terminou FAILED porque faltava `route53:ListHostedZones` à função que cria a associação, e a pilha voltou atrás (ROLLBACK_COMPLETE; o CDK a apaga e recria no próximo deploy).
 - Reproduzido no dev com uma associação descartável (`mfp-probe.my-family-pal.com`) no app `d3gddjzca9fp6i`, feita com uma role de teste. Só com `route53:ListHostedZones` a associação chega a PENDING_VERIFICATION; ACM não é necessário. A associação e a role de teste foram removidas.
 - A conta de prod não tem zona hospedada, então a Amplify segue para a verificação manual, e os registros são escritos pela role `mfp-dns-prod-writer`.
+
+## Segundo deploy de prod (DEC-164)
+
+- No run 49151033642 a associação foi criada, mas o primeiro `isComplete` devolveu `Data` com `IsComplete: false`, e o framework de Provider recusa isso. A pilha voltou atrás; a remoção apagou a associação e os registros da zona apex (conferido: só ficaram CAA, MX, TXT, DMARC, DKIM e o NS de dev).
+- Correção: `Data` só vai com `IsComplete: true`; o timeout do job de deploy subiu para 150 minutos.
+
+## Amplify de dev no pipeline (DEC-165)
+
+- O `mfp-dev-preview` passou para o deploy-dev (`inPipeline: true`) e o `infra-setup` agora constrói o web-app junto com a landing (cerca de 40 s).
+- O `cdk diff` contra o dev mostrou só a troca do conteúdo (deploy dos arquivos e publicação), sem recriar o app do Amplify.
+- O web-admin ainda não tem hospedagem em nenhum ambiente.

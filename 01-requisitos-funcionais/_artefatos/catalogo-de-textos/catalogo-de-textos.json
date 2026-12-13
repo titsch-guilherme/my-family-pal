@@ -5712,6 +5712,8 @@
       "en-US": "Other workouts",
       "pt-BR": "Outros treinos",
       "destinos": [
+        "android:workouts",
+        "ios:workouts",
         "web:workouts"
       ]
     },

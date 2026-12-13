@@ -58,9 +58,12 @@ data class PlanUi(
     /** Position of the day shown in the detail (the next one by default). */
     val dayPosition: Int? = overview.nextPosition,
     val overlay: PlanOverlay? = null,
+    /** A workout outside the plan opened from "Outros treinos" (DEC-192); wins over [dayPosition]. */
+    val workoutId: String? = null,
 ) {
-    val day: Workout? get() = dayPosition?.let { overview.days.getOrNull(it)?.workout }
-    val dayNumber: Int? get() = dayPosition?.plus(1)
+    val day: Workout? get() = workoutId?.let { id -> overview.workouts.firstOrNull { it.id == id } }
+        ?: dayPosition?.let { overview.days.getOrNull(it)?.workout }
+    val dayNumber: Int? get() = if (workoutId != null) null else dayPosition?.plus(1)
     fun exercise(id: String): WorkoutExercise? = day?.exercises?.firstOrNull { it.id == id }
 }
 
@@ -98,9 +101,10 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
 
     fun selectMember(id: String) = load(id)
     fun showDay(show: Boolean) = edit { it.copy(dayTab = show) }
-    fun openDay(position: Int) = edit { it.copy(dayPosition = position, dayTab = true) }
+    fun openDay(position: Int) = edit { it.copy(dayPosition = position, workoutId = null, dayTab = true) }
+    fun openWorkout(id: String) = edit { it.copy(workoutId = id, dayPosition = null, dayTab = true) }
     /** The day the detail tab shows, without leaving the overview. */
-    fun focusDay(position: Int) = edit { it.copy(dayPosition = position) }
+    fun focusDay(position: Int) = edit { it.copy(dayPosition = position, workoutId = null) }
     fun close() = edit { it.copy(overlay = null) }
     fun openActions(exerciseId: String) = edit { it.copy(overlay = PlanOverlay.Actions(exerciseId)) }
     fun openPlanMenu() = edit { it.copy(overlay = PlanOverlay.PlanMenu) }
@@ -130,7 +134,7 @@ class WorkoutsPlanViewModel @Inject constructor(private val workouts: WorkoutUse
         val o = ui?.overlay as? PlanOverlay.DeleteWorkout ?: return
         viewModelScope.launch {
             if (workouts.delete(o.workoutId) is MfpResult.Success) {
-                edit { it.copy(overlay = null, dayPosition = it.overview.nextPosition, dayTab = false) }
+                edit { it.copy(overlay = null, dayPosition = it.overview.nextPosition, workoutId = null, dayTab = false) }
                 refresh()
             }
         }
