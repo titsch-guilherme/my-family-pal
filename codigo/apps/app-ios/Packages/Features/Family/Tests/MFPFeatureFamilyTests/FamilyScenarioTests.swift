@@ -5,6 +5,7 @@ import MFPNavigation
 import MFPTesting
 import Testing
 @testable import MFPFeatureFamily
+import MFPFeatureFamilyFakes
 
 // Cenários Gherkin do módulo 01 (identidade e família) no iOS, com a família semente de Guilherme no serviço em
 // memória. O que a tela mostra vem do estado do modelo (`MemberModel.Content.actions`, `dependentLink`...) e do

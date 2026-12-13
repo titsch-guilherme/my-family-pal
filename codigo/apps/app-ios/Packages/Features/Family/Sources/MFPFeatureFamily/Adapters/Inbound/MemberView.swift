@@ -193,21 +193,27 @@ struct MemberView: View {
         header(c, name: c.own ? T.commonYou(name) : name, meta: guardian ? T.dependentMeta : T.dependentMetaOther,
                badge: MfpBadge(T.badgeDependent, tone: .info), facts: pane ? [(T.dependentAccountTitleShort, accountFact)] : [])
         if guardian {
-            MfpCard {
-                VStack(alignment: .leading, spacing: 0) {
-                    // mfp-card__title--display e mfp-card__body (6 pt abaixo); lista dividida e compacta 12 pt abaixo.
-                    Text(T.dependentControlTitle).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
-                    Text(T.dependentControlBody(name)).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
-                        .mfpLineHeight(1.45, size: 14).padding(.top, 6)
-                    VStack(spacing: 0) {
-                        manage(T.dependentGoals, MfpGlyph.food, .alimentacao) { navigator.go(to: .goals) }
-                        MfpListDivider()
-                        manage(T.dependentObjectives, MfpGlyph.health, .saude) { navigator.go(to: .goals) }
-                        MfpListDivider()
-                        manage(T.dependentWorkouts, MfpGlyph.workout, .saude) { navigator.go(to: .workouts) }
+            // Only the shortcuts whose destination exists in this app variant (ADR-0051); with none, the card is hidden.
+            let controls = [(T.dependentGoals, MfpGlyph.food, MfpModule.alimentacao, Route.goals),
+                            (T.dependentObjectives, MfpGlyph.health, MfpModule.saude, Route.goals),
+                            (T.dependentWorkouts, MfpGlyph.workout, MfpModule.saude, Route.workouts)]
+                .filter { navigator.allows($0.3) }
+            if !controls.isEmpty {
+                MfpCard {
+                    VStack(alignment: .leading, spacing: 0) {
+                        // mfp-card__title--display e mfp-card__body (6 pt abaixo); lista dividida e compacta 12 pt abaixo.
+                        Text(T.dependentControlTitle).font(MfpFont.h3).foregroundStyle(MfpColor.textPrimary).accessibilityAddTraits(.isHeader)
+                        Text(T.dependentControlBody(name)).font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary)
+                            .mfpLineHeight(1.45, size: 14).padding(.top, 6)
+                        VStack(spacing: 0) {
+                            ForEach(Array(controls.enumerated()), id: \.offset) { index, item in
+                                if index > 0 { MfpListDivider() }
+                                manage(item.0, item.1, item.2) { navigator.go(to: item.3) }
+                            }
+                        }
+                        .mfpDividedList()
+                        .padding(.top, MfpSpace.s3)
                     }
-                    .mfpDividedList()
-                    .padding(.top, MfpSpace.s3)
                 }
             }
             if !(pane && linkState == .none) { accountCard(name: name, link: link, linkState: linkState, email: c.linkedEmail) }

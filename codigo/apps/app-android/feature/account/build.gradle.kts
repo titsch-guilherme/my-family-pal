@@ -19,3 +19,8 @@ dependencies {
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
 }
+
+dependencies {
+    // Adaptadores em memória dos testes e das capturas (ADR-0051).
+    testImplementation(project(":feature:account:fake"))
+}

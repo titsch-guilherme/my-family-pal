@@ -3,6 +3,7 @@ import Foundation
 import MFPTesting
 import Testing
 @testable import MFPFeatureFamily
+import MFPFeatureFamilyFakes
 
 /// Mesma família semente do web-app e do Android.
 @MainActor

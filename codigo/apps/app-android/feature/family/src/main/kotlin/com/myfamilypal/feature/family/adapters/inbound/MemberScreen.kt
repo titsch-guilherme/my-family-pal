@@ -1,5 +1,6 @@
 package com.myfamilypal.feature.family.adapters.inbound
 
+import com.myfamilypal.core.navigation.LocalAvailableDestinations
 import com.myfamilypal.core.designsystem.theme.cssLineBox
 import com.myfamilypal.core.designsystem.components.MfpIconButton
 import androidx.compose.runtime.CompositionLocalProvider
@@ -336,18 +337,18 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
         }
         return
     }
-    MfpCard(Modifier.fillMaxWidth()) {
+    // Shortcuts to the dependent's modules: in dev and prod only the implemented ones (ADR-0051); with none, the card is hidden.
+    val available = LocalAvailableDestinations.current
+    val controls = buildList<@Composable () -> Unit> {
+        if (available.allows(MfpRoute.Goals)) add { MfpListItem(stringResource(R.string.dependent_goals), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.food, module = MfpModule.Alimentacao) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) }
+        if (available.allows(MfpRoute.Goals)) add { MfpListItem(stringResource(R.string.dependent_objectives), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.health, module = MfpModule.Saude) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) }
+        if (available.allows(MfpRoute.Workouts)) add { MfpListItem(stringResource(R.string.dependent_workouts), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.workout, module = MfpModule.Saude) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Workouts) }) }
+    }
+    if (controls.isNotEmpty()) MfpCard(Modifier.fillMaxWidth()) {
         MfpCardTitle(stringResource(R.string.dependent_control_title), display = true)
         MfpCardBody(stringResource(R.string.dependent_control_body, name))
         // mfp-list--divided, 12 above, compact rows with the module icon tile.
-        MfpDividedList(
-            Modifier.padding(top = 8.dp),
-            items = listOf(
-                { MfpListItem(stringResource(R.string.dependent_goals), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.food, module = MfpModule.Alimentacao) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) },
-                { MfpListItem(stringResource(R.string.dependent_objectives), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.health, module = MfpModule.Saude) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Goals) }) },
-                { MfpListItem(stringResource(R.string.dependent_workouts), leading = if (wide) null else ({ MfpListItemIcon(DependentGlyphs.workout, module = MfpModule.Saude) }), chevron = true, divided = true, compact = true, onClick = { navigator.navigate(MfpRoute.Workouts) }) },
-            ),
-        )
+        MfpDividedList(Modifier.padding(top = 8.dp), items = controls)
     }
     val cancelLink = Confirm(stringResource(R.string.dependent_cancel_link_title), stringResource(R.string.pending_cancel), { link?.let { vm.revokeInvite(it, leaveScreen = false) } }, body = stringResource(R.string.dependent_cancel_link_body, name), danger = true)
     val unlink = Confirm(stringResource(R.string.dependent_unlink_title, name), stringResource(R.string.dependent_unlink), vm::unlink, body = stringResource(R.string.dependent_unlink_body, name))

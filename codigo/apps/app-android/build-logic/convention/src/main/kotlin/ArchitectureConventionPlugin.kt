@@ -30,9 +30,20 @@ class ArchitectureConventionPlugin : Plugin<Project> {
                 deps[p.path] = targets
                 dirs[p.path] = p.projectDir.absolutePath
             }
+            // Onde cada módulo simulado (`:fake`) é usado, por configuração (ADR-0051).
+            val fakes = linkedMapOf<String, List<String>>()
+            rootProject.subprojects.forEach { p ->
+                p.configurations.forEach { cfg ->
+                    cfg.dependencies.withType(ProjectDependency::class.java).filter { it.path.endsWith(":fake") || it.path == ":core:testing" }.forEach { dep ->
+                        val key = "${p.path} -> ${dep.path}"
+                        fakes[key] = (fakes[key].orEmpty() + cfg.name).distinct().sorted()
+                    }
+                }
+            }
             verify.configure {
                 projectDependencies.set(deps)
                 projectDirs.set(dirs)
+                fakeUsages.set(fakes)
             }
         }
     }
