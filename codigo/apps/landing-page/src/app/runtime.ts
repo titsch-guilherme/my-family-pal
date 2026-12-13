@@ -3,6 +3,7 @@ import { createCookieConsentStore } from '@mfp/web-consent';
 import { parseRuntimeConfig, type RuntimeConfig } from '@mfp/web-config';
 import { createFetchHttpClient, type HttpClient } from '@mfp/web-networking';
 import { createConsoleTelemetry, noopTelemetry, type Telemetry } from '@mfp/web-telemetry';
+import { createRumTelemetryFromConfig } from '@mfp/web-telemetry/rum';
 import { createFakeInvitePreviewGateway, createHttpInvitePreviewGateway, type InvitePreviewGateway } from '../modules/invite-fallback/index.ts';
 import { createFakeWaitlistGateway, createHttpWaitlistGateway, type WaitlistGateway } from '../modules/waitlist/index.ts';
 import { analyticsFor, deferredAnalytics } from './analytics.ts';
@@ -48,7 +49,12 @@ export function createLandingRuntime(fetchImpl: typeof fetch = (...args) => fetc
   const settings = config.then(settingsFromConfig);
   const httpReady = config.then((c) => createFetchHttpClient({ baseUrl: c?.apiBaseUrl ?? '', fetch: fetchImpl }));
   const http: HttpClient = { request: async (request) => (await httpReady).request(request) } as HttpClient;
-  const telemetryReady = config.then((c) => (c?.telemetry.sink === 'console' ? createConsoleTelemetry() : noopTelemetry));
+  const telemetryReady = config.then((c): Telemetry => {
+    if (c?.telemetry.sink === 'console') return createConsoleTelemetry();
+    // CloudWatch RUM (ADR-0012): técnico, sem cookies; o SDK só é baixado quando o config.json tem o app monitor.
+    if (c?.telemetry.sink === 'rum') return createRumTelemetryFromConfig(c, 'landing-page', 'dev') ?? noopTelemetry;
+    return noopTelemetry;
+  });
   const waitlistReady = settings.then((s) => (s.fakeAdapters ? createFakeWaitlistGateway({ validTokens: [FAKE_CONFIRM_TOKEN] }) : createHttpWaitlistGateway(http)));
   const inviteReady = settings.then((s): InvitePreviewGateway =>
     s.fakeAdapters ? { getPreview: (token) => (token === FAKE_INVITE_TOKEN ? fakeInvites : unavailable).getPreview(token) } : createHttpInvitePreviewGateway(http),

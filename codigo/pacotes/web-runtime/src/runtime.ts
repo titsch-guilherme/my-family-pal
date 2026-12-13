@@ -3,6 +3,7 @@ import { createCognitoSessionProvider, createDevSessionProvider, type SessionPro
 import type { RuntimeConfig } from '@mfp/web-config';
 import { createFetchHttpClient, isHttpError, type HttpClient } from '@mfp/web-networking';
 import { createConsoleTelemetry, noopTelemetry, type Telemetry } from '@mfp/web-telemetry';
+import { createRumTelemetryFromConfig, type RumClientFactory } from '@mfp/web-telemetry/rum';
 
 /** Tudo de que uma árvore React de app/módulo precisa, criado uma vez por carregamento de página. */
 export interface WebRuntime {
@@ -23,12 +24,16 @@ export interface CreateWebRuntimeOptions {
   readonly session?: SessionProvider;
   readonly telemetry?: Telemetry;
   readonly queryClient?: QueryClient;
+  /** Versão implantada do app (release do RUM). */
+  readonly version?: string;
+  /** Fábrica do cliente RUM (testes). Padrão: `aws-rum-web` importado sob demanda. */
+  readonly rumClientFactory?: RumClientFactory;
 }
 
 export function createWebRuntime(config: RuntimeConfig, options: CreateWebRuntimeOptions): WebRuntime {
   const origin = options.origin ?? globalThis.location?.origin ?? '';
   const session = options.session ?? createSession(config, origin, options.fetch);
-  const telemetry = options.telemetry ?? createTelemetry(config, options.app);
+  const telemetry = options.telemetry ?? createTelemetry(config, options);
   const httpOptions = {
     session,
     onUnauthorized: () => telemetry.event('session.unauthorized'),
@@ -60,15 +65,13 @@ function createSession(config: RuntimeConfig, origin: string, fetchImpl?: typeof
   });
 }
 
-function createTelemetry(config: RuntimeConfig, app: string): Telemetry {
-  const context = { app, environment: config.environment };
+function createTelemetry(config: RuntimeConfig, options: CreateWebRuntimeOptions): Telemetry {
+  const context = { app: options.app, environment: config.environment };
   switch (config.telemetry.sink) {
     case 'console':
       return createConsoleTelemetry({ context });
     case 'rum':
-      // O cliente do CloudWatch RUM (aws-rum-web) entra aqui via createRumTelemetry quando o app
-      // monitor existir (ADR-0012). Até lá, nada é enviado.
-      return noopTelemetry;
+      return createRumTelemetryFromConfig(config, options.app, options.version ?? 'dev', options.rumClientFactory) ?? noopTelemetry;
     default:
       return noopTelemetry;
   }
