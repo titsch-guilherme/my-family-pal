@@ -218,8 +218,9 @@ public struct TrainingView: View {
             if let s = d.ongoing { ongoing(s) }
             if d.isEmpty {
                 empty
-            } else if let plan = d.plan {
-                planCard(plan, d)
+            } else {
+                // Treinos sem plano (DEC-192): sem o cartão do plano; a visão geral oferece "Criar plano" e lista os treinos.
+                if let plan = d.plan { planCard(plan, d) }
                 if !wide {
                     MfpSectionNav(label: T.workoutsPlanView, sections: [
                         (T.workoutsTabOverview, model.tab == .overview),
@@ -243,6 +244,7 @@ public struct TrainingView: View {
 
     private var dayTabLabel: String {
         guard let day = model.selectedDay, let w = day.workout else { return "" }
+        if day.loose { return w.name }
         if let wd = day.weekday { return T.healthJoinDot(Fmt.weekdayShort(wd), w.name) }
         return T.workoutsDayTab(day.position + 1, w.name)
     }
@@ -329,7 +331,39 @@ public struct TrainingView: View {
 
     // MARK: Visão geral
 
-    private func overview(_ d: TrainingOverview) -> some View {
+    @ViewBuilder private func overview(_ d: TrainingOverview) -> some View {
+        if d.plan == nil {
+            // Treinos, mas nenhum plano (como no web): "Criar plano", a lista "Treinos" e "Adicionar treino".
+            VStack(alignment: .leading, spacing: MfpSpace.s3) {
+                MfpButton(T.workoutsCreatePlan, variant: .outline) { model.sheet = .createPlan }
+                looseList(T.navWorkoutsSection, d)
+                addWorkoutButton
+            }
+        } else {
+            planOverview(d)
+        }
+    }
+
+    private var addWorkoutButton: some View {
+        Button { onOpenLibrary(.browse) } label: {
+            HStack(spacing: MfpSpace.s2) { MfpStrokeIcon(HealthGlyph.plus, size: 20); Text(T.workoutsAddWorkout) }
+        }
+        .buttonStyle(.mfp(.outline, fullWidth: false))
+    }
+
+    /// Treinos fora do plano: "Treinos" sem plano, "Outros treinos" com plano (DEC-192).
+    private func looseList(_ title: String, _ d: TrainingOverview) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title).font(MfpFont.sans(16, .headline, .bold)).foregroundStyle(MfpColor.textPrimary)
+                .accessibilityAddTraits(.isHeader)
+                .padding(.top, MfpSpace.s2)
+            ForEach(d.looseDays) { day in dayRow(day, d) }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(title)
+    }
+
+    private func planOverview(_ d: TrainingOverview) -> some View {
         VStack(alignment: .leading, spacing: MfpSpace.s3) {
             if weekly {
                 week(d)
@@ -351,6 +385,7 @@ public struct TrainingView: View {
                 .buttonStyle(.mfp(.outline, fullWidth: false))
                 if !weekly { Button(T.workoutsAddRest) {}.buttonStyle(.mfp(.text, fullWidth: false)) }
             }
+            if !d.others.isEmpty { looseList(T.workoutsOtherWorkouts, d) }
         }
     }
 
@@ -382,7 +417,10 @@ public struct TrainingView: View {
 
     private func dayNumber(_ day: PlanDay, rest: Bool = false) -> some View {
         VStack(spacing: 4) {
-            if let wd = day.weekday {
+            if day.loose {
+                // Treino fora do plano: só o número na lista (`.tp-num` do web).
+                Text("\(day.position - (data?.days.count ?? 0) + 1)").font(MfpFont.serif(24, .title))
+            } else if let wd = day.weekday {
                 // Semanal: o dia da semana e o horário (`<small>Seg</small><strong style="font-size:15px">18:00`).
                 Text(Fmt.weekdayShort(wd).uppercased(with: Fmt.locale)).font(MfpFont.sans(10, .caption2, .semibold)).tracking(0.8)
                 if let t = day.time, !rest { Text(t).font(MfpFont.serif(15, .subheadline)) }
@@ -403,7 +441,7 @@ public struct TrainingView: View {
             if !day.isRest { model.tab = .day(day.position) }
         } label: {
             HStack(spacing: 10) {
-                MfpStrokeIcon(HealthGlyph.handle, size: 20).foregroundStyle(MfpColor.textDisabled)
+                if !day.loose { MfpStrokeIcon(HealthGlyph.handle, size: 20).foregroundStyle(MfpColor.textDisabled) }
                 dayNumber(day, rest: day.isRest)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(day.workout?.name ?? T.workoutsRest).font(MfpFont.sans(16, .body, .bold)).foregroundStyle(MfpColor.textPrimary)

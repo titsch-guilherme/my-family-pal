@@ -12,8 +12,9 @@ on:
       - codigo/servicos/servicos-cqrs/**
       - codigo/pacotes/**
       - codigo/contratos/**
-      # prod's stopgap Amplify origin serves the landing built in the synth (mfp-prod-preview).
+      # The stopgap Amplify origins serve the web apps built in the synth (mfp-dev-preview, mfp-prod-preview).
       - codigo/apps/landing-page/**
+      - codigo/apps/web-app/**
       - codigo/pnpm-lock.yaml
       - .github/workflows/deploy-dev.yml
       - .github/workflows/_cdk-deploy.yml
