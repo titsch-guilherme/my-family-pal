@@ -168,6 +168,7 @@
     <string name="workouts_rest_suggested_cycle_end">Suggested rest; then the cycle starts over at Day 1</string>
     <string name="workouts_add_workout">Add workout</string>
     <string name="workouts_add_rest">Add rest day</string>
+    <string name="workouts_other_workouts">Other workouts</string>
     <string name="workouts_next_workout">Next workout · %1$s</string>
     <string name="workouts_tomorrow_at">tomorrow %1$s</string>
     <string name="workouts_day_detail">Day details</string>

@@ -378,7 +378,8 @@ export const createQueryHandlers = (deps: QueryDeps) => {
     },
 
     /**
-     * History of a measure, a performance or a goal, by date (RN-SAU-PROGRESSO-005). For a goal: its entries and the
+     * History of a measure, a performance or a goal, by date (RN-SAU-PROGRESSO-005); with none of them, every entry of
+     * the member. For a goal: its entries and the
      * earlier entries of the same measure (RN-SAU-PROGRESSO-008), with the target as reference. The chart's default
      * window (2 months) is the client's `from`; without it every entry is listed.
      */
@@ -405,7 +406,8 @@ export const createQueryHandlers = (deps: QueryDeps) => {
         const name = q.performanceName.toLowerCase();
         selected = entries.filter((e) => e.performanceName?.toLowerCase() === name);
       } else {
-        throw new ValidationError('Informe o objetivo, a medida ou o desempenho.', [{ pointer: '/goalId', detail: 'obrigatório' }]);
+        // Only the member (the contract requires no more): every entry, as the web's measures overview asks (DEC-193).
+        selected = entries;
       }
       return {
         items: sortEntries(selected)

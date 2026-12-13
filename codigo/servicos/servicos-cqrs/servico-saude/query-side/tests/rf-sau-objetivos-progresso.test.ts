@@ -179,6 +179,12 @@ describe('RF-SAU-PROGRESSO (leitura)', () => {
     ]);
   });
 
+  it('[RF-SAU-PROGRESSO-005] Só o membro: todos os registros (visão das medidas do web, DEC-193)', async () => {
+    const h = await makeHarness();
+    await h.save(entry('E1', 'guilherme', 78.1, '2026-12-01'), entry('E2', 'guilherme', 77.4, '2026-12-05'), entry('ET', THEO, 54.2, '2026-12-08'));
+    expect((await history(h, {})).items.map((i) => i.entryId)).toEqual(['E1', 'E2']);
+  });
+
   it('[RF-SAU-PROGRESSO-004] C01 Exclusão confirmada', async () => {
     const h = await makeHarness();
     await weightGoal(h, [[83.1, '2026-12-07']]);
