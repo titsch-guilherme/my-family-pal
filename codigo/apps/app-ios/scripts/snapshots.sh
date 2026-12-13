@@ -40,11 +40,17 @@ STATUS=0
 RESULTADOS=()
 for PACOTE in ${MFP_SNAPSHOT_PACKAGES:-Family Account Workouts Goals}; do
   ESQUEMA="MFPFeature$PACOTE"
+  # With more than one library product (the feature and its Fakes, ADR-0051) SwiftPM puts the test action only in the
+  # "<package>-Package" scheme; with a single product, in the package scheme itself.
+  XCESQUEMA=$ESQUEMA
+  if (cd "$RAIZ/Packages/Features/$PACOTE" && xcodebuild -list 2>/dev/null | grep -qx "[[:space:]]*$ESQUEMA-Package"); then
+    XCESQUEMA="$ESQUEMA-Package"
+  fi
   BUNDLE="$TMP/$PACOTE.xcresult"
-  echo "▶ $ESQUEMA ($DEST)"
+  echo "▶ $XCESQUEMA ($DEST)"
   ( cd "$RAIZ/Packages/Features/$PACOTE" && \
     TEST_RUNNER_MFP_SNAPSHOTS_DIR="$SAIDA" xcodebuild test -quiet \
-      -scheme "$ESQUEMA" -destination "$DEST" \
+      -scheme "$XCESQUEMA" -destination "$DEST" \
       -only-testing "${ESQUEMA}Tests/${MFP_SNAPSHOT_ONLY:-${PACOTE}SnapshotTests}" \
       -derivedDataPath "$TMP/dd-$PACOTE" -resultBundlePath "$BUNDLE" ) || STATUS=$?
   [ -d "$BUNDLE" ] && RESULTADOS+=("$BUNDLE")
