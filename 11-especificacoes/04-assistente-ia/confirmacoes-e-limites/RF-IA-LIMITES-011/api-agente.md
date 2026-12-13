@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-011
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: f61990bd76970c2c
-atualizado: 2026-12-12
+base: 0f0de97cc583cbd8
+atualizado: 2026-12-13
 ---
 
 # RF-IA-LIMITES-011 · api-agente — Pedidos em lote
@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0052 (proposto); Telas aprovadas: Assistente (rascunho); Componentes aprovados: ProposalCard (rascunho) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0052 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-04 |
 
@@ -90,7 +90,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Muitas alterações em um pedido` | `b460d34d6adaae64` |
 | RN | `RN-IA-LIMITES-013` | `a07768bd82dec04d` |
 | Contrato | `codigo/contratos/agent/commands/ResolvePendingAction.v1.json` | `774efa688466f33a` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `3fa8c3a3945804ed` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6b54d36f8bbf8162` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -104,3 +104,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |

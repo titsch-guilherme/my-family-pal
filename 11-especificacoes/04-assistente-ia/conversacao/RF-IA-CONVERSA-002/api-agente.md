@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-002
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 1827aa77309e3eb5
-atualizado: 2026-12-12
+base: 0d97e33fba79eccc
+atualizado: 2026-12-13
 ---
 
 # RF-IA-CONVERSA-002 · api-agente — Pedido em linguagem natural
@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0052 (proposto), ADR-0053 (proposto) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0052 (proposto; aprovado na revisão, falta propagar), ADR-0053 (proposto) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-09 |
 
@@ -92,7 +92,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Pergunta sem ação` | `a428e366d33615c0` |
 | RN | `RN-IA-CONVERSA-002` | `b2664860bd7f3514` |
 | RN | `RN-IA-CONVERSA-003` | `9c1872167c2bf2dd` |
-| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `7de30e2c03456d8b` |
+| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `93f190a9836b6eea` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -106,3 +106,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (7de30e2c→93f190a9) |

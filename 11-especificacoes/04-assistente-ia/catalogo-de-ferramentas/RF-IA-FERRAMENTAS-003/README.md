@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-FERRAMENTAS-003
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas]
 afeta: [api-agente]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-IA-FERRAMENTAS-003 — Ferramentas espelham commands e queries

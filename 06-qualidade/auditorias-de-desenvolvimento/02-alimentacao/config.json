@@ -1,0 +1,474 @@
+{
+  "descricao": "Suítes e regras da auditoria do módulo 02. Mesmo formato do config.json do módulo 01. As suítes apontam para onde o código vai nascer (serviço `servico-alimentacao`, módulos `foods`, `recipes` e `menu`); o diário, as metas e as restrições ficam em `foods` enquanto a decisão de módulos não mudar (11-especificacoes/02-alimentacao/config.json). `nativos` é a proposta levada ao responsável: só a imagem da câmera do leitor e as barras do sistema; todo o resto segue o design system (DEC-001).",
+  "aderencia_minima": 0.95,
+  "contrato": "nutrition",
+  "catalogo_destinos": [
+    "foods",
+    "recipes",
+    "menu"
+  ],
+  "dados_de_exemplo": "01-requisitos-funcionais/_artefatos/dados-de-exemplo/02-alimentacao.json",
+  "suites": [
+    {
+      "componente": "servico-alimentacao",
+      "nome": "command-side",
+      "pasta": "codigo/servicos/servicos-cqrs/servico-alimentacao/command-side",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "servico-alimentacao",
+      "nome": "query-side",
+      "pasta": "codigo/servicos/servicos-cqrs/servico-alimentacao/query-side",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "foods",
+      "pasta": "codigo/apps/web-app/modules/foods",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "recipes",
+      "pasta": "codigo/apps/web-app/modules/recipes",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "menu",
+      "pasta": "codigo/apps/web-app/modules/menu",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "shell",
+      "pasta": "codigo/apps/web-app/shell",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "web-app",
+      "nome": "ui-web",
+      "pasta": "codigo/pacotes/ui-web",
+      "comando": "node_modules/.bin/vitest run --reporter=default --reporter=junit --outputFile.junit={saida}"
+    },
+    {
+      "componente": "app-android",
+      "nome": "unit-jvm",
+      "pasta": "codigo/apps/app-android",
+      "requer": [
+        "$ANDROID_HOME",
+        "local.properties"
+      ],
+      "comando": "./gradlew --console=plain testDevDebugUnitTest testDebugUnitTest :core:common:test :core:contracts:test -Proborazzi.test.record=true",
+      "resultados": "**/build/test-results/**/TEST-*.xml",
+      "capturas": {
+        "pasta": "feature",
+        "plataforma": "and",
+        "origem": "roborazzi"
+      }
+    },
+    {
+      "componente": "app-ios",
+      "nome": "core",
+      "pasta": "codigo/apps/app-ios/Packages/Core",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "foods",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Foods",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "recipes",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Recipes",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "menu",
+      "pasta": "codigo/apps/app-ios/Packages/Features/Menu",
+      "requer": "xcrun",
+      "comando": "swift test --xunit-output .build/xunit.xml",
+      "resultados": ".build/xunit*.xml"
+    },
+    {
+      "componente": "app-ios",
+      "nome": "snapshots",
+      "pasta": "codigo/apps/app-ios",
+      "requer": "xcrun",
+      "comando": "scripts/snapshots.sh {saida_dir} {saida}",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "ios",
+        "origem": "swift-snapshot-testing"
+      }
+    },
+    {
+      "componente": "app-android",
+      "nome": "maestro",
+      "pasta": "codigo/e2e-mobile",
+      "requer": "maestro",
+      "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_ANDROID_DEVICE:+--device $MFP_ANDROID_DEVICE} --platform android test flows/alimentacao --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=and --include-tags=and --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "and",
+        "origem": "maestro"
+      }
+    },
+    {
+      "componente": "app-ios",
+      "nome": "maestro",
+      "pasta": "codigo/e2e-mobile",
+      "requer": "maestro",
+      "comando": "MAESTRO_CLI_NO_ANALYTICS=1 MAESTRO_CLI_ANALYSIS_NOTIFICATION_DISABLED=true maestro ${MFP_IOS_DEVICE:+--device $MFP_IOS_DEVICE} --platform ios test flows/alimentacao --config config.yaml -e APP_ID=com.myfamilypal.app.dev -e PLAT=ios --include-tags=ios --format JUNIT --output {saida} --test-output-dir {saida_dir}/maestro",
+      "capturas": {
+        "pasta": "{saida_dir}",
+        "plataforma": "ios",
+        "origem": "maestro"
+      }
+    }
+  ],
+  "nativos": [
+    {
+      "componente": "BarcodeScanner (imagem da câmera)",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "comparacao": "mascara",
+      "telas": [
+        {
+          "tela": "AdicionarAlimento",
+          "estados": [
+            "leitor"
+          ]
+        }
+      ],
+      "motivo": "A imagem da câmera é do sistema e muda a cada captura; a moldura, a lanterna e o botão de digitar seguem o design system. Proposta ao responsável em 2026-12-12."
+    },
+    {
+      "componente": "Barras do sistema (status e navegação)",
+      "plataformas": [
+        "and",
+        "ios"
+      ],
+      "comparacao": "mascara",
+      "motivo": "O sistema desenha relógio, bateria e a barra de gestos; o protótipo não as desenha. Mesma classe das exceções com `regra` (DEC-056). Proposta ao responsável em 2026-12-12."
+    }
+  ],
+  "cenarios_sem_estado": [
+    {
+      "rf": "RF-ALI-ALIMENTO-001",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-002",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-003",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Permissão: a tela é a mesma do estado capturado, sem as ações de edição; provado por teste de unidade do caso de uso e do serviço."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-004",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-004",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-005",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-007",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-011",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Configuração fora deste módulo (unidade de medida, lanche da noite do cardápio); provado por teste de unidade."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-014",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-ALIMENTO-016",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-RECEITA-002",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Permissão: a tela é a mesma do estado capturado, sem as ações de edição; provado por teste de unidade do caso de uso e do serviço."
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "criterios": [
+        "C02",
+        "C03",
+        "C05"
+      ],
+      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-RECEITA-003",
+      "criterios": [
+        "C06"
+      ],
+      "motivo": "Permissão: a tela é a mesma do estado capturado, sem as ações de edição; provado por teste de unidade do caso de uso e do serviço."
+    },
+    {
+      "rf": "RF-ALI-RECEITA-004",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-RECEITA-008",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-MACRO-001",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-MACRO-001",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-MACRO-002",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Permissão: a tela é a mesma do estado capturado, sem as ações de edição; provado por teste de unidade do caso de uso e do serviço."
+    },
+    {
+      "rf": "RF-ALI-MACRO-009",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-MACRO-010",
+      "criterios": [
+        "C07",
+        "C08"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-MACRO-012",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Regra de dados sem efeito visual próprio (cópia de valores, cálculo, propriedade por membro); provado por teste do serviço."
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-002",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-002",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-RESTRICAO-005",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-001",
+      "criterios": [
+        "C04"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-002",
+      "criterios": [
+        "C02",
+        "C05"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-003",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-004",
+      "criterios": [
+        "C05"
+      ],
+      "motivo": "Permissão: a tela é a mesma do estado capturado, sem as ações de edição; provado por teste de unidade do caso de uso e do serviço."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-005",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Regra de dados sem efeito visual próprio (cópia de valores, cálculo, propriedade por membro); provado por teste do serviço."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-006",
+      "criterios": [
+        "C02",
+        "C04"
+      ],
+      "motivo": "Regra de dados sem efeito visual próprio (cópia de valores, cálculo, propriedade por membro); provado por teste do serviço."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-007",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Validação de campo ou de regra de entrada: a mensagem aparece no próprio formulário do estado capturado; o cenário é provado por teste de unidade e de componente, sem captura própria."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-009",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Regra de dados sem efeito visual próprio (cópia de valores, cálculo, propriedade por membro); provado por teste do serviço."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-011",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Permissão: a tela é a mesma do estado capturado, sem as ações de edição; provado por teste de unidade do caso de uso e do serviço."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-013",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Configuração fora deste módulo (unidade de medida, lanche da noite do cardápio); provado por teste de unidade."
+    },
+    {
+      "rf": "RF-ALI-DIARIO-015",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Configuração fora deste módulo (unidade de medida, lanche da noite do cardápio); provado por teste de unidade."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-002",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Permissão: a tela é a mesma do estado capturado, sem as ações de edição; provado por teste de unidade do caso de uso e do serviço."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-002",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-004",
+      "criterios": [
+        "C03"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-005",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Regra de dados sem efeito visual próprio (cópia de valores, cálculo, propriedade por membro); provado por teste do serviço."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-009",
+      "criterios": [
+        "C02",
+        "C03"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-010",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Regra de dados sem efeito visual próprio (cópia de valores, cálculo, propriedade por membro); provado por teste do serviço."
+    },
+    {
+      "rf": "RF-ALI-CARDAPIO-011",
+      "criterios": [
+        "C02"
+      ],
+      "motivo": "Variação visível que o protótipo aprovado não desenha como estado próprio; reaproveita os componentes do estado capturado e fica provada por teste de componente. Se a implementação web mostrar diferença relevante, vira divergência e estado novo (regra 21)."
+    }
+  ],
+  "estados_sem_captura": [],
+  "excecoes_aderencia": [],
+  "telas_por_plataforma": [],
+  "adiamentos": []
+}

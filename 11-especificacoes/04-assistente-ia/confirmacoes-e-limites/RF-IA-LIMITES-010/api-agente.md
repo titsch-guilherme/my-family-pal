@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-010
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: a631d097818fa9fd
-atualizado: 2026-12-12
+base: f167364446e36c6a
+atualizado: 2026-12-13
 ---
 
 # RF-IA-LIMITES-010 · api-agente — Permissões atuais a cada pedido
@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Telas aprovadas: Assistente (rascunho); Componentes aprovados: ProposalCard (rascunho) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Papel muda entre o resumo e a confirmação` | `61b30e205d9b3cc0` |
 | Cenário | `Usuário removido com conversa aberta` | `7f21dad65843bda8` |
 | RN | `RN-IA-LIMITES-012` | `9e2c8aa75e000c12` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `3fa8c3a3945804ed` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6b54d36f8bbf8162` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -99,3 +99,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |

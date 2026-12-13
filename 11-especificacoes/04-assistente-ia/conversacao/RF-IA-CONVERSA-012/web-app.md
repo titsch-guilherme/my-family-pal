@@ -7,8 +7,8 @@ rf: RF-IA-CONVERSA-012
 componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
-base: 52c57e638385f014
-atualizado: 2026-12-12
+base: f13e51072a0c94e9
+atualizado: 2026-12-13
 ---
 
 # RF-IA-CONVERSA-012 · web-app — Limite de uso atingido e assistente indisponível
@@ -25,11 +25,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Sem sugestão a confirmar: IA-P-17; ADRs aprovados: ADR-0024 (adiado); Telas aprovadas: Assistente (rascunho); Componentes aprovados: ProposalCard (rascunho) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0024 (adiado); Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
 | Telas em `3-aprovado` | ⛔ | fora de 3-aprovado: Assistente |
 | Componentes do design system em `3-aprovado` | ⛔ | fora de 3-aprovado: ProposalCard |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: IA-P-17 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-17 |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
 
@@ -179,9 +179,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Muitos pedidos em pouco tempo` | `ba978e6883bc8244` |
 | RN | `RN-IA-CONVERSA-015` | `68d67d594049b7b0` |
 | RN | `RN-IA-CONVERSA-016` | `d91d204b8790407b` |
-| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `7de30e2c03456d8b` |
+| Contrato | `codigo/contratos/agent/commands/SendMessage.v1.json` | `93f190a9836b6eea` |
 | Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `129124d9093f722c` |
-| Tela | `assistente-ia/Assistente` | `0bbfe71b7aeb6ad4` |
+| Tela | `assistente-ia/Assistente` | `ca973703a3257023` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -209,3 +209,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (7de30e2c→93f190a9); Tela `assistente-ia/Assistente` (0bbfe71b→ca973703) |

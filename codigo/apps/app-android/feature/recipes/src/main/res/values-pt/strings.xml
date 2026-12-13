@@ -4,4 +4,79 @@
     <string name="recipes_error">Não foi possível carregar. Tente de novo em instantes.</string>
 
     <string name="recipes_title">Receitas</string>
+
+    <string name="nutrition_breakfast">Café da manhã</string>
+    <string name="nutrition_lunch">Almoço</string>
+    <string name="nutrition_afternoon_snack">Lanche da tarde</string>
+    <string name="nutrition_dinner">Jantar</string>
+    <string name="nutrition_late_snack">Lanche da noite</string>
+    <string name="nutrition_meal">Refeição</string>
+    <string name="nutrition_macros">Macros</string>
+    <string name="nutrition_calories">Calorias</string>
+    <string name="nutrition_carbs">Carboidrato</string>
+    <string name="nutrition_protein">Proteína</string>
+    <string name="nutrition_fat">Gordura</string>
+    <string name="nutrition_saturated">Saturada</string>
+    <string name="nutrition_unsaturated">Insaturada</string>
+    <string name="nutrition_optional">(opcional)</string>
+    <string name="nutrition_recipe">Receita</string>
+    <string name="nutrition_measure">Medida</string>
+    <string name="nutrition_facts">Informação nutricional</string>
+    <string name="nutrition_facts_per">Informação nutricional (por %1$s)</string>
+    <string name="nutrition_values_per">Valores por %1$s</string>
+    <string name="nutrition_split_label">Carboidrato %1$s%, proteína %2$s%, gordura %3$s% das calorias</string>
+    <string name="nutrition_kcal_per_serving">%1$s kcal por porção</string>
+    <string name="nutrition_contains">Contém %1$s</string>
+    <string name="nutrition_restriction_warning">Contém %1$s: atenção à %2$s de %3$s</string>
+    <string name="nutrition_allergens_missing">Alérgenos não informados</string>
+    <string name="nutrition_log">Registrar</string>
+    <string name="nutrition_add">Adicionar</string>
+    <string name="nutrition_edit">Editar</string>
+    <string name="nutrition_delete">Excluir</string>
+    <string name="nutrition_delete_named">Excluir “%1$s”?</string>
+    <string name="nutrition_undo">Desfazer</string>
+    <string name="nutrition_more_actions">Mais ações</string>
+    <string name="nutrition_mark_favorite">Marcar como favorito</string>
+    <string name="nutrition_you">Você</string>
+    <string name="nutrition_whose_data">De quem são os dados</string>
+    <string name="nutrition_name">Nome</string>
+    <string name="nutrition_today">Hoje</string>
+    <string name="nutrition_yesterday">Ontem</string>
+    <string name="nutrition_tomorrow">Amanhã</string>
+
+    <string name="add_food_new_recipe">Nova receita</string>
+    <string name="add_food_create_recipe">Criar receita</string>
+
+    <string name="recipes_search_placeholder">Buscar receita</string>
+    <string name="recipes_all">Todas</string>
+    <string name="recipes_lunch_and_dinner">Almoço e jantar</string>
+    <string name="recipes_snacks">Lanches</string>
+    <string name="recipes_favorites">Favoritas</string>
+    <string name="recipes_servings_count">%1$s porções</string>
+    <string name="recipes_empty_body">As receitas da família entram no cardápio e no diário com os valores calculados dos ingredientes.</string>
+    <string name="recipes_yields_short">rende %1$s</string>
+    <string name="recipes_ingredients">Ingredientes</string>
+    <string name="recipes_instructions">Modo de preparo</string>
+    <string name="recipes_nutrients_per_serving">Nutrientes por porção</string>
+    <string name="recipes_partial_ingredients">* Parcial: %1$s ingrediente sem este dado (%2$s)</string>
+    <string name="recipes_log_to_diary">Registrar no diário</string>
+    <string name="recipes_mark_favorite">Marcar como favorita</string>
+    <string name="recipes_meals_question">Em que refeições ela entra</string>
+    <string name="recipes_meals_hint">Marque ao menos uma. O cardápio só a coloca nessas refeições.</string>
+    <string name="recipes_yield_field">Rende (porções)</string>
+    <string name="recipes_prep_time">Tempo de preparo</string>
+    <string name="recipes_add_ingredient">Adicionar ingrediente</string>
+    <string name="recipes_calculated">calculado dos ingredientes</string>
+    <string name="recipes_instructions_placeholder">Doure a cebola…</string>
+    <string name="recipes_save">Salvar receita</string>
+    <string name="recipes_ingredient">Ingrediente</string>
+    <string name="recipes_edit_title">Editar receita</string>
+    <string name="recipes_delete_body">Esta receita está no cardápio de %1$s. Os cardápios já planejados não mudam, e os registros do diário guardam os valores.</string>
+    <string name="recipes_deleted">Receita excluída.</string>
+    <string name="recipes_add_one_ingredient">Adicione ao menos um ingrediente.</string>
+
+    <string name="nutrition_serving">porção</string>
+    <string name="nutrition_servings">porções</string>
+
+    <string name="recipes_pick_one_meal">Marque ao menos uma refeição</string>
 </resources>

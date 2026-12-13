@@ -25,9 +25,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Sem sugestão a confirmar: IA-P-11; ADRs aprovados: ADR-0056 (proposto); Telas aprovadas: AcoesDoAssistente (rascunho), Assistente (rascunho); Componentes aprovados: ProposalCard (rascunho) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: AcoesDoAssistente (rascunho; aprovada na revisão, falta mover), Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: IA-P-11 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-11 |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
 

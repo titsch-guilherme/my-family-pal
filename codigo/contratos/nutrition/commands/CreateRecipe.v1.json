@@ -113,6 +113,12 @@
     "instructions": {
       "type": "string",
       "maxLength": 5000
+    },
+    "prepMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 600,
+      "description": "Tempo de preparo em minutos (RN-ALI-RECEITA-002)."
     }
   },
   "required": [

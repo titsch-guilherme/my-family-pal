@@ -26,7 +26,7 @@ Cenário: Busca encontra itens do catálogo base e da família
 Cenário: Busca sem resultado
   Dado que nenhum alimento corresponde a "xyzw"
   Quando o usuário busca por "xyzw"
-  Então vê "Nenhum alimento encontrado" e a opção "Cadastrar alimento" (RF-ALI-ALIMENTO-005)
+  Então vê "Nada encontrado para “xyzw”" e a opção "Cadastrar alimento" (RF-ALI-ALIMENTO-005)
 
 Cenário: Busca curta demais
   Quando o usuário digita só 1 caractere
@@ -170,7 +170,7 @@ Cenário: Alimento em uso
 Cenário: Código desconhecido
   Dado que o código 7890000000017 não existe nos catálogos
   Quando o usuário o lê ou digita
-  Então o app mostra "Produto não encontrado" e oferece "Cadastrar este produto"
+  Então o app mostra "Não encontramos o código 7890000000017" e oferece "Cadastrar com este código"
   E o formulário de RF-ALI-ALIMENTO-005 abre com o código preenchido
 ```
 

@@ -1,14 +1,14 @@
 ---
 id: MOD-IA
 status: rascunho
-deriva_de: [00-visao/proposta-de-valor, 98-prompt/2026-12-07-001-initial-review.md, 98-prompt/2026-12-13-003-modulo-04-assistente.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios]
+deriva_de: [00-visao/proposta-de-valor, 98-prompt/2026-12-07-001-initial-review.md, 98-prompt/2026-12-13-008-modulo-04-assistente.md, 01-requisitos-funcionais/01-identidade-e-familia, 01-requisitos-funcionais/02-alimentacao, 01-requisitos-funcionais/03-saude-e-exercicios]
 afeta: [api-agente, app-android, app-ios, web-app, servico-identidade-familia, servico-alimentacao, servico-saude]
 atualizado: 2026-12-13
 ---
 
 # 04-assistente-ia
 
-> **Módulo retomado em 2026-12-13** a pedido do responsável (`98-prompt/2026-12-13-003-modulo-04-assistente.md`). A revisão estava adiada desde 2026-12-07 (`ADI-004`). As decisões que dependem do modelo de linguagem (`ADR-0024`, `ADI-001`, `ADI-002`, `ADI-013`) voltam para decisão na rodada de revisão deste módulo.
+> **Módulo retomado em 2026-12-13** a pedido do responsável (`98-prompt/2026-12-13-008-modulo-04-assistente.md`). A revisão estava adiada desde 2026-12-07 (`ADI-004`). As decisões que dependem do modelo de linguagem (`ADR-0024`, `ADI-001`, `ADI-002`, `ADI-013`) voltam para decisão na rodada de revisão deste módulo.
 
 Assistente de IA presente no app, capaz de operar por conversa todas as funcionalidades disponíveis na interface (premissa AI Native, invariante 5 do `AGENTS.md`).
 

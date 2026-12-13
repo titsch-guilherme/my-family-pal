@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-PLANOS-001
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/planos-de-treino]
 afeta: [servico-saude, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-IA-PLANOS-001 — Sugerir e montar um plano de treino

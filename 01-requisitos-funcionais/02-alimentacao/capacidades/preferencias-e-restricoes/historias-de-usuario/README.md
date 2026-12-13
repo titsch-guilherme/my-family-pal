@@ -28,7 +28,7 @@ Cenário: Uma dieta por vez
   Então a dieta passa a ser "Vegana" e "Vegetariana" deixa de estar marcada
 
 Cenário: Sem dieta
-  Quando "Marina" escolhe "Sem restrição de dieta" e salva
+  Quando "Marina" escolhe "Sem dieta específica" e salva
   Então ela volta a não ter dieta
 ```
 

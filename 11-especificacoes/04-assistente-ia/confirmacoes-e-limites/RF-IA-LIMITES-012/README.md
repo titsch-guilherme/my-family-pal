@@ -4,7 +4,7 @@ status: gerado
 rf: RF-IA-LIMITES-012
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites]
 afeta: [api-agente]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-IA-LIMITES-012 — Não revelar o que o usuário não pode ver

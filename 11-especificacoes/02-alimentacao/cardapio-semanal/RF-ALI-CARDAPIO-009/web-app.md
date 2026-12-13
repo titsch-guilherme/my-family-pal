@@ -1,0 +1,232 @@
+---
+id: ESP-RF-ALI-CARDAPIO-009-web-app
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-ALI-CARDAPIO-009
+componente: web-app
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
+afeta: [web-app]
+base: e4783b2c76cea4ce
+atualizado: 2026-12-12
+---
+
+# RF-ALI-CARDAPIO-009 · web-app — Avisos quando não é possível atender as metas
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-ALI-CARDAPIO-009](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario/README.md#rf-ali-cardapio-009--avisos-quando-não-é-possível-atender-as-metas) · capacidade `cardapio-semanal` · visão do RF: [README](README.md) · fila: [_por-componente/web-app.md](../../_por-componente/web-app.md)
+
+> Como membro adulto, quero ser avisado quando o catálogo ou as metas não permitem um bom plano, para saber o que fazer.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Cardapio |
+| Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
+| Fluxos em `3-aprovado` | ✅ | 02-planejar-a-semana |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: ALI-P-07 |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `@mfp/web-app-menu` (remote) em `codigo/apps/web-app/modules/menu/` (já existe na fundação).
+- **Camadas:** `src/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/web-app](../../../../03-arquitetura/02-por-componente/web-app/README.md) · ficha [04-componentes/web-app](../../../../04-componentes/web-app/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-GenerateWeeklyMenu` | envia (`POST`, com `Idempotency-Key` por tentativa) | [GenerateWeeklyMenu.v1.json](../../../../codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `@mfp/contracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Cardapio](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/README.md) | `semana`, `vazio`, `gerar`, `gerando`, `rascunho`, `avisos`, `aprovar`, `aprovado`, `refeicao`, `duplicarRefeicao`, `duplicarSemana`, `semanaPassada`, `hoje` | compact, medium, expanded, large | [Cardapio.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/web-app.md](../../../00-design-system/ActionDock/web-app.md) | 3-aprovado |
+| Avatar | [Avatar/web-app.md](../../../00-design-system/Avatar/web-app.md) | 3-aprovado |
+| Badge | [Badge/web-app.md](../../../00-design-system/Badge/web-app.md) | 3-aprovado |
+| Banner | [Banner/web-app.md](../../../00-design-system/Banner/web-app.md) | 3-aprovado |
+| Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
+| Card | [Card/web-app.md](../../../00-design-system/Card/web-app.md) | 3-aprovado |
+| Checkbox | [Checkbox/web-app.md](../../../00-design-system/Checkbox/web-app.md) | 3-aprovado |
+| Chip | [Chip/web-app.md](../../../00-design-system/Chip/web-app.md) | 3-aprovado |
+| EmptyState | [EmptyState/web-app.md](../../../00-design-system/EmptyState/web-app.md) | 3-aprovado |
+| Field | [Field/web-app.md](../../../00-design-system/Field/web-app.md) | 3-aprovado |
+| IconButton | [IconButton/web-app.md](../../../00-design-system/IconButton/web-app.md) | 3-aprovado |
+| ListItem | [ListItem/web-app.md](../../../00-design-system/ListItem/web-app.md) | 3-aprovado |
+| MealCard | [MealCard/web-app.md](../../../00-design-system/MealCard/web-app.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
+| ProgressBar | [ProgressBar/web-app.md](../../../00-design-system/ProgressBar/web-app.md) | 3-aprovado |
+| SegmentedControl | [SegmentedControl/web-app.md](../../../00-design-system/SegmentedControl/web-app.md) | 3-aprovado |
+| Sheet | [Sheet/web-app.md](../../../00-design-system/Sheet/web-app.md) | 3-aprovado |
+| Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
+| TabBar | [TabBar/web-app.md](../../../00-design-system/TabBar/web-app.md) | 3-aprovado |
+| TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
+
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Cardapio | `mfp-action-dock` | — | `ActionDock` | ✓ |
+| Cardapio | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `Avatar` | ✓ |
+| Cardapio | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
+| Cardapio | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
+| Cardapio | `mfp-card` | — | `Card` | ✓ |
+| Cardapio | `mfp-checkbox` | — | `Checkbox` | ✓ |
+| Cardapio | `mfp-chip` | — | `Chip` | falta |
+| Cardapio | `mfp-dialog` | — | `Dialog` | ✓ |
+| Cardapio | `mfp-empty-state` | — | `EmptyState` | ✓ |
+| Cardapio | `mfp-fab` | `floating` | `Fab` | falta |
+| Cardapio | `mfp-field` | — | `Field` | ✓ |
+| Cardapio | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| Cardapio | `mfp-list-item` | `interactive` | `ListItem` | ✓ |
+| Cardapio | `mfp-macro-bar` | — | `MacroBar` | ✓ |
+| Cardapio | `mfp-meal-card` | — | `MealCard` | falta |
+| Cardapio | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| Cardapio | `mfp-progress` | `indeterminate` | `ProgressBar` | ✓ |
+| Cardapio | `mfp-segmented` | — | `Segmented` | falta |
+| Cardapio | `mfp-sheet` | `contained` | `Sheet` | ✓ |
+| Cardapio | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| Cardapio | `mfp-tab-bar` | — | `TabBar` | ✓ |
+| Cardapio | `mfp-top-bar` | `large` | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Cardapio: `.sx-members`: gap 8px · padding 2px 0 4px
+- Cardapio: `.sx-section`: width 100%
+- Cardapio: `.sx-stack`: gap 12px · min-width 0
+- Cardapio: `.sx-split`: gap 16px
+- Cardapio: `.sx-grid`: gap 12px
+- Cardapio: `.sx-day`: gap 8px
+- Cardapio: `.sx-day__label`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Cardapio: `.sx-day__label small`: font 400 13px/1.3 "DM Sans"
+- Cardapio: `.sx-group`: margin 6px 0 0 · font 700 12px/1.3 "DM Sans"
+- Cardapio: `.sx-dock`: gap 10px · width 100%
+- Cardapio: `.sx-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- Cardapio: `.sx-fields`: gap 16px
+- Cardapio: `.sx-panel`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Cardapio: `.sx-panel h2, .sx-panel h3`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Cardapio: `.sx-note`: margin 0 · font 400 13px/1.4 "DM Sans"
+- Cardapio: `.sx-big`: margin 0 · font 600 34px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Cardapio: `.sx-big small`: font 500 14px/1 "DM Sans"
+- Cardapio: `.sx-chips`: gap 8px
+- Cardapio: `.sx-photo`: border-radius 16px
+- Cardapio: `.sx-photo svg`: width 40px · height 40px
+- Cardapio: `.sx-fieldset`: margin 0 · padding 0 · border 0 · gap 8px
+- Cardapio: `.sx-fieldset > legend`: padding 0 · margin-bottom 4px
+- Cardapio: `.sx-qty`: gap 12px
+- Cardapio: `.sx-row`: gap 12px
+- Cardapio: `.sx-fab-space`: height 72px
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `cardapio-avisos` | Cardapio `avisos` | compact, medium, expanded, large | — |
+
+**Fluxos:** [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
+- **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-ALI-CARDAPIO-006` | O cardápio usa **apenas receitas elegíveis do catálogo da família** (`RN-ALI-RECEITA-007`). Uma receita aparece no máximo 2 vezes por semana, salvo falta de receitas. |
+| `RN-ALI-CARDAPIO-007` | **Melhor esforço:** o app busca a melhor cobertura possível. Se não alcança a faixa, o cardápio é gerado mesmo assim, com aviso por dia e membro. Nunca cria receitas nem inclui alimento fora do catálogo da família. Sem receitas elegíveis para um tipo de refeição, essa refeição fica vazia com aviso. Sem metas, usa porção padrão. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-USAB-011](../../../../02-requisitos-nao-funcionais/01-sistema/usabilidade-e-acessibilidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0017](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0017-assistente-com-capacidades-do-usuario.md) (aprovado), [ADR-0018](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) (aprovado), [ADR-0050](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0050-geracao-do-cardapio-por-otimizacao-no-servico.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Cobertura baixa | cobre | unidade + UI | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-009.test.tsx` |
+| C02 Ninguém tem meta | provável N/A | unidade + UI | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-009.test.tsx` |
+| C03 Poucas receitas | provável N/A | unidade + UI | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-009.test.tsx` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-CARDAPIO-009] <título do cenário>`, para `grep -r RF-ALI-CARDAPIO-009 codigo/` achar todos.
+
+- **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/02-alimentacao/cardapio-semanal/RF-ALI-CARDAPIO-009.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-CARDAPIO-009 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 02-alimentacao --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-ALI-CARDAPIO-009` | `1cccc628773ee593` |
+| Cenário | `Cobertura baixa` | `78aa8060b80814f3` |
+| Cenário | `Ninguém tem meta` | `6bf3d85df0961b72` |
+| Cenário | `Poucas receitas` | `7df24c88f31e5aff` |
+| RN | `RN-ALI-CARDAPIO-006` | `d6389a6006fc0a1b` |
+| RN | `RN-ALI-CARDAPIO-007` | `1151cfc2273bfcf4` |
+| Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ba89d172a80a8619` |
+| Tela | `alimentacao/Cardapio` | `bf4d544a18ee9da0` |
+| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Card` | `b02205848c0fef54` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `EmptyState` | `e81b481a75b072a7` |
+| Componente | `Field` | `d52ff7b13a7cc200` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `ListItem` | `e28783b7588ad6d2` |
+| Componente | `MealCard` | `9641d3c1801d0c47` |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
+| Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
+| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Fluxo | `alimentacao/02-planejar-a-semana` | `16f825fa588a75da` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Tela `alimentacao/Cardapio` (c06c94a4→bf4d544a) |

@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-014
 componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
-base: bd23a1003eedd3c6
-atualizado: 2026-12-12
+base: d3d472b493df756c
+atualizado: 2026-12-13
 ---
 
 # RF-IA-LIMITES-014 · web-app — Limites em temas de saúde
@@ -25,11 +25,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Sem sugestão a confirmar: IA-P-18; ADRs aprovados: ADR-0053 (proposto), ADR-0056 (proposto); Telas aprovadas: Assistente (rascunho); Componentes aprovados: ProposalCard (rascunho) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0053 (proposto), ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
 | Telas em `3-aprovado` | ⛔ | fora de 3-aprovado: Assistente |
 | Componentes do design system em `3-aprovado` | ⛔ | fora de 3-aprovado: ProposalCard |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: IA-P-18 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-18 |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
 
@@ -142,7 +142,7 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 ## 6. Qualidade exigida
 
 - **RNF:** [RNF-AGENTE-SEG-015](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md), [RNF-AGENTE-QUAL-001](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
-- **ADRs:** [ADR-0056](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema.md) (proposto), [ADR-0053](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0053-avaliacao-do-assistente-como-contexto-de-qualidade-proprio.md) (proposto).
+- **ADRs:** [ADR-0053](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0053-avaliacao-do-assistente-como-contexto-de-qualidade-proprio.md) (proposto), [ADR-0056](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema.md) (proposto).
 
 ## 7. Critérios de aceite → testes
 
@@ -177,8 +177,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Remédios e suplementos` | `c4781b47aa038e16` |
 | RN | `RN-IA-LIMITES-016` | `becaf85c125a9f7d` |
 | RN | `RN-IA-LIMITES-017` | `2f16391fae102a08` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `3fa8c3a3945804ed` |
-| Tela | `assistente-ia/Assistente` | `0bbfe71b7aeb6ad4` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6b54d36f8bbf8162` |
+| Tela | `assistente-ia/Assistente` | `ca973703a3257023` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -206,3 +206,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f); Tela `assistente-ia/Assistente` (0bbfe71b→ca973703) |

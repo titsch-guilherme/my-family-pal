@@ -2,7 +2,7 @@
 id: ESP-FILA-WEB-IA
 status: gerado
 afeta: [web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Fila de `web-app` — 04-assistente-ia

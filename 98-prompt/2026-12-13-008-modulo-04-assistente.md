@@ -1,5 +1,5 @@
 ---
-id: PROMPT-2026-12-13-003
+id: PROMPT-2026-12-13-008
 status: registro
 atualizado: 2026-12-13
 ---
@@ -18,4 +18,4 @@ Entrega: módulo [`04-assistente-ia`](../01-requisitos-funcionais/04-assistente-
 
 > vou ficar AFK siga o maximo que puder sem depender de mim. se uma decisão parecer ser a correta, siga com ela e apenas documente
 
-Efeito: as escolhas de trabalho desta entrega foram tomadas sem consulta e estão registradas como `DEC-060` a `DEC-066` em [`decisoes-de-implementacao.md`](../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md). As perguntas de produto (`IA-P-13` a `IA-P-19`) continuam como sugestão, para o responsável decidir na rodada r01 do módulo.
+Efeito: as escolhas de trabalho desta entrega foram tomadas sem consulta e estão registradas como `DEC-081` a `DEC-087` em [`decisoes-de-implementacao.md`](../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md). As perguntas de produto (`IA-P-13` a `IA-P-19`) continuam como sugestão, para o responsável decidir na rodada r01 do módulo.

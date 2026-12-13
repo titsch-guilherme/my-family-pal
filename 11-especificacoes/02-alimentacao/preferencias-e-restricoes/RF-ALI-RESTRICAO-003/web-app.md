@@ -1,0 +1,204 @@
+---
+id: ESP-RF-ALI-RESTRICAO-003-web-app
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-ALI-RESTRICAO-003
+componente: web-app
+deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
+afeta: [web-app]
+base: 8f3005fe10b00753
+atualizado: 2026-12-12
+---
+
+# RF-ALI-RESTRICAO-003 · web-app — Restrições de um dependente
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-ALI-RESTRICAO-003](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario/README.md#rf-ali-restricao-003--restrições-de-um-dependente) · capacidade `preferencias-e-restricoes` · visão do RF: [README](README.md) · fila: [_por-componente/web-app.md](../../_por-componente/web-app.md)
+
+> Como responsável, quero marcar a alergia a amendoim da minha filha, para que a família toda planeje sem amendoim nas refeições dela.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Telas em `3-aprovado` | ✅ | Restricoes |
+| Componentes do design system em `3-aprovado` | ✅ | 12 componentes |
+| Fluxos em `3-aprovado` | ✅ | 03-meta-restricoes-e-catalogo |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Módulo:** `@mfp/web-app-foods` (remote) em `codigo/apps/web-app/modules/foods/` (já existe na fundação).
+- **Camadas:** `src/{domain,application,adapters/outbound,adapters/inbound,di}`. `domain` com entidades e portas; `application` com um caso de uso por intenção; `adapters/outbound` com o cliente HTTP do contrato e um fake; `adapters/inbound` com estado de tela (UDF) e a tela; `di` com a composição.
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#33-regras-obrigatórias-e-verificáveis) (R1 a R7). Navegação para outro domínio só por `core:navigation`.
+- **Arquitetura do componente:** [03-arquitetura/02-por-componente/web-app](../../../../03-arquitetura/02-por-componente/web-app/README.md) · ficha [04-componentes/web-app](../../../../04-componentes/web-app/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `CMD-SetDietaryRestrictions` | envia (`POST`, com `Idempotency-Key` por tentativa) | [SetDietaryRestrictions.v1.json](../../../../codigo/contratos/nutrition/commands/SetDietaryRestrictions.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+| `QRY-GetDietaryRestrictions` | consulta (`GET`); respeita a consistência eventual | [GetDietaryRestrictions.v1.json](../../../../codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
+
+Implemente contra o **fake** do contrato (`adapters/outbound`) para não depender do serviço; a integração real entra no teste E2E do RF depois que o serviço estiver em `implementada`. Tipos e paths vêm de `@mfp/contracts`.
+
+## 4. Interface: telas, design system e fluxos
+
+| Tela | Estados (`?state=`) | Tamanhos (`?size=`) | Protótipo | Etapa |
+|---|---|---|---|---|
+| [Restricoes](../../../../05-design/telas/3-aprovado/alimentacao/Restricoes/README.md) | `ver`, `dieta`, `alergias`, `salvo`, `dependente` | compact, medium, expanded, large | [Restricoes.dc.html](../../../../05-design/telas/3-aprovado/alimentacao/Restricoes/Restricoes.dc.html) | 3-aprovado |
+
+**Componentes do design system** (implemente ou reutilize antes da tela; cada um tem a própria spec):
+
+| Componente | Spec na plataforma | Etapa do design |
+|---|---|---|
+| ActionDock | [ActionDock/web-app.md](../../../00-design-system/ActionDock/web-app.md) | 3-aprovado |
+| Avatar | [Avatar/web-app.md](../../../00-design-system/Avatar/web-app.md) | 3-aprovado |
+| Badge | [Badge/web-app.md](../../../00-design-system/Badge/web-app.md) | 3-aprovado |
+| Banner | [Banner/web-app.md](../../../00-design-system/Banner/web-app.md) | 3-aprovado |
+| Button | [Button/web-app.md](../../../00-design-system/Button/web-app.md) | 3-aprovado |
+| Checkbox | [Checkbox/web-app.md](../../../00-design-system/Checkbox/web-app.md) | 3-aprovado |
+| Chip | [Chip/web-app.md](../../../00-design-system/Chip/web-app.md) | 3-aprovado |
+| IconButton | [IconButton/web-app.md](../../../00-design-system/IconButton/web-app.md) | 3-aprovado |
+| NavigationRail | [NavigationRail/web-app.md](../../../00-design-system/NavigationRail/web-app.md) | 3-aprovado |
+| Snackbar | [Snackbar/web-app.md](../../../00-design-system/Snackbar/web-app.md) | 3-aprovado |
+| TabBar | [TabBar/web-app.md](../../../00-design-system/TabBar/web-app.md) | 3-aprovado |
+| TopBar | [TopBar/web-app.md](../../../00-design-system/TopBar/web-app.md) | 3-aprovado |
+
+**Mapa da tela para React (@mfp/ui)** (gerado do protótipo aprovado; medidas dos componentes na spec de cada um em `00-design-system`; px; as classes mfp-* de @mfp/ui já trazem as medidas):
+
+| Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
+|---|---|---|---|---|
+| Restricoes | `mfp-action-dock` | — | `ActionDock` | ✓ |
+| Restricoes | `mfp-avatar` | `sm` | `Avatar` | ✓ |
+| Restricoes | `mfp-badge` | `warning` | `Badge` | ✓ |
+| Restricoes | `mfp-banner` | `info` | `Banner` | ✓ |
+| Restricoes | `mfp-button` | `lg`, `outline`, `primary`, `text` | `Button` | ✓ |
+| Restricoes | `mfp-checkbox` | `card` | `Checkbox` | ✓ |
+| Restricoes | `mfp-chip` | — | `Chip` | falta |
+| Restricoes | `mfp-fab` | `floating` | `Fab` | falta |
+| Restricoes | `mfp-icon-button` | `outline` | `IconButton` | ✓ |
+| Restricoes | `mfp-nav-rail` | `expanded` | `NavigationRail` | ✓ |
+| Restricoes | `mfp-segmented` | — | `Segmented` | falta |
+| Restricoes | `mfp-snackbar` | — | `Snackbar` | ✓ |
+| Restricoes | `mfp-tab-bar` | — | `TabBar` | ✓ |
+| Restricoes | `mfp-top-bar` | `large` | `TopBar` | ✓ |
+
+Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco>--<variante>`). Bloco que "falta" é implementado (ou estendido) no design system da plataforma antes da tela.
+
+**Medidas próprias das telas** (o `<style>` do protótipo, além do design system):
+
+- Restricoes: `.sx-members`: gap 8px · padding 2px 0 4px
+- Restricoes: `.sx-section`: width 100%
+- Restricoes: `.sx-stack`: gap 12px · min-width 0
+- Restricoes: `.sx-split`: gap 16px
+- Restricoes: `.sx-grid`: gap 12px
+- Restricoes: `.sx-day`: gap 8px
+- Restricoes: `.sx-day__label`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Restricoes: `.sx-day__label small`: font 400 13px/1.3 "DM Sans"
+- Restricoes: `.sx-group`: margin 6px 0 0 · font 700 12px/1.3 "DM Sans"
+- Restricoes: `.sx-dock`: gap 10px · width 100%
+- Restricoes: `.sx-dock .mfp-button--primary` (min-width: 600px): min-width 280px
+- Restricoes: `.sx-fields`: gap 16px
+- Restricoes: `.sx-panel`: gap 12px · padding 16px · border 1px solid var(--mfp-border-default) · border-radius 16px
+- Restricoes: `.sx-panel h2, .sx-panel h3`: margin 0 · font 700 16px/1.3 "DM Sans"
+- Restricoes: `.sx-note`: margin 0 · font 400 13px/1.4 "DM Sans"
+- Restricoes: `.sx-big`: margin 0 · font 600 34px/1.1 "Fraunces", Georgia, "Times New Roman", serif
+- Restricoes: `.sx-big small`: font 500 14px/1 "DM Sans"
+- Restricoes: `.sx-chips`: gap 8px
+- Restricoes: `.sx-photo`: border-radius 16px
+- Restricoes: `.sx-photo svg`: width 40px · height 40px
+- Restricoes: `.sx-fieldset`: margin 0 · padding 0 · border 0 · gap 8px
+- Restricoes: `.sx-fieldset > legend`: padding 0 · margin-bottom 4px
+- Restricoes: `.sx-qty`: gap 12px
+- Restricoes: `.sx-row`: gap 12px
+- Restricoes: `.sx-fab-space`: height 72px
+
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `restricoes-dependente` | Restricoes `dependente` | compact, medium, expanded, large | — |
+
+**Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
+
+**Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
+
+- **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
+
+**Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
+
+## 5. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-ALI-RESTRICAO-007` | **Quem vê e altera:** o próprio membro adulto; outro adulto (regra de adultos, decidida em 2026-12-07); o responsável (qualquer adulto da família (decidido em 2026-12-12, revisão r01 do 02)), no caso de dependente; dependente com conta vinculada vê e altera as próprias (mesma regra da meta, `RN-ALI-MACRO-003`). A primeira abertura mostra o aviso de saúde. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/regras-de-negocio/README.md).
+
+## 6. Qualidade exigida
+
+- **RNF:** [RNF-PRIV-002](../../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md), [RNF-PRIV-004](../../../../02-requisitos-nao-funcionais/01-sistema/privacidade-e-conformidade/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0018](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0018-contratos-cqrs-sobre-http-e-envelope-de-eventos.md) (aprovado), [ADR-0050](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0050-geracao-do-cardapio-por-otimizacao-no-servico.md) (aprovado).
+
+## 7. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Responsável define | cobre | unidade + UI | `codigo/apps/web-app/modules/foods/tests/rf-ali-restricao-003.test.tsx` |
+| C02 Outro adulto da família | cobre | unidade + UI | `codigo/apps/web-app/modules/foods/tests/rf-ali-restricao-003.test.tsx` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-ALI-RESTRICAO-003] <título do cenário>`, para `grep -r RF-ALI-RESTRICAO-003 codigo/` achar todos.
+
+- **Níveis:** unidade e componente (Vitest + Testing Library) em `tests/`. Onde roda: CI ci-web-app ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `pnpm --filter "./apps/web-app/**" typecheck test lint` (em `codigo/`) ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/02-alimentacao/preferencias-e-restricoes/RF-ALI-RESTRICAO-003.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-ALI-RESTRICAO-003 --componentes ali,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `web`), acrescenta a execução e, no fim, `revalidar` e `indice 02-alimentacao --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/web-app.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 8. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-ALI-RESTRICAO-003` | `fbcc9f1283937a7a` |
+| Cenário | `Outro adulto da família` | `855776cf9e75b656` |
+| Cenário | `Responsável define` | `6b8c5223de41fcde` |
+| RN | `RN-ALI-RESTRICAO-007` | `4d0ad4cb3200d9d3` |
+| Contrato | `codigo/contratos/nutrition/commands/SetDietaryRestrictions.v1.json` | `f75b9fceb963dc73` |
+| Contrato | `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` | `7f323bbd548ddbb0` |
+| Tela | `alimentacao/Restricoes` | `311a96b6e98dc832` |
+| Componente | `ActionDock` | `8b6041c420c15255` |
+| Componente | `Avatar` | `6401c9f0d21fa338` |
+| Componente | `Badge` | `ee6d5a9ea892e214` |
+| Componente | `Banner` | `ccded58ba9b878c6` |
+| Componente | `Button` | `14619664fcc3d575` |
+| Componente | `Checkbox` | `ea5728feccf3b51b` |
+| Componente | `Chip` | `e8dd6477845bc4e8` |
+| Componente | `IconButton` | `9f61e15a74322502` |
+| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `Snackbar` | `40edabe787a2d1cc` |
+| Componente | `TabBar` | `09a5d97222cbf08e` |
+| Componente | `TopBar` | `b587f4f3dccd38b7` |
+| Fluxo | `alimentacao/03-meta-restricoes-e-catalogo` | `87786323bf578564` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Tela `alimentacao/Restricoes` (b0b100c0→311a96b6) |

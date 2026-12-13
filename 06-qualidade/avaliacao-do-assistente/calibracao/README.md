@@ -27,4 +27,4 @@ Um arquivo por rubrica e por versão do juiz: `<rubrica>.<data>.json`, com as re
 - O modelo do juiz mudou de versão.
 - A cada três meses, com uma amostra nova de 20 respostas.
 
-Nada calibrado ainda: o serviço do assistente não existe. A primeira calibração acontece junto com a primeira execução da avaliação (PQ-289).
+Nada calibrado ainda: o serviço do assistente não existe. A primeira calibração acontece junto com a primeira execução da avaliação (PQ-313).

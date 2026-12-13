@@ -7,8 +7,8 @@ rf: RF-IA-CARDAPIO-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/cardapio-por-pedido/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [servico-alimentacao]
-base: 49bc26d82cc6f916
-atualizado: 2026-12-12
+base: e0ba3ba7ab75b934
+atualizado: 2026-12-13
 ---
 
 # RF-IA-CARDAPIO-001 · servico-alimentacao — Gerar o cardápio da semana com pedidos
@@ -25,9 +25,9 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Sem sugestão a confirmar: IA-P-15; ADRs aprovados: ADR-0056 (proposto); Telas aprovadas: Assistente (rascunho); Componentes aprovados: ProposalCard (rascunho) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: IA-P-15 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-15 |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
 
@@ -104,7 +104,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-CARDAPIO-003` | `fa476d2d790bf867` |
 | RN | `RN-IA-CARDAPIO-004` | `44d0d2598c48c901` |
 | RN | `RN-IA-CARDAPIO-005` | `6c21af7fd68e9e5e` |
-| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `3fa8c3a3945804ed` |
+| Contrato | `codigo/contratos/agent/queries/GetConversation.v1.json` | `6b54d36f8bbf8162` |
 | Contrato | `codigo/contratos/nutrition/commands/GenerateWeeklyMenu.v1.json` | `ba89d172a80a8619` |
 <!-- gerado:fim -->
 
@@ -119,3 +119,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (3fa8c3a3→6b54d36f) |

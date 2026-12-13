@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-android]
-base: 234e690219dfa1bd
-atualizado: 2026-12-12
+base: a8c7111ed7d8ef02
+atualizado: 2026-12-13
 ---
 
 # RF-IA-LIMITES-001 · app-android — Agir com as capacidades do usuário autenticado
@@ -25,7 +25,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Telas aprovadas: Assistente (rascunho); Componentes aprovados: ProposalCard (rascunho) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Telas aprovadas: Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
 | Telas em `3-aprovado` | ⛔ | fora de 3-aprovado: Assistente |
 | Componentes do design system em `3-aprovado` | ⛔ | fora de 3-aprovado: ProposalCard |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
@@ -175,7 +175,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-LIMITES-001` | `2f69fa165015c222` |
 | RN | `RN-IA-LIMITES-002` | `e7207a0ab86cd9f1` |
 | Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `129124d9093f722c` |
-| Tela | `assistente-ia/Assistente` | `0bbfe71b7aeb6ad4` |
+| Tela | `assistente-ia/Assistente` | `ca973703a3257023` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -203,3 +203,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Tela `assistente-ia/Assistente` (0bbfe71b→ca973703) |

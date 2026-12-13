@@ -1,14 +1,14 @@
 ---
-id: MEM-LOG-2026-12-13-38
-iteracao: 38
+id: MEM-LOG-2026-12-13-43
+iteracao: 43
 status: ativo
 data: 2026-12-13
 executado_por: agente (Claude Code, Mac do responsável, worktree peaceful-blackwell-b4e547)
-pedido: thread "Escrever o módulo do assistente" ([prompt](../../98-prompt/2026-12-13-003-modulo-04-assistente.md))
+pedido: thread "Escrever o módulo do assistente" ([prompt](../../98-prompt/2026-12-13-008-modulo-04-assistente.md))
 atualizado: 2026-12-13
 ---
 
-# Iteração 38 — Módulo 04 (assistente): requisitos, ADRs, contratos, design e avaliação como contexto próprio
+# Iteração 43 — Módulo 04 (assistente): requisitos, ADRs, contratos, design e avaliação como contexto próprio
 
 ## Pedido
 
@@ -29,7 +29,7 @@ Escrever RF, RNF, ADR e design do assistente, já no formato do pacote de implem
 | `auditoria_dev.py` | `pronto` aceita cenário provado por caso de avaliação, ganha a seção "Avaliação do assistente" e lê os dados de exemplo por módulo como dados |
 | Pacote do módulo 04 | `config.json`, `roteiro-de-captura.json` (62 capturas), `auditoria-prototipo.json`, specs em `11-especificacoes/04-assistente-ia` |
 | Revisão | Rodada **r01** em `10-revisoes-de-requisitos/04-assistente-ia/revisoes/2026-12-12-r01/` (68 itens para decidir), publicada como artefato |
-| Registro | `PQ-286` a `PQ-291`; PQ-046 encaminhada; `DEC-060` a `DEC-066`; `ADI-001`, `-002`, `-004` e `-013` em revisão |
+| Registro | `PQ-310` a `PQ-315`; PQ-046 encaminhada; `DEC-081` a `DEC-087`; `ADI-001`, `-002`, `-004` e `-013` em revisão |
 
 ## A separação dos dois contextos de qualidade
 
@@ -56,12 +56,12 @@ Escrever RF, RNF, ADR e design do assistente, já no formato do pacote de implem
 
 ## Decisões tomadas sem consulta (o responsável pode desfazer)
 
-`DEC-060` a `DEC-066` no [registro](../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md): dois contextos de qualidade e mudança no `pronto`; telas com conversas gravadas e protótipos gerados; tabelas de ferramentas geradas dos contratos; "responsável" segue o módulo dono do dado (`DIV-015`); contrato `GenerateWeeklyMenu` não tocado e pedido fora dos quatro tipos recusado; compensação em vez de commands em lote; numeração (ADR-0056) e artefatos compartilhados de volta à rodada.
+`DEC-081` a `DEC-087` no [registro](../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md): dois contextos de qualidade e mudança no `pronto`; telas com conversas gravadas e protótipos gerados; tabelas de ferramentas geradas dos contratos; "responsável" segue o módulo dono do dado (`DIV-015`); contrato `GenerateWeeklyMenu` não tocado e pedido fora dos quatro tipos recusado; compensação em vez de commands em lote; numeração (ADR-0056) e artefatos compartilhados de volta à rodada.
 
 ## Pendências
 
 - **Rodada r01 do módulo 04**: o responsável decide os 68 itens. As perguntas de produto abertas são `IA-P-08`, `-09`, `-11` e `-13` a `-19`.
 - O catálogo de textos e os dados de exemplo (já aprovados) mudaram e **voltam à rodada**; até lá, o `pronto` dos outros módulos acusa esses dois itens como alterados.
 - `options.constraints` no contrato `GenerateWeeklyMenu` só entra depois da decisão da `IA-P-15`.
-- O executor da avaliação (`pnpm eval` no `api-agente`) nasce com o código do serviço; os limiares são proposta até a primeira execução real (PQ-289).
+- O executor da avaliação (`pnpm eval` no `api-agente`) nasce com o código do serviço; os limiares são proposta até a primeira execução real (PQ-313).
 - O ADR-0051 está em uso por outra frente (variantes dos apps), ainda não mesclada.

@@ -7,8 +7,8 @@ rf: RF-IA-LIMITES-013
 componente: web-app
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [web-app]
-base: b6ea11155103bf07
-atualizado: 2026-12-12
+base: c344bb56e21d90b7
+atualizado: 2026-12-13
 ---
 
 # RF-IA-LIMITES-013 · web-app — Tela "Ações do assistente"
@@ -25,11 +25,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | Verificação | Situação | Detalhe |
 |---|---|---|
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
-| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; Sem sugestão a confirmar: IA-P-11; ADRs aprovados: ADR-0056 (proposto); Telas aprovadas: AcoesDoAssistente (rascunho), Assistente (rascunho); Componentes aprovados: ProposalCard (rascunho) |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho`; ADRs aprovados: ADR-0056 (proposto; aprovado na revisão, falta propagar); Telas aprovadas: AcoesDoAssistente (rascunho; aprovada na revisão, falta mover), Assistente (rascunho; aprovada na revisão, falta mover); Componentes aprovados: ProposalCard (rascunho; aprovado na revisão, falta mover) |
 | Telas em `3-aprovado` | ⛔ | fora de 3-aprovado: AcoesDoAssistente, Assistente |
 | Componentes do design system em `3-aprovado` | ⛔ | fora de 3-aprovado: ProposalCard |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: IA-P-11 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-11 |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
 
@@ -208,7 +208,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-IA-LIMITES-015` | `28b2aa4a9231bffe` |
 | Contrato | `codigo/contratos/agent/queries/ListMyAssistantActions.v1.json` | `b9f489c8a51cf153` |
 | Tela | `assistente-ia/AcoesDoAssistente` | `53c5f03510e8afff` |
-| Tela | `assistente-ia/Assistente` | `0bbfe71b7aeb6ad4` |
+| Tela | `assistente-ia/Assistente` | `ca973703a3257023` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -237,3 +237,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Tela `assistente-ia/Assistente` (0bbfe71b→ca973703) |

@@ -1,7 +1,7 @@
 ---
 id: CAP-IA-RECEITA
 status: rascunho
-deriva_de: [01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas, 98-prompt/2026-12-13-003-modulo-04-assistente.md]
+deriva_de: [01-requisitos-funcionais/04-assistente-ia, 01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas, 98-prompt/2026-12-13-008-modulo-04-assistente.md]
 afeta: [api-agente, app-android, app-ios, web-app, servico-alimentacao]
 atualizado: 2026-12-13
 ---

@@ -97,7 +97,7 @@ function carregarTextos(req) {
   // Dados: toda string dos artefatos anexos (catálogos de alimentos, exercícios, medidas…) e dos dados de exemplo.
   const dados = new Set();
   const anda = (o) => {
-    if (typeof o === 'string') { const n = norm(o); if (n.length > 1 && n.length < 120) dados.add(n.toLowerCase()); }
+    if (typeof o === 'string') { const n = norm(o); if (n.length > 1 && n.length < 400) dados.add(n.toLowerCase()); }
     else if (Array.isArray(o)) o.forEach(anda);
     else if (o && typeof o === 'object') Object.values(o).forEach(anda);
   };
@@ -114,18 +114,21 @@ function carregarTextos(req) {
   return { exatos, padroes, dados, dadosOrdenados: [...dados].filter((d) => d.length >= 3).sort((a, b) => b.length - a.length) };
 }
 
-const UNIDADES = /\b(kcal|kj|kg|mg|mcg|g|ml|l|cm|mm|km|m|min|h|s|un|x|de|e|a|por|em|às|ate|até)\b/g;
-const TEMPO = /\b(hoje|ontem|amanh[ãa]|seg|ter|qua|qui|sex|s[áa]b|dom|segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo|feira|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez|janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b/g;
+// Limites de palavra com letras acentuadas: `\b` do JavaScript não reconhece 'á' nem 'ç' como letra.
+const UNIDADES = /(?<!\p{L})(kcal|kj|kg|mg|mcg|g|ml|l|cm|mm|km|m|min|h|s|un|x|de|e|a|por|em|às|ate|até)(?!\p{L})/gu;
+const TEMPO = /(?<!\p{L})(hoje|ontem|amanh[ãa]|seg|ter|qua|qui|sex|s[áa]b|dom|segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo|feira|jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez|janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)(?!\p{L})/gu;
 
 /** 'catalogo' | 'dado' | 'fora'. Dado = sobra menos de três letras depois de tirar dados de exemplo, números, unidades e datas. */
 function classificar(texto, T) {
-  const n = norm(texto).toLowerCase();
+  // Separador no fim da linha ("Categoria · catálogo base ·" antes de um selo) não faz parte do texto.
+  const n = norm(texto).toLowerCase().replace(/\s*[·•|–—:]\s*$/, '');
   if (T.exatos.has(n) || T.padroes.some((r) => r.test(n))) return 'catalogo';
   if (T.dados.has(n)) return 'dado';
   // Linha composta ("Rótulo · valor"): cada parte é do catálogo ou é dado.
   const partes = n.split(/\s+[·•|–—]\s+|:\s+/).filter(Boolean);
   if (partes.length > 1 && partes.every((p) => classificar(p, T) !== 'fora')) return 'dado';
-  let resto = n;
+  // Datas saem antes dos dados de exemplo: um dado curto não pode partir "sexta" ao meio.
+  let resto = n.replace(TEMPO, ' ');
   for (const d of T.dadosOrdenados) if (resto.includes(d)) resto = resto.split(d).join(' ');
   resto = resto.replace(/[\d.,:%/+×x()\-–—·•°'"!?]/g, ' ').replace(UNIDADES, ' ').replace(TEMPO, ' ').replace(/\s+/g, '');
   return resto.length < 3 ? 'dado' : 'fora';

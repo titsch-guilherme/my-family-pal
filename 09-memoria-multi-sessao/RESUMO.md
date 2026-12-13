@@ -3,7 +3,7 @@ id: MEM-RESUMO
 status: ativo
 deriva_de: [09-memoria-multi-sessao/logs, 08-governanca/atas-e-decisoes/2026-12-07-iteracao-06.md, 08-governanca/atas-e-decisoes/2026-12-07-revisao-do-responsavel.md]
 afeta: []
-atualizado: 2026-12-13
+atualizado: 2026-12-12
 ---
 
 # Resumo do estado do projeto
@@ -46,8 +46,8 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 ## Propostas aguardando aprovação
 
 - **Aguardando revisão:** ADRs 0031–0034 (iteração 06) e 0035–0036 (ambiente local; workflows e templates de PR), além das 20 escolhas técnicas da ata da iteração 06. ADR-0038 e ADR-0039 foram aprovados na revisão do módulo 03; ADR-0040 (privacidade do treino em segundo plano, it. 24) foi aprovado na r04. Próximo número livre: **ADR-0041**.
-- **Módulo 04 (assistente), rodada r01 (iteração 38):** 37 RFs, ADR-0052 a 0056, 3 telas, o componente ProposalCard e 11 perguntas (`IA-P-*`) aguardam a decisão do responsável em `10-revisoes-de-requisitos/04-assistente-ia/revisoes/2026-12-12-r01/`. O catálogo de textos e os dados de exemplo voltam a essa rodada porque ganharam conteúdo do módulo.
-- **Adiados com gatilho:** ADR-0024 (provedor de LLM, em revisão junto com o módulo 04) e outros itens em `decisoes-adiadas.md`.
+- **Módulo 04 (assistente), rodada r01 (iteração 43):** 37 RFs, ADR-0052 a 0056, 3 telas, o componente ProposalCard e 11 perguntas (`IA-P-*`) aguardam a decisão do responsável em `10-revisoes-de-requisitos/04-assistente-ia/revisoes/2026-12-12-r01/`. O catálogo de textos e os dados de exemplo voltam a essa rodada porque ganharam conteúdo do módulo.
+- **Adiados com gatilho:** ADR-0024 (provedor de LLM) e outros itens em `decisoes-adiadas.md`.
 
 ## Pendências abertas
 
@@ -108,4 +108,5 @@ Leitura obrigatória no início de cada sessão (ver `09-memoria-multi-sessao/RE
 | 35 | 2026-12-12 | Análise de por que o vai e volta continuou no módulo 03 (66 divergências depois de "pronto", 4 rodadas durante o código) e proposta do pacote de implementação fechado, conferido por máquina antes do código; quatro decisões aguardam o responsável | [log](logs/2026-12-12-35-vai-e-volta-modulo-03.md) |
 | 36 | 2026-12-12 | Pacote de implementação fechado implementado (`DEC-053` a `DEC-056`): `auditar-prototipo.cjs`, `auditoria_dev.py pronto` e `pacote`, `revisao_requisitos.py recarimbar`, regras 20 a 22 do `AGENTS.md`. Revisão do módulo 02: protótipos sem bloqueio, 24 bloqueios no resto do pacote | [log](logs/2026-12-12-36-pacote-de-implementacao-e-revisao-do-02.md) |
 | 37 | 2026-12-13 | Code review retroativo dos 53 PRs mergeados: 10 achados corrigidos num PR (segredo de pseudonimização que faltava e derrubaria o serviço em prod, DLQ do outbox, config da landing em prod, papel de DNS de prod, deploy fora da main, injeção no input `stacks`) e 7 registrados (código em português, logs faltando) | [log](logs/2026-12-13-37-code-review-retroativo.md) |
-| 38 | 2026-12-13 | Módulo 04 (assistente) escrito no formato do pacote: 37 RFs e 164 cenários em 7 capacidades, contratos `agent`, ADR-0052 a 0056 (propostos), 3 telas geradas de conversas gravadas, ProposalCard, e a **avaliação do assistente como contexto de qualidade próprio** (113 casos, limiares estatísticos, rubricas; portão GA). `pronto` passa em tudo menos na aprovação; rodada r01 aguarda o responsável | [log](logs/2026-12-13-38-modulo-04-assistente.md) |
+| 38 | 2026-12-13 | Pacote de implementação do módulo 02: specs, dados de exemplo no formato do contrato, 9 schemas completados, 7 protótipos corrigidos como mecânica, 322 textos no catálogo, roteiro e configuração da auditoria; `pronto` passa em 6 de 8 seções; `DEC-057` a `DEC-059`; faltam DIV-081 e as regras do 00, 01 e 03 | [log](logs/2026-12-13-38-fechar-o-pacote-do-modulo-02.md) |
+| 43 | 2026-12-13 | Módulo 04 (assistente) escrito no formato do pacote: 37 RFs e 164 cenários em 7 capacidades, contratos `agent`, ADR-0052 a 0056 (propostos), 3 telas geradas de conversas gravadas, ProposalCard, e a **avaliação do assistente como contexto de qualidade próprio** (113 casos, limiares estatísticos, rubricas; portão GA). `pronto` passa em tudo menos na aprovação; rodada r01 aguarda o responsável | [log](logs/2026-12-13-43-modulo-04-assistente.md) |

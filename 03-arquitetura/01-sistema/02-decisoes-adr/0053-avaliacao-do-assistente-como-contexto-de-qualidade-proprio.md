@@ -1,7 +1,7 @@
 ---
 id: ADR-0053
 status: proposto
-deriva_de: [98-prompt/2026-12-13-003-modulo-04-assistente.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente (RNF-AGENTE-QUAL-001 a -004), 06-qualidade/estrategia-de-testes, 06-qualidade/validacoes]
+deriva_de: [98-prompt/2026-12-13-008-modulo-04-assistente.md, 01-requisitos-funcionais/04-assistente-ia, 02-requisitos-nao-funcionais/02-por-componente/api-agente (RNF-AGENTE-QUAL-001 a -004), 06-qualidade/estrategia-de-testes, 06-qualidade/validacoes]
 afeta: [api-agente, 06-qualidade, codigo/infra]
 atualizado: 2026-12-13
 ---
@@ -67,5 +67,5 @@ O pedido do responsável (2026-12-13): os testes com LLM não são determinísti
 
 ## Perguntas em aberto
 
-- Limiares e número de execuções por caso: a proposta está em `limiares.json`; o responsável confirma na revisão do módulo (PQ-289).
+- Limiares e número de execuções por caso: a proposta está em `limiares.json`; o responsável confirma na revisão do módulo (PQ-313).
 - Qual modelo faz o papel de juiz: decidir junto com o ADR-0024.

@@ -128,7 +128,7 @@ Por que o limite inferior e não a média: com poucos casos, uma taxa de 92% pod
 
 Uma queda em relação à última execução aprovada é tratada como **regressão**, mesmo acima do limiar, e pede análise antes da entrega.
 
-Os números dos conjuntos de qualidade são **proposta** até a primeira execução com o modelo real (PQ-289).
+Os números dos conjuntos de qualidade são **proposta** até a primeira execução com o modelo real (PQ-313).
 
 ## 6. Portão GA: quando a avaliação roda e o que bloqueia
 
@@ -167,6 +167,6 @@ Toda ferramenta nova do catálogo entra com pelo menos um caso no conjunto `ferr
 
 ## Perguntas em aberto
 
-- Limiares e número de execuções por caso (PQ-289): a proposta está em `limiares.json`; confirma-se com a primeira execução real.
+- Limiares e número de execuções por caso (PQ-313): a proposta está em `limiares.json`; confirma-se com a primeira execução real.
 - Qual modelo faz o papel de juiz e quanto custa uma execução completa no orçamento de `dev`.
 - Frequência da execução agendada (semanal na proposta; depende do custo medido).

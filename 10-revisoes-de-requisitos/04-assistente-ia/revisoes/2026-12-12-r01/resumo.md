@@ -8,7 +8,7 @@ atualizado: 2026-12-13
 
 # Rodada 2026-12-12-r01 — 04-assistente-ia
 
-Revisor: **Guilherme** · exportado em 2026-12-13T13:17:48.342Z · registrado em 2026-12-13T08:18:44
+Revisor: **Guilherme** · exportado em 2026-12-13T13:17:48.342Z · registrado em 2026-12-13T08:21:32
 
 Resultado: **22 aprovados**, **3 rejeitados (retrabalho)**, 43 sem decisão, de 68 itens.
 
@@ -46,4 +46,13 @@ Resultado: **22 aprovados**, **3 rejeitados (retrabalho)**, 43 sem decisão, de 
 | Tela | assistente-ia/AcoesDoAssistente | Ações do assistente | — |
 | Tela | assistente-ia/Assistente | Assistente | — |
 | Tela | assistente-ia/HistoricoConversas | Conversas | — |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- MOD:04-assistente-ia
+- ART:catalogo-de-textos
+- ART:dados-de-exemplo
+- ADR:ADR-0053
 

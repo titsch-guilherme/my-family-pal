@@ -27,7 +27,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 | RF aprovado na revisão (sem mudança depois) | ⛔ | sem decisão registrada |
 | Auditoria de prontidão do RF | ⛔ | Requisito aprovado: status `rascunho` |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
-| Perguntas em aberto ligadas ao RF | ⛔ | abertas: IA-P-11 |
+| Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-11 |
 
 **Bloqueada:** resolva os itens ⛔ antes de começar.
 

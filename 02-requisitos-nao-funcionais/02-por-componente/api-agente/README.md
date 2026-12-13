@@ -1,7 +1,7 @@
 ---
 id: RNF-AGENTE
 status: proposto
-deriva_de: [02-requisitos-nao-funcionais/README, 02-requisitos-nao-funcionais/01-sistema/README, 01-requisitos-funcionais/04-assistente-ia, 06-qualidade/avaliacao-do-assistente, 98-prompt/2026-12-13-003-modulo-04-assistente.md]
+deriva_de: [02-requisitos-nao-funcionais/README, 02-requisitos-nao-funcionais/01-sistema/README, 01-requisitos-funcionais/04-assistente-ia, 06-qualidade/avaliacao-do-assistente, 98-prompt/2026-12-13-008-modulo-04-assistente.md]
 afeta: [api-agente, servicos-cqrs]
 atualizado: 2026-12-13
 ---
@@ -35,5 +35,5 @@ Assistente de IA em `my-family-pal.com/agent`, isolado dos microsserviços (inva
 
 - Provedor e modelo de LLM: proposta atualizada no ADR-0024 (volta para decisão com o módulo 04).
 - Limites reais de tokens por turno: calibrar com a primeira execução da avaliação.
-- Limiares dos conjuntos de qualidade (85% a 90%) e número de execuções por caso: proposta em `06-qualidade/avaliacao-do-assistente/limiares.json`, a confirmar pelo responsável (PQ-289).
+- Limiares dos conjuntos de qualidade (85% a 90%) e número de execuções por caso: proposta em `06-qualidade/avaliacao-do-assistente/limiares.json`, a confirmar pelo responsável (PQ-313).
 - Respondidas: ações sensíveis (níveis de confirmação no catálogo de ferramentas, gerado dos contratos); repasse do token do usuário (ADR-0017, aprovado); teto mensal por família (PQ-038).
