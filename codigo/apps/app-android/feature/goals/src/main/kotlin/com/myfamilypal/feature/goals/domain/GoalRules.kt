@@ -1,10 +1,10 @@
 package com.myfamilypal.feature.goals.domain
 
+import kotlin.math.abs
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
-import kotlin.math.abs
 
 /** Rules of goals and progress (RN-SAU-OBJETIVO-003..007, RN-SAU-PROGRESSO-001..008). */
 object GoalRules {
@@ -72,13 +72,19 @@ object GoalRules {
 
 /** Who sees and changes whose goals, entries and assessments (RN-SAU-OBJETIVO-008, RN-SAU-PROGRESSO-002/-006). */
 object HealthAccess {
-    /** Adults see every adult; a guardian sees their dependent; a dependent with an account sees only themself. */
+    /**
+     * Adults see every adult and, as guardians, every dependent (DIV-015: every active adult is a guardian, not only an
+     * admin); a dependent with an account sees only themself.
+     */
     fun canView(viewer: HealthMember, target: HealthMember): Boolean = when {
         viewer.id == target.id -> true
         viewer.kind == MemberKind.Dependent -> false
-        target.kind == MemberKind.Adult -> true
-        else -> viewer.id in target.guardianIds
+        else -> true
     }
+
+    /** The viewer looks after this dependent (DIV-015: every adult of the family does). */
+    fun isGuardian(viewer: HealthMember, target: HealthMember): Boolean =
+        viewer.kind == MemberKind.Adult && target.kind == MemberKind.Dependent && viewer.id != target.id
 
     /** Create and edit goals, and record progress: the same people who can see (the dependent only for themself). */
     fun canManageGoals(viewer: HealthMember, target: HealthMember): Boolean = canView(viewer, target)

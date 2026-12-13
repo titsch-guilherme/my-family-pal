@@ -12,10 +12,14 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import io.ktor.util.AttributeKey
 import java.security.SecureRandom
+import java.time.ZoneId
 
 class MfpHeadersConfig {
     lateinit var session: SessionProvider
     var ids: IdGenerator = RandomUuidGenerator
+
+    /** IANA id of the device time zone, read on every request (the person may travel). */
+    var timeZone: () -> String = { ZoneId.systemDefault().id }
 }
 
 private val IdempotencyKeyAttr = AttributeKey<String>("mfp.idempotencyKey")
@@ -30,11 +34,13 @@ fun HttpRequestBuilder.idempotencyKey(key: String) {
 
 /**
  * Injeta nas requisições: `Authorization` (via porta de sessão), `X-Correlation-Id`, `traceparent`
- * e `Idempotency-Key` (somente em commands: `POST .../commands/<Nome>`).
+ * e `Idempotency-Key` (somente em commands: `POST .../commands/<Nome>`). Health service calls also carry
+ * `X-Time-Zone` with the device time zone (DEC-081).
  */
 val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
     val session = pluginConfig.session
     val ids = pluginConfig.ids
+    val timeZone = pluginConfig.timeZone
 
     onRequest { request, _ ->
         if (!request.headers.contains(HttpHeaders.Authorization)) {
@@ -46,7 +52,11 @@ val MfpHeadersPlugin = createClientPlugin("MfpHeaders", ::MfpHeadersConfig) {
         if (!request.headers.contains(MfpHeaders.TRACEPARENT)) {
             request.header(MfpHeaders.TRACEPARENT, Traceparent.generate())
         }
-        val isCommand = request.method != HttpMethod.Get && ApiPaths.isCommandPath(request.url.build().encodedPath)
+        val path = request.url.build().encodedPath
+        if (ApiPaths.isHealthPath(path) && !request.headers.contains(MfpHeaders.TIME_ZONE)) {
+            request.header(MfpHeaders.TIME_ZONE, timeZone())
+        }
+        val isCommand = request.method != HttpMethod.Get && ApiPaths.isCommandPath(path)
         if (isCommand && !request.headers.contains(MfpHeaders.IDEMPOTENCY_KEY)) {
             val key = request.attributes.getOrNull(IdempotencyKeyAttr) ?: ids.newId()
             request.header(MfpHeaders.IDEMPOTENCY_KEY, key)

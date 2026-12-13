@@ -13,10 +13,11 @@ import com.myfamilypal.feature.goals.domain.MeasureCatalog
 import com.myfamilypal.feature.goals.domain.RecordAssessmentCommand
 import com.myfamilypal.feature.goals.domain.RecordProgressCommand
 import com.myfamilypal.feature.goals.domain.UpdateGoalCommand
+import com.myfamilypal.feature.goals.domain.UpdateHealthProfileCommand
 import java.time.LocalDate
 
 /** One use case per intent; input is validated here before it reaches the service (the service validates again). */
-class HealthUseCases(val gateway: HealthGateway, private val today: () -> LocalDate) {
+class HealthUseCases(val gateway: HealthGateway, private val today: () -> LocalDate = gateway::today) {
 
     private fun invalid(code: String, field: String? = null): MfpResult.Failure =
         MfpResult.Failure(MfpError.Validation(code = code, fields = listOfNotNull(field?.let { com.myfamilypal.core.common.FieldError(it, code) })))
@@ -83,13 +84,27 @@ class HealthUseCases(val gateway: HealthGateway, private val today: () -> LocalD
         return errors
     }
 
-    /** RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 */
+    /**
+     * RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008. The sex and the date of birth go together (`estimateInputs`) and the
+     * service saves them in the health profile; an adult under 18 on the assessment date is refused before sending.
+     */
     suspend fun recordAssessment(command: RecordAssessmentCommand): MfpResult<String> {
         if (command.values.isEmpty()) return invalid(HealthErrors.EMPTY_ASSESSMENT)
         if (command.date.isAfter(today())) return invalid(HealthErrors.FUTURE_DATE, "date")
         val errors = validateAssessment(command.protocolId, command.values)
         if (errors.isNotEmpty()) return invalid(errors.values.first(), errors.keys.first())
-        return gateway.recordAssessment(command)
+        val inputs = if (command.sex != null && command.birthDate != null) command else command.copy(sex = null, birthDate = null)
+        inputs.birthDate?.let { b -> BodyAssessmentRules.birthDateError(b, command.date, today())?.let { return invalid(it, "birthDate") } }
+        return gateway.recordAssessment(inputs)
+    }
+
+    /** RF-SAU-PROGRESSO-008: the profile shown before the calculation (RN-SAU-PROGRESSO-011). */
+    suspend fun healthProfile(memberId: String) = gateway.healthProfile(memberId)
+
+    /** RN-SAU-PROGRESSO-011: what the person entered goes to the profile; a date of birth is never in the future. */
+    suspend fun updateHealthProfile(command: UpdateHealthProfileCommand): MfpResult<Unit> {
+        if (command.birthDate?.isAfter(today()) == true) return invalid(HealthErrors.FUTURE_DATE, "birthDate")
+        return gateway.updateHealthProfile(command)
     }
 
     suspend fun deleteAssessment(assessmentId: String) = gateway.deleteAssessment(assessmentId)

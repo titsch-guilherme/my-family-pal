@@ -1,7 +1,7 @@
 package com.myfamilypal.app.di
 
-import com.myfamilypal.app.BuildConfig
 import android.app.Application
+import com.myfamilypal.app.BuildConfig
 import com.myfamilypal.core.auth.CognitoConfig
 import com.myfamilypal.core.auth.CognitoSessionProvider
 import com.myfamilypal.core.auth.CustomTabBrowserLauncher
@@ -58,7 +58,13 @@ object AppModule {
     fun provideNavigationOrderStore(preferences: com.myfamilypal.core.storage.UserPreferences): com.myfamilypal.core.navigation.NavigationOrderStore =
         com.myfamilypal.app.ui.PreferencesNavigationOrderStore(preferences, kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default))
 
-    private val useFakes: Boolean get() = BuildConfig.DEBUG && BuildConfig.ENVIRONMENT == "dev" && BuildConfig.FAKE_ADAPTERS_DEFAULT
+    private val useFakes: Boolean get() = useFakes(BuildConfig.DEBUG, BuildConfig.ENVIRONMENT, BuildConfig.FAKE_ADAPTERS_DEFAULT)
+
+    /**
+     * Adaptadores em memória (incluindo os `Fake*` de saúde) só no debug do ambiente dev com `-Pmfp.fakeAdapters`
+     * (padrão true); devRelease, prodRelease e devDebug com `-Pmfp.fakeAdapters=false` falam com os serviços.
+     */
+    fun useFakes(debug: Boolean, environment: String, fakeAdaptersDefault: Boolean): Boolean = debug && environment == "dev" && fakeAdaptersDefault
 
     const val FAKE_ADAPTERS = "dev.fakeAdapters"
     const val PERSONA_NOVA = "dev.persona.nova"

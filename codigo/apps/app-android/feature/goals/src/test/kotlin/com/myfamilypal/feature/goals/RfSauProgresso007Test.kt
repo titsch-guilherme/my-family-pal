@@ -22,15 +22,15 @@ import com.myfamilypal.feature.goals.domain.MeasureCatalog
 import com.myfamilypal.feature.goals.domain.RecordAssessmentCommand
 import com.myfamilypal.feature.goals.domain.RecordProgressCommand
 import com.myfamilypal.feature.goals.domain.Sex
-import kotlinx.coroutines.test.advanceUntilIdle
-import kotlinx.coroutines.test.runTest
-import org.junit.Rule
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
 
 /** RF-SAU-PROGRESSO-007: record a body assessment. */
 class RfSauProgresso007Test {
@@ -47,7 +47,7 @@ class RfSauProgresso007Test {
         vm.update { it.copy(choice = AssessmentChoice.Skinfold3, sex = Sex.Male) }
         assertEquals(listOf("skinfold-chest", "skinfold-abdominal", "skinfold-thigh"), vm.fieldIds())
         assertTrue(vm.fieldIds().all { MeasureCatalog.measure(it)!!.unit.symbol == "mm" && MeasureCatalog.measure(it)!!.howTo.isNotEmpty() })
-        val id = w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", "jackson-pollock-3-male", w.state.today, male3, Sex.Male, 30)).ok()
+        val id = w.useCases.recordAssessment(RecordAssessmentCommand("guilherme", "jackson-pollock-3-male", w.state.today, male3, Sex.Male, java.time.LocalDate.of(1996, 3, 14))).ok()
         val linked = w.state.entries.filter { it.assessmentId == id && it.source == EntrySource.Manual }
         assertEquals(male3.keys, linked.map { (it.metric as CatalogMetric).measureId }.toSet())
         assertTrue(linked.all { it.date == w.state.today })

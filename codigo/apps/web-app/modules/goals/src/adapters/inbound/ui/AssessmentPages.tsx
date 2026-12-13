@@ -130,7 +130,7 @@ export function AssessmentPage() {
   const anyError = measureIds.some((id) => errorOf(id));
   const complete = protocol ? parsed.every((p) => p.value !== null) : parsed.some((p) => p.value !== null);
   // B10: a date of birth under 18 on the assessment date is refused here, not by the service.
-  const birthDateError = birthDate && (birthDate > uc.today() || ageOn(birthDate, date) < ADULT_AGE) ? t.datePicker.invalid : null;
+  const birthDateError = !birthDate ? null : birthDate > uc.today() ? t.datePicker.invalid : ageOn(birthDate, date) < ADULT_AGE ? t.assessment.errorUnder18 : null;
   const estimateInputs = estimates && sex && birthDate && !birthDateError ? { sex, birthDate } : undefined;
   const stepLabel = (name: string) => t.health.step(2, 2, name);
   const protocolLabel =

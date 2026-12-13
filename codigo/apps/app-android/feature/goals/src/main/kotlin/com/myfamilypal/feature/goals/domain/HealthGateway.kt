@@ -5,6 +5,9 @@ import java.time.LocalDate
 
 /** Commands and queries of the health service for goals, progress and body assessments (codigo/contratos/health). */
 interface HealthGateway {
+    /** The member's local date: the device clock in the HTTP adapter (DEC-081), the seed's day in the fake. */
+    fun today(): LocalDate
+
     /** ListGoals + GetProgressHistory of the visible members, with the family's members and the signed-in one. */
     suspend fun snapshot(): MfpResult<HealthSnapshot>
 
@@ -31,6 +34,12 @@ interface HealthGateway {
 
     /** DeleteBodyAssessment: removes its entries too. */
     suspend fun deleteAssessment(assessmentId: String): MfpResult<Unit>
+
+    /** GetHealthProfile: the adult's optional profile, with null in what was not filled (RN-SAU-PROGRESSO-011). */
+    suspend fun healthProfile(memberId: String): MfpResult<HealthProfile>
+
+    /** UpdateHealthProfile: a field left out does not change; a cleared field is erased. */
+    suspend fun updateHealthProfile(command: UpdateHealthProfileCommand): MfpResult<Unit>
 }
 
 data class CreateGoalCommand(
@@ -65,7 +74,21 @@ data class RecordAssessmentCommand(
     val protocolId: String?,
     val date: LocalDate,
     val values: Map<String, Double>,
-    /** Asked only for the calculation when the profile has none; never stored in the profile. */
+    /**
+     * `estimateInputs` (RN-SAU-PROGRESSO-010/-011): the sex and the date of birth checked or entered before the
+     * calculation, sent together and saved in the health profile by the service; without them the service uses the profile.
+     */
     val sex: Sex? = null,
-    val age: Int? = null,
+    val birthDate: LocalDate? = null,
+)
+
+data class UpdateHealthProfileCommand(
+    val memberId: String,
+    val sex: Sex? = null,
+    val birthDate: LocalDate? = null,
+    val heightCm: Double? = null,
+    val activityLevel: String? = null,
+    val restingEnergyKcal: Int? = null,
+    /** Fields erased (null in the contract); a field neither set nor cleared stays as it is. */
+    val cleared: Set<HealthProfileField> = emptySet(),
 )

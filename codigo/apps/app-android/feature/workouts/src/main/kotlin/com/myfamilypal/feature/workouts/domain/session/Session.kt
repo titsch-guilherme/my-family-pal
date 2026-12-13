@@ -121,6 +121,9 @@ data class CompletedSession(
     val durationMinutes: Int,
     val exercises: List<SessionExercise>,
     val note: String?,
+    /** When the session was started and saved (FinishWorkoutSession `startedAt`/`finishedAt`). */
+    val startedAt: Instant? = null,
+    val finishedAt: Instant? = null,
 )
 
 /** RN-SAU-EXECUCAO-001 to -010: the rules of the guided session. Pure. */
@@ -290,6 +293,8 @@ object SessionRules {
             date = date, durationMinutes = durationMinutes(s),
             exercises = s.exercises.filter { it.doneSets > 0 }.map { it.copy(sets = it.sets.filter { set -> set.done }) },
             note = s.note,
+            startedAt = s.startedAt,
+            finishedAt = now,
         )
     }
 
