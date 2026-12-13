@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario]
 afeta: []
 rf: RF-IDF-SOBRE-001
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-13
 ---
 
@@ -19,33 +19,33 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-IDF-SOBRE-001` | `1a32cf56034dc60b` | — |
-| Cenário | `Link visto por qualquer membro` | `909cd4c230c66678` | — |
-| Cenário | `Abrir a tela Sobre o app` | `3cce27dad0d7c9a5` | — |
-| Cenário | `Telas grandes` | `cf2993229e2fb649` | — |
-| Cenário | `Carregando ou sem conexão` | `d4bc001a16dfeef0` | — |
-| RN | `RN-IDF-SOBRE-001` | `e46a8a568b8c1cd8` | — |
-| Tela | `identidade-e-familia/Familia` | `461fe61eb06bf8bc` | — |
-| Tela | `identidade-e-familia/FamiliaAdaptativa` | `f29d7d815201484e` | — |
-| Tela | `identidade-e-familia/InicioDependente` | `775ed4c2e0026749` | — |
-| Tela | `identidade-e-familia/SobreApp` | `e9acc76ec75f5890` | — |
-| Componente | `Accordion` | `ceea928c8d42482f` | — |
-| Componente | `ActionDock` | `8b6041c420c15255` | — |
-| Componente | `Avatar` | `6401c9f0d21fa338` | — |
-| Componente | `Badge` | `ee6d5a9ea892e214` | — |
-| Componente | `Banner` | `ccded58ba9b878c6` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Card` | `b02205848c0fef54` | — |
-| Componente | `EmptyState` | `e81b481a75b072a7` | — |
-| Componente | `Field` | `d52ff7b13a7cc200` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `NavigationRail` | `4feab1921408b8f9` | — |
-| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | — |
-| Componente | `Sheet` | `d93df14393e5f570` | — |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-IDF-SOBRE-001` | `1a32cf56034dc60b` | E2 |
+| Cenário | `Link visto por qualquer membro` | `909cd4c230c66678` | E2 |
+| Cenário | `Abrir a tela Sobre o app` | `3cce27dad0d7c9a5` | E2 |
+| Cenário | `Telas grandes` | `cf2993229e2fb649` | E2 |
+| Cenário | `Carregando ou sem conexão` | `d4bc001a16dfeef0` | E2 |
+| RN | `RN-IDF-SOBRE-001` | `e46a8a568b8c1cd8` | E2 |
+| Tela | `identidade-e-familia/Familia` | `461fe61eb06bf8bc` | E2 |
+| Tela | `identidade-e-familia/FamiliaAdaptativa` | `f29d7d815201484e` | E2 |
+| Tela | `identidade-e-familia/InicioDependente` | `775ed4c2e0026749` | E2 |
+| Tela | `identidade-e-familia/SobreApp` | `e9acc76ec75f5890` | E2 |
+| Componente | `Accordion` | `ceea928c8d42482f` | E2 |
+| Componente | `ActionDock` | `8b6041c420c15255` | E2 |
+| Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
+| Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
+| Componente | `Banner` | `ccded58ba9b878c6` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Card` | `b02205848c0fef54` | E2 |
+| Componente | `EmptyState` | `e81b481a75b072a7` | E2 |
+| Componente | `Field` | `d52ff7b13a7cc200` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `4feab1921408b8f9` | E2 |
+| Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
+| Componente | `Sheet` | `d93df14393e5f570` | E2 |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -72,8 +72,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-13 | `c2f4cfd6` | Local (JVM, Gradle) | passou | Branch claude/sobre-o-app (testes locais no Mac); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
-| E2 | 2026-12-13 | `36021d2a` | Local (Vitest) | passou | Branch claude/sobre-o-app (testes locais no Mac); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
+| E1 | 2026-12-13 | `c2f4cfd6` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#94; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
+| E2 | 2026-12-13 | `36021d2a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#94; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -86,6 +86,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-13 | validação inicial | C01, C02, C03, C04 | — | E2 |
 
 ## 5. Critérios retirados
 

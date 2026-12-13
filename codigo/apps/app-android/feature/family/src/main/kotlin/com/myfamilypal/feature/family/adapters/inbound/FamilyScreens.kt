@@ -198,7 +198,8 @@ fun FamilyRoute(viewModel: FamilyViewModel = hiltViewModel()) {
             }
         }
         // Sobre o app after the list for everyone who sees the screen, also while loading or offline (RF-IDF-SOBRE-001).
-        if (!wide) AboutEntry()
+        // margin-top 12 on top of the 12 of the stack: 24 below the last member (Familia).
+        if (!wide) Column(Modifier.padding(top = 12.dp)) { AboutEntry() }
     }
     if (renaming && ready != null) {
         val renameHelp = stringResource(R.string.family_rename_help)

@@ -197,8 +197,9 @@ struct FamilyWideView: View {
                     }
                 }
                 if !newMember {
+                    // 12 below the last member (FamiliaAdaptativa): the 8 of the stack plus 4.
                     Button { path = [.familyAbout] } label: { AboutEntry(selected: isAbout) }.buttonStyle(.plain)
-                        .padding(.top, MfpSpace.s3)
+                        .padding(.top, MfpSpace.s1)
                 }
                 if newMember {
                     MfpListItem(T.addNewMember, meta: T.addNewMemberMeta, selected: true) {

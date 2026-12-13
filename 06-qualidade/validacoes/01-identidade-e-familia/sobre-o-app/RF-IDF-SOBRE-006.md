@@ -4,7 +4,7 @@ status: rascunho
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/sobre-o-app/historias-de-usuario]
 afeta: []
 rf: RF-IDF-SOBRE-006
-status_teste: em andamento   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
+status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
 atualizado: 2026-12-13
 ---
 
@@ -19,24 +19,24 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-IDF-SOBRE-006` | `08021b5d407c56fe` | — |
-| Cenário | `Perguntas agrupadas por assunto` | `c6cbd09d9da56b86` | — |
-| Cenário | `Abrir uma resposta` | `be8fadb7d4935eb9` | — |
-| Cenário | `Só o que existe na versão` | `4bbd9ace61a571fb` | — |
-| Cenário | `Idioma e sem conexão` | `cd07168634e98e9d` | — |
-| Cenário | `Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)` | `a5750f781ee460d8` | — |
-| RN | `RN-IDF-SOBRE-007` | `53f942d8d81ff823` | — |
-| RN | `RN-IDF-SOBRE-008` | `6b02687032a6f7a8` | — |
-| Tela | `identidade-e-familia/SobreApp` | `e9acc76ec75f5890` | — |
-| Componente | `Accordion` | `ceea928c8d42482f` | — |
-| Componente | `Button` | `14619664fcc3d575` | — |
-| Componente | `Card` | `b02205848c0fef54` | — |
-| Componente | `IconButton` | `9f61e15a74322502` | — |
-| Componente | `ListItem` | `e28783b7588ad6d2` | — |
-| Componente | `NavigationRail` | `4feab1921408b8f9` | — |
-| Componente | `Snackbar` | `40edabe787a2d1cc` | — |
-| Componente | `TabBar` | `09a5d97222cbf08e` | — |
-| Componente | `TopBar` | `b587f4f3dccd38b7` | — |
+| RF | `RF-IDF-SOBRE-006` | `08021b5d407c56fe` | E2 |
+| Cenário | `Perguntas agrupadas por assunto` | `c6cbd09d9da56b86` | E2 |
+| Cenário | `Abrir uma resposta` | `be8fadb7d4935eb9` | E2 |
+| Cenário | `Só o que existe na versão` | `4bbd9ace61a571fb` | E2 |
+| Cenário | `Idioma e sem conexão` | `cd07168634e98e9d` | E2 |
+| Cenário | `Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)` | `a5750f781ee460d8` | E2 |
+| RN | `RN-IDF-SOBRE-007` | `53f942d8d81ff823` | E2 |
+| RN | `RN-IDF-SOBRE-008` | `6b02687032a6f7a8` | E2 |
+| Tela | `identidade-e-familia/SobreApp` | `e9acc76ec75f5890` | E2 |
+| Componente | `Accordion` | `ceea928c8d42482f` | E2 |
+| Componente | `Button` | `14619664fcc3d575` | E2 |
+| Componente | `Card` | `b02205848c0fef54` | E2 |
+| Componente | `IconButton` | `9f61e15a74322502` | E2 |
+| Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
+| Componente | `NavigationRail` | `4feab1921408b8f9` | E2 |
+| Componente | `Snackbar` | `40edabe787a2d1cc` | E2 |
+| Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
+| Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
 
 ## 1. Critérios de aceite → testes
 
@@ -66,8 +66,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
-| E1 | 2026-12-13 | `c2f4cfd6` | Local (JVM, Gradle) | passou | Branch claude/sobre-o-app (testes locais no Mac); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
-| E2 | 2026-12-13 | `36021d2a` | Local (Vitest) | passou | Branch claude/sobre-o-app (testes locais no Mac); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
+| E1 | 2026-12-13 | `c2f4cfd6` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#94; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
+| E2 | 2026-12-13 | `36021d2a` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#94; anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/` |
 
 ## 3. RNF verificados junto
 
@@ -80,6 +80,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
+| V1 | 2026-12-13 | validação inicial | C01, C02, C03, C04, C05 | — | E2 |
 
 ## 5. Critérios retirados
 
