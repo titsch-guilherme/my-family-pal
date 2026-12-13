@@ -19,7 +19,7 @@ Requisito: [RF-ALI-RESTRICAO-005](../../../../01-requisitos-funcionais/02-alimen
 |---|---|---|---|
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
 | `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
 | `web-app` | [web-app.md](web-app.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)

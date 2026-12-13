@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-DIARIO-012-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-DIARIO-012
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -91,15 +91,15 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Diario | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Diario | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `sm`, `text` | `MfpButton` | ✓ |
 | Diario | `mfp-chip` | — | `MfpChip` | ✓ |
-| Diario | `mfp-energy-summary` | `over` | `MfpEnergySummary` | falta |
-| Diario | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Diario | `mfp-energy-summary` | `over` | `MfpEnergySummary` | ✓ |
+| Diario | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Diario | `mfp-field` | — | `MfpField` | ✓ |
 | Diario | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | Diario | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
-| Diario | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
-| Diario | `mfp-meal-log` | — | `MfpMealLog` | falta |
+| Diario | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
+| Diario | `mfp-meal-log` | — | `MfpMealLog` | ✓ |
 | Diario | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
-| Diario | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
+| Diario | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | ✓ |
 | Diario | `mfp-progress` | — | `MfpProgressBar` | ✓ |
 | Diario | `mfp-segmented` | — | `MfpSegmented` | falta |
 | Diario | `mfp-sheet` | `contained` | `MfpSheet` | falta |
@@ -234,3 +234,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (422c24fb→bc16b9b0) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (bc16b9b0→e0624327) |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |

@@ -87,11 +87,11 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | MetaNutricional | `mfp-chip` | — | `MfpChip` | ✓ |
 | MetaNutricional | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | MetaNutricional | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| MetaNutricional | `mfp-fab` | `floating` | `MfpFab` | falta |
+| MetaNutricional | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | MetaNutricional | `mfp-field` | `unit` | `MfpField` | ✓ |
 | MetaNutricional | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | MetaNutricional | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
-| MetaNutricional | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
+| MetaNutricional | `mfp-macro-split` | — | `MfpMacroSplit` | ✓ |
 | MetaNutricional | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
 | MetaNutricional | `mfp-segmented` | — | `MfpSegmented` | falta |
 | MetaNutricional | `mfp-snackbar` | — | `MfpSnackbar` | falta |

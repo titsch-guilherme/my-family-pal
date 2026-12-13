@@ -19,7 +19,7 @@ Requisito: [RF-ALI-ALIMENTO-002](../../../../01-requisitos-funcionais/02-aliment
 |---|---|---|---|
 | `servico-alimentacao` | [servico-alimentacao.md](servico-alimentacao.md) | a fazer | pronta |
 | `app-android` | [app-android.md](app-android.md) | em implementação | pronta |
-| `app-ios` | [app-ios.md](app-ios.md) | a fazer | pronta |
+| `app-ios` | [app-ios.md](app-ios.md) | em implementação | pronta |
 
 ## Contratos (costura entre componentes)
 

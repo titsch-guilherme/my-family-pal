@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-CARDAPIO-010-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-CARDAPIO-010
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -93,12 +93,12 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Cardapio | `mfp-chip` | — | `MfpChip` | ✓ |
 | Cardapio | `mfp-dialog` | — | `MfpDialog (fullScreenCover transparente, DEC-001)` | ✓ |
 | Cardapio | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
-| Cardapio | `mfp-fab` | `floating` | `MfpFab` | falta |
+| Cardapio | `mfp-fab` | `floating` | `MfpFab` | ✓ |
 | Cardapio | `mfp-field` | — | `MfpField` | ✓ |
 | Cardapio | `mfp-icon-button` | `outline` | `MfpIconButton` | ✓ |
 | Cardapio | `mfp-list-item` | `interactive` | `MfpListItem` | ✓ |
 | Cardapio | `mfp-macro-bar` | — | `MfpMacroBar` | ✓ |
-| Cardapio | `mfp-meal-card` | — | `MfpMealCard` | falta |
+| Cardapio | `mfp-meal-card` | — | `MfpMealCard` | ✓ |
 | Cardapio | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
 | Cardapio | `mfp-progress` | `indeterminate` | `MfpProgressBar` | ✓ |
 | Cardapio | `mfp-segmented` | — | `MfpSegmented` | falta |
@@ -232,3 +232,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Replicar uma refeição` (6c5c54bf→30898fb6); Tela `alimentacao/Cardapio` (c06c94a4→bf4d544a) |
 | 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |
