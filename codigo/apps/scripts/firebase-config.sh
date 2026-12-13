@@ -1,8 +1,8 @@
 #!/bin/bash
 # Writes the Firebase config files of an environment into the apps (ADR-0057).
-# dev files are versioned; prod files are not (public repository, PR template rule) and come from here locally
-# or from the prod environment secret GOOGLE_SERVICES_JSON_BASE64 in CI.
-# Usage: codigo/apps/scripts/firebase-config.sh prod    (needs `firebase login`)
+# None of these files is versioned (they carry API keys; the repository is public). Locally they come from here; in CI
+# from the environment secret GOOGLE_SERVICES_JSON_BASE64.
+# Usage: codigo/apps/scripts/firebase-config.sh dev|prod    (needs `firebase login`)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 env="${1:-prod}"
