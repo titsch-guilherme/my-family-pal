@@ -1,7 +1,7 @@
 // `mfp-<env>-svc-identidade-familia`: functions and routes of the identity service (ADR-0033) and its event flow
 // (03-cqrs-e-eventos): write table Stream -> EventBridge Pipe (outbox items only, enriched into the CloudEvent) ->
 // environment bus -> rule `mfp.family.*` -> SQS (+ DLQ) -> projector -> read table.
-import { Duration, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib';
+import { Duration, RemovalPolicy, SecretValue, Stack, type StackProps } from 'aws-cdk-lib';
 import * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
 import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
 import { HttpLambdaIntegration } from 'aws-cdk-lib/aws-apigatewayv2-integrations';
@@ -17,6 +17,7 @@ import * as pipes from 'aws-cdk-lib/aws-pipes';
 import * as sqs from 'aws-cdk-lib/aws-sqs';
 import type { Construct } from 'constructs';
 import type { EnvConfig } from '../../envs/_schema.ts';
+import { pseudonymSecretName } from '../data-stack.ts';
 import { infraFunction, serviceDist } from '../paths.ts';
 import { SERVICE } from './identidade-familia-data-stack.ts';
 
@@ -65,7 +66,14 @@ export class IdentidadeFamiliaStack extends Stack {
       });
 
     // Command side: writes the aggregate and the outbox in one transaction; seals invite tokens with KMS (ADR-0041).
-    const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', { TABLE_NAME: props.writeTable.tableName });
+    // HMAC key of actor_hash/family_hash (secret created by `mfp-<env>-data`, resolved by CloudFormation at deploy): the
+    // HTTP apps refuse to start in prod without it, and outside prod they would fall back to the development key that
+    // is published in the repository.
+    const pseudonym = { PSEUDONYM_SECRET: SecretValue.secretsManager(pseudonymSecretName(config.name)).unsafeUnwrap() };
+    const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
+      TABLE_NAME: props.writeTable.tableName,
+      ...pseudonym,
+    });
     props.writeTable.grantReadWriteData(command);
     props.key.grantEncrypt(command);
 
@@ -73,6 +81,7 @@ export class IdentidadeFamiliaStack extends Stack {
     const query = fn('Query', serviceDist(SERVICE, 'query-side', 'query-api'), 'index.handler', {
       TABLE_NAME: props.readTable.tableName,
       WRITE_TABLE_NAME: props.writeTable.tableName,
+      ...pseudonym,
     });
     props.readTable.grantReadData(query);
     props.key.grantDecrypt(query);
@@ -123,19 +132,33 @@ export class IdentidadeFamiliaStack extends Stack {
         removalPolicy: RemovalPolicy.DESTROY,
       }),
     });
+    // Records the Pipe still cannot deliver after its retries land here instead of being dropped: a lost outbox record
+    // would leave the read model behind for good (no later event repairs it until the family changes again).
+    const outboxDlq = new sqs.Queue(this, 'OutboxDlq', {
+      queueName: `${prefix}-outbox-dlq`,
+      retentionPeriod: Duration.days(14),
+      encryption: sqs.QueueEncryption.SQS_MANAGED,
+      enforceSSL: true,
+    });
     const pipeRole = new iam.Role(this, 'OutboxPipeRole', { assumedBy: new iam.ServicePrincipal('pipes.amazonaws.com') });
+    outboxDlq.grantSendMessages(pipeRole);
     props.writeTable.grantStreamRead(pipeRole);
     props.key.grantDecrypt(pipeRole);
     enricher.grantInvoke(pipeRole);
     props.bus.grantPutEventsTo(pipeRole);
     const streamArn = props.writeTable.tableStreamArn;
     if (!streamArn) throw new Error('write table without stream');
-    new pipes.CfnPipe(this, 'OutboxPipe', {
+    const pipe = new pipes.CfnPipe(this, 'OutboxPipe', {
       name: `${prefix}-outbox`,
       roleArn: pipeRole.roleArn,
       source: streamArn,
       sourceParameters: {
-        dynamoDbStreamParameters: { startingPosition: 'LATEST', batchSize: 10, maximumRetryAttempts: 10 },
+        dynamoDbStreamParameters: {
+          startingPosition: 'LATEST',
+          batchSize: 10,
+          maximumRetryAttempts: 10,
+          deadLetterConfig: { arn: outboxDlq.queueArn },
+        },
         filterCriteria: {
           filters: [{ pattern: JSON.stringify({ eventName: ['INSERT'], dynamodb: { NewImage: { entity: { S: ['Event'] } } } }) }],
         },
@@ -144,6 +167,9 @@ export class IdentidadeFamiliaStack extends Stack {
       target: props.bus.eventBusArn,
       targetParameters: { eventBridgeEventBusParameters: { source: SOURCE, detailType: '$.type' } },
     });
+    // Pipes checks the dead-letter queue by sending to it while the pipe stabilizes: the role's policy and the queue
+    // (with its policy) must exist first, or the create/update fails with "Error occurred while sending message to SQS".
+    pipe.node.addDependency(pipeRole, outboxDlq);
 
     // Routes (ADR-0018 paths). GetInvitePreview is the only query without login (RN-IDF-CONVITE-015).
     const commands = new HttpLambdaIntegration('CommandIntegration', command);

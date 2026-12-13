@@ -36,7 +36,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ inputs.sha }}
         run: |
-          id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy-dev.yml/runs?head_sha=${SHA}&status=success" --jq '.workflow_runs[0].id')
+          if ! printf '%s' "$SHA" | grep -qE '^[0-9a-f]{40}$'; then echo "::error::Give the full 40-character SHA."; exit 1; fi
+          # Only a run of main (its own assembly, synthesized from reviewed code) can be promoted.
+          id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy-dev.yml/runs?head_sha=${SHA}&branch=main&status=success" --jq '[.workflow_runs[] | select(.head_branch == "main")][0].id')
           if [ -z "$id" ] || [ "$id" = "null" ]; then echo "::error::No successful deploy-dev run for ${SHA}."; exit 1; fi
           count=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/artifacts" --jq "[.artifacts[] | select(.name == \"cdk-out-prod-${SHA}\" and (.expired | not))] | length")
           if [ "$count" != "1" ]; then echo "::error::Run ${id} has no prod assembly (envs/prod.ts missing or artifact expired)."; exit 1; fi
