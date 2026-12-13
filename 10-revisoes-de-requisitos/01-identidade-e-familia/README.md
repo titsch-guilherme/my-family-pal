@@ -3,7 +3,7 @@ id: REV-IDF
 status: ativo
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 10-revisoes-de-requisitos/README.md]
 afeta: [01-requisitos-funcionais/01-identidade-e-familia, 05-design, 03-arquitetura/01-sistema/02-decisoes-adr]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # Revisões — 01-identidade-e-familia (`01-identidade-e-familia`)
@@ -16,23 +16,33 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-11T20:45:17. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T08:21:53. Não edite à mão._
 
-## Prontidão atual (2026-12-11)
+## Prontidão atual (2026-12-13)
 
-**44 de 44 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**40 de 50 RFs prontos para desenvolvimento (80.0%)**; 15 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 44 | 44 | 0 |
-| Pergunta em aberto | 18 | 18 | 0 |
-| ADR | 13 | 13 | 0 |
-| Componente | 17 | 17 | 0 |
-| Tela | 13 | 13 | 0 |
+| Requisito | 50 | 44 | 0 |
+| Pergunta em aberto | 21 | 18 | 0 |
+| ADR | 15 | 15 | 0 |
+| Componente | 18 | 17 | 0 |
+| Tela | 14 | 10 | 0 |
 | Fluxo | 4 | 4 | 0 |
 
 Principais bloqueios:
 
+- Aprovação dos RFs da capacidade sobre-o-app — não aprovados (6 RF)
+- Componente Accordion — alterado depois da aprovação (6 RF)
+- Tela SobreApp — em revisão (6 RF)
+- Tela Familia — alterada depois da aprovação (4 RF)
+- Tela FamiliaAdaptativa — alterada depois da aprovação (2 RF)
+- Tela InicioDependente — alterada depois da aprovação (2 RF)
+- IDF-P-19 — O que a lista de perguntas frequentes oferece quando a resposta não basta? — a confirmar (1 RF)
+- IDF-P-20 — O conteúdo das perguntas frequentes vai dentro do app (catálogo de textos, muda a cada ver — a confirmar (1 RF)
+- IDF-P-21 — Como cada plataforma gera a lista de licenças no build? — a confirmar (1 RF)
+- RF-IDF-SOBRE-001: linha na matriz de rastreabilidade — ausente (1 RF)
 
 ## Auditorias
 
@@ -45,6 +55,8 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-13-r11](revisoes/2026-12-13-r11/) | 2026-12-13 | — | — | — | — | — |
+| [2026-12-13-r11](revisoes/2026-12-13-r11/) | 2026-12-13 | — | — | — | — | — |
 | [2026-12-11-r10](revisoes/2026-12-11-r10/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |
 | [2026-12-11-r09](revisoes/2026-12-11-r09/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |
 | [2026-12-11-r08](revisoes/2026-12-11-r08/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |

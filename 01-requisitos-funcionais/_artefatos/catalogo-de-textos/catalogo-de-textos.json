@@ -379,6 +379,18 @@
       "telas": [
         "alimentacao/Restricoes"
       ]
+    },
+    "about": {
+      "descricao": "Sobre o app: link na tela Família, perguntas frequentes, versão, termos, licenças e atribuições de dados.",
+      "capacidades": [
+        "CAP-IDF-SOBRE"
+      ],
+      "telas": [
+        "identidade-e-familia/SobreApp",
+        "identidade-e-familia/Familia",
+        "identidade-e-familia/FamiliaAdaptativa",
+        "identidade-e-familia/InicioDependente"
+      ]
     }
   },
   "textos": {
@@ -966,7 +978,10 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "android:family",
+        "ios:family",
+        "web:family"
       ]
     },
     "terms.policy": {
@@ -975,7 +990,10 @@
       "destinos": [
         "android:account",
         "ios:account",
-        "web:account"
+        "web:account",
+        "android:family",
+        "ios:family",
+        "web:family"
       ]
     },
     "terms.documents": {
@@ -7600,6 +7618,411 @@
         "ios:menu",
         "web:menu"
       ]
+    },
+    "about.entry": {
+      "en-US": "About the app",
+      "pt-BR": "Sobre o app",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.entryMeta": {
+      "en-US": "FAQ, terms and licenses",
+      "pt-BR": "Perguntas frequentes, termos e licenças",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.title": {
+      "en-US": "About the app",
+      "pt-BR": "Sobre o app",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.version": {
+      "en-US": "Version {version} ({build})",
+      "pt-BR": "Versão {version} ({build})",
+      "parametros": [
+        "version",
+        "build"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Versão e build instalados (RN-IDF-SOBRE-002)."
+    },
+    "about.faq": {
+      "en-US": "Frequently asked questions",
+      "pt-BR": "Perguntas frequentes",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.faqMeta": {
+      "en-US": "How to use each part of the app",
+      "pt-BR": "Como usar cada parte do app",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.legalAccepted": {
+      "en-US": "Version {version} · accepted on {date}",
+      "pt-BR": "Versão {version} · aceita em {date}",
+      "parametros": [
+        "version",
+        "date"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Versão e data do aceite da própria pessoa (RN-IDF-SOBRE-004). A data segue o formato do idioma."
+    },
+    "about.licenses": {
+      "en-US": "Licenses and attributions",
+      "pt-BR": "Licenças e atribuições",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.licensesMeta": {
+      "en-US": "Open source and data sources",
+      "pt-BR": "Código aberto e fontes de dados",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.opensInBrowser": {
+      "en-US": "Opens in the browser",
+      "pt-BR": "Abre no navegador",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Dica acessível dos itens que abrem uma página externa."
+    },
+    "about.dataSection": {
+      "en-US": "Data and content",
+      "pt-BR": "Dados e conteúdo",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.librariesSection": {
+      "en-US": "Open source libraries",
+      "pt-BR": "Bibliotecas de código aberto",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.librariesLead": {
+      "en-US": "Third-party components included in this version of the app, with each one's license.",
+      "pt-BR": "Componentes de terceiros incluídos nesta versão do app, com a licença de cada um.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.libraryMeta": {
+      "en-US": "{version} · {license}",
+      "pt-BR": "{version} · {license}",
+      "parametros": [
+        "version",
+        "license"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Versão do componente e identificador SPDX da licença, vindos da lista gerada no build."
+    },
+    "about.offBody": {
+      "en-US": "Part of the food catalog comes from Open Food Facts, available under the Open Database License (ODbL). Individual contents are under the Database Contents License.",
+      "pt-BR": "Parte do catálogo de alimentos vem do Open Food Facts, disponível sob a Open Database License (ODbL). Os conteúdos individuais estão sob a Database Contents License.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "O nome Open Food Facts não se traduz (RN-IDF-SOBRE-006)."
+    },
+    "about.usdaBody": {
+      "en-US": "Generic foods and US branded products come from USDA FoodData Central, in the public domain (CC0 1.0).",
+      "pt-BR": "Alimentos genéricos e produtos de marca dos EUA vêm do USDA FoodData Central, de domínio público (CC0 1.0).",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "O nome USDA FoodData Central não se traduz."
+    },
+    "about.sourceLink": {
+      "en-US": "View source",
+      "pt-BR": "Ver a fonte",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.licenseLink": {
+      "en-US": "View license",
+      "pt-BR": "Ver a licença",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.offline": {
+      "en-US": "No connection. This page opens when you're back online.",
+      "pt-BR": "Sem conexão. Esta página abre quando a internet voltar.",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Aviso ao tocar num link externo sem conexão (RF-APP-DADOS-004)."
+    },
+    "about.faqTopics": {
+      "en-US": [
+        "Family and invites",
+        "Food",
+        "Health and workouts",
+        "Assistant",
+        "Account and privacy"
+      ],
+      "pt-BR": [
+        "Família e convites",
+        "Alimentação",
+        "Saúde e treinos",
+        "Assistente",
+        "Conta e privacidade"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Títulos dos grupos do FAQ, na ordem da tela. Cada grupo tem as listas about.faq<Grupo>Questions e about.faq<Grupo>Answers, do mesmo tamanho."
+    },
+    "about.faqFamilyQuestions": {
+      "en-US": [
+        "How do I invite someone to my family?",
+        "Does my child need a Google account?",
+        "Can I be part of more than one family?"
+      ],
+      "pt-BR": [
+        "Como convido alguém para a família?",
+        "Meu filho precisa de conta Google?",
+        "Posso participar de mais de uma família?"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Conteúdo inicial do FAQ (RF-IDF-SOBRE-006). Descreve requisitos aprovados; muda no mesmo PR do RF que mudar o comportamento (RN-IDF-SOBRE-007)."
+    },
+    "about.faqFamilyAnswers": {
+      "en-US": [
+        "On the Family screen, tap Add member, type the name and share the link with any app you like. The link is valid for 7 days and works once. Only admins can invite.",
+        "No. When adding them, check Dependent: the profile is managed by the family's guardians. If you want, you can link a Google account to that profile later.",
+        "No. Each account belongs to one family at a time. To join another one, you leave your current family when you accept the new invite."
+      ],
+      "pt-BR": [
+        "Na tela Família, toque em Adicionar membro, escreva o nome e compartilhe o link pelo app que preferir. O link vale por 7 dias e pode ser usado uma vez. Só administradores convidam.",
+        "Não. Ao adicionar, marque É dependente: o perfil é gerenciado pelos responsáveis da família. Se quiser, depois você vincula uma conta Google a esse perfil.",
+        "Não. Cada conta participa de uma família por vez. Para entrar em outra, você sai da atual ao aceitar o novo convite."
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.faqFoodQuestions": {
+      "en-US": [
+        "How do I plan the week's menu?",
+        "How do I log what I ate?",
+        "Where does the nutrition data come from?"
+      ],
+      "pt-BR": [
+        "Como monto o cardápio da semana?",
+        "Como registro o que comi?",
+        "De onde vêm os dados nutricionais?"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Conteúdo inicial do FAQ (RF-IDF-SOBRE-006). Descreve requisitos aprovados; muda no mesmo PR do RF que mudar o comportamento (RN-IDF-SOBRE-007)."
+    },
+    "about.faqFoodAnswers": {
+      "en-US": [
+        "In Food, open Menu and add recipes or foods to each day's meals. The whole family sees the same menu.",
+        "In Food, open Diary and add the food or recipe to the meal. The diary adds up calories and macros and compares them with your goal.",
+        "From USDA FoodData Central and Open Food Facts, plus the foods your family adds. Items checked by our team have the Verified badge. The sources are listed in About the app, Licenses and attributions."
+      ],
+      "pt-BR": [
+        "Em Alimentação, abra Cardápio e adicione receitas ou alimentos às refeições de cada dia. Toda a família vê o mesmo cardápio.",
+        "Em Alimentação, abra Diário e adicione o alimento ou a receita na refeição. O diário soma calorias e macros e compara com a sua meta.",
+        "Do USDA FoodData Central e do Open Food Facts, além dos alimentos que a sua família cadastra. Itens conferidos pela equipe têm o selo Verificado. As fontes estão em Sobre o app, Licenças e atribuições."
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.faqHealthQuestions": {
+      "en-US": [
+        "How do I track my weight or measurements?",
+        "How do I log a workout?"
+      ],
+      "pt-BR": [
+        "Como acompanho meu peso ou minhas medidas?",
+        "Como registro um treino?"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Conteúdo inicial do FAQ (RF-IDF-SOBRE-006). Descreve requisitos aprovados; muda no mesmo PR do RF que mudar o comportamento (RN-IDF-SOBRE-007)."
+    },
+    "about.faqHealthAnswers": {
+      "en-US": [
+        "In Health, log your weight or a measurement whenever you like. If you create a goal, the app shows your progress on the chart.",
+        "In Health, open Workouts, pick a workout and tap Start. The app guides each set and rest and shows a summary at the end."
+      ],
+      "pt-BR": [
+        "Em Saúde, registre o peso ou a medida quando quiser. Se criar um objetivo, o app mostra o seu progresso no gráfico.",
+        "Em Saúde, abra Treinos, escolha o treino e toque em Iniciar. O app guia cada série e o descanso e, no fim, mostra o resumo."
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.faqAssistantQuestions": {
+      "en-US": [
+        "What can the assistant do?",
+        "Why does the assistant ask for confirmation?"
+      ],
+      "pt-BR": [
+        "O que o assistente pode fazer?",
+        "Por que o assistente pede confirmação?"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Conteúdo inicial do FAQ (RF-IDF-SOBRE-006). Descreve requisitos aprovados; muda no mesmo PR do RF que mudar o comportamento (RN-IDF-SOBRE-007)."
+    },
+    "about.faqAssistantAnswers": {
+      "en-US": [
+        "Almost everything you do on the screens: plan the menu, log meals and workouts, invite people. It always acts with your permissions, never more.",
+        "Before actions that change or delete family data, such as removing a member, it shows what it will do and only goes ahead with your OK."
+      ],
+      "pt-BR": [
+        "Quase tudo o que você faz nas telas: montar o cardápio, registrar refeições e treinos, convidar pessoas. Ele age sempre com as suas permissões, nunca com mais.",
+        "Antes de ações que mudam ou apagam dados da família, como remover um membro, ele mostra o que vai fazer e só segue com o seu OK."
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.faqAccountQuestions": {
+      "en-US": [
+        "Who can see my data?",
+        "How do I delete my account?"
+      ],
+      "pt-BR": [
+        "Quem vê os meus dados?",
+        "Como excluo a minha conta?"
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Conteúdo inicial do FAQ (RF-IDF-SOBRE-006). Descreve requisitos aprovados; muda no mesmo PR do RF que mudar o comportamento (RN-IDF-SOBRE-007)."
+    },
+    "about.faqAccountAnswers": {
+      "en-US": [
+        "The adults in your family can see and edit each other's information. Dependents' data stays with their guardians. No one outside your family sees your data.",
+        "On your profile, in the Family screen, tap Delete account and confirm by signing in with Google again. Your account and your data in the family are deleted."
+      ],
+      "pt-BR": [
+        "Os adultos da sua família veem e editam as informações uns dos outros. Os dados dos dependentes ficam com os responsáveis. Ninguém fora da família vê os seus dados.",
+        "No seu perfil, na tela Família, toque em Excluir conta e confirme entrando de novo com Google. A conta e os seus dados na família são excluídos."
+      ],
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ]
+    },
+    "about.faqMore": {
+      "en-US": "Didn't find what you were looking for?",
+      "pt-BR": "Não encontrou o que procurava?",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Sugestão IDF-P-19."
+    },
+    "about.faqAskAssistant": {
+      "en-US": "Ask the assistant",
+      "pt-BR": "Pergunte ao assistente",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Sugestão IDF-P-19."
+    },
+    "about.faqContact": {
+      "en-US": "Email support@my-family-pal.com",
+      "pt-BR": "Escreva para support@my-family-pal.com",
+      "destinos": [
+        "android:family",
+        "ios:family",
+        "web:family"
+      ],
+      "nota": "Sugestão IDF-P-19. Contato público decidido em LND-P-03."
     }
   }
 }

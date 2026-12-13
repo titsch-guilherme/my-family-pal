@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sobre o app</title>
+<script src="../../../_compartilhado/_runtime/react.js"></script>
+<script src="../../../_compartilhado/_runtime/react-dom.js"></script>
+<script src="../../../_compartilhado/_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:wght@600&amp;display=swap">
+<link rel="stylesheet" href="../../../../design-system/tokens/tokens.css">
+<link rel="stylesheet" href="../../../../design-system/componentes/mfp-components.css">
+<link rel="stylesheet" href="../../../_compartilhado/proto.css">
+<style>
+.sobre-head { display: flex; align-items: center; gap: var(--mfp-space-3); }
+.sobre-head__symbol { width: 48px; height: 48px; border-radius: var(--mfp-radius-md); overflow: hidden; flex: none; }
+.sobre-head__symbol img { width: 100%; height: 100%; display: block; }
+.sobre-links { display: flex; flex-wrap: wrap; gap: var(--mfp-space-2); margin-top: var(--mfp-space-2); }
+.sobre-license { white-space: pre-wrap; font: 400 14px/1.6 var(--mfp-font-sans); color: var(--mfp-text-secondary); margin: 0; }
+.sobre-more { display: flex; flex-direction: column; align-items: flex-start; gap: var(--mfp-space-2); padding-top: var(--mfp-space-2); }
+</style>
+</helmet>
+<div class="proto proto--adaptive" data-theme="{{theme}}" data-size="{{size}}">
+  <div class="mfp-app proto-screen">
+   <div class="proto-shell">
+    <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <nav class="mfp-nav-rail mfp-nav-rail--expanded proto-rail-expanded" aria-label="Navegação principal">
+      <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
+      <sc-for list="{{tabs}}" as="t">
+        <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    <div class="proto-shell__main">
+    <header class="mfp-top-bar proto-center">
+      <button type="button" class="mfp-icon-button mfp-icon-button--outline" aria-label="Voltar" onClick="{{goBack}}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+      </button>
+      <div class="mfp-top-bar__titles"><h1 class="mfp-top-bar__title">{{screenTitle}}</h1></div>
+    </header>
+
+    <main class="mfp-screen__body proto-shell__body proto-center" style="gap:var(--mfp-space-5)">
+
+      <!-- Tela principal (RF-IDF-SOBRE-002, -003) -->
+      <sc-if value="{{isHub}}">
+        <div class="sobre-head">
+          <span class="sobre-head__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>
+          <span>
+            <span class="mfp-text-title" style="display:block">My Family Pal</span>
+            <span class="mfp-text-body-sm mfp-text-secondary" style="display:block">Versão 1.0.0 (42)</span>
+          </span>
+        </div>
+        <ul class="mfp-list mfp-list--divided" aria-label="Sobre o app">
+          <sc-for list="{{hubItems}}" as="h">
+            <li>
+              <button type="button" class="mfp-list-item" onClick="{{h.act}}" aria-describedby="{{h.hint}}">
+                <span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.icon}}"></path></svg></span></span>
+                <span class="mfp-list-item__content"><span class="mfp-list-item__title">{{h.title}}</span><span class="mfp-list-item__meta">{{h.meta}}</span></span>
+                <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.trail}}"></path></svg></span>
+              </button>
+            </li>
+          </sc-for>
+        </ul>
+        <p id="hint-browser" hidden>Abre no navegador</p>
+      </sc-if>
+
+      <!-- Perguntas frequentes (RF-IDF-SOBRE-006) -->
+      <sc-if value="{{isFaq}}">
+        <sc-for list="{{faq}}" as="g">
+          <section aria-label="{{g.topic}}">
+            <h2 class="mfp-text-overline mfp-text-secondary" style="margin-bottom:var(--mfp-space-2)">{{g.topic}}</h2>
+            <div class="mfp-accordion">
+              <sc-for list="{{g.items}}" as="i">
+                <details class="mfp-accordion__item" open="{{i.open}}">
+                  <summary class="mfp-accordion__summary">{{i.q}}<span class="mfp-accordion__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+                  <div class="mfp-accordion__panel"><p>{{i.a}}</p></div>
+                </details>
+              </sc-for>
+            </div>
+          </section>
+        </sc-for>
+        <div class="sobre-more">
+          <p class="mfp-text-title">Não encontrou o que procurava?</p>
+          <a class="mfp-button mfp-button--secondary" href="{{assistantHref}}">Pergunte ao assistente</a>
+          <a class="mfp-button mfp-button--text" href="mailto:support@my-family-pal.com">Escreva para support@my-family-pal.com</a>
+        </div>
+      </sc-if>
+
+      <!-- Licenças e atribuições (RF-IDF-SOBRE-004, -005) -->
+      <sc-if value="{{isLicenses}}">
+        <section aria-labelledby="sec-dados">
+          <h2 id="sec-dados" class="mfp-text-overline mfp-text-secondary" style="margin-bottom:var(--mfp-space-2)">Dados e conteúdo</h2>
+          <div class="mfp-stack">
+            <sc-for list="{{sources}}" as="s">
+              <section class="mfp-card">
+                <p class="mfp-text-title">{{s.name}}</p>
+                <p class="mfp-text-body-sm mfp-text-secondary" style="margin-top:6px">{{s.body}}</p>
+                <div class="sobre-links">
+                  <a class="mfp-button mfp-button--text mfp-button--sm" href="{{s.source}}" target="_blank" rel="noopener">Ver a fonte</a>
+                  <a class="mfp-button mfp-button--text mfp-button--sm" href="{{s.license}}" target="_blank" rel="noopener">Ver a licença</a>
+                </div>
+              </section>
+            </sc-for>
+          </div>
+        </section>
+        <section aria-labelledby="sec-libs">
+          <h2 id="sec-libs" class="mfp-text-overline mfp-text-secondary" style="margin-bottom:var(--mfp-space-2)">Bibliotecas de código aberto</h2>
+          <p class="mfp-text-body-sm mfp-text-secondary" style="margin-bottom:var(--mfp-space-3)">Componentes de terceiros incluídos nesta versão do app, com a licença de cada um.</p>
+          <ul class="mfp-list mfp-list--divided" aria-label="Bibliotecas de código aberto">
+            <sc-for list="{{libs}}" as="l">
+              <li>
+                <button type="button" class="mfp-list-item" onClick="{{l.act}}">
+                  <span class="mfp-list-item__content"><span class="mfp-list-item__title">{{l.name}}</span><span class="mfp-list-item__meta">{{l.meta}}</span></span>
+                  <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+                </button>
+              </li>
+            </sc-for>
+          </ul>
+        </section>
+      </sc-if>
+
+      <!-- Texto completo de uma licença (RF-IDF-SOBRE-004) -->
+      <sc-if value="{{isLicenseDetail}}">
+        <div>
+          <p class="mfp-text-title">Lucide</p>
+          <p class="mfp-text-body-sm mfp-text-secondary">0.468.0 · ISC</p>
+        </div>
+        <p class="sobre-license">{{licenseText}}</p>
+      </sc-if>
+    </main>
+    <nav class="mfp-tab-bar" aria-label="Navegação principal">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+        <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
+          <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
+          <span>{{t.label}}</span>
+        </a>
+      </sc-for>
+    </nav>
+    </div>
+   </div>
+    <sc-if value="{{isOffline}}">
+      <div class="proto-snackbar">
+        <div class="mfp-snackbar" role="status"><p class="mfp-snackbar__text">Sem conexão. Esta página abre quando a internet voltar.</p></div>
+      </div>
+    </sc-if>
+  </div>
+  <div class="proto-dock" aria-label="Controles do protótipo (não fazem parte da tela)">
+    <div class="proto-dock__row" style="justify-content:space-between"><p class="proto-dock__title">Protótipo</p><sc-if value="{{tbc}}"><span class="proto-tbc">A confirmar: {{tbc}}</span></sc-if></div>
+    <div class="proto-dock__row">
+      <label class="proto-dock__label" for="proto-state">Estado</label>
+      <select id="proto-state" class="proto-dock__select" value="{{state}}" onChange="{{onState}}">
+        <sc-for list="{{states}}" as="s"><option value="{{s.id}}">{{s.label}}</option></sc-for>
+      </select>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tema</span>
+      <div class="mfp-segmented" role="group" aria-label="Tema">
+        <sc-for list="{{themes}}" as="t"><button type="button" class="mfp-segmented__item" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+      </div>
+    </div>
+    <div class="proto-dock__row">
+      <span class="proto-dock__label">Tamanho</span>
+      <div class="mfp-segmented" role="group" aria-label="Tamanho de tela">
+        <sc-for list="{{sizes}}" as="z"><button type="button" class="mfp-segmented__item" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}">{{z.label}}</button></sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = new URLSearchParams(window.location.search);
+    const st = this.state || {};
+    const theme = st.theme || q.get('theme') || 'system';
+    const size = st.size || q.get('size') || 'compact';
+    const themes = [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Escuro']].map(([id, label]) => ({
+      id, label, pressed: String(id === theme), pick: () => this.setState({ theme: id })
+    }));
+    const sizes = [['compact', 'Celular'], ['medium', 'Foldable'], ['expanded', 'Tablet'], ['large', 'Web']].map(([id, label]) => ({
+      id, label, pressed: String(id === size), pick: () => this.setState({ size: id })
+    }));
+    const keep = (href) => href + (href.indexOf('?') < 0 ? '?' : '&') + 'size=' + size + '&theme=' + theme;
+    const state = st.state || q.get('state') || 'inicio';
+    const go = (s) => () => this.setState({ state: s });
+    const defs = [
+      ['inicio', 'Sobre o app: versão, FAQ, termos e licenças'],
+      ['faq', 'Perguntas frequentes (todas fechadas)'],
+      ['faqAberta', 'Perguntas frequentes (uma resposta aberta)'],
+      ['licencas', 'Licenças e atribuições'],
+      ['licencaDetalhe', 'Texto completo de uma licença'],
+      ['semConexao', 'Tocou em Termos de Uso sem conexão']
+    ];
+    const tbcOf = { faq: 'IDF-P-19, IDF-P-20', faqAberta: 'IDF-P-19, IDF-P-20', licencas: 'IDF-P-21', licencaDetalhe: 'IDF-P-21' };
+
+    const base = '../../../../_arquivo/0-prototipo-inicial/';
+    const tabs = [
+      { id: 'home', label: 'Início', href: base + 'Main.dc.html', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'food', label: 'Alimentação', href: base + 'Cardapio.dc.html', module: 'alimentacao', icon: 'M7 3v8M4 3v5a3 3 0 0 0 3 3 3 3 0 0 0 3-3V3M7 11v10M17 21V3c-2.5 1.5-3.5 4-3.5 7.5 0 1.7 1.5 2.5 3.5 2.5' },
+      { id: 'health', label: 'Saúde', href: base + 'Saude.dc.html', module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
+      { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
+      { id: 'family', label: 'Família', href: keep('../../../3-aprovado/identidade-e-familia/Familia/Familia.dc.html'), module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
+    ].map((t) => ({ ...t, current: t.id === 'family' ? 'page' : 'false' }));
+
+    const chevron = 'M9 6l6 6-6 6';
+    const external = 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5';
+    const doc = 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6';
+    const hubItems = [
+      { title: 'Perguntas frequentes', meta: 'Como usar cada parte do app', icon: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01', trail: chevron, hint: '', act: go('faq') },
+      { title: 'Termos de Uso', meta: 'Versão 1 · aceita em 08/12/2026', icon: doc, trail: external, hint: 'hint-browser', act: go('semConexao') },
+      { title: 'Política de Privacidade', meta: 'Versão 1 · aceita em 08/12/2026', icon: doc, trail: external, hint: 'hint-browser', act: () => window.open('https://dev.my-family-pal.com/pt-br/privacy/', '_blank') },
+      { title: 'Licenças e atribuições', meta: 'Código aberto e fontes de dados', icon: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7zM9 12l2 2 4-4', trail: chevron, hint: '', act: go('licencas') }
+    ];
+
+    const groups = [
+      ['Família e convites', [
+        ['Como convido alguém para a família?', 'Na tela Família, toque em Adicionar membro, escreva o nome e compartilhe o link pelo app que preferir. O link vale por 7 dias e pode ser usado uma vez. Só administradores convidam.'],
+        ['Meu filho precisa de conta Google?', 'Não. Ao adicionar, marque É dependente: o perfil é gerenciado pelos responsáveis da família. Se quiser, depois você vincula uma conta Google a esse perfil.'],
+        ['Posso participar de mais de uma família?', 'Não. Cada conta participa de uma família por vez. Para entrar em outra, você sai da atual ao aceitar o novo convite.']
+      ]],
+      ['Alimentação', [
+        ['Como monto o cardápio da semana?', 'Em Alimentação, abra Cardápio e adicione receitas ou alimentos às refeições de cada dia. Toda a família vê o mesmo cardápio.'],
+        ['Como registro o que comi?', 'Em Alimentação, abra Diário e adicione o alimento ou a receita na refeição. O diário soma calorias e macros e compara com a sua meta.'],
+        ['De onde vêm os dados nutricionais?', 'Do USDA FoodData Central e do Open Food Facts, além dos alimentos que a sua família cadastra. Itens conferidos pela equipe têm o selo Verificado. As fontes estão em Sobre o app, Licenças e atribuições.']
+      ]],
+      ['Saúde e treinos', [
+        ['Como acompanho meu peso ou minhas medidas?', 'Em Saúde, registre o peso ou a medida quando quiser. Se criar um objetivo, o app mostra o seu progresso no gráfico.'],
+        ['Como registro um treino?', 'Em Saúde, abra Treinos, escolha o treino e toque em Iniciar. O app guia cada série e o descanso e, no fim, mostra o resumo.']
+      ]],
+      ['Assistente', [
+        ['O que o assistente pode fazer?', 'Quase tudo o que você faz nas telas: montar o cardápio, registrar refeições e treinos, convidar pessoas. Ele age sempre com as suas permissões, nunca com mais.'],
+        ['Por que o assistente pede confirmação?', 'Antes de ações que mudam ou apagam dados da família, como remover um membro, ele mostra o que vai fazer e só segue com o seu OK.']
+      ]],
+      ['Conta e privacidade', [
+        ['Quem vê os meus dados?', 'Os adultos da sua família veem e editam as informações uns dos outros. Os dados dos dependentes ficam com os responsáveis. Ninguém fora da família vê os seus dados.'],
+        ['Como excluo a minha conta?', 'No seu perfil, na tela Família, toque em Excluir conta e confirme entrando de novo com Google. A conta e os seus dados na família são excluídos.']
+      ]]
+    ];
+    const faq = groups.map(([topic, items], gi) => ({
+      topic,
+      items: items.map(([qq, a], ii) => ({ q: qq, a, open: state === 'faqAberta' && gi === 1 && ii === 2 }))
+    }));
+
+    const sources = [
+      { name: 'Open Food Facts', body: 'Parte do catálogo de alimentos vem do Open Food Facts, disponível sob a Open Database License (ODbL). Os conteúdos individuais estão sob a Database Contents License.', source: 'https://world.openfoodfacts.org/', license: 'https://opendatacommons.org/licenses/odbl/1-0/' },
+      { name: 'USDA FoodData Central', body: 'Alimentos genéricos e produtos de marca dos EUA vêm do USDA FoodData Central, de domínio público (CC0 1.0).', source: 'https://fdc.nal.usda.gov/', license: 'https://creativecommons.org/publicdomain/zero/1.0/' }
+    ];
+    // Exemplo do Android; cada plataforma tem a própria lista, gerada no build (RN-IDF-SOBRE-005).
+    const libs = [
+      ['AndroidX Compose', '1.10.0 · Apache-2.0'],
+      ['DM Sans', '4.004 · OFL-1.1'],
+      ['Fraunces', '1.000 · OFL-1.1'],
+      ['Hilt', '2.57 · Apache-2.0'],
+      ['Kotlin Coroutines', '1.10.2 · Apache-2.0'],
+      ['Ktor', '3.3.0 · Apache-2.0'],
+      ['Lucide', '0.468.0 · ISC']
+    ].map(([name, meta]) => ({ name, meta, act: go('licencaDetalhe') }));
+    const licenseText = 'ISC License\n\nCopyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.\n\nPermission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.';
+
+    const isFaq = state === 'faq' || state === 'faqAberta';
+    const isLicenses = state === 'licencas';
+    const isLicenseDetail = state === 'licencaDetalhe';
+    const isHub = !isFaq && !isLicenses && !isLicenseDetail;
+    const titles = { faq: 'Perguntas frequentes', faqAberta: 'Perguntas frequentes', licencas: 'Licenças e atribuições', licencaDetalhe: 'Licença' };
+    const back = isLicenseDetail ? 'licencas' : (isHub ? null : 'inicio');
+    return {
+      theme, themes, size, sizes, state, tabs,
+      states: defs.map(([id, label]) => ({ id, label })),
+      onState: (e) => this.setState({ state: e.target.value }),
+      tbc: tbcOf[state] || '',
+      screenTitle: titles[state] || 'Sobre o app',
+      goBack: back ? go(back) : () => { window.location.href = keep('../../../3-aprovado/identidade-e-familia/Familia/Familia.dc.html'); },
+      isHub, isFaq, isLicenses, isLicenseDetail,
+      isOffline: state === 'semConexao',
+      hubItems, faq, sources, libs, licenseText,
+      assistantHref: base + 'Assistente.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

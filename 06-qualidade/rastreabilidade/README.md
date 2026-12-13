@@ -90,6 +90,17 @@ Sem contrato: a navegação é só de cliente. Tela: componentes e telas de `05-
 | RF-IDF-FAMILIA-007 | Remover perfil de dependente | and, ios, web, id-fam | CMD-RemoveMember, EVT-MemberRemoved | RNF-PRIV-003, RNF-PRIV-006 | ADR-0019 | 8 `confirmarRemover` | AUT 4/4 ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-007.md)) |
 | RF-IDF-FAMILIA-008 | Sair da família | and, ios, web, id-fam | CMD-LeaveFamily, EVT-MemberLeft | RNF-PRIV-006, RNF-CQRS-PRIV-001 | ADR-0019 | 7 `confirmarSair`, `sairBloqueado`, `confirmarSairUnico`; 2 `removido` | AUT 16/16 ([registro](../validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-008.md)) |
 
+#### Sobre o app (`sobre-o-app`)
+
+| RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
+|---|---|---|---|---|---|---|---|
+| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | and, ios, web | — | RNF-I18N-001 | — | 3, 9, 13 `familia` | — |
+| RF-IDF-SOBRE-002 | Tela Sobre o app | and, ios, web | — | RNF-I18N-001, RNF-I18N-002 | — | 14 `inicio` | — |
+| RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | and, ios, web, id-fam | — (versão aceita de RN-IDF-AUTH-011) | RNF-PRIV-011, RNF-I18N-010 | — | 14 `inicio`, `semConexao` | — |
+| RF-IDF-SOBRE-004 | Licenças de código aberto | and, ios, web | — | — | ADR-0029; ADR a criar (IDF-P-21) | 14 `licencas`, `licencaDetalhe` | — |
+| RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | and, ios, web | — | — | ADR-0046 | 14 `licencas` | — |
+| RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | and, ios, web | — | RNF-I18N-001, RNF-I18N-002 | — | 14 `faq`, `faqAberta` | — |
+
 #### Cadastro de membros (`cadastro-de-membros`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |

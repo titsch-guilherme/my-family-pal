@@ -77,6 +77,12 @@
             </li>
           </sc-for>
         </ul>
+        <!-- Sobre o app (RF-IDF-SOBRE-001): para todos que veem a tela, depois da lista -->
+          <a class="mfp-list-item" href="{{aboutHref}}" style="margin-top:var(--mfp-space-3)">
+            <span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg></span></span>
+            <span class="mfp-list-item__content"><span class="mfp-list-item__title">Sobre o app</span><span class="mfp-list-item__meta">Perguntas frequentes, termos e licenças</span></span>
+            <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+          </a>
       </div></main>
       <sc-if value="{{isAdmin}}">
         <div class="mfp-action-dock mfp-action-dock--with-tabbar" role="group" aria-label="Ação principal">
@@ -198,6 +204,7 @@ class Component extends DCLogic {
     return {
       theme, themes, size, sizes, state,
       addHref: keep('../Convite/Convite.dc.html'),
+      aboutHref: keep('../../../2-em-revisao/identidade-e-familia/SobreApp/SobreApp.dc.html'),
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value, rename: undefined }),
       tbc: '',

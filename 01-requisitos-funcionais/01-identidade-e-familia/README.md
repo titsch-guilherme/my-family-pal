@@ -3,7 +3,7 @@ id: MOD-IDF
 status: aprovado
 deriva_de: [00-visao/proposta-de-valor, 00-visao/personas-e-jornadas, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, landing-page, api-agente, servico-identidade-familia]
-atualizado: 2026-12-08
+atualizado: 2026-12-13
 ---
 
 # 01-identidade-e-familia
@@ -51,6 +51,7 @@ Tecnologia (Amazon Cognito com Google como provedor federado, App Links/Universa
 | [convites](capacidades/convites/README.md) | Criar e compartilhar convite, link, aceite e seus estados, convite de vínculo de dependente | `RF-IDF-CONVITE-001` a `RF-IDF-CONVITE-015` |
 | [gestao-de-familia](capacidades/gestao-de-familia/README.md) | Primeira família, tela Família, nome, papéis, remoção, saída | `RF-IDF-FAMILIA-001` a `RF-IDF-FAMILIA-008` |
 | [cadastro-de-membros](capacidades/cadastro-de-membros/README.md) | Modelo do membro, dependente, vínculo de conta, perfil, matriz de permissões | `RF-IDF-MEMBRO-001` a `RF-IDF-MEMBRO-010` |
+| [sobre-o-app](capacidades/sobre-o-app/README.md) | Link "Sobre o app" na tela Família: perguntas frequentes, Termos de Uso e Política de Privacidade, licenças de código aberto e atribuições de dados, versão do app | `RF-IDF-SOBRE-001` a `RF-IDF-SOBRE-006` (propostos em 2026-12-13) |
 
 ## Estados e termos do módulo
 
@@ -81,7 +82,7 @@ O módulo trata **dados de dependentes** (nome e vínculo com a família; os dad
 
 ## Perguntas em aberto
 
-Os itens 1 a 6 vêm dos "pontos em aberto" do protótipo `05-design/telas/identidade-e-familia.md`. As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (revisão da iteração 07); as marcadas "Decidido em 2026-12-08" foram aceitas na rodada de revisão r01 do módulo (`10-revisoes-de-requisitos/01-identidade-e-familia`). Todas as perguntas do módulo estão decididas.
+Os itens 1 a 6 vêm dos "pontos em aberto" do protótipo `05-design/telas/identidade-e-familia.md`. As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (revisão da iteração 07); as marcadas "Decidido em 2026-12-08" foram aceitas na rodada de revisão r01 do módulo (`10-revisoes-de-requisitos/01-identidade-e-familia`). As perguntas `IDF-P-01` a `IDF-P-18` estão decididas; `IDF-P-19` a `IDF-P-21` nasceram com a capacidade `sobre-o-app` (2026-12-13) e vão na próxima rodada.
 
 | # | Pergunta | Sugestão registrada | Afeta |
 |---|---|---|---|
@@ -103,3 +104,6 @@ Os itens 1 a 6 vêm dos "pontos em aberto" do protótipo `05-design/telas/identi
 | IDF-P-16 | Contas Google de dependentes (ex.: supervisionadas pelo Family Link) podem entrar como adultos? Há idade mínima para aceitar convite de adulto? | **Decidido em 2026-12-08 (revisão r01, PQ-031):** Contas de dependentes só entram como vínculo de um perfil de dependente; a idade mínima é definida em privacidade | `RF-IDF-CONVITE-014`, privacidade |
 | IDF-P-17 | No web-app (sem folha de compartilhamento em muitos navegadores de computador), como o convite é compartilhado? | **Decidido em 2026-12-08 (revisão r01, PQ-035):** Usar o compartilhamento do sistema quando o navegador oferecer; senão, botão "Copiar link" | `RF-IDF-CONVITE-015` |
 | IDF-P-18 | A mensagem de convite indisponível pode citar quem convidou? (Citar o nome contradiz a regra de mensagem idêntica para todos os casos, já que o token inexistente não pode revelar nomes.) | **Decidido em 2026-12-08 (revisão r01, PQ-137):** Não: mensagem única sem nomes, "Peça a quem enviou o link para compartilhar um novo convite" (como no protótipo `1-auth-e-convite`) | `RF-IDF-CONVITE-011`, `RN-IDF-CONVITE-015` |
+| IDF-P-19 | O que a lista de perguntas frequentes oferece quando a resposta não basta? | **[sugestão IDF-P-19]** No fim da lista, "Pergunte ao assistente" (abre o Assistente) e o contato público `support@my-family-pal.com` (o mesmo da landing, LND-P-03), que abre o app de e-mail | `RF-IDF-SOBRE-006`, `FL-IDF-SOBRE-04` |
+| IDF-P-20 | O conteúdo das perguntas frequentes vai dentro do app (catálogo de textos, muda a cada versão) ou é remoto e editável pelo backoffice sem nova versão? | **[sugestão IDF-P-20]** Dentro do app, no catálogo de textos: traduzido junto com o resto, funciona sem conexão e muda no mesmo PR do requisito. FAQ remoto editável no backoffice fica no backlog (`BL-IDF-SOBRE-01`) | `RF-IDF-SOBRE-006`, `RN-IDF-SOBRE-007` |
+| IDF-P-21 | Como cada plataforma gera a lista de licenças no build? | **[sugestão IDF-P-21]** Android: plugin AboutLibraries (lê as dependências do Gradle); iOS: LicensePlist num passo do build (lê o `Package.resolved` do SwiftPM); web-app: plugin de licenças do webpack que grava um JSON por build. A escolha final vai para um ADR antes da implementação | `RF-IDF-SOBRE-004`, `RN-IDF-SOBRE-005` |

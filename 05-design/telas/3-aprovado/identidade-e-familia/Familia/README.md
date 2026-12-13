@@ -5,7 +5,7 @@ modulo: identidade-e-familia
 componentes: [Button, IconButton, Field, Badge, Avatar, ListItem, ProgressBar, TopBar, TabBar, Snackbar, Sheet, ActionDock, NavigationRail]
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app]
-atualizado: 2026-12-08
+atualizado: 2026-12-13
 aprovado_em: 2026-12-08
 ---
 
@@ -17,9 +17,11 @@ Protótipo: [`Familia.dc.html`](Familia.dc.html) (abrir por um servidor local, v
 |---|---|
 | Estados (`?state=`) | `admin`, `membro`, `carregando`, `aposCompartilhar`, `renomear` |
 | Tamanhos de tela | `compact`, `medium`, `expanded`, `large` no próprio protótipo (`?size=`): TabBar + ActionDock no celular; NavigationRail a partir do foldable, lista em coluna de até 560 px. A lista-detalhe completa de tablet e web está em [FamiliaAdaptativa](../FamiliaAdaptativa/README.md) |
-| Requisitos | RF-IDF-FAMILIA-002, -003; RF-IDF-CONVITE-003, -005 |
+| Requisitos | RF-IDF-FAMILIA-002, -003; RF-IDF-CONVITE-003, -005; RF-IDF-SOBRE-001 |
 | Componentes do design system | [Button](../../../../design-system/componentes/3-aprovado/Button/README.md), [IconButton](../../../../design-system/componentes/3-aprovado/IconButton/README.md), [Field](../../../../design-system/componentes/3-aprovado/Field/README.md), [Badge](../../../../design-system/componentes/3-aprovado/Badge/README.md), [Avatar](../../../../design-system/componentes/3-aprovado/Avatar/README.md), [ListItem](../../../../design-system/componentes/3-aprovado/ListItem/README.md), [ProgressBar](../../../../design-system/componentes/3-aprovado/ProgressBar/README.md), [TopBar](../../../../design-system/componentes/3-aprovado/TopBar/README.md), [TabBar](../../../../design-system/componentes/3-aprovado/TabBar/README.md), [Snackbar](../../../../design-system/componentes/3-aprovado/Snackbar/README.md), [Sheet](../../../../design-system/componentes/3-aprovado/Sheet/README.md), [ActionDock](../../../../design-system/componentes/3-aprovado/ActionDock/README.md), [NavigationRail](../../../../design-system/componentes/3-aprovado/NavigationRail/README.md) |
 | Classes usadas | `proto-shell`, `mfp-top-bar--large` (sobrelinha = nome da família), `mfp-icon-button` (renomear), `mfp-list` + `mfp-list-item` + `mfp-avatar--tone-*` + `mfp-badge--success|warning|info`, `mfp-progress--indeterminate`, `mfp-action-dock--with-tabbar` ("Adicionar membro"), `mfp-tab-bar`, `mfp-snackbar`, `mfp-dialog` + `mfp-field` |
+
+**2026-12-13 (`sobre-o-app`):** item "Sobre o app" no fim da lista de membros, para todos que veem a tela (`RF-IDF-SOBRE-001`), que abre a tela [SobreApp](../../../2-em-revisao/identidade-e-familia/SobreApp/README.md). Volta para reaprovação na próxima rodada do módulo 01.
 
 Visão do módulo, rastreabilidade e pontos a confirmar: [`identidade-e-familia.md`](../../../identidade-e-familia.md).
 
