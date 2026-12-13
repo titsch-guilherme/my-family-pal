@@ -363,6 +363,7 @@ public struct MfpCheckbox: View {
     let error: String?
     let card: Bool
     @Binding var isOn: Bool
+    @Environment(\.isEnabled) private var enabled
 
     public init(_ title: String, isOn: Binding<Bool>, description: String? = nil, error: String? = nil, card: Bool = false) {
         self.title = title; self._isOn = isOn; self.description = description; self.error = error; self.card = card
@@ -372,10 +373,12 @@ public struct MfpCheckbox: View {
         VStack(alignment: .leading, spacing: MfpSpace.s1) {
             // mfp-checkbox__text: coluna sem gap; label 16/1.35, descrição 13/1.4.
             let label = VStack(alignment: .leading, spacing: 0) {
-                Text(title).font(card ? MfpFont.sans(16, .body, .bold) : MfpFont.body)  // mfp-checkbox--card: 700 16
-                    .mfpLineHeight(1.35, size: 16)
+                // Quebra e posição das linhas como no navegador (MfpParagraph); mfp-checkbox--card: 700 16.
+                MfpParagraph(title, .sans(card ? .bold : .regular), size: 16, style: .body, lineHeight: 1.35,
+                             color: enabled ? MfpColor.textPrimary : MfpColor.textDisabled)
                 if let description {
-                    Text(description).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 13)
+                    MfpParagraph(description, size: 13, style: .footnote, lineHeight: 1.4,
+                                 color: enabled ? MfpColor.textSecondary : MfpColor.textDisabled)
                 }
             }
             if card { Toggle(isOn: $isOn) { label }.toggleStyle(.mfpCheckboxCard) }
