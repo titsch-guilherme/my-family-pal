@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { createDevSessionProvider } from '@mfp/web-auth';
+import { createDevSessionProvider } from '@mfp/web-auth/local';
 import { parseRuntimeConfig } from '@mfp/web-config';
 import type { ModuleId } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';

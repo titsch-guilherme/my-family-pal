@@ -1,10 +1,11 @@
 // Empacotamento Lambda: bundle ESM único, Node 26, arm64 (ADR-0006/0033).
 // Uso: `pnpm build` -> dist/lambda/index.mjs (+ sourcemap). Zip e publicação ficam no IaC/CI.
 import { build } from 'esbuild';
+import { assertNoLocalCode } from '../../../scripts/lambda-guard.ts';
 
 const entries = { index: 'src/main/lambda.ts' };
 
-await build({
+assertNoLocalCode(await build({
   entryPoints: entries,
   outdir: 'dist/lambda',
   outExtension: { '.js': '.mjs' },
@@ -26,4 +27,5 @@ await build({
     ].join('\n'),
   },
   logLevel: 'info',
-});
+  metafile: true,
+}));

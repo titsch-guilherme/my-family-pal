@@ -22,7 +22,7 @@ O login (`/auth/sign-in`, RF-IDF-AUTH-009) fica no shell, que volta para `/accou
 |---|---|
 | domain | `src/domain/account.ts`, porta `src/domain/account-gateway.ts` |
 | application | `src/application/account-use-cases.ts` |
-| adapters/outbound | `http-account-gateway.ts`, `fake-account-gateway.ts` (flag `dev.fakeAdapters`) |
+| adapters/outbound | `http-account-gateway.ts`, `fake-account-gateway.ts` (só no build local, por `src/di/local-adapters.local.ts`; ADR-0067) |
 | adapters/inbound | `src/adapters/inbound/ui/` |
 | di | `src/di/account-dependencies.tsx` |
 

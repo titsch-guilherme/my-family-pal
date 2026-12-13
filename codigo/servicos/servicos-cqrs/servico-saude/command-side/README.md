@@ -35,7 +35,7 @@ src/
 | `SERVICE_ENV`, `STORE` | `local`, `memory` (local/test) | como no template |
 | `TABLE_NAME` | — | tabela `-write` (obrigatória com `dynamodb`) |
 | `READ_TABLE_NAME` | `TABLE_NAME` com `-read` | projeção da família |
-| `SEED_SAMPLE_FAMILY` | `true` com `memory` | família de exemplo dos protótipos (`x-dev-actor` com `userId` `guilherme`, `marina`) |
+| `SEED_SAMPLE_FAMILY` | `true` com `memory` | só no `server.ts` local: família de exemplo dos protótipos (`x-dev-actor` com `userId` `guilherme`, `marina`). A Lambda (`main/container.ts`) não conhece semente nem memória, e o synth recusa essa variável (ADR-0067) |
 
 ## Testes (`pnpm test`)
 

@@ -26,7 +26,7 @@ Remote Module Federation do web-app: família, membros, dependentes e convites (
 |---|---|
 | domain | `src/domain/family.ts` (tipos dos contratos, regras de tela), porta `src/domain/family-gateway.ts` |
 | application | `src/application/family-use-cases.ts` (um caso de uso por intenção; nome validado antes de enviar) |
-| adapters/outbound | `http-family-gateway.ts` (queries e commands de `codigo/contratos/family`), `fake-family-gateway.ts` (flag `dev.fakeAdapters`, standalone e testes) |
+| adapters/outbound | `http-family-gateway.ts` (queries e commands de `codigo/contratos/family`), `fake-family-gateway.ts` (standalone local e testes; ligado só por `src/di/local-adapters.local.ts`, fora do build de produção, ADR-0067) |
 | adapters/inbound | `src/adapters/inbound/ui/` (estado de tela sobre TanStack Query em `state.ts`, textos pt-BR em `texts.ts`, telas) |
 | di | `src/di/family-dependencies.tsx` |
 

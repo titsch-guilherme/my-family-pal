@@ -1,8 +1,5 @@
 export type StoreKind = 'memory' | 'dynamodb';
 
-/** Development secret of the email hash and link tokens: only in local/test (the IaC injects the real one). */
-export const LOCAL_WAITLIST_SECRET = 'local-waitlist-secret-not-for-deployed-environments';
-
 export interface Config {
   /** `local` | `test` | `dev` | `prod` (the environment is a parameter). */
   readonly env: string;
@@ -32,8 +29,9 @@ export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): 
   if (store === 'memory' && !local) throw new Error(`STORE=memory is only allowed in local/test (env=${env}).`);
   const tableName = vars.TABLE_NAME;
   if (store === 'dynamodb' && !tableName) throw new Error('TABLE_NAME is required with STORE=dynamodb.');
-  const waitlistSecret = vars.WAITLIST_SECRET ?? (local ? LOCAL_WAITLIST_SECRET : undefined);
-  if (!waitlistSecret) throw new Error(`WAITLIST_SECRET is required outside local/test (env=${env}).`);
+  // The development secret of local runs is filled in by main/local.ts (ADR-0067); the IaC injects the real one.
+  const waitlistSecret = vars.WAITLIST_SECRET;
+  if (!waitlistSecret) throw new Error(`WAITLIST_SECRET is required (env=${env}).`);
   const mailer = (vars.MAILER ?? (local ? 'memory' : 'ses')) as Config['mailer'];
   if (mailer !== 'memory' && mailer !== 'ses') throw new Error(`Invalid MAILER: ${String(mailer)}`);
   if (mailer === 'memory' && !local) throw new Error(`MAILER=memory is only allowed in local/test (env=${env}).`);

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // RF-IDF-TESTE-002: entrar com e-mail e senha de conta de teste, atrás do toggle (ADR-0066, RN-IDF-TESTE-006/007).
-import { createDevSessionProvider, type SessionProvider } from '@mfp/web-auth';
+import type { SessionProvider } from '@mfp/web-auth';
+import { createDevSessionProvider } from '@mfp/web-auth/local';
 import { parseRuntimeConfig } from '@mfp/web-config';
 import { createWebRuntime } from '@mfp/web-runtime';
 import { WebRuntimeProvider } from '@mfp/web-runtime/react';
@@ -36,9 +37,9 @@ async function renderSignIn(options: Options = {}) {
     return Response.json({ flags: { 'auth.password-sign-in.enabled': options.flag ?? true } });
   };
   const environment = options.environment ?? 'dev';
-  // prod refuses `auth.mode: dev`; the session is injected, so the Cognito block is only there to pass the schema.
+  // Only local accepts `auth.mode: dev` (ADR-0067); the session is injected, so the Cognito block is only there to pass the schema.
   const auth =
-    environment === 'prod'
+    environment !== 'local'
       ? { mode: 'cognito', domain: 'https://auth.example.test', clientId: 'c', redirectPath: '/app/auth/callback', logoutPath: '/app/', scopes: ['openid'] }
       : { mode: 'dev' };
   const config = parseRuntimeConfig({ environment, auth });

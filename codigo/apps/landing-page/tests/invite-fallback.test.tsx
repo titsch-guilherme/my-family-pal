@@ -7,7 +7,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createGetInvitePreview } from '../src/modules/invite-fallback/application/get-invite-preview.ts';
 import { detectInvitePlatform, planInvite } from '../src/modules/invite-fallback/domain/invite-plan.ts';
 import { parseInviteToken } from '../src/modules/invite-fallback/domain/invite-token.ts';
-import { InvitePage, InviteFallbackProvider, createFakeInvitePreviewGateway, createHttpInvitePreviewGateway } from '../src/modules/invite-fallback/index.ts';
+import { InvitePage, InviteFallbackProvider, createHttpInvitePreviewGateway } from '../src/modules/invite-fallback/index.ts';
+import { createFakeInvitePreviewGateway } from '../src/modules/invite-fallback/local.ts';
 
 afterEach(cleanup);
 

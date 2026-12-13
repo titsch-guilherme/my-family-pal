@@ -19,7 +19,7 @@ import type {
 import { baseExercise } from '../src/domain/catalogs.ts';
 import { buildApp } from '../src/main/app.ts';
 import type { Config } from '../src/main/config.ts';
-import { createContainer } from '../src/main/container.ts';
+import { createLocalContainer as createContainer } from '../src/main/local.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../src/service-info.ts';
 
 /** "Today" of the prototypes (ART-DADOS-EXEMPLO): Tuesday, 8 December 2026. */
@@ -36,7 +36,6 @@ export const testConfig: Config = {
   version: 'test',
   logLevel: 'silent',
   pseudonymSecret: 'test-secret',
-  seedSampleFamily: false,
 };
 
 export interface Persona {

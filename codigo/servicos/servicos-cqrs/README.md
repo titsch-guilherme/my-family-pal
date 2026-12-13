@@ -25,4 +25,5 @@ node scripts/new-service.ts <servico-nome> <slug>   # ex.: servico-saude health
 |---|---|
 | `_template-servico/` | Template funcional (workspace pnpm): `command-side` e `query-side` com exemplo ponta a ponta |
 | `scripts/new-service.ts` | Scaffolding de serviço novo |
+| `scripts/lambda-guard.ts` | Usado pelo `scripts/build.ts` de cada lado: reprova o bundle da Lambda que contiver um módulo local (memória, sementes, `main/local.ts`, `@mfp/service-kit/local`), pelo metafile do esbuild ([ADR-0067](../../../03-arquitetura/01-sistema/02-decisoes-adr/0067-nenhum-codigo-simulado-em-artefatos-de-dev-e-prod.md)). A entrada da Lambda é `main/container.ts` (só AWS); o `pnpm local:up` e os testes usam `main/local.ts` |
 | `servico-identidade-familia/`, `servico-alimentacao/`, `servico-saude/` | Serviços do MVP; ainda sem código (só ficha). Criar com o comando acima, usando o slug da tabela da ficha |

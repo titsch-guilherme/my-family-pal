@@ -16,7 +16,7 @@ O responsável decidiu que Maestro e Playwright são E2E de verdade: tudo real, 
 
 ## O que foi feito
 
-- **Decisão e requisitos:** [ADR-0066](../../03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md) (proposto), capacidade [`login-de-teste`](../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/README.md) (`RF-IDF-TESTE-001` a `004`, `RN-IDF-TESTE-001` a `011`), `RNF-SEG-019`, `RNF-MANUT-016`, estratégia de testes §2.7, `DEC-220` a `DEC-238`, regra 23 do `AGENTS.md` e seção "Testes" do `README.md`.
+- **Decisão e requisitos:** [ADR-0066](../../03-arquitetura/01-sistema/02-decisoes-adr/0066-e2e-caixa-preta-e-login-de-teste.md) (proposto), capacidade [`login-de-teste`](../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/login-de-teste/README.md) (`RF-IDF-TESTE-001` a `004`, `RN-IDF-TESTE-001` a `011`), `RNF-SEG-019`, `RNF-MANUT-016`, estratégia de testes §2.7, `DEC-220` a `DEC-238`, regra 24 do `AGENTS.md` e seção "Testes" do `README.md`.
 - **Flags (ADR-0013, primeira flag real):** catálogo `codigo/contratos/flags/flags.json`, pilha `flags` do CDK (AppConfig), leitura em `@mfp/service-kit/flags` e consulta pública `QRY-GetFeatureFlags`.
 - **Serviço de identidade:** `CMD-CreateTestAccount` e `CMD-DeleteTestAccount` (chave `x-mfp-test-key`, teto de 200, e-mail gerado pelo servidor em `e2e.my-family-pal.test`), expurgo diário, gatilhos do Cognito que só aceitam senha para conta de teste e recusam tudo com a capacidade desligada.
 - **Infra:** `auth.testAccounts` (dev `true`; prod `false`, e a validação recusa `true`), fluxo `USER_PASSWORD_AUTH` só em dev, segredo da chave gerado pelo CDK, rotas e expurgo só em dev.

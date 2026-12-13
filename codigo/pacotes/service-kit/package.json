@@ -10,7 +10,8 @@
     "./errors": "./src/errors.ts",
     "./authz": "./src/authz.ts",
     "./crypto": "./src/field-cipher.ts",
-    "./flags": "./src/flags.ts"
+    "./flags": "./src/flags.ts",
+    "./local": "./src/local/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

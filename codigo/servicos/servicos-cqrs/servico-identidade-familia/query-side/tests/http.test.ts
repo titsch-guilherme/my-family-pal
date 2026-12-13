@@ -2,7 +2,7 @@ import { Headers } from '@mfp/contracts';
 import { describe, expect, it } from 'vitest';
 import { staticFlags } from '@mfp/service-kit/flags';
 import { buildApp } from '../src/main/app.ts';
-import { createContainer } from '../src/main/container.ts';
+import { createLocalContainer as createContainer } from '../src/main/local.ts';
 import { PEOPLE, makeHarness, queryUrl, testConfig } from './helpers.ts';
 
 describe('HTTP do lado query', () => {

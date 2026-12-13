@@ -17,6 +17,7 @@ export const buildApp = (container: Container, extras: AppExtras = {}): ServiceA
     version: config.version,
     // Small public bodies only (an email of up to 254 characters or a token, ADR-0037 §6).
     bodyLimit: 4 * 1024,
+    ...(container.localIdentity ? { localIdentity: container.localIdentity } : {}),
     ...(config.logLevel ? { logLevel: config.logLevel } : {}),
     ...(config.pseudonymSecret ? { pseudonymSecret: config.pseudonymSecret } : {}),
     ...(extras.logStream ? { logStream: extras.logStream } : {}),

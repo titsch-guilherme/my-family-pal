@@ -1,6 +1,7 @@
 // RF-IDF-TESTE-001 (criar conta de teste por API), RF-IDF-TESTE-003 (recusa no servidor) e RF-IDF-TESTE-004
 // (apagar e expurgar contas de teste). ADR-0066; regras RN-IDF-TESTE-001 a 004, 008, 010 e 011.
 import { TEST_ACCOUNT_KEY_HEADER, isTestAccountEmail } from '@mfp/contracts';
+import { InMemoryIdempotencyStore } from '@mfp/service-kit/local';
 import { describe, expect, it } from 'vitest';
 import { MemoryIdentityRepository } from '../src/adapters/outbound/memory/memory-identity-repository.ts';
 import { MemoryTestAccountDirectory } from '../src/adapters/outbound/memory/memory-test-account-directory.ts';
@@ -8,6 +9,7 @@ import { MAX_TEST_ACCOUNTS } from '../src/application/test-accounts.ts';
 import { buildApp } from '../src/main/app.ts';
 import { loadConfig } from '../src/main/config.ts';
 import { createContainer } from '../src/main/container.ts';
+import { createLocalContainer } from '../src/main/local.ts';
 import { withTestAccountKey } from '../src/main/secrets.ts';
 import { START, TERMS, commandUrl, days, testConfig } from './helpers.ts';
 
@@ -21,7 +23,7 @@ const harness = async (options: { enabled?: boolean; configured?: boolean } = {}
   let flag = options.enabled ?? true;
   let seq = 0;
   let keySeq = 0;
-  const container = await createContainer(
+  const container = await createLocalContainer(
     { ...testConfig, testAccounts: options.configured === false ? undefined : { key: KEY, directory: 'memory', userPoolId: undefined } },
     { repo, clock, testAccountDirectory: directory, testAccountFlag: async () => flag, ids: { next: () => `01ID${String(++seq).padStart(22, '0')}` } },
   );
@@ -131,13 +133,17 @@ describe('RF-IDF-TESTE-003: a recusa vale no servidor', () => {
     await expect(withTestAccountKey(config, async () => 'curta')).rejects.toThrow(/at least 32/);
     // Local e teste não leem segredo nenhum.
     expect(await withTestAccountKey(testConfig, async () => { throw new Error('não deve ler'); })).toBe(testConfig);
-    const container = await createContainer({ ...testConfig, testAccounts: { key: '', keySecretId: 'arn:secret', directory: 'memory', userPoolId: undefined } }, { repo: new MemoryIdentityRepository(), sealer: { seal: async (token) => token } });
+    const container = await createLocalContainer({ ...testConfig, testAccounts: { key: '', keySecretId: 'arn:secret', directory: 'memory', userPoolId: undefined } }, { repo: new MemoryIdentityRepository(), sealer: { seal: async (token) => token } });
     expect(() => buildApp(container)).toThrow(/not loaded/);
   });
 
   it('mesmo com a configuração forçada, o container de prod não monta a capacidade', async () => {
-    const container = await createContainer({ ...testConfig, env: 'prod', testAccounts: { key: KEY, directory: 'memory', userPoolId: undefined } }, { repo: new MemoryIdentityRepository(), sealer: { seal: async (token) => token } });
+    // A composição da AWS (a da Lambda), com as peças de fora injetadas só para ela montar sem DynamoDB nem KMS.
+    const aws = { repo: new MemoryIdentityRepository(), idempotencyStore: new InMemoryIdempotencyStore(), sealer: { seal: async (token: string) => token } };
+    const container = await createContainer({ ...testConfig, env: 'prod', testAccounts: { key: KEY, directory: 'memory', userPoolId: undefined } }, aws);
     expect(container.testAccounts).toBeUndefined();
+    // Fora de prod, a mesma composição recusa o diretório em memória: ele só existe em main/local.ts (ADR-0067).
+    await expect(createContainer({ ...testConfig, env: 'dev', testAccounts: { key: KEY, directory: 'memory', userPoolId: undefined } }, aws)).rejects.toThrow(/main\/local\.ts/);
   });
 });
 

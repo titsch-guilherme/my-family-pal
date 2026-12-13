@@ -3,6 +3,7 @@
 
 import type { RuntimeConfig } from '@mfp/web-config';
 import { createContext, useContext } from 'react';
+import { localAdapters } from './local-adapters.local.ts';
 import type { LandingMode, StoreListings } from '../modules/marketing/index.ts';
 
 export interface LandingSettings {
@@ -10,9 +11,9 @@ export interface LandingSettings {
   readonly storeListings: StoreListings;
   /** GA4 measurement id; analytics stays off without it, even after consent. */
   readonly measurementId: string | null;
-  /** Every gateway fake (local only). */
+  /** Every gateway fake (local build only, ADR-0067). */
   readonly fakeAdapters: boolean;
-  /** Only the waitlist fake (dev: the waitlist service does not exist yet, the invite preview is real). */
+  /** Only the waitlist fake (local build only). */
   readonly fakeWaitlist: boolean;
   readonly consoleTelemetry: boolean;
 }
@@ -21,8 +22,8 @@ export const DEFAULT_SETTINGS: LandingSettings = { mode: 'waitlist', storeListin
 
 const httpsUrl = (value: unknown): string | undefined => (typeof value === 'string' && /^https:\/\//.test(value) ? value : undefined);
 
-/** Flags: `landing.mode` (`waitlist` | `launch`), `landing.store.googlePlay`, `landing.store.appStore`, `ga4.measurementId`,
- * `dev.fakeAdapters` (every gateway fake, local) and `dev.fakeWaitlist` (only the waitlist fake, dev). */
+/** Flags: `landing.mode` (`waitlist` | `launch`), `landing.store.googlePlay`, `landing.store.appStore`, `ga4.measurementId`;
+ * the local build also reads its dev.* switches (`local-adapters.local.ts`, ADR-0067). */
 export function settingsFromConfig(config: RuntimeConfig | null): LandingSettings {
   if (!config) return DEFAULT_SETTINGS;
   const flags = config.flags;
@@ -33,8 +34,7 @@ export function settingsFromConfig(config: RuntimeConfig | null): LandingSetting
     mode: flags['landing.mode'] === 'launch' ? 'launch' : 'waitlist',
     storeListings: { ...(googlePlay ? { 'google-play': googlePlay } : {}), ...(appStore ? { 'app-store': appStore } : {}) },
     measurementId: typeof measurementId === 'string' && measurementId !== '' ? measurementId : null,
-    fakeAdapters: flags['dev.fakeAdapters'] === true,
-    fakeWaitlist: flags['dev.fakeAdapters'] === true || flags['dev.fakeWaitlist'] === true,
+    ...(localAdapters?.flags(flags) ?? { fakeAdapters: false, fakeWaitlist: false }),
     consoleTelemetry: config.telemetry.sink === 'console',
   };
 }

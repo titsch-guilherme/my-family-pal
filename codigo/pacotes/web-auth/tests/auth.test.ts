@@ -5,13 +5,13 @@ import {
   buildAuthorizeUrl,
   computeCodeChallenge,
   createCognitoSessionProvider,
-  createDevSessionProvider,
   createInMemorySessionStore,
   createPkcePair,
   decodeJwtPayload,
   generateCodeVerifier,
   type TransientStorage,
 } from '../src/index.ts';
+import { createDevSessionProvider } from '../src/local.ts';
 
 describe('PKCE', () => {
   it('computes the S256 code_challenge of the RFC 7636 test vector (appendix B)', async () => {

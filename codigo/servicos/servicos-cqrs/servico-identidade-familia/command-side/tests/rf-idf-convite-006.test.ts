@@ -1,4 +1,4 @@
-import { createLocalFieldCipher, LOCAL_DEVELOPMENT_KEY } from '@mfp/service-kit/crypto';
+import { createLocalFieldCipher, LOCAL_DEVELOPMENT_KEY } from '@mfp/service-kit/local';
 import { describe, expect, it } from 'vitest';
 import { inviteTokenContext } from '../src/adapters/outbound/crypto/invite-token-sealer.ts';
 import { hashInviteToken } from '../src/adapters/outbound/crypto/invite-tokens.ts';

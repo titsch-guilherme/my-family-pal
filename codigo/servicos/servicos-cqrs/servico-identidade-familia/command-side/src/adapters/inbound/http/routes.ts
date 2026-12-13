@@ -30,7 +30,7 @@ const envelope = ({ actor, ctx, idempotency }: CommandContext<unknown>): Command
 
 /** HTTP input adapter: one route per contract in `codigo/contratos/family/commands`. No business rule here. */
 export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers): void => {
-  const devAuth = app.mfp.env === 'local' || app.mfp.env === 'test';
+  const { localIdentity } = app.mfp;
   const command = <B>(
     name: string,
     contract: Readonly<Record<string, unknown>>,
@@ -45,10 +45,10 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
     });
 
   command<{ termsVersion: string }>('RegisterUserAccount', RegisterUserAccount, (env, body, { request }) =>
-    handlers.registerUserAccount(env, body, profileFrom(request, devAuth)),
+    handlers.registerUserAccount(env, body, profileFrom(request, localIdentity)),
   );
   command<Record<string, never>>('DeleteUserAccount', DeleteUserAccount, (env, _body, { request }) =>
-    handlers.deleteUserAccount(env, profileFrom(request, devAuth)),
+    handlers.deleteUserAccount(env, profileFrom(request, localIdentity)),
   );
   command<{ name: string }>('CreateFamily', CreateFamily, handlers.createFamily);
   command<{ familyId: string; name: string }>('RenameFamily', RenameFamily, handlers.renameFamily);

@@ -1,0 +1,115 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "adr-0067-sem-mock",
+  "rodada": "2026-12-13-revisao-adr-0067",
+  "gerado_em": "2026-12-13T23:00:00",
+  "exportado_em": "2026-12-13T23:00:59Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Registrado a partir da mensagem \"Aprovado\" do responsável no chat do projeto (2026-12-13T23:00:59Z), em resposta à rodada; todos os itens aprovados.",
+  "itens": {
+    "LEV:levantamento": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "bcd6342c9b6b7514",
+      "tipo": "LEV",
+      "id": "levantamento",
+      "titulo": "Levantamento por artefato e resultado da checagem"
+    },
+    "DEC:DEC-240": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "32796757bb67e23c",
+      "tipo": "DEC",
+      "id": "DEC-240",
+      "titulo": "Entrada da Lambda só monta AWS; local em main/local.ts; build reprova bundle com código local"
+    },
+    "DEC:DEC-242": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fd604072f4265b18",
+      "tipo": "DEC",
+      "id": "DEC-242",
+      "titulo": "Segredo local da lista de espera e SEED_SAMPLE_FAMILY só no servidor local"
+    },
+    "DEC:DEC-241": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "576f2c588de92cb8",
+      "tipo": "DEC",
+      "id": "DEC-241",
+      "titulo": "@mfp/service-kit/local; localIdentity só em local/test; cifra só KMS"
+    },
+    "DEC:DEC-243": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a7e57a29039127e5",
+      "tipo": "DEC",
+      "id": "DEC-243",
+      "titulo": "Gêmeos *.local / *.release trocados no build de produção; sem gêmeo, o build falha"
+    },
+    "DEC:DEC-244": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dab2707027a6b0de",
+      "tipo": "DEC",
+      "id": "DEC-244",
+      "titulo": "dev.fakeAdapters só no build local; web-config recusa dev.* e auth.mode \"dev\" em dev e prod"
+    },
+    "DEC:DEC-245": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "76551c29a9dc3d8f",
+      "tipo": "DEC",
+      "id": "DEC-245",
+      "titulo": "Módulos web sem serviço ficam vazios ou indisponíveis em dev e prod"
+    },
+    "DEC:DEC-247": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "74bf77ec2d42b63f",
+      "tipo": "DEC",
+      "id": "DEC-247",
+      "titulo": "Dublês restantes dos apps vão para testes e *Fakes; verificações de fonte ampliadas"
+    },
+    "DEC:DEC-246": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "afb688bbf871ca5b",
+      "tipo": "DEC",
+      "id": "DEC-246",
+      "titulo": "Exceções nomeadas da checagem (código real com nome de simulado)"
+    },
+    "DEC:DEC-248": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9a3399b9958e1589",
+      "tipo": "DEC",
+      "id": "DEC-248",
+      "titulo": "Checagem no synth, no deploy-dev, no deploy de prod e no android-release; iOS quando houver TestFlight"
+    },
+    "DEC:DEC-249": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "81e80b621ad89a01",
+      "tipo": "DEC",
+      "id": "DEC-249",
+      "titulo": "Login de teste pode ir para prod desligado; a checagem só olha os interruptores"
+    },
+    "ADR:0067-regra": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "12e660992a5c2121",
+      "tipo": "ADR",
+      "id": "0067-regra",
+      "titulo": "Regra no AGENTS.md: nenhum código simulado sai da máquina"
+    },
+    "ADR:0067": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "33db4d30d069fd45",
+      "tipo": "ADR",
+      "id": "0067",
+      "titulo": "ADR-0067 — Nenhum código simulado em artefatos de dev e prod"
+    }
+  }
+}

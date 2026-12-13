@@ -23,7 +23,7 @@ Remote Module Federation do web-app: Saúde › Objetivos e Saúde › Medidas (
 | `/measurements/assessment` | AvaliacaoCorporal, nova avaliação |
 | `/measurements/assessment/:assessmentId` | AvaliacaoCorporal, resultado |
 
-Com `dev.fakeAdapters`, `?state=<estado do protótipo>` abre cada estado aprovado (roteiro de captura do módulo 03).
+No build local, com `dev.fakeAdapters`, `?state=<estado do protótipo>` abre cada estado aprovado (roteiro de captura do módulo 03). O fake e a leitura da flag moram em `src/di/local-adapters.local.ts`; o build de produção usa o gêmeo `.release.ts` e não leva nenhum dos dois (ADR-0067).
 
 ## Camadas
 

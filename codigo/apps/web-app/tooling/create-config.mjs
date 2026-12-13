@@ -27,6 +27,7 @@ function toolsFor(dir) {
   const require = createRequire(path.join(dir, 'package.json'));
   return {
     resolve: (id) => require.resolve(id),
+    webpack: require('webpack'),
     HtmlWebpackPlugin: require('html-webpack-plugin'),
     ModuleFederationPlugin: require('@module-federation/enhanced/webpack').ModuleFederationPlugin,
     pkg: JSON.parse(readFileSync(path.join(dir, 'package.json'), 'utf8')),
@@ -50,6 +51,23 @@ export function sharedConfig(pkg) {
     };
   }
   return shared;
+}
+
+/**
+ * Local-only code (ADR-0067): every `*.local.ts(x)` module has a `*.release.ts(x)` twin with the same exports and no
+ * simulated code. The dev server (`webpack serve --mode development`, pnpm local:up) and the tests use the `.local`
+ * file; the production build, the only one that is published (dev and prod), swaps every import for the release twin,
+ * so fakes, personas and fictitious data stay out of the bundle. `verificar-sem-mock` checks the dist afterwards.
+ */
+export const LOCAL_ONLY_REQUEST = /\.local(\.tsx?)?$/;
+
+export function releasePlugins(tools, dev) {
+  if (dev) return [];
+  return [
+    new tools.webpack.NormalModuleReplacementPlugin(LOCAL_ONLY_REQUEST, (resource) => {
+      resource.request = resource.request.replace(/\.local(\.tsx?)?$/, (_m, ext) => `.release${ext ?? ''}`);
+    }),
+  ];
 }
 
 function baseConfig({ dir, mode, tools, uniqueName, publicPath }) {
@@ -114,6 +132,7 @@ export function createShellConfig({ dir, mode }) {
         experiments: { provideExternalRuntime: true },
       }),
       new tools.HtmlWebpackPlugin({ template: HTML_TEMPLATE, title: 'My Family Pal' }),
+      ...releasePlugins(tools, mode !== 'production'),
     ],
     devServer: {
       port: SHELL_DEV_PORT,
@@ -173,6 +192,7 @@ export function createRemoteConfig({ dir, id, mode }) {
         ...(dev ? {} : { experiments: { externalRuntime: true } }),
       }),
       ...(dev ? [new tools.HtmlWebpackPlugin({ template: HTML_TEMPLATE, title: `My Family Pal — ${id} (standalone)`, chunks: ['main'] })] : []),
+      ...releasePlugins(tools, dev),
     ],
     devServer: {
       port,

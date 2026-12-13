@@ -1,6 +1,6 @@
 import { createProjector, type Projector } from '../application/projector.ts';
 import { createQueryHandlers, type Clock, type QueryHandlers } from '../application/queries.ts';
-import { MemoryReadModel, MemoryWriteModelSource } from '../adapters/outbound/memory/memory-read-model.ts';
+import type { LocalIdentity } from '@mfp/service-kit';
 import { createFieldCipher } from '@mfp/service-kit/crypto';
 import { flagsFromEnvironment, type FlagClient } from '@mfp/service-kit/flags';
 import type { InviteTokenOpener, ReadModelRepository, WriteModelSource } from '../ports/read-model.ts';
@@ -8,6 +8,8 @@ import type { Config } from './config.ts';
 
 export interface Container {
   readonly config: Config;
+  /** Identity outside the JWT authorizer: only the local composition (`local.ts`) sets it. */
+  readonly localIdentity?: LocalIdentity;
   readonly handlers: QueryHandlers;
   readonly project: Projector;
   /** Read model, also used by the Cognito pre-token trigger. */
@@ -17,6 +19,7 @@ export interface Container {
 }
 
 export interface Overrides {
+  readonly localIdentity?: LocalIdentity;
   readonly views?: ReadModelRepository;
   readonly source?: WriteModelSource;
   readonly clock?: Clock;
@@ -32,35 +35,35 @@ export const inviteTokenContext = (familyId: string, tokenHash: string) => ({
   tokenHash,
 });
 
+const AWS = 'the AWS composition only builds DynamoDB adapters; the in-memory ones live in main/local.ts (ADR-0067)';
+
 const systemClock: Clock = { now: () => new Date() };
 
 /**
- * Composition root of the query side. Memory x DynamoDB by configuration; the AWS SDK is only loaded in `dynamodb`
- * mode (dynamic import). `overrides` serve the tests.
+ * Composition root of the query side's AWS artifacts (query API, projector and Cognito trigger Lambdas): DynamoDB and
+ * the KMS cipher only, loaded by dynamic import. The in-memory read model, the local cipher and the local identity
+ * come from `local.ts` (ADR-0067). `overrides` serve the tests.
  */
 export const createContainer = async (config: Config, overrides: Overrides = {}): Promise<Container> => {
   let views = overrides.views;
   let source = overrides.source;
   if (!views || !source) {
-    if (config.store === 'dynamodb') {
-      const { createDocumentClient } = await import('../adapters/outbound/dynamodb/document-client.ts');
-      const { DynamoReadModel } = await import('../adapters/outbound/dynamodb/dynamo-read-model.ts');
-      const { DynamoWriteModelSource } = await import('../adapters/outbound/dynamodb/dynamo-write-model-source.ts');
-      const client = createDocumentClient();
-      views ??= new DynamoReadModel(client, config.tableName as string);
-      source ??= new DynamoWriteModelSource(client, config.writeTableName as string);
-    } else {
-      views ??= new MemoryReadModel();
-      source ??= new MemoryWriteModelSource();
-    }
+    if (config.store !== 'dynamodb') throw new Error(`STORE=${config.store}: ${AWS}`);
+    const { createDocumentClient } = await import('../adapters/outbound/dynamodb/document-client.ts');
+    const { DynamoReadModel } = await import('../adapters/outbound/dynamodb/dynamo-read-model.ts');
+    const { DynamoWriteModelSource } = await import('../adapters/outbound/dynamodb/dynamo-write-model-source.ts');
+    const client = createDocumentClient();
+    views ??= new DynamoReadModel(client, config.tableName as string);
+    source ??= new DynamoWriteModelSource(client, config.writeTableName as string);
   }
   let opener = overrides.opener;
   if (!opener) {
-    const cipher = await createFieldCipher({ env: config.env, mode: config.tokenCipher, kmsKeyId: config.inviteTokenKmsKeyId, localKey: config.inviteTokenLocalKey });
+    const cipher = await createFieldCipher({ env: config.env, mode: config.tokenCipher, kmsKeyId: config.inviteTokenKmsKeyId });
     opener = { open: (ciphertext, { familyId, tokenHash }) => cipher.decrypt(ciphertext, inviteTokenContext(familyId, tokenHash)) };
   }
   return {
     config,
+    ...(overrides.localIdentity ? { localIdentity: overrides.localIdentity } : {}),
     handlers: createQueryHandlers(views, overrides.clock ?? systemClock, { inviteBaseUrl: config.inviteBaseUrl, opener }),
     project: createProjector(source, views),
     views,

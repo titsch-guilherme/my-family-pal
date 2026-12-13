@@ -1,9 +1,10 @@
 import { QueryClient } from '@tanstack/react-query';
-import { createCognitoSessionProvider, createDevSessionProvider, type SessionProvider } from '@mfp/web-auth';
+import { createCognitoSessionProvider, type SessionProvider } from '@mfp/web-auth';
 import type { RuntimeConfig } from '@mfp/web-config';
 import { createFetchHttpClient, isHttpError, type HttpClient } from '@mfp/web-networking';
 import { createConsoleTelemetry, noopTelemetry, type Telemetry } from '@mfp/web-telemetry';
 import { createRumTelemetryFromConfig, type RumClientFactory } from '@mfp/web-telemetry/rum';
+import { localDevSession } from './dev-session.local.ts';
 
 /** Tudo de que uma árvore React de app/módulo precisa, criado uma vez por carregamento de página. */
 export interface WebRuntime {
@@ -52,7 +53,11 @@ export function createWebRuntime(config: RuntimeConfig, options: CreateWebRuntim
 }
 
 function createSession(config: RuntimeConfig, origin: string, fetchImpl?: typeof globalThis.fetch): SessionProvider {
-  if (config.auth.mode === 'dev') return createDevSessionProvider({ persistSignOut: true });
+  if (config.auth.mode === 'dev') {
+    // Only the local build carries the simulated session (ADR-0067); a published bundle refuses the mode.
+    if (!localDevSession) throw new Error('auth.mode "dev" only exists in the local build');
+    return localDevSession();
+  }
   const { auth } = config;
   return createCognitoSessionProvider({
     domain: auth.domain,
