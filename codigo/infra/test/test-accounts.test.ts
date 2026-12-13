@@ -119,6 +119,8 @@ describe('E2E test accounts in dev (RF-IDF-TESTE-001 to 004)', () => {
     service.hasResourceProperties('AWS::IAM::Policy', {
       PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({ Action: 'secretsmanager:GetSecretValue' })]) },
     });
+    // The secret uses the AWS managed key of Secrets Manager, not the key of the family data.
+    service.hasResourceProperties('AWS::SecretsManager::Secret', { Name: 'mfp/dev/identity/test-account-key', KmsKeyId: Match.absent() });
     expect(variables.USER_POOL_ID).toBeDefined();
   });
 

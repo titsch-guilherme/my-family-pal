@@ -70,7 +70,8 @@ export class IdentidadeFamiliaStack extends Stack {
       const key = (testAccountKey = new secretsmanager.Secret(this, 'TestAccountKey', {
         secretName: testAccountKeySecretName(config.name),
         description: `My Family Pal ${config.name}: key of the E2E test account API (ADR-0066)`,
-        encryptionKey: props.key,
+        // AWS managed key of Secrets Manager, not the data key: reading this dev-only secret must not need decrypt
+        // on the key that protects the family data.
         generateSecretString: { passwordLength: 48, excludePunctuation: true },
         removalPolicy: RemovalPolicy.DESTROY,
       }));
@@ -99,9 +100,7 @@ export class IdentidadeFamiliaStack extends Stack {
     });
     if (testAccounts) grantTestAccounts(command);
     if (testAccountKey) {
-      // Identity policy only: `secret.grantRead` would also write the key policy of the data stack and close a cycle.
       command.addToRolePolicy(new iam.PolicyStatement({ actions: ['secretsmanager:GetSecretValue'], resources: [testAccountKey.secretArn] }));
-      props.key.grantDecrypt(command);
     }
     props.writeTable.grantReadWriteData(command);
     props.key.grantEncrypt(command);
