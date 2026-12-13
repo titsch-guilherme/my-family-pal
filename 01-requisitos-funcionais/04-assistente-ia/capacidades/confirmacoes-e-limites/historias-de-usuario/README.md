@@ -159,15 +159,10 @@ Cenário: Responsável
   Quando ele pede "registra 28 kg para a lia hoje"
   Então o assistente registra no perfil da Lia
 
-Cenário: Outro adulto da família (revisto em 2026-12-13, DIV-015)
-  Dado que "Marina" é adulta com papel Membro e, como todo adulto ativo, responsável pela Lia
-  Quando ela pede "registra 28 kg para a Lia hoje"
-  Então o assistente registra no perfil da Lia
-
 Cenário: Quem não é responsável
-  Dado que o "Theo", dependente, conversa pela conta vinculada
-  Quando ele pede "registra 28 kg para a Lia hoje"
-  Então nada é registrado e o assistente explica que só um adulto da família pode fazer isso
+  Dado que o usuário do chat não é responsável pela Lia, pela regra do módulo dono do dado
+  Quando ele pede "registra 28 kg para a lia hoje"
+  Então nada é registrado e o assistente explica quem pode fazer isso
 
 Cenário: O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)
   Dado que a Lia conversa com o assistente pela conta vinculada
