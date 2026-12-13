@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/queries/ListConversations.v1.json",
+  "title": "ListConversations",
+  "description": "Conversas guardadas do usuário do chat, da mais recente para a mais antiga.",
+  "x-contract": {
+    "id": "QRY-ListConversations",
+    "service": "agent",
+    "route": "GET /agent/v1/queries/ListConversations",
+    "authorization": "self",
+    "requirements": [
+      "RF-IA-CONVERSA-009"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Cursor da página seguinte."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        }
+      },
+      "required": [],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "conversationId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "description": "Título gerado a partir do primeiro pedido."
+              },
+              "updatedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Instante em UTC (ISO 8601)."
+              },
+              "preview": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "description": "Começo da última mensagem."
+              }
+            },
+            "required": [
+              "conversationId",
+              "title",
+              "updatedAt"
+            ]
+          },
+          "description": "Conversas.",
+          "maxItems": 50
+        },
+        "nextCursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Cursor da página seguinte."
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

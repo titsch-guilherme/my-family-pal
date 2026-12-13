@@ -219,7 +219,7 @@ O que garante cada etapa:
 |---|---|---|
 | `mfp-<env>-edge` (CloudFront + S3) | No código, ligado por `-c edge=true`. Bloqueado enquanto a conta não puder usar CloudFront (verificação de conta na AWS) | [`frontends-s3-cloudfront.md`](frontends-s3-cloudfront.md) |
 | `mfp-dev-preview` (Amplify Hosting) | Ponte provisória: mesma landing e `web-app`, com proxy de `/api/*` para a HTTP API. Deploy à mão com `-c preview=true -c version=<sha>`, depois do build web; sai quando o edge subir | [`codigo/infra`](../../../codigo/infra/README.md) |
-| Frontends, `api-agente` e o portão G2 | Planejados em `deploy-dev.yml` (`_frontend-deploy.yml`, imagem do agente, fumaça, E2E, avaliação do assistente); entram quando as suítes existirem | [`07-devops/ci-cd` §4](../../../07-devops/ci-cd/README.md#4-promoção-dev--prod) |
+| Frontends, `api-agente` e o portão G2 | Planejados em `deploy-dev.yml` (`_frontend-deploy.yml`, imagem do agente, fumaça, E2E; o assistente entra com um roteiro de fumaça feito à mão e a leitura dos sinais de telemetria, sem portão automático, conforme o ADR-0053); entram quando as suítes existirem | [`07-devops/ci-cd` §4](../../../07-devops/ci-cd/README.md#4-promoção-dev--prod) |
 | Primeiro `cdk import` e bootstrap da gerenciamento | Manuais, com SSO | [`infra-como-codigo` §4.1](../../../07-devops/infra-como-codigo/README.md#41-adoção-da-organização-criada-à-mão-e-ordem-de-deploy) |
 | Drift de `prod` | Hoje só `dev`; `prod` entra na matriz com o primeiro deploy | `ci-infra.yml`, job `drift` |
 | Apps móveis | Build de loja local, fora do GitHub Actions ([ADR-0036](../02-decisoes-adr/0036-workflows-github-templates-de-pr-e-testes-locais.md)) | [`07-devops/ci-cd` §3.4](../../../07-devops/ci-cd/README.md) |

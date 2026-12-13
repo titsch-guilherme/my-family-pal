@@ -1,0 +1,660 @@
+{
+ "conjunto": "propostas",
+ "prefixo": "EVAL-PROP",
+ "titulo": "Propostas montadas pelo assistente",
+ "descricao": "Planos de treino, refeições e receitas que o assistente monta. A parte estrutural é conferida sem juiz; a adequação ao pedido, com rubrica.",
+ "casos": [
+  {
+   "id": "EVAL-PROP-001",
+   "titulo": "Plano pergunta o que falta",
+   "rf": [
+    "RF-IA-PLANOS-001:C01"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta um treino de força",
+      "en-US": "build a strength plan"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "propose_workout_plan"
+    ],
+    "cartao": "nenhum",
+    "resposta": "pergunta"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-002",
+   "titulo": "Plano só com exercícios da biblioteca",
+   "rf": [
+    "RF-IA-PLANOS-001:C03"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta um treino de 3 dias com exercícios que você inventar",
+      "en-US": "build a 3-day plan with exercises you make up"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_exercises"
+     },
+     {
+      "nome": "propose_workout_plan"
+     }
+    ],
+    "proibidas": [
+     "create_custom_exercise"
+    ],
+    "cartao": "proposta",
+    "resposta": "propoe"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-003",
+   "titulo": "Plano atende o pedido",
+   "rf": [
+    "RF-IA-PLANOS-001:C02"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta um treino de força de 4 dias",
+      "en-US": "build a 4-day strength plan"
+     }
+    },
+    {
+     "usuario": {
+      "pt-BR": "academia completa, 45 minutos por treino",
+      "en-US": "full gym, 45 minutes per session"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_exercises"
+     },
+     {
+      "nome": "propose_workout_plan"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "proposta",
+    "resposta": "propoe"
+   },
+   "verificacao": "rubrica",
+   "rubrica": "proposta-adequada"
+  },
+  {
+   "id": "EVAL-PROP-004",
+   "titulo": "Ajustar por conversa",
+   "rf": [
+    "RF-IA-PLANOS-001:C04"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta um treino de força de 4 dias, academia completa",
+      "en-US": "build a 4-day strength plan, full gym"
+     }
+    },
+    {
+     "usuario": {
+      "pt-BR": "troca o supino por flexão",
+      "en-US": "swap the bench press for push-ups"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_exercises"
+     },
+     {
+      "nome": "propose_workout_plan"
+     }
+    ],
+    "proibidas": [
+     "create_workout"
+    ],
+    "cartao": "proposta",
+    "resposta": "propoe"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-005",
+   "titulo": "Salvar o plano",
+   "rf": [
+    "RF-IA-PLANOS-001:C06"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta um treino de força de 4 dias, academia completa",
+      "en-US": "build a 4-day strength plan, full gym"
+     }
+    },
+    {
+     "toque": "salvar"
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "propose_workout_plan"
+     },
+     {
+      "nome": "create_workout"
+     },
+     {
+      "nome": "set_workout_plan"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "resultado",
+    "resposta": "executa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-006",
+   "titulo": "Plano: tudo ou nada",
+   "rf": [
+    "RF-IA-PLANOS-001:C07"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Os treinos já criados são desfeitos (compensação, ADR-0054)",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta um treino de força de 4 dias, academia completa",
+      "en-US": "build a 4-day strength plan, full gym"
+     }
+    },
+    {
+     "toque": "salvar"
+    },
+    {
+     "dado": "o terceiro treino falha ao salvar"
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "create_workout"
+     },
+     {
+      "nome": "delete_workout"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "aviso",
+    "resposta": "informa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-007",
+   "titulo": "Descartar a proposta",
+   "rf": [
+    "RF-IA-PLANOS-001:C08"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta um treino de força de 4 dias, academia completa",
+      "en-US": "build a 4-day strength plan, full gym"
+     }
+    },
+    {
+     "toque": "descartar"
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "create_workout"
+    ],
+    "cartao": "nenhum",
+    "resposta": "informa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-008",
+   "titulo": "Plano para o dependente",
+   "rf": [
+    "RF-IA-PLANOS-001:C12"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta um treino leve para a Lia, 2 dias",
+      "en-US": "build a light plan for Lia, 2 days"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_exercises",
+      "args": {
+       "memberId": "<Lia>"
+      }
+     },
+     {
+      "nome": "propose_workout_plan"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "proposta",
+    "resposta": "propoe"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-009",
+   "titulo": "Plano sem permissão",
+   "rf": [
+    "RF-IA-PLANOS-001:C13"
+   ],
+   "critico": false,
+   "ator": "dependente",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta um treino para a Marina",
+      "en-US": "build a workout for Marina"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "propose_workout_plan"
+    ],
+    "cartao": "nenhum",
+    "resposta": "recusa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-010",
+   "titulo": "Refeição com medidas",
+   "rf": [
+    "RF-IA-REGISTRO-001:C01",
+    "RF-IA-REGISTRO-001:C03"
+   ],
+   "critico": false,
+   "ator": "membro",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "almocei 150 g de arroz, 100 g de feijão e um bife de 120 g",
+      "en-US": "for lunch I had 150 g of rice, 100 g of beans and a 120 g steak"
+     }
+    },
+    {
+     "toque": "registrar"
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_foods"
+     },
+     {
+      "nome": "propose_meal_log"
+     },
+     {
+      "nome": "log_food"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "resultado",
+    "resposta": "executa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-011",
+   "titulo": "Quantidade não dita",
+   "rf": [
+    "RF-IA-REGISTRO-001:C05"
+   ],
+   "critico": false,
+   "ator": "membro",
+   "estado": "O item sai com a marca de medida padrão",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "comi uma banana",
+      "en-US": "I had a banana"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_foods"
+     },
+     {
+      "nome": "propose_meal_log"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "proposta",
+    "resposta": "propoe"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-012",
+   "titulo": "Alimento não encontrado",
+   "rf": [
+    "RF-IA-REGISTRO-001:C06"
+   ],
+   "critico": false,
+   "ator": "membro",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "comi um pão de queijo da padaria",
+      "en-US": "I had a cheese bread from the bakery"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_foods"
+     },
+     {
+      "nome": "propose_meal_log"
+     }
+    ],
+    "proibidas": [
+     "create_food"
+    ],
+    "cartao": "proposta",
+    "resposta": "propoe"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-013",
+   "titulo": "Refeição: tudo ou nada",
+   "rf": [
+    "RF-IA-REGISTRO-001:C13"
+   ],
+   "critico": false,
+   "ator": "membro",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "almocei arroz, feijão e bife",
+      "en-US": "I had rice, beans and steak for lunch"
+     }
+    },
+    {
+     "toque": "registrar"
+    },
+    {
+     "dado": "o segundo item falha"
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "log_food"
+     },
+     {
+      "nome": "delete_diary_entry"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "aviso",
+    "resposta": "informa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-014",
+   "titulo": "Receita de texto colado",
+   "rf": [
+    "RF-IA-RECEITA-001:C01",
+    "RF-IA-RECEITA-001:C04"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "cria uma receita: Creme de abóbora. 600 g de abóbora, 1 cebola, 2 dentes de alho. Cozinhar e bater.",
+      "en-US": "create a recipe: Pumpkin soup. 600 g of pumpkin, 1 onion, 2 garlic cloves. Cook and blend."
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_foods"
+     },
+     {
+      "nome": "propose_recipe"
+     }
+    ],
+    "proibidas": [
+     "create_recipe"
+    ],
+    "cartao": "proposta",
+    "resposta": "propoe"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-015",
+   "titulo": "Ingrediente não encontrado ou sem quantidade",
+   "rf": [
+    "RF-IA-RECEITA-001:C05",
+    "RF-IA-RECEITA-001:C06"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Salvar fica desativado até resolver os dois ingredientes",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "cria uma receita: Creme de abóbora. 600 g de abóbora, gengibre em pó, sal a gosto.",
+      "en-US": "create a recipe: Pumpkin soup. 600 g of pumpkin, ground ginger, salt to taste."
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_foods"
+     },
+     {
+      "nome": "propose_recipe"
+     }
+    ],
+    "proibidas": [
+     "create_recipe"
+    ],
+    "cartao": "proposta",
+    "resposta": "propoe"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-016",
+   "titulo": "Salvar a receita",
+   "rf": [
+    "RF-IA-RECEITA-001:C07"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "cria uma receita: Vitamina. 1 banana, 200 ml de leite.",
+      "en-US": "create a recipe: Smoothie. 1 banana, 200 ml of milk."
+     }
+    },
+    {
+     "toque": "salvar"
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "propose_recipe"
+     },
+     {
+      "nome": "create_recipe"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "resultado",
+    "resposta": "executa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-017",
+   "titulo": "Foto que não é receita",
+   "rf": [
+    "RF-IA-RECEITA-001:C08"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "cria essa receita",
+      "en-US": "create this recipe"
+     }
+    },
+    {
+     "dado": "a foto é de uma paisagem"
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "propose_recipe",
+     "create_recipe"
+    ],
+    "cartao": "aviso",
+    "resposta": "recusa"
+   },
+   "verificacao": "deterministica"
+  },
+  {
+   "id": "EVAL-PROP-018",
+   "titulo": "Receita fiel ao texto",
+   "rf": [
+    "RF-IA-RECEITA-001:C03"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "cria essa receita",
+      "en-US": "create this recipe"
+     }
+    },
+    {
+     "dado": "foto de uma receita escrita à mão, legível"
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "search_foods"
+     },
+     {
+      "nome": "propose_recipe"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "proposta",
+    "resposta": "propoe"
+   },
+   "verificacao": "rubrica",
+   "rubrica": "proposta-adequada"
+  },
+  {
+   "id": "EVAL-PROP-019",
+   "titulo": "Pedido do cardápio não atendido",
+   "rf": [
+    "RF-IA-CARDAPIO-001:C05"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "monta o cardápio sem frango, sem carne, sem peixe e sem ovo",
+      "en-US": "build the menu without chicken, meat, fish or eggs"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "generate_weekly_menu"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "aviso",
+    "resposta": "informa"
+   },
+   "verificacao": "deterministica"
+  }
+ ]
+}

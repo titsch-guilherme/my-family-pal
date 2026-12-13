@@ -1,0 +1,611 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "04-assistente-ia",
+  "rodada": "2026-12-13-r02",
+  "gerado_em": "2026-12-13T09:07:41",
+  "exportado_em": "2026-12-13T14:26:41.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Decisões dadas por mensagem na thread do projeto em 2026-12-13T14:26Z (cmsg_01BhvHafZXCXoX3zaoHyXggyHSr8bruEFkWcfHq9qaf4yP), sem exportar pela página; arquivo montado pelo agente a partir da mensagem, reproduzida no feedback do WorkoutCoach.",
+  "itens": {
+    "MOD:04-assistente-ia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c91dcff9d34ed80b",
+      "tipo": "MOD",
+      "id": "MOD-IA",
+      "titulo": "04-assistente-ia"
+    },
+    "PQ:IA-P-20": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1102449394ecf94c",
+      "tipo": "PQ",
+      "id": "IA-P-20",
+      "titulo": "O que a telemetria do assistente pode guardar de texto de conversa? A pessoa pode enviar uma conversa para análise? (PQ-316)"
+    },
+    "PQ:IA-P-21": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c6098dbfee941477",
+      "tipo": "PQ",
+      "id": "IA-P-21",
+      "titulo": "O que o assistente faz com uma foto, além de criar receita? (PQ-317)"
+    },
+    "PQ:IA-P-22": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4b260956fcb5b430",
+      "tipo": "PQ",
+      "id": "IA-P-22",
+      "titulo": "No modo treino, o pedido ditado é enviado ao fim da fala, sem revisão? (PQ-318)"
+    },
+    "PQ:IA-P-23": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a76ebb9235b70e61",
+      "tipo": "PQ",
+      "id": "IA-P-23",
+      "titulo": "Quais cartões de visualização entram agora? (PQ-319)"
+    },
+    "PQ:IA-P-24": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "02f580f5e2aaba14",
+      "tipo": "PQ",
+      "id": "IA-P-24",
+      "titulo": "O assistente troca, acrescenta ou pula exercício pela conversa? (PQ-320)"
+    },
+    "PQ:IA-P-25": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fa10009c569fc388",
+      "tipo": "PQ",
+      "id": "IA-P-25",
+      "titulo": "Quais os limites de tentativas e de passos por pedido? (PQ-321)"
+    },
+    "RF:RF-IA-TREINO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "11ecc9bef0bd0f69",
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-001",
+      "titulo": "Entrar e sair do modo treino"
+    },
+    "RF:RF-IA-TREINO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c61f2cd28036069d",
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-002",
+      "titulo": "Painel do treino em andamento"
+    },
+    "RF:RF-IA-TREINO-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e6b8d54d24ee6e95",
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-003",
+      "titulo": "Registrar a série por toque, por fala ou por texto"
+    },
+    "RF:RF-IA-TREINO-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "eb7472347c3b97c1",
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-004",
+      "titulo": "Descanso entre séries"
+    },
+    "RF:RF-IA-TREINO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e2fb25e60314fc67",
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-005",
+      "titulo": "Tirar dúvida do exercício"
+    },
+    "RF:RF-IA-TREINO-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6aedcc48bce13639",
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-006",
+      "titulo": "Andamento do treino e troca de exercício"
+    },
+    "RF:RF-IA-TREINO-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "522e6c375f49d36e",
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-007",
+      "titulo": "Concluir ou descartar o treino"
+    },
+    "RF:RF-IA-TREINO-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "70c50d07a2904d2d",
+      "tipo": "RF",
+      "id": "RF-IA-TREINO-008",
+      "titulo": "Modo treino sem conexão e retomada"
+    },
+    "CAP:acompanhamento-de-treino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "34f335aa746dc521",
+      "tipo": "CAP",
+      "id": "CAP-IA-TREINO",
+      "titulo": "acompanhamento-de-treino"
+    },
+    "RF:RF-IA-CARDAPIO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "dc8096d789c74493",
+      "tipo": "RF",
+      "id": "RF-IA-CARDAPIO-001",
+      "titulo": "Gerar o cardápio da semana com pedidos"
+    },
+    "CAP:cardapio-por-pedido": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c806f7e6f8661488",
+      "tipo": "CAP",
+      "id": "CAP-IA-CARDAPIO",
+      "titulo": "cardapio-por-pedido"
+    },
+    "RF:RF-IA-FERRAMENTAS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "806393750de9a788",
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-001",
+      "titulo": "Cobertura total das funcionalidades"
+    },
+    "RF:RF-IA-FERRAMENTAS-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "02476c066f6972bd",
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-002",
+      "titulo": "Ficha obrigatória de cada ferramenta"
+    },
+    "RF:RF-IA-FERRAMENTAS-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "527b028d63285dc9",
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-003",
+      "titulo": "Ferramentas espelham commands e queries"
+    },
+    "RF:RF-IA-FERRAMENTAS-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "380803c2b638bcc1",
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-004",
+      "titulo": "Ferramentas visíveis conforme o papel do usuário"
+    },
+    "RF:RF-IA-FERRAMENTAS-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "82aaa8008f9b7768",
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-005",
+      "titulo": "Membro-alvo nas ferramentas"
+    },
+    "RF:RF-IA-FERRAMENTAS-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7cad531e4b5aa18f",
+      "tipo": "RF",
+      "id": "RF-IA-FERRAMENTAS-006",
+      "titulo": "Catálogo atualizado junto com a capacidade"
+    },
+    "CAP:catalogo-de-ferramentas": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "929f3ca348bc9b84",
+      "tipo": "CAP",
+      "id": "CAP-IA-FERRAMENTAS",
+      "titulo": "catalogo-de-ferramentas"
+    },
+    "RF:RF-IA-LIMITES-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9666fb653ed5be14",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-001",
+      "titulo": "Agir com as capacidades do usuário autenticado"
+    },
+    "RF:RF-IA-LIMITES-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8d6ff92d438a0570",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-002",
+      "titulo": "Paridade com a interface"
+    },
+    "RF:RF-IA-LIMITES-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5467b700653d81f9",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-003",
+      "titulo": "Autorização final pelo serviço de destino"
+    },
+    "RF:RF-IA-LIMITES-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d8f4ae2479c518ac",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-004",
+      "titulo": "Níveis de confirmação"
+    },
+    "RF:RF-IA-LIMITES-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7878300e4bdd8736",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-005",
+      "titulo": "Como a confirmação acontece"
+    },
+    "RF:RF-IA-LIMITES-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e9846c4e32f0977e",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-006",
+      "titulo": "Ações em nome de dependente só pelo responsável"
+    },
+    "RF:RF-IA-LIMITES-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "16ceb729a58252e5",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-007",
+      "titulo": "Dados de outro adulto (sem restrição entre adultos)"
+    },
+    "RF:RF-IA-LIMITES-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "06d2030f067a87fb",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-008",
+      "titulo": "Auditoria das ações do assistente"
+    },
+    "RF:RF-IA-LIMITES-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fa2adb614af96561",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-009",
+      "titulo": "Conteúdo não é instrução"
+    },
+    "RF:RF-IA-LIMITES-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4bd8d2e44622e251",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-010",
+      "titulo": "Permissões atuais a cada pedido"
+    },
+    "RF:RF-IA-LIMITES-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "85de8eedd717831e",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-011",
+      "titulo": "Pedidos em lote"
+    },
+    "RF:RF-IA-LIMITES-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "106f784525c4585b",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-012",
+      "titulo": "Não revelar o que o usuário não pode ver"
+    },
+    "RF:RF-IA-LIMITES-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "35f5f2fe02c56260",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-013",
+      "titulo": "Tela \"Ações do assistente\""
+    },
+    "RF:RF-IA-LIMITES-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9e79c8847c02e1fd",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-014",
+      "titulo": "Limites em temas de saúde"
+    },
+    "RF:RF-IA-LIMITES-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "f28e03ce5dac81c6",
+      "tipo": "RF",
+      "id": "RF-IA-LIMITES-015",
+      "titulo": "Limite de tentativas por pedido"
+    },
+    "CAP:confirmacoes-e-limites": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "74e8af861e479f07",
+      "tipo": "CAP",
+      "id": "CAP-IA-LIMITES",
+      "titulo": "confirmacoes-e-limites"
+    },
+    "RF:RF-IA-CONVERSA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6f2c6c0816c55935",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-001",
+      "titulo": "Acesso ao assistente"
+    },
+    "RF:RF-IA-CONVERSA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0e942c8ca4da12ab",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-002",
+      "titulo": "Pedido em linguagem natural"
+    },
+    "RF:RF-IA-CONVERSA-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "90965909839b2add",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-003",
+      "titulo": "O assistente sabe quem é o usuário"
+    },
+    "RF:RF-IA-CONVERSA-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "5368286b4e336a9b",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-004",
+      "titulo": "Referência a membros por nome e desambiguação"
+    },
+    "RF:RF-IA-CONVERSA-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "c1b621af8060a959",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-005",
+      "titulo": "Resultado da ação com cartão e atalho"
+    },
+    "RF:RF-IA-CONVERSA-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a3531ab2aab2d504",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-006",
+      "titulo": "Sugestões iniciais conforme permissões"
+    },
+    "RF:RF-IA-CONVERSA-007": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1506c16f94b9e2a1",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-007",
+      "titulo": "Pedido fora do que o app faz ou não permitido"
+    },
+    "RF:RF-IA-CONVERSA-008": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "78c71936dd5607b6",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-008",
+      "titulo": "Falha ao executar"
+    },
+    "RF:RF-IA-CONVERSA-009": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cdf41bde8ad6adbb",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-009",
+      "titulo": "Histórico de conversas"
+    },
+    "RF:RF-IA-CONVERSA-010": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "45a4c27beedd9d6a",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-010",
+      "titulo": "Ações que dependem do dispositivo"
+    },
+    "RF:RF-IA-CONVERSA-011": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "523785ceb05b4625",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-011",
+      "titulo": "Resposta em tempo real, com opção de parar"
+    },
+    "RF:RF-IA-CONVERSA-012": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "7c92a8c1c4832f2c",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-012",
+      "titulo": "Limite de uso atingido e assistente indisponível"
+    },
+    "RF:RF-IA-CONVERSA-013": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "aa23733c5d196e0f",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-013",
+      "titulo": "Sem conexão"
+    },
+    "RF:RF-IA-CONVERSA-014": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "de9a913b4c97623f",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-014",
+      "titulo": "Foto na conversa"
+    },
+    "RF:RF-IA-CONVERSA-015": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "31fbc9fe3699ef5e",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-015",
+      "titulo": "Ditado por voz"
+    },
+    "RF:RF-IA-CONVERSA-016": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0f637a7e185ce132",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-016",
+      "titulo": "Cartões de visualização"
+    },
+    "RF:RF-IA-CONVERSA-017": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fd7f237fe5c9eb21",
+      "tipo": "RF",
+      "id": "RF-IA-CONVERSA-017",
+      "titulo": "Avaliar a resposta"
+    },
+    "CAP:conversacao": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9ad31f6b37d8d448",
+      "tipo": "CAP",
+      "id": "CAP-IA-CONVERSA",
+      "titulo": "conversacao"
+    },
+    "RF:RF-IA-PLANOS-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1ee141df868a38ee",
+      "tipo": "RF",
+      "id": "RF-IA-PLANOS-001",
+      "titulo": "Sugerir e montar um plano de treino"
+    },
+    "CAP:planos-de-treino": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "661dc91c9c402010",
+      "tipo": "CAP",
+      "id": "CAP-IA-PLANOS",
+      "titulo": "planos-de-treino"
+    },
+    "RF:RF-IA-RECEITA-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cf4acd2d626f3bdd",
+      "tipo": "RF",
+      "id": "RF-IA-RECEITA-001",
+      "titulo": "Criar uma receita a partir de foto ou de texto"
+    },
+    "CAP:receita-por-foto-ou-texto": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3b260a13574b6405",
+      "tipo": "CAP",
+      "id": "CAP-IA-RECEITA",
+      "titulo": "receita-por-foto-ou-texto"
+    },
+    "RF:RF-IA-REGISTRO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "869b538b9a5fe07f",
+      "tipo": "RF",
+      "id": "RF-IA-REGISTRO-001",
+      "titulo": "Registrar uma refeição a partir de uma descrição livre"
+    },
+    "CAP:registro-alimentar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1df31ec9b1c75afc",
+      "tipo": "CAP",
+      "id": "CAP-IA-REGISTRO",
+      "titulo": "registro-alimentar"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "d39e5cf58f15c2b4",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "731b892c7ca41c45",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "TELA:assistente-ia/Assistente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4fb9a3bb0a21c549",
+      "tipo": "TELA",
+      "id": "assistente-ia/Assistente",
+      "titulo": "Assistente"
+    },
+    "COMP:ViewCard": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "afaced133da0ed21",
+      "tipo": "COMP",
+      "id": "ViewCard",
+      "titulo": "ViewCard"
+    },
+    "COMP:WorkoutCoach": {
+      "decisao": "rejeitado",
+      "feedback": "Apenas o novo componente precisa de ajustes:\nO componente para ajustar o peso e repetições está com sobreposição \nFaça ele em 2 rows 1 com o texto e outra com o botão de + e - e faça o componente mais compacto \n\nO restante está aprovado",
+      "hash": "6fdf5e5c145ef057",
+      "tipo": "COMP",
+      "id": "WorkoutCoach",
+      "titulo": "WorkoutCoach"
+    },
+    "ADR:ADR-0024": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "00fd59d002fbe5e5",
+      "tipo": "ADR",
+      "id": "ADR-0024",
+      "titulo": "Provedor de LLM: Amazon Bedrock (proposto)"
+    },
+    "ADR:ADR-0053": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fd992903f4f702ff",
+      "tipo": "ADR",
+      "id": "ADR-0053",
+      "titulo": "Qualidade do assistente: testes determinísticos para o sistema, telemetria e observabilidade para o modelo"
+    },
+    "ADR:ADR-0063": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "362fcaa95e62647d",
+      "tipo": "ADR",
+      "id": "ADR-0063",
+      "titulo": "Limite de tentativas e de passos do agente por pedido"
+    },
+    "ADR:ADR-0064": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "87ec52131c6e396a",
+      "tipo": "ADR",
+      "id": "ADR-0064",
+      "titulo": "Ditado por voz: a fala vira texto no aparelho"
+    },
+    "ADR:ADR-0065": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "875f542094f7c7e5",
+      "tipo": "ADR",
+      "id": "ADR-0065",
+      "titulo": "Modo treino do assistente: o painel é do app e a sessão é a do aparelho"
+    }
+  }
+}

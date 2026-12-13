@@ -19,7 +19,7 @@ Lista de espera da landing (`CAP-LND-ESPERA`, [ADR-0037](../../../03-arquitetura
 | Contratos | [`catalogo-lista-de-espera.md`](../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md) e `codigo/contratos/waitlist/`; nenhum exposto ao assistente |
 | Infra | `mfp-<env>-svc-lista-de-espera-data` (tabela `-write`, segredo do HMAC) e `mfp-<env>-svc-lista-de-espera` (funções, Pipe do outbox, SES, filas), em `codigo/infra/lib/services/` |
 | E-mail | Amazon SES, identidade `dev.my-family-pal.com` (dev) e `my-family-pal.com` (prod) com Easy DKIM; remetente `no-reply@` do domínio |
-| Dono / status | Guilherme / implementado em 2026-12-13 (DEC-091) |
+| Dono / status | Guilherme / implementado em 2026-12-13 (DEC-161) |
 
 ## Como funciona
 
@@ -31,14 +31,14 @@ Lista de espera da landing (`CAP-LND-ESPERA`, [ADR-0037](../../../03-arquitetura
 
 Os tokens dos links são HMACs do `entryId` e de um nonce guardado na inscrição, com o segredo do ambiente (`mfp/<env>/waitlist/hmac-secret`); a tabela guarda só o nonce e o SHA-256 do token, e o e-mail só aparece na tabela e no envio ao SES (nunca em evento, log ou métrica).
 
-## Diferenças em relação ao ADR-0037 (DEC-091)
+## Diferenças em relação ao ADR-0037 (DEC-161)
 
-- **Limite por IP no WAF (§6):** depende da borda (CloudFront), que continua bloqueada. Enquanto isso (DEC-092):
+- **Limite por IP no WAF (§6):** depende da borda (CloudFront), que continua bloqueada. Enquanto isso (DEC-162):
   - o serviço conta 20 pedidos por endereço de origem a cada 10 minutos e responde `429` acima disso. O endereço é o último salto do `X-Forwarded-For`; o item `RATE#<hmac>#<janela>` guarda só o HMAC e vence em 20 minutos;
   - o estágio limita as rotas da lista a 10 pedidos/s (rajada de 20) no total;
   - os e-mails continuam limitados por endereço de e-mail (um a cada 10 minutos, três por dia).
   O gatilho do WAF está no ADR-0037 §6.
-- **Segredos (DEC-092):** as funções recebem só os nomes (`WAITLIST_SECRET_ID`, `PSEUDONYM_SECRET_ID`) e leem os valores do Secrets Manager na partida a frio. Nenhum valor fica na configuração da Lambda. O serviço de identidade ainda usa o padrão antigo.
+- **Segredos (DEC-162):** as funções recebem só os nomes (`WAITLIST_SECRET_ID`, `PSEUDONYM_SECRET_ID`) e leem os valores do Secrets Manager na partida a frio. Nenhum valor fica na configuração da Lambda. O serviço de identidade ainda usa o padrão antigo.
 - **MAIL FROM próprio (§2):** não configurado; o envelope usa o domínio do SES e o DMARC passa pelo DKIM alinhado (`adkim=s`). A zona apex mantém o MX nulo e o SPF que não autoriza ninguém.
 - **`familyid` opcional no `CloudEvent`:** o serviço usa um tipo local sem `familyid` em vez de mudar o núcleo de `@mfp/contracts`.
 - **SES em sandbox:** dev e prod começam no sandbox (só endereços verificados recebem). O acesso de produção do SES em prod é um pedido à AWS feito pelo responsável.

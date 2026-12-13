@@ -3,7 +3,7 @@ id: CODIGO-CONTRATOS
 status: rascunho
 deriva_de: [03-arquitetura/01-sistema/03-cqrs-e-eventos, ADR-0018, ADR-0013]
 afeta: [servicos-cqrs, api-agente, app-android, app-ios, web-app, web-admin-app, landing-page]
-atualizado: 2026-12-10
+atualizado: 2026-12-13
 ---
 
 # contratos
@@ -18,14 +18,14 @@ contratos/
 │   ├── commands/           <CommandName>.v<major>.json
 │   ├── queries/            <QueryName>.v<major>.json
 │   └── events/             <Evento>.v<major>.json (envelope CloudEvents 1.0)
-├── agent/                  queries publicadas pelo próprio api-agente (ex.: ListMyAssistantActions, proposta)
+├── agent/                  commands, queries e fluxo de eventos do próprio api-agente (conversa, cartões, histórico, ações)
 └── flags/flags.yaml        catálogo de feature flags (ADR-0013)
 ```
 
 - Extensões `x-assistant.*` em cada command/query: `exposed`, `tool`, `confirmation` (`none`/`simple`/`reinforced`/`conditional`, proposta) e `description`. O catálogo de ferramentas do assistente é gerado a partir delas e deve bater com `01-requisitos-funcionais/04-assistente-ia/capacidades/catalogo-de-ferramentas`.
 - Versionamento: mudança aditiva na mesma major; quebra = nova major publicada em paralelo (`RNF-COMPAT-005`, `RNF-CQRS-MANUT-001`).
 - Validação: cada schema citado na coluna "Contratos" da matriz entra na base validada dos RFs ([`06-qualidade/validacoes`](../../06-qualidade/validacoes/README.md)). Alterar o schema marca esses RFs como **⚠ revalidar**: no PR, rode `validacao.py impacto` e revalide todos os critérios deles.
-- Schemas publicados: [`family/`](family/README.md) (`servico-identidade-familia`, 42 contratos, 2026-12-08) e [`health/`](health/README.md) (`servico-saude`, 57 contratos, 2026-12-10, proposto) e [`nutrition/`](nutrition/README.md) (`servico-alimentacao`, 50 contratos, 2026-12-12, proposto).
+- Schemas publicados: [`family/`](family/README.md) (`servico-identidade-familia`, 42 contratos, 2026-12-08) e [`health/`](health/README.md) (`servico-saude`, 57 contratos, 2026-12-10, proposto) e [`nutrition/`](nutrition/README.md) (`servico-alimentacao`, 50 contratos, 2026-12-12, proposto) e [`agent/`](agent/README.md) (`api-agente`, 11 contratos e o fluxo de eventos, 2026-12-13, proposto).
 - Lista de espera da landing (proposta, ADR-0037, depende de PQ-009 e PQ-232): `waitlist/` com `commands/{JoinWaitlist,ConfirmWaitlistEmail,LeaveWaitlist,StartWaitlistLaunchNotice}.v1.json` e `events/{WaitlistSignupRequested,WaitlistSignupConfirmed,WaitlistEntryRemoved,WaitlistLaunchNoticeStarted,WaitlistLaunchNoticeSent}.v1.json`; catálogo em [`catalogo-lista-de-espera.md`](../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-lista-de-espera.md).
 
 ## Estado atual: pacote `@mfp/contracts` (iteração 06)

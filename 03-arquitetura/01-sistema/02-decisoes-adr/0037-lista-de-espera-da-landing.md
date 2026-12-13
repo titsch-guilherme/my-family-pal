@@ -58,7 +58,7 @@ aprovado_em: 2026-12-08   # revisão holística (06-landing-page)
 | `consentTextVersion`, `requestedAt`, `confirmedAt` | Registro do consentimento | Data, idioma e versão do texto exibido (`RF-LND-ESPERA-003`) |
 | `expiresAt` (TTL) | Retenção da inscrição pendente | Só em `pending`; removido na confirmação (seção 4). `notifiedAt` fica reservado para o aviso futuro |
 
-Não são guardados nome, idade, dados da família, IP nem user agent. O limite por origem fica no WAF (seção 6), não na tabela. Enquanto o WAF não existe, o paliativo da seção 6 guarda por até 20 minutos um HMAC do endereço, nunca o endereço (DEC-092). O inventário de dados pessoais (`RNF-PRIV-001`) recebe a categoria "e-mail de interessado na lista de espera".
+Não são guardados nome, idade, dados da família, IP nem user agent. O limite por origem fica no WAF (seção 6), não na tabela. Enquanto o WAF não existe, o paliativo da seção 6 guarda por até 20 minutos um HMAC do endereço, nunca o endereço (DEC-162). O inventário de dados pessoais (`RNF-PRIV-001`) recebe a categoria "e-mail de interessado na lista de espera".
 
 ### 4. Retenção (`RNF-PRIV-007`)
 
@@ -83,7 +83,7 @@ A PQ-232 foi decidida em 2026-12-08: não há prazo máximo para a inscrição c
 ### 6. Abuso: limite de taxa e WAF
 
 - **WAF** (o mesmo da distribuição do apex): regra baseada em taxa por IP só para `/api/waitlist/*` (proposta: 10 pedidos por 5 minutos), mais as regras gerenciadas já previstas. Bloqueio vira `429`, que a landing trata como a mensagem de erro E2/E3 do fluxo `FL-LND-ESPERA-01`.
-- **Paliativo enquanto a borda não existe (DEC-092):** sem CloudFront não há onde pôr o WAF (a HTTP API não aceita WAF). Até lá, o serviço conta os pedidos por endereço de origem: 20 pedidos a cada 10 minutos, acima disso `429`. O endereço é o último salto do `X-Forwarded-For` posto pela CDN do Amplify, e a tabela guarda só um HMAC dele, que vence em 20 minutos. O estágio limita as rotas no total (10/s, rajada 20) como teto global. Quem chama a API direto pode forjar o cabeçalho, então o paliativo segura abuso casual, não um ataque distribuído.
+- **Paliativo enquanto a borda não existe (DEC-162):** sem CloudFront não há onde pôr o WAF (a HTTP API não aceita WAF). Até lá, o serviço conta os pedidos por endereço de origem: 20 pedidos a cada 10 minutos, acima disso `429`. O endereço é o último salto do `X-Forwarded-For` posto pela CDN do Amplify, e a tabela guarda só um HMAC dele, que vence em 20 minutos. O estágio limita as rotas no total (10/s, rajada 20) como teto global. Quem chama a API direto pode forjar o cabeçalho, então o paliativo segura abuso casual, não um ataque distribuído.
 - **Gatilho do WAF:** a regra por IP desta seção entra no mesmo PR que puser a distribuição CloudFront do apex no ar (fim do bloqueio da conta). Ela entra antes disso se os alarmes de throttle das rotas da lista dispararem ou se a contagem de `429` mostrar abuso. Quando o WAF entrar, o contador por endereço sai do serviço.
 - **Limite por e-mail** no serviço: no máximo um e-mail de confirmação por endereço a cada 10 minutos e 3 por dia (evita usar a lista para bombardear a caixa de terceiros); acima disso, o command responde igual e não envia nada.
 - Corpo pequeno e validado pelo schema (e-mail com até 254 caracteres, campos desconhecidos rejeitados).

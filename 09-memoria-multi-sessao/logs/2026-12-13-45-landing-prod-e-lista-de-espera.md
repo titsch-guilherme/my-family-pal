@@ -24,12 +24,12 @@ Publicar a landing em `my-family-pal.com` com a mesma ponte do Amplify usada em 
 | Plataforma | `mfp-shared-dns`: a role `mfp-dns-prod-writer` aceita os CNAMEs `*._domainkey.my-family-pal.com` |
 | Landing | `config.json` sem `dev.fakeWaitlist`: dev e prod chamam o serviço real |
 | CI | `infra-setup` constrói a landing junto dos bundles (o synth de prod precisa dela); `deploy-dev` dispara também por `codigo/apps/landing-page/**` e `codigo/pacotes/**` |
-| Docs | Ficha `04-componentes/servicos-cqrs/servico-lista-de-espera`, READMEs do serviço, `codigo/infra/README.md`, AGENTS.md (lista de componentes), DEC-090, DEC-091, PQ-340 |
+| Docs | Ficha `04-componentes/servicos-cqrs/servico-lista-de-espera`, READMEs do serviço, `codigo/infra/README.md`, AGENTS.md (lista de componentes), DEC-160, DEC-161, PQ-340 |
 
 ## Decisões
 
-- DEC-090 (do responsável): landing em prod pelo Amplify, só a landing, pelo pipeline.
-- DEC-091 (da thread, DEC-061): só lado command; tokens derivados por HMAC; limite por IP adiado até a borda; sem MAIL FROM próprio; DKIM de prod pela role; textos do e-mail como proposta (PQ-340).
+- DEC-160 (do responsável): landing em prod pelo Amplify, só a landing, pelo pipeline.
+- DEC-161 (da thread, DEC-061): só lado command; tokens derivados por HMAC; limite por IP adiado até a borda; sem MAIL FROM próprio; DKIM de prod pela role; textos do e-mail como proposta (PQ-340).
 
 ## Pendências
 
@@ -37,7 +37,7 @@ Publicar a landing em `my-family-pal.com` com a mesma ponte do Amplify usada em 
 - Deploy: `mfp-shared-dns` (plataforma) antes do primeiro deploy de prod, depois `deploy-dev` (automático no merge) e `deploy-prod` com o SHA, com aprovação; o `mfp-dev-preview` é refeito à mão.
 - `RNF-PRIV-001` (inventário), `RNF-PRIV-007` (retenção) e `RNF-LANDING-ESCAL-001` ainda não citam a lista de espera (consequências do ADR-0037).
 
-## Riscos do review do PR 76 (DEC-092)
+## Riscos do review do PR 76 (DEC-162)
 
 - Puxada a correção do review (f1343ae9: lookup de e-mail vencido não bloqueia mais nova inscrição).
 - Segredos lidos do Secrets Manager na partida a frio (`src/main/secrets.ts`, adaptador `adapters/outbound/secrets`); teste de infra recusa valor de segredo nas variáveis das funções.
