@@ -6,13 +6,14 @@ import { ActionDock, Banner, Button, Dialog, EmptyState, FoodBadge, IconButton, 
 import { routes } from '@mfp/web-navigation';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import type { FoodDetail, Measure } from '../../../domain/food.ts';
+import { defaultMeasureOf, type FoodDetail, type Measure } from '../../../domain/food.ts';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
 import { CaloriePanel, FactsPanel, RestrictionBadges } from './food-view.tsx';
 import { amount, categoryName, measureName, num, scaleKcal, shortDate, unitOf } from './format.ts';
 import { EditIcon, LeafIcon, MeasureIcon, MoreIcon, TrashIcon } from './icons.tsx';
 import { t } from './texts.ts';
+import { commandErrorText } from './error-text.ts';
 import { errorCode, useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
 
 export const foodPaths = {
@@ -56,7 +57,7 @@ export function FoodDetailPage() {
   const family = f.source === 'family';
   const familyId = context.data.familyId;
   const measures = f.measures;
-  const defaultMeasure = measures[0];
+  const defaultMeasure = defaultMeasureOf(f);
   const already = action.error === 'already-in-family';
 
   const addToFamily = async () => {
@@ -142,7 +143,7 @@ export function FoodDetailPage() {
           </>
         }
       >
-        {action.error && confirmDelete ? <p className="mfp-field__error" role="alert">{t.common.network}</p> : null}
+        {action.error && confirmDelete ? <p className="mfp-field__error" role="alert">{commandErrorText(action.error)}</p> : null}
       </Dialog>
     </>
   );
@@ -168,7 +169,7 @@ export function FoodDetailPage() {
               ) : null}
             </p>
             {already ? <Banner tone="success">{t.foods.alreadyInFamily}</Banner> : <Banner tone="info">{t.foods.baseReadOnly}</Banner>}
-            {action.error && !already ? <Banner tone="danger" role="alert">{t.common.network}</Banner> : null}
+            {action.error && !already ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
           </>
         )}
         <CaloriePanel food={f} measure={family ? defaultMeasure : (choiceMeasure(f, chosen ?? defaultMeasure?.measureId ?? GRAMS_100) ?? defaultMeasure)} />

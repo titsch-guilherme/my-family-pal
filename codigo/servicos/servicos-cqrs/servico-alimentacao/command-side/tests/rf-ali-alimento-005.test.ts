@@ -42,3 +42,23 @@ describe('RF-ALI-ALIMENTO-005 Cadastrar alimento próprio', () => {
     expect(dup.body.code).toBe('barcode-in-family');
   });
 });
+
+describe('RF-ALI-ALIMENTO-005 concorrência (RN-ALI-ALIMENTO-006)', () => {
+  it('dois cadastros ao mesmo tempo com o mesmo código de barras: só um entra', async () => {
+    const h = await makeHarness();
+    const [a, b] = await Promise.all([
+      h.send(PEOPLE.marina, 'CreateFood', { ...BOLO, barcode: '7890000000017' }),
+      h.send(PEOPLE.guilherme, 'CreateFood', { ...BOLO, name: 'Outro pão', barcode: '7890000000017' }),
+    ]);
+    expect([a.status, b.status].sort()).toEqual([200, 409]);
+    expect([a, b].find((r) => r.status === 409)?.body.code).toBe('barcode-in-family');
+    expect(h.eventTypes()).toEqual(['FoodCreated']);
+  });
+
+  it('excluir o alimento libera o código de barras', async () => {
+    const h = await makeHarness();
+    const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.marina, 'CreateFood', { ...BOLO, barcode: '7890000000017' });
+    await h.ok(PEOPLE.marina, 'DeleteFood', { familyId: FAMILY, foodId });
+    await h.ok(PEOPLE.marina, 'CreateFood', { ...BOLO, barcode: '7890000000017' });
+  });
+});

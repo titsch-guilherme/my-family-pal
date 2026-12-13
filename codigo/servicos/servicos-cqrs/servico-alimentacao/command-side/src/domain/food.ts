@@ -293,16 +293,16 @@ export function updateFamilyFood(food: FamilyFood, changes: FoodChanges, now: Da
   };
 }
 
-/** CMD-AddFoodMeasure (RF-ALI-ALIMENTO-010). */
+/** CMD-AddFoodMeasure (RF-ALI-ALIMENTO-010). A new measure is an edit: the base item's seal goes (RN-ALI-ALIMENTO-017). */
 export function addMeasure(food: FamilyFood, input: MeasureInput, now: Date, nextId: () => string): FamilyFood {
   const [measure] = checkMeasures([input], nextId);
   if (food.measures.some((m) => m.measureId === measure!.measureId)) fail('measure-exists', 'This measure already exists.');
   const measures = [...food.measures, measure!];
   if (measures.length > MEASURES_MAX) fail('too-many-measures', `A food has at most ${MEASURES_MAX} measures.`);
-  return { ...food, measures, defaultMeasureId: food.defaultMeasureId ?? measure!.measureId, updatedAt: now.toISOString(), version: food.version + 1 };
+  return { ...food, measures, defaultMeasureId: food.defaultMeasureId ?? measure!.measureId, verified: false, updatedAt: now.toISOString(), version: food.version + 1 };
 }
 
-/** CMD-SetFoodAllergens (RF-ALI-RESTRICAO-006). */
+/** CMD-SetFoodAllergens (RF-ALI-RESTRICAO-006). Changing allergens or diets is an edit: the seal goes (RN-ALI-ALIMENTO-017). */
 export function setAllergens(food: FamilyFood, allergens: ReadonlyArray<string>, notForDiets: ReadonlyArray<string> | undefined, now: Date): FamilyFood {
-  return { ...food, ...checkAllergens(allergens, notForDiets ?? food.notForDiets), updatedAt: now.toISOString(), version: food.version + 1 };
+  return { ...food, ...checkAllergens(allergens, notForDiets ?? food.notForDiets), verified: false, updatedAt: now.toISOString(), version: food.version + 1 };
 }

@@ -278,6 +278,13 @@ enum T {
     static var foodsUnitLabel: String { pick("Unidade", "Unit") }
     static func foodsMeasureEquals(_ measure: String, _ amount: String) -> String { pick("\(measure) = \(amount)", "\(measure) = \(amount)") }
     static var foodsNotFound: String { pick("Este alimento não está mais no catálogo.", "This food is no longer in the catalog.") }
+    static var foodsLoadMore: String { pick("Carregar mais", "Load more") }
+    static var foodsErrorAdultRequired: String { pick("Só um adulto da família pode mudar o catálogo.", "Only an adult in the family can change the catalog.") }
+    static var foodsErrorTooManyMeasures: String { pick("Este alimento já tem 20 medidas, o máximo permitido.", "This food already has 20 measures, the most allowed.") }
+    static var foodsErrorMeasureExists: String { pick("Este alimento já tem essa medida.", "This food already has this measure.") }
+    static var foodsErrorBaseFoodInactive: String { pick("Este item saiu do catálogo base e não pode mais ser adicionado.", "This item left the base catalog and can no longer be added.") }
+    static var foodsErrorConcurrent: String { pick("Alguém mudou este alimento ao mesmo tempo. Tente de novo.", "Someone changed this food at the same time. Try again.") }
+    static var foodsErrorGeneric: String { pick("Não foi possível concluir. Tente de novo.", "Couldn't finish. Try again.") }
     static func foodsCarbsShort(_ grams: String) -> String { pick("C \(grams) g", "C \(grams) g") }
     static func foodsProteinShort(_ grams: String) -> String { pick("P \(grams) g", "P \(grams) g") }
     static func foodsFatShort(_ grams: String) -> String { pick("G \(grams) g", "F \(grams) g") }

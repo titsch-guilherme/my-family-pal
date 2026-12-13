@@ -26,3 +26,11 @@ describe('RF-ALI-ALIMENTO-003 Ver detalhes do alimento', () => {
     expect(body).toMatchObject({ source: 'family', name: 'Pão da padaria da esquina', createdBy: 'U-MARINA' });
   });
 });
+
+describe('QRY-GetFood medida padrão (code review do PR 67, B9)', () => {
+  it('devolve defaultMeasureId em vez de o cliente supor a primeira medida', async () => {
+    const h = await makeHarness();
+    const { body } = await h.get(PEOPLE.marina, 'GetFood', { foodId: 'alimento-iogurte-natural-integral' });
+    expect(body.defaultMeasureId).toBe('medida-pote');
+  });
+});

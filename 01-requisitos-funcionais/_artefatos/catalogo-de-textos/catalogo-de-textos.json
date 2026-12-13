@@ -7807,6 +7807,76 @@
       ],
       "nota": "Catálogo de alimentos (módulo 02), implementação do web-app (DEC-071)."
     },
+    "foods.loadMore": {
+      "en-US": "Load more",
+      "pt-BR": "Carregar mais",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
+    "foods.errorAdultRequired": {
+      "en-US": "Only an adult in the family can change the catalog.",
+      "pt-BR": "Só um adulto da família pode mudar o catálogo.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
+    "foods.errorTooManyMeasures": {
+      "en-US": "This food already has 20 measures, the most allowed.",
+      "pt-BR": "Este alimento já tem 20 medidas, o máximo permitido.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
+    "foods.errorMeasureExists": {
+      "en-US": "This food already has this measure.",
+      "pt-BR": "Este alimento já tem essa medida.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
+    "foods.errorBaseFoodInactive": {
+      "en-US": "This item left the base catalog and can no longer be added.",
+      "pt-BR": "Este item saiu do catálogo base e não pode mais ser adicionado.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
+    "foods.errorConcurrent": {
+      "en-US": "Someone changed this food at the same time. Try again.",
+      "pt-BR": "Alguém mudou este alimento ao mesmo tempo. Tente de novo.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
+    "foods.errorGeneric": {
+      "en-US": "Couldn't finish. Try again.",
+      "pt-BR": "Não foi possível concluir. Tente de novo.",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ],
+      "nota": "Catálogo de alimentos (módulo 02), mensagens de erro e paginação da lista (code review do PR 67, DEC-071)."
+    },
     "foods.carbsShort": {
       "en-US": "C {grams} g",
       "pt-BR": "C {grams} g",

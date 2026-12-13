@@ -3,7 +3,11 @@
 // reads the current state of the record the event points to (`kind` + `aggregateId`) from the write table.
 
 /** Kind of a write-model record; also the `subject` prefix of the CloudEvent and the sort-key prefix. */
-export type RecordKind = 'food';
+/**
+ * `food` is an aggregate; `guard` is a uniqueness marker written in the same transaction as the record it protects
+ * (`barcode:<code>`, `base:<baseFoodId>`), so two concurrent commands cannot both pass a list-then-put check.
+ */
+export type RecordKind = 'food' | 'guard';
 
 export interface DomainEvent {
   /** Contract name, e.g. `FoodCreated` (`mfp.nutrition.FoodCreated.v1`). */

@@ -33,6 +33,15 @@ export interface SearchFoodsResult {
   readonly nextCursor: string | null;
 }
 
+function cursorOffset(cursor: string, search: string): number {
+  const token = decodePageToken(cursor);
+  const offset = token?.offset;
+  if (typeof offset !== 'number' || !Number.isInteger(offset) || offset < 0 || token?.search !== search) {
+    throw new DomainError('invalid-cursor', 'The cursor does not belong to this search.', 400);
+  }
+  return offset;
+}
+
 export function createQueryHandlers(views: FoodReadModel, base: BaseCatalogSource) {
   return {
     /** QRY-SearchFoods (RF-ALI-ALIMENTO-001, -012, -015; RN-ALI-ALIMENTO-007). Any member, dependents included. Without text it browses (DEC-071). */
@@ -52,10 +61,13 @@ export function createQueryHandlers(views: FoodReadModel, base: BaseCatalogSourc
           .sort(byName)
           .map((b) => searchItem(b, 'base')),
       ];
-      const offset = q.cursor ? Number(decodePageToken(q.cursor)?.offset ?? 0) : 0;
+      // The cursor carries the offset and the search it belongs to: a cursor of another text or category, or a
+      // broken one, is a 400 instead of a strange page.
+      const search = `${needle}|${q.category ?? ''}`;
+      const offset = q.cursor ? cursorOffset(q.cursor, search) : 0;
       const items = all.slice(offset, offset + PAGE_SIZE);
       const next = offset + PAGE_SIZE;
-      return { items, nextCursor: next < all.length ? encodePageToken({ offset: next }) : null };
+      return { items, nextCursor: next < all.length ? encodePageToken({ offset: next, search }) : null };
     },
 
     /** QRY-GetFood (RF-ALI-ALIMENTO-003, -010, -011, -013, -014, -015). A deactivated base item stays readable (RN-ALI-ALIMENTO-001). */

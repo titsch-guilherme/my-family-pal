@@ -122,6 +122,7 @@ export function foodDetail(food: FoodValues, source: Source, family?: FamilyFood
     per100: food.per100,
     nutrientsPer100: food.nutrientsPer100,
     measures: food.measures.map((m) => ({ measureId: m.measureId, kind: m.kind, ...(m.name ? { name: m.name } : {}), baseAmount: m.baseAmount })),
+    defaultMeasureId: food.defaultMeasureId,
     split: calorieSplit(food.per100),
     allergens: [...food.allergens],
     notForDiets: [...food.notForDiets],

@@ -12,6 +12,7 @@ import { FoodBar } from './FoodBar.tsx';
 import { routes } from '@mfp/web-navigation';
 import { amount, measureKindName, measureName, unitOf } from './format.ts';
 import { t } from './texts.ts';
+import { commandErrorText } from './error-text.ts';
 import { useFoodAction } from './use-foods.ts';
 
 export function MeasuresPage() {
@@ -74,7 +75,7 @@ function MeasuresView({ food, context }: { readonly food: FoodDetail; readonly c
     >
       <div className="mfp-nutri-stack">
         <p className="mfp-nutri-note">{t.foods.measuresOf(food.name)}</p>
-        {action.error ? <Banner tone="danger" role="alert">{t.common.network}</Banner> : null}
+        {action.error ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
         <ul className="mfp-list" aria-label={t.foods.measures}>
           {food.measures.map((m) => (
             <li key={m.measureId}>

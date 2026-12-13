@@ -2,7 +2,7 @@
 // (invalidates the module's cache now and once more shortly after, because the read side is eventually consistent).
 
 import { isHttpError } from '@mfp/web-networking';
-import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import type { FoodsContext } from '../../../domain/food.ts';
@@ -33,13 +33,21 @@ export const searchText = (text: string) => {
   return clean.length >= 2 ? clean : '';
 };
 
+/**
+ * QRY-SearchFoods page by page (the service returns 25 and a `nextCursor`): the list shows every page loaded so far
+ * and "Load more" asks for the next one, with the same text and category.
+ */
 export function useFoodSearch(context: FoodsContext | null | undefined, text: string, category: string) {
   const gateway = useFoodsGateway();
   const familyId = context?.familyId ?? '';
   const q = searchText(text);
-  return useQuery({
+  return useInfiniteQuery({
     queryKey: foodsKeys.search(familyId, q, category),
-    queryFn: ({ signal }) => gateway.searchFoods(familyId, { ...(q ? { text: q } : {}), ...(category ? { category } : {}) }, { signal }),
+    queryFn: ({ signal, pageParam }) =>
+      gateway.searchFoods(familyId, { ...(q ? { text: q } : {}), ...(category ? { category } : {}), ...(pageParam ? { cursor: pageParam } : {}) }, { signal }),
+    initialPageParam: '',
+    getNextPageParam: (last) => last.nextCursor ?? undefined,
+    select: (data) => ({ items: data.pages.flatMap((page) => page.items) }),
     enabled: !!familyId,
     placeholderData: keepPreviousData,
   });

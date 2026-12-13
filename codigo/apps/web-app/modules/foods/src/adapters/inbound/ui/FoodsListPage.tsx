@@ -145,6 +145,11 @@ export function FoodsListPage() {
             </div>
           </>
         ) : null}
+        {search.hasNextPage ? (
+          <Button variant="outline" busy={search.isFetchingNextPage} onClick={() => void search.fetchNextPage()}>
+            {t.foods.loadMore}
+          </Button>
+        ) : null}
       </>
     );
   }

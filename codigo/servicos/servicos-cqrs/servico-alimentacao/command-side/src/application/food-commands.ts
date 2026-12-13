@@ -69,6 +69,31 @@ const put = (food: FamilyFood, expectedVersion: number) => ({
   expectedVersion,
 });
 
+/**
+ * Uniqueness guards (RN-ALI-ALIMENTO-003 one copy per base item, RN-ALI-ALIMENTO-006 barcode unique in the family).
+ * The list-then-put check gives the right error code; the guard, created with `expectedVersion: 0` in the same
+ * transaction, makes it hold under concurrency: the loser gets a version conflict, `run` decides again on fresh
+ * state and the list check then answers with the 409.
+ */
+const barcodeGuard = (barcode: string) => `barcode:${barcode}`;
+const baseGuard = (baseFoodId: string) => `base:${baseFoodId}`;
+
+const guardsOf = (food: FamilyFood): string[] => [
+  ...(food.barcode ? [barcodeGuard(food.barcode)] : []),
+  ...(food.fromBaseFoodId ? [baseGuard(food.fromBaseFoodId)] : []),
+];
+
+const putGuard = (familyId: string, id: string, foodId: string) => ({
+  record: { familyId, kind: 'guard' as const, id, version: 1, data: { foodId } },
+  expectedVersion: 0,
+});
+
+/** Deletes the guards that exist (records written before the guards existed have none). */
+const deleteGuards = async (deps: FoodDeps, familyId: string, ids: ReadonlyArray<string>) => {
+  const found = await Promise.all(ids.map((id) => deps.store.get(familyId, 'guard', id)));
+  return found.flatMap((g) => (g ? [{ familyId, kind: 'guard' as const, id: g.id, expectedVersion: g.version }] : []));
+};
+
 const listFoods = async (deps: FoodDeps, familyId: string) =>
   (await deps.store.list<FamilyFood>(familyId, 'food')).map((r) => r.data);
 
@@ -79,8 +104,8 @@ const loadFood = async (deps: FoodDeps, ref: FoodRef): Promise<StoredRecord<Fami
 };
 
 /** RN-ALI-ALIMENTO-006: a barcode is unique in each family's catalog. */
-const assertBarcodeFree = (foods: ReadonlyArray<FamilyFood>, barcode: string | null, except?: string) => {
-  if (barcode && foods.some((f) => f.barcode === barcode && f.foodId !== except)) {
+const assertBarcodeFree = (foods: ReadonlyArray<FamilyFood>, barcode: string | null) => {
+  if (barcode && foods.some((f) => f.barcode === barcode)) {
     throw new ConflictError('This barcode is already in the family catalog.', 'barcode-in-family');
   }
 };
@@ -105,7 +130,7 @@ export function foodCommands(deps: FoodDeps) {
         const food = newFamilyFood({ ...body, foodId: nextId(), createdBy: env.actor.userId, now: deps.clock.now(), nextId });
         assertBarcodeFree(await listFoods(deps, body.familyId), food.barcode);
         return {
-          puts: [put(food, 0)],
+          puts: [put(food, 0), ...guardsOf(food).map((g) => putGuard(food.familyId, g, food.foodId))],
           events: [changed(deps, food, 'FoodCreated', { fromBaseFoodId: null })],
           aggregateId: food.foodId,
           result: { foodId: food.foodId },
@@ -125,7 +150,7 @@ export function foodCommands(deps: FoodDeps) {
         const food = copyBaseFood({ base, foodId: nextId(), familyId: body.familyId, defaultMeasure: body.defaultMeasure, createdBy: env.actor.userId, now: deps.clock.now(), nextId });
         assertBarcodeFree(foods, food.barcode);
         return {
-          puts: [put(food, 0)],
+          puts: [put(food, 0), ...guardsOf(food).map((g) => putGuard(food.familyId, g, food.foodId))],
           events: [changed(deps, food, 'FoodCreated', { fromBaseFoodId: base.foodId })],
           aggregateId: food.foodId,
           result: { foodId: food.foodId },
@@ -139,6 +164,7 @@ export function foodCommands(deps: FoodDeps) {
       return run(deps, env, async () => {
         const found = await loadFood(deps, body);
         const food = updateFamilyFood(found.data, body, deps.clock.now(), nextId);
+        // The barcode and the base item never change after creation (CMD-UpdateFood has neither), so the guards stay.
         return { puts: [put(food, found.version)], events: [changed(deps, food, 'FoodUpdated')], aggregateId: food.foodId };
       });
     },
@@ -152,7 +178,10 @@ export function foodCommands(deps: FoodDeps) {
       return run(deps, env, async () => {
         const found = await loadFood(deps, body);
         return {
-          deletes: [{ familyId: body.familyId, kind: 'food', id: body.foodId, expectedVersion: found.version }],
+          deletes: [
+            { familyId: body.familyId, kind: 'food', id: body.foodId, expectedVersion: found.version },
+            ...(await deleteGuards(deps, body.familyId, guardsOf(found.data))),
+          ],
           events: [
             event('FoodDeleted', { eventId: nextId(), kind: 'food', aggregateId: body.foodId, familyId: body.familyId, now: deps.clock.now(), data: { foodId: body.foodId } }),
           ],

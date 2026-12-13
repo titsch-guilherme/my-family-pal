@@ -14,6 +14,7 @@ import { FoodBar } from './FoodBar.tsx';
 import { fitsDiets } from './food-view.tsx';
 import { allergenName, dietName, joinNames, lower } from './format.ts';
 import { t } from './texts.ts';
+import { commandErrorText } from './error-text.ts';
 import { useFoodAction } from './use-foods.ts';
 
 /** Order of the approved prototype (most common first); allergens missing here follow in the artifact's order. */
@@ -77,7 +78,7 @@ function AllergensView({ food, context }: { readonly food: FoodDetail; readonly 
     >
       <div className="mfp-nutri-stack">
         <p className="mfp-nutri-note">{t.foods.allergensHint(food.name)}</p>
-        {action.error ? <Banner tone="danger" role="alert">{t.common.network}</Banner> : null}
+        {action.error ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
         <fieldset className="mfp-nutri-checks">
           <legend className="mfp-nutri-group">{t.foods.containsHeading}</legend>
           {ALLERGEN_IDS.map((id) => (

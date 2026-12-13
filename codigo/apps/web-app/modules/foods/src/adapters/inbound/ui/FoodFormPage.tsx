@@ -13,6 +13,7 @@ import { foodPaths } from './FoodDetailPage.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
 import { amount, categoryOptions, nutrientName, nutrientUnit, num } from './format.ts';
 import { t } from './texts.ts';
+import { commandErrorText } from './error-text.ts';
 import { useFood, useFoodAction, useFoodsContext } from './use-foods.ts';
 
 /** Optional nutrients offered by the form, as in the prototype; on edit, also the ones the food already informs. */
@@ -247,7 +248,7 @@ function FoodFormView(props: { readonly familyId: string; readonly initial: Food
       }
     >
       <div className="mfp-nutri-stack">
-        {action.error && !barcodeTaken ? <Banner tone="danger" role="alert">{t.common.network}</Banner> : null}
+        {action.error && !barcodeTaken ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
         {body}
       </div>
     </Screen>

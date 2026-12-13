@@ -36,3 +36,32 @@ describe('RF-ALI-ALIMENTO-004 Adicionar alimento do catálogo base ao catálogo 
     expect(missing.body.code).toBe('base-food-not-found');
   });
 });
+
+describe('RF-ALI-ALIMENTO-004 concorrência (RN-ALI-ALIMENTO-003)', () => {
+  it('[RF-ALI-ALIMENTO-004] C02 Já adicionado: dois pedidos ao mesmo tempo criam uma só cópia', async () => {
+    const h = await makeHarness();
+    const [a, b] = await Promise.all([
+      h.send(PEOPLE.marina, 'AddFoodToFamilyCatalog', { familyId: FAMILY, baseFoodId: IOGURTE }),
+      h.send(PEOPLE.guilherme, 'AddFoodToFamilyCatalog', { familyId: FAMILY, baseFoodId: IOGURTE }),
+    ]);
+    expect([a.status, b.status].sort()).toEqual([200, 409]);
+    expect([a, b].find((r) => r.status === 409)?.body.code).toBe('already-in-family');
+    expect(h.eventTypes()).toEqual(['FoodCreated']);
+  });
+
+  it('excluir a cópia libera o item base para ser adicionado de novo', async () => {
+    const h = await makeHarness();
+    const { foodId } = await h.ok<{ foodId: string }>(PEOPLE.marina, 'AddFoodToFamilyCatalog', { familyId: FAMILY, baseFoodId: IOGURTE });
+    await h.ok(PEOPLE.marina, 'DeleteFood', { familyId: FAMILY, foodId });
+    await h.ok(PEOPLE.marina, 'AddFoodToFamilyCatalog', { familyId: FAMILY, baseFoodId: IOGURTE });
+  });
+});
+
+describe('selo do item copiado (RN-ALI-ALIMENTO-017)', () => {
+  it('adicionar medida ou mudar alérgenos conta como edição e tira o selo', async () => {
+    const h = await makeHarness();
+    const a = await h.ok<{ foodId: string }>(PEOPLE.marina, 'AddFoodToFamilyCatalog', { familyId: FAMILY, baseFoodId: IOGURTE });
+    await h.ok(PEOPLE.marina, 'SetFoodAllergens', { familyId: FAMILY, foodId: a.foodId, allergens: ['milk', 'soy'] });
+    expect(h.food(a.foodId)).toMatchObject({ verified: false });
+  });
+});

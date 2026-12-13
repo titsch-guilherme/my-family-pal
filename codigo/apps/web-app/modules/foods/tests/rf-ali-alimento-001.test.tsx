@@ -38,3 +38,16 @@ describe('RF-ALI-ALIMENTO-001 Buscar alimento por nome', () => {
     expect(h.calls.searchFoods.mock.calls.every((c) => (c[1] as { text?: string }).text === undefined)).toBe(true);
   });
 });
+
+describe('RF-ALI-ALIMENTO-001 paginação da lista (QRY-SearchFoods, 25 por página)', () => {
+  it('família com 30 alimentos: "Carregar mais" traz o 26º em diante', async () => {
+    const state = createFakeFoodsState();
+    state.family = Array.from({ length: 30 }, (_, i) => extraFood({ foodId: `f-${i}`, name: `Alimento ${String(i + 1).padStart(2, '0')}` }));
+    await renderFoods('/foods', { state });
+    await screen.findByText('Da família (25)');
+    expect(screen.queryByText('Alimento 26')).toBeNull();
+    (await screen.findByRole('button', { name: 'Carregar mais' })).click();
+    expect(await screen.findByText('Alimento 26')).toBeTruthy();
+    await screen.findByText('Da família (30)');
+  });
+});

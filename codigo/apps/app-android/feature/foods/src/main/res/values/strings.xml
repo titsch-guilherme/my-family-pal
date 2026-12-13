@@ -285,6 +285,13 @@
     <string name="foods_unit_label">Unit</string>
     <string name="foods_measure_equals">%1$s = %2$s</string>
     <string name="foods_not_found">This food is no longer in the catalog.</string>
+    <string name="foods_load_more">Load more</string>
+    <string name="foods_error_adult_required">Only an adult in the family can change the catalog.</string>
+    <string name="foods_error_too_many_measures">This food already has 20 measures, the most allowed.</string>
+    <string name="foods_error_measure_exists">This food already has this measure.</string>
+    <string name="foods_error_base_food_inactive">This item left the base catalog and can no longer be added.</string>
+    <string name="foods_error_concurrent">Someone changed this food at the same time. Try again.</string>
+    <string name="foods_error_generic">Couldn\'t finish. Try again.</string>
     <string name="foods_carbs_short">C %1$s g</string>
     <string name="foods_protein_short">P %1$s g</string>
     <string name="foods_fat_short">F %1$s g</string>

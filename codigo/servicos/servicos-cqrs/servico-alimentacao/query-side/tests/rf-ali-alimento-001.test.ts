@@ -43,3 +43,27 @@ describe('RF-ALI-ALIMENTO-001 Buscar alimento por nome', () => {
     expect(body.items.map((i) => i.foodId)).toEqual(['F-ARROZ']);
   });
 });
+
+describe('QRY-SearchFoods paginação e cursor (code review do PR 67, B10)', () => {
+  const many = Array.from({ length: 30 }, (_, i) => familyFood({ foodId: `f-${i}`, name: `Alimento ${String(i + 1).padStart(2, '0')}` }));
+  const token = (o: object) => Buffer.from(JSON.stringify(o), 'utf8').toString('base64url');
+
+  it('30 alimentos: a segunda página traz do 26º em diante e termina', async () => {
+    const h = await makeHarness(many);
+    const page1 = await h.get(PEOPLE.marina, 'SearchFoods', {});
+    expect(page1.body.items).toHaveLength(25);
+    const page2 = await h.get(PEOPLE.marina, 'SearchFoods', { cursor: page1.body.nextCursor as string });
+    expect(page2.status).toBe(200);
+    expect((page2.body.items as Array<{ name: string }>)[0]!.name).toBe('Alimento 26');
+  });
+
+  it('cursor quebrado, negativo ou de outra busca responde 400', async () => {
+    const h = await makeHarness(many);
+    const page1 = await h.get(PEOPLE.marina, 'SearchFoods', {});
+    for (const cursor of [token({ offset: -5, search: '|' }), token({ offset: 'x', search: '|' }), 'nao-e-base64', page1.body.nextCursor as string]) {
+      const reply = await h.get(PEOPLE.marina, 'SearchFoods', cursor === page1.body.nextCursor ? { text: 'alimento', cursor } : { cursor });
+      expect(reply.status, cursor).toBe(400);
+      expect(reply.body.code).toBe('invalid-cursor');
+    }
+  });
+});

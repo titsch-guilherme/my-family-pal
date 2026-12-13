@@ -50,6 +50,8 @@ export interface FoodDetail {
   readonly per100: Macros;
   readonly nutrientsPer100?: Readonly<Record<string, number>>;
   readonly measures: readonly Measure[];
+  /** The food's default measure (QRY-GetFood); older answers without it fall back to the first measure. */
+  readonly defaultMeasureId?: string | null;
   readonly split: { readonly carbs: number; readonly protein: number; readonly fat: number };
   readonly allergens?: readonly string[];
   readonly notForDiets?: readonly string[];
@@ -120,7 +122,8 @@ export const scaleMacros = (per100: Macros, amount: number): Macros => ({
 /** RN-ALI-ALIMENTO-018: values of a label serving become values per 100. */
 export const servingToPer100 = (values: Macros, serving: number): Macros => scaleMacros(values, (100 * 100) / serving);
 
-export const defaultMeasureOf = (food: Pick<FoodDetail, 'measures'>): Measure | undefined => food.measures[0];
+export const defaultMeasureOf = (food: Pick<FoodDetail, 'measures' | 'defaultMeasureId'>): Measure | undefined =>
+  (food.defaultMeasureId ? food.measures.find((m) => m.measureId === food.defaultMeasureId) : undefined) ?? food.measures[0];
 
 /* ------------------------------------------------------------------------------------------ form rules */
 
@@ -164,6 +167,16 @@ export const parseDecimal = (text: string): number | undefined => {
   return /^\d+(\.\d+)?$/.test(t) ? Number(t) : Number.NaN;
 };
 
+/**
+ * RN-ALI-ALIMENTO-005 exactly as the service checks it: the values that go in the body (one decimal), converted to
+ * per 100 with the serving that goes in the body (two decimals), each rounded to one decimal, add up to at most 100.
+ * Same rule on both sides, so the form never accepts what the service refuses (code review of PR 67, B5).
+ */
+export function macrosPer100Over100(macros: readonly number[], amount: number): boolean {
+  const sum = macros.reduce((total, v) => total + round1((round1(v) * 100) / amount), 0);
+  return sum > 100 + 1e-9;
+}
+
 /** Validates the form (RF-ALI-ALIMENTO-005 C02/C03, -016) and builds the CMD-CreateFood body when valid. */
 export function validateFoodForm(form: FoodForm): { errors: FormErrors; input?: FoodInput } {
   const errors: FormErrors = {};
@@ -184,8 +197,8 @@ export function validateFoodForm(form: FoodForm): { errors: FormErrors; input?: 
     serving = parseDecimal(form.servingAmount);
     if (serving === undefined || Number.isNaN(serving) || serving <= 0) errors.servingAmount = 'positive';
   }
-  const amount = form.basis === 'perServing' ? (serving ?? 0) : 100;
-  if (!errors.carbsG && !errors.proteinG && !errors.fatG && amount > 0 && ((carbsG + proteinG + fatG) * 100) / amount > 100.05) {
+  const amount = form.basis === 'perServing' ? round2(serving ?? 0) : 100;
+  if (!errors.carbsG && !errors.proteinG && !errors.fatG && amount > 0 && macrosPer100Over100([carbsG, proteinG, fatG], amount)) {
     errors.fatG = 'macrosOver100';
   }
   const barcode = form.barcode.trim();

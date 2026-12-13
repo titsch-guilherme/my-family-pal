@@ -5,6 +5,9 @@ import { calorieSplit, round2, scaleMacros, servingToPer100, type FoodDetail, ty
 import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
 import { BASE_FOODS, FAMILY_FOODS } from './fake-foods-data.ts';
 
+/** Page size of QRY-SearchFoods in the service (`queries.ts`). */
+export const SEARCH_PAGE_SIZE = 25;
+
 export interface FakeFood {
   readonly foodId: string;
   readonly name: string;
@@ -80,6 +83,7 @@ function detail(f: FakeFood, source: 'base' | 'family'): FoodDetail {
     per100: f.per100,
     nutrientsPer100: f.nutrientsPer100,
     measures: measures(f),
+    defaultMeasureId: measures(f)[0]?.measureId ?? null,
     split: calorieSplit(f.per100),
     allergens: f.allergens,
     notForDiets: f.notForDiets,
@@ -119,7 +123,10 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
         ...state.family.filter(ok).sort(byName).map((f) => summary(f, 'family')),
         ...state.base.filter((b) => b.active !== false && !copied.has(b.foodId) && ok(b)).sort(byName).map((b) => summary(b, 'base')),
       ];
-      return { items, nextCursor: null };
+      // Pages of the same size as the service (QRY-SearchFoods); the cursor is the offset of the next page.
+      const offset = params.cursor ? Number(params.cursor) : 0;
+      const next = offset + SEARCH_PAGE_SIZE;
+      return { items: items.slice(offset, next), nextCursor: next < items.length ? String(next) : null };
     },
     async getFood(_familyId, foodId) {
       await wait(latencyMs);
