@@ -30,6 +30,14 @@ export const routes = {
   home: {
     root: () => '/home',
   },
+  /** Food diary of a member (module 02, mounted by `foods`): `?member=` picks whose diary, `?date=` the day. */
+  diary: {
+    root: (memberId?: string) => forMember('/diary', memberId),
+    /** Member's macro targets (RF-ALI-MACRO-*). */
+    targets: (memberId?: string) => forMember('/diary/targets', memberId),
+    /** Member's diet and allergies (RF-ALI-RESTRICAO-*). */
+    restrictions: (memberId?: string) => forMember('/diary/restrictions', memberId),
+  },
   foods: {
     root: () => '/foods',
     food: (foodId: string) => `/foods/${seg(foodId)}`,

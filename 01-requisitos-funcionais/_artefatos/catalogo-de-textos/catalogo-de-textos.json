@@ -3892,7 +3892,7 @@
     "nav.menuSection": {
       "en-US": "Menu",
       "pt-BR": "Cardápio",
-      "nota": "Seção de Alimentação (Cardápio · Receitas · Alimentos, APP-P-03).",
+      "nota": "Seção de Alimentação (Cardápio · Diário · Receitas · Alimentos, APP-P-03 e ALI-P-35).",
       "destinos": [
         "android:app",
         "ios:app",
@@ -4760,7 +4760,11 @@
     "nav.diary": {
       "en-US": "Diary",
       "pt-BR": "Diário",
+      "nota": "Seção de Alimentação (Cardápio · Diário · Receitas · Alimentos, ALI-P-35) e título do diário.",
       "destinos": [
+        "android:app",
+        "ios:app",
+        "web:shell",
         "android:foods",
         "ios:foods",
         "web:foods"

@@ -192,3 +192,232 @@ export function Fab(props: FabProps) {
     </button>
   );
 }
+
+/* ------------------------------------------------------------------------------------------ EnergySummary */
+
+const MACRO_MODIFIER: Record<MacroKind3, string> = { carbs: 'carboidrato', protein: 'proteina', fat: 'gordura' };
+const clampPercent = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
+
+export interface EnergyMacro {
+  readonly kind: MacroKind3;
+  /** "Carboidrato". */
+  readonly label: string;
+  /** "172 / 248 g" (EnergySummary) — formatted by the caller. */
+  readonly text: string;
+  /** Consumed share of the macro target, 0–100+ (clamped to 100 on the bar). */
+  readonly percent: number;
+  /** "Carboidrato: 172 de 248 g". */
+  readonly ariaLabel: string;
+}
+
+export interface EnergySummaryProps {
+  /** Region name ("Resumo do dia"). */
+  readonly label: string;
+  /** Consumed share of the calorie target, 0–1 (≥1 fills the ring). Ignored without a target. */
+  readonly progress: number;
+  /** Ring description ("Consumido 1.247 de 2.200 kcal"); absent without a target. */
+  readonly ringLabel?: string;
+  /** Center of the ring: "Restam" / "Acima" / "Consumido" (no target). */
+  readonly centerLabel: string;
+  /** "953" / "+150" / "610". */
+  readonly centerValue: string;
+  /** "kcal" / "kcal hoje". */
+  readonly centerUnit: string;
+  /** Left and right sides ("Consumido 1.247", "Meta 2.200"); absent without a target. */
+  readonly sides?: { readonly start: { readonly label: string; readonly value: string }; readonly end: { readonly label: string; readonly value: string } };
+  /** Consumed past the target: full ring, still no error color (RN-ALI-DIARIO-003). */
+  readonly over?: boolean;
+  /** One bar per macro of the target; empty without a target. */
+  readonly macros?: ReadonlyArray<EnergyMacro>;
+  /** Text under the ring when there is no target ("Defina uma meta para ver quanto falta."). */
+  readonly hint?: ReactNode;
+  /** "Ajustar meta" or "Definir meta" (link or button with `mfp-energy-summary__action`). */
+  readonly action?: ReactNode;
+  readonly className?: string;
+}
+
+/** Day summary of the diary: ring of the calories and one bar per macro (EnergySummary, 3-aprovado). */
+export function EnergySummary({ label, progress, ringLabel, centerLabel, centerValue, centerUnit, sides, over, macros = [], hint, action, className }: EnergySummaryProps) {
+  const value = sides ? (over ? 1 : Math.max(0, Math.min(1, progress))) : 0;
+  return (
+    <section className={cx('mfp-energy-summary', over && 'mfp-energy-summary--over', className)} aria-label={label}>
+      <div className="mfp-energy-summary__top">
+        {sides ? (
+          <p className="mfp-energy-summary__side">
+            {sides.start.label}
+            <strong>{sides.start.value}</strong>
+          </p>
+        ) : (
+          <span />
+        )}
+        <div className="mfp-energy-summary__ring" {...(ringLabel ? { role: 'img', 'aria-label': ringLabel } : {})} style={{ '--mfp-energy-value': value.toFixed(2) } as CSSProperties}>
+          <div className="mfp-energy-summary__center">
+            <p className="mfp-energy-summary__label">{centerLabel}</p>
+            <p className="mfp-energy-summary__value">{centerValue}</p>
+            <p className="mfp-energy-summary__goal">{centerUnit}</p>
+          </div>
+        </div>
+        {sides ? (
+          <p className="mfp-energy-summary__side">
+            {sides.end.label}
+            <strong>{sides.end.value}</strong>
+          </p>
+        ) : (
+          <span />
+        )}
+      </div>
+      {macros.length > 0 ? (
+        <dl className="mfp-energy-summary__macros">
+          {macros.map((m) => (
+            <div key={m.kind} className={`mfp-energy-summary__macro mfp-energy-summary__macro--${MACRO_MODIFIER[m.kind]}`}>
+              <dt>{m.label}</dt>
+              <dd>{m.text}</dd>
+              <div className="mfp-energy-summary__bar" role="progressbar" aria-valuenow={clampPercent(m.percent)} aria-valuemin={0} aria-valuemax={100} aria-label={m.ariaLabel}>
+                <span style={{ '--mfp-macro-value': `${clampPercent(m.percent)}%` } as CSSProperties} />
+              </div>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+      {hint ? <p style={{ margin: 0, textAlign: 'center', font: '400 14px/1.4 var(--mfp-font-sans)' }}>{hint}</p> : null}
+      {action}
+    </section>
+  );
+}
+
+/** Class of the EnergySummary action ("Ajustar meta" as a text button, "Definir meta" as a secondary one). */
+export const energySummaryActionClass = (variant: 'text' | 'secondary') => `mfp-button mfp-button--${variant} mfp-energy-summary__action`;
+
+/* ----------------------------------------------------------------------------------- EnergySummaryCompact */
+
+export interface EnergySummaryCompactProps {
+  readonly label: string;
+  readonly progress: number;
+  readonly ringLabel?: string;
+  /** "Restam <strong>953</strong> kcal" — the caller formats it. */
+  readonly main: ReactNode;
+  /** "1.247 de 2.200 kcal". */
+  readonly sub?: ReactNode;
+  readonly over?: boolean;
+  /** Bars only (no numbers), with a one-letter mark ("C", "P", "G"). */
+  readonly macros?: ReadonlyArray<EnergyMacro & { readonly short: string }>;
+  readonly className?: string;
+}
+
+/** One-line day summary at the top of "Adicionar alimento" (RF-ALI-DIARIO-014 C05). */
+export function EnergySummaryCompact({ label, progress, ringLabel, main, sub, over, macros = [], className }: EnergySummaryCompactProps) {
+  const value = over ? 1 : Math.max(0, Math.min(1, progress));
+  return (
+    <section className={cx('mfp-energy-summary-compact', over && 'mfp-energy-summary-compact--over', className)} aria-label={label}>
+      <div className="mfp-energy-summary-compact__ring" {...(ringLabel ? { role: 'img', 'aria-label': ringLabel } : {})} style={{ '--mfp-energy-value': value.toFixed(2) } as CSSProperties} />
+      <div className="mfp-energy-summary-compact__text">
+        <p className="mfp-energy-summary-compact__main">{main}</p>
+        {sub ? <p className="mfp-energy-summary-compact__sub">{sub}</p> : null}
+      </div>
+      <div className="mfp-energy-summary-compact__macros">
+        {macros.map((m) => (
+          <div key={m.kind} className={`mfp-energy-summary-compact__macro mfp-energy-summary-compact__macro--${MACRO_MODIFIER[m.kind]}`}>
+            <span aria-hidden="true">{m.short}</span>
+            <div className="mfp-energy-summary-compact__bar" role="progressbar" aria-valuenow={clampPercent(m.percent)} aria-valuemin={0} aria-valuemax={100} aria-label={m.ariaLabel}>
+              <span style={{ '--mfp-macro-value': `${clampPercent(m.percent)}%` } as CSSProperties} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------------------------------------ MealLog */
+
+export interface MealLogItem {
+  readonly id: string;
+  readonly name: string;
+  /** "2 fatias · 100 g" / "1 porção · do cardápio". */
+  readonly meta?: ReactNode;
+  /** "228 kcal". */
+  readonly kcal: string;
+  /** Opens the item actions (button) — the MealLog draws a button with the item content. */
+  readonly onOpen?: () => void;
+  /** Accessible name of the item button (defaults to the visible text). */
+  readonly label?: string;
+}
+
+export interface MealLogProps {
+  /** "Café da manhã" (h3). */
+  readonly name: string;
+  /** "Recomendado 440 a 660 kcal"; absent without a calorie target. */
+  readonly range?: ReactNode;
+  /** "462". */
+  readonly total: string;
+  /** "kcal". */
+  readonly unit: string;
+  /** Situation: "Dentro da faixa" (success colors), "Abaixo/Acima da faixa" (neutral). */
+  readonly status?: { readonly text: string; readonly within: boolean };
+  readonly items: ReadonlyArray<MealLogItem>;
+  /** Wraps the head in a link to the meal detail (router-agnostic). */
+  readonly headLink?: (content: ReactNode, className: string) => ReactNode;
+  /** Strip "No cardápio: Omelete · 1 porção · 410 kcal" with "Comi o planejado". */
+  readonly planned?: { readonly text: ReactNode; readonly action?: ReactNode };
+  /** Buttons of the bottom bar ("Adicionar", "Copiar de outro dia"); empty hides the bar. */
+  readonly actions?: ReactNode;
+  readonly className?: string;
+}
+
+const itemButtonStyle: CSSProperties = { width: '100%', font: 'inherit', textAlign: 'left', background: 'none', border: 0, cursor: 'pointer' };
+
+/** One meal of the diary: name, range, total, situation, items, planned strip and actions (MealLog, 3-aprovado). */
+export function MealLog({ name, range, total, unit, status, items, headLink, planned, actions, className }: MealLogProps) {
+  const head = (
+    <>
+      <h3 className="mfp-meal-log__name">{name}</h3>
+      {range ? <p className="mfp-meal-log__range">{range}</p> : null}
+      <span className="mfp-meal-log__total">
+        {total}
+        <small>{unit}</small>
+      </span>
+      {status ? <span className={cx('mfp-meal-log__status', status.within && 'mfp-meal-log__status--within')}>{status.text}</span> : null}
+    </>
+  );
+  return (
+    <article className={cx('mfp-meal-log', className)} aria-label={name}>
+      {headLink ? headLink(head, 'mfp-meal-log__head') : <div className="mfp-meal-log__head">{head}</div>}
+      {items.length > 0 ? <MealLogItems items={items} /> : null}
+      {planned ? (
+        <div className="mfp-meal-log__planned">
+          <span>{planned.text}</span>
+          {planned.action}
+        </div>
+      ) : null}
+      {actions ? <div className="mfp-meal-log__actions">{actions}</div> : null}
+    </article>
+  );
+}
+
+/** Item list of a MealLog (also used alone on the meal detail). */
+export function MealLogItems({ items, style }: { readonly items: ReadonlyArray<MealLogItem>; readonly style?: CSSProperties }) {
+  return (
+    <ul className="mfp-meal-log__items" style={style}>
+      {items.map((item) => {
+        const content = (
+          <>
+            <span className="mfp-meal-log__item-name">{item.name}</span>
+            {item.meta ? <span className="mfp-meal-log__item-meta">{item.meta}</span> : null}
+            <span className="mfp-meal-log__item-kcal">{item.kcal}</span>
+          </>
+        );
+        return (
+          <li key={item.id}>
+            {item.onOpen ? (
+              <button type="button" className="mfp-meal-log__item" style={itemButtonStyle} onClick={item.onOpen} aria-label={item.label}>
+                {content}
+              </button>
+            ) : (
+              <div className="mfp-meal-log__item">{content}</div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

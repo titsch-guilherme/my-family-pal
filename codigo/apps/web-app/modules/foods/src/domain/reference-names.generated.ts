@@ -321,3 +321,166 @@ export const MEASURE_KINDS = [
     "en-US": "Custom"
   }
 ] as const;
+
+export const UNIVERSAL_MEASURES = [
+  {
+    "id": "gram",
+    "unit": "g",
+    "baseAmount": 1,
+    "pt-BR": "Gramas",
+    "en-US": "Grams"
+  },
+  {
+    "id": "milliliter",
+    "unit": "mL",
+    "baseAmount": 1,
+    "pt-BR": "Mililitros",
+    "en-US": "Milliliters"
+  },
+  {
+    "id": "ounce",
+    "unit": "g",
+    "baseAmount": 28.3495,
+    "pt-BR": "Onça",
+    "en-US": "Ounce"
+  },
+  {
+    "id": "pound",
+    "unit": "g",
+    "baseAmount": 453.592,
+    "pt-BR": "Libra",
+    "en-US": "Pound"
+  },
+  {
+    "id": "teaspoon",
+    "unit": "mL",
+    "baseAmount": 5,
+    "pt-BR": "Colher de chá",
+    "en-US": "Teaspoon"
+  },
+  {
+    "id": "tablespoon",
+    "unit": "mL",
+    "baseAmount": 15,
+    "pt-BR": "Colher de sopa",
+    "en-US": "Tablespoon"
+  },
+  {
+    "id": "fluid-ounce",
+    "unit": "mL",
+    "baseAmount": 29.5735,
+    "pt-BR": "Onça fluida",
+    "en-US": "Fluid ounce"
+  },
+  {
+    "id": "cup",
+    "unit": "mL",
+    "baseAmount": 240,
+    "pt-BR": "Xícara",
+    "en-US": "Cup"
+  }
+] as const;
+
+export const RESTRICTIONS = [
+  {
+    "id": "allergy-milk",
+    "kind": "allergy",
+    "allergens": [
+      "milk"
+    ],
+    "pt-BR": "Alergia ao leite",
+    "en-US": "Milk allergy"
+  },
+  {
+    "id": "lactose-intolerance",
+    "kind": "intolerance",
+    "allergens": [
+      "milk"
+    ],
+    "pt-BR": "Intolerância à lactose",
+    "en-US": "Lactose intolerance"
+  },
+  {
+    "id": "allergy-egg",
+    "kind": "allergy",
+    "allergens": [
+      "egg"
+    ],
+    "pt-BR": "Alergia a ovo",
+    "en-US": "Egg allergy"
+  },
+  {
+    "id": "allergy-fish",
+    "kind": "allergy",
+    "allergens": [
+      "fish"
+    ],
+    "pt-BR": "Alergia a peixe",
+    "en-US": "Fish allergy"
+  },
+  {
+    "id": "allergy-shellfish",
+    "kind": "allergy",
+    "allergens": [
+      "crustacean-shellfish",
+      "mollusks"
+    ],
+    "pt-BR": "Alergia a frutos do mar",
+    "en-US": "Shellfish allergy"
+  },
+  {
+    "id": "allergy-tree-nuts",
+    "kind": "allergy",
+    "allergens": [
+      "tree-nuts"
+    ],
+    "pt-BR": "Alergia a castanhas e nozes",
+    "en-US": "Tree nut allergy"
+  },
+  {
+    "id": "allergy-peanut",
+    "kind": "allergy",
+    "allergens": [
+      "peanut"
+    ],
+    "pt-BR": "Alergia a amendoim",
+    "en-US": "Peanut allergy"
+  },
+  {
+    "id": "allergy-wheat",
+    "kind": "allergy",
+    "allergens": [
+      "wheat"
+    ],
+    "pt-BR": "Alergia a trigo",
+    "en-US": "Wheat allergy"
+  },
+  {
+    "id": "gluten-intolerance",
+    "kind": "intolerance",
+    "allergens": [
+      "wheat",
+      "gluten-cereals"
+    ],
+    "pt-BR": "Intolerância ao glúten ou doença celíaca",
+    "en-US": "Gluten intolerance or celiac disease"
+  },
+  {
+    "id": "allergy-soy",
+    "kind": "allergy",
+    "allergens": [
+      "soy"
+    ],
+    "pt-BR": "Alergia a soja",
+    "en-US": "Soy allergy"
+  },
+  {
+    "id": "allergy-sesame",
+    "kind": "allergy",
+    "allergens": [
+      "sesame"
+    ],
+    "pt-BR": "Alergia a gergelim",
+    "en-US": "Sesame allergy"
+  }
+] as const;

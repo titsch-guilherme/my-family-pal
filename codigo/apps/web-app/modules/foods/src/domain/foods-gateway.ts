@@ -1,3 +1,4 @@
+import type { DietaryRestrictions, FoodDiary, LogItem, Meal, MemberTargets, RecentAndFavorites, TargetsInput } from './diary.ts';
 import type { FoodDetail, FoodInput, FoodPage, FoodsContext, Macros, MeasureKind } from './food.ts';
 
 export interface NewMeasure {
@@ -24,6 +25,20 @@ export interface FoodsGateway {
   deleteFood(familyId: string, foodId: string): Promise<void>;
   addFoodMeasure(familyId: string, foodId: string, measure: NewMeasure): Promise<void>;
   setFoodAllergens(familyId: string, foodId: string, allergens: readonly string[], notForDiets: readonly string[]): Promise<void>;
+
+  // Diary, targets and restrictions of a member (RF-ALI-DIARIO-*, RF-ALI-MACRO-*, RF-ALI-RESTRICAO-*).
+  getFoodDiary(familyId: string, memberId: string, date: string, call?: Call): Promise<FoodDiary>;
+  listRecentAndFavoriteItems(familyId: string, memberId: string, call?: Call): Promise<RecentAndFavorites>;
+  logFood(familyId: string, input: { readonly memberId: string; readonly date: string; readonly meal: Meal; readonly items: readonly LogItem[] }): Promise<{ entryIds: string[]; warnings: string[] }>;
+  updateDiaryEntry(familyId: string, entryId: string, changes: { readonly meal?: Meal; readonly measureId?: string; readonly quantity?: number }): Promise<void>;
+  deleteDiaryEntry(familyId: string, entryId: string): Promise<void>;
+  copyDiaryMeal(familyId: string, input: { readonly memberId: string; readonly fromDate: string; readonly fromMeal: Meal; readonly toDate: string; readonly toMeal: Meal }): Promise<{ entryIds: string[] }>;
+  setFavoriteItem(familyId: string, memberId: string, itemKind: 'food' | 'recipe', itemId: string, favorite: boolean): Promise<void>;
+  getMemberMacroTargets(familyId: string, memberId: string, includeHistory: boolean, call?: Call): Promise<MemberTargets>;
+  setMemberMacroTargets(familyId: string, memberId: string, targets: TargetsInput): Promise<void>;
+  deleteMemberMacroTargets(familyId: string, memberId: string): Promise<void>;
+  getDietaryRestrictions(familyId: string, memberId: string, call?: Call): Promise<DietaryRestrictions>;
+  setDietaryRestrictions(familyId: string, memberId: string, diet: string | null, restrictions: readonly string[]): Promise<void>;
 }
 
 /** Error codes of the service the screens explain (problem+json `code`). */

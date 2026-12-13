@@ -2,6 +2,7 @@
 // role come from the identity service (QRY-GetMyContext), as the account module reads them.
 
 import { command, isHttpError, query, type HttpClient } from '@mfp/web-networking';
+import type { DietaryRestrictions, FoodDiary, MemberTargets, RecentAndFavorites } from '../../domain/diary.ts';
 import type { FoodDetail, FoodPage, FoodsContext } from '../../domain/food.ts';
 import { FoodsError, type Call, type FoodsGateway } from '../../domain/foods-gateway.ts';
 
@@ -12,6 +13,8 @@ interface MyContext {
 interface MemberItem {
   readonly memberId: string;
   readonly displayName: string;
+  readonly kind: 'adult' | 'dependent';
+  readonly status?: string;
   readonly userId?: string;
 }
 
@@ -34,13 +37,18 @@ export function createHttpFoodsGateway(http: HttpClient): FoodsGateway {
       if (!me.family) return null;
       const { familyId, memberId, kind, role } = me.family;
       let memberNames: Record<string, string> = {};
+      let members: FoodsContext['members'] = [];
       try {
         const page = await get<{ items: MemberItem[] }>('family', 'ListFamilyMembers', { familyId, limit: '100' }, call);
         memberNames = Object.fromEntries(page.items.flatMap((m) => [[m.memberId, m.displayName], ...(m.userId ? [[m.userId, m.displayName]] : [])]));
+        // A dependent opens only their own diary (DEC-087); an adult, every active member.
+        members = page.items
+          .filter((m) => (m.status ?? 'active') === 'active' && (kind !== 'dependent' || m.memberId === memberId))
+          .map((m) => ({ memberId: m.memberId, displayName: m.displayName, kind: m.kind }));
       } catch {
-        // Names only decorate "cadastrado por"; the catalog works without them.
+        // Names only decorate "cadastrado por" and the member chips; the screens work without them.
       }
-      const context: FoodsContext = { familyId, memberId, canEdit: kind !== 'dependent' && role !== null, memberNames };
+      const context: FoodsContext = { familyId, memberId, canEdit: kind !== 'dependent' && role !== null, memberNames, members };
       return context;
     },
     searchFoods: (familyId, params, call) =>
@@ -54,5 +62,25 @@ export function createHttpFoodsGateway(http: HttpClient): FoodsGateway {
     addFoodMeasure: async (familyId, foodId, measure) => void (await send('AddFoodMeasure', { familyId, foodId, measure })),
     setFoodAllergens: async (familyId, foodId, allergens, notForDiets) =>
       void (await send('SetFoodAllergens', { familyId, foodId, allergens: [...allergens], notForDiets: [...notForDiets] })),
+    getFoodDiary: (familyId, memberId, date, call) => get<FoodDiary>('nutrition', 'GetFoodDiary', { familyId, memberId, date }, call),
+    listRecentAndFavoriteItems: (familyId, memberId, call) => get<RecentAndFavorites>('nutrition', 'ListRecentAndFavoriteItems', { familyId, memberId }, call),
+    logFood: async (familyId, input) => {
+      const result = await send<{ entryIds?: string[]; warnings?: string[] }>('LogFood', { familyId, ...input, items: [...input.items] });
+      return { entryIds: result.entryIds ?? [], warnings: result.warnings ?? [] };
+    },
+    updateDiaryEntry: async (familyId, entryId, changes) => void (await send('UpdateDiaryEntry', { familyId, entryId, ...changes })),
+    deleteDiaryEntry: async (familyId, entryId) => void (await send('DeleteDiaryEntry', { familyId, entryId })),
+    copyDiaryMeal: async (familyId, input) => {
+      const result = await send<{ entryIds?: string[] }>('CopyDiaryMeal', { familyId, ...input });
+      return { entryIds: result.entryIds ?? [] };
+    },
+    setFavoriteItem: async (familyId, memberId, itemKind, itemId, favorite) => void (await send('SetFavoriteItem', { familyId, memberId, itemKind, itemId, favorite })),
+    getMemberMacroTargets: (familyId, memberId, includeHistory, call) =>
+      get<MemberTargets>('nutrition', 'GetMemberMacroTargets', { familyId, memberId, ...(includeHistory ? { includeHistory: 'true' } : {}) }, call),
+    setMemberMacroTargets: async (familyId, memberId, targets) => void (await send('SetMemberMacroTargets', { familyId, memberId, targets })),
+    deleteMemberMacroTargets: async (familyId, memberId) => void (await send('DeleteMemberMacroTargets', { familyId, memberId })),
+    getDietaryRestrictions: (familyId, memberId, call) => get<DietaryRestrictions>('nutrition', 'GetDietaryRestrictions', { familyId, memberId }, call),
+    setDietaryRestrictions: async (familyId, memberId, diet, restrictions) =>
+      void (await send('SetDietaryRestrictions', { familyId, memberId, diet, restrictions: [...restrictions] })),
   };
 }

@@ -149,12 +149,20 @@ export {
   type ScreenRefreshOptions,
 } from './data.tsx';
 export {
+  EnergySummary,
+  EnergySummaryCompact,
   Fab,
   FoodBadge,
   FoodItem,
   MacroSplit,
+  MealLog,
+  MealLogItems,
   NutritionFacts,
+  energySummaryActionClass,
   foodItemLinkStyle,
+  type EnergyMacro,
+  type EnergySummaryCompactProps,
+  type EnergySummaryProps,
   type FabProps,
   type FoodBadgeKind,
   type FoodItemMacro,
@@ -162,5 +170,7 @@ export {
   type MacroKind3,
   type MacroSplitProps,
   type MacroSplitRow,
+  type MealLogItem,
+  type MealLogProps,
   type NutritionFactsRow,
 } from './nutrition.tsx';

@@ -68,6 +68,14 @@ export interface FoodsContext {
   readonly canEdit: boolean;
   /** Display names of the family's members, for "cadastrado por Marina". */
   readonly memberNames: Readonly<Record<string, string>>;
+  /** Active members whose diary the user may open (all for an adult, only self for a dependent; DEC-087). */
+  readonly members?: ReadonlyArray<FamilyMember>;
+}
+
+export interface FamilyMember {
+  readonly memberId: string;
+  readonly displayName: string;
+  readonly kind: 'adult' | 'dependent';
 }
 
 export interface FoodInput {

@@ -38,4 +38,6 @@
     <string name="navigation_restore_confirm">Restore</string>
     <string name="navigation_saved">Navigation order saved</string>
     <string name="navigation_drag_handle">Drag %1$s</string>
+
+    <string name="nav_diary">Diary</string>
 </resources>

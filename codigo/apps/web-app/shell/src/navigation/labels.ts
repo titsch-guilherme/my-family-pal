@@ -21,6 +21,8 @@ export function sectionLabel(id: string): string {
   switch (id) {
     case 'menu':
       return t.nav.menuSection;
+    case 'diary':
+      return t.nav.diary;
     case 'recipes':
       return t.nav.recipes;
     case 'foods':

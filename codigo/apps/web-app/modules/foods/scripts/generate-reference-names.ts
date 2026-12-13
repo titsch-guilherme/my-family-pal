@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const ART = new URL('../../../../../../01-requisitos-funcionais/_artefatos/', import.meta.url);
 const read = (dir: string) => JSON.parse(readFileSync(new URL(`${dir}/${dir}.json`, ART), 'utf8'));
-type Named = { id: string; name: Record<string, string>; status?: string; unit?: string; parent?: string | null };
+type Named = { id: string; name: Record<string, string>; status?: string; unit?: string; parent?: string | null; kind?: string; baseAmount?: number; allergens?: string[] };
 const active = (items: Named[]) => items.filter((i) => (i.status ?? 'active') === 'active');
 const names = (items: Named[]) => active(items).map((i) => ({ id: i.id, 'pt-BR': i.name['pt-BR'], 'en-US': i.name['en-US'] }));
 
@@ -25,6 +25,22 @@ export function render(): string {
     diets: names(restrictions.diets),
     nutrients,
     measureKinds: names(read('catalogo-de-medidas-de-porcao').foodSpecificKinds),
+    // Universal measures (grams, milliliters, cups…): the diary records `measureName` as their id.
+    universalMeasures: active(read('catalogo-de-medidas-de-porcao').measures).map((m: Named) => ({
+      id: m.id,
+      unit: m.kind === 'volume' ? 'mL' : 'g',
+      baseAmount: m.baseAmount ?? 1,
+      'pt-BR': m.name['pt-BR'],
+      'en-US': m.name['en-US'],
+    })),
+    // Member restrictions (RF-ALI-RESTRICAO-002) and the allergens each one excludes.
+    restrictions: active(restrictions.restrictions).map((r: Named) => ({
+      id: r.id,
+      kind: r.kind,
+      allergens: r.allergens ?? [],
+      'pt-BR': r.name['pt-BR'],
+      'en-US': r.name['en-US'],
+    })),
   };
   const body = Object.entries(data)
     .map(([key, value]) => `export const ${key.replace(/([A-Z])/g, "_$1").toUpperCase()} = ${JSON.stringify(value, null, 2)} as const;`)

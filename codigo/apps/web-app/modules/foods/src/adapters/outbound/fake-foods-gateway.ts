@@ -3,6 +3,8 @@
 
 import { calorieSplit, round2, scaleMacros, servingToPer100, type FoodDetail, type FoodState, type FoodSummary, type FoodsContext, type Macros, type Measure } from '../../domain/food.ts';
 import { FoodsError, type FoodsGateway } from '../../domain/foods-gateway.ts';
+import { createFakeDiaryState, fakeDiaryMethods, type FakeDiaryState } from './fake-diary.ts';
+import { DIARY_FOODS } from './fake-diary-foods.ts';
 import { BASE_FOODS, FAMILY_FOODS } from './fake-foods-data.ts';
 
 /** Page size of QRY-SearchFoods in the service (`queries.ts`). */
@@ -33,19 +35,35 @@ export interface FakeFoodsState {
   context: FoodsContext | null;
   base: FakeFood[];
   family: FakeFood[];
+  /** Base foods of the diary's example data, found only by text (fake-diary-foods.ts). */
+  extra: FakeFood[];
+  diary: FakeDiaryState;
   nextId: number;
 }
 
 export const FAKE_FAMILY = 'familia-guilherme';
 export const FAKE_MEMBER_NAMES = { guilherme: 'Guilherme', marina: 'Marina', lia: 'Lia' } as const;
+export const FAKE_MEMBERS = [
+  { memberId: 'guilherme', displayName: 'Guilherme', kind: 'adult' },
+  { memberId: 'marina', displayName: 'Marina', kind: 'adult' },
+  { memberId: 'lia', displayName: 'Lia', kind: 'dependent' },
+] as const;
 
 export type FakePersona = 'adult' | 'dependent' | 'emptyFamily';
 
 export function createFakeFoodsState(persona: FakePersona = 'adult'): FakeFoodsState {
   return {
-    context: { familyId: FAKE_FAMILY, memberId: persona === 'dependent' ? 'lia' : 'guilherme', canEdit: persona !== 'dependent', memberNames: { ...FAKE_MEMBER_NAMES } },
+    context: {
+      familyId: FAKE_FAMILY,
+      memberId: persona === 'dependent' ? 'lia' : 'guilherme',
+      canEdit: persona !== 'dependent',
+      memberNames: { ...FAKE_MEMBER_NAMES },
+      members: persona === 'dependent' ? FAKE_MEMBERS.filter((m) => m.memberId === 'lia') : [...FAKE_MEMBERS],
+    },
     base: structuredClone(BASE_FOODS),
     family: persona === 'emptyFamily' ? [] : structuredClone(FAMILY_FOODS),
+    extra: structuredClone(DIARY_FOODS),
+    diary: createFakeDiaryState(),
     nextId: 1,
   };
 }
@@ -119,9 +137,10 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
       const copied = new Set(state.family.map((f) => f.fromBaseFoodId).filter(Boolean));
       // Same order as the service: family first, then base, each by name without accents.
       const byName = (a: FakeFood, b: FakeFood) => normalize(a.name).localeCompare(normalize(b.name));
+      const base = needle ? [...state.base, ...state.extra] : state.base;
       const items = [
         ...state.family.filter(ok).sort(byName).map((f) => summary(f, 'family')),
-        ...state.base.filter((b) => b.active !== false && !copied.has(b.foodId) && ok(b)).sort(byName).map((b) => summary(b, 'base')),
+        ...base.filter((b) => b.active !== false && !copied.has(b.foodId) && ok(b)).sort(byName).map((b) => summary(b, 'base')),
       ];
       // Pages of the same size as the service (QRY-SearchFoods); the cursor is the offset of the next page.
       const offset = params.cursor ? Number(params.cursor) : 0;
@@ -132,7 +151,7 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
       await wait(latencyMs);
       const f = state.family.find((x) => x.foodId === foodId);
       if (f) return detail(f, 'family');
-      const b = state.base.find((x) => x.foodId === foodId);
+      const b = [...state.base, ...state.extra].find((x) => x.foodId === foodId);
       if (!b) throw new FoodsError('food-not-found');
       return detail(b, 'base');
     },
@@ -164,7 +183,7 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
     },
     async addFoodToFamilyCatalog(_familyId, baseFoodId, defaultMeasure) {
       await wait(latencyMs);
-      const b = state.base.find((x) => x.foodId === baseFoodId);
+      const b = [...state.base, ...state.extra].find((x) => x.foodId === baseFoodId);
       if (!b) throw new FoodsError('base-food-not-found');
       if (state.family.some((f) => f.fromBaseFoodId === baseFoodId)) throw new FoodsError('already-in-family');
       const copy = structuredClone(b);
@@ -199,5 +218,10 @@ export function createFakeFoodsGateway(state: FakeFoodsState = createFakeFoodsSt
       await wait(latencyMs);
       edit(foodId, (f) => ({ ...f, allergens: [...allergens], notForDiets: [...notForDiets] }));
     },
+    ...fakeDiaryMethods(state.diary, {
+      self: () => (state.context ? { memberId: state.context.memberId, dependent: !state.context.canEdit } : null),
+      foods: () => [...state.family, ...state.base, ...state.extra],
+      wait: async () => void (await wait(latencyMs)),
+    }),
   };
 }
