@@ -1,0 +1,95 @@
+// `mfp-<env>-svc-saude`: functions and routes of the health service (ADR-0033, 03-saude-e-exercicios) and its event
+// flow (03-cqrs-e-eventos): write table Stream -> EventBridge Pipe (outbox items only, enriched into the CloudEvent) ->
+// environment bus -> rules `mfp.health.*` (its own events) and `mfp.family.*` (the identity service's, which keep the
+// member directory every access check reads) -> SQS (+ DLQ) -> projector -> read table. Same layout as
+// `mfp-<env>-svc-identidade-familia`.
+import { SecretValue, Stack, type StackProps } from 'aws-cdk-lib';
+import type * as apigw from 'aws-cdk-lib/aws-apigatewayv2';
+import type { HttpJwtAuthorizer } from 'aws-cdk-lib/aws-apigatewayv2-authorizers';
+import type * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
+import type * as events from 'aws-cdk-lib/aws-events';
+import type * as kms from 'aws-cdk-lib/aws-kms';
+import type { Construct } from 'constructs';
+import type { EnvConfig } from '../../envs/_schema.ts';
+import { pseudonymSecretName } from '../data-stack.ts';
+import { serviceDist } from '../paths.ts';
+import { eventSource, outboxRelay, projectorQueue, serviceFunctions, serviceRoutes, subscribe } from './cqrs-service.ts';
+import { SERVICE as FAMILY_SERVICE } from './identidade-familia-data-stack.ts';
+import { SLUG as FAMILY_SLUG } from './identidade-familia-stack.ts';
+import { SERVICE } from './saude-data-stack.ts';
+
+export interface SaudeStackProps extends StackProps {
+  readonly key: kms.IKey;
+  readonly writeTable: dynamodb.ITableV2;
+  readonly readTable: dynamodb.ITableV2;
+  readonly bus: events.IEventBus;
+  readonly api: apigw.HttpApi;
+  readonly authorizer: HttpJwtAuthorizer;
+  readonly version: string;
+}
+
+/** Route slug and event type prefix of the service (`/api/health/...`, `mfp.health.*`). */
+export const SLUG = 'health';
+const SOURCE = eventSource(SERVICE);
+
+export class SaudeStack extends Stack {
+  constructor(scope: Construct, id: string, config: EnvConfig, props: SaudeStackProps) {
+    super(scope, id, props);
+    const prefix = `mfp-${config.name}-${SERVICE}`;
+    const fn = serviceFunctions(this, prefix, config, {
+      SERVICE_ENV: config.name,
+      SERVICE_VERSION: props.version,
+      STORE: 'dynamodb',
+      NODE_OPTIONS: '--enable-source-maps',
+    });
+    // HMAC key of actor_hash/family_hash (secret created by `mfp-<env>-data`, resolved by CloudFormation at deploy).
+    const pseudonym = { PSEUDONYM_SECRET: SecretValue.secretsManager(pseudonymSecretName(config.name)).unsafeUnwrap() };
+
+    // Command side: writes the aggregates and the outbox in one transaction; reads the member directory the projector
+    // keeps in the read table (consistent read) for every access check.
+    const command = fn('Command', serviceDist(SERVICE, 'command-side'), 'index.handler', {
+      TABLE_NAME: props.writeTable.tableName,
+      READ_TABLE_NAME: props.readTable.tableName,
+      ...pseudonym,
+    });
+    props.writeTable.grantReadWriteData(command);
+    props.readTable.grantReadData(command);
+
+    // Query side: reads its projections, and the write table for the state it serves straight from there (the active
+    // workout session).
+    const query = fn('Query', serviceDist(SERVICE, 'query-side', 'query-api'), 'index.handler', {
+      TABLE_NAME: props.readTable.tableName,
+      WRITE_TABLE_NAME: props.writeTable.tableName,
+      ...pseudonym,
+    });
+    props.readTable.grantReadData(query);
+    props.writeTable.grantReadData(query);
+
+    // Projector: SQS -> read table (reads the state the thin events point to from the write table).
+    const projector = fn(
+      'Projector',
+      serviceDist(SERVICE, 'query-side', 'projector'),
+      'index.handler',
+      { TABLE_NAME: props.readTable.tableName, WRITE_TABLE_NAME: props.writeTable.tableName },
+      30,
+    );
+    props.readTable.grantReadWriteData(projector);
+    props.writeTable.grantReadData(projector);
+
+    // One queue, two subscriptions (as in ambiente-local/config/services.json).
+    const queue = projectorQueue(this, prefix, projector);
+    subscribe(this, 'HealthEvents', { ruleName: `${prefix}-projector`, bus: props.bus, source: SOURCE, slug: SLUG, queue });
+    subscribe(this, 'FamilyEvents', {
+      ruleName: `${prefix}-projector-family`,
+      bus: props.bus,
+      source: eventSource(FAMILY_SERVICE),
+      slug: FAMILY_SLUG,
+      queue,
+    });
+
+    outboxRelay(this, prefix, config, { writeTable: props.writeTable, key: props.key, bus: props.bus, source: SOURCE });
+
+    // Routes (ADR-0018 paths); every health query needs a session.
+    serviceRoutes({ api: props.api, authorizer: props.authorizer, slug: SLUG, command, query });
+  }
+}

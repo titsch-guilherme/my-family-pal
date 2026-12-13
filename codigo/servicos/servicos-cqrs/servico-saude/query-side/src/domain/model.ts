@@ -8,7 +8,7 @@ import type { Equipment, LogType, MuscleGroup } from './catalogs.ts';
 export interface DirectoryMember {
   readonly memberId: string;
   readonly kind: 'adult' | 'dependent';
-  /** `null` for dependents. Every admin is guardian of every dependent (RN-IDF-MEMBRO-004, PQ-025). */
+  /** `null` for dependents. Every active adult is guardian of every dependent (RN-IDF-MEMBRO-004, DIV-015). */
   readonly role: 'admin' | 'member' | null;
   /** Google account linked to the member (adults; dependents with a linked account). */
   readonly userId: string | null;
@@ -22,7 +22,7 @@ export interface FamilyDirectory {
   readonly members: ReadonlyArray<DirectoryMember>;
 }
 
-export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT';
+export type DocKind = 'EXERCISE' | 'WORKOUT' | 'PLAN' | 'SESSION' | 'GOAL' | 'ENTRY' | 'ASSESSMENT' | 'PROFILE';
 
 interface DocBase<K extends DocKind> {
   readonly kind: K;
@@ -222,7 +222,25 @@ export interface BodyAssessment extends DocBase<'ASSESSMENT'> {
   readonly createdAt: string;
 }
 
-export type AnyDoc = CustomExercise | Workout | Plan | Session | Goal | ProgressEntry | BodyAssessment;
+export type HealthSex = 'male' | 'female';
+
+/**
+ * Health profile of an adult member (RN-SAU-PROGRESSO-011, DEC-082): optional data used only in calculations (estimated
+ * body fat, suggested nutrition goal). The document id is the member id; dependents have none. `null`: not informed.
+ */
+export interface HealthProfile extends DocBase<'PROFILE'> {
+  readonly memberId: string;
+  readonly sex: HealthSex | null;
+  readonly birthDate: string | null;
+  readonly heightCm: number | null;
+  /** Id of `activityLevels` in the nutrition goals catalog (`_artefatos/catalogo-de-objetivos-nutricionais`). */
+  readonly activityLevel: string | null;
+  readonly restingEnergyKcal: number | null;
+  readonly updatedBy: string;
+  readonly updatedAt: string;
+}
+
+export type AnyDoc = CustomExercise | Workout | Plan | Session | Goal | ProgressEntry | BodyAssessment | HealthProfile;
 export interface DocMap {
   readonly EXERCISE: CustomExercise;
   readonly WORKOUT: Workout;
@@ -231,6 +249,7 @@ export interface DocMap {
   readonly GOAL: Goal;
   readonly ENTRY: ProgressEntry;
   readonly ASSESSMENT: BodyAssessment;
+  readonly PROFILE: HealthProfile;
 }
 
 export interface DocKey {

@@ -3,6 +3,7 @@ import GetActiveWorkoutSession from '@mfp/contracts/health/queries/GetActiveWork
 import GetExercise from '@mfp/contracts/health/queries/GetExercise.v1.json' with { type: 'json' };
 import GetExerciseHistory from '@mfp/contracts/health/queries/GetExerciseHistory.v1.json' with { type: 'json' };
 import GetGoal from '@mfp/contracts/health/queries/GetGoal.v1.json' with { type: 'json' };
+import GetHealthProfile from '@mfp/contracts/health/queries/GetHealthProfile.v1.json' with { type: 'json' };
 import GetProgressHistory from '@mfp/contracts/health/queries/GetProgressHistory.v1.json' with { type: 'json' };
 import GetWorkout from '@mfp/contracts/health/queries/GetWorkout.v1.json' with { type: 'json' };
 import GetWorkoutPlan from '@mfp/contracts/health/queries/GetWorkoutPlan.v1.json' with { type: 'json' };
@@ -15,6 +16,7 @@ import SearchExercises from '@mfp/contracts/health/queries/SearchExercises.v1.js
 import { registerQuery, type JsonSchema, type ServiceApp } from '@mfp/service-kit';
 import type { Caller, QueryHandlers } from '../../../application/queries.ts';
 import type { Locale } from '../../../domain/catalogs.ts';
+import { timeZoneOf } from '../../../domain/local-date.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 
 /** Query-string schema of a published query contract (`properties.params`, ADR-0018). */
@@ -43,6 +45,7 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
     ['GetGoal', GetGoal, handlers.getGoal],
     ['GetProgressHistory', GetProgressHistory, handlers.getProgressHistory],
     ['ListBodyAssessments', ListBodyAssessments, handlers.listBodyAssessments],
+    ['GetHealthProfile', GetHealthProfile, handlers.getHealthProfile],
   ];
   for (const [name, contract, handle] of routes) {
     registerQuery<never, unknown>(app, {
@@ -50,7 +53,9 @@ export const registerQueryRoutes = (app: ServiceApp, handlers: QueryHandlers): v
       major: API_MAJOR,
       name,
       querySchema: paramsSchema(contract),
-      handler: ({ actor, query, request }) => handle({ actor, locale: localeOf(request.headers['accept-language']) }, query),
+      // Client's IANA time zone (DEC-081): default America/Sao_Paulo, 400 `invalid-time-zone` when unknown.
+      handler: ({ actor, query, request }) =>
+        handle({ actor, locale: localeOf(request.headers['accept-language']), timeZone: timeZoneOf(request.headers['x-time-zone']) }, query),
     });
   }
 };

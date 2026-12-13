@@ -37,7 +37,9 @@ describe('RF-SAU-OBJETIVO-001 Lista de objetivos', () => {
     const h = await makeHarness();
     await weightGoal(h);
     expect((await h.ok<{ items: unknown[] }>(PEOPLE.marina, 'ListGoals', { memberId: 'guilherme' })).items).toHaveLength(1);
-    expect(await h.refused(PEOPLE.marina, 'ListGoals', { memberId: THEO })).toBe('guardian-required');
+    // Every active adult is guardian (DIV-015): Marina also reads the dependent's goals.
+    expect((await h.ok<{ items: unknown[] }>(PEOPLE.marina, 'ListGoals', { memberId: THEO })).items).toEqual([]);
+    expect(await h.refused(PEOPLE.outsider, 'ListGoals', { memberId: THEO })).toBe('not-a-family-member');
   });
 
   it('[RF-SAU-OBJETIVO-001] C01 Lista: instantes de criação e da última mudança de estado (DEC-050)', async () => {
@@ -291,6 +293,8 @@ describe('RF-SAU-PROGRESSO-007 Lista das avaliações corporais (QRY-ListBodyAss
     expect((await listAssessments(h, 'guilherme', PEOPLE.marina)).items).toHaveLength(2);
     expect((await listAssessments(h, 'lia', PEOPLE.lia)).items.map((a) => a.assessmentId)).toEqual(['L1']);
     expect(await h.refused(PEOPLE.lia, 'ListBodyAssessments', { memberId: 'guilherme' })).toBe('dependent-own-data-only');
-    expect(await h.refused(PEOPLE.marina, 'ListBodyAssessments', { memberId: THEO })).toBe('guardian-required');
+    // Every active adult is guardian (DIV-015).
+    expect((await listAssessments(h, THEO, PEOPLE.marina)).items).toEqual([]);
+    expect(await h.refused(PEOPLE.outsider, 'ListBodyAssessments', { memberId: THEO })).toBe('not-a-family-member');
   });
 });

@@ -12,6 +12,8 @@ import type {
   ProgressEntry,
 } from './model.ts';
 import { statusChangedAtOf } from './model.ts';
+import { ageOn } from './local-date.ts';
+import { missingForEstimate, writeProfile } from './profile.ts';
 import type { Work } from './work.ts';
 
 const invalid = (code: string, message: string, pointer?: string): DomainError =>
@@ -247,8 +249,9 @@ export const updateGoal = (work: Work, directory: FamilyDirectory, actor: Direct
 };
 
 /**
- * CMD-DeleteGoal (RF-SAU-OBJETIVO-006, RN-SAU-OBJETIVO-007): deletes the goal and its entries (the ones that count for
- * no other goal; entries recorded before the goal are the measure's history and stay). Not by a dependent.
+ * CMD-DeleteGoal (RF-SAU-OBJETIVO-006, RN-SAU-OBJETIVO-007): deletes the goal and its own entries (the ones that count
+ * for no other goal; entries recorded before the goal are the measure's history and stay). Entries of a body assessment
+ * belong to the assessment and stay too, only unlinked from the goal (B7, DEC-082). Not by a dependent.
  * The confirmation level (simple with only the initial entry, reinforced otherwise) is answered for the clients.
  */
 export const deleteGoal = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, goalId: string) => {
@@ -257,7 +260,7 @@ export const deleteGoal = (work: Work, directory: FamilyDirectory, actor: Direct
   for (const entry of work.all('ENTRY', goal.memberId)) {
     if (!entry.goalIds.includes(goalId)) continue;
     const others = entry.goalIds.filter((id) => id !== goalId);
-    if (others.length === 0) {
+    if (others.length === 0 && entry.assessmentId === null) {
       work.remove('ENTRY', entry.id);
       deleted += 1;
     } else {
@@ -402,14 +405,19 @@ export interface AssessmentInput {
   readonly protocolId: string | null;
   readonly date: string;
   readonly measures: ReadonlyArray<{ readonly measureId: string; readonly value: number }>;
-  readonly estimateInputs?: { readonly sex: 'male' | 'female'; readonly ageYears: number };
+  /** Sex and birth date checked or informed before the estimate; saved in the member's health profile (DEC-082). */
+  readonly estimateInputs?: { readonly sex: 'male' | 'female'; readonly birthDate: string };
   readonly note?: string;
 }
 
+const isSkinfoldProtocol = (protocolId: string | null): boolean => protocolId?.startsWith('jackson-pollock') ?? false;
+
 /**
  * CMD-RecordBodyAssessment (RF-SAU-PROGRESSO-007, -008): each measure becomes its own entry linked to the assessment
- * (and counts for the measure's goals). In a protocol every measure is required. With 3 or 7 skinfolds of an adult
- * and sex and age, the estimated body fat is recorded too. The client's `assessmentId` makes repeats harmless.
+ * (and counts for the measure's goals). In a protocol every measure is required. With 3 or 7 skinfolds of an adult,
+ * the estimated body fat is recorded too, with the sex and birth date of `estimateInputs` (saved in the health profile
+ * in the same transaction) or of the profile; when the profile lacks them, the skinfolds are saved without the estimate
+ * and the answer names what is missing. The client's `assessmentId` makes repeats harmless.
  */
 export const recordAssessment = (work: Work, directory: FamilyDirectory, actor: DirectoryMember, input: AssessmentInput) => {
   const target = assertAccess(directory, actor, input.memberId);
@@ -419,6 +427,7 @@ export const recordAssessment = (work: Work, directory: FamilyDirectory, actor: 
     // Repeat (offline resend): the same answer as the first time, from what was saved.
     const saved = existing.entryIds.map((id) => work.get('ENTRY', id)).filter((e): e is ProgressEntry => e !== undefined);
     const estimated = saved.find((e) => e.source === 'estimated_from_skinfolds');
+    const lacked = !existing.hasEstimate && target.kind === 'adult' && isSkinfoldProtocol(existing.protocolId);
     return {
       assessmentId: existing.id,
       entryIds: existing.entryIds,
@@ -426,6 +435,7 @@ export const recordAssessment = (work: Work, directory: FamilyDirectory, actor: 
       estimatedBodyFatEntryId: estimated?.id ?? null,
       estimatedBodyFatPercent: estimated?.value ?? null,
       reachedGoalIds: reachedGoals(work, [...new Set(saved.flatMap((e) => e.goalIds))], input.memberId),
+      missingProfile: lacked ? missingForEstimate(work.get('PROFILE', input.memberId)) : [],
     };
   }
   notFutureDate(work, input.date, '/date');
@@ -462,13 +472,27 @@ export const recordAssessment = (work: Work, directory: FamilyDirectory, actor: 
       goalIds: activeGoalsOf(work, input.memberId, catalog.id).map((g) => g.id),
     });
   });
-  // Estimate: 3 or 7 skinfolds of an adult with sex and age; dependents never (RN-SAU-PROGRESSO-010).
+  // Estimate: 3 or 7 skinfolds of an adult (18+ on the assessment date) with sex and birth date; dependents never, and
+  // they have no health profile (RN-SAU-PROGRESSO-010, -011).
   let estimate: ProgressEntry | undefined;
-  const skinfolds = proto && proto.id.startsWith('jackson-pollock');
-  if (skinfolds && target.kind === 'adult' && input.estimateInputs) {
-    const sex = proto.sex === 'any' ? input.estimateInputs.sex : proto.sex;
+  let missingProfile: Array<'sex' | 'birthDate'> = [];
+  const adult = target.kind === 'adult';
+  const informed = adult && input.estimateInputs ? input.estimateInputs : undefined;
+  const skinfolds = proto && isSkinfoldProtocol(proto.id) && adult ? proto : undefined;
+  let basis: { sex: 'male' | 'female'; birthDate: string } | undefined = informed;
+  if (skinfolds && !basis) {
+    const profile = work.get('PROFILE', input.memberId);
+    missingProfile = missingForEstimate(profile);
+    if (profile?.sex && profile.birthDate) basis = { sex: profile.sex, birthDate: profile.birthDate };
+  }
+  if (skinfolds && basis && ageOn(basis.birthDate, input.date) < 18) {
+    throw invalid('estimate-adult-only', 'The body fat estimate is only for adults (18 or older on the assessment date).', informed ? '/estimateInputs/birthDate' : undefined);
+  }
+  if (informed) writeProfile(work, actor, input.memberId, { sex: informed.sex, birthDate: informed.birthDate });
+  if (skinfolds && basis) {
+    const sex = skinfolds.sex === 'any' ? basis.sex : skinfolds.sex;
     const sum = input.measures.reduce((s, m) => s + m.value, 0);
-    const value = estimateBodyFat(proto.id, sex, input.estimateInputs.ageYears, sum);
+    const value = estimateBodyFat(skinfolds.id, sex, ageOn(basis.birthDate, input.date), sum);
     if (value > 0 && value < 100) {
       estimate = addEntry(work, actor, {
         memberId: input.memberId,
@@ -513,6 +537,7 @@ export const recordAssessment = (work: Work, directory: FamilyDirectory, actor: 
     estimatedBodyFatEntryId: estimate?.id ?? null,
     estimatedBodyFatPercent: estimate?.value ?? null,
     reachedGoalIds: reachedGoals(work, goalIds, input.memberId),
+    missingProfile,
   };
 };
 

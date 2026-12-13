@@ -14,7 +14,7 @@ const existing: Workout = {
 
 const commitOf = (): Commit => {
   let seq = 0;
-  const work = new Work({ now: NOW, newId: () => `ID${++seq}` }, 'F1', [existing]);
+  const work = new Work({ now: NOW, timeZone: 'America/Sao_Paulo', newId: () => `ID${++seq}` }, 'F1', [existing]);
   work.put({ ...existing, name: 'B' });
   work.put({ ...existing, id: 'W2', version: 0 });
   work.remove('WORKOUT', 'W1');

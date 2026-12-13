@@ -19,6 +19,7 @@ import SetWorkoutPlan from '@mfp/contracts/health/commands/SetWorkoutPlan.v1.jso
 import StartWorkoutSession from '@mfp/contracts/health/commands/StartWorkoutSession.v1.json' with { type: 'json' };
 import UpdateCustomExercise from '@mfp/contracts/health/commands/UpdateCustomExercise.v1.json' with { type: 'json' };
 import UpdateGoal from '@mfp/contracts/health/commands/UpdateGoal.v1.json' with { type: 'json' };
+import UpdateHealthProfile from '@mfp/contracts/health/commands/UpdateHealthProfile.v1.json' with { type: 'json' };
 import UpdateProgressEntry from '@mfp/contracts/health/commands/UpdateProgressEntry.v1.json' with { type: 'json' };
 import UpdateWorkout from '@mfp/contracts/health/commands/UpdateWorkout.v1.json' with { type: 'json' };
 import UpdateWorkoutSession from '@mfp/contracts/health/commands/UpdateWorkoutSession.v1.json' with { type: 'json' };
@@ -26,6 +27,7 @@ import UpdateWorkoutSessionDraft from '@mfp/contracts/health/commands/UpdateWork
 import { registerCommand, type CommandContext, type CommandOutput, type ServiceApp } from '@mfp/service-kit';
 import type { CommandEnvelope, CommandHandlers } from '../../../application/commands.ts';
 import type { Locale } from '../../../domain/catalogs.ts';
+import { timeZoneOf } from '../../../domain/local-date.ts';
 import { API_MAJOR, SERVICE_SLUG } from '../../../service-info.ts';
 import { checkMultipleOf, routeSchema } from './contract-schema.ts';
 
@@ -41,6 +43,8 @@ const envelope = ({ actor, ctx, idempotency, request }: CommandContext<unknown>)
   traceparent: ctx.traceparent,
   idempotency,
   locale: localeOf(request.headers['accept-language']),
+  // Client's IANA time zone (DEC-081): default America/Sao_Paulo, 400 `invalid-time-zone` when unknown.
+  timeZone: timeZoneOf(request.headers['x-time-zone']),
 });
 
 type Handler = (envelope: CommandEnvelope, body: never) => Promise<CommandOutput>;
@@ -71,6 +75,7 @@ export const registerCommandRoutes = (app: ServiceApp, handlers: CommandHandlers
     ['DeleteProgressEntry', DeleteProgressEntry, handlers.deleteProgressEntry],
     ['RecordBodyAssessment', RecordBodyAssessment, handlers.recordBodyAssessment],
     ['DeleteBodyAssessment', DeleteBodyAssessment, handlers.deleteBodyAssessment],
+    ['UpdateHealthProfile', UpdateHealthProfile, handlers.updateHealthProfile],
   ];
   for (const [name, contract, handle] of routes) {
     registerCommand<never, unknown>(app, {

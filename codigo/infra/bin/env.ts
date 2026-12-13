@@ -15,6 +15,8 @@ import { MessagingStack } from '../lib/messaging-stack.ts';
 import { PreviewStack } from '../lib/preview-stack.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
+import { SaudeDataStack } from '../lib/services/saude-data-stack.ts';
+import { SaudeStack } from '../lib/services/saude-stack.ts';
 
 // Loads the repo `.env` (gitignored) without overriding what is already set.
 try {
@@ -71,6 +73,21 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
     key: data.key,
     writeTable: svcData.writeTable,
     readTable: svcData.readTable,
+    bus: messaging.bus,
+    api: api.api,
+    authorizer: api.authorizer,
+    version,
+  }),
+);
+const saudeData = stack('svc-saude-data', 'data', 'servico-saude', 'sensitive-health', (id) =>
+  new SaudeDataStack(app, id, config, data.key, { env }),
+);
+stack('svc-saude', 'service', 'servico-saude', 'sensitive-health', (id) =>
+  new SaudeStack(app, id, config, {
+    env,
+    key: data.key,
+    writeTable: saudeData.writeTable,
+    readTable: saudeData.readTable,
     bus: messaging.bus,
     api: api.api,
     authorizer: api.authorizer,
