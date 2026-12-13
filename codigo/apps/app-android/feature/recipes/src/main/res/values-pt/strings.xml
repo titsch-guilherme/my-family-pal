@@ -7,10 +7,14 @@
     <string name="common_back">Voltar</string>
     <string name="common_retry">Tentar de novo</string>
     <string name="common_network">Não foi possível concluir. Verifique a conexão e tente de novo.</string>
+    <string name="common_loading">Carregando…</string>
     <string name="recipes_error">Não foi possível carregar. Tente de novo em instantes.</string>
+    <string name="common_load_error">Não foi possível carregar</string>
 
     <string name="recipes_title">Receitas</string>
     <string name="nav_nutrition">Alimentação</string>
+
+    <string name="recipes_empty">Nenhuma receita ainda</string>
 
     <string name="nutrition_breakfast">Café da manhã</string>
     <string name="nutrition_lunch">Almoço</string>
@@ -131,5 +135,9 @@
     <string name="recipes_new_recipe_title">Nova receita</string>
     <string name="recipes_partial_note">* Parcial: algum ingrediente não informa este dado.</string>
     <string name="recipes_meal_group">Refeição</string>
+
+    <string name="menu_range_short_same_month">%1$s a %2$s %3$s</string>
+    <string name="menu_range_short_two_months">%1$s %2$s a %3$s %4$s</string>
+
     <string name="recipes_in_menu_edit_note">Esta receita está no cardápio de %1$s. Esse cardápio mantém os valores de quando ela entrou; gere de novo para usar a versão nova.</string>
 </resources>

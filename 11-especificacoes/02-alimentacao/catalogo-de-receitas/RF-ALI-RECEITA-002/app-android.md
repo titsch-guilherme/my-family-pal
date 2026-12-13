@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-RECEITA-002-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-RECEITA-002
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -229,3 +229,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (5ba6ab8a→aa598623) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (aa598623→49999e8f) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (49999e8f→978db001) |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |

@@ -65,8 +65,9 @@ import com.myfamilypal.feature.foods.domain.RecipeHit
 
 /** Adicionar alimento (RF-ALI-DIARIO-003, -005, -007, -009, -014 C05, -017): prototype AdicionarAlimento. */
 @Composable
-fun AddFoodRoute(memberId: String, date: String, meal: String, viewModel: AddFoodViewModel = hiltViewModel()) {
+fun AddFoodRoute(memberId: String, date: String, meal: String, recipeId: String? = null, viewModel: AddFoodViewModel = hiltViewModel()) {
     LaunchedEffect(memberId, date, meal) { viewModel.load(memberId, date, meal) }
+    LaunchedEffect(recipeId) { viewModel.openRecipe(recipeId) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
@@ -89,6 +90,8 @@ internal fun AddFoodScreen(
     val res = LocalContext.current.resources
     val s = (state as? Load.Ready)?.value
     var detail by remember { mutableStateOf<Chosen?>(null) }
+    val opening by vm.opening.collectAsStateWithLifecycle()
+    LaunchedEffect(opening, s != null) { if (opening != null && s != null) detail = vm.takeOpening() }
     var createOpen by remember { mutableStateOf(false) }
     var quickOpen by remember { mutableStateOf(false) }
     var discardOpen by remember { mutableStateOf(false) }

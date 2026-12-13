@@ -15,8 +15,10 @@ import com.myfamilypal.feature.foods.fake.FakeFoodsState
 import com.myfamilypal.feature.foods.fake.FakePersona
 import com.myfamilypal.feature.menu.domain.MenuRepository
 import com.myfamilypal.feature.menu.fake.FakeMenuRepository
-import com.myfamilypal.feature.recipes.domain.RecipeRepository
-import com.myfamilypal.feature.recipes.fake.FakeRecipeRepository
+import com.myfamilypal.feature.recipes.domain.RecipesGateway
+import com.myfamilypal.feature.recipes.fake.FakeRecipesGateway
+import com.myfamilypal.feature.recipes.fake.FakeRecipesPersona
+import com.myfamilypal.feature.recipes.fake.FakeRecipesState
 import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.fake.FakeFamilyGateway
 import com.myfamilypal.feature.home.domain.DayHighlightRepository
@@ -85,7 +87,16 @@ object MockModule {
     )
 
     @Provides
-    fun provideRecipeRepository(): RecipeRepository = FakeRecipeRepository()
+    @Singleton
+    fun provideRecipesGateway(): RecipesGateway = FakeRecipesGateway(
+        FakeRecipesState(
+            when (MockLaunch.persona) {
+                "dependente" -> FakeRecipesPersona.Dependent
+                "familia-sem-alimentos" -> FakeRecipesPersona.EmptyFamily
+                else -> FakeRecipesPersona.Adult
+            },
+        ),
+    )
 
     @Provides
     fun provideMenuRepository(): MenuRepository = FakeMenuRepository()

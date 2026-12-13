@@ -108,6 +108,21 @@ class RfAliDiario005Test : FoodsScreenTest() {
         assertEquals(1.5, entry.quantity)
     }
 
+    /** "Registrar no diário" of a recipe (RF-ALI-RECEITA-002, DEC-108): "Quanto?" opens with 1 serving of it. */
+    @Test
+    fun `(RF-ALI-DIARIO-005) C01 Registrar porções de uma receita a partir do detalhe da receita`() {
+        s.add(member = "", date = "", recipe = "receita-frango-ao-curry-com-arroz")
+        s.exists("620")
+        s.type("Quantidade", "2")
+        s.exists("1.240")
+        s.clickLast("Registrar")
+        s.clickLast("Registrar")
+        val entry = s.logged().last()
+        assertEquals(EntryKind.Recipe, entry.kind)
+        assertEquals(2.0, entry.quantity)
+        assertEquals(Meal.AfternoonSnack, entry.meal)
+    }
+
     @Test
     fun `(RF-ALI-DIARIO-005) C02 Receita na lista de busca, com adição rápida`() {
         s.add(meal = "lunch")

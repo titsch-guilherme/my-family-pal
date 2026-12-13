@@ -586,7 +586,8 @@
         "web:foods",
         "web:assistant",
         "web:family",
-        "android:foods"
+        "android:foods",
+        "android:recipes"
       ]
     },
     "common.signOut": {
@@ -650,7 +651,8 @@
         "web:recipes",
         "web:foods",
         "web:assistant",
-        "android:foods"
+        "android:foods",
+        "android:recipes"
       ]
     },
     "common.mainAction": {
@@ -3861,7 +3863,8 @@
       "en-US": "No recipes yet",
       "pt-BR": "Nenhuma receita ainda",
       "destinos": [
-        "web:recipes"
+        "web:recipes",
+        "android:recipes"
       ]
     },
     "recipes.placeholderBody": {
@@ -10755,7 +10758,8 @@
         "android:menu",
         "ios:menu",
         "web:menu",
-        "web:recipes"
+        "web:recipes",
+        "android:recipes"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },
@@ -10772,7 +10776,8 @@
         "android:menu",
         "ios:menu",
         "web:menu",
-        "web:recipes"
+        "web:recipes",
+        "android:recipes"
       ],
       "nota": "Cardápio semanal (módulo 02), implementação do web-app (DEC-104)."
     },

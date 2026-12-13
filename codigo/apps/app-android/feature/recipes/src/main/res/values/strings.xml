@@ -7,10 +7,14 @@
     <string name="common_back">Back</string>
     <string name="common_retry">Try again</string>
     <string name="common_network">Couldn\'t finish. Check your connection and try again.</string>
+    <string name="common_loading">Loading…</string>
     <string name="recipes_error">Couldn\'t load. Try again in a moment.</string>
+    <string name="common_load_error">Couldn\'t load</string>
 
     <string name="recipes_title">Recipes</string>
     <string name="nav_nutrition">Nutrition</string>
+
+    <string name="recipes_empty">No recipes yet</string>
 
     <string name="nutrition_breakfast">Breakfast</string>
     <string name="nutrition_lunch">Lunch</string>
@@ -131,5 +135,9 @@
     <string name="recipes_new_recipe_title">New recipe</string>
     <string name="recipes_partial_note">* Partial: some ingredient does not inform this value.</string>
     <string name="recipes_meal_group">Meal</string>
+
+    <string name="menu_range_short_same_month">%3$s %1$s to %2$s</string>
+    <string name="menu_range_short_two_months">%2$s %1$s to %4$s %3$s</string>
+
     <string name="recipes_in_menu_edit_note">This recipe is on the menu for %1$s. That menu keeps the values from when it was added; generate it again to use the new version.</string>
 </resources>

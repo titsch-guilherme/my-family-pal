@@ -1,0 +1,128 @@
+package com.myfamilypal.feature.recipes.adapters.inbound
+
+import android.content.res.Resources
+import com.myfamilypal.core.common.nutrition.NutritionNames
+import com.myfamilypal.core.common.nutrition.nameOf
+import com.myfamilypal.feature.recipes.R
+import com.myfamilypal.feature.recipes.domain.FoodDetail
+import com.myfamilypal.feature.recipes.domain.Meal
+import com.myfamilypal.feature.recipes.domain.MealGroup
+import com.myfamilypal.feature.recipes.domain.Measure
+import com.myfamilypal.feature.recipes.domain.RecipeIngredient
+import com.myfamilypal.feature.recipes.domain.RecipeRules
+import java.text.NumberFormat
+import java.time.LocalDate
+import java.time.format.TextStyle
+import java.util.Locale
+import kotlin.math.abs
+
+// Numbers, units and reference names of the recipe screens in the device language (RNF-I18N-001), as the web-app's
+// recipes `format.ts`.
+
+internal object RecipesFormat {
+    private fun locale() = Locale.getDefault()
+    private fun pt() = locale().language == "pt"
+
+    fun num(value: Double, digits: Int = 1): String = NumberFormat.getNumberInstance(locale()).apply {
+        maximumFractionDigits = digits
+        minimumFractionDigits = 0
+    }.format(value)
+
+    fun kcal(value: Double) = num(value, 0)
+    fun grams(value: Double): String = num(value, if (abs(value) < 1 && value != 0.0) 1 else 0)
+    fun percent(value: Int): String = NumberFormat.getPercentInstance(locale()).format(value / 100.0)
+    fun lower(text: String) = text.lowercase(locale())
+    fun unit(liquid: Boolean) = if (liquid) "mL" else "g"
+
+    fun allergenName(id: String) = NutritionNames.allergens.nameOf(id, locale())
+    fun restrictionName(id: String) = NutritionNames.restrictions.firstOrNull { it.id == id }?.name(locale()) ?: id
+    fun nutrientName(id: String) = NutritionNames.nutrients.firstOrNull { it.id == id }?.name(locale()) ?: id
+    fun nutrientUnit(id: String) = NutritionNames.nutrients.firstOrNull { it.id == id }?.unit ?: "g"
+    fun nutrientParent(id: String): String? = NutritionNames.nutrients.firstOrNull { it.id == id }?.parent
+    val nutrientOrder: List<String> get() = NutritionNames.nutrients.map { it.id }
+
+    /** The restriction of the member that excludes the allergen ("intolerância à lactose"). */
+    fun restrictionFor(allergen: String, restrictions: List<String>) =
+        restrictions.firstOrNull { id -> NutritionNames.restrictions.firstOrNull { it.id == id }?.allergens?.contains(allergen) == true }
+
+    fun groupName(res: Resources, group: MealGroup) = when (group) {
+        MealGroup.Breakfast -> res.getString(R.string.nutrition_breakfast)
+        MealGroup.LunchAndDinner -> res.getString(R.string.recipes_lunch_and_dinner)
+        MealGroup.Snacks -> res.getString(R.string.recipes_snacks)
+    }
+
+    /** Names joined as a sentence ("Almoço e jantar e Lanches" in the web's Intl.ListFormat style). */
+    fun joinNames(names: List<String>): String {
+        val and = if (pt()) " e " else " and "
+        return when (names.size) {
+            0 -> ""
+            1 -> names[0]
+            else -> names.dropLast(1).joinToString(", ") + and + names.last()
+        }
+    }
+
+    fun mealsText(res: Resources, meals: List<Meal>) = joinNames(RecipeRules.groupsOfMeals(meals).map { groupName(res, it) })
+
+    /** "40 min", "3 h", "1 h 30 min". */
+    fun prepText(res: Resources, minutes: Int): String {
+        if (minutes < 60) return res.getString(R.string.recipes_minutes, minutes.toString())
+        val h = minutes / 60
+        val m = minutes % 60
+        return if (m == 0) res.getString(R.string.recipes_hours, h.toString()) else res.getString(R.string.recipes_hours_minutes, h.toString(), m.toString())
+    }
+
+    private fun plural(name: String): String = when {
+        !pt() -> if (name.endsWith("s")) name else "${name}s"
+        Regex("[aeiouáéíóú]$", RegexOption.IGNORE_CASE).containsMatchIn(name) -> "${name}s"
+        Regex("[rsz]$", RegexOption.IGNORE_CASE).containsMatchIn(name) -> "${name}es"
+        else -> name
+    }
+
+    /** Name of a measure in a line: "g", "mL", "xícara", "colheres de sopa"; universal ones by their catalog name. */
+    fun measureLabel(measureName: String?, quantity: Double): String {
+        if (measureName.isNullOrEmpty()) return ""
+        val universal = NutritionNames.universalMeasures.firstOrNull { it.id == measureName }
+        if (universal?.id == "gram") return "g"
+        if (universal?.id == "milliliter") return "mL"
+        val kind = NutritionNames.measureKinds.firstOrNull { it.id == measureName }
+        val name = universal?.let { lower(it.name(locale())) } ?: kind?.let { lower(it.name(locale())) } ?: measureName
+        if (quantity < 2) return name
+        // "colher de sopa" -> "colheres de sopa": the first word takes the plural.
+        val words = name.split(' ')
+        return (listOf(plural(words.first())) + words.drop(1)).joinToString(" ")
+    }
+
+    /** "500 g", "1 xícara · 185 g". */
+    fun ingredientMeta(i: RecipeIngredient): String {
+        val unit = measureLabel(i.measureName, i.quantity)
+        val main = "${num(i.quantity, 2)} $unit".trim()
+        if (unit == "g" || unit == "mL" || i.baseAmount == null) return main
+        return "$main · ${num(i.baseAmount, 1)} ${unit(i.liquid)}"
+    }
+
+    /** "mililitros", "xícara (240 mL)", "garrafa (200 mL)". */
+    fun measureOption(m: Measure, liquid: Boolean): String {
+        val universal = NutritionNames.universalMeasures.firstOrNull { it.id == m.measureId }
+        if (m.measureId == "gram" || m.measureId == "milliliter") return lower(universal!!.name(locale()))
+        val name = universal?.let { lower(it.name(locale())) } ?: m.name ?: lower(NutritionNames.measureKinds.nameOf(m.kind, locale()))
+        return "$name (${num(m.baseAmount, 2)} ${unit(liquid)})"
+    }
+
+    /** Measures of a food for an ingredient: grams or milliliters, its own, then the other universal ones (RF-ALI-RECEITA-008 C02). */
+    fun ingredientMeasures(food: FoodDetail): List<Measure> {
+        val universal = NutritionNames.universalMeasures.filter { it.volume == food.liquid }.map { Measure(it.id, "custom", it.id, it.baseAmount) }
+        val base = universal.filter { it.measureId == "gram" || it.measureId == "milliliter" }
+        return base + food.measures + universal.filter { it !in base }
+    }
+
+    private fun shortMonth(date: LocalDate) = date.month.getDisplayName(TextStyle.SHORT, locale()).replace(".", "")
+
+    /** "7 a 13 dez", or "30 nov a 6 dez"; several weeks joined as a list. */
+    fun weeksText(res: Resources, weekStarts: List<String>): String = joinNames(
+        weekStarts.mapNotNull { runCatching { LocalDate.parse(it) }.getOrNull() }.map { start ->
+            val end = start.plusDays(6)
+            if (start.month == end.month) res.getString(R.string.menu_range_short_same_month, start.dayOfMonth.toString(), end.dayOfMonth.toString(), shortMonth(end))
+            else res.getString(R.string.menu_range_short_two_months, start.dayOfMonth.toString(), shortMonth(start), end.dayOfMonth.toString(), shortMonth(end))
+        },
+    )
+}

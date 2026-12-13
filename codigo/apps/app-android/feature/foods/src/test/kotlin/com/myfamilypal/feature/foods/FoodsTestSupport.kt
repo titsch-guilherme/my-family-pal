@@ -124,8 +124,8 @@ class FoodsScreens(private val compose: ComposeContentTestRule, val world: Foods
     fun valueOf(label: String) = compose.onAllNodes(hasContentDescription(label, substring = true) and hasSetTextAction())[0].fetchSemanticsNode()
         .config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.EditableText) { null }?.text.orEmpty()
 
-    fun add(member: String = "guilherme", date: String = "2026-12-12", meal: String = "") =
-        AddFoodViewModel(world.diary, world.useCases, world.changes).also { vm -> show { AddFoodRoute(member, date, meal, vm) } }
+    fun add(member: String = "guilherme", date: String = "2026-12-12", meal: String = "", recipe: String? = null) =
+        AddFoodViewModel(world.diary, world.useCases, world.changes).also { vm -> show { AddFoodRoute(member, date, meal, recipe, vm) } }
 
     /** Types [text] in the field whose accessible name starts with [label] ("Calorias, kcal", "Descrição, opcional"). */
     fun type(label: String, text: String) {

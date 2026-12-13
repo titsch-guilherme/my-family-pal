@@ -1,0 +1,296 @@
+package com.myfamilypal.feature.recipes.adapters.inbound
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.Icon
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.designsystem.components.MfpActionDock
+import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpButtonStyle
+import com.myfamilypal.core.designsystem.components.MfpCheckbox
+import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpField
+import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpFoodBadgeKind
+import com.myfamilypal.core.designsystem.components.MfpFoodItem
+import com.myfamilypal.core.designsystem.components.MfpFoodMacro
+import com.myfamilypal.core.designsystem.components.MfpIcons
+import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpMacro
+import com.myfamilypal.core.designsystem.components.MfpModule
+import com.myfamilypal.core.designsystem.components.MfpSheet
+import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.feature.recipes.R
+import com.myfamilypal.feature.recipes.domain.FoodDetail
+import com.myfamilypal.feature.recipes.domain.FormField
+import com.myfamilypal.feature.recipes.domain.Macros
+import com.myfamilypal.feature.recipes.domain.MealGroup
+import com.myfamilypal.feature.recipes.domain.RecipeIngredient
+import com.myfamilypal.feature.recipes.domain.RecipeRules
+import com.myfamilypal.feature.recipes.adapters.inbound.RecipeFormViewModel.Step
+
+/**
+ * Nova receita / Editar receita (RF-ALI-RECEITA-003, -004, -006, -008): prototype Receitas, states `criar`, `editar`
+ * and `ingrediente`. Values per serving come from the ingredients as they are added (no field to type them, RF-006 C02).
+ */
+@Composable
+fun RecipeFormRoute(recipeId: String?, viewModel: RecipeFormViewModel = hiltViewModel()) {
+    LaunchedEffect(recipeId) { viewModel.load(recipeId) }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val busy by viewModel.busy.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    CollectEffects(viewModel.effects, snackbar)
+    RecipeFormScreen(recipeId, state, busy, error, snackbar, viewModel)
+}
+
+@Composable
+internal fun RecipeFormScreen(recipeId: String?, state: Load<RecipeFormViewModel.State>, busy: Boolean, error: String?, snackbar: SnackbarHostState, vm: RecipeFormViewModel) {
+    val title = stringResource(if (recipeId != null) R.string.recipes_edit_title else R.string.recipes_new_recipe_title)
+    val s = (state as? Load.Ready)?.value
+    when {
+        s == null -> RecipesFrame(title, snackbar) {
+            if (state is Load.Failed) RecipesLoadError(vm::retry) else RecipesLoading()
+        }
+        !s.context.canEdit -> RecipesFrame(title, snackbar) {
+            MfpEmptyState(title = stringResource(R.string.foods_error_adult_required), module = MfpModule.Alimentacao)
+        }
+        s.step == Step.Search -> IngredientSearch(s, snackbar, vm)
+        s.step is Step.Quantity -> IngredientQuantity(s, s.step, snackbar, vm)
+        else -> FormStep(title, s, busy, error, snackbar, vm)
+    }
+}
+
+@Composable
+private fun fieldText(field: FormField) = when (field) {
+    FormField.Name -> stringResource(R.string.recipes_name_required)
+    FormField.Meals -> stringResource(R.string.recipes_pick_one_meal)
+    FormField.Servings -> stringResource(R.string.recipes_servings_invalid)
+    FormField.PrepMinutes -> stringResource(R.string.recipes_prep_invalid)
+    FormField.Ingredients -> stringResource(R.string.recipes_add_one_ingredient)
+}
+
+@Composable
+private fun FormStep(title: String, s: RecipeFormViewModel.State, busy: Boolean, error: String?, snackbar: SnackbarHostState, vm: RecipeFormViewModel) {
+    val res = LocalContext.current.resources
+    val form = s.form
+    val errors = s.errors
+    @Composable fun shown(field: FormField) = if (s.showErrors && field in errors) fieldText(field) else null
+    RecipesFrame(
+        title = title,
+        snackbar = snackbar,
+        onBack = vm::cancel,
+        dock = {
+            MfpActionDock {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    MfpButton(stringResource(R.string.common_cancel), vm::cancel, style = MfpButtonStyle.Text)
+                    MfpButton(stringResource(if (s.recipeId != null) R.string.recipes_save_changes else R.string.recipes_save), vm::save, Modifier.weight(1f), busy = busy)
+                }
+            }
+        },
+    ) {
+        if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+        // RF-ALI-RECEITA-004 C02 (RN-ALI-RECEITA-006): the menus that use it keep the values; generating again uses the new version.
+        if (s.menuWeeks.isNotEmpty()) MfpBanner(stringResource(R.string.recipes_in_menu_edit_note, RecipesFormat.weeksText(res, s.menuWeeks)), tone = MfpTone.Info)
+        MfpField(label = stringResource(R.string.nutrition_name), value = form.name, onValueChange = { v -> vm.change { it.copy(name = v) } }, maxLength = 80, error = shown(FormField.Name))
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.recipes_meals_question), color = MfpTheme.colors.textPrimary, fontSize = 14.sp)
+            MealGroup.entries.forEach { g -> MfpCheckbox(RecipesFormat.groupName(res, g), g in form.groups, { vm.toggleGroup(g) }) }
+            val mealsError = shown(FormField.Meals)
+            Text(mealsError ?: stringResource(R.string.recipes_meals_hint), color = if (mealsError != null) MfpTheme.colors.dangerFg else MfpTheme.colors.textSecondary, fontSize = 13.sp)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            MfpField(label = stringResource(R.string.recipes_yield_field), value = form.servings, onValueChange = { v -> vm.change { it.copy(servings = v) } }, Modifier.weight(1f), kind = MfpFieldKind.Integer, error = shown(FormField.Servings))
+            MfpField(
+                label = stringResource(R.string.recipes_prep_time), value = form.prepMinutes, onValueChange = { v -> vm.change { it.copy(prepMinutes = v) } }, Modifier.weight(1f),
+                kind = MfpFieldKind.Integer, unit = "min", optionalLabel = stringResource(R.string.nutrition_optional), error = shown(FormField.PrepMinutes),
+            )
+        }
+        GroupHeading(stringResource(R.string.recipes_ingredients))
+        if (form.ingredients.isNotEmpty()) {
+            Column {
+                form.ingredients.forEach { i ->
+                    MfpListItem(
+                        title = i.name,
+                        meta = RecipesFormat.ingredientMeta(i),
+                        trailing = { Text("${RecipesFormat.kcal(i.values.kcal)} kcal", color = MfpTheme.colors.textSecondary, fontSize = 14.sp) },
+                        onClick = { vm.editIngredient(i) },
+                    )
+                }
+            }
+        }
+        shown(FormField.Ingredients)?.let { Text(it, color = MfpTheme.colors.dangerFg, fontSize = 13.sp) }
+        MfpButton(stringResource(R.string.recipes_add_ingredient), vm::openSearch, Modifier.fillMaxWidth(), style = MfpButtonStyle.Secondary, icon = RecipeIcons.Plus)
+        val servings = form.servings.trim().toIntOrNull()
+        if (servings != null && servings in 1..50 && form.ingredients.isNotEmpty()) {
+            CaloriePanel(RecipeRules.perServing(form.ingredients, servings), stringResource(R.string.recipes_calculated), split = false)
+        }
+        MfpField(
+            label = stringResource(R.string.recipes_instructions), value = form.instructions, onValueChange = { v -> vm.change { it.copy(instructions = v) } },
+            kind = MfpFieldKind.LongText, maxLength = 4000, placeholder = stringResource(R.string.recipes_instructions_placeholder), optionalLabel = stringResource(R.string.nutrition_optional),
+        )
+    }
+}
+
+/* ------------------------------------------------------------------------------------------ ingredient */
+
+@Composable
+private fun foodMacros(m: Macros) = listOf(
+    MfpFoodMacro(stringResource(R.string.foods_carbs_short, RecipesFormat.num(m.carbsG, 0)), MfpMacro.Kind.Carboidrato),
+    MfpFoodMacro(stringResource(R.string.foods_protein_short, RecipesFormat.num(m.proteinG, 0)), MfpMacro.Kind.Proteina),
+    MfpFoodMacro(stringResource(R.string.foods_fat_short, RecipesFormat.num(m.fatG, 0)), MfpMacro.Kind.Gordura),
+)
+
+@Composable
+private fun sourceName(family: Boolean) = stringResource(if (family) R.string.recipes_family_catalog else R.string.foods_base_catalog)
+
+@Composable
+private fun IngredientSearch(s: RecipeFormViewModel.State, snackbar: SnackbarHostState, vm: RecipeFormViewModel) {
+    BackHandler { vm.stepBack() }
+    val verified = stringResource(R.string.foods_verified)
+    RecipesFrame(stringResource(R.string.recipes_choose_ingredient), snackbar, onBack = vm::stepBack) {
+        val placeholder = stringResource(R.string.foods_search_placeholder)
+        MfpField(label = placeholder, value = s.searchText, onValueChange = vm::setSearchText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = RecipeIcons.Search, hideLabel = true)
+        when (val r = s.foods) {
+            null -> Unit
+            Load.Loading -> RecipesLoading()
+            is Load.Failed -> RecipesLoadError(null)
+            is Load.Ready -> if (r.value.isEmpty()) {
+                MfpEmptyState(
+                    title = stringResource(R.string.add_food_nothing_found, s.searchText.trim()),
+                    body = stringResource(R.string.add_food_nothing_found_body),
+                    icon = RecipeIcons.Search,
+                    module = MfpModule.Alimentacao,
+                    actions = { MfpButton(stringResource(R.string.foods_create_food), vm::createFood) },
+                )
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    r.value.forEach { f ->
+                        MfpFoodItem(
+                            name = f.name,
+                            meta = stringResource(R.string.recipes_food_line, sourceName(f.family), "${RecipesFormat.num(f.baseAmount, 0)} ${RecipesFormat.unit(f.liquid)}", RecipesFormat.kcal(f.perDefault.kcal)),
+                            macros = foodMacros(f.perDefault),
+                            badges = if (f.verified) listOf(MfpFoodBadgeKind.Verified to verified) else emptyList(),
+                            onClick = { vm.chooseFood(f.foodId) },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun IngredientQuantity(s: RecipeFormViewModel.State, step: Step.Quantity, snackbar: SnackbarHostState, vm: RecipeFormViewModel) {
+    BackHandler { vm.stepBack() }
+    val title = step.editing?.name ?: stringResource(R.string.recipes_ingredient)
+    when (val f = s.food) {
+        is Load.Ready -> QuantityForm(title, f.value, step.editing, s.form.ingredients.any { it.foodId == step.foodId && it.foodId != step.editing?.foodId }, snackbar, vm)
+        else -> RecipesFrame(title, snackbar, onBack = vm::stepBack) {
+            if (f is Load.Failed) RecipesLoadError(null) else RecipesLoading()
+        }
+    }
+}
+
+@Composable
+private fun QuantityForm(title: String, food: FoodDetail, editing: RecipeIngredient?, duplicate: Boolean, snackbar: SnackbarHostState, vm: RecipeFormViewModel) {
+    val measures = remember(food) { RecipesFormat.ingredientMeasures(food) }
+    val preferred = editing?.measureId ?: food.defaultMeasureId ?: if (food.liquid) "milliliter" else "gram"
+    var measureId by remember(food) { mutableStateOf(if (measures.any { it.measureId == preferred }) preferred else measures.first().measureId) }
+    var quantity by remember(food) { mutableStateOf(editing?.let { RecipesFormat.num(it.quantity, 2) }.orEmpty()) }
+    var tried by remember(food) { mutableStateOf(false) }
+    val measure = measures.first { it.measureId == measureId }
+    val q = RecipeRules.parseQuantity(quantity)
+    val computed = q?.let { RecipeRules.ingredientValues(food, measure, it) }
+    val unit = RecipesFormat.unit(food.liquid)
+    val verified = stringResource(R.string.foods_verified)
+    val done = {
+        tried = true
+        if (q != null && computed != null && !duplicate) {
+            vm.doneIngredient(RecipeIngredient(food.foodId, food.name, q, computed.second, measureId, measure.name ?: measure.kind, computed.first, food.liquid, food.allergens))
+        }
+    }
+    RecipesFrame(
+        title = title,
+        snackbar = snackbar,
+        onBack = vm::stepBack,
+        dock = {
+            MfpActionDock {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (editing != null) MfpButton(stringResource(R.string.recipes_remove_ingredient), vm::removeIngredient, style = MfpButtonStyle.Text)
+                    MfpButton(stringResource(if (editing != null) R.string.recipes_save_changes else R.string.nutrition_add), { done() }, Modifier.weight(1f))
+                }
+            }
+        },
+    ) {
+        MfpFoodItem(
+            name = food.name,
+            meta = stringResource(R.string.recipes_food_line, sourceName(food.family), "100 $unit", RecipesFormat.kcal(food.per100.kcal)),
+            macros = foodMacros(food.per100),
+            badges = if (food.verified) listOf(MfpFoodBadgeKind.Verified to verified) else emptyList(),
+        )
+        if (duplicate) MfpBanner(stringResource(R.string.recipes_duplicate_ingredient), tone = MfpTone.Danger)
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            MfpField(
+                label = stringResource(R.string.add_food_how_much), value = quantity, onValueChange = { quantity = it }, Modifier.weight(1f),
+                kind = MfpFieldKind.Decimal, error = if (tried && q == null) stringResource(R.string.add_food_quantity_invalid) else null,
+            )
+            PickerField(stringResource(R.string.nutrition_measure), measureId, measures.map { it.measureId to RecipesFormat.measureOption(it, food.liquid) }, { measureId = it }, Modifier.weight(1f))
+        }
+        if (computed != null) {
+            val v = computed.second
+            Note(
+                stringResource(
+                    R.string.recipes_ingredient_values,
+                    "${RecipesFormat.num(computed.first, 1)} $unit", RecipesFormat.kcal(v.kcal), RecipesFormat.num(v.carbsG, 0), RecipesFormat.num(v.proteinG, 0), RecipesFormat.num(v.fatG, 0),
+                ),
+            )
+        }
+    }
+}
+
+/** A choice field: read-only field that opens a sheet with the options. */
+@Composable
+internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier) {
+    var open by remember { mutableStateOf(false) }
+    val shown = options.firstOrNull { it.first == value }?.second.orEmpty()
+    Box(modifier) {
+        MfpField(label = label, value = shown, onValueChange = {}, readOnly = true, trailing = {
+            Icon(MfpIcons.ChevronRight, contentDescription = null, tint = MfpTheme.colors.textSecondary)
+        })
+        // Covers the field so a tap opens the options (the field itself is read-only).
+        Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { open = true })
+    }
+    if (open) {
+        MfpSheet(onDismiss = { open = false }, title = label, closeLabel = stringResource(R.string.common_close)) {
+            options.forEach { (id, name) ->
+                MfpListItem(title = name, selected = id == value, onClick = {
+                    onPick(id)
+                    open = false
+                })
+            }
+        }
+    }
+}

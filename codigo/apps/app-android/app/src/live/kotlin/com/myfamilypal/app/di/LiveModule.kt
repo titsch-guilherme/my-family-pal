@@ -21,7 +21,8 @@ import com.myfamilypal.feature.foods.domain.FoodsClock
 import com.myfamilypal.feature.foods.domain.FoodsGateway
 import java.time.LocalDateTime
 import com.myfamilypal.feature.menu.domain.MenuRepository
-import com.myfamilypal.feature.recipes.domain.RecipeRepository
+import com.myfamilypal.feature.recipes.adapters.outbound.HttpRecipesGateway
+import com.myfamilypal.feature.recipes.domain.RecipesGateway
 import com.myfamilypal.feature.account.domain.AccountGateway
 import com.myfamilypal.feature.family.adapters.outbound.HttpFamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyGateway
@@ -69,14 +70,14 @@ object LiveModule {
     fun provideFoodsGateway(http: HttpFoodsGateway): FoodsGateway = http
 
     @Provides
+    @Singleton
+    fun provideRecipesGateway(http: HttpRecipesGateway): RecipesGateway = http
+
+    @Provides
     fun provideFoodsClock(): FoodsClock = FoodsClock { LocalDateTime.now() }
 
     // Sem serviço ainda: portas vazias, e os destinos ficam escondidos (provideAvailableDestinations).
 
-    @Provides
-    fun provideRecipeRepository(): RecipeRepository = object : RecipeRepository {
-        override suspend fun list() = MfpResult.Success(emptyList<Nothing>())
-    }
 
     @Provides
     fun provideMenuRepository(): MenuRepository = object : MenuRepository {

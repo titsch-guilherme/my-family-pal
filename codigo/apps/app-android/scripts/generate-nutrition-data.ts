@@ -4,7 +4,8 @@
 //    source as the web-app's `reference-names.generated.ts`);
 //  - feature/foods/fake/.../FakeDiaryData.kt: entries, plan, favorites, targets and restrictions of the diary fake;
 //  - feature/foods/fake/.../FakeFoodsData.kt: the example foods of the web-app fake (the prototypes' data), so the
-//    Android captures show the same items as the web and the prototypes.
+//    Android captures show the same items as the web and the prototypes;
+//  - feature/recipes/fake/.../FakeRecipesData.kt: the foods and recipes of the web-app recipes fake (prototype Receitas).
 // Run from codigo/: `node apps/app-android/scripts/generate-nutrition-data.ts`. Do not edit the outputs by hand.
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -186,7 +187,52 @@ ${(f.FAKE_DIARY_RECIPES as Array<{ recipeId: string; name: string; perServing: F
 `;
 }
 
+type RecipeFood = { foodId: string; source: string; name: string; state: string; per100: Food['per100']; nutrientsPer100: Record<string, number>; measures: Food['measures']; defaultMeasureId: string | null; allergens: string[]; verified: boolean };
+type Ingredient = { foodId: string; measureId?: string; name: string; measureName?: string; quantity: number; values: Food['per100']; baseAmount?: number; baseUnit?: string; allergens?: string[] };
+type Recipe = {
+  recipeId: string; name: string; servings: number; meals: string[]; ingredients: Ingredient[]; perServing: Food['per100']; nutrientsPerServing: Record<string, number>;
+  partialNutrients: string[]; instructions?: string; prepMinutes?: number; allergens: string[]; notForDiets: string[]; createdBy: string;
+};
+
+async function recipes(): Promise<string> {
+  const r = await web('recipes/src/adapters/outbound/fake-recipes-gateway.ts');
+  const measures = (ms: Food['measures']) => (ms.length ? `listOf(${ms.map((m) => `Measure(${str(m.measureId)}, ${str(m.kind)}, ${str(m.name ?? null)}, ${num(m.baseAmount)})`).join(', ')})` : 'emptyList()');
+  const food = (f: RecipeFood) =>
+    `    FoodDetail(${str(f.foodId)}, family = ${f.source === 'family'}, name = ${str(f.name)}, liquid = ${f.state === 'liquid'}, per100 = ${macros(f.per100)}, measures = ${measures(f.measures)}, verified = ${f.verified}, defaultMeasureId = ${str(f.defaultMeasureId)}, allergens = ${list(f.allergens ?? [])}, nutrientsPer100 = ${map(f.nutrientsPer100)}),`;
+  const ing = (i: Ingredient) =>
+    `RecipeIngredient(${str(i.foodId)}, ${str(i.name)}, ${num(i.quantity)}, ${macros(i.values)}, ${str(i.measureId)}, ${str(i.measureName)}, ${i.baseAmount === undefined ? 'null' : num(i.baseAmount)}, ${i.baseUnit === 'mL'}, ${list(i.allergens ?? [])})`;
+  const recipe = (x: Recipe) => `    RecipeDetail(
+        recipeId = ${str(x.recipeId)}, name = ${str(x.name)}, servings = ${x.servings}, meals = listOf(${x.meals.map((m) => `Meal.${MEAL[m]}`).join(', ')}),
+        ingredients = listOf(
+${x.ingredients.map((i) => `            ${ing(i)},`).join('\n')}
+        ),
+        perServing = ${macros(x.perServing)}, nutrientsPerServing = ${map(x.nutrientsPerServing)}, partialNutrients = ${list(x.partialNutrients)},
+        instructions = ${str(x.instructions)}, prepMinutes = ${x.prepMinutes ?? 'null'}, allergens = ${list(x.allergens)}, notForDiets = ${list(x.notForDiets)}, createdBy = ${str(x.createdBy)},
+    ),`;
+  return `${HEADER('the web-app fake (recipes/src/adapters/outbound/fake-recipes-gateway.ts)')}
+package com.myfamilypal.feature.recipes.fake
+
+import com.myfamilypal.feature.recipes.domain.FoodDetail
+import com.myfamilypal.feature.recipes.domain.Macros
+import com.myfamilypal.feature.recipes.domain.Meal
+import com.myfamilypal.feature.recipes.domain.Measure
+import com.myfamilypal.feature.recipes.domain.RecipeDetail
+import com.myfamilypal.feature.recipes.domain.RecipeIngredient
+
+/** Foods the ingredients use (prototype Receitas; synthetic data). */
+internal val FAKE_RECIPE_FOODS: List<FoodDetail> = listOf(
+${(r.FAKE_FOODS as RecipeFood[]).map(food).join('\n')}
+)
+
+/** The family's recipes of the prototype: the curry of the detail and the recipes of the list. */
+internal val FAKE_RECIPES: List<RecipeDetail> = listOf(
+${(r.FAKE_RECIPES as Recipe[]).map(recipe).join('\n')}
+)
+`;
+}
+
 out('core/common/src/main/kotlin/com/myfamilypal/core/common/nutrition/NutritionNames.kt', names());
+out('feature/recipes/fake/src/main/kotlin/com/myfamilypal/feature/recipes/fake/FakeRecipesData.kt', await recipes());
 out('feature/foods/fake/src/main/kotlin/com/myfamilypal/feature/foods/fake/FakeDiaryData.kt', await diary());
 out('feature/foods/fake/src/main/kotlin/com/myfamilypal/feature/foods/fake/FakeFoodsData.kt', await foods());
-console.log('NutritionNames.kt, FakeFoodsData.kt and FakeDiaryData.kt written');
+console.log('NutritionNames.kt, FakeFoodsData.kt, FakeDiaryData.kt and FakeRecipesData.kt written');

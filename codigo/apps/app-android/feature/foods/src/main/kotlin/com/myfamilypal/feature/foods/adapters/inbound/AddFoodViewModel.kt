@@ -104,7 +104,23 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
 
     /** The food of "Quanto?", for its measures and allergens. */
     val detailFood: StateFlow<FoodDetail?> = _detailFood.asStateFlow()
+    private val _opening = MutableStateFlow<Chosen?>(null)
+
+    /** "Quanto?" to open on arrival: the recipe of "Registrar no diário" with 1 serving (RF-ALI-RECEITA-002). */
+    val opening: StateFlow<Chosen?> = _opening.asStateFlow()
     private var asked: Triple<String, String, String>? = null
+    private var recipeAsked: String? = null
+
+    fun openRecipe(recipeId: String?) {
+        if (recipeId.isNullOrEmpty() || recipeAsked == recipeId) return
+        recipeAsked = recipeId
+        viewModelScope.launch {
+            val ctx = (useCases.context() as? MfpResult.Success)?.value ?: return@launch
+            (diary.gateway.getRecipe(ctx.familyId, recipeId) as? MfpResult.Success)?.value?.let { _opening.value = Chosen.of(it) }
+        }
+    }
+
+    fun takeOpening(): Chosen? = _opening.value.also { _opening.value = null }
     private var searchJob: Job? = null
 
     fun load(memberId: String, date: String, meal: String) {

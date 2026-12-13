@@ -172,6 +172,65 @@ data class QuickItemDto(
 @Serializable data class RecipeItemDto(val recipeId: String, val name: String, val perServing: MacrosDto, val servings: Int? = null, val meals: List<String>? = null, val prepMinutes: Int? = null, val allergens: List<String>? = null)
 @Serializable data class RecipePageDto(val items: List<RecipeItemDto> = emptyList(), val nextCursor: String? = null)
 
+@Serializable
+data class RecipeIngredientDto(
+    val foodId: String,
+    val measureId: String? = null,
+    val name: String,
+    val measureName: String? = null,
+    val quantity: Double,
+    val values: MacrosDto,
+    val baseAmount: Double? = null,
+    val baseUnit: String? = null,
+    val allergens: List<String>? = null,
+)
+
+@Serializable
+data class RecipeDetailDto(
+    val recipeId: String,
+    val name: String,
+    val servings: Int,
+    val meals: List<String>? = null,
+    val ingredients: List<RecipeIngredientDto> = emptyList(),
+    val perServing: MacrosDto,
+    val nutrientsPerServing: Map<String, Double>? = null,
+    val partialNutrients: List<String>? = null,
+    val instructions: String? = null,
+    val prepMinutes: Int? = null,
+    val allergens: List<String>? = null,
+    val notForDiets: List<String>? = null,
+    val createdBy: String? = null,
+    val menuWeeks: List<String>? = null,
+)
+
+@Serializable data class IngredientInputDto(val foodId: String, val measureId: String, val quantity: Double)
+
+@Serializable
+data class CreateRecipeBody(
+    val familyId: String,
+    val name: String,
+    val servings: Int,
+    val meals: List<String>,
+    val ingredients: List<IngredientInputDto>,
+    val instructions: String? = null,
+    val prepMinutes: Int? = null,
+)
+
+@Serializable
+data class UpdateRecipeBody(
+    val familyId: String,
+    val recipeId: String,
+    val name: String? = null,
+    val servings: Int? = null,
+    val meals: List<String>? = null,
+    val ingredients: List<IngredientInputDto>? = null,
+    val instructions: String? = null,
+    val prepMinutes: Int? = null,
+)
+
+@Serializable data class RecipeRefBody(val familyId: String, val recipeId: String)
+@Serializable data class RecipeIdResult(val recipeId: String)
+
 object NutritionContracts {
     private fun q(name: String) = ApiPaths.query(ServiceSlug.Nutrition, 1, name)
     private fun c(name: String) = ApiPaths.command(ServiceSlug.Nutrition, 1, name)
@@ -201,4 +260,7 @@ object NutritionContracts {
 
     val searchRecipes = q("SearchRecipes")
     val getRecipe = q("GetRecipe")
+    val createRecipe = c("CreateRecipe")
+    val updateRecipe = c("UpdateRecipe")
+    val deleteRecipe = c("DeleteRecipe")
 }

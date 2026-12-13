@@ -1,0 +1,421 @@
+package com.myfamilypal.feature.recipes.adapters.inbound
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.core.common.code
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.recipes.application.RecipesUseCases
+import com.myfamilypal.feature.recipes.domain.FoodDetail
+import com.myfamilypal.feature.recipes.domain.FoodSummary
+import com.myfamilypal.feature.recipes.domain.MealGroup
+import com.myfamilypal.feature.recipes.domain.MemberRestrictions
+import com.myfamilypal.feature.recipes.domain.RecipeDetail
+import com.myfamilypal.feature.recipes.domain.RecipeForm
+import com.myfamilypal.feature.recipes.domain.RecipeIngredient
+import com.myfamilypal.feature.recipes.domain.RecipeRules
+import com.myfamilypal.feature.recipes.domain.RecipeSummary
+import com.myfamilypal.feature.recipes.domain.RecipesContext
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+// Screen state (UDF) of the recipe screens (prototype Receitas). After each command the screens reload now and again
+// after ~1 s (the projections are eventually consistent, 03-cqrs-e-eventos).
+
+sealed interface Load<out T> {
+    data object Loading : Load<Nothing>
+    data class Ready<T>(val value: T) : Load<T>
+    data class Failed(val error: MfpError) : Load<Nothing>
+}
+
+/** Messages shown once, built in the UI from a resource (the state layer knows no Context). */
+enum class RecipesNotice { Saved, Deleted, Favorited, Unfavorited }
+
+sealed interface RecipesEffect {
+    data class Navigate(val route: MfpRoute) : RecipesEffect
+    data class Replace(val route: MfpRoute) : RecipesEffect
+    data object Back : RecipesEffect
+    data class Snackbar(val notice: RecipesNotice) : RecipesEffect
+}
+
+/**
+ * What the recipe screens share across the back stack: a change counter (a screen under the one that changed reloads),
+ * the message the next visible screen shows and the recipe being written, which survives a trip to register a missing
+ * food (RF-ALI-RECEITA-003 C05).
+ */
+@Singleton
+class RecipesChanges @Inject constructor() {
+    private val _version = MutableStateFlow(0)
+    val version: StateFlow<Int> = _version.asStateFlow()
+    private var notice: RecipesNotice? = null
+    private val drafts = mutableMapOf<String, RecipeForm>()
+
+    fun changed(notice: RecipesNotice? = null) {
+        _version.update { it + 1 }
+        if (notice != null) this.notice = notice
+    }
+
+    fun take(): RecipesNotice? = notice.also { notice = null }
+
+    fun draft(id: String): RecipeForm? = drafts[id]
+    fun saveDraft(id: String, form: RecipeForm) { drafts[id] = form }
+    fun clearDraft(id: String) { drafts.remove(id) }
+}
+
+abstract class RecipesBaseViewModel(protected val useCases: RecipesUseCases, protected val changes: RecipesChanges) : ViewModel() {
+    private val _effects = Channel<RecipesEffect>(Channel.BUFFERED)
+    val effects = _effects.receiveAsFlow()
+    private val _busy = MutableStateFlow(false)
+    val busy: StateFlow<Boolean> = _busy.asStateFlow()
+    private val _error = MutableStateFlow<String?>(null)
+
+    /** Code of the last refused command (problem+json `code`, or `network`). */
+    val error: StateFlow<String?> = _error.asStateFlow()
+
+    protected fun emit(effect: RecipesEffect) {
+        _effects.trySend(effect)
+    }
+
+    fun clearError() {
+        _error.value = null
+    }
+
+    fun takeNotice() = changes.take()
+
+    /** Runs a command once at a time; a failure becomes [error]. */
+    protected fun <T> run(block: suspend () -> MfpResult<T>, onDone: (T) -> Unit) {
+        if (_busy.value) return
+        viewModelScope.launch {
+            _busy.value = true
+            _error.value = null
+            when (val r = block()) {
+                is MfpResult.Success -> onDone(r.value)
+                is MfpResult.Failure -> _error.value = if (r.error is MfpError.Network) "network" else r.error.code ?: "unknown"
+            }
+            _busy.value = false
+        }
+    }
+
+    protected fun reloadOnChanges(reload: () -> Unit) {
+        viewModelScope.launch {
+            changes.version.drop(1).collect {
+                reload()
+                delay(1_000)
+                reload()
+            }
+        }
+    }
+}
+
+/** RF-ALI-RECEITA-001, RF-ALI-RESTRICAO-005 C02: the family's recipes, by meal group, favorites and name. */
+@HiltViewModel
+class RecipesListViewModel @Inject constructor(useCases: RecipesUseCases, changes: RecipesChanges) : RecipesBaseViewModel(useCases, changes) {
+    /** `null` is "Todas". */
+    sealed interface Filter {
+        data class Group(val group: MealGroup) : Filter
+        data object Favorites : Filter
+    }
+
+    data class State(
+        val context: RecipesContext,
+        val all: List<RecipeSummary>,
+        val favorites: List<String> = emptyList(),
+        val excluded: List<String> = emptyList(),
+        val text: String = "",
+        val filter: Filter? = null,
+        val results: Load<List<RecipeSummary>> = Load.Ready(all),
+    ) {
+        val searching get() = RecipesUseCases.searchText(text).isNotEmpty()
+
+        /** No recipe at all in the family (state "vazio"). */
+        val emptyFamily get() = !searching && filter == null && all.isEmpty()
+
+        val items: List<RecipeSummary>
+            get() = ((results as? Load.Ready)?.value ?: emptyList()).filter { r ->
+                when (val f = filter) {
+                    null -> true
+                    Filter.Favorites -> r.recipeId in favorites
+                    is Filter.Group -> f.group in RecipeRules.groupsOfMeals(r.meals)
+                }
+            }
+    }
+
+    private val _state = MutableStateFlow<Load<State>>(Load.Loading)
+    val state: StateFlow<Load<State>> = _state.asStateFlow()
+    private var searchJob: Job? = null
+
+    init {
+        load()
+        reloadOnChanges { refresh() }
+    }
+
+    fun retry() = load()
+
+    private fun load() {
+        _state.value = Load.Loading
+        viewModelScope.launch {
+            val ctx = when (val r = useCases.context()) {
+                is MfpResult.Failure -> { _state.value = Load.Failed(r.error); return@launch }
+                is MfpResult.Success -> r.value
+            }
+            when (val all = useCases.search(ctx)) {
+                is MfpResult.Failure -> _state.value = Load.Failed(all.error)
+                is MfpResult.Success -> {
+                    _state.value = Load.Ready(State(ctx, all.value))
+                    loadExtras(ctx)
+                }
+            }
+        }
+    }
+
+    private suspend fun loadExtras(ctx: RecipesContext) {
+        (useCases.favorites(ctx) as? MfpResult.Success)?.value?.let { f -> update { it.copy(favorites = f) } }
+        (useCases.restrictions(ctx) as? MfpResult.Success)?.value?.let { r -> update { it.copy(excluded = r.excludedAllergens) } }
+    }
+
+    private fun update(change: (State) -> State) = _state.update { s -> if (s is Load.Ready) Load.Ready(change(s.value)) else s }
+
+    private fun refresh() {
+        val s = (state.value as? Load.Ready)?.value ?: return
+        viewModelScope.launch {
+            (useCases.search(s.context) as? MfpResult.Success)?.value?.let { all -> update { it.copy(all = all) } }
+            search(0)
+            loadExtras(s.context)
+        }
+    }
+
+    fun setFilter(filter: Filter?) = update { it.copy(filter = if (it.filter == filter) null else filter) }
+
+    fun setText(text: String) {
+        update { it.copy(text = text) }
+        search(300)
+    }
+
+    private fun search(debounce: Long) {
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
+            delay(debounce)
+            val s = (state.value as? Load.Ready)?.value ?: return@launch
+            if (!s.searching) return@launch update { it.copy(results = Load.Ready(it.all)) }
+            update { it.copy(results = Load.Loading) }
+            val r = useCases.search(s.context, s.text)
+            update { it.copy(results = if (r is MfpResult.Success) Load.Ready(r.value) else Load.Failed((r as MfpResult.Failure).error)) }
+        }
+    }
+}
+
+/** RF-ALI-RECEITA-002, -005, -006, -009; RF-ALI-RESTRICAO-005 C01. */
+@HiltViewModel
+class RecipeDetailViewModel @Inject constructor(useCases: RecipesUseCases, changes: RecipesChanges) : RecipesBaseViewModel(useCases, changes) {
+    data class Content(val context: RecipesContext, val recipe: RecipeDetail, val favorite: Boolean = false, val restrictions: MemberRestrictions? = null)
+
+    private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
+    val state: StateFlow<Load<Content>> = _state.asStateFlow()
+    private var recipeId: String? = null
+
+    init {
+        reloadOnChanges { refresh() }
+    }
+
+    fun load(id: String) {
+        if (recipeId == id) return
+        recipeId = id
+        _state.value = Load.Loading
+        refresh()
+    }
+
+    fun retry() {
+        _state.value = Load.Loading
+        refresh()
+    }
+
+    private fun refresh() {
+        val id = recipeId ?: return
+        viewModelScope.launch {
+            val ctx = when (val r = useCases.context()) {
+                is MfpResult.Failure -> { _state.value = Load.Failed(r.error); return@launch }
+                is MfpResult.Success -> r.value
+            }
+            when (val r = useCases.recipe(ctx, id)) {
+                is MfpResult.Failure -> if (_state.value !is Load.Ready || r.error.code == "recipe-not-found") _state.value = Load.Failed(r.error)
+                is MfpResult.Success -> {
+                    val favorite = (useCases.favorites(ctx) as? MfpResult.Success)?.value?.contains(id) == true
+                    val restrictions = (useCases.restrictions(ctx) as? MfpResult.Success)?.value
+                    _state.value = Load.Ready(Content(ctx, r.value, favorite, restrictions))
+                }
+            }
+        }
+    }
+
+    private fun content() = (state.value as? Load.Ready)?.value
+
+    fun toggleFavorite() {
+        val c = content() ?: return
+        val next = !c.favorite
+        run({ useCases.setFavorite(c.context, c.recipe.recipeId, next) }) {
+            _state.value = Load.Ready(c.copy(favorite = next))
+            emit(RecipesEffect.Snackbar(if (next) RecipesNotice.Favorited else RecipesNotice.Unfavorited))
+        }
+    }
+
+    fun delete(onDone: () -> Unit) {
+        val c = content() ?: return
+        run({ useCases.delete(c.context, c.recipe.recipeId) }) {
+            onDone()
+            changes.changed(RecipesNotice.Deleted)
+            emit(RecipesEffect.Back)
+        }
+    }
+}
+
+/** RF-ALI-RECEITA-003, -004, -006, -008: the form and its two steps (choose the ingredient, how much of it). */
+@HiltViewModel
+class RecipeFormViewModel @Inject constructor(useCases: RecipesUseCases, changes: RecipesChanges) : RecipesBaseViewModel(useCases, changes) {
+    sealed interface Step {
+        data object Form : Step
+        data object Search : Step
+        data class Quantity(val foodId: String, val editing: RecipeIngredient? = null) : Step
+    }
+
+    data class State(
+        val context: RecipesContext,
+        val recipeId: String?,
+        val form: RecipeForm,
+        val menuWeeks: List<String> = emptyList(),
+        val step: Step = Step.Form,
+        val showErrors: Boolean = false,
+        val searchText: String = "",
+        val foods: Load<List<FoodSummary>>? = null,
+        val food: Load<FoodDetail>? = null,
+    ) {
+        val errors get() = RecipeRules.validate(form)
+        val searching get() = RecipesUseCases.searchText(searchText).isNotEmpty()
+    }
+
+    private val _state = MutableStateFlow<Load<State>>(Load.Loading)
+    val state: StateFlow<Load<State>> = _state.asStateFlow()
+    private var asked: String? = null
+    private var searchJob: Job? = null
+    private val draftId get() = (state.value as? Load.Ready)?.value?.recipeId ?: NEW
+
+    fun load(recipeId: String?) {
+        val key = recipeId ?: NEW
+        if (asked == key) return
+        asked = key
+        _state.value = Load.Loading
+        viewModelScope.launch {
+            val ctx = when (val r = useCases.context()) {
+                is MfpResult.Failure -> { _state.value = Load.Failed(r.error); return@launch }
+                is MfpResult.Success -> r.value
+            }
+            if (recipeId == null) {
+                _state.value = Load.Ready(State(ctx, null, changes.draft(NEW) ?: RecipeForm()))
+                return@launch
+            }
+            when (val r = useCases.recipe(ctx, recipeId)) {
+                is MfpResult.Failure -> _state.value = Load.Failed(r.error)
+                is MfpResult.Success -> _state.value = Load.Ready(State(ctx, recipeId, changes.draft(recipeId) ?: RecipeRules.formOf(r.value), r.value.menuWeeks))
+            }
+        }
+    }
+
+    fun retry() {
+        val a = asked ?: return
+        asked = null
+        load(a.takeIf { it != NEW })
+    }
+
+    private fun update(change: (State) -> State) = _state.update { s -> if (s is Load.Ready) Load.Ready(change(s.value)) else s }
+
+    fun change(transform: (RecipeForm) -> RecipeForm) {
+        update { it.copy(form = transform(it.form)) }
+        (state.value as? Load.Ready)?.value?.let { changes.saveDraft(draftId, it.form) }
+    }
+
+    fun toggleGroup(group: MealGroup) = change { f ->
+        f.copy(groups = if (group in f.groups) f.groups - group else MealGroup.entries.filter { it == group || it in f.groups })
+    }
+
+    fun save() {
+        val s = (state.value as? Load.Ready)?.value ?: return
+        update { it.copy(showErrors = true) }
+        if (s.errors.isNotEmpty()) return
+        run({ useCases.save(s.context, s.form, s.recipeId) }) { id ->
+            changes.clearDraft(draftId)
+            changes.changed(RecipesNotice.Saved)
+            emit(if (s.recipeId == null) RecipesEffect.Replace(MfpRoute.RecipeDetail(id)) else RecipesEffect.Back)
+        }
+    }
+
+    /** "Cancelar": the recipe being written is dropped. */
+    fun cancel() {
+        changes.clearDraft(draftId)
+        emit(RecipesEffect.Back)
+    }
+
+    fun openSearch() = update { it.copy(step = Step.Search) }
+
+    fun setSearchText(text: String) {
+        update { it.copy(searchText = text) }
+        searchJob?.cancel()
+        searchJob = viewModelScope.launch {
+            delay(300)
+            val s = (state.value as? Load.Ready)?.value ?: return@launch
+            if (!s.searching) return@launch update { it.copy(foods = null) }
+            update { it.copy(foods = Load.Loading) }
+            val r = useCases.searchFoods(s.context, s.searchText)
+            update { it.copy(foods = if (r is MfpResult.Success) Load.Ready(r.value) else Load.Failed((r as MfpResult.Failure).error)) }
+        }
+    }
+
+    fun chooseFood(foodId: String, editing: RecipeIngredient? = null) {
+        update { it.copy(step = Step.Quantity(foodId, editing), food = Load.Loading) }
+        viewModelScope.launch {
+            val s = (state.value as? Load.Ready)?.value ?: return@launch
+            val r = useCases.food(s.context, foodId)
+            update { it.copy(food = if (r is MfpResult.Success) Load.Ready(r.value) else Load.Failed((r as MfpResult.Failure).error)) }
+        }
+    }
+
+    fun editIngredient(ingredient: RecipeIngredient) = chooseFood(ingredient.foodId, ingredient)
+
+    /** Back from a step: the quantity of a new ingredient goes back to the search, anything else to the form. */
+    fun stepBack() = update { s ->
+        val step = s.step
+        s.copy(step = if (step is Step.Quantity && step.editing == null) Step.Search else Step.Form)
+    }
+
+    fun doneIngredient(ingredient: RecipeIngredient) {
+        val step = (state.value as? Load.Ready)?.value?.step as? Step.Quantity ?: return
+        change { f -> f.copy(ingredients = if (step.editing != null) f.ingredients.map { if (it.foodId == step.editing.foodId) ingredient else it } else f.ingredients + ingredient) }
+        update { it.copy(step = Step.Form, searchText = "", foods = null, food = null) }
+    }
+
+    fun removeIngredient() {
+        val step = (state.value as? Load.Ready)?.value?.step as? Step.Quantity ?: return
+        change { f -> f.copy(ingredients = f.ingredients.filter { it.foodId != step.editing?.foodId }) }
+        update { it.copy(step = Step.Form, food = null) }
+    }
+
+    /** "Cadastrar alimento": the form is kept for the way back (RF-ALI-RECEITA-003 C05). */
+    fun createFood() {
+        (state.value as? Load.Ready)?.value?.let { changes.saveDraft(draftId, it.form) }
+        emit(RecipesEffect.Navigate(MfpRoute.FoodCreate))
+    }
+
+    companion object {
+        const val NEW = "new"
+    }
+}

@@ -38,8 +38,11 @@ sealed interface MfpRoute : NavKey {
     /** Diário (módulo 02): o dia de um membro; `memberId` e `date` nulos são o próprio usuário e hoje. */
     @Serializable data class Diary(val memberId: String? = null, val date: String? = null) : MfpRoute
 
-    /** Telas do diário: adicionar numa refeição, detalhe da refeição e nutrientes do dia (`date` ISO, `meal` do contrato). */
-    @Serializable data class DiaryAdd(val memberId: String, val date: String, val meal: String) : MfpRoute
+    /**
+     * Telas do diário: adicionar numa refeição, detalhe da refeição e nutrientes do dia (`date` ISO, `meal` do contrato).
+     * Vazios são o próprio usuário, hoje e a refeição da hora; `recipeId` abre o "Quanto?" da receita (Registrar no diário).
+     */
+    @Serializable data class DiaryAdd(val memberId: String, val date: String, val meal: String, val recipeId: String? = null) : MfpRoute
     @Serializable data class DiaryMeal(val memberId: String, val date: String, val meal: String) : MfpRoute
     @Serializable data class DiaryNutrients(val memberId: String, val date: String) : MfpRoute
 
@@ -53,6 +56,11 @@ sealed interface MfpRoute : NavKey {
     @Serializable data class RestrictionsDiet(val memberId: String) : MfpRoute
     @Serializable data class RestrictionsAllergies(val memberId: String) : MfpRoute
     @Serializable data object Recipes : MfpRoute
+
+    /** Receitas da família (módulo 02): detalhe, criação e edição. */
+    @Serializable data class RecipeDetail(val recipeId: String) : MfpRoute
+    @Serializable data object RecipeCreate : MfpRoute
+    @Serializable data class RecipeEdit(val recipeId: String) : MfpRoute
     @Serializable data object Menu : MfpRoute
     @Serializable data object Workouts : MfpRoute
     @Serializable data object Goals : MfpRoute

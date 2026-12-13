@@ -1,0 +1,329 @@
+package com.myfamilypal.feature.recipes.adapters.inbound
+
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.myfamilypal.core.common.code
+import com.myfamilypal.core.designsystem.components.MfpActionDock
+import com.myfamilypal.core.designsystem.components.MfpBanner
+import com.myfamilypal.core.designsystem.components.MfpButton
+import com.myfamilypal.core.designsystem.components.MfpCard
+import com.myfamilypal.core.designsystem.components.MfpChip
+import com.myfamilypal.core.designsystem.components.MfpDialog
+import com.myfamilypal.core.designsystem.components.MfpEmptyState
+import com.myfamilypal.core.designsystem.components.MfpFab
+import com.myfamilypal.core.designsystem.components.MfpField
+import com.myfamilypal.core.designsystem.components.MfpFieldKind
+import com.myfamilypal.core.designsystem.components.MfpIconButton
+import com.myfamilypal.core.designsystem.components.MfpListItem
+import com.myfamilypal.core.designsystem.components.MfpModule
+import com.myfamilypal.core.designsystem.components.MfpNutritionFacts
+import com.myfamilypal.core.designsystem.components.MfpSheet
+import com.myfamilypal.core.designsystem.components.MfpTone
+import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.navigation.LocalMfpNavigator
+import com.myfamilypal.core.navigation.MfpRoute
+import com.myfamilypal.feature.recipes.R
+import com.myfamilypal.feature.recipes.domain.MealGroup
+import com.myfamilypal.feature.recipes.domain.RecipeIngredient
+import com.myfamilypal.feature.recipes.domain.RecipeRules
+import com.myfamilypal.feature.recipes.domain.RecipeSummary
+
+/** Order of the meal chips in the prototype. */
+private val CHIPS = listOf(MealGroup.LunchAndDinner, MealGroup.Breakfast, MealGroup.Snacks)
+
+/** Receitas (RF-ALI-RECEITA-001; RF-ALI-RESTRICAO-005 C02): prototype Receitas, states `lista` and `vazio`. */
+@Composable
+fun RecipesRoute(viewModel: RecipesListViewModel = hiltViewModel()) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    CollectEffects(viewModel.effects, snackbar)
+    ShowNotice(viewModel::takeNotice, snackbar)
+    val navigator = LocalMfpNavigator.current
+    RecipesScreen(state, snackbar, viewModel::setText, viewModel::setFilter, { navigator.navigate(MfpRoute.RecipeDetail(it)) }, { navigator.navigate(MfpRoute.RecipeCreate) }, viewModel::retry)
+}
+
+@Composable
+internal fun RecipesScreen(
+    state: Load<RecipesListViewModel.State>,
+    snackbar: SnackbarHostState,
+    onText: (String) -> Unit,
+    onFilter: (RecipesListViewModel.Filter?) -> Unit,
+    onOpen: (String) -> Unit,
+    onCreate: () -> Unit,
+    onRetry: () -> Unit,
+) {
+    val s = (state as? Load.Ready)?.value
+    val addLabel = stringResource(R.string.nutrition_add)
+    RecipesFrame(
+        title = stringResource(R.string.recipes_title),
+        snackbar = snackbar,
+        back = false,
+        fab = if (s != null && s.context.canEdit && !s.emptyFamily) ({ MfpFab(addLabel, onCreate) }) else null,
+    ) {
+        SectionNav()
+        when (state) {
+            Load.Loading -> RecipesLoading()
+            is Load.Failed -> RecipesLoadError(onRetry)
+            is Load.Ready -> ListBody(state.value, onText, onFilter, onOpen, onCreate, onRetry)
+        }
+    }
+}
+
+@Composable
+private fun ListBody(
+    s: RecipesListViewModel.State,
+    onText: (String) -> Unit,
+    onFilter: (RecipesListViewModel.Filter?) -> Unit,
+    onOpen: (String) -> Unit,
+    onCreate: () -> Unit,
+    onRetry: () -> Unit,
+) {
+    val res = LocalContext.current.resources
+    if (s.emptyFamily) {
+        MfpEmptyState(
+            title = stringResource(R.string.recipes_empty),
+            body = stringResource(R.string.recipes_empty_body),
+            icon = RecipeIcons.Leaf,
+            module = MfpModule.Alimentacao,
+            actions = if (s.context.canEdit) ({ MfpButton(stringResource(R.string.add_food_create_recipe), onCreate) }) else null,
+        )
+        return
+    }
+    val placeholder = stringResource(R.string.recipes_search_placeholder)
+    MfpField(label = placeholder, value = s.text, onValueChange = onText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = RecipeIcons.Search, hideLabel = true)
+    val label = stringResource(R.string.recipes_meal_group)
+    Row(
+        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).semantics { contentDescription = label }.selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        MfpChip(stringResource(R.string.recipes_all), selected = s.filter == null, onClick = { onFilter(null) }, radio = true)
+        CHIPS.forEach { g ->
+            val f = RecipesListViewModel.Filter.Group(g)
+            MfpChip(RecipesFormat.groupName(res, g), selected = s.filter == f, onClick = { onFilter(f) }, radio = true)
+        }
+        MfpChip(stringResource(R.string.recipes_favorites), selected = s.filter == RecipesListViewModel.Filter.Favorites, onClick = { onFilter(RecipesListViewModel.Filter.Favorites) }, radio = true)
+    }
+    when (s.results) {
+        Load.Loading -> RecipesLoading()
+        is Load.Failed -> RecipesLoadError(onRetry)
+        is Load.Ready -> {
+            val items = s.items
+            if (items.isEmpty()) {
+                MfpEmptyState(
+                    title = if (s.searching) stringResource(R.string.add_food_nothing_found, s.text.trim()) else stringResource(R.string.recipes_empty),
+                    icon = RecipeIcons.Search,
+                    module = MfpModule.Alimentacao,
+                )
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    items.forEach { RecipeCard(it, s.excluded, s.context.displayName) { onOpen(it.recipeId) } }
+                }
+            }
+        }
+    }
+}
+
+/** "4 porções · 40 min · 620 kcal por porção". */
+@Composable
+internal fun summaryNote(r: RecipeSummary): String {
+    val res = LocalContext.current.resources
+    return listOfNotNull(
+        r.servings?.let { stringResource(R.string.recipes_servings_count, it.toString()) },
+        r.prepMinutes?.let { RecipesFormat.prepText(res, it) },
+        stringResource(R.string.nutrition_kcal_per_serving, RecipesFormat.kcal(r.perServing.kcal)),
+    ).joinToString(" · ")
+}
+
+@Composable
+private fun RecipeCard(recipe: RecipeSummary, excluded: List<String>, member: String, onClick: () -> Unit) {
+    val res = LocalContext.current.resources
+    val meals = recipe.meals.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.recipes_meals_line, RecipesFormat.mealsText(res, it)) }
+    val m = recipe.perServing
+    val macros = stringResource(R.string.recipes_macro_line, RecipesFormat.num(m.proteinG, 0), RecipesFormat.num(m.carbsG, 0), RecipesFormat.num(m.fatG, 0))
+    MfpCard(Modifier.fillMaxWidth(), onClick = onClick) {
+        Text(recipe.name, color = MfpTheme.colors.textPrimary, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+        Note(summaryNote(recipe))
+        Note(listOfNotNull(meals, macros).joinToString(" · "))
+        AllergenBadges(recipe.allergens, excluded, member)
+    }
+}
+
+/* -------------------------------------------------------------------------------------------- detail */
+
+/**
+ * Receita (RF-ALI-RECEITA-002, -005, -006, -009; RF-ALI-RESTRICAO-005 C01): prototype Receitas, states `detalhe`,
+ * `acoes` and `excluir`.
+ */
+@Composable
+fun RecipeDetailRoute(recipeId: String, viewModel: RecipeDetailViewModel = hiltViewModel()) {
+    LaunchedEffect(recipeId) { viewModel.load(recipeId) }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val busy by viewModel.busy.collectAsStateWithLifecycle()
+    val error by viewModel.error.collectAsStateWithLifecycle()
+    val snackbar = remember { SnackbarHostState() }
+    CollectEffects(viewModel.effects, snackbar)
+    ShowNotice(viewModel::takeNotice, snackbar)
+    RecipeDetailScreen(state, busy, error, snackbar, viewModel::toggleFavorite, viewModel::delete, viewModel::clearError, viewModel::retry)
+}
+
+@Composable
+internal fun RecipeDetailScreen(
+    state: Load<RecipeDetailViewModel.Content>,
+    busy: Boolean,
+    error: String?,
+    snackbar: SnackbarHostState,
+    onFavorite: () -> Unit,
+    onDelete: (onDone: () -> Unit) -> Unit,
+    onClearError: () -> Unit,
+    onRetry: () -> Unit,
+) {
+    val navigator = LocalMfpNavigator.current
+    val res = LocalContext.current.resources
+    var sheet by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
+    var ingredient by remember { mutableStateOf<RecipeIngredient?>(null) }
+    val c = (state as? Load.Ready)?.value
+    val moreLabel = stringResource(R.string.nutrition_more_actions)
+    val log = { c?.let { navigator.navigate(MfpRoute.DiaryAdd("", "", "", it.recipe.recipeId)) } }
+    RecipesFrame(
+        title = c?.recipe?.name ?: stringResource(R.string.recipes_title),
+        snackbar = snackbar,
+        actions = if (c != null) ({ MfpIconButton(RecipeIcons.More, moreLabel, { sheet = true }) }) else null,
+        dock = if (c != null) ({ MfpActionDock { MfpButton(stringResource(R.string.recipes_log_to_diary), { log() }, Modifier.fillMaxWidth(), large = true) } }) else null,
+    ) {
+        when (state) {
+            Load.Loading -> RecipesLoading()
+            is Load.Failed -> if (state.error.code == "recipe-not-found") {
+                MfpEmptyState(title = stringResource(R.string.recipes_not_found), module = MfpModule.Alimentacao)
+            } else {
+                RecipesLoadError(onRetry)
+            }
+            is Load.Ready -> DetailBody(state.value, error.takeIf { !confirmDelete }) { ingredient = it }
+        }
+    }
+    if (c == null) return
+    val r = c.recipe
+    if (sheet) {
+        MfpSheet(onDismiss = { sheet = false }, title = r.name, closeLabel = stringResource(R.string.common_close)) {
+            if (c.context.canEdit) {
+                SheetAction(RecipeIcons.Edit, stringResource(R.string.nutrition_edit)) {
+                    sheet = false
+                    navigator.navigate(MfpRoute.RecipeEdit(r.recipeId))
+                }
+            }
+            SheetAction(RecipeIcons.Diary, stringResource(R.string.recipes_log_to_diary)) {
+                sheet = false
+                log()
+            }
+            SheetAction(RecipeIcons.Heart, stringResource(if (c.favorite) R.string.recipes_unmark_favorite else R.string.recipes_mark_favorite)) {
+                sheet = false
+                onFavorite()
+            }
+            if (c.context.canEdit) {
+                SheetAction(RecipeIcons.Trash, stringResource(R.string.nutrition_delete), danger = true) {
+                    sheet = false
+                    onClearError()
+                    confirmDelete = true
+                }
+            }
+        }
+    }
+    if (confirmDelete) {
+        MfpDialog(
+            title = stringResource(R.string.nutrition_delete_named, r.name),
+            body = if (r.menuWeeks.isNotEmpty()) stringResource(R.string.recipes_delete_body, RecipesFormat.weeksText(res, r.menuWeeks)) else stringResource(R.string.recipes_delete_body_plain),
+            confirm = stringResource(R.string.nutrition_delete),
+            dismiss = stringResource(R.string.common_cancel),
+            danger = true,
+            busy = busy,
+            onConfirm = { onDelete { confirmDelete = false } },
+            onDismiss = { confirmDelete = false },
+            content = error?.let { e -> { Text(commandErrorText(e), color = MfpTheme.colors.dangerFg, fontSize = 14.sp) } },
+        )
+    }
+    ingredient?.let { i ->
+        MfpSheet(onDismiss = { ingredient = null }, title = i.name, closeLabel = stringResource(R.string.common_close)) {
+            val (values, base) = RecipeRules.ingredientPerServing(i, r.servings)
+            Note(
+                stringResource(
+                    R.string.recipes_ingredient_per_serving,
+                    base?.let { "${RecipesFormat.num(it, 1)} ${RecipesFormat.unit(i.liquid)}" } ?: RecipesFormat.ingredientMeta(i),
+                    RecipesFormat.kcal(values.kcal),
+                    RecipesFormat.num(values.carbsG, 1),
+                    RecipesFormat.num(values.proteinG, 1),
+                    RecipesFormat.num(values.fatG, 1),
+                ),
+            )
+        }
+    }
+}
+
+@Composable
+private fun DetailBody(c: RecipeDetailViewModel.Content, error: String?, onIngredient: (RecipeIngredient) -> Unit) {
+    val res = LocalContext.current.resources
+    val r = c.recipe
+    if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+    val restrictions = c.restrictions
+    if (restrictions != null) {
+        RecipeRules.restrictionConflicts(r, restrictions.excludedAllergens).forEach { conflict ->
+            val restriction = RecipesFormat.restrictionFor(conflict.allergen, restrictions.restrictions)
+            val allergen = RecipesFormat.lower(RecipesFormat.allergenName(conflict.allergen)) +
+                if (conflict.ingredients.isNotEmpty()) " (${conflict.ingredients.joinToString(", ") { RecipesFormat.lower(it) }})" else ""
+            val what = RecipesFormat.lower(restriction?.let { RecipesFormat.restrictionName(it) } ?: RecipesFormat.allergenName(conflict.allergen))
+            MfpBanner(stringResource(R.string.nutrition_restriction_warning, allergen, what, c.context.displayName) + ".", tone = MfpTone.Warning)
+        }
+    }
+    CaloriePanel(r.perServing, stringResource(R.string.recipes_yields_short, r.servings.toString()))
+    val facts = listOfNotNull(
+        stringResource(R.string.recipes_servings_count, r.servings.toString()),
+        r.prepMinutes?.let { RecipesFormat.prepText(res, it) },
+        r.meals.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.recipes_meals_line, RecipesFormat.mealsText(res, it)) },
+    ).joinToString(" · ")
+    Note(facts)
+    Panel {
+        PanelHeading(stringResource(R.string.recipes_ingredients))
+        Column {
+            r.ingredients.forEach { i ->
+                MfpListItem(
+                    title = i.name,
+                    meta = RecipesFormat.ingredientMeta(i),
+                    trailing = { Text("${RecipesFormat.kcal(i.values.kcal)} kcal", color = MfpTheme.colors.textSecondary, fontSize = 14.sp) },
+                    onClick = { onIngredient(i) },
+                )
+            }
+        }
+    }
+    if (!r.instructions.isNullOrBlank()) {
+        Panel {
+            PanelHeading(stringResource(R.string.recipes_instructions))
+            Note(r.instructions)
+        }
+    }
+    Panel {
+        PanelHeading(stringResource(R.string.recipes_nutrients_per_serving))
+        MfpNutritionFacts(factsRows(r), note = if (r.partialNutrients.isNotEmpty()) stringResource(R.string.recipes_partial_note) else null)
+    }
+}

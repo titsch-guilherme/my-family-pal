@@ -52,7 +52,7 @@ object FoodsModule {
         scope.entry<MfpRoute.FoodMeasures> { FoodMeasuresRoute(it.foodId) }
         scope.entry<MfpRoute.FoodAllergens> { FoodAllergensRoute(it.foodId) }
         scope.entry<MfpRoute.Diary> { DiaryRoute(it.memberId, it.date) }
-        scope.entry<MfpRoute.DiaryAdd> { AddFoodRoute(it.memberId, it.date, it.meal) }
+        scope.entry<MfpRoute.DiaryAdd> { AddFoodRoute(it.memberId, it.date, it.meal, it.recipeId) }
         scope.entry<MfpRoute.DiaryMeal> { MealDetailRoute(it.memberId, it.date, it.meal) }
         scope.entry<MfpRoute.DiaryNutrients> { NutrientsRoute(it.memberId, it.date) }
         scope.entry<MfpRoute.MacroTargets> { TargetsRoute(it.memberId) }
