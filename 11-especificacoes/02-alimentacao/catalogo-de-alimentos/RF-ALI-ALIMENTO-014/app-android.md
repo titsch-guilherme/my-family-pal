@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-014
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 6a0add5751c6fc88
+base: 5cb029e4ba57bab0
 atualizado: 2026-12-12
 ---
 
@@ -186,6 +186,13 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - Alimentos: `.sx-row`: gap 12px
 - Alimentos: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `adicionar-alimento-detalhe` | AdicionarAlimento `detalhe` | compact | — |
+| `alimentos-detalhe-base` | Alimentos `detalheBase` | compact | — |
+
 **Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
@@ -232,9 +239,9 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Alimento sem calorias de macros` | `b150b4bfb8ed2577` |
 | Cenário | `Distribuição no detalhe` | `116755fe864e7483` |
 | RN | `RN-ALI-ALIMENTO-016` | `7c24d042188c8660` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `e0cdf747d2eb13cc` |
-| Tela | `alimentacao/AdicionarAlimento` | `67ff5eca4a0603cb` |
-| Tela | `alimentacao/Alimentos` | `a6cfd8656839caf5` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFood.v1.json` | `b3d20e8dd70fddfa` |
+| Tela | `alimentacao/AdicionarAlimento` | `c690642d80f89581` |
+| Tela | `alimentacao/Alimentos` | `f586c877ac73d879` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -271,3 +278,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (e0cdf747→b3d20e8d); Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d); Tela `alimentacao/Alimentos` (a6cfd865→f586c877) |

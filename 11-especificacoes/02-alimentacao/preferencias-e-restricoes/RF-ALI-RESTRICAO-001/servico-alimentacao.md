@@ -7,7 +7,7 @@ rf: RF-ALI-RESTRICAO-001
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 2fd848029cb64be6
+base: d8f7ec8e87674128
 atualizado: 2026-12-12
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 3 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -84,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-ALI-RESTRICAO-001` | `4b5edcf8c7d0f7af` |
 | Cenário | `Escolher uma dieta` | `f5fe1ff700474f38` |
-| Cenário | `Sem dieta` | `06bc5d763bfa9b0b` |
+| Cenário | `Sem dieta` | `3cedef10717ccc27` |
 | Cenário | `Uma dieta por vez` | `0674fa499340c9ea` |
 | RN | `RN-ALI-RESTRICAO-001` | `fe03be968454af33` |
 | RN | `RN-ALI-RESTRICAO-002` | `56907ebd36cc55fd` |
@@ -105,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Cenário `Sem dieta` (06bc5d76→3cedef10) |

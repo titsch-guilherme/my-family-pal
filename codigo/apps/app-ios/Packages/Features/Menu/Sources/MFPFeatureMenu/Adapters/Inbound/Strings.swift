@@ -96,4 +96,7 @@ enum T {
     static var menuRepeatThisWeek: String { pick("Repetir esta semana", "Repeat this week") }
     static var nutritionServing: String { pick("porção", "serving") }
     static var nutritionServings: String { pick("porções", "servings") }
+    static func menuProteinCoverage(_ percent: String) -> String { pick("Prot. \(percent)%", "Prot. \(percent)%") }
+    static func menuCarbsCoverage(_ percent: String) -> String { pick("Carb. \(percent)%", "Carbs \(percent)%") }
+    static func menuFatCoverage(_ percent: String) -> String { pick("Gord. \(percent)%", "Fat \(percent)%") }
 }

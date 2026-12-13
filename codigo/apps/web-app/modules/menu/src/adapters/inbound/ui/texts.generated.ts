@@ -58,6 +58,9 @@ export const PT_BR = {
     mealsCount: (count: string) => `${count} refeições`,
     pastWeekBanner: 'Semana passada. Só consulta: para usar de novo, repita a semana.',
     repeatThisWeek: 'Repetir esta semana',
+    proteinCoverage: (percent: string) => `Prot. ${percent}%`,
+    carbsCoverage: (percent: string) => `Carb. ${percent}%`,
+    fatCoverage: (percent: string) => `Gord. ${percent}%`,
   },
   nutrition: {
     breakfast: 'Café da manhã',
@@ -162,6 +165,9 @@ export const EN_US: Texts = {
     mealsCount: (count: string) => `${count} meals`,
     pastWeekBanner: 'Last week. View only: to use it again, repeat the week.',
     repeatThisWeek: 'Repeat this week',
+    proteinCoverage: (percent: string) => `Prot. ${percent}%`,
+    carbsCoverage: (percent: string) => `Carbs ${percent}%`,
+    fatCoverage: (percent: string) => `Fat ${percent}%`,
   },
   nutrition: {
     breakfast: 'Breakfast',

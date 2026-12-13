@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-012
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: b28db5cbd38d4f5c
+base: e38c3d639621df9f
 atualizado: 2026-12-12
 ---
 
@@ -85,7 +85,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-015` | `466ef9082e6b6bce` |
 | Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `afa92dcbd8d74f05` |
 | Contrato | `codigo/contratos/nutrition/commands/UpdateFood.v1.json` | `66075d40e6bc63ab` |
-| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `54c91a0ecf6b204e` |
+| Contrato | `codigo/contratos/nutrition/queries/SearchFoods.v1.json` | `b917e689ea94e139` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -99,3 +99,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (54c91a0e→b917e689) |

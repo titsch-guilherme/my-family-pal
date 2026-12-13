@@ -7537,6 +7537,69 @@
         "ios:menu",
         "web:menu"
       ]
+    },
+    "diary.planned": {
+      "en-US": "Planned",
+      "pt-BR": "Planejado",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.adjust": {
+      "en-US": "Adjust",
+      "pt-BR": "Ajustar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "recipes.pickOneMeal": {
+      "en-US": "Pick at least one meal",
+      "pt-BR": "Marque ao menos uma refeição",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
+    },
+    "menu.proteinCoverage": {
+      "en-US": "Prot. {percent}%",
+      "pt-BR": "Prot. {percent}%",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.carbsCoverage": {
+      "en-US": "Carbs {percent}%",
+      "pt-BR": "Carb. {percent}%",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.fatCoverage": {
+      "en-US": "Fat {percent}%",
+      "pt-BR": "Gord. {percent}%",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
     }
   }
 }

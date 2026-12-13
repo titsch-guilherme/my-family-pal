@@ -7,7 +7,7 @@ rf: RF-ALI-RECEITA-009
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 00b1e1e7a1f0f41f
+base: c950b847bf9aa33f
 atualizado: 2026-12-12
 ---
 
@@ -82,7 +82,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Conteúdo por porção` | `1c05d3de251880b3` |
 | Cenário | `Nutrientes por porção` | `d7459c4fc65ba8ce` |
 | RN | `RN-ALI-RECEITA-010` | `174421a1594ad27f` |
-| Contrato | `codigo/contratos/nutrition/queries/GetRecipe.v1.json` | `b3f4424458e2377a` |
+| Contrato | `codigo/contratos/nutrition/queries/GetRecipe.v1.json` | `5ba6ab8a078cea10` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -96,3 +96,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (b3f44244→5ba6ab8a) |

@@ -2962,98 +2962,140 @@
         "memberId": "guilherme",
         "date": "2026-12-07",
         "percent": {
-         "kcal": 94
+         "kcal": 94,
+         "protein": 57,
+         "carbs": 114,
+         "fat": 90
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-07",
         "percent": {
-         "kcal": 77
+         "kcal": 77,
+         "protein": 47,
+         "carbs": 94,
+         "fat": 71
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-08",
         "percent": {
-         "kcal": 86
+         "kcal": 86,
+         "protein": 72,
+         "carbs": 89,
+         "fat": 88
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-08",
         "percent": {
-         "kcal": 82
+         "kcal": 82,
+         "protein": 74,
+         "carbs": 84,
+         "fat": 79
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-09",
         "percent": {
-         "kcal": 114
+         "kcal": 114,
+         "protein": 114,
+         "carbs": 111,
+         "fat": 111
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-09",
         "percent": {
-         "kcal": 93
+         "kcal": 93,
+         "protein": 95,
+         "carbs": 92,
+         "fat": 87
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-10",
         "percent": {
-         "kcal": 89
+         "kcal": 89,
+         "protein": 86,
+         "carbs": 80,
+         "fat": 99
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-10",
         "percent": {
-         "kcal": 72
+         "kcal": 72,
+         "protein": 72,
+         "carbs": 66,
+         "fat": 77
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-11",
         "percent": {
-         "kcal": 97
+         "kcal": 97,
+         "protein": 73,
+         "carbs": 98,
+         "fat": 112
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-11",
         "percent": {
-         "kcal": 94
+         "kcal": 94,
+         "protein": 75,
+         "carbs": 91,
+         "fat": 110
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-12",
         "percent": {
-         "kcal": 97
+         "kcal": 97,
+         "protein": 89,
+         "carbs": 79,
+         "fat": 127
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-12",
         "percent": {
-         "kcal": 101
+         "kcal": 101,
+         "protein": 95,
+         "carbs": 82,
+         "fat": 127
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-13",
         "percent": {
-         "kcal": 98
+         "kcal": 98,
+         "protein": 99,
+         "carbs": 79,
+         "fat": 121
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-13",
         "percent": {
-         "kcal": 92
+         "kcal": 92,
+         "protein": 92,
+         "carbs": 78,
+         "fat": 106
         }
        }
       ]
@@ -3822,98 +3864,140 @@
         "memberId": "guilherme",
         "date": "2026-12-14",
         "percent": {
-         "kcal": 94
+         "kcal": 94,
+         "protein": 57,
+         "carbs": 114,
+         "fat": 90
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-14",
         "percent": {
-         "kcal": 77
+         "kcal": 77,
+         "protein": 47,
+         "carbs": 94,
+         "fat": 71
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-15",
         "percent": {
-         "kcal": 100
+         "kcal": 100,
+         "protein": 88,
+         "carbs": 102,
+         "fat": 101
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-15",
         "percent": {
-         "kcal": 82
+         "kcal": 82,
+         "protein": 74,
+         "carbs": 84,
+         "fat": 79
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-16",
         "percent": {
-         "kcal": 114
+         "kcal": 114,
+         "protein": 114,
+         "carbs": 111,
+         "fat": 111
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-16",
         "percent": {
-         "kcal": 93
+         "kcal": 93,
+         "protein": 95,
+         "carbs": 92,
+         "fat": 87
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-17",
         "percent": {
-         "kcal": 89
+         "kcal": 89,
+         "protein": 86,
+         "carbs": 80,
+         "fat": 99
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-17",
         "percent": {
-         "kcal": 72
+         "kcal": 72,
+         "protein": 72,
+         "carbs": 66,
+         "fat": 77
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-18",
         "percent": {
-         "kcal": 115
+         "kcal": 115,
+         "protein": 90,
+         "carbs": 110,
+         "fat": 140
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-18",
         "percent": {
-         "kcal": 94
+         "kcal": 94,
+         "protein": 75,
+         "carbs": 91,
+         "fat": 110
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-19",
         "percent": {
-         "kcal": 112
+         "kcal": 112,
+         "protein": 107,
+         "carbs": 86,
+         "fat": 148
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-19",
         "percent": {
-         "kcal": 91
+         "kcal": 91,
+         "protein": 89,
+         "carbs": 72,
+         "fat": 116
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-20",
         "percent": {
-         "kcal": 112
+         "kcal": 112,
+         "protein": 110,
+         "carbs": 94,
+         "fat": 136
         }
        },
        {
         "memberId": "marina",
         "date": "2026-12-20",
         "percent": {
-         "kcal": 92
+         "kcal": 92,
+         "protein": 92,
+         "carbs": 78,
+         "fat": 106
         }
        }
       ]
@@ -4669,7 +4753,10 @@
         "memberId": "guilherme",
         "date": "2026-12-14",
         "percent": {
-         "kcal": 94
+         "kcal": 94,
+         "protein": 57,
+         "carbs": 114,
+         "fat": 90
         }
        },
        {
@@ -4677,14 +4764,19 @@
         "date": "2026-12-14",
         "percent": {
          "kcal": 77,
-         "protein": 82
+         "protein": 47,
+         "carbs": 94,
+         "fat": 71
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-15",
         "percent": {
-         "kcal": 100
+         "kcal": 100,
+         "protein": 88,
+         "carbs": 102,
+         "fat": 101
         }
        },
        {
@@ -4692,14 +4784,19 @@
         "date": "2026-12-15",
         "percent": {
          "kcal": 82,
-         "protein": 96
+         "protein": 74,
+         "carbs": 84,
+         "fat": 79
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-16",
         "percent": {
-         "kcal": 114
+         "kcal": 114,
+         "protein": 114,
+         "carbs": 111,
+         "fat": 111
         }
        },
        {
@@ -4707,14 +4804,19 @@
         "date": "2026-12-16",
         "percent": {
          "kcal": 93,
-         "protein": 85
+         "protein": 95,
+         "carbs": 92,
+         "fat": 87
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-17",
         "percent": {
-         "kcal": 89
+         "kcal": 89,
+         "protein": 86,
+         "carbs": 80,
+         "fat": 99
         }
        },
        {
@@ -4722,14 +4824,19 @@
         "date": "2026-12-17",
         "percent": {
          "kcal": 72,
-         "protein": 96
+         "protein": 72,
+         "carbs": 66,
+         "fat": 77
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-18",
         "percent": {
-         "kcal": 115
+         "kcal": 115,
+         "protein": 90,
+         "carbs": 110,
+         "fat": 140
         }
        },
        {
@@ -4737,14 +4844,19 @@
         "date": "2026-12-18",
         "percent": {
          "kcal": 94,
-         "protein": 88
+         "protein": 75,
+         "carbs": 91,
+         "fat": 110
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-19",
         "percent": {
-         "kcal": 112
+         "kcal": 112,
+         "protein": 107,
+         "carbs": 86,
+         "fat": 148
         }
        },
        {
@@ -4752,14 +4864,19 @@
         "date": "2026-12-19",
         "percent": {
          "kcal": 91,
-         "protein": 96
+         "protein": 89,
+         "carbs": 72,
+         "fat": 116
         }
        },
        {
         "memberId": "guilherme",
         "date": "2026-12-20",
         "percent": {
-         "kcal": 112
+         "kcal": 112,
+         "protein": 110,
+         "carbs": 94,
+         "fat": 136
         }
        },
        {
@@ -4767,7 +4884,9 @@
         "date": "2026-12-20",
         "percent": {
          "kcal": 92,
-         "protein": 96
+         "protein": 92,
+         "carbs": 78,
+         "fat": 106
         }
        }
       ],

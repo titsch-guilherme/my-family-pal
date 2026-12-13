@@ -259,4 +259,6 @@ enum T {
     static func restrictionsDependentBanner(_ name: String) -> String { pick("Restrições da \(name). Todo adulto da família é responsável por ela e pode alterar.", "\(name)'s restrictions. Every adult in the family is responsible for them and can change them.") }
     static var nutritionServing: String { pick("porção", "serving") }
     static var nutritionServings: String { pick("porções", "servings") }
+    static var diaryPlanned: String { pick("Planejado", "Planned") }
+    static var targetsAdjust: String { pick("Ajustar", "Adjust") }
 }

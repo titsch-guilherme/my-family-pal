@@ -77,4 +77,6 @@
 
     <string name="nutrition_serving">serving</string>
     <string name="nutrition_servings">servings</string>
+
+    <string name="recipes_pick_one_meal">Pick at least one meal</string>
 </resources>

@@ -1,0 +1,163 @@
+{
+ "formato": "mfp-revisao/1",
+ "modulo": "02-alimentacao",
+ "rodada": "2026-12-12-r07",
+ "gerado_em": "2026-12-12T23:24:52",
+ "exportado_em": "2026-12-13T04:30:00Z",
+ "revisor": "Guilherme",
+ "comentario_geral": "Aprovado de antemão na thread ('depois de ajustar as frases pode inicar o desenvolvimento do 02, ja considere aprovado', 2026-12-13 04:03 UTC). As 3 telas entram pela regra de ausência (DEC-061): ganharam só o que o RF aprovado pede. O ADR-0024 não foi decidido.",
+ "itens": {
+  "RF:RF-ALI-CARDAPIO-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "910fcd6acee61dc7",
+   "tipo": "RF",
+   "id": "RF-ALI-CARDAPIO-001",
+   "titulo": "Ver o cardápio da semana"
+  },
+  "RF:RF-ALI-CARDAPIO-004": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "7567126819bbfde0",
+   "tipo": "RF",
+   "id": "RF-ALI-CARDAPIO-004",
+   "titulo": "Ajustar uma refeição"
+  },
+  "RF:RF-ALI-CARDAPIO-005": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "c41ad4d8ef08dcc8",
+   "tipo": "RF",
+   "id": "RF-ALI-CARDAPIO-005",
+   "titulo": "Aprovar o cardápio"
+  },
+  "RF:RF-ALI-CARDAPIO-008": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "618d7b30272c1a60",
+   "tipo": "RF",
+   "id": "RF-ALI-CARDAPIO-008",
+   "titulo": "Navegar entre semanas e consultar semanas passadas"
+  },
+  "RF:RF-ALI-CARDAPIO-010": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "526086b2feba473b",
+   "tipo": "RF",
+   "id": "RF-ALI-CARDAPIO-010",
+   "titulo": "Replicar (duplicar) uma refeição de outro dia ou refeição"
+  },
+  "RF:RF-ALI-CARDAPIO-012": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "ca9289e431019bf4",
+   "tipo": "RF",
+   "id": "RF-ALI-CARDAPIO-012",
+   "titulo": "Replicar (duplicar) um cardápio semanal anterior"
+  },
+  "RF:RF-ALI-ALIMENTO-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "9d704fed67dc54b3",
+   "tipo": "RF",
+   "id": "RF-ALI-ALIMENTO-001",
+   "titulo": "Buscar alimento por nome"
+  },
+  "RF:RF-ALI-ALIMENTO-008": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "f6bd9c7ec2571ccc",
+   "tipo": "RF",
+   "id": "RF-ALI-ALIMENTO-008",
+   "titulo": "Código de barras não encontrado"
+  },
+  "RF:RF-ALI-DIARIO-002": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "8682bf87445394d3",
+   "tipo": "RF",
+   "id": "RF-ALI-DIARIO-002",
+   "titulo": "Navegar entre dias (passado e planejado no futuro)"
+  },
+  "RF:RF-ALI-DIARIO-004": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "7ec4a07e7e0f0b57",
+   "tipo": "RF",
+   "id": "RF-ALI-DIARIO-004",
+   "titulo": "Registrar pelo leitor de código de barras"
+  },
+  "RF:RF-ALI-DIARIO-012": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "c6d745094b72d7e5",
+   "tipo": "RF",
+   "id": "RF-ALI-DIARIO-012",
+   "titulo": "Nutrientes do dia"
+  },
+  "RF:RF-ALI-DIARIO-016": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "126bb8ad8a43f6f1",
+   "tipo": "RF",
+   "id": "RF-ALI-DIARIO-016",
+   "titulo": "Detalhe da refeição registrada"
+  },
+  "RF:RF-ALI-MACRO-003": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "535ea886063d597f",
+   "tipo": "RF",
+   "id": "RF-ALI-MACRO-003",
+   "titulo": "Ver meta de macros"
+  },
+  "RF:RF-ALI-MACRO-012": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "bfca8afeb61bdd94",
+   "tipo": "RF",
+   "id": "RF-ALI-MACRO-012",
+   "titulo": "Avisar quando a meta sugerida ficou antiga"
+  },
+  "RF:RF-ALI-RESTRICAO-001": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "872cd4b9080f3c25",
+   "tipo": "RF",
+   "id": "RF-ALI-RESTRICAO-001",
+   "titulo": "Definir a dieta do membro"
+  },
+  "ART:catalogo-de-textos": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "9cca5526fb20639f",
+   "tipo": "ART",
+   "id": "ART-TEXTOS",
+   "titulo": "Catálogo de textos dos apps"
+  },
+  "TELA:alimentacao/Cardapio": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "bf4d544a18ee9da0",
+   "tipo": "TELA",
+   "id": "alimentacao/Cardapio",
+   "titulo": "Cardápio"
+  },
+  "TELA:alimentacao/Diario": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "c656e297b6f462f2",
+   "tipo": "TELA",
+   "id": "alimentacao/Diario",
+   "titulo": "Diário"
+  },
+  "TELA:alimentacao/MetaNutricional": {
+   "decisao": "aprovado",
+   "feedback": "",
+   "hash": "e807c5f860c0e0c5",
+   "tipo": "TELA",
+   "id": "alimentacao/MetaNutricional",
+   "titulo": "Meta nutricional"
+  }
+ }
+}

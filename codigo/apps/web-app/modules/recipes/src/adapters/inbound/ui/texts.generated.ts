@@ -39,6 +39,7 @@ export const PT_BR = {
     deleteBody: (range: string) => `Esta receita está no cardápio de ${range}. Os cardápios já planejados não mudam, e os registros do diário guardam os valores.`,
     deleted: 'Receita excluída.',
     addOneIngredient: 'Adicione ao menos um ingrediente.',
+    pickOneMeal: 'Marque ao menos uma refeição',
   },
   nutrition: {
     breakfast: 'Café da manhã',
@@ -128,6 +129,7 @@ export const EN_US: Texts = {
     deleteBody: (range: string) => `This recipe is on the menu for ${range}. Menus already planned don't change, and diary entries keep their values.`,
     deleted: 'Recipe deleted.',
     addOneIngredient: 'Add at least one ingredient.',
+    pickOneMeal: 'Pick at least one meal',
   },
   nutrition: {
     breakfast: 'Breakfast',
