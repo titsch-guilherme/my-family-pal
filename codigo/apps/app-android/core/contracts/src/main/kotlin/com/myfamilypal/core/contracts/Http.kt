@@ -40,6 +40,8 @@ data class ProblemDetails(
     val instance: String? = null,
     val code: String? = null,
     val correlationId: String? = null,
+    /** Trace W3C da requisição que falhou: o código que o suporte pede (padroes-obrigatorios §2). */
+    val traceId: String? = null,
     val errors: List<ProblemFieldError> = emptyList(),
 )
 
