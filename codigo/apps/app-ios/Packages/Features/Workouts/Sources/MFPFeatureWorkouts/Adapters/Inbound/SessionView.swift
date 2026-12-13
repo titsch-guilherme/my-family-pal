@@ -166,7 +166,9 @@ public struct SessionView: View {
 
     private func head(_ e: SessionExercise) -> some View {
         HStack(spacing: 14) {
-            LibraryView.art(e.exercise, size: 72, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg)
+            // `.ex-art`: o desenho de 40 com o traço de 2 no viewBox de 24 (3,33 pt).
+            LibraryView.art(e.exercise, size: 72, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg,
+                            lineWidth: 40 / 12)
             VStack(alignment: .leading, spacing: 4) {
                 // Quebra como o navegador ("Remada unilateral com / halter"); o Text evitaria a palavra sozinha.
                 MfpParagraph(e.exercise.name(Fmt.language), .serif, size: 24, style: .title, lineHeight: 1.15)
@@ -350,7 +352,8 @@ public struct SessionView: View {
                 HealthActionRow(glyph: HealthGlyph.chart, title: T.sessionViewHistory) { model.sheet = .history }
                 HealthActionRow(glyph: HealthGlyph.check, title: T.sessionFinishNow, meta: T.sessionFinishNowHelp) { model.finish() }
             }
-            .padding(.horizontal, MfpSpace.s4)
+            // Alinhada ao cabeçalho da folha (20 pt), 7,5 abaixo dele como no protótipo (r12).
+            .padding(.horizontal, MfpSpace.s5).padding(.top, 7.5)
         }
     }
 
@@ -446,7 +449,9 @@ public struct SessionView: View {
                 ForEach(Array(list.enumerated()), id: \.element.id) { i, x in
                     Button { pick(x) } label: {
                         MfpListItem(x.name(Fmt.language), meta: LibraryView.meta(x), divided: true) {
-                            LibraryView.art(x, size: 44, icon: 24, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg)
+                            // `.ex-art` de 44 com o desenho de 40 do CSS da tela (r12).
+                            LibraryView.art(x, size: 44, icon: 40, radius: MfpRadius.lg, fg: MfpColor.moduleSaudeFg, bg: MfpColor.moduleSaudeBg,
+                                            lineWidth: 40 / 12)
                         } trailing: {
                             if x.isFamily { MfpBadge(T.exercisesFamilyBadge, module: .saude) }
                         }

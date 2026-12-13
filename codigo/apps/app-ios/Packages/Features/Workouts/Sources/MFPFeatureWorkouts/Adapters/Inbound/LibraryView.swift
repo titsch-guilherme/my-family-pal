@@ -247,8 +247,7 @@ public struct LibraryView: View {
                     Button(MuscleNames.name(t)) { draft.logType = t }
                 }
             }
-            Text(T.exercisesCreateHelp).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary)
-                .mfpLineHeight(1.45, size: 14)
+            MfpParagraph(T.exercisesCreateHelp, size: 14, style: .subheadline, lineHeight: 1.45, color: MfpColor.textSecondary)
         }
         // `mfp-screen__body--form`: até 560 pt, centralizado.
         .frame(maxWidth: 560, alignment: .leading)

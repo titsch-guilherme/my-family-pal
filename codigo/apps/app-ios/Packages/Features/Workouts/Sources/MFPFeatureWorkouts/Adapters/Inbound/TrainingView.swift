@@ -11,6 +11,7 @@ public struct TrainingView: View {
     let editing: String?
     let onBack: () -> Void
     @State private var snackbar: MfpSnackbarCenter
+    @Environment(\.mfpLeadingNavigationWidth) private var leadingInset
     @State private var editName: String
     @State private var planName: String
     @State private var planWeekly = false
@@ -73,7 +74,11 @@ public struct TrainingView: View {
             // `.proto-snackbar`: 84 pt acima da borda de baixo da tela; no compact a TabBar (fora desta view) já ocupa
             // a maior parte disso, no medium/expanded o respiro fica aqui (acima da barra de ação).
             // `.tp-snack--dock`: acima da barra de ação (164 pt da borda no celular, contando a TabBar; 104 pt nos demais).
-            .overlay { Color.clear.mfpSnackbar(snackbar).padding(.bottom, sizeClass == .regular ? 92 : 88) }
+            // Centrada na janela, não na área de conteúdo: o protótipo a põe no meio da tela (rail e gaveta incluídos).
+            .overlay {
+                Color.clear.mfpSnackbar(snackbar).padding(.bottom, sizeClass == .regular ? 92 : 88)
+                    .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0)
+            }
         }
         .task { if model.state == .loading { await model.refresh() } }
         .onChange(of: model.flow.flash) { _, flash in show(flash) }
@@ -355,12 +360,14 @@ public struct TrainingView: View {
             ForEach(d.days) { day in
                 let on = day.workout != nil
                 VStack(spacing: 2) {
-                    Text(day.weekday.map(Fmt.weekdayShort) ?? "").font(MfpFont.sans(12, .caption))
+                    Text(day.weekday.map(Fmt.weekdayShort) ?? "").font(MfpFont.sans(12, .caption)).mfpLineHeight(1.2, size: 12)
                     Text(day.workout.map { String($0.name.prefix(1)) } ?? "–").font(MfpFont.serif(18, .title3))
+                        .mfpLineHeight(1.1, size: 18, serif: true)
                 }
                 .foregroundStyle(on ? MfpColor.moduleSaudeFg : MfpColor.textSecondary)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
+                // 8 de padding + 1 da borda tracejada: a linha da grade tem a altura do item com borda (54,2).
+                .padding(.vertical, 8 + 1)
                 .background(on ? MfpColor.moduleSaudeBg : .clear, in: .rect(cornerRadius: MfpRadius.md))
                 .overlay {
                     if !on { RoundedRectangle(cornerRadius: MfpRadius.md).strokeBorder(MfpColor.borderDefault, style: StrokeStyle(lineWidth: 1, dash: [3, 3])) }
@@ -413,7 +420,8 @@ public struct TrainingView: View {
                     }
                 }
             }
-            .padding(.vertical, 12).padding(.leading, 6).padding(.trailing, 12)
+            // A borda de 1,5 do protótipo fica fora do padding (box-sizing content); o strokeBorder desenha por dentro.
+            .padding(.vertical, 12 + 1.5).padding(.leading, 6 + 1.5).padding(.trailing, 12 + 1.5)
             .background(day.isRest ? Color.clear : MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay {
                 RoundedRectangle(cornerRadius: MfpRadius.lg)
@@ -441,7 +449,7 @@ public struct TrainingView: View {
                 HStack(alignment: .top, spacing: MfpSpace.s3) {
                     dayNumber(day)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(w.name).font(MfpFont.serif(22, .title2)).foregroundStyle(MfpColor.textPrimary).mfpLineHeight(1.2, size: 22, serif: true)
+                        MfpParagraph(w.name, .serif, size: 22, style: .title2, lineHeight: 1.2)
                         Text(T.workoutsDayDetailMeta(Fmt.duration(minutes: w.estimatedMinutes), Fmt.exercises(w.exerciseCount),
                                                      Fmt.clock(WorkoutRules.defaultRestSeconds)))
                             .font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
@@ -499,12 +507,16 @@ public struct TrainingView: View {
         let breakdown = rests.dropFirst().reduce(rests.first ?? "") { T.healthPlus($0, $1) }
         return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) {
-                MfpStrokeIcon(HealthGlyph.link, size: 14)
+                // No protótipo o <svg> sem tamanho encolhe para 6 pt ao lado do rótulo; o rótulo fica com o resto da
+                // linha e quebra em três ("SUPERSET · / DESCANSO NO FIM: / 3:00 (1:30 + 1:30)").
+                MfpStrokeIcon(HealthGlyph.link, size: 6, lineWidth: 0.5)
                 Text(T.workoutsSupersetRest(Fmt.clock(WorkoutRules.supersetRest(group)), breakdown).uppercased())
-                    .font(MfpFont.sans(12, .caption, .bold)).tracking(0.5)
+                    .font(MfpFont.sans(12, .caption, .bold)).tracking(0.48)
                 Spacer(minLength: 0)
                 Button(T.workoutsUndoSuperset) { Task { await model.ungroup(id) } }
                     .buttonStyle(.mfp(.text, size: .small, fullWidth: false))
+                    // O botão não quebra: quem quebra é o rótulo do superset, como no protótipo (coluna estreita).
+                    .fixedSize()
             }
             .foregroundStyle(MfpColor.moduleSaudeFg)
             .padding(.top, 4)
@@ -599,7 +611,7 @@ public struct TrainingView: View {
                     .buttonStyle(.plain)
                 }
             }
-            .padding(.horizontal, MfpSpace.s5)  // alinhado ao cabeçalho da folha (20 pt)
+            .padding(.horizontal, MfpSpace.s5).padding(.top, 6)  // .tp-sheet-list: alinhada ao cabeçalho, como as outras folhas
         }
     }
 

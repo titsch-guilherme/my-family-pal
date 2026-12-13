@@ -206,10 +206,11 @@ public struct ExerciseView: View {
         }
         // .bl-rec: dt 500 12/1.3; dd 600 18/1.2 com 2 em cima; small 12/1.3 logo abaixo.
         return VStack(alignment: .leading, spacing: 0) {
-            Text(title).font(MfpFont.sans(12, .caption, .medium)).mfpLineHeight(1.3, size: 12)
-            Text(value).font(MfpFont.serif(18, .headline)).mfpLineHeight(1.2, size: 18, serif: true).padding(.top, 2)
+            Text(title).font(MfpFont.sans(12, .caption, .medium)).frame(height: 12 * 1.3)
+            // A altura natural da serifa passa de 1,2; a linha fica presa em 18 × 1,2 = 21,6, como o dd do protótipo.
+            Text(value).font(MfpFont.serif(18, .headline)).frame(height: 18 * 1.2).padding(.top, 2)
             Text(detail.isEmpty ? Fmt.shortDate(r.date) : T.healthJoinDot(detail, Fmt.shortDate(r.date))).font(MfpFont.sans(12, .caption))
-                .mfpLineHeight(1.3, size: 12)
+                .frame(height: 12 * 1.3)
         }
         .foregroundStyle(MfpColor.accentFg)
         .frame(maxWidth: .infinity, alignment: .leading)

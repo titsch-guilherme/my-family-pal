@@ -42,11 +42,11 @@ public struct SummaryView: View {
                 .background(MfpColor.bgApp)
             }
         }
-        // No protótipo o snackbar fica centrado na janela inteira (rail ou gaveta incluídos) e 12 acima do rodapé do
-        // dock: desloca metade do que a navegação ocupa à esquerda.
+        // No protótipo o snackbar fica centrado na janela inteira (rail ou gaveta incluídos) e a 24 da borda de baixo
+        // (`.proto-snackbar--no-tabbar`) em todos os tamanhos: desloca metade do que a navegação ocupa à esquerda.
         .overlay {
             Color.clear.mfpSnackbar(snackbar)
-                .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0, y: sizeClass == .regular ? -12 : 0)
+                .offset(x: sizeClass == .regular ? -leadingInset / 2 : 0, y: -12)
                 .allowsHitTesting(snackbar.current != nil)
         }
         .mfpDialog(isPresented: Binding(get: { model.dialog != nil }, set: { if !$0 { model.dialog = nil } })) { dialog }
@@ -62,8 +62,9 @@ public struct SummaryView: View {
         }
         let canSave = s.canSave
         VStack(alignment: .leading, spacing: 6) {
-            Text(canSave ? T.summaryTitle : T.summaryEmptyTitle).font(MfpFont.serif(30, .largeTitle)).foregroundStyle(MfpColor.textPrimary)
-                .mfpLineHeight(1.1, size: 30, serif: true).accessibilityAddTraits(.isHeader)
+            // Quebra como o navegador ("Nenhuma série / registrada"); o Text evitaria a palavra sozinha na última linha.
+            MfpParagraph(canSave ? T.summaryTitle : T.summaryEmptyTitle, .serif, size: 30, style: .largeTitle, lineHeight: 1.1)
+                .accessibilityAddTraits(.isHeader)
             Text(subtitle(s, sum)).font(MfpFont.sans(14, .subheadline)).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.4, size: 14)
         }
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MfpSpace.s3), count: regular ? 4 : 2), spacing: MfpSpace.s3) {
@@ -121,8 +122,11 @@ public struct SummaryView: View {
 
     private func stat(_ title: String, _ value: String, accent: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 2) {
+            // `.mfp-stat`: dt 500 12/1.3, dd 600 22/1.2 (68 pt com os 12 de respiro).
             Text(title).font(MfpFont.sans(12, .caption, .medium)).foregroundStyle(accent ? MfpColor.accentFg : MfpColor.textSecondary)
+                .mfpLineHeight(1.3, size: 12)
             Text(value).font(MfpFont.serif(22, .title2)).monospacedDigit().foregroundStyle(accent ? MfpColor.accentFg : MfpColor.textPrimary)
+                .mfpLineHeight(1.2, size: 22, serif: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(MfpSpace.s3)

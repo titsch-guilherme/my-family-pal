@@ -395,7 +395,10 @@ import UIKit
     @Test("[RF-SAU-EXECUCAO-005] execucao-treino-trocar-na-hora")
     func execucaoTrocarNaHora() async throws {
         let w = await World()
-        try await gravarSessao("execucao-treino-trocar-na-hora", w, try await sessaoPullover(w)) { await $0.openSwap() }
+        // r12: a troca abre na série 2, com a 1 feita (Pullover 1 de 3), como os estados do descanso.
+        let f = try await sessaoPullover(w, logFirst: true)
+        if var s = f.session { s.rest = nil; f.session = s }
+        try await gravarSessao("execucao-treino-trocar-na-hora", w, f) { await $0.openSwap() }
     }
 
     @Test("[RF-SAU-EXECUCAO-005] execucao-treino-trocar-busca")
