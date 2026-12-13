@@ -25,7 +25,7 @@ final class CountingIDs: IDGenerator, @unchecked Sendable {
 
 struct World {
     static let g = FakeWorkoutsGateway.guilherme, m = FakeWorkoutsGateway.marina, t = FakeWorkoutsGateway.theo
-    static let lia = "m-lia"
+    static let lia = "m-lia1"
 
     let gateway: FakeWorkoutsGateway
     let store: InMemorySessionStore

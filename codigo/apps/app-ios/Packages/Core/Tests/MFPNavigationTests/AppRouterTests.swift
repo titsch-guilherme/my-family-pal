@@ -35,21 +35,21 @@ import Testing
     @Test("[RF-APP-NAV-002] C05 changing the width does not lose the place: the stack and the destination do not depend on the form")
     func widthChangeKeepsPlace() {
         let r = router()
-        r.go(to: .familyMember(id: "m-lia"))
+        r.go(to: .familyMember(id: "m-lia1"))
         #expect(r.showsBar(form: .bar, keyboardOpen: false) == false)
         // Unfolded: the form becomes rail and nothing in the state changes.
         #expect(NavigationForm.forWidth(390) == .bar && NavigationForm.forWidth(900) == .rail)
-        #expect(r.selectedTab == .family && r.familyPath == [.familyMember(id: "m-lia")])
+        #expect(r.selectedTab == .family && r.familyPath == [.familyMember(id: "m-lia1")])
     }
 
     @Test("[RF-APP-NAV-003] C01 coming back to a destination resumes where it was left")
     func returnKeepsPlace() {
         let r = router()
-        r.go(to: .familyMember(id: "m-lia"))
+        r.go(to: .familyMember(id: "m-lia1"))
         r.go(to: .goals)
         r.select(.assistant)
         r.select(.family)
-        #expect(r.familyPath == [.familyMember(id: "m-lia")])
+        #expect(r.familyPath == [.familyMember(id: "m-lia1")])
         r.select(.health)
         #expect(r.section(of: .health) == .goals)
     }
@@ -57,7 +57,7 @@ import Testing
     @Test("[RF-APP-NAV-003] C03 tapping the current destination on an inner screen goes back to the root")
     func reselectGoesToRoot() {
         let r = router()
-        r.go(to: .familyMember(id: "m-lia"))
+        r.go(to: .familyMember(id: "m-lia1"))
         r.select(.family)
         #expect(r.familyPath.isEmpty && r.atRoot)
     }
@@ -91,7 +91,7 @@ import Testing
     @Test("[RF-APP-NAV-005] C04 inner screen on a wide screen: rail and drawer stay visible")
     func wideKeepsRail() {
         let r = router()
-        r.go(to: .familyMember(id: "m-lia"))
+        r.go(to: .familyMember(id: "m-lia1"))
         // The bar does not show in rail/drawer, and the rail and drawer do not depend on `atRoot` (RootView always draws them).
         #expect(!r.showsBar(form: .rail, keyboardOpen: false) && !r.showsBar(form: .drawer, keyboardOpen: false))
         #expect(NavigationForm.forWidth(900) != .bar)

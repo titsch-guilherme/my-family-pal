@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T09:06:09",
+  "atualizado": "2026-12-13T11:32:20",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -3426,14 +3426,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "1c3c3b7dcb68d1b9"
+        },
+        {
+          "rodada": "2026-12-13-r14",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3c8fe09141736875"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-12-r11",
+      "rodada": "2026-12-13-r14",
       "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "1c3c3b7dcb68d1b9",
+      "hash": "3c8fe09141736875",
       "rfs_hash": {
         "RF-IDF-CONVITE-003": "afe073fc46dd1bc7",
         "RF-IDF-CONVITE-005": "b2731c84ce1e4a0e",
@@ -3501,16 +3509,24 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bfade68c94e1a078"
+        },
+        {
+          "rodada": "2026-12-13-r14",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "86fa9183cb5e77e8"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r06",
-      "data": "2026-12-11",
+      "rodada": "2026-12-13-r14",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bfade68c94e1a078",
+      "hash": "86fa9183cb5e77e8",
       "rfs_hash": {
-        "RF-IDF-FAMILIA-002": "aceee69be662467e"
+        "RF-IDF-FAMILIA-002": "a52c7f3a95255203"
       }
     },
     "TELA:identidade-e-familia/Login": {
@@ -4264,6 +4280,20 @@
       "propagado": {
         "em": "2026-12-13T08:21:14",
         "confirmado_por": "Guilherme, thread \"Aplicar DIV-012 e DIV-015\", 2026-12-13 13:20 UTC (\"ambos aprovados\")"
+      }
+    },
+    {
+      "rodada": "2026-12-13-r14",
+      "gerada_em": "2026-12-13T11:19:47",
+      "itens": 116,
+      "registrada_em": "2026-12-13T11:32:20",
+      "revisor": "Guilherme",
+      "aprovados": 2,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T11:32:20",
+        "confirmado_por": "Guilherme, chat do projeto (\"Aprovado\" em resposta à rodada r14 do 01), 2026-12-13 16:32 UTC"
       }
     }
   ],

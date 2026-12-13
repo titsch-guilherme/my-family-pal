@@ -121,7 +121,11 @@ class FamilyScreenshotTest(private val v: Variante) {
                     // Main destination (Família): inside the app frame, with the TabBar (compact) or the rail, as in the app.
                     // Detail screens (pushed on Família): the rail from medium on, no TabBar (RN-APP-NAV-006), as in MfpApp.
                     if (v.caso.destino || v.caso.detalhe) {
-                        MfpNavigationSuite(destinations = destinos, selected = "familia", onSelect = {}, showTabBar = v.caso.destino) {
+                        // Selo de Família (RF-APP-NAV-006, DEC-036): no app aparece depois que a lista do administrador carrega
+                        // (o convite da Ana expirou). Os protótipos Familia e FamiliaAdaptativa o mostram; os perfis avulsos não.
+                        val comSelo = v.caso.destino || (v.tamanho == Tamanho.expanded && v.caso.id in listaDetalhe)
+                        val itens = destinos.map { if (it.key == "familia" && comSelo) it.copy(badge = 1, badgeLabel = "1 convite falhou") else it }
+                        MfpNavigationSuite(destinations = itens, selected = "familia", onSelect = {}, showTabBar = v.caso.destino) {
                             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { tela() }
                         }
                     } else {
@@ -170,6 +174,9 @@ class FamilyScreenshotTest(private val v: Variante) {
          * (roteiro, decision of 2026-12-11).
          */
         private val semListaDetalhe = listOf(Tamanho.compact, Tamanho.medium)
+
+        /** Perfis que, em expanded, são a lista-detalhe do FamiliaAdaptativa (roteiro, `design_por_tamanho`). */
+        private val listaDetalhe = setOf("membro-adulto", "pendente-valido", "pendente-expirado", "dependente")
 
         val casos = listOf(
             Caso(listOf("RF-IDF-FAMILIA-002", "RF-IDF-CONVITE-003", "RF-IDF-CONVITE-005"), "familia-admin", ::familia, destino = true),
