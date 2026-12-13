@@ -254,9 +254,9 @@ public actor HTTPGoalsGateway: GoalsGateway {
         return page.items.map { Self.assessment($0, memberId: memberId) }
     }
 
-    /// QRY-GetHealthProfile (RN-SAU-PROGRESSO-011): input `{memberId}`.
+    /// QRY-GetHealthProfile (RN-SAU-PROGRESSO-011): params `{familyId, memberId}`.
     public func healthProfile(_ familyId: String, memberId: String) async throws -> HealthProfile {
-        let d: HealthProfileDTO = try await query(HealthGoalsPath.getHealthProfile, ["memberId": memberId])
+        let d: HealthProfileDTO = try await query(HealthGoalsPath.getHealthProfile, ["familyId": familyId, "memberId": memberId])
         return Self.profile(d)
     }
 
@@ -266,8 +266,8 @@ public actor HTTPGoalsGateway: GoalsGateway {
     }
 
     /// CMD-UpdateHealthProfile body: absent field unchanged, `null` clears.
-    static func profileBody(memberId: String, _ change: HealthProfileChange) -> [String: JSONValue] {
-        var body: [String: JSONValue] = ["memberId": .string(memberId)]
+    static func profileBody(familyId: String, memberId: String, _ change: HealthProfileChange) -> [String: JSONValue] {
+        var body: [String: JSONValue] = ["familyId": .string(familyId), "memberId": .string(memberId)]
         if let v = change.sex { body["sex"] = v.map { .string($0.rawValue) } ?? .null }
         if let v = change.birthDate { body["birthDate"] = v.map { .string($0.iso) } ?? .null }
         if let v = change.heightCm { body["heightCm"] = v.map { .number($0) } ?? .null }
@@ -277,7 +277,7 @@ public actor HTTPGoalsGateway: GoalsGateway {
     }
 
     public func updateHealthProfile(_ familyId: String, memberId: String, _ change: HealthProfileChange) async throws {
-        try await command(HealthGoalsPath.updateHealthProfile, Self.profileBody(memberId: memberId, change))
+        try await command(HealthGoalsPath.updateHealthProfile, Self.profileBody(familyId: familyId, memberId: memberId, change))
     }
 
     // MARK: Commands

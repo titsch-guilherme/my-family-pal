@@ -153,7 +153,7 @@ import Testing
 
     // MARK: Health profile (RN-SAU-PROGRESSO-011, DEC-082)
 
-    @Test("[RF-SAU-PROGRESSO-008] C03 GetHealthProfile takes {memberId} and maps the stored sex and date of birth")
+    @Test("[RF-SAU-PROGRESSO-008] C03 GetHealthProfile takes {familyId, memberId} and maps the stored sex and date of birth")
     func getHealthProfile() async throws {
         let (gw, t) = gateway(["/GetHealthProfile": """
             {"memberId":"m-1","sex":"male","birthDate":"1996-03-14","heightCm":178,"activityLevel":null,"restingEnergyKcal":null,
@@ -163,7 +163,13 @@ import Testing
         #expect(p.sex == .male && p.birthDate == Day(1996, 3, 14) && p.heightCm == 178 && p.activityLevel == nil && p.restingEnergyKcal == nil)
         let url = try #require(t.requests.first?.url)
         #expect(url.path == "/api/health/v1/queries/GetHealthProfile")
-        #expect(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems == [URLQueryItem(name: "memberId", value: "m-1")])
+        let items = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems)
+        #expect(items == [URLQueryItem(name: "familyId", value: "f-1"), URLQueryItem(name: "memberId", value: "m-1")])
+        // The params against the query contract (additionalProperties: false, required).
+        let contract = try ContractSchema.load("health", "queries", "GetHealthProfile")
+        let params = try #require((contract["properties"] as? [String: Any])?["params"] as? [String: Any])
+        let json = try JSONSerialization.data(withJSONObject: Dictionary(uniqueKeysWithValues: items.map { ($0.name, $0.value ?? "") }))
+        #expect(ContractSchema.violations(of: json, against: params).isEmpty)
     }
 
     @Test("[RF-SAU-PROGRESSO-008] C02 GetHealthProfile with nothing informed maps to an empty profile")
@@ -189,13 +195,13 @@ import Testing
         let body = try #require(t.body("/UpdateHealthProfile"))
         let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
         #expect(json["memberId"] as? String == "m-1" && json["sex"] as? String == "female" && json["birthDate"] is NSNull)
-        #expect(Set(json.keys) == ["memberId", "sex", "birthDate"])
+        #expect(Set(json.keys) == ["familyId", "memberId", "sex", "birthDate"])
     }
 
     @Test("[RF-SAU-PROGRESSO-008] C02 RecordBodyAssessment sends estimateInputs {sex, birthDate}, never ageYears")
     func estimateInputsBirthDate() async throws {
         let (gw, t) = gateway(["/RecordBodyAssessment": """
-            {"commandId":"c-3","status":"completed","aggregateId":"a-1","result":{"entryIds":["e-1","e-2","e-3","e-4"],"estimatedBodyFatPercent":14.9,"reachedGoalIds":[]}}
+            {"commandId":"c-3","status":"completed","aggregateId":"a-1","result":{"entryIds":["e-1","e-2","e-3","e-4"],"estimatedBodyFatPercent":14.9,"reachedGoalIds":[],"missingProfile":[]}}
             """])
         _ = try await gw.recordAssessment("f-1", Self.skinfolds(sex: .male, birthDate: Day(1996, 3, 14)))
         let first = try #require(t.body("/RecordBodyAssessment"))
@@ -320,31 +326,7 @@ import Testing
                                                                                      heightCm: .some(nil), restingEnergyKcal: .some(1800)))
     }
 
-    /// The command's JSON Schema from `codigo/contratos/health/commands`. Until the service thread lands the DEC-082 contract
-    /// change, the decided shape stands in for what is not in the repository yet (UpdateHealthProfile, and `estimateInputs`
-    /// with `birthDate` instead of `ageYears`).
-    static func commandSchema(_ name: String) throws -> [String: Any] {
-        let id: [String: Any] = ["type": "string", "minLength": 1, "maxLength": 64]
-        let decidedInputs: [String: Any] = [
-            "type": "object", "additionalProperties": false, "required": ["sex", "birthDate"],
-            "properties": ["sex": ["type": "string", "enum": ["male", "female"]], "birthDate": ["type": "string", "format": "date"]],
-        ]
-        if name == "UpdateHealthProfile", !ContractSchema.exists("health", "commands", name) {
-            return ["type": "object", "additionalProperties": false, "required": ["memberId"], "properties": [
-                "memberId": id,
-                "sex": ["type": ["string", "null"], "enum": ["male", "female", NSNull()]],
-                "birthDate": ["type": ["string", "null"], "format": "date"],
-                "heightCm": ["type": ["number", "null"], "minimum": 50, "maximum": 272],
-                "activityLevel": ["type": ["string", "null"]],
-                "restingEnergyKcal": ["type": ["integer", "null"], "minimum": 500, "maximum": 10000],
-            ]]
-        }
-        var schema = try ContractSchema.load("health", "commands", name)
-        if name == "RecordBodyAssessment", var props = schema["properties"] as? [String: Any],
-           let inputs = props["estimateInputs"] as? [String: Any], (inputs["properties"] as? [String: Any])?["birthDate"] == nil {
-            props["estimateInputs"] = decidedInputs
-            schema["properties"] = props
-        }
-        return schema
-    }
+    /// The command's JSON Schema from `codigo/contratos/health/commands` (DEC-082 contracts, commit 53c49ab8).
+    static func commandSchema(_ name: String) throws -> [String: Any] { try ContractSchema.load("health", "commands", name) }
+
 }
