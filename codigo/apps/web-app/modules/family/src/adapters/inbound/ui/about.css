@@ -9,3 +9,5 @@
 .mfp-about-lead { margin-bottom: var(--mfp-space-3); }
 /* The entry follows the member list, 12 px below it (Familia and FamiliaAdaptativa). */
 .mfp-about-entry { margin-top: var(--mfp-space-3); }
+/* Internal screen without the TabBar (RF-APP-NAV-005): the snackbar sits 24 px from the bottom, as in SobreApp `semConexao` (RF-APP-DADOS-004). */
+body:has(.mfp-about-bar) .mfp-snackbar-host { bottom: var(--mfp-space-6); }

@@ -130,7 +130,7 @@ private struct AboutFrame: ViewModifier {
         content
             .mfpTopBar(title, back: back, backLabel: T.commonBack)
             .mfpHidesTabBarOnPhone()
-            .modifier(ToastOverlay(flash: model.flash))
+            .modifier(ToastOverlay(flash: model.flash, internalScreen: true))
             .onAppear { model.opener = { openURL($0) } }
     }
 }

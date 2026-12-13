@@ -6333,8 +6333,8 @@
       "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "11a98e13",
-      "capturado_em": "2026-12-13T17:05:12",
+      "sha": "9b6bf36f",
+      "capturado_em": "2026-12-13T17:55:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6356,8 +6356,8 @@
       "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "11a98e13",
-      "capturado_em": "2026-12-13T17:05:12",
+      "sha": "9b6bf36f",
+      "capturado_em": "2026-12-13T17:55:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6379,8 +6379,8 @@
       "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "11a98e13",
-      "capturado_em": "2026-12-13T17:05:12",
+      "sha": "9b6bf36f",
+      "capturado_em": "2026-12-13T17:55:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -6402,8 +6402,8 @@
       "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
       "dados": "app com adaptadores simulados",
-      "sha": "11a98e13",
-      "capturado_em": "2026-12-13T17:05:12",
+      "sha": "9b6bf36f",
+      "capturado_em": "2026-12-13T17:55:10",
       "origem": "swift-snapshot-testing"
     },
     {
@@ -8653,9 +8653,9 @@
       "tema": "claro",
       "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 77869); localhost:3300: servidor desta worktree (pid 77868)",
-      "sha": "279e4141",
-      "capturado_em": "2026-12-13T16:35:20",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 33727)",
+      "sha": "9b6bf36f",
+      "capturado_em": "2026-12-13T17:55:34",
       "origem": "playwright"
     },
     {
@@ -8676,9 +8676,9 @@
       "tema": "claro",
       "descricao": "Tocou em Termos de Uso sem conexão: aviso de ação indisponível, sem abrir o navegador",
       "roteiro": "sobre-sem-conexao",
-      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 77869); localhost:3300: servidor desta worktree (pid 77868)",
-      "sha": "279e4141",
-      "capturado_em": "2026-12-13T16:35:24",
+      "dados": "web-app com adaptadores simulados (dev.fakeAdapters) · localhost:3000: servidor desta worktree (pid 33727)",
+      "sha": "9b6bf36f",
+      "capturado_em": "2026-12-13T17:55:38",
       "origem": "playwright"
     },
     {
@@ -8758,5 +8758,5 @@
       "origem": "playwright"
     }
   ],
-  "atualizado": "2026-12-13T17:05:38"
+  "atualizado": "2026-12-13T17:55:38"
 }

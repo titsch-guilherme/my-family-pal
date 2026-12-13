@@ -66,6 +66,7 @@ function AboutBar(props: { readonly title: string; readonly to?: string }) {
   const to = props.to ?? (stacked ? routes.family.root() : undefined);
   return (
     <TopBar
+      className="mfp-about-bar"
       title={props.title}
       navigation={
         to ? (
