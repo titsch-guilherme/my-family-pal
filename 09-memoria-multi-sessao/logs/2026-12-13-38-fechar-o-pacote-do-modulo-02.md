@@ -40,3 +40,8 @@ Mergear o PR 56 e seguir com os próximos passos: fechar o pacote de implementa�
 
 - Estados que o protótipo não desenha (cerca de 19 cenários, em `cenarios_sem_estado` com o motivo): aceitos como teste de componente, salvo decisão contrária.
 - Restrições: a tela lista alérgenos (crustáceos e moluscos separados) e o artefato tem uma restrição só ("Alergia a frutos do mar"). Recomendação: seguir o artefato.
+
+## DEC-059: o que foi aplicado e o que ficou
+
+- **Módulo 00 (DIV-014): aplicado.** `RN-APP-NAV-008`, o cenário "Seções de Alimentação" e o estado `secoesAlimentacao` da NavegacaoPrincipal passam a "Cardápio · Diário · Receitas · Alimentos". Rodada `10-revisoes-de-requisitos/00-compartilhado/revisoes/2026-12-12-r08` gerada com 3 itens. Enquanto ela não é aprovada, o 00 cai de 15 para 4 RFs prontos (a capacidade de navegação mudou); por isso a aprovação da r08 deve vir junto com o merge.
+- **Módulos 01 e 03 (DIV-012, DIV-015): não aplicado.** No 01 há 32 linhas que ligam administrador a dependente (regras, matriz `RN-IDF-MEMBRO-012`, cenários) e o módulo já está implementado e validado nas três plataformas; trocar "administrador" por "qualquer adulto" pede escolher ação por ação (criar, remover, converter, editar) e mexe em código entregue. O 03 está em implementação em outra branch. Não é correção de texto: fica para o responsável, com proposta própria.

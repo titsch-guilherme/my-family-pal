@@ -1,6 +1,6 @@
 {
   "modulo": "00-compartilhado",
-  "atualizado": "2026-12-12T22:53:06",
+  "atualizado": "2026-12-12T22:55:43",
   "itens": {
     "MOD:00-compartilhado": {
       "tipo": "MOD",
@@ -911,6 +911,12 @@
         "em": "2026-12-12T16:47:07",
         "confirmado_por": "Guilherme, thread 'Auditar desenvolvimento do 00-compartilhado': 'Aprovado' (2026-12-12 21:37 UTC), resposta ao pedido de aprovação da r07"
       }
+    },
+    {
+      "rodada": "2026-12-12-r08",
+      "gerada_em": "2026-12-12T22:55:43",
+      "itens": 51,
+      "registrada_em": null
     }
   ],
   "auditorias": [
