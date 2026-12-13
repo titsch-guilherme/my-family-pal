@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-CONVITE-008-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-008
@@ -180,3 +180,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | status a atualizar → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` (85039378→4c52b2b7) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/family/commands/RenewInvite.v1.json` (a54a456a→b55620ce) |
+| 2026-12-13 | status a atualizar → implementada |  |

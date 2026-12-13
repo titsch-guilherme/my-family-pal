@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-CONVITE-002-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-002
@@ -224,3 +224,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | base alterada; status em implementação → a atualizar | Tela `identidade-e-familia/Compartilhar` (c245e18c→e72db56e); Tela `identidade-e-familia/Convite` (f0778225→234aa23a) |
 | 2026-12-11 | status a atualizar → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` (85039378→4c52b2b7); Tela `identidade-e-familia/Convite` (234aa23a→fdbc3a88) |
+| 2026-12-13 | status a atualizar → implementada |  |

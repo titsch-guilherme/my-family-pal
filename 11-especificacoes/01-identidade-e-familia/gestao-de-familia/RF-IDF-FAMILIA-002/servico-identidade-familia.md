@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-FAMILIA-002-servico-identidade-familia
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-FAMILIA-002
@@ -105,3 +105,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-09 | status implementada → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Lista vista por um membro sem papel de administrador` (2795ed96→a78092a8); RN `RN-IDF-FAMILIA-010` (603965ed→7b97a7ee) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/family/queries/ListPendingInvites.v1.json` (89ce610b→f70e0f03) |
+| 2026-12-13 | status a atualizar → implementada |  |

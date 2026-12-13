@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-IDF-CONVITE-001-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-IDF-CONVITE-001
@@ -199,3 +199,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-11 | status a atualizar → implementada |  |
 | 2026-12-13 | base alterada; status implementada → a atualizar | Cenário `Membro adiciona só dependente (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Membro sem permissão` (removido); Componente `NavigationRail` (1ef68b25→4feab192); Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` (85039378→4c52b2b7); RF `RF-IDF-CONVITE-001` (604ce60b→061f4efe); RN `RN-IDF-CONVITE-001` (33d4f34c→da77a896); Tela `identidade-e-familia/Convite` (234aa23a→fdbc3a88) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/family/commands/AddDependent.v1.json` (ec0b850e→4798891e) |
+| 2026-12-13 | status a atualizar → implementada |  |
