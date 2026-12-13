@@ -9337,6 +9337,13 @@
         "web:goals"
       ]
     },
+    "assessment.birthDateAdultOnly": {
+      "en-US": "The estimate is for adults: the date of birth must be of someone aged 18 or over on the assessment date.",
+      "pt-BR": "A estimativa é só para adultos: a data de nascimento precisa ser de alguém com 18 anos ou mais na data da avaliação.",
+      "destinos": [
+        "android:goals"
+      ]
+    },
     "assessment.ageUnit": {
       "en-US": "years",
       "pt-BR": "anos",
