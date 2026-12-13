@@ -3,7 +3,7 @@
   "titulo": "05-backoffice",
   "sigla": "BKO",
   "data": "2026-12-13",
-  "gerado_em": "2026-12-13T13:50:27",
+  "gerado_em": "2026-12-13T13:52:32",
   "total_rf": 57,
   "prontos": 0,
   "percentual": 0.0,
@@ -101,8 +101,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Entrar (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -126,7 +126,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -223,8 +223,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Entrar (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -248,7 +248,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -345,8 +345,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Entrar (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -370,7 +370,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -467,8 +467,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Entrar (em revisão), FichaUsuario (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -481,19 +481,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -589,8 +589,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Entrar (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -614,7 +614,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -711,8 +711,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Operadores (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -725,8 +725,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -736,7 +736,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -833,8 +833,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Busca (em revisão), Operadores (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -847,8 +847,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "DataTable (em revisão), InlineConfirm (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -858,7 +858,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -955,8 +955,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Entrar (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -980,7 +980,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -1077,8 +1077,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaUsuario (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1091,19 +1091,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -1199,8 +1199,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaFamilia (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1213,19 +1213,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -1321,8 +1321,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaUsuario (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1335,19 +1335,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 3,
+      "falhas": 1,
+      "avisos": 2,
       "pronto": false
     },
     {
@@ -1443,8 +1443,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaFamilia (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1457,19 +1457,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -1565,8 +1565,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaFamilia (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1579,19 +1579,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -1687,8 +1687,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaFamilia (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1701,19 +1701,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -1809,8 +1809,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaUsuario (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1823,19 +1823,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -1931,8 +1931,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaUsuario (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -1945,19 +1945,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -2053,8 +2053,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaFamilia (em revisão), FichaUsuario (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -2067,19 +2067,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -3273,8 +3273,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Catalogo (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3287,19 +3287,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-lote-do-catalogo (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -3395,8 +3395,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Lotes (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3409,19 +3409,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-lote-do-catalogo (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -3517,8 +3517,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Lotes (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3531,19 +3531,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-lote-do-catalogo (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -3639,8 +3639,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Lotes (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3653,19 +3653,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-lote-do-catalogo (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -3761,8 +3761,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Catalogo (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3775,19 +3775,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-lote-do-catalogo (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -3883,8 +3883,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Catalogo (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -3897,19 +3897,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-lote-do-catalogo (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -4005,8 +4005,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Lotes (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4019,19 +4019,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-lote-do-catalogo (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -4127,8 +4127,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Catalogo (em revisão), Lotes (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4141,19 +4141,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "DataTable (em revisão), InlineConfirm (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "02-lote-do-catalogo (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -4249,8 +4249,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Entrar (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4274,7 +4274,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 2,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -4981,8 +4981,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Operadores (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -4995,8 +4995,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5006,7 +5006,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -5225,8 +5225,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Trilha (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5239,19 +5239,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -5347,8 +5347,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Trilha (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5361,8 +5361,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5372,7 +5372,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -5469,8 +5469,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Trilha (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5483,8 +5483,8 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5494,7 +5494,7 @@
           "detalhe": "Nenhum fluxo cita o RF."
         }
       ],
-      "falhas": 3,
+      "falhas": 1,
       "avisos": 2,
       "pronto": false
     },
@@ -5591,8 +5591,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "UsoDoAssistente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5605,19 +5605,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "03-calibrar-assistente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -5713,8 +5713,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "UsoDoAssistente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5727,19 +5727,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "03-calibrar-assistente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -5835,8 +5835,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaFamilia (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5849,19 +5849,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "03-calibrar-assistente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -5957,8 +5957,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "UsoDoAssistente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -5971,19 +5971,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "03-calibrar-assistente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -6079,8 +6079,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaFamilia (em revisão), UsoDoAssistente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6093,19 +6093,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "03-calibrar-assistente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -6201,8 +6201,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "UsoDoAssistente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6215,19 +6215,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "03-calibrar-assistente (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -6323,8 +6323,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "Busca (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6337,19 +6337,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -6445,8 +6445,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaUsuario (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6459,19 +6459,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -6567,8 +6567,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaFamilia (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6581,19 +6581,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -6689,8 +6689,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaFamilia (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6703,19 +6703,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -6811,8 +6811,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaFamilia (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6825,19 +6825,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     },
     {
@@ -6933,8 +6933,8 @@
           "grupo": "Design",
           "chave": "tela_aprovada",
           "rotulo": "Telas aprovadas",
-          "status": "falha",
-          "detalhe": "FichaUsuario (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
@@ -6947,19 +6947,19 @@
           "grupo": "Design",
           "chave": "componentes",
           "rotulo": "Componentes aprovados",
-          "status": "falha",
-          "detalhe": "InlineConfirm (em revisão), DataTable (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         },
         {
           "grupo": "Design",
           "chave": "fluxo",
           "rotulo": "Fluxo aprovado",
-          "status": "aviso",
-          "detalhe": "01-atender-suporte (em revisão)"
+          "status": "ok",
+          "detalhe": ""
         }
       ],
-      "falhas": 3,
-      "avisos": 2,
+      "falhas": 1,
+      "avisos": 1,
       "pronto": false
     }
   ],
@@ -7039,285 +7039,6 @@
         "pendente (API admin, rotas administrativas do `api-agente`)",
         "pendente (API admin → `Admin*` dos três serviços)"
       ]
-    },
-    {
-      "chave": "COMP:DataTable",
-      "tipo": "COMP",
-      "rotulo": "Componente DataTable",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-ACESSO-004",
-        "RF-BKO-ACESSO-006",
-        "RF-BKO-ACESSO-007",
-        "RF-BKO-ACAO-001",
-        "RF-BKO-ACAO-002",
-        "RF-BKO-ACAO-003",
-        "RF-BKO-ACAO-004",
-        "RF-BKO-ACAO-005",
-        "RF-BKO-ACAO-006",
-        "RF-BKO-ACAO-007",
-        "RF-BKO-ACAO-008",
-        "RF-BKO-ACAO-009",
-        "RF-BKO-CATBASE-001",
-        "RF-BKO-CATBASE-002",
-        "RF-BKO-CATBASE-003",
-        "RF-BKO-CATBASE-004",
-        "RF-BKO-CATBASE-005",
-        "RF-BKO-CATBASE-006",
-        "RF-BKO-CATBASE-007",
-        "RF-BKO-CATBASE-008",
-        "RF-BKO-MCP-007",
-        "RF-BKO-AUDIT-001",
-        "RF-BKO-AUDIT-002",
-        "RF-BKO-AUDIT-003",
-        "RF-BKO-USOIA-001",
-        "RF-BKO-USOIA-002",
-        "RF-BKO-USOIA-003",
-        "RF-BKO-USOIA-004",
-        "RF-BKO-USOIA-005",
-        "RF-BKO-USOIA-006",
-        "RF-BKO-VISAO-001",
-        "RF-BKO-VISAO-002",
-        "RF-BKO-VISAO-003",
-        "RF-BKO-VISAO-004",
-        "RF-BKO-VISAO-005",
-        "RF-BKO-VISAO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "COMP:InlineConfirm",
-      "tipo": "COMP",
-      "rotulo": "Componente InlineConfirm",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-ACESSO-004",
-        "RF-BKO-ACESSO-006",
-        "RF-BKO-ACESSO-007",
-        "RF-BKO-ACAO-001",
-        "RF-BKO-ACAO-002",
-        "RF-BKO-ACAO-003",
-        "RF-BKO-ACAO-004",
-        "RF-BKO-ACAO-005",
-        "RF-BKO-ACAO-006",
-        "RF-BKO-ACAO-007",
-        "RF-BKO-ACAO-008",
-        "RF-BKO-ACAO-009",
-        "RF-BKO-CATBASE-002",
-        "RF-BKO-CATBASE-003",
-        "RF-BKO-CATBASE-004",
-        "RF-BKO-CATBASE-007",
-        "RF-BKO-CATBASE-008",
-        "RF-BKO-MCP-007",
-        "RF-BKO-USOIA-003",
-        "RF-BKO-USOIA-005",
-        "RF-BKO-VISAO-002",
-        "RF-BKO-VISAO-003",
-        "RF-BKO-VISAO-004",
-        "RF-BKO-VISAO-005",
-        "RF-BKO-VISAO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "FLUXO:backoffice/01-atender-suporte",
-      "tipo": "FLUXO",
-      "rotulo": "Fluxo 01-atender-suporte",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-ACESSO-004",
-        "RF-BKO-ACAO-001",
-        "RF-BKO-ACAO-002",
-        "RF-BKO-ACAO-003",
-        "RF-BKO-ACAO-004",
-        "RF-BKO-ACAO-005",
-        "RF-BKO-ACAO-006",
-        "RF-BKO-ACAO-007",
-        "RF-BKO-ACAO-008",
-        "RF-BKO-ACAO-009",
-        "RF-BKO-AUDIT-001",
-        "RF-BKO-VISAO-001",
-        "RF-BKO-VISAO-002",
-        "RF-BKO-VISAO-003",
-        "RF-BKO-VISAO-004",
-        "RF-BKO-VISAO-005",
-        "RF-BKO-VISAO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:backoffice/FichaFamilia",
-      "tipo": "TELA",
-      "rotulo": "Tela FichaFamilia",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-ACAO-002",
-        "RF-BKO-ACAO-004",
-        "RF-BKO-ACAO-005",
-        "RF-BKO-ACAO-006",
-        "RF-BKO-ACAO-009",
-        "RF-BKO-USOIA-003",
-        "RF-BKO-USOIA-005",
-        "RF-BKO-VISAO-003",
-        "RF-BKO-VISAO-004",
-        "RF-BKO-VISAO-005"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:backoffice/FichaUsuario",
-      "tipo": "TELA",
-      "rotulo": "Tela FichaUsuario",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-ACESSO-004",
-        "RF-BKO-ACAO-001",
-        "RF-BKO-ACAO-003",
-        "RF-BKO-ACAO-007",
-        "RF-BKO-ACAO-008",
-        "RF-BKO-ACAO-009",
-        "RF-BKO-VISAO-002",
-        "RF-BKO-VISAO-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "FLUXO:backoffice/02-lote-do-catalogo",
-      "tipo": "FLUXO",
-      "rotulo": "Fluxo 02-lote-do-catalogo",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-CATBASE-001",
-        "RF-BKO-CATBASE-002",
-        "RF-BKO-CATBASE-003",
-        "RF-BKO-CATBASE-004",
-        "RF-BKO-CATBASE-005",
-        "RF-BKO-CATBASE-006",
-        "RF-BKO-CATBASE-007",
-        "RF-BKO-CATBASE-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:backoffice/Entrar",
-      "tipo": "TELA",
-      "rotulo": "Tela Entrar",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-ACESSO-001",
-        "RF-BKO-ACESSO-002",
-        "RF-BKO-ACESSO-003",
-        "RF-BKO-ACESSO-004",
-        "RF-BKO-ACESSO-005",
-        "RF-BKO-ACESSO-008",
-        "RF-BKO-MCP-001"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "FLUXO:backoffice/03-calibrar-assistente",
-      "tipo": "FLUXO",
-      "rotulo": "Fluxo 03-calibrar-assistente",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-USOIA-001",
-        "RF-BKO-USOIA-002",
-        "RF-BKO-USOIA-003",
-        "RF-BKO-USOIA-004",
-        "RF-BKO-USOIA-005",
-        "RF-BKO-USOIA-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:backoffice/Lotes",
-      "tipo": "TELA",
-      "rotulo": "Tela Lotes",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-CATBASE-002",
-        "RF-BKO-CATBASE-003",
-        "RF-BKO-CATBASE-004",
-        "RF-BKO-CATBASE-007",
-        "RF-BKO-CATBASE-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:backoffice/UsoDoAssistente",
-      "tipo": "TELA",
-      "rotulo": "Tela UsoDoAssistente",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-USOIA-001",
-        "RF-BKO-USOIA-002",
-        "RF-BKO-USOIA-004",
-        "RF-BKO-USOIA-005",
-        "RF-BKO-USOIA-006"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:backoffice/Catalogo",
-      "tipo": "TELA",
-      "rotulo": "Tela Catalogo",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-CATBASE-001",
-        "RF-BKO-CATBASE-005",
-        "RF-BKO-CATBASE-006",
-        "RF-BKO-CATBASE-008"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:backoffice/Operadores",
-      "tipo": "TELA",
-      "rotulo": "Tela Operadores",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-ACESSO-006",
-        "RF-BKO-ACESSO-007",
-        "RF-BKO-MCP-007"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:backoffice/Trilha",
-      "tipo": "TELA",
-      "rotulo": "Tela Trilha",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-AUDIT-001",
-        "RF-BKO-AUDIT-002",
-        "RF-BKO-AUDIT-003"
-      ],
-      "ausente": false,
-      "detalhes": []
-    },
-    {
-      "chave": "TELA:backoffice/Busca",
-      "tipo": "TELA",
-      "rotulo": "Tela Busca",
-      "situacao": "em revisão",
-      "rfs": [
-        "RF-BKO-ACESSO-007",
-        "RF-BKO-VISAO-001"
-      ],
-      "ausente": false,
-      "detalhes": []
     }
   ],
   "por_tipo": {
@@ -7363,27 +7084,27 @@
     },
     "TELA": {
       "total": 9,
-      "aprovado": 0,
-      "em_revisao": 9,
+      "aprovado": 9,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 9
     },
     "FLUXO": {
       "total": 3,
-      "aprovado": 0,
-      "em_revisao": 3,
+      "aprovado": 3,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 0
+      "rev_aprovado": 3
     },
     "COMP": {
       "total": 16,
-      "aprovado": 14,
-      "em_revisao": 2,
+      "aprovado": 16,
+      "em_revisao": 0,
       "rascunho": 0,
       "rejeitado": 0,
-      "rev_aprovado": 14
+      "rev_aprovado": 16
     },
     "ADR": {
       "total": 11,
@@ -7395,9 +7116,7 @@
     }
   },
   "falhas_por_check": {
-    "Contratos no catálogo": 57,
-    "Telas aprovadas": 42,
-    "Componentes aprovados": 36
+    "Contratos no catálogo": 57
   },
   "pqs_abertas": [],
   "adiadas": [
@@ -7509,14 +7228,28 @@
     "CAP:visao-do-usuario-e-da-familia": "aprovado na rodada 2026-12-13-r01",
     "ART:catalogo-de-textos": "aprovado na rodada 2026-12-13-r02 de 04-assistente-ia",
     "ART:dados-de-exemplo": "aprovado na rodada 2026-12-13-r02 de 04-assistente-ia",
+    "TELA:backoffice/Busca": "aprovado na rodada 2026-12-13-r02",
+    "TELA:backoffice/Catalogo": "aprovado na rodada 2026-12-13-r02",
+    "TELA:backoffice/Entrar": "aprovado na rodada 2026-12-13-r02",
+    "TELA:backoffice/FichaFamilia": "aprovado na rodada 2026-12-13-r02",
+    "TELA:backoffice/FichaUsuario": "aprovado na rodada 2026-12-13-r02",
+    "TELA:backoffice/Lotes": "aprovado na rodada 2026-12-13-r02",
+    "TELA:backoffice/Operadores": "aprovado na rodada 2026-12-13-r02",
+    "TELA:backoffice/Trilha": "aprovado na rodada 2026-12-13-r02",
+    "TELA:backoffice/UsoDoAssistente": "aprovado na rodada 2026-12-13-r02",
+    "FLUXO:backoffice/01-atender-suporte": "aprovado na rodada 2026-12-13-r02",
+    "FLUXO:backoffice/02-lote-do-catalogo": "aprovado na rodada 2026-12-13-r02",
+    "FLUXO:backoffice/03-calibrar-assistente": "aprovado na rodada 2026-12-13-r02",
     "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Banner": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Button": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Card": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:Chip": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:DataTable": "aprovado na rodada 2026-12-13-r02",
     "COMP:EmptyState": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
     "COMP:Field": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
+    "COMP:InlineConfirm": "aprovado na rodada 2026-12-13-r02",
     "COMP:NavigationRail": "aprovado na rodada 2026-12-12-r11 de 03-saude-e-exercicios",
     "COMP:ProgressBar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
     "COMP:SegmentedControl": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",

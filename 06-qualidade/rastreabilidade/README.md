@@ -17,7 +17,7 @@ Matriz que liga **requisito → quem o implementa → contrato → qualidade exi
 - **Componentes:** `and` = `app-android`, `ios` = `app-ios`, `web` = `web-app`, `id-fam` = serviço `identidade-família` (`servicos-cqrs`), `agente` = `api-agente`, `land` = `landing-page` (página `/invite/{token}`), `espera` = `servico-lista-de-espera` (proposto no ADR-0037, condicional à PQ-009), `ali` = `servico-alimentacao`, `sau` = `servico-saude`, `admin` = `web-admin-app`, `apps` = `and, ios, web`.
 - **RNF:** IDs de `02-requisitos-nao-funcionais/`. RNF transversais a quase todas as linhas (`RNF-SEG-008`, `RNF-OBS-001`, `RNF-OBS-003`, `RNF-USAB-001`, `RNF-USAB-003`, `RNF-COMPAT-004`) valem para tudo e são citados só onde pesam mais.
 - **ADRs:** todos `proposto`. Os que valem para todas as linhas: ADR-0006 (Lambda), ADR-0016 (TypeScript), ADR-0018 (contratos), ADR-0020 (DynamoDB).
-- **Tela:** número, nome e estado (`?state=`) da tela em `05-design/telas/identidade-e-familia.md` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Dependente, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite, 12 Termos, 13 InicioDependente), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/_arquivo/0-prototipo-inicial/`; `R1 <Tela>` = tela em rascunho em `05-design/telas/1-rascunho/<modulo>/<Tela>/` (treinos, desde 2026-12-09). No módulo 05, `R2 <n> <Tela>` = tela em revisão em `05-design/telas/2-em-revisao/backoffice/<Tela>/` e `sem tela (API e MCP)` = RF sem interface própria, provado pelo contrato e pelos testes da API e do MCP. `n/p` = não prototipada.
+- **Tela:** número, nome e estado (`?state=`) da tela em `05-design/telas/identidade-e-familia.md` (1 Login, 2 CriarFamilia, 3 Familia, 4 Convite, 5 Compartilhar, 6 MembroPendente, 7 PerfilAdulto, 8 Dependente, 9 FamiliaAdaptativa, 10 ConviteWeb, 11 AceitarConvite, 12 Termos, 13 InicioDependente), copiado da tabela "Rastreabilidade" do `README.md` do protótipo (fonte desta coluna para `RF-IDF-*`). Nos módulos 02 e 03, `P0 <arquivo>` = `05-design/_arquivo/0-prototipo-inicial/`; `R1 <Tela>` = tela em rascunho em `05-design/telas/1-rascunho/<modulo>/<Tela>/` (treinos, desde 2026-12-09). No módulo 05, `<n> <Tela>` = tela de `05-design/telas/backoffice.md` (aprovadas na r02 de 2026-12-13) e `sem tela (API e MCP)` = RF sem interface própria, provado pelo contrato e pelos testes da API e do MCP. `n/p` = não prototipada.
 
 Fluxo de uso: ao implementar um RF, **não edite a coluna "Teste" à mão**. Crie o registro do RF em [`../validacoes/`](../validacoes/README.md) com `validacao.py novo <RF>`. Nele, cada cenário Gherkin aponta o teste em `codigo/`, onde ele roda (`CI <workflow>` ou `Local <dispositivo>`) e a execução, com o SHA, o resultado e o run da CI ou o `PR #<n>` com a evidência. Depois rode `validacao.py indice <modulo> --matriz` para atualizar esta coluna. Processo completo em [`validacoes` → Processo](../validacoes/README.md#processo-sempre-que-um-requisito-for-implementado-e-validado).
 
@@ -408,39 +408,39 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-BKO-ACESSO-001 | Entrar com passkey | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | R2 1 Entrar | NI |
-| RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | R2 1 Entrar | NI |
-| RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | R2 1 Entrar | NI |
-| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | R2 1 Entrar, 3 FichaUsuario | NI |
-| RF-BKO-ACESSO-005 | Sessão com prazo e saída | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | R2 1 Entrar | NI |
-| RF-BKO-ACESSO-006 | Gerir operadores | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | R2 9 Operadores | NI |
-| RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | R2 2 Busca, 9 Operadores | NI |
-| RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | R2 1 Entrar | NI |
+| RF-BKO-ACESSO-001 | Entrar com passkey | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
+| RF-BKO-ACESSO-002 | Primeiro acesso: cadastrar passkey e método de reserva | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
+| RF-BKO-ACESSO-003 | Um login para o frontend, a API e o MCP | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
+| RF-BKO-ACESSO-004 | Reautenticar antes de ação irreversível | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar, 3 FichaUsuario | NI |
+| RF-BKO-ACESSO-005 | Sessão com prazo e saída | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
+| RF-BKO-ACESSO-006 | Gerir operadores | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 9 Operadores | NI |
+| RF-BKO-ACESSO-007 | Papel limita o que aparece e o que executa | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 2 Busca, 9 Operadores | NI |
+| RF-BKO-ACESSO-008 | Recuperar o acesso quando perde a passkey | admin, mcp | pendente (pool do backoffice; API admin → operadores) | RNF-SEG-004, RNF-ADMIN-SEG-001, RNF-ADMIN-SEG-005 | ADR-0015, ADR-0060 | 1 Entrar | NI |
 
 #### Visão do usuário e da família (`visao-do-usuario-e-da-familia`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-BKO-VISAO-001 | Buscar usuário ou família | admin, mcp, id-fam, ali, sau | pendente (API admin → `Admin*` dos três serviços) | RNF-PRIV-013, RNF-ADMIN-PRIV-001, RNF-ADMIN-API-001 | ADR-0061 | R2 2 Busca | NI |
-| RF-BKO-VISAO-002 | Ficha do usuário | admin, mcp, id-fam, ali, sau | pendente (API admin → `Admin*` dos três serviços) | RNF-PRIV-013, RNF-ADMIN-PRIV-001, RNF-ADMIN-API-001 | ADR-0061 | R2 3 FichaUsuario | NI |
-| RF-BKO-VISAO-003 | Ficha da família | admin, mcp, id-fam, ali, sau | pendente (API admin → `Admin*` dos três serviços) | RNF-PRIV-013, RNF-ADMIN-PRIV-001, RNF-ADMIN-API-001 | ADR-0061 | R2 4 FichaFamilia | NI |
-| RF-BKO-VISAO-004 | Dados do membro em cada módulo | admin, mcp, id-fam, ali, sau | pendente (API admin → `Admin*` dos três serviços) | RNF-PRIV-013, RNF-ADMIN-PRIV-001, RNF-ADMIN-API-001 | ADR-0061 | R2 4 FichaFamilia | NI |
-| RF-BKO-VISAO-005 | Revelar dado sensível com motivo | admin, mcp, id-fam, ali, sau | pendente (API admin → `Admin*` dos três serviços) | RNF-PRIV-013, RNF-ADMIN-PRIV-001, RNF-ADMIN-API-001 | ADR-0061 | R2 4 FichaFamilia | NI |
-| RF-BKO-VISAO-006 | Linha do tempo da conta e da família | admin, mcp, id-fam, ali, sau | pendente (API admin → `Admin*` dos três serviços) | RNF-PRIV-013, RNF-ADMIN-PRIV-001, RNF-ADMIN-API-001 | ADR-0061 | R2 3 FichaUsuario | NI |
+| RF-BKO-VISAO-001 | Buscar usuário ou família | admin, mcp, id-fam, ali, sau | pendente (API admin → `Admin*` dos três serviços) | RNF-PRIV-013, RNF-ADMIN-PRIV-001, RNF-ADMIN-API-001 | ADR-0061 | 2 Busca | NI |
+| RF-BKO-VISAO-002 | Ficha do usuário | admin, mcp, id-fam, ali, sau | pendente (API admin → `Admin*` dos três serviços) | RNF-PRIV-013, RNF-ADMIN-PRIV-001, RNF-ADMIN-API-001 | ADR-0061 | 3 FichaUsuario | NI |
+| RF-BKO-VISAO-003 | Ficha da família | admin, mcp, id-fam, ali, sau | pendente (API admin → `Admin*` dos três serviços) | RNF-PRIV-013, RNF-ADMIN-PRIV-001, RNF-ADMIN-API-001 | ADR-0061 | 4 FichaFamilia | NI |
+| RF-BKO-VISAO-004 | Dados do membro em cada módulo | admin, mcp, id-fam, ali, sau | pendente (API admin → `Admin*` dos três serviços) | RNF-PRIV-013, RNF-ADMIN-PRIV-001, RNF-ADMIN-API-001 | ADR-0061 | 4 FichaFamilia | NI |
+| RF-BKO-VISAO-005 | Revelar dado sensível com motivo | admin, mcp, id-fam, ali, sau | pendente (API admin → `Admin*` dos três serviços) | RNF-PRIV-013, RNF-ADMIN-PRIV-001, RNF-ADMIN-API-001 | ADR-0061 | 4 FichaFamilia | NI |
+| RF-BKO-VISAO-006 | Linha do tempo da conta e da família | admin, mcp, id-fam, ali, sau | pendente (API admin → `Admin*` dos três serviços) | RNF-PRIV-013, RNF-ADMIN-PRIV-001, RNF-ADMIN-API-001 | ADR-0061 | 3 FichaUsuario | NI |
 
 #### Ações de família (`acoes-de-familia`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-BKO-ACAO-001 | Bloquear e desbloquear usuário | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | R2 3 FichaUsuario | NI |
-| RF-BKO-ACAO-002 | Bloquear e desbloquear família | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | R2 4 FichaFamilia | NI |
-| RF-BKO-ACAO-003 | Encerrar as sessões do usuário | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | R2 3 FichaUsuario | NI |
-| RF-BKO-ACAO-004 | Cancelar convite pendente | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | R2 4 FichaFamilia | NI |
-| RF-BKO-ACAO-005 | Promover adulto a administrador da família | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | R2 4 FichaFamilia | NI |
-| RF-BKO-ACAO-006 | Remover membro da família | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | R2 4 FichaFamilia | NI |
-| RF-BKO-ACAO-007 | Exportar os dados de um usuário a pedido do titular | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | R2 3 FichaUsuario | NI |
-| RF-BKO-ACAO-008 | Excluir a conta a pedido do titular | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | R2 3 FichaUsuario | NI |
-| RF-BKO-ACAO-009 | Confirmação de um clique, resultado e desfazer | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | R2 3 FichaUsuario, 4 FichaFamilia | NI |
+| RF-BKO-ACAO-001 | Bloquear e desbloquear usuário | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 3 FichaUsuario | NI |
+| RF-BKO-ACAO-002 | Bloquear e desbloquear família | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 4 FichaFamilia | NI |
+| RF-BKO-ACAO-003 | Encerrar as sessões do usuário | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 3 FichaUsuario | NI |
+| RF-BKO-ACAO-004 | Cancelar convite pendente | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 4 FichaFamilia | NI |
+| RF-BKO-ACAO-005 | Promover adulto a administrador da família | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 4 FichaFamilia | NI |
+| RF-BKO-ACAO-006 | Remover membro da família | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 4 FichaFamilia | NI |
+| RF-BKO-ACAO-007 | Exportar os dados de um usuário a pedido do titular | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 3 FichaUsuario | NI |
+| RF-BKO-ACAO-008 | Excluir a conta a pedido do titular | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 3 FichaUsuario | NI |
+| RF-BKO-ACAO-009 | Confirmação de um clique, resultado e desfazer | admin, mcp, id-fam | pendente (API admin → espelhos de `CMD-RevokeInvite`, `CMD-PromoteMember`, `CMD-RemoveMember`, `CMD-DeleteUserAccount`) | RNF-SEG-009, RNF-OBS-007, RNF-ADMIN-PRIV-001 | ADR-0060, ADR-0061 | 3 FichaUsuario, 4 FichaFamilia | NI |
 
 #### API de gestão (`api-de-gestao`)
 
@@ -460,41 +460,41 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-BKO-CATBASE-001 | Consultar o catálogo base | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | R2 5 Catalogo | NI |
-| RF-BKO-CATBASE-002 | Enviar um lote e ver a prévia | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | R2 6 Lotes | NI |
-| RF-BKO-CATBASE-003 | Aplicar o lote e acompanhar o processamento | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | R2 6 Lotes | NI |
-| RF-BKO-CATBASE-004 | Desativar, reativar e verificar itens em lote | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | R2 6 Lotes | NI |
-| RF-BKO-CATBASE-005 | Corrigir um item pela tela | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | R2 5 Catalogo | NI |
-| RF-BKO-CATBASE-006 | Revisar sugestões de produtos das famílias | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | R2 5 Catalogo | NI |
-| RF-BKO-CATBASE-007 | Desfazer um lote aplicado | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | R2 6 Lotes | NI |
-| RF-BKO-CATBASE-008 | Histórico do item e dos lotes | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | R2 5 Catalogo, 6 Lotes | NI |
+| RF-BKO-CATBASE-001 | Consultar o catálogo base | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 5 Catalogo | NI |
+| RF-BKO-CATBASE-002 | Enviar um lote e ver a prévia | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 6 Lotes | NI |
+| RF-BKO-CATBASE-003 | Aplicar o lote e acompanhar o processamento | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 6 Lotes | NI |
+| RF-BKO-CATBASE-004 | Desativar, reativar e verificar itens em lote | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 6 Lotes | NI |
+| RF-BKO-CATBASE-005 | Corrigir um item pela tela | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 5 Catalogo | NI |
+| RF-BKO-CATBASE-006 | Revisar sugestões de produtos das famílias | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 5 Catalogo | NI |
+| RF-BKO-CATBASE-007 | Desfazer um lote aplicado | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 6 Lotes | NI |
+| RF-BKO-CATBASE-008 | Histórico do item e dos lotes | admin, mcp, ali | pendente (API admin → `servico-alimentacao`; lotes assíncronos) | RNF-ADMIN-API-002, RNF-OBS-007 | ADR-0046, ADR-0061 | 5 Catalogo, 6 Lotes | NI |
 
 #### Servidor MCP (`servidor-mcp`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-BKO-MCP-001 | Conectar um cliente MCP com o login do operador | mcp, admin | pendente (gerado do catálogo administrativo) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | R2 1 Entrar | NI |
+| RF-BKO-MCP-001 | Conectar um cliente MCP com o login do operador | mcp, admin | pendente (gerado do catálogo administrativo) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | 1 Entrar | NI |
 | RF-BKO-MCP-002 | Toda operação do backoffice é uma ferramenta | mcp, admin | pendente (gerado do catálogo administrativo) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) | NI |
 | RF-BKO-MCP-003 | Ferramentas conforme o papel | mcp, admin | pendente (gerado do catálogo administrativo) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) | NI |
 | RF-BKO-MCP-004 | Confirmação em duas etapas para o que muda dados | mcp, admin | pendente (gerado do catálogo administrativo) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) | NI |
 | RF-BKO-MCP-005 | Motivo e dado sensível pelo MCP | mcp, admin | pendente (gerado do catálogo administrativo) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) | NI |
 | RF-BKO-MCP-006 | Lotes e resultados longos pelo MCP | mcp, admin | pendente (gerado do catálogo administrativo) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) | NI |
-| RF-BKO-MCP-007 | Ver e desconectar clientes MCP | mcp, admin | pendente (gerado do catálogo administrativo) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | R2 9 Operadores | NI |
+| RF-BKO-MCP-007 | Ver e desconectar clientes MCP | mcp, admin | pendente (gerado do catálogo administrativo) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | 9 Operadores | NI |
 | RF-BKO-MCP-008 | Erros e limites claros para o cliente | mcp, admin | pendente (gerado do catálogo administrativo) | RNF-MCPBKO-SEG-001, RNF-MCPBKO-SEG-002, RNF-MCPBKO-MANUT-001 | ADR-0060, ADR-0062 | sem tela (API e MCP) | NI |
 
 #### Trilha de auditoria (`trilha-de-auditoria`)
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
-| RF-BKO-USOIA-001 | Ver os parâmetros de uso do assistente em vigor | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | R2 7 UsoDoAssistente | NI |
-| RF-BKO-USOIA-002 | Alterar o teto mensal padrão por família | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | R2 7 UsoDoAssistente | NI |
-| RF-BKO-USOIA-003 | Definir uma exceção de teto para uma família | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | R2 4 FichaFamilia | NI |
-| RF-BKO-USOIA-004 | Alterar os limites por pedido do agente | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | R2 7 UsoDoAssistente | NI |
-| RF-BKO-USOIA-005 | Ver o consumo do assistente por família | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | R2 4 FichaFamilia, 7 UsoDoAssistente | NI |
-| RF-BKO-USOIA-006 | Histórico das mudanças de parâmetro e volta ao valor anterior | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | R2 7 UsoDoAssistente | NI |
-| RF-BKO-AUDIT-001 | Registrar leituras e ações de todos os canais | admin, mcp, id-fam, ali, sau | pendente (API admin; armazenamento de auditoria na conta de segurança) | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | R2 8 Trilha | NI |
-| RF-BKO-AUDIT-002 | Consultar a trilha | admin, mcp, id-fam, ali, sau | pendente (API admin; armazenamento de auditoria na conta de segurança) | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | R2 8 Trilha | NI |
-| RF-BKO-AUDIT-003 | Trilha imutável e com retenção definida | admin, mcp, id-fam, ali, sau | pendente (API admin; armazenamento de auditoria na conta de segurança) | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | R2 8 Trilha | NI |
+| RF-BKO-USOIA-001 | Ver os parâmetros de uso do assistente em vigor | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | 7 UsoDoAssistente | NI |
+| RF-BKO-USOIA-002 | Alterar o teto mensal padrão por família | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | 7 UsoDoAssistente | NI |
+| RF-BKO-USOIA-003 | Definir uma exceção de teto para uma família | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | 4 FichaFamilia | NI |
+| RF-BKO-USOIA-004 | Alterar os limites por pedido do agente | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | 7 UsoDoAssistente | NI |
+| RF-BKO-USOIA-005 | Ver o consumo do assistente por família | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | 4 FichaFamilia, 7 UsoDoAssistente | NI |
+| RF-BKO-USOIA-006 | Histórico das mudanças de parâmetro e volta ao valor anterior | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | 7 UsoDoAssistente | NI |
+| RF-BKO-AUDIT-001 | Registrar leituras e ações de todos os canais | admin, mcp, id-fam, ali, sau | pendente (API admin; armazenamento de auditoria na conta de segurança) | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha | NI |
+| RF-BKO-AUDIT-002 | Consultar a trilha | admin, mcp, id-fam, ali, sau | pendente (API admin; armazenamento de auditoria na conta de segurança) | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha | NI |
+| RF-BKO-AUDIT-003 | Trilha imutável e com retenção definida | admin, mcp, id-fam, ali, sau | pendente (API admin; armazenamento de auditoria na conta de segurança) | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | 8 Trilha | NI |
 
 ### 1.6 Landing page (`RF-LND-*`)
 

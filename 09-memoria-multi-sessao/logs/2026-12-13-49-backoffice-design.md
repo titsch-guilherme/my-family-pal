@@ -22,7 +22,11 @@ O módulo 05 foi aprovado na r01 sem nenhum desenho. O responsável notou a falt
 - **Rastreabilidade:** coluna Tela do 05 preenchida (`R2 <n> <Tela>`); os 15 RFs de API e MCP sem interface ficam `sem tela (API e MCP)`. A ferramenta de revisão passou a tratar `sem tela` na coluna Tela como "sem interface própria" (antes só `padrão do sistema`), porque `admin` cobre o frontend e a API no mesmo componente.
 - **Rodada r02** do 05 gerada com 14 itens (2 componentes, 9 telas, 3 fluxos); `reabrir` confirmou que nenhuma aprovação da r01 mudou. Pacote standalone publicado como artefato.
 
-## Pendente
+## Pendente (antes da aprovação)
 
 - Revisão da r02 pelo responsável.
 - PR separado depois do merge do PR 71, com a `main` trazida para a branch.
+
+## Aprovação
+
+Em 2026-12-13 18:50 UTC o responsável escreveu "aprovado" na thread do projeto (cmsg_01BhvHafZXCXoX3zaoHyXggy5sSFgMb53R3DwMnNkJcF9j), tomado como aprovação da rodada r02 inteira, como na r01. `registrar --propagar` moveu os 2 componentes, as 9 telas e os 3 fluxos para `3-aprovado`; os 6 pontos a confirmar do índice ficaram aceitos como propostos. A coluna Tela da matriz passou de `R2 <n> <Tela>` para `<n> <Tela>`. Antes, a `main` com o PR 71 mergeado foi trazida para a branch.

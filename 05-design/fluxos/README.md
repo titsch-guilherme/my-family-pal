@@ -37,9 +37,9 @@ O `README.md` de cada fluxo lista, no front matter, as telas de que depende (`te
 | [03. Lista de espera](3-aprovado/landing-page/03-lista-de-espera/README.md) (rascunho) | Landing-page |
 | [01. Montar o plano de treino](3-aprovado/saude-e-exercicios/01-montar-plano/README.md) (rascunho) | Saúde e exercícios |
 | [02. Fazer um treino guiado](3-aprovado/saude-e-exercicios/02-fazer-treino-guiado/README.md) (rascunho) | Saúde e exercícios |
-| [01. Atender um pedido de suporte](2-em-revisao/backoffice/01-atender-suporte/README.md) (em revisão) | Backoffice |
-| [02. Corrigir o catálogo em lote](2-em-revisao/backoffice/02-lote-do-catalogo/README.md) (em revisão) | Backoffice |
-| [03. Calibrar o uso do assistente](2-em-revisao/backoffice/03-calibrar-assistente/README.md) (em revisão) | Backoffice |
+| [01. Atender um pedido de suporte](3-aprovado/backoffice/01-atender-suporte/README.md) | Backoffice |
+| [02. Corrigir o catálogo em lote](3-aprovado/backoffice/02-lote-do-catalogo/README.md) | Backoffice |
+| [03. Calibrar o uso do assistente](3-aprovado/backoffice/03-calibrar-assistente/README.md) | Backoffice |
 | Cardápio, receitas, alimentos, objetivos e progresso, assistente (sem fluxo ainda; só o esboço do [protótipo inicial](../_arquivo/0-prototipo-inicial/README.md)) | Alimentação, Saúde, Assistente |
 
 A etapa de cada fluxo é a pasta onde ele está (aparece no próprio link). Para a lista sempre atual, rode `python3 -I 05-design/_ferramentas/design_status.py listar`.
