@@ -27,7 +27,7 @@ Schemas executáveis (JSON Schema 2020-12): `codigo/contratos/<serviço>/admin/{
 
 - **Motivo (`reason`):** objeto `{category, text}` (categoria `support`, `privacy`, `abuse`, `data-correction` ou `other`, e até 200 caracteres). Obrigatório em toda operação sobre uma família, usuário ou membro (`RN-BKO-VISAO-002`, `RN-BKO-API-002`); nas queries vai na query string em estilo `deepObject` (`reason[category]=support&reason[text]=caso%201234`). Sem motivo: `400 reason_required`. O texto vai só para a trilha, nunca para logs nem telemetria.
 - **Dado sensível:** queries marcadas "sensível" devolvem `{"hidden": true, "reveal": {...}}` no lugar do resultado enquanto o operador não tiver revelação ativa para o membro (`CMD-AdminRevealSensitiveData`, 30 minutos, todos os canais). Commands que alteram dado sensível ("exige revelação") respondem `403 sensitive_not_revealed` sem ela (`RN-BKO-VISAO-005`, ADR-0061 item 4).
-- **Duas etapas (`dryRun` e `confirmationId`):** todo command com confirmação "duas etapas" aceita `dryRun: true`, que não executa e devolve a prévia (efeito em linguagem simples, alvo, contagens, `confirmationId` de uso único válido por 5 minutos, preso ao operador e aos mesmos parâmetros). No canal `mcp` o `confirmationId` é obrigatório para executar (`400 confirmation_required`; parâmetros diferentes: `409 confirmation_mismatch`), o que cumpre o `RN-BKO-MCP-004` sem lógica de negócio no servidor MCP. No frontend a confirmação junto do botão já é a primeira etapa (`RN-BKO-ACAO-001`), e o `confirmationId` é opcional.
+- **Duas etapas (`dryRun` e `confirmationId`):** todo command com confirmação "duas etapas" aceita `dryRun: true`, que não executa e devolve a prévia (efeito em linguagem simples, alvo, contagens, `confirmationId` de uso único válido por 5 minutos, preso ao operador e aos mesmos parâmetros). A API exige o `confirmationId` para executar **em todos os canais** (DEC-181): sem ele, `400 confirmation_required`; vencido, já usado ou de outros parâmetros, `409 confirmation_mismatch`. O schema expressa a regra (`if dryRun` / `else required confirmationId`), e o handler a reverifica. Isso cumpre o `RN-BKO-MCP-004` sem lógica de negócio no servidor MCP. O frontend faz as duas chamadas numa única interação: ao abrir a confirmação junto do botão (`RN-BKO-ACAO-001`) pede a prévia com `dryRun`, mostra o efeito e, no "Confirmar", executa com o `confirmationId` recebido; o "Desfazer" segue o mesmo caminho. Scripts da API fazem o mesmo.
 - **Prévia do lote:** nos lotes do catálogo base a primeira etapa é a prévia do próprio lote (`CMD-AdminSubmitCatalogBatch` ou `CMD-AdminUndoCatalogBatch`), e a segunda é `CMD-AdminApplyCatalogBatch` com o id dela (`RN-BKO-CATBASE-006`).
 - **Passkey recente:** commands marcados "+ passkey" exigem passkey usada nos últimos 5 minutos (claim `auth_time` e método do token); sem ela, `401 reauth_required` com o endereço da reautenticação no navegador (`RN-BKO-ACESSO-005`, `RN-BKO-USOIA-002`).
 
@@ -40,7 +40,7 @@ Schemas executáveis (JSON Schema 2020-12): `codigo/contratos/<serviço>/admin/{
 | Status | `code` | Quando |
 |---|---|---|
 | 400 | `reason_required` | Operação sobre família, usuário ou membro sem motivo |
-| 400 | `confirmation_required` | Command de duas etapas no canal `mcp` sem `confirmationId` |
+| 400 | `confirmation_required` | Command de duas etapas executado sem `confirmationId`, em qualquer canal |
 | 401 | `reauth_required` | Ação com passkey sem passkey nos últimos 5 minutos |
 | 403 | `role_forbidden` | Papel do operador não permite a operação |
 | 403 | `sensitive_not_revealed` | Alteração de dado sensível sem revelação ativa |
@@ -239,10 +239,13 @@ Schemas: [`codigo/contratos/backoffice/admin/`](../../../codigo/contratos/backof
 
 <!-- admin-contracts:end -->
 
-## Pontos a confirmar
+## Pontos decididos
 
-1. **Um arquivo em vez de uma seção por catálogo de serviço.** O ADR-0061 fala em "seção nova 'catálogo administrativo' por serviço". Este arquivo cumpre isso com uma seção por serviço num lugar só, sem reabrir o catálogo de identidade e família (aprovado). Proposta: manter assim e ajustar o texto do ADR-0061 na próxima rodada dele.
-2. **Slug `backoffice` para operadores, clientes conectados e trilha.** Essas operações não pertencem a nenhum serviço de domínio: operadores e clientes ficam no pool do backoffice (Cognito) e a trilha na conta de segurança. Proposta: funções próprias da HTTP API administrativa sob `/api/backoffice/v1/...`, que não escrevem em tabela de nenhum serviço (compatível com a alternativa rejeitada do ADR-0061).
-3. **Espelho gerado.** Responde a pergunta 1 do ADR-0061 ("espelho escrito por serviço ou gerado com `x-admin-mirror`"): gerado por cópia do contrato público, com `x-contract.mirrorOf`, e conferido por `admin_contracts.py check`.
-4. **`confirmationId` obrigatório só no MCP.** O frontend confirma junto do botão e chama uma vez; scripts da API podem usar `dryRun` quando quiserem a prévia.
-5. **Leituras espelhadas além das listadas no `RF-BKO-API-*`.** O requisito cita as escritas (e `QRY-GetWeeklyMenu`, `QRY-SearchRecipes`, `QRY-GetWorkoutPlan`); as leituras de receita, alimento, metas, restrições, diário, objetivos, progresso e avaliações entraram porque a ficha e as escritas dependem delas.
+Guilherme confirmou os pontos 1, 2, 3 e 5 como propostos e mudou o 4 (2026-12-13, DEC-181).
+
+
+1. **Um arquivo em vez de uma seção por catálogo de serviço** (confirmado). O ADR-0061 fala em "seção nova 'catálogo administrativo' por serviço". Este arquivo cumpre isso com uma seção por serviço num lugar só, sem reabrir o catálogo de identidade e família (aprovado). Proposta: manter assim e ajustar o texto do ADR-0061 na próxima rodada dele.
+2. **Slug `backoffice` para operadores, clientes conectados e trilha** (confirmado). Essas operações não pertencem a nenhum serviço de domínio: operadores e clientes ficam no pool do backoffice (Cognito) e a trilha na conta de segurança. Proposta: funções próprias da HTTP API administrativa sob `/api/backoffice/v1/...`, que não escrevem em tabela de nenhum serviço (compatível com a alternativa rejeitada do ADR-0061).
+3. **Espelho gerado** (confirmado). Responde a pergunta 1 do ADR-0061 ("espelho escrito por serviço ou gerado com `x-admin-mirror`"): gerado por cópia do contrato público, com `x-contract.mirrorOf`, e conferido por `admin_contracts.py check`.
+4. **`confirmationId` obrigatório em todos os canais** (decidido diferente da proposta). A proposta era exigir só no MCP; a decisão é que a API faça o enforcement mesmo para o frontend, que obtém a prévia e executa numa única interação (seção "Motivo, dado sensível e confirmação").
+5. **Leituras espelhadas além das listadas no `RF-BKO-API-*`** (confirmado). O requisito cita as escritas (e `QRY-GetWeeklyMenu`, `QRY-SearchRecipes`, `QRY-GetWorkoutPlan`); as leituras de receita, alimento, metas, restrições, diário, objetivos, progresso e avaliações entraram porque a ficha e as escritas dependem delas.

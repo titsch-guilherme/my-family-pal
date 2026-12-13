@@ -23,8 +23,10 @@ Depois da aprovação do design (r02), o único bloqueio da auditoria do 05 era 
 - **Ajustes:** seções 2.2 e 8 do README do catálogo CQRS, README de `codigo/contratos`, README do `web-admin-app` (`AdminSearchFamilies` provisório virou `AdminSearchAccounts`; `actor.type = operator`), nota do 05 na matriz.
 - **Auditoria do 05:** 57/57 RFs prontos para desenvolvimento, nenhum bloqueio. `reabrir` confirmou que nenhuma aprovação mudou. Sem rodada nova: o catálogo é proposto de arquitetura e os 5 pontos a confirmar estão nele.
 
+## Decisão dos pontos (DEC-181)
+
+O PR 83 foi mergeado pela thread de code review. Guilherme confirmou os pontos 1, 2, 3 e 5 e mudou o 4: o `confirmationId` tem enforcement na API em todos os canais (o frontend pede a prévia e executa numa única interação). Feito num PR novo a partir da `main`: o gerador põe `if dryRun` / `else required confirmationId` nos commands de duas etapas, e o catálogo troca "Pontos a confirmar" por "Pontos decididos".
+
 ## Pendente
 
-- Os 5 pontos a confirmar do catálogo (um arquivo em vez de seções por catálogo, slug `backoffice`, espelho gerado, `confirmationId` só no MCP, leituras espelhadas a mais).
-- Code review e merge do PR na thread de code review.
 - Implementação: frontend, API de gestão, MCP e as rotas administrativas nos serviços.
