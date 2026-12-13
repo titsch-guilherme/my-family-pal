@@ -579,6 +579,8 @@ public struct MfpProgressChart: View {
                             }
                         }
                         .font(MfpFont.sans(11, .caption2)).foregroundStyle(MfpColor.textSecondary)
+                        // Um rótulo só (um registro) fica no início do eixo, como no protótipo, e não no centro.
+                        .frame(maxWidth: style == .standard && xLabels.count == 1 ? .infinity : nil, alignment: .leading)
                     }
                 }
             }
