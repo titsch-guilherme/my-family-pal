@@ -56,7 +56,7 @@ Os dois são do [ADR-0066](0066-e2e-caixa-preta-e-login-de-teste.md): código re
    - O dev server usa o local.
    - A flag `dev.fakeAdapters` só existe dentro do build local: escolhe entre o perfil memória e o perfil completo do `pnpm local:up`.
    - O `@mfp/web-config` recusa `auth.mode "dev"` e qualquer flag `dev.*` em dev e prod.
-4. **Módulo sem serviço em dev e prod.** A porta recebe um adaptador vazio ou indisponível (lista vazia, ou estado de erro no backoffice). É o mesmo princípio da decisão 6 do ADR-0051: o simulado não entra nem como substituto temporário.
+4. **Módulo sem serviço em dev e prod** (DEC-245, aprovada em 2026-12-13). A porta recebe um adaptador vazio ou indisponível (lista vazia, ou estado de erro no backoffice). É o mesmo princípio da decisão 6 do ADR-0051: o simulado não entra nem como substituto temporário.
 5. **Apps nativos: fim da fase 2 do ADR-0051.**
    - Os dublês que restavam vão para `src/test`, `MFPFeatureWorkoutsFakes` e `MFPTesting`.
    - O módulo de Treinos usa `SilentRestAlerts` por padrão.
@@ -125,7 +125,7 @@ Os dois são do [ADR-0066](0066-e2e-caixa-preta-e-login-de-teste.md): código re
 
 ## Perguntas em aberto
 
-- Confirmar com o responsável as DEC-240 a DEC-249, registradas como propostas desta implementação.
+- Confirmar com o responsável as DEC-240 a DEC-244 e DEC-246 a DEC-249, registradas como propostas desta implementação. A DEC-245 (módulos web sem serviço vazios em dev e prod, decisão 4) foi aprovada em 2026-12-13, pelo cartão de decisão no chat do projeto ("Vazios em dev").
 - Workflow de TestFlight do iOS: quando existir, chama `verificar-sem-mock` no `.ipa` (decisão 7).
 
 ## Relação com o ADR-0051
