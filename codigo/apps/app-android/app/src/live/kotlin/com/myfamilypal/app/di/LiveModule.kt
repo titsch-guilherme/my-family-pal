@@ -17,7 +17,9 @@ import com.myfamilypal.core.navigation.MfpDestination
 import com.myfamilypal.feature.account.adapters.outbound.HttpAccountGateway
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.foods.adapters.outbound.HttpFoodsGateway
+import com.myfamilypal.feature.foods.domain.FoodsClock
 import com.myfamilypal.feature.foods.domain.FoodsGateway
+import java.time.LocalDateTime
 import com.myfamilypal.feature.menu.domain.MenuRepository
 import com.myfamilypal.feature.recipes.domain.RecipeRepository
 import com.myfamilypal.feature.account.domain.AccountGateway
@@ -65,6 +67,9 @@ object LiveModule {
     @Provides
     @Singleton
     fun provideFoodsGateway(http: HttpFoodsGateway): FoodsGateway = http
+
+    @Provides
+    fun provideFoodsClock(): FoodsClock = FoodsClock { LocalDateTime.now() }
 
     // Sem serviço ainda: portas vazias, e os destinos ficam escondidos (provideAvailableDestinations).
 

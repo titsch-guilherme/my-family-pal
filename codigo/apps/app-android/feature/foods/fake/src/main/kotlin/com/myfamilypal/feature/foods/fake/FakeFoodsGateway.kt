@@ -62,6 +62,8 @@ class FakeFoodsState(persona: FakePersona = FakePersona.Adult) {
     /** Family recipes that use a food, by food id: a food in use cannot be deleted (RF-ALI-ALIMENTO-007 C02). */
     var recipesUsing: Map<String, List<String>> = mapOf("alimento-pao-de-queijo-da-vo" to listOf("Café colonial de domingo"))
     var nextId = 1
+    /** Diary, targets, restrictions and the approved menu of the example family. */
+    val diary = FakeDiaryState()
 
     companion object {
         const val FAMILY = "familia-guilherme"

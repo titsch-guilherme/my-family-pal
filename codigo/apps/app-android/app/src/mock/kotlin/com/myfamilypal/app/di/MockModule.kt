@@ -7,7 +7,9 @@ import com.myfamilypal.feature.account.domain.AccountGateway
 import com.myfamilypal.feature.account.fake.FakeAccountGateway
 import com.myfamilypal.feature.assistant.domain.AssistantGateway
 import com.myfamilypal.feature.assistant.fake.FakeAssistantGateway
+import com.myfamilypal.feature.foods.domain.FoodsClock
 import com.myfamilypal.feature.foods.domain.FoodsGateway
+import com.myfamilypal.feature.foods.fake.FAKE_DIARY_NOW
 import com.myfamilypal.feature.foods.fake.FakeFoodsGateway
 import com.myfamilypal.feature.foods.fake.FakeFoodsState
 import com.myfamilypal.feature.foods.fake.FakePersona
@@ -64,6 +66,10 @@ object MockModule {
 
     @Provides
     fun provideDayHighlightRepository(): DayHighlightRepository = FakeDayHighlightRepository()
+
+    /** O "agora" dos dados de exemplo: 12 de dezembro de 2026, 16:10. */
+    @Provides
+    fun provideFoodsClock(): FoodsClock = FoodsClock { FAKE_DIARY_NOW }
 
     /** Alimentação (02): a família semente; a Lia vê só o próprio diário e não edita o catálogo (DEC-101). */
     @Provides

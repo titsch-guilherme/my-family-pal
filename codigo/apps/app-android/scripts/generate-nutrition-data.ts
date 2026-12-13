@@ -2,6 +2,7 @@
 //  - core/common/.../nutrition/NutritionNames.kt: names of categories, allergens, diets, nutrients, measure kinds,
 //    universal measures and member restrictions in pt-BR and en-US, from 01-requisitos-funcionais/_artefatos (the same
 //    source as the web-app's `reference-names.generated.ts`);
+//  - feature/foods/fake/.../FakeDiaryData.kt: entries, plan, favorites, targets and restrictions of the diary fake;
 //  - feature/foods/fake/.../FakeFoodsData.kt: the example foods of the web-app fake (the prototypes' data), so the
 //    Android captures show the same items as the web and the prototypes.
 // Run from codigo/: `node apps/app-android/scripts/generate-nutrition-data.ts`. Do not edit the outputs by hand.
@@ -103,6 +104,89 @@ ${block(diary.DIARY_FOODS)}
 `;
 }
 
+type Entry = {
+  entryId: string; meal: string; kind: string; name: string; values: Food['per100']; recordedBy: string; recordedAt: string; memberId: string; date: string;
+  sourceId?: string; quantity?: number; measureName?: string; measureId?: string; nutrients?: Record<string, number>; baseAmount?: number; baseUnit?: string;
+};
+type Targets = { kcal: number | null; proteinG: number | null; carbsG: number | null; fatG: number | null; mode: string; percent: { carbs: number; protein: number; fat: number } | null; origin?: string };
+type Quick = { itemKind: string; itemId: string; name: string; values: Food['per100']; verified?: boolean; lastQuantity?: number; lastMeasureId?: string; measureName?: string; baseAmount?: number; baseUnit?: string; nutrients?: Record<string, number> };
+
+const MEAL: Record<string, string> = { breakfast: 'Breakfast', lunch: 'Lunch', afternoon_snack: 'AfternoonSnack', dinner: 'Dinner', late_snack: 'LateSnack' };
+const KIND: Record<string, string> = { food: 'Food', recipe: 'Recipe', quick: 'Quick', planned: 'Planned' };
+const ORIGIN: Record<string, string> = { manual: 'Manual', suggested: 'Suggested', default_split: 'DefaultSplit' };
+const opt = (n: number | null | undefined) => (n === null || n === undefined ? 'null' : num(n));
+const date = (d: string) => `LocalDate.parse(${str(d)})`;
+
+function entry(e: Entry): string {
+  return `    FakeEntry(${str(e.memberId)}, ${date(e.date)}, DiaryEntry(
+        entryId = ${str(e.entryId)}, meal = Meal.${MEAL[e.meal]}, kind = EntryKind.${KIND[e.kind]}, name = ${str(e.name)}, values = ${macros(e.values)},
+        recordedBy = ${str(e.recordedBy)}, recordedAt = ${str(e.recordedAt)}, sourceId = ${str(e.sourceId)}, quantity = ${opt(e.quantity)}, measureName = ${str(e.measureName)}, measureId = ${str(e.measureId)},
+        nutrients = ${map(e.nutrients ?? {})}, baseAmount = ${opt(e.baseAmount)}, liquid = ${e.baseUnit === 'mL'},
+    )),`;
+}
+
+const targets = (t: Targets | null) =>
+  t === null
+    ? 'null'
+    : `Targets(${opt(t.kcal)}, ${opt(t.proteinG)}, ${opt(t.carbsG)}, ${opt(t.fatG)}, percentMode = ${t.mode === 'percent'}, percent = ${t.percent ? `PercentSplit(${t.percent.carbs}, ${t.percent.protein}, ${t.percent.fat})` : 'null'}, origin = ${t.origin ? `TargetsOrigin.${ORIGIN[t.origin]}` : 'null'})`;
+
+const quick = (q: Quick) =>
+  `QuickItem(ItemKind.${q.itemKind === 'recipe' ? 'Recipe' : 'Food'}, ${str(q.itemId)}, ${str(q.name)}, ${macros(q.values)}, verified = ${q.verified === true}, lastQuantity = ${opt(q.lastQuantity)}, lastMeasureId = ${str(q.lastMeasureId)}, measureName = ${str(q.measureName)}, baseAmount = ${opt(q.baseAmount)}, liquid = ${q.baseUnit === 'mL'}, nutrients = ${map(q.nutrients ?? {})})`;
+
+type Planned = { meal: string; recipeId: string; recipeName: string; portion: number; kcal: number };
+const planned = (items: Planned[]) => `listOf(\n${items.map((p) => `    PlannedMeal(Meal.${MEAL[p.meal]}, ${str(p.recipeId)}, ${str(p.recipeName)}, ${num(p.portion)}, ${num(p.kcal)}),`).join('\n')}\n)`;
+
+async function diary(): Promise<string> {
+  const d = await web('foods/src/adapters/outbound/fake-diary-data.ts');
+  const f = await web('foods/src/adapters/outbound/fake-diary.ts');
+  const byMember = <T>(rec: Record<string, T>, render: (v: T) => string) => `mapOf(\n${Object.entries(rec).map(([k, v]) => `    ${str(k)} to ${render(v)},`).join('\n')}\n)`;
+  return `${HEADER('the web-app fake (foods/src/adapters/outbound/fake-diary-data.ts and fake-diary.ts)')}
+package com.myfamilypal.feature.foods.fake
+
+import com.myfamilypal.feature.foods.domain.DiaryEntry
+import com.myfamilypal.feature.foods.domain.DietaryRestrictions
+import com.myfamilypal.feature.foods.domain.EntryKind
+import com.myfamilypal.feature.foods.domain.ItemKind
+import com.myfamilypal.feature.foods.domain.Macros
+import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.PercentSplit
+import com.myfamilypal.feature.foods.domain.PlannedMeal
+import com.myfamilypal.feature.foods.domain.QuickItem
+import com.myfamilypal.feature.foods.domain.Targets
+import com.myfamilypal.feature.foods.domain.TargetsHistoryItem
+import com.myfamilypal.feature.foods.domain.TargetsOrigin
+import java.time.LocalDate
+
+/** "Today" of the diary's example data. */
+val DIARY_TODAY: LocalDate = ${date(d.DIARY_TODAY)}
+
+internal val DIARY_ENTRIES: List<FakeEntry> = listOf(
+${d.DIARY_ENTRIES.map(entry).join('\n')}
+)
+
+/** Marina past her target (prototype Diario, state \`acima\`). */
+internal val ABOVE_TARGET_ENTRIES: List<FakeEntry> = listOf(
+${d.ABOVE_TARGET_ENTRIES.map(entry).join('\n')}
+)
+
+internal val PLANNED_TODAY: List<PlannedMeal> = ${planned(d.PLANNED_TODAY)}
+internal val PLANNED_TODAY_LIA: List<PlannedMeal> = ${planned(d.PLANNED_TODAY_LIA)}
+internal val PLANNED_TOMORROW: List<PlannedMeal> = ${planned(d.PLANNED_TOMORROW)}
+
+internal val FAVORITES: Map<String, List<QuickItem>> = ${byMember(d.FAVORITES as Record<string, Quick[]>, (items) => `listOf(\n${items.map((q) => `        ${quick(q)},`).join('\n')}\n    )`)}
+
+internal val TARGETS: Map<String, FakeTargets> = ${byMember(d.TARGETS as Record<string, { targets: Targets | null; history: Array<{ targets: Targets; changedBy: string; changedAt: string }> }>, (t) => `FakeTargets(\n        ${targets(t.targets)},\n        listOf(${t.history.map((h) => `\n            TargetsHistoryItem(${targets(h.targets)}, ${str(h.changedBy)}, ${str(h.changedAt)}),`).join('')}${t.history.length ? '\n        ' : ''}),\n    )`)}
+
+internal val RESTRICTIONS: Map<String, DietaryRestrictions> = ${byMember(d.RESTRICTIONS as Record<string, { diet: string | null; restrictions: string[]; excludedAllergens: string[] }>, (r) => `DietaryRestrictions(${str(r.diet)}, ${list(r.restrictions)}, ${list(r.excludedAllergens)})`)}
+
+/** Recipes the diary can record before the recipe catalog exists in the fake (servings only). */
+internal val FAKE_DIARY_RECIPES: List<FakeRecipe> = listOf(
+${(f.FAKE_DIARY_RECIPES as Array<{ recipeId: string; name: string; perServing: Food['per100']; allergens: string[]; servings: number }>).map((r) => `    FakeRecipe(${str(r.recipeId)}, ${str(r.name)}, ${macros(r.perServing)}, ${list(r.allergens)}, ${r.servings}),`).join('\n')}
+)
+`;
+}
+
 out('core/common/src/main/kotlin/com/myfamilypal/core/common/nutrition/NutritionNames.kt', names());
+out('feature/foods/fake/src/main/kotlin/com/myfamilypal/feature/foods/fake/FakeDiaryData.kt', await diary());
 out('feature/foods/fake/src/main/kotlin/com/myfamilypal/feature/foods/fake/FakeFoodsData.kt', await foods());
-console.log('NutritionNames.kt and FakeFoodsData.kt written');
+console.log('NutritionNames.kt, FakeFoodsData.kt and FakeDiaryData.kt written');

@@ -45,6 +45,9 @@ import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpSectionNav
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpSnackbarHost
+import com.myfamilypal.core.designsystem.components.MfpSnackbarVisuals
+import androidx.compose.material3.SnackbarResult
+import kotlinx.coroutines.launch
 import com.myfamilypal.core.designsystem.components.MfpSpinner
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.components.MfpTopBar
@@ -171,6 +174,10 @@ internal fun CollectEffects(effects: Flow<FoodsEffect>, snackbar: SnackbarHostSt
                 is FoodsEffect.Navigate -> navigator.navigate(effect.route)
                 FoodsEffect.Back -> navigator.back()
                 is FoodsEffect.Snackbar -> snackbar.showSnackbar(noticeText(context, effect.notice))
+                is FoodsEffect.Undoable -> launch {
+                    val result = snackbar.showSnackbar(MfpSnackbarVisuals(noticeText(context, effect.notice), actionLabel = context.getString(R.string.nutrition_undo)))
+                    if (result == SnackbarResult.ActionPerformed) effect.undo()
+                }
             }
         }
     }
@@ -189,6 +196,15 @@ internal fun noticeText(context: android.content.Context, notice: FoodsNotice): 
     FoodsNotice.Deleted -> context.getString(R.string.foods_deleted)
     FoodsNotice.MeasureAdded -> context.getString(R.string.foods_measure_added)
     FoodsNotice.AllergensSaved -> context.getString(R.string.foods_allergens_saved)
+    FoodsNotice.ItemRemoved -> context.getString(R.string.diary_item_removed)
+    FoodsNotice.EntryRestored -> context.getString(R.string.diary_entry_restored)
+    is FoodsNotice.PlannedLogged -> context.getString(
+        R.string.diary_planned_logged,
+        DiaryFormat.mealName(context.resources, notice.meal),
+        notice.recipeName,
+        DiaryFormat.plannedPortion(context.resources, notice.portion),
+    )
+    is FoodsNotice.Copied -> context.getString(R.string.diary_copied_count, notice.count.toString(), FoodsFormat.lower(DiaryFormat.mealName(context.resources, notice.meal)))
 }
 
 /** Text of a refused command (problem+json `code`); anything unknown is a generic failure, as the web's `error-text.ts`. */
@@ -210,7 +226,7 @@ internal fun commandErrorText(error: ActionError): String = when (error.code) {
 
 /** A choice field (category, kind of measure): read-only field that opens a sheet with the options. */
 @Composable
-internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier) {
+internal fun PickerField(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier, onOpen: (() -> Unit)? = null) {
     var open by remember { mutableStateOf(false) }
     val shown = options.firstOrNull { it.first == value }?.second.orEmpty()
     Box(modifier) {
@@ -218,7 +234,7 @@ internal fun PickerField(label: String, value: String, options: List<Pair<String
             androidx.compose.material3.Icon(MfpIcons.ChevronRight, contentDescription = null, tint = MfpTheme.colors.textSecondary)
         })
         // Covers the field so a tap opens the options (the field itself is read-only).
-        Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { open = true })
+        Box(Modifier.matchParentSize().clickable(interactionSource = null, indication = null, role = Role.DropdownList) { if (onOpen != null) onOpen() else open = true })
     }
     if (open) {
         MfpSheet(onDismiss = { open = false }, title = label, closeLabel = stringResource(R.string.common_close)) {

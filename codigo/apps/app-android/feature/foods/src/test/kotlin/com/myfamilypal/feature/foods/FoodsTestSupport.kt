@@ -9,9 +9,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.performScrollTo
 import com.myfamilypal.core.designsystem.theme.MfpTheme
 import com.myfamilypal.core.navigation.LocalMfpNavigator
@@ -27,7 +30,11 @@ import com.myfamilypal.feature.foods.adapters.inbound.FoodMeasuresRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsChanges
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsListViewModel
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsRoute
+import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
+import com.myfamilypal.feature.foods.adapters.inbound.DiaryViewModel
+import com.myfamilypal.feature.foods.fake.FAKE_DIARY_NOW
 import com.myfamilypal.feature.foods.fake.FakeFoodsGateway
 import com.myfamilypal.feature.foods.fake.FakeFoodsState
 import com.myfamilypal.feature.foods.fake.FakePersona
@@ -53,6 +60,8 @@ class FoodsWorld(persona: FakePersona = FakePersona.Adult) {
     val state = FakeFoodsState(persona)
     val gateway = FakeFoodsGateway(state)
     val useCases = FoodsUseCases(gateway)
+    var now = FAKE_DIARY_NOW
+    val diary = DiaryUseCases(gateway) { now }
     val changes = FoodsChanges()
     val navigator = RecordingNavigator()
 
@@ -79,6 +88,7 @@ class FoodsScreens(private val compose: ComposeContentTestRule, val world: Foods
     fun form(id: String? = null) = FoodFormViewModel(world.useCases, world.changes).also { vm -> show { FoodFormRoute(id, vm) } }
     fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
     fun allergens(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodAllergensRoute(id, vm) } }
+    fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { DiaryRoute(member, date, vm) } }
 
     /** Runs what is due on the main looper, moving the clock [ms] forward (debounce, reloads). */
     fun idle(ms: Long = 0) {
@@ -93,8 +103,33 @@ class FoodsScreens(private val compose: ComposeContentTestRule, val world: Foods
     fun absent(text: String, substring: Boolean = false) = assertEquals(0, count(text, substring), "did not expect the text \"$text\" on screen")
     fun node(text: String, substring: Boolean = false): SemanticsNodeInteraction = compose.onNodeWithText(text, substring = substring, useUnmergedTree = true)
 
-    fun click(text: String, substring: Boolean = false) {
-        compose.onAllNodesWithText(text, substring = substring)[0].apply { runCatching { performScrollTo() } }.performClick()
+    /** Taps the element whose accessible name is [label] (icon buttons, the day title). */
+    fun tap(label: String, substring: Boolean = false) {
+        compose.onAllNodesWithContentDescription(label, substring = substring)[0].press()
+    }
+
+    fun hasLabel(label: String, substring: Boolean = false) =
+        compose.onAllNodesWithContentDescription(label, substring = substring, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+
+    /** Clicks the [index]-th element with [text] (one per meal, as "Adicionar" or "Copiar de outro dia"). */
+    fun clickAt(text: String, index: Int) {
+        compose.onAllNodesWithText(text)[index].press()
+    }
+
+    /** Clicks the last element with [text] (an option of the sheet on top of the screen). */
+    fun clickLast(text: String) {
+        val nodes = compose.onAllNodesWithText(text)
+        nodes[nodes.fetchSemanticsNodes().size - 1].press()
+    }
+
+    /** Activates the node by its click action (a touch could land on the floating action over the bottom of the list). */
+    private fun SemanticsNodeInteraction.press() {
+        runCatching { performScrollTo() }
+        if (fetchSemanticsNode().config.contains(SemanticsActions.OnClick)) performSemanticsAction(SemanticsActions.OnClick) else performClick()
         idle()
+    }
+
+    fun click(text: String, substring: Boolean = false) {
+        compose.onAllNodesWithText(text, substring = substring)[0].press()
     }
 }

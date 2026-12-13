@@ -7,7 +7,10 @@ import com.myfamilypal.feature.foods.adapters.inbound.FoodDetailRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodFormRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodMeasuresRoute
 import com.myfamilypal.feature.foods.adapters.inbound.FoodsRoute
+import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.domain.FoodsClock
+import com.myfamilypal.feature.foods.adapters.inbound.DiaryRoute
 import com.myfamilypal.feature.foods.domain.FoodsGateway
 import dagger.Module
 import dagger.Provides
@@ -19,11 +22,16 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object FoodsModule {
-    // The outbound port is bound by :app (ADR-0051): in memory in the mock variant, HTTP in dev and prod.
+    // The outbound port and the clock are bound by :app (ADR-0051): in memory and fixed in the mock variant, HTTP and
+    // the device clock in dev and prod.
 
     @Provides
     @Singleton
     fun provideFoodsUseCases(gateway: FoodsGateway) = FoodsUseCases(gateway)
+
+    @Provides
+    @Singleton
+    fun provideDiaryUseCases(gateway: FoodsGateway, clock: FoodsClock) = DiaryUseCases(gateway, clock)
 
     @Provides
     @IntoSet
@@ -34,5 +42,6 @@ object FoodsModule {
         scope.entry<MfpRoute.FoodEdit> { FoodFormRoute(it.foodId) }
         scope.entry<MfpRoute.FoodMeasures> { FoodMeasuresRoute(it.foodId) }
         scope.entry<MfpRoute.FoodAllergens> { FoodAllergensRoute(it.foodId) }
+        scope.entry<MfpRoute.Diary> { DiaryRoute(it.memberId, it.date) }
     }
 }

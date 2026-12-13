@@ -1,0 +1,233 @@
+package com.myfamilypal.feature.foods.adapters.inbound
+
+import androidx.lifecycle.viewModelScope
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.foods.application.DiaryUseCases
+import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.domain.DiaryEntry
+import com.myfamilypal.feature.foods.domain.EntryKind
+import com.myfamilypal.feature.foods.domain.FoodDetail
+import com.myfamilypal.feature.foods.domain.FoodDiary
+import com.myfamilypal.feature.foods.domain.FoodsContext
+import com.myfamilypal.feature.foods.domain.ItemKind
+import com.myfamilypal.feature.foods.domain.Meal
+import com.myfamilypal.feature.foods.domain.PlannedMeal
+import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.LocalDate
+import java.time.LocalDateTime
+import javax.inject.Inject
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+// Screen state of the diary (prototype Diario): one member and one day, the item actions and copying a meal.
+
+/** A day that has the meal to copy (RF-ALI-DIARIO-010). */
+data class CopySource(val date: LocalDate, val entries: List<DiaryEntry>)
+
+/** RF-ALI-DIARIO-001, -002, -006, -008, -010, -011, -013, -014, -015: the day of a member. */
+@HiltViewModel
+class DiaryViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
+    data class Day(
+        val context: FoodsContext,
+        val memberId: String,
+        val date: LocalDate,
+        val today: LocalDate,
+        val now: LocalDateTime,
+        val diary: Load<FoodDiary>,
+        val favorites: Set<String> = emptySet(),
+    ) {
+        val self get() = memberId == context.memberId
+        val member get() = context.members.firstOrNull { it.memberId == memberId }
+        val memberName get() = member?.displayName ?: context.memberNames[memberId].orEmpty()
+        val future get() = date > today
+        val canLog get() = date <= today
+
+        /** Meal of the hour on today, breakfast on another day (RN-ALI-DIARIO-002). */
+        val meal get() = Meal.ofHour(now, date)
+
+        fun isFavorite(e: DiaryEntry) = e.sourceId != null && "${if (e.kind == EntryKind.Food) ItemKind.Food.wire else ItemKind.Recipe.wire}#${e.sourceId}" in favorites
+    }
+
+    private val _state = MutableStateFlow<Load<Day>>(Load.Loading)
+    val state: StateFlow<Load<Day>> = _state.asStateFlow()
+    private val _copySources = MutableStateFlow<Load<List<CopySource>>>(Load.Loading)
+    val copySources: StateFlow<Load<List<CopySource>>> = _copySources.asStateFlow()
+    private val _editFood = MutableStateFlow<FoodDetail?>(null)
+
+    /** The food of the entry being edited, for its measures (RF-ALI-DIARIO-008 C01). */
+    val editFood: StateFlow<FoodDetail?> = _editFood.asStateFlow()
+    private var asked: Pair<String?, String?>? = null
+
+    init {
+        reloadOnChanges { refresh(quiet = true) }
+    }
+
+    fun load(memberId: String?, date: String?) {
+        if (asked == memberId to date) return
+        asked = memberId to date
+        _state.value = Load.Loading
+        viewModelScope.launch {
+            when (val r = useCases.context()) {
+                is MfpResult.Failure -> _state.value = Load.Failed(r.error)
+                is MfpResult.Success -> {
+                    val today = diary.today()
+                    val day = runCatching { date?.let(LocalDate::parse) }.getOrNull() ?: today
+                    open(Day(r.value, diary.memberOf(r.value, memberId), day, today, diary.now(), Load.Loading))
+                }
+            }
+        }
+    }
+
+    fun retry() {
+        val day = current()
+        if (day == null) {
+            val (m, d) = asked ?: (null to null)
+            asked = null
+            load(m, d)
+        } else {
+            open(day.copy(diary = Load.Loading))
+        }
+    }
+
+    /** Another day or member (the arrows, the calendar, "Hoje" and the member chips). */
+    fun go(date: LocalDate? = null, memberId: String? = null) {
+        val day = current() ?: return
+        clearError()
+        open(day.copy(date = date ?: day.date, memberId = memberId?.let { diary.memberOf(day.context, it) } ?: day.memberId, diary = Load.Loading))
+    }
+
+    private fun open(day: Day) {
+        _state.value = Load.Ready(day)
+        fetch(day)
+    }
+
+    private fun refresh(quiet: Boolean) {
+        val day = current() ?: return
+        if (!quiet) _state.value = Load.Ready(day.copy(diary = Load.Loading))
+        fetch(day)
+    }
+
+    private fun fetch(day: Day) {
+        viewModelScope.launch {
+            val r = diary.day(day.context, day.memberId, day.date)
+            val favorites = (diary.favorites(day.context, day.memberId) as? MfpResult.Success)?.value?.favorites.orEmpty()
+            val now = current() ?: return@launch
+            if (now.memberId != day.memberId || now.date != day.date) return@launch
+            _state.value = Load.Ready(
+                now.copy(
+                    diary = when (r) {
+                        is MfpResult.Success -> Load.Ready(r.value)
+                        is MfpResult.Failure -> if (now.diary is Load.Ready) now.diary else Load.Failed(r.error)
+                    },
+                    favorites = favorites.map { "${it.itemKind.wire}#${it.itemId}" }.toSet(),
+                ),
+            )
+        }
+    }
+
+    private fun current() = (state.value as? Load.Ready)?.value
+
+    private fun changed() {
+        changes.changed()
+        refresh(quiet = true)
+    }
+
+    /** RF-ALI-DIARIO-006: "Comi o planejado" logs the menu's recipe with the member's portion; the Snackbar undoes it. */
+    fun atePlanned(plan: PlannedMeal) {
+        val day = current() ?: return
+        run({ diary.logPlanned(day.context, day.memberId, day.date, plan.meal) }) { result ->
+            changed()
+            val entryId = result.entryIds.firstOrNull()
+            emit(
+                FoodsEffect.Undoable(FoodsNotice.PlannedLogged(plan.meal, plan.recipeName, plan.portion)) {
+                    if (entryId != null) run({ diary.remove(day.context, entryId) }) { changed() }
+                },
+            )
+        }
+    }
+
+    /** RF-ALI-DIARIO-008 C03: removes the entry; "Desfazer" logs it again from its source. */
+    fun remove(entry: DiaryEntry) {
+        val day = current() ?: return
+        run({ diary.remove(day.context, entry.entryId) }) {
+            changed()
+            val again = DiaryUseCases.relogItem(entry)
+            emit(
+                if (again == null) {
+                    FoodsEffect.Snackbar(FoodsNotice.ItemRemoved)
+                } else {
+                    FoodsEffect.Undoable(FoodsNotice.ItemRemoved) {
+                        run({ diary.log(day.context, day.memberId, day.date, entry.meal, listOf(again)) }) {
+                            changed()
+                            emit(FoodsEffect.Snackbar(FoodsNotice.EntryRestored))
+                        }
+                    }
+                },
+            )
+        }
+    }
+
+    /** RF-ALI-DIARIO-009 C01 from an entry of the day. */
+    fun setFavorite(entry: DiaryEntry, favorite: Boolean) {
+        val day = current() ?: return
+        if (entry.sourceId == null) return
+        run({ diary.setFavorite(day.context, day.memberId, entry, favorite) }) { changed() }
+    }
+
+    /** Opens "Alterar registro": a food entry loads the food for its measures. */
+    fun startEdit(entry: DiaryEntry) {
+        _editFood.value = null
+        clearError()
+        val day = current() ?: return
+        val foodId = entry.sourceId?.takeIf { entry.kind == EntryKind.Food } ?: return
+        viewModelScope.launch {
+            (useCases.food(day.context, foodId) as? MfpResult.Success)?.value?.let { _editFood.value = it }
+        }
+    }
+
+    /** RF-ALI-DIARIO-008 C01, C02: quantity, measure and meal; nothing changed closes without a command. */
+    fun saveEdit(entry: DiaryEntry, meal: Meal, measureId: String?, quantity: Double?, onDone: () -> Unit) {
+        val day = current() ?: return
+        val newMeal = meal.takeIf { it != entry.meal }
+        val newQuantity = quantity?.takeIf { entry.kind != EntryKind.Quick && it != entry.quantity }
+        val newMeasure = measureId?.takeIf { it.isNotEmpty() && it != entry.measureId }
+        if (newMeal == null && newQuantity == null && newMeasure == null) return onDone()
+        run({ diary.update(day.context, entry.entryId, newMeal, newMeasure, newQuantity) }) {
+            changed()
+            onDone()
+        }
+    }
+
+    /** The last 7 days before the day that have [meal], up to 3 (RF-ALI-DIARIO-010). */
+    fun loadCopySources(meal: Meal) {
+        val day = current() ?: return
+        clearError()
+        _copySources.value = Load.Loading
+        viewModelScope.launch {
+            val days = (1..LOOKBACK_DAYS).map { day.date.minusDays(it.toLong()) }
+            val found = days.map { d -> async { d to diary.day(day.context, day.memberId, d) } }.awaitAll()
+            _copySources.value = Load.Ready(
+                found.mapNotNull { (d, r) -> (r as? MfpResult.Success)?.value?.entries?.filter { it.meal == meal }?.takeIf { it.isNotEmpty() }?.let { CopySource(d, it) } }.take(MAX_SOURCES),
+            )
+        }
+    }
+
+    /** CMD-CopyDiaryMeal: the copied items add to the ones already there. */
+    fun copy(fromDate: LocalDate, fromMeal: Meal, toMeal: Meal, onDone: () -> Unit) {
+        val day = current() ?: return
+        run({ diary.copy(day.context, day.memberId, fromDate, fromMeal, day.date, toMeal) }) { result ->
+            changed()
+            onDone()
+            emit(FoodsEffect.Snackbar(FoodsNotice.Copied(result.entryIds.size, toMeal)))
+        }
+    }
+
+    companion object {
+        const val LOOKBACK_DAYS = 7
+        const val MAX_SOURCES = 3
+    }
+}

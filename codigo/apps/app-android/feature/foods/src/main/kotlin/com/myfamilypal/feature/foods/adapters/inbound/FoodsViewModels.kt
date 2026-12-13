@@ -47,12 +47,19 @@ sealed interface FoodsNotice {
     data object Deleted : FoodsNotice
     data object MeasureAdded : FoodsNotice
     data object AllergensSaved : FoodsNotice
+    data object ItemRemoved : FoodsNotice
+    data object EntryRestored : FoodsNotice
+    data class PlannedLogged(val meal: com.myfamilypal.feature.foods.domain.Meal, val recipeName: String, val portion: Double) : FoodsNotice
+    data class Copied(val count: Int, val meal: com.myfamilypal.feature.foods.domain.Meal) : FoodsNotice
 }
 
 sealed interface FoodsEffect {
     data class Navigate(val route: MfpRoute) : FoodsEffect
     data object Back : FoodsEffect
     data class Snackbar(val notice: FoodsNotice) : FoodsEffect
+
+    /** A Snackbar with "Desfazer" (RF-ALI-DIARIO-006, -008). */
+    data class Undoable(val notice: FoodsNotice, val undo: () -> Unit) : FoodsEffect
 }
 
 /** A refused command: the problem+json `code` (or `network`) and what the refusal names. */

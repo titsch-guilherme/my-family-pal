@@ -324,7 +324,8 @@ fun MfpEnergySummary(
                 val ringSize = if (narrow) 112.dp else 148.dp
                 Box(Modifier.size(ringSize).then(if (ringLabel != null) Modifier.semantics { contentDescription = ringLabel; role = Role.Image } else Modifier), contentAlignment = Alignment.Center) {
                     EnergyRing(value, c.progressTrack, 12.dp, ringSize)
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.clearAndSetSemantics {}) {
+                    // The center is read as one phrase ("Restam 953 kcal"): the uppercase label would be spelled out.
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.clearAndSetSemantics { contentDescription = "$centerLabel $centerValue $centerUnit" }) {
                         Text(centerLabel.uppercase(), style = sans(12f, 1.3f, FontWeight.SemiBold).copy(letterSpacing = 0.72.sp), color = c.moduleAlimentacaoFg)
                         Text(centerValue, style = display(if (narrow) 26f else 34f, 1.05f), color = c.textPrimary)
                         Text(centerUnit, style = sans(12f, 1.3f, FontWeight.Medium), color = c.moduleAlimentacaoFg, modifier = Modifier.padding(top = 2.dp))
