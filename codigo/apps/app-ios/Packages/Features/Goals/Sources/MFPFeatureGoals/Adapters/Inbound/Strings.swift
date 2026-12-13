@@ -23,8 +23,6 @@ enum T {
     static var commonOptional: String { pick("(opcional)", "(optional)") }
     static var commonMoreActions: String { pick("Mais ações", "More actions") }
     static var commonGotIt: String { pick("Entendi", "Got it") }
-    static var commonToday: String { pick("Hoje", "Today") }
-    static var commonYesterday: String { pick("Ontem", "Yesterday") }
     static var goalsTitle: String { pick("Objetivos", "Goals") }
     static var navHealth: String { pick("Saúde", "Health") }
     static func healthJoinDot(_ first: String, _ second: String) -> String { pick("\(first) · \(second)", "\(first) · \(second)") }
@@ -91,6 +89,8 @@ enum T {
     static var goalsErrorDeadlinePast: String { pick("O prazo precisa ser depois de hoje.", "The deadline must be after today.") }
     static func goalsIncreaseBy(_ value: String) -> String { pick("Aumentar \(value).", "Up \(value).") }
     static var goalsDeadline: String { pick("Prazo", "Deadline") }
+    static var goalsDateToday: String { pick("Hoje", "Today") }
+    static var goalsDateYesterday: String { pick("Ontem", "Yesterday") }
     static func goalsDaysLeft(_ count: Int) -> String { pick("faltam \(count) dias", "\(count) days left") }
     static var goalsDaysLeftOne: String { pick("falta 1 dia", "1 day left") }
     static var goalsName: String { pick("Nome do objetivo", "Goal name") }
