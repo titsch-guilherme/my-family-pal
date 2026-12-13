@@ -12,13 +12,18 @@ import { MemberPage } from './adapters/inbound/ui/MemberPage.tsx';
 import { FamilyDependenciesProvider } from './di/family-dependencies.tsx';
 import { t } from './adapters/inbound/ui/texts.ts';
 
-const layout = (
-  <FamilyDependenciesProvider>
-    <SnackbarProvider>
-      <Outlet />
-    </SnackbarProvider>
-  </FamilyDependenciesProvider>
-);
+/** A component, so the snackbar's close label follows the UI language at render time (RNF-I18N-001). */
+function Layout() {
+  return (
+    <FamilyDependenciesProvider>
+      <SnackbarProvider closeLabel={t.common.close}>
+        <Outlet />
+      </SnackbarProvider>
+    </FamilyDependenciesProvider>
+  );
+}
+
+const layout = <Layout />;
 
 const familyModule: FeatureModule<'family'> = {
   id: 'family',

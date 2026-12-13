@@ -142,6 +142,10 @@ describe('shell em en-US (idioma primário, RNF-I18N-001)', () => {
   it('login, navegação e remote indisponível em inglês', async () => {
     await renderShell('/family', { anonymous: true });
     expect(await screen.findByRole('button', { name: 'Continue with Google' })).toBeTruthy();
+    // Manual test of 2026-12-13 (B5): the legal line was fixed pt-BR text outside the catalog.
+    expect(document.body.textContent).toContain('By continuing, you agree to the Terms of Use and the Privacy Policy.');
+    expect(screen.getByRole('link', { name: 'Terms of Use' }).getAttribute('href')).toBe('/terms');
+    expect(document.body.textContent).not.toContain('Ao continuar');
     cleanup();
     await renderShell('/menu', { broken: ['menu'] });
     expect((await screen.findByRole('alert')).textContent).toContain('Food is unavailable right now');

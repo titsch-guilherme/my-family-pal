@@ -28,6 +28,8 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
+import com.myfamilypal.feature.account.domain.AccountGateway
+import com.myfamilypal.core.common.MfpResult
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -120,6 +122,24 @@ class AccountTest {
         advanceUntilIdle()
         assertEquals(CURRENT_TERMS_VERSION, gateway.acceptedVersion)
         assertEquals(AccountNav(MfpRoute.FamilyCreate, reset = true), navs.single())
+    }
+
+    @Test
+    fun `(RF-IDF-AUTH-011) C01 aceitar espera a leitura alcançar a conta nova antes de seguir`() = runTest(main.dispatcher) {
+        // Manual test of 2026-12-13 (B8): GetMyContext still had no account right after RegisterUserAccount, and
+        // "Criar sua família" sent the person back to the terms.
+        var registered = false
+        var readsAfter = 0
+        val account = AccountContext(userId = "u-1", displayName = "Guilherme", familyName = null, termsAcceptedVersion = CURRENT_TERMS_VERSION)
+        val lagging = object : AccountGateway {
+            override suspend fun getMyContext(): MfpResult<AccountContext?> = MfpResult.Success(if (registered && ++readsAfter > 2) account else null)
+            override suspend fun registerUserAccount(termsVersion: String): MfpResult<Unit> = MfpResult.Success(Unit).also { registered = true }
+            override suspend fun deleteUserAccount(): MfpResult<Unit> = MfpResult.Success(Unit)
+        }
+        val waits = mutableListOf<Long>()
+        assertIs<MfpResult.Success<Unit>>(AccountUseCases(lagging) { waits += it }.acceptTerms())
+        assertEquals(3, readsAfter)
+        assertEquals(2, waits.size)
     }
 
     @Test
