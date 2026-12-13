@@ -196,11 +196,12 @@ Reescrito em 2026-12-13 com a nova estratégia do módulo 05 (aguarda a revisão
 | API de gestão (dados dos membros: cardápio, receitas, metas) com espelho administrativo | `RF-BKO-API-001..009`; ADR-0061; RNF-ADMIN-API-* |
 | Catálogo base e lotes (prévia, aplicação, desfazer) | `RF-BKO-CATBASE-001..008` |
 | Servidor MCP com paridade total | `RF-BKO-MCP-001..008`; ADR-0062; RNF-MCPBKO-*; componente `mcp-backoffice` |
+| Uso do assistente: teto mensal por família configurável, limites por pedido e consumo (pedido da r01 do 04, IA-P-17) | `RF-BKO-USOIA-001..006`; ADR-0061 §8 |
 | Trilha de auditoria | `RF-BKO-AUDIT-001..003` |
 
-Fora da v1: monitoramento do assistente e dashboard de custos (`BL-BKO-01`, `BL-BKO-02`).
+Fora da v1: painel de monitoramento do assistente com os 16 sinais e dashboard de custos (`BL-BKO-01`, `BL-BKO-02`).
 
-Depende de: EP-04, EP-05. Bloqueado por: decisões da rodada r01 do 05 (PQ-300 a PQ-309), restrição de rede (PQ-064) e RF da tela de conta bloqueada no módulo 01 (PQ-309).
+Depende de: EP-04, EP-05. Bloqueado por: decisões da rodada r01 do 05 (PQ-300 a PQ-309, PQ-330, PQ-331), restrição de rede (PQ-064) e RF da tela de conta bloqueada no módulo 01 (PQ-309).
 
 ### EP-12 — Privacidade e conformidade (transversal)
 

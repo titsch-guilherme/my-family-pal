@@ -29,7 +29,8 @@ atualizado: 2026-12-13
    - `CMD-AdminUndoCatalogBatch` gera um lote inverso a partir das versões anteriores guardadas (até 30 dias).
    - `QRY-AdminGetCatalogBatch` devolve estado, andamento e o link do relatório.
 7. **Auditoria.** Todo handler administrativo emite o evento de auditoria (`RN-BKO-AUDIT-002`) para o armazenamento imutável da conta de segurança (RNF-OBS-007), inclusive as recusas; logs operacionais seguem o ADR-0014 (sem termo de busca, sem valor sensível).
-8. **Versão.** Mudança incompatível cria `v2` no caminho; a `v1` continua por 90 dias com o cabeçalho `Deprecation`.
+8. **Parâmetros de uso do assistente** (acréscimo de 2026-12-13, pedido da r01 do módulo 04, IA-P-17). O teto mensal por família, as exceções por família e os limites por pedido são **dados do `api-agente`** (ele os lê e aplica; ADR-0063 do módulo 04, §7). A API de gestão expõe `QRY-AdminGetAssistantUsageSettings`, `CMD-AdminSetAssistantMonthlyCap`, `CMD-AdminSetFamilyAssistantCapException`, `CMD-AdminRemoveFamilyAssistantCapException`, `CMD-AdminSetAssistantRequestLimits`, `QRY-AdminGetAssistantUsage` e `QRY-AdminListAssistantSettingChanges` como rotas administrativas do `api-agente` na API administrativa, com o mesmo envelope, motivo e auditoria dos outros serviços. O agente lê os valores com cache de até 1 minuto e cai no padrão do repositório se o valor gravado estiver fora da faixa. O consumo por família é uma projeção dos eventos `turn.completed` e `turn.limited`. Onde os valores ficam guardados (tabela do agente ou serviço de configuração) é escolha do `api-agente`.
+9. **Versão.** Mudança incompatível cria `v2` no caminho; a `v1` continua por 90 dias com o cabeçalho `Deprecation`.
 
 ## Alternativas consideradas
 

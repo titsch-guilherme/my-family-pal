@@ -47,7 +47,8 @@ O operador precisa entender a situação de uma família em segundos e resolver 
 | API de gestão com o login do operador: dados dos membros (cardápio, receitas, alimentos, metas, restrições, treinos e objetivos) e as ações de família | Contas de serviço (máquina a máquina) sem uma pessoa por trás [sugestão BKO-P-17] |
 | Catálogo base de alimentos: consulta, correção, alterações em lote com prévia, desativação, selo "Verificado", sugestões das famílias e desfazer lote | Catálogo de receitas da plataforma (decidido em 2026-12-12, ALI-P-11); curadoria da biblioteca de exercícios base (fica para quando o módulo 03 pedir) |
 | Servidor MCP com paridade total, com o mesmo login e confirmação em duas etapas para o que muda dados | Uso do assistente da família pelo operador (decidido em 2026-12-07, IA-P-12) |
-| Trilha de auditoria de todos os canais | Monitoramento do assistente e dashboard de custos (saem da v1, BKO-P-19); painéis de negócio |
+| Trilha de auditoria de todos os canais | Painel completo de monitoramento do assistente (16 sinais, `BL-BKO-01`, BKO-P-24) e dashboard de custos de AWS (BKO-P-19); painéis de negócio |
+| Uso do assistente: teto mensal por família configurável (padrão e exceção por família), limites por pedido do agente e consumo de cada família (pedido do responsável na r01 do 04, IA-P-17) | |
 
 Tecnologia (pool do Cognito, API administrativa, servidor MCP) está nos ADR-0060, ADR-0061 e ADR-0062 e em `03-arquitetura`. Este módulo descreve só o comportamento.
 
@@ -75,6 +76,8 @@ Tecnologia (pool do Cognito, API administrativa, servidor MCP) está nos ADR-006
 | Catálogo base: consultar | ✓ | ✓ | ✓ | ✓ |
 | Catálogo base: corrigir, lotes, desativar, verificar, sugestões, desfazer lote | ✓ | ✗ | ✓ | ✗ |
 | Trilha de auditoria: consultar | ✓ | só as próprias ações | só as próprias ações | ✓ |
+| Uso do assistente: ver parâmetros e consumo | ✓ | ✓ | ✗ | ✓ |
+| Uso do assistente: alterar teto, exceção por família e limites por pedido | ✓ | ✗ | ✗ | ✗ |
 | Gerir operadores e papéis | ✓ | ✗ | ✗ | ✗ |
 
 ## Capacidades
@@ -87,6 +90,7 @@ Tecnologia (pool do Cognito, API administrativa, servidor MCP) está nos ADR-006
 | [api-de-gestao](capacidades/api-de-gestao/README.md) | Integração por API com o login do operador para dados dos membros e ações | `RF-BKO-API-001` a `-009` |
 | [gestao-de-catalogo-base](capacidades/gestao-de-catalogo-base/README.md) | Catálogo base de alimentos, com alterações em lote, prévia e desfazer | `RF-BKO-CATBASE-001` a `-008` |
 | [servidor-mcp](capacidades/servidor-mcp/README.md) | Todas as operações do backoffice por MCP, com o mesmo login e confirmação em duas etapas | `RF-BKO-MCP-001` a `-008` |
+| [uso-do-assistente](capacidades/uso-do-assistente/README.md) | Teto mensal de uso do assistente por família (padrão e exceção), limites por pedido do agente e consumo por família | `RF-BKO-USOIA-001` a `-006` |
 | [trilha-de-auditoria](capacidades/trilha-de-auditoria/README.md) | Registro imutável de leituras e ações de todos os canais, com consulta | `RF-BKO-AUDIT-001` a `-003` |
 
 ## Estados e termos do módulo
@@ -138,7 +142,8 @@ A versão anterior (rascunho, nunca revisada) tinha quatro capacidades. O que mu
 | `RN-ALI-MACRO-006` (módulo 02, aprovado) diz "operadores do backoffice não veem metas" | Contradiz a ficha por módulo da v1 | Se a BKO-P-14 for aceita, a regra é reaberta na próxima rodada do módulo 02 (não editada aqui) |
 | `RN-ALI-ALIMENTO-009` e `-017` (módulo 02) | Correção e selo do catálogo base continuam no backoffice | Sem mudança: a capacidade `gestao-de-catalogo-base` e o `RF-BKO-CATBASE-006` mantêm caminho e id |
 | Módulo 04 (assistente, em revisão) | O MCP do backoffice não é o assistente da família; o catálogo de ferramentas do 04 continua sem ferramenta de operador (IA-P-12) | Sem mudança no 04; a semelhança (ferramentas geradas dos contratos) é aproveitada no ADR-0062 |
-| Módulo 04: `IA-P-11` e `confirmacoes-e-limites` apontam para a capacidade `monitoramento-do-assistente`, que saiu da v1 | Link quebrado; o backoffice não vê a auditoria do assistente na v1 | Corrigir na próxima rodada do 04 (não editado aqui para não mexer na rodada r01 em andamento); a capacidade volta com `BL-BKO-01` |
+| Módulo 04: `IA-P-11` e `confirmacoes-e-limites` apontam para a capacidade `monitoramento-do-assistente`, que saiu da v1 | Link quebrado; o backoffice não vê a auditoria do assistente na v1 | Corrigir na próxima rodada do 04 (não editado aqui); o que o 04 pede ao backoffice na v1 está em `uso-do-assistente`; a auditoria volta com `BL-BKO-01` |
+| Módulo 04: IA-P-17 (teto configurável no backoffice), IA-P-25 e ADR-0063 §7 (limites por pedido como parâmetros) | O backoffice passa a ser onde esses valores mudam | Nova capacidade `uso-do-assistente`; `RNF-CUSTOS-006` e `RNF-AGENTE-CUSTOS-001` já dizem "configurável" e passam a apontar para ela na próxima rodada do 04 |
 | `03-arquitetura/01-sistema/05-seguranca-e-autenticacao` §3 | Pool do backoffice, papéis, assistente | Detalhado pelos ADR-0060 a ADR-0062 (propostos) |
 | `02-requisitos-nao-funcionais/02-por-componente/web-admin-app` | Papéis, passkey, sessão | RNF atualizados nesta versão |
 | Módulo 01 (aprovado) | Não tem a tela de conta ou família bloqueada | Se a BKO-P-23 for aceita, um RF novo entra no módulo 01, na rodada dele |
@@ -161,7 +166,7 @@ O backoffice acessa dados pessoais (nome, e-mail, identificadores) e, quando rev
 
 | ID | Item | Origem |
 |---|---|---|
-| BL-BKO-01 | Monitoramento do assistente (uso, auditoria das ações, recusas, revisão por amostra) | versão de 2026-12-07 (`RF-BKO-ASSIST-*`) |
+| BL-BKO-01 | Painel de monitoramento do assistente com os 16 sinais de `06-qualidade/avaliacao-do-assistente/sinais.json` (`SIN-IA-01` a `SIN-IA-16`: permissão negada, bloqueio do executor, confirmação, conteúdo externo, segurança em saúde, falha de ferramenta, desfazer, esclarecimento, sem ferramenta, refeito, proposta, idioma, avaliação da pessoa, limite de tentativas, custo e tempo, modo treino), auditoria das ações e revisão por amostra. Consumo e cortes por família (`SIN-IA-14` e `SIN-IA-15`) já entram na v1 em `uso-do-assistente` | versão de 2026-12-07 (`RF-BKO-ASSIST-*`); pedido do coordenador vindo da r01 do 04; BKO-P-24 |
 | BL-BKO-02 | Dashboard de custos de AWS e de LLM | PQ-038, versão de 2026-12-07 (`RF-BKO-CUSTO-*`) |
 | BL-BKO-03 | Federação com o Google Workspace (SSO corporativo) | BKO-P-16 |
 | BL-BKO-04 | Contas de serviço para integrações sem pessoa | BKO-P-17 |
@@ -179,8 +184,10 @@ As sugestões abaixo foram usadas nos requisitos marcados **[sugestão BKO-P-NN]
 | BKO-P-16 | "SSO" é login próprio no pool do backoffice ou federação com o Google Workspace? | Login próprio no pool do backoffice, com passkey como fator principal (passkey com verificação do usuário conta como MFA) e TOTP como segundo método de reserva; o mesmo login vale para frontend, API e MCP. Federação com o Workspace fica para depois (`BL-BKO-03`): no Cognito, o MFA de usuários federados é do IdP, não do pool | `RF-BKO-ACESSO-001` a `-003`, ADR-0060 |
 | BKO-P-17 | A API aceita contas de serviço (máquina a máquina, sem pessoa)? | Não na v1: toda chamada tem um operador com MFA por trás; scripts entram com o login do operador (navegador abre uma vez, o token dura 1 hora e é renovado até o fim da sessão). Contas de serviço ficam no backlog (`BL-BKO-04`) | `RF-BKO-API-001` |
 | BKO-P-18 | Quais papéis existem na v1? | Administrador da plataforma, Suporte, Curador de catálogo e Leitura, com a matriz acima. Um operador pode ter mais de um papel | matriz de papéis, `RF-BKO-ACESSO-006`, `-007` |
-| BKO-P-19 | Monitoramento do assistente e dashboard de custos saem da v1? | Sim: a v1 se concentra nos três critérios do pedido. Os dois viram `BL-BKO-01` e `BL-BKO-02` | escopo |
+| BKO-P-19 | Monitoramento do assistente e dashboard de custos saem da v1? | Sim: a v1 se concentra nos três critérios do pedido. Os dois viram `BL-BKO-01` e `BL-BKO-02`. Exceção: o uso do assistente por família entra na v1 (pedido na r01 do 04, ver BKO-P-24) | escopo |
 | BKO-P-20 | Quais clientes MCP podem se conectar? | Lista fechada de clientes cadastrados no pool (Claude Code e Claude Desktop/claude.ai na v1), cada um com o próprio endereço de retorno. Cadastro automático de clientes desconhecidos não é aceito | `RF-BKO-MCP-001`, ADR-0062 |
 | BKO-P-21 | Como funciona um lote: tamanho e aprovação? | Até 10.000 linhas por lote, em CSV ou JSON Lines; prévia obrigatória e aplicação só pelo id da prévia, válida por 24 horas; sem aprovação de um segundo operador na v1; qualquer lote aplicado pode ser desfeito por 30 dias | `RF-BKO-CATBASE-002` a `-004`, `-007` |
 | BKO-P-22 | O que é "um clique" nas ações de família? | Um clique abre uma confirmação curta no próprio botão, com o motivo (lista com "Outro") e "Confirmar"; ações reversíveis não pedem mais nada e oferecem "Desfazer" por 10 segundos; ações irreversíveis (remover membro, excluir conta) pedem reautenticação com a passkey | `RF-BKO-ACAO-009`, `RF-BKO-ACESSO-004` |
 | BKO-P-23 | O que o usuário bloqueado vê no app da família? | Uma tela única "Sua conta está bloqueada" com o contato support@my-family-pal.com, sem acesso a nenhum dado; vale também para a família bloqueada. Precisa de um RF novo no módulo 01 (próxima rodada do 01) | `RF-BKO-ACAO-001`, `-002` |
+| BKO-P-24 | O painel de monitoramento do assistente com os 16 sinais (`SIN-IA-01` a `-16`) entra na v1? | Não: entram na v1 só o consumo e os cortes por família (`SIN-IA-15` e `SIN-IA-14`), que o teto configurável precisa; o painel completo fica no `BL-BKO-01`, para começar quando o assistente tiver uso real em dev | escopo, `RF-BKO-USOIA-005`, `BL-BKO-01` |
+| BKO-P-25 | Como o teto do assistente é configurado: unidade, faixa, quem altera e exceção por família? | Em dólares por família por mês (como o RNF-CUSTOS-006), entre USD 0,50 e USD 20,00, partida em USD 3,00; só o Administrador da plataforma altera, com passkey e motivo; exceção por família com data final opcional; a família nunca vê o valor; os limites por pedido do ADR-0063 ficam na mesma tela, com faixa | `RF-BKO-USOIA-002` a `-004`, `RN-BKO-USOIA-002`, `-003`, `-006`, `-007` |

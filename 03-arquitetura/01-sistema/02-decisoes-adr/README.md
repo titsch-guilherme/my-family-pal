@@ -183,6 +183,6 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 ## Como adicionar
 
-1. Pegue o próximo número livre (hoje **ADR-0063**; ADR-0051 a ADR-0059 estão em branches abertas de outras frentes e ADR-0060 a ADR-0062 foram reservados pelo backoffice v1).
+1. Pegue o próximo número livre (hoje **ADR-0066**; ADR-0051 a ADR-0059 e ADR-0063 a ADR-0065 estão em branches abertas de outras frentes, e ADR-0060 a ADR-0062 foram reservados pelo backoffice v1).
 2. Crie `NNNN-titulo-em-kebab.md` com o template e `status: proposto`.
 3. Inclua a linha neste índice e, se mudar a lista de decisões, em `03-arquitetura/README.md`.

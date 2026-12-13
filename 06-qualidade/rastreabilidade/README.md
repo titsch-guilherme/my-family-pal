@@ -440,6 +440,12 @@ Módulo [`05-backoffice`](../../01-requisitos-funcionais/05-backoffice/README.md
 
 | RF | Título | Componentes | Contratos | RNF | ADR | Tela | Teste |
 |---|---|---|---|---|---|---|---|
+| RF-BKO-USOIA-001 | Ver os parâmetros de uso do assistente em vigor | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | n/p | NI |
+| RF-BKO-USOIA-002 | Alterar o teto mensal padrão por família | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | n/p | NI |
+| RF-BKO-USOIA-003 | Definir uma exceção de teto para uma família | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | n/p | NI |
+| RF-BKO-USOIA-004 | Alterar os limites por pedido do agente | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | n/p | NI |
+| RF-BKO-USOIA-005 | Ver o consumo do assistente por família | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | n/p | NI |
+| RF-BKO-USOIA-006 | Histórico das mudanças de parâmetro e volta ao valor anterior | admin, mcp, agente | pendente (API admin, rotas administrativas do `api-agente`) | RNF-CUSTOS-006, RNF-AGENTE-CUSTOS-001, RNF-ADMIN-SEG-005 | ADR-0061 | n/p | NI |
 | RF-BKO-AUDIT-001 | Registrar leituras e ações de todos os canais | admin, mcp, id-fam, ali, sau | pendente (API admin; armazenamento de auditoria na conta de segurança) | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | n/p | NI |
 | RF-BKO-AUDIT-002 | Consultar a trilha | admin, mcp, id-fam, ali, sau | pendente (API admin; armazenamento de auditoria na conta de segurança) | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | n/p | NI |
 | RF-BKO-AUDIT-003 | Trilha imutável e com retenção definida | admin, mcp, id-fam, ali, sau | pendente (API admin; armazenamento de auditoria na conta de segurança) | RNF-OBS-007, RNF-PRIV-013 | ADR-0010, ADR-0014, ADR-0061 | n/p | NI |

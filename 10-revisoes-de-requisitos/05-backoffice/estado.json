@@ -1,6 +1,6 @@
 {
   "modulo": "05-backoffice",
-  "atualizado": "2026-12-13T07:56:36",
+  "atualizado": "2026-12-13T09:03:25",
   "itens": {},
   "rodadas": [
     {
@@ -14,7 +14,31 @@
       "gerada_em": "2026-12-13T07:56:35",
       "itens": 81,
       "registrada_em": null
+    },
+    {
+      "rodada": "2026-12-13-r01",
+      "gerada_em": "2026-12-13T09:03:25",
+      "itens": 90,
+      "registrada_em": null
     }
   ],
-  "auditorias": []
+  "auditorias": [
+    {
+      "data": "2026-12-13",
+      "gerado_em": "2026-12-13T09:03:19",
+      "total_rf": 57,
+      "prontos": 0,
+      "percentual": 0.0,
+      "bloqueios": 32,
+      "arquivo": "2026-12-13-auditoria.html",
+      "aprovados": {
+        "MOD": 0,
+        "PQ": 1,
+        "RF": 0,
+        "CAP": 0,
+        "ART": 1,
+        "ADR": 6
+      }
+    }
+  ]
 }

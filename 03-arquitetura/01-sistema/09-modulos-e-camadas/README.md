@@ -55,7 +55,7 @@ Empacotamento por plataforma: Android = um módulo Gradle por linha (`core/<x>`,
 
 ### 2.2 `web-admin-app` (backoffice)
 
-Módulos internos da SPA (sem microfrontends; Vite, ADR-0021), na v1 do backoffice (2026-12-13): `operator-access` (login com passkey e gestão de operadores), `users-families` (visão do usuário e da família e ações de um clique), `catalog` (gestão do catálogo base e lotes) e `audit` (trilha de auditoria). Todos consomem só a API de gestão (ADR-0061), a mesma que o servidor MCP [`mcp-backoffice`](../../02-por-componente/mcp-backoffice/README.md) usa (ADR-0062). O monitoramento do assistente saiu da v1 (`BL-BKO-01`). Mesmas camadas e regras do §3.
+Módulos internos da SPA (sem microfrontends; Vite, ADR-0021), na v1 do backoffice (2026-12-13): `operator-access` (login com passkey e gestão de operadores), `users-families` (visão do usuário e da família e ações de um clique), `catalog` (gestão do catálogo base e lotes), `assistant-usage` (teto e limites do assistente, consumo por família) e `audit` (trilha de auditoria). Todos consomem só a API de gestão (ADR-0061), a mesma que o servidor MCP [`mcp-backoffice`](../../02-por-componente/mcp-backoffice/README.md) usa (ADR-0062). O painel completo de monitoramento do assistente saiu da v1 (`BL-BKO-01`). Mesmas camadas e regras do §3.
 
 ### 2.3 `landing-page`
 
@@ -133,6 +133,7 @@ Por que testes Vitest e não ESLint/dependency-cruiser nos projetos JS/TS: o Typ
 | `operator-access` (admin) | [`acesso-de-operadores`](../../../01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores/README.md) (`RF-BKO-ACESSO-*`) | Cognito do backoffice (ADR-0060) e API de gestão | `admin.my-family-pal.com/api` | A publicar (API de gestão, ADR-0061) |
 | `users-families` (admin) | [`visao-do-usuario-e-da-familia`](../../../01-requisitos-funcionais/05-backoffice/capacidades/visao-do-usuario-e-da-familia/README.md) (`RF-BKO-VISAO-*`), [`acoes-de-familia`](../../../01-requisitos-funcionais/05-backoffice/capacidades/acoes-de-familia/README.md) (`RF-BKO-ACAO-*`), [`api-de-gestao`](../../../01-requisitos-funcionais/05-backoffice/capacidades/api-de-gestao/README.md) (`RF-BKO-API-*`) | `servico-identidade-familia`, `servico-alimentacao`, `servico-saude` (espelho administrativo) | `admin.my-family-pal.com/api` | A publicar (API de gestão, ADR-0061) |
 | `catalog` (admin) | [`gestao-de-catalogo-base`](../../../01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base/README.md) (`RF-BKO-CATBASE-*`) | `servico-alimentacao` (rotas administrativas) | `admin.my-family-pal.com/api` | A publicar (lotes, ADR-0061) |
+| `assistant-usage` (admin) | [`uso-do-assistente`](../../../01-requisitos-funcionais/05-backoffice/capacidades/uso-do-assistente/README.md) (`RF-BKO-USOIA-*`) | `api-agente` (rotas administrativas) | `admin.my-family-pal.com/api` | A publicar (ADR-0061 §8) |
 | `audit` (admin) | [`trilha-de-auditoria`](../../../01-requisitos-funcionais/05-backoffice/capacidades/trilha-de-auditoria/README.md) (`RF-BKO-AUDIT-*`) | API de gestão | `admin.my-family-pal.com/api` | A publicar |
 | (servidor MCP) | [`servidor-mcp`](../../../01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp/README.md) (`RF-BKO-MCP-*`) | `mcp-backoffice` | `admin.my-family-pal.com/mcp` | Ferramentas geradas dos contratos da API de gestão |
 

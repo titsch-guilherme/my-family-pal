@@ -295,7 +295,7 @@ Já consolidadas em outras linhas: `SAU-P-01` (PQ-028), `SAU-P-02` (PQ-122), `SA
 
 ### 13. Backoffice (`05-backoffice`)
 
-**Versão v1 (2026-12-13):** o módulo foi reescrito com nova estratégia (frontend com ações de um clique, API de gestão com lotes, servidor MCP). PQ-132 a PQ-136 ficam como histórico da versão de 2026-12-07; as perguntas vigentes são PQ-300 a PQ-309 (`BKO-P-14` a `BKO-P-23`). PQ-063 foi retomada e é tratada pelo ADR-0060 e pela PQ-302.
+**Versão v1 (2026-12-13):** o módulo foi reescrito com nova estratégia (frontend com ações de um clique, API de gestão com lotes, servidor MCP). PQ-132 a PQ-136 ficam como histórico da versão de 2026-12-07; as perguntas vigentes são PQ-300 a PQ-309 (`BKO-P-14` a `BKO-P-23`) e PQ-330 e PQ-331 (`BKO-P-24` e `BKO-P-25`; PQ-310 a PQ-321 ficaram com o módulo 04). PQ-063 foi retomada e é tratada pelo ADR-0060 e pela PQ-302.
 
 Já consolidadas em outras linhas: `BKO-P-01` (PQ-063), `BKO-P-02` (PQ-019), `BKO-P-03` (PQ-117), `BKO-P-06` (PQ-030), `BKO-P-07` (PQ-065), `BKO-P-08` (PQ-042), `BKO-P-10` (PQ-052).
 
@@ -316,6 +316,8 @@ Já consolidadas em outras linhas: `BKO-P-01` (PQ-063), `BKO-P-02` (PQ-019), `BK
 | PQ-307 | Tamanho e aprovação dos lotes? | BKO-P-21; ADR-0061 | Até 10.000 linhas, prévia obrigatória válida 24 h, desfazer em 30 dias, sem segundo aprovador | VIS-FASE-0 | Média |
 | PQ-308 | O que é "um clique" nas ações de família? | BKO-P-22 | Confirmação curta com motivo; "Desfazer" por 10 s nas reversíveis; passkey nas irreversíveis | VIS-FASE-0 | Média |
 | PQ-309 | O que o usuário bloqueado vê no app? | BKO-P-23; substitui PQ-136; pede RF novo no módulo 01 | Tela única "Sua conta está bloqueada" com o contato do suporte | VIS-FASE-0 | Média |
+| PQ-330 | O painel de monitoramento do assistente com os 16 sinais entra na v1 do backoffice? | BKO-P-24; pedido vindo da r01 do 04 | Não: na v1 só consumo e cortes por família (`SIN-IA-15`, `SIN-IA-14`); painel completo no `BL-BKO-01` | — | Média |
+| PQ-331 | Unidade, faixa, quem altera e exceção por família do teto do assistente? | BKO-P-25; IA-P-17 (r01 do 04) | USD por família por mês, de 0,50 a 20,00, partida 3,00; só o Administrador da plataforma, com passkey; exceção com data final opcional | VIS-FASE-0 | Alta |
 
 ### 14. Iteração 06: arquitetura dos apps, frontends e microsserviços
 

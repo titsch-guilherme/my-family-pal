@@ -10,7 +10,7 @@ atualizado: 2026-12-13
 
 Índice **gerado** por `validacao.py indice` (não edite à mão). Um registro por RF, na pasta da capacidade. Formato e processo: [`06-qualidade/validacoes`](../README.md).
 
-Registros: 0 de 51 RFs; a revalidar: 0.
+Registros: 0 de 57 RFs; a revalidar: 0.
 
 ### `acesso-de-operadores`
 
@@ -86,6 +86,17 @@ Registros: 0 de 51 RFs; a revalidar: 0.
 | RF-BKO-AUDIT-001 | Registrar leituras e ações de todos os canais | não iniciado | — | — | — |
 | RF-BKO-AUDIT-002 | Consultar a trilha | não iniciado | — | — | — |
 | RF-BKO-AUDIT-003 | Trilha imutável e com retenção definida | não iniciado | — | — | — |
+
+### `uso-do-assistente`
+
+| RF | Título | Status de teste | Critérios cobertos | Última execução | Registro |
+|---|---|---|---|---|---|
+| RF-BKO-USOIA-001 | Ver os parâmetros de uso do assistente em vigor | não iniciado | — | — | — |
+| RF-BKO-USOIA-002 | Alterar o teto mensal padrão por família | não iniciado | — | — | — |
+| RF-BKO-USOIA-003 | Definir uma exceção de teto para uma família | não iniciado | — | — | — |
+| RF-BKO-USOIA-004 | Alterar os limites por pedido do agente | não iniciado | — | — | — |
+| RF-BKO-USOIA-005 | Ver o consumo do assistente por família | não iniciado | — | — | — |
+| RF-BKO-USOIA-006 | Histórico das mudanças de parâmetro e volta ao valor anterior | não iniciado | — | — | — |
 
 ### `visao-do-usuario-e-da-familia`
 

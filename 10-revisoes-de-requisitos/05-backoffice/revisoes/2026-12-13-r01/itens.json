@@ -1,13 +1,13 @@
 {
   "modulo": "05-backoffice",
   "rodada": "2026-12-13-r01",
-  "gerado_em": "2026-12-13T07:56:35",
+  "gerado_em": "2026-12-13T09:03:25",
   "itens": {
     "MOD:05-backoffice": {
       "tipo": "MOD",
       "id": "MOD-BKO",
       "titulo": "05-backoffice",
-      "hash": "97e233e0eebc1ccf",
+      "hash": "8de4a1ea7635c4e9",
       "status_doc": "proposto",
       "resolvido": ""
     },
@@ -63,7 +63,7 @@
       "tipo": "PQ",
       "id": "BKO-P-19",
       "titulo": "Monitoramento do assistente e dashboard de custos saem da v1?",
-      "hash": "bbe4919f108cc318",
+      "hash": "9b7d08edc47992b2",
       "status_doc": "a confirmar",
       "resolvido": ""
     },
@@ -96,6 +96,22 @@
       "id": "BKO-P-23",
       "titulo": "O que o usuário bloqueado vê no app da família?",
       "hash": "61e65f7ecd85f5b6",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:BKO-P-24": {
+      "tipo": "PQ",
+      "id": "BKO-P-24",
+      "titulo": "O painel de monitoramento do assistente com os 16 sinais (`SIN-IA-01` a `-16`) entra na v1?",
+      "hash": "c5da5765bd203337",
+      "status_doc": "a confirmar",
+      "resolvido": ""
+    },
+    "PQ:BKO-P-25": {
+      "tipo": "PQ",
+      "id": "BKO-P-25",
+      "titulo": "Como o teto do assistente é configurado: unidade, faixa, quem altera e exceção por família?",
+      "hash": "89178789d6557369",
       "status_doc": "a confirmar",
       "resolvido": ""
     },
@@ -507,6 +523,62 @@
       "status_doc": "proposto",
       "resolvido": ""
     },
+    "RF:RF-BKO-USOIA-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-001",
+      "titulo": "Ver os parâmetros de uso do assistente em vigor",
+      "hash": "366a7586e9c8e71a",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-BKO-USOIA-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-002",
+      "titulo": "Alterar o teto mensal padrão por família",
+      "hash": "5f30f3d1fe68e834",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-BKO-USOIA-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-003",
+      "titulo": "Definir uma exceção de teto para uma família",
+      "hash": "a63a0149c49b8d9e",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-BKO-USOIA-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-004",
+      "titulo": "Alterar os limites por pedido do agente",
+      "hash": "9fa836728d414244",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-BKO-USOIA-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-005",
+      "titulo": "Ver o consumo do assistente por família",
+      "hash": "8db09d86d45a78ad",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "RF:RF-BKO-USOIA-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-006",
+      "titulo": "Histórico das mudanças de parâmetro e volta ao valor anterior",
+      "hash": "e8f31d8c358ac128",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
+    "CAP:uso-do-assistente": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-USOIA",
+      "titulo": "uso-do-assistente",
+      "hash": "c0e98d6a911c8b44",
+      "status_doc": "proposto",
+      "resolvido": ""
+    },
     "RF:RF-BKO-VISAO-001": {
       "tipo": "RF",
       "id": "RF-BKO-VISAO-001",
@@ -639,7 +711,7 @@
       "tipo": "ADR",
       "id": "ADR-0061",
       "titulo": "API de gestão: contrato administrativo único, espelho dos comandos do app e lotes assíncronos",
-      "hash": "4986bbe57e27b710",
+      "hash": "c58fb6ba096b35bd",
       "status_doc": "proposto",
       "resolvido": ""
     },
