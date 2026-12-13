@@ -45,6 +45,16 @@ object BodyAssessmentRules {
     fun isAdult(age: Int): Boolean = age >= ADULT_AGE
 
     /**
+     * Problem with a date of birth checked before the estimate, or null when it is fine: in the future, or under 18 on
+     * the assessment date (the equations are for adults, B10).
+     */
+    fun birthDateError(birthDate: LocalDate, assessmentDate: LocalDate, today: LocalDate): String? = when {
+        birthDate.isAfter(today) -> HealthErrors.FUTURE_DATE
+        !isAdult(ageOn(birthDate, assessmentDate)) -> HealthErrors.ESTIMATE_ADULT_ONLY
+        else -> null
+    }
+
+    /**
      * Body density by Jackson and Pollock: 3 skinfolds (men: chest, abdominal, thigh; women: triceps, suprailiac,
      * thigh) or 7 skinfolds, by sex, with the sum of the skinfolds in mm and the age in years.
      */

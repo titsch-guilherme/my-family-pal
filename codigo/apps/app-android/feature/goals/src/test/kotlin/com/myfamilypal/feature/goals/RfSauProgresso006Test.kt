@@ -22,15 +22,15 @@ import com.myfamilypal.feature.goals.domain.MeasureCatalog
 import com.myfamilypal.feature.goals.domain.RecordAssessmentCommand
 import com.myfamilypal.feature.goals.domain.RecordProgressCommand
 import com.myfamilypal.feature.goals.domain.Sex
-import kotlinx.coroutines.test.advanceUntilIdle
-import kotlinx.coroutines.test.runTest
-import org.junit.Rule
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
 
 /** RF-SAU-PROGRESSO-006: record progress for a dependent, and the dependent with an account for themself. */
 class RfSauProgresso006Test {
@@ -58,7 +58,17 @@ class RfSauProgresso006Test {
 
     @Test
     fun `(RF-SAU-PROGRESSO-006) C04 Adulto sem relação`() = runTest(main.dispatcher) {
+        // DIV-015: every active adult of the family is Theo's guardian, so an adult without a relation is one outside
+        // his family: Theo is not among Marina's members and the record is refused.
+        val w = World(viewer = "marina") { members.removeAll { it.id == "theo" } }
+        val error = w.useCases.recordProgress(RecordProgressCommand("theo", FakeState.SWIM_CONTINUOUS, 40.0, w.state.today)).error()
+        assertTrue(error is MfpError.NotFound || error is MfpError.Forbidden)
+    }
+
+    @Test
+    fun `DIV-015 any active adult records for a dependent, not only the admin`() = runTest(main.dispatcher) {
         val w = World(viewer = "marina")
-        assertIs<MfpError.Forbidden>(w.useCases.recordProgress(RecordProgressCommand("theo", FakeState.SWIM_CONTINUOUS, 40.0, w.state.today)).error())
+        w.useCases.recordProgress(RecordProgressCommand("theo", FakeState.SWIM_CONTINUOUS, 40.0, w.state.today)).ok()
+        assertTrue(w.snapshot().goals.any { it.memberId == "theo" })
     }
 }

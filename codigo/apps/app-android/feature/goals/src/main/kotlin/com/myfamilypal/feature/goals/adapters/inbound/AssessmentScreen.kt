@@ -1,22 +1,18 @@
 package com.myfamilypal.feature.goals.adapters.inbound
 
-import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import android.icu.text.ListFormatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import com.myfamilypal.core.designsystem.components.MfpChip
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -28,6 +24,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -35,6 +33,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.designsystem.components.MfpBanner
 import com.myfamilypal.core.designsystem.components.MfpCheckboxCard
+import com.myfamilypal.core.designsystem.components.MfpChip
 import com.myfamilypal.core.designsystem.components.MfpDateField
 import com.myfamilypal.core.designsystem.components.MfpDialog
 import com.myfamilypal.core.designsystem.components.MfpDividedList
@@ -44,6 +43,7 @@ import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpSegmented
 import com.myfamilypal.core.designsystem.components.MfpTone
 import com.myfamilypal.core.designsystem.theme.MfpTheme
+import com.myfamilypal.core.designsystem.theme.mfpLineHeight
 import com.myfamilypal.feature.goals.R
 import com.myfamilypal.feature.goals.domain.BodyAssessmentRules
 import com.myfamilypal.feature.goals.domain.CatalogMetric
@@ -121,7 +121,7 @@ fun AssessmentRoute(memberId: String?, viewModel: AssessmentViewModel = hiltView
     val dock: @Composable () -> Unit = when (form.step) {
         AssessmentStep.Protocol -> ({ HealthDock(stringResource(R.string.common_continue), vm::next) })
         AssessmentStep.Fields -> ({ HealthDock(stringResource(R.string.assessment_save), vm::requestSave, enabled = vm.canSave(form) && !busy) })
-        else -> ({ HealthDock(stringResource(R.string.assessment_calc_and_save), vm::save, enabled = form.age.toIntOrNull() != null && !busy) })
+        else -> ({ HealthDock(stringResource(R.string.assessment_calc_and_save), vm::save, enabled = vm.canCalculate(s, form) && !busy) })
     }
     HealthFrame(
         title = stringResource(R.string.assessment_new),
@@ -151,17 +151,25 @@ fun AssessmentRoute(memberId: String?, viewModel: AssessmentViewModel = hiltView
                     Text(stringResource(R.string.assessment_sex), style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, lineHeight = 18.2.sp), color = MfpTheme.colors.textPrimary)
                     MfpSegmented(
                         items = listOf(stringResource(R.string.assessment_male), stringResource(R.string.assessment_female)),
-                        selected = if (form.sex == Sex.Male) 0 else 1,
-                        onSelect = { i -> vm.update { it.copy(sex = if (i == 0) Sex.Male else Sex.Female) } },
+                        selected = when (form.profileSex) {
+                            Sex.Male -> 0
+                            Sex.Female -> 1
+                            null -> -1
+                        },
+                        onSelect = { i -> vm.selectProfileSex(if (i == 0) Sex.Male else Sex.Female) },
                         label = stringResource(R.string.assessment_sex),
                     )
                 }
-                MfpField(
-                    label = stringResource(R.string.assessment_age),
-                    value = form.age,
-                    onValueChange = { v -> vm.update { it.copy(age = v.filter(Char::isDigit).take(3)) } },
-                    kind = MfpFieldKind.Integer,
-                    unit = stringResource(R.string.assessment_age_unit),
+                MfpDateField(
+                    label = stringResource(R.string.assessment_birth_date),
+                    value = form.birthDate,
+                    onValueChange = { d -> vm.update { it.copy(birthDate = d) } },
+                    error = when (vm.birthDateError(s, form)) {
+                        HealthErrors.FUTURE_DATE -> stringResource(R.string.progress_error_future_date)
+                        HealthErrors.ESTIMATE_ADULT_ONLY -> stringResource(R.string.assessment_birth_date_adult_only)
+                        else -> null
+                    },
+                    dismissLabel = stringResource(R.string.common_cancel),
                 )
                 }
             }

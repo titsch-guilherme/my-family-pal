@@ -2,11 +2,11 @@ package com.myfamilypal.feature.goals.adapters.inbound
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -150,7 +150,7 @@ private fun ProgressScreen(vm: ProgressViewModel, s: HealthSnapshot, snackbar: S
         ProgressHeader(s, member, if (goal != null) HealthSection.Goals else HealthSection.Measures)
         if (member.kind == MemberKind.Dependent) {
             if (own) MfpBanner(stringResource(R.string.progress_own_dependent_banner), tone = MfpTone.Info, icon = InfoGlyph)
-            else if (s.viewerId in member.guardianIds) MfpBanner(stringResource(R.string.progress_guardian_banner, member.name), tone = MfpTone.Info, icon = InfoGlyph)
+            else if (HealthAccess.isGuardian(s.viewer, member)) MfpBanner(stringResource(R.string.progress_guardian_banner, member.name), tone = MfpTone.Info, icon = InfoGlyph)
         }
         if (goal != null) GoalBody(vm, s, goal) else MeasureBody(vm, s, metric, member)
     }

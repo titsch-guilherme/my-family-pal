@@ -34,6 +34,7 @@ import com.myfamilypal.feature.goals.adapters.outbound.FakeHealthGateway.FakeSta
 import com.myfamilypal.feature.goals.application.HealthUseCases
 import com.myfamilypal.feature.goals.domain.GoalStatus
 import com.myfamilypal.feature.goals.domain.GoalType
+import com.myfamilypal.feature.goals.domain.Sex
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -269,7 +270,8 @@ class GoalsScreenshotTest(private val v: Variante) {
             }),
             Caso(listOf("RF-SAU-PROGRESSO-008"), "avaliacao-corporal-perfil", avaliacao {
                 dobras3()
-                update { it.copy(step = AssessmentStep.Profile, age = "30") }
+                // Guilherme's health profile, as the prototype draws it: male, born 14 Mar 1996 (RF-SAU-PROGRESSO-008 C03).
+                update { it.copy(step = AssessmentStep.Profile, profileSex = Sex.Male, birthDate = LocalDate.of(1996, 3, 14)) }
             }),
             Caso(listOf("RF-SAU-PROGRESSO-007"), "avaliacao-corporal-confirmar", avaliacao {
                 dobras3()
