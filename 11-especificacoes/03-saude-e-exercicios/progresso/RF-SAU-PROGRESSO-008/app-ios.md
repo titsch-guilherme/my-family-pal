@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-PROGRESSO-008-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-PROGRESSO-008
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/progresso/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
 base: 46c747536afa4918
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-SAU-PROGRESSO-008 · app-ios — Gordura corporal estimada pelas dobras
@@ -205,3 +205,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Contrato `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` (bfe5ef46→be690fc3); Contrato `codigo/contratos/health/queries/ListBodyAssessments.v1.json` (novo); Tela `saude-e-exercicios/AvaliacaoCorporal` (66468fd7→0cb9dd17) |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/RecordBodyAssessment.v1.json` (be690fc3→29744d43) |
 | 2026-12-12 | base alterada | Tela `saude-e-exercicios/AvaliacaoCorporal` (0cb9dd17→265e760e) |
+| 2026-12-13 | status a fazer → implementada |  |

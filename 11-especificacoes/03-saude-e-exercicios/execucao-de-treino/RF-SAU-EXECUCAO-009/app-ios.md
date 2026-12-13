@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-EXECUCAO-009-app-ios
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-EXECUCAO-009
@@ -8,7 +8,7 @@ componente: app-ios
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/execucao-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-ios]
 base: 09d2f9644e5cce4a
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-SAU-EXECUCAO-009 · app-ios — Retomar sessão interrompida
@@ -286,3 +286,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (bfbb90bc→28681171); Tela `saude-e-exercicios/ExecucaoTreino` (d9a164d5→4af4ba6a); Tela `saude-e-exercicios/ResumoTreino` (80f30200→25922a81) |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/health/commands/FinishWorkoutSession.v1.json` (28681171→55a1f095) |
 | 2026-12-12 | base alterada | Tela `saude-e-exercicios/ExecucaoTreino` (4af4ba6a→d6f14731); Tela `saude-e-exercicios/ResumoTreino` (25922a81→2d363f83) |
+| 2026-12-13 | status a fazer → implementada |  |

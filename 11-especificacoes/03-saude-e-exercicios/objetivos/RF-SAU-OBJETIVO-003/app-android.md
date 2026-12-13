@@ -1,6 +1,6 @@
 ---
 id: ESP-RF-SAU-OBJETIVO-003-app-android
-status: a atualizar   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: implementada   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
 responsavel: 
 rf: RF-SAU-OBJETIVO-003
@@ -8,7 +8,7 @@ componente: app-android
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/objetivos/historias-de-usuario, 10-revisoes-de-requisitos/03-saude-e-exercicios]
 afeta: [app-android]
 base: 0e9f0728e560233e
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # RF-SAU-OBJETIVO-003 · app-android — Ver andamento do objetivo
@@ -225,3 +225,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143); Contrato `codigo/contratos/health/queries/GetGoal.v1.json` (51b75f6b→1e0768c3); Contrato `codigo/contratos/health/queries/ListGoals.v1.json` (1074371f→b97dc54f); Tela `saude-e-exercicios/Progresso` (ad7d49ea→ff7c3913) |
 | 2026-12-12 | status a fazer → implementada |  |
 | 2026-12-12 | base alterada; status implementada → a atualizar | Tela `saude-e-exercicios/Progresso` (ff7c3913→6f0f86d0) |
+| 2026-12-13 | status a atualizar → implementada |  |
