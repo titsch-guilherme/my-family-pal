@@ -11,6 +11,7 @@ public struct RecipesRootView: View {
     let onLog: ((String) -> Void)?
     let onCreateFood: (() -> Void)?
     let onDepthChange: (Bool) -> Void
+    let initial: [RecipesScreen]
     @State private var list: RecipesListModel
     @State private var models = RecipesScreenModels()
     @State private var snackbar = MfpSnackbarCenter()
@@ -19,16 +20,22 @@ public struct RecipesRootView: View {
     ///   - onLog: "Registrar no diário" with the recipe (nil hides it).
     ///   - onCreateFood: "Cadastrar alimento" while choosing an ingredient (nil hides it).
     public init(useCases: RecipesUseCases, changes: RecipesChanges, flow: RecipesFlow = RecipesFlow(), sectionNav: AnyView? = nil,
-                onLog: ((String) -> Void)? = nil, onCreateFood: (() -> Void)? = nil, onDepthChange: @escaping (Bool) -> Void = { _ in }) {
+                onLog: ((String) -> Void)? = nil, onCreateFood: (() -> Void)? = nil, initial: [RecipesScreen] = [],
+                onDepthChange: @escaping (Bool) -> Void = { _ in }) {
         self.useCases = useCases; self.changes = changes; self.flow = flow; self.sectionNav = sectionNav
-        self.onLog = onLog; self.onCreateFood = onCreateFood; self.onDepthChange = onDepthChange
+        self.onLog = onLog; self.onCreateFood = onCreateFood; self.initial = initial; self.onDepthChange = onDepthChange
         _list = State(initialValue: RecipesListModel(useCases: useCases, changes: changes))
     }
 
     public var body: some View {
         screen
             .onChange(of: flow.stack) { _, stack in onDepthChange(!stack.isEmpty); prepare() }
-            .onAppear { prepare(); onDepthChange(!flow.stack.isEmpty) }
+            .onAppear {
+                // Opened by another section on a given screen (Nova receita from the menu).
+                if !initial.isEmpty { flow.stack = initial }
+                prepare()
+                onDepthChange(!flow.stack.isEmpty)
+            }
     }
 
     private func prepare() {

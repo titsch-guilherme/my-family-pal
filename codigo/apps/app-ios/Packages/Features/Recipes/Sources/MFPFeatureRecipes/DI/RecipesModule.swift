@@ -15,10 +15,10 @@ public final class RecipesModule: Sendable {
     /// Real service: HTTP over the `nutrition` contracts.
     public convenience init(client: APIClient) { self.init(gateway: HTTPRecipesGateway(client: client)) }
 
-    /// Food → Receitas.
+    /// Food → Receitas; `initial` opens screens over the list (Nova receita from the menu).
     @MainActor public func makeRootView(sectionNav: AnyView? = nil, onLog: ((String) -> Void)? = nil, onCreateFood: (() -> Void)? = nil,
-                                        onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
+                                        initial: [RecipesScreen] = [], onDepthChange: @escaping (Bool) -> Void = { _ in }) -> some View {
         RecipesRootView(useCases: useCases, changes: changes, flow: flow, sectionNav: sectionNav, onLog: onLog, onCreateFood: onCreateFood,
-                        onDepthChange: onDepthChange)
+                        initial: initial, onDepthChange: onDepthChange)
     }
 }

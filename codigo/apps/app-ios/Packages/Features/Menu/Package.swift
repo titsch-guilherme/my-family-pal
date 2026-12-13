@@ -16,8 +16,10 @@ let package = Package(
             name: "MFPFeatureMenu",
             dependencies: [
                 .product(name: "MFPCommon", package: "Core"),
+                .product(name: "MFPContracts", package: "Core"),
                 .product(name: "MFPDesignSystem", package: "Core"),
                 .product(name: "MFPNavigation", package: "Core"),
+                .product(name: "MFPNetworking", package: "Core"),
             ]
         ),
         .target(

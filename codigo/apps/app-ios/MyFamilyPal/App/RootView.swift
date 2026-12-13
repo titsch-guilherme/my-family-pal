@@ -1,5 +1,7 @@
 import MFPDesignSystem
 import MFPFeatureFoods
+import MFPFeatureMenu
+import MFPFeatureRecipes
 import MFPNavigation
 import SwiftUI
 
@@ -155,14 +157,19 @@ struct RootView: View {
                     .id(router.section(of: .health))
                     .toolbar(.hidden, for: .navigationBar)
             }
-        case .nutrition where [.diary, .foods, .recipes].contains(router.section(of: .nutrition)):
-            // Diário, Alimentos e Receitas desenham a própria TopBar com o seletor de seção abaixo dela (prototypes Diario,
-            // Alimentos, Receitas). Uma seção aberta por outra (Registrar no diário, Cadastrar alimento) entra na tela pedida.
+        case .nutrition where [.diary, .foods, .recipes, .menu].contains(router.section(of: .nutrition)):
+            // Diário, Alimentos, Receitas e Cardápio desenham a própria TopBar com o seletor de seção abaixo dela (prototypes
+            // Diario, Alimentos, Receitas, Cardapio). Uma seção aberta por outra (Registrar no diário, Cadastrar alimento, Nova
+            // receita, Ver meta) entra na tela pedida.
             NavigationStack {
                 Group {
                     switch router.section(of: .nutrition) {
                     case .diary:
-                        let initial: [FoodsScreen] = if case .diaryLogRecipe(let id) = router.nutritionEntry { [.logRecipe(id)] } else { [] }
+                        let initial: [FoodsScreen] = switch router.nutritionEntry {
+                        case .diaryLogRecipe(let id): [.logRecipe(id)]
+                        case .memberTargets: [.targets]
+                        default: []
+                        }
                         dependencies.foods.makeDiaryView(sectionNav: AnyView(nutritionSections), navigator: router, initial: initial,
                                                          onDepthChange: { router.foodsDeep = $0 })
                     case .recipes:
@@ -170,7 +177,10 @@ struct RootView: View {
                             sectionNav: AnyView(nutritionSections),
                             onLog: router.allows(.diary) ? { router.go(to: .diaryLogRecipe(recipeId: $0)) } : nil,
                             onCreateFood: router.allows(.foods) ? { router.go(to: .foodCreate) } : nil,
+                            initial: router.nutritionEntry == .recipeCreate ? [.create] : [],
                             onDepthChange: { router.foodsDeep = $0 })
+                    case .menu:
+                        dependencies.menu.makeRootView(sectionNav: AnyView(nutritionSections), onLink: menuLink, onDepthChange: { router.foodsDeep = $0 })
                     default:
                         dependencies.foods.makeRootView(sectionNav: AnyView(nutritionSections),
                                                         initial: router.nutritionEntry == .foodCreate ? [.create(barcode: nil)] : [],
@@ -201,6 +211,17 @@ struct RootView: View {
         case .family:
             // Telas do módulo 01: a TopBar própria em cada uma fica com a implementação do módulo no iOS.
             dependencies.family.makeStack(path: $router.familyPath, navigator: router)
+        }
+    }
+
+    /// Where the menu leads: Receitas, Nova receita, or a member's targets in the Diary (RF-ALI-CARDAPIO-002, -009).
+    private func menuLink(_ link: MenuLink) {
+        switch link {
+        case .recipes: router.go(to: .recipes)
+        case .recipeCreate: router.go(to: .recipeCreate)
+        case .targets(let id):
+            dependencies.foods.changes.memberId = id
+            router.go(to: .memberTargets(memberId: id))
         }
     }
 

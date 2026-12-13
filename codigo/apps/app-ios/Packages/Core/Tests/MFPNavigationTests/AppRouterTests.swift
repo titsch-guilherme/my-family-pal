@@ -164,4 +164,26 @@ import Testing
         r.select(.home)
         #expect(r.nutritionEntry == nil)
     }
+
+    @Test("[RF-ALI-CARDAPIO-002] C03 Nova receita: o cardápio sem receitas abre Receitas no cadastro")
+    func newRecipeOpensRecipes() {
+        let r = router()
+        r.go(to: .menu)
+        r.go(to: .recipeCreate)
+        #expect(r.section(of: .nutrition) == .recipes)
+        #expect(r.nutritionEntry == .recipeCreate)
+        r.foodsDeep = true
+        #expect(!r.atRoot)
+    }
+
+    @Test("[RF-ALI-CARDAPIO-009] C01 Ver meta da Marina: o aviso do cardápio abre as metas do membro no Diário")
+    func targetsOpenDiary() {
+        let r = router()
+        r.go(to: .menu)
+        r.foodsDeep = true
+        #expect(!r.atRoot)
+        r.go(to: .memberTargets(memberId: "marina"))
+        #expect(r.section(of: .nutrition) == .diary)
+        #expect(r.nutritionEntry == .memberTargets(memberId: "marina"))
+    }
 }

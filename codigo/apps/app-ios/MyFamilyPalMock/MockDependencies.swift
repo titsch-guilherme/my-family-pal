@@ -40,7 +40,7 @@ extension AppDependencies {
                 home: HomeModule(repository: FakeHomeRepository()),
                 foods: .fake(),
                 recipes: .fake(),
-                menu: MenuModule(repository: FakeMenuRepository()),
+                menu: .fake(),
                 workouts: .fake(alerts: WorkoutsModule.systemRestAlerts(now: clock), now: clock),
                 goals: .fake(),
                 assistant: AssistantModule(repository: FakeAssistantRepository())

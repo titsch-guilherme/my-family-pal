@@ -27,6 +27,10 @@ public enum Route: Hashable, Sendable {
     case diaryLogRecipe(recipeId: String)
     /// Alimentos → Cadastrar alimento ("Cadastrar alimento" while choosing an ingredient, RF-ALI-RECEITA-003 C05).
     case foodCreate
+    /// Receitas → Nova receita ("Nova receita" of the menu without recipes, RF-ALI-CARDAPIO-002 C03).
+    case recipeCreate
+    /// Diário → Metas diárias de macros of a member ("Ver meta da Marina" of the menu warnings, RF-ALI-CARDAPIO-009).
+    case memberTargets(memberId: String)
     case workouts
     case goals
     /// Measurements, a Health section (Workouts · Goals · Measurements, RN-APP-NAV-008).

@@ -67,7 +67,7 @@ public final class AppRouter: Navigator {
     public var workoutsDeep = false
     /// Objetivos ou Medidas fora da tela raiz (progresso, formulário, avaliação).
     public var goalsDeep = false
-    /// Diário, Alimentos ou Receitas fora da tela raiz (adicionar alimento, detalhe, meta, restrições, receita).
+    /// Diário, Alimentos, Receitas ou Cardápio fora da tela raiz (adicionar alimento, detalhe, meta, restrições, receita).
     public var foodsDeep = false
     /// Tela de Alimentação aberta por outra seção (Registrar no diário, Cadastrar alimento); a seção a abre ao entrar.
     public var nutritionEntry: Route?
@@ -78,7 +78,7 @@ public final class AppRouter: Navigator {
         case .family: familyPath.isEmpty
         case .health: !(workoutsDeep && section(of: .health) == .workouts)
             && !(goalsDeep && [.goals, .measurements].contains(section(of: .health)))
-        case .nutrition: !(foodsDeep && [.diary, .foods, .recipes].contains(section(of: .nutrition)))
+        case .nutrition: !(foodsDeep && [.diary, .foods, .recipes, .menu].contains(section(of: .nutrition)))
         default: true
         }
     }
@@ -119,9 +119,13 @@ public final class AppRouter: Navigator {
             selectedTab = .nutrition
             sections[.nutrition] = route
             nutritionEntry = nil
-        case .diaryLogRecipe, .foodCreate:
+        case .diaryLogRecipe, .foodCreate, .recipeCreate, .memberTargets:
             selectedTab = .nutrition
-            sections[.nutrition] = route == .foodCreate ? .foods : .diary
+            sections[.nutrition] = switch route {
+            case .foodCreate: .foods
+            case .recipeCreate: .recipes
+            default: .diary
+            }
             nutritionEntry = route
         case .workouts, .goals, .measurements:
             selectedTab = .health
