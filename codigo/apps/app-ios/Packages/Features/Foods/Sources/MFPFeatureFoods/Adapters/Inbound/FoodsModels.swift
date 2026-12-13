@@ -256,7 +256,11 @@ public final class FoodDetailModel: FoodsCommandModel {
         public let food: FoodDetail
         public var chosen: String?
         public var alreadyInFamily = false
+        /// The user's own restrictions, for the warnings of RF-ALI-RESTRICAO-005 C01.
+        public var restrictions: DietaryRestrictions?
         public var family: Bool { food.source == .family }
+        /// A family food with nothing marked: "Alérgenos não informados" (RF-ALI-RESTRICAO-005 C03, DEC-115).
+        public var allergensMissing: Bool { family && food.allergens.isEmpty && food.notForDiets.isEmpty }
         public var canEdit: Bool { context.canEdit }
         /// Measure the calorie panel shows: the default for a family food, the one picked for a base item.
         public var shownMeasure: Measure? {
@@ -294,7 +298,11 @@ public final class FoodDetailModel: FoodsCommandModel {
             let context = try await useCases.context()
             let food = try await useCases.food(context, foodId)
             let old = content
-            state = .ready(Content(context: context, food: food, chosen: old?.chosen, alreadyInFamily: old?.alreadyInFamily ?? false))
+            state = .ready(Content(context: context, food: food, chosen: old?.chosen, alreadyInFamily: old?.alreadyInFamily ?? false, restrictions: old?.restrictions))
+            if old?.restrictions == nil, let r = try? await useCases.restrictions(context, member: context.memberId), var c = content {
+                c.restrictions = r
+                state = .ready(c)
+            }
         } catch {
             let e = asFoodsError(error)
             if !quiet || e.code == "food-not-found" { state = .failed(e) }

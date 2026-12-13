@@ -7,7 +7,9 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.code
 import com.myfamilypal.core.navigation.MfpRoute
 import com.myfamilypal.core.common.nutrition.NutritionNames
+import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodForm
 import com.myfamilypal.feature.foods.domain.FoodSource
@@ -248,8 +250,9 @@ const val GRAMS_100 = "per-100"
 
 /** RF-ALI-ALIMENTO-003, -004, -007, -009, -013, -014; RF-ALI-RESTRICAO-006: base read only, family with actions. */
 @HiltViewModel
-class FoodDetailViewModel @Inject constructor(useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
-    data class Content(val context: FoodsContext, val food: FoodDetail, val chosen: String? = null, val alreadyInFamily: Boolean = false) {
+class FoodDetailViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
+    /** [restrictions]: the user's own, for the warnings of RF-ALI-RESTRICAO-005 C01. */
+    data class Content(val context: FoodsContext, val food: FoodDetail, val chosen: String? = null, val alreadyInFamily: Boolean = false, val restrictions: DietaryRestrictions? = null) {
         val family get() = food.source == FoodSource.Family
         val canEdit get() = context.canEdit
 
@@ -288,7 +291,10 @@ class FoodDetailViewModel @Inject constructor(useCases: FoodsUseCases, changes: 
                 is MfpResult.Failure -> if (!quiet || r.error.code == "food-not-found") _state.value = Load.Failed(r.error)
                 is MfpResult.Success -> {
                     val old = (state.value as? Load.Ready)?.value
-                    _state.value = Load.Ready(Content(context, r.value, old?.chosen, old?.alreadyInFamily ?: false))
+                    _state.value = Load.Ready(Content(context, r.value, old?.chosen, old?.alreadyInFamily ?: false, old?.restrictions))
+                    if (old?.restrictions == null) {
+                        (diary.gateway.getDietaryRestrictions(context.familyId, context.memberId) as? MfpResult.Success)?.value?.let { rs -> update { it.copy(restrictions = rs) } }
+                    }
                 }
             }
         }

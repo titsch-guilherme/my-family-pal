@@ -59,10 +59,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Dia com registros e meta completa |  |  |  |  |  |  |
-| C02 Acima da meta |  |  |  |  |  |  |
-| C03 Membro sem meta |  |  |  |  |  |  |
-| C04 Dia vazio |  |  |  |  |  |  |
+| C01 Dia com registros e meta completa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-001.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Dia com registros e meta completa | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Dia com registros e meta completa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Dia com registros e meta completa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Acima da meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-001.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Acima da meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Acima da meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Acima da meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Membro sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-001.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Membro sem meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Membro sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Membro sem meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Dia vazio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-001.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Dia vazio | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario001Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Dia vazio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario001Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C04 Dia vazio | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-001.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -70,6 +82,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

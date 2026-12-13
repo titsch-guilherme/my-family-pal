@@ -169,12 +169,14 @@ struct FoodDetailView: View {
             let barcode = f.barcode.map { T.foodsBarcodeLine($0) }
             Note([f.category.map { Fmt.categoryName($0) }, createdBy, barcode].compactMap { $0 }.joined(separator: " · "))
             RestrictionBadges(food: f)
+            RestrictionNotes(content: c)
         } else {
             HStack(spacing: 6) {
                 let note = T.foodsDetailNoteBase(Fmt.categoryName(f.category)) + (f.barcode.map { " · " + T.foodsBarcodeLine($0) } ?? "")
                 Text(note + (f.verified ? " ·" : "")).font(MfpFont.sans(13, .footnote)).foregroundStyle(MfpColor.textSecondary)
                 if f.verified { MfpFoodBadge(.verified, T.foodsVerified) }
             }
+            RestrictionNotes(content: c)
             if c.alreadyInFamily { MfpBanner(T.foodsAlreadyInFamily, tone: .success) } else { MfpBanner(T.foodsBaseReadOnly, tone: .info) }
             if let e = model.error { MfpBanner(commandErrorText(e), tone: .danger) }
         }
@@ -255,6 +257,29 @@ func factsRows(_ food: FoodDetail) -> [MfpNutritionRow] {
         rows.append(MfpNutritionRow(id: id, label: Fmt.nutrientName(id), value: value(id, informed[id]!)))
     }
     return rows
+}
+
+/// The warnings of the user's own restrictions (RF-ALI-RESTRICAO-005 C01): "Contém leite: atenção à intolerância à lactose
+/// de Guilherme". A family food with nothing marked says "Alérgenos não informados" and warns nothing (C03, DEC-115).
+struct RestrictionNotes: View {
+    let content: FoodDetailModel.Content
+    var body: some View {
+        if content.allergensMissing {
+            Note(T.nutritionAllergensMissing)
+        } else {
+            ForEach(foodRestrictionWarnings(content), id: \.self) { MfpBanner($0, tone: .warning) }
+        }
+    }
+}
+
+func foodRestrictionWarnings(_ c: FoodDetailModel.Content) -> [String] {
+    guard let r = c.restrictions, !c.allergensMissing else { return [] }
+    let member = c.context.memberNames[c.context.memberId] ?? ""
+    return c.food.allergens.filter { r.excludedAllergens.contains($0) }.map { a in
+        let name = Fmt.lower(Fmt.allergenName(a))
+        let restriction = r.restrictions.first { id in NutritionNames.restrictions.first { $0.id == id }?.allergens.contains(a) == true }
+        return T.nutritionRestrictionWarning(name, restriction.map { Fmt.lower(Fmt.restrictionName($0)) } ?? name, member)
+    }
 }
 
 /// "Contém leite", "Contém ovo" and the most permissive diet the food serves ("Vegano", else "Vegetariano").

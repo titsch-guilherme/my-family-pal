@@ -56,9 +56,17 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
 | C01 Valores por porção | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Valores por porção | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Valores por porção | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E2 | passou |
 | C01 Valores por porção | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-016.test.tsx` | Local (Vitest) | E1 | passou |
 | C02 Etapas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Etapas | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Etapas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Etapas | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-016.test.tsx` | Local (Vitest) | E2 | passou |
 | C03 Nome da porção obrigatório na porção personalizada | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Nome da porção obrigatório na porção personalizada | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento016Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Nome da porção obrigatório na porção personalizada | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento016Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Nome da porção obrigatório na porção personalizada | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-016.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -67,6 +75,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
 | E1 | 2026-12-13 | `eba8eb4e` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

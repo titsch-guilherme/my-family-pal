@@ -55,9 +55,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Cobertura baixa |  |  |  |  |  |  |
-| C02 Ninguém tem meta |  |  |  |  |  |  |
-| C03 Poucas receitas |  |  |  |  |  |  |
+| C01 Cobertura baixa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Cobertura baixa | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Cobertura baixa | ios | unidade | `codigo/apps/app-ios/Packages/Core/Tests/MFPNavigationTests/AppRouterTests.swift` | Local (swift test, macOS) | E1 | passou |
+| C01 Cobertura baixa | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-009.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Ninguém tem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Ninguém tem meta | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Ninguém tem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio009Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Ninguém tem meta | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-009.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Poucas receitas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-009.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Poucas receitas | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio009Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Poucas receitas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio009Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Poucas receitas | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-009.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -65,6 +74,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -53,8 +53,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Hoje |  |  |  |  |  |  |
-| C02 Cardápio em rascunho |  |  |  |  |  |  |
+| C01 Hoje | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-011.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Hoje | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio011Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Hoje | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio011Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Hoje | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-011.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Cardápio em rascunho | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-cardapio-011.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Cardápio em rascunho | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio011Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Cardápio em rascunho | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio011Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Cardápio em rascunho | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-011.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -62,6 +68,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

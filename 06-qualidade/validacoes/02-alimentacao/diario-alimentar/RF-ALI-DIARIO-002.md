@@ -57,11 +57,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Dia anterior pelas setas |  |  |  |  |  |  |
-| C02 Escolher a data no calendário |  |  |  |  |  |  |
-| C03 Dia futuro mostra o planejado |  |  |  |  |  |  |
-| C04 Planejado não conta como consumido |  |  |  |  |  |  |
-| C05 Dia futuro sem cardápio |  |  |  |  |  |  |
+| C01 Dia anterior pelas setas | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-002.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Dia anterior pelas setas | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario002Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Dia anterior pelas setas | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Dia anterior pelas setas | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Escolher a data no calendário | ali | — | N/A — cenário de tela, sem command nem consulta própria no serviço (DEC-117) | — | — | — |
+| C02 Escolher a data no calendário | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario002Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Escolher a data no calendário | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Escolher a data no calendário | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Dia futuro mostra o planejado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-002.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Dia futuro mostra o planejado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario002Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Dia futuro mostra o planejado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Dia futuro mostra o planejado | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Planejado não conta como consumido | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-002.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Planejado não conta como consumido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario002Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Planejado não conta como consumido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C04 Planejado não conta como consumido | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-002.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Dia futuro sem cardápio | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-002.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Dia futuro sem cardápio | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario002Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C05 Dia futuro sem cardápio | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C05 Dia futuro sem cardápio | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-002.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -69,6 +84,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -53,8 +53,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Ingrediente em colher de sopa |  |  |  |  |  |  |
-| C02 Medida que o alimento não tem |  |  |  |  |  |  |
+| C01 Ingrediente em colher de sopa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-008.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Ingrediente em colher de sopa | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita008Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Ingrediente em colher de sopa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita008Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Ingrediente em colher de sopa | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-008.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Medida que o alimento não tem | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-receita-008.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Medida que o alimento não tem | and | unidade | `codigo/apps/app-android/feature/recipes/src/test/kotlin/com/myfamilypal/feature/recipes/RfAliReceita008Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Medida que o alimento não tem | ios | unidade | `codigo/apps/app-ios/Packages/Features/Recipes/Tests/MFPFeatureRecipesTests/RfAliReceita008Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Medida que o alimento não tem | web | unidade | `codigo/apps/web-app/modules/recipes/tests/rf-ali-receita-008.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -62,6 +68,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

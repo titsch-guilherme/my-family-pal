@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.myfamilypal.core.common.code
+import com.myfamilypal.core.common.nutrition.NutritionNames
 import com.myfamilypal.core.designsystem.components.MfpActionDock
 import com.myfamilypal.core.designsystem.components.MfpBadge
 import com.myfamilypal.core.designsystem.components.MfpBanner
@@ -180,12 +181,14 @@ private fun ColumnScope.DetailBody(c: FoodDetailViewModel.Content, error: Action
         val barcode = f.barcode?.let { stringResource(R.string.foods_barcode_line, it) }
         Note(listOfNotNull(f.category?.let { FoodsFormat.categoryName(it) }, createdBy, barcode).joinToString(" · "))
         RestrictionBadges(f)
+        RestrictionNotes(c)
     } else {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             val note = stringResource(R.string.foods_detail_note_base, FoodsFormat.categoryName(f.category)) + (f.barcode?.let { " · " + stringResource(R.string.foods_barcode_line, it) } ?: "")
             Text(note + if (f.verified) " ·" else "", color = MfpTheme.colors.textSecondary, fontSize = 13.sp)
             if (f.verified) MfpFoodBadge(MfpFoodBadgeKind.Verified, stringResource(R.string.foods_verified))
         }
+        RestrictionNotes(c)
         if (c.alreadyInFamily) {
             MfpBanner(stringResource(R.string.foods_already_in_family), tone = MfpTone.Success)
         } else {
@@ -302,6 +305,27 @@ internal fun factsRows(food: FoodDetail): List<MfpNutritionRow> {
 }
 
 /** "Contém leite", "Contém ovo" and the most permissive diet the food serves ("Vegano", else "Vegetariano"). */
+/**
+ * The warnings of the user's own restrictions (RF-ALI-RESTRICAO-005 C01): "Contém leite: atenção à intolerância à lactose
+ * de Guilherme". A family food with nothing marked says "Alérgenos não informados" and warns nothing (C03, DEC-115).
+ */
+@Composable
+private fun RestrictionNotes(c: FoodDetailViewModel.Content) {
+    val f = c.food
+    if (c.family && f.allergens.isEmpty() && f.notForDiets.isEmpty()) {
+        Note(stringResource(R.string.nutrition_allergens_missing))
+        return
+    }
+    val r = c.restrictions ?: return
+    val member = c.context.memberNames[c.context.memberId].orEmpty()
+    f.allergens.filter { it in r.excludedAllergens }.forEach { a ->
+        val name = FoodsFormat.lower(FoodsFormat.allergenName(a))
+        val restriction = r.restrictions.firstOrNull { id -> NutritionNames.restrictions.firstOrNull { it.id == id }?.allergens?.contains(a) == true }
+        val what = restriction?.let { id -> FoodsFormat.lower(NutritionNames.restrictions.first { it.id == id }.name()) } ?: name
+        MfpBanner(stringResource(R.string.nutrition_restriction_warning, name, what, member), tone = MfpTone.Warning)
+    }
+}
+
 @Composable
 internal fun RestrictionBadges(food: FoodDetail) {
     if (food.allergens.isEmpty() && food.notForDiets.isEmpty()) return

@@ -134,7 +134,7 @@ class FoodsScreens(private val compose: ComposeContentTestRule, val world: Foods
     }
 
     fun list() = FoodsListViewModel(world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
-    fun detail(id: String) = FoodDetailViewModel(world.useCases, world.changes).also { vm -> show { FoodDetailRoute(id, vm) } }
+    fun detail(id: String) = FoodDetailViewModel(world.diary, world.useCases, world.changes).also { vm -> show { FoodDetailRoute(id, vm) } }
     fun form(id: String? = null, barcode: String? = null) = FoodFormViewModel(world.useCases, world.changes).also { vm -> show { FoodFormRoute(id, vm, barcode) } }
     fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
     fun allergens(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodAllergensRoute(id, vm) } }

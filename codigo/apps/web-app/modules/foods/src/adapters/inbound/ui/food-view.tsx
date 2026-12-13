@@ -1,9 +1,9 @@
 // Blocks shared by the food detail: calorie panel with the split, nutrition facts and the allergen/diet badges.
 
-import { Badge, MacroSplit, NutritionFacts, type NutritionFactsRow } from '@mfp/ui';
+import { Badge, Banner, MacroSplit, NutritionFacts, type NutritionFactsRow } from '@mfp/ui';
 import { hasSplit, scaleMacros, type FoodDetail, type Measure } from '../../../domain/food.ts';
-import { DIETS } from '../../../domain/reference-names.generated.ts';
-import { allergenName, amount, grams, lower, measureName, nutrientName, nutrientParent, nutrientUnit, num, percent, unitOf } from './format.ts';
+import { DIETS, RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
+import { allergenName, amount, restrictionName, grams, lower, measureName, nutrientName, nutrientParent, nutrientUnit, num, percent, unitOf } from './format.ts';
 import { t } from './texts.ts';
 
 const CORE_ORDER = ['carbohydrate', 'protein', 'fat'] as const;
@@ -85,5 +85,40 @@ export function RestrictionBadges({ food }: { readonly food: FoodDetail }) {
       ))}
       {diet ? <Badge tone="success">{diet}</Badge> : null}
     </div>
+  );
+}
+
+/** The restriction of the member that names the allergen ("intolerância à lactose" for milk), when there is one. */
+const restrictionOf = (allergen: string, restrictions: readonly string[]) =>
+  restrictions.find((id) => (RESTRICTIONS.find((r) => r.id === id)?.allergens as readonly string[] | undefined)?.includes(allergen));
+
+/**
+ * The warnings of the user's own restrictions on a food (RF-ALI-RESTRICAO-005 C01): "Contém leite: atenção à intolerância
+ * à lactose de Guilherme". A family food with nothing marked says "Alérgenos não informados" and warns nothing (C03, DEC-115).
+ */
+export function RestrictionNotes(props: {
+  readonly food: FoodDetail;
+  readonly excluded: readonly string[];
+  readonly restrictions: readonly string[];
+  readonly memberName: string;
+}) {
+  const { food } = props;
+  const allergens = food.allergens ?? [];
+  if (food.source === 'family' && allergens.length === 0 && (food.notForDiets ?? []).length === 0) {
+    return <p className="mfp-nutri-note">{t.nutrition.allergensMissing}</p>;
+  }
+  const conflicts = allergens.filter((a) => props.excluded.includes(a));
+  return (
+    <>
+      {conflicts.map((a) => {
+        const restriction = restrictionOf(a, props.restrictions);
+        const name = lower(allergenName(a));
+        return (
+          <Banner key={a} tone="warning">
+            {t.nutrition.restrictionWarning(name, restriction ? lower(restrictionName(restriction)) : name, props.memberName)}
+          </Banner>
+        );
+      })}
+    </>
   );
 }

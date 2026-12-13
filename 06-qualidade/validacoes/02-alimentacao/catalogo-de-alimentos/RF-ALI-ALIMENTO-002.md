@@ -54,10 +54,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Produto encontrado pela câmera |  |  |  |  |  |  |
-| C02 Código digitado |  |  |  |  |  |  |
-| C03 Acesso à câmera negado |  |  |  |  |  |  |
-| C04 Código inválido |  |  |  |  |  |  |
+| C01 Produto encontrado pela câmera | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-002.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Produto encontrado pela câmera | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Produto encontrado pela câmera | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Código digitado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-002.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Código digitado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Código digitado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Acesso à câmera negado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-002.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Acesso à câmera negado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Acesso à câmera negado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C04 Código inválido | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-002.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Código inválido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliAlimento002Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Código inválido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliAlimento002Tests.swift` | Local (swift test, macOS) | E2 | passou |
 
 ## 2. Execuções
 
@@ -65,6 +73,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

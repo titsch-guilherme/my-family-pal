@@ -56,10 +56,22 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Receita com alérgeno fica de fora |  |  |  |  |  |  |
-| C02 Dieta de um membro |  |  |  |  |  |  |
-| C03 Poucas receitas compatíveis |  |  |  |  |  |  |
-| C04 Troca manual de receita |  |  |  |  |  |  |
+| C01 Receita com alérgeno fica de fora | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-004.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Receita com alérgeno fica de fora | and | — | N/A — regra do serviço, testada no servico-alimentacao (DEC-117) | — | — | — |
+| C01 Receita com alérgeno fica de fora | ios | — | N/A — regra do serviço, testada no servico-alimentacao (DEC-117) | — | — | — |
+| C01 Receita com alérgeno fica de fora | web | — | N/A — regra do serviço, testada no servico-alimentacao (DEC-117) | — | — | — |
+| C02 Dieta de um membro | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-004.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Dieta de um membro | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Dieta de um membro | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Dieta de um membro | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 Poucas receitas compatíveis | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-004.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Poucas receitas compatíveis | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Poucas receitas compatíveis | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Poucas receitas compatíveis | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E1 | passou |
+| C04 Troca manual de receita | ali | — | N/A — cenário de tela, sem command nem consulta própria no serviço (DEC-117) | — | — | — |
+| C04 Troca manual de receita | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliRestricao004Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Troca manual de receita | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliRestricao004Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C04 Troca manual de receita | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-restricao-004.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -67,6 +79,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

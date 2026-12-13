@@ -52,9 +52,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Registrar porções de uma receita |  |  |  |  |  |  |
-| C02 Receita na lista de busca, com adição rápida |  |  |  |  |  |  |
-| C03 A receita muda depois |  |  |  |  |  |  |
+| C01 Registrar porções de uma receita | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario005Test.kt` | Local (JVM, Gradle) | E1 | passou |
+| C01 Registrar porções de uma receita | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario005Tests.swift` | Local (swift test, macOS) | E1 | passou |
+| C01 Registrar porções de uma receita | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-005.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Receita na lista de busca, com adição rápida | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario005Test.kt` | Local (JVM, Gradle) | E1 | passou |
+| C02 Receita na lista de busca, com adição rápida | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario005Tests.swift` | Local (swift test, macOS) | E1 | passou |
+| C02 Receita na lista de busca, com adição rápida | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-005.test.tsx` | Local (Vitest) | E1 | passou |
+| C03 A receita muda depois | and | — | N/A — regra do serviço, testada no servico-alimentacao (DEC-117) | — | — | — |
+| C03 A receita muda depois | ios | — | N/A — regra do serviço, testada no servico-alimentacao (DEC-117) | — | — | — |
+| C03 A receita muda depois | web | — | N/A — regra do serviço, testada no servico-alimentacao (DEC-117) | — | — | — |
+| C01 Registrar porções de uma receita | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-005.test.ts` | Local (Vitest) | E2 | passou |
+| C02 Receita na lista de busca, com adição rápida | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-005.test.ts` | Local (Vitest) | E2 | passou |
+| C03 A receita muda depois | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-diario-005.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -62,6 +71,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-13 | `d1d4c9c3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

@@ -57,11 +57,26 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Resumo com meta |  |  |  |  |  |  |
-| C02 Ajustar a meta pelo resumo |  |  |  |  |  |  |
-| C03 Acima da meta |  |  |  |  |  |  |
-| C04 Sem meta |  |  |  |  |  |  |
-| C05 Resumo compacto ao adicionar |  |  |  |  |  |  |
+| C01 Resumo com meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-014.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Resumo com meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario014Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Resumo com meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario014Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Resumo com meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-014.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Ajustar a meta pelo resumo | ali | — | N/A — cenário de tela, sem command nem consulta própria no serviço (DEC-117) | — | — | — |
+| C02 Ajustar a meta pelo resumo | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario014Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Ajustar a meta pelo resumo | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario014Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Ajustar a meta pelo resumo | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-014.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Acima da meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-014.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Acima da meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario014Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Acima da meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario014Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Acima da meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-014.test.tsx` | Local (Vitest) | E2 | passou |
+| C04 Sem meta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-014.test.ts` | Local (Vitest) | E1 | passou |
+| C04 Sem meta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario014Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C04 Sem meta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario014Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C04 Sem meta | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-014.test.tsx` | Local (Vitest) | E2 | passou |
+| C05 Resumo compacto ao adicionar | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-014.test.ts` | Local (Vitest) | E1 | passou |
+| C05 Resumo compacto ao adicionar | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario014AddTest.kt` | Local (JVM, Gradle) | E2 | passou |
+| C05 Resumo compacto ao adicionar | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario014AddTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C05 Resumo compacto ao adicionar | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-diario-014.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -69,6 +84,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

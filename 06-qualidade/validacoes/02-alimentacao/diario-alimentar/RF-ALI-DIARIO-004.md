@@ -54,11 +54,21 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Produto encontrado |  |  |  |  |  |  |
-| C02 Pouca luz |  |  |  |  |  |  |
-| C03 Digitar o código |  |  |  |  |  |  |
-| C04 Produto não encontrado |  |  |  |  |  |  |
-| C05 Dependente com conta |  |  |  |  |  |  |
+| C01 Produto encontrado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario004Test.kt` | Local (JVM, Gradle) | E1 | passou |
+| C01 Produto encontrado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario004Tests.swift` | Local (swift test, macOS) | E1 | passou |
+| C02 Pouca luz | ali | — | N/A — cenário de tela, sem command nem consulta própria no serviço (DEC-117) | — | — | — |
+| C02 Pouca luz | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario004Test.kt` | Local (JVM, Gradle) | E1 | passou |
+| C02 Pouca luz | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario004Tests.swift` | Local (swift test, macOS) | E1 | passou |
+| C03 Digitar o código | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario004Test.kt` | Local (JVM, Gradle) | E1 | passou |
+| C03 Digitar o código | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario004Tests.swift` | Local (swift test, macOS) | E1 | passou |
+| C04 Produto não encontrado | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario004Test.kt` | Local (JVM, Gradle) | E1 | passou |
+| C04 Produto não encontrado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario004Tests.swift` | Local (swift test, macOS) | E1 | passou |
+| C05 Dependente com conta | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliDiario004Test.kt` | Local (JVM, Gradle) | E1 | passou |
+| C05 Dependente com conta | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliDiario004Tests.swift` | Local (swift test, macOS) | E1 | passou |
+| C01 Produto encontrado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-004.test.ts` | Local (Vitest) | E2 | passou |
+| C03 Digitar o código | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-004.test.ts` | Local (Vitest) | E2 | passou |
+| C04 Produto não encontrado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-004.test.ts` | Local (Vitest) | E2 | passou |
+| C05 Dependente com conta | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-diario-004.test.ts` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -66,6 +76,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-13 | `d1d4c9c3` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

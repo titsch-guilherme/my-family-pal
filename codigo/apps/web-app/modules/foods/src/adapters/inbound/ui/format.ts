@@ -2,7 +2,7 @@
 
 import { uiLocale } from '@mfp/web-navigation';
 import type { FoodDetail, FoodSummary, Measure } from '../../../domain/food.ts';
-import { ALLERGENS, CATEGORIES, DIETS, MEASURE_KINDS, NUTRIENTS } from '../../../domain/reference-names.generated.ts';
+import { ALLERGENS, CATEGORIES, DIETS, MEASURE_KINDS, NUTRIENTS, RESTRICTIONS } from '../../../domain/reference-names.generated.ts';
 
 const lang = () => uiLocale();
 
@@ -22,6 +22,7 @@ const nameIn = (list: ReadonlyArray<{ id: string; 'pt-BR': string; 'en-US': stri
 export const categoryName = (id: string | null | undefined) => nameIn(CATEGORIES, id);
 export const allergenName = (id: string) => nameIn(ALLERGENS, id);
 export const dietName = (id: string) => nameIn(DIETS, id);
+export const restrictionName = (id: string) => nameIn(RESTRICTIONS, id);
 export const nutrientName = (id: string) => nameIn(NUTRIENTS, id);
 export const measureKindName = (id: string) => nameIn(MEASURE_KINDS, id);
 export const nutrientUnit = (id: string) => NUTRIENTS.find((n) => n.id === id)?.unit ?? 'g';

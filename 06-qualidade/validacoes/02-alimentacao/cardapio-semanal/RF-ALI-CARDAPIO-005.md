@@ -55,8 +55,14 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Aprovação |  |  |  |  |  |  |
-| C02 Edição de cardápio aprovado |  |  |  |  |  |  |
+| C01 Aprovação | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-005.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Aprovação | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio005Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Aprovação | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio005Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Aprovação | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-005.test.tsx` | Local (Vitest) | E1 | passou |
+| C02 Edição de cardápio aprovado | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-cardapio-005.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Edição de cardápio aprovado | and | unidade | `codigo/apps/app-android/feature/menu/src/test/kotlin/com/myfamilypal/feature/menu/RfAliCardapio005Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Edição de cardápio aprovado | ios | unidade | `codigo/apps/app-ios/Packages/Features/Menu/Tests/MFPFeatureMenuTests/RfAliCardapio005Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Edição de cardápio aprovado | web | unidade | `codigo/apps/web-app/modules/menu/tests/rf-ali-cardapio-005.test.tsx` | Local (Vitest) | E1 | passou |
 
 ## 2. Execuções
 
@@ -64,6 +70,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 

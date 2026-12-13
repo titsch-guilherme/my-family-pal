@@ -9,7 +9,8 @@ import { useNavigate, useParams } from 'react-router';
 import { defaultMeasureOf, type FoodDetail, type Measure } from '../../../domain/food.ts';
 import { useFoodsGateway } from '../../../di/foods-dependencies.tsx';
 import { FoodBar, Loading } from './FoodBar.tsx';
-import { CaloriePanel, FactsPanel, RestrictionBadges } from './food-view.tsx';
+import { CaloriePanel, FactsPanel, RestrictionBadges, RestrictionNotes } from './food-view.tsx';
+import { useRestrictions } from './diary/use-diary.ts';
 import { amount, categoryName, measureName, num, scaleKcal, shortDate, unitOf } from './format.ts';
 import { EditIcon, LeafIcon, MeasureIcon, MoreIcon, TrashIcon } from './icons.tsx';
 import { t } from './texts.ts';
@@ -32,6 +33,7 @@ export function FoodDetailPage() {
   const gateway = useFoodsGateway();
   const context = useFoodsContext();
   const food = useFood(context.data, foodId);
+  const restrictions = useRestrictions(context.data?.familyId, context.data?.memberId ?? '');
   const action = useFoodAction();
   const [sheet, setSheet] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -56,6 +58,14 @@ export function FoodDetailPage() {
   const f = food.data;
   const family = f.source === 'family';
   const familyId = context.data.familyId;
+  const notes = (
+    <RestrictionNotes
+      food={f}
+      excluded={restrictions.data?.excludedAllergens ?? []}
+      restrictions={restrictions.data?.restrictions ?? []}
+      memberName={context.data.memberNames[context.data.memberId] ?? ''}
+    />
+  );
   const measures = f.measures;
   const defaultMeasure = defaultMeasureOf(f);
   const already = action.error === 'already-in-family';
@@ -155,6 +165,7 @@ export function FoodDetailPage() {
           <>
             <p className="mfp-nutri-note">{[f.category ? categoryName(f.category) : null, createdBy, f.barcode ? t.foods.barcodeLine(f.barcode) : null].filter(Boolean).join(' · ')}</p>
             <RestrictionBadges food={f} />
+            {notes}
           </>
         ) : (
           <>
@@ -168,6 +179,7 @@ export function FoodDetailPage() {
                 </>
               ) : null}
             </p>
+            {notes}
             {already ? <Banner tone="success">{t.foods.alreadyInFamily}</Banner> : <Banner tone="info">{t.foods.baseReadOnly}</Banner>}
             {action.error && !already ? <Banner tone="danger" role="alert">{commandErrorText(action.error)}</Banner> : null}
           </>

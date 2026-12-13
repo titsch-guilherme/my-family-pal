@@ -53,9 +53,18 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Meta completa |  |  |  |  |  |  |
-| C02 Meta parcial |  |  |  |  |  |  |
-| C03 Valor inválido |  |  |  |  |  |  |
+| C01 Meta completa | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-001.test.ts` | Local (Vitest) | E1 | passou |
+| C01 Meta completa | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro001Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C01 Meta completa | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro001Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Meta completa | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E2 | passou |
+| C02 Meta parcial | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-001.test.ts` | Local (Vitest) | E1 | passou |
+| C02 Meta parcial | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro001Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C02 Meta parcial | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro001Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C02 Meta parcial | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E2 | passou |
+| C03 Valor inválido | ali | unidade | `codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-macro-001.test.ts` | Local (Vitest) | E1 | passou |
+| C03 Valor inválido | and | unidade | `codigo/apps/app-android/feature/foods/src/test/kotlin/com/myfamilypal/feature/foods/RfAliMacro001Test.kt` | Local (JVM, Gradle) | E2 | passou |
+| C03 Valor inválido | ios | unidade | `codigo/apps/app-ios/Packages/Features/Foods/Tests/MFPFeatureFoodsTests/RfAliMacro001Tests.swift` | Local (swift test, macOS) | E2 | passou |
+| C03 Valor inválido | web | unidade | `codigo/apps/web-app/modules/foods/tests/rf-ali-macro.test.tsx` | Local (Vitest) | E2 | passou |
 
 ## 2. Execuções
 
@@ -63,6 +72,8 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Execução | Data | SHA | Onde | Resultado | Registro e evidência |
 |---|---|---|---|---|---|
+| E1 | 2026-12-13 | `5ce50c16` | Local (Vitest) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
+| E2 | 2026-12-13 | `f9f47d5f` | Local (JVM, Gradle) | passou | PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/` |
 
 ## 3. RNF verificados junto
 
