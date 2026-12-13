@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-005
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: ff663ddabfe10a30
+base: d8846a0dfd5151f1
 atualizado: 2026-12-12
 ---
 
@@ -136,6 +136,14 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - Alimentos: `.sx-row`: gap 12px
 - Alimentos: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `adicionar-alimento-cadastrar` | AdicionarAlimento `cadastrar` | compact | — |
+| `adicionar-alimento-sem-resultado` | AdicionarAlimento `semResultado` | compact | — |
+| `alimentos-criar` | Alimentos `criar` | compact | — |
+
 **Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
@@ -192,7 +200,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-ALIMENTO-011` | `a3c7eb168b5735e0` |
 | Contrato | `codigo/contratos/nutrition/commands/CreateFood.v1.json` | `afa92dcbd8d74f05` |
 | Contrato | `codigo/contratos/nutrition/events/FoodCreated.v1.json` | `7b697268b624609c` |
-| Tela | `alimentacao/Alimentos` | `a6cfd8656839caf5` |
+| Tela | `alimentacao/Alimentos` | `f586c877ac73d879` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -227,3 +235,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Tela `alimentacao/Alimentos` (a6cfd865→f586c877) |

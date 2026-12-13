@@ -33,10 +33,14 @@ function scrollContentToTop() {
   }
 }
 
-/** Último lugar visitado em cada destino nesta aba (RN-APP-NAV-004: pilha, seção e rolagem ficam com o destino). */
-function useDestinationMemory(current: Destination | null, location: string): Readonly<Partial<Record<DestinationId, string>>> {
+/**
+ * Último lugar visitado em cada destino nesta aba (RN-APP-NAV-004: pilha, seção e rolagem ficam com o destino).
+ * Entry flows (`isBarePath`) are never remembered: `/account/start` sits under the Family mount but only routes
+ * the person onward, so remembering it sent every later tap on Family back to Home.
+ */
+function useDestinationMemory(current: Destination | null, pathname: string, search: string): Readonly<Partial<Record<DestinationId, string>>> {
   const memory = useRef<Partial<Record<DestinationId, string>>>({});
-  if (current) memory.current = { ...memory.current, [current.id]: location };
+  if (current && !isBarePath(pathname)) memory.current = { ...memory.current, [current.id]: `${pathname}${search}` };
   return memory.current;
 }
 
@@ -52,7 +56,7 @@ export function AppLayout() {
 
   const current = destinationOf(pathname, destinations);
   const currentSection = current ? sectionOf(current, pathname) : null;
-  const memory = useDestinationMemory(current, `${pathname}${location.search}`);
+  const memory = useDestinationMemory(current, pathname, location.search);
   const { bar, more } = arrangeDestinations(destinations);
   const drawer = sizeClass === 'large' || sizeClass === 'xlarge';
   const shown = drawer ? destinations : bar;

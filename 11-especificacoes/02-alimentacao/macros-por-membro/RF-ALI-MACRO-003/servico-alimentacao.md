@@ -7,7 +7,7 @@ rf: RF-ALI-MACRO-003
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/macros-por-membro/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 9febb6ee0941cd2a
+base: 1996162b9c9fb082
 atualizado: 2026-12-12
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -79,7 +79,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-ALI-MACRO-003` | `69f74d6ad53da62a` |
-| Cenário | `Sem meta` | `538dc789bc60bcd3` |
+| Cenário | `Sem meta` | `dffff2f2af7513ea` |
 | Cenário | `Ver a própria meta` | `1845babafed89aaa` |
 | RN | `RN-ALI-MACRO-003` | `99e072aa8f789c9b` |
 | RN | `RN-ALI-MACRO-005` | `78df2c0c0643e034` |
@@ -97,3 +97,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Cenário `Sem meta` (538dc789→dffff2f2) |

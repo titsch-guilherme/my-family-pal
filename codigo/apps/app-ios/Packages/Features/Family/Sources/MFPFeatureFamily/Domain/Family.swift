@@ -25,6 +25,9 @@ public struct MyContext: Equatable, Sendable, Codable {
 
 public struct FamilySummary: Equatable, Sendable, Codable {
     public let familyId: String, name: String, adminMemberIds: [String], activeMemberCount: Int
+    public init(familyId: String, name: String, adminMemberIds: [String], activeMemberCount: Int) {
+        self.familyId = familyId; self.name = name; self.adminMemberIds = adminMemberIds; self.activeMemberCount = activeMemberCount
+    }
 }
 
 public struct MemberItem: Equatable, Sendable, Identifiable, Codable {
@@ -40,10 +43,15 @@ public struct MemberItem: Equatable, Sendable, Identifiable, Codable {
 
 public struct MemberProfile: Equatable, Sendable, Codable {
     public let member: MemberItem, email: String?
+    public init(member: MemberItem, email: String?) { self.member = member; self.email = email }
 }
 
 public struct PendingInvite: Equatable, Sendable, Codable {
     public let inviteId: String, type: InviteType, targetMemberId: String, invitedName: String, state: InviteState, expiresAt: Date
+    public init(inviteId: String, type: InviteType, targetMemberId: String, invitedName: String, state: InviteState, expiresAt: Date) {
+        self.inviteId = inviteId; self.type = type; self.targetMemberId = targetMemberId
+        self.invitedName = invitedName; self.state = state; self.expiresAt = expiresAt
+    }
 }
 
 public enum InvitePreview: Equatable, Sendable {
@@ -53,11 +61,17 @@ public enum InvitePreview: Equatable, Sendable {
 
 public struct InviteLink: Equatable, Sendable {
     public let inviteId: String, memberId: String, type: InviteType, url: URL, expiresAt: Date
+    public init(inviteId: String, memberId: String, type: InviteType, url: URL, expiresAt: Date) {
+        self.inviteId = inviteId; self.memberId = memberId; self.type = type; self.url = url; self.expiresAt = expiresAt
+    }
 }
 
 /// Quem está olhando a tela (papel e se é dependente).
 public struct Viewer: Equatable, Sendable, Codable {
     public let familyId: String, memberId: String, isAdmin: Bool, isDependent: Bool
+    public init(familyId: String, memberId: String, isAdmin: Bool, isDependent: Bool) {
+        self.familyId = familyId; self.memberId = memberId; self.isAdmin = isAdmin; self.isDependent = isDependent
+    }
 }
 
 /// Erro de uma chamada: o tipo (para a tela) e o código do serviço (`invalid-name`, `last-admin`...).

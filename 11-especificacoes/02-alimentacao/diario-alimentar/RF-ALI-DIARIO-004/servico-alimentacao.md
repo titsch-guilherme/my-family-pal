@@ -7,7 +7,7 @@ rf: RF-ALI-DIARIO-004
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: efeb066591dca03c
+base: 530d9bd28fbd2c28
 atualizado: 2026-12-12
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Schemas dos contratos em `codigo/contratos` | ✅ | 2 publicados |
 | Pré-requisito do componente | ⚠️ | Gerar o serviço com `node scripts/new-service.ts servico-alimentacao nutrition` em `codigo/servicos/servicos-cqrs` (ADR-0033); hoje só existe o README. |
@@ -85,8 +85,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Dependente com conta` | `a27ba0fb73edd3fa` |
 | Cenário | `Digitar o código` | `07241286dadcf001` |
 | Cenário | `Pouca luz` | `50ff1f605af924bd` |
-| Cenário | `Produto encontrado` | `863376754d3d9e25` |
-| Cenário | `Produto não encontrado` | `14d017500b759caa` |
+| Cenário | `Produto encontrado` | `e829c6a727694cac` |
+| Cenário | `Produto não encontrado` | `8d18023ffb02a813` |
 | RN | `RN-ALI-DIARIO-006` | `ba91b933545abcdf` |
 | Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `f8bab0cf0a46df0a` |
 | Contrato | `codigo/contratos/nutrition/queries/LookupFoodByBarcode.v1.json` | `92e08ab374cf4bc5` |
@@ -103,3 +103,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Cenário `Produto encontrado` (86337675→e829c6a7); Cenário `Produto não encontrado` (14d01750→8d18023f) |

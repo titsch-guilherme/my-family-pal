@@ -58,3 +58,16 @@ include(
     ":feature:goals",
     ":feature:assistant",
 )
+
+// Código simulado (ADR-0051): adaptadores em memória, sementes e personas dos testes. Só a variante `mock` do :app
+// (`mockImplementation`) e os testes (`testImplementation`) dependem destes módulos.
+include(
+    ":core:auth:fake",
+    ":feature:account:fake",
+    ":feature:family:fake",
+    ":feature:home:fake",
+    ":feature:foods:fake",
+    ":feature:recipes:fake",
+    ":feature:menu:fake",
+    ":feature:assistant:fake",
+)

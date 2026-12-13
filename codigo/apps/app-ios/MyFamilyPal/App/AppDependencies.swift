@@ -21,7 +21,22 @@ import SwiftUI
 /// `tint` global = action-primary-bg (abeto); o chrome do sistema (Liquid Glass) herda dele.
 enum MfpTint { static let color = MfpColor.actionPrimaryBg }
 
-/// Composition root: o único lugar que conhece todos os módulos e monta as dependências (injeção manual).
+/// Módulos de feature montados por uma variante do app (ADR-0051): `MyFamilyPal/Live` liga os adaptadores reais (Dev e
+/// Prod) e `MyFamilyPalMock` os simulados. Este arquivo é comum às duas e não conhece nenhum adaptador simulado.
+struct FeatureModules {
+    let account: AccountModule
+    let family: FamilyModule
+    let home: HomeModule
+    let foods: FoodsModule
+    let recipes: RecipesModule
+    let menu: MenuModule
+    let workouts: WorkoutsModule
+    let goals: GoalsModule
+    let assistant: AssistantModule
+}
+
+/// Composition root: o único lugar que conhece todos os módulos e monta as dependências (injeção manual). Cada variante
+/// chama `AppDependencies.variant()` (no seu próprio target) com a sessão, os destinos e os módulos dela.
 @MainActor @Observable
 final class AppDependencies {
     let config: AppConfig
@@ -40,12 +55,16 @@ final class AppDependencies {
     let workouts: WorkoutsModule
     let goals: GoalsModule
     let assistant: AssistantModule
-    /// Link aberto ao iniciar (testes E2E com os adaptadores simulados): no simulador o link universal de convite
-    /// abre no Safari, porque o domínio do ambiente não é verificado (ADR-0044).
+    /// Link aberto ao iniciar (só a variante Mock, nos testes E2E): no simulador o link universal de convite abre no
+    /// Safari, porque o domínio do ambiente não é verificado (ADR-0044).
     private let launchLink: URL?
 
-    init(config: AppConfig, session inner: any SessionProvider, useFakes: Bool, persona: String = "admin", launchLink: URL? = nil, offline: Bool = false) {
-        let router = AppRouter()
+    /// `available`: destinos que a variante mostra (Dev e Prod: só os que têm serviço implementado). `offline` abre sem
+    /// conexão, como no modo avião (RF-APP-DADOS-003/-004; só a variante Mock, porque o simulador não corta a rede pelo
+    /// Maestro). `modules` recebe o cliente HTTP, a sessão e o ambiente de dados já montados.
+    init(config: AppConfig, session inner: any SessionProvider, available: [MFPNavigation.Tab], launchLink: URL? = nil, offline: Bool = false,
+         modules: (_ client: APIClient, _ session: any SessionProvider, _ data: FamilyDataEnvironment) -> FeatureModules) {
+        let router = AppRouter(available: available)
         // Último estado de cada tela no aparelho (SwiftData, ADR-0038; RF-APP-DADOS-001); apagado ao sair da conta.
         let cache: any CacheStore = (try? SwiftDataCacheStore.make()) ?? InMemoryCacheStore()
         let session = AppSession(inner: inner) {
@@ -60,52 +79,20 @@ final class AppDependencies {
         self.cache = cache
         self.router = router
         self.launchLink = launchLink
-        self.apiClient = APIClient(baseURL: config.baseURL, middlewares: .standard(session: session) { telemetry.setLastTraceId($0) })
+        let apiClient = APIClient(baseURL: config.baseURL, middlewares: .standard(session: session) { telemetry.setLastTraceId($0) })
+        self.apiClient = apiClient
 
-        let environment = config.environment
-        // `mfp.offline` (só com os adaptadores em memória): o app abre sem conexão, como no modo avião (RF-APP-DADOS-003/-004);
-        // o simulador não tem como cortar a rede pelo Maestro.
         let connectivity: any ConnectivityMonitor = offline ? FixedConnectivity(online: false) : SystemConnectivity()
-        let data = FamilyDataEnvironment(connectivity: connectivity, cache: cache)
-        account = useFakes ? .fake(session: session, environment: environment, persona: persona) : AccountModule(client: apiClient, session: session, environment: environment)
-        family = useFakes ? .fake(session: session, environment: environment, persona: persona, data: data) : FamilyModule(client: apiClient, session: session, environment: environment, data: data)
-        home = HomeModule()
-        foods = FoodsModule()
-        recipes = RecipesModule()
-        menu = MenuModule()
-        workouts = WorkoutsModule()
-        goals = GoalsModule()
-        assistant = AssistantModule()
-    }
-
-    /// `MFPUseFakes` (Dev: YES por padrão) liga Account e Family em memória com a sessão falsa; senão, login real
-    /// no Cognito do ambiente (ADR-0015) e os serviços por HTTP.
-    static func live(bundle: Bundle = .main) -> AppDependencies {
-        let config = AppConfig.fromBundle(bundle)
-        let info = { (key: String) in (bundle.object(forInfoDictionaryKey: key) as? String) ?? "" }
-        let useFakes = info("MFPUseFakes") == "YES"
-        guard !useFakes, let domain = URL(string: info("MFPAuthDomain")), domain.host() != nil else {
-            return AppDependencies(config: config, session: InMemorySessionProvider(defaultsKey: "mfp.session.user"), useFakes: true,
-                                   persona: useFakes ? launchArgument("mfp.persona") ?? "admin" : "admin",
-                                   launchLink: useFakes ? launchArgument("mfp.link").flatMap { URL(string: $0) } : nil,
-                                   offline: useFakes && launchArgument("mfp.offline") == "1")
-        }
-        let cognito = CognitoConfig(domain: domain, clientId: info("MFPAuthClientId"), redirectURI: info("MFPAuthRedirectURI"))
-        let session = CognitoSessionProvider(config: cognito, endpoint: HTTPTokenEndpoint(config: cognito),
-                                             store: KeychainTokenStore(service: "\(bundle.bundleIdentifier ?? "mfp").auth"),
-                                             authenticator: SystemWebAuthenticator())
-        return AppDependencies(config: config, session: session, useFakes: false)
-    }
-
-    /// Argumentos de lançamento dos testes E2E (Maestro, ADR-0044), lidos só com os adaptadores em memória:
-    /// `mfp.persona` (`admin`, `nova` ou `dependente`), `mfp.link` (link de convite) e `mfp.offline` (`1`: sem conexão). Aceita `-chave valor`, `chave=valor` e `chave valor`.
-    static func launchArgument(_ key: String, arguments: [String] = ProcessInfo.processInfo.arguments) -> String? {
-        for (i, arg) in arguments.enumerated() {
-            let bare = arg.hasPrefix("-") ? String(arg.drop { $0 == "-" }) : arg
-            if bare.hasPrefix(key + "=") { return String(bare.dropFirst(key.count + 1)) }
-            if bare == key, i + 1 < arguments.count { return arguments[i + 1] }
-        }
-        return UserDefaults.standard.string(forKey: key)
+        let built = modules(apiClient, session, FamilyDataEnvironment(connectivity: connectivity, cache: cache))
+        account = built.account
+        family = built.family
+        home = built.home
+        foods = built.foods
+        recipes = built.recipes
+        menu = built.menu
+        workouts = built.workouts
+        goals = built.goals
+        assistant = built.assistant
     }
 
     /// Primeira tela: introdução sem sessão; com sessão, o destino da conta (RF-IDF-AUTH-005/-006).

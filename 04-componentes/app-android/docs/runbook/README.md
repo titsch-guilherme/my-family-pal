@@ -19,9 +19,10 @@ Todos os comandos rodam em `codigo/apps/app-android` com o wrapper (`./gradlew`,
 
 | Objetivo | Comando |
 |---|---|
-| APK dev (`com.myfamilypal.app.dev`, aponta para `https://dev.my-family-pal.com`) | `./gradlew assembleDevDebug` |
-| APK prod (`com.myfamilypal.app`, aponta para `https://my-family-pal.com`) | `./gradlew assembleProdDebug` |
-| Instalar no dispositivo/emulador | `./gradlew installDevDebug` |
+| APK mock (`com.myfamilypal.app.mock`, tudo em memória, todos os destinos; testes E2E e capturas) | `./gradlew assembleMockDebug` |
+| APK dev (`com.myfamilypal.app.dev`, login real com Google e `https://dev.my-family-pal.com`) | `./gradlew assembleDevDebug` |
+| APK prod (`com.myfamilypal.app`, aponta para `https://my-family-pal.com`; `prodRelease` exige o Cognito de prod) | `./gradlew assembleProdDebug` |
+| Instalar no dispositivo/emulador | `./gradlew installMockDebug` ou `./gradlew installDevDebug` |
 
 APKs em `app/build/outputs/apk/<flavor>/debug/`. A `baseUrl` vem de `BuildConfig.API_BASE_URL` (por flavor) e chega aos módulos só via `AppConfig` (`:core:config`).
 
@@ -29,11 +30,11 @@ APKs em `app/build/outputs/apk/<flavor>/debug/`. A `baseUrl` vem de `BuildConfig
 
 | Objetivo | Comando |
 |---|---|
-| Unitários do app e das features/libraries Android | `./gradlew testDevDebugUnitTest testDebugUnitTest` |
+| Unitários do app e das features/libraries Android | `./gradlew testMockDebugUnitTest testDevDebugUnitTest testDebugUnitTest` |
 | Unitários dos módulos JVM (`common`, `contracts`, `config`) | `./gradlew :core:common:test :core:contracts:test` |
 | Arquitetura (dependências entre módulos e imports por camada) | `./gradlew verifyArchitecture` |
 
-`verifyArchitecture` falha se um `:feature` depender de outro `:feature`, se um `:core` depender de `:feature`, se `domain`/`application` importarem Android, Compose, Ktor, Hilt ou serialização, ou se `adapters.inbound` importar `adapters.outbound`.
+`verifyArchitecture` falha se um `:feature` depender de outro `:feature`, se um `:core` depender de `:feature`, se `domain`/`application` importarem Android, Compose, Ktor, Hilt ou serialização, ou se `adapters.inbound` importar `adapters.outbound`, ou se um módulo `:fake` for ligado fora de `mockImplementation`/`testImplementation` (ADR-0051).
 
 ## Rodar um deep link de convite no emulador
 

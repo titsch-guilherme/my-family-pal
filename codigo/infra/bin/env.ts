@@ -125,10 +125,12 @@ const runtimeConfig = (
     identityProvider: 'Google',
   };
   return {
-    // The waitlist service does not exist yet: the landing keeps its fake waitlist in dev. The landing has no session,
-    // but its config.json must still pass @mfp/web-config, which refuses `auth.mode: "dev"` in prod (the landing would
-    // then drop every flag of the file and run on its defaults).
-    landing: { ...base, telemetry: telemetry(rum, 'landing-page'), auth: cognito, remotes: {}, flags: { 'dev.fakeAdapters': config.name !== 'prod' } },
+    // The waitlist service does not exist yet: the landing keeps only its fake waitlist in dev. The invite fallback
+    // (`/invite/{token}`, ADR-0023) reads the real QRY-GetInvitePreview, as `/app/invite/` does: with every adapter
+    // fake, each real invite showed as unavailable. The landing has no session, but its config.json must still pass
+    // @mfp/web-config, which refuses `auth.mode: "dev"` in prod (the landing would then drop every flag of the file and
+    // run on its defaults).
+    landing: { ...base, telemetry: telemetry(rum, 'landing-page'), auth: cognito, remotes: {}, flags: { 'dev.fakeWaitlist': config.name !== 'prod' } },
     webApp: {
       ...base,
       telemetry: telemetry(rum, 'web-app'),

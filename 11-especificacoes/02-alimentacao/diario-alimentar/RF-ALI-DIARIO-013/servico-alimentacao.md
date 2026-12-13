@@ -7,7 +7,7 @@ rf: RF-ALI-DIARIO-013
 componente: servico-alimentacao
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [servico-alimentacao]
-base: 2deb1f53be754bb0
+base: bbcc848f224a5d4b
 atualizado: 2026-12-12
 ---
 
@@ -84,7 +84,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Lanche da noite desligado` | `b2d9ecdc2dc77114` |
 | Cenário | `Sem meta de calorias` | `9d8bec69a14e6c70` |
 | RN | `RN-ALI-DIARIO-004` | `c8dfbf367067663d` |
-| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `2cc213c7413567da` |
+| Contrato | `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` | `22bc12114cb59ffd` |
 <!-- gerado:fim -->
 
 ## Notas de implementação
@@ -98,3 +98,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFoodDiary.v1.json` (2cc213c7→22bc1211) |

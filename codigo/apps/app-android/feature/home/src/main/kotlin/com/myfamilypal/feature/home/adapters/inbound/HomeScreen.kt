@@ -28,6 +28,7 @@ import com.myfamilypal.feature.home.domain.DayHighlight
 import androidx.compose.foundation.layout.Row
 import com.myfamilypal.core.designsystem.components.MfpButton
 import com.myfamilypal.core.designsystem.components.MfpButtonStyle
+import com.myfamilypal.core.navigation.LocalAvailableDestinations
 import com.myfamilypal.core.navigation.LocalMfpNavigator
 import com.myfamilypal.core.navigation.MfpRoute
 
@@ -62,14 +63,21 @@ internal fun HomeScreen(state: HomeUiState, modifier: Modifier = Modifier) {
         }
         // Navegação entre domínios só por rotas de :core:navigation (nunca importando outro feature).
         val navigator = LocalMfpNavigator.current
+        // Em dev e prod só os atalhos para o que está implementado (ADR-0051); na variante mock, todos.
+        val available = LocalAvailableDestinations.current
+        val shortcuts = listOf(
+            R.string.home_foods to MfpRoute.Foods,
+            R.string.home_recipes to MfpRoute.Recipes,
+            R.string.home_goals to MfpRoute.Goals,
+            R.string.home_account to MfpRoute.Account,
+        ).filter { available.allows(it.second) }
         Text(stringResource(R.string.home_explore), style = MaterialTheme.typography.titleMedium)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MfpButton(stringResource(R.string.home_foods), onClick = { navigator.navigate(MfpRoute.Foods) }, style = MfpButtonStyle.Secondary)
-            MfpButton(stringResource(R.string.home_recipes), onClick = { navigator.navigate(MfpRoute.Recipes) }, style = MfpButtonStyle.Secondary)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MfpButton(stringResource(R.string.home_goals), onClick = { navigator.navigate(MfpRoute.Goals) }, style = MfpButtonStyle.Secondary)
-            MfpButton(stringResource(R.string.home_account), onClick = { navigator.navigate(MfpRoute.Account) }, style = MfpButtonStyle.Secondary)
+        shortcuts.chunked(2).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { (label, route) ->
+                    MfpButton(stringResource(label), onClick = { navigator.navigate(route) }, style = MfpButtonStyle.Secondary)
+                }
+            }
         }
     }
 }

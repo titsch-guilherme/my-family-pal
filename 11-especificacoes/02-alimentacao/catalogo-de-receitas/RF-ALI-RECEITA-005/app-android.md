@@ -7,7 +7,7 @@ rf: RF-ALI-RECEITA-005
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: 3fada9ca5525ad0f
+base: 15636a4c3575e2b8
 atualizado: 2026-12-12
 ---
 
@@ -137,6 +137,14 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - Receitas: `.sx-row`: gap 12px
 - Receitas: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (Roborazzi (compact, sem barras) e Maestro (aparelho de referência); arquivo `and-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `receitas-acoes` | Receitas `acoes` | compact | — |
+| `receitas-excluir` | Receitas `excluir` | compact | — |
+| `receitas-excluida` | Receitas `excluida` | compact | — |
+
 **Fluxos:** [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
@@ -187,7 +195,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-RECEITA-006` | `c1e45dd9f577e6ab` |
 | Contrato | `codigo/contratos/nutrition/commands/DeleteRecipe.v1.json` | `4d5dd5d371299c97` |
 | Contrato | `codigo/contratos/nutrition/events/RecipeDeleted.v1.json` | `7671dd518f71dedc` |
-| Tela | `alimentacao/Receitas` | `40ee9cb1f7c7cd38` |
+| Tela | `alimentacao/Receitas` | `ad599d63540f9a21` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -222,3 +230,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |

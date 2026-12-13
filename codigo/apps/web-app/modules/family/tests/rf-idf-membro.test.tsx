@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { focusManager } from '@tanstack/react-query';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { button, dialog, member, renderFamily } from './harness.tsx';
 
@@ -33,6 +34,16 @@ describe('RF-IDF-MEMBRO-002 Perfil do dependente', () => {
     expect(await screen.findByText('Você controla tudo')).toBeTruthy();
     expect(screen.getByText('Sem conta')).toBeTruthy();
     expect(screen.getByRole('button', { name: /Compartilhar convite de vínculo/ })).toBeTruthy();
+  });
+
+  it('[RF-IDF-MEMBRO-002] C01 os atalhos abrem a tela do módulo, sem recarregar, filtrada para o dependente (FL-IDF-MEMBRO-02)', async () => {
+    // Teste manual de 2026-12-13 (B3): eram <a href="/app/goals"> comuns, que recarregavam a página e derrubavam a sessão.
+    await renderFamily('/family/members/m-lia1');
+    const list = await screen.findByRole('list', { name: 'O que você gerencia' });
+    const href = (name: string) => within(list).getByRole('link', { name }).getAttribute('href');
+    expect(href('Metas diárias de macros')).toBe('/goals?member=m-lia1');
+    expect(href('Objetivos e progresso')).toBe('/goals?member=m-lia1');
+    expect(href('Treinos')).toBe('/workouts?member=m-lia1');
   });
 
   it('[RF-IDF-MEMBRO-002] C02 adulto sem papel de administrador não vê ações do dependente', async () => {
@@ -110,6 +121,36 @@ describe('RF-IDF-MEMBRO-009 Editar nome de exibição', () => {
     fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: 'Gui' } });
     fireEvent.click(await button('Salvar'));
     await waitFor(() => expect(member(state, 'm-guilherme')?.displayName).toBe('Gui'));
+  });
+
+  it('[RF-IDF-MEMBRO-009] C01 o nome novo aparece na hora, mesmo com a projeção atrasada', async () => {
+    // Teste manual de 2026-12-13 (B4): o comando respondia 200 e a tela seguia com o nome antigo até a projeção alcançar.
+    await renderFamily('/family/members/m-guilherme', { gateway: { updateMemberProfile: async () => undefined } });
+    fireEvent.click(await button('Editar nome'));
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: '  Gui  ' } });
+    fireEvent.click(await button('Salvar'));
+    // In the list and in the profile, with no trace of the old name.
+    await waitFor(() => expect(screen.getAllByText('Gui (você)').length).toBeGreaterThanOrEqual(2));
+    expect(screen.queryByText('Guilherme (você)')).toBeNull();
+    fireEvent.click(await button('Editar nome'));
+    expect((await screen.findByLabelText<HTMLInputElement>('Nome')).value).toBe('Gui');
+  });
+
+  it('[RF-IDF-MEMBRO-009] C01 o nome novo não volta ao antigo quando a tela relê a projeção atrasada', async () => {
+    // The family queries have no fresh time (B9): a window focus or a screen mount right after the rename refetched
+    // the lagging projection and brought the old name back over the optimistic write.
+    await renderFamily('/family/members/m-guilherme', { gateway: { updateMemberProfile: async () => undefined } });
+    fireEvent.click(await button('Editar nome'));
+    fireEvent.change(await screen.findByLabelText('Nome'), { target: { value: 'Gui' } });
+    fireEvent.click(await button('Salvar'));
+    await waitFor(() => expect(screen.getAllByText('Gui (você)').length).toBeGreaterThanOrEqual(2));
+    act(() => {
+      focusManager.setFocused(false);
+      focusManager.setFocused(true);
+    });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(screen.queryByText('Guilherme (você)')).toBeNull();
+    act(() => focusManager.setFocused(undefined));
   });
 });
 

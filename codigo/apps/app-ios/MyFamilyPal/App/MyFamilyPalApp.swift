@@ -3,7 +3,7 @@ import SwiftUI
 
 @main
 struct MyFamilyPalApp: App {
-    @State private var dependencies = AppDependencies.live()
+    @State private var dependencies = AppDependencies.variant()
 
     var body: some Scene {
         WindowGroup {

@@ -1,6 +1,6 @@
 # e2e-mobile — testes ponta a ponta dos apps com Maestro
 
-Fluxos [Maestro](https://docs.maestro.dev/) que percorrem os apps Android e iOS de verdade (variante `dev`, `com.myfamilypal.app.dev`, com adaptadores simulados) e geram as capturas e os vídeos da [auditoria de desenvolvimento](../../06-qualidade/auditorias-de-desenvolvimento/README.md) ([ADR-0044](../../03-arquitetura/01-sistema/02-decisoes-adr/0044-gate-de-auditoria-e-evidencias-moveis-automatizadas.md)). Rodam **só localmente** (emulador e simulador, como os instrumentados; ADR-0036).
+Fluxos [Maestro](https://docs.maestro.dev/) que percorrem os apps Android e iOS de verdade (variante `mock`, `com.myfamilypal.app.mock`, com os adaptadores simulados; ADR-0051) e geram as capturas e os vídeos da [auditoria de desenvolvimento](../../06-qualidade/auditorias-de-desenvolvimento/README.md) ([ADR-0044](../../03-arquitetura/01-sistema/02-decisoes-adr/0044-gate-de-auditoria-e-evidencias-moveis-automatizadas.md)). Rodam **só localmente** (emulador e simulador, como os instrumentados; ADR-0036).
 
 ## Estrutura
 
@@ -33,7 +33,7 @@ Aparelhos em português (Brasil):
 - **Simulador iOS:** `xcrun simctl spawn <udid> defaults write -g AppleLanguages -array pt-BR en-US`, `... defaults write -g AppleLocale pt_BR` e reinicie o simulador.
 - **Emulador Android:** imagens Google Play não têm root (`setprop` e `-change-locale` não valem); mude em Configurações → Sistema → Idioma e região → Adicionar idioma → Português (Brasil) e confirme "Mudar" (uma vez por emulador). O idioma por app (`cmd locale set-app-locales`) se perde no `clearState`.
 
-Apps: Android `./gradlew :app:installDevDebug` (em `codigo/apps/app-android`); iOS esquema `MyFamilyPal-Dev` (`xcodebuild -scheme MyFamilyPal-Dev -configuration Dev -destination 'id=<udid>' build` e `xcrun simctl install <udid> "<...>/My Family Pal Dev.app"`).
+Apps: Android `./gradlew :app:installMockDebug` (em `codigo/apps/app-android`); iOS esquema `MyFamilyPal-Mock` (`xcodebuild -scheme MyFamilyPal-Mock -configuration Mock -destination 'id=<udid>' build` e `xcrun simctl install <udid> "<...>/My Family Pal Mock.app"`). As variantes `dev` não têm adaptadores simulados nem os argumentos `mfp.*` (ADR-0051).
 
 Com mais de um aparelho ligado (ex.: dois simuladores), defina `MFP_ANDROID_DEVICE` e `MFP_IOS_DEVICE` (serial/UDID): a auditoria passa `--device` ao Maestro.
 
@@ -50,7 +50,7 @@ Direto, com um emulador Android ligado e o app `devDebug` instalado:
 ```bash
 cd codigo/e2e-mobile
 maestro --platform android test flows/identidade-e-familia --config config.yaml \
-  -e APP_ID=com.myfamilypal.app.dev -e PLAT=and --include-tags=and \
+  -e APP_ID=com.myfamilypal.app.mock -e PLAT=and --include-tags=and \
   --format JUNIT --output /tmp/maestro-and.xml --test-output-dir /tmp/maestro-and
 ```
 

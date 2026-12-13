@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "67634707",
-  "gerado_em": "2026-12-13T03:51:25",
+  "sha": "2cf150e1",
+  "gerado_em": "2026-12-13T04:23:54",
   "tamanhos": [
     "compact",
     "medium",
@@ -73,7 +73,7 @@
     "Cardapio": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "etapa": "3-aprovado",
-      "hash": "f2e561450626185e",
+      "hash": "cad3242be2a3861c",
       "estados": [
         "semana",
         "vazio",
@@ -94,7 +94,7 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 78,
+        "catalogo": 80,
         "dado": 38,
         "fora": 0
       },
@@ -103,7 +103,7 @@
     "Diario": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Diario/Diario.dc.html",
       "etapa": "3-aprovado",
-      "hash": "46fc7503f4469a61",
+      "hash": "c4bb855147431342",
       "estados": [
         "hoje",
         "menuAdd",
@@ -137,7 +137,7 @@
     "MetaNutricional": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/MetaNutricional/MetaNutricional.dc.html",
       "etapa": "3-aprovado",
-      "hash": "dbfed3c5fd182270",
+      "hash": "87dcb62e6a0d7e4d",
       "estados": [
         "ver",
         "sem",
@@ -155,7 +155,7 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 67,
+        "catalogo": 68,
         "dado": 16,
         "fora": 0
       },
@@ -224,7 +224,7 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 508,
+      "catalogo": 511,
       "dado": 312,
       "fora": 0
     }
