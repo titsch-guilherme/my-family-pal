@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { App, AspectPriority, Aspects, Tags } from 'aws-cdk-lib';
+import * as ssm from 'aws-cdk-lib/aws-ssm';
 import { RequiredTags } from '../aspects/required-tags.ts';
 import { validate, type EnvConfig } from '../envs/_schema.ts';
 import { ApiStack } from '../lib/api-stack.ts';
@@ -11,6 +12,7 @@ import { DnsStack } from '../lib/dns-stack.ts';
 import { EdgeStack } from '../lib/edge-stack.ts';
 import { IdentityStack } from '../lib/identity-stack.ts';
 import { MessagingStack } from '../lib/messaging-stack.ts';
+import { PreviewStack } from '../lib/preview-stack.ts';
 import { IdentidadeFamiliaDataStack } from '../lib/services/identidade-familia-data-stack.ts';
 import { IdentidadeFamiliaStack } from '../lib/services/identidade-familia-stack.ts';
 
@@ -76,37 +78,55 @@ stack('svc-identidade-familia', 'service', 'servico-identidade-familia', 'person
   }),
 );
 
+// Values the stacks deployed by hand (preview) read at deploy time, so they need no cross-stack export that a
+// pipeline deploy without them would try to remove.
+new ssm.StringParameter(api, 'ApiIdParameter', { parameterName: `/mfp/${config.name}/api/id`, stringValue: api.api.apiId });
+new ssm.StringParameter(identity, 'WebAppClientIdParameter', {
+  parameterName: `/mfp/${config.name}/identity/web-app-client-id`,
+  stringValue: identity.clients['web-app'].userPoolClientId,
+});
+
+// Files and `config.json` of the web apps, shared by the edge and the preview origin.
+const remotes = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'];
+const base = { environment: config.name, apiBaseUrl: '', agentBaseUrl: '', telemetry: { sink: 'console', sampleRate: 0.1 } };
+const runtimeConfig = (auth: { domain: string; clientId: string } = { domain: identity.domainUrl, clientId: identity.clients['web-app'].userPoolClientId }) => ({
+  // The waitlist service does not exist yet: the landing keeps its fake waitlist in dev.
+  landing: { ...base, auth: { mode: 'dev' }, remotes: {}, flags: { 'dev.fakeAdapters': config.name !== 'prod' } },
+  webApp: {
+    ...base,
+    auth: {
+      mode: 'cognito',
+      domain: auth.domain,
+      clientId: auth.clientId,
+      redirectPath: '/app/auth/callback',
+      logoutPath: '/app/',
+      scopes: ['openid', 'email', 'profile'],
+      identityProvider: 'Google',
+    },
+    remotes: Object.fromEntries(remotes.map((id) => [id, `/app/remotes/${id}/mf-manifest.json`])),
+    flags: {},
+  },
+});
+const flag = (name: string) => app.node.tryGetContext(name) === 'true' || app.node.tryGetContext(name) === true;
+
 // The edge needs the zone delegated by the registrar (certificate by DNS): deployed with `-c edge=true` once it is.
-if (app.node.tryGetContext('edge') === 'true' || app.node.tryGetContext('edge') === true) {
+if (flag('edge')) {
   // prod's certificate validation and alias records go in the apex zone of another account: not built yet.
   if (!dns) throw new Error(`The edge of ${config.name} needs its records in the apex zone of mfp-shared (not built yet).`);
-  const remotes = ['account', 'family', 'home', 'foods', 'recipes', 'menu', 'workouts', 'goals', 'assistant'];
-  const base = { environment: config.name, apiBaseUrl: '', agentBaseUrl: '', telemetry: { sink: 'console', sampleRate: 0.1 } };
   stack('edge', 'edge', 'platform', 'public', (id) =>
-    new EdgeStack(app, id, config, {
-      env,
-      zone: dns.zone,
-      api: api.api,
-      remotes,
-      runtimeConfig: {
-        // The waitlist service does not exist yet: the landing keeps its fake waitlist in dev.
-        landing: { ...base, auth: { mode: 'dev' }, remotes: {}, flags: { 'dev.fakeAdapters': config.name !== 'prod' } },
-        webApp: {
-          ...base,
-          auth: {
-            mode: 'cognito',
-            domain: identity.domainUrl,
-            clientId: identity.clients['web-app'].userPoolClientId,
-            redirectPath: '/app/auth/callback',
-            logoutPath: '/app/',
-            scopes: ['openid', 'email', 'profile'],
-            identityProvider: 'Google',
-          },
-          remotes: Object.fromEntries(remotes.map((id) => [id, `/app/remotes/${id}/mf-manifest.json`])),
-          flags: {},
-        },
-      },
-    }),
+    new EdgeStack(app, id, config, { env, zone: dns.zone, api: api.api, remotes, runtimeConfig: runtimeConfig() }),
+  );
+}
+
+const previewAuth = (scope: import('constructs').Construct) => ({
+  domain: `https://${config.domain.cognitoPrefix}.auth.${config.region}.amazoncognito.com`,
+  clientId: ssm.StringParameter.valueForStringParameter(scope, `/mfp/${config.name}/identity/web-app-client-id`),
+});
+
+// Stopgap web origin on Amplify Hosting while CloudFront is blocked (account verification): `-c preview=true`, by hand.
+if (flag('preview')) {
+  stack('preview', 'edge', 'platform', 'public', (id) =>
+    new PreviewStack(app, id, config, { env, remotes, version, runtimeConfig: (scope) => runtimeConfig(previewAuth(scope)) }),
   );
 }
 
