@@ -308,8 +308,9 @@ import UIKit
         let m = try await avaliacao(World()) {
             dobras3($0)
             $0.step = .profile
+            // C03: the stored profile (male, 14/03/1996) shown to check or change.
             $0.sex = .male
-            $0.ageText = "30"
+            $0.birthDate = Day(1996, 3, 14)
         }
         try await Captura.gravar("avaliacao-corporal-perfil", secao: 2) { AssessmentView(model: m) }
     }

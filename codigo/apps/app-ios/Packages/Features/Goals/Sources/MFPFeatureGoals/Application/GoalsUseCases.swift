@@ -69,11 +69,32 @@ public struct GoalsUseCases: Sendable {
         try await gateway.deleteEntry(data.viewer.familyId, entryId: entry.entryId)
     }
 
-    /// RF-SAU-PROGRESSO-007 / -008. Com problemas, não envia (a tela aponta cada um).
-    public func recordAssessment(_ data: MemberHealth, _ draft: AssessmentDraft) async throws -> AssessmentRecorded {
+    /// Health profile of the member (RN-SAU-PROGRESSO-011); `nil` for a dependent, who has none (no call is made).
+    public func healthProfile(_ data: MemberHealth) async throws -> HealthProfile? {
+        guard data.member.kind == .adult else { return nil }
+        return try await gateway.healthProfile(data.viewer.familyId, memberId: data.member.memberId)
+    }
+
+    /// RF-SAU-PROGRESSO-007 / -008. Com problemas, não envia (a tela aponta cada um). With both sex and date of birth the
+    /// pair goes as `estimateInputs` (the service saves it in the profile); with only one, that one is saved in the profile
+    /// first (C02: "guarda no perfil de saúde o que a pessoa informar") and the skinfolds go without the estimate.
+    public func recordAssessment(_ data: MemberHealth, _ draft: AssessmentDraft, profile: HealthProfile? = nil) async throws -> AssessmentRecorded {
         try check(data)
         guard AssessmentRules.issues(draft, catalog: catalog, today: data.today).isEmpty else { throw GoalsError(.validation, "assessment-invalid") }
-        return try await gateway.recordAssessment(data.viewer.familyId, draft)
+        var sent = draft
+        if !AssessmentRules.asksHealthProfile(draft, member: data.member) {
+            sent.sex = nil; sent.birthDate = nil
+        } else {
+            if let b = draft.birthDate, b > data.today { throw GoalsError.futureDate }
+            if let b = draft.birthDate, AssessmentRules.isUnderage(b, on: draft.date) { throw GoalsError.estimateAdultOnly }
+            if draft.estimateInputs == nil {
+                var change = HealthProfileChange()
+                if let s = draft.sex, s != profile?.sex { change.sex = .some(s) }
+                if let b = draft.birthDate, b != profile?.birthDate { change.birthDate = .some(b) }
+                if !change.isEmpty { try await gateway.updateHealthProfile(data.viewer.familyId, memberId: data.member.memberId, change) }
+            }
+        }
+        return try await gateway.recordAssessment(data.viewer.familyId, sent)
     }
 
     public func deleteAssessment(_ data: MemberHealth, _ assessment: BodyAssessment) async throws {

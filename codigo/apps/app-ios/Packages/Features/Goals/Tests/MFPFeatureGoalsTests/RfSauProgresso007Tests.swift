@@ -15,7 +15,7 @@ private func weight(_ value: Double?, _ date: Day = World.today, note: String = 
 @Suite struct RfSauProgresso007Tests {
     private func skinfolds3(_ chest: Double = 12.0, _ abd: Double = 22.5, _ thigh: Double = 15.0) -> AssessmentDraft {
         AssessmentDraft(memberId: g.guilherme, protocolId: MeasureCatalog.jp3Male, date: World.today,
-                        values: ["skinfold-chest": chest, "skinfold-abdominal": abd, "skinfold-thigh": thigh], sex: .male, ageYears: 30)
+                        values: ["skinfold-chest": chest, "skinfold-abdominal": abd, "skinfold-thigh": thigh], sex: .male, birthDate: Day(1996, 3, 14))
     }
 
     @Test("[RF-SAU-PROGRESSO-007] C01 Avaliação de 3 dobras") func threeSkinfolds() async throws {
@@ -32,7 +32,7 @@ private func weight(_ value: Double?, _ date: Day = World.today, note: String = 
         let ids = try #require(MeasureCatalog.bundled.protocol(MeasureCatalog.jp7)).measures
         #expect(ids.count == 7)
         let draft = AssessmentDraft(memberId: g.guilherme, protocolId: MeasureCatalog.jp7, date: World.today,
-                                    values: Dictionary(uniqueKeysWithValues: ids.map { ($0, 10.0) }), sex: .male, ageYears: 30)
+                                    values: Dictionary(uniqueKeysWithValues: ids.map { ($0, 10.0) }), sex: .male, birthDate: Day(1996, 3, 14))
         let a = try await w.useCases.recordAssessment(try await w.load(), draft)
         #expect(a.entryIds.count == 8)
         #expect(a.estimatedBodyFat == BodyFat.estimate(protocolId: MeasureCatalog.jp7, sex: .male, age: 30, sum: 70))

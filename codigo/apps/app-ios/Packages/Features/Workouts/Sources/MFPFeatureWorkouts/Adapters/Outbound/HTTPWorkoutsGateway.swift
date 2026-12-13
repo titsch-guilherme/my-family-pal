@@ -12,7 +12,11 @@ public actor HTTPWorkoutsGateway: WorkoutsGateway {
     private var context: Viewer?
     private var exerciseCache: [String: Exercise] = [:]
 
-    public init(client: APIClient, locale: String = "pt-BR") { self.client = client; self.locale = locale }
+    /// `timeZone`: the device zone sent in `X-Time-Zone` on every health call (DEC-081), whatever chain the client has.
+    public init(client: APIClient, locale: String = "pt-BR", timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
+        self.client = client.adding([TimeZoneMiddleware(timeZone: timeZone)])
+        self.locale = locale
+    }
 
     // MARK: Transporte
 

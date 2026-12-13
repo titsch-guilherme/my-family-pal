@@ -1,7 +1,7 @@
 import Foundation
 
 // Quem vê e altera os treinos (RN-SAU-TREINO-002, RN-SAU-EXECUCAO-011): o próprio membro adulto, qualquer adulto da
-// família (sem delegação, PQ-028/PQ-144), o responsável do dependente e o dependente com conta (os próprios).
+// família (sem delegação, PQ-028/PQ-144), todo adulto ativo para os dependentes (DIV-015) e o dependente com conta (os próprios).
 
 public enum HealthMemberKind: Sendable, Equatable { case adult, dependent }
 
@@ -12,7 +12,7 @@ public struct HealthMember: Sendable, Equatable, Identifiable, Hashable {
     public let kind: HealthMemberKind
     /// Dependente com conta vinculada.
     public let hasAccount: Bool
-    /// Responsáveis (ids de adultos) do dependente.
+    /// Responsáveis do dependente como o serviço de família informa; since DIV-015 the access rule no longer reads it.
     public let guardians: [String]
     /// Tom do avatar (1 a 4), como na família semente.
     public let avatarTone: Int
@@ -40,7 +40,8 @@ public enum WorkoutAccess {
         if target.id == viewer.memberId { return true }
         switch (viewer.kind, target.kind) {
         case (.adult, .adult): return true
-        case (.adult, .dependent): return target.guardians.contains(viewer.memberId)
+        // DIV-015 (approved in r11/r13): every active adult is a guardian of the family's dependents, admin or not.
+        case (.adult, .dependent): return true
         case (.dependent, _): return false
         }
     }

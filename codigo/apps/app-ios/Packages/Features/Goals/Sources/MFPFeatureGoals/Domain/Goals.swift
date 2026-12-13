@@ -53,23 +53,62 @@ public struct Day: Hashable, Comparable, Sendable, CustomStringConvertible {
 public enum MemberKind: Sendable, Equatable { case adult, dependent }
 public enum Sex: String, Sendable, Equatable { case male, female }
 
-/// Membro da família como a seção Saúde precisa: se é dependente, se tem conta e o que a estimativa de gordura usa.
+/// Membro da família como a seção Saúde precisa: se é dependente e se tem conta.
 public struct HealthMember: Equatable, Sendable, Identifiable {
     public let memberId: String
     public let displayName: String
     public let kind: MemberKind
     public let hasLinkedAccount: Bool
-    /// Para a estimativa de gordura (RN-SAU-PROGRESSO-010); `nil` quando o perfil não tem.
-    public let sex: Sex?
-    public let birthDate: Day?
     public var id: String { memberId }
-    public init(memberId: String, displayName: String, kind: MemberKind, hasLinkedAccount: Bool = true, sex: Sex? = nil, birthDate: Day? = nil) {
+    public init(memberId: String, displayName: String, kind: MemberKind, hasLinkedAccount: Bool = true) {
         self.memberId = memberId; self.displayName = displayName; self.kind = kind; self.hasLinkedAccount = hasLinkedAccount
-        self.sex = sex; self.birthDate = birthDate
     }
 }
 
-/// Quem está usando o app: o próprio membro e de quem ele é responsável.
+/// Health profile of an adult member (RN-SAU-PROGRESSO-011, QRY-GetHealthProfile): every field optional, used only in
+/// calculations. Dependents have none.
+public struct HealthProfile: Equatable, Sendable {
+    public let memberId: String
+    public var sex: Sex?
+    public var birthDate: Day?
+    public var heightCm: Double?
+    public var activityLevel: String?
+    public var restingEnergyKcal: Int?
+    public var updatedAt: Date?
+    public init(memberId: String, sex: Sex? = nil, birthDate: Day? = nil, heightCm: Double? = nil, activityLevel: String? = nil,
+                restingEnergyKcal: Int? = nil, updatedAt: Date? = nil) {
+        self.memberId = memberId; self.sex = sex; self.birthDate = birthDate; self.heightCm = heightCm
+        self.activityLevel = activityLevel; self.restingEnergyKcal = restingEnergyKcal; self.updatedAt = updatedAt
+    }
+
+    /// The profile with `change` applied (absent field: unchanged; `.some(nil)`: cleared).
+    public func applying(_ change: HealthProfileChange) -> HealthProfile {
+        var p = self
+        if let v = change.sex { p.sex = v }
+        if let v = change.birthDate { p.birthDate = v }
+        if let v = change.heightCm { p.heightCm = v }
+        if let v = change.activityLevel { p.activityLevel = v }
+        if let v = change.restingEnergyKcal { p.restingEnergyKcal = v }
+        return p
+    }
+}
+
+/// CMD-UpdateHealthProfile: `nil` leaves the field as it is; `.some(nil)` clears it.
+public struct HealthProfileChange: Equatable, Sendable {
+    public var sex: Sex??
+    public var birthDate: Day??
+    public var heightCm: Double??
+    public var activityLevel: String??
+    public var restingEnergyKcal: Int??
+    public init(sex: Sex?? = nil, birthDate: Day?? = nil, heightCm: Double?? = nil, activityLevel: String?? = nil, restingEnergyKcal: Int?? = nil) {
+        self.sex = sex; self.birthDate = birthDate; self.heightCm = heightCm; self.activityLevel = activityLevel
+        self.restingEnergyKcal = restingEnergyKcal
+    }
+    public var isEmpty: Bool { sex == nil && birthDate == nil && heightCm == nil && activityLevel == nil && restingEnergyKcal == nil }
+}
+
+/// Quem está usando o app. `guardianOf` is what the family service reports; since DIV-015 every active adult is a
+/// guardian of every dependent, so the access rules no longer depend on it.
 public struct HealthViewer: Equatable, Sendable {
     public let familyId: String
     public let memberId: String
@@ -82,11 +121,11 @@ public struct HealthViewer: Equatable, Sendable {
 
 /// RN-SAU-OBJETIVO-008 e RN-SAU-PROGRESSO-002/-006: quem vê, registra e altera objetivos e progresso de quem.
 public enum HealthAccess {
-    /// Ver: adulto vê os de qualquer adulto e os dos seus dependentes; dependente, só os próprios.
+    /// Ver: adulto vê os de qualquer adulto e os de todo dependente (DIV-015: every active adult is a guardian);
+    /// dependente, só os próprios.
     public static func canView(_ viewer: HealthViewer, _ member: HealthMember) -> Bool {
         if viewer.memberId == member.memberId { return true }
-        if viewer.kind == .dependent { return false }
-        return member.kind == .adult || viewer.guardianOf.contains(member.memberId)
+        return viewer.kind == .adult
     }
 
     /// Criar e alterar objetivos e registrar progresso: as mesmas pessoas que veem.
@@ -97,7 +136,10 @@ public enum HealthAccess {
         viewer.kind == .adult && canView(viewer, member)
     }
 
-    public static func isGuardian(_ viewer: HealthViewer, of member: HealthMember) -> Bool { viewer.guardianOf.contains(member.memberId) }
+    /// DIV-015 (approved in r11/r13): every active adult is a guardian of the family's dependents, admin or not.
+    public static func isGuardian(_ viewer: HealthViewer, of member: HealthMember) -> Bool {
+        viewer.kind == .adult && member.kind == .dependent && viewer.memberId != member.memberId
+    }
 }
 
 // MARK: - Objetivos
@@ -171,6 +213,8 @@ public struct GoalsError: Error, Equatable, Sendable {
     public static let targetEqualsInitial = GoalsError(.validation, "target-equals-initial")
     public static let invalidValue = GoalsError(.validation, "invalid-value")
     public static let futureDate = GoalsError(.validation, "future-date")
+    public static let estimateAdultOnly = GoalsError(.validation, "estimate-adult-only")
+    public static let dependentNoHealthProfile = GoalsError(.validation, "dependent-no-health-profile")
     public static let deadlineInPast = GoalsError(.validation, "deadline-in-past")
     public static let invalidTitle = GoalsError(.validation, "invalid-title")
     public static let invalidName = GoalsError(.validation, "invalid-performance-name")
@@ -364,7 +408,11 @@ public struct GoalUpdateResult: Equatable, Sendable {
 public struct AssessmentRecorded: Equatable, Sendable {
     public let assessment: BodyAssessment
     public let reachedGoalIds: [String]
-    public init(_ assessment: BodyAssessment, reachedGoalIds: [String] = []) { self.assessment = assessment; self.reachedGoalIds = reachedGoalIds }
+    /// Health profile fields the estimate lacked (`missingProfile`: `sex`, `birthDate`): the skinfolds were saved without it.
+    public let missingProfile: [String]
+    public init(_ assessment: BodyAssessment, reachedGoalIds: [String] = [], missingProfile: [String] = []) {
+        self.assessment = assessment; self.reachedGoalIds = reachedGoalIds; self.missingProfile = missingProfile
+    }
     public subscript<V>(dynamicMember path: KeyPath<BodyAssessment, V>) -> V { assessment[keyPath: path] }
 }
 

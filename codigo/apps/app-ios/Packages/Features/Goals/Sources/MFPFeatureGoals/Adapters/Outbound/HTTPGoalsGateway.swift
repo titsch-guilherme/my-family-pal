@@ -11,6 +11,8 @@ enum HealthGoalsPath {
     static let listGoals = q("ListGoals")
     static let getProgressHistory = q("GetProgressHistory")
     static let listBodyAssessments = q("ListBodyAssessments")
+    static let getHealthProfile = q("GetHealthProfile")
+    static let updateHealthProfile = c("UpdateHealthProfile")
     static let createGoal = c("CreateGoal")
     static let updateGoal = c("UpdateGoal")
     static let deleteGoal = c("DeleteGoal")
@@ -71,7 +73,22 @@ struct RecordProgressResult: Codable, Sendable {
 struct UpdateGoalResult: Codable, Sendable { let status: String; let targetReached: Bool }
 struct ReachedGoalsResult: Codable, Sendable { let reachedGoalIds: [String] }
 struct CreateGoalResult: Codable, Sendable { let goalId: String; let initialEntryId: String?; let status: String? }
-struct RecordAssessmentResult: Codable, Sendable { let entryIds: [String]; let estimatedBodyFatPercent: Double?; let reachedGoalIds: [String]? }
+struct RecordAssessmentResult: Codable, Sendable {
+    let entryIds: [String]; let estimatedBodyFatPercent: Double?; let reachedGoalIds: [String]?
+    /// Health profile fields the estimate lacked (DEC-082): `sex`, `birthDate`.
+    let missingProfile: [String]?
+}
+
+/// QRY-GetHealthProfile result: `null` in what was not informed.
+struct HealthProfileDTO: Codable, Equatable, Sendable {
+    let memberId: String
+    let sex: String?
+    let birthDate: String?
+    let heightCm: Double?
+    let activityLevel: String?
+    let restingEnergyKcal: Int?
+    let updatedAt: String?
+}
 
 struct BodyAssessmentDTO: Codable, Equatable, Sendable {
     let assessmentId: String
@@ -98,7 +115,12 @@ public actor HTTPGoalsGateway: GoalsGateway {
     private let encoder = JSONEncoder()
     private let now: @Sendable () -> Date
 
-    public init(client: APIClient, now: @escaping @Sendable () -> Date = { Date() }) { self.client = client; self.now = now }
+    /// `timeZone`: the device zone sent in `X-Time-Zone` on every health call (DEC-081), whatever chain the client has.
+    public init(client: APIClient, now: @escaping @Sendable () -> Date = { Date() },
+                timeZone: @escaping @Sendable () -> TimeZone = { TimeZone.current }) {
+        self.client = client.adding([TimeZoneMiddleware(timeZone: timeZone)])
+        self.now = now
+    }
 
     // MARK: Transporte
 
@@ -232,6 +254,32 @@ public actor HTTPGoalsGateway: GoalsGateway {
         return page.items.map { Self.assessment($0, memberId: memberId) }
     }
 
+    /// QRY-GetHealthProfile (RN-SAU-PROGRESSO-011): params `{familyId, memberId}`.
+    public func healthProfile(_ familyId: String, memberId: String) async throws -> HealthProfile {
+        let d: HealthProfileDTO = try await query(HealthGoalsPath.getHealthProfile, ["familyId": familyId, "memberId": memberId])
+        return Self.profile(d)
+    }
+
+    static func profile(_ d: HealthProfileDTO) -> HealthProfile {
+        HealthProfile(memberId: d.memberId, sex: d.sex.flatMap(Sex.init(rawValue:)), birthDate: d.birthDate.flatMap(Day.init(iso:)),
+                      heightCm: d.heightCm, activityLevel: d.activityLevel, restingEnergyKcal: d.restingEnergyKcal, updatedAt: instant(d.updatedAt))
+    }
+
+    /// CMD-UpdateHealthProfile body: absent field unchanged, `null` clears.
+    static func profileBody(familyId: String, memberId: String, _ change: HealthProfileChange) -> [String: JSONValue] {
+        var body: [String: JSONValue] = ["familyId": .string(familyId), "memberId": .string(memberId)]
+        if let v = change.sex { body["sex"] = v.map { .string($0.rawValue) } ?? .null }
+        if let v = change.birthDate { body["birthDate"] = v.map { .string($0.iso) } ?? .null }
+        if let v = change.heightCm { body["heightCm"] = v.map { .number($0) } ?? .null }
+        if let v = change.activityLevel { body["activityLevel"] = v.map { .string($0) } ?? .null }
+        if let v = change.restingEnergyKcal { body["restingEnergyKcal"] = v.map { .integer($0) } ?? .null }
+        return body
+    }
+
+    public func updateHealthProfile(_ familyId: String, memberId: String, _ change: HealthProfileChange) async throws {
+        try await command(HealthGoalsPath.updateHealthProfile, Self.profileBody(familyId: familyId, memberId: memberId, change))
+    }
+
     // MARK: Commands
 
     public func createGoal(_ familyId: String, _ draft: GoalDraft) async throws -> String {
@@ -277,9 +325,10 @@ public actor HTTPGoalsGateway: GoalsGateway {
                             reachedGoalIds: r.reachedGoalIds ?? [])
     }
 
+    /// The contract types `note` as a string (no null): an empty note clears it (found by the contract test).
     public func updateEntry(_ familyId: String, entryId: String, value: Double, date: Day, note: String) async throws -> [String] {
         let data = try await command(HealthGoalsPath.updateProgressEntry, ["familyId": .string(familyId), "entryId": .string(entryId), "value": .number(value),
-                                                                "date": .string(date.iso), "note": note.isEmpty ? .null : .string(note)])
+                                                                "date": .string(date.iso), "note": .string(note)])
         // x-result: `{reachedGoalIds}`.
         return Self.accepted(data, as: ReachedGoalsResult.self).result?.reachedGoalIds ?? []
     }
@@ -295,15 +344,15 @@ public actor HTTPGoalsGateway: GoalsGateway {
             "protocolId": draft.protocolId.map { .string($0) } ?? .null, "date": .string(draft.date.iso),
             "measures": .array(draft.values.sorted { $0.key < $1.key }.map { .object(["measureId": .string($0.key), "value": .number($0.value)]) }),
         ]
-        if let sex = draft.sex, let age = draft.ageYears {
-            body["estimateInputs"] = .object(["sex": .string(sex.rawValue), "ageYears": .number(Double(age))])
+        if let inputs = draft.estimateInputs {
+            body["estimateInputs"] = .object(["sex": .string(inputs.sex.rawValue), "birthDate": .string(inputs.birthDate.iso)])
         }
         let data = try await command(HealthGoalsPath.recordBodyAssessment, body)
         let a = Self.accepted(data, as: RecordAssessmentResult.self)
         guard let r = a.result else { throw GoalsError(.network) }
         let assessment = BodyAssessment(assessmentId: a.aggregateId ?? assessmentId, memberId: draft.memberId, protocolId: draft.protocolId,
                                         date: draft.date, entryIds: r.entryIds, estimatedBodyFat: r.estimatedBodyFatPercent)
-        return AssessmentRecorded(assessment, reachedGoalIds: r.reachedGoalIds ?? [])
+        return AssessmentRecorded(assessment, reachedGoalIds: r.reachedGoalIds ?? [], missingProfile: r.missingProfile ?? [])
     }
 
     public func deleteAssessment(_ familyId: String, assessmentId: String) async throws {
@@ -313,7 +362,7 @@ public actor HTTPGoalsGateway: GoalsGateway {
 
 /// Valor JSON mínimo para os corpos dos commands.
 enum JSONValue: Encodable, Equatable, Sendable {
-    case string(String), number(Double), bool(Bool), null
+    case string(String), number(Double), integer(Int), bool(Bool), null
     case array([JSONValue]), object([String: JSONValue])
 
     func encode(to encoder: any Encoder) throws {
@@ -321,6 +370,7 @@ enum JSONValue: Encodable, Equatable, Sendable {
         switch self {
         case .string(let s): try c.encode(s)
         case .number(let n): try c.encode(Decimal(string: String(format: "%.2f", n)) ?? Decimal(n))
+        case .integer(let i): try c.encode(i)
         case .bool(let b): try c.encode(b)
         case .null: try c.encodeNil()
         case .array(let a): try c.encode(a)

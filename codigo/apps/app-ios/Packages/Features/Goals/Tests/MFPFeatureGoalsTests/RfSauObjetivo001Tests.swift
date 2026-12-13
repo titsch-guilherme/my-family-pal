@@ -32,8 +32,9 @@ private let g = FakeGoalsGateway.self
         let data = try await w.load(g.guilherme)
         #expect(data.goals(.active).count == 4)
         #expect(data.canManage)
-        // Marina não é responsável pelo Theo: não vê os dele.
-        #expect(data.members.map(\.memberId) == [g.marina, g.guilherme])
-        #expect(await thrown { _ = try await w.load(g.theo) } == .forbidden)
+        // DIV-015: every active adult is a guardian, so Marina also sees Theo's.
+        #expect(data.members.map(\.memberId) == [g.marina, g.guilherme, g.theo])
+        let theo = try await w.load(g.theo)
+        #expect(theo.isGuardian && theo.canManage)
     }
 }

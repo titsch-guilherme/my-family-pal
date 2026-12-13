@@ -99,19 +99,20 @@ private let g = FakeGoalsGateway.self
         #expect(!model.suggestsGoal)
     }
 
-    @Test("[RF-SAU-PROGRESSO-008] C02 Falta sexo ou idade: pede antes de calcular e salvar")
+    @Test("[RF-SAU-PROGRESSO-008] C02 Missing sex and date of birth: asked before calculating, then saved")
     func assessmentProfileStep() async throws {
         let model = AssessmentModel(useCases: World().useCases, session: GoalsSession())
         await model.refresh()
         model.choice = MeasureCatalog.jp3Male
-        model.chooseProtocol()
+        await model.chooseProtocol()
+        #expect(model.step == .values && model.profile?.sex == nil && model.sex == nil && model.birthDate == nil)
         model.texts = ["skinfold-chest": "12,0", "skinfold-abdominal": "95", "skinfold-thigh": "15,0"]
         #expect(model.issue("skinfold-abdominal") == .outOfRange("skinfold-abdominal", 2...80) && !model.canSave)
         model.texts["skinfold-abdominal"] = "22,5"
         #expect(!model.proceed() && model.step == .profile)
         model.sex = .male
-        model.ageText = "30"
-        #expect(model.profileValid && !model.needsProfile)
+        model.birthDate = Day(1996, 3, 14)
+        #expect(model.profileValid && model.needsProfile)
         #expect(await model.save())
         #expect(model.step == .result && model.saved?.estimatedBodyFat == 14.9 && model.savedEntries.count == 4)
         #expect(await model.deleteSaved())
@@ -123,6 +124,7 @@ private let g = FakeGoalsGateway.self
         let m = AssessmentModel(useCases: w.useCases, session: GoalsSession())
         await m.refresh()
         m.choice = MeasureCatalog.circumferencesFull
+        #expect(!m.needsProfile)
         m.step = .values
         m.texts = ["circumference-neck": "39,0", "circumference-waist": "90,5"]
         #expect(!m.canSave)
