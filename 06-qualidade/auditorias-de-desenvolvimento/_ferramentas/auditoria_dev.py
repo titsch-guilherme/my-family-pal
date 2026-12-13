@@ -26,6 +26,8 @@ Uso (a partir da raiz do repositório; só biblioteca padrão, Python 3.9+):
         --plataforma and|ios|web --tela <Tela> [--estado <estado>] --rfs RF-..,RF-.. [--criterios C01,..] [--tamanho compact] [--descricao "..."]
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py auditar <modulo> [--publicar <pasta>]
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pre-voo <modulo>
+    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pronto <modulo> [--carimbar]
+    python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py pacote <modulo> [--registrar <item> --classe mecanica|decisao --ref DIV-NNN|DEC-NNN]
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py ligar <modulo> [--aplicar --evidencia "PR ...#NN"]
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py specs <modulo> [--aplicar]
     python3 -I 06-qualidade/auditorias-de-desenvolvimento/_ferramentas/auditoria_dev.py gate <modulo> [--base origin/main] [--fechamento]
@@ -37,7 +39,23 @@ a partir dos testes executados que citam o RF e o cenário. `specs` propõe o st
 todos os critérios provados. `gate --fechamento` é o portão do módulo inteiro: todos os RFs completos, ou adiados com
 decisão registrada.
 
+`pronto` é o critério para começar o código de um módulo (DEC-053; AGENTS.md, seção 7, regra 20): passa só com os
+RFs prontos, a auditoria do protótipo (`auditar-prototipo.cjs`) sem bloqueio e feita sobre os protótipos atuais, todo
+texto visível no catálogo, a matriz cenário → estado → item do roteiro completa, os dados de exemplo do módulo válidos
+contra o contrato, as specs geradas, a tabela do que é nativo e nenhuma divergência aberta. Com `--carimbar`, grava
+`pacote.json`: o carimbo dos inputs com que o código começa. `pacote` compara os inputs com o carimbo; o que mudou
+precisa de classe (`mecanica` ou `decisao`) e referência, e o `gate` bloqueia mudança sem classe.
+
 Na `config.json` do módulo, além de `suites`, `aderencia_minima` e `excecoes_aderencia`:
+- `excecoes_aderencia[].regra`: classe da exceção (ex.: "barras do sistema", "componente nativo: DatePicker"). Com
+  `regra`, a exceção não fica presa ao hash do protótipo: continua valendo depois de uma reaprovação enquanto a nota
+  não cair e nenhuma divergência localizada aparecer fora das regiões aceitas.
+- `nativos`: `[{"componente", "plataformas": [...], "comparacao": "mascara"|"so_evidencia"|"igual", "motivo"}]`: o que
+  cada plataforma desenha com o controle do sistema, decidido antes do código. Lista vazia é resposta válida.
+- `cenarios_sem_estado`: `[{"rf", "criterios": ["C03"], "motivo"}]`: cenários que não têm o que mostrar numa tela.
+- `estados_sem_captura`: `[{"tela", "estados": [...], "motivo"}]`: estados do protótipo que o roteiro não captura.
+- `catalogo_destinos`: módulos de código cujos textos pertencem ao módulo (ex.: `["foods", "recipes", "menu"]`).
+- `contrato`: pasta de `codigo/contratos` (ex.: `nutrition`); `auditoria_prototipo.aceitos`: ver `auditar-prototipo.cjs`.
 - `telas_por_plataforma`: `[{"tela", "plataformas": ["web"|"and"|"ios"], "decisao": "DEC-NNN", "motivo"}]`: a tela só
   existe nessas plataformas; a auditoria não cobra captura nas outras (ex.: página da landing aberta no celular).
 - `adiamentos`: `[{"rf", "telas": [...], "verificacoes": ["visual", "design", ...], "decisao": "DEC-NNN", "gatilho",
@@ -322,11 +340,13 @@ def hash_prototipo(rel: str) -> str:
 
 def motivo_excecao_invalida(c: dict, e: dict) -> str:
     """Exceção de aderência aceita pelo responsável (`excecoes_aderencia` na config.json, com a DEC): vale só com o
-    mesmo protótipo e estado, a nota no máximo 1 ponto abaixo da registrada e nenhuma divergência localizada nova."""
+    mesmo estado, a nota no máximo 1 ponto abaixo da registrada e nenhuma divergência localizada nova. Sem `regra`,
+    vale só para o protótipo aceito (hash). Com `regra` (a classe da diferença: barras do sistema, componente nativo…),
+    sobrevive à reaprovação do protótipo, porque as outras três condições já provam que a diferença é a mesma."""
     if c.get("estado") != e.get("estado"):
         return f'estado mudou ({e.get("estado")} → {c.get("estado")})'
-    if hash_prototipo(c["prototipo"]) != e.get("prototipo_hash"):
-        return "o protótipo mudou desde a exceção"
+    if not e.get("regra") and hash_prototipo(c["prototipo"]) != e.get("prototipo_hash"):
+        return "o protótipo mudou desde a exceção (exceção sem `regra` vale só para o protótipo aceito)"
     if c["aderencia"] < float(e["aderencia"]) - 0.01:
         return f'nota caiu de {float(e["aderencia"]):.1%} para {c["aderencia"]:.1%}'
     aceitas = e.get("regioes", [])
@@ -1198,6 +1218,11 @@ def cmd_gate(a) -> None:
             tocados = sorted(r["id"] for r in d["rfs"] if set(r["componentes"]) & set(afetados))
     bloqueios, avisos = [], []
     bloqueios += d.get("config_erros", [])
+    pac = mudancas_do_pacote(mod, esp.contexto(mod))
+    if pac is None:
+        avisos.append(f"módulo sem pacote carimbado (`pronto {mod} --carimbar`): os inputs não estão congelados")
+    else:
+        bloqueios += [f"pacote — {k} mudou depois do carimbo, sem classe (`pacote {mod} --registrar`)" for k in pac["sem_classe"]]
     head = sha_atual()
 
     # Suítes dos componentes afetados: existem, passam e são do código atual
@@ -1357,10 +1382,8 @@ def _prototipo_da_tela(mod: str, tela: str) -> str:
     return " ".join(txt.split())
 
 
-def cmd_pre_voo(a) -> None:
-    """Checagens de leitura para rodar antes de implementar um módulo. Não altera nada."""
-    mod = rr.resolver_modulo(a.modulo)
-    ctx = esp.contexto(mod)
+def pre_voo(mod: str, ctx: dict) -> tuple[dict, dict]:
+    """Checagens de leitura do pré-voo: devolve os grupos de achados e as regras de cobrança."""
     rot = roteiro(mod).get("capturas", [])
     regras = regras_de_cobranca(mod)
     catalogo = _textos_do_catalogo()
@@ -1423,6 +1446,13 @@ def cmd_pre_voo(a) -> None:
             grupos["outro_modulo"].append(f"{rid}: cita regras ou requisitos de {', '.join(sorted(outros))} "
                                           f"(telas: {', '.join(telas)}); se a tela só fecha com esse módulo, registre um adiamento")
 
+    return grupos, regras
+
+
+def cmd_pre_voo(a) -> None:
+    """Checagens de leitura para rodar antes de implementar um módulo. Não altera nada."""
+    mod = rr.resolver_modulo(a.modulo)
+    grupos, regras = pre_voo(mod, esp.contexto(mod))
     titulos = {
         "roteiro": "Para decidir — telas sem item no roteiro de captura",
         "tela_nao_cita": "Para decidir — RF cita uma tela que não cita o RF",
@@ -1452,6 +1482,410 @@ def cmd_pre_voo(a) -> None:
           "\ncom uma recomendação por item; cada decisão vira DEC-NNN no mesmo turno (AGENTS.md, seção 7, regra 16).")
     if a.estrito and decidir:
         sys.exit(1)
+
+
+# ------------------------------------------------------------------ pronto: o pacote de implementação fechado (DEC-053)
+
+DIVERGENCIAS_MD = "08-governanca/backlog/divergencias.md"
+DADOS_EXEMPLO_DIR = "01-requisitos-funcionais/_artefatos/dados-de-exemplo"
+CONTRATOS_DIR = "codigo/contratos"
+COMPARACOES_NATIVO = ("mascara", "so_evidencia", "igual")
+
+
+def _hash_arquivo(rel: str) -> str:
+    try:
+        with open(os.path.join(R, rel), "rb") as f:
+            return hashlib.sha256(f.read()).hexdigest()[:16]
+    except OSError:
+        return ""
+
+
+def _telas_do_modulo(ctx: dict) -> dict[str, dict]:
+    """Telas do módulo (pelo inventário da revisão): nome → {prototipo, estados declarados no README}."""
+    telas = {}
+    for it in ctx["inv"]["itens"].values():
+        if it.get("tipo") != "TELA":
+            continue
+        linha = next((l for l in rr.ler(f"{it['pasta']}/README.md").splitlines() if re.match(r"^\|\s*Estados", l)), "")
+        estados = re.findall(r"`([^`]+)`", (linha.split("|") + ["", "", ""])[2])
+        telas[it["nome"]] = {"prototipo": it.get("prototipo", ""), "estados": estados, "etapa": it.get("etapa", "")}
+    return telas
+
+
+def _estados_do_item(i: dict) -> set[tuple[str, str]]:
+    """(tela, estado) que um item do roteiro compara, em qualquer plataforma ou tamanho."""
+    pares = {(i.get("tela", ""), i.get("estado") or "")}
+    if i.get("estado_movel"):
+        pares.add((i.get("tela", ""), i["estado_movel"]))
+    for v in list((i.get("design_por_tamanho") or {}).values()) + list((i.get("design_por_plataforma") or {}).values()):
+        pares.add((v.get("tela") or i.get("tela", ""), v.get("estado") or i.get("estado") or ""))
+    return pares
+
+
+def matriz(mod: str, ctx: dict) -> dict:
+    """Cenário → estado → item do roteiro. Um cenário de RF com tela está coberto quando um item do roteiro o cita em
+    `criterios` (`C03`, ou `RF-…:C03` se o item prova mais de um RF), ou quando a config o declara sem estado visual."""
+    cfg, rot = config(mod), roteiro(mod).get("capturas", [])
+    telas = _telas_do_modulo(ctx)
+    sem_estado = {(e.get("rf"), c) for e in cfg.get("cenarios_sem_estado", []) if e.get("motivo") for c in e.get("criterios", [])}
+    sem_captura = {(e.get("tela"), s) for e in cfg.get("estados_sem_captura", []) if e.get("motivo") for s in e.get("estados", [])}
+    falta_cenario, falta_estado, estado_inexistente = [], [], []
+    total = cobertos = 0
+    for r in ctx["rfs"]:
+        if not r["telas"] or not any(c in PLATAFORMAS_UI for c in r["comps"]):
+            continue
+        rid = r["id"]
+        itens = [i for i in rot if rid in i.get("rfs", [])]
+        citados = set()
+        for i in itens:
+            for c in i.get("criterios", []):
+                if ":" in c:
+                    citados |= {c.split(":", 1)[1]} if c.startswith(rid + ":") else set()
+                elif len(i.get("rfs", [])) == 1:
+                    citados.add(c)
+        for n, titulo in enumerate(val.cenarios(r["rf"].get("historia", "")), 1):
+            cid = f"C{n:02d}"
+            total += 1
+            if cid in citados or (rid, cid) in sem_estado:
+                cobertos += 1
+            else:
+                falta_cenario.append(f"{rid} {cid} \"{titulo}\"")
+    usados = set()
+    for i in rot:
+        usados |= _estados_do_item(i)
+    for nome, t in sorted(telas.items()):
+        for e in t["estados"]:
+            if (nome, e) not in usados and (nome, e) not in sem_captura:
+                falta_estado.append(f"{nome} `{e}`")
+    for tela, estado in sorted(usados):
+        if tela in telas and estado and estado not in telas[tela]["estados"]:
+            estado_inexistente.append(f"{tela} `{estado}` (o README da tela não declara esse estado)")
+    return {"cenarios": total, "cobertos": cobertos, "falta_cenario": falta_cenario, "falta_estado": falta_estado,
+            "estado_inexistente": estado_inexistente, "telas": telas}
+
+
+def _valida_schema(v, sch: dict, onde: str, erros: list[str]) -> None:
+    """Validador mínimo de JSON Schema: as palavras que os contratos usam (type, properties, required,
+    additionalProperties, items, enum, const, oneOf, anyOf, pattern, minLength, maxLength, minimum, maximum, format date)."""
+    if len(erros) > 40:
+        return
+    for chave in ("oneOf", "anyOf"):
+        if chave in sch:
+            ok = 0
+            for alt in sch[chave]:
+                e2: list[str] = []
+                _valida_schema(v, alt, onde, e2)
+                ok += not e2
+            if ok == 0 or (chave == "oneOf" and ok > 1):
+                erros.append(f"{onde}: não bate com {'exatamente uma' if chave == 'oneOf' else 'nenhuma'} das alternativas ({chave})")
+            return
+    tipos = sch.get("type")
+    if tipos:
+        tipos = [tipos] if isinstance(tipos, str) else tipos
+        nome = ("null" if v is None else "boolean" if isinstance(v, bool) else "integer" if isinstance(v, int) else "number" if isinstance(v, float)
+                else "string" if isinstance(v, str) else "array" if isinstance(v, list) else "object")
+        if nome not in tipos and not (nome == "integer" and "number" in tipos):
+            erros.append(f"{onde}: é {nome}, o contrato pede {' ou '.join(tipos)}")
+            return
+    if "const" in sch and v != sch["const"]:
+        erros.append(f"{onde}: deveria ser {sch['const']!r}")
+    if "enum" in sch and v not in sch["enum"]:
+        erros.append(f"{onde}: {v!r} não está entre os valores do contrato ({', '.join(map(str, sch['enum'][:8]))}…)")
+    if isinstance(v, str):
+        if "pattern" in sch and not re.search(sch["pattern"], v):
+            erros.append(f"{onde}: {v!r} não segue o padrão {sch['pattern']}")
+        if len(v) < sch.get("minLength", 0) or len(v) > sch.get("maxLength", 10**9):
+            erros.append(f"{onde}: tamanho {len(v)} fora do limite do contrato")
+        if sch.get("format") == "date" and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
+            erros.append(f"{onde}: {v!r} não é data AAAA-MM-DD")
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        if v < sch.get("minimum", float("-inf")) or v > sch.get("maximum", float("inf")):
+            erros.append(f"{onde}: {v} fora do intervalo do contrato")
+    if isinstance(v, dict):
+        props = sch.get("properties", {})
+        for k in sch.get("required", []):
+            if k not in v:
+                erros.append(f"{onde}: falta o campo obrigatório `{k}`")
+        for k, x in v.items():
+            if k in props:
+                _valida_schema(x, props[k], f"{onde}.{k}", erros)
+            elif sch.get("additionalProperties") is False:
+                erros.append(f"{onde}: o campo `{k}` não existe no contrato (a tela mostra algo que o serviço não devolve?)")
+            elif isinstance(sch.get("additionalProperties"), dict):
+                _valida_schema(x, sch["additionalProperties"], f"{onde}.{k}", erros)
+    if isinstance(v, list) and isinstance(sch.get("items"), dict):
+        for n, x in enumerate(v):
+            _valida_schema(x, sch["items"], f"{onde}[{n}]", erros)
+
+
+def dados_do_modulo(mod: str, ctx: dict) -> dict:
+    """Dados de exemplo do módulo (`dados-de-exemplo/<modulo>.json`), no formato das respostas do contrato:
+    `{"data_de_referencia", "respostas": {"<Query>": [{"caso", "params"?, "result"}]}}`. Cada `result` é validado contra
+    `codigo/contratos/<contrato>/queries/<Query>.v1.json`. Toda consulta citada por um RF com tela precisa de exemplo."""
+    cfg = config(mod)
+    rel = cfg.get("dados_de_exemplo") or f"{DADOS_EXEMPLO_DIR}/{mod}.json"
+    dados = ler_json(rel, None)
+    erros, avisos = [], []
+    precisa = sorted({c.replace("QRY-", "") for r in ctx["rfs"] if r["telas"] for c in r["contratos"] if c.startswith("QRY-")})
+    if dados is None:
+        return {"arquivo": rel, "existe": False, "erros": [f"não existe {rel}"], "avisos": [], "consultas": precisa, "com_exemplo": []}
+    contrato = cfg.get("contrato") or dados.get("contrato") or ""
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(dados.get("data_de_referencia", ""))):
+        erros.append(f"{rel}: falta `data_de_referencia` (o \"hoje\" dos protótipos, AAAA-MM-DD)")
+    respostas = dados.get("respostas") or {}
+    for nome, casos in respostas.items():
+        arq = f"{CONTRATOS_DIR}/{contrato}/queries/{nome}.v1.json"
+        sch = ler_json(arq, None)
+        if sch is None:
+            erros.append(f"{nome}: não existe {arq}")
+            continue
+        for c in casos if isinstance(casos, list) else [casos]:
+            onde = f"{nome}[{c.get('caso', '?')}]"
+            if "result" not in c:
+                erros.append(f"{onde}: falta `result`")
+                continue
+            _valida_schema(c["result"], sch.get("properties", {}).get("result", {}), f"{onde}.result", erros)
+    for q in precisa:
+        if q not in respostas:
+            erros.append(f"consulta {q} (citada por RF com tela) sem resposta de exemplo")
+    # Uso pelos protótipos: os textos da fixture aparecem em algum protótipo do módulo?
+    protos = " ".join(_prototipo_da_tela(mod, t) for t in _telas_do_modulo(ctx))
+    textos: set[str] = set()
+
+    def anda(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                anda(v)
+        elif isinstance(o, list):
+            for v in o:
+                anda(v)
+        elif isinstance(o, str) and 3 < len(o) < 80 and " " in o and not re.fullmatch(r"[\d\-T:.Z ]+", o):
+            textos.add(o)
+    anda(respostas)
+    fora = sorted(t for t in textos if t not in protos)
+    if textos and len(fora) > len(textos) // 2:
+        avisos.append(f"{len(fora)} de {len(textos)} textos dos dados de exemplo não aparecem em nenhum protótipo do módulo: "
+                      "os protótipos ainda não leem a fixture (ex.: " + "; ".join(fora[:3]) + ")")
+    return {"arquivo": rel, "existe": True, "erros": erros, "avisos": avisos, "consultas": precisa, "com_exemplo": sorted(respostas)}
+
+
+def divergencias_abertas(mod: str) -> list[str]:
+    """Linhas `aberta` ou `decidida` (ainda sem correção) da seção do módulo no registro de divergências."""
+    txt = rr.ler(DIVERGENCIAS_MD)
+    num = mod.split("-", 1)[0]
+    abertas, na_secao = [], False
+    for l in txt.splitlines():
+        if l.startswith("## "):
+            na_secao = bool(re.match(rf"## Módulo {num}\b", l))
+            continue
+        if na_secao and l.startswith("| DIV-"):
+            cols = [c.strip() for c in l.strip().strip("|").split("|")]
+            estado = next((c for c in cols if c in ("aberta", "decidida", "corrigida", "fechada", "aceita")), "")
+            if estado in ("aberta", "decidida"):
+                abertas.append(f"{cols[0]} ({estado}): {cols[2][:90]}")
+    return abertas
+
+
+def carimbo(mod: str, ctx: dict) -> dict:
+    """Os inputs do código, com o hash de cada um: protótipos, textos do módulo no catálogo, dados de exemplo e roteiro."""
+    cfg = config(mod)
+    destinos = set(cfg.get("catalogo_destinos", []))
+    cat = ler_json(CATALOGO_JSON, {}).get("textos") or {}
+    itens = {f"TELA:{n}": _hash_arquivo(t["prototipo"]) for n, t in sorted(_telas_do_modulo(ctx).items())}
+    for chave, v in sorted(cat.items()):
+        if isinstance(v, dict) and destinos & {d.split(":", 1)[-1] for d in v.get("destinos", [])}:
+            itens[f"TEXTO:{chave}"] = hashlib.sha256(json.dumps(v, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+    itens["DADOS"] = _hash_arquivo(cfg.get("dados_de_exemplo") or f"{DADOS_EXEMPLO_DIR}/{mod}.json")
+    itens["ROTEIRO"] = _hash_arquivo(f"{pasta_mod(mod)}/roteiro-de-captura.json")
+    return itens
+
+
+def mudancas_do_pacote(mod: str, ctx: dict) -> dict | None:
+    """Diferença entre os inputs de agora e o `pacote.json` carimbado. None quando o módulo não tem pacote."""
+    pac = ler_json(f"{pasta_mod(mod)}/pacote.json", None)
+    if pac is None:
+        return None
+    agora_, antes = carimbo(mod, ctx), pac.get("itens", {})
+    mudou = sorted(k for k in set(agora_) | set(antes) if agora_.get(k) != antes.get(k))
+    return {"pacote": pac, "atual": agora_, "sem_classe": mudou}
+
+
+def avaliar_prontidao(mod: str, ctx: dict) -> dict:
+    cfg = config(mod)
+    secoes: list[dict] = []
+
+    def secao(chave: str, titulo: str, bloqueios: list[str], avisos: list[str] | None = None, resumo: str = "") -> None:
+        secoes.append({"chave": chave, "titulo": titulo, "bloqueios": bloqueios, "avisos": avisos or [], "resumo": resumo})
+
+    # 1. Requisitos prontos na revisão
+    nao = [r["id"] for r in ctx["rfs"] if not r["aud"].get("pronto")]
+    aud = ctx["aud"]
+    secao("requisitos", "Requisitos aprovados e sem mudança depois",
+          [f"{len(nao)} RF(s) não prontos: {', '.join(nao[:8])}{'…' if len(nao) > 8 else ''}"] if nao else [],
+          [f"tela a atualizar: {x['id']} × {x['rf']}" for x in aud.get("telas_a_atualizar", [])][:10],
+          f"{len(ctx['rfs']) - len(nao)} de {len(ctx['rfs'])} RFs prontos")
+    if aud.get("telas_a_atualizar"):
+        ta = aud["telas_a_atualizar"]
+        secoes[-1]["bloqueios"].append(f"{len(ta)} tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: "
+                                       + "; ".join(f"{x['id']} × {x['rf']}" for x in ta[:3]))
+        secoes[-1]["avisos"] = []
+    inval = [x["id"] for x in aud.get("alterados_desde_decisao", []) if x.get("invalida_aprovacao")]
+    if inval:
+        secoes[-1]["bloqueios"].append(f"{len(inval)} item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): "
+                                       + ", ".join(inval[:8]) + ("…" if len(inval) > 8 else ""))
+
+    # 2. Auditoria do protótipo
+    ap = ler_json(f"{pasta_mod(mod)}/auditoria-prototipo.json", None)
+    telas = _telas_do_modulo(ctx)
+    b, textos_fora = [], 0
+    if ap is None:
+        b.append(f"auditoria do protótipo não rodada: `node {PASTA}/_ferramentas/auditar-prototipo.cjs {mod}`")
+    else:
+        velhas = sorted(n for n, t in telas.items() if (ap["telas"].get(n) or {}).get("hash") != _hash_arquivo(t["prototipo"]))
+        if velhas:
+            b.append(f"a auditoria do protótipo é anterior ao protótipo atual de: {', '.join(velhas)} (rode de novo)")
+        if set(ap.get("tamanhos", [])) != set(TAMANHOS):
+            b.append("a auditoria do protótipo não cobriu os quatro tamanhos")
+        for nome, t in sorted(ap["telas"].items()):
+            for a_ in t["achados"]:
+                b.append(f"{nome} [{a_['checagem']}] {a_['detalhe']} ({a_['ocorrencias']}×, ex.: {', '.join(a_['onde'][:2])})")
+            textos_fora += len(t.get("textos_fora", []))
+            for a_ in t.get("aceitos", []):
+                if a_.get("decisao") not in decisoes_registradas():
+                    b.append(f"{nome}: achado aceito sem decisão registrada ({a_.get('decisao') or 'sem DEC'})")
+    secao("prototipo", "Protótipos: auditoria do gabarito (controles nativos, tamanho zero, vazamento, classes, estados)", b,
+          resumo="" if ap is None else f"{ap['resumo']['renderizacoes']} renderizações em {ap['resumo']['telas']} telas")
+
+    # 3. Textos
+    grupos, regras = pre_voo(mod, ctx)
+    b = []
+    if textos_fora:
+        b.append(f"{textos_fora} texto(s) visíveis nos protótipos fora do catálogo de textos (lista em auditoria-prototipo.json, `textos_fora`)")
+    fora_cat = list(dict.fromkeys(grupos["texto_catalogo"]))
+    if fora_cat:
+        b.append(f"{len(fora_cat)} texto(s) de cenário fora do catálogo, ex.: {fora_cat[0]}")
+    if not cfg.get("catalogo_destinos"):
+        b.append("config.json sem `catalogo_destinos` (os módulos de código cujos textos são deste módulo)")
+    secao("textos", "Catálogo de textos completo", b, list(dict.fromkeys(grupos["texto_prototipo"]))[:6])
+
+    # 4. Matriz cenário → estado → roteiro
+    m = matriz(mod, ctx)
+    b = []
+    if m["falta_cenario"]:
+        b.append(f"{len(m['falta_cenario'])} de {m['cenarios']} cenários sem estado declarado no roteiro (`criterios`) nem em `cenarios_sem_estado`, "
+                 f"ex.: {'; '.join(m['falta_cenario'][:3])}")
+    if m["falta_estado"]:
+        b.append(f"{len(m['falta_estado'])} estado(s) de protótipo sem item no roteiro nem em `estados_sem_captura`, ex.: {', '.join(m['falta_estado'][:6])}")
+    b += [f"roteiro aponta para estado que não existe: {x}" for x in m["estado_inexistente"]]
+    b += list(dict.fromkeys(grupos["roteiro"]))[:8] + list(dict.fromkeys(grupos["tela_nao_cita"])) + regras["erros"]
+    if len(set(grupos["roteiro"])) > 8:
+        b.append(f"… e mais {len(set(grupos['roteiro'])) - 8} tela(s) × plataforma sem item no roteiro")
+    secao("matriz", "Matriz cenário → estado → item do roteiro", b, list(dict.fromkeys(grupos["outro_modulo"]))[:6],
+          f"{m['cobertos']} de {m['cenarios']} cenários ligados a um estado")
+
+    # 5. Dados de exemplo no formato do contrato
+    d = dados_do_modulo(mod, ctx)
+    secao("dados", "Dados de exemplo do módulo, válidos contra o contrato", d["erros"][:14], d["avisos"],
+          f"{len(d['com_exemplo'])} de {len(d['consultas'])} consultas com resposta de exemplo")
+
+    # 6. Specs
+    b = []
+    pasta_specs = os.path.join(R, "11-especificacoes", mod)
+    if not os.path.isdir(pasta_specs):
+        b.append(f"specs não geradas: `python3 -I {ESPECIFICACAO_PY} gerar {mod}`")
+    else:
+        v = subprocess.run([sys.executable, "-I", os.path.join(R, ESPECIFICACAO_PY), "verificar", mod], capture_output=True, text=True, cwd=R)
+        if v.returncode:
+            b.append("`especificacao.py verificar` acusa erro: " + " ".join((v.stdout + v.stderr).split())[-300:])
+    secao("specs", "Specs geradas e verificadas", b)
+
+    # 7. Configuração da auditoria
+    b = []
+    if not os.path.exists(os.path.join(R, pasta_mod(mod), "config.json")):
+        b.append(f"não existe {pasta_mod(mod)}/config.json")
+    else:
+        if not cfg["suites"]:
+            b.append("config.json sem `suites`")
+        if "nativos" not in cfg:
+            b.append("config.json sem `nativos`: decida antes do código o que cada plataforma desenha com o controle do sistema (lista vazia vale)")
+        for n in cfg.get("nativos", []):
+            if not (n.get("componente") and n.get("plataformas") and n.get("motivo")) or n.get("comparacao") not in COMPARACOES_NATIVO:
+                b.append(f"`nativos` ({n.get('componente', '?')}): precisa de componente, plataformas, motivo e comparacao em {COMPARACOES_NATIVO}")
+        if not cfg.get("contrato"):
+            b.append("config.json sem `contrato` (pasta de codigo/contratos)")
+    if not roteiro(mod).get("capturas"):
+        b.append(f"não existe roteiro de captura em {pasta_mod(mod)}")
+    secao("config", "Configuração da auditoria fechada (suítes, roteiro, o que é nativo)", b)
+
+    # 8. Divergências
+    secao("divergencias", "Nenhuma divergência aberta", [f"divergência {x}" for x in divergencias_abertas(mod)])
+
+    total = sum(len(s["bloqueios"]) for s in secoes)
+    return {"modulo": mod, "sha": sha_atual(), "data": agora(), "pronto": total == 0, "bloqueios": total, "secoes": secoes}
+
+
+def cmd_pronto(a) -> None:
+    """Critério para começar o código de um módulo. Sai com 1 se algo falta."""
+    mod = rr.resolver_modulo(a.modulo)
+    ctx = esp.contexto(mod)
+    res = avaliar_prontidao(mod, ctx)
+    gravar_json(f"{pasta_mod(mod)}/prontidao.json", res)
+    print(f"Pronto para o código? — {mod} @ {res['sha']}")
+    for s in res["secoes"]:
+        print(f"  {'✗' if s['bloqueios'] else 'ok'}  {s['titulo']}" + (f" — {s['resumo']}" if s["resumo"] else ""))
+        for b in s["bloqueios"]:
+            print(f"       ✗ {b[:300]}")
+        for w in s["avisos"]:
+            print(f"       ! {w[:300]}")
+    if res["pronto"]:
+        print("\nResultado: PRONTO. O código pode começar (o web abre caminho: AGENTS.md, seção 7, regra 22).")
+        if a.carimbar:
+            gravar_json(f"{pasta_mod(mod)}/pacote.json", {"modulo": mod, "carimbado_em": agora(), "sha": res["sha"],
+                                                         "itens": carimbo(mod, ctx), "mudancas": []})
+            print(f"Pacote carimbado em {pasta_mod(mod)}/pacote.json. A partir daqui, mudança nos inputs pede classe (`pacote {mod}`).")
+        else:
+            print(f"Carimbe o pacote antes do primeiro commit de código: `pronto {mod} --carimbar`.")
+        return
+    print(f"\nResultado: NÃO PRONTO ({res['bloqueios']} bloqueio(s)). O código do módulo não começa (AGENTS.md, seção 7, regra 20).")
+    print(f"Detalhe em {pasta_mod(mod)}/prontidao.json.")
+    sys.exit(1)
+
+
+def cmd_pacote(a) -> None:
+    """Compara os inputs com o pacote carimbado. Mudança sem classe bloqueia o gate."""
+    mod = rr.resolver_modulo(a.modulo)
+    ctx = esp.contexto(mod)
+    m = mudancas_do_pacote(mod, ctx)
+    if m is None:
+        sys.exit(f"{mod} não tem pacote carimbado: rode `pronto {mod} --carimbar`.")
+    pac = m["pacote"]
+    if a.registrar:
+        if a.classe not in ("mecanica", "decisao") or not re.fullmatch(r"(DIV|DEC)-[A-Z0-9]+", a.ref or ""):
+            sys.exit("--registrar pede --classe mecanica|decisao e --ref DIV-NNN (mecânica) ou DEC-NNN (decisão).")
+        if a.classe == "decisao" and a.ref not in decisoes_registradas():
+            sys.exit(f"{a.ref} não está em {DECISOES_MD}: mudança de classe `decisao` só entra depois da decisão do responsável.")
+        alvo = [k for k in m["sem_classe"] if k == a.registrar or (a.registrar.endswith("*") and k.startswith(a.registrar[:-1]))]
+        if not alvo:
+            sys.exit(f"{a.registrar} não mudou desde o carimbo. Mudaram: {', '.join(m['sem_classe']) or 'nada'}")
+        for k in alvo:
+            pac.setdefault("mudancas", []).append({"item": k, "classe": a.classe, "ref": a.ref, "em": agora(), "sha": sha_atual(),
+                                                   "de": pac["itens"].get(k, ""), "para": m["atual"].get(k, "")})
+            if k in m["atual"]:
+                pac["itens"][k] = m["atual"][k]
+            else:
+                pac["itens"].pop(k, None)
+        gravar_json(f"{pasta_mod(mod)}/pacote.json", pac)
+        print(f"Registrado: {len(alvo)} item(ns) como `{a.classe}` ({a.ref}).")
+        m = mudancas_do_pacote(mod, ctx)
+    print(f"Pacote de {mod}, carimbado em {pac.get('carimbado_em')} @ {pac.get('sha')}: {len(pac['itens'])} inputs, "
+          f"{len(pac.get('mudancas', []))} mudança(s) classificada(s) desde então.")
+    for k in m["sem_classe"]:
+        print(f"  ✗ mudou sem classe: {k}")
+    if m["sem_classe"]:
+        print("\nClassifique cada uma: `pacote <modulo> --registrar <item> --classe mecanica --ref DIV-NNN` "
+              "(obedece a algo já aprovado) ou `--classe decisao --ref DEC-NNN` (escolha do responsável).")
+        sys.exit(1)
+    print("  ok  nenhum input mudou sem classe")
 
 
 # ------------------------------------------------------------------ ligar cenário e teste; status das specs
@@ -1659,6 +2093,16 @@ def main() -> None:
     lg.add_argument("--aplicar", action="store_true", help="escreve as linhas (e a execução, se preciso) nos registros")
     lg.add_argument("--evidencia", help='registro e evidência da execução nova, ex.: "PR titsch-guilherme/my-family-pal#26"')
     lg.set_defaults(f=cmd_ligar)
+    pr = sub.add_parser("pronto", help="critério para começar o código: o pacote de implementação está fechado? (sai com 1 se não)")
+    pr.add_argument("modulo")
+    pr.add_argument("--carimbar", action="store_true", help="se passar, grava pacote.json com o hash de cada input")
+    pr.set_defaults(f=cmd_pronto)
+    pc = sub.add_parser("pacote", help="compara os inputs com o pacote carimbado; mudança precisa de classe")
+    pc.add_argument("modulo")
+    pc.add_argument("--registrar", help="item que mudou (ex.: TELA:Diario, TEXTO:foods.title, TEXTO:*, DADOS, ROTEIRO)")
+    pc.add_argument("--classe", help="mecanica (obedece a algo já aprovado) ou decisao (escolha do responsável)")
+    pc.add_argument("--ref", help="DIV-NNN da divergência (mecânica) ou DEC-NNN da decisão")
+    pc.set_defaults(f=cmd_pacote)
     sp = sub.add_parser("specs", help="propõe `implementada` para as specs com todos os critérios do componente provados")
     sp.add_argument("modulo")
     sp.add_argument("--aplicar", action="store_true", help="marca as specs com `especificacao.py status`")
