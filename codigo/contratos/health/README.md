@@ -3,7 +3,7 @@ id: CODIGO-CONTRATOS-HEALTH
 status: proposto
 deriva_de: [03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-saude-exercicios.md, ADR-0018]
 afeta: [servico-saude, api-agente, app-android, app-ios, web-app]
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # contratos/health
@@ -13,7 +13,8 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 - **Commands** (`commands/<Nome>.v1.json`): schema do corpo do `POST`, com `additionalProperties: false`. `x-contract` traz rota, autorização, eventos e requisitos; `x-assistant` traz `exposed`, `tool`, `confirmation` e `description`. Quando o command devolve dados (ex.: o resumo do treino), o schema do `result` de `CommandAccepted` fica em `x-result`, com `additionalProperties: false`: o serviço devolve exatamente esses campos, e command sem `x-result` não devolve `result` (os testes do `command-side` validam cada resposta contra o schema). Command que cria um agregado declara `x-contract.aggregateId` (o id criado, ex.: `goalId` em `CreateGoal`): o `aggregateId` de `CommandAccepted` vem sempre, inclusive na repetição idempotente, e o cliente abre o item novo com ele (DEC-050).
 - **Queries** (`queries/<Nome>.v1.json`): `params` (query string) e `result` (corpo da resposta).
 - **Eventos** (`events/<Nome>.v1.json`): schema do campo `data` do envelope CloudEvents 1.0 (`type` = `mfp.health.<Nome>.v1`), sem valores de medidas, cargas nem notas.
-- Validação: os 58 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`.
+- **Transporte:** toda chamada a `/api/health` (commands e queries) leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho (ex.: `America/Sao_Paulo`). O serviço calcula nesse fuso o "hoje" (AAAA-MM-DD) das checagens de data futura, do registro inicial do objetivo e do prazo, o dia da semana e a hora local do `PlanDay.time` (próximo treino). Sem o cabeçalho, vale `America/Sao_Paulo`; fuso inválido responde 400 com `code` `invalid-time-zone` (DEC-081).
+- Validação: os 61 schemas compilam no Ajv 2020 (`ajv/dist/2020` + `ajv-formats`), o mesmo validador do `@mfp/service-kit`.
 
 | Contrato | O que faz | Ferramenta do assistente | Requisitos |
 |---|---|---|---|
@@ -67,7 +68,10 @@ JSON Schema (draft 2020-12) dos commands, queries e eventos do `servico-saude` (
 | [`QRY-GetProgressHistory`](queries/GetProgressHistory.v1.json) | Registros de uma medida ou de um objetivo, por data, para o histórico e o gráfico (padrão: últimos 2 meses). | get_progress_history | RF-SAU-PROGRESSO-002 |
 | [`CMD-UpdateProgressEntry`](commands/UpdateProgressEntry.v1.json) | Corrige valor, data ou nota de um registro; guarda quem editou. | update_progress_entry | RF-SAU-PROGRESSO-003 |
 | [`CMD-DeleteProgressEntry`](commands/DeleteProgressEntry.v1.json) | Exclui um registro (não o inicial de um objetivo). | delete_progress_entry | RF-SAU-PROGRESSO-004 |
-| [`CMD-RecordBodyAssessment`](commands/RecordBodyAssessment.v1.json) | Registra uma avaliação corporal (livre ou por protocolo do ART-MEDIDAS): cada medida vira um registro; em 3 ou 7 dobras de adulto, registra também a gordura estimada. | record_body_assessment | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 |
+| [`CMD-RecordBodyAssessment`](commands/RecordBodyAssessment.v1.json) | Registra uma avaliação corporal (livre ou por protocolo do ART-MEDIDAS): cada medida vira um registro; em 3 ou 7 dobras de adulto, registra também a gordura estimada, com sexo e data de nascimento de `estimateInputs` (gravados no perfil de saúde) ou do perfil; se faltarem, salva sem estimativa e responde `missingProfile`. | record_body_assessment | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 |
+| [`QRY-GetHealthProfile`](queries/GetHealthProfile.v1.json) | Perfil de saúde do membro adulto (sexo, data de nascimento, altura, nível de atividade, gasto em repouso; null no que não foi informado). Dependente: 422 `dependent-no-health-profile`. | não exposto | RF-SAU-PROGRESSO-008 |
+| [`CMD-UpdateHealthProfile`](commands/UpdateHealthProfile.v1.json) | Altera o perfil de saúde do membro adulto: campo ausente não muda, `null` apaga; data de nascimento até hoje no fuso do cliente. | não exposto | RF-SAU-PROGRESSO-008 |
+| [`EVT-HealthProfileUpdated`](events/HealthProfileUpdated.v1.json) | Perfil de saúde alterado (também pela avaliação de dobras); sem valores. | não exposto | RF-SAU-PROGRESSO-008 |
 | [`QRY-ListBodyAssessments`](queries/ListBodyAssessments.v1.json) | Avaliações corporais do membro, da mais recente para a mais antiga: data, protocolo, quantas medidas e a gordura estimada, quando houver (tela Medidas; DEC-050). | não exposto | RF-SAU-PROGRESSO-007, RF-SAU-PROGRESSO-008 |
 | [`CMD-DeleteBodyAssessment`](commands/DeleteBodyAssessment.v1.json) | Exclui a avaliação e os registros dela. | não exposto | RF-SAU-PROGRESSO-007 |
 | [`EVT-ProgressRecorded`](events/ProgressRecorded.v1.json) | Registro de progresso criado (manual, de avaliação, estimado ou inicial de objetivo). | não exposto | RF-SAU-PROGRESSO-001, RF-SAU-PROGRESSO-005, RF-SAU-PROGRESSO-007, RF-SAU-OBJETIVO-002 |
