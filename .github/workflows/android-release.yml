@@ -5,7 +5,8 @@
 # - prod: manual run only, behind the `prod` environment approval. Builds the `prodRelease` Android App Bundle signed
 #   with the prod upload key and keeps it as an artifact for the Play Console upload (Play App Signing).
 # Keystores and passwords live only in the GitHub Environment secrets ANDROID_KEYSTORE_BASE64 and
-# ANDROID_KEYSTORE_PASSWORD (variable ANDROID_KEY_ALIAS). Runbook: 07-devops/ci-cd/distribuicao-dos-apps.md.
+# ANDROID_KEYSTORE_PASSWORD (variable ANDROID_KEY_ALIAS). The prod google-services.json is not versioned: it comes
+# from the prod secret GOOGLE_SERVICES_JSON_BASE64. Runbook: 07-devops/ci-cd/distribuicao-dos-apps.md.
 name: android-release
 
 on:
@@ -102,6 +103,10 @@ jobs:
         env:
           KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: echo "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+      - name: Firebase config of prod
+        env:
+          GOOGLE_SERVICES: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: echo "$GOOGLE_SERVICES" | base64 --decode > app/src/prod/google-services.json
       - name: Build prodRelease bundle
         env:
           MFP_PROD_SIGNING_STORE_FILE: ${{ runner.temp }}/upload.jks

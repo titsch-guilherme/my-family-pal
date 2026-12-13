@@ -14,3 +14,8 @@ __pycache__/
 # Saídas locais de relatórios (consolidado de revisão e pacotes standalone)
 10-revisoes-de-requisitos/*/consolidado/
 relatorios-standalone/
+
+# Firebase config of prod (ADR-0057): not versioned; CI writes it from the prod environment secret and
+# scripts/firebase-config.sh fetches it locally.
+codigo/apps/app-android/app/src/prod/google-services.json
+codigo/apps/app-ios/Firebase/Prod/GoogleService-Info.plist

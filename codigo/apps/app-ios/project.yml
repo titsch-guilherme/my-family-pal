@@ -143,8 +143,8 @@ targets:
     dependencies:
       - { package: Firebase, product: FirebaseCrashlytics }
     postBuildScripts:
-      # Um GoogleService-Info.plist por ambiente (Firebase/Dev e Firebase/Prod, projetos my-family-pal-dev e
-      # my-family-pal): copia o da configuração para o pacote do app.
+      # Um GoogleService-Info.plist por ambiente (Firebase/Dev versionado; Firebase/Prod fora do git, gerado por
+      # codigo/apps/scripts/firebase-config.sh prod): copia o da configuração para o pacote do app.
       - name: GoogleService-Info do ambiente
         basedOnDependencyAnalysis: false
         inputFiles:
@@ -152,6 +152,10 @@ targets:
         outputFiles:
           - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist
         script: |
+          if [ ! -f "${SCRIPT_INPUT_FILE_0}" ]; then
+            echo "error: ${SCRIPT_INPUT_FILE_0} não existe. O de Prod não é versionado: rode codigo/apps/scripts/firebase-config.sh prod (ADR-0057)."
+            exit 1
+          fi
           cp "${SCRIPT_INPUT_FILE_0}" "${SCRIPT_OUTPUT_FILE_0}"
       # Símbolos (dSYM) para o Crashlytics. Só no Prod (Release, com dSYM); no Dev só sobe quando houver dSYM.
       - name: Crashlytics dSYM

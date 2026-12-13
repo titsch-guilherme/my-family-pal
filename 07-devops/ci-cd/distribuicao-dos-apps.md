@@ -18,7 +18,7 @@ Runbook do [ADR-0057](../../03-arquitetura/01-sistema/02-decisoes-adr/0057-distr
 | iOS | `1:969619362715:ios:5ba4fefa0391d83d75473e` (`com.myfamilypal.app.dev`) | `1:540724368760:ios:7b40e5cdab421fb0bbe48d` (`com.myfamilypal.app`) |
 | Configuração no código | `codigo/apps/app-android/app/src/dev/google-services.json`, `codigo/apps/app-ios/Firebase/Dev/GoogleService-Info.plist` | `.../src/prod/google-services.json`, `.../Firebase/Prod/GoogleService-Info.plist` |
 
-A variante `mock` não tem app no Firebase. Para regerar um arquivo: `firebase apps:sdkconfig ANDROID|IOS <app-id> --project <projeto> -o <caminho>`.
+Os arquivos de **dev** são versionados. Os de **prod** não (repositório público; regra do template de PR): localmente, `codigo/apps/scripts/firebase-config.sh prod` baixa os dois (precisa de `firebase login`); na CI, o job `prod` escreve o `google-services.json` a partir do segredo `GOOGLE_SERVICES_JSON_BASE64` do Environment `prod`. As chaves de API desses arquivos já vêm restritas às APIs do Firebase. A variante `mock` não tem app no Firebase.
 
 ## 2. Chaves de assinatura (Android)
 
@@ -27,7 +27,7 @@ A variante `mock` não tem app no Firebase. Para regerar um arquivo: `firebase a
 | Alias | `mfp-dev-upload` | `mfp-prod-upload` |
 | SHA-1 | `27:E9:73:AE:17:86:A7:69:30:7B:0C:AB:34:4B:B0:77:AA:07:E4:60` | `AB:EC:33:65:14:AA:A1:D1:C9:DE:E8:79:C2:36:F2:E4:2C:68:65:90` |
 | SHA-256 | `E2:1F:62:F7:E2:AE:8A:F3:FE:12:EA:B2:3A:93:15:0A:A3:2C:F4:CA:E9:6A:31:A6:AF:C8:58:E5:29:85:BF:86` | `37:50:F8:C2:E5:F6:E9:D0:6B:D4:13:83:28:CE:BC:B5:E5:90:05:90:9D:51:AE:D2:94:FC:8D:A0:26:A7:C3:6D` |
-| GitHub Environment | `dev`: segredos `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`; variável `ANDROID_KEY_ALIAS` | `prod`: os mesmos nomes (com aprovação obrigatória) |
+| GitHub Environment | `dev`: segredos `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`; variável `ANDROID_KEY_ALIAS` | `prod`: os mesmos nomes e `GOOGLE_SERVICES_JSON_BASE64` (com aprovação obrigatória) |
 | Onde as impressões estão registradas | App Android do Firebase de dev | App Android do Firebase de prod; cliente OAuth Android `540724368760-eubq…` do projeto `my-family-pal` |
 
 Cópia de recuperação no Mac do responsável: `~/projects/.mfp-secrets/android/mfp-<env>-upload.jks` (pasta `700`, fora do repositório), senha no Keychain (`security find-generic-password -a mfp -s mfp-android-<env>-keystore-password -w`). Guardar também no gerenciador de senhas.
