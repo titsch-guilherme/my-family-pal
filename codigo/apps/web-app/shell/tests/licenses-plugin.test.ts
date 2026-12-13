@@ -1,4 +1,4 @@
-// Build-generated license list of the web-app (RF-IDF-SOBRE-004, RN-IDF-SOBRE-005, ADR-0066).
+// Build-generated license list of the web-app (RF-IDF-SOBRE-004, RN-IDF-SOBRE-005, ADR-0068).
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';

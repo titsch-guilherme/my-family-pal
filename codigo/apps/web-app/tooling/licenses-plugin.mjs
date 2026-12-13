@@ -1,4 +1,4 @@
-// Third-party license list of one web-app build (RF-IDF-SOBRE-004, RN-IDF-SOBRE-005, ADR-0066 item 5).
+// Third-party license list of one web-app build (RF-IDF-SOBRE-004, RN-IDF-SOBRE-005, ADR-0068 item 5).
 //
 // After the compilation, walks every module that went into the bundle, finds the package.json of each package under
 // node_modules and emits `third-party-licenses.json` next to the build output: name, version, SPDX id, full license

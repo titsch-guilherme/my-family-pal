@@ -12,7 +12,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 /**
- * License list of this build (RF-IDF-SOBRE-004, ADR-0066 item 3): the JSON the AboutLibraries plugin generates from
+ * License list of this build (RF-IDF-SOBRE-004, ADR-0068 item 3): the JSON the AboutLibraries plugin generates from
  * the runtime classpath of the variant (`res/raw/aboutlibraries.json` of the app, strict mode in the build) plus the
  * versioned list of bundled fonts and icons (`assets/licenses/bundled-assets.json` of :core:designsystem). Everything
  * is in the APK: the screen opens offline.
@@ -61,7 +61,7 @@ class AboutLibrariesLicenseSource(
         @Serializable
         private data class Asset(val name: String, val version: String, val spdx: String, val textFile: String, val website: String? = null)
 
-        /** Folder of the versioned license texts, one `<SPDX>.txt` per license the build allows (ADR-0066 item 3). */
+        /** Folder of the versioned license texts, one `<SPDX>.txt` per license the build allows (ADR-0068 item 3). */
         const val SPDX_TEXTS = "licenses/spdx"
 
         /**

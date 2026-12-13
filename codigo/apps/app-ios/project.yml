@@ -217,7 +217,7 @@ targets:
             "${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run"
           fi
     preBuildScripts:
-      # Lista de licenças do build (RF-IDF-SOBRE-004, ADR-0066 item 4): pacotes do SwiftPM com o texto da licença em
+      # Lista de licenças do build (RF-IDF-SOBRE-004, ADR-0068 item 4): pacotes do SwiftPM com o texto da licença em
       # licenses.json no pacote do app; licença não reconhecida falha o build.
       - name: Licenças de terceiros
         basedOnDependencyAnalysis: false

@@ -18,7 +18,7 @@ Brief do coordenador depois do merge do PR 72: implementar RF-IDF-SOBRE-001 a 00
 
 | Pasta | Mudança |
 |---|---|
-| `03-arquitetura` | ADR-0066 (lista de licenças gerada no build, **proposto**); AboutLibraries 15.3.0 em `09-modulos-e-camadas` §7 |
+| `03-arquitetura` | ADR-0068 (lista de licenças gerada no build, **proposto**); AboutLibraries 15.3.0 em `09-modulos-e-camadas` §7 |
 | `codigo/apps/web-app` | Remote `family`: rotas `family/about`, `/faq`, `/licenses` e `/licenses/:id`, lista de licenças gerada no build, `Accordion` no `@mfp/ui` |
 | `codigo/apps/app-android` | `:feature:family` (telas do Sobre, AboutLibraries offline e estrito, textos SPDX versionados); `MfpAccordion` e `MfpBrandSymbol` no design system |
 | `codigo/apps/app-ios` | Pacote Family (telas, `BundleLicenseSource`), `MfpAccordion` sobre `DisclosureGroup`, `scripts/generate-licenses.sh` na fase de build do app |
@@ -31,7 +31,7 @@ Brief do coordenador depois do merge do PR 72: implementar RF-IDF-SOBRE-001 a 00
 | Decisão | Quem decidiu | Onde está registrada |
 |---|---|---|
 | DEC-210 a DEC-218 | Proposta do agente, todas "a confirmar" | `08-governanca/atas-e-decisoes/decisoes-de-implementacao.md` |
-| ADR-0066 | Proposta do agente | `03-arquitetura/01-sistema/02-decisoes-adr/` |
+| ADR-0068 | Proposta do agente | `03-arquitetura/01-sistema/02-decisoes-adr/` |
 
 ## Perguntas em aberto
 
@@ -40,7 +40,7 @@ Brief do coordenador depois do merge do PR 72: implementar RF-IDF-SOBRE-001 a 00
 
 ## Próximos passos sugeridos
 
-- Revisão do PR 94 e confirmação das DEC-210 a 218 e do ADR-0066.
+- Revisão do PR 94 e confirmação das DEC-210 a 218 e do ADR-0068.
 - Marcar as specs SOBRE como `implementada` depois do merge (`auditoria_dev.py specs 01-identidade-e-familia --aplicar`).
 
 ## Observações para a próxima sessão

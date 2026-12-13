@@ -1,5 +1,5 @@
 {
-  "$comment": "Bundled assets that do not come from the package manager (RN-IDF-SOBRE-005, ADR-0066 item 2). The web-app licenses plugin adds them to the shell's third-party-licenses.json. Keep in step with the files shipped in ../fonts and the Lucide icons drawn by @mfp/ui.",
+  "$comment": "Bundled assets that do not come from the package manager (RN-IDF-SOBRE-005, ADR-0068 item 2). The web-app licenses plugin adds them to the shell's third-party-licenses.json. Keep in step with the files shipped in ../fonts and the Lucide icons drawn by @mfp/ui.",
   "assets": [
     { "name": "DM Sans", "version": "4.004", "spdx": "OFL-1.1", "textFile": "../fonts/OFL-DM-Sans.txt", "website": "https://github.com/googlefonts/dm-fonts" },
     { "name": "Fraunces", "version": "1.000", "spdx": "OFL-1.1", "textFile": "../fonts/OFL-Fraunces.txt", "website": "https://github.com/undercasetype/Fraunces" },

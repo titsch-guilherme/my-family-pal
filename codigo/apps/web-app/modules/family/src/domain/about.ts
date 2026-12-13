@@ -1,6 +1,6 @@
 // About the app (capability sobre-o-app, RF-IDF-SOBRE-001 to -006): rules that do not depend on the screen.
 
-/** One third-party component of the build (ADR-0066 item 1): the same shape on the three platforms. */
+/** One third-party component of the build (ADR-0068 item 1): the same shape on the three platforms. */
 export interface LicenseEntry {
   readonly name: string;
   readonly version: string;

@@ -29,7 +29,7 @@ roborazzi = "1.81.0"
 firebaseBom = "35.3.0"
 googleServices = "4.6.0"
 firebaseCrashlyticsGradle = "3.0.8"
-# Licenças de terceiros do "Sobre o app" (ADR-0066): JSON gerado no build a partir do classpath de cada variante
+# Licenças de terceiros do "Sobre o app" (ADR-0068): JSON gerado no build a partir do classpath de cada variante
 aboutLibraries = "15.3.0"
 
 [libraries]

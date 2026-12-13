@@ -1,6 +1,6 @@
 import Foundation
 
-/// Fonts and icons the design system bundles, with their license text (RN-IDF-SOBRE-005, ADR-0066 item 2): the
+/// Fonts and icons the design system bundles, with their license text (RN-IDF-SOBRE-005, ADR-0068 item 2): the
 /// "Sobre o app" list adds them to the third-party packages of the build.
 public struct MfpBundledLicense: Equatable, Sendable {
     public let name: String, version: String, spdx: String, text: String

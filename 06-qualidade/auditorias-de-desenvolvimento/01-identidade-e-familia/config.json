@@ -342,7 +342,7 @@
         "C04",
         "C05"
       ],
-      "motivo": "Lista gerada no build (ADR-0066) e abertura sem conexão: provados pelo gerador e por teste; o desenho é o do estado `licencas`. Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
+      "motivo": "Lista gerada no build (ADR-0068) e abertura sem conexão: provados pelo gerador e por teste; o desenho é o do estado `licencas`. Provado por teste de unidade ou de componente, sem estado próprio no protótipo (DEC-210)."
     },
     {
       "rf": "RF-IDF-SOBRE-005",

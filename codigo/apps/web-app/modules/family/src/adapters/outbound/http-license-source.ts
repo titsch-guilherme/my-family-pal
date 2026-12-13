@@ -1,4 +1,4 @@
-// License lists published by each build of the web-app (ADR-0066 item 5): the shell's next to its index and each
+// License lists published by each build of the web-app (ADR-0068 item 5): the shell's next to its index and each
 // remote's next to its mf-manifest.json. A remote without the file (older deploy) only stops contributing.
 
 import { mergeLicenses, type LicenseEntry, type LicenseSource } from '../../domain/about.ts';

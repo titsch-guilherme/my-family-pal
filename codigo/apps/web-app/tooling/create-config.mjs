@@ -25,7 +25,7 @@ const TOOLING_DIR = import.meta.dirname;
 const DEV_PUBLIC_DIR = path.resolve(TOOLING_DIR, '../shell/public');
 const HTML_TEMPLATE = path.join(TOOLING_DIR, 'index.html');
 
-/** Bundled fonts and icons of @mfp/ui, added to the shell's license list (ADR-0066 item 2). */
+/** Bundled fonts and icons of @mfp/ui, added to the shell's license list (ADR-0068 item 2). */
 const BUNDLED_ASSETS = path.resolve(TOOLING_DIR, '../../../pacotes/ui-web/src/licenses/bundled-assets.json');
 
 /**

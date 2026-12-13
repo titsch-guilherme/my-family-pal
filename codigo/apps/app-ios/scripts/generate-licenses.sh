@@ -1,5 +1,5 @@
 #!/bin/bash
-# License list of the app (RF-IDF-SOBRE-004, ADR-0066 item 4): reads Package.resolved and the LICENSE files the SwiftPM
+# License list of the app (RF-IDF-SOBRE-004, ADR-0068 item 4): reads Package.resolved and the LICENSE files the SwiftPM
 # already checked out, identifies each SPDX by its text and writes licenses.json into the app bundle. The design system
 # adds its fonts and icons at run time (MfpBundledLicenses). A package whose license is not recognized fails the build.
 #
@@ -85,7 +85,7 @@ for pin in pins:
                     "website": re.sub(r"\.git$", "", url) or None})
 
 if failed:
-    print("error: packages without an identified license (ADR-0066): " + "; ".join(failed))
+    print("error: packages without an identified license (ADR-0068): " + "; ".join(failed))
     sys.exit(1)
 entries.sort(key=lambda e: (e["name"].lower(), e["version"]))
 json.dump(entries, open(out, "w"), ensure_ascii=False, indent=1)

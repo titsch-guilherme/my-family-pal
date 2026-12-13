@@ -1,7 +1,7 @@
 import Foundation
 import MFPDesignSystem
 
-/// License list of this build (RF-IDF-SOBRE-004, ADR-0066 item 4): `licenses.json`, written into the app bundle by
+/// License list of this build (RF-IDF-SOBRE-004, ADR-0068 item 4): `licenses.json`, written into the app bundle by
 /// `scripts/generate-licenses.sh` from the SwiftPM packages the target links, plus the fonts and icons of the design
 /// system. Everything is in the app: the screen opens offline.
 public struct BundleLicenseSource: LicenseSource {

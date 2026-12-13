@@ -5,7 +5,7 @@ plugins {
     // Firebase (ADR-0012, ADR-0057): google-services.json só existe em src/dev e src/prod; mock fica sem Firebase.
     alias(libs.plugins.google.services)
     alias(libs.plugins.firebase.crashlytics)
-    // Licenças de terceiros por variante, em res/raw/aboutlibraries.json (ADR-0066, RF-IDF-SOBRE-004)
+    // Licenças de terceiros por variante, em res/raw/aboutlibraries.json (ADR-0068, RF-IDF-SOBRE-004)
     alias(libs.plugins.aboutlibraries.android)
 }
 
@@ -190,7 +190,7 @@ dependencies {
     testImplementation(project(":core:testing"))
 }
 
-// Lista de licenças do "Sobre o app" (ADR-0066 item 3): sem rede no build (o POM de cada artefato basta) e modo
+// Lista de licenças do "Sobre o app" (ADR-0068 item 3): sem rede no build (o POM de cada artefato basta) e modo
 // estrito: uma dependência com licença fora desta lista quebra o build, para ninguém manter a lista à mão.
 aboutLibraries {
     offlineMode = true

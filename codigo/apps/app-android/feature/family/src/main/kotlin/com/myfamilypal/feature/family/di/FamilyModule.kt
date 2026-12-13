@@ -39,7 +39,7 @@ object FamilyModule {
     @Provides
     fun provideFamilyUseCases(gateway: FamilyGateway) = FamilyUseCases(gateway)
 
-    /** Licenças desta build (ADR-0066): o JSON do AboutLibraries e as fontes e ícones empacotados, em todas as variantes. */
+    /** Licenças desta build (ADR-0068): o JSON do AboutLibraries e as fontes e ícones empacotados, em todas as variantes. */
     @Provides
     @Singleton
     fun provideLicenseSource(@ApplicationContext context: Context): LicenseSource = AboutLibrariesLicenseSource(context)

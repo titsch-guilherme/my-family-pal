@@ -3,7 +3,7 @@ package com.myfamilypal.feature.family.domain
 // About the app (capability sobre-o-app, RF-IDF-SOBRE-001 to -006): rules that do not depend on the screen.
 // Same rules as the web-app (web-app/modules/family/src/domain/about.ts).
 
-/** One third-party component of the build (ADR-0066 item 1): the same shape on the three platforms. */
+/** One third-party component of the build (ADR-0068 item 1): the same shape on the three platforms. */
 data class LicenseEntry(val name: String, val version: String, val spdx: String, val text: String, val website: String? = null) {
     /** Stable id in the route (`name@version`). */
     val id: String get() = "$name@$version"
