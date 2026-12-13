@@ -102,6 +102,7 @@ Todas as verificações abaixo ok (verde). Amarelo é parcial, vermelho é falta
 | Testes | `_local/testes/*.xml` desta auditoria | Testes que citam o ID do RF no nome rodaram em cada componente do RF e passaram |
 | Capturas | `capturas.json` | Cada tela do RF (linha "Requisitos" da tela) capturada em cada plataforma de interface do RF em que a tela existe (`telas_por_plataforma`) |
 | Design | `aderencia-design.json` | Cada captura do RF comparada ao protótipo, com aderência ≥ `aderencia_minima` e sem divergência localizada |
+| Casos de teste | Tabela **Casos de teste** do RF ([estratégia §2.9](../estrategia-de-testes/README.md#29-casos-de-teste-e-camadas)) | Cada caso × componente tem teste **na camada declarada**: unitário e mockado por linha do registro no cenário e componente, com `Nível` dessa camada e `passou`; screenshot por captura do roteiro na plataforma que cita o cenário (`criterios`) ou linha de nível screenshot; E2E por linha `coberto` da matriz `cobertura-e2e.json` ou linha de nível E2E. Antes da aprovação dos casos na revisão, só informa (cinza); depois, conta no veredito e o G0 bloqueia caso sem teste nos componentes afetados (`DEC-263`) |
 
 Veredito: `completo` (tudo ok), `adiado (DEC-NNN)` (tudo ok menos as verificações que o responsável adiou), `não iniciado` (sem registro e sem teste executado) ou `parcial`. O adiado não conta como completo nem como parcial e não bloqueia o gate.
 

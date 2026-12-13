@@ -178,6 +178,26 @@ Jornadas E2E mínimas (todas derivadas dos RF, todas a partir de conta vazia): (
 | Foldable e tablet | Snapshots por classe de janela; testes de mudança de configuração | Aparelhos físicos ou nuvem (lista em aberto, `05-design/design-system/adaptatividade.md`) | RNF-USAB-007, RNF-COMPAT-004, ADR-0028 |
 | Desempenho | Lighthouse CI; k6; Macrobenchmark; XCTest metrics | Dispositivo de referência (em aberto) | RNF-DESEMP-001 a 009 |
 
+### 2.9 Casos de teste e camadas
+
+**Pedido do responsável (2026-12-13, [prompt](../../98-prompt/2026-12-13-014-casos-de-teste-nos-requisitos.md), `DEC-260` a `DEC-264`).** Cada RF traz, além da história e dos cenários, a tabela **Casos de teste**: uma linha por cenário Gherkin (`C01`…) e, se precisar, casos a mais (`T01`…), dizendo **em qual camada** cada caso é implementado e por quais componentes. Formato e exemplo no [template de histórias](../../01-requisitos-funcionais/_template-modulo/capacidades/_template-capacidade/historias-de-usuario/README.md).
+
+| Camada | O que prova | Ferramentas | Componentes |
+|---|---|---|---|
+| **Unitário** | Uma regra, caso de uso, view model ou handler isolado, com dublês das portas. Sem desenhar tela e sem pilha HTTP | JUnit + Turbine, Swift Testing, Vitest | Todos |
+| **Mockado** | A tela desenhada ou a integração com dados e adaptadores simulados: interação, navegação, estados que o ambiente real não produz (sem conexão, erro do servidor, data, convite expirado) | Compose UI/Robolectric, SwiftUI (ViewInspector/XCUITest com fakes), Testing Library + jsdom, `fastify.inject()` com tabela em memória | Todos |
+| **Screenshot** | Um estado de tela desenhado como o protótipo aprovado | Roborazzi, swift-snapshot-testing, `capturar-web.cjs` (capturas de estado, `DEC-225`) | Só com interface (`and`, `ios`, `web`, `admin`, `land`) |
+| **E2E** | O caso de uso de ponta a ponta, caixa preta, no ambiente real (§2.7) | Maestro, Playwright | Só com interface; o serviço é exercitado pela jornada |
+
+Regras:
+
+1. **Todo cenário tem pelo menos uma camada**; o componente citado precisa ser do RF (coluna Componentes da matriz). Exceção: cenário do módulo 04 observado por telemetria (ADR-0053) fica com `—` e a observação.
+2. **Pirâmide:** a camada mais barata que prova o comportamento (regra em unitário; o que a pessoa vê em screenshot; o que o ambiente não produz em mockado) e **E2E em todo cenário alcançável** pela interface no ambiente de dev (§2.7, regra 7). Cenário fora do E2E fica sem E2E na tabela, e a matriz E2E registra o motivo da lista fechada do ADR-0066.
+3. **A matriz E2E sai da tabela** (`DEC-263`): cada célula E2E vira uma linha de `cobertura-e2e.json` (RF, cenário, plataforma), `coberto` com a jornada ou `nao-coberto` com motivo.
+4. **Aprovação própria** (`DEC-260`): a tabela é revisada e aprovada na rodada do módulo como item "Casos de teste", sem invalidar a aprovação da história ([`10-revisoes-de-requisitos`](../../10-revisoes-de-requisitos/README.md#casos-de-teste-aprovação-própria-dec-260)).
+5. **As duas auditorias conferem** (`DEC-262`, `DEC-263`): a de requisitos, presença e coerência da tabela com os cenários e os componentes; a de desenvolvimento, que cada caso × componente tem teste na camada declarada (registro de validação com `Nível` da camada, captura do roteiro que cita o cenário, linha `coberta` da matriz E2E). No registro de validação, a coluna `Nível` começa pelo nome da camada (`DEC-261`).
+6. **Transição** (`DEC-262`): enquanto os PRs por módulo preenchem as tabelas, RF sem tabela ou com casos não aprovados é aviso na auditoria de requisitos, e a verificação da auditoria de desenvolvimento só informa até a aprovação dos casos. Com todos os módulos aprovados, a falta da tabela passa a bloquear a prontidão.
+
 ## 3. Onde cada teste roda: CI × local × `dev` × `prod`
 
 | Teste | CI (runner Linux, a cada PR) | Local (máquina do desenvolvedor; evidência no PR) | `dev` | `prod` |

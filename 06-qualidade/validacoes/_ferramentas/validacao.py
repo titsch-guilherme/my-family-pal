@@ -237,6 +237,28 @@ def caminho_registro_rf(mod: str, cap: str, rid: str) -> str:
     return f"{PASTA_VAL}/{mod}/{cap}/{rid}.md"
 
 
+# Camada do teste (estratégia de testes §2.9, DEC-261): a coluna "Nível" do registro começa pelo nome da camada
+# (`unitário`, `mockado`, `screenshot`, `E2E`), com o detalhe entre parênteses. Registros antigos usam outros nomes;
+# eles são lidos pelas palavras que descrevem o teste.
+_NIVEL_E2E = re.compile(r"\be2e\b|maestro|playwright|ponta a ponta", re.I)
+_NIVEL_SCREENSHOT = re.compile(r"screenshot|captura|snapshot|roborazzi", re.I)
+_NIVEL_MOCKADO = re.compile(r"mockad|\bui\b|jsdom|robolectric|compose ui|testing library|\bcomponente\b|integra[çc][ãa]o|\bhttp\b|inject|"
+                            r"instrumentad|viewinspector|xcuitest|espresso", re.I)
+_NIVEL_UNITARIO = re.compile(r"unit[áa]rio|unidade|\bmodelo\b|s[íi]ntese", re.I)
+
+
+def camada_do_nivel(nivel: str) -> str:
+    """`unitário`, `mockado`, `screenshot`, `e2e` ou "" (não dá para dizer: `manual`, vazio)."""
+    n = (nivel or "").strip().lower()
+    for c in ("unitário", "mockado", "screenshot", "e2e"):
+        if n.startswith(c) or (c == "unitário" and n.startswith("unitario")):
+            return c
+    for c, rx in (("e2e", _NIVEL_E2E), ("screenshot", _NIVEL_SCREENSHOT), ("mockado", _NIVEL_MOCKADO), ("unitário", _NIVEL_UNITARIO)):
+        if rx.search(n):
+            return c
+    return ""
+
+
 def ler_registro(p: str) -> dict:
     txt = rr.ler(p)
     fm, corpo = rr.separar_fm(txt)
@@ -668,6 +690,8 @@ def checar_registro(p: str, estrito: bool = False) -> tuple[list[str], list[str]
             else:
                 cobertos += 1
             continue
+        if not camada_do_nivel(c["nivel"]):
+            avisos.append(f"{rot}: nível '{c['nivel'] or 'vazio'}' não diz a camada (comece por unitário, mockado, screenshot ou E2E)")
         caminho = t.split("::")[0].split("#")[0].strip()
         if not os.path.isfile(os.path.join(R, caminho)):
             erros.append(f"{rot}: teste não encontrado: {caminho}")

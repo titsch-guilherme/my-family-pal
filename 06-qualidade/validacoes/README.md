@@ -61,7 +61,7 @@ Gerado por `validacao.py novo <RF-ID>`, já com um critério por cenário Gherki
 |---|---|
 | Critério | `C<NN>` + **título exato** do cenário Gherkin (o script compara pelo título) |
 | Componente | Abreviação da matriz (`and`, `ios`, `web`, `id-fam`, `agente`...). Um critério coberto em várias plataformas ganha uma linha por plataforma |
-| Nível | `unidade`, `componente`, `contrato`, `integração`, `instrumentado`, `E2E`, `manual` |
+| Nível | Começa pela **camada** do caso de teste do RF: `unitário`, `mockado`, `screenshot` ou `E2E`, com o detalhe entre parênteses (ex.: `mockado (Compose + gateway em memória)`). Registros antigos (`unidade`, `componente`, `integração`, `instrumentado`) são lidos pelas palavras (`validacao.py`, `camada_do_nivel`), e `verificar` avisa quando não dá para dizer a camada. A auditoria de desenvolvimento confere que cada caso tem teste na camada declarada ([estratégia §2.9](../estrategia-de-testes/README.md#29-casos-de-teste-e-camadas)) |
 
 Cenários do módulo 04 que dependem do modelo de linguagem **não têm linha de teste**: são observados em uso, por telemetria ([`avaliacao-do-assistente`](../avaliacao-do-assistente/README.md), ADR-0053). O registro de validação do RF cita o sinal (`SIN-IA-NN`) na observação. Quando o sistema também garante a regra, o teste determinístico tem a sua linha normalmente.
 | Teste | Caminho do arquivo em `codigo/` (pode ter `::NomeDoTeste`), ou `N/A — motivo` (ex.: cenário depende de pergunta em aberto) |
