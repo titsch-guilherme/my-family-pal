@@ -1,12 +1,12 @@
 ---
-id: LOG-2026-12-13-37
+id: LOG-2026-12-13-38
 status: registro
 atualizado: 2026-12-13
 ---
 
 # Teste E2E manual do módulo 01 no web-app de dev
 
-Prompt: [`98-prompt/2026-12-13-002-teste-e2e-modulo-01-web-dev.md`](../../98-prompt/2026-12-13-002-teste-e2e-modulo-01-web-dev.md).
+Prompt: [`98-prompt/2026-12-13-003-teste-e2e-modulo-01-web-dev.md`](../../98-prompt/2026-12-13-003-teste-e2e-modulo-01-web-dev.md).
 
 Resultado: 6 fluxos passaram, 7 parciais, 4 falharam, 3 não testados (precisam de uma segunda conta Google convidada). O backend real responde a todos os comandos e consultas usados.
 
