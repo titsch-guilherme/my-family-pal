@@ -169,7 +169,7 @@ Criados pelo agente devops-qualidade; a seção "CI e testes" de cada componente
 
 | ADR | Título | Status |
 |---|---|---|
-| [ADR-0067](0067-nenhum-codigo-simulado-em-artefatos-de-dev-e-prod.md) | Nenhum código simulado em artefatos de dev e prod: exclusão no build (serviços, web, apps) e checagem do que foi gerado antes de publicar | `proposto` |
+| [ADR-0067](0067-nenhum-codigo-simulado-em-artefatos-de-dev-e-prod.md) | Nenhum código simulado em artefatos de dev e prod: exclusão no build (serviços, web, apps) e checagem do que foi gerado antes de publicar | `aprovado` |
 
 ## Relações importantes entre ADRs
 

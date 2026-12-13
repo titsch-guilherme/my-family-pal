@@ -1,6 +1,6 @@
 ---
 id: QUA-SEM-MOCK
-status: proposto
+status: vigente
 deriva_de: [ADR-0067]
 afeta: [codigo/infra/scripts/verificar-sem-mock.ts, .github/workflows]
 atualizado: 2026-12-13

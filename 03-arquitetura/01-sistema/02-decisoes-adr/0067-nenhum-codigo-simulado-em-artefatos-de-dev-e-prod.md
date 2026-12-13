@@ -1,6 +1,7 @@
 ---
 id: ADR-0067
-status: proposto
+status: aprovado
+aprovado_em: 2026-12-13   # responsável, no chat do projeto: "Aprovado" (rodada 08-governanca/atas-e-decisoes/2026-12-13-revisao-adr-0067)
 deriva_de: [ADR-0051, ADR-0033, ADR-0021, ADR-0009, AGENTS.md (ambientes dev e prod; nenhum mock na AWS)]
 relaciona: [ADR-0066 (login de teste por e-mail e senha, ligado só em dev por interruptor)]
 afeta: [codigo/servicos/servicos-cqrs, codigo/pacotes/service-kit, codigo/pacotes/web-auth, codigo/pacotes/web-runtime, codigo/pacotes/web-config, codigo/apps/web-app, codigo/apps/web-admin-app, codigo/apps/landing-page, codigo/apps/app-android, codigo/apps/app-ios, codigo/infra, .github/workflows]
@@ -125,7 +126,7 @@ Os dois são do [ADR-0066](0066-e2e-caixa-preta-e-login-de-teste.md): código re
 
 ## Perguntas em aberto
 
-- Confirmar com o responsável as DEC-240 a DEC-244 e DEC-246 a DEC-249, registradas como propostas desta implementação. A DEC-245 (módulos web sem serviço vazios em dev e prod, decisão 4) foi aprovada em 2026-12-13, pelo cartão de decisão no chat do projeto ("Vazios em dev").
+- DEC-240 a DEC-249 aprovadas pelo responsável em 2026-12-13 com o ADR, na rodada `2026-12-13-revisao-adr-0067` ("Aprovado" no chat do projeto); a DEC-245 já tinha sido aprovada pelo cartão de decisão ("Vazios em dev").
 - Workflow de TestFlight do iOS: quando existir, chama `verificar-sem-mock` no `.ipa` (decisão 7).
 
 ## Relação com o ADR-0051
