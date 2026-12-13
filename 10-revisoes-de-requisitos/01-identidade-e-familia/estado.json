@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T08:24:46",
+  "atualizado": "2026-12-13T08:42:01",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -22,14 +22,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "23da17f69cf28b10"
+        },
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "01a516e9fda2b535"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "23da17f69cf28b10"
+      "hash": "01a516e9fda2b535"
     },
     "CAP:autenticacao-google": {
       "tipo": "CAP",
@@ -3313,14 +3321,29 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "15eae8104de9b7f2"
+        },
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "62d7cd2f55f8006f"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "15eae8104de9b7f2"
+      "hash": "62d7cd2f55f8006f",
+      "rfs_hash": {
+        "RF-IDF-CONVITE-003": "afe073fc46dd1bc7",
+        "RF-IDF-CONVITE-005": "b2731c84ce1e4a0e",
+        "RF-IDF-FAMILIA-002": "aceee69be662467e",
+        "RF-IDF-FAMILIA-003": "aad9e31a5b813d15",
+        "RF-IDF-SOBRE-001": "1251bf011d860e52"
+      }
     },
     "TELA:identidade-e-familia/FamiliaAdaptativa": {
       "tipo": "TELA",
@@ -3382,16 +3405,25 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "bfade68c94e1a078"
+        },
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "30e086d92b593540"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r06",
-      "data": "2026-12-11",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "bfade68c94e1a078",
+      "hash": "30e086d92b593540",
       "rfs_hash": {
-        "RF-IDF-FAMILIA-002": "aceee69be662467e"
+        "RF-IDF-FAMILIA-002": "aceee69be662467e",
+        "RF-IDF-SOBRE-001": "1251bf011d860e52"
       }
     },
     "TELA:identidade-e-familia/Login": {
@@ -3789,14 +3821,26 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "7cd4a63ab6f952b3"
+        },
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "241e06e472c52238"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-08-r02",
-      "data": "2026-12-08",
-      "revisor": "Guilherme Titschkoski",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
       "feedback": "",
-      "hash": "7cd4a63ab6f952b3"
+      "hash": "241e06e472c52238",
+      "rfs_hash": {
+        "RF-IDF-MEMBRO-005": "00366a0ecdf9eaef",
+        "RF-IDF-SOBRE-001": "1251bf011d860e52"
+      }
     },
     "TELA:identidade-e-familia/Termos": {
       "tipo": "TELA",
@@ -3892,14 +3936,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c1cd5d0a3c04dd08"
+        },
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8327a82152b377cd"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r08",
-      "data": "2026-12-12",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "c1cd5d0a3c04dd08"
+      "hash": "8327a82152b377cd"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -3934,14 +3986,282 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "a6c8bc828dc6331b"
+        },
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "69e6919910aa7757"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-11-r06",
-      "data": "2026-12-11",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
       "revisor": "Guilherme",
       "feedback": "",
-      "hash": "a6c8bc828dc6331b"
+      "hash": "69e6919910aa7757"
+    },
+    "PQ:IDF-P-19": {
+      "tipo": "PQ",
+      "id": "IDF-P-19",
+      "titulo": "O que a lista de perguntas frequentes oferece quando a resposta não basta?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "07b5fa5411dd7ca0"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "07b5fa5411dd7ca0"
+    },
+    "PQ:IDF-P-20": {
+      "tipo": "PQ",
+      "id": "IDF-P-20",
+      "titulo": "O conteúdo das perguntas frequentes vai dentro do app (catálogo de textos, muda a cada versão) ou é remoto e editável pelo backoffice sem nova versão?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "90903eaecf64c377"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "90903eaecf64c377"
+    },
+    "PQ:IDF-P-21": {
+      "tipo": "PQ",
+      "id": "IDF-P-21",
+      "titulo": "Como cada plataforma gera a lista de licenças no build?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "857bba4aa9ba28e3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "857bba4aa9ba28e3"
+    },
+    "RF:RF-IDF-SOBRE-001": {
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-001",
+      "titulo": "Link \"Sobre o app\" na tela Família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1251bf011d860e52"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1251bf011d860e52"
+    },
+    "RF:RF-IDF-SOBRE-002": {
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-002",
+      "titulo": "Tela Sobre o app",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2992d877f875ea71"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2992d877f875ea71"
+    },
+    "RF:RF-IDF-SOBRE-003": {
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-003",
+      "titulo": "Termos de Uso e Política de Privacidade a partir do app",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "95dcbc875741efb9"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "95dcbc875741efb9"
+    },
+    "RF:RF-IDF-SOBRE-004": {
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-004",
+      "titulo": "Licenças de código aberto",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "226c8c52f7b67969"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "226c8c52f7b67969"
+    },
+    "RF:RF-IDF-SOBRE-005": {
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-005",
+      "titulo": "Atribuições de dados e conteúdo",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "30317b9f1a811e27"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "30317b9f1a811e27"
+    },
+    "RF:RF-IDF-SOBRE-006": {
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-006",
+      "titulo": "Perguntas frequentes sobre as funcionalidades",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2682c33f36f96d6e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2682c33f36f96d6e"
+    },
+    "CAP:sobre-o-app": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-SOBRE",
+      "titulo": "sobre-o-app",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a9d8683ab10a7c50"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a9d8683ab10a7c50"
+    },
+    "TELA:identidade-e-familia/SobreApp": {
+      "tipo": "TELA",
+      "id": "identidade-e-familia/SobreApp",
+      "titulo": "14. Sobre o app",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e9acc76ec75f5890"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e9acc76ec75f5890",
+      "rfs_hash": {
+        "RF-IDF-SOBRE-001": "1251bf011d860e52",
+        "RF-IDF-SOBRE-002": "2992d877f875ea71",
+        "RF-IDF-SOBRE-003": "95dcbc875741efb9",
+        "RF-IDF-SOBRE-004": "226c8c52f7b67969",
+        "RF-IDF-SOBRE-005": "30317b9f1a811e27",
+        "RF-IDF-SOBRE-006": "2682c33f36f96d6e"
+      }
+    },
+    "COMP:Accordion": {
+      "tipo": "COMP",
+      "id": "Accordion",
+      "titulo": "Accordion",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r13",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ceea928c8d42482f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r13",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ceea928c8d42482f"
     }
   },
   "rodadas": [
@@ -4065,7 +4385,15 @@
       "rodada": "2026-12-13-r13",
       "gerada_em": "2026-12-13T08:24:45",
       "itens": 130,
-      "registrada_em": null
+      "registrada_em": "2026-12-13T08:42:01",
+      "revisor": "Guilherme",
+      "aprovados": 18,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T08:42:01",
+        "confirmado_por": "Guilherme, 'Aprovado' na thread Adicionar 'Sobre o app' na tela Família em 2026-12-13 13:41 UTC"
+      }
     }
   ],
   "auditorias": [

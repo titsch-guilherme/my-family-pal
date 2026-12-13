@@ -8,7 +8,7 @@ atualizado: 2026-12-13
 
 # historias-de-usuario — sobre-o-app
 
-Tela: `05-design/telas/2-em-revisao/identidade-e-familia/SobreApp/` (estados `inicio`, `faq`, `licencas`, `licencaDetalhe`, `semConexao`). O link fica nas telas aprovadas `Familia`, `FamiliaAdaptativa` e `InicioDependente`. Os textos entre aspas são as chaves do grupo `about` do catálogo de textos, mostradas em pt-BR.
+Tela: `05-design/telas/3-aprovado/identidade-e-familia/SobreApp/` (estados `inicio`, `faq`, `licencas`, `licencaDetalhe`, `semConexao`). O link fica nas telas aprovadas `Familia`, `FamiliaAdaptativa` e `InicioDependente`. Os textos entre aspas são as chaves do grupo `about` do catálogo de textos, mostradas em pt-BR.
 
 ### RF-IDF-SOBRE-001 — Link "Sobre o app" na tela Família
 
@@ -191,7 +191,7 @@ Cenário: Nova fonte de dados
 
 **Como** membro da família, **quero** respostas curtas sobre como usar cada parte do app, **para** resolver dúvidas comuns sem precisar pedir ajuda.
 
-- Origem: pedido do responsável (2026-12-13, "um FAQ sobre as funcionalidades"). Regras: `RN-IDF-SOBRE-007`, `RN-IDF-SOBRE-008`. Fluxo: `FL-IDF-SOBRE-04`. Fim da lista: **[sugestão IDF-P-19]**. Fonte do conteúdo: **[sugestão IDF-P-20]**.
+- Origem: pedido do responsável (2026-12-13, "um FAQ sobre as funcionalidades"). Regras: `RN-IDF-SOBRE-007`, `RN-IDF-SOBRE-008`. Fluxo: `FL-IDF-SOBRE-04`. Fim da lista: **(decidido em 2026-12-13, IDF-P-19)**. Fonte do conteúdo: **(decidido em 2026-12-13, IDF-P-20)**.
 - Tela: `SobreApp`, estado `faq`.
 - Componentes: app-android, app-ios, web-app.
 
@@ -218,7 +218,7 @@ Cenário: Idioma e sem conexão
   Então perguntas e respostas seguem o idioma do app e vêm do catálogo de textos
   E abrem sem conexão
 
-Cenário: Não encontrou a resposta [sugestão IDF-P-19]
+Cenário: Não encontrou a resposta (decidido em 2026-12-13, IDF-P-19)
   Dado que a pessoa chegou ao fim da lista
   Então vê "Não encontrou o que procurava?" com o botão "Pergunte ao assistente", que abre o Assistente
   E vê o contato "Escreva para support@my-family-pal.com", que abre o app de e-mail

@@ -61,4 +61,4 @@ atualizado: 2026-12-13
 3. Ela toca numa pergunta e lê a resposta.
 
 **Caminhos alternativos**
-- A1 — no passo 3, a resposta não basta **[sugestão IDF-P-19]**: no fim da lista, "Pergunte ao assistente" abre o Assistente; "Escreva para support@my-family-pal.com" abre o app de e-mail.
+- A1 — no passo 3, a resposta não basta **(decidido em 2026-12-13, IDF-P-19)**: no fim da lista, "Pergunte ao assistente" abre o Assistente; "Escreva para support@my-family-pal.com" abre o app de e-mail.

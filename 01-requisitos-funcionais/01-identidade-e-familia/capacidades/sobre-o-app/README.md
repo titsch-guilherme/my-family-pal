@@ -1,6 +1,6 @@
 ---
 id: CAP-IDF-SOBRE
-status: proposto
+status: aprovado   # aprovada na r13 (2026-12-13)
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia, 98-prompt/2026-12-13-003-sobre-o-app.md, 08-governanca/backlog/README.md (BL-IDF-LIC-01), 03-arquitetura/01-sistema/02-decisoes-adr/0046-catalogo-base-de-alimentos-fontes-e-licencas.md, 03-arquitetura/01-sistema/02-decisoes-adr/0029-iconografia-e-fontes-empacotadas.md, 01-requisitos-funcionais/06-landing-page/capacidades/conteudo-legal]
 afeta: [app-android, app-ios, web-app, api-agente]
 atualizado: 2026-12-13
@@ -24,12 +24,12 @@ Qualquer pessoa com acesso à tela Família: administrador, membro adulto e depe
 
 | ID | Título | Origem | Status |
 |---|---|---|---|
-| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | pedido do responsável (2026-12-13) | proposto |
-| RF-IDF-SOBRE-002 | Tela Sobre o app | pedido do responsável (2026-12-13) | proposto |
-| RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | pedido do responsável (2026-12-13); `RNF-PRIV-011`; `RF-LND-LEGAL-005` | proposto |
-| RF-IDF-SOBRE-004 | Licenças de código aberto | pedido do responsável (2026-12-13); `BL-IDF-LIC-01`; ADR-0029 | proposto |
-| RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | pedido do responsável (2026-12-13); `BL-IDF-LIC-01`; ADR-0046 | proposto |
-| RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | pedido do responsável (2026-12-13) | proposto |
+| RF-IDF-SOBRE-001 | Link "Sobre o app" na tela Família | pedido do responsável (2026-12-13) | aprovado |
+| RF-IDF-SOBRE-002 | Tela Sobre o app | pedido do responsável (2026-12-13) | aprovado |
+| RF-IDF-SOBRE-003 | Termos de Uso e Política de Privacidade a partir do app | pedido do responsável (2026-12-13); `RNF-PRIV-011`; `RF-LND-LEGAL-005` | aprovado |
+| RF-IDF-SOBRE-004 | Licenças de código aberto | pedido do responsável (2026-12-13); `BL-IDF-LIC-01`; ADR-0029 | aprovado |
+| RF-IDF-SOBRE-005 | Atribuições de dados e conteúdo | pedido do responsável (2026-12-13); `BL-IDF-LIC-01`; ADR-0046 | aprovado |
+| RF-IDF-SOBRE-006 | Perguntas frequentes sobre as funcionalidades | pedido do responsável (2026-12-13) | aprovado |
 
 ## Documentos
 
@@ -40,7 +40,7 @@ Qualquer pessoa com acesso à tela Família: administrador, membro adulto e depe
 
 ## Relações
 
-- Design: `05-design/telas/2-em-revisao/identidade-e-familia/SobreApp/` (tela nova) e o link nas telas `Familia`, `FamiliaAdaptativa` e `InicioDependente` (estado `familia`). Componentes: `ListItem`, `TopBar`, `Accordion` (estendido aos apps para o FAQ).
+- Design: `05-design/telas/3-aprovado/identidade-e-familia/SobreApp/` (tela nova) e o link nas telas `Familia`, `FamiliaAdaptativa` e `InicioDependente` (estado `familia`). Componentes: `ListItem`, `TopBar`, `Accordion` (estendido aos apps para o FAQ).
 - Textos: grupo `about` do [catálogo de textos](../../../_artefatos/catalogo-de-textos/README.md); `terms.terms`, `terms.policy` e `common.back` reaproveitados.
 - Landing: `RF-LND-LEGAL-001` a `-003` e `-005` (páginas e endereços legais).
 - Alimentação: `RN-ALI-ALIMENTO-012`, `RN-ALI-ALIMENTO-019` e ADR-0046 (fontes do catálogo e obrigações da ODbL).
