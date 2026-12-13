@@ -137,8 +137,8 @@ public final class TrainingModel {
     public var selectedDay: PlanDay? {
         guard let d = data else { return nil }
         switch tab {
-        case .day(let p): return d.days.first { $0.position == p }
-        case .overview: return openedDay.flatMap { p in d.days.first { $0.position == p && $0.workout != nil } } ?? d.next
+        case .day(let p): return d.day(at: p)
+        case .overview: return openedDay.flatMap { p in d.day(at: p).flatMap { $0.workout != nil ? $0 : nil } } ?? d.next
         }
     }
 
@@ -426,7 +426,7 @@ public final class LibraryModel {
     /// "Adicionar N ao Dia 3": entram no fim do dia, com 3 séries e descanso padrão.
     public func addSelected(to training: TrainingModel) async -> Bool {
         guard case .addToDay(let position) = purpose, let d = training.data,
-              let w = d.days.first(where: { $0.position == position })?.workout else { return false }
+              let w = d.day(at: position)?.workout else { return false }
         let picked = await selectedExercises
         var updated = w
         let ids = useCases.ids
