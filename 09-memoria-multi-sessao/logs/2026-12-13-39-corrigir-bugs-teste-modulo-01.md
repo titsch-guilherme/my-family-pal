@@ -33,3 +33,11 @@ Detalhe, causas e escolhas na [ata](../../08-governanca/atas-e-decisoes/2026-12-
 - Meta nutricional no web (módulo 02) para o atalho "Metas diárias de macros" (ata, D1).
 - Rótulo "Fechar" fixo no design system Android e iOS.
 - B6 em observação; B7 depende da PQ-062.
+
+## Segunda rodada (B8 a B10)
+
+- B8 (aceitar os termos precisava de dois cliques): o aceite espera a leitura alcançar, no web, Android e iOS.
+- B9 (papel antigo depois de promover ou rebaixar): consultas da família sem frescor e papel de quem vê corrigido pela leitura mais nova (web).
+- B10: "Sair da conta" no próprio perfil do dependente vinculado, nas três plataformas; sem "Excluir conta" nem "Sair da família" (RN-IDF-AUTH-010, RN-IDF-MEMBRO-007).
+- Pendente do responsável: o texto "(PQ-051)" na tela de termos, que está no protótipo aprovado.
+

@@ -420,6 +420,8 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
   const remove = useAction(useCases.removeMember);
   const [failure, setFailure] = useState<string | undefined>();
   const rename = useRename(family.familyId, profile, t.adult.editName, () => t.adult.editNameHelp);
+  const session = useSessionProvider();
+  const self = profile.memberId === viewer.memberId;
 
   const run = async (outcome: Promise<Outcome<unknown>>, done: () => void = () => undefined) => {
     setFailure(undefined);
@@ -535,7 +537,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
     }
   }
 
-  const title = profile.memberId === viewer.memberId ? `${name} ${t.common.you}` : name;
+  const title = self ? `${name} ${t.common.you}` : name;
   const meta = guardian ? t.dependent.meta : t.dependent.metaOther;
   const badge = <Badge tone="info">{t.badge.dependent}</Badge>;
   // "Você controla tudo" (Dependente): display title, body and the three areas, with the module icons on the
@@ -565,7 +567,7 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
       {failure}
     </Banner>
   ) : null;
-  const profileActions = guardian
+  const profileActions: ReactNode[] = guardian
     ? [
         <Button key="name" variant="outline" block={!wide} onClick={rename.open}>
           {t.adult.editName}
@@ -591,6 +593,20 @@ function DependentProfile({ viewer, family, invites, profile, confirm, closeDial
         </Button>,
       ]
     : [];
+  // A dependent with a linked account signs out from their own profile (RF-IDF-AUTH-008). They do not delete the
+  // account (RN-IDF-AUTH-010) nor leave the family (RN-IDF-MEMBRO-007): only the guardian unlinks or removes.
+  if (self && !guardian) {
+    profileActions.push(
+      <Button
+        key="signout"
+        variant="text"
+        block={!wide}
+        onClick={() => confirm({ title: t.adult.signOutTitle, body: t.adult.signOutBody, confirm: t.common.signOut, onConfirm: () => session.signOut() })}
+      >
+        {t.common.signOut}
+      </Button>,
+    );
+  }
 
   if (wide) {
     // FamiliaAdaptativa: the account situation is a fact of the profile card; its actions join the profile's.
@@ -797,7 +813,7 @@ export function MemberPage() {
   const members = useMembers(familyId);
   const invites = usePendingInvites(familyId, viewer?.isAdmin ?? false);
   const profile = useMemberProfile(familyId, memberId);
-  const data = useDataScreen([profile, members, summary, invites]);
+  const data = useDataScreen([profile, members, summary, invites, context]);
   const [dialog, setDialog] = useState<ConfirmSpec | null>(null);
   const [shared, setShared] = useState<{ name: string; url: string | null; validityDays?: number; title?: string } | null>(null);
 

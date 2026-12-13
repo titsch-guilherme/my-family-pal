@@ -41,3 +41,15 @@ O teste manual de 2026-12-13 no web-app de dev, com a conta do responsável, ach
 - **B6** (banner de cookies voltou uma vez depois do login): visto uma vez só, sem reprodução; fica em observação.
 - **B7** (recarregar a página exige novo login): comportamento documentado, depende da PQ-062 (token handler com cookie HttpOnly).
 - O retorno do teste dos fluxos que precisam de uma segunda conta Google continua pendente na thread do teste.
+
+## Segunda rodada do teste (B8 a B10)
+
+| Bug | Causa | Correção | Teste |
+|---|---|---|---|
+| B8 · o primeiro "Aceitar e criar conta" salva a conta, mas a tela fica nos termos | O comando de cadastro responde antes de a projeção alcançar; a leitura logo depois ainda não tinha a conta, e a tela seguinte devolvia para os termos | `acceptTerms` relê o contexto em intervalos curtos (até cerca de 6 s) até a leitura trazer a versão aceita, e só então segue. Mesma correção no Android e no iOS, que tinham o mesmo defeito | web `rf-idf-auth.test.tsx`; Android `AccountTest`; iOS `AccountTests`, RF-IDF-AUTH-011 C01 |
+| B9 · depois de promover ou rebaixar, a tela da pessoa mantém o papel antigo | As consultas da família ficavam 30 s "frescas" e o papel de quem vê vinha do contexto, que não era relido | Consultas da família sem tempo de frescor; a leitura mais nova do perfil corrige a lista e o papel de quem vê no contexto, e as telas Família e Membro também esperam o contexto | `rf-idf-familia.test.tsx`, RF-IDF-FAMILIA-004 C01 e RF-IDF-FAMILIA-005 C01 |
+| B10 · dependente com conta vinculada não tem Sair nem Excluir conta | O perfil do dependente só montava ações para o responsável | "Sair da conta" no próprio perfil do dependente (RF-IDF-AUTH-008), nas três plataformas. "Excluir conta" e "Sair da família" ficam de fora de propósito: RN-IDF-AUTH-010 (o dependente vinculado não exclui a conta) e RN-IDF-MEMBRO-007 (não sai da família sozinho) | web `rf-app-nav-dependente.test.tsx`; Android `FamilyScreenContentTest`; iOS `FamilyScenarioTests`, RF-IDF-AUTH-008 C01 |
+
+- **B9 no Android e no iOS:** pela leitura do código, as telas relêem o contexto ao abrir (`loadFamily` no Android, `refresh` no iOS), então o defeito do web não se repete. Não houve mudança nos apps.
+- **B10 e as permissões de dependente:** a correção só mostra "Sair da conta" ao próprio dependente. Não muda nenhuma permissão do serviço nem das ações do responsável (adicionar, remover, vincular, converter, renomear), que a thread "Aplicar regras do 02 nos módulos 01 e 03" vai rever.
+- **Texto "(PQ-051)" na tela de termos (a decidir pelo responsável):** o código da pergunta aparece para o usuário, mas está no protótipo aprovado `05-design/telas/3-aprovado/identidade-e-familia/Termos/Termos.dc.html`. Mudar só o código descasaria do protótipo e mudar o protótipo invalida a aprovação; ficou como está até o responsável decidir.

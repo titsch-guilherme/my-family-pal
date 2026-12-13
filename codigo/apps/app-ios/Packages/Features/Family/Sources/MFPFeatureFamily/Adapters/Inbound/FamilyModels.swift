@@ -381,7 +381,9 @@ extension MemberModel.Content {
             return (invite.map { [$0.state == .expired ? .renewInvite : .shareInvite] } ?? []) + [.fixName] + (invite == nil ? [] : [.cancelInvite])
         }
         if member.kind == .dependent {
-            guard data.viewer.isAdmin else { return [] }
+            // O dependente com conta vinculada, no próprio perfil, só sai da conta (RF-IDF-AUTH-008, RN-IDF-AUTH-010,
+            // RN-IDF-MEMBRO-007).
+            guard data.viewer.isAdmin else { return own ? [.signOut] : [] }
             let account: [ProfileAction] = switch dependentLink {
             case .none: [.shareLink]
             case .pending: [.shareLinkAgain, .cancelLink]

@@ -4,7 +4,7 @@
 import { useSnackbar } from '@mfp/ui';
 import { isHttpError } from '@mfp/web-networking';
 import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { InvalidNameError } from '../../../application/family-use-cases.ts';
 import { useFamilyUseCases } from '../../../di/family-dependencies.tsx';
 import type { MemberItem, MemberProfile, MyContext } from '../../../domain/family.ts';
@@ -38,7 +38,7 @@ export const httpStatus = (error: unknown): number | undefined => (isHttpError(e
 
 export function useMyContext(enabled = true) {
   const { queries } = useFamilyUseCases();
-  return useQuery({ queryKey: familyKeys.context, queryFn: ({ signal }) => queries.myContext({ signal }), retry: false, enabled });
+  return useQuery({ queryKey: familyKeys.context, queryFn: ({ signal }) => queries.myContext({ signal }), retry: false, enabled, staleTime: FRESH });
 }
 
 export function useFamilySummary(familyId: string | undefined) {
@@ -47,16 +47,24 @@ export function useFamilySummary(familyId: string | undefined) {
     queryKey: familyKeys.family(familyId ?? ''),
     queryFn: ({ signal }) => queries.family(familyId as string, { signal }),
     enabled: !!familyId,
+    staleTime: FRESH,
   });
 }
 
 export function useMembers(familyId: string | undefined) {
   const { queries } = useFamilyUseCases();
-  return useQuery({
+  const client = useQueryClient();
+  const result = useQuery({
     queryKey: familyKeys.members(familyId ?? ''),
     queryFn: ({ signal }) => queries.members(familyId as string, { signal }),
     enabled: !!familyId,
+    staleTime: FRESH,
   });
+  const { data, dataUpdatedAt } = result;
+  useEffect(() => {
+    if (familyId && data) for (const member of data) syncViewerRole(client, familyId, member, dataUpdatedAt);
+  }, [client, familyId, data, dataUpdatedAt]);
+  return result;
 }
 
 /** Pending invites: admins only (ListPendingInvites answers 403 to others). */
@@ -66,18 +74,61 @@ export function usePendingInvites(familyId: string | undefined, isAdmin: boolean
     queryKey: familyKeys.invites(familyId ?? ''),
     queryFn: ({ signal }) => queries.pendingInvites(familyId as string, { signal }),
     enabled: !!familyId && isAdmin,
+    staleTime: FRESH,
   });
 }
 
 export function useMemberProfile(familyId: string | undefined, memberId: string) {
   const { queries } = useFamilyUseCases();
-  return useQuery({
+  const client = useQueryClient();
+  const result = useQuery({
     queryKey: familyKeys.profile(familyId ?? '', memberId),
     queryFn: ({ signal }) => queries.memberProfile(familyId as string, memberId, { signal }),
     enabled: !!familyId,
     retry: false,
+    staleTime: FRESH,
   });
+  const { data, dataUpdatedAt } = result;
+  useEffect(() => {
+    if (familyId && data) syncMember(client, familyId, data, dataUpdatedAt);
+  }, [client, familyId, data, dataUpdatedAt]);
+  return result;
 }
+
+/**
+ * The family read models refetch whenever a screen opens (the cached data shows meanwhile, RN-APP-DADOS-002): another
+ * adult may have changed roles or names since (manual test of 2026-12-13, B9).
+ */
+const FRESH = 0;
+
+/**
+ * A profile just read is newer than the cached member list: the list takes its role, name and status. When it is the
+ * viewer, the viewer's own role follows too (B9: promoted, the list said Admin but the admin actions were missing;
+ * demoted, the list kept saying Admin while the profile said Member).
+ */
+const syncMember = (client: QueryClient, familyId: string, fresh: MemberItem, at: number): void => {
+  const membersState = client.getQueryState(familyKeys.members(familyId));
+  if (!membersState || membersState.dataUpdatedAt <= at) {
+    client.setQueryData<ReadonlyArray<MemberItem>>(familyKeys.members(familyId), (old) =>
+      old?.some((m) => m.memberId === fresh.memberId && (m.role !== fresh.role || m.displayName !== fresh.displayName || m.status !== fresh.status))
+        ? old.map((m) => (m.memberId === fresh.memberId ? { ...m, role: fresh.role, displayName: fresh.displayName, status: fresh.status } : m))
+        : old,
+    );
+  }
+  syncViewerRole(client, familyId, fresh, at);
+};
+
+/** The viewer's role in the cached context follows a newer read of the viewer's own member. */
+const syncViewerRole = (client: QueryClient, familyId: string, fresh: MemberItem, at: number): void => {
+  const context = client.getQueryData<MyContext>(familyKeys.context);
+  const contextAt = client.getQueryState(familyKeys.context)?.dataUpdatedAt ?? 0;
+  const family = context?.family;
+  if (!family || family.familyId !== familyId || family.memberId !== fresh.memberId || family.role === fresh.role || contextAt > at) return;
+  client.setQueryData<MyContext>(familyKeys.context, { ...context, family: { ...family, role: fresh.role } });
+  // The summary (admins) and the invites (admins only) depend on the role.
+  void client.invalidateQueries({ queryKey: familyKeys.family(familyId) });
+  void client.invalidateQueries({ queryKey: familyKeys.invites(familyId) });
+};
 
 export function useInvitePreview(token: string) {
   const { queries } = useFamilyUseCases();
