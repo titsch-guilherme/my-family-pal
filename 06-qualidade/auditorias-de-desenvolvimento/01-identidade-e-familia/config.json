@@ -201,18 +201,6 @@
       "regra": "métrica de fonte do Robolectric: arredondamento das linhas de texto, sem causa de layout"
     },
     {
-      "arquivo": "and-adicionar-dependente-compact.png",
-      "decisao": "DEC-018",
-      "tela": "Convite",
-      "estado": "dependente",
-      "tamanho": "compact",
-      "tema": "claro",
-      "prototipo_hash": "89fbb0446c7f5605",
-      "aderencia": 0.9488,
-      "regioes": [],
-      "regra": "Maestro no emulador: recorte e anti-aliasing"
-    },
-    {
       "arquivo": "and-familia-renomear-compact.png",
       "decisao": "DEC-018",
       "tela": "Familia",
@@ -223,6 +211,30 @@
       "aderencia": 0.9486,
       "regioes": [],
       "regra": "Maestro no emulador: recorte e anti-aliasing"
+    },
+    {
+      "arquivo": "and-adicionar-dependente-compact.png",
+      "tamanho": "compact",
+      "aderencia": 0.9324,
+      "regra": "Maestro no emulador: recorte, barras do sistema e anti-aliasing do texto, sem causa de layout (layout 99,9%)",
+      "tela": "Convite",
+      "estado": "dependente",
+      "tema": "claro",
+      "decisao": "DEC-170",
+      "prototipo_hash": "e34cebc125e4a1d6",
+      "regioes": []
+    },
+    {
+      "arquivo": "ios-adicionar-dependente-medium-nativo.png",
+      "tamanho": "medium",
+      "aderencia": 0.9468,
+      "regra": "métrica da fonte DM Sans no iOS: texto meio ponto mais alto ou mais baixo que no protótipo, sem causa de layout (layout 100%)",
+      "tela": "Convite",
+      "estado": "dependente",
+      "tema": "claro",
+      "decisao": "DEC-170",
+      "prototipo_hash": "e34cebc125e4a1d6",
+      "regioes": []
     }
   ],
   "telas_por_plataforma": [
