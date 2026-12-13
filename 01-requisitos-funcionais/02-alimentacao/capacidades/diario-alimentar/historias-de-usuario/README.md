@@ -63,7 +63,7 @@ Cenário: Dia futuro mostra o planejado
   Dado que o cardápio aprovado de amanhã tem almoço e jantar para "Marina"
   Quando ela toca na seta para frente
   Então vê o diário de amanhã com as refeições do cardápio, cada uma com a porção dela e a marca "Planejado"
-  E o topo mostra "Consumo estimado se seguir o cardápio" contra a meta dela
+  E o topo mostra "Planejado no cardápio. Consumo estimado se seguir o planejado." e o estimado contra a meta dela
   E não há "Adicionar alimento" nesse dia
 
 Cenário: Planejado não conta como consumido
@@ -125,7 +125,7 @@ Cenário: Alimento com restrição do membro
 ```gherkin
 Cenário: Produto encontrado
   Dado que "Marina" está registrando no jantar
-  Quando toca em "Ler código" e aponta a câmera para o código de um produto do catálogo
+  Quando toca em "Código de barras" e aponta a câmera para o código de um produto do catálogo
   Então o app abre o detalhe do produto já com a refeição "Jantar"
   E ela registra com "Registrar"
 
@@ -139,7 +139,7 @@ Cenário: Digitar o código
 
 Cenário: Produto não encontrado
   Quando o código não existe nos catálogos
-  Então o app oferece "Cadastrar este produto" com o código preenchido (RF-ALI-ALIMENTO-008)
+  Então o app oferece "Cadastrar com este código" com o código preenchido (RF-ALI-ALIMENTO-008)
   E, depois de cadastrado, volta para registrar o produto na refeição
 
 Cenário: Dependente com conta
@@ -318,12 +318,12 @@ Cenário: Outro adulto da família
 ```gherkin
 Cenário: Nutrientes somados
   Dado que os alimentos registrados hoje têm fibras e sódio informados
-  Quando "Marina" abre "Nutrientes do dia"
+  Quando "Marina" abre "Nutrientes de hoje"
   Então vê a soma de cada nutriente do catálogo, na ordem do catálogo
 
 Cenário: Nutriente com dado parcial
   Dado que um dos itens de hoje não informa sódio
-  Então o sódio aparece com a nota "Parcial: 1 item sem este dado"
+  Então o sódio aparece com a nota "* Parcial: 1 item sem este dado"
 ```
 
 ### RF-ALI-DIARIO-013 — Faixa recomendada de calorias por refeição
@@ -416,7 +416,7 @@ Cenário: Refeição abaixo da faixa
   Dado que "Marina" tem meta de 1.800 kcal e o café da manhã tem faixa recomendada de 360 a 540 kcal
   E registrou no café da manhã só 1 colher de sopa de requeijão, 64 kcal
   Quando abre o café da manhã de hoje
-  Então vê os itens registrados, "Total 64 kcal", "Recomendado 360 a 540 kcal" e a situação "Abaixo da faixa"
+  Então vê os itens registrados, o "Total da refeição" de 64 kcal, "Recomendado 360 a 540 kcal" e a situação "Abaixo da faixa"
   E vê a distribuição das calorias entre carboidrato, proteína e gordura, em %
   E vê os nutrientes somados da refeição, marcados como parciais quando faltar dado
 

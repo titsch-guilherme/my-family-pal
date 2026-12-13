@@ -7537,6 +7537,33 @@
         "ios:menu",
         "web:menu"
       ]
+    },
+    "diary.planned": {
+      "en-US": "Planned",
+      "pt-BR": "Planejado",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "targets.adjust": {
+      "en-US": "Adjust",
+      "pt-BR": "Ajustar",
+      "destinos": [
+        "android:foods",
+        "ios:foods",
+        "web:foods"
+      ]
+    },
+    "recipes.pickOneMeal": {
+      "en-US": "Pick at least one meal",
+      "pt-BR": "Marque ao menos uma refeição",
+      "destinos": [
+        "android:recipes",
+        "ios:recipes",
+        "web:recipes"
+      ]
     }
   }
 }

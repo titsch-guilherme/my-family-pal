@@ -45,3 +45,11 @@ Mergear o PR 56 e seguir com os próximos passos: fechar o pacote de implementa�
 
 - **Módulo 00 (DIV-014): aplicado.** `RN-APP-NAV-008`, o cenário "Seções de Alimentação" e o estado `secoesAlimentacao` da NavegacaoPrincipal passam a "Cardápio · Diário · Receitas · Alimentos". Rodada `10-revisoes-de-requisitos/00-compartilhado/revisoes/2026-12-12-r08` gerada com 3 itens. Enquanto ela não é aprovada, o 00 cai de 15 para 4 RFs prontos (a capacidade de navegação mudou); por isso a aprovação da r08 deve vir junto com o merge.
 - **Módulos 01 e 03 (DIV-012, DIV-015): não aplicado.** No 01 há 32 linhas que ligam administrador a dependente (regras, matriz `RN-IDF-MEMBRO-012`, cenários) e o módulo já está implementado e validado nas três plataformas; trocar "administrador" por "qualquer adulto" pede escolher ação por ação (criar, remover, converter, editar) e mexe em código entregue. O 03 está em implementação em outra branch. Não é correção de texto: fica para o responsável, com proposta própria.
+
+## Depois da aprovação da r08 (2026-12-13)
+
+- Rodada `r08` do módulo 00 registrada como aprovada ("r-08 aprovado", na thread); DIV-014 corrigida. O registro de validação do `RF-APP-NAV-007` passou a apontar para o cenário renomeado e ficou "a revalidar": os três apps ainda mostram Alimentação com três seções.
+- PR 60 mergeado.
+- DIV-081 (`DEC-060`, vale a redação da tela): 16 frases ajustadas nos cenários de 14 RFs do 02; três textos novos no catálogo; MetaNutricional ganhou "Ajustar" na meta sugerida e o Diario a marca "Planejado" no dia futuro. Rodada `10-revisoes-de-requisitos/02-alimentacao/revisoes/2026-12-12-r06` gerada.
+- DIV-082 aberta: cobertura por macro no cardápio (o RF pede "Prot. 98%", a tela mostra uma cobertura só).
+- DIV-012 e DIV-015 (módulos 01 e 03) seguem sem aplicar; pedem thread própria.

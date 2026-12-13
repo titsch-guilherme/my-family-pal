@@ -16,23 +16,33 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-12T22:52:45. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-12T23:06:44. Não edite à mão._
 
 ## Prontidão atual (2026-12-12)
 
-**71 de 71 RFs prontos para desenvolvimento (100.0%)**; 0 artefatos bloqueando.
+**39 de 71 RFs prontos para desenvolvimento (54.9%)**; 17 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
-| Requisito | 71 | 71 | 0 |
+| Requisito | 71 | 56 | 0 |
 | Pergunta em aberto | 36 | 36 | 0 |
 | ADR | 13 | 11 | 1 |
 | Componente | 28 | 28 | 0 |
-| Tela | 7 | 7 | 0 |
+| Tela | 7 | 5 | 0 |
 | Fluxo | 3 | 3 | 0 |
 
 Principais bloqueios:
 
+- Tela Diario — alterada depois da aprovação (12 RF)
+- Tela MetaNutricional — alterada depois da aprovação (10 RF)
+- RF-ALI-ALIMENTO-001 — Buscar alimento por nome — alterado depois da aprovação (1 RF)
+- RF-ALI-ALIMENTO-008 — Código de barras não encontrado — alterado depois da aprovação (1 RF)
+- RF-ALI-CARDAPIO-001 — Ver o cardápio da semana — alterado depois da aprovação (1 RF)
+- RF-ALI-CARDAPIO-004 — Ajustar uma refeição — alterado depois da aprovação (1 RF)
+- RF-ALI-CARDAPIO-005 — Aprovar o cardápio — alterado depois da aprovação (1 RF)
+- RF-ALI-CARDAPIO-008 — Navegar entre semanas e consultar semanas passadas — alterado depois da aprovação (1 RF)
+- RF-ALI-CARDAPIO-010 — Replicar (duplicar) uma refeição de outro dia ou refeição — alterado depois da aprovação (1 RF)
+- RF-ALI-CARDAPIO-012 — Replicar (duplicar) um cardápio semanal anterior — alterado depois da aprovação (1 RF)
 
 ## Auditorias
 
@@ -44,6 +54,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
+| [2026-12-12-r06](revisoes/2026-12-12-r06/) | 2026-12-12 | — | — | — | — | — |
 | [2026-12-12-r05](revisoes/2026-12-12-r05/) | 2026-12-12 | 2026-12-12 | Guilherme | 1 | 1 | 0 |
 | [2026-12-12-r04](revisoes/2026-12-12-r04/) | 2026-12-12 | 2026-12-12 | Guilherme | 1 | 1 | 0 |
 | [2026-12-12-r04](revisoes/2026-12-12-r04/) | 2026-12-12 | 2026-12-12 | Guilherme | 1 | 1 | 0 |

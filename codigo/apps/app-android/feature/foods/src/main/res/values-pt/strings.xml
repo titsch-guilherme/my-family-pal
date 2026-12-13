@@ -263,4 +263,8 @@
 
     <string name="nutrition_serving">porção</string>
     <string name="nutrition_servings">porções</string>
+
+    <string name="diary_planned">Planejado</string>
+
+    <string name="targets_adjust">Ajustar</string>
 </resources>

@@ -204,6 +204,7 @@ export const PT_BR = {
     allergyWarning: (allergen: string, member: string) => `Contém ${allergen}, que está nas alergias de ${member}`,
     offlineBanner: 'Sem conexão. Você vê o diário guardado neste aparelho; para registrar ou alterar, conecte-se.',
     copyMealFromOtherDay: 'Copiar refeição de outro dia',
+    planned: 'Planejado',
   },
   targets: {
     title: 'Meta nutricional',
@@ -256,6 +257,7 @@ export const PT_BR = {
     removeTitle: 'Remover a sua meta?',
     removeBody: 'O diário passa a mostrar só o consumido, e o cardápio usa 1 porção para você. O histórico continua guardado.',
     sumNot100: 'Ajuste para somar 100%',
+    adjust: 'Ajustar',
   },
   restrictions: {
     title: 'Dieta e alergias',
@@ -479,6 +481,7 @@ export const EN_US: Texts = {
     allergyWarning: (allergen: string, member: string) => `Contains ${allergen}, which is one of ${member}'s allergies`,
     offlineBanner: "You're offline. You see the diary saved on this device; connect to log or change.",
     copyMealFromOtherDay: 'Copy a meal from another day',
+    planned: 'Planned',
   },
   targets: {
     title: 'Nutrition target',
@@ -531,6 +534,7 @@ export const EN_US: Texts = {
     removeTitle: 'Remove your target?',
     removeBody: 'The diary will show only what you ate, and the menu uses 1 serving for you. The history is kept.',
     sumNot100: 'Adjust to add up to 100%',
+    adjust: 'Adjust',
   },
   restrictions: {
     title: 'Diet and allergies',

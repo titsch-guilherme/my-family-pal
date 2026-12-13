@@ -1,16 +1,20 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "3634de81",
-  "data": "2026-12-12T23:02:50",
+  "sha": "d013e784",
+  "data": "2026-12-12T23:22:09",
   "pronto": false,
-  "bloqueios": 4,
+  "bloqueios": 8,
   "secoes": [
     {
       "chave": "requisitos",
       "titulo": "Requisitos aprovados e sem mudança depois",
-      "bloqueios": [],
+      "bloqueios": [
+        "32 RF(s) não prontos: RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-008, RF-ALI-MACRO-001, RF-ALI-MACRO-002, RF-ALI-MACRO-003, RF-ALI-MACRO-004, RF-ALI-MACRO-005, RF-ALI-MACRO-008…",
+        "26 tela(s) ou fluxo(s) aprovados antes de uma mudança do RF (/sincronizar-prototipo), ex.: alimentacao/AdicionarAlimento × RF-ALI-ALIMENTO-001; alimentacao/AdicionarAlimento × RF-ALI-ALIMENTO-008; alimentacao/AdicionarAlimento × RF-ALI-DIARIO-004",
+        "18 item(ns) aprovados e alterados depois (nova rodada, ou `recarimbar` se a correção foi mecânica): RF-ALI-CARDAPIO-001, RF-ALI-CARDAPIO-004, RF-ALI-CARDAPIO-005, RF-ALI-CARDAPIO-008, RF-ALI-CARDAPIO-010, RF-ALI-CARDAPIO-012, RF-ALI-ALIMENTO-001, RF-ALI-ALIMENTO-008…"
+      ],
       "avisos": [],
-      "resumo": "71 de 71 RFs prontos"
+      "resumo": "39 de 71 RFs prontos"
     },
     {
       "chave": "prototipo",
@@ -23,15 +27,15 @@
       "chave": "textos",
       "titulo": "Catálogo de textos completo",
       "bloqueios": [
-        "22 texto(s) de cenário fora do catálogo, ex.: RF-ALI-ALIMENTO-001: \"Nenhum alimento encontrado\" não está no catálogo de textos (pt-BR)"
+        "1 texto(s) de cenário fora do catálogo, ex.: RF-ALI-CARDAPIO-003: \"Prot. 98%\" não está no catálogo de textos (pt-BR)"
       ],
       "avisos": [
-        "RF-ALI-ALIMENTO-001: \"Nenhum alimento encontrado\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento, Alimentos)",
+        "RF-ALI-ALIMENTO-001: \"Nada encontrado para “xyzw”\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento, Alimentos)",
         "RF-ALI-ALIMENTO-002: \"Produto encontrado · código 7891234567895\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento)",
         "RF-ALI-ALIMENTO-003: \"Valores por 100 g\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento, Alimentos)",
         "RF-ALI-ALIMENTO-004: \"Já está no catálogo da família\" não aparece em nenhum protótipo do módulo (telas do RF: Alimentos)",
-        "RF-ALI-ALIMENTO-008: \"Produto não encontrado\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento)",
-        "RF-ALI-ALIMENTO-008: \"Cadastrar este produto\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento)"
+        "RF-ALI-ALIMENTO-008: \"Não encontramos o código 7890000000017\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento)",
+        "RF-ALI-ALIMENTO-011: \"6,8 fl oz\" não aparece em nenhum protótipo do módulo (telas do RF: AdicionarAlimento, Alimentos)"
       ],
       "resumo": ""
     },
@@ -75,7 +79,8 @@
       "bloqueios": [
         "divergência DIV-012 (decidida): `RN-IDF-MEMBRO-009` (aprovada): o app não coleta data de nascimento",
         "divergência DIV-015 (decidida): `PQ-025` e `IDF-P-07` (módulo 01, aprovado): responsáveis pelos dependentes são os adminis",
-        "divergência DIV-081 (aberta): 20 frases entre aspas nos cenários dos RFs do 02 (ex.: \"Nenhum alimento encontrado\", \"Prod"
+        "divergência DIV-081 (decidida): 20 frases entre aspas nos cenários dos RFs do 02 (ex.: \"Nenhum alimento encontrado\", \"Prod",
+        "divergência DIV-082 (aberta): `RF-ALI-CARDAPIO-003` e `RN-ALI-CARDAPIO-005`: cobertura **por macro** (\"Prot. 98%\"), aten"
       ],
       "avisos": [],
       "resumo": ""

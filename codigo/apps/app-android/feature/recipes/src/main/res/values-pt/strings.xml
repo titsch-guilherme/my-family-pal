@@ -77,4 +77,6 @@
 
     <string name="nutrition_serving">porção</string>
     <string name="nutrition_servings">porções</string>
+
+    <string name="recipes_pick_one_meal">Marque ao menos uma refeição</string>
 </resources>
