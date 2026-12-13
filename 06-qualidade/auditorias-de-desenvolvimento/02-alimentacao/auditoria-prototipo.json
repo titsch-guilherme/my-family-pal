@@ -1,7 +1,7 @@
 {
   "modulo": "02-alimentacao",
-  "sha": "2ff482d6",
-  "gerado_em": "2026-12-13T04:04:27",
+  "sha": "2cf150e1",
+  "gerado_em": "2026-12-13T04:23:54",
   "tamanhos": [
     "compact",
     "medium",
@@ -73,7 +73,7 @@
     "Cardapio": {
       "prototipo": "05-design/telas/3-aprovado/alimentacao/Cardapio/Cardapio.dc.html",
       "etapa": "3-aprovado",
-      "hash": "f2e561450626185e",
+      "hash": "cad3242be2a3861c",
       "estados": [
         "semana",
         "vazio",
@@ -94,7 +94,7 @@
       "aceitos": [],
       "textos_fora": [],
       "textos": {
-        "catalogo": 78,
+        "catalogo": 80,
         "dado": 38,
         "fora": 0
       },
@@ -224,7 +224,7 @@
       "estado": 0
     },
     "textos": {
-      "catalogo": 509,
+      "catalogo": 511,
       "dado": 312,
       "fora": 0
     }

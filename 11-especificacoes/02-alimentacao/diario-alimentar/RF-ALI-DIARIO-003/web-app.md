@@ -7,7 +7,7 @@ rf: RF-ALI-DIARIO-003
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/diario-alimentar/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 46c6e1f9cd24658d
+base: 3ef4852bbef69eb8
 atualizado: 2026-12-12
 ---
 
@@ -133,6 +133,17 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - AdicionarAlimento: `.sx-row`: gap 12px
 - AdicionarAlimento: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `adicionar-alimento-busca` | AdicionarAlimento `busca` | compact, medium, expanded, large | — |
+| `adicionar-alimento-registrado` | AdicionarAlimento `registrado` | compact, medium, expanded, large | — |
+| `adicionar-alimento-cadastrar` | AdicionarAlimento `cadastrar` | compact, medium, expanded, large | — |
+| `adicionar-alimento-detalhe` | AdicionarAlimento `detalhe` | compact, medium, expanded, large | — |
+| `adicionar-alimento-aviso` | AdicionarAlimento `aviso` | compact, medium, expanded, large | — |
+| `diario-sem-conexao` | Diario `semConexao` | compact, medium, expanded, large | — |
+
 **Fluxos:** [01-registrar-no-diario](../../../../05-design/fluxos/3-aprovado/alimentacao/01-registrar-no-diario/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
@@ -196,7 +207,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | RN | `RN-ALI-DIARIO-019` | `e8f741a586813586` |
 | Contrato | `codigo/contratos/nutrition/commands/LogFood.v1.json` | `f8bab0cf0a46df0a` |
 | Contrato | `codigo/contratos/nutrition/events/DiaryEntriesLogged.v1.json` | `8438bf70eb8ab719` |
-| Tela | `alimentacao/AdicionarAlimento` | `67ff5eca4a0603cb` |
+| Tela | `alimentacao/AdicionarAlimento` | `c690642d80f89581` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
 | Componente | `Button` | `14619664fcc3d575` |
@@ -228,3 +239,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d) |

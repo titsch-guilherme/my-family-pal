@@ -7,7 +7,7 @@ rf: RF-ALI-CARDAPIO-008
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: b1942fd192106fdd
+base: 6b85b4f5000d23c8
 atualizado: 2026-12-12
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Cardapio |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
@@ -85,7 +85,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
 |---|---|---|---|---|
 | Cardapio | `mfp-action-dock` | — | `ActionDock` | ✓ |
-| Cardapio | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3` | `Avatar` | ✓ |
+| Cardapio | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `Avatar` | ✓ |
 | Cardapio | `mfp-banner` | `info`, `warning` | `Banner` | ✓ |
 | Cardapio | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `text` | `Button` | ✓ |
 | Cardapio | `mfp-card` | — | `Card` | ✓ |
@@ -137,11 +137,19 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Cardapio: `.sx-row`: gap 12px
 - Cardapio: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `cardapio-semana` | Cardapio `semana` | compact, medium, expanded, large | — |
+| `cardapio-semana-passada` | Cardapio `semanaPassada` | compact, medium, expanded, large | — |
+
 **Fluxos:** [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
+- **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -179,11 +187,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-ALI-CARDAPIO-008` | `4e5fc71777cafa6f` |
-| Cenário | `Navegação` | `dded0a89a4a799b8` |
+| Cenário | `Navegação` | `8182497657fee71e` |
 | Cenário | `Semana passada` | `c7958c7fdcc86512` |
 | RN | `RN-ALI-CARDAPIO-011` | `fb092ed6f969ccf0` |
-| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `a3d5e3455f9638df` |
-| Tela | `alimentacao/Cardapio` | `c06c94a4d387a4da` |
+| Contrato | `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` | `9668c9a1a3a77f79` |
+| Tela | `alimentacao/Cardapio` | `bf4d544a18ee9da0` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -218,3 +226,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Cenário `Navegação` (dded0a89→81824976); Contrato `codigo/contratos/nutrition/queries/GetWeeklyMenu.v1.json` (a3d5e345→9668c9a1); Tela `alimentacao/Cardapio` (c06c94a4→bf4d544a) |

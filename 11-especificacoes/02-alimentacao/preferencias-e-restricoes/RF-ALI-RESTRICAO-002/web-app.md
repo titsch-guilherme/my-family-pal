@@ -7,7 +7,7 @@ rf: RF-ALI-RESTRICAO-002
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/preferencias-e-restricoes/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: 061b18a5280c4d49
+base: 3535c607522d8465
 atualizado: 2026-12-12
 ---
 
@@ -121,6 +121,14 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - Restricoes: `.sx-row`: gap 12px
 - Restricoes: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (capturar-web.cjs (quatro tamanhos); arquivo `web-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `restricoes-ver` | Restricoes `ver` | compact, medium, expanded, large | — |
+| `restricoes-alergias` | Restricoes `alergias` | compact, medium, expanded, large | — |
+| `restricoes-salvo` | Restricoes `salvo` | compact, medium, expanded, large | — |
+
 **Fluxos:** [03-meta-restricoes-e-catalogo](../../../../05-design/fluxos/3-aprovado/alimentacao/03-meta-restricoes-e-catalogo/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
@@ -175,7 +183,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Contrato | `codigo/contratos/nutrition/commands/SetDietaryRestrictions.v1.json` | `f75b9fceb963dc73` |
 | Contrato | `codigo/contratos/nutrition/events/DietaryRestrictionsSet.v1.json` | `cfb19f52fd0ef4f3` |
 | Contrato | `codigo/contratos/nutrition/queries/GetDietaryRestrictions.v1.json` | `7f323bbd548ddbb0` |
-| Tela | `alimentacao/Restricoes` | `b0b100c09eef6c26` |
+| Tela | `alimentacao/Restricoes` | `311a96b6e98dc832` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -202,3 +210,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Tela `alimentacao/Restricoes` (b0b100c0→311a96b6) |

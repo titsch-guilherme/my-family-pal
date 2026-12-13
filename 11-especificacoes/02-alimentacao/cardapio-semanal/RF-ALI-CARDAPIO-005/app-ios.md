@@ -7,7 +7,7 @@ rf: RF-ALI-CARDAPIO-005
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/cardapio-semanal/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 00333c0ad44ac80b
+base: def7f7439b3e5d1f
 atualizado: 2026-12-12
 ---
 
@@ -24,7 +24,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r02 (2026-12-12) |
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-12-r07 (2026-12-13) |
 | Auditoria de prontidão do RF | ✅ | sem falhas |
 | Telas em `3-aprovado` | ✅ | Cardapio |
 | Componentes do design system em `3-aprovado` | ✅ | 20 componentes |
@@ -84,7 +84,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Tela | Bloco do protótipo | Variantes usadas | No código | Existe |
 |---|---|---|---|---|
 | Cardapio | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
-| Cardapio | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-3` | `MfpAvatar` | ✓ |
+| Cardapio | `mfp-avatar` | `sm`, `tone-1`, `tone-2`, `tone-4` | `MfpAvatar` | ✓ |
 | Cardapio | `mfp-banner` | `info`, `warning` | `MfpBanner` | ✓ |
 | Cardapio | `mfp-button` | `lg`, `outline`, `primary`, `secondary`, `text` | `MfpButton` | ✓ |
 | Cardapio | `mfp-card` | — | `MfpCard` | ✓ |
@@ -136,12 +136,21 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - Cardapio: `.sx-row`: gap 12px
 - Cardapio: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `cardapio-rascunho` | Cardapio `rascunho` | compact | — |
+| `cardapio-aprovar` | Cardapio `aprovar` | compact | — |
+| `cardapio-aprovado` | Cardapio `aprovado` | compact | — |
+
 **Fluxos:** [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
+- **DEC-061** (2026-12-13): Com o responsável ausente, a thread segue a decisão que parecer correta e só documenta; ele pode desfazer depois. Aplicado no módulo 02: os ajustes de frase da r07 contam como aprovados; a tela Cardapio ganha a cobertura por macro que o RF pede (DIV-082); MetaNutricional e Diario ganham "Ajustar" e "Planejado"; o PR…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -180,13 +189,13 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Tipo | Artefato | Hash |
 |---|---|---|
 | RF | `RF-ALI-CARDAPIO-005` | `ce71287bb46599d1` |
-| Cenário | `Aprovação` | `73f72a8fae880858` |
+| Cenário | `Aprovação` | `69e387f2da0da4d3` |
 | Cenário | `Edição de cardápio aprovado` | `54414562802995f9` |
 | RN | `RN-ALI-CARDAPIO-002` | `03d18dc88488356a` |
 | RN | `RN-ALI-CARDAPIO-010` | `7aff1847dcb1b982` |
 | Contrato | `codigo/contratos/nutrition/commands/ApproveWeeklyMenu.v1.json` | `5dd29ca38f080cbc` |
 | Contrato | `codigo/contratos/nutrition/events/WeeklyMenuApproved.v1.json` | `7d87be2ae0a1240e` |
-| Tela | `alimentacao/Cardapio` | `c06c94a4d387a4da` |
+| Tela | `alimentacao/Cardapio` | `bf4d544a18ee9da0` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Avatar` | `6401c9f0d21fa338` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
@@ -221,3 +230,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Cenário `Aprovação` (73f72a8f→69e387f2); Tela `alimentacao/Cardapio` (c06c94a4→bf4d544a) |

@@ -7,7 +7,7 @@ rf: RF-ALI-RECEITA-009
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-receitas/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-ios]
-base: 5bd1fa762ad8c819
+base: a6c5608ba2e7efb4
 atualizado: 2026-12-12
 ---
 
@@ -138,6 +138,12 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - Receitas: `.sx-row`: gap 12px
 - Receitas: `.sx-fab-space`: height 72px
 
+**Capturas esperadas** (swift-snapshot-testing (scripts/snapshots.sh) e Maestro (simulador de referência); arquivo `ios-<id>-<tamanho>[-escuro].png`; roteiro em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/roteiro-de-captura.json`):
+
+| Captura | Tela e estado | Tamanhos | Observação |
+|---|---|---|---|
+| `receitas-detalhe` | Receitas `detalhe` | compact | — |
+
 **Fluxos:** [02-planejar-a-semana](../../../../05-design/fluxos/3-aprovado/alimentacao/02-planejar-a-semana/README.md).
 
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
@@ -184,8 +190,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Cenário | `Conteúdo por porção` | `1c05d3de251880b3` |
 | Cenário | `Nutrientes por porção` | `d7459c4fc65ba8ce` |
 | RN | `RN-ALI-RECEITA-010` | `174421a1594ad27f` |
-| Contrato | `codigo/contratos/nutrition/queries/GetRecipe.v1.json` | `b3f4424458e2377a` |
-| Tela | `alimentacao/Receitas` | `40ee9cb1f7c7cd38` |
+| Contrato | `codigo/contratos/nutrition/queries/GetRecipe.v1.json` | `5ba6ab8a078cea10` |
+| Tela | `alimentacao/Receitas` | `ad599d63540f9a21` |
 | Componente | `ActionDock` | `8b6041c420c15255` |
 | Componente | `Badge` | `ee6d5a9ea892e214` |
 | Componente | `Banner` | `ccded58ba9b878c6` |
@@ -220,3 +226,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
+| 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetRecipe.v1.json` (b3f44244→5ba6ab8a); Tela `alimentacao/Receitas` (40ee9cb1→ad599d63) |

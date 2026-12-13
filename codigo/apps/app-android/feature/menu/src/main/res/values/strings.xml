@@ -93,4 +93,8 @@
 
     <string name="nutrition_serving">serving</string>
     <string name="nutrition_servings">servings</string>
+
+    <string name="menu_protein_coverage">Prot. %1$s%</string>
+    <string name="menu_carbs_coverage">Carbs %1$s%</string>
+    <string name="menu_fat_coverage">Fat %1$s%</string>
 </resources>

@@ -50,6 +50,16 @@ Mergear o PR 56 e seguir com os próximos passos: fechar o pacote de implementa�
 
 - Rodada `r08` do módulo 00 registrada como aprovada ("r-08 aprovado", na thread); DIV-014 corrigida. O registro de validação do `RF-APP-NAV-007` passou a apontar para o cenário renomeado e ficou "a revalidar": os três apps ainda mostram Alimentação com três seções.
 - PR 60 mergeado.
-- DIV-081 (`DEC-060`, vale a redação da tela): 16 frases ajustadas nos cenários de 14 RFs do 02; três textos novos no catálogo; MetaNutricional ganhou "Ajustar" na meta sugerida e o Diario a marca "Planejado" no dia futuro. Rodada `10-revisoes-de-requisitos/02-alimentacao/revisoes/2026-12-12-r06` gerada.
+- DIV-081 (`DEC-060`, vale a redação da tela): 16 frases ajustadas nos cenários de 14 RFs do 02; três textos novos no catálogo; MetaNutricional ganhou "Ajustar" na meta sugerida e o Diario a marca "Planejado" no dia futuro. Rodada `r06` gerada e substituída pela `r07` depois da DIV-082.
 - DIV-082 aberta: cobertura por macro no cardápio (o RF pede "Prot. 98%", a tela mostra uma cobertura só).
 - DIV-012 e DIV-015 (módulos 01 e 03) seguem sem aplicar; pedem thread própria.
+
+## Pacote carimbado (2026-12-13)
+
+O responsável escreveu "depois de ajustar as frases pode inicar o desenvolvimento do 02, ja considere aprovado" e avisou que ficaria ausente (`DEC-061`).
+
+- Rodada `2026-12-12-r07` do 02 registrada como aprovada: 15 RFs, o catálogo de textos e 3 telas. O ADR-0024 ficou sem decisão.
+- DIV-082 corrigida: a tela Cardapio mostra a cobertura por macro de cada membro, com os valores dos dados de exemplo.
+- DIV-012 e DIV-015 passaram para uma seção própria do registro de divergências: não seguram o código do 02.
+- Specs do 02 regeradas. `pronto 02-alimentacao --carimbar`: PRONTO, pacote em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/pacote.json`.
+- Próximo passo: implementação, com o web abrindo caminho (regra 22), em threads próprias por plataforma.

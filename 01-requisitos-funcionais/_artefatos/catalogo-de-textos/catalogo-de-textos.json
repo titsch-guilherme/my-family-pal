@@ -7564,6 +7564,42 @@
         "ios:recipes",
         "web:recipes"
       ]
+    },
+    "menu.proteinCoverage": {
+      "en-US": "Prot. {percent}%",
+      "pt-BR": "Prot. {percent}%",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.carbsCoverage": {
+      "en-US": "Carbs {percent}%",
+      "pt-BR": "Carb. {percent}%",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
+    },
+    "menu.fatCoverage": {
+      "en-US": "Fat {percent}%",
+      "pt-BR": "Gord. {percent}%",
+      "parametros": [
+        "percent"
+      ],
+      "destinos": [
+        "android:menu",
+        "ios:menu",
+        "web:menu"
+      ]
     }
   }
 }
