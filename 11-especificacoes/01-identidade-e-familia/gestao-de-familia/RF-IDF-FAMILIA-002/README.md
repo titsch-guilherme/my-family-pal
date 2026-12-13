@@ -4,14 +4,14 @@ status: gerado
 rf: RF-IDF-FAMILIA-002
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia]
 afeta: [servico-identidade-familia, app-android, app-ios, web-app]
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-FAMILIA-002 — Tela Família (gerenciar membros)
 
 _Gerado por `11-especificacoes/_ferramentas/especificacao.py`; não edite à mão._
 
-Requisito: [RF-IDF-FAMILIA-002](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario/README.md#rf-idf-familia-002--tela-família-gerenciar-membros) · capacidade `gestao-de-familia` · revisão: aprovado em 2026-12-08-r02 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-002.md`
+Requisito: [RF-IDF-FAMILIA-002](../../../../01-requisitos-funcionais/01-identidade-e-familia/capacidades/gestao-de-familia/historias-de-usuario/README.md#rf-idf-familia-002--tela-família-gerenciar-membros) · capacidade `gestao-de-familia` · revisão: aprovado em 2026-12-12-r11 · registro de validação: `06-qualidade/validacoes/01-identidade-e-familia/gestao-de-familia/RF-IDF-FAMILIA-002.md`
 
 ## Specs por componente
 

@@ -1,0 +1,100 @@
+---
+id: ESP-RF-IA-TREINO-008-servico-saude
+status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+prontidao: pronta   # gerado
+responsavel: 
+rf: RF-IA-TREINO-008
+componente: servico-saude
+deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
+afeta: [servico-saude]
+base: 99ccf11238b6c80f
+atualizado: 2026-12-13
+---
+
+# RF-IA-TREINO-008 · servico-saude — Modo treino sem conexão e retomada
+
+<!-- gerado:inicio -->
+_Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numeradas são reescritas a cada geração; escreva só em "Notas de implementação"._
+
+**Requisito:** [RF-IA-TREINO-008](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario/README.md#rf-ia-treino-008--modo-treino-sem-conexão-e-retomada) · capacidade `acompanhamento-de-treino` · visão do RF: [README](README.md) · fila: [_por-componente/servico-saude.md](../../_por-componente/servico-saude.md)
+
+> Como membro numa academia com sinal ruim, quero continuar registrando mesmo sem internet, para não perder o treino.
+
+## 1. Pronta para implementar?
+
+| Verificação | Situação | Detalhe |
+|---|---|---|
+| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r02 (2026-12-13) |
+| Auditoria de prontidão do RF | ✅ | sem falhas |
+| Schemas dos contratos em `codigo/contratos` | ✅ | 1 publicados |
+
+**Pronta.**
+
+## 2. Onde implementar
+
+- **Serviço:** `codigo/servicos/servicos-cqrs/servico-saude/` (gerado); rota base `/api/health`.
+- **Camadas (cada lado):** `src/domain` (agregados, regras RN, eventos), `src/application` (handlers de command ou query), `src/ports`, `src/adapters` (http Fastify, dynamodb, outbox), `src/main` (composição).
+- **Regras de arquitetura:** [09-modulos-e-camadas §3.2 e §3.3](../../../../03-arquitetura/01-sistema/09-modulos-e-camadas/README.md#32-serviços-command-side-e-query-side-e-api-agente); autorização por papel em todo command e query (`RN-IDF-MEMBRO-012`).
+- **Arquitetura e ficha:** [03-arquitetura/02-por-componente/servicos-cqrs](../../../../03-arquitetura/02-por-componente/servicos-cqrs/README.md) · [04-componentes/servicos-cqrs/servico-saude](../../../../04-componentes/servicos-cqrs/servico-saude/README.md) · [modelo de dados](../../../../03-arquitetura/01-sistema/04-dados/README.md).
+
+## 3. Contratos
+
+| Contrato | Papel neste componente | Schema | Catálogo |
+|---|---|---|---|
+| `QRY-GetAssistantStart` | responde no `query-side` (projeção) | [GetAssistantStart.v1.json](../../../../codigo/contratos/agent/queries/GetAssistantStart.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-assistente.md) |
+
+## 4. Regras de negócio
+
+| Regra | Texto |
+|---|---|
+| `RN-IA-TREINO-014` | **Sem conexão e retomada:** nos apps, a sessão vive no aparelho (`RN-SAU-EXECUCAO-010`, ADR-0038): o painel funciona sem conexão, e a conversa não. Reabrir o app traz a faixa "Treino em andamento". Depois de 6 horas sem atividade, a pessoa escolhe concluir com o que foi registrado ou descartar. No web-app, a sessão vive no serviço e o painel exige conexão. |
+
+Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/regras-de-negocio/README.md).
+
+## 5. Qualidade exigida
+
+- **RNF:** [RNF-AGENTE-USAB-001](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md), [RNF-AGENTE-DESEMP-002](../../../../02-requisitos-nao-funcionais/02-por-componente/api-agente/README.md) (mais os transversais da matriz: RNF-SEG-008, RNF-OBS-001, RNF-OBS-003, RNF-USAB-001, RNF-USAB-003, RNF-COMPAT-004).
+- **ADRs:** [ADR-0056](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0056-protocolo-de-conversa-por-eventos-e-cartoes-do-sistema.md) (aprovado), [ADR-0065](../../../../03-arquitetura/01-sistema/02-decisoes-adr/0065-modo-treino-do-assistente-sobre-a-sessao-do-aparelho.md) (aprovado).
+
+## 6. Critérios de aceite → testes
+
+| Critério | Sugestão | Nível | Teste esperado |
+|---|---|---|---|
+| C01 Sem conexão | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ia-treino-008.test.ts` |
+| C02 Reabrir o app | provável N/A | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ia-treino-008.test.ts` |
+| C03 Seis horas sem atividade | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ia-treino-008.test.ts` |
+| C04 No web-app | cobre | unidade + integração | `codigo/servicos/servicos-cqrs/servico-saude/query-side/tests/rf-ia-treino-008.test.ts` |
+
+"Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-TREINO-008] <título do cenário>`, para `grep -r RF-IA-TREINO-008 codigo/` achar todos.
+
+- **Níveis:** unidade (domínio e handlers) e integração (Fastify `inject`, adaptadores) em `tests/` de cada lado; contrato (payload validado pelo JSON Schema). Onde roda: CI ci-servicos-cqrs ([estratégia de testes](../../../../06-qualidade/estrategia-de-testes/README.md)).
+- **Verificar antes do PR:** `pnpm typecheck && pnpm test && pnpm build` em `command-side` e `query-side` ([comandos de verificação](../../../../07-devops/README.md#comandos-de-verificação-o-mesmo-que-o-ci-roda)).
+- **Registro de validação:** `06-qualidade/validacoes/04-assistente-ia/acompanhamento-de-treino/RF-IA-TREINO-008.md` (ainda não criado). Se não existir, o primeiro PR de código do RF cria com todos os componentes: `python3 -I 06-qualidade/validacoes/_ferramentas/validacao.py novo RF-IA-TREINO-008 --componentes sau,agente,and,ios,web`. Cada componente preenche as próprias linhas (`Componente` = `sau`), acrescenta a execução e, no fim, `revalidar` e `indice 04-assistente-ia --matriz` (`/validar-requisito`).
+- **Definition of Done:** [template de PR do componente](../../../../.github/PULL_REQUEST_TEMPLATE/servicos-cqrs.md); marque esta spec como `implementada` com `especificacao.py status`.
+
+## 7. Base desta spec
+
+Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validações). Se mudar, a spec fica desatualizada.
+
+| Tipo | Artefato | Hash |
+|---|---|---|
+| RF | `RF-IA-TREINO-008` | `dbb673fa466a52fe` |
+| Cenário | `No web-app` | `a24efb3450fa4946` |
+| Cenário | `Reabrir o app` | `9e7f240792a8b108` |
+| Cenário | `Seis horas sem atividade` | `505061e444c2bacf` |
+| Cenário | `Sem conexão` | `88bbdc6a4c5aa03b` |
+| RN | `RN-IA-TREINO-014` | `b7a24c17b8a45844` |
+| Contrato | `codigo/contratos/agent/queries/GetAssistantStart.v1.json` | `8a6e3a5ba69a5683` |
+<!-- gerado:fim -->
+
+## Notas de implementação
+
+<!-- manual:inicio -->
+Escreva aqui decisões locais, desvios, links de PR e o que o próximo implementador precisa saber. Esta seção não é reescrita.
+<!-- manual:fim -->
+
+## Histórico
+
+| Data | Evento | Detalhe |
+|---|---|---|
+| 2026-12-13 | criada | gerada a partir do RF aprovado |

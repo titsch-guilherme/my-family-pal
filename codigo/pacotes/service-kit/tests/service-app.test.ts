@@ -37,7 +37,7 @@ const build = (overrides: { env?: string } = {}): Harness => {
     side: 'command',
     env: overrides.env ?? 'test',
     logStream: { write: (line) => void logs.push(JSON.parse(line) as Record<string, unknown>) },
-    pseudonymSecret: 'segredo-de-teste',
+    pseudonymSecret: 'test-secret',
   });
   registerCommand<{ familyId: string; name: string }, { name: string }>(app, {
     slug: 'demo',
@@ -46,7 +46,7 @@ const build = (overrides: { env?: string } = {}): Harness => {
     bodySchema,
     handler: ({ actor, body }) => {
       assertFamilyMember(actor, body.familyId);
-      if (body.name === 'boom') throw new Error('falha com dado do usuario: joao@example.com');
+      if (body.name === 'boom') throw new Error('failure with user data: joao@example.com');
       if (body.name === 'rule') throw new DomainError('thing-rule', 'regra violada');
       executed.count += 1;
       return Promise.resolve({ aggregateId: `thing-${executed.count}`, result: { name: body.name } });
@@ -89,8 +89,8 @@ describe('paths', () => {
   });
 });
 
-describe('correlação e traceparent', () => {
-  it('gera X-Correlation-Id e traceparent quando ausentes e os devolve', async () => {
+describe('correlation and traceparent', () => {
+  it('generates X-Correlation-Id and traceparent when missing and returns them', async () => {
     const { app } = build();
     const res = await app.inject({ method: 'GET', url: '/health' });
     expect(res.headers[Headers.correlationId]).toMatch(/^[0-9a-f-]{36}$/);
@@ -128,7 +128,7 @@ describe('correlação e traceparent', () => {
 });
 
 describe('logs', () => {
-  it('pseudonimiza ator/família e nunca registra ids em claro, token ou corpo', async () => {
+  it('pseudonymizes actor/family and never logs plain ids, token or body', async () => {
     const { app, logs } = build();
     await post(app, { familyId: FAMILY, name: 'segredo-no-corpo' }, { authorization: 'Bearer abc.def.ghi' });
     const raw = JSON.stringify(logs);
@@ -142,7 +142,7 @@ describe('logs', () => {
     await app.close();
   });
 
-  it('redige campos sensíveis passados ao logger', async () => {
+  it('redacts sensitive fields passed to the logger', async () => {
     const { app, logs } = build();
     app.log.info({ req: { headers: { authorization: 'Bearer zzz' } }, user: { email: 'a@b.c' } }, 'probe');
     const raw = JSON.stringify(logs.filter((l) => l.message === 'probe'));
@@ -154,7 +154,7 @@ describe('logs', () => {
 });
 
 describe('erros RFC 9457', () => {
-  it('validação -> 400 problem+json com errors[] e correlationId', async () => {
+  it('validation -> 400 problem+json with errors[] and correlationId', async () => {
     const { app } = build();
     const res = await post(app, { familyId: FAMILY, extra: 1 }, { [Headers.correlationId]: 'c-1' });
     expect(res.statusCode).toBe(400);
@@ -172,7 +172,7 @@ describe('erros RFC 9457', () => {
     await app.close();
   });
 
-  it('erro de domínio -> 422; autorização -> 403; sem ator -> 401', async () => {
+  it('domain error -> 422; authorization -> 403; no actor -> 401', async () => {
     const { app } = build();
     const rule = await post(app, { familyId: FAMILY, name: 'rule' });
     expect(rule.statusCode).toBe(422);
@@ -193,7 +193,7 @@ describe('erros RFC 9457', () => {
     await app.close();
   });
 
-  it('erro inesperado -> 500 genérico sem vazar a mensagem; rota inexistente -> 404', async () => {
+  it('unexpected error -> generic 500 without leaking the message; unknown route -> 404', async () => {
     const { app, logs } = build();
     const res = await post(app, { familyId: FAMILY, name: 'boom' });
     expect(res.statusCode).toBe(500);
@@ -209,7 +209,7 @@ describe('erros RFC 9457', () => {
 });
 
 describe('Idempotency-Key em commands', () => {
-  it('ausente -> 400 problem+json e handler não executa', async () => {
+  it('missing -> 400 problem+json and the handler does not run', async () => {
     const { app, executed } = build();
     const res = await app.inject({
       method: 'POST',
@@ -224,7 +224,7 @@ describe('Idempotency-Key em commands', () => {
     await app.close();
   });
 
-  it('repetição com a mesma chave e corpo reproduz a resposta sem reexecutar', async () => {
+  it('retry with the same key and body replays the response without running again', async () => {
     const { app, executed } = build();
     const first = await post(app, { familyId: FAMILY, name: 'a' });
     const second = await post(app, { name: 'a', familyId: FAMILY });
@@ -237,7 +237,7 @@ describe('Idempotency-Key em commands', () => {
     await app.close();
   });
 
-  it('mesma chave com corpo diferente -> 409; outro usuário com a mesma chave executa de novo', async () => {
+  it('same key with a different body -> 409; another user with the same key runs again', async () => {
     const { app, executed } = build();
     await post(app, { familyId: FAMILY, name: 'a' });
     const conflict = await post(app, { familyId: FAMILY, name: 'b' });
@@ -250,8 +250,8 @@ describe('Idempotency-Key em commands', () => {
   });
 });
 
-describe('autenticação', () => {
-  it('queries exigem ator e usam a família do corpo contra as pertenças', async () => {
+describe('authentication', () => {
+  it('queries require an actor and check the body family against the memberships', async () => {
     const { app } = build();
     const ok = await app.inject({
       method: 'GET',
@@ -268,7 +268,7 @@ describe('autenticação', () => {
     await app.close();
   });
 
-  it('header de desenvolvimento é ignorado quando devAuth está desligado e a factory recusa prod', async () => {
+  it('development header is ignored when devAuth is off and the factory refuses prod', async () => {
     const app = createServiceApp({ service: 's', side: 'query', env: 'dev', logLevel: 'silent' });
     registerQuery(app, {
       slug: 'demo',
@@ -286,7 +286,7 @@ describe('autenticação', () => {
     expect(() => createServiceApp({ service: 's', side: 'query', env: 'prod' })).toThrow(/pseudonymSecret/);
   });
 
-  it('assertFamilyMember lança ForbiddenError', () => {
+  it('assertFamilyMember throws ForbiddenError', () => {
     expect(() => assertFamilyMember({ userId: 'u', familyId: undefined, roles: [], memberships: {}, type: 'user' }, 'f')).toThrow(
       ForbiddenError,
     );

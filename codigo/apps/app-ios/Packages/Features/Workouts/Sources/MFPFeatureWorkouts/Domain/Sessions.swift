@@ -1,0 +1,370 @@
+import Foundation
+
+// Sessão guiada (RN-SAU-EXECUCAO-001 a -011). Estado puro: a tela chama estas mutações e o adaptador guarda a sessão
+// no aparelho a cada série (RN-SAU-EXECUCAO-010).
+
+public struct SessionSet: Sendable, Equatable, Hashable, Codable {
+    public var target: SetTarget
+    /// Valores mostrados (sugeridos ou digitados) e, depois de feita, os registrados.
+    public var value: LoggedSet
+    public var done: Bool
+    public var record: Bool
+    public init(target: SetTarget, value: LoggedSet, done: Bool = false, record: Bool = false) {
+        self.target = target; self.value = value; self.done = done; self.record = record
+    }
+}
+
+public struct SessionExercise: Sendable, Equatable, Identifiable, Codable {
+    public let id: String
+    public var exercise: Exercise
+    public var sets: [SessionSet]
+    public var restSeconds: Int
+    public var supersetId: String?
+    public var skipped: Bool
+    /// Nome no treino quando foi trocado só hoje ("Trocada hoje: no treino é …").
+    public var swappedFrom: Exercise?
+    /// Entrou só nesta sessão.
+    public var addedToday: Bool
+    public var note: String
+    /// "Nota da última vez" (RN-SAU-EXECUCAO-009).
+    public var lastNote: String?
+    /// Sessões anteriores do exercício (sugestões e recordes).
+    public var history: [ExerciseHistoryEntry]
+    public init(id: String, exercise: Exercise, sets: [SessionSet], restSeconds: Int, supersetId: String? = nil, skipped: Bool = false,
+                swappedFrom: Exercise? = nil, addedToday: Bool = false, note: String = "", lastNote: String? = nil,
+                history: [ExerciseHistoryEntry] = []) {
+        self.id = id; self.exercise = exercise; self.sets = sets; self.restSeconds = restSeconds; self.supersetId = supersetId
+        self.skipped = skipped; self.swappedFrom = swappedFrom; self.addedToday = addedToday; self.note = note
+        self.lastNote = lastNote; self.history = history
+    }
+
+    public var doneCount: Int { sets.filter(\.done).count }
+    public var currentSetIndex: Int? { sets.firstIndex { !$0.done } }
+    public var isComplete: Bool { !sets.isEmpty && sets.allSatisfy(\.done) }
+}
+
+public struct RestState: Sendable, Equatable, Codable {
+    public var endsAt: Date
+    public var totalSeconds: Int
+    public init(endsAt: Date, totalSeconds: Int) { self.endsAt = endsAt; self.totalSeconds = totalSeconds }
+    public func remaining(at now: Date) -> Int { max(0, Int(endsAt.timeIntervalSince(now).rounded(.up))) }
+}
+
+public enum SessionState: String, Sendable, Equatable, Codable { case inProgress, completed, discarded }
+
+public struct WorkoutSession: Sendable, Equatable, Identifiable, Codable {
+    public let id: String
+    public var memberId: String
+    /// Quem registrou (responsável conduzindo o dependente, RN-SAU-EXECUCAO-011).
+    public var recordedBy: String
+    public var workoutId: String?
+    public var workoutName: String
+    public var startedAt: Date
+    public var lastActivityAt: Date
+    public var endedAt: Date?
+    public var currentIndex: Int
+    public var exercises: [SessionExercise]
+    public var note: String
+    public var rest: RestState?
+    public var state: SessionState
+    /// Salva sem rede, aguardando envio (RN-SAU-EXECUCAO-010).
+    public var synced: Bool
+    /// Opções escolhidas ao salvar sem rede, reenviadas com a sessão.
+    public var pendingOptions: SaveOptions?
+    public init(id: String, memberId: String, recordedBy: String, workoutId: String?, workoutName: String, startedAt: Date,
+                exercises: [SessionExercise], currentIndex: Int = 0) {
+        self.id = id; self.memberId = memberId; self.recordedBy = recordedBy; self.workoutId = workoutId; self.workoutName = workoutName
+        self.startedAt = startedAt; self.lastActivityAt = startedAt; self.endedAt = nil; self.currentIndex = currentIndex
+        self.exercises = exercises; self.note = ""; self.rest = nil; self.state = .inProgress; self.synced = true
+    }
+
+    public var isFree: Bool { workoutId == nil }
+    public var current: SessionExercise? { exercises.indices.contains(currentIndex) ? exercises[currentIndex] : nil }
+    public var doneSets: Int { exercises.reduce(0) { $0 + $1.doneCount } }
+    public var totalSets: Int { exercises.filter { !$0.skipped }.reduce(0) { $0 + $1.sets.count } }
+    public var canSave: Bool { doneSets > 0 }
+    public var recordCount: Int { exercises.reduce(0) { $0 + $1.sets.filter(\.record).count } }
+}
+
+public enum SessionRules {
+    public static let restStep = 15
+    public static let restMax = 600
+    public static let noteMax = 500
+    public static let forgottenAfter: TimeInterval = 6 * 3600
+
+    /// Exercício da sessão a partir do treino, com os valores sugeridos (RN-SAU-EXECUCAO-003): o alvo da série; sem
+    /// alvo de carga, a carga da mesma série na última sessão; senão, em branco.
+    public static func sessionExercise(id: String, item: WorkoutItem, history: [ExerciseHistoryEntry]) -> SessionExercise {
+        let last = history.max { $0.date < $1.date }
+        let sets = item.sets.enumerated().map { i, t -> SessionSet in
+            let lastSet = last.flatMap { $0.sets.indices.contains(i) ? $0.sets[i] : $0.sets.last }
+            let load = item.exercise.logType.hasLoad ? (t.loadKg ?? lastSet?.loadKg) : nil
+            return SessionSet(target: t, value: LoggedSet(loadKg: load, reps: t.reps ?? lastSet?.reps, durationSeconds: t.durationSeconds))
+        }
+        return SessionExercise(id: id, exercise: item.exercise, sets: sets, restSeconds: item.restSeconds, supersetId: item.supersetId,
+                               lastNote: last?.note, history: history)
+    }
+
+    /// Início (RN-SAU-EXECUCAO-002): cópia do treino; sem treino, sessão livre vazia.
+    public static func start(id: String, workout: Workout?, memberId: String, recordedBy: String, at now: Date, freeName: String,
+                             history: [String: [ExerciseHistoryEntry]]) -> WorkoutSession {
+        let exercises = (workout?.items ?? []).enumerated().map { i, item in
+            sessionExercise(id: "\(id)-\(i)", item: item, history: history[item.exercise.id] ?? [])
+        }
+        return WorkoutSession(id: id, memberId: memberId, recordedBy: recordedBy, workoutId: workout?.id,
+                              workoutName: workout?.name ?? freeName, startedAt: now, exercises: exercises)
+    }
+
+    /// Grupo de superset do exercício `index` (índices consecutivos).
+    public static func group(of index: Int, in s: WorkoutSession) -> [Int] {
+        guard let g = s.exercises[index].supersetId else { return [index] }
+        var lo = index, hi = index
+        while lo > 0, s.exercises[lo - 1].supersetId == g { lo -= 1 }
+        while hi + 1 < s.exercises.count, s.exercises[hi + 1].supersetId == g { hi += 1 }
+        return Array(lo...hi)
+    }
+
+    /// Registra a série atual do exercício atual com os valores mostrados (botão, check da linha ou tecla de envio:
+    /// RN-SAU-EXECUCAO-004). Num superset, segue para o próximo do grupo sem descanso; depois do último, o descanso é a
+    /// soma do grupo (RN-SAU-TREINO-013). Fora do superset, o descanso do exercício começa sozinho.
+    @discardableResult
+    public static func logCurrentSet(_ s: inout WorkoutSession, value: LoggedSet? = nil, at now: Date) -> Bool {
+        guard let ex = s.current, let i = ex.currentSetIndex else { return false }
+        return logSet(&s, exercise: s.currentIndex, set: i, value: value, at: now)
+    }
+
+    @discardableResult
+    public static func logSet(_ s: inout WorkoutSession, exercise e: Int, set i: Int, value: LoggedSet? = nil, at now: Date) -> Bool {
+        guard s.exercises.indices.contains(e), s.exercises[e].sets.indices.contains(i) else { return false }
+        if let value { s.exercises[e].sets[i].value = value }
+        s.exercises[e].sets[i].done = true
+        recomputeRecords(&s, exercise: e)
+        s.lastActivityAt = now
+        let group = group(of: e, in: s)
+        if group.count > 1, let pos = group.firstIndex(of: e), pos < group.count - 1 {
+            s.currentIndex = group[pos + 1]
+            s.rest = nil
+            return true
+        }
+        let rest = group.count > 1 ? group.map { s.exercises[$0].restSeconds }.reduce(0, +) : s.exercises[e].restSeconds
+        if group.count > 1 { s.currentIndex = group[0] }
+        if s.exercises[s.currentIndex].currentSetIndex == nil, let next = nextPending(s, after: group.last ?? e) { s.currentIndex = next }
+        s.rest = rest > 0 ? RestState(endsAt: now.addingTimeInterval(TimeInterval(rest)), totalSeconds: rest) : nil
+        return true
+    }
+
+    /// Corrige uma série já feita: volume e recordes da sessão recalculados (RF-SAU-EXECUCAO-002 C07).
+    public static func correct(_ s: inout WorkoutSession, exercise e: Int, set i: Int, value: LoggedSet) {
+        guard s.exercises.indices.contains(e), s.exercises[e].sets.indices.contains(i) else { return }
+        s.exercises[e].sets[i].value = value
+        recomputeRecords(&s, exercise: e)
+    }
+
+    static func recomputeRecords(_ s: inout WorkoutSession, exercise e: Int) {
+        var previous = s.exercises[e].history
+        var sets = s.exercises[e].sets
+        var today: [LoggedSet] = []
+        for k in sets.indices {
+            guard sets[k].done else { sets[k].record = false; continue }
+            let compare = previous + (today.isEmpty ? [] : [ExerciseHistoryEntry(sessionId: "today", date: .distantFuture, workoutName: "", sets: today)])
+            sets[k].record = !previous.isEmpty && Records.isRecord(sets[k].value, previous: compare)
+            today.append(sets[k].value)
+        }
+        // A marca só vale para a melhor série da sessão em cada métrica: uma série que só bateu outra série de hoje
+        // continua recorde (supera as anteriores); recordes antigos não mudam.
+        previous.removeAll()
+        s.exercises[e].sets = sets
+    }
+
+    static func nextPending(_ s: WorkoutSession, after index: Int) -> Int? {
+        let order = Array(s.exercises.indices.dropFirst(index + 1)) + Array(s.exercises.indices.prefix(index + 1))
+        return order.first { !s.exercises[$0].skipped && s.exercises[$0].currentSetIndex != nil }
+    }
+
+    /// ±15 s, entre 0 e 10 min (RN-SAU-EXECUCAO-005).
+    public static func adjustRest(_ s: inout WorkoutSession, by delta: Int, at now: Date) {
+        guard let rest = s.rest else { return }
+        let remaining = min(restMax, max(0, rest.remaining(at: now) + delta))
+        s.rest = RestState(endsAt: now.addingTimeInterval(TimeInterval(remaining)), totalSeconds: max(rest.totalSeconds, remaining))
+    }
+
+    public static func skipRest(_ s: inout WorkoutSession) { s.rest = nil }
+
+    /// "Adicionar série": copia a última (RN-SAU-EXECUCAO-004).
+    public static func addSet(_ s: inout WorkoutSession, exercise e: Int) {
+        guard s.exercises.indices.contains(e) else { return }
+        let last = s.exercises[e].sets.last
+        let target = last?.target ?? SetTarget(reps: 10)
+        s.exercises[e].sets.append(SessionSet(target: target, value: last?.value ?? LoggedSet(reps: target.reps)))
+    }
+
+    /// Remove uma série ainda não feita, sem confirmação; devolve o que precisa para "Desfazer".
+    public static func removeSet(_ s: inout WorkoutSession, exercise e: Int, set i: Int) -> SessionSet? {
+        guard s.exercises.indices.contains(e), s.exercises[e].sets.indices.contains(i), !s.exercises[e].sets[i].done else { return nil }
+        return s.exercises[e].sets.remove(at: i)
+    }
+
+    public static func undoRemove(_ s: inout WorkoutSession, exercise e: Int, set i: Int, _ removed: SessionSet) {
+        guard s.exercises.indices.contains(e) else { return }
+        s.exercises[e].sets.insert(removed, at: min(i, s.exercises[e].sets.count))
+    }
+
+    /// Ir para outro exercício pelo segmento da barra (o que estava em andamento fica guardado).
+    public static func go(_ s: inout WorkoutSession, to index: Int) {
+        if s.exercises.indices.contains(index) { s.currentIndex = index; s.exercises[index].skipped = false }
+    }
+
+    /// Pular exercício: segmento marcado como pulado e vai para o próximo (RF-SAU-EXECUCAO-005 C04).
+    public static func skip(_ s: inout WorkoutSession) {
+        guard s.exercises.indices.contains(s.currentIndex) else { return }
+        s.exercises[s.currentIndex].skipped = true
+        let from = s.currentIndex
+        if let next = nextPending(s, after: from), next != from { s.currentIndex = next }
+        s.rest = nil
+    }
+
+    /// Trocar só hoje (RN-SAU-EXECUCAO-006): a sessão segue com o equivalente, o treino não muda.
+    public static func swap(_ s: inout WorkoutSession, to exercise: Exercise, history: [ExerciseHistoryEntry]) {
+        guard var ex = s.current else { return }
+        let original = ex.swappedFrom ?? ex.exercise
+        let item = WorkoutRules.swap(WorkoutItem(id: ex.id, exercise: ex.exercise, sets: ex.sets.map(\.target), restSeconds: ex.restSeconds,
+                                                 supersetId: ex.supersetId), to: exercise)
+        var swapped = sessionExercise(id: ex.id, item: item, history: history)
+        swapped.swappedFrom = original.id == exercise.id ? nil : original
+        swapped.note = ex.note
+        ex = swapped
+        s.exercises[s.currentIndex] = ex
+    }
+
+    /// Adicionar exercício na hora: entra depois do atual, com 3 séries (RF-SAU-EXECUCAO-005 C03).
+    public static func addExercise(_ s: inout WorkoutSession, _ exercise: Exercise, id: String, history: [ExerciseHistoryEntry]) {
+        var ex = sessionExercise(id: id, item: WorkoutRules.newItem(id: id, exercise: exercise), history: history)
+        ex.addedToday = true
+        let at = s.exercises.isEmpty ? 0 : s.currentIndex + 1
+        s.exercises.insert(ex, at: at)
+        s.currentIndex = at
+    }
+
+    public static func setNote(_ s: inout WorkoutSession, exercise e: Int, _ text: String) {
+        if s.exercises.indices.contains(e) { s.exercises[e].note = String(text.prefix(noteMax)) }
+    }
+
+    public static func setSessionNote(_ s: inout WorkoutSession, _ text: String) { s.note = String(text.prefix(noteMax)) }
+
+    /// "Concluir com {feitas} de {total} séries?" quando faltam séries (RN-SAU-EXECUCAO-008).
+    public static func needsCompletionConfirmation(_ s: WorkoutSession) -> (done: Int, total: Int)? {
+        s.doneSets < s.totalSets ? (s.doneSets, s.totalSets) : nil
+    }
+
+    /// Exercícios que ainda têm séries por fazer ("Faltam Rosca direta e Tríceps corda").
+    public static func pendingExercises(_ s: WorkoutSession) -> [SessionExercise] {
+        s.exercises.filter { !$0.skipped && $0.doneCount == 0 }
+    }
+
+    /// Sessão esquecida (RN-SAU-EXECUCAO-010): sem atividade há 6 horas.
+    public static func isForgotten(_ s: WorkoutSession, now: Date) -> Bool {
+        s.state == .inProgress && now.timeIntervalSince(s.lastActivityAt) >= forgottenAfter
+    }
+
+    /// Houve mudança de estrutura hoje (trocar, adicionar, pular, séries a mais ou a menos)?
+    public static func structureChanged(_ s: WorkoutSession, original: Workout?) -> Bool {
+        guard let original else { return false }
+        if s.exercises.contains(where: { $0.swappedFrom != nil || $0.addedToday }) { return true }
+        let ids = s.exercises.map(\.exercise.id), orig = original.items.map(\.exercise.id)
+        if ids != orig { return true }
+        return zip(s.exercises, original.items).contains { $0.sets.count != $1.sets.count }
+    }
+
+    /// Ao salvar (RN-SAU-EXECUCAO-006): "Atualizar o treino com essas mudanças" e/ou "Usar as cargas de hoje como alvo".
+    public static func updatedWorkout(_ original: Workout, from s: WorkoutSession, applyChanges: Bool, useLoads: Bool) -> Workout {
+        var w = original
+        if applyChanges {
+            w.items = s.exercises.filter { !$0.skipped || !$0.addedToday }.map { ex in
+                WorkoutItem(id: ex.id, exercise: ex.exercise, sets: ex.sets.map(\.target), restSeconds: ex.restSeconds, supersetId: ex.supersetId)
+            }
+        }
+        if useLoads {
+            w.items = w.items.map { item in
+                guard let ex = s.exercises.first(where: { $0.exercise.id == item.exercise.id }) else { return item }
+                var it = item
+                it.sets = item.sets.enumerated().map { i, t in
+                    var t = t
+                    if ex.sets.indices.contains(i), ex.sets[i].done, let load = ex.sets[i].value.loadKg { t.loadKg = load }
+                    return t
+                }
+                return it
+            }
+        }
+        return w
+    }
+
+    /// Treino novo a partir de uma sessão livre ("Salvar como treino novo").
+    public static func newWorkout(from s: WorkoutSession, id: String, name: String) -> Workout {
+        Workout(id: id, memberId: s.memberId, name: name, items: s.exercises.map {
+            WorkoutItem(id: $0.id, exercise: $0.exercise, sets: $0.sets.map(\.target), restSeconds: $0.restSeconds, supersetId: $0.supersetId)
+        })
+    }
+}
+
+/// Resumo do treino concluído (RN-SAU-EXECUCAO-007/-008).
+public struct SessionSummary: Sendable, Equatable {
+    public struct Row: Sendable, Equatable { public let set: SessionSet; public let oneRepMax: Double? }
+    public struct ExerciseRow: Sendable, Equatable { public let exercise: SessionExercise; public let rows: [Row] }
+    public let durationMinutes: Int
+    public let volumeKg: Double
+    public let sets: Int
+    public let records: Int
+    public let primary: Set<MuscleGroup>
+    public let secondary: Set<MuscleGroup>
+    public let exercises: [ExerciseRow]
+
+    public init(_ s: WorkoutSession, endedAt: Date) {
+        durationMinutes = max(0, Int((endedAt.timeIntervalSince(s.startedAt) / 60).rounded()))
+        let worked = s.exercises.filter { $0.doneCount > 0 }
+        volumeKg = worked.reduce(0) { $0 + Records.volume($1.sets.filter(\.done).map(\.value), equipment: $1.exercise.equipment) }
+        sets = s.doneSets
+        records = s.recordCount
+        let p = Set(worked.flatMap(\.exercise.primary))
+        primary = p
+        secondary = Set(worked.flatMap(\.exercise.secondary)).subtracting(p)
+        exercises = worked.map { ex in
+            ExerciseRow(exercise: ex, rows: ex.sets.filter(\.done).map {
+                Row(set: $0, oneRepMax: ex.exercise.logType.hasLoad ? OneRepMax.estimate(loadKg: $0.value.loadKg, reps: $0.value.reps) : nil)
+            })
+        }
+    }
+}
+
+/// O que aparece fora do app durante a sessão (Live Activity no iOS, ADR-0039; aviso do fim do descanso).
+public struct SessionGlance: Sendable, Equatable, Codable {
+    public let memberId: String
+    public let workoutName: String
+    public let exerciseName: String
+    /// Série atual (1-based) e total do exercício.
+    public let setNumber: Int
+    public let setCount: Int
+    public let loadKg: Double?
+    public let reps: Int?
+    public let restEndsAt: Date?
+    public let restTotalSeconds: Int?
+
+    public init?(_ s: WorkoutSession, language: AppLanguage) {
+        guard s.state == .inProgress, let ex = s.current else { return nil }
+        memberId = s.memberId
+        workoutName = s.workoutName
+        exerciseName = ex.exercise.name(language)
+        setCount = ex.sets.count
+        let index = ex.currentSetIndex ?? max(0, ex.sets.count - 1)
+        setNumber = min(ex.sets.count, index + 1)
+        let set = ex.sets.indices.contains(index) ? ex.sets[index].value : LoggedSet()
+        loadKg = set.loadKg
+        reps = set.reps
+        restEndsAt = s.rest?.endsAt
+        restTotalSeconds = s.rest?.totalSeconds
+    }
+}
+
+public enum RestCues {
+    /// Três pulsos nos últimos 3 segundos (RN-SAU-EXECUCAO-005), com 1 s de intervalo.
+    public static func pulse(remaining: Int) -> Bool { (1...3).contains(remaining) }
+}

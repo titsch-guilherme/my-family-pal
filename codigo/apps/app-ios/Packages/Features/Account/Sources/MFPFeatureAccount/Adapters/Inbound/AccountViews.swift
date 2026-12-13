@@ -5,14 +5,14 @@ import MFPNavigation
 import SwiftUI
 
 extension View {
-    /// Leva a rota pedida pelo modelo ao app.
+    /// Takes the route requested by the model to the app.
     func follow(_ next: Route?, _ navigator: any Navigator) -> some View {
         onChange(of: next) { _, route in if let route { navigator.go(to: route) } }
     }
 }
 
-/// Introdução e login Google (TELA-IDF-LOGIN): layout de entrada com a capa (no celular, acima do lockup; a partir
-/// de 840 pt, num painel ao lado), o nome grande e, embaixo, o botão do Google, a dica do convite e o aviso legal.
+/// Intro and Google login (TELA-IDF-LOGIN): entry layout with the cover (on the phone, above the lockup; from
+/// 840 pt, in a side panel), the large name and, at the bottom, the Google button, the invite hint and the legal notice.
 struct IntroView: View {
     @State var model: IntroModel
     let legal: LegalLinks
@@ -40,7 +40,7 @@ struct IntroView: View {
     }
 }
 
-/// Sem tela própria: decide o destino depois do login (RF-IDF-AUTH-005).
+/// No screen of its own: decides the destination after login (RF-IDF-AUTH-005).
 struct AccountStartView: View {
     @State var model: AccountStartModel
     let navigator: any Navigator
@@ -60,8 +60,8 @@ struct AccountStartView: View {
     }
 }
 
-/// Termos no primeiro acesso (TELA-IDF-TERMOS, RF-IDF-AUTH-011): logotipo, saudação, título e texto, a lista dos
-/// dois documentos e o aviso tracejado em cima; "Aceitar e criar conta" e "Não aceito" ancorados embaixo.
+/// Terms on first access (TELA-IDF-TERMOS, RF-IDF-AUTH-011): logo, greeting, title and text, the list of the
+/// two documents and the dashed notice on top; "Aceitar e criar conta" and "Não aceito" anchored at the bottom.
 struct TermsView: View {
     @State var model: TermsModel
     let legal: LegalLinks
@@ -83,7 +83,7 @@ struct TermsView: View {
                         if let name = model.firstName {
                             Text(A.termsHello(name)).font(MfpFont.label).foregroundStyle(MfpColor.textSecondary)
                         }
-                        // mfp-text-h1 28/1.15 (6 pt abaixo da sobrelinha) e mfp-text-body 16/1.5 (10 pt abaixo).
+                        // mfp-text-h1 28/1.15 (6 pt below the overline) and mfp-text-body 16/1.5 (10 pt below).
                         Text(A.termsTitle).font(MfpFont.h1).foregroundStyle(MfpColor.textPrimary)
                             .mfpLineHeight(1.15, size: 28, serif: true).padding(.top, 6)
                             .accessibilityAddTraits(.isHeader)
@@ -99,8 +99,8 @@ struct TermsView: View {
                         }
                     }
                     .mfpDividedList()
-                    // termos-placeholder: 14/1.5, 14/16 pt de padding mais a borda de 1,5 e a margem de 14 pt do parágrafo em
-                    // cima e embaixo.
+                    // termos-placeholder: 14/1.5, 14/16 pt padding plus the 1.5 border and the paragraph's 14 pt margin
+                    // above and below.
                     MfpParagraph(A.termsPending, size: 14, lineHeight: 1.5, color: MfpColor.textSecondary)
                         .padding(.vertical, 15.5).padding(.horizontal, 17.5)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -118,9 +118,9 @@ struct TermsView: View {
     }
 }
 
-/// Perfil da conta sem família (PerfilAdulto, estado `semFamilia`): cartão com avatar, "Nome (você)", "Conta Google"
-/// e as linhas E-mail e Família; "Sair da conta" (contorno) e "Excluir conta" (perigo) logo abaixo, cada um com o seu
-/// Dialog. Com família, abre o perfil de membro.
+/// Profile of the account without family (PerfilAdulto, `semFamilia` state): card with avatar, "Nome (você)", "Conta Google"
+/// and the E-mail and Family rows; "Sair da conta" (outlined) and "Excluir conta" (danger) right below, each with its own
+/// Dialog. With a family, opens the member profile.
 struct ProfileView: View {
     @State var model: ProfileModel
     let navigator: any Navigator

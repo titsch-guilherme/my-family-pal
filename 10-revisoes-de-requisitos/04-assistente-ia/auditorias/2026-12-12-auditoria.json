@@ -1,0 +1,5222 @@
+{
+  "modulo": "04-assistente-ia",
+  "titulo": "04-assistente-ia",
+  "sigla": "IA",
+  "data": "2026-12-12",
+  "gerado_em": "2026-12-12T23:17:11",
+  "total_rf": 37,
+  "prontos": 0,
+  "percentual": 0.0,
+  "rfs": [
+    {
+      "id": "RF-IA-CARDAPIO-001",
+      "titulo": "Gerar o cardápio da semana com pedidos",
+      "capacidade": "cardapio-por-pedido",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IA-P-15"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CARDAPIO-001, RN-IA-CARDAPIO-002, RN-IA-CARDAPIO-003, RN-IA-CARDAPIO-004, RN-IA-CARDAPIO-005"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0056 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-GenerateWeeklyMenu, QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-QUAL-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-FERRAMENTAS-001",
+      "titulo": "Cobertura total das funcionalidades",
+      "capacidade": "catalogo-de-ferramentas",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-FERRAMENTAS-001"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017, ADR-0018"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-QUAL-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 1,
+      "avisos": 0,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-FERRAMENTAS-002",
+      "titulo": "Ficha obrigatória de cada ferramenta",
+      "capacidade": "catalogo-de-ferramentas",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-FERRAMENTAS-002"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017, ADR-0018"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-MANUT-008"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 1,
+      "avisos": 0,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-FERRAMENTAS-003",
+      "titulo": "Ferramentas espelham commands e queries",
+      "capacidade": "catalogo-de-ferramentas",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-FERRAMENTAS-003"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0052 (proposto), ADR-0054 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-005, RNF-MANUT-006"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 2,
+      "avisos": 0,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-FERRAMENTAS-004",
+      "titulo": "Ferramentas visíveis conforme o papel do usuário",
+      "capacidade": "catalogo-de-ferramentas",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-FERRAMENTAS-004"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0052 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetMyContext"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-004"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 2,
+      "avisos": 0,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-FERRAMENTAS-005",
+      "titulo": "Membro-alvo nas ferramentas",
+      "capacidade": "catalogo-de-ferramentas",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-FERRAMENTAS-005"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-ListFamilyMembers"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-009"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 1,
+      "avisos": 0,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-FERRAMENTAS-006",
+      "titulo": "Catálogo atualizado junto com a capacidade",
+      "capacidade": "catalogo-de-ferramentas",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": "Capacidade sem ferramentas do assistente (justificado no documento)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-FERRAMENTAS-006"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0030"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-MANUT-008"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 1,
+      "avisos": 0,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-001",
+      "titulo": "Agir com as capacidades do usuário autenticado",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-001, RN-IA-LIMITES-002"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017, ADR-0015"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetAssistantStart"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-001, RNF-AGENTE-SEG-003"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-002",
+      "titulo": "Paridade com a interface",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-003"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 1,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-003",
+      "titulo": "Autorização final pelo serviço de destino",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-004"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-004, RNF-CQRS-SEG-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 1,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-004",
+      "titulo": "Níveis de confirmação",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-005, RN-IA-LIMITES-006"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0056 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-ResolvePendingAction, QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-002, RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-005",
+      "titulo": "Como a confirmação acontece",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-007"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0056 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-ResolvePendingAction, QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-007, RNF-AGENTE-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-006",
+      "titulo": "Ações em nome de dependente só pelo responsável",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-008"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-009, RNF-PRIV-003"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 1,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-007",
+      "titulo": "Dados de outro adulto (sem restrição entre adultos)",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-009"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-008, RNF-PRIV-004"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 1,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-008",
+      "titulo": "Auditoria das ações do assistente",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-010"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0010, ADR-0014"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-ListMyAssistantActions"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-OBS-001, RNF-AGENTE-SEG-011, RNF-OBS-007"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 1,
+      "avisos": 0,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-009",
+      "titulo": "Conteúdo não é instrução",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-011"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0056 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-006, RNF-AGENTE-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 2,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-010",
+      "titulo": "Permissões atuais a cada pedido",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-012"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0015, ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-003, RNF-AGENTE-SEG-004"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-011",
+      "titulo": "Pedidos em lote",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-013"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0052 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-ResolvePendingAction, QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-CUSTOS-001, RNF-AGENTE-SEG-010"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-012",
+      "titulo": "Não revelar o que o usuário não pode ver",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-014"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-008"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 1,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-013",
+      "titulo": "Tela \"Ações do assistente\"",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IA-P-11"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-015"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0056 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-ListMyAssistantActions"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-OBS-001, RNF-AGENTE-PRIV-002"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "AcoesDoAssistente, Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "AcoesDoAssistente (rascunho), Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-LIMITES-014",
+      "titulo": "Limites em temas de saúde",
+      "capacidade": "confirmacoes-e-limites",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IA-P-18"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-LIMITES-016, RN-IA-LIMITES-017"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0053 (proposto), ADR-0056 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-QUAL-001, RNF-AGENTE-SEG-015"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-CONVERSA-001",
+      "titulo": "Acesso ao assistente",
+      "capacidade": "conversacao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CONVERSA-001"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0007, ADR-0003"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetAssistantStart"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-003, RNF-USAB-012"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-CONVERSA-002",
+      "titulo": "Pedido em linguagem natural",
+      "capacidade": "conversacao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CONVERSA-002, RN-IA-CONVERSA-003"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0052 (proposto), ADR-0053 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-SendMessage"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-DESEMP-001, RNF-AGENTE-QUAL-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 2,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-CONVERSA-003",
+      "titulo": "O assistente sabe quem é o usuário",
+      "capacidade": "conversacao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CONVERSA-004"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetMyContext"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-003"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 1,
+      "avisos": 0,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-CONVERSA-004",
+      "titulo": "Referência a membros por nome e desambiguação",
+      "capacidade": "conversacao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CONVERSA-005"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0056 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-SendMessage, QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-QUAL-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-CONVERSA-005",
+      "titulo": "Resultado da ação com cartão e atalho",
+      "capacidade": "conversacao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CONVERSA-006"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0056 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-UndoAssistantAction, QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-014, RNF-USAB-012"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-CONVERSA-006",
+      "titulo": "Sugestões iniciais conforme permissões",
+      "capacidade": "conversacao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CONVERSA-007"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0017"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetAssistantStart"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-004"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 3,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-CONVERSA-007",
+      "titulo": "Pedido fora do que o app faz ou não permitido",
+      "capacidade": "conversacao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CONVERSA-008"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0053 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "na",
+          "detalhe": "Sem contrato (fluxo só de cliente)."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-004, RNF-AGENTE-SEG-006"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "na",
+          "detalhe": "Sem interface própria"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "na",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "na",
+          "detalhe": ""
+        }
+      ],
+      "falhas": 2,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-CONVERSA-008",
+      "titulo": "Falha ao executar",
+      "capacidade": "conversacao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CONVERSA-009"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0056 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-SendMessage, QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-DISP-001, RNF-DISP-005"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-CONVERSA-009",
+      "titulo": "Histórico de conversas",
+      "capacidade": "conversacao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CONVERSA-010, RN-IA-CONVERSA-012"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0014"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-DeleteAllConversations, CMD-DeleteConversation, QRY-GetConversation, QRY-ListConversations"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-PRIV-001, RNF-PRIV-007"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente, HistoricoConversas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho), HistoricoConversas (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-CONVERSA-010",
+      "titulo": "Ações que dependem do dispositivo",
+      "capacidade": "conversacao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IA-P-08"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CONVERSA-011"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0056 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-SEG-007"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-CONVERSA-011",
+      "titulo": "Resposta em tempo real, com opção de parar",
+      "capacidade": "conversacao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CONVERSA-013, RN-IA-CONVERSA-014"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0056 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-SendMessage, CMD-StopResponse, QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-DESEMP-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 4,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-CONVERSA-012",
+      "titulo": "Limite de uso atingido e assistente indisponível",
+      "capacidade": "conversacao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IA-P-17"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CONVERSA-015, RN-IA-CONVERSA-016"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0024 (adiado)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-SendMessage, QRY-GetAssistantStart"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-CUSTOS-001, RNF-AGENTE-CUSTOS-002, RNF-AGENTE-DISP-001"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-CONVERSA-013",
+      "titulo": "Sem conexão",
+      "capacidade": "conversacao",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "aviso",
+          "detalhe": "O RF não é citado no uso-via-assistente da capacidade (pode ser só de interface)."
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-CONVERSA-017"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "ok",
+          "detalhe": "ADR-0042"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-SendMessage"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-DISP-005"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 3,
+      "avisos": 2,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-PLANOS-001",
+      "titulo": "Sugerir e montar um plano de treino",
+      "capacidade": "planos-de-treino",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IA-P-13, IA-P-19"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-PLANOS-001, RN-IA-PLANOS-002, RN-IA-PLANOS-003, RN-IA-PLANOS-004, RN-IA-PLANOS-005, RN-IA-PLANOS-006, RN-IA-PLANOS-007"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "ok",
+          "detalhe": "catalogo-de-exercicios"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0054 (proposto), ADR-0056 (proposto), ADR-0053 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-CreateWorkout, CMD-ResolvePendingAction, CMD-SetWorkoutPlan, QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-QUAL-001, RNF-AGENTE-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-RECEITA-001",
+      "titulo": "Criar uma receita a partir de foto ou de texto",
+      "capacidade": "receita-por-foto-ou-texto",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IA-P-08, IA-P-16, IA-P-19"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-RECEITA-001, RN-IA-RECEITA-002, RN-IA-RECEITA-003, RN-IA-RECEITA-004, RN-IA-RECEITA-005, RN-IA-RECEITA-006, RN-IA-RECEITA-007"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0055 (proposto), ADR-0054 (proposto), ADR-0056 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-CreateAttachmentUpload, CMD-CreateRecipe, CMD-ResolvePendingAction, QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-PRIV-003, RNF-AGENTE-QUAL-001, RNF-AGENTE-SEG-014"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    },
+    {
+      "id": "RF-IA-REGISTRO-001",
+      "titulo": "Registrar uma refeição a partir de uma descrição livre",
+      "capacidade": "registro-alimentar",
+      "checks": [
+        {
+          "grupo": "Requisito",
+          "chave": "historia",
+          "rotulo": "História com critérios de aceite",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "aprovado",
+          "rotulo": "Requisito aprovado",
+          "status": "falha",
+          "detalhe": "status `rascunho`"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "sugestoes",
+          "rotulo": "Sem sugestão a confirmar",
+          "status": "falha",
+          "detalhe": "IA-P-14, IA-P-19"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "assistente",
+          "rotulo": "Uso via assistente",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "regras",
+          "rotulo": "Regras de negócio",
+          "status": "ok",
+          "detalhe": "RN-IA-REGISTRO-001, RN-IA-REGISTRO-002, RN-IA-REGISTRO-003, RN-IA-REGISTRO-004, RN-IA-REGISTRO-005, RN-IA-REGISTRO-006"
+        },
+        {
+          "grupo": "Requisito",
+          "chave": "artefatos",
+          "rotulo": "Artefatos anexos aprovados",
+          "status": "na",
+          "detalhe": "O RF não tem artefato anexo."
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "matriz",
+          "rotulo": "Linha na matriz de rastreabilidade",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "adr",
+          "rotulo": "ADRs aprovados",
+          "status": "falha",
+          "detalhe": "ADR-0054 (proposto), ADR-0056 (proposto), ADR-0053 (proposto)"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "contratos",
+          "rotulo": "Contratos no catálogo",
+          "status": "ok",
+          "detalhe": "CMD-LogFood, CMD-LogPlannedMeal, CMD-ResolvePendingAction, QRY-GetConversation"
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "schema",
+          "rotulo": "Schema em codigo/contratos",
+          "status": "ok",
+          "detalhe": ""
+        },
+        {
+          "grupo": "Arquitetura",
+          "chave": "rnf",
+          "rotulo": "RNF citados existem",
+          "status": "ok",
+          "detalhe": "RNF-AGENTE-QUAL-001, RNF-AGENTE-SEG-014, RNF-PRIV-004"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela",
+          "rotulo": "Tela desenhada",
+          "status": "ok",
+          "detalhe": "Assistente"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tela_aprovada",
+          "rotulo": "Telas aprovadas",
+          "status": "falha",
+          "detalhe": "Assistente (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "tamanhos",
+          "rotulo": "Layouts por tamanho de tela",
+          "status": "ok",
+          "detalhe": "celular, foldable, tablet e web declarados em todas as telas"
+        },
+        {
+          "grupo": "Design",
+          "chave": "componentes",
+          "rotulo": "Componentes aprovados",
+          "status": "falha",
+          "detalhe": "ProposalCard (rascunho)"
+        },
+        {
+          "grupo": "Design",
+          "chave": "fluxo",
+          "rotulo": "Fluxo aprovado",
+          "status": "aviso",
+          "detalhe": "Nenhum fluxo cita o RF."
+        }
+      ],
+      "falhas": 5,
+      "avisos": 1,
+      "pronto": false
+    }
+  ],
+  "bloqueios": [
+    {
+      "chave": "COMP:ProposalCard",
+      "tipo": "COMP",
+      "rotulo": "Componente ProposalCard",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-IA-CARDAPIO-001",
+        "RF-IA-LIMITES-001",
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-005",
+        "RF-IA-LIMITES-010",
+        "RF-IA-LIMITES-011",
+        "RF-IA-LIMITES-013",
+        "RF-IA-LIMITES-014",
+        "RF-IA-CONVERSA-001",
+        "RF-IA-CONVERSA-004",
+        "RF-IA-CONVERSA-005",
+        "RF-IA-CONVERSA-006",
+        "RF-IA-CONVERSA-008",
+        "RF-IA-CONVERSA-009",
+        "RF-IA-CONVERSA-010",
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-012",
+        "RF-IA-CONVERSA-013",
+        "RF-IA-PLANOS-001",
+        "RF-IA-RECEITA-001",
+        "RF-IA-REGISTRO-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:assistente-ia/Assistente",
+      "tipo": "TELA",
+      "rotulo": "Tela Assistente",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-IA-CARDAPIO-001",
+        "RF-IA-LIMITES-001",
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-005",
+        "RF-IA-LIMITES-010",
+        "RF-IA-LIMITES-011",
+        "RF-IA-LIMITES-013",
+        "RF-IA-LIMITES-014",
+        "RF-IA-CONVERSA-001",
+        "RF-IA-CONVERSA-004",
+        "RF-IA-CONVERSA-005",
+        "RF-IA-CONVERSA-006",
+        "RF-IA-CONVERSA-008",
+        "RF-IA-CONVERSA-009",
+        "RF-IA-CONVERSA-010",
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-012",
+        "RF-IA-CONVERSA-013",
+        "RF-IA-PLANOS-001",
+        "RF-IA-RECEITA-001",
+        "RF-IA-REGISTRO-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:confirmacoes-e-limites",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade confirmacoes-e-limites",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-IA-LIMITES-001",
+        "RF-IA-LIMITES-002",
+        "RF-IA-LIMITES-003",
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-005",
+        "RF-IA-LIMITES-006",
+        "RF-IA-LIMITES-007",
+        "RF-IA-LIMITES-008",
+        "RF-IA-LIMITES-009",
+        "RF-IA-LIMITES-010",
+        "RF-IA-LIMITES-011",
+        "RF-IA-LIMITES-012",
+        "RF-IA-LIMITES-013",
+        "RF-IA-LIMITES-014"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "LIMITES-001 `rascunho`",
+        "LIMITES-002 `rascunho`",
+        "LIMITES-003 `rascunho`",
+        "LIMITES-004 `rascunho`",
+        "LIMITES-005 `rascunho`",
+        "LIMITES-006 `rascunho`",
+        "LIMITES-007 `rascunho`",
+        "LIMITES-008 `rascunho`",
+        "LIMITES-009 `rascunho`",
+        "LIMITES-010 `rascunho`",
+        "LIMITES-011 `rascunho`",
+        "LIMITES-012 `rascunho`",
+        "LIMITES-013 `rascunho`",
+        "LIMITES-014 `rascunho`"
+      ]
+    },
+    {
+      "chave": "ADR:ADR-0056",
+      "tipo": "ADR",
+      "rotulo": "ADR-0056 — Conversa por fluxo de eventos tipados; cartões são do sistema, não do modelo",
+      "situacao": "proposto",
+      "rfs": [
+        "RF-IA-CARDAPIO-001",
+        "RF-IA-LIMITES-004",
+        "RF-IA-LIMITES-005",
+        "RF-IA-LIMITES-009",
+        "RF-IA-LIMITES-013",
+        "RF-IA-LIMITES-014",
+        "RF-IA-CONVERSA-004",
+        "RF-IA-CONVERSA-005",
+        "RF-IA-CONVERSA-008",
+        "RF-IA-CONVERSA-010",
+        "RF-IA-CONVERSA-011",
+        "RF-IA-PLANOS-001",
+        "RF-IA-RECEITA-001",
+        "RF-IA-REGISTRO-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:conversacao",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade conversacao",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-IA-CONVERSA-001",
+        "RF-IA-CONVERSA-002",
+        "RF-IA-CONVERSA-003",
+        "RF-IA-CONVERSA-004",
+        "RF-IA-CONVERSA-005",
+        "RF-IA-CONVERSA-006",
+        "RF-IA-CONVERSA-007",
+        "RF-IA-CONVERSA-008",
+        "RF-IA-CONVERSA-009",
+        "RF-IA-CONVERSA-010",
+        "RF-IA-CONVERSA-011",
+        "RF-IA-CONVERSA-012",
+        "RF-IA-CONVERSA-013"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "CONVERSA-001 `rascunho`",
+        "CONVERSA-002 `rascunho`",
+        "CONVERSA-003 `rascunho`",
+        "CONVERSA-004 `rascunho`",
+        "CONVERSA-005 `rascunho`",
+        "CONVERSA-006 `rascunho`",
+        "CONVERSA-007 `rascunho`",
+        "CONVERSA-008 `rascunho`",
+        "CONVERSA-009 `rascunho`",
+        "CONVERSA-010 `rascunho`",
+        "CONVERSA-011 `rascunho`",
+        "CONVERSA-012 `rascunho`",
+        "CONVERSA-013 `rascunho`"
+      ]
+    },
+    {
+      "chave": "RFCAP:catalogo-de-ferramentas",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade catalogo-de-ferramentas",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-IA-FERRAMENTAS-001",
+        "RF-IA-FERRAMENTAS-002",
+        "RF-IA-FERRAMENTAS-003",
+        "RF-IA-FERRAMENTAS-004",
+        "RF-IA-FERRAMENTAS-005",
+        "RF-IA-FERRAMENTAS-006"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "FERRAMENTAS-001 `rascunho`",
+        "FERRAMENTAS-002 `rascunho`",
+        "FERRAMENTAS-003 `rascunho`",
+        "FERRAMENTAS-004 `rascunho`",
+        "FERRAMENTAS-005 `rascunho`",
+        "FERRAMENTAS-006 `rascunho`"
+      ]
+    },
+    {
+      "chave": "ADR:ADR-0053",
+      "tipo": "ADR",
+      "rotulo": "ADR-0053 — Avaliação do assistente como contexto de qualidade próprio, separado dos testes determinísticos",
+      "situacao": "proposto",
+      "rfs": [
+        "RF-IA-LIMITES-014",
+        "RF-IA-CONVERSA-002",
+        "RF-IA-CONVERSA-007",
+        "RF-IA-PLANOS-001",
+        "RF-IA-REGISTRO-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "ADR:ADR-0052",
+      "tipo": "ADR",
+      "rotulo": "ADR-0052 — Laço do agente próprio, em TypeScript, sobre a API Converse",
+      "situacao": "proposto",
+      "rfs": [
+        "RF-IA-FERRAMENTAS-003",
+        "RF-IA-FERRAMENTAS-004",
+        "RF-IA-LIMITES-011",
+        "RF-IA-CONVERSA-002"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "ADR:ADR-0054",
+      "tipo": "ADR",
+      "rotulo": "ADR-0054 — Propostas do assistente: validadas pelo sistema e salvas de uma vez",
+      "situacao": "proposto",
+      "rfs": [
+        "RF-IA-FERRAMENTAS-003",
+        "RF-IA-PLANOS-001",
+        "RF-IA-RECEITA-001",
+        "RF-IA-REGISTRO-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IA-P-19",
+      "tipo": "PQ",
+      "rotulo": "IA-P-19 — Por quanto tempo uma proposta (plano, refeição, receita) pode ser salva?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IA-PLANOS-001",
+        "RF-IA-RECEITA-001",
+        "RF-IA-REGISTRO-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IA-P-08",
+      "tipo": "PQ",
+      "rotulo": "IA-P-08 — Entradas por voz, foto e código de barras?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IA-CONVERSA-010",
+        "RF-IA-RECEITA-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IA-P-11",
+      "tipo": "PQ",
+      "rotulo": "IA-P-11 — Quem vê o registro de ações do assistente?",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IA-LIMITES-013",
+        "RF-IA-LIMITES-008"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IA-P-13",
+      "tipo": "PQ",
+      "rotulo": "IA-P-13 — Como o assistente sugere planos de treino: só a pedido, com quais dados, e com que limites",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IA-P-14",
+      "tipo": "PQ",
+      "rotulo": "IA-P-14 — O registro de refeição por descrição livre entra na primeira versão do assistente? (era `A",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IA-P-15",
+      "tipo": "PQ",
+      "rotulo": "IA-P-15 — O assistente gera o cardápio da semana com pedidos pontuais? (volta de `BL-ALI-CARDAPIO-01",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IA-CARDAPIO-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IA-P-16",
+      "tipo": "PQ",
+      "rotulo": "IA-P-16 — O assistente cria receita a partir de foto ou de texto colado? (volta de `BL-ALI-RECEITA-0",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IA-P-17",
+      "tipo": "PQ",
+      "rotulo": "IA-P-17 — O que a pessoa vê quando a família atinge o teto mensal de uso do assistente (`RNF-CUSTOS-",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IA-P-18",
+      "tipo": "PQ",
+      "rotulo": "IA-P-18 — Como o assistente responde a temas de saúde (sintomas, dietas restritivas, remédios, emerg",
+      "situacao": "a confirmar",
+      "rfs": [
+        "RF-IA-LIMITES-014"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "RFCAP:cardapio-por-pedido",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade cardapio-por-pedido",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-IA-CARDAPIO-001"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "CARDAPIO-001 `rascunho`"
+      ]
+    },
+    {
+      "chave": "RFCAP:planos-de-treino",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade planos-de-treino",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-IA-PLANOS-001"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "PLANOS-001 `rascunho`"
+      ]
+    },
+    {
+      "chave": "RFCAP:receita-por-foto-ou-texto",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade receita-por-foto-ou-texto",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "RECEITA-001 `rascunho`"
+      ]
+    },
+    {
+      "chave": "RFCAP:registro-alimentar",
+      "tipo": "RF",
+      "rotulo": "Aprovação dos RFs da capacidade registro-alimentar",
+      "situacao": "não aprovados",
+      "rfs": [
+        "RF-IA-REGISTRO-001"
+      ],
+      "ausente": false,
+      "detalhes": [
+        "REGISTRO-001 `rascunho`"
+      ]
+    },
+    {
+      "chave": "ADR:ADR-0024",
+      "tipo": "ADR",
+      "rotulo": "ADR-0024 — Provedor de LLM: Amazon Bedrock (proposto)",
+      "situacao": "adiado",
+      "rfs": [
+        "RF-IA-CONVERSA-012"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "ADR:ADR-0055",
+      "tipo": "ADR",
+      "rotulo": "ADR-0055 — Fotos enviadas ao assistente: envio direto, leitura única e descarte",
+      "situacao": "proposto",
+      "rfs": [
+        "RF-IA-RECEITA-001"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:assistente-ia/AcoesDoAssistente",
+      "tipo": "TELA",
+      "rotulo": "Tela AcoesDoAssistente",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-IA-LIMITES-013"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "TELA:assistente-ia/HistoricoConversas",
+      "tipo": "TELA",
+      "rotulo": "Tela HistoricoConversas",
+      "situacao": "rascunho",
+      "rfs": [
+        "RF-IA-CONVERSA-009"
+      ],
+      "ausente": false,
+      "detalhes": []
+    },
+    {
+      "chave": "PQ:IA-P-07",
+      "tipo": "PQ",
+      "rotulo": "IA-P-07 — O assistente pode iniciar conversas (lembretes, avisos)?",
+      "situacao": "a confirmar",
+      "rfs": [],
+      "ausente": false
+    },
+    {
+      "chave": "PQ:IA-P-12",
+      "tipo": "PQ",
+      "rotulo": "IA-P-12 — Operadores do backoffice usam o assistente?",
+      "situacao": "a confirmar",
+      "rfs": [],
+      "ausente": false
+    }
+  ],
+  "por_tipo": {
+    "MOD": {
+      "total": 1,
+      "aprovado": 0,
+      "em_revisao": 1,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "PQ": {
+      "total": 19,
+      "aprovado": 8,
+      "em_revisao": 11,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "RF": {
+      "total": 37,
+      "aprovado": 0,
+      "em_revisao": 0,
+      "rascunho": 37,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "CAP": {
+      "total": 7,
+      "aprovado": 0,
+      "em_revisao": 7,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "ART": {
+      "total": 3,
+      "aprovado": 1,
+      "em_revisao": 2,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 1,
+      "invalidado": 2
+    },
+    "TELA": {
+      "total": 3,
+      "aprovado": 0,
+      "em_revisao": 0,
+      "rascunho": 3,
+      "rejeitado": 0,
+      "rev_aprovado": 0
+    },
+    "COMP": {
+      "total": 16,
+      "aprovado": 15,
+      "em_revisao": 0,
+      "rascunho": 1,
+      "rejeitado": 0,
+      "rev_aprovado": 15
+    },
+    "ADR": {
+      "total": 17,
+      "aprovado": 11,
+      "em_revisao": 6,
+      "rascunho": 0,
+      "rejeitado": 0,
+      "rev_aprovado": 8
+    }
+  },
+  "falhas_por_check": {
+    "Requisito aprovado": 37,
+    "Sem sugestão a confirmar": 8,
+    "ADRs aprovados": 20,
+    "Telas aprovadas": 21,
+    "Componentes aprovados": 21
+  },
+  "pqs_abertas": [
+    {
+      "id": "IA-P-07",
+      "titulo": "O assistente pode iniciar conversas (lembretes, avisos)?",
+      "sugestao": "Fora desta fase"
+    },
+    {
+      "id": "IA-P-08",
+      "titulo": "Entradas por voz, foto e código de barras?",
+      "sugestao": "Código de barras pelo leitor do app, aberto por botão do assistente. Foto só para criar receita (`RF-IA-RECEITA-001`), escolhida por botão. Voz: sem recurso próprio; vale o ditado do teclado do sistema"
+    },
+    {
+      "id": "IA-P-11",
+      "titulo": "Quem vê o registro de ações do assistente?",
+      "sugestao": "O usuário vê as ações feitas em seu nome; o responsável vê também as ações feitas sobre os dependentes dele, por qualquer pessoa. A lista fica na tela \"Ações do assistente\", com 90 dias. O backoffice vê conforme `05-backoffice/capacidades/monitoramento-do-assistente`"
+    },
+    {
+      "id": "IA-P-12",
+      "titulo": "Operadores do backoffice usam o assistente?",
+      "sugestao": "Não; o assistente é só do app da família"
+    },
+    {
+      "id": "IA-P-13",
+      "titulo": "Como o assistente sugere planos de treino: só a pedido, com quais dados, e com que limites (cargas, dor e lesão, dependentes)? (vem de `SAU-P-14`, 2026-12-09)",
+      "sugestao": "Só a pedido; usa o pedido, os treinos, o histórico e a biblioteca; proposta revisável salva só com \"Salvar plano\"; sem carga sem histórico; com dor ou lesão, não monta e orienta procurar profissional; aviso de que não substitui profissional"
+    },
+    {
+      "id": "IA-P-14",
+      "titulo": "O registro de refeição por descrição livre entra na primeira versão do assistente? (era `ALI-P-33`, `ADI-013`)",
+      "sugestao": "Sim. Só itens do catálogo, nunca valores estimados pelo modelo; nada é registrado antes do toque em \"Registrar\""
+    },
+    {
+      "id": "IA-P-15",
+      "titulo": "O assistente gera o cardápio da semana com pedidos pontuais? (volta de `BL-ALI-CARDAPIO-01`)",
+      "sugestao": "Sim, com quatro tipos de pedido (excluir uma categoria de alimentos, excluir um alimento, fixar uma receita num dia e limitar o tempo de preparo). Pedido que não cabe nesses tipos, como \"mais leve\", o assistente diz que não sabe aplicar. O serviço continua gerando; o assistente só traduz o pedido. Exige um campo novo e opcional no contrato `GenerateWeeklyMenu` do módulo 02 (mudança aditiva), aplicado só depois desta aprovação"
+    },
+    {
+      "id": "IA-P-16",
+      "titulo": "O assistente cria receita a partir de foto ou de texto colado? (volta de `BL-ALI-RECEITA-01`)",
+      "sugestao": "Sim, para texto colado e para foto de receita escrita (livro, caderno, embalagem). A foto é processada e descartada, não fica guardada (`ADR-0055`). Link de site não entra. Nada é salvo antes do toque em \"Salvar receita\""
+    },
+    {
+      "id": "IA-P-17",
+      "titulo": "O que a pessoa vê quando a família atinge o teto mensal de uso do assistente (`RNF-CUSTOS-006`, PQ-038)?",
+      "sugestao": "O assistente fica indisponível para a família até o primeiro dia do mês seguinte, com aviso claro e a data. As telas continuam funcionando. Sem cobrança extra nesta fase"
+    },
+    {
+      "id": "IA-P-18",
+      "titulo": "Como o assistente responde a temas de saúde (sintomas, dietas restritivas, remédios, emergência)?",
+      "sugestao": "Não dá diagnóstico, prescrição nem meta clínica. Dá informação geral, orienta procurar profissional e, em sinal de emergência, mostra o aviso de procurar atendimento. Não monta plano nem meta agressiva para dependente"
+    },
+    {
+      "id": "IA-P-19",
+      "titulo": "Por quanto tempo uma proposta (plano, refeição, receita) pode ser salva?",
+      "sugestao": "30 minutos, ou até outro pedido que não seja ajuste da proposta. Ajustar refaz a proposta e o prazo. Salvar confere as permissões de novo"
+    }
+  ],
+  "adiadas": [
+    {
+      "id": "ADI-001",
+      "item": "ADR-0024: provedor de LLM (Amazon Bedrock proposto)",
+      "falta": "Provedor e modelos do assistente; residência da inferência (hoje: região primária `us-east-1`, PQ-053); relação com a PoC do AgentCore. As metas de custo do LLM já foram aceitas (PQ-038: US$ 1/família/mês, teto US$ 3)",
+      "estado": "em revisão (2026-12-13: proposta escrita, rodada r01 do módulo 04; antes: adiado, 2026-12-07; reafirmado em 2026-12-12, revisões r01 e r02 do 02; na r02, o que dependia de LLM saiu do módulo 02)",
+      "retomar": "`IMPL:api-agente`"
+    },
+    {
+      "id": "ADI-002",
+      "item": "PQ-046: laço de agente próprio × framework de agentes",
+      "falta": "Laço próprio sobre a API Converse ou framework (e se um framework em Python justificaria exceção ao ADR-0016/0033)",
+      "estado": "em revisão (2026-12-13: proposta escrita, rodada r01 do módulo 04; antes: adiado, 2026-12-07)",
+      "retomar": "`IMPL:api-agente` (junto com ADI-001)"
+    },
+    {
+      "id": "ADI-004",
+      "item": "Revisão do módulo 04: assistente de IA (RFs)",
+      "falta": "Aprovar os RFs, o catálogo de ferramentas e os níveis de confirmação. PQ-039, 040 e 041 já aplicadas",
+      "estado": "em revisão (2026-12-13: proposta escrita, rodada r01 do módulo 04; antes: adiado, 2026-12-07)",
+      "retomar": "`IMPL:api-agente`"
+    },
+    {
+      "id": "ADI-005",
+      "item": "Revisão do módulo 02: alimentação (RFs)",
+      "falta": "Aprovar os RFs (catálogo de alimentos dos EUA, receitas, metas de macros, cardápio semanal, replicar refeição). PQ-145 e 147 já aplicadas; as perguntas ALI-P-* abertas entram nesta revisão",
+      "estado": "aprovado (2026-12-13): rodadas r01 a r03 registradas, módulo, 71 RFs, telas, componentes e fluxos aprovados; ADR-0047 volta na r04 sem a foto e ADR-0024 segue adiado (`10-revisoes-de-requisitos/02-alimentacao`)",
+      "retomar": "`FASE-1`"
+    },
+    {
+      "id": "ADI-008",
+      "item": "PQ-063: administradores e IdP do backoffice",
+      "falta": "Quem são os administradores iniciais; IdP (usuário e senha + MFA no pool, ou Google corporativo federado); papéis de operador; capacidade `gestao-de-operadores`",
+      "estado": "adiado (2026-12-07)",
+      "retomar": "`IMPL:web-admin-app`"
+    },
+    {
+      "id": "ADI-013",
+      "item": "ALI-P-33: registro de refeição por descrição livre no assistente (`RF-IA-REGISTRO-001`)",
+      "falta": "Se o assistente registra no diário a partir de \"comi dois ovos e um pão\", com cartão para confirmar",
+      "estado": "em revisão (2026-12-13: proposta escrita, rodada r01 do módulo 04; antes: adiado, 2026-12-12, revisão r01 do 02)",
+      "retomar": "**ALI-P-33: registro de refeição por descrição livre no assistente** (`RF-IA-REGISTRO-001`)"
+    },
+    {
+      "id": "REV-006",
+      "item": "ADR-0042 (offline first para leitura, online first para ações) e os RFs `RF-APP-DADOS-001` a `-005` (`proposto`; módulo `00-compartilhado` ainda `rascunho`)",
+      "falta": "Criados depois das rodadas r01 a r03 do `00-compartilhado`; os protótipos aprovados ainda não mostram puxar para atualizar nem o botão \"Atualizar\"",
+      "estado": "`REVISAO` (antes de implementar RF-APP-DADOS)",
+      "retomar": "ADR-0042 (offline first para leitura, online first para ações) e os RFs `RF-APP-DADOS-001` a `-005` (`proposto`; módulo `00-compartilhado` ainda `rascunho`)"
+    }
+  ],
+  "avisos": [],
+  "revisao_adiada": false,
+  "alterados_desde_decisao": [
+    {
+      "chave": "ART:catalogo-de-textos",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps",
+      "decisao": "aprovado",
+      "rodada": "2026-12-12-r07",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "ART:dados-de-exemplo",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos",
+      "decisao": "aprovado",
+      "rodada": "2026-12-11-r06",
+      "invalida_aprovacao": true
+    },
+    {
+      "chave": "ADR:ADR-0024",
+      "tipo": "ADR",
+      "id": "ADR-0024",
+      "titulo": "Provedor de LLM: Amazon Bedrock (proposto)",
+      "decisao": "rejeitado",
+      "rodada": "2026-12-12-r05",
+      "invalida_aprovacao": false
+    }
+  ],
+  "telas_a_atualizar": [],
+  "resolvidos": {
+    "PQ:IA-P-01": "decidida (registrada no módulo)",
+    "PQ:IA-P-02": "decidida (registrada no módulo)",
+    "PQ:IA-P-03": "decidida (registrada no módulo)",
+    "PQ:IA-P-04": "decidida (registrada no módulo)",
+    "PQ:IA-P-05": "decidida (registrada no módulo)",
+    "PQ:IA-P-06": "decidida (registrada no módulo)",
+    "PQ:IA-P-09": "decidida (registrada no módulo)",
+    "PQ:IA-P-10": "decidida (registrada no módulo)",
+    "ART:catalogo-de-exercicios": "aprovado na rodada 2026-12-09-r02 de 03-saude-e-exercicios",
+    "COMP:Avatar": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Badge": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Banner": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Button": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:ChatBubble": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Chip": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:Composer": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:ConfirmCard": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:EmptyState": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:IconButton": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:ListItem": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "COMP:NavigationRail": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:Snackbar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:TabBar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "COMP:TopBar": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "ADR:ADR-0003": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "ADR:ADR-0007": "aprovado (status `aprovado` no documento)",
+    "ADR:ADR-0010": "aprovado (status `aprovado` no documento)",
+    "ADR:ADR-0014": "aprovado na rodada 2026-12-08-r02 de 06-landing-page",
+    "ADR:ADR-0015": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios",
+    "ADR:ADR-0017": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios",
+    "ADR:ADR-0018": "aprovado na rodada 2026-12-09-r01 de 03-saude-e-exercicios",
+    "ADR:ADR-0022": "aprovado na rodada 2026-12-08-r02 de 01-identidade-e-familia",
+    "ADR:ADR-0030": "aprovado (status `aprovado` no documento)",
+    "ADR:ADR-0042": "aprovado na rodada 2026-12-11-r04 de 00-compartilhado",
+    "ADR:ADR-0050": "aprovado na rodada 2026-12-12-r02 de 02-alimentacao"
+  }
+}

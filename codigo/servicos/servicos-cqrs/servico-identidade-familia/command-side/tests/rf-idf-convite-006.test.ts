@@ -5,7 +5,7 @@ import { hashInviteToken } from '../src/adapters/outbound/crypto/invite-tokens.t
 import { PEOPLE, makeHarness } from './helpers.ts';
 
 describe('RF-IDF-CONVITE-006 Compartilhar de novo um convite pendente (ADR-0041)', () => {
-  it('[RF-IDF-CONVITE-006] o token é guardado só cifrado, ligado à família e ao hash, e volta igual', async () => {
+  it('[RF-IDF-CONVITE-006] the token is stored only encrypted, bound to the family and the hash, and comes back unchanged', async () => {
     const h = await makeHarness();
     const { familyId } = await h.familyWithMembers();
     const invite = await h.ok<{ url: string; inviteId: string }>(PEOPLE.guilherme, 'CreateInvite', { familyId, invitedName: 'Pedro' });
@@ -20,7 +20,7 @@ describe('RF-IDF-CONVITE-006 Compartilhar de novo um convite pendente (ADR-0041)
     await expect(cipher.decrypt(stored!.tokenCiphertext!, inviteTokenContext('outra-familia', stored!.tokenHash))).rejects.toThrow();
   });
 
-  it('[RF-IDF-CONVITE-006] renovar e convite de vínculo também guardam o token cifrado', async () => {
+  it('[RF-IDF-CONVITE-006] renewal and link invites also store the encrypted token', async () => {
     const h = await makeHarness();
     const { familyId, liaId } = await h.familyWithMembers();
     const link = await h.ok<{ inviteId: string }>(PEOPLE.guilherme, 'CreateAccountLinkInvite', { familyId, memberId: liaId });

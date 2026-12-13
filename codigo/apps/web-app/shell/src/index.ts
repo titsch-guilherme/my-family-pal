@@ -1,3 +1,3 @@
-// Bootstrap assíncrono (padrão Module Federation): o import dinâmico dá ao runtime do MF a chance de
-// negociar os compartilhados (react, react-router, @mfp/*) antes de qualquer código que os use.
+// Asynchronous bootstrap (Module Federation pattern): the dynamic import gives the MF runtime the chance to
+// negotiate the shared ones (react, react-router, @mfp/*) before any code that uses them.
 void import('./bootstrap.tsx');

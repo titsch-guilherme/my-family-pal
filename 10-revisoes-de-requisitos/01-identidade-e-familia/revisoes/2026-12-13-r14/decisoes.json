@@ -1,0 +1,27 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-13-r14",
+  "gerado_em": "2026-12-13T11:19:47",
+  "exportado_em": "2026-12-13T16:32:00.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado no chat do projeto: \"Aprovado\" (Guilherme, 2026-12-13 16:32 UTC), em resposta ao post da rodada r14 do 01. Arquivo montado a partir de itens.json porque a aprovação veio por mensagem.",
+  "itens": {
+    "TELA:identidade-e-familia/Familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "3c8fe09141736875",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Familia",
+      "titulo": "3. Família: lista de membros"
+    },
+    "TELA:identidade-e-familia/FamiliaAdaptativa": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "86fa9183cb5e77e8",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/FamiliaAdaptativa",
+      "titulo": "9. Família adaptativa: TabBar → NavigationRail → lista-detalhe"
+    }
+  }
+}

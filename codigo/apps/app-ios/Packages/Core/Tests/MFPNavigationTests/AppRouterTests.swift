@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import MFPNavigation
 
-/// Estado da navegação principal no iOS (RF-APP-NAV-001, -002, -003, -005, -007 e -010; 00-compartilhado).
+/// Main navigation state on iOS (RF-APP-NAV-001, -002, -003, -005, -007 and -010; 00-compartilhado).
 @MainActor @Suite struct AppRouterTests {
     private func router() -> AppRouter {
         let defaults = UserDefaults(suiteName: "mfp.tests.\(UUID().uuidString)")!
@@ -20,49 +20,49 @@ import Testing
         }
     }
 
-    @Test("[RF-APP-NAV-001] C03 módulo que ainda não existe não aparece, nem desativado")
+    @Test("[RF-APP-NAV-001] C03 a module that does not exist yet does not show, not even disabled")
     func unreleasedModuleHidden() {
         #expect(Tab.normalize(["home", "calendar", "family"]) == [.home, .family, .nutrition, .health, .assistant])
         #expect(!Tab.allCases.map(\.rawValue).contains("calendar"))
     }
 
-    @Test("[RF-APP-NAV-001] C04 destino novo entra no fim da ordem salva pelo membro")
+    @Test("[RF-APP-NAV-001] C04 a new destination goes at the end of the order saved by the member")
     func newModuleAtTheEnd() {
-        // A ordem salva antes do lançamento não tinha o destino novo (aqui, Família): ele entra depois dos outros.
+        // The order saved before the launch did not have the new destination (here, Family): it comes after the others.
         #expect(Tab.normalize(["home", "assistant", "nutrition", "health"]) == [.home, .assistant, .nutrition, .health, .family])
     }
 
-    @Test("[RF-APP-NAV-002] C05 mudar a largura não perde o lugar: a pilha e o destino não dependem da forma")
+    @Test("[RF-APP-NAV-002] C05 changing the width does not lose the place: the stack and the destination do not depend on the form")
     func widthChangeKeepsPlace() {
         let r = router()
-        r.go(to: .familyMember(id: "m-lia"))
+        r.go(to: .familyMember(id: "m-lia1"))
         #expect(r.showsBar(form: .bar, keyboardOpen: false) == false)
-        // Desdobrou: a forma vira rail e nada no estado muda.
+        // Unfolded: the form becomes rail and nothing in the state changes.
         #expect(NavigationForm.forWidth(390) == .bar && NavigationForm.forWidth(900) == .rail)
-        #expect(r.selectedTab == .family && r.familyPath == [.familyMember(id: "m-lia")])
+        #expect(r.selectedTab == .family && r.familyPath == [.familyMember(id: "m-lia1")])
     }
 
-    @Test("[RF-APP-NAV-003] C01 voltar a um destino retoma onde parou")
+    @Test("[RF-APP-NAV-003] C01 coming back to a destination resumes where it was left")
     func returnKeepsPlace() {
         let r = router()
-        r.go(to: .familyMember(id: "m-lia"))
+        r.go(to: .familyMember(id: "m-lia1"))
         r.go(to: .goals)
         r.select(.assistant)
         r.select(.family)
-        #expect(r.familyPath == [.familyMember(id: "m-lia")])
+        #expect(r.familyPath == [.familyMember(id: "m-lia1")])
         r.select(.health)
         #expect(r.section(of: .health) == .goals)
     }
 
-    @Test("[RF-APP-NAV-003] C03 tocar no destino atual numa tela interna volta à raiz")
+    @Test("[RF-APP-NAV-003] C03 tapping the current destination on an inner screen goes back to the root")
     func reselectGoesToRoot() {
         let r = router()
-        r.go(to: .familyMember(id: "m-lia"))
+        r.go(to: .familyMember(id: "m-lia1"))
         r.select(.family)
         #expect(r.familyPath.isEmpty && r.atRoot)
     }
 
-    @Test("[RF-APP-NAV-003] C04 tocar no destino atual já na raiz rola ao topo")
+    @Test("[RF-APP-NAV-003] C04 tapping the current destination already at the root scrolls to the top")
     func reselectAtRootScrolls() {
         let r = router()
         let before = r.reselections
@@ -70,7 +70,7 @@ import Testing
         #expect(r.reselections == before + 1)
     }
 
-    @Test("[RF-APP-NAV-005] C01 telas de entrada sem navegação")
+    @Test("[RF-APP-NAV-005] C01 entry screens without navigation")
     func entryHidesNavigation() {
         let r = router()
         for route in [Route.intro, .accountStart, .accountTerms, .familyCreate] {
@@ -79,7 +79,7 @@ import Testing
         }
     }
 
-    @Test("[RF-APP-NAV-005] C02 telas raiz com navegação; C03 tela interna no celular sem a barra")
+    @Test("[RF-APP-NAV-005] C02 root screens with navigation; C03 inner screen on the phone without the bar")
     func rootShowsBarInnerHides() {
         let r = router()
         r.go(to: .family)
@@ -88,11 +88,11 @@ import Testing
         #expect(!r.showsBar(form: .bar, keyboardOpen: false))
     }
 
-    @Test("[RF-APP-NAV-005] C04 tela interna em tela larga: rail e gaveta continuam visíveis")
+    @Test("[RF-APP-NAV-005] C04 inner screen on a wide screen: rail and drawer stay visible")
     func wideKeepsRail() {
         let r = router()
-        r.go(to: .familyMember(id: "m-lia"))
-        // A barra não aparece em rail/gaveta, e o rail e a gaveta não dependem de `atRoot` (RootView os desenha sempre).
+        r.go(to: .familyMember(id: "m-lia1"))
+        // The bar does not show in rail/drawer, and the rail and drawer do not depend on `atRoot` (RootView always draws them).
         #expect(!r.showsBar(form: .rail, keyboardOpen: false) && !r.showsBar(form: .drawer, keyboardOpen: false))
         #expect(NavigationForm.forWidth(900) != .bar)
     }
@@ -104,7 +104,7 @@ import Testing
         #expect(!r.showsBar(form: .bar, keyboardOpen: true))
     }
 
-    @Test("[RF-APP-NAV-007] C03 seção lembrada ao voltar ao destino; C04 tocar numa seção da gaveta abre o destino nela")
+    @Test("[RF-APP-NAV-007] C03 section remembered when coming back to the destination; C04 tapping a section in the drawer opens the destination on it")
     func sectionRemembered() {
         let r = router()
         r.go(to: .measurements)
@@ -116,7 +116,7 @@ import Testing
         #expect(r.selectedTab == .nutrition && r.section(of: .nutrition) == .recipes)
     }
 
-    @Test("[RF-APP-NAV-010] C07 restaurar a ordem padrão")
+    @Test("[RF-APP-NAV-010] C07 restore the default order")
     func restoreDefault() {
         let r = router()
         r.saveNavigationOrder([.home, .assistant, .nutrition, .health, .family])
@@ -125,18 +125,18 @@ import Testing
         #expect(r.navigationOrder == Tab.defaultOrder)
     }
 
-    @Test("[RF-APP-NAV-010] C08 a ordem é de cada membro: a de um não muda a de outro")
+    @Test("[RF-APP-NAV-010] C08 the order belongs to each member: one's does not change another's")
     func orderPerMember() {
         let r = router()
         r.saveNavigationOrder([.home, .assistant, .nutrition, .health, .family]) // Guilherme
-        r.sessionEnded() // ele sai; a Jessica entra no mesmo aparelho
+        r.sessionEnded() // he signs out; Jessica signs in on the same device
         #expect(r.navigationOrder == Tab.defaultOrder)
     }
 
-    @Test("[RF-APP-NAV-010] C05 destino atual dentro de Mais: Mais aparece como atual")
+    @Test("[RF-APP-NAV-010] C05 current destination inside More: More shows as current")
     func currentInsideMore() {
         let seven = ["home", "nutrition", "health", "assistant", "family", "calendar", "shopping"]
-        #expect(Tab.barCurrent("calendar", in: seven) == nil, "Calendário aberto pelo Mais: a barra marca Mais")
+        #expect(Tab.barCurrent("calendar", in: seven) == nil, "Calendar opened from More: the bar marks More")
         #expect(Tab.barCurrent("health", in: seven) == "health")
     }
 }

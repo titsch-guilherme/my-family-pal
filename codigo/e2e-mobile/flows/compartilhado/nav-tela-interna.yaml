@@ -5,7 +5,7 @@ tags:
   - and
   - ios
 ---
-# Tela interna no celular: sem a barra, com Voltar · tela NavegacaoPrincipal · estado telaInterna
+# Inner screen on the phone: without the bar, with Back · screen NavegacaoPrincipal · state telaInterna
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Marina"

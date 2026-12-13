@@ -2,18 +2,18 @@ package com.myfamilypal.core.navigation
 
 import androidx.compose.runtime.staticCompositionLocalOf
 
-/** O que uma tela de `feature` pode pedir ao shell: navegar para uma rota (de qualquer domínio) ou voltar. */
+/** What a `feature` screen can ask the shell: navigate to a route (of any domain) or go back. */
 interface MfpNavigator {
     fun navigate(route: MfpRoute)
     fun back()
 
-    /** Troca a tela atual (fluxos de entrada: depois de criar a família, não se volta para "Criar"). */
+    /** Replaces the current screen (entry flows: after creating the family, you do not go back to "Criar"). */
     fun replace(route: MfpRoute) {
         back()
         navigate(route)
     }
 
-    /** Recomeça a pilha numa rota (após login, logout ou trocar de família). */
+    /** Starts the stack over on a route (after login, logout or switching family). */
     fun reset(route: MfpRoute) = replace(route)
 }
 
@@ -22,5 +22,5 @@ object NoOpNavigator : MfpNavigator {
     override fun back() = Unit
 }
 
-/** Fornecido pelo `:app`. Em previews/testes de UI o padrão é um navegador que não faz nada. */
+/** Provided by `:app`. In previews/UI tests the default is a navigator that does nothing. */
 val LocalMfpNavigator = staticCompositionLocalOf<MfpNavigator> { NoOpNavigator }

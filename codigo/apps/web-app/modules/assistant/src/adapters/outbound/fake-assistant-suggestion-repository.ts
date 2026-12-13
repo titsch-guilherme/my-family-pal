@@ -1,4 +1,4 @@
-// Adaptador fake (dev local, standalone e testes). Dados fictícios.
+// Fake adapter (local dev, standalone and tests). Fictitious data.
 
 import type { AssistantSuggestion } from '../../domain/assistant-suggestion.ts';
 import type { AssistantSuggestionRepository } from '../../domain/assistant-suggestion-repository.ts';

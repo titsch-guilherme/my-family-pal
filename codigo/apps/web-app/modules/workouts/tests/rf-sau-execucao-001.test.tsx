@@ -1,0 +1,50 @@
+// @vitest-environment jsdom
+// RF-SAU-EXECUCAO-001 Iniciar sessão guiada, on the web-app over the fake gateways.
+import { cleanup, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { click, heading, open, sessionOf } from './session-helpers.ts';
+
+afterEach(cleanup);
+
+describe('RF-SAU-EXECUCAO-001 Iniciar sessão guiada', () => {
+  it('[RF-SAU-EXECUCAO-001] C01 Iniciar o próximo dia do plano', async () => {
+    const fake = await open('/workouts/session?workout=w-pull-1');
+    await waitFor(() => expect(sessionOf(fake)).toBeTruthy());
+    const session = sessionOf(fake);
+    expect(session.workoutId).toBe('w-pull-1');
+    expect(await heading(session.exercises[0]!.exerciseName)).toBeTruthy();
+    const progress = screen.getByRole('list', { name: 'Exercícios do treino' });
+    expect(within(progress).getAllByRole('button')).toHaveLength(session.exercises.length);
+    expect(within(progress).getByRole('button', { name: `Exercício 1 de ${session.exercises.length}: ${session.exercises[0]!.exerciseName} (atual)` }).getAttribute('aria-current')).toBe('step');
+  });
+
+  it('[RF-SAU-EXECUCAO-001] C02 Iniciar outro treino', async () => {
+    const fake = await open('/workouts/session?workout=w-legs-1');
+    await waitFor(() => expect(sessionOf(fake)?.workoutId).toBe('w-legs-1'));
+    const session = sessionOf(fake);
+    expect(screen.getByText(session.workoutName!)).toBeTruthy();
+    expect(await heading(session.exercises[0]!.exerciseName)).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-001] C03 Treino livre', async () => {
+    const fake = await open('/workouts/session?workout=free');
+    expect(await screen.findByRole('heading', { name: 'Treino livre' })).toBeTruthy();
+    expect(sessionOf(fake)).toMatchObject({ workoutId: null, exercises: [] });
+    expect(screen.getByText('A sessão começou vazia. Adicione os exercícios na ordem em que for fazer; as séries vêm com a última carga de cada um.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Adicionar exercício' })).toBeTruthy();
+  });
+
+  it('[RF-SAU-EXECUCAO-001] C04 Já há uma sessão em andamento', async () => {
+    const fake = await open('/workouts/session?state=serie&workout=w-legs-1', {
+      edit: (f) => {
+        (f.library as { getWorkout: unknown }).getWorkout = async () => ({ workoutId: 'w-legs-1', name: 'Pernas 1' });
+      },
+    });
+    const dialog = await screen.findByRole('alertdialog', { name: 'Você já tem um treino em andamento' });
+    await waitFor(() => expect(within(dialog).getByText(/descartar e começar Pernas 1\?/)).toBeTruthy());
+    expect(within(dialog).getByRole('button', { name: 'Continuar a sessão' })).toBeTruthy();
+    await click('Descartar e começar outra');
+    await waitFor(() => expect(sessionOf(fake)?.workoutId).toBe('w-legs-1'));
+    expect(fake.state.session.discarded).toEqual(['s-serie']);
+  });
+});

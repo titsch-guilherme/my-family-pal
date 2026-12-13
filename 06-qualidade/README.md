@@ -8,7 +8,7 @@ atualizado: 2026-12-08
 
 # 06-qualidade
 
-Como o projeto **prova** que o que foi especificado foi construído: estratégia de testes, avaliação do assistente de IA, a matriz que liga requisito a teste e os **registros de validação** que guardam, por requisito, o teste, a execução e a evidência. Esta pasta é nível 4 (apoio transversal): não define comportamento, apenas o verifica. Testes de **um** componente ficam no `tests/` dele (em `codigo/`); aqui ficam a estratégia comum, os conjuntos de avaliação compartilhados e a rastreabilidade.
+Como o projeto **prova** que o que foi especificado foi construído: estratégia de testes, a observação do assistente de IA em uso, a matriz que liga requisito a teste e os **registros de validação** que guardam, por requisito, o teste, a execução e a evidência. Esta pasta é nível 4 (apoio transversal): não define comportamento, apenas o verifica. Testes de **um** componente ficam no `tests/` dele (em `codigo/`); aqui ficam a estratégia comum, os conjuntos de avaliação compartilhados e a rastreabilidade.
 
 ## Subpastas
 
@@ -18,7 +18,7 @@ Como o projeto **prova** que o que foi especificado foi construído: estratégia
 | [`auditorias-de-desenvolvimento/`](auditorias-de-desenvolvimento/README.md) | **Um relatório HTML por módulo** que junta, por RF e por história, as provas de que o desenvolvimento está completo: requisito pronto, specs implementadas, registro de validação, testes executados (JUnit) e capturas e vídeos por tela e plataforma. Script `auditoria_dev.py`, skill `/auditar-desenvolvimento` (ADR-0043). Mídias e XML fora do git | `validacoes/`, `11-especificacoes`, `10-revisoes-de-requisitos`, PRs |
 | [`rastreabilidade/`](rastreabilidade/README.md) | Matriz RF → capacidade → componentes → contratos → RNF → ADR → tela → status de teste (gerado a partir de `validacoes/`); tabela RNF → forma de verificação → pipeline | `01` (RF), `02` (RNF), `03` (ADR, contratos), `05-design` (telas) |
 | [`estrategia-de-testes/`](estrategia-de-testes/README.md) | Pirâmide por tipo de componente, **o que roda na CI × localmente** (emulador/simulador, Mac, ambiente local), evidências no PR, Definition of Done pelos templates de PR, portões de qualidade | `04-componentes`, `codigo/`, [`07-devops/ci-cd`](../07-devops/ci-cd/README.md), ADR-0009, ADR-0035, ADR-0036 |
-| [`avaliacao-do-assistente/`](avaliacao-do-assistente/README.md) | Conjunto de avaliação do assistente (ferramentas, permissões, confirmação, prompt injection), métricas e limiares | `01-requisitos-funcionais/04-assistente-ia`, `02/02-por-componente/api-agente` |
+| [`avaliacao-do-assistente/`](avaliacao-do-assistente/README.md) | **Qualidade do modelo de linguagem em uso** (ADR-0053): sinais de telemetria em `dev` e `prod`, rotina de melhoria; a avaliação automatizada fica guardada no backlog | `01-requisitos-funcionais/04-assistente-ia`, contratos (`x-assistant`), dados de exemplo |
 
 ## Como se liga ao resto do repositório
 

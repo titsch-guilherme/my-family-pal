@@ -1,14 +1,42 @@
+import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+
 plugins {
     id("mfp.android.application")
+    // Firebase (ADR-0012, ADR-0057): google-services.json só existe em src/dev e src/prod; mock fica sem Firebase.
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
+}
+
+/** App client Android do Cognito de prod (pilha mfp-prod-identity, saída androidClientId). Ids públicos, sem segredo. */
+object prodAuth {
+    const val domain = "https://mfp-prod-auth.auth.us-east-1.amazoncognito.com"
+    const val clientId = "17bs8upniqnmpcl98ia0trp7uj"
 }
 
 android {
     defaultConfig {
         applicationId = "com.myfamilypal.app"
-        // `-Pmfp.fakeAdapters=false` liga o login real (Cognito) e o serviço em dev num build debug.
-        buildConfigField("boolean", "FAKE_ADAPTERS_DEFAULT", (providers.gradleProperty("mfp.fakeAdapters").orNull ?: "true"))
-        versionCode = 1
+        // A CI passa -Pmfp.versionCode (número da execução) para cada build distribuído ser maior que o anterior.
+        versionCode = providers.gradleProperty("mfp.versionCode").orNull?.toInt() ?: 1
         versionName = "0.1.0"
+    }
+
+    // Assinatura de release (ADR-0057): uma chave de upload por ambiente, fora do repositório. A CI (android-release.yml)
+    // monta o keystore a partir dos segredos do GitHub Environment e passa estas variáveis; localmente, sem elas, o
+    // release sai sem assinatura (serve para conferir o build, não para distribuir).
+    signingConfigs {
+        listOf("dev", "prod").forEach { env ->
+            val prefix = "MFP_${env.uppercase()}_SIGNING"
+            val storeFile = providers.environmentVariable("${prefix}_STORE_FILE").orNull
+            if (storeFile != null) {
+                create(env) {
+                    this.storeFile = file(storeFile)
+                    storePassword = providers.environmentVariable("${prefix}_STORE_PASSWORD").get()
+                    keyAlias = providers.environmentVariable("${prefix}_KEY_ALIAS").get()
+                    keyPassword = providers.environmentVariable("${prefix}_KEY_PASSWORD").get()
+                }
+            }
+        }
     }
 
     buildFeatures {
@@ -16,11 +44,28 @@ android {
         resValues = true
     }
 
-    // Ambiente é parâmetro (AGENTS.md): dev e prod; test/performance-test entram depois como novos flavors.
-    flavorDimensions += "env"
+    // Variantes (ADR-0051), nomeadas pelo que o app conversa. `mock`: adaptadores em memória, login simulado e personas
+    // (testes, capturas, Maestro, auditoria); `dev`: login Google pelo Cognito de dev e a API de dev; `prod`: loja.
+    // Ambiente é parâmetro (AGENTS.md): test/performance-test entram depois como novos flavors ao lado de dev.
+    flavorDimensions += "backend"
     productFlavors {
+        create("mock") {
+            dimension = "backend"
+            applicationIdSuffix = ".mock"
+            versionNameSuffix = "-mock"
+            buildConfigField("String", "ENVIRONMENT", "\"dev\"")
+            // Sem rede: a URL só monta links legais e o host do convite de dev.
+            buildConfigField("String", "API_BASE_URL", "\"https://dev.my-family-pal.com\"")
+            // O convite dos fluxos Maestro abre pelo App Link de dev (no emulador o domínio não é verificado).
+            manifestPlaceholders["inviteHost"] = "dev.my-family-pal.com"
+            manifestPlaceholders["authRedirectScheme"] = "com.myfamilypal.app.mock"
+            buildConfigField("String", "AUTH_DOMAIN", "\"\"")
+            buildConfigField("String", "AUTH_CLIENT_ID", "\"\"")
+            buildConfigField("String", "AUTH_REDIRECT_URI", "\"\"")
+            resValue("string", "app_name", "My Family Pal (mock)")
+        }
         create("dev") {
-            dimension = "env"
+            dimension = "backend"
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
             buildConfigField("String", "ENVIRONMENT", "\"dev\"")
@@ -35,25 +80,54 @@ android {
             buildConfigField("String", "AUTH_CLIENT_ID", "\"391nk9e2e3cjafobnnuf5kq9tk\"")
             buildConfigField("String", "AUTH_REDIRECT_URI", "\"com.myfamilypal.app.dev:/oauth2redirect\"")
             resValue("string", "app_name", "My Family Pal (dev)")
+            signingConfigs.findByName("dev")?.let { signingConfig = it }
         }
         create("prod") {
-            dimension = "env"
+            dimension = "backend"
             buildConfigField("String", "ENVIRONMENT", "\"prod\"")
             buildConfigField("String", "API_BASE_URL", "\"https://my-family-pal.com\"")
             manifestPlaceholders["inviteHost"] = "my-family-pal.com"
             manifestPlaceholders["authRedirectScheme"] = "com.myfamilypal.app"
-            // TODO(prod): ids do pool de prod quando a pilha mfp-prod-identity existir.
-            buildConfigField("String", "AUTH_DOMAIN", "\"\"")
-            buildConfigField("String", "AUTH_CLIENT_ID", "\"\"")
+            // Cognito de prod (pilha mfp-prod-identity). Se os ids ficarem vazios, o release não compila e o debug abre
+            // sem conseguir entrar (falha fechada, ADR-0051); nunca cai na sessão simulada.
+            buildConfigField("String", "AUTH_DOMAIN", "\"${prodAuth.domain}\"")
+            buildConfigField("String", "AUTH_CLIENT_ID", "\"${prodAuth.clientId}\"")
             buildConfigField("String", "AUTH_REDIRECT_URI", "\"com.myfamilypal.app:/oauth2redirect\"")
             resValue("string", "app_name", "My Family Pal")
+            signingConfigs.findByName("prod")?.let { signingConfig = it }
         }
     }
+
+    // dev e prod compartilham a ligação real (Cognito, HTTP); mock tem a sua (src/mock).
+    sourceSets["dev"].kotlin.srcDir("src/live/kotlin")
+    sourceSets["prod"].kotlin.srcDir("src/live/kotlin")
 
     buildTypes {
         release {
             // TODO(release): ligar R8 + regras quando houver pipeline de publicação (07-devops).
             isMinifyEnabled = false
+        }
+    }
+}
+
+// mock não tem google-services.json (nem SDK do Firebase): o plugin ignora a variante em vez de falhar.
+googleServices {
+    missingGoogleServicesStrategy = MissingGoogleServicesStrategy.IGNORE
+}
+
+// Simulado nunca vai para a loja nem para um APK de distribuição (ADR-0051).
+androidComponents {
+    beforeVariants { variant ->
+        if (variant.flavorName == "mock" && variant.buildType == "release") variant.enable = false
+    }
+}
+
+// Falha fechada (ADR-0051): release de dev ou prod sem o Cognito do ambiente não compila.
+val releaseAuth = mapOf("devRelease" to "391nk9e2e3cjafobnnuf5kq9tk", "prodRelease" to prodAuth.clientId)
+releaseAuth.forEach { (variant, clientId) ->
+    tasks.matching { it.name == "pre${variant.replaceFirstChar(Char::uppercase)}Build" }.configureEach {
+        doFirst {
+            if (clientId.isBlank()) throw GradleException("$variant sem Cognito configurado (AUTH_CLIENT_ID vazio): o app não pode cair na sessão simulada (ADR-0051).")
         }
     }
 }
@@ -91,6 +165,25 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.hilt.navigation.compose)
     implementation(libs.kotlinx.coroutines.android)
+
+    // Código simulado só na variante mock (ADR-0051).
+    "mockImplementation"(project(":core:auth:fake"))
+    "mockImplementation"(project(":feature:account:fake"))
+    "mockImplementation"(project(":feature:family:fake"))
+    "mockImplementation"(project(":feature:home:fake"))
+    "mockImplementation"(project(":feature:foods:fake"))
+    "mockImplementation"(project(":feature:recipes:fake"))
+    "mockImplementation"(project(":feature:menu:fake"))
+    "mockImplementation"(project(":feature:workouts:fake"))
+    "mockImplementation"(project(":feature:goals:fake"))
+    "mockImplementation"(project(":feature:assistant:fake"))
+
+    // Firebase só onde há backend real (ADR-0012, ADR-0057): Crashlytics em dev e prod. Analytics fica de fora até a
+    // decisão de consentimento (ADR-0012).
+    "devImplementation"(platform(libs.firebase.bom))
+    "devImplementation"(libs.firebase.crashlytics)
+    "prodImplementation"(platform(libs.firebase.bom))
+    "prodImplementation"(libs.firebase.crashlytics)
 
     testImplementation(project(":core:testing"))
 }

@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Convite expirado, usado, cancelado ou inexistente
-# Tela AceitarConvite · estado indisponivel · como chegar: Abrir um link de convite expirado
+# Expired, used, cancelled or unknown invite
+# Screen AceitarConvite · state indisponivel · how to get there: Open an expired invite link
 - runFlow: ../../subflows/entrar.yaml
 - runFlow:
     file: ../../subflows/abrir-convite.yaml

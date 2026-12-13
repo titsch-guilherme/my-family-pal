@@ -43,7 +43,7 @@ atualizado: 2026-12-07
 
 ### FL-IDF-FAMILIA-03 — Remover membro
 
-- Ator principal: administrador (responsável, no caso de dependente).
+- Ator principal: administrador; no caso de dependente, qualquer adulto ativo (responsável, revisto em 2026-12-13, DIV-015).
 - Requisitos: RF-IDF-FAMILIA-006, -007.
 
 **Caminho feliz**

@@ -6,7 +6,7 @@ modulos: [03-saude-e-exercicios, 04-assistente-ia]
 requisitos: [RF-SAU-EXERCICIO-001, RF-SAU-EXERCICIO-002, RF-SAU-EXERCICIO-005, RF-SAU-TREINO-003, RF-SAU-TREINO-014, RF-IA-PLANOS-001]
 deriva_de: [01-requisitos-funcionais/03-saude-e-exercicios/capacidades/exercicios, 01-requisitos-funcionais/03-saude-e-exercicios/README.md]
 afeta: [servico-saude, app-android, app-ios, web-app, web-admin-app, api-agente]
-atualizado: 2026-12-10
+atualizado: 2026-12-12
 aprovado_em: 2026-12-10   # revisão holística (03-saude-e-exercicios)
 ---
 
@@ -21,7 +21,9 @@ Artefato **anexo aos requisitos** do módulo [`03-saude-e-exercicios`](../../03-
 
 ## O que o catálogo tem
 
-- **44 exercícios** na versão `2026-12-09`. Eles cobrem os grupos musculares da lista fechada, os equipamentos e os quatro tipos de registro (carga e repetições, só repetições, duração, distância e duração). Inclui os exercícios usados nos protótipos (ex.: "Pullover com halter", "Agachamento livre", "Tríceps corda") e natação, para objetivos de desempenho como "Nadar 1.500 m em 30 min".
+Mudança de 2026-12-12 (rodada r09 do módulo 03, aguarda reaprovação): "Pullover com halter" passa a ser com **halteres em par** (`dumbbell_pair`, carga por halter), como dizem o RF-SAU-EXECUCAO-002 C01 e o RF-SAU-EXECUCAO-007 C04 e como os protótipos mostram; os passos acompanham. Entra "Encolhimento com halteres" (`dumbbell-shrug`), usado no RF-SAU-EXECUCAO-005 C03 e no protótipo ExecucaoTreino.
+
+- **45 exercícios** na versão `2026-12-12`. Eles cobrem os grupos musculares da lista fechada, os equipamentos e os quatro tipos de registro (carga e repetições, só repetições, duração, distância e duração). Inclui os exercícios usados nos protótipos (ex.: "Pullover com halter", "Agachamento livre", "Tríceps corda") e natação, para objetivos de desempenho como "Nadar 1.500 m em 30 min".
 - Cada exercício tem: `id` estável em inglês; `status` (`active` ou `inactive`, `RN-SAU-EXERCICIO-001`); `name`, `synonyms` e `steps` em **pt-BR e en-US**; `primaryMuscles` (0 a 3) e `secondaryMuscles` (0 a 5); `equipment`; `logType`; `illustration`.
 - Os rótulos das listas fechadas também vêm traduzidos, e os ids seguem `RN-SAU-EXERCICIO-002`.
 - `illustration` é `null` até a ilustração própria ser desenhada em `05-design` (sem fotos ou vídeos de terceiros, `SAU-P-17`).

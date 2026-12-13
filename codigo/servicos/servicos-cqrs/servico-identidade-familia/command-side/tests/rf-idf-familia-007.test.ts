@@ -7,11 +7,12 @@ describe('RF-IDF-FAMILIA-007 Remover perfil de dependente', () => {
     const { familyId, liaId } = await h.familyWithMembers();
     const link = await h.ok<{ url: string }>(PEOPLE.guilherme, 'CreateAccountLinkInvite', { familyId, memberId: liaId });
     await h.ok(PEOPLE.lia, 'AcceptInvite', { inviteToken: h.tokenOf(link.url) });
-    // Only the guardian (an admin) removes; Marina (member) is not Lia's guardian.
-    const byMember = await h.send(PEOPLE.marina, 'RemoveMember', { familyId, memberId: liaId });
-    expect(byMember.status).toBe(403);
-    expect(byMember.body.code).toBe('guardian-required');
-    await h.ok(PEOPLE.guilherme, 'RemoveMember', { familyId, memberId: liaId });
+    // Lia's own linked account is not a guardian; any active adult is (RN-IDF-MEMBRO-004, DIV-015).
+    const theo = await h.ok<{ memberId: string }>(PEOPLE.guilherme, 'AddDependent', { familyId, displayName: 'Theo' });
+    const byDependent = await h.send(PEOPLE.lia, 'RemoveMember', { familyId, memberId: theo.memberId });
+    expect(byDependent.status).toBe(403);
+    expect(byDependent.body.code).toBe('guardian-required');
+    await h.ok(PEOPLE.marina, 'RemoveMember', { familyId, memberId: liaId });
     expect(h.member(familyId, liaId)).toBeUndefined();
     expect(h.repo.outbox.at(-1)).toMatchObject({ type: 'mfp.family.MemberRemoved.v1', data: { memberId: liaId, kind: 'dependent' } });
     // The linked Google account loses access.

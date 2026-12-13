@@ -7,8 +7,8 @@ rf: RF-ALI-ALIMENTO-015
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [app-android]
-base: ffe1fd48a7a6e4fe
-atualizado: 2026-12-12
+base: 6dddac9f997a97fc
+atualizado: 2026-12-13
 ---
 
 # RF-ALI-ALIMENTO-015 · app-android — Selo de alimento verificado
@@ -91,7 +91,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AdicionarAlimento | `mfp-action-dock` | — | `MfpActionDock` | ✓ |
 | AdicionarAlimento | `mfp-avatar` | `sm` | `MfpAvatar` | ✓ |
 | AdicionarAlimento | `mfp-button` | `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
-| AdicionarAlimento | `mfp-chip` | — | `MfpChip` | falta |
+| AdicionarAlimento | `mfp-chip` | — | `MfpChip` | ✓ |
 | AdicionarAlimento | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | AdicionarAlimento | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | AdicionarAlimento | `mfp-energy-summary-compact` | — | `MfpEnergySummaryCompact` | falta |
@@ -104,7 +104,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | AdicionarAlimento | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | AdicionarAlimento | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
 | AdicionarAlimento | `mfp-scanner` | — | `MfpScanner` | falta |
-| AdicionarAlimento | `mfp-segmented` | — | `MfpSegmented` | falta |
+| AdicionarAlimento | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | AdicionarAlimento | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | AdicionarAlimento | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
 | AdicionarAlimento | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
@@ -116,7 +116,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-banner` | `info` | `MfpBanner` | ✓ |
 | Alimentos | `mfp-button` | `danger`, `lg`, `outline`, `primary`, `text` | `MfpButton` | ✓ |
 | Alimentos | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
-| Alimentos | `mfp-chip` | — | `MfpChip` | falta |
+| Alimentos | `mfp-chip` | — | `MfpChip` | ✓ |
 | Alimentos | `mfp-dialog` | — | `MfpDialog` | ✓ |
 | Alimentos | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
 | Alimentos | `mfp-fab` | `floating` | `MfpFab` | falta |
@@ -127,7 +127,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Alimentos | `mfp-macro-split` | — | `MfpMacroSplit` | falta |
 | Alimentos | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | Alimentos | `mfp-nutrition-facts` | — | `MfpNutritionFacts` | falta |
-| Alimentos | `mfp-segmented` | — | `MfpSegmented` | falta |
+| Alimentos | `mfp-segmented` | — | `MfpSegmented` | ✓ |
 | Alimentos | `mfp-sheet` | `contained` | `MfpSheet` | ✓ |
 | Alimentos | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
 | Alimentos | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
@@ -203,6 +203,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -261,11 +263,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
 | Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -284,3 +286,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (e0cdf747→b3d20e8d); Contrato `codigo/contratos/nutrition/queries/SearchFoods.v1.json` (54c91a0e→b917e689); Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d); Tela `alimentacao/Alimentos` (a6cfd865→f586c877) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

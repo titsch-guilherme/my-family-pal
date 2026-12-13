@@ -25,6 +25,7 @@ const token = (sub: string, email = 'ana@example.com'): PreTokenEvent => ({
 const seeded = () => {
   const views = new MemoryReadModel();
   views.users.set('u-ana', { userId: 'u-ana', email: 'ana@example.com', displayName: 'Ana', termsAcceptedVersion: 'v1', familyId: 'f-1', memberId: 'm-ana', version: 1 });
+  views.users.set('u-rui', { userId: 'u-rui', email: 'rui@example.com', displayName: 'Rui', termsAcceptedVersion: 'v1', familyId: 'f-1', memberId: 'm-rui', version: 1 });
   views.users.set('u-theo', { userId: 'u-theo', email: 'theo@example.com', displayName: 'Theo', termsAcceptedVersion: 'v1', familyId: 'f-1', memberId: 'm-theo', version: 1 });
   views.families.set('f-1', {
     familyId: 'f-1',
@@ -33,6 +34,7 @@ const seeded = () => {
     invites: [],
     members: [
       { memberId: 'm-ana', displayName: 'Ana', kind: 'adult', role: 'admin', status: 'active', accountLink: 'none', userId: 'u-ana', createdAt: '2026-12-01T00:00:00Z' },
+      { memberId: 'm-rui', displayName: 'Rui', kind: 'adult', role: 'member', status: 'active', accountLink: 'none', userId: 'u-rui', createdAt: '2026-12-01T00:00:00Z' },
       { memberId: 'm-theo', displayName: 'Theo', kind: 'dependent', role: null, status: 'active', accountLink: 'linked', userId: 'u-theo', createdAt: '2026-12-01T00:00:00Z' },
       { memberId: 'm-bia', displayName: 'Bia', kind: 'dependent', role: null, status: 'active', accountLink: 'none', createdAt: '2026-12-01T00:00:00Z' },
     ],
@@ -63,6 +65,12 @@ describe('Cognito triggers (ADR-0015)', () => {
       name: 'Ana Lima',
       picture: 'https://example.com/a.png',
     });
+  });
+
+  it('an adult member is guardian of every dependent too (RN-IDF-MEMBRO-004, DIV-015)', async () => {
+    const claims = claimsOf(await createPreTokenHandler(seeded(), open)(token('u-rui', 'rui@example.com')));
+    expect(claims?.['mfp:memberships']).toBe('f-1:member');
+    expect(claims?.['mfp:guardian_of']).toBe('m-theo m-bia');
   });
 
   it('a dependent with a linked account gets the dependent membership and no guardianship', async () => {

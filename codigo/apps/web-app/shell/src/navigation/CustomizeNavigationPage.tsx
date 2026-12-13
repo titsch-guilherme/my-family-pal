@@ -1,7 +1,7 @@
-// Personalizar navegação (RF-APP-NAV-010, RN-APP-NAV-013): o membro reordena os destinos arrastando (ou pelos
-// botões "Mover para cima/baixo", alternativa sem arrastar), o Início fica fixo em primeiro e "Restaurar padrão"
-// volta à ordem de fábrica, com confirmação. Os destinos além do quarto, com mais de cinco, ficam em "Mais".
-// Sem protótipo aprovado ainda: montada com TopBar, ListItem, IconButton, Button, ActionDock e Dialog aprovados.
+// Customize navigation (RF-APP-NAV-010, RN-APP-NAV-013): the member reorders the destinations by dragging (or with the
+// "Mover para cima/baixo" buttons, an alternative without dragging), Home stays fixed first and "Restaurar padrão"
+// goes back to the factory order, with confirmation. With more than five, the destinations past the fourth go in "Mais".
+// No approved prototype yet: built with the approved TopBar, ListItem, IconButton, Button, ActionDock and Dialog.
 
 import { ActionDock, Button, Dialog, IconButton, iconButtonClass, ListItem, ListItemIcon, Screen, TopBar, useSnackbar } from '@mfp/ui';
 import { arrangeDestinations, DEFAULT_ORDER, FIXED_FIRST, isDefaultOrder, moveDestination, placeDestination, routes, type DestinationId } from '@mfp/web-navigation';

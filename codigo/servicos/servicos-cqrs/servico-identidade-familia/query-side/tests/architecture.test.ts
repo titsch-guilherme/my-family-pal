@@ -10,7 +10,7 @@ const files = (dir: string): string[] =>
     return statSync(full).isDirectory() ? files(full) : full.endsWith('.ts') ? [full] : [];
   });
 
-/** Especificadores importados/reexportados; `type:` prefixa imports só de tipo. */
+/** Imported/re-exported specifiers; `type:` prefixes type-only imports. */
 const imports = (file: string): string[] =>
   [...readFileSync(file, 'utf8').matchAll(/^\s*(?:import|export)\s+(type\s+)?[^;]*?from\s+'([^']+)'/gm)].map(
     (m) => `${m[1] ? 'type:' : ''}${m[2]}`,
@@ -18,9 +18,9 @@ const imports = (file: string): string[] =>
 
 const FORBIDDEN_IN_CORE = [/^fastify/, /^@fastify\//, /^@aws-sdk\//, /(^|\/)adapters\//, /(^|\/)main\//];
 
-describe('regras de dependência (hexagonal)', () => {
+describe('dependency rules (hexagonal)', () => {
   for (const layer of ['domain', 'application', 'ports']) {
-    it(`${layer}/ não importa framework, AWS SDK, adapters nem main`, () => {
+    it(`${layer}/ does not import framework, AWS SDK, adapters or main`, () => {
       for (const file of files(join(SRC, layer))) {
         for (const spec of imports(file)) {
           const bare = spec.replace(/^type:/, '');
@@ -28,14 +28,14 @@ describe('regras de dependência (hexagonal)', () => {
             FORBIDDEN_IN_CORE.some((r) => r.test(bare)),
             `${file} importa ${spec}`,
           ).toBe(false);
-          // O índice do kit puxa Fastify: só tipos nele; valores vêm dos subpaths puros (errors/authz).
-          if (bare === '@mfp/service-kit') expect(spec.startsWith('type:'), `${file}: import de valor do kit`).toBe(true);
+          // The kit index pulls in Fastify: only types from it; values come from the pure subpaths (errors/authz).
+          if (bare === '@mfp/service-kit') expect(spec.startsWith('type:'), `${file}: value import from the kit`).toBe(true);
         }
       }
     });
   }
 
-  it('domain/ só depende de si mesmo e de @mfp/service-kit/errors', () => {
+  it('domain/ only depends on itself and on @mfp/service-kit/errors', () => {
     for (const file of files(join(SRC, 'domain'))) {
       for (const spec of imports(file)) {
         expect(spec.startsWith('.') || spec === '@mfp/service-kit/errors', `${file} importa ${spec}`).toBe(true);
@@ -43,7 +43,7 @@ describe('regras de dependência (hexagonal)', () => {
     }
   });
 
-  it('só adapters/outbound/dynamodb importa o AWS SDK', () => {
+  it('only adapters/outbound/dynamodb imports the AWS SDK', () => {
     for (const file of files(SRC)) {
       const usesSdk = imports(file).some((s) => s.includes('@aws-sdk/'));
       expect(usesSdk, file).toBe(file.includes('adapters/outbound/dynamodb/'));

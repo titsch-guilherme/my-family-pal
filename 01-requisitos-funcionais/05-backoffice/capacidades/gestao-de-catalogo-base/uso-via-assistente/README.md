@@ -1,36 +1,26 @@
 ---
 id: UA-BKO-CATBASE
 status: rascunho
-deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base, 01-requisitos-funcionais/04-assistente-ia]
-afeta: [api-agente]
-atualizado: 2026-12-07
+deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/gestao-de-catalogo-base, 01-requisitos-funcionais/05-backoffice/capacidades/servidor-mcp]
+afeta: [mcp-backoffice]
+atualizado: 2026-12-13
 ---
 
 # uso-via-assistente — gestao-de-catalogo-base
 
-## Ferramentas
+**Assistente da família:** só **lê** o catálogo base pelas ferramentas de alimentos do módulo 04; não altera nada aqui (IA-P-12).
 
-**Nenhuma.** O assistente é do app da família; operadores do backoffice não o usam (`IA-P-12`, `01-requisitos-funcionais/04-assistente-ia`), e o catálogo base não é alterável por usuários de família, nem pela interface nem pelo assistente (`RN-ALI-ALIMENTO-001`).
+**Canal de IA do backoffice (servidor MCP):**
 
-## O que o assistente faz em relação ao catálogo base
+| Ferramenta MCP | Operação da API de gestão | Papel | Confirmação |
+|---|---|---|---|
+| `search_base_catalog` | `QRY-AdminSearchBaseFoods` | todos | — |
+| `get_base_food` | `QRY-AdminGetBaseFood` (com histórico) | todos | — |
+| `update_base_food` | `CMD-AdminUpdateBaseFood` | Curador, Admin | duas etapas |
+| `submit_catalog_batch` | `CMD-AdminSubmitCatalogBatch` (gera a prévia) | Curador, Admin | a própria prévia é a primeira etapa |
+| `get_catalog_batch` | `QRY-AdminGetCatalogBatch` (estado, resumo, relatório) | Curador, Admin, Leitura | — |
+| `apply_catalog_batch` | `CMD-AdminApplyCatalogBatch` | Curador, Admin | segunda etapa (id da prévia) |
+| `undo_catalog_batch` | `CMD-AdminUndoCatalogBatch` (gera a prévia do desfazer) | Curador, Admin | duas etapas |
+| `list_food_suggestions` / `review_food_suggestions` | `QRY-AdminListFoodSuggestions` / `CMD-AdminReviewFoodSuggestions` | Curador, Admin | duas etapas |
 
-- **Consulta:** as ferramentas `search_foods`, `get_food` e `lookup_food_by_barcode` (de `01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos`) leem o catálogo base como leem o catálogo da família; só itens Ativos aparecem.
-- **Produto não encontrado:** o usuário pode pedir ao assistente para cadastrar o produto com `create_food`; esse cadastro é da família e pode gerar uma **sugestão** para a curadoria (`RN-ALI-ALIMENTO-008`, `RN-BKO-CATBASE-007`).
-
-## O que não é feito pelo assistente
-
-- Criar, editar, desativar ou importar itens do catálogo base (função exclusiva de operadores).
-- Revelar o que há na fila de sugestões.
-
-## Critérios de aceite
-
-```gherkin
-Cenário: Pedido de alterar o catálogo base
-  Dado que o usuário do chat é administrador de família
-  Quando pede "corrige as calorias do iogurte natural no catálogo base"
-  Então o assistente explica que o catálogo base é mantido pela equipe do produto
-  E oferece criar um alimento próprio da família ou editar o alimento da família, se existir
-
-Cenário: Backoffice sem assistente
-  Então nenhuma ferramenta do assistente é exposta no web-admin-app
-```
+O cliente MCP pode enviar o lote como conteúdo (até 10.000 linhas) ou como um arquivo já enviado; o resultado longo (relatório) volta como recurso para download, não no texto da conversa. Nomes provisórios até o catálogo administrativo (ADR-0061). Exemplo de pedido: "desativa estes 300 códigos, produtos descontinuados" → `submit_catalog_batch` → resumo da prévia → "aplicar" → `apply_catalog_batch`.

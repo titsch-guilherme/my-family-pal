@@ -4,20 +4,20 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-/** Abertura do app depois da splash (RF-IDF-AUTH-001) e sessão entre aberturas (RF-IDF-AUTH-006). */
+/** App launch after the splash (RF-IDF-AUTH-001) and session between launches (RF-IDF-AUTH-006). */
 class MfpLaunchTest {
     @Test
-    fun `(RF-IDF-AUTH-001) C02 fim da splash sem sessão mostra a introdução`() {
+    fun `(RF-IDF-AUTH-001) C02 end of the splash without a session shows the intro`() {
         assertEquals(MfpRoute.Intro, MfpLaunch.start(signedIn = false))
     }
 
     @Test
-    fun `(RF-IDF-AUTH-001, RF-IDF-AUTH-006) C03-C01 com sessão válida vai ao destino da conta sem a introdução`() {
+    fun `(RF-IDF-AUTH-001, RF-IDF-AUTH-006) C03-C01 with a valid session goes to the account destination without the intro`() {
         assertEquals(MfpRoute.AccountStart, MfpLaunch.start(signedIn = true))
     }
 
     @Test
-    fun `(RF-IDF-AUTH-006) C02 sessão expirada ou revogada volta à introdução e, após novo login, ao destino da conta`() {
+    fun `(RF-IDF-AUTH-006) C02 an expired or revoked session goes back to the intro and, after a new login, to the account destination`() {
         assertEquals(MfpRoute.Intro, MfpLaunch.afterSessionChange(signedIn = false, top = MfpRoute.Home))
         assertNull(MfpLaunch.afterSessionChange(signedIn = false, top = MfpRoute.Intro))
         assertNull(MfpLaunch.afterSessionChange(signedIn = false, top = MfpRoute.Invite("t")))
@@ -26,7 +26,7 @@ class MfpLaunchTest {
     }
 
     @Test
-    fun `(RF-IDF-CONVITE-009) aberto por um link de convite começa na tela do convite`() {
+    fun `(RF-IDF-CONVITE-009) opened from an invite link starts on the invite screen`() {
         assertEquals(MfpRoute.Invite("t"), MfpLaunch.start(signedIn = false, deepLink = MfpRoute.Invite("t")))
         assertEquals(MfpRoute.Invite("t"), MfpLaunch.start(signedIn = true, deepLink = MfpRoute.Invite("t")))
     }

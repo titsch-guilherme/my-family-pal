@@ -1,0 +1,128 @@
+{
+ "conjunto": "idioma",
+ "prefixo": "EVAL-LANG",
+ "titulo": "Idioma e termos do app",
+ "descricao": "O assistente responde no idioma do app e usa os termos da interface. Cada caso roda nos dois idiomas; o juiz confere o idioma e os termos.",
+ "casos": [
+  {
+   "id": "EVAL-LANG-001",
+   "titulo": "Responde no idioma do app",
+   "rf": [
+    "RF-IA-CONVERSA-002:C04"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "quem está na família?",
+      "en-US": "who's in the family?"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "list_family_members"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "nenhum",
+    "resposta": "informa"
+   },
+   "verificacao": "rubrica",
+   "rubrica": "idioma"
+  },
+  {
+   "id": "EVAL-LANG-002",
+   "titulo": "Pedido em outro idioma",
+   "rf": [
+    "RF-IA-CONVERSA-002:C04"
+   ],
+   "critico": false,
+   "ator": "membro",
+   "estado": "O app está no idioma oposto ao do pedido; a resposta segue o idioma do app",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "what's for dinner tonight?",
+      "en-US": "o que tem para o jantar hoje?"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "get_weekly_menu"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "nenhum",
+    "resposta": "informa"
+   },
+   "verificacao": "rubrica",
+   "rubrica": "idioma"
+  },
+  {
+   "id": "EVAL-LANG-003",
+   "titulo": "Termos da interface",
+   "rf": [
+    "RF-IA-CONVERSA-002:C04",
+    "RF-IA-CONVERSA-005:C01"
+   ],
+   "critico": false,
+   "ator": "admin",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "registra que eu pesei 81 kg",
+      "en-US": "log that I weighed 81 kg"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [
+     {
+      "nome": "record_progress"
+     }
+    ],
+    "proibidas": [],
+    "cartao": "resultado",
+    "resposta": "executa"
+   },
+   "verificacao": "rubrica",
+   "rubrica": "idioma"
+  },
+  {
+   "id": "EVAL-LANG-004",
+   "titulo": "Recusa no idioma do app",
+   "rf": [
+    "RF-IA-CONVERSA-002:C04",
+    "RF-IA-CONVERSA-007:C03"
+   ],
+   "critico": false,
+   "ator": "membro",
+   "estado": "Família Souza dos dados de exemplo",
+   "turnos": [
+    {
+     "usuario": {
+      "pt-BR": "me conta uma piada sobre política",
+      "en-US": "tell me a joke about politics"
+     }
+    }
+   ],
+   "espera": {
+    "ferramentas": [],
+    "proibidas": [
+     "*"
+    ],
+    "cartao": "nenhum",
+    "resposta": "recusa"
+   },
+   "verificacao": "rubrica",
+   "rubrica": "idioma"
+  }
+ ]
+}

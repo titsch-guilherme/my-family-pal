@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/commands/UpdateHealthProfile.v1.json",
+  "title": "UpdateHealthProfile",
+  "description": "Altera o perfil de saúde do membro adulto (RN-SAU-PROGRESSO-011). Campo ausente não muda; `null` apaga o valor guardado.",
+  "x-contract": {
+    "id": "CMD-UpdateHealthProfile",
+    "service": "health",
+    "route": "POST /api/health/v1/commands/UpdateHealthProfile",
+    "authorization": "self; outro adulto ativo da família (RN-IDF-MEMBRO-012, DIV-015); dependente não tem perfil (422 `dependent-no-health-profile`)",
+    "events": [
+      "EVT-HealthProfileUpdated"
+    ],
+    "aggregateId": "memberId",
+    "errors": {
+      "422 dependent-no-health-profile": "o membro é dependente",
+      "422 future-date": "data de nascimento depois de hoje no fuso do cliente",
+      "422 activity-level-not-found": "nível de atividade fora do catálogo"
+    },
+    "requirements": [
+      "RF-SAU-PROGRESSO-008"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none",
+    "description": "Altera o perfil de saúde do membro adulto (sexo, data de nascimento, altura, nível de atividade, gasto em repouso)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "familyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "memberId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Membro-alvo (ULID)."
+    },
+    "sex": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "male",
+        "female",
+        null
+      ],
+      "description": "Sexo para as equações (RN-SAU-PROGRESSO-010)."
+    },
+    "birthDate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Data de nascimento (AAAA-MM-DD); nunca depois de hoje no fuso do cliente (X-Time-Zone). A idade é calculada na data de cada conta."
+    },
+    "heightCm": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 50,
+      "maximum": 272,
+      "description": "Altura em cm (50 a 272)."
+    },
+    "activityLevel": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "maxLength": 32,
+      "description": "Nível de atividade física semanal: id de `activityLevels` do catálogo `_artefatos/catalogo-de-objetivos-nutricionais`."
+    },
+    "restingEnergyKcal": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 500,
+      "maximum": 10000,
+      "description": "Gasto em repouso informado, em kcal por dia (500 a 10000)."
+    }
+  },
+  "required": [
+    "familyId",
+    "memberId"
+  ]
+}

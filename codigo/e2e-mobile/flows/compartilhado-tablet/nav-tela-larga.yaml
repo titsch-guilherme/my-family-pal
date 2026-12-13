@@ -4,8 +4,8 @@ tags:
   - compartilhado
   - tablet
 ---
-# Família em tela larga: trilho (medium) ou gaveta (expanded, large) · tela NavegacaoPrincipal · estado padrao
-# Roda à parte, num tablet ou com a tela do emulador redimensionada; CAP = nav-rail ou nav-gaveta, SIZE = o tamanho.
+# Family on a wide screen: rail (medium) or drawer (expanded, large) · screen NavegacaoPrincipal · state padrao
+# Runs separately, on a tablet or with the emulator screen resized; CAP = nav-rail or nav-gaveta, SIZE = the size.
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - waitForAnimationToEnd

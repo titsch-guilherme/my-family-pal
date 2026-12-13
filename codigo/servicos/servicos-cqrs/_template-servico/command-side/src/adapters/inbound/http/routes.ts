@@ -7,7 +7,7 @@ export interface HttpHandlers {
   readonly createItem: CreateItemHandler;
 }
 
-/** Adaptador de entrada HTTP: traduz request -> caso de uso. Sem regra de negócio aqui. */
+/** HTTP inbound adapter: translates request -> use case. No business rule here. */
 export const registerCommandRoutes = (app: ServiceApp, handlers: HttpHandlers): void => {
   registerCommand<CreateItemBody, CreateItemResult>(app, {
     slug: SERVICE_SLUG,

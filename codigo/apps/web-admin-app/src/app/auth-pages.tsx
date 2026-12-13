@@ -1,5 +1,5 @@
-// Autenticação do backoffice: User Pool SEPARADO do app do cliente (ADR-0015), sem cadastro aberto.
-// A sessão e o PKCE vêm de @mfp/web-auth (adaptador Cognito ou dev, escolhido pelo config.json).
+// Backoffice authentication: SEPARATE User Pool from the customer app (ADR-0015), no open sign-up.
+// Session and PKCE come from @mfp/web-auth (Cognito or dev adapter, chosen by config.json).
 
 import { Button, EmptyState } from '@mfp/ui';
 import { useSession, useSessionProvider } from '@mfp/web-auth/react';
@@ -12,7 +12,7 @@ export const ADMIN_FALLBACK_PATH = '/';
 
 export const signInPath = (returnTo?: string) => (returnTo ? `${SIGN_IN_PATH}?returnTo=${encodeURIComponent(returnTo)}` : SIGN_IN_PATH);
 
-/** Só caminhos internos (evita open redirect via `returnTo`). */
+/** Internal paths only (avoids open redirect through `returnTo`). */
 export function safeReturnTo(value: string | null | undefined): string {
   // A backslash or control character can turn the path into another host once the URL is parsed (`/\evil.com`).
   if (!value || !value.startsWith('/') || value.startsWith('//') || /[\\\u0000-\u001f]/.test(value) || value.startsWith('/auth/')) {
@@ -21,7 +21,7 @@ export function safeReturnTo(value: string | null | undefined): string {
   return value;
 }
 
-/** Exige sessão; anônimo vai para o login com `returnTo`. */
+/** Requires a session; an anonymous visitor goes to login with `returnTo`. */
 export function RequireSession(props: { readonly children?: ReactNode }) {
   const { status } = useSession();
   const location = useLocation();
@@ -63,7 +63,7 @@ export function SignInPage() {
   );
 }
 
-/** `/auth/callback?code&state`: conclui o PKCE e volta para onde o operador estava. */
+/** `/auth/callback?code&state`: completes PKCE and goes back to where the operator was. */
 export function AuthCallbackPage() {
   const session = useSessionProvider();
   const navigate = useNavigate();
@@ -71,7 +71,7 @@ export function AuthCallbackPage() {
   const started = useRef(false);
 
   useEffect(() => {
-    // StrictMode executa efeitos duas vezes em dev; o code só pode ser trocado uma vez.
+    // StrictMode runs effects twice in dev; the code can only be exchanged once.
     if (started.current) return;
     started.current = true;
     session

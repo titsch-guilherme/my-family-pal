@@ -5,8 +5,8 @@ tags:
   - and
   - ios
 ---
-# Corrigir o nome de um membro pendente
-# Tela MembroPendente · estado corrigirNome · como chegar: Membro pendente → Corrigir nome
+# Correct the name of a pending member
+# Screen MembroPendente · state corrigirNome · how to get there: Pending member → Correct name
 - runFlow: ../../subflows/entrar.yaml
 - runFlow: ../../subflows/abrir-familia.yaml
 - tapOn: "Pedro"

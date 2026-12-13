@@ -1,10 +1,10 @@
 export type StoreKind = 'memory' | 'dynamodb';
 
 export interface Config {
-  /** `local` | `test` | `dev` | `prod` (ambiente é parâmetro). */
+  /** `local` | `test` | `dev` | `prod` (the environment is a parameter). */
   readonly env: string;
   readonly store: StoreKind;
-  /** Tabela `mfp-<env>-<servico>-read` (injetada pelo IaC). */
+  /** Table `mfp-<env>-<service>-read` (injected by the IaC). */
   readonly tableName: string | undefined;
   readonly port: number;
   readonly version: string;
@@ -30,21 +30,21 @@ const INVITE_ORIGINS: Readonly<Record<string, string>> = {
 /** `TOKEN_CIPHER=local` is refused outside local/test; AWS environments need the KMS key id (ADR-0041). */
 const tokenCipherConfig = (vars: Readonly<Record<string, string | undefined>>, local: boolean) => {
   const tokenCipher = (vars.TOKEN_CIPHER ?? (local ? 'local' : 'kms')) as 'kms' | 'local';
-  if (tokenCipher !== 'kms' && tokenCipher !== 'local') throw new Error(`TOKEN_CIPHER inválido: ${String(tokenCipher)}`);
-  if (tokenCipher === 'local' && !local) throw new Error('TOKEN_CIPHER=local só é permitido em local/test.');
-  if (tokenCipher === 'kms' && !vars.INVITE_TOKEN_KMS_KEY_ID) throw new Error('INVITE_TOKEN_KMS_KEY_ID é obrigatório com TOKEN_CIPHER=kms.');
+  if (tokenCipher !== 'kms' && tokenCipher !== 'local') throw new Error(`Invalid TOKEN_CIPHER: ${String(tokenCipher)}`);
+  if (tokenCipher === 'local' && !local) throw new Error('TOKEN_CIPHER=local is only allowed in local/test.');
+  if (tokenCipher === 'kms' && !vars.INVITE_TOKEN_KMS_KEY_ID) throw new Error('INVITE_TOKEN_KMS_KEY_ID is required with TOKEN_CIPHER=kms.');
   return { tokenCipher, inviteTokenKmsKeyId: vars.INVITE_TOKEN_KMS_KEY_ID, inviteTokenLocalKey: vars.INVITE_TOKEN_LOCAL_KEY };
 };
 
-/** Lê a configuração do ambiente (variáveis do Lambda definidas no IaC) e valida combinações perigosas. */
+/** Reads the environment configuration (Lambda variables set in IaC) and validates dangerous combinations. */
 export const loadConfig = (vars: Readonly<Record<string, string | undefined>>): Config => {
   const env = vars.SERVICE_ENV ?? 'local';
   const local = env === 'local' || env === 'test';
   const store = (vars.STORE ?? (local ? 'memory' : 'dynamodb')) as StoreKind;
-  if (store !== 'memory' && store !== 'dynamodb') throw new Error(`STORE inválido: ${String(store)}`);
-  if (store === 'memory' && !local) throw new Error(`STORE=memory só é permitido em local/test (env=${env}).`);
+  if (store !== 'memory' && store !== 'dynamodb') throw new Error(`Invalid STORE: ${String(store)}`);
+  if (store === 'memory' && !local) throw new Error(`STORE=memory is only allowed in local/test (env=${env}).`);
   const tableName = vars.TABLE_NAME;
-  if (store === 'dynamodb' && !tableName) throw new Error('TABLE_NAME é obrigatório com STORE=dynamodb.');
+  if (store === 'dynamodb' && !tableName) throw new Error('TABLE_NAME is required with STORE=dynamodb.');
   const writeTableName = vars.WRITE_TABLE_NAME ?? tableName?.replace(/-read$/, '-write');
   return {
     env,

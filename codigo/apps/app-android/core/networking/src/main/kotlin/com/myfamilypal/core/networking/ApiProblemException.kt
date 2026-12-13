@@ -4,10 +4,10 @@ import com.myfamilypal.core.common.FieldError
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.contracts.ProblemDetails
 
-/** Resposta de erro HTTP já interpretada (RFC 9457 quando o corpo for `application/problem+json`). */
+/** HTTP error response already interpreted (RFC 9457 when the body is `application/problem+json`). */
 class ApiProblemException(val problem: ProblemDetails) : RuntimeException("${problem.status} ${problem.title}")
 
-/** Mapeia o problem+json para o erro tipado das camadas internas. */
+/** Maps the problem+json to the typed error of the inner layers. */
 fun ProblemDetails.toMfpError(): MfpError = when (status) {
     401 -> MfpError.Unauthorized
     403 -> MfpError.Forbidden(code)

@@ -66,8 +66,10 @@ export interface InvitePreviewView {
 export const isAdmin = (member: MemberView): boolean =>
   member.kind === 'adult' && member.status === 'active' && member.role === 'admin';
 
-/** Every admin is guardian of every dependent (RN-IDF-MEMBRO-004, PQ-025). */
-export const isGuardianOf = (viewer: MemberView, target: MemberView): boolean => isAdmin(viewer) && target.kind === 'dependent';
+export const isActiveAdult = (member: MemberView): boolean => member.kind === 'adult' && member.status === 'active';
+
+/** Every active adult (admin or member) is guardian of every dependent (RN-IDF-MEMBRO-004, revised by DIV-015). */
+export const isGuardianOf = (viewer: MemberView, target: MemberView): boolean => isActiveAdult(viewer) && target.kind === 'dependent';
 
 export const firstName = (displayName: string): string => displayName.trim().split(/\s+/)[0] ?? displayName;
 

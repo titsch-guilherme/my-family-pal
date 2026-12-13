@@ -7,7 +7,7 @@ import com.myfamilypal.feature.family.domain.FamilyGateway
 import com.myfamilypal.feature.family.domain.FamilyRules
 import com.myfamilypal.feature.family.domain.MemberRole
 
-/** Um caso de uso por intenção; nomes são normalizados e validados antes de ir ao serviço. */
+/** One use case per intent; names are normalized and validated before going to the service. */
 class FamilyUseCases(val gateway: FamilyGateway) {
 
     private inline fun <T> withName(raw: String, block: (String) -> MfpResult<T>): MfpResult<T> =
@@ -52,7 +52,7 @@ class FamilyUseCases(val gateway: FamilyGateway) {
     /** RF-IDF-CONVITE-007 */
     suspend fun revokeInvite(familyId: String, inviteId: String) = gateway.revokeInvite(familyId, inviteId)
 
-    /** RF-IDF-CONVITE-010/-014; quem ainda não tem conta aceita os termos mostrados na tela (RF-IDF-AUTH-011). */
+    /** RF-IDF-CONVITE-010/-014; whoever has no account yet accepts the terms shown on the screen (RF-IDF-AUTH-011). */
     suspend fun acceptInvite(token: String, registerFirst: Boolean = false): MfpResult<Unit> {
         if (registerFirst) {
             val registered = gateway.registerUserAccount(CURRENT_TERMS_VERSION)
@@ -61,7 +61,7 @@ class FamilyUseCases(val gateway: FamilyGateway) {
         return gateway.acceptInvite(token)
     }
 
-    /** RF-IDF-CONVITE-013: sair da família atual e aceitar (cada conta participa de uma família por vez). */
+    /** RF-IDF-CONVITE-013: leave the current family and accept (each account belongs to one family at a time). */
     suspend fun switchFamilyAndAccept(currentFamilyId: String, token: String): MfpResult<Unit> =
         when (val left = gateway.leaveFamily(currentFamilyId)) {
             is MfpResult.Failure -> left

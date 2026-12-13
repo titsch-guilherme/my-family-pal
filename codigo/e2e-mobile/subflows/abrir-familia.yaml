@@ -1,5 +1,5 @@
 appId: ${APP_ID}
-name: abrir a aba Família
+name: open the Family tab
 ---
 - extendedWaitUntil:
     visible: "Família"

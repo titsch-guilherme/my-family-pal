@@ -1,6 +1,6 @@
 import { DomainError } from '@mfp/service-kit/errors';
 
-/** Agregado de exemplo. Estado atual é a fonte da verdade (ADR-0020); eventos saem pelo outbox. */
+/** Sample aggregate. Current state is the source of truth (ADR-0020); events leave through the outbox. */
 export interface Item {
   readonly itemId: string;
   readonly familyId: string;
@@ -8,14 +8,14 @@ export interface Item {
   readonly quantity: number;
   readonly createdAt: string;
   readonly createdBy: string;
-  /** Versão do agregado (escrita condicional / ordem das projeções). */
+  /** Aggregate version (conditional write / projection order). */
   readonly version: number;
 }
 
-/** Evento de domínio. O envelope CloudEvent é montado no adaptador de outbox. */
+/** Domain event. The CloudEvent envelope is built in the outbox adapter. */
 export interface ItemCreated {
   readonly type: 'ItemCreated';
-  /** Major do contrato do evento (`mfp.<slug>.ItemCreated.v1`). */
+  /** Major version of the event contract (`mfp.<slug>.ItemCreated.v1`). */
   readonly major: 1;
   readonly eventId: string;
   readonly aggregateId: string;
@@ -39,15 +39,15 @@ export interface NewItem {
   readonly now: Date;
 }
 
-/** Regras puras: sem I/O, sem framework. */
+/** Pure rules: no I/O, no framework. */
 export const newItem = (input: NewItem): { item: Item; events: ReadonlyArray<DomainEvent> } => {
   const name = input.name.trim();
   if (name.length === 0 || name.length > NAME_MAX_LENGTH) {
-    throw new DomainError('invalid-item-name', `O nome do item deve ter de 1 a ${NAME_MAX_LENGTH} caracteres.`);
+    throw new DomainError('invalid-item-name', `The item name must have 1 to ${NAME_MAX_LENGTH} characters.`);
   }
   const quantity = input.quantity ?? 1;
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > QUANTITY_MAX) {
-    throw new DomainError('invalid-item-quantity', `A quantidade deve ser um inteiro de 1 a ${QUANTITY_MAX}.`);
+    throw new DomainError('invalid-item-quantity', `The quantity must be an integer from 1 to ${QUANTITY_MAX}.`);
   }
   const createdAt = input.now.toISOString();
   const item: Item = {

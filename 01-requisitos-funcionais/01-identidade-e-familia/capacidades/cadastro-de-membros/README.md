@@ -14,7 +14,7 @@ Modelo do membro (adulto ou dependente, papel, status), perfil de dependente com
 
 ## Atores
 
-Administrador (responsável pelos dependentes), membro adulto, membro dependente (com ou sem conta vinculada), assistente.
+Administrador e membro adulto (os dois são responsáveis pelos dependentes (revisto em 2026-12-13, DIV-015)), membro dependente (com ou sem conta vinculada), assistente.
 
 ## Requisitos
 

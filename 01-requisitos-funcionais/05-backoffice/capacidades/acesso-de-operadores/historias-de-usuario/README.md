@@ -1,0 +1,202 @@
+---
+id: HU-BKO-ACESSO
+status: rascunho
+deriva_de: [01-requisitos-funcionais/05-backoffice/capacidades/acesso-de-operadores]
+afeta: [web-admin-app, mcp-backoffice]
+atualizado: 2026-12-13
+---
+
+# historias-de-usuario — acesso-de-operadores
+
+Nos exemplos, os operadores são **Rafa** (administrador da plataforma) e **Bia** (suporte). São pessoas fictícias da equipe; não fazem parte de nenhuma família.
+
+### RF-BKO-ACESSO-001 — Entrar com passkey
+
+**Como** operador, **quero** entrar no backoffice com a passkey do meu aparelho, **para** ter um login rápido e resistente a phishing.
+
+- Origem: pedido (2026-12-13): "SSO com MFA, preferencialmente passkey";. Regras: `RN-BKO-ACESSO-001`, `-002`, `-003`. Fluxo: `FL-BKO-ACESSO-01`.
+
+```gherkin
+Cenário: Entrar com passkey
+  Dado que "Bia" tem uma passkey cadastrada
+  Quando abre admin.my-family-pal.com e escolhe "Entrar com passkey"
+  E confirma com a biometria ou o PIN do aparelho
+  Então entra no backoffice sem digitar senha nem código
+
+Cenário: Passkey sem verificação do usuário
+  Quando o aparelho oferece uma passkey que não verifica o usuário (sem biometria ou PIN)
+  Então o login é recusado com a mensagem "Use uma passkey com biometria ou PIN"
+
+Cenário: Sem passkey no aparelho
+  Dado que "Bia" está num computador sem a passkey dela
+  Quando escolhe "Usar outro método"
+  Então entra com o método de reserva (código do aplicativo autenticador), como segundo fator
+
+Cenário: Página de login de outro pool
+  Então a página de login do backoffice nunca oferece "Entrar com Google" das famílias
+```
+
+### RF-BKO-ACESSO-002 — Primeiro acesso: cadastrar passkey e método de reserva
+
+**Como** operador novo, **quero** configurar meu acesso no primeiro login, **para** que minha conta já nasça protegida.
+
+- Origem: pedido (2026-12-13);. Regras: `RN-BKO-ACESSO-002`, `-006`. Fluxo: `FL-BKO-ACESSO-02`.
+
+```gherkin
+Cenário: Configuração obrigatória
+  Dado que "Bia" recebeu o convite de operador por e-mail
+  Quando entra pela primeira vez
+  Então precisa cadastrar uma passkey e um código de aplicativo autenticador antes de ver qualquer tela
+
+Cenário: Desistir no meio
+  Quando "Bia" fecha a página antes de cadastrar os dois métodos
+  Então a conta continua sem acesso e o próximo login recomeça a configuração
+
+Cenário: Convite vencido
+  Dado que o convite de operador tem mais de 72 horas
+  Quando "Bia" tenta usá-lo
+  Então vê "Convite vencido. Peça um novo ao administrador da plataforma"
+```
+
+### RF-BKO-ACESSO-003 — Um login para o frontend, a API e o MCP
+
+**Como** operador, **quero** entrar uma vez e usar o frontend, a API e o MCP, **para** não repetir o login em cada ferramenta.
+
+- Origem: pedido (2026-12-13): SSO no backoffice e no MCP. Regras: `RN-BKO-ACESSO-003`, `-004`. Fluxo: `FL-BKO-ACESSO-03`.
+
+```gherkin
+Cenário: MCP com a sessão já aberta
+  Dado que "Bia" está conectada ao frontend do backoffice
+  Quando conecta o Claude Code ao servidor MCP do backoffice
+  Então o navegador abre a autorização, que reconhece a sessão dela e pede só para confirmar o cliente
+  E o Claude Code recebe um token próprio, com os papéis de "Bia"
+
+Cenário: API por um script
+  Quando "Bia" roda o script de integração pela primeira vez no dia
+  Então o navegador abre o mesmo login do backoffice e o script recebe o token dela
+
+Cenário: Sessão vencida em todos os canais
+  Dado que a sessão de "Bia" venceu
+  Então o frontend, a API e o MCP pedem um novo login
+
+Cenário: Sair de tudo
+  Quando "Bia" escolhe "Sair de todos os aparelhos e clientes"
+  Então os tokens do frontend, dos scripts e dos clientes MCP dela deixam de valer
+```
+
+### RF-BKO-ACESSO-004 — Reautenticar antes de ação irreversível
+
+**Como** administrador da plataforma, **quero** que ações irreversíveis peçam a passkey de novo, **para** que uma sessão esquecida aberta não permita estragos.
+
+- Origem: derivado;. Regras: `RN-BKO-ACESSO-005`.
+
+```gherkin
+Cenário: Excluir conta pede a passkey
+  Dado que "Rafa" entrou há 40 minutos
+  Quando confirma "Excluir conta" de um usuário
+  Então o backoffice pede a passkey antes de executar
+
+Cenário: Reautenticação recente
+  Dado que "Rafa" usou a passkey há 3 minutos
+  Quando confirma outra ação irreversível
+  Então a ação é executada sem pedir a passkey de novo
+
+Cenário: Ação reversível
+  Quando "Bia" bloqueia um usuário
+  Então nenhuma reautenticação é pedida
+
+Cenário: Pelo MCP
+  Quando o cliente MCP pede uma ação irreversível
+  Então a confirmação abre no navegador e pede a passkey de "Rafa"
+```
+
+### RF-BKO-ACESSO-005 — Sessão com prazo e saída
+
+**Como** operador, **quero** que minha sessão expire sozinha, **para** não deixar acesso aberto.
+
+- Origem: derivado; RNF-ADMIN-SEG-002. Regras: `RN-BKO-ACESSO-004`.
+
+```gherkin
+Cenário: Ociosidade
+  Dado que "Bia" não usa o frontend há 30 minutos
+  Então o frontend sai e mostra "Sua sessão terminou por inatividade"
+
+Cenário: Prazo máximo
+  Dado que a sessão de "Bia" começou há 8 horas
+  Então qualquer canal pede um novo login
+
+Cenário: Sair
+  Quando "Bia" escolhe "Sair"
+  Então a sessão do frontend termina e volta à página de login
+```
+
+### RF-BKO-ACESSO-006 — Gerir operadores
+
+**Como** administrador da plataforma, **quero** convidar, mudar o papel e desativar operadores, **para** controlar quem acessa o backoffice.
+
+- Origem: derivado (sem cadastro aberto; PQ-063);. Regras: `RN-BKO-ACESSO-006`, `-007`.
+
+```gherkin
+Cenário: Convidar operador
+  Quando "Rafa" convida "bia@my-family-pal.com" com o papel "Suporte"
+  Então "Bia" recebe por e-mail um convite válido por 72 horas
+
+Cenário: Mudar papel
+  Quando "Rafa" acrescenta o papel "Curador de catálogo" a "Bia"
+  Então o novo papel vale no próximo token de "Bia" (no máximo em 1 hora)
+
+Cenário: Desativar operador
+  Quando "Rafa" desativa "Bia" com um motivo
+  Então as sessões e os tokens de "Bia" em todos os canais deixam de valer na hora
+  E o histórico de ações dela continua na trilha
+
+Cenário: Último administrador
+  Dado que "Rafa" é o único administrador da plataforma ativo
+  Quando tenta desativar a si mesmo ou retirar o próprio papel
+  Então o backoffice recusa com "É preciso manter um administrador da plataforma ativo"
+
+Cenário: Sem permissão
+  Dado que "Bia" é do Suporte
+  Então a área "Operadores" não aparece para ela
+```
+
+### RF-BKO-ACESSO-007 — Papel limita o que aparece e o que executa
+
+**Como** administrador da plataforma, **quero** que cada operador só veja e faça o que o papel permite, nos três canais, **para** dar a cada um o mínimo necessário.
+
+- Origem: derivado;. Regras: `RN-BKO-ACESSO-007`.
+
+```gherkin
+Cenário: Frontend esconde o que o papel não permite
+  Dado que "Bia" tem só o papel "Suporte"
+  Então o menu não mostra "Catálogo: lotes" nem "Operadores"
+
+Cenário: API recusa mesmo sem a tela
+  Quando o script de "Bia" chama uma operação de lote do catálogo
+  Então a API responde 403 com o código "role_not_allowed"
+
+Cenário: MCP lista só as ferramentas do papel
+  Quando o cliente MCP de "Bia" lista as ferramentas
+  Então as ferramentas de lote do catálogo e de operadores não aparecem
+```
+
+### RF-BKO-ACESSO-008 — Recuperar o acesso quando perde a passkey
+
+**Como** operador, **quero** recuperar o acesso se perder o aparelho, **para** voltar a trabalhar sem abrir brecha na segurança.
+
+- Origem: derivado. Regras: `RN-BKO-ACESSO-008`.
+
+```gherkin
+Cenário: Entrar com o método de reserva e trocar a passkey
+  Dado que "Bia" perdeu o aparelho com a passkey
+  Quando entra com o código do aplicativo autenticador
+  Então pode cadastrar uma nova passkey e remover a antiga
+
+Cenário: Perdeu os dois métodos
+  Dado que "Bia" perdeu a passkey e o aplicativo autenticador
+  Quando "Rafa" redefine os métodos de "Bia" com um motivo
+  Então "Bia" recebe um novo convite e refaz a configuração do primeiro acesso
+
+Cenário: Sem autoatendimento
+  Então não existe "Esqueci minha senha" nem recuperação por e-mail sem um administrador
+```

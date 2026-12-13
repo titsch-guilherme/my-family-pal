@@ -20,7 +20,9 @@
     <string name="family_title">Family</string>
     <string name="family_loading">Loading members</string>
     <string name="family_admin_help">You manage every profile in the family. Dependents don\'t need a Google account.</string>
+    <string name="family_member_help">You manage the dependents\' profiles. Dependents don\'t need a Google account.</string>
     <string name="family_add">Add member</string>
+    <string name="family_add_dependent">Add dependent</string>
     <string name="family_rename">Rename the family</string>
     <string name="family_rename_title">Family name</string>
     <string name="family_rename_help">Everyone in the family sees it, and so do the next invites.</string>
@@ -36,8 +38,9 @@
     <string name="family_badge_invite_failed_many">%1$s invites failed</string>
     <string name="family_meta_dependent_guardian">Minor · managed by you</string>
     <string name="family_meta_dependent">Minor</string>
-    <string name="family_dependent_view_intro">The admins manage the family. You only see the members\' names.</string>
+    <string name="family_dependent_view_intro">The adults in your family manage your profile. You only see the members\' names.</string>
     <string name="family_meta_your_guardian">Admin · your guardian</string>
+    <string name="family_meta_member_guardian">Member · your guardian</string>
     <string name="family_meta_dependent_linked_self">Dependent · linked account</string>
     <string name="family_after_share">Invite ready for %1$s. Shows as Pending until accepted.</string>
     <string name="family_list_label">Family members</string>
@@ -68,6 +71,8 @@
     <string name="member_not_found">Member not found</string>
 
     <string name="add_title">Add member</string>
+    <string name="add_dependent_title">Add dependent</string>
+    <string name="add_adults_by_admin">To invite an adult, ask an admin.</string>
     <string name="add_list_new_title">New member</string>
     <string name="add_list_new_meta">Filling in on the right</string>
     <string name="add_placeholder">How the family will see them</string>
@@ -130,7 +135,7 @@
     <string name="adult_leave">Leave family</string>
     <string name="adult_delete_account">Delete account</string>
     <string name="adult_promote_title">Make %1$s an admin?</string>
-    <string name="adult_promote_body">%1$s will be able to invite and remove members, add and manage dependents, change roles and rename the family.</string>
+    <string name="adult_promote_body">%1$s will be able to invite and remove adults, change roles and rename the family.</string>
     <string name="adult_demote_title">Remove %1$s\'s admin role?</string>
     <string name="adult_demote_body">%1$s stays in the family as a Member.</string>
     <string name="adult_demote_confirm">Remove role</string>

@@ -8,7 +8,7 @@ atualizado: 2026-12-13
 
 # Rodada 2026-12-13-r13 — 01-identidade-e-familia
 
-Revisor: **Guilherme** · exportado em 2026-12-13T13:41:39Z · registrado em 2026-12-13T08:42:01
+Revisor: **Guilherme** · exportado em 2026-12-13T13:41:39Z · registrado em 2026-12-13T14:01:21
 
 Resultado: **18 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 18 itens.
 
@@ -36,4 +36,15 @@ Resultado: **18 aprovados**, **0 rejeitados (retrabalho)**, 0 sem decisão, de 1
 | Tela | identidade-e-familia/FamiliaAdaptativa | 9. Família adaptativa: TabBar → NavigationRail → lista-detalhe | — |
 | Tela | identidade-e-familia/InicioDependente | 13. Início do dependente com conta vinculada | — |
 | Componente | Accordion | Accordion | — |
+
+## Atenção
+
+Estes itens mudaram entre a geração da página e o registro; a decisão vale para a versão revisada e a próxima auditoria os marca como alterados:
+
+- MOD:01-identidade-e-familia
+- ART:catalogo-de-textos
+- ART:dados-de-exemplo
+- TELA:identidade-e-familia/Familia
+- TELA:identidade-e-familia/FamiliaAdaptativa
+- TELA:identidade-e-familia/InicioDependente
 

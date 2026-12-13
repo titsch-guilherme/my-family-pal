@@ -98,12 +98,12 @@ Igual aos serviços, com três diferenças:
 | Local (PR, evidência anexada) | Instrumentados em emulador com **Gradle Managed Devices** (API 30 e atual; celular, tablet, dobrável); `adb` para capturas, vídeo e App Links em `dev` | `scripts/verify.sh` completo, `generate-project.sh` + `xcodebuild` (`Dev`/`Prod`), Swift Testing e XCUITest no **simulador iOS 26** e no mais recente, pelo **MCP do Xcode** (`claude mcp add --transport stdio xcode -- xcrun mcpbridge`, Xcode 26.3+) ou `xcodebuild test` |
 | Back-end dos testes locais | Ambiente local (`http://10.0.2.2:4000`) ou `dev` | Ambiente local (`http://localhost:4000`) ou `dev` |
 | Variantes | dev (aponta para `dev.my-family-pal.com`) e prod; configuração local só de depuração (ADR-0035) | idem (esquemas/configurações) |
-| Build de loja | **Local**: `bundleProdRelease` assinado com a chave de upload guardada fora do repositório; Play App Signing | **Local**: archive `Prod` assinado (certificados/perfis na Keychain; chave de API do App Store Connect com papel mínimo) |
-| Distribuição | **Manual**, da máquina do desenvolvedor: faixa interna da Play Console → produção com lançamento escalonado | **Manual**, do Mac: TestFlight interno → App Store com lançamento gradual |
+| Build de loja | **CI** (`android-release.yml`, ADR-0057): `bundleProdRelease` assinado com a chave de upload de prod (segredo do Environment `prod`, com aprovação); Play App Signing | **Local**: archive `Prod` assinado (certificados/perfis na Keychain; chave de API do App Store Connect com papel mínimo) |
+| Distribuição | `dev`: **Firebase App Distribution** a cada merge na `main` (`android-release.yml`, ADR-0057). `prod`: AAB da CI enviado à Play Console (faixa interna → produção com lançamento escalonado) | **Manual**, do Mac: TestFlight interno → App Store com lançamento gradual |
 | Aprovação | PR de release com evidências (portão G5) + revisão da loja | idem |
 | Pós-release | Mapeamento enviado ao Crashlytics no build local ([ADR-0012](../../03-arquitetura/01-sistema/02-decisoes-adr/0012-monitoramento-mobile-e-web.md)) | dSYM enviado ao Crashlytics no build local |
 
-Não há `deploy-*.yml` para os apps. Os arquivos `/.well-known/assetlinks.json` e `apple-app-site-association` são publicados pelo pipeline da landing, com as impressões de certificado/IDs de cada variante (fonte: configuração por ambiente).
+Runbook da distribuição e das chaves: [`distribuicao-dos-apps.md`](distribuicao-dos-apps.md). O iOS segue local até existir a conta Apple Developer (backlog EP-23). Não há `deploy-*.yml` para os apps. Os arquivos `/.well-known/assetlinks.json` e `apple-app-site-association` são publicados pelo pipeline da landing, com as impressões de certificado/IDs de cada variante (fonte: configuração por ambiente).
 
 ### 3.5 Infraestrutura (`codigo/infra`)
 

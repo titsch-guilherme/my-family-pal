@@ -14,3 +14,8 @@ __pycache__/
 # Saídas locais de relatórios (consolidado de revisão e pacotes standalone)
 10-revisoes-de-requisitos/*/consolidado/
 relatorios-standalone/
+
+# Firebase config files (ADR-0057): never versioned (they carry API keys). CI writes them from the environment secret
+# GOOGLE_SERVICES_JSON_BASE64; locally codigo/apps/scripts/firebase-config.sh dev|prod fetches them.
+codigo/apps/app-android/app/src/*/google-services.json
+codigo/apps/app-ios/Firebase/*/GoogleService-Info.plist

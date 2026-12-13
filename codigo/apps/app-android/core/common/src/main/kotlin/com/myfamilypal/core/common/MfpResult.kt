@@ -1,30 +1,30 @@
 package com.myfamilypal.core.common
 
-/** Resultado de uma operação que pode falhar de forma esperada (sem exceções vazando para a UI). */
+/** Result of an operation that may fail in an expected way (no exceptions leaking to the UI). */
 sealed interface MfpResult<out T> {
     data class Success<out T>(val value: T) : MfpResult<T>
     data class Failure(val error: MfpError) : MfpResult<Nothing>
 }
 
-/** Erros tipados que atravessam as camadas. Mensagens para o usuário são montadas na UI. */
+/** Typed errors that cross the layers. Messages for the user are built in the UI. */
 sealed interface MfpError {
-    /** Sem conexão, timeout ou falha de transporte. */
+    /** No connection, timeout or transport failure. */
     data class Network(val cause: Throwable? = null) : MfpError
 
-    /** 401: sessão ausente/expirada. */
+    /** 401: missing/expired session. */
     data object Unauthorized : MfpError
 
-    /** 403: o usuário não tem permissão (papel/família). */
+    /** 403: the user is not allowed (role/family). */
     data class Forbidden(val code: String? = null) : MfpError
 
     data class NotFound(val code: String? = null) : MfpError
 
     data class Conflict(val code: String? = null) : MfpError
 
-    /** 400/422: entrada inválida, com erros por campo (RFC 9457 `errors`) e o `code` da regra violada. */
+    /** 400/422: invalid input, with per-field errors (RFC 9457 `errors`) and the `code` of the violated rule. */
     data class Validation(val fields: List<FieldError> = emptyList(), val code: String? = null) : MfpError
 
-    /** Erro do servidor (5xx) ou problema não mapeado; `correlationId` ajuda o suporte. */
+    /** Server error (5xx) or unmapped problem; `correlationId` helps support. */
     data class Server(val status: Int, val code: String? = null, val correlationId: String? = null) : MfpError
 
     data class Unknown(val cause: Throwable? = null) : MfpError
@@ -32,7 +32,7 @@ sealed interface MfpError {
 
 data class FieldError(val pointer: String, val detail: String)
 
-/** `code` do problem+json, quando o servidor mandou um. */
+/** problem+json `code`, when the server sent one. */
 val MfpError.code: String?
     get() = when (this) {
         is MfpError.Forbidden -> code

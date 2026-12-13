@@ -1,10 +1,10 @@
 // Adaptador Cognito (managed login + Google, Authorization Code + PKCE) — ADR-0015.
 //
-// ESTADO: esqueleto não validado contra um User Pool real. Decisões pendentes:
-// - o refresh token fica só em memória (recarregar a página = novo login silencioso/novo login).
-//   O token handler em `/api/auth/*` (cookie HttpOnly) proposto em
-//   03-arquitetura/01-sistema/05-seguranca-e-autenticacao (pergunta 2) substituiria `refresh()`.
-// - o par PKCE + state fica em sessionStorage só durante o redirect (não é token) e é apagado no callback.
+// STATUS: skeleton not validated against a real User Pool. Pending decisions:
+// - the refresh token stays in memory only (reloading the page = new silent login/new login).
+//   The token handler at `/api/auth/*` (HttpOnly cookie) proposed in
+//   03-arquitetura/01-sistema/05-seguranca-e-autenticacao (question 2) would replace `refresh()`.
+// - the PKCE pair + state stay in sessionStorage only during the redirect (not a token) and are deleted in the callback.
 
 import { createInMemorySessionStore } from './in-memory-session-store.ts';
 import { buildAuthorizeUrl, createPkcePair, decodeJwtPayload, generateState } from './pkce.ts';
@@ -17,22 +17,22 @@ export interface TransientStorage {
 }
 
 export interface CognitoSessionProviderOptions {
-  /** Domínio do managed login, ex.: `https://auth.dev.my-family-pal.com`. */
+  /** Managed login domain, e.g. `https://auth.dev.my-family-pal.com`. */
   readonly domain: string;
   readonly clientId: string;
-  /** URL absoluta de callback, ex.: `https://dev.my-family-pal.com/app/auth/callback`. */
+  /** Absolute callback URL, e.g. `https://dev.my-family-pal.com/app/auth/callback`. */
   readonly redirectUri: string;
-  /** URL absoluta para onde o Cognito volta após o logout. */
+  /** Absolute URL Cognito returns to after logout. */
   readonly logoutUri: string;
   readonly scopes: readonly string[];
   readonly identityProvider?: string;
   readonly fetch?: typeof globalThis.fetch;
-  /** Padrão: `sessionStorage`. Só guarda verifier/state/returnTo durante o redirect. */
+  /** Default: `sessionStorage`. Only keeps verifier/state/returnTo during the redirect. */
   readonly transientStorage?: TransientStorage;
-  /** Padrão: `location.assign`. */
+  /** Default: `location.assign`. */
   readonly navigate?: (url: string) => void;
   readonly now?: () => number;
-  /** Renova quando faltar menos que isto para expirar. Padrão 60 s. */
+  /** Refreshes when less than this remains before expiry. Default 60 s. */
   readonly refreshSkewMs?: number;
 }
 
@@ -148,9 +148,9 @@ export function createCognitoSessionProvider(options: CognitoSessionProviderOpti
       storage.removeItem(PENDING_KEY);
       const pending = raw ? (JSON.parse(raw) as PendingLogin) : null;
       if (params.get('error')) throw new AuthError('idp-error', `Login recusado: ${params.get('error')}`);
-      if (!pending || params.get('state') !== pending.state) throw new AuthError('state-mismatch', 'state inválido no callback');
+      if (!pending || params.get('state') !== pending.state) throw new AuthError('state-mismatch', 'invalid state in the callback');
       const code = params.get('code');
-      if (!code) throw new AuthError('missing-code', 'callback sem code');
+      if (!code) throw new AuthError('missing-code', 'callback without code');
       const tokens = await tokenRequest({
         grant_type: 'authorization_code',
         code,

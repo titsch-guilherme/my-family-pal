@@ -1,4 +1,4 @@
-// Exposto como `./Module` (Module Federation). Contrato: FeatureModule de @mfp/web-navigation/react.
+// Exposed as `./Module` (Module Federation). Contract: FeatureModule from @mfp/web-navigation/react.
 
 import { routes } from '@mfp/web-navigation';
 import type { FeatureModule } from '@mfp/web-navigation/react';

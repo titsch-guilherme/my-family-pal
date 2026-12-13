@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/agent/commands/StopResponse.v1.json",
+  "title": "StopResponse",
+  "description": "Interrompe a resposta em andamento; chamadas de ferramenta já iniciadas terminam (RN-IA-CONVERSA-014).",
+  "x-contract": {
+    "id": "CMD-StopResponse",
+    "service": "agent",
+    "route": "POST /agent/v1/commands/StopResponse",
+    "authorization": "self",
+    "requirements": [
+      "RF-IA-CONVERSA-011"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "conversationId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    },
+    "messageId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "Identificador opaco (ULID)."
+    }
+  },
+  "required": [
+    "conversationId",
+    "messageId"
+  ],
+  "x-result": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "ok": {
+        "const": true
+      }
+    },
+    "required": [
+      "ok"
+    ]
+  }
+}
