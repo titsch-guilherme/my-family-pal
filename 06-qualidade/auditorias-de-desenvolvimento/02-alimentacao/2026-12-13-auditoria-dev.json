@@ -1,8 +1,8 @@
 {
   "modulo": "02-alimentacao",
   "titulo": "02-alimentacao",
-  "gerado_em": "2026-12-13T00:27:11",
-  "sha": "eba8eb4e",
+  "gerado_em": "2026-12-13T00:32:06",
+  "sha": "72fd1b39",
   "rfs": [
     {
       "id": "RF-ALI-ALIMENTO-001",
@@ -49,9 +49,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-001.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -168,25 +177,91 @@
         {
           "id": "C01",
           "titulo": "Busca encontra itens do catálogo base e da família",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Busca encontra itens do catálogo base e da família",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-001.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Busca encontra itens do catálogo base e da família",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-001.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Busca sem resultado",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Busca sem resultado",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-001.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Busca sem resultado",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-001.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Busca curta demais",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 Busca curta demais",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-001.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Busca curta demais",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-001.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -206,25 +281,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "6/12 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -237,17 +312,52 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "8 captura(s); faltam: AdicionarAlimento (Android), Alimentos (Android), AdicionarAlimento (iOS), Alimentos (iOS), AdicionarAlimento (Web)"
+          "detalhe": "8 captura(s); faltam: Alimentos (Android), Alimentos (iOS); adiado: AdicionarAlimento (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma)"
         },
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "ok",
-          "detalhe": "média 84% em 8 comparação(ões)"
+          "status": "adiado",
+          "detalhe": "adiado (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma); média 84% em 8 comparação(ões)"
         }
       ],
-      "sem_linha": [],
-      "adiamento": null,
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Busca encontra itens do catálogo base e da família",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Busca encontra itens do catálogo base e da família",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Busca sem resultado",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Busca sem resultado",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Busca curta demais",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Busca curta demais",
+          "componente": "app-ios"
+        }
+      ],
+      "adiamento": {
+        "decisao": "DEC-071",
+        "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
+        "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
+      },
       "veredito": "parcial"
     },
     {
@@ -480,9 +590,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-003.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -559,17 +678,61 @@
         {
           "id": "C01",
           "titulo": "Detalhes",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Detalhes",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-003.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Detalhes",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-003.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Dependente com conta vinculada",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Dependente com conta vinculada",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-003.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Dependente com conta vinculada",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-003.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -589,25 +752,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "4/8 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -620,17 +783,42 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "8 captura(s); faltam: AdicionarAlimento (Android), Alimentos (Android), AdicionarAlimento (iOS), Alimentos (iOS), AdicionarAlimento (Web)"
+          "detalhe": "8 captura(s); faltam: Alimentos (Android), Alimentos (iOS); adiado: AdicionarAlimento (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma)"
         },
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "ok",
-          "detalhe": "média 92% em 8 comparação(ões)"
+          "status": "adiado",
+          "detalhe": "adiado (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma); média 92% em 8 comparação(ões)"
         }
       ],
-      "sem_linha": [],
-      "adiamento": null,
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Detalhes",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Detalhes",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Dependente com conta vinculada",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Dependente com conta vinculada",
+          "componente": "app-ios"
+        }
+      ],
+      "adiamento": {
+        "decisao": "DEC-071",
+        "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
+        "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
+      },
       "veredito": "parcial"
     },
     {
@@ -677,9 +865,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-004.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -768,9 +965,31 @@
         {
           "id": "C01",
           "titulo": "Adicionar",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Adicionar",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-004.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Adicionar",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-004.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": [
             "web-alimentos-adicionado-compact.png",
             "web-alimentos-adicionado-expanded.png",
@@ -781,17 +1000,61 @@
         {
           "id": "C02",
           "titulo": "Já adicionado",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Já adicionado",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-004.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Já adicionado",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-004.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Porção inválida",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 Porção inválida",
+              "componente": "web",
+              "nivel": "—",
+              "teste": "N/A — no web a porção padrão é escolhida entre as medidas do alimento, sem valor digitado; a recusa de porção zero ou negativa é do serviço, provada no `ali`",
+              "onde": "—",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Porção inválida",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-004.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -811,25 +1074,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "6/12 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -851,7 +1114,38 @@
           "detalhe": "média 73% em 4 comparação(ões)"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Adicionar",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Adicionar",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Já adicionado",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Já adicionado",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Porção inválida",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Porção inválida",
+          "componente": "app-ios"
+        }
+      ],
       "adiamento": null,
       "veredito": "parcial"
     },
@@ -899,9 +1193,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-005.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -1001,25 +1304,91 @@
         {
           "id": "C01",
           "titulo": "Cadastro válido",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Cadastro válido",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-005.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Cadastro válido",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-005.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Dados obrigatórios ausentes",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Dados obrigatórios ausentes",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-005.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Dados obrigatórios ausentes",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-005.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Valores impossíveis",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 Valores impossíveis",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-005.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Valores impossíveis",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-005.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -1039,25 +1408,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "6/12 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -1070,17 +1439,52 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "4 captura(s); faltam: Alimentos (Android), Alimentos (iOS)"
+          "detalhe": "4 captura(s); faltam: Alimentos (Android), Alimentos (iOS); adiado: AdicionarAlimento (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma)"
         },
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "ok",
-          "detalhe": "média 98% em 4 comparação(ões)"
+          "status": "adiado",
+          "detalhe": "adiado (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma); média 98% em 4 comparação(ões)"
         }
       ],
-      "sem_linha": [],
-      "adiamento": null,
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Cadastro válido",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Cadastro válido",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Dados obrigatórios ausentes",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Dados obrigatórios ausentes",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Valores impossíveis",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Valores impossíveis",
+          "componente": "app-ios"
+        }
+      ],
+      "adiamento": {
+        "decisao": "DEC-071",
+        "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
+        "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
+      },
       "veredito": "parcial"
     },
     {
@@ -1127,9 +1531,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-006.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -1206,17 +1619,61 @@
         {
           "id": "C01",
           "titulo": "Edição propaga para receitas",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Edição propaga para receitas",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-006.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Edição propaga para receitas",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-006.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Item do catálogo base",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Item do catálogo base",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-006.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Item do catálogo base",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-006.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -1236,25 +1693,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "4/8 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -1276,7 +1733,28 @@
           "detalhe": "média 87% em 8 comparação(ões)"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Edição propaga para receitas",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Edição propaga para receitas",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Item do catálogo base",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Item do catálogo base",
+          "componente": "app-ios"
+        }
+      ],
       "adiamento": null,
       "veredito": "parcial"
     },
@@ -1324,9 +1802,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-007.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -1392,9 +1879,31 @@
         {
           "id": "C01",
           "titulo": "Exclusão de alimento sem uso",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Exclusão de alimento sem uso",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-007.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Exclusão de alimento sem uso",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-007.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": [
             "web-alimentos-excluir-compact.png",
             "web-alimentos-excluir-expanded.png",
@@ -1405,9 +1914,23 @@
         {
           "id": "C02",
           "titulo": "Alimento em uso",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Alimento em uso",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-007.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -1427,25 +1950,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "3/8 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C02 × Web (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -1467,7 +1990,33 @@
           "detalhe": "média 89% em 8 comparação(ões)"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Exclusão de alimento sem uso",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Exclusão de alimento sem uso",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Alimento em uso",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Alimento em uso",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Alimento em uso",
+          "componente": "web-app"
+        }
+      ],
       "adiamento": null,
       "veredito": "parcial"
     },
@@ -1774,9 +2323,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-010.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -1864,25 +2422,83 @@
         {
           "id": "C01",
           "titulo": "Escolher a medida",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Escolher a medida",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-010.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Escolher a medida",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-010.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Medida de volume do catálogo",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Medida de volume do catálogo",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-010.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Adicionar uma medida a um alimento da família",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 Adicionar uma medida a um alimento da família",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-010.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Adicionar uma medida a um alimento da família",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-010.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": [
             "web-alimentos-medidas-compact.png",
             "web-alimentos-medidas-expanded.png",
@@ -1907,25 +2523,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "5/12 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C02 × Web, C03 × Android… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -1938,17 +2554,57 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "8 captura(s); faltam: AdicionarAlimento (Android), Alimentos (Android), AdicionarAlimento (iOS), Alimentos (iOS), AdicionarAlimento (Web)"
+          "detalhe": "8 captura(s); faltam: Alimentos (Android), Alimentos (iOS); adiado: AdicionarAlimento (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma)"
         },
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "ok",
-          "detalhe": "média 96% em 8 comparação(ões)"
+          "status": "adiado",
+          "detalhe": "adiado (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma); média 96% em 8 comparação(ões)"
         }
       ],
-      "sem_linha": [],
-      "adiamento": null,
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Escolher a medida",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Escolher a medida",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Medida de volume do catálogo",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Medida de volume do catálogo",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Medida de volume do catálogo",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Adicionar uma medida a um alimento da família",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Adicionar uma medida a um alimento da família",
+          "componente": "app-ios"
+        }
+      ],
+      "adiamento": {
+        "decisao": "DEC-071",
+        "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
+        "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
+      },
       "veredito": "parcial"
     },
     {
@@ -1996,9 +2652,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-011.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -2064,17 +2729,53 @@
         {
           "id": "C01",
           "titulo": "Cadastrar em mL",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Cadastrar em mL",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-011.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Cadastrar em mL",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-011.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Unidade imperial",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Unidade imperial",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-011.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -2094,25 +2795,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "3/8 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C02 × Web (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -2125,17 +2826,47 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "8 captura(s); faltam: AdicionarAlimento (Android), Alimentos (Android), AdicionarAlimento (iOS), Alimentos (iOS), AdicionarAlimento (Web)"
+          "detalhe": "8 captura(s); faltam: Alimentos (Android), Alimentos (iOS); adiado: AdicionarAlimento (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma)"
         },
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "ok",
-          "detalhe": "média 96% em 8 comparação(ões)"
+          "status": "adiado",
+          "detalhe": "adiado (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma); média 96% em 8 comparação(ões)"
         }
       ],
-      "sem_linha": [],
-      "adiamento": null,
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Cadastrar em mL",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Cadastrar em mL",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Unidade imperial",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Unidade imperial",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Unidade imperial",
+          "componente": "web-app"
+        }
+      ],
+      "adiamento": {
+        "decisao": "DEC-071",
+        "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
+        "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
+      },
       "veredito": "parcial"
     },
     {
@@ -2182,9 +2913,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-012.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -2272,17 +3012,61 @@
         {
           "id": "C01",
           "titulo": "Escolher a categoria",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Escolher a categoria",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-012.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Escolher a categoria",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-012.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Filtrar a busca",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Filtrar a busca",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-012.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Filtrar a busca",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-012.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -2302,25 +3086,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "4/8 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -2342,7 +3126,28 @@
           "detalhe": "média 86% em 8 comparação(ões)"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Escolher a categoria",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Escolher a categoria",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Filtrar a busca",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Filtrar a busca",
+          "componente": "app-ios"
+        }
+      ],
       "adiamento": null,
       "veredito": "parcial"
     },
@@ -2391,9 +3196,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-013.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -2500,25 +3314,91 @@
         {
           "id": "C01",
           "titulo": "Detalhe com nutrientes",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Detalhe com nutrientes",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-013.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Detalhe com nutrientes",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-013.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Nutriente não informado",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Nutriente não informado",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-013.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Nutriente não informado",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-013.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C03",
           "titulo": "Cadastrar nutrientes opcionais",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 Cadastrar nutrientes opcionais",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-013.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C03 Cadastrar nutrientes opcionais",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-013.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -2538,25 +3418,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "6/12 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C03 × Android, C03 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -2569,17 +3449,52 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "12 captura(s); faltam: AdicionarAlimento (Android), Alimentos (Android), AdicionarAlimento (iOS), Alimentos (iOS), AdicionarAlimento (Web)"
+          "detalhe": "12 captura(s); faltam: Alimentos (Android), Alimentos (iOS); adiado: AdicionarAlimento (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma)"
         },
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "ok",
-          "detalhe": "média 94% em 12 comparação(ões)"
+          "status": "adiado",
+          "detalhe": "adiado (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma); média 94% em 12 comparação(ões)"
         }
       ],
-      "sem_linha": [],
-      "adiamento": null,
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Detalhe com nutrientes",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Detalhe com nutrientes",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Nutriente não informado",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Nutriente não informado",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Cadastrar nutrientes opcionais",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Cadastrar nutrientes opcionais",
+          "componente": "app-ios"
+        }
+      ],
+      "adiamento": {
+        "decisao": "DEC-071",
+        "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
+        "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
+      },
       "veredito": "parcial"
     },
     {
@@ -2627,9 +3542,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-014.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -2698,17 +3622,61 @@
         {
           "id": "C01",
           "titulo": "Distribuição no detalhe",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Distribuição no detalhe",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-014.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Distribuição no detalhe",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-014.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Alimento sem calorias de macros",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Alimento sem calorias de macros",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-014.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Alimento sem calorias de macros",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-014.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -2728,25 +3696,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "4/8 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -2759,17 +3727,42 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "4 captura(s); faltam: AdicionarAlimento (Android), Alimentos (Android), AdicionarAlimento (iOS), Alimentos (iOS), AdicionarAlimento (Web)"
+          "detalhe": "4 captura(s); faltam: Alimentos (Android), Alimentos (iOS); adiado: AdicionarAlimento (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma)"
         },
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "ok",
-          "detalhe": "média 94% em 4 comparação(ões)"
+          "status": "adiado",
+          "detalhe": "adiado (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma); média 94% em 4 comparação(ões)"
         }
       ],
-      "sem_linha": [],
-      "adiamento": null,
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Distribuição no detalhe",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Distribuição no detalhe",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Alimento sem calorias de macros",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Alimento sem calorias de macros",
+          "componente": "app-ios"
+        }
+      ],
+      "adiamento": {
+        "decisao": "DEC-071",
+        "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
+        "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
+      },
       "veredito": "parcial"
     },
     {
@@ -2817,9 +3810,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-015.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -2904,17 +3906,61 @@
         {
           "id": "C01",
           "titulo": "Item curado do catálogo base",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Item curado do catálogo base",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-015.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Item curado do catálogo base",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-015.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         },
         {
           "id": "C02",
           "titulo": "Alimento da família",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Alimento da família",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/query-side/tests/rf-ali-alimento-015.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Alimento da família",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-015.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -2934,25 +3980,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "4/8 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -2965,17 +4011,42 @@
           "chave": "visual",
           "rotulo": "Capturas de cada tela do RF em cada plataforma",
           "status": "aviso",
-          "detalhe": "12 captura(s); faltam: AdicionarAlimento (Android), Alimentos (Android), AdicionarAlimento (iOS), Alimentos (iOS), AdicionarAlimento (Web)"
+          "detalhe": "12 captura(s); faltam: Alimentos (Android), Alimentos (iOS); adiado: AdicionarAlimento (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma)"
         },
         {
           "chave": "design",
           "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-          "status": "ok",
-          "detalhe": "média 86% em 12 comparação(ões)"
+          "status": "adiado",
+          "detalhe": "adiado (DEC-071, retoma em: registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma); média 86% em 12 comparação(ões)"
         }
       ],
-      "sem_linha": [],
-      "adiamento": null,
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Item curado do catálogo base",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Item curado do catálogo base",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Alimento da família",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Alimento da família",
+          "componente": "app-ios"
+        }
+      ],
+      "adiamento": {
+        "decisao": "DEC-071",
+        "gatilho": "registro no diário alimentar (RF-ALI-DIARIO) na mesma plataforma",
+        "motivo": "AdicionarAlimento é a busca de dentro do registro no diário; o catálogo entra antes pela seção Alimentos, que tem captura própria."
+      },
       "veredito": "parcial"
     },
     {
@@ -3022,9 +4093,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/catalogo-de-alimentos/RF-ALI-ALIMENTO-016.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -3093,9 +4173,31 @@
         {
           "id": "C01",
           "titulo": "Valores por porção",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Valores por porção",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Valores por porção",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-alimento-016.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": [
             "web-alimentos-criar-porcao-compact.png",
             "web-alimentos-criar-porcao-expanded.png",
@@ -3106,9 +4208,23 @@
         {
           "id": "C02",
           "titulo": "Etapas",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Etapas",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": [
             "web-alimentos-criar-porcao-compact.png",
             "web-alimentos-criar-porcao-expanded.png",
@@ -3119,9 +4235,23 @@
         {
           "id": "C03",
           "titulo": "Nome da porção obrigatório na porção personalizada",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C03 Nome da porção obrigatório na porção personalizada",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-alimento-016.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios",
+            "web-app"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -3141,25 +4271,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "4/12 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS, C02 × Web, C03 × Android… (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -3181,7 +4311,48 @@
           "detalhe": "média 98% em 4 comparação(ões)"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Valores por porção",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Valores por porção",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Etapas",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Etapas",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Etapas",
+          "componente": "web-app"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Nome da porção obrigatório na porção personalizada",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Nome da porção obrigatório na porção personalizada",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C03",
+          "titulo": "Nome da porção obrigatório na porção personalizada",
+          "componente": "web-app"
+        }
+      ],
       "adiamento": null,
       "veredito": "parcial"
     },
@@ -6668,9 +7839,18 @@
           "prontidao": "pronta"
         }
       ],
-      "registro": null,
-      "status_teste": "não iniciado",
-      "execucoes": [],
+      "registro": "06-qualidade/validacoes/02-alimentacao/preferencias-e-restricoes/RF-ALI-RESTRICAO-006.md",
+      "status_teste": "em andamento",
+      "execucoes": [
+        {
+          "id": "E1",
+          "data": "2026-12-13",
+          "sha": "eba8eb4e",
+          "onde": "Local (Vitest)",
+          "resultado": "passou",
+          "evidencia": "PR titsch-guilherme/my-family-pal#67; anexos em `06-qualidade/auditorias-de-desenvolvimento/02-alimentacao/_local/`"
+        }
+      ],
       "erros_registro": [],
       "avisos_registro": [],
       "testes": {
@@ -6755,9 +7935,31 @@
         {
           "id": "C01",
           "titulo": "Marcar ao cadastrar",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C01 Marcar ao cadastrar",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-006.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C01 Marcar ao cadastrar",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-restricao-006.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": [
             "web-alimentos-alergenos-compact.png",
             "web-alimentos-alergenos-expanded.png",
@@ -6768,9 +7970,31 @@
         {
           "id": "C02",
           "titulo": "Alimento do catálogo base",
-          "linhas": [],
-          "sem_linha": [],
-          "status": "falha",
+          "linhas": [
+            {
+              "criterio": "C02 Alimento do catálogo base",
+              "componente": "ali",
+              "nivel": "unidade",
+              "teste": "`codigo/servicos/servicos-cqrs/servico-alimentacao/command-side/tests/rf-ali-restricao-006.test.ts`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            },
+            {
+              "criterio": "C02 Alimento do catálogo base",
+              "componente": "web",
+              "nivel": "unidade",
+              "teste": "`codigo/apps/web-app/modules/foods/tests/rf-ali-restricao-006.test.tsx`",
+              "onde": "Local (Vitest)",
+              "execucao": "E1",
+              "resultado": "passou"
+            }
+          ],
+          "sem_linha": [
+            "app-android",
+            "app-ios"
+          ],
+          "status": "aviso",
           "capturas": []
         }
       ],
@@ -6790,25 +8014,25 @@
         {
           "chave": "registro",
           "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-          "status": "falha",
-          "detalhe": "sem registro"
+          "status": "ok",
+          "detalhe": "sem erros"
         },
         {
           "chave": "criterios",
           "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
-          "status": "na",
-          "detalhe": "0/0 linhas critério × componente"
+          "status": "aviso",
+          "detalhe": "4/8 linhas critério × componente; sem linha no registro: C01 × Android, C01 × iOS, C02 × Android, C02 × iOS (`auditoria_dev.py ligar`)"
         },
         {
           "chave": "status_teste",
           "rotulo": "Status de teste `automatizado` ou acima",
-          "status": "falha",
-          "detalhe": "não iniciado"
+          "status": "aviso",
+          "detalhe": "em andamento"
         },
         {
           "chave": "base",
           "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
-          "status": "na",
+          "status": "aviso",
           "detalhe": "base ainda não fechada (`revalidar --execucao`)"
         },
         {
@@ -6830,7 +8054,28 @@
           "detalhe": "média 94% em 12 comparação(ões)"
         }
       ],
-      "sem_linha": [],
+      "sem_linha": [
+        {
+          "cenario": "C01",
+          "titulo": "Marcar ao cadastrar",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C01",
+          "titulo": "Marcar ao cadastrar",
+          "componente": "app-ios"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Alimento do catálogo base",
+          "componente": "app-android"
+        },
+        {
+          "cenario": "C02",
+          "titulo": "Alimento do catálogo base",
+          "componente": "app-ios"
+        }
+      ],
       "adiamento": null,
       "veredito": "parcial"
     },
@@ -10734,34 +11979,34 @@
       },
       "registro": {
         "rotulo": "Registro de validação consistente (`validacao.py verificar`)",
-        "ok": 0,
+        "ok": 14,
         "aviso": 0,
-        "falha": 69,
+        "falha": 55,
         "na": 0,
         "adiado": 2
       },
       "criterios": {
         "rotulo": "Critérios de aceite com teste passando (todas as plataformas)",
         "ok": 0,
-        "aviso": 0,
+        "aviso": 14,
         "falha": 0,
-        "na": 71,
+        "na": 57,
         "adiado": 0
       },
       "status_teste": {
         "rotulo": "Status de teste `automatizado` ou acima",
         "ok": 0,
-        "aviso": 0,
-        "falha": 69,
+        "aviso": 14,
+        "falha": 55,
         "na": 0,
         "adiado": 2
       },
       "base": {
         "rotulo": "Base validada fechada e sem mudança depois (sem ⚠ revalidar)",
         "ok": 0,
-        "aviso": 0,
+        "aviso": 14,
         "falha": 0,
-        "na": 71,
+        "na": 57,
         "adiado": 0
       },
       "execucao": {
@@ -10782,11 +12027,11 @@
       },
       "design": {
         "rotulo": "Aderência ao protótipo ≥ 95% e sem divergência localizada, em cada captura",
-        "ok": 14,
+        "ok": 6,
         "aviso": 0,
         "falha": 50,
         "na": 5,
-        "adiado": 2
+        "adiado": 10
       }
     }
   },
@@ -10909,8 +12154,8 @@
       "descricao": "Ações do alimento da família",
       "roteiro": "alimentos-acoes",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:31",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:29",
       "origem": "playwright"
     },
     {
@@ -10931,8 +12176,8 @@
       "descricao": "Ações do alimento da família",
       "roteiro": "alimentos-acoes",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:36",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:33",
       "origem": "playwright"
     },
     {
@@ -10953,8 +12198,8 @@
       "descricao": "Ações do alimento da família",
       "roteiro": "alimentos-acoes",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:38",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:35",
       "origem": "playwright"
     },
     {
@@ -10975,8 +12220,8 @@
       "descricao": "Ações do alimento da família",
       "roteiro": "alimentos-acoes",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:33",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:31",
       "origem": "playwright"
     },
     {
@@ -10996,8 +12241,8 @@
       "descricao": "Adicionado à família",
       "roteiro": "alimentos-adicionado",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:15",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:12",
       "origem": "playwright"
     },
     {
@@ -11017,8 +12262,8 @@
       "descricao": "Adicionado à família",
       "roteiro": "alimentos-adicionado",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:20",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:17",
       "origem": "playwright"
     },
     {
@@ -11038,8 +12283,8 @@
       "descricao": "Adicionado à família",
       "roteiro": "alimentos-adicionado",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:22",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:20",
       "origem": "playwright"
     },
     {
@@ -11059,8 +12304,8 @@
       "descricao": "Adicionado à família",
       "roteiro": "alimentos-adicionado",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:17",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:15",
       "origem": "playwright"
     },
     {
@@ -11080,8 +12325,8 @@
       "descricao": "Alérgenos e dietas do alimento",
       "roteiro": "alimentos-alergenos",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:21:25",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:25",
       "origem": "playwright"
     },
     {
@@ -11101,8 +12346,8 @@
       "descricao": "Alérgenos e dietas do alimento",
       "roteiro": "alimentos-alergenos",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:21:29",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:29",
       "origem": "playwright"
     },
     {
@@ -11122,8 +12367,8 @@
       "descricao": "Alérgenos e dietas do alimento",
       "roteiro": "alimentos-alergenos",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:21:31",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:30",
       "origem": "playwright"
     },
     {
@@ -11143,8 +12388,8 @@
       "descricao": "Alérgenos e dietas do alimento",
       "roteiro": "alimentos-alergenos",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:21:27",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:27",
       "origem": "playwright"
     },
     {
@@ -11170,8 +12415,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:22:49",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:39",
       "origem": "playwright"
     },
     {
@@ -11197,8 +12442,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:22:57",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:47",
       "origem": "playwright"
     },
     {
@@ -11224,8 +12469,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:23:01",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:51",
       "origem": "playwright"
     },
     {
@@ -11251,8 +12496,8 @@
       "descricao": "Cadastrar alimento por 100 g ou 100 mL",
       "roteiro": "alimentos-criar",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:22:53",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:43",
       "origem": "playwright"
     },
     {
@@ -11273,8 +12518,8 @@
       "descricao": "Cadastrar com a porção do rótulo",
       "roteiro": "alimentos-criar-porcao",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:25:18",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:57",
       "origem": "playwright"
     },
     {
@@ -11295,8 +12540,8 @@
       "descricao": "Cadastrar com a porção do rótulo",
       "roteiro": "alimentos-criar-porcao",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:25:28",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:07",
       "origem": "playwright"
     },
     {
@@ -11317,8 +12562,8 @@
       "descricao": "Cadastrar com a porção do rótulo",
       "roteiro": "alimentos-criar-porcao",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:25:34",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:12",
       "origem": "playwright"
     },
     {
@@ -11339,8 +12584,8 @@
       "descricao": "Cadastrar com a porção do rótulo",
       "roteiro": "alimentos-criar-porcao",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:25:23",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:02",
       "origem": "playwright"
     },
     {
@@ -11371,8 +12616,8 @@
       "descricao": "Alimento do catálogo base, só leitura",
       "roteiro": "alimentos-detalhe-base",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:07",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:05",
       "origem": "playwright"
     },
     {
@@ -11403,8 +12648,8 @@
       "descricao": "Alimento do catálogo base, só leitura",
       "roteiro": "alimentos-detalhe-base",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:10",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:08",
       "origem": "playwright"
     },
     {
@@ -11435,8 +12680,8 @@
       "descricao": "Alimento do catálogo base, só leitura",
       "roteiro": "alimentos-detalhe-base",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:12",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:10",
       "origem": "playwright"
     },
     {
@@ -11467,8 +12712,8 @@
       "descricao": "Alimento do catálogo base, só leitura",
       "roteiro": "alimentos-detalhe-base",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:09",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:06",
       "origem": "playwright"
     },
     {
@@ -11493,8 +12738,8 @@
       "descricao": "Alimento da família, com alérgenos",
       "roteiro": "alimentos-detalhe-familia",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:24",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:22",
       "origem": "playwright"
     },
     {
@@ -11519,8 +12764,8 @@
       "descricao": "Alimento da família, com alérgenos",
       "roteiro": "alimentos-detalhe-familia",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:27",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:25",
       "origem": "playwright"
     },
     {
@@ -11545,8 +12790,8 @@
       "descricao": "Alimento da família, com alérgenos",
       "roteiro": "alimentos-detalhe-familia",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:29",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:27",
       "origem": "playwright"
     },
     {
@@ -11571,8 +12816,8 @@
       "descricao": "Alimento da família, com alérgenos",
       "roteiro": "alimentos-detalhe-familia",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:26",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:23",
       "origem": "playwright"
     },
     {
@@ -11592,8 +12837,8 @@
       "descricao": "Excluir alimento da família",
       "roteiro": "alimentos-excluir",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:21:33",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:33",
       "origem": "playwright"
     },
     {
@@ -11613,8 +12858,8 @@
       "descricao": "Excluir alimento da família",
       "roteiro": "alimentos-excluir",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:21:38",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:38",
       "origem": "playwright"
     },
     {
@@ -11634,8 +12879,8 @@
       "descricao": "Excluir alimento da família",
       "roteiro": "alimentos-excluir",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:21:41",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:40",
       "origem": "playwright"
     },
     {
@@ -11655,8 +12900,8 @@
       "descricao": "Excluir alimento da família",
       "roteiro": "alimentos-excluir",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:21:36",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:35",
       "origem": "playwright"
     },
     {
@@ -11680,8 +12925,8 @@
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:19:52",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:28:50",
       "origem": "playwright"
     },
     {
@@ -11705,8 +12950,8 @@
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:19:56",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:28:54",
       "origem": "playwright"
     },
     {
@@ -11730,8 +12975,8 @@
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:19:58",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:28:56",
       "origem": "playwright"
     },
     {
@@ -11755,8 +13000,8 @@
       "descricao": "Catálogo: família e base, por categoria",
       "roteiro": "alimentos-lista",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:19:54",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:28:52",
       "origem": "playwright"
     },
     {
@@ -11776,8 +13021,8 @@
       "descricao": "Medidas do alimento",
       "roteiro": "alimentos-medidas",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:21:16",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:15",
       "origem": "playwright"
     },
     {
@@ -11797,8 +13042,8 @@
       "descricao": "Medidas do alimento",
       "roteiro": "alimentos-medidas",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:21:21",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:21",
       "origem": "playwright"
     },
     {
@@ -11818,8 +13063,8 @@
       "descricao": "Medidas do alimento",
       "roteiro": "alimentos-medidas",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:21:24",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:23",
       "origem": "playwright"
     },
     {
@@ -11839,8 +13084,8 @@
       "descricao": "Medidas do alimento",
       "roteiro": "alimentos-medidas",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:21:18",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:30:18",
       "origem": "playwright"
     },
     {
@@ -11858,8 +13103,8 @@
       "descricao": "Sem alimentos da família",
       "roteiro": "alimentos-vazio-familia",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:00",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:28:57",
       "origem": "playwright"
     },
     {
@@ -11877,8 +13122,8 @@
       "descricao": "Sem alimentos da família",
       "roteiro": "alimentos-vazio-familia",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:03",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:01",
       "origem": "playwright"
     },
     {
@@ -11896,8 +13141,8 @@
       "descricao": "Sem alimentos da família",
       "roteiro": "alimentos-vazio-familia",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:05",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:29:03",
       "origem": "playwright"
     },
     {
@@ -11915,8 +13160,8 @@
       "descricao": "Sem alimentos da família",
       "roteiro": "alimentos-vazio-familia",
       "dados": "web-app (build de produção servido desta worktree) com adaptadores simulados (dev.fakeAdapters) · localhost:3500: servidor desta worktree (pid 96615)",
-      "sha": "71bdd459",
-      "capturado_em": "2026-12-13T00:20:02",
+      "sha": "72fd1b39",
+      "capturado_em": "2026-12-13T00:28:59",
       "origem": "playwright"
     }
   ],
@@ -11925,7 +13170,7 @@
     "modulo": "02-alimentacao",
     "limiar": 0.95,
     "metodo": "imagens com desfoque leve; só regiões com conteúdo (fundo liso igual nas duas é ignorado); nota = 0,5 × estrutura (SSIM da luminância, alinhamento vertical) + 0,3 × layout (cobertura das áreas com conteúdo) + 0,2 × cor (histogramas RGB); divergência localizada = bloco ≥ 2% da tela com componente a mais, faltando ou fundo de outro tom",
-    "atualizado": "2026-12-13T05:25:39",
+    "atualizado": "2026-12-13T05:31:33",
     "comparacoes": [
       {
         "arquivo": "web-alimentos-acoes-compact.png",
@@ -11947,8 +13192,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:21:43",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:42",
         "excecao": "DEC-071"
       },
       {
@@ -11980,8 +13225,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:21:44",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:43",
         "excecao": "DEC-071"
       },
       {
@@ -12013,8 +13258,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:21:45",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:44",
         "excecao": "DEC-071"
       },
       {
@@ -12046,8 +13291,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:21:46",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:46",
         "excecao": "DEC-071"
       },
       {
@@ -12079,8 +13324,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:21:48",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:47",
         "excecao": "DEC-071"
       },
       {
@@ -12128,8 +13373,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:21:49",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:48",
         "excecao": "DEC-071"
       },
       {
@@ -12152,8 +13397,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:21:50",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:49",
         "excecao": "DEC-071"
       },
       {
@@ -12185,8 +13430,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:21:51",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:50",
         "excecao": "DEC-071"
       },
       {
@@ -12209,8 +13454,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:21:52"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:52"
       },
       {
         "arquivo": "web-alimentos-alergenos-expanded.png",
@@ -12232,8 +13477,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:21:54"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:53"
       },
       {
         "arquivo": "web-alimentos-alergenos-large.png",
@@ -12255,8 +13500,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:21:55",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:54",
         "excecao": "DEC-071"
       },
       {
@@ -12279,8 +13524,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:21:56"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:55"
       },
       {
         "arquivo": "web-alimentos-criar-compact.png",
@@ -12302,8 +13547,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:23:23"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:56"
       },
       {
         "arquivo": "web-alimentos-criar-expanded.png",
@@ -12325,8 +13570,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:23:25"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:57"
       },
       {
         "arquivo": "web-alimentos-criar-large.png",
@@ -12348,8 +13593,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:23:26"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:30:59"
       },
       {
         "arquivo": "web-alimentos-criar-medium.png",
@@ -12371,8 +13616,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:23:27"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:00"
       },
       {
         "arquivo": "web-alimentos-criar-porcao-compact.png",
@@ -12394,8 +13639,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:25:35",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:01",
         "excecao": "DEC-071"
       },
       {
@@ -12418,8 +13663,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:25:37"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:02"
       },
       {
         "arquivo": "web-alimentos-criar-porcao-large.png",
@@ -12441,8 +13686,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:25:38"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:04"
       },
       {
         "arquivo": "web-alimentos-criar-porcao-medium.png",
@@ -12464,8 +13709,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:25:39"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:05"
       },
       {
         "arquivo": "web-alimentos-detalhe-base-compact.png",
@@ -12496,8 +13741,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:07",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:06",
         "excecao": "DEC-071"
       },
       {
@@ -12529,8 +13774,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:08",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:07",
         "excecao": "DEC-071"
       },
       {
@@ -12562,8 +13807,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:09",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:08",
         "excecao": "DEC-071"
       },
       {
@@ -12595,8 +13840,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:10",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:09",
         "excecao": "DEC-071"
       },
       {
@@ -12628,8 +13873,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:12",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:11",
         "excecao": "DEC-071"
       },
       {
@@ -12652,8 +13897,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:13"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:12"
       },
       {
         "arquivo": "web-alimentos-detalhe-familia-large.png",
@@ -12675,8 +13920,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:14",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:13",
         "excecao": "DEC-071"
       },
       {
@@ -12699,8 +13944,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:15"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:14"
       },
       {
         "arquivo": "web-alimentos-excluir-compact.png",
@@ -12722,8 +13967,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:16"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:15"
       },
       {
         "arquivo": "web-alimentos-excluir-expanded.png",
@@ -12745,8 +13990,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:17"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:16"
       },
       {
         "arquivo": "web-alimentos-excluir-large.png",
@@ -12768,8 +14013,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:19"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:18"
       },
       {
         "arquivo": "web-alimentos-excluir-medium.png",
@@ -12791,8 +14036,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:20"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:19"
       },
       {
         "arquivo": "web-alimentos-lista-compact.png",
@@ -12823,8 +14068,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:21",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:20",
         "excecao": "DEC-071"
       },
       {
@@ -12872,8 +14117,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:22",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:21",
         "excecao": "DEC-071"
       },
       {
@@ -12896,8 +14141,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:24",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:23",
         "excecao": "DEC-071"
       },
       {
@@ -12937,8 +14182,8 @@
         ],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:25",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:24",
         "excecao": "DEC-071"
       },
       {
@@ -12961,8 +14206,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:26"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:25"
       },
       {
         "arquivo": "web-alimentos-medidas-expanded.png",
@@ -12984,8 +14229,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:27"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:26"
       },
       {
         "arquivo": "web-alimentos-medidas-large.png",
@@ -13007,8 +14252,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:28"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:27"
       },
       {
         "arquivo": "web-alimentos-medidas-medium.png",
@@ -13030,8 +14275,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:30"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:29"
       },
       {
         "arquivo": "web-alimentos-vazio-familia-compact.png",
@@ -13053,8 +14298,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:31"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:30"
       },
       {
         "arquivo": "web-alimentos-vazio-familia-expanded.png",
@@ -13076,8 +14321,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:32"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:31"
       },
       {
         "arquivo": "web-alimentos-vazio-familia-large.png",
@@ -13099,8 +14344,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "excecao",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:33",
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:32",
         "excecao": "DEC-071"
       },
       {
@@ -13123,8 +14368,8 @@
         "regioes": [],
         "limiar": 0.95,
         "status": "ok",
-        "sha": "71bdd459",
-        "comparado_em": "2026-12-13T05:22:34"
+        "sha": "72fd1b39",
+        "comparado_em": "2026-12-13T05:31:33"
       }
     ]
   },
