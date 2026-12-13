@@ -16,11 +16,11 @@ Registro das auditorias de prontidão e das rodadas de revisão holística do m�
 
 <!-- gerado:inicio -->
 
-_Seção gerada por `revisao_requisitos.py` em 2026-12-13T08:21:53. Não edite à mão._
+_Seção gerada por `revisao_requisitos.py` em 2026-12-13T08:24:46. Não edite à mão._
 
 ## Prontidão atual (2026-12-13)
 
-**40 de 50 RFs prontos para desenvolvimento (80.0%)**; 15 artefatos bloqueando.
+**40 de 50 RFs prontos para desenvolvimento (80.0%)**; 9 artefatos bloqueando.
 
 | Tipo | Total | Aprovados | Rejeitados na revisão |
 |---|---|---|---|
@@ -42,7 +42,6 @@ Principais bloqueios:
 - IDF-P-19 — O que a lista de perguntas frequentes oferece quando a resposta não basta? — a confirmar (1 RF)
 - IDF-P-20 — O conteúdo das perguntas frequentes vai dentro do app (catálogo de textos, muda a cada ver — a confirmar (1 RF)
 - IDF-P-21 — Como cada plataforma gera a lista de licenças no build? — a confirmar (1 RF)
-- RF-IDF-SOBRE-001: linha na matriz de rastreabilidade — ausente (1 RF)
 
 ## Auditorias
 
@@ -55,8 +54,7 @@ Principais bloqueios:
 
 | Rodada | Gerada | Registrada | Revisor | Aprovados | Rejeitados | Pendentes |
 |---|---|---|---|---|---|---|
-| [2026-12-13-r11](revisoes/2026-12-13-r11/) | 2026-12-13 | — | — | — | — | — |
-| [2026-12-13-r11](revisoes/2026-12-13-r11/) | 2026-12-13 | — | — | — | — | — |
+| [2026-12-13-r13](revisoes/2026-12-13-r13/) | 2026-12-13 | — | — | — | — | — |
 | [2026-12-11-r10](revisoes/2026-12-11-r10/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |
 | [2026-12-11-r09](revisoes/2026-12-11-r09/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |
 | [2026-12-11-r08](revisoes/2026-12-11-r08/) | 2026-12-11 | 2026-12-11 | Guilherme | 1 | 0 | 0 |
