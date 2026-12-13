@@ -7,8 +7,8 @@ rf: RF-IDF-CONVITE-011
 componente: landing-page
 deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convites/historias-de-usuario, 10-revisoes-de-requisitos/01-identidade-e-familia]
 afeta: [landing-page]
-base: 039b4b8ca8bdc2b7
-atualizado: 2026-12-11
+base: 585f72e36164f600
+atualizado: 2026-12-13
 ---
 
 # RF-IDF-CONVITE-011 · landing-page — Convite indisponível (expirado, usado, cancelado ou inexistente)
@@ -109,6 +109,9 @@ Variante no código: prop `variant`/`size`. Bloco que "falta" é implementado (o
 **Decisões do responsável que valem aqui** ([registro de decisões](../../../../08-governanca/atas-e-decisoes/decisoes-de-implementacao.md); leia a linha inteira antes de implementar):
 
 - **DEC-019** (2026-12-12): No celular, a ConviteWeb é a própria página do convite na landing, aberta no navegador. A captura web com user agent de Android (selo do Google Play) ou de iPhone (selo da App Store) vale como prova da tela no Android e no iOS; não se captura a página dentro do emulador ou do simulador. Aprovado por Guilherme em 202…
+- **DEC-036** (2026-12-12): Selo e capturas do `00-compartilhado`. (1) O selo de Família (RF-APP-NAV-006) conta os convites expirados, que o administrador precisa gerar de novo; a tela Família publica o selo quando os dados chegam (guardados ou atualizados), então ele aparece depois da primeira abertura de Família na sessão. (2) Personas dos a…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -159,7 +162,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `Button` | `14619664fcc3d575` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Fluxo | `identidade-e-familia/03-aceitar-convite` | `d0a130564255ab73` |
 <!-- gerado:fim -->
 
@@ -183,3 +186,5 @@ Falta: o roteamento do CloudFront (`/invite/*` → `/invite/index.html`) e os un
 | 2026-12-11 | status a atualizar → implementada |  |
 | 2026-12-11 | base alterada; status implementada → a atualizar | Tela `identidade-e-familia/ConviteWeb` (novo) |
 | 2026-12-11 | status a atualizar → implementada |  |
+| 2026-12-13 | base alterada; status implementada → a atualizar | Componente `Sheet` (893ee580→d93df143) |
+| 2026-12-13 | status a atualizar → implementada |  |

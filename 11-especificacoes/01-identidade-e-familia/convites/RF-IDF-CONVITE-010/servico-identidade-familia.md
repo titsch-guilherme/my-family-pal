@@ -44,7 +44,7 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 |---|---|---|---|
 | `CMD-AcceptInvite` | trata no `command-side` (handler + agregado + outbox) | [AcceptInvite.v1.json](../../../../codigo/contratos/family/commands/AcceptInvite.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
 | `EVT-InviteAccepted` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [InviteAccepted.v1.json](../../../../codigo/contratos/family/events/InviteAccepted.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
-| `EVT-MemberJoined` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [MemberJoined.v1.json](../../../../codigo/contratos/family/events/MemberJoined.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-identidade-familia.md) |
+| `EVT-MemberJoined` | publica pelo outbox no `command-side`; projeções do `query-side` consomem | [MemberJoined.v1.json](../../../../codigo/contratos/family/events/MemberJoined.v1.json) | [catálogo](../../../../03-arquitetura/01-sistema/03-cqrs-e-eventos/catalogo-alimentacao.md) |
 
 ## 4. Regras de negócio
 

@@ -1,0 +1,155 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-13-r13",
+  "gerado_em": "2026-12-13T08:24:45",
+  "exportado_em": "2026-12-13T13:41:39Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "aprovado por mensagem na thread \"Adicionar 'Sobre o app' na tela Família\" em 2026-12-13 13:41 UTC (\"Aprovado\")",
+  "itens": {
+    "MOD:01-identidade-e-familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "01a516e9fda2b535",
+      "tipo": "MOD",
+      "id": "MOD-IDF",
+      "titulo": "01-identidade-e-familia"
+    },
+    "PQ:IDF-P-19": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "07b5fa5411dd7ca0",
+      "tipo": "PQ",
+      "id": "IDF-P-19",
+      "titulo": "O que a lista de perguntas frequentes oferece quando a resposta não basta?"
+    },
+    "PQ:IDF-P-20": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "90903eaecf64c377",
+      "tipo": "PQ",
+      "id": "IDF-P-20",
+      "titulo": "O conteúdo das perguntas frequentes vai dentro do app (catálogo de textos, muda a cada versão) ou é remoto e editável pelo backoffice sem nova versão?"
+    },
+    "PQ:IDF-P-21": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "857bba4aa9ba28e3",
+      "tipo": "PQ",
+      "id": "IDF-P-21",
+      "titulo": "Como cada plataforma gera a lista de licenças no build?"
+    },
+    "RF:RF-IDF-SOBRE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1251bf011d860e52",
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-001",
+      "titulo": "Link \"Sobre o app\" na tela Família"
+    },
+    "RF:RF-IDF-SOBRE-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2992d877f875ea71",
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-002",
+      "titulo": "Tela Sobre o app"
+    },
+    "RF:RF-IDF-SOBRE-003": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "95dcbc875741efb9",
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-003",
+      "titulo": "Termos de Uso e Política de Privacidade a partir do app"
+    },
+    "RF:RF-IDF-SOBRE-004": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "226c8c52f7b67969",
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-004",
+      "titulo": "Licenças de código aberto"
+    },
+    "RF:RF-IDF-SOBRE-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "30317b9f1a811e27",
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-005",
+      "titulo": "Atribuições de dados e conteúdo"
+    },
+    "RF:RF-IDF-SOBRE-006": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2682c33f36f96d6e",
+      "tipo": "RF",
+      "id": "RF-IDF-SOBRE-006",
+      "titulo": "Perguntas frequentes sobre as funcionalidades"
+    },
+    "CAP:sobre-o-app": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a9d8683ab10a7c50",
+      "tipo": "CAP",
+      "id": "CAP-IDF-SOBRE",
+      "titulo": "sobre-o-app"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "8327a82152b377cd",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "69e6919910aa7757",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "TELA:identidade-e-familia/SobreApp": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "e9acc76ec75f5890",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/SobreApp",
+      "titulo": "14. Sobre o app"
+    },
+    "TELA:identidade-e-familia/Familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "62d7cd2f55f8006f",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Familia",
+      "titulo": "3. Família: lista de membros"
+    },
+    "TELA:identidade-e-familia/FamiliaAdaptativa": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "30e086d92b593540",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/FamiliaAdaptativa",
+      "titulo": "9. Família adaptativa: TabBar → NavigationRail → lista-detalhe"
+    },
+    "TELA:identidade-e-familia/InicioDependente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "241e06e472c52238",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/InicioDependente",
+      "titulo": "13. Início do dependente com conta vinculada"
+    },
+    "COMP:Accordion": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "ceea928c8d42482f",
+      "tipo": "COMP",
+      "id": "Accordion",
+      "titulo": "Accordion"
+    }
+  }
+}

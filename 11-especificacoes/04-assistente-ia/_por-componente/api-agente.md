@@ -34,7 +34,7 @@ Tudo o que `api-agente` precisa implementar neste módulo, na ordem sugerida. Pe
 | 17 | RF-IA-LIMITES-003 | Autorização final pelo serviço de destino | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-003/api-agente.md) | a fazer | pronta |  |
 | 18 | RF-IA-LIMITES-004 | Níveis de confirmação | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-004/api-agente.md) | a fazer | pronta |  |
 | 19 | RF-IA-LIMITES-005 | Como a confirmação acontece | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-005/api-agente.md) | a fazer | pronta |  |
-| 20 | RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-006/api-agente.md) | a fazer | pronta |  |
+| 20 | RF-IA-LIMITES-006 | Ações em nome de dependente só pelo responsável | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-006/api-agente.md) | a fazer | bloqueada |  |
 | 21 | RF-IA-LIMITES-007 | Dados de outro adulto (sem restrição entre adultos) | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-007/api-agente.md) | a fazer | pronta |  |
 | 22 | RF-IA-LIMITES-008 | Auditoria das ações do assistente | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-008/api-agente.md) | a fazer | pronta |  |
 | 23 | RF-IA-LIMITES-009 | Conteúdo não é instrução | [spec](../confirmacoes-e-limites/RF-IA-LIMITES-009/api-agente.md) | a fazer | pronta |  |

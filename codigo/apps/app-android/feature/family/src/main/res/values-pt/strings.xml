@@ -14,6 +14,9 @@
     <string name="common_loading">Carregando…</string>
     <string name="common_sign_out">Sair da conta</string>
 
+    <string name="terms_terms">Termos de Uso</string>
+    <string name="terms_policy">Política de Privacidade</string>
+
     <string name="family_title">Família</string>
     <string name="family_loading">Carregando membros</string>
     <string name="family_admin_help">Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.</string>
@@ -33,7 +36,7 @@
     <string name="family_badge_invite_failed_many">%1$s convites falharam</string>
     <string name="family_meta_dependent_guardian">Menor de idade · gerenciado por você</string>
     <string name="family_meta_dependent">Menor de idade</string>
-    <string name="family_dependent_view_intro">Quem gerencia a família são os administradores. Você vê só os nomes dos membros.</string>
+    <string name="family_dependent_view_intro">Os adultos da família cuidam do seu perfil. Você vê só os nomes dos membros.</string>
     <string name="family_meta_your_guardian">Administrador · seu responsável</string>
     <string name="family_meta_dependent_linked_self">Dependente · conta vinculada</string>
     <string name="family_after_share">Convite pronto para %1$s. Aparece como Pendente até aceitar.</string>
@@ -127,7 +130,7 @@
     <string name="adult_leave">Sair da família</string>
     <string name="adult_delete_account">Excluir conta</string>
     <string name="adult_promote_title">Tornar %1$s administrador?</string>
-    <string name="adult_promote_body">%1$s poderá convidar e remover membros, adicionar e gerenciar dependentes, mudar papéis e renomear a família.</string>
+    <string name="adult_promote_body">%1$s poderá convidar e remover adultos, mudar papéis e renomear a família.</string>
     <string name="adult_demote_title">Remover o papel de administrador de %1$s?</string>
     <string name="adult_demote_body">%1$s continua na família como Membro.</string>
     <string name="adult_demote_confirm">Remover papel</string>
@@ -260,4 +263,63 @@
     <string name="data_offline_showing">Sem conexão, mostrando dados de %1$s</string>
     <string name="data_offline_pull">Sem conexão. Os dados são de %1$s</string>
     <string name="data_offline_action">Sem conexão. Tente quando estiver online</string>
+
+    <string name="family_member_help">Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.</string>
+    <string name="family_add_dependent">Adicionar dependente</string>
+    <string name="family_meta_member_guardian">Membro · seu responsável</string>
+
+    <string name="add_dependent_title">Adicionar dependente</string>
+    <string name="add_adults_by_admin">Para convidar um adulto, peça a um administrador.</string>
+
+    <string name="about_entry">Sobre o app</string>
+    <string name="about_entry_meta">Perguntas frequentes, termos e licenças</string>
+    <string name="about_title">Sobre o app</string>
+    <string name="about_version">Versão %1$s (%2$s)</string>
+    <string name="about_faq">Perguntas frequentes</string>
+    <string name="about_faq_meta">Como usar cada parte do app</string>
+    <string name="about_legal_accepted">Versão %1$s · aceita em %2$s</string>
+    <string name="about_licenses">Licenças e atribuições</string>
+    <string name="about_licenses_meta">Código aberto e fontes de dados</string>
+    <string name="about_opens_in_browser">Abre no navegador</string>
+    <string name="about_data_section">Dados e conteúdo</string>
+    <string name="about_libraries_section">Bibliotecas de código aberto</string>
+    <string name="about_libraries_lead">Componentes de terceiros incluídos nesta versão do app, com a licença de cada um.</string>
+    <string name="about_library_meta">%1$s · %2$s</string>
+    <string name="about_off_body">Parte do catálogo de alimentos vem do Open Food Facts, disponível sob a Open Database License (ODbL). Os conteúdos individuais estão sob a Database Contents License.</string>
+    <string name="about_usda_body">Alimentos genéricos e produtos de marca dos EUA vêm do USDA FoodData Central, de domínio público (CC0 1.0).</string>
+    <string name="about_source_link">Ver a fonte</string>
+    <string name="about_license_link">Ver a licença</string>
+    <string name="about_offline">Sem conexão. Esta página abre quando a internet voltar.</string>
+    <string name="about_faq_topics_item1">Família e convites</string>
+    <string name="about_faq_topics_item2">Alimentação</string>
+    <string name="about_faq_topics_item3">Saúde e treinos</string>
+    <string name="about_faq_topics_item4">Assistente</string>
+    <string name="about_faq_topics_item5">Conta e privacidade</string>
+    <string name="about_faq_family_questions_item1">Como convido alguém para a família?</string>
+    <string name="about_faq_family_questions_item2">Meu filho precisa de conta Google?</string>
+    <string name="about_faq_family_questions_item3">Posso participar de mais de uma família?</string>
+    <string name="about_faq_family_answers_item1">Na tela Família, toque em Adicionar membro, escreva o nome e compartilhe o link pelo app que preferir. O link vale por 7 dias e pode ser usado uma vez. Só administradores convidam.</string>
+    <string name="about_faq_family_answers_item2">Não. Ao adicionar, marque É dependente: o perfil é gerenciado pelos responsáveis da família. Se quiser, depois você vincula uma conta Google a esse perfil.</string>
+    <string name="about_faq_family_answers_item3">Não. Cada conta participa de uma família por vez. Para entrar em outra, você sai da atual ao aceitar o novo convite.</string>
+    <string name="about_faq_food_questions_item1">Como monto o cardápio da semana?</string>
+    <string name="about_faq_food_questions_item2">Como registro o que comi?</string>
+    <string name="about_faq_food_questions_item3">De onde vêm os dados nutricionais?</string>
+    <string name="about_faq_food_answers_item1">Em Alimentação, abra Cardápio e adicione receitas ou alimentos às refeições de cada dia. Toda a família vê o mesmo cardápio.</string>
+    <string name="about_faq_food_answers_item2">Em Alimentação, abra Diário e adicione o alimento ou a receita na refeição. O diário soma calorias e macros e compara com a sua meta.</string>
+    <string name="about_faq_food_answers_item3">Do USDA FoodData Central e do Open Food Facts, além dos alimentos que a sua família cadastra. Itens conferidos pela equipe têm o selo Verificado. As fontes estão em Sobre o app, Licenças e atribuições.</string>
+    <string name="about_faq_health_questions_item1">Como acompanho meu peso ou minhas medidas?</string>
+    <string name="about_faq_health_questions_item2">Como registro um treino?</string>
+    <string name="about_faq_health_answers_item1">Em Saúde, registre o peso ou a medida quando quiser. Se criar um objetivo, o app mostra o seu progresso no gráfico.</string>
+    <string name="about_faq_health_answers_item2">Em Saúde, abra Treinos, escolha o treino e toque em Iniciar. O app guia cada série e o descanso e, no fim, mostra o resumo.</string>
+    <string name="about_faq_assistant_questions_item1">O que o assistente pode fazer?</string>
+    <string name="about_faq_assistant_questions_item2">Por que o assistente pede confirmação?</string>
+    <string name="about_faq_assistant_answers_item1">Quase tudo o que você faz nas telas: montar o cardápio, registrar refeições e treinos, convidar pessoas. Ele age sempre com as suas permissões, nunca com mais.</string>
+    <string name="about_faq_assistant_answers_item2">Antes de ações que mudam ou apagam dados da família, como remover um membro, ele mostra o que vai fazer e só segue com o seu OK.</string>
+    <string name="about_faq_account_questions_item1">Quem vê os meus dados?</string>
+    <string name="about_faq_account_questions_item2">Como excluo a minha conta?</string>
+    <string name="about_faq_account_answers_item1">Os adultos da sua família veem e editam as informações uns dos outros. Os dados dos dependentes ficam com os responsáveis. Ninguém fora da família vê os seus dados.</string>
+    <string name="about_faq_account_answers_item2">No seu perfil, na tela Família, toque em Excluir conta e confirme entrando de novo com Google. A conta e os seus dados na família são excluídos.</string>
+    <string name="about_faq_more">Não encontrou o que procurava?</string>
+    <string name="about_faq_ask_assistant">Pergunte ao assistente</string>
+    <string name="about_faq_contact">Escreva para support@my-family-pal.com</string>
 </resources>

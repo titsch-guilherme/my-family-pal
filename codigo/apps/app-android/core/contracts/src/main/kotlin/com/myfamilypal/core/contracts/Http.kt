@@ -7,6 +7,9 @@ object MfpHeaders {
     const val IDEMPOTENCY_KEY = "Idempotency-Key"
     const val CORRELATION_ID = "X-Correlation-Id"
     const val TRACEPARENT = "traceparent"
+
+    /** IANA time zone of the device (e.g. `America/Sao_Paulo`) on every `/api/health` call: "today", the weekday and the local time of the plan (DEC-120). */
+    const val TIME_ZONE = "X-Time-Zone"
 }
 
 const val PROBLEM_JSON = "application/problem+json"
@@ -28,6 +31,9 @@ object ApiPaths {
 
     /** Commands são sempre `POST .../commands/<Nome>`; usado para decidir o `Idempotency-Key`. */
     fun isCommandPath(path: String): Boolean = "/commands/" in path
+
+    /** Calls to the health service carry the device time zone ([MfpHeaders.TIME_ZONE], DEC-120). */
+    fun isHealthPath(path: String): Boolean = path.startsWith("/api/${ServiceSlug.Health.slug}/")
 }
 
 /** Corpo de erro RFC 9457 (`application/problem+json`). */

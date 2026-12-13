@@ -107,12 +107,12 @@ struct FamilyWideView: View {
         .padding(.horizontal, MfpSpace.s6)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            if list.state.value?.viewer.isAdmin == true {
+            if let viewer = list.state.value?.viewer, viewer.isGuardian {
                 MfpActionDock {
                     Button { if list.requireOnline() { path = [.familyAdd] } } label: {
                         HStack(spacing: MfpSpace.s2) {
                             StrokeGlyph(MfpGlyph.add, lineWidth: 2.2).frame(width: 20, height: 20).accessibilityHidden(true)
-                            Text(T.familyAdd)
+                            Text(viewer.isAdmin ? T.familyAdd : T.familyAddDependent)
                         }
                     }
                     .buttonStyle(.mfp(.primary, large: true))

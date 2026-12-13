@@ -10,4 +10,6 @@ dependencies {
     api(libs.kotlinx.coroutines.test)
     api(libs.junit)
     api(libs.turbine)
+    // JSON of the contracts (codigo/contratos), read by ContractSchemas in the adapter tests.
+    api(libs.kotlinx.serialization.json)
 }

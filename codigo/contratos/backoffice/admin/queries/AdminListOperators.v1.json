@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/backoffice/admin/queries/AdminListOperators.v1.json",
+  "title": "AdminListOperators",
+  "description": "Operadores do ambiente, com papéis, métodos e situação.",
+  "x-contract": {
+    "id": "QRY-AdminListOperators",
+    "service": "backoffice",
+    "route": "GET /api/backoffice/v1/queries/AdminListOperators",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma",
+    "requirements": [
+      "RF-BKO-ACESSO-006"
+    ],
+    "status": "proposto"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin"
+    ],
+    "reason": "none",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "list_operators",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "invited",
+            "active",
+            "deactivated",
+            "locked"
+          ]
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Cursor opaco da próxima página."
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "operatorId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "email": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 254
+              },
+              "roles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "platform-admin",
+                    "support",
+                    "catalog-curator",
+                    "read-only"
+                  ],
+                  "description": "Papel do operador (RN-BKO-ACESSO-007)."
+                },
+                "minItems": 1,
+                "maxItems": 4
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "invited",
+                  "active",
+                  "deactivated",
+                  "locked"
+                ]
+              },
+              "factors": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "passkeys": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "totp": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "passkeys",
+                  "totp"
+                ]
+              },
+              "lastAccessAt": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "invitedAt": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "inviteExpiresAt": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "operatorId",
+              "name",
+              "email",
+              "roles",
+              "status",
+              "factors",
+              "lastAccessAt"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "description": "Cursor opaco da próxima página."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "items",
+        "nextCursor"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

@@ -192,23 +192,22 @@ func memberMeta(_ member: MemberItem, viewer: Viewer, invites: [PendingInvite]) 
     if viewer.isDependent {
         if member.memberId == viewer.memberId { return T.familyMetaDependentLinkedSelf }
         if member.kind == .dependent { return T.familyMetaDependent }
-        return member.role == .admin ? T.familyMetaYourGuardian : T.roleMember
+        // Every active adult is a guardian of the dependent (RN-IDF-MEMBRO-004, DIV-015).
+        return member.role == .admin ? T.familyMetaYourGuardian : T.familyMetaMemberGuardian
     }
     if member.status == .pending {
         return FamilyRules.invite(of: invites, memberId: member.memberId, type: .join)?.state == .expired ? T.familyMetaPendingExpired : T.familyMetaPendingOpen
     }
-    if member.kind == .dependent { return member.isGuardianOf || viewer.isAdmin ? T.familyMetaDependentGuardian : T.familyMetaDependent }
+    if member.kind == .dependent { return member.isGuardianOf || viewer.isGuardian ? T.familyMetaDependentGuardian : T.familyMetaDependent }
     return T.familyMetaAdult(member.role == .admin ? T.roleAdmin : T.roleMember)
 }
 
-/// Supporting text of the list: the admin one or, for the dependent, that they only see the names.
+/// Supporting text of the list: the admin one, the member one (manages the dependents) or the dependent one.
 struct FamilyHelp: View {
     let viewer: Viewer
     var body: some View {
-        if viewer.isAdmin || viewer.isDependent {
-            Text(viewer.isAdmin ? T.familyAdminHelp : T.familyDependentViewIntro)
-                .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
-        }
+        Text(viewer.isAdmin ? T.familyAdminHelp : viewer.isDependent ? T.familyDependentViewIntro : T.familyMemberHelp)
+            .font(MfpFont.bodySm).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.45, size: 14)
     }
 }
 
@@ -234,17 +233,23 @@ struct DataStatus: ViewModifier {
         content
             .safeAreaInset(edge: .top, spacing: 0) {
                 VStack(spacing: 0) {
-                    ZStack {
-                        if model.refreshing { MfpProgressBar(T.dataRefreshing, showLabel: false) }
-                    }
-                    .frame(height: 4)
                     if let text = model.offlineText(hasData: hasData) {
                         MfpBanner(text, tone: .warning, glyph: MfpGlyph.warning)
                             .padding(.horizontal, MfpSpace.s4).padding(.vertical, MfpSpace.s2)
                             .accessibilityIdentifier("mfp-offline-banner")
                     }
                 }
+                .frame(maxWidth: .infinity)
                 .background(MfpColor.bgApp)
+                // The 4 pt strip lies over the top of the content and takes no room, as in the prototype and the web
+                // (`.mfp-data-progress` is absolute): an in-flow slot pushed every data screen 4 pt down.
+                .overlay(alignment: .top) {
+                    ZStack {
+                        if model.refreshing { MfpProgressBar(T.dataRefreshing, showLabel: false) }
+                    }
+                    .frame(height: 4)
+                    .padding(.horizontal, MfpSpace.s4)
+                }
             }
             // Screen reader: "Atualizar" without the pull gesture (RF-APP-DADOS-002 C03).
             .accessibilityAction(named: Text(T.dataRefresh)) { Task { await model.userRefresh() } }

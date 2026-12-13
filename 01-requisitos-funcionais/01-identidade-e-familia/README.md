@@ -3,7 +3,7 @@ id: MOD-IDF
 status: aprovado
 deriva_de: [00-visao/proposta-de-valor, 00-visao/personas-e-jornadas, 00-visao/roadmap, 98-prompt/2026-12-07-001-initial-review.md, 05-design/telas/identidade-e-familia.md]
 afeta: [app-android, app-ios, web-app, landing-page, api-agente, servico-identidade-familia]
-atualizado: 2026-12-08
+atualizado: 2026-12-13
 ---
 
 # 01-identidade-e-familia
@@ -36,12 +36,12 @@ Tecnologia (Amazon Cognito com Google como provedor federado, App Links/Universa
 |---|---|---|
 | Visitante | Pessoa sem sessão no app | Vê a introdução, entra com Google |
 | Convidado | Pessoa que recebeu um link de convite e ainda não entrou na família | Abre o link, vê o convite, aceita entrando com Google |
-| Administrador (responsável) | Membro adulto com papel de administrador. Quem cria a família é o primeiro | Convida adultos, adiciona e gerencia dependentes, promove, remove membros, renomeia a família |
-| Membro adulto | Adulto com conta Google ativo na família, papel Membro | Usa os módulos, edita o próprio perfil, sai da família |
-| Membro dependente | Criança ou adolescente cadastrado por um administrador; pode não ter conta | Não opera o app sem conta. Com conta Google vinculada, usa o app com permissões restritas (decidido em 2026-12-07, PQ-026) |
+| Administrador | Membro adulto com papel de administrador. Quem cria a família é o primeiro | Convida adultos, promove, remove adultos, renomeia a família; como todo adulto ativo, é responsável pelos dependentes |
+| Membro adulto | Adulto com conta Google ativo na família, papel Membro | Usa os módulos, edita o próprio perfil, sai da família; é responsável pelos dependentes: adiciona, gerencia, vincula, converte e remove (revisto em 2026-12-13, DIV-015) |
+| Membro dependente | Criança ou adolescente cadastrado por um adulto da família; pode não ter conta | Não opera o app sem conta. Com conta Google vinculada, usa o app com permissões restritas (decidido em 2026-12-07, PQ-026) |
 | Assistente | Assistente de IA do app (ver `01-requisitos-funcionais/04-assistente-ia`) | Executa ações do módulo **em nome do usuário do chat, com as permissões dele** |
 
-"Responsável" é o adulto que gerencia um dependente. Proposta: todo administrador da família é responsável por todos os dependentes (decidido em 2026-12-07, PQ-025).
+"Responsável" é o adulto que gerencia um dependente: todo adulto ativo da família, administrador ou membro, é responsável por todos os dependentes (decidido em 2026-12-07, PQ-025, para os administradores; revisto em 2026-12-12 na revisão r01 do módulo 02, PQ-214, e aplicado a este módulo em 2026-12-13, DIV-015: qualquer adulto gerencia os dependentes).
 
 ## Capacidades
 
@@ -51,6 +51,7 @@ Tecnologia (Amazon Cognito com Google como provedor federado, App Links/Universa
 | [convites](capacidades/convites/README.md) | Criar e compartilhar convite, link, aceite e seus estados, convite de vínculo de dependente | `RF-IDF-CONVITE-001` a `RF-IDF-CONVITE-015` |
 | [gestao-de-familia](capacidades/gestao-de-familia/README.md) | Primeira família, tela Família, nome, papéis, remoção, saída | `RF-IDF-FAMILIA-001` a `RF-IDF-FAMILIA-008` |
 | [cadastro-de-membros](capacidades/cadastro-de-membros/README.md) | Modelo do membro, dependente, vínculo de conta, perfil, matriz de permissões | `RF-IDF-MEMBRO-001` a `RF-IDF-MEMBRO-010` |
+| [sobre-o-app](capacidades/sobre-o-app/README.md) | Link "Sobre o app" na tela Família: perguntas frequentes, Termos de Uso e Política de Privacidade, licenças de código aberto e atribuições de dados, versão do app | `RF-IDF-SOBRE-001` a `RF-IDF-SOBRE-006` (propostos em 2026-12-13) |
 
 ## Estados e termos do módulo
 
@@ -81,7 +82,7 @@ O módulo trata **dados de dependentes** (nome e vínculo com a família; os dad
 
 ## Perguntas em aberto
 
-Os itens 1 a 6 vêm dos "pontos em aberto" do protótipo `05-design/telas/identidade-e-familia.md`. As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (revisão da iteração 07); as marcadas "Decidido em 2026-12-08" foram aceitas na rodada de revisão r01 do módulo (`10-revisoes-de-requisitos/01-identidade-e-familia`). Todas as perguntas do módulo estão decididas.
+Os itens 1 a 6 vêm dos "pontos em aberto" do protótipo `05-design/telas/identidade-e-familia.md`. As linhas marcadas "Decidido em 2026-12-07" têm a resposta do responsável (revisão da iteração 07); as marcadas "Decidido em 2026-12-08" foram aceitas na rodada de revisão r01 do módulo (`10-revisoes-de-requisitos/01-identidade-e-familia`). As perguntas `IDF-P-01` a `IDF-P-18` estão decididas; `IDF-P-19` a `IDF-P-21` nasceram com a capacidade `sobre-o-app` (2026-12-13) e foram decididas na rodada r13.
 
 | # | Pergunta | Sugestão registrada | Afeta |
 |---|---|---|---|
@@ -91,8 +92,8 @@ Os itens 1 a 6 vêm dos "pontos em aberto" do protótipo `05-design/telas/identi
 | IDF-P-04 | Menor que passa a ter conta Google: o responsável pode revogar o vínculo? O que acontece na maioridade? | **Decidido em 2026-12-08 (revisão r01, PQ-027):** O responsável pode desvincular a qualquer momento. Como não se coleta data de nascimento, não há transição automática: o responsável converte o perfil em adulto manualmente | `RF-IDF-MEMBRO-006`, `RF-IDF-MEMBRO-007` |
 | IDF-P-05 | Convidado que já está em outra família entra nas duas ou precisa sair antes? | **Decidido em 2026-12-07 (PQ-023):** Uma família por conta nesta fase. A tela de aceite explica e oferece sair da família atual (respeitando as regras de saída) e então aceitar | `RF-IDF-CONVITE-013`, `RN-IDF-FAMILIA-003` |
 | IDF-P-06 | Quem entra com Google sem ter sido convidado cria a própria família? (tela desenhada no protótipo como `CriarFamilia`) | **Decidido em 2026-12-07 (PQ-022):** Sim, com uma tela "Criar sua família" que também orienta quem tem convite a abrir o link. A família não é criada automaticamente no login | `RF-IDF-FAMILIA-001`, `RN-IDF-AUTH-004` |
-| IDF-P-07 | Quem é o responsável por um dependente: só quem o adicionou, todos os administradores ou adultos escolhidos? (ex.: mãe com papel Membro) | **Decidido em 2026-12-07 (PQ-025):** Todos os administradores da família são responsáveis por todos os dependentes; para quem não é responsável, a lista mostra só "Menor de idade" (`RN-IDF-MEMBRO-002`) | `RN-IDF-MEMBRO-004`, `RF-IDF-MEMBRO-003` |
-| IDF-P-08 | Um membro que não é administrador pode convidar adultos ou adicionar dependentes? | **Decidido em 2026-12-07 (PQ-024):** Não; só administradores | `RN-IDF-CONVITE-001`, `RN-IDF-MEMBRO-003` |
+| IDF-P-07 | Quem é o responsável por um dependente: só quem o adicionou, todos os administradores ou adultos escolhidos? (ex.: mãe com papel Membro) | **Decidido em 2026-12-07 (PQ-025):** Todos os administradores da família são responsáveis por todos os dependentes. **Revisto em 2026-12-12 (revisão r01 do módulo 02, PQ-214; aplicado em 2026-12-13, DIV-015):** todo adulto ativo, administrador ou membro, é responsável por todos os dependentes; só dependentes com conta veem "Menor de idade" sem "gerenciado por você" (`RN-IDF-MEMBRO-002`) | `RN-IDF-MEMBRO-004`, `RF-IDF-MEMBRO-003` |
+| IDF-P-08 | Um membro que não é administrador pode convidar adultos ou adicionar dependentes? | **Decidido em 2026-12-07 (PQ-024):** Não; só administradores. **Revisto em 2026-12-12 para dependentes (PQ-214; aplicado em 2026-12-13, DIV-015):** convidar adultos continua só com administradores; adicionar dependentes passa a ser de qualquer adulto ativo | `RN-IDF-CONVITE-001`, `RN-IDF-MEMBRO-003` |
 | IDF-P-09 | O que um dependente com conta vinculada pode fazer sozinho? Pode usar o assistente? Pode sair da família? | **Decidido em 2026-12-07 (PQ-026):** Ver os próprios dados e o cardápio da família e registrar o próprio progresso; não convida, não sai da família. Assistente com as mesmas restrições. **Revisto em 2026-12-08 (revisão r01):** o dependente também altera as próprias metas, objetivos e treinos | `RF-IDF-MEMBRO-005`, `RN-IDF-MEMBRO-007` |
 | IDF-P-10 | A família tem um nome próprio? | **Decidido em 2026-12-08 (revisão r01, PQ-032):** Sim, padrão "Família de {primeiro nome de quem criou}", editável por administrador | `RF-IDF-FAMILIA-003` |
 | IDF-P-11 | O que acontece com os dados de quem sai ou é removido (metas, progresso, receitas criadas)? E com os dados de um dependente removido? | **Decidido em 2026-12-08 (revisão r01, PQ-029):** Dados pessoais de saúde do membro deixam a família (exclusão ou exportação conforme política de privacidade); conteúdo compartilhado, como receitas, permanece na família. Dependente removido: perfil e dados excluídos | `RN-IDF-FAMILIA-008`, `RN-IDF-FAMILIA-011` |
@@ -103,3 +104,6 @@ Os itens 1 a 6 vêm dos "pontos em aberto" do protótipo `05-design/telas/identi
 | IDF-P-16 | Contas Google de dependentes (ex.: supervisionadas pelo Family Link) podem entrar como adultos? Há idade mínima para aceitar convite de adulto? | **Decidido em 2026-12-08 (revisão r01, PQ-031):** Contas de dependentes só entram como vínculo de um perfil de dependente; a idade mínima é definida em privacidade | `RF-IDF-CONVITE-014`, privacidade |
 | IDF-P-17 | No web-app (sem folha de compartilhamento em muitos navegadores de computador), como o convite é compartilhado? | **Decidido em 2026-12-08 (revisão r01, PQ-035):** Usar o compartilhamento do sistema quando o navegador oferecer; senão, botão "Copiar link" | `RF-IDF-CONVITE-015` |
 | IDF-P-18 | A mensagem de convite indisponível pode citar quem convidou? (Citar o nome contradiz a regra de mensagem idêntica para todos os casos, já que o token inexistente não pode revelar nomes.) | **Decidido em 2026-12-08 (revisão r01, PQ-137):** Não: mensagem única sem nomes, "Peça a quem enviou o link para compartilhar um novo convite" (como no protótipo `1-auth-e-convite`) | `RF-IDF-CONVITE-011`, `RN-IDF-CONVITE-015` |
+| IDF-P-19 | O que a lista de perguntas frequentes oferece quando a resposta não basta? | **(decidido em 2026-12-13, IDF-P-19)** No fim da lista, "Pergunte ao assistente" (abre o Assistente) e o contato público `support@my-family-pal.com` (o mesmo da landing, LND-P-03), que abre o app de e-mail | `RF-IDF-SOBRE-006`, `FL-IDF-SOBRE-04` |
+| IDF-P-20 | O conteúdo das perguntas frequentes vai dentro do app (catálogo de textos, muda a cada versão) ou é remoto e editável pelo backoffice sem nova versão? | **(decidido em 2026-12-13, IDF-P-20)** Dentro do app, no catálogo de textos: traduzido junto com o resto, funciona sem conexão e muda no mesmo PR do requisito. FAQ remoto editável no backoffice fica no backlog (`BL-IDF-SOBRE-01`) | `RF-IDF-SOBRE-006`, `RN-IDF-SOBRE-007` |
+| IDF-P-21 | Como cada plataforma gera a lista de licenças no build? | **(decidido em 2026-12-13, IDF-P-21)** Android: plugin AboutLibraries (lê as dependências do Gradle); iOS: LicensePlist num passo do build (lê o `Package.resolved` do SwiftPM); web-app: plugin de licenças do webpack que grava um JSON por build. A escolha final vai para um ADR antes da implementação | `RF-IDF-SOBRE-004`, `RN-IDF-SOBRE-005` |

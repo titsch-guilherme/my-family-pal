@@ -42,6 +42,7 @@ A casa `mfp-shell` já troca TabBar por rail a partir de 600 px; a passagem para
 2. **Header** `__header`: [Fab](../Fab/README.md) com a ação principal do destino (ícone no rail, estendido no `--expanded`). Substitui o FAB flutuante do `compact`.
 3. **Itens** `__item` com `__icon` (pílula 56×32) e rótulo; mesmos `data-module` e selos `__badge` da TabBar.
 4. **Footer** `__footer`: avatar do perfil (ação global que no `compact` fica na TopBar do Início).
+5. **Seções** `__section` (só no `--expanded`): as seções do destino atual (Saúde: Treinos · Objetivos · Medidas), logo abaixo dele, em linhas de 48 px alinhadas ao rótulo; a seção atual em `text-primary` 700 com `aria-current="page"`. São os mesmos destinos do seletor de seção do topo da tela (RF-APP-NAV-007, `RN-APP-NAV-008`); tocar numa seção abre o destino nela. Rodada r11 do módulo 03.
 
 ## Variantes
 

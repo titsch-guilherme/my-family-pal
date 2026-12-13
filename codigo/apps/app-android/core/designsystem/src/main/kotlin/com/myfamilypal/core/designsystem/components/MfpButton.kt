@@ -75,7 +75,8 @@ fun MfpButton(
                 style == MfpButtonStyle.Google -> GoogleMark(Modifier.size(20.dp))
                 icon != null -> Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
             }
-            Text(text, style = MaterialTheme.typography.labelLarge.copy(fontSize = size.labelSize.sp, fontWeight = FontWeight.Bold))
+            // font 700 /1.2, text-align center: a label that wraps (a shrunk button) stays centred and compact.
+            Text(text, textAlign = androidx.compose.ui.text.style.TextAlign.Center, style = MaterialTheme.typography.labelLarge.copy(fontSize = size.labelSize.sp, lineHeight = (size.labelSize * 1.2f).sp, fontWeight = FontWeight.Bold))
         }
     }
     // Small keeps a 48 dp touch target around a 40 dp pill.

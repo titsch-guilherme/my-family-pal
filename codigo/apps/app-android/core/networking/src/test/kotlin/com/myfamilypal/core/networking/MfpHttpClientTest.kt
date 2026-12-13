@@ -18,14 +18,14 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
-import kotlinx.coroutines.test.runTest
-import kotlinx.serialization.Serializable
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.Serializable
 
 class MfpHttpClientTest {
     private val config = AppConfig(Environment.Dev, "https://dev.my-family-pal.com", "test", debug = true)
@@ -103,6 +103,39 @@ class MfpHttpClientTest {
         val generated = captured[2].headers[MfpHeaders.IDEMPOTENCY_KEY]
         assertNotNull(generated)
         assertTrue(generated != "tentativa-1")
+    }
+
+    @Test
+    fun `B3 health calls carry the device time zone and other services do not`() = runTest {
+        val captured = mutableListOf<HttpRequestData>()
+        val client = MfpHttpClient.create(
+            config,
+            FakeSessionProvider(),
+            MockEngine { request ->
+                captured += request
+                respond("""{"ok":true}""", HttpStatusCode.OK, json)
+            },
+            timeZone = { "Asia/Tokyo" },
+        )
+        val api = ApiClient(client)
+
+        api.query<Ping>(ApiPaths.query(ServiceSlug.Health, 1, "ListGoals"))
+        api.command<Ping, Ping>(ApiPaths.command(ServiceSlug.Health, 1, "RecordProgress"), Ping())
+        api.query<Ping>(FamilyContracts.listFamilyMembersPath)
+
+        assertEquals("Asia/Tokyo", captured[0].headers[MfpHeaders.TIME_ZONE])
+        assertEquals("Asia/Tokyo", captured[1].headers[MfpHeaders.TIME_ZONE])
+        assertNull(captured[2].headers[MfpHeaders.TIME_ZONE])
+    }
+
+    @Test
+    fun `health calls default to the system time zone`() = runTest {
+        val captured = mutableListOf<HttpRequestData>()
+        val api = apiClient(captured) { Triple("""{"ok":true}""", HttpStatusCode.OK, json) }
+
+        api.query<Ping>(ApiPaths.query(ServiceSlug.Health, 1, "ListGoals"))
+
+        assertEquals(java.time.ZoneId.systemDefault().id, captured.single().headers[MfpHeaders.TIME_ZONE])
     }
 
     @Test

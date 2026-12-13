@@ -7,7 +7,7 @@
     "id": "QRY-ListPendingInvites",
     "service": "family",
     "route": "GET /api/family/v1/queries/ListPendingInvites",
-    "authorization": "admin",
+    "authorization": "adulto ativo; o admin vê todos, o membro só os convites de vínculo dos dependentes (DIV-015)",
     "requirements": [
       "RF-IDF-CONVITE-003"
     ]

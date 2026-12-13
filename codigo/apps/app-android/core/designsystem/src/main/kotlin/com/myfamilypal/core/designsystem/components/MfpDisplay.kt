@@ -329,9 +329,14 @@ fun MfpListItem(
 
 /** Leading icon tile of a ListItem: 44 dp, radius-md, `bg-subtle` (or the module pair), 22 dp glyph. */
 @Composable
-fun MfpListItemIcon(icon: ImageVector, modifier: Modifier = Modifier, module: MfpModule? = null) {
+fun MfpListItemIcon(icon: ImageVector, modifier: Modifier = Modifier, module: MfpModule? = null, danger: Boolean = false, enabled: Boolean = true) {
     val c = MfpTheme.colors
-    val (bg, fg) = if (module != null) moduleColors(module) else c.bgSubtle to c.textPrimary
+    val (bg, fg) = when {
+        !enabled -> c.bgSubtle to c.textDisabled
+        danger -> c.dangerBg to c.dangerFg
+        module != null -> moduleColors(module)
+        else -> c.bgSubtle to c.textPrimary
+    }
     Box(modifier.size(44.dp).background(bg, RoundedCornerShape(12.dp)).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
         Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(22.dp))
     }
@@ -476,6 +481,9 @@ fun MfpTopBar(
                 Text(
                     title,
                     style = titleStyle,
+                    // Explicit: without a Surface above (HealthFrame is a Box), LocalContentColor is black and the title
+                    // vanished on the dark theme (DEC-191).
+                    color = c.textPrimary,
                     // Fraunces is taller than line-height 1.15/1.2: the CSS line box, not the font's (mfp-top-bar 65 / 64).
                     modifier = Modifier.semantics { heading() }.cssLineBox(titleStyle.lineHeight),
                     maxLines = 2,

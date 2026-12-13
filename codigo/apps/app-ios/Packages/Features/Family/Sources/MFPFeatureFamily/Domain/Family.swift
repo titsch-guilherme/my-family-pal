@@ -69,6 +69,8 @@ public struct InviteLink: Equatable, Sendable {
 /// Who is looking at the screen (role and whether a dependent).
 public struct Viewer: Equatable, Sendable, Codable {
     public let familyId: String, memberId: String, isAdmin: Bool, isDependent: Bool
+    /// Every active adult (admin or member) is a guardian of every dependent (RN-IDF-MEMBRO-004, DIV-015).
+    public var isGuardian: Bool { !isDependent }
     public init(familyId: String, memberId: String, isAdmin: Bool, isDependent: Bool) {
         self.familyId = familyId; self.memberId = memberId; self.isAdmin = isAdmin; self.isDependent = isDependent
     }

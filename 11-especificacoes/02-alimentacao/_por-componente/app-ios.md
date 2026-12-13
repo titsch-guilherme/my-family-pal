@@ -36,12 +36,12 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | MacroSplit | [MacroSplit/app-ios.md](../../00-design-system/MacroSplit/app-ios.md) | a fazer | pronta |
 | MealCard | [MealCard/app-ios.md](../../00-design-system/MealCard/app-ios.md) | a fazer | pronta |
 | MealLog | [MealLog/app-ios.md](../../00-design-system/MealLog/app-ios.md) | a fazer | pronta |
-| NavigationRail | [NavigationRail/app-ios.md](../../00-design-system/NavigationRail/app-ios.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/app-ios.md](../../00-design-system/NavigationRail/app-ios.md) | a atualizar | pronta |
 | NutritionFacts | [NutritionFacts/app-ios.md](../../00-design-system/NutritionFacts/app-ios.md) | a fazer | pronta |
 | ProgressBar | [ProgressBar/app-ios.md](../../00-design-system/ProgressBar/app-ios.md) | em implementação | pronta |
 | ScannerFrame | [ScannerFrame/app-ios.md](../../00-design-system/ScannerFrame/app-ios.md) | a fazer | pronta |
 | SegmentedControl | [SegmentedControl/app-ios.md](../../00-design-system/SegmentedControl/app-ios.md) | a fazer | pronta |
-| Sheet | [Sheet/app-ios.md](../../00-design-system/Sheet/app-ios.md) | em implementação | pronta |
+| Sheet | [Sheet/app-ios.md](../../00-design-system/Sheet/app-ios.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/app-ios.md](../../00-design-system/Snackbar/app-ios.md) | em implementação | pronta |
 | TabBar | [TabBar/app-ios.md](../../00-design-system/TabBar/app-ios.md) | em implementação | pronta |
 | TopBar | [TopBar/app-ios.md](../../00-design-system/TopBar/app-ios.md) | em implementação | pronta |

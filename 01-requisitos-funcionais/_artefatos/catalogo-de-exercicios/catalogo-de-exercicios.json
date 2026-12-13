@@ -1,7 +1,7 @@
 {
   "$schema": "./catalogo-de-exercicios.schema.json",
   "id": "ART-EXERCICIOS",
-  "version": "2026-12-09",
+  "version": "2026-12-12",
   "locales": [
     "pt-BR",
     "en-US"
@@ -565,18 +565,18 @@
       "secondaryMuscles": [
         "triceps"
       ],
-      "equipment": "dumbbell_single",
+      "equipment": "dumbbell_pair",
       "logType": "weight_reps",
       "steps": {
         "pt-BR": [
-          "Deite no banco segurando um halter com as duas mãos acima do peito.",
-          "Leve o halter para trás da cabeça em arco, cotovelos levemente flexionados.",
-          "Traga o halter de volta acima do peito pelo mesmo arco."
+          "Deite no banco com as costas apoiadas e os pés firmes no chão.",
+          "Segure um halter em cada mão acima do peito, cotovelos levemente dobrados.",
+          "Leve os halteres para trás da cabeça em arco, até sentir o alongamento, e volte pelo mesmo arco."
         ],
         "en-US": [
-          "Lie on the bench holding one dumbbell with both hands above your chest.",
-          "Lower it behind your head in an arc, elbows slightly bent.",
-          "Bring it back above your chest along the same arc."
+          "Lie on the bench with your back supported and your feet flat on the floor.",
+          "Hold a dumbbell in each hand above your chest, elbows slightly bent.",
+          "Lower the dumbbells behind your head in an arc until you feel the stretch, then return along the same arc."
         ]
       },
       "illustration": null
@@ -802,6 +802,44 @@
           "Set the pulley at face height and hold the rope with both hands.",
           "Pull the rope toward your face, splitting your hands and driving elbows out.",
           "Return slowly until your arms are straight."
+        ]
+      },
+      "illustration": null
+    },
+    {
+      "id": "dumbbell-shrug",
+      "status": "active",
+      "name": {
+        "pt-BR": "Encolhimento com halteres",
+        "en-US": "Dumbbell shrug"
+      },
+      "synonyms": {
+        "pt-BR": [
+          "encolhimento",
+          "trapézio"
+        ],
+        "en-US": [
+          "shrug"
+        ]
+      },
+      "primaryMuscles": [
+        "shoulders"
+      ],
+      "secondaryMuscles": [
+        "forearms"
+      ],
+      "equipment": "dumbbell_pair",
+      "logType": "weight_reps",
+      "steps": {
+        "pt-BR": [
+          "Fique em pé com um halter em cada mão, braços estendidos ao lado do corpo.",
+          "Suba os ombros em direção às orelhas, sem dobrar os cotovelos.",
+          "Segure 1 segundo em cima e desça devagar."
+        ],
+        "en-US": [
+          "Stand with a dumbbell in each hand, arms straight at your sides.",
+          "Raise your shoulders toward your ears without bending your elbows.",
+          "Hold for 1 second at the top and lower slowly."
         ]
       },
       "illustration": null

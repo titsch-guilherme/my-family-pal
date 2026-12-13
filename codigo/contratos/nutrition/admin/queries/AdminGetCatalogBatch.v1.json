@@ -1,0 +1,425 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/admin/queries/AdminGetCatalogBatch.v1.json",
+  "title": "AdminGetCatalogBatch",
+  "description": "Estado, andamento, contagens e as linhas da prévia ou do resultado (antes e depois, erros), com filtro; o relatório completo é um arquivo para baixar.",
+  "x-contract": {
+    "id": "QRY-AdminGetCatalogBatch",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/AdminGetCatalogBatch",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Curador, Leitura",
+    "requirements": [
+      "RF-BKO-CATBASE-002",
+      "RF-BKO-CATBASE-003",
+      "RF-BKO-CATBASE-008",
+      "RF-BKO-MCP-006"
+    ],
+    "status": "proposto"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "catalog-curator",
+      "read-only"
+    ],
+    "reason": "none",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "get_catalog_batch",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "batchId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "lines": {
+          "type": "string",
+          "enum": [
+            "none",
+            "all",
+            "invalid",
+            "changed"
+          ]
+        },
+        "cursor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Cursor opaco da próxima página."
+        }
+      },
+      "required": [
+        "batchId"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "batch": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "batchId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Identificador opaco (ULID)."
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "change",
+                "undo",
+                "suggestions"
+              ]
+            },
+            "fileName": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "submittedBy": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "submittedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "channel": {
+              "type": "string",
+              "enum": [
+                "web",
+                "api",
+                "mcp"
+              ]
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "uploading",
+                "validating",
+                "preview-ready",
+                "preview-expired",
+                "applying",
+                "applied",
+                "failed",
+                "discarded"
+              ]
+            },
+            "progress": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "done": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "done",
+                "total"
+              ]
+            },
+            "counts": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "lines": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "valid": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "invalid": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "applied": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "skipped": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "familiesAffected": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "lines",
+                "valid",
+                "invalid"
+              ]
+            },
+            "previewExpiresAt": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "undoUntil": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "undoOf": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64,
+                  "description": "Identificador opaco (ULID)."
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "report": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "fileName": {
+                      "type": "string",
+                      "maxLength": 200
+                    },
+                    "sizeBytes": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "expiresAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "fileName",
+                    "expiresAt"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "batchId",
+            "kind",
+            "submittedBy",
+            "submittedAt",
+            "channel",
+            "state",
+            "progress",
+            "counts"
+          ]
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "baseFoodId": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "description": "Identificador opaco (ULID)."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "barcode": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]{8,14}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "name": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "result": {
+                "type": "string",
+                "enum": [
+                  "valid",
+                  "invalid",
+                  "applied",
+                  "skipped",
+                  "rejected"
+                ]
+              },
+              "errors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 60
+                    },
+                    "field": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "field"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 20
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "field": {
+                      "type": "string",
+                      "maxLength": 60
+                    },
+                    "before": {
+                      "description": "Valor do campo (nunca valor de dado sensível na trilha nem em logs)."
+                    },
+                    "after": {
+                      "description": "Valor do campo (nunca valor de dado sensível na trilha nem em logs)."
+                    }
+                  },
+                  "required": [
+                    "field"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 50
+              }
+            },
+            "required": [
+              "line",
+              "result",
+              "errors",
+              "changes"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "description": "Cursor opaco da próxima página."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "batch",
+        "lines",
+        "nextCursor"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

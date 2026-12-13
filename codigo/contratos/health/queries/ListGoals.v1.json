@@ -171,6 +171,16 @@
                 "type": "integer",
                 "minimum": 1,
                 "maximum": 100000
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Instante UTC (ISO 8601) em que o objetivo foi criado."
+              },
+              "statusChangedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Instante UTC (ISO 8601) da última mudança de estado (concluir, arquivar, reativar); na criação, igual a `createdAt`."
               }
             },
             "required": [
@@ -188,7 +198,9 @@
               "deadline",
               "status",
               "targetReached",
-              "entryCount"
+              "entryCount",
+              "createdAt",
+              "statusChangedAt"
             ]
           },
           "minItems": 0

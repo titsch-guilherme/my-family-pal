@@ -14,6 +14,9 @@
     <string name="common_loading">Loading…</string>
     <string name="common_sign_out">Sign out</string>
 
+    <string name="terms_terms">Terms of Use</string>
+    <string name="terms_policy">Privacy Policy</string>
+
     <string name="family_title">Family</string>
     <string name="family_loading">Loading members</string>
     <string name="family_admin_help">You manage every profile in the family. Dependents don\'t need a Google account.</string>
@@ -33,7 +36,7 @@
     <string name="family_badge_invite_failed_many">%1$s invites failed</string>
     <string name="family_meta_dependent_guardian">Minor · managed by you</string>
     <string name="family_meta_dependent">Minor</string>
-    <string name="family_dependent_view_intro">The admins manage the family. You only see the members\' names.</string>
+    <string name="family_dependent_view_intro">The adults in your family manage your profile. You only see the members\' names.</string>
     <string name="family_meta_your_guardian">Admin · your guardian</string>
     <string name="family_meta_dependent_linked_self">Dependent · linked account</string>
     <string name="family_after_share">Invite ready for %1$s. Shows as Pending until accepted.</string>
@@ -127,7 +130,7 @@
     <string name="adult_leave">Leave family</string>
     <string name="adult_delete_account">Delete account</string>
     <string name="adult_promote_title">Make %1$s an admin?</string>
-    <string name="adult_promote_body">%1$s will be able to invite and remove members, add and manage dependents, change roles and rename the family.</string>
+    <string name="adult_promote_body">%1$s will be able to invite and remove adults, change roles and rename the family.</string>
     <string name="adult_demote_title">Remove %1$s\'s admin role?</string>
     <string name="adult_demote_body">%1$s stays in the family as a Member.</string>
     <string name="adult_demote_confirm">Remove role</string>
@@ -260,4 +263,63 @@
     <string name="data_offline_showing">Offline, showing data from %1$s</string>
     <string name="data_offline_pull">Offline. Data is from %1$s</string>
     <string name="data_offline_action">Offline. Try again when you\'re online</string>
+
+    <string name="family_member_help">You manage the dependents\' profiles. Dependents don\'t need a Google account.</string>
+    <string name="family_add_dependent">Add dependent</string>
+    <string name="family_meta_member_guardian">Member · your guardian</string>
+
+    <string name="add_dependent_title">Add dependent</string>
+    <string name="add_adults_by_admin">To invite an adult, ask an admin.</string>
+
+    <string name="about_entry">About the app</string>
+    <string name="about_entry_meta">FAQ, terms and licenses</string>
+    <string name="about_title">About the app</string>
+    <string name="about_version">Version %1$s (%2$s)</string>
+    <string name="about_faq">Frequently asked questions</string>
+    <string name="about_faq_meta">How to use each part of the app</string>
+    <string name="about_legal_accepted">Version %1$s · accepted on %2$s</string>
+    <string name="about_licenses">Licenses and attributions</string>
+    <string name="about_licenses_meta">Open source and data sources</string>
+    <string name="about_opens_in_browser">Opens in the browser</string>
+    <string name="about_data_section">Data and content</string>
+    <string name="about_libraries_section">Open source libraries</string>
+    <string name="about_libraries_lead">Third-party components included in this version of the app, with each one\'s license.</string>
+    <string name="about_library_meta">%1$s · %2$s</string>
+    <string name="about_off_body">Part of the food catalog comes from Open Food Facts, available under the Open Database License (ODbL). Individual contents are under the Database Contents License.</string>
+    <string name="about_usda_body">Generic foods and US branded products come from USDA FoodData Central, in the public domain (CC0 1.0).</string>
+    <string name="about_source_link">View source</string>
+    <string name="about_license_link">View license</string>
+    <string name="about_offline">No connection. This page opens when you\'re back online.</string>
+    <string name="about_faq_topics_item1">Family and invites</string>
+    <string name="about_faq_topics_item2">Food</string>
+    <string name="about_faq_topics_item3">Health and workouts</string>
+    <string name="about_faq_topics_item4">Assistant</string>
+    <string name="about_faq_topics_item5">Account and privacy</string>
+    <string name="about_faq_family_questions_item1">How do I invite someone to my family?</string>
+    <string name="about_faq_family_questions_item2">Does my child need a Google account?</string>
+    <string name="about_faq_family_questions_item3">Can I be part of more than one family?</string>
+    <string name="about_faq_family_answers_item1">On the Family screen, tap Add member, type the name and share the link with any app you like. The link is valid for 7 days and works once. Only admins can invite.</string>
+    <string name="about_faq_family_answers_item2">No. When adding them, check Dependent: the profile is managed by the family\'s guardians. If you want, you can link a Google account to that profile later.</string>
+    <string name="about_faq_family_answers_item3">No. Each account belongs to one family at a time. To join another one, you leave your current family when you accept the new invite.</string>
+    <string name="about_faq_food_questions_item1">How do I plan the week\'s menu?</string>
+    <string name="about_faq_food_questions_item2">How do I log what I ate?</string>
+    <string name="about_faq_food_questions_item3">Where does the nutrition data come from?</string>
+    <string name="about_faq_food_answers_item1">In Food, open Menu and add recipes or foods to each day\'s meals. The whole family sees the same menu.</string>
+    <string name="about_faq_food_answers_item2">In Food, open Diary and add the food or recipe to the meal. The diary adds up calories and macros and compares them with your goal.</string>
+    <string name="about_faq_food_answers_item3">From USDA FoodData Central and Open Food Facts, plus the foods your family adds. Items checked by our team have the Verified badge. The sources are listed in About the app, Licenses and attributions.</string>
+    <string name="about_faq_health_questions_item1">How do I track my weight or measurements?</string>
+    <string name="about_faq_health_questions_item2">How do I log a workout?</string>
+    <string name="about_faq_health_answers_item1">In Health, log your weight or a measurement whenever you like. If you create a goal, the app shows your progress on the chart.</string>
+    <string name="about_faq_health_answers_item2">In Health, open Workouts, pick a workout and tap Start. The app guides each set and rest and shows a summary at the end.</string>
+    <string name="about_faq_assistant_questions_item1">What can the assistant do?</string>
+    <string name="about_faq_assistant_questions_item2">Why does the assistant ask for confirmation?</string>
+    <string name="about_faq_assistant_answers_item1">Almost everything you do on the screens: plan the menu, log meals and workouts, invite people. It always acts with your permissions, never more.</string>
+    <string name="about_faq_assistant_answers_item2">Before actions that change or delete family data, such as removing a member, it shows what it will do and only goes ahead with your OK.</string>
+    <string name="about_faq_account_questions_item1">Who can see my data?</string>
+    <string name="about_faq_account_questions_item2">How do I delete my account?</string>
+    <string name="about_faq_account_answers_item1">The adults in your family can see and edit each other\'s information. Dependents\' data stays with their guardians. No one outside your family sees your data.</string>
+    <string name="about_faq_account_answers_item2">On your profile, in the Family screen, tap Delete account and confirm by signing in with Google again. Your account and your data in the family are deleted.</string>
+    <string name="about_faq_more">Didn\'t find what you were looking for?</string>
+    <string name="about_faq_ask_assistant">Ask the assistant</string>
+    <string name="about_faq_contact">Email support@my-family-pal.com</string>
 </resources>

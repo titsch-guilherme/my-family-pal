@@ -7,7 +7,7 @@ rf: RF-ALI-ALIMENTO-003
 componente: web-app
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
 afeta: [web-app]
-base: fc2c65c815731863
+base: d9b54ca5ab34bbab
 atualizado: 2026-12-13
 ---
 
@@ -202,6 +202,8 @@ Variante no código: prop `variant`/`size` (mesmos nomes das classes `mfp-<bloco
 - **DEC-071** (2026-12-13): **Implementação do catálogo de alimentos (módulo 02).** (1) A seção Alimentos abre com a lista do catálogo sem texto de busca (tela `Alimentos: lista`), mas o `QRY-SearchFoods` exigia texto: o parâmetro `text` passa a ser opcional; sem ele a consulta lista o catálogo (família primeiro, depois o base, com o filtro de…
 - **DEC-100** (2026-12-13): **Correções do code review do PR 67 (catálogo de alimentos).** (Renumerada de DEC-086 para a faixa do PR 67, DEC-100 a DEC-119, depois que o PR 77 usou DEC-080 a DEC-095.) (1) Unicidade sob concorrência (B2): `CreateFood` e `AddFoodToFamilyCatalog` gravam na mesma transação um registro guarda `FAMILY#<f>` / `GUARD#b… _(vigente; itens 7 e 8 confirmados pelo responsável em 2026-12-13 (thread do projeto, "Ok de acordo"); item 9 superado pela DEC-101 (1), porque o diário entrou no serviço)_
 - **DEC-102** (2026-12-13): **Diário alimentar no web (módulo 02).** (1) Contrato: as entradas do `QRY-GetFoodDiary` ganham `sourceId` (alimento ou receita de origem) e `measureId` (medida usada), opcionais, para que as ações do item (ver o alimento, favoritar, trocar a medida, desfazer a remoção) funcionem sem nova consulta. (2) Remover (RF-A… _(vigente; confirmada pelo responsável em 2026-12-13 (thread do projeto, "Ok de acordo"))_
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -261,11 +263,11 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `IconButton` | `9f61e15a74322502` |
 | Componente | `ListItem` | `e28783b7588ad6d2` |
 | Componente | `MacroSplit` | `86205948271f3231` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `NutritionFacts` | `6f65d6a0fe9b0872` |
 | Componente | `ScannerFrame` | `b9f5c2dcf93fe1d5` |
 | Componente | `SegmentedControl` | `7abe6fd2d73d2460` |
-| Componente | `Sheet` | `893ee580fec3df97` |
+| Componente | `Sheet` | `d93df14393e5f570` |
 | Componente | `Snackbar` | `40edabe787a2d1cc` |
 | Componente | `TabBar` | `09a5d97222cbf08e` |
 | Componente | `TopBar` | `b587f4f3dccd38b7` |
@@ -287,3 +289,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | status a fazer → em implementação | thread Implementar módulo de alimentação |
 | 2026-12-13 | base alterada; status em implementação → a atualizar | Contrato `codigo/contratos/nutrition/queries/GetFood.v1.json` (b3d20e8d→7d3a5e7e) |
 | 2026-12-13 | status a atualizar → em implementação | thread Implementar módulo de alimentação |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192); Componente `Sheet` (893ee580→d93df143) |

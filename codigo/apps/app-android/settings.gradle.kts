@@ -69,5 +69,7 @@ include(
     ":feature:foods:fake",
     ":feature:recipes:fake",
     ":feature:menu:fake",
+    ":feature:workouts:fake",
+    ":feature:goals:fake",
     ":feature:assistant:fake",
 )

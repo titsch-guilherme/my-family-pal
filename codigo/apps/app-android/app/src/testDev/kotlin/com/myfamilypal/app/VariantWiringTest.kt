@@ -18,7 +18,7 @@ class VariantWiringTest {
 
     @Test
     fun `dev esconde o que ainda não tem serviço`() {
-        assertEquals(setOf(MfpDestination.Home, MfpDestination.Family), LiveModule.provideAvailableDestinations().destinations)
+        assertEquals(setOf(MfpDestination.Home, MfpDestination.Health, MfpDestination.Family), LiveModule.provideAvailableDestinations().destinations)
     }
 
     @Test

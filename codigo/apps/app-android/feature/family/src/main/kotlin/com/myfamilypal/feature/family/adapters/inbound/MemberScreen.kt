@@ -114,10 +114,10 @@ fun MemberRoute(memberId: String, viewModel: MemberViewModel = hiltViewModel()) 
             }
         }) else null,
         snackbar = snackbar,
-        dock = if (wide && content!!.data.viewer.isAdmin) ({
+        dock = if (wide && content!!.data.viewer.isGuardian) ({
             MfpActionDock(withTabBar = true) {
                 OfflineGuard(online, viewModel::requireOnline) { enabled ->
-                    MfpButton(stringResource(R.string.family_add), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true, enabled = enabled)
+                    MfpButton(stringResource(if (content.data.viewer.isAdmin) R.string.family_add else R.string.family_add_dependent), onClick = { navigator.navigate(MfpRoute.FamilyAdd) }, icon = MfpGlyphs.Add, large = true, enabled = enabled)
                 }
             }
         }) else if (!wide && content?.member?.status == MemberStatus.Pending && pendingInvite != null) ({
@@ -309,7 +309,8 @@ private fun DependentProfile(c: MemberViewModel.Content, vm: MemberViewModel, co
     val navigator = LocalMfpNavigator.current
     val m = c.member
     val name = m.displayName
-    val guardian = c.data.viewer.isAdmin
+    // Every active adult is a guardian of the dependent (RN-IDF-MEMBRO-004, DIV-015).
+    val guardian = c.data.viewer.isGuardian
     val link = FamilyRules.inviteOf(c.data.invites, m.memberId, InviteType.Link)
     val linkState = when {
         m.hasLinkedAccount -> "linked"
@@ -453,6 +454,8 @@ private fun PendingMember(c: MemberViewModel.Content, vm: MemberViewModel, confi
         if (wide && invite != null) MfpButton(
             stringResource(if (expired) R.string.pending_renew else R.string.pending_share_again),
             onClick = { if (expired) vm.renewInvite() else vm.shareAgain(invite) },
+            // FamiliaAdaptativa (r14): the same share icon as the dock of MembroPendente.
+            icon = MfpGlyphs.Share,
         )
         MfpButton(stringResource(R.string.pending_fix_name), onRename, actionWidth(), MfpButtonStyle.Outline)
         if (cancel != null) MfpButton(stringResource(R.string.pending_cancel), { confirm.value = cancel }, actionWidth(), MfpButtonStyle.Danger)

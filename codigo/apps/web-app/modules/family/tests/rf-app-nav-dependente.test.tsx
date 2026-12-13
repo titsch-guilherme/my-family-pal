@@ -16,11 +16,11 @@ describe('RF-APP-NAV-008 Mesma navegação para o dependente', () => {
     const state = createFakeStateFor('dependente', () => NOW);
     await renderFamily('/family', { state, as: state.currentUserId });
     const list = await screen.findByRole('list', { name: 'Membros da família' });
-    expect(screen.getByText('Quem gerencia a família são os administradores. Você vê só os nomes dos membros.')).toBeTruthy();
+    expect(screen.getByText('Os adultos da família cuidam do seu perfil. Você vê só os nomes dos membros.')).toBeTruthy();
     const rows = await within(list).findAllByRole('listitem');
     expect(rows.map((r) => r.textContent)).toEqual([
       expect.stringContaining('GuilhermeAdministrador · seu responsável'),
-      expect.stringMatching(/MarinaMembro$/),
+      expect.stringContaining('MarinaMembro · seu responsável'),
       expect.stringContaining('Lia (você)Dependente · conta vinculada'),
     ]);
     // Só a própria Lia leva o Badge "Dependente"; os outros não têm selo de situação.

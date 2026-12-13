@@ -17,6 +17,16 @@
         { "eventTypePrefix": "mfp.nutrition.", "consumer": "servico-alimentacao" },
         { "eventTypePrefix": "mfp.family.", "consumer": "servico-alimentacao" }
       ]
+    },
+    {
+      "name": "servico-saude",
+      "slug": "health",
+      "commandPort": 4130,
+      "queryPort": 4131,
+      "subscriptions": [
+        { "eventTypePrefix": "mfp.health.", "consumer": "servico-saude" },
+        { "eventTypePrefix": "mfp.family.", "consumer": "servico-saude" }
+      ]
     }
   ]
 }

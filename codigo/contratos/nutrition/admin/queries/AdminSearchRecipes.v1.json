@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/nutrition/admin/queries/AdminSearchRecipes.v1.json",
+  "title": "AdminSearchRecipes",
+  "description": "Espelho administrativo de `QRY-SearchRecipes`: Receitas da família por nome e refeição.",
+  "x-contract": {
+    "id": "QRY-AdminSearchRecipes",
+    "service": "nutrition",
+    "route": "GET /api/nutrition/v1/queries/AdminSearchRecipes",
+    "host": "admin.<domínio> (API administrativa, pool do backoffice)",
+    "authorization": "operador com papel Admin da plataforma, Suporte, Leitura; motivo obrigatório",
+    "requirements": [
+      "RF-BKO-API-004"
+    ],
+    "status": "proposto",
+    "mirrorOf": "QRY-SearchRecipes"
+  },
+  "x-admin": {
+    "roles": [
+      "platform-admin",
+      "support",
+      "read-only"
+    ],
+    "reason": "required",
+    "confirmation": "none",
+    "recentPasskey": false,
+    "sensitive": false,
+    "requiresActiveReveal": false,
+    "audit": true
+  },
+  "x-mcp": {
+    "tool": "admin_search_recipes",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false
+    }
+  },
+  "x-assistant": {
+    "exposed": false,
+    "tool": null,
+    "confirmation": "none",
+    "description": "Não exposto ao assistente da família: operação do backoffice (ADR-0061, ADR-0062)."
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "1 a 80 caracteres, sem espaços nas pontas."
+        },
+        "meal": {
+          "type": "string",
+          "enum": [
+            "breakfast",
+            "lunch",
+            "afternoon_snack",
+            "dinner",
+            "late_snack"
+          ],
+          "description": "Refeição (nomes em RN-INI-RESUMO-003: café da manhã, almoço, lanche da tarde, jantar, lanche da noite)."
+        },
+        "cursor": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "reason": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "support",
+                "privacy",
+                "abuse",
+                "data-correction",
+                "other"
+              ],
+              "description": "Categoria do motivo (RN-BKO-VISAO-002): atendimento, privacidade, abuso, correção de dados, outro."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Texto livre ou número do caso; vai para a trilha, nunca para logs."
+            }
+          },
+          "required": [
+            "category",
+            "text"
+          ]
+        }
+      },
+      "required": [
+        "familyId",
+        "reason"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "recipeId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "description": "Identificador opaco (ULID)."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120,
+                "pattern": "^\\S(.*\\S)?$",
+                "description": "1 a 120 caracteres, sem espaços nas pontas."
+              },
+              "perServing": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "kcal": {
+                    "type": "number",
+                    "maximum": 10000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Calorias (kcal)."
+                  },
+                  "proteinG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "carbsG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  },
+                  "fatG": {
+                    "type": "number",
+                    "maximum": 1000,
+                    "multipleOf": 0.1,
+                    "minimum": 0,
+                    "description": "Gramas."
+                  }
+                },
+                "required": [
+                  "kcal",
+                  "proteinG",
+                  "carbsG",
+                  "fatG"
+                ],
+                "description": "Calorias e macros."
+              },
+              "servings": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 50,
+                "description": "Rendimento em porções."
+              },
+              "prepMinutes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 600,
+                "description": "Tempo de preparo em minutos (RN-ALI-RECEITA-002)."
+              },
+              "allergens": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40,
+                  "description": "Alérgeno do ART-RESTRICOES."
+                },
+                "minItems": 0,
+                "maxItems": 11,
+                "description": "Alérgenos herdados dos ingredientes (RN-ALI-RESTRICAO-003)."
+              }
+            },
+            "required": [
+              "recipeId",
+              "name",
+              "perServing"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "nextCursor": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "items",
+        "nextCursor"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ]
+}

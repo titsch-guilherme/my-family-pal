@@ -1,0 +1,213 @@
+package com.myfamilypal.feature.workouts.application
+
+import com.myfamilypal.core.common.IdGenerator
+import com.myfamilypal.core.common.MfpError
+import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.workouts.domain.ActiveSessionInfo
+import com.myfamilypal.feature.workouts.domain.ActiveSessionProbe
+import com.myfamilypal.feature.workouts.domain.CopyResult
+import com.myfamilypal.feature.workouts.domain.CopyScope
+import com.myfamilypal.feature.workouts.domain.Exercise
+import com.myfamilypal.feature.workouts.domain.ExerciseRepository
+import com.myfamilypal.feature.workouts.domain.ExerciseSearch
+import com.myfamilypal.feature.workouts.domain.HealthAccess
+import com.myfamilypal.feature.workouts.domain.HealthMember
+import com.myfamilypal.feature.workouts.domain.HealthMembers
+import com.myfamilypal.feature.workouts.domain.HealthViewer
+import com.myfamilypal.feature.workouts.domain.PlanModel
+import com.myfamilypal.feature.workouts.domain.Plans
+import com.myfamilypal.feature.workouts.domain.SetTarget
+import com.myfamilypal.feature.workouts.domain.Workout
+import com.myfamilypal.feature.workouts.domain.WorkoutExercise
+import com.myfamilypal.feature.workouts.domain.WorkoutPlan
+import com.myfamilypal.feature.workouts.domain.WorkoutRepository
+import com.myfamilypal.feature.workouts.domain.Workouts
+import java.time.Clock
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.LocalTime
+
+/**
+ * One position of the plan as the overview shows it: a day of the cycle (RF-SAU-TREINO-010) or, in a weekly plan, a
+ * weekday with its time (RF-SAU-TREINO-006); `workout` null is a rest.
+ */
+data class PlanDay(val position: Int, val workout: Workout?, val next: Boolean, val weekday: DayOfWeek? = null, val time: LocalTime? = null)
+
+/** A family member's plan that can be copied ("Copiar de alguém da família", RF-SAU-TREINO-016). */
+data class CopySource(val plan: WorkoutPlan, val member: HealthMember)
+
+/** Everything the Treinos screen shows for one member (RF-SAU-TREINO-001, -006, -008, -010). */
+data class WorkoutsOverview(
+    val viewer: HealthViewer,
+    val member: HealthMember,
+    val members: List<HealthMember>,
+    val workouts: List<Workout>,
+    val plan: WorkoutPlan?,
+    val days: List<PlanDay>,
+    val nextPosition: Int?,
+    val activeSession: ActiveSessionInfo?,
+    val today: LocalDate,
+    /** Weekly plan: the date of the next workout ("amanhã 18:00"). */
+    val nextDate: LocalDate? = null,
+) {
+    val nextDay: PlanDay? get() = nextPosition?.let { days.getOrNull(it) }
+    val empty: Boolean get() = workouts.isEmpty() && plan == null
+    /** Workouts outside the active plan (all of them without a plan): "Outros treinos" / "Treinos" (DEC-192). */
+    val others: List<Workout> get() = days.mapNotNull { it.workout?.id }.toSet().let { inPlan -> workouts.filter { it.id !in inPlan } }
+    val copyTargets: List<HealthMember> get() = HealthAccess.copyTargets(viewer, member.id)
+}
+
+/** Use cases of workouts and plans (RF-SAU-TREINO-001 to -016, except the session ones). */
+class WorkoutUseCases(
+    private val workouts: WorkoutRepository,
+    private val exercises: ExerciseRepository,
+    private val members: HealthMembers,
+    private val sessions: ActiveSessionProbe,
+    private val clock: Clock,
+    private val ids: IdGenerator,
+) {
+    fun today(): LocalDate = LocalDate.now(clock)
+
+    suspend fun overview(memberId: String?): MfpResult<WorkoutsOverview> {
+        val viewer = members.viewer().orFail { return it }
+        val id = memberId ?: viewer.memberId
+        if (!HealthAccess.canManage(viewer, id)) return MfpResult.Failure(MfpError.Forbidden(ExerciseUseCases.FORBIDDEN))
+        val member = viewer.member(id) ?: return MfpResult.Failure(MfpError.NotFound())
+        val list = workouts.list(id).orFail { return it }
+        val plan = workouts.activePlan(id).orFail { return it }
+        val byId = list.associateBy { it.id }
+        if (plan?.model == PlanModel.Weekly) {
+            // Monday to Sunday; the next one is the first weekday with a workout from today on (RN-SAU-TREINO-005).
+            val date = Plans.nextWeeklyDate(plan.weekly, today())
+            val next = date?.dayOfWeek?.ordinal
+            val days = DayOfWeek.entries.map { d -> PlanDay(d.ordinal, plan.weekly[d]?.let(byId::get), d.ordinal == next, d, plan.times[d]) }
+            return MfpResult.Success(WorkoutsOverview(viewer, member, HealthAccess.visibleMembers(viewer), list, plan, days, next, sessions.active(id), today(), date))
+        }
+        val next = plan?.let(Plans::nextPosition)
+        val days = plan?.cycle?.mapIndexed { i, w -> PlanDay(i, w?.let(byId::get), i == next) }.orEmpty()
+        return MfpResult.Success(
+            WorkoutsOverview(viewer, member, HealthAccess.visibleMembers(viewer), list, plan, days, next, sessions.active(id), today()),
+        )
+    }
+
+    suspend fun workout(workoutId: String): MfpResult<Workout> = workouts.get(workoutId)
+
+    /** "Editar treino": the new name and the exercises in their order (RF-SAU-TREINO-004). */
+    suspend fun update(workoutId: String, name: String, exercises: List<WorkoutExercise>): MfpResult<Workout> {
+        val workout = workouts.get(workoutId).orFail { return it }
+        return save(workout.copy(name = name.trim(), exercises = exercises))
+    }
+
+    /** Plans of the other adults of the family, to copy one as the member's (RF-SAU-TREINO-016, "Copiar de alguém da família"). */
+    suspend fun copySources(memberId: String?): MfpResult<List<CopySource>> {
+        val viewer = members.viewer().orFail { return it }
+        val target = memberId ?: viewer.memberId
+        return MfpResult.Success(
+            HealthAccess.visibleMembers(viewer).filter { it.id != target && !it.dependent }.mapNotNull { m ->
+                workouts.activePlan(m.id).orFail { return it }?.let { CopySource(it, m) }
+            },
+        )
+    }
+
+    /** Saves after checking the rules and who may change it (RN-SAU-TREINO-002/-004). */
+    suspend fun save(workout: Workout): MfpResult<Workout> {
+        val viewer = members.viewer().orFail { return it }
+        if (!HealthAccess.canManage(viewer, workout.memberId)) return MfpResult.Failure(MfpError.Forbidden(ExerciseUseCases.FORBIDDEN))
+        if (Workouts.validate(workout).isNotEmpty()) return MfpResult.Failure(MfpError.Validation(code = INVALID))
+        return workouts.save(workout)
+    }
+
+    suspend fun delete(workoutId: String): MfpResult<Unit> {
+        val viewer = members.viewer().orFail { return it }
+        val workout = workouts.get(workoutId).orFail { return it }
+        if (!HealthAccess.canManage(viewer, workout.memberId)) return MfpResult.Failure(MfpError.Forbidden(ExerciseUseCases.FORBIDDEN))
+        return workouts.delete(workoutId)
+    }
+
+    suspend fun edit(workoutId: String, change: (List<WorkoutExercise>) -> List<WorkoutExercise>?): MfpResult<Workout> {
+        val workout = workouts.get(workoutId).orFail { return it }
+        val exercises = change(workout.exercises) ?: return MfpResult.Failure(MfpError.Validation(code = INVALID))
+        return save(workout.copy(exercises = exercises))
+    }
+
+    suspend fun move(workoutId: String, exerciseId: String, up: Boolean) = edit(workoutId) { Workouts.move(it, exerciseId, up) }
+
+    suspend fun superset(workoutId: String, exerciseId: String, withAbove: Boolean) = edit(workoutId) { Workouts.makeSuperset(it, exerciseId, withAbove) }
+
+    suspend fun undoSuperset(workoutId: String, group: Int) = edit(workoutId) { Workouts.undoSuperset(it, group) }
+
+    suspend fun remove(workoutId: String, exerciseId: String) = edit(workoutId) { Workouts.remove(it, exerciseId) }
+
+    /** Undo of a removal: the exercise goes back to where it was. */
+    suspend fun restore(workoutId: String, exercise: WorkoutExercise, index: Int) = edit(workoutId) { list ->
+        list.toMutableList().apply { add(index.coerceIn(0, size), exercise) }
+    }
+
+    suspend fun updateSets(workoutId: String, exerciseId: String, sets: List<SetTarget>, restSeconds: Int) = edit(workoutId) { list ->
+        list.map { if (it.id == exerciseId) it.copy(sets = sets, restSeconds = restSeconds) else it }
+    }
+
+    /** Swap suggestions for an exercise of the workout (RN-SAU-TREINO-014), at most [limit]. */
+    suspend fun swapSuggestions(workoutId: String, exerciseId: String, limit: Int = 3): MfpResult<List<Exercise>> {
+        val workout = workouts.get(workoutId).orFail { return it }
+        val current = workout.exercises.firstOrNull { it.id == exerciseId } ?: return MfpResult.Failure(MfpError.NotFound())
+        val catalog = exercises.catalog().orFail { return it }
+        val source = catalog.exercises.firstOrNull { it.id == current.exerciseId } ?: exercises.get(current.exerciseId).orFail { return it }
+        val exclude = workout.exercises.map { it.exerciseId }.toSet()
+        return MfpResult.Success(ExerciseSearch.swapSuggestions(catalog.exercises, source, exclude).take(limit))
+    }
+
+    suspend fun swap(workoutId: String, exerciseId: String, replacementId: String): MfpResult<Workout> {
+        val replacement = exercises.get(replacementId).orFail { return it }
+        return edit(workoutId) { list -> list.map { if (it.id == exerciseId) Workouts.swap(it, replacement) else it } }
+    }
+
+    /** Adds the chosen library exercises at the end of the workout, with the defaults (RF-SAU-TREINO-003/-015). */
+    suspend fun addExercises(workoutId: String, exerciseIds: List<String>): MfpResult<Workout> {
+        val chosen = exerciseIds.map { exercises.get(it).orFail { failure -> return failure } }
+        return edit(workoutId) { list -> list + chosen.map { Workouts.newExercise(ids.newId(), it) } }
+    }
+
+    suspend fun copy(scope: CopyScope, sourceId: String, targetMemberId: String): MfpResult<CopyResult> {
+        val viewer = members.viewer().orFail { return it }
+        if (!HealthAccess.canManage(viewer, targetMemberId)) return MfpResult.Failure(MfpError.Forbidden(ExerciseUseCases.FORBIDDEN))
+        return workouts.copy(scope, sourceId, targetMemberId)
+    }
+
+    suspend fun addRest(memberId: String): MfpResult<WorkoutPlan> {
+        val plan = workouts.activePlan(memberId).orFail { return it } ?: return MfpResult.Failure(MfpError.NotFound())
+        if (plan.cycle.size >= Plans.CYCLE_MAX) return MfpResult.Failure(MfpError.Validation(code = INVALID))
+        return workouts.savePlan(plan.copy(cycle = plan.cycle + null))
+    }
+
+    suspend fun movePlanDay(memberId: String, from: Int, to: Int): MfpResult<WorkoutPlan> {
+        val plan = workouts.activePlan(memberId).orFail { return it } ?: return MfpResult.Failure(MfpError.NotFound())
+        return workouts.savePlan(Plans.moveDay(plan, from, to))
+    }
+
+    /** Before starting: an open session must be continued or discarded first (RN-SAU-EXECUCAO-001). */
+    suspend fun openSession(memberId: String): ActiveSessionInfo? = sessions.active(memberId)
+
+    suspend fun discardSession(sessionId: String): MfpResult<Unit> = sessions.discard(sessionId)
+
+    /**
+     * New workout from the chosen library exercises (RF-SAU-TREINO-003); with [asPlan], it also becomes a structure
+     * plan of one position when the member has none (RF-SAU-TREINO-010, "Criar plano").
+     */
+    suspend fun create(memberId: String, name: String, exerciseIds: List<String>, asPlan: Boolean = false, planName: String = name, weekly: Boolean = false): MfpResult<Workout> {
+        val chosen = exerciseIds.map { exercises.get(it).orFail { failure -> return failure } }
+        val workout = Workout(ids.newId(), memberId, name, chosen.map { Workouts.newExercise(ids.newId(), it) })
+        val saved = save(workout).orFail { return it }
+        if (asPlan && workouts.activePlan(memberId).orFail { return it } == null) {
+            // "Criar plano": by structure, the first day; by weekday, today's weekday (the member moves it in the plan).
+            val plan = if (weekly) WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Weekly, weekly = mapOf(today().dayOfWeek to saved.id))
+            else WorkoutPlan(ids.newId(), memberId, planName, PlanModel.Cycle, cycle = listOf(saved.id))
+            workouts.savePlan(plan).orFail { return it }
+        }
+        return MfpResult.Success(saved)
+    }
+
+    companion object {
+        const val INVALID = "WORKOUT_INVALID"
+    }
+}

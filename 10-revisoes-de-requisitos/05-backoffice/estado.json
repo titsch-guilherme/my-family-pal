@@ -1,0 +1,2204 @@
+{
+  "modulo": "05-backoffice",
+  "atualizado": "2026-12-13T14:20:01",
+  "itens": {
+    "MOD:05-backoffice": {
+      "tipo": "MOD",
+      "id": "MOD-BKO",
+      "titulo": "05-backoffice",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8de4a1ea7635c4e9"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8de4a1ea7635c4e9"
+    },
+    "PQ:BKO-P-14": {
+      "tipo": "PQ",
+      "id": "BKO-P-14",
+      "titulo": "O operador vê dados de saúde (metas, restrições, diário, treinos, objetivos, progresso) e dados de dependentes?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ece38e4fd4398a07"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ece38e4fd4398a07"
+    },
+    "PQ:BKO-P-15": {
+      "tipo": "PQ",
+      "id": "BKO-P-15",
+      "titulo": "Quando a equipe altera dados da família (cardápio, receitas, metas), a família fica sabendo?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fe844b768ec4cf98"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "fe844b768ec4cf98"
+    },
+    "PQ:BKO-P-16": {
+      "tipo": "PQ",
+      "id": "BKO-P-16",
+      "titulo": "\"SSO\" é login próprio no pool do backoffice ou federação com o Google Workspace?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a92859390965d6d4"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a92859390965d6d4"
+    },
+    "PQ:BKO-P-17": {
+      "tipo": "PQ",
+      "id": "BKO-P-17",
+      "titulo": "A API aceita contas de serviço (máquina a máquina, sem pessoa)?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6797685c16649e72"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6797685c16649e72"
+    },
+    "PQ:BKO-P-18": {
+      "tipo": "PQ",
+      "id": "BKO-P-18",
+      "titulo": "Quais papéis existem na v1?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1c040fe794eae247"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1c040fe794eae247"
+    },
+    "PQ:BKO-P-19": {
+      "tipo": "PQ",
+      "id": "BKO-P-19",
+      "titulo": "Monitoramento do assistente e dashboard de custos saem da v1?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9b7d08edc47992b2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9b7d08edc47992b2"
+    },
+    "PQ:BKO-P-20": {
+      "tipo": "PQ",
+      "id": "BKO-P-20",
+      "titulo": "Quais clientes MCP podem se conectar?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "467bd899b4c864a4"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "467bd899b4c864a4"
+    },
+    "PQ:BKO-P-21": {
+      "tipo": "PQ",
+      "id": "BKO-P-21",
+      "titulo": "Como funciona um lote: tamanho e aprovação?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "77aca255c6543933"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "77aca255c6543933"
+    },
+    "PQ:BKO-P-22": {
+      "tipo": "PQ",
+      "id": "BKO-P-22",
+      "titulo": "O que é \"um clique\" nas ações de família?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4cf0f94fabcc0535"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4cf0f94fabcc0535"
+    },
+    "PQ:BKO-P-23": {
+      "tipo": "PQ",
+      "id": "BKO-P-23",
+      "titulo": "O que o usuário bloqueado vê no app da família?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "61e65f7ecd85f5b6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "61e65f7ecd85f5b6"
+    },
+    "PQ:BKO-P-24": {
+      "tipo": "PQ",
+      "id": "BKO-P-24",
+      "titulo": "O painel de monitoramento do assistente com os 16 sinais (`SIN-IA-01` a `-16`) entra na v1?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c5da5765bd203337"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c5da5765bd203337"
+    },
+    "PQ:BKO-P-25": {
+      "tipo": "PQ",
+      "id": "BKO-P-25",
+      "titulo": "Como o teto do assistente é configurado: unidade, faixa, quem altera e exceção por família?",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "89178789d6557369"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "89178789d6557369"
+    },
+    "RF:RF-BKO-ACESSO-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-001",
+      "titulo": "Entrar com passkey",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "34adba7fdc6cdb3e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "34adba7fdc6cdb3e"
+    },
+    "RF:RF-BKO-ACESSO-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-002",
+      "titulo": "Primeiro acesso: cadastrar passkey e método de reserva",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "acc525e1fa853d2c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "acc525e1fa853d2c"
+    },
+    "RF:RF-BKO-ACESSO-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-003",
+      "titulo": "Um login para o frontend, a API e o MCP",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "605d34abeed69383"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "605d34abeed69383"
+    },
+    "RF:RF-BKO-ACESSO-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-004",
+      "titulo": "Reautenticar antes de ação irreversível",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "881e1c8b3f56d07c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "881e1c8b3f56d07c"
+    },
+    "RF:RF-BKO-ACESSO-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-005",
+      "titulo": "Sessão com prazo e saída",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0f80f56c3103acf4"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0f80f56c3103acf4"
+    },
+    "RF:RF-BKO-ACESSO-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-006",
+      "titulo": "Gerir operadores",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2f088e8c49ea49e9"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2f088e8c49ea49e9"
+    },
+    "RF:RF-BKO-ACESSO-007": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-007",
+      "titulo": "Papel limita o que aparece e o que executa",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2057be0c627a7431"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2057be0c627a7431"
+    },
+    "RF:RF-BKO-ACESSO-008": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACESSO-008",
+      "titulo": "Recuperar o acesso quando perde a passkey",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8906e5e0a2f3d646"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8906e5e0a2f3d646"
+    },
+    "CAP:acesso-de-operadores": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-ACESSO",
+      "titulo": "acesso-de-operadores",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "031281dfdd91fdc7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "031281dfdd91fdc7"
+    },
+    "RF:RF-BKO-ACAO-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-001",
+      "titulo": "Bloquear e desbloquear usuário",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2a2fb34b3f4f2e78"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2a2fb34b3f4f2e78"
+    },
+    "RF:RF-BKO-ACAO-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-002",
+      "titulo": "Bloquear e desbloquear família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ba95e40c8354c8fa"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ba95e40c8354c8fa"
+    },
+    "RF:RF-BKO-ACAO-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-003",
+      "titulo": "Encerrar as sessões do usuário",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5eb152c7916f08c4"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5eb152c7916f08c4"
+    },
+    "RF:RF-BKO-ACAO-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-004",
+      "titulo": "Cancelar convite pendente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "63631d166e574876"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "63631d166e574876"
+    },
+    "RF:RF-BKO-ACAO-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-005",
+      "titulo": "Promover adulto a administrador da família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "067a5bb1b34beb75"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "067a5bb1b34beb75"
+    },
+    "RF:RF-BKO-ACAO-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-006",
+      "titulo": "Remover membro da família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "da3346d365d64f66"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "da3346d365d64f66"
+    },
+    "RF:RF-BKO-ACAO-007": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-007",
+      "titulo": "Exportar os dados de um usuário a pedido do titular",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6c63f1b0270671cb"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6c63f1b0270671cb"
+    },
+    "RF:RF-BKO-ACAO-008": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-008",
+      "titulo": "Excluir a conta a pedido do titular",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "817c1f66fe768232"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "817c1f66fe768232"
+    },
+    "RF:RF-BKO-ACAO-009": {
+      "tipo": "RF",
+      "id": "RF-BKO-ACAO-009",
+      "titulo": "Confirmação de um clique, resultado e desfazer",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0c9652a2e5e6226c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0c9652a2e5e6226c"
+    },
+    "CAP:acoes-de-familia": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-ACAO",
+      "titulo": "acoes-de-familia",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "106dc1a7602d464f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "106dc1a7602d464f"
+    },
+    "RF:RF-BKO-API-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-001",
+      "titulo": "Acessar a API com o login do operador",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ffba2f544276736f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ffba2f544276736f"
+    },
+    "RF:RF-BKO-API-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-002",
+      "titulo": "Consultar usuários, famílias e dados dos membros pela API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "77a7fe25215a07cd"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "77a7fe25215a07cd"
+    },
+    "RF:RF-BKO-API-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-003",
+      "titulo": "Gerir o cardápio de uma família pela API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "90158052c1ecb6ae"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "90158052c1ecb6ae"
+    },
+    "RF:RF-BKO-API-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-004",
+      "titulo": "Gerir as receitas de uma família pela API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3ee1164c7950d1dd"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "3ee1164c7950d1dd"
+    },
+    "RF:RF-BKO-API-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-005",
+      "titulo": "Gerir alimentos, metas e restrições pela API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5bcbb9bc552dbb7b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5bcbb9bc552dbb7b"
+    },
+    "RF:RF-BKO-API-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-006",
+      "titulo": "Executar as ações de família pela API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cad58237fcdeeaec"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "cad58237fcdeeaec"
+    },
+    "RF:RF-BKO-API-007": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-007",
+      "titulo": "Contrato publicado e versionado",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "88f754fb765820e7"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "88f754fb765820e7"
+    },
+    "RF:RF-BKO-API-008": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-008",
+      "titulo": "Erros, limites e repetição segura",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "525ddf24473e36d6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "525ddf24473e36d6"
+    },
+    "RF:RF-BKO-API-009": {
+      "tipo": "RF",
+      "id": "RF-BKO-API-009",
+      "titulo": "Gerir treinos e objetivos de um membro pela API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f20f7b3f67c3ac2a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f20f7b3f67c3ac2a"
+    },
+    "CAP:api-de-gestao": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-API",
+      "titulo": "api-de-gestao",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fb561b38e1fe460f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "fb561b38e1fe460f"
+    },
+    "RF:RF-BKO-CATBASE-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-001",
+      "titulo": "Consultar o catálogo base",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "ff00f281c394f69f"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "ff00f281c394f69f"
+    },
+    "RF:RF-BKO-CATBASE-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-002",
+      "titulo": "Enviar um lote e ver a prévia",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "198cb25a1349020b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "198cb25a1349020b"
+    },
+    "RF:RF-BKO-CATBASE-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-003",
+      "titulo": "Aplicar o lote e acompanhar o processamento",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "dc55e612a3e8ddbd"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "dc55e612a3e8ddbd"
+    },
+    "RF:RF-BKO-CATBASE-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-004",
+      "titulo": "Desativar, reativar e verificar itens em lote",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2178dd3626d40080"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2178dd3626d40080"
+    },
+    "RF:RF-BKO-CATBASE-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-005",
+      "titulo": "Corrigir um item pela tela",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d4020f4568e2fd9a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d4020f4568e2fd9a"
+    },
+    "RF:RF-BKO-CATBASE-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-006",
+      "titulo": "Revisar sugestões de produtos das famílias",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5b0464ccad8b19a3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5b0464ccad8b19a3"
+    },
+    "RF:RF-BKO-CATBASE-007": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-007",
+      "titulo": "Desfazer um lote aplicado",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4cd35e6a1e66a070"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4cd35e6a1e66a070"
+    },
+    "RF:RF-BKO-CATBASE-008": {
+      "tipo": "RF",
+      "id": "RF-BKO-CATBASE-008",
+      "titulo": "Histórico do item e dos lotes",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4529492b9e4c3a99"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4529492b9e4c3a99"
+    },
+    "CAP:gestao-de-catalogo-base": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-CATBASE",
+      "titulo": "gestao-de-catalogo-base",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0c40aae842924b95"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0c40aae842924b95"
+    },
+    "RF:RF-BKO-MCP-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-001",
+      "titulo": "Conectar um cliente MCP com o login do operador",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "6e7725d44b3943e2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "6e7725d44b3943e2"
+    },
+    "RF:RF-BKO-MCP-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-002",
+      "titulo": "Toda operação do backoffice é uma ferramenta",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1cb15e6deee95d3c"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1cb15e6deee95d3c"
+    },
+    "RF:RF-BKO-MCP-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-003",
+      "titulo": "Ferramentas conforme o papel",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "d86487d04c69bc63"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "d86487d04c69bc63"
+    },
+    "RF:RF-BKO-MCP-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-004",
+      "titulo": "Confirmação em duas etapas para o que muda dados",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "26987255323dfbd9"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "26987255323dfbd9"
+    },
+    "RF:RF-BKO-MCP-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-005",
+      "titulo": "Motivo e dado sensível pelo MCP",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "da93cc3f602ffceb"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "da93cc3f602ffceb"
+    },
+    "RF:RF-BKO-MCP-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-006",
+      "titulo": "Lotes e resultados longos pelo MCP",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "40b36b832aec95c5"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "40b36b832aec95c5"
+    },
+    "RF:RF-BKO-MCP-007": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-007",
+      "titulo": "Ver e desconectar clientes MCP",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "0525737c5ad81810"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "0525737c5ad81810"
+    },
+    "RF:RF-BKO-MCP-008": {
+      "tipo": "RF",
+      "id": "RF-BKO-MCP-008",
+      "titulo": "Erros e limites claros para o cliente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "f03a4b16c7444363"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "f03a4b16c7444363"
+    },
+    "CAP:servidor-mcp": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-MCP",
+      "titulo": "servidor-mcp",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1821bdbaa30a7724"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1821bdbaa30a7724"
+    },
+    "RF:RF-BKO-AUDIT-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-AUDIT-001",
+      "titulo": "Registrar leituras e ações de todos os canais",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a5bad85a6ce93253"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a5bad85a6ce93253"
+    },
+    "RF:RF-BKO-AUDIT-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-AUDIT-002",
+      "titulo": "Consultar a trilha",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "93faa268c589074a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "93faa268c589074a"
+    },
+    "RF:RF-BKO-AUDIT-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-AUDIT-003",
+      "titulo": "Trilha imutável e com retenção definida",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a8acbb77875755d3"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a8acbb77875755d3"
+    },
+    "CAP:trilha-de-auditoria": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-AUDIT",
+      "titulo": "trilha-de-auditoria",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "25a9de562c8002b2"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "25a9de562c8002b2"
+    },
+    "RF:RF-BKO-USOIA-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-001",
+      "titulo": "Ver os parâmetros de uso do assistente em vigor",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "366a7586e9c8e71a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "366a7586e9c8e71a"
+    },
+    "RF:RF-BKO-USOIA-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-002",
+      "titulo": "Alterar o teto mensal padrão por família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5f30f3d1fe68e834"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "5f30f3d1fe68e834"
+    },
+    "RF:RF-BKO-USOIA-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-003",
+      "titulo": "Definir uma exceção de teto para uma família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a63a0149c49b8d9e"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a63a0149c49b8d9e"
+    },
+    "RF:RF-BKO-USOIA-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-004",
+      "titulo": "Alterar os limites por pedido do agente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9fa836728d414244"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9fa836728d414244"
+    },
+    "RF:RF-BKO-USOIA-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-005",
+      "titulo": "Ver o consumo do assistente por família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8db09d86d45a78ad"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8db09d86d45a78ad"
+    },
+    "RF:RF-BKO-USOIA-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-USOIA-006",
+      "titulo": "Histórico das mudanças de parâmetro e volta ao valor anterior",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "e8f31d8c358ac128"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "e8f31d8c358ac128"
+    },
+    "CAP:uso-do-assistente": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-USOIA",
+      "titulo": "uso-do-assistente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c0e98d6a911c8b44"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c0e98d6a911c8b44"
+    },
+    "RF:RF-BKO-VISAO-001": {
+      "tipo": "RF",
+      "id": "RF-BKO-VISAO-001",
+      "titulo": "Buscar usuário ou família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "eff2d1463c07b630"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "eff2d1463c07b630"
+    },
+    "RF:RF-BKO-VISAO-002": {
+      "tipo": "RF",
+      "id": "RF-BKO-VISAO-002",
+      "titulo": "Ficha do usuário",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "27bc1b882d876206"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "27bc1b882d876206"
+    },
+    "RF:RF-BKO-VISAO-003": {
+      "tipo": "RF",
+      "id": "RF-BKO-VISAO-003",
+      "titulo": "Ficha da família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1c7d9d93696563ab"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1c7d9d93696563ab"
+    },
+    "RF:RF-BKO-VISAO-004": {
+      "tipo": "RF",
+      "id": "RF-BKO-VISAO-004",
+      "titulo": "Dados do membro em cada módulo",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7873dfae13d2da2d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7873dfae13d2da2d"
+    },
+    "RF:RF-BKO-VISAO-005": {
+      "tipo": "RF",
+      "id": "RF-BKO-VISAO-005",
+      "titulo": "Revelar dado sensível com motivo",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fa802bf4f5f908d8"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "fa802bf4f5f908d8"
+    },
+    "RF:RF-BKO-VISAO-006": {
+      "tipo": "RF",
+      "id": "RF-BKO-VISAO-006",
+      "titulo": "Linha do tempo da conta e da família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "8640619ef02f39ac"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "8640619ef02f39ac"
+    },
+    "CAP:visao-do-usuario-e-da-familia": {
+      "tipo": "CAP",
+      "id": "CAP-BKO-VISAO",
+      "titulo": "visao-do-usuario-e-da-familia",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "9503fffbf06587cd"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "9503fffbf06587cd"
+    },
+    "ART:dados-de-exemplo": {
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "69e6919910aa7757"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "69e6919910aa7757"
+    },
+    "ADR:ADR-0060": {
+      "tipo": "ADR",
+      "id": "ADR-0060",
+      "titulo": "Identidade dos operadores: pool do backoffice com SSO entre canais, passkey preferida e MFA obrigatório",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "75267f42a8315430"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "75267f42a8315430"
+    },
+    "ADR:ADR-0061": {
+      "tipo": "ADR",
+      "id": "ADR-0061",
+      "titulo": "API de gestão: contrato administrativo único, espelho dos comandos do app e lotes assíncronos",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c58fb6ba096b35bd"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "c58fb6ba096b35bd"
+    },
+    "ADR:ADR-0062": {
+      "tipo": "ADR",
+      "id": "ADR-0062",
+      "titulo": "Servidor MCP do backoffice: componente próprio, recurso OAuth do pool do backoffice e ferramentas geradas do contrato administrativo",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r01",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "24cb19972534be5b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r01",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "24cb19972534be5b"
+    },
+    "TELA:backoffice/Busca": {
+      "tipo": "TELA",
+      "id": "backoffice/Busca",
+      "titulo": "2. Busca de usuários e famílias",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2a8912e30a57ce52"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2a8912e30a57ce52",
+      "rfs_hash": {
+        "RF-BKO-ACESSO-007": "2057be0c627a7431",
+        "RF-BKO-VISAO-001": "eff2d1463c07b630"
+      }
+    },
+    "TELA:backoffice/Catalogo": {
+      "tipo": "TELA",
+      "id": "backoffice/Catalogo",
+      "titulo": "5. Catálogo base de alimentos",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "28daadc36e4b91de"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "28daadc36e4b91de",
+      "rfs_hash": {
+        "RF-BKO-CATBASE-001": "ff00f281c394f69f",
+        "RF-BKO-CATBASE-005": "d4020f4568e2fd9a",
+        "RF-BKO-CATBASE-006": "5b0464ccad8b19a3",
+        "RF-BKO-CATBASE-008": "4529492b9e4c3a99"
+      }
+    },
+    "TELA:backoffice/Entrar": {
+      "tipo": "TELA",
+      "id": "backoffice/Entrar",
+      "titulo": "1. Entrar no backoffice",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "4084071cc89e71ce"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "4084071cc89e71ce",
+      "rfs_hash": {
+        "RF-BKO-ACESSO-001": "34adba7fdc6cdb3e",
+        "RF-BKO-ACESSO-002": "acc525e1fa853d2c",
+        "RF-BKO-ACESSO-003": "605d34abeed69383",
+        "RF-BKO-ACESSO-004": "881e1c8b3f56d07c",
+        "RF-BKO-ACESSO-005": "0f80f56c3103acf4",
+        "RF-BKO-ACESSO-008": "8906e5e0a2f3d646",
+        "RF-BKO-MCP-001": "6e7725d44b3943e2"
+      }
+    },
+    "TELA:backoffice/FichaFamilia": {
+      "tipo": "TELA",
+      "id": "backoffice/FichaFamilia",
+      "titulo": "4. Ficha da família",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a91b334eaccc8a28"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a91b334eaccc8a28",
+      "rfs_hash": {
+        "RF-BKO-ACAO-002": "ba95e40c8354c8fa",
+        "RF-BKO-ACAO-004": "63631d166e574876",
+        "RF-BKO-ACAO-005": "067a5bb1b34beb75",
+        "RF-BKO-ACAO-006": "da3346d365d64f66",
+        "RF-BKO-ACAO-009": "0c9652a2e5e6226c",
+        "RF-BKO-USOIA-003": "a63a0149c49b8d9e",
+        "RF-BKO-USOIA-005": "8db09d86d45a78ad",
+        "RF-BKO-VISAO-003": "1c7d9d93696563ab",
+        "RF-BKO-VISAO-004": "7873dfae13d2da2d",
+        "RF-BKO-VISAO-005": "fa802bf4f5f908d8"
+      }
+    },
+    "TELA:backoffice/FichaUsuario": {
+      "tipo": "TELA",
+      "id": "backoffice/FichaUsuario",
+      "titulo": "3. Ficha do usuário",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "fcfdfb1f20721e31"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "fcfdfb1f20721e31",
+      "rfs_hash": {
+        "RF-BKO-ACAO-001": "2a2fb34b3f4f2e78",
+        "RF-BKO-ACAO-003": "5eb152c7916f08c4",
+        "RF-BKO-ACAO-007": "6c63f1b0270671cb",
+        "RF-BKO-ACAO-008": "817c1f66fe768232",
+        "RF-BKO-ACAO-009": "0c9652a2e5e6226c",
+        "RF-BKO-ACESSO-004": "881e1c8b3f56d07c",
+        "RF-BKO-VISAO-002": "27bc1b882d876206",
+        "RF-BKO-VISAO-006": "8640619ef02f39ac"
+      }
+    },
+    "TELA:backoffice/Lotes": {
+      "tipo": "TELA",
+      "id": "backoffice/Lotes",
+      "titulo": "6. Lotes do catálogo base",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "1642f2bb8fd4ab5a"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "1642f2bb8fd4ab5a",
+      "rfs_hash": {
+        "RF-BKO-CATBASE-002": "198cb25a1349020b",
+        "RF-BKO-CATBASE-003": "dc55e612a3e8ddbd",
+        "RF-BKO-CATBASE-004": "2178dd3626d40080",
+        "RF-BKO-CATBASE-007": "4cd35e6a1e66a070",
+        "RF-BKO-CATBASE-008": "4529492b9e4c3a99"
+      }
+    },
+    "TELA:backoffice/Operadores": {
+      "tipo": "TELA",
+      "id": "backoffice/Operadores",
+      "titulo": "9. Operadores e clientes",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "a4ef80a1cd5db0e5"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "a4ef80a1cd5db0e5",
+      "rfs_hash": {
+        "RF-BKO-ACESSO-006": "2f088e8c49ea49e9",
+        "RF-BKO-ACESSO-007": "2057be0c627a7431",
+        "RF-BKO-MCP-007": "0525737c5ad81810"
+      }
+    },
+    "TELA:backoffice/Trilha": {
+      "tipo": "TELA",
+      "id": "backoffice/Trilha",
+      "titulo": "8. Trilha de auditoria",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "2627b8d9ac1f6748"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "2627b8d9ac1f6748",
+      "rfs_hash": {
+        "RF-BKO-AUDIT-001": "a5bad85a6ce93253",
+        "RF-BKO-AUDIT-002": "93faa268c589074a",
+        "RF-BKO-AUDIT-003": "a8acbb77875755d3"
+      }
+    },
+    "TELA:backoffice/UsoDoAssistente": {
+      "tipo": "TELA",
+      "id": "backoffice/UsoDoAssistente",
+      "titulo": "7. Uso do assistente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "7efef76b012e7b49"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "7efef76b012e7b49",
+      "rfs_hash": {
+        "RF-BKO-USOIA-001": "366a7586e9c8e71a",
+        "RF-BKO-USOIA-002": "5f30f3d1fe68e834",
+        "RF-BKO-USOIA-004": "9fa836728d414244",
+        "RF-BKO-USOIA-005": "8db09d86d45a78ad",
+        "RF-BKO-USOIA-006": "e8f31d8c358ac128"
+      }
+    },
+    "FLUXO:backoffice/01-atender-suporte": {
+      "tipo": "FLUXO",
+      "id": "backoffice/01-atender-suporte",
+      "titulo": "Fluxo 01. Atender um pedido de suporte",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "03634ee6ec36aab4"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "03634ee6ec36aab4",
+      "rfs_hash": {
+        "RF-BKO-ACAO-001": "2a2fb34b3f4f2e78",
+        "RF-BKO-ACAO-002": "ba95e40c8354c8fa",
+        "RF-BKO-ACAO-003": "5eb152c7916f08c4",
+        "RF-BKO-ACAO-004": "63631d166e574876",
+        "RF-BKO-ACAO-005": "067a5bb1b34beb75",
+        "RF-BKO-ACAO-006": "da3346d365d64f66",
+        "RF-BKO-ACAO-007": "6c63f1b0270671cb",
+        "RF-BKO-ACAO-008": "817c1f66fe768232",
+        "RF-BKO-ACAO-009": "0c9652a2e5e6226c",
+        "RF-BKO-ACESSO-004": "881e1c8b3f56d07c",
+        "RF-BKO-AUDIT-001": "a5bad85a6ce93253",
+        "RF-BKO-VISAO-001": "eff2d1463c07b630",
+        "RF-BKO-VISAO-002": "27bc1b882d876206",
+        "RF-BKO-VISAO-003": "1c7d9d93696563ab",
+        "RF-BKO-VISAO-004": "7873dfae13d2da2d",
+        "RF-BKO-VISAO-005": "fa802bf4f5f908d8",
+        "RF-BKO-VISAO-006": "8640619ef02f39ac"
+      }
+    },
+    "FLUXO:backoffice/02-lote-do-catalogo": {
+      "tipo": "FLUXO",
+      "id": "backoffice/02-lote-do-catalogo",
+      "titulo": "Fluxo 02. Corrigir o catálogo em lote",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "3dedb889ee867698"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "3dedb889ee867698",
+      "rfs_hash": {
+        "RF-BKO-CATBASE-001": "ff00f281c394f69f",
+        "RF-BKO-CATBASE-002": "198cb25a1349020b",
+        "RF-BKO-CATBASE-003": "dc55e612a3e8ddbd",
+        "RF-BKO-CATBASE-004": "2178dd3626d40080",
+        "RF-BKO-CATBASE-005": "d4020f4568e2fd9a",
+        "RF-BKO-CATBASE-006": "5b0464ccad8b19a3",
+        "RF-BKO-CATBASE-007": "4cd35e6a1e66a070",
+        "RF-BKO-CATBASE-008": "4529492b9e4c3a99"
+      }
+    },
+    "FLUXO:backoffice/03-calibrar-assistente": {
+      "tipo": "FLUXO",
+      "id": "backoffice/03-calibrar-assistente",
+      "titulo": "Fluxo 03. Calibrar o uso do assistente",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "63e21bbde21b6b9d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "63e21bbde21b6b9d",
+      "rfs_hash": {
+        "RF-BKO-USOIA-001": "366a7586e9c8e71a",
+        "RF-BKO-USOIA-002": "5f30f3d1fe68e834",
+        "RF-BKO-USOIA-003": "a63a0149c49b8d9e",
+        "RF-BKO-USOIA-004": "9fa836728d414244",
+        "RF-BKO-USOIA-005": "8db09d86d45a78ad",
+        "RF-BKO-USOIA-006": "e8f31d8c358ac128"
+      }
+    },
+    "COMP:DataTable": {
+      "tipo": "COMP",
+      "id": "DataTable",
+      "titulo": "DataTable",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "37cd167958beaa19"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "37cd167958beaa19"
+    },
+    "COMP:InlineConfirm": {
+      "tipo": "COMP",
+      "id": "InlineConfirm",
+      "titulo": "InlineConfirm",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r02",
+          "data": "2026-12-13",
+          "revisor": "Guilherme",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "77a0f4211b0b008b"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r02",
+      "data": "2026-12-13",
+      "revisor": "Guilherme",
+      "feedback": "",
+      "hash": "77a0f4211b0b008b"
+    }
+  },
+  "rodadas": [
+    {
+      "rodada": "2026-12-13-r01",
+      "gerada_em": "2026-12-13T07:56:22",
+      "itens": 82,
+      "registrada_em": "2026-12-13T13:16:03",
+      "revisor": "Guilherme",
+      "aprovados": 82,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T13:16:03",
+        "confirmado_por": "Guilherme, mensagem 'aprovado' na thread do projeto (cmsg_01BhvHafZXCXoX3zaoHyXggySDEyfDrTwkKZ5gL1PnTezH), 2026-12-13 18:15 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-13-r01",
+      "gerada_em": "2026-12-13T07:56:35",
+      "itens": 81,
+      "registrada_em": "2026-12-13T13:16:03",
+      "revisor": "Guilherme",
+      "aprovados": 82,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T13:16:03",
+        "confirmado_por": "Guilherme, mensagem 'aprovado' na thread do projeto (cmsg_01BhvHafZXCXoX3zaoHyXggySDEyfDrTwkKZ5gL1PnTezH), 2026-12-13 18:15 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-13-r01",
+      "gerada_em": "2026-12-13T09:03:25",
+      "itens": 90,
+      "registrada_em": "2026-12-13T13:16:03",
+      "revisor": "Guilherme",
+      "aprovados": 82,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T13:16:03",
+        "confirmado_por": "Guilherme, mensagem 'aprovado' na thread do projeto (cmsg_01BhvHafZXCXoX3zaoHyXggySDEyfDrTwkKZ5gL1PnTezH), 2026-12-13 18:15 UTC"
+      }
+    },
+    {
+      "rodada": "2026-12-13-r02",
+      "gerada_em": "2026-12-13T13:36:46",
+      "itens": 120,
+      "registrada_em": "2026-12-13T13:50:55",
+      "revisor": "Guilherme",
+      "aprovados": 14,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "propagado": {
+        "em": "2026-12-13T13:50:55",
+        "confirmado_por": "Guilherme, mensagem 'aprovado' na thread do projeto (cmsg_01BhvHafZXCXoX3zaoHyXggy5sSFgMb53R3DwMnNkJcF9j), 2026-12-13 18:50 UTC"
+      }
+    }
+  ],
+  "auditorias": [
+    {
+      "data": "2026-12-13",
+      "gerado_em": "2026-12-13T14:20:01",
+      "total_rf": 57,
+      "prontos": 57,
+      "percentual": 100.0,
+      "bloqueios": 0,
+      "arquivo": "2026-12-13-auditoria.html",
+      "aprovados": {
+        "MOD": 1,
+        "PQ": 13,
+        "RF": 57,
+        "CAP": 8,
+        "ART": 2,
+        "TELA": 9,
+        "FLUXO": 3,
+        "COMP": 16,
+        "ADR": 11
+      }
+    }
+  ]
+}

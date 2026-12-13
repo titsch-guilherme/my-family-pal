@@ -36,12 +36,12 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | MacroSplit | [MacroSplit/app-android.md](../../00-design-system/MacroSplit/app-android.md) | a fazer | pronta |
 | MealCard | [MealCard/app-android.md](../../00-design-system/MealCard/app-android.md) | a fazer | pronta |
 | MealLog | [MealLog/app-android.md](../../00-design-system/MealLog/app-android.md) | a fazer | pronta |
-| NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | a atualizar | pronta |
 | NutritionFacts | [NutritionFacts/app-android.md](../../00-design-system/NutritionFacts/app-android.md) | a fazer | pronta |
 | ProgressBar | [ProgressBar/app-android.md](../../00-design-system/ProgressBar/app-android.md) | em implementação | pronta |
 | ScannerFrame | [ScannerFrame/app-android.md](../../00-design-system/ScannerFrame/app-android.md) | em implementação | pronta |
 | SegmentedControl | [SegmentedControl/app-android.md](../../00-design-system/SegmentedControl/app-android.md) | a fazer | pronta |
-| Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | em implementação | pronta |
+| Sheet | [Sheet/app-android.md](../../00-design-system/Sheet/app-android.md) | a atualizar | pronta |
 | Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | em implementação | pronta |
 | TabBar | [TabBar/app-android.md](../../00-design-system/TabBar/app-android.md) | em implementação | pronta |
 | TopBar | [TopBar/app-android.md](../../00-design-system/TopBar/app-android.md) | em implementação | pronta |

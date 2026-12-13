@@ -29,7 +29,7 @@ Implemente antes das telas que os usam (podem ser feitos em paralelo entre si).
 | EmptyState | [EmptyState/app-android.md](../../00-design-system/EmptyState/app-android.md) | em implementação | pronta |
 | IconButton | [IconButton/app-android.md](../../00-design-system/IconButton/app-android.md) | em implementação | pronta |
 | ListItem | [ListItem/app-android.md](../../00-design-system/ListItem/app-android.md) | em implementação | pronta |
-| NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | em implementação | pronta |
+| NavigationRail | [NavigationRail/app-android.md](../../00-design-system/NavigationRail/app-android.md) | a atualizar | pronta |
 | ProposalCard | [ProposalCard/app-android.md](../../00-design-system/ProposalCard/app-android.md) | a fazer | pronta |
 | RestTimer | [RestTimer/app-android.md](../../00-design-system/RestTimer/app-android.md) | a fazer | pronta |
 | Snackbar | [Snackbar/app-android.md](../../00-design-system/Snackbar/app-android.md) | em implementação | pronta |

@@ -21,8 +21,8 @@
     <nav class="mfp-nav-rail proto-rail-compact" aria-label="Navegação principal">
       <sc-for list="{{tabs}}" as="t">
         <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
-          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
-          <span>{{t.label}}</span>
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-nav-rail__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+          <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
         </a>
       </sc-for>
     </nav>
@@ -30,8 +30,8 @@
       <div class="mfp-nav-rail__header"><span class="proto-logo"><span class="proto-logo__symbol"><img src="../../../../marca/logotipo/simbolo.svg" alt=""></span>My Family Pal</span></div>
       <sc-for list="{{tabs}}" as="t">
         <a class="mfp-nav-rail__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
-          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
-          <span>{{t.label}}</span>
+          <span class="mfp-nav-rail__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-nav-rail__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+          <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
         </a>
       </sc-for>
     </nav>
@@ -55,7 +55,7 @@
 
       <main class="mfp-screen__body proto-shell__body"><div class="proto-form-col" style="display:flex;flex-direction:column;gap:var(--mfp-space-3)">
         <sc-if value="{{isAdmin}}">
-          <p class="mfp-text-body-sm mfp-text-secondary">Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.</p>
+          <p class="mfp-text-body-sm mfp-text-secondary">{{helpText}}</p>
         </sc-if>
         <ul class="mfp-list" aria-label="Membros da família">
           <sc-for list="{{members}}" as="m" hint-placeholder-count="5">
@@ -77,20 +77,24 @@
             </li>
           </sc-for>
         </ul>
-      </div></main>
-      <sc-if value="{{isAdmin}}">
-        <div class="mfp-action-dock mfp-action-dock--with-tabbar" role="group" aria-label="Ação principal">
-          <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{addHref}}">
-            <svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            Adicionar membro
+        <!-- Sobre o app (RF-IDF-SOBRE-001): para todos que veem a tela, depois da lista -->
+          <a class="mfp-list-item" href="{{aboutHref}}" style="margin-top:var(--mfp-space-3)">
+            <span class="mfp-list-item__leading"><span class="mfp-list-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 7.5v.5"></path></svg></span></span>
+            <span class="mfp-list-item__content"><span class="mfp-list-item__title">Sobre o app</span><span class="mfp-list-item__meta">Perguntas frequentes, termos e licenças</span></span>
+            <span class="mfp-list-item__trailing"><svg class="mfp-list-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
           </a>
-        </div>
-      </sc-if>
+      </div></main>
+      <div class="mfp-action-dock mfp-action-dock--with-tabbar" role="group" aria-label="Ação principal">
+        <a class="mfp-button mfp-button--primary mfp-button--lg" href="{{addHref}}">
+          <svg class="mfp-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          {{addLabel}}
+        </a>
+      </div>
       <nav class="mfp-tab-bar" aria-label="Navegação principal">
         <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
           <a class="mfp-tab-bar__item" href="{{t.href}}" aria-current="{{t.current}}" data-module="{{t.module}}">
-            <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>
-            <span>{{t.label}}</span>
+            <span class="mfp-tab-bar__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg><sc-if value="{{t.badge}}"><span class="mfp-tab-bar__badge" aria-hidden="true">{{t.badge}}</span></sc-if></span>
+            <span>{{t.label}}<sc-if value="{{t.badgeText}}"><span class="mfp-visually-hidden">, {{t.badgeText}}</span></sc-if></span>
           </a>
         </sc-for>
       </nav>
@@ -160,12 +164,13 @@ class Component extends DCLogic {
     const state = st.state || q.get('state') || 'admin';
     const defs = [
       ['admin', 'Visto por administrador (Guilherme)'],
-      ['membro', 'Visto por membro sem papel de administrador (Marina)'],
+      ['membro', 'Visto por membro sem papel de administrador (Marina): responsável pelos dependentes (DIV-015)'],
       ['carregando', 'Carregando a lista'],
       ['aposCompartilhar', 'Volta do compartilhamento (Snackbar)'],
       ['renomear', 'Renomear a família']
     ];
 
+    const withBadge = state !== 'membro' && state !== 'carregando';
     const base = '../../../../_arquivo/0-prototipo-inicial/';
     const tabs = [
       { id: 'home', label: 'Início', href: base + 'Main.dc.html', module: '', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
@@ -173,7 +178,10 @@ class Component extends DCLogic {
       { id: 'health', label: 'Saúde', href: base + 'Saude.dc.html', module: 'saude', icon: 'M3 12h4l2-6 4 12 2-6h6' },
       { id: 'ai', label: 'Assistente', href: base + 'Assistente.dc.html', module: 'assistente', icon: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z' },
       { id: 'family', label: 'Família', href: keep('Familia.dc.html'), module: '', icon: 'M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20M10 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.3M15.5 5.2a3.5 3.5 0 0 1 0 6.6' }
-    ].map((t) => ({ ...t, current: t.id === 'family' ? 'page' : 'false' }));
+    ].map((t) => ({ ...t, current: t.id === 'family' ? 'page' : 'false',
+      // O convite da Ana expirou: Família leva o selo "1" para o administrador depois que a lista carrega
+      // (RF-APP-NAV-006, DEC-036), como no NavegacaoPrincipal e no DadosEConexao do 00-compartilhado.
+      badge: t.id === 'family' && withBadge ? '1' : '', badgeText: t.id === 'family' && withBadge ? '1 convite falhou' : '' }));
 
     const ok = { badge: 'mfp-badge mfp-badge--success', chip: 'Ativo' };
     const wait = { badge: 'mfp-badge mfp-badge--warning', chip: 'Pendente' };
@@ -190,14 +198,17 @@ class Component extends DCLogic {
     const memberList = [
       { init: 'M', avatar: av(2), name: 'Marina (você)', meta: 'Conta Google · Membro', href: keep('../PerfilAdulto/PerfilAdulto.dc.html?state=proprioMembro'), ...ok },
       { init: 'G', avatar: av(1), name: 'Guilherme', meta: 'Conta Google · Administrador', href: keep('../PerfilAdulto/PerfilAdulto.dc.html?state=membroVeOutro'), ...ok },
-      { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade', href: '', ...kid }
+      { init: 'L', avatar: av(4), name: 'Lia', meta: 'Menor de idade · gerenciado por você', href: keep('../Dependente/Dependente.dc.html?state=semConta'), ...kid }
     ];
     const members = (isMember ? memberList : adminList).map((m) => ({ ...m, link: !!m.href, static: !m.href }));
 
     const renameValue = st.rename !== undefined ? st.rename : (st.familyName || 'Família de Guilherme');
     return {
       theme, themes, size, sizes, state,
-      addHref: keep('../Convite/Convite.dc.html'),
+      addHref: keep(isMember ? '../Convite/Convite.dc.html?state=membro' : '../Convite/Convite.dc.html'),
+      addLabel: isMember ? 'Adicionar dependente' : 'Adicionar membro',
+      helpText: isMember ? 'Você gerencia os perfis dos dependentes. Dependentes não precisam de conta Google.' : 'Você gerencia todos os perfis da família. Dependentes não precisam de conta Google.',
+      aboutHref: keep('../SobreApp/SobreApp.dc.html'),
       states: defs.map(([id, label]) => ({ id, label })),
       onState: (e) => this.setState({ state: e.target.value, rename: undefined }),
       tbc: '',

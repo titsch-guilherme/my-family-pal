@@ -7,7 +7,7 @@ rf: RF-IA-TREINO-001
 componente: app-android
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/acompanhamento-de-treino/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-android]
-base: 578caff8bb341972
+base: 7a2662a548f9801a
 atualizado: 2026-12-13
 ---
 
@@ -94,7 +94,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Assistente | `mfp-chat-result` | — | `MfpChatResult` | falta |
 | Assistente | `mfp-chat-status` | — | `MfpChatStatus` | falta |
 | Assistente | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
-| Assistente | `mfp-chip` | `suggestion` | `MfpChip` | falta |
+| Assistente | `mfp-chip` | `suggestion` | `MfpChip` | ✓ |
 | Assistente | `mfp-composer` | — | `MfpComposer` | falta |
 | Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `MfpConfirmCard` | falta |
 | Assistente | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
@@ -102,11 +102,11 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Assistente | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | Assistente | `mfp-nav-rail` | `expanded` | `MfpNavigationSuite` | ✓ |
 | Assistente | `mfp-proposal-card` | `resolved` | `MfpProposalCard` | falta |
-| Assistente | `mfp-rest-timer` | — | `MfpRestTimer` | falta |
+| Assistente | `mfp-rest-timer` | — | `MfpRestTimer` | ✓ |
 | Assistente | `mfp-snackbar` | — | `MfpSnackbar` | ✓ |
 | Assistente | `mfp-stat` | `accent` | `MfpStat` | falta |
-| Assistente | `mfp-stat-group` | — | `MfpStatGroup` | falta |
-| Assistente | `mfp-step-progress` | — | `MfpStepProgress` | falta |
+| Assistente | `mfp-stat-group` | — | `MfpStatGroup` | ✓ |
+| Assistente | `mfp-step-progress` | — | `MfpStepProgress` | ✓ |
 | Assistente | `mfp-tab-bar` | — | `MfpTabBar` | ✓ |
 | Assistente | `mfp-top-bar` | `large` | `MfpTopBar` | ✓ |
 | Assistente | `mfp-typing` | — | `MfpTyping` | falta |
@@ -150,6 +150,8 @@ Variante no código: parâmetro `variant`/`size` do composable (enum na ficha do
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-018** (2026-12-11): Exceção de aderência ao protótipo para 7 capturas do Android, que diferem por menos de 1 dp e não têm causa de layout. Roborazzi (nativo), com a métrica de fonte do Robolectric: `and-remover-membro-compact-nativo.png` (compact, claro) 76,4%, `and-remover-membro-compact-escuro-nativo.png` (compact, escuro) 79,3%; a f…
 - **DEC-034** (2026-12-12): Fechamento das lacunas de teste do 00. (1) **RF-APP-DADOS-005 adiado**: preferências do próprio membro enviadas quando a conexão volta e "vale a mais recente" dependem do endpoint de preferências do membro, que ainda não existe no contrato; o C03 (séries do treino em andamento) é do módulo de Saúde (RN-SAU-EXECUCAO-…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -215,7 +217,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `ProposalCard` | `13e998fd1685dcf7` |
 | Componente | `RestTimer` | `14d6d0372f28a999` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
@@ -237,3 +239,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | Data | Evento | Detalhe |
 |---|---|---|
 | 2026-12-13 | criada | gerada a partir do RF aprovado |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |

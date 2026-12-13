@@ -7,7 +7,7 @@
     "id": "CMD-AddDependent",
     "service": "family",
     "route": "POST /api/family/v1/commands/AddDependent",
-    "authorization": "admin",
+    "authorization": "adulto ativo (todo adulto ativo é guardian dos dependentes, RN-IDF-MEMBRO-004, DIV-015)",
     "events": [
       "EVT-DependentAdded",
       "EVT-MemberJoined"

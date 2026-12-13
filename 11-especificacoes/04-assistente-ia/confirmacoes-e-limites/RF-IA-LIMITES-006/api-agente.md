@@ -1,13 +1,13 @@
 ---
 id: ESP-RF-IA-LIMITES-006-api-agente
 status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
-prontidao: pronta   # gerado
+prontidao: bloqueada   # gerado
 responsavel: 
 rf: RF-IA-LIMITES-006
 componente: api-agente
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/confirmacoes-e-limites/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [api-agente]
-base: 6ef382ba2c2158e1
+base: c7020bdc27fcb8bb
 atualizado: 2026-12-13
 ---
 
@@ -24,11 +24,11 @@ _Gerado por `11-especificacoes/_ferramentas/especificacao.py`. As seções numer
 
 | Verificação | Situação | Detalhe |
 |---|---|---|
-| RF aprovado na revisão (sem mudança depois) | ✅ | aprovado na rodada 2026-12-13-r02 (2026-12-13) |
-| Auditoria de prontidão do RF | ✅ | sem falhas |
+| RF aprovado na revisão (sem mudança depois) | ⛔ | aprovado e alterado depois |
+| Auditoria de prontidão do RF | ⛔ | Requisito aprovado: aprovado em 2026-12-13-r02 e alterado depois: aprovação invalidada; `reabrir --propagar` volta o status (doc: `aprovado`). |
 | Perguntas em aberto ligadas ao RF | ✅ | todas decididas: IA-P-03 |
 
-**Pronta.**
+**Bloqueada:** resolva os itens ⛔ antes de começar.
 
 ## 2. Onde implementar
 
@@ -62,8 +62,9 @@ Fonte: [regras de negócio da capacidade](../../../../01-requisitos-funcionais/0
 | Critério | Sugestão | Nível | Teste esperado |
 |---|---|---|---|
 | C01 Responsável | cobre se o pedido vier pelo assistente | unidade + avaliação | `codigo/servicos/api-agente/tests/tools/rf-ia-limites-006.test.ts` |
-| C02 Quem não é responsável | cobre se o pedido vier pelo assistente | unidade + avaliação | `codigo/servicos/api-agente/tests/tools/rf-ia-limites-006.test.ts` |
-| C03 O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08) | cobre se o pedido vier pelo assistente | unidade + avaliação | `codigo/servicos/api-agente/tests/tools/rf-ia-limites-006.test.ts` |
+| C02 Outro adulto da família (revisto em 2026-12-13, DIV-015) | cobre se o pedido vier pelo assistente | unidade + avaliação | `codigo/servicos/api-agente/tests/tools/rf-ia-limites-006.test.ts` |
+| C03 Quem não é responsável | cobre se o pedido vier pelo assistente | unidade + avaliação | `codigo/servicos/api-agente/tests/tools/rf-ia-limites-006.test.ts` |
+| C04 O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08) | cobre se o pedido vier pelo assistente | unidade + avaliação | `codigo/servicos/api-agente/tests/tools/rf-ia-limites-006.test.ts` |
 
 "Sugestão" é um palpite pelo texto do cenário: confirme. O que este componente não cobrir vira `N/A — motivo` na linha dele no registro. Cada teste se chama `[RF-IA-LIMITES-006] <título do cenário>`, para `grep -r RF-IA-LIMITES-006 codigo/` achar todos.
 
@@ -80,7 +81,8 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 |---|---|---|
 | RF | `RF-IA-LIMITES-006` | `c2252cc30cbd5958` |
 | Cenário | `O próprio dependente com conta vinculada (decidido em 2026-12-07, PQ-026; revisto em 2026-12-08)` | `a0d728eda0e53fe2` |
-| Cenário | `Quem não é responsável` | `416e9e1f8ddc9196` |
+| Cenário | `Outro adulto da família (revisto em 2026-12-13, DIV-015)` | `279c3b77ec2fba0c` |
+| Cenário | `Quem não é responsável` | `b9c94c2bbc0a4d06` |
 | Cenário | `Responsável` | `1ee94fd7ded8d0c6` |
 | RN | `RN-IA-LIMITES-008` | `081fb7c5065950a5` |
 <!-- gerado:fim -->
@@ -97,3 +99,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 |---|---|---|
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-13 | base alterada | RF `RF-IA-LIMITES-006` (6a8ea7f1→c2252cc3) |
+| 2026-12-13 | base alterada | Cenário `Outro adulto da família (revisto em 2026-12-13, DIV-015)` (novo); Cenário `Quem não é responsável` (416e9e1f→b9c94c2b) |

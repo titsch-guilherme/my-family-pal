@@ -7,7 +7,7 @@ rf: RF-IA-CONVERSA-004
 componente: app-ios
 deriva_de: [01-requisitos-funcionais/04-assistente-ia/capacidades/conversacao/historias-de-usuario, 10-revisoes-de-requisitos/04-assistente-ia]
 afeta: [app-ios]
-base: ed74f17eb36da157
+base: 02361704812c7fcb
 atualizado: 2026-12-13
 ---
 
@@ -93,7 +93,7 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Assistente | `mfp-chat-result` | — | `MfpChatResult` | falta |
 | Assistente | `mfp-chat-status` | — | `MfpChatStatus` | falta |
 | Assistente | `mfp-checkbox` | — | `MfpCheckbox` | ✓ |
-| Assistente | `mfp-chip` | `suggestion` | `MfpChip` | falta |
+| Assistente | `mfp-chip` | `suggestion` | `MfpChip` | ✓ |
 | Assistente | `mfp-composer` | — | `MfpComposer` | falta |
 | Assistente | `mfp-confirm-card` | `destructive`, `resolved` | `MfpConfirmCard` | falta |
 | Assistente | `mfp-empty-state` | — | `MfpEmptyState` | ✓ |
@@ -101,11 +101,11 @@ Implemente contra o **fake** do contrato (`adapters/outbound`) para não depende
 | Assistente | `mfp-list-item` | — | `MfpListItem` | ✓ |
 | Assistente | `mfp-nav-rail` | `expanded` | `MfpNavRail` | ✓ |
 | Assistente | `mfp-proposal-card` | `resolved` | `MfpProposalCard` | falta |
-| Assistente | `mfp-rest-timer` | — | `MfpRestTimer` | falta |
+| Assistente | `mfp-rest-timer` | — | `MfpRestTimer` | ✓ |
 | Assistente | `mfp-snackbar` | — | `MfpSnackbar` | falta |
 | Assistente | `mfp-stat` | `accent` | `MfpStat` | falta |
-| Assistente | `mfp-stat-group` | — | `MfpStatGroup` | falta |
-| Assistente | `mfp-step-progress` | — | `MfpStepProgress` | falta |
+| Assistente | `mfp-stat-group` | — | `MfpStatGroup` | ✓ |
+| Assistente | `mfp-step-progress` | — | `MfpStepProgress` | ✓ |
 | Assistente | `mfp-tab-bar` | — | `MfpTabBar (DEC-001)` | ✓ |
 | Assistente | `mfp-top-bar` | `large` | `MfpTopBar (DEC-001: do design system, não a barra do sistema)` | ✓ |
 | Assistente | `mfp-typing` | — | `MfpTyping` | falta |
@@ -145,6 +145,8 @@ Variante no código: parâmetro do inicializador (enum `Variant`/`Size` na ficha
 - **DEC-001** (2026-12-11): No iOS, o app segue o protótipo e não os componentes do sistema: TopBar, TabBar e Dialog são do design system (o Dialog é apresentado como `fullScreenCover` com fundo transparente, não como `alert`)
 - **DEC-014** (2026-12-11): As margens de 36/32 pt das telas de entrada contam a partir da área segura (abaixo da barra de status); no Maestro, compara-se só a área do app, sem as barras
 - **DEC-034** (2026-12-12): Fechamento das lacunas de teste do 00. (1) **RF-APP-DADOS-005 adiado**: preferências do próprio membro enviadas quando a conexão volta e "vale a mais recente" dependem do endpoint de preferências do membro, que ainda não existe no contrato; o C03 (séries do treino em andamento) é do módulo de Saúde (RN-SAU-EXECUCAO-…
+- **DEC-120** (2026-12-13): (DEC-096 a DEC-119 são de outras threads.) Fuso horário no `servico-saude` (B3 e B4 do code review do PR 68): toda chamada a `/api/health` leva o cabeçalho `X-Time-Zone` com o fuso IANA do aparelho; sem ele vale `America/Sao_Paulo`, fuso inválido dá 400 `invalid-time-zone`. O serviço calcula hoje, o dia da semana e…
+- **DEC-121** (2026-12-13): Demais pontos do code review do PR 68 e perfil de saúde da r13: (1) o perfil de saúde (`RN-SAU-PROGRESSO-011`) mora no `servico-saude`, com a query `GetHealthProfile` e o command `UpdateHealthProfile`; `RecordBodyAssessment` troca `ageYears` por `birthDate` em `estimateInputs` e grava sexo e data no perfil (contrato…
 
 **Sempre:** textos em recurso traduzível en-US e pt-BR ([internacionalização](../../../../05-design/design-system/internacionalizacao.md)), quatro tamanhos de tela com ActionDock na ação primária ([adaptatividade](../../../../05-design/design-system/adaptatividade.md)), temas claro e escuro, tokens de [plataformas.md](../../../../05-design/design-system/plataformas.md).
 
@@ -203,7 +205,7 @@ Hash de cada artefato de que a spec deriva (mesmo hash das revisões e validaç�
 | Componente | `ConfirmCard` | `ea39d622ca63897c` |
 | Componente | `EmptyState` | `e81b481a75b072a7` |
 | Componente | `IconButton` | `9f61e15a74322502` |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` |
+| Componente | `NavigationRail` | `4feab1921408b8f9` |
 | Componente | `ProposalCard` | `13e998fd1685dcf7` |
 | Componente | `RestTimer` | `14d6d0372f28a999` |
 | Componente | `StatGroup` | `cc5cce7564c42049` |
@@ -229,3 +231,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-13 | base alterada | Componente `Checkbox` (novo); Componente `RestTimer` (novo); Componente `StatGroup` (novo); Componente `StepProgress` (novo); Componente `ViewCard` (novo); Componente `WorkoutCoach` (novo); Contrato `codigo/contratos/agent/commands/SendMessage.v1.json` (93f190a9→2a13c608); Contrato `codigo/contratos/agent/queries/GetConversation.v1.json` (6b54d36f→70963a04); RF `RF-IA-CONVERSA-004` (6058ebce→84fe5c53); Tela `assistente-ia/Assistente` (ca973703→2fe5177e) |
 | 2026-12-13 | base alterada | Tela `assistente-ia/Assistente` (2fe5177e→4fb9a3bb) |
 | 2026-12-13 | base alterada | Componente `WorkoutCoach` (6fdf5e5c→9185ee18); Tela `assistente-ia/Assistente` (4fb9a3bb→0bc9a1af) |
+| 2026-12-13 | base alterada | Componente `NavigationRail` (1ef68b25→4feab192) |

@@ -5,7 +5,7 @@ deriva_de: [01-requisitos-funcionais/01-identidade-e-familia/capacidades/convite
 afeta: [web-app, app-android, app-ios]
 rf: RF-IDF-CONVITE-001
 status_teste: automatizado   # não iniciado | em andamento | automatizado | verificado em dev | verificado em prod | regrediu
-atualizado: 2026-12-11
+atualizado: 2026-12-13
 ---
 
 # Validação — RF-IDF-CONVITE-001 Adicionar membro: nome e "É dependente" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)
@@ -19,19 +19,19 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 
 | Tipo | Artefato | Hash | Validado por |
 |---|---|---|---|
-| RF | `RF-IDF-CONVITE-001` | `604ce60bb67bef7b` | E2 |
+| RF | `RF-IDF-CONVITE-001` | `061f4efe936c506e` | E3 |
 | Cenário | `Formulário de adicionar membro` | `815f03945723ccf3` | E2 |
 | Cenário | `Botão principal para adulto` | `cc8161597ef383cc` | E2 |
 | Cenário | `Botão principal para dependente` | `1e01be7b0fca3f6a` | E2 |
 | Cenário | `Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051)` | `802894842d78bfa8` | E2 |
 | Cenário | `Nome obrigatório` | `4fc2a9ab46bb7365` | E2 |
-| Cenário | `Membro sem permissão` | `3cb4bdc1e0737a7f` | E2 |
-| RN | `RN-IDF-CONVITE-001` | `33d4f34c2e1b4831` | E2 |
+| Cenário | `Membro adiciona só dependente (revisto em 2026-12-13, DIV-015)` | `ac15159b7467d49b` | E3 |
+| RN | `RN-IDF-CONVITE-001` | `da77a896575af413` | E3 |
 | RN | `RN-IDF-CONVITE-002` | `34749cc2e5d9d04e` | E2 |
 | RN | `RN-IDF-CONVITE-003` | `4d55e34b38dfcebe` | E2 |
-| Contrato | `codigo/contratos/family/commands/AddDependent.v1.json` | `ec0b850ec2956441` | E2 |
+| Contrato | `codigo/contratos/family/commands/AddDependent.v1.json` | `4798891ebf8fb207` | E3 |
 | Contrato | `codigo/contratos/family/commands/CreateInvite.v1.json` | `d0743132c43a4cd1` | E2 |
-| Tela | `identidade-e-familia/Convite` | `234aa23a7130c69b` | E2 |
+| Tela | `identidade-e-familia/Convite` | `fdbc3a887738c487` | E3 |
 | Componente | `ActionDock` | `8b6041c420c15255` | E2 |
 | Componente | `Avatar` | `6401c9f0d21fa338` | E2 |
 | Componente | `Badge` | `ee6d5a9ea892e214` | E2 |
@@ -41,11 +41,11 @@ Gerada pelo `validacao.py` (não edite à mão): o hash de cada artefato que est
 | Componente | `Field` | `d52ff7b13a7cc200` | E2 |
 | Componente | `IconButton` | `9f61e15a74322502` | E2 |
 | Componente | `ListItem` | `e28783b7588ad6d2` | E2 |
-| Componente | `NavigationRail` | `1ef68b25fb714a8e` | E2 |
+| Componente | `NavigationRail` | `4feab1921408b8f9` | E3 |
 | Componente | `ProgressBar` | `0eee6fe36a1ffd6d` | E2 |
 | Componente | `TabBar` | `09a5d97222cbf08e` | E2 |
 | Componente | `TopBar` | `b587f4f3dccd38b7` | E2 |
-| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `8503937857032cd9` | E2 |
+| Fluxo | `identidade-e-familia/02-adicionar-membro-e-convidar` | `4c52b2b7b395e6e6` | E3 |
 
 ## 1. Critérios de aceite → testes
 
@@ -53,24 +53,24 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 
 | Critério | Componente | Nível | Teste | Onde roda | Execução | Resultado |
 |---|---|---|---|---|---|---|
-| C01 Formulário de adicionar membro | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E2 | passou |
-| C01 Formulário de adicionar membro | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E2 | passou |
-| C01 Formulário de adicionar membro | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E2 | passou |
-| C02 Botão principal para adulto | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E2 | passou |
-| C02 Botão principal para adulto | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C02 Botão principal para adulto | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E1 | passou |
-| C03 Botão principal para dependente | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E2 | passou |
-| C03 Botão principal para dependente | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E2 | passou |
-| C03 Botão principal para dependente | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E2 | passou |
-| C04 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E2 | passou |
-| C04 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E2 | passou |
-| C04 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E2 | passou |
-| C05 Nome obrigatório | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E1 | passou |
-| C05 Nome obrigatório | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E1 | passou |
-| C05 Nome obrigatório | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E1 | passou |
-| C06 Membro sem permissão | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E2 | passou |
-| C06 Membro sem permissão | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E2 | passou |
-| C06 Membro sem permissão | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E2 | passou |
+| C01 Formulário de adicionar membro | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E3 | passou |
+| C01 Formulário de adicionar membro | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C01 Formulário de adicionar membro | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C02 Botão principal para adulto | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E3 | passou |
+| C02 Botão principal para adulto | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C02 Botão principal para adulto | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C03 Botão principal para dependente | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E3 | passou |
+| C03 Botão principal para dependente | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C03 Botão principal para dependente | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C04 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E3 | passou |
+| C04 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C04 Aviso ao marcar "É dependente" (proposto, decidido em 2026-12-07, PQ-051) | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C05 Nome obrigatório | web | unidade + UI (jsdom) | `codigo/apps/web-app/modules/family/tests/rf-idf-convite.test.tsx` | Local (Vitest) | E3 | passou |
+| C05 Nome obrigatório | and | unidade (ViewModel + gateway em memória) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/InvitesTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C05 Nome obrigatório | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyTests.swift` | Local (swift test, macOS) | E3 | passou |
+| C07 Membro adiciona só dependente (revisto em 2026-12-13, DIV-015) | web | componente (React Testing Library + gateway fake) | `codigo/apps/web-app/modules/family/tests/rf-idf-membro.test.tsx` | Local (Vitest) | E3 | passou |
+| C07 Membro adiciona só dependente (revisto em 2026-12-13, DIV-015) | and | unidade (ViewModel, Robolectric Compose ou JVM) | `codigo/apps/app-android/feature/family/src/test/kotlin/com/myfamilypal/feature/family/FamilyScreenContentTest.kt` | Local (JVM, Gradle) | E3 | passou |
+| C07 Membro adiciona só dependente (revisto em 2026-12-13, DIV-015) | ios | unidade (modelo + gateway em memória) | `codigo/apps/app-ios/Packages/Features/Family/Tests/MFPFeatureFamilyTests/FamilyScenarioTests.swift` | Local (swift test, macOS) | E3 | passou |
 
 ## 2. Execuções
 
@@ -80,6 +80,7 @@ Um critério por cenário Gherkin da história, com o título exato. `Teste` = c
 |---|---|---|---|---|---|
 | E1 | 2026-12-09 | `a75d4f4` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | branch `claude/project-thread-c521po`; ainda sem CI nem PR |
 | E2 | 2026-12-12 | `623c7d32` | Local macOS: Vitest (serviço, web-app, landing-page), Gradle JVM e Roborazzi (Android), swift test e snapshots (iOS), Maestro no emulador Android e no simulador iOS | passou | PR titsch-guilherme/my-family-pal#26 (branch `claude/project-thread-mt46xf`); anexos em `06-qualidade/auditorias-de-desenvolvimento/01-identidade-e-familia/_local/`. Suítes: serviço 92+41, web-app 16+67+48+28, landing 160, Android 264 JVM + 22 Maestro, iOS 22+72+20 + 15 snapshots + 22 Maestro; todas passaram. |
+| E3 | 2026-12-13 | `94167b3e` | Local macOS: Vitest (serviço, web-app), Gradle JVM (Android), swift test (iOS) | passou | PR titsch-guilherme/my-family-pal#73 (branch `claude/project-thread-llpxgm`, DIV-015, DEC-059); serviço 94 command-side + 42 query-side, web-app todos os módulos (family 87, goals 59), Android `testDebugUnitTest` de todos os módulos, iOS Family 87 e Goals 66; nenhum falhou. Maestro e snapshots não reexecutados nesta rodada (sem emulador ligado) |
 
 ## 3. RNF verificados junto
 
@@ -93,6 +94,7 @@ Uma linha por rodada, escrita pelo `validacao.py revalidar` (`V1` = validação 
 | Rodada | Data | Artefatos alterados | Critérios reexecutados | Sem impacto (motivo) | Execução |
 |---|---|---|---|---|---|
 | V1 | 2026-12-11 | validação inicial | C01, C02, C03, C04, C05, C06 | — | E2 |
+| V2 | 2026-12-13 | RF `RF-IDF-CONVITE-001` 604ce60b→061f4efe; Cenário `Membro adiciona só dependente (revisto em 2026-12-13, DIV-015)` novo; Cenário `Membro sem permissão` retirado; RN `RN-IDF-CONVITE-001` 33d4f34c→da77a896; Contrato `codigo/contratos/family/commands/AddDependent.v1.json` ec0b850e→4798891e; Tela `identidade-e-familia/Convite` 234aa23a→fdbc3a88; Componente `NavigationRail` 1ef68b25→4feab192; Fluxo `identidade-e-familia/02-adicionar-membro-e-convidar` 85039378→4c52b2b7 | C01, C02, C03, C04, C05, C07 | — | E3 |
 
 ## 5. Critérios retirados
 
@@ -100,6 +102,7 @@ Cenários removidos da história. A linha sai da tabela 1 e fica aqui com a últ
 
 | Critério retirado | Retirado em | Rodada | Última execução | Resultado |
 |---|---|---|---|---|
+| C06 Membro sem permissão | 2026-12-13 | V2 | E3 | passou |
 
 ## 6. Desvios e observações
 

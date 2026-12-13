@@ -4,6 +4,7 @@ import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '@
 import {
   inviteState,
   isAdmin,
+  isActiveAdult,
   isGuardianOf,
   type FamilyView,
   type MemberRole,
@@ -101,7 +102,7 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
           ? { familyId: family.familyId, name: family.name, memberId: member.memberId, kind: member.kind, role: roleOf(member) }
           : null,
       guardianOf:
-        family && member && isAdmin(member)
+        family && member && isActiveAdult(member)
           ? family.members.filter((m) => m.kind === 'dependent' && m.status === 'active').map((m) => m.memberId)
           : [],
       termsAcceptedVersion: user.termsAcceptedVersion,
@@ -157,16 +158,21 @@ export const createQueryHandlers = (views: ReadModelRepository, clock: Clock, li
       ...item(viewer, target),
       ...(account ? { email: account.email } : {}),
       ...(target.joinedAt ? { joinedAt: target.joinedAt } : {}),
-      ...(target.kind === 'dependent' ? { guardians: family.members.filter(isAdmin).map((m) => m.memberId) } : {}),
+      ...(target.kind === 'dependent' ? { guardians: family.members.filter(isActiveAdult).map((m) => m.memberId) } : {}),
     };
   },
 
-  /** QRY-ListPendingInvites (RF-IDF-CONVITE-003/-005): admins; open and expired invites, never the token. */
+  /**
+   * QRY-ListPendingInvites (RF-IDF-CONVITE-003/-005/-014): open and expired invites, never the token. Admins see all;
+   * a member without the admin role sees only the account-link invites of the dependents he is guardian of (DIV-015).
+   */
   listPendingInvites: async (actor: Actor, params: { familyId: string }) => {
     const { family, viewer } = await viewing(views, actor, params.familyId);
-    if (!isAdmin(viewer)) throw new ForbiddenError('Operation restricted to family admins.', 'admin-required');
+    if (!isActiveAdult(viewer)) throw new ForbiddenError('Operation restricted to the adults of the family.', 'adult-required');
+    const onlyLinks = !isAdmin(viewer);
     const now = clock.now();
     const items = family.invites.flatMap((invite) => {
+      if (onlyLinks && invite.type !== 'link') return [];
       const state = inviteState(invite, now);
       const target = family.members.find((m) => m.memberId === invite.targetMemberId);
       const pending = invite.type === 'join' ? target?.status === 'pending' : target?.accountLink === 'pending';

@@ -1,0 +1,123 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "01-identidade-e-familia",
+  "rodada": "2026-12-12-r11",
+  "gerado_em": "2026-12-12T23:32:31",
+  "exportado_em": "2026-12-13T13:20:35.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread \"Aplicar DIV-012 e DIV-015\": \"ambos aprovados\" (2026-12-13 13:20 UTC), em resposta às rodadas r11 do 01 e r13 do 03 e à proposta 2026-12-13-proposta-dependentes-e-perfil-de-saude. Arquivo montado a partir de itens.json porque a aprovação veio por mensagem.",
+  "itens": {
+    "MOD:01-identidade-e-familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "6ea3427ca92a8f90",
+      "tipo": "MOD",
+      "id": "MOD-IDF",
+      "titulo": "01-identidade-e-familia"
+    },
+    "RF:RF-IDF-MEMBRO-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "83bf1b1d3dc9ea48",
+      "tipo": "RF",
+      "id": "RF-IDF-MEMBRO-001",
+      "titulo": "Adicionar dependente (com aviso ao marcar \"dependente\", proposto)"
+    },
+    "CAP:cadastro-de-membros": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4b296fa9abfc1b45",
+      "tipo": "CAP",
+      "id": "CAP-IDF-MEMBRO",
+      "titulo": "cadastro-de-membros"
+    },
+    "RF:RF-IDF-CONVITE-001": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "aadb7f37f96e4a09",
+      "tipo": "RF",
+      "id": "RF-IDF-CONVITE-001",
+      "titulo": "Adicionar membro: nome e \"É dependente\" (com aviso ao marcar, `RF-IDF-MEMBRO-001`)"
+    },
+    "CAP:convites": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a773d3c2cf8df187",
+      "tipo": "CAP",
+      "id": "CAP-IDF-CONVITE",
+      "titulo": "convites"
+    },
+    "RF:RF-IDF-FAMILIA-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "a52c7f3a95255203",
+      "tipo": "RF",
+      "id": "RF-IDF-FAMILIA-002",
+      "titulo": "Tela Família (gerenciar membros)"
+    },
+    "CAP:gestao-de-familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1411a135e384ba56",
+      "tipo": "CAP",
+      "id": "CAP-IDF-FAMILIA",
+      "titulo": "gestao-de-familia"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0c97799e2984b3e7",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "ART:dados-de-exemplo": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "af9413364c532e67",
+      "tipo": "ART",
+      "id": "ART-DADOS-EXEMPLO",
+      "titulo": "Dados de exemplo canônicos"
+    },
+    "TELA:identidade-e-familia/Convite": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fdbc3a887738c487",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Convite",
+      "titulo": "4. Adicionar membro (Nome + \"É dependente\")"
+    },
+    "TELA:identidade-e-familia/Familia": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "1c3c3b7dcb68d1b9",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/Familia",
+      "titulo": "3. Família: lista de membros"
+    },
+    "TELA:identidade-e-familia/InicioDependente": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "cc8e848b59bf86b2",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/InicioDependente",
+      "titulo": "13. Início do dependente com conta vinculada"
+    },
+    "TELA:identidade-e-familia/PerfilAdulto": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2efc7bd7710825a0",
+      "tipo": "TELA",
+      "id": "identidade-e-familia/PerfilAdulto",
+      "titulo": "7. Perfil de adulto (de outro e o próprio)"
+    },
+    "FLUXO:identidade-e-familia/02-adicionar-membro-e-convidar": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "4c52b2b7b395e6e6",
+      "tipo": "FLUXO",
+      "id": "identidade-e-familia/02-adicionar-membro-e-convidar",
+      "titulo": "Fluxo 02. Adicionar membro e compartilhar convite"
+    }
+  }
+}

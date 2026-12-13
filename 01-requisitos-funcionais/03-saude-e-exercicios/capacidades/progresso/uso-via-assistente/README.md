@@ -57,7 +57,7 @@ Cenário: Em nome do dependente
   Então o assistente registra o progresso com o Pedro como alvo
 
 Cenário: Sem permissão
-  Dado que o usuário do chat é adulto sem relação de responsável com o Pedro
+  Dado que o usuário do chat é outro dependente, com conta vinculada (todo adulto ativo da família é responsável pelo Pedro, revisto em 2026-12-13, DIV-015)
   Quando faz o mesmo pedido
   Então o assistente recusa explicando a permissão e não chama a ferramenta
 

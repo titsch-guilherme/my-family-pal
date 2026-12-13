@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://my-family-pal.com/contracts/health/queries/GetHealthProfile.v1.json",
+  "title": "GetHealthProfile",
+  "description": "Perfil de saúde do membro adulto (RN-SAU-PROGRESSO-011): sexo, data de nascimento, altura, nível de atividade e gasto em repouso, todos opcionais (null quando não informados).",
+  "x-contract": {
+    "id": "QRY-GetHealthProfile",
+    "service": "health",
+    "route": "GET /api/health/v1/queries/GetHealthProfile",
+    "authorization": "self; outro adulto ativo da família (RN-IDF-MEMBRO-012, DIV-015); dependente não tem perfil (422 `dependent-no-health-profile`)",
+    "errors": {
+      "422 dependent-no-health-profile": "o membro é dependente",
+      "404 member-not-found": "membro fora da família (inclusive quem saiu)"
+    },
+    "requirements": [
+      "RF-SAU-PROGRESSO-008"
+    ]
+  },
+  "x-assistant": {
+    "exposed": false,
+    "confirmation": "none",
+    "description": "Perfil de saúde do membro adulto, usado só em contas (gordura estimada, meta sugerida)."
+  },
+  "type": "object",
+  "properties": {
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Identificador opaco (ULID)."
+        },
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        }
+      },
+      "required": [
+        "familyId",
+        "memberId"
+      ],
+      "description": "Parâmetros da query string."
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "memberId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Membro-alvo (ULID)."
+        },
+        "sex": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "male",
+            "female",
+            null
+          ],
+          "description": "Sexo para as equações (RN-SAU-PROGRESSO-010)."
+        },
+        "birthDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "description": "Data de nascimento (AAAA-MM-DD); nunca depois de hoje no fuso do cliente (X-Time-Zone). A idade é calculada na data de cada conta."
+        },
+        "heightCm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 50,
+          "maximum": 272,
+          "description": "Altura em cm (50 a 272)."
+        },
+        "activityLevel": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Nível de atividade física semanal: id de `activityLevels` do catálogo `_artefatos/catalogo-de-objetivos-nutricionais`."
+        },
+        "restingEnergyKcal": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 500,
+          "maximum": 10000,
+          "description": "Gasto em repouso informado, em kcal por dia (500 a 10000)."
+        },
+        "updatedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "description": "Instante UTC (ISO 8601) da última alteração; null se o perfil nunca foi preenchido."
+        }
+      },
+      "required": [
+        "memberId",
+        "sex",
+        "birthDate",
+        "heightCm",
+        "activityLevel",
+        "restingEnergyKcal",
+        "updatedAt"
+      ]
+    }
+  },
+  "required": [
+    "params",
+    "result"
+  ],
+  "additionalProperties": false
+}

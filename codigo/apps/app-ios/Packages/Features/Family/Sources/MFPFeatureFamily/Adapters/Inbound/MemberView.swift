@@ -186,7 +186,7 @@ struct MemberView: View {
     // MARK: Dependente
 
     @ViewBuilder private func dependent(_ c: MemberModel.Content) -> some View {
-        let m = c.member, name = m.displayName, guardian = c.data.viewer.isAdmin
+        let m = c.member, name = m.displayName, guardian = c.data.viewer.isGuardian
         let link = c.linkInvite, linkState = c.dependentLink
         // No painel (FamiliaAdaptativa) a situação da conta Google vai para o cartão do membro.
         let accountFact = linkState == .linked ? T.dependentLinked : linkState == .none ? T.dependentNoAccount : T.dependentLinkPending
@@ -227,6 +227,10 @@ struct MemberView: View {
                                       items: [T.dependentRemoveItem1(name), T.dependentRemoveItem2, T.dependentRemoveItem3], destructive: true,
                                       action: run({ await model.remove() }, thenBack: true))
                 }
+            }
+            // Painel da lista-detalhe sem o cartão da conta: a nota de conversão vem depois das ações (FamiliaAdaptativa, r14).
+            if pane && linkState == .none {
+                Text(T.dependentConvertHelp).font(MfpFont.caption).foregroundStyle(MfpColor.textSecondary).mfpLineHeight(1.5, size: 12)
             }
         } else if c.actions.contains(.signOut) {
             // Dependente com conta vinculada sai da conta pelo próprio perfil (RF-IDF-AUTH-008). Sem "Excluir conta"
@@ -326,7 +330,8 @@ struct MemberView: View {
             if expired { MfpBanner(T.pendingExpiredBody(name), title: T.pendingExpiredTitle, tone: .warning) }
             actions {
                 if let invite {
-                    MfpButton(expired ? T.pendingRenew : T.pendingShareAgain, busy: model.busy) {
+                    // Mesmo ícone de compartilhar do dock do MembroPendente (FamiliaAdaptativa, r14).
+                    MfpButton(expired ? T.pendingRenew : T.pendingShareAgain, busy: model.busy, systemImage: "square.and.arrow.up") {
                         Task { if expired { await model.renewInvite() } else { await model.shareAgain(invite) } }
                     }
                 }

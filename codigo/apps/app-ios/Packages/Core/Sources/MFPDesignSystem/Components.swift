@@ -42,6 +42,7 @@ public struct MfpButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         let c = colors
         return configuration.label
+            .multilineTextAlignment(.center)
             .font(size == .large ? MfpFont.buttonLarge : size == .small ? MfpFont.sans(14, .body, .bold) : MfpFont.button)
             .foregroundStyle(c.fg)
             .padding(.horizontal, variant == .text ? MfpSpace.s4 : size.paddingX)
@@ -50,14 +51,19 @@ public struct MfpButtonStyle: ButtonStyle {
             .background(c.bg, in: .capsule)
             .overlay {
                 if !enabled && variant != .text {
-                    Capsule().strokeBorder(MfpColor.borderStrong, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+                    // `border-style: dashed` de 1,5 no Chrome: traço de 3 (2 × a largura) e vão de 2, período de 5.
+                    RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(MfpColor.borderStrong, style: StrokeStyle(lineWidth: 1.5, dash: [3, 2]))
                 } else if let border = c.border {
-                    Capsule().strokeBorder(border, lineWidth: 1.5)
+                    // Pílula com borda como retângulo de cantos circulares: o `Capsule` com borda sai com traços retos
+                    // nas pontas na renderização das capturas.
+                    RoundedRectangle(cornerRadius: 999, style: .circular).strokeBorder(border, lineWidth: 1.5)
                 }
             }
             .overlay { if configuration.isPressed { Capsule().fill(MfpColor.statePressed) } }
             .frame(minHeight: 44)
             .contentShape(.capsule)
+            // mfp-button--sm: 40 pt na página; a área de toque de 44+ fica por fora (`::before { inset: -4px 0 }`).
+            .padding(.vertical, size == .small ? -2 : 0)
     }
 }
 
@@ -156,9 +162,12 @@ struct MfpCardModifier: ViewModifier {
             .padding((variant == .brand ? MfpSpace.s5 : MfpSpace.s4) + 1)
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(variant == .brand ? MfpColor.textOnBrand : MfpColor.textPrimary)
-            .background(bg, in: .rect(cornerRadius: radius))
+            // A sombra do elevated vai só na superfície, não nos elementos de dentro.
+            .background {
+                RoundedRectangle(cornerRadius: radius).fill(bg)
+                    .shadow(color: variant == .elevated && scheme == .light ? .black.opacity(0.08) : .clear, radius: 6, y: 2)
+            }
             .overlay { if variant == .outlined { RoundedRectangle(cornerRadius: radius).strokeBorder(MfpColor.borderDefault) } }
-            .shadow(color: variant == .elevated && scheme == .light ? .black.opacity(0.08) : .clear, radius: 6, y: 2)
     }
 }
 
@@ -307,12 +316,13 @@ public struct MfpCheckboxCardStyle: ToggleStyle {
                 MfpCheckboxBox(on: configuration.isOn, error: false, enabled: enabled)
                 configuration.label.frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(MfpSpace.s3)
+            // mfp-checkbox--card: 10/16 de respiro dentro da borda de 1.5 (box-sizing: border-box).
+            .padding(.vertical, 11.5).padding(.horizontal, 17.5)
             .frame(minHeight: 64)
             .background(MfpColor.bgSurface, in: .rect(cornerRadius: MfpRadius.lg))
             .overlay {
                 RoundedRectangle(cornerRadius: MfpRadius.lg)
-                    .strokeBorder(configuration.isOn ? MfpColor.actionPrimaryBg : MfpColor.borderDefault, lineWidth: configuration.isOn ? 1.5 : 1)
+                    .strokeBorder(configuration.isOn ? MfpColor.actionPrimaryBg : MfpColor.borderDefault, lineWidth: 1.5)
             }
             .contentShape(.rect)
         }
@@ -328,12 +338,13 @@ struct MfpCheckboxBox: View {
 
     var body: some View {
         let accent = error ? MfpColor.dangerFg : MfpColor.actionPrimaryBg
+        // mfp-checkbox__box: 24 pt, raio 7, borda 2; check de 16 pt.
         ZStack {
-            RoundedRectangle(cornerRadius: 4).fill(on ? (enabled ? accent : MfpColor.textDisabled) : MfpColor.bgSurface)
-            RoundedRectangle(cornerRadius: 4).strokeBorder(on ? .clear : (error ? MfpColor.dangerFg : enabled ? MfpColor.borderControl : MfpColor.borderStrong), lineWidth: 2)
-            if on { Image(systemName: "checkmark").font(.system(size: 12, weight: .heavy)).foregroundStyle(MfpColor.actionPrimaryFg) }
+            RoundedRectangle(cornerRadius: 7).fill(on ? (enabled ? accent : MfpColor.textDisabled) : MfpColor.bgSurface)
+            RoundedRectangle(cornerRadius: 7).strokeBorder(on ? .clear : (error ? MfpColor.dangerFg : enabled ? MfpColor.borderControl : MfpColor.borderStrong), lineWidth: 2)
+            if on { MfpStrokeIcon(MfpGlyph.check, size: 16, lineWidth: 2.5).foregroundStyle(MfpColor.actionPrimaryFg) }
         }
-        .frame(width: 20, height: 20)
+        .frame(width: 24, height: 24)
         .accessibilityHidden(true)
     }
 }
@@ -353,6 +364,7 @@ public struct MfpCheckbox: View {
     let error: String?
     let card: Bool
     @Binding var isOn: Bool
+    @Environment(\.isEnabled) private var enabled
 
     public init(_ title: String, isOn: Binding<Bool>, description: String? = nil, error: String? = nil, card: Bool = false) {
         self.title = title; self._isOn = isOn; self.description = description; self.error = error; self.card = card
@@ -360,13 +372,19 @@ public struct MfpCheckbox: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: MfpSpace.s1) {
-            let label = VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(card ? MfpFont.title : MfpFont.body)
-                if let description { Text(description).font(MfpFont.meta).foregroundStyle(MfpColor.textSecondary) }
+            // mfp-checkbox__text: coluna sem gap; label 16/1.35, descrição 13/1.4.
+            let label = VStack(alignment: .leading, spacing: 0) {
+                // Quebra e posição das linhas como no navegador (MfpParagraph); mfp-checkbox--card: 700 16.
+                MfpParagraph(title, .sans(card ? .bold : .regular), size: 16, style: .body, lineHeight: 1.35,
+                             color: enabled ? MfpColor.textPrimary : MfpColor.textDisabled)
+                if let description {
+                    MfpParagraph(description, size: 13, style: .footnote, lineHeight: 1.4,
+                                 color: enabled ? MfpColor.textSecondary : MfpColor.textDisabled)
+                }
             }
             if card { Toggle(isOn: $isOn) { label }.toggleStyle(.mfpCheckboxCard) }
             else { Toggle(isOn: $isOn) { label }.toggleStyle(MfpCheckboxStyle(error: error != nil)) }
-            if let error { MfpFieldMessage(error, error: true).padding(.leading, 32) }
+            if let error { MfpFieldMessage(error, error: true).padding(.leading, 36) }
         }
         .accessibilityHint(error ?? "")
     }

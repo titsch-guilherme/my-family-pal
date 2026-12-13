@@ -1,0 +1,51 @@
+{
+  "formato": "mfp-revisao/1",
+  "modulo": "03-saude-e-exercicios",
+  "rodada": "2026-12-12-r10",
+  "gerado_em": "2026-12-12T10:46:59",
+  "exportado_em": "2026-12-12T14:56:31.000Z",
+  "revisor": "Guilherme",
+  "comentario_geral": "Aprovado na thread: \"todos aprovados\" (2026-12-12 14:56 UTC), em resposta às recomendações 1, 2 e 4 da r09 (DEC-037). Esta rodada só aplica essas decisões ao RF, à capacidade, à tela Objetivos e ao catálogo de textos. Arquivo montado a partir de itens.json porque a aprovação veio por mensagem.",
+  "itens": {
+    "RF:RF-SAU-OBJETIVO-002": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0113a7f7dfb832d0",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-002",
+      "titulo": "Criar objetivo"
+    },
+    "RF:RF-SAU-OBJETIVO-005": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "9a5aa5e62f94625c",
+      "tipo": "RF",
+      "id": "RF-SAU-OBJETIVO-005",
+      "titulo": "Concluir e arquivar objetivo"
+    },
+    "CAP:objetivos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "0d9e8e14df3c9069",
+      "tipo": "CAP",
+      "id": "CAP-SAU-OBJETIVO",
+      "titulo": "objetivos"
+    },
+    "ART:catalogo-de-textos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "fe381c381a2bf863",
+      "tipo": "ART",
+      "id": "ART-TEXTOS",
+      "titulo": "Catálogo de textos dos apps"
+    },
+    "TELA:saude-e-exercicios/Objetivos": {
+      "decisao": "aprovado",
+      "feedback": "",
+      "hash": "2a69dbac2e114189",
+      "tipo": "TELA",
+      "id": "saude-e-exercicios/Objetivos",
+      "titulo": "Objetivos"
+    }
+  }
+}

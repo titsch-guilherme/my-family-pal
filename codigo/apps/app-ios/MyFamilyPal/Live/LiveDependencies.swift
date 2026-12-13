@@ -14,11 +14,11 @@ import MFPFeatureWorkouts
 import MFPNavigation
 
 /// Variantes Dev e Prod (ADR-0051): login real no Cognito do ambiente (ADR-0015) e os serviços por HTTP. Só existem
-/// os destinos com serviço implementado (Início, base da navegação, e Família); os outros ficam fora da navegação e
+/// os destinos com serviço implementado (Início, base da navegação, Saúde e Família); os outros ficam fora da navegação e
 /// dos atalhos até o serviço deles existir. Este target não liga nenhum produto `*Fakes`.
 extension AppDependencies {
     /// Destinos com serviço implementado. Um módulo novo entra aqui quando o serviço dele chegar a dev.
-    static let liveDestinations: [MFPNavigation.Tab] = [.home, .family]
+    static let liveDestinations: [MFPNavigation.Tab] = [.home, .health, .family]
 
     static func variant(bundle: Bundle = .main) -> AppDependencies {
         // Firebase do ambiente (Crashlytics; ADR-0012, ADR-0057). O plist vem de Firebase/<Dev|Prod> no build.
@@ -47,10 +47,9 @@ extension AppDependencies {
                 foods: FoodsModule(repository: unavailable),
                 recipes: RecipesModule(repository: unavailable),
                 menu: MenuModule(repository: unavailable),
-                // Treinos e Objetivos (módulo 03) ainda trazem o adaptador simulado no próprio módulo; saem na fase 2
-                // do ADR-0051, depois do merge do módulo 03. Ficam fora da navegação aqui.
-                workouts: WorkoutsModule(),
-                goals: GoalsModule(),
+                // Health (module 03, phase 2 of ADR-0051; PR 68 review B1): the health service over HTTP.
+                workouts: WorkoutsModule(client: client, alerts: WorkoutsModule.systemRestAlerts()),
+                goals: .live(client: client),
                 assistant: AssistantModule(repository: unavailable)
             )
         }

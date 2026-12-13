@@ -50,7 +50,7 @@ Revisão geral de todos os RFs, RNFs e ADRs contra o código da `main`, os PRs a
 | 02 Alimentação | 71 | 0 | 17 (catálogo de alimentos, PR 67) | 54 | EP-23 |
 | 03 Saúde e exercícios | 47 | 47 (PR 68, aguarda merge) | 0 | 0 | EP-24 |
 | 04 Assistente | 30 | 0 | 0 | 30 | EP-09 |
-| 05 Backoffice | 23 | 0 | 2 (esqueleto) | 21 | EP-11 |
+| 05 Backoffice | 57 | 0 | 0 (esqueleto da versão anterior) | 57 | EP-11 |
 | 06 Landing page | 42 | 0 | 42 (revalidação) | 0 | EP-08, EP-26 |
 | 07 Início | 14 | 0 | 0 | 14 | EP-25 |
 
@@ -68,7 +68,7 @@ Revisão geral de todos os RFs, RNFs e ADRs contra o código da `main`, os PRs a
 | EP-08 Landing | em progresso | revalidar 40 registros (EP-26) e criar o `servico-lista-de-espera` (ADR-0037) |
 | EP-09 Assistente | a fazer | requisitos do módulo 04 em rascunho (rodada r01 aguardando) |
 | EP-10 Observabilidade | em progresso | PR 64; feature toggles (ADR-0013) não começaram |
-| EP-11 Backoffice | a fazer | requisitos em rascunho; só o esqueleto do `web-admin-app` |
+| EP-11 Backoffice | a fazer | requisitos da v1 aprovados em 2026-12-13 (57 RFs); só o esqueleto do `web-admin-app` |
 | EP-12 Privacidade | em progresso | exportação, exclusão propagada, consentimento de saúde e do assistente, privacy manifest do iOS, COPPA |
 | EP-13 Pesquisa | ver [`pesquisas`](../pesquisas/README.md) | — |
 | EP-14 E-mail e senha | a fazer | — |
@@ -245,16 +245,24 @@ Depende de: EP-02. Bloqueado por: canal de alerta/plantão, Firebase Analytics e
 
 Atualização (revisão geral, 2026-12-13): logs, tracing, métricas, alarmes, Crashlytics e RUM estão no PR 64 (ADRs 0010, 0011, 0012 e 0014); sem ele a `main` não tem nada disso. Feature toggles (ADR-0013, RNF-MANUT-009) não começaram.
 
-### EP-11 — Backoffice mínimo
+### EP-11 — Backoffice v1
+
+Reescrito em 2026-12-13 com a nova estratégia do módulo 05 (aprovado na rodada r01 do 05, 2026-12-13).
 
 | Item | Origem |
 |---|---|
-| `web-admin-app` em `admin.my-family-pal.com` com MFA obrigatório, papéis de operador e trilha de auditoria | RNF-ADMIN-*, `01-requisitos-funcionais/05-backoffice` |
-| Gestão de usuários e famílias (busca, bloqueio, revogação de sessões, pedidos de privacidade) | `RF-BKO-USUARIO-001..008` |
-| Monitoramento do assistente (indicadores e auditoria minimizada, sem ler conversas) | `RF-BKO-ASSIST-001..005` |
-| Busca de usuários e famílias com acesso mínimo e auditado | RNF-PRIV-013 |
+| Login dos operadores com passkey e MFA no pool do backoffice, papéis e gestão de operadores | `RF-BKO-ACESSO-001..008`; ADR-0060; RNF-ADMIN-SEG-* |
+| `web-admin-app` em `admin.my-family-pal.com`: visão do usuário e da família | `RF-BKO-VISAO-001..006`; RNF-PRIV-013 |
+| Ações de um clique na família (bloquear, revogar sessões, convites, papéis, pedidos de privacidade) | `RF-BKO-ACAO-001..009` |
+| API de gestão (dados dos membros: cardápio, receitas, metas) com espelho administrativo | `RF-BKO-API-001..009`; ADR-0061; RNF-ADMIN-API-* |
+| Catálogo base e lotes (prévia, aplicação, desfazer) | `RF-BKO-CATBASE-001..008` |
+| Servidor MCP com paridade total | `RF-BKO-MCP-001..008`; ADR-0062; RNF-MCPBKO-*; componente `mcp-backoffice` |
+| Uso do assistente: teto mensal por família configurável, limites por pedido e consumo (pedido da r01 do 04, IA-P-17) | `RF-BKO-USOIA-001..006`; ADR-0061 §8 |
+| Trilha de auditoria | `RF-BKO-AUDIT-001..003` |
 
-Depende de: EP-04, EP-05. Bloqueado por: administradores iniciais, IdP e papéis de operador (PQ-063), restrição de rede (PQ-064), o que o backoffice pode ver (PQ-065), ações de suporte e bloqueio (PQ-133, PQ-134, PQ-136). A gestão do catálogo base (`RF-BKO-CATBASE-*`) entra com a Fase 1.
+Fora da v1: painel de monitoramento do assistente com os 16 sinais e dashboard de custos (`BL-BKO-01`, `BL-BKO-02`).
+
+Depende de: EP-04, EP-05. Bloqueado por: restrição de rede (PQ-064) e RF da tela de conta bloqueada no módulo 01 (PQ-309).
 
 ### EP-12 — Privacidade e conformidade (transversal)
 
@@ -442,7 +450,8 @@ Capacidades futuras pedidas numa revisão de outro módulo, para um módulo já 
 
 | ID | Capacidade futura | Módulo dono | Origem | Estado |
 |---|---|---|---|---|
-| BL-IDF-LIC-01 | **Área de licenças** no app: licenças de código aberto e atribuições de dados (Open Food Facts sob a ODbL, USDA FoodData Central) | `01-identidade-e-familia` | Revisão r01 do 02 (2026-12-12), feedback do ADR-0046 | proposto; precisa estar pronta antes de o catálogo com Open Food Facts ir para produção |
+| BL-IDF-LIC-01 | **Área de licenças** no app: licenças de código aberto e atribuições de dados (Open Food Facts sob a ODbL, USDA FoodData Central) | `01-identidade-e-familia` | Revisão r01 do 02 (2026-12-12), feedback do ADR-0046 | **virou requisito em 2026-12-13:** `RF-IDF-SOBRE-004` e `RF-IDF-SOBRE-005` (capacidade `sobre-o-app`); precisa estar pronta antes de o catálogo com Open Food Facts ir para produção |
+| BL-IDF-SOBRE-01 | **FAQ remoto** editável no backoffice, sem nova versão do app | `01-identidade-e-familia` | Sugestão de IDF-P-20 (2026-12-13) | proposto; só se a rodada aceitar o FAQ dentro do app |
 
 ## Módulos aprovados depois da Fase 0 (revisão geral, 2026-12-13)
 

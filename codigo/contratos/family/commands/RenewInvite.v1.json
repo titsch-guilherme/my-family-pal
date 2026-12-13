@@ -7,7 +7,7 @@
     "id": "CMD-RenewInvite",
     "service": "family",
     "route": "POST /api/family/v1/commands/RenewInvite",
-    "authorization": "admin",
+    "authorization": "admin (join); guardian (link, qualquer adulto ativo, DIV-015)",
     "events": [
       "EVT-InviteCreated"
     ],

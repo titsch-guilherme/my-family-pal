@@ -28,6 +28,9 @@ export const dev: EnvConfig = {
     },
   },
   api: { corsOrigins: [origin, preview, 'http://localhost:4000'] },
+  // SES sandbox in dev: only verified recipients receive the confirmation email.
+  mail: { domain: 'dev.my-family-pal.com', from: 'My Family Pal (dev) <no-reply@dev.my-family-pal.com>' },
+  preview: { inPipeline: false, webApp: true },
   data: { retainOnDelete: false, pointInTimeRecovery: false, deletionProtection: false },
   observability: {
     logRetentionDays: 14,

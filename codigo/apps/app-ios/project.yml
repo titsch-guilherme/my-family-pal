@@ -2,6 +2,11 @@
 # (scripts/generate-project.sh) e não são versionados. Ver README.md, seção "Projeto Xcode".
 name: MyFamilyPal
 
+# Local signing with a free Apple ID: only when MFP_DEVELOPMENT_TEAM is set (DEC-200).
+include:
+  - path: project.personal-team.yml
+    enable: ${MFP_PERSONAL_TEAM}
+
 options:
   bundleIdPrefix: com.myfamilypal
   deploymentTarget:
@@ -104,6 +109,10 @@ targetTemplates:
           - UIInterfaceOrientationLandscapeRight
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
+        # Treino em andamento fora do app (ADR-0039): Live Activity e envio das sessões salvas sem rede.
+        NSSupportsLiveActivities: true
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.myfamilypal.workouts-sync]
     entitlements:
       path: ${entitlementsPath}
       properties:
@@ -127,8 +136,33 @@ targetTemplates:
       - { package: Workouts, product: MFPFeatureWorkouts }
       - { package: Goals, product: MFPFeatureGoals }
       - { package: Assistant, product: MFPFeatureAssistant }
+      - { target: MyFamilyPalWidgets }
 
 targets:
+  # Extensão de widgets: a Live Activity da sessão de treino (tela bloqueada e Dynamic Island, ADR-0039).
+  MyFamilyPalWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [MyFamilyPalWidgets]
+    info:
+      path: MyFamilyPalWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: My Family Pal
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_NAME: MyFamilyPalWidgets
+      configs:
+        Mock:
+          PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app.mock.widgets
+        Dev:
+          PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app.dev.widgets
+        Prod:
+          PRODUCT_BUNDLE_IDENTIFIER: com.myfamilypal.app.widgets
+    dependencies:
+      - { package: Workouts, product: MFPFeatureWorkouts }
+
   # Dev e Prod: adaptadores reais (MyFamilyPal/Live). Nenhum produto *Fakes.
   MyFamilyPal:
     templates: [MFPApp]
@@ -139,7 +173,11 @@ targets:
       infoPath: MyFamilyPal/Info.plist
       entitlementsPath: MyFamilyPal/MyFamilyPal.entitlements
       displayName: My Family Pal
-    sources: [MyFamilyPal]
+    sources:
+      - MyFamilyPal
+      # Rest countdown sound at the end of the rest (ADR-0039), from the design system's single source.
+      - path: ../../../05-design/design-system/sons/rest-countdown.wav
+        buildPhase: resources
     dependencies:
       - { package: Firebase, product: FirebaseCrashlytics }
     postBuildScripts:
@@ -196,7 +234,12 @@ targets:
       infoPath: MyFamilyPalMock/Info.plist
       entitlementsPath: MyFamilyPalMock/MyFamilyPalMock.entitlements
       displayName: My Family Pal (mock)
-    sources: [MyFamilyPal/App, MyFamilyPalMock]
+    sources:
+      - MyFamilyPal/App
+      - MyFamilyPalMock
+      # Rest countdown sound at the end of the rest (ADR-0039), from the design system's single source.
+      - path: ../../../05-design/design-system/sons/rest-countdown.wav
+        buildPhase: resources
     preBuildScripts:
       # Bundle id and environment come from the configuration, not the target: `-scheme MyFamilyPal-Mock -configuration Prod`
       # (or Dev) would build an app with the fake adapters under the Prod/Dev bundle and environment (ADR-0051).
@@ -215,6 +258,8 @@ targets:
       - { package: Foods, product: MFPFeatureFoodsFakes }
       - { package: Recipes, product: MFPFeatureRecipesFakes }
       - { package: Menu, product: MFPFeatureMenuFakes }
+      - { package: Workouts, product: MFPFeatureWorkoutsFakes }
+      - { package: Goals, product: MFPFeatureGoalsFakes }
       - { package: Assistant, product: MFPFeatureAssistantFakes }
 
 schemes:

@@ -63,8 +63,20 @@ public final class AppRouter: Navigator {
         if tab == .family && !familyPath.isEmpty { familyPath = [] } else { reselections += 1 }
     }
 
+    /// Treinos fora da tela raiz (biblioteca, execução, resumo): a barra some, como nas telas empilhadas.
+    public var workoutsDeep = false
+    /// Objetivos ou Medidas fora da tela raiz (progresso, formulário, avaliação).
+    public var goalsDeep = false
+
     /// Tela raiz do destino atual (a barra aparece só nela, RN-APP-NAV-006).
-    public var atRoot: Bool { selectedTab != .family || familyPath.isEmpty }
+    public var atRoot: Bool {
+        switch selectedTab {
+        case .family: familyPath.isEmpty
+        case .health: !(workoutsDeep && section(of: .health) == .workouts)
+            && !(goalsDeep && [.goals, .measurements].contains(section(of: .health)))
+        default: true
+        }
+    }
 
     /// RN-APP-NAV-006: a barra só nas telas raiz e escondida com o teclado aberto; o rail e a gaveta ficam sempre.
     public func showsBar(form: NavigationForm, keyboardOpen: Bool) -> Bool { form == .bar && atRoot && !keyboardOpen }

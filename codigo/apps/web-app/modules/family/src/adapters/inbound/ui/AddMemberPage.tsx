@@ -1,5 +1,6 @@
 // Add member (RF-IDF-CONVITE-001/-015, RF-IDF-MEMBRO-001): name + "É dependente". Adult: creates the
 // invite and opens "Copiar link" (the web-app has no system share sheet). Dependent: adds the profile and opens it.
+// A member without the admin role sees "Adicionar dependente": only the name, no checkbox (Convite `membro`, DIV-015).
 
 import { ActionDock, Banner, BannerIcon, Button, Checkbox, Field, Screen, useSnackbar } from '@mfp/ui';
 import { legalHref, routes, uiLocale } from '@mfp/web-navigation';
@@ -19,13 +20,15 @@ export function AddMemberPage() {
   const navigate = useNavigate();
   const snackbar = useSnackbar();
   const [name, setName] = useState('');
-  const [dependent, setDependent] = useState(false);
+  const [checked, setDependent] = useState(false);
   const [invite, setInvite] = useState<InviteLink | null>(null);
   const inviteAdult = useAction(useCases.inviteAdult);
   const addDependent = useAction(useCases.addDependent);
   const viewer = context.data ? viewerOf(context.data) : null;
-  if (context.data && !viewer?.isAdmin) return <Navigate to={routes.family.root()} replace />;
+  if (context.data && !viewer?.isGuardian) return <Navigate to={routes.family.root()} replace />;
   if (!viewer) return null;
+  const onlyDependent = !viewer.isAdmin;
+  const dependent = onlyDependent || checked;
 
   const busy = inviteAdult.busy || addDependent.busy;
   const error = inviteAdult.error ?? addDependent.error;
@@ -46,7 +49,7 @@ export function AddMemberPage() {
     <Screen
       form
       gap={5}
-      topBar={<DetailBar title={t.add.title} />}
+      topBar={<DetailBar title={onlyDependent ? t.add.dependentTitle : t.add.title} />}
       bodyAs="form"
       bodyProps={{
         id: 'add-member-form',
@@ -91,7 +94,13 @@ export function AddMemberPage() {
           enterKeyHint="done"
           data-autofocus
         />
-        <Checkbox card label={t.add.dependent} description={t.add.dependentHelp} checked={dependent} onChange={(event) => setDependent(event.target.checked)} />
+        {onlyDependent ? (
+          <p className="mfp-text-body-sm mfp-text-secondary" style={{ margin: 0 }}>
+            {t.add.adultsByAdmin}
+          </p>
+        ) : (
+          <Checkbox card label={t.add.dependent} description={t.add.dependentHelp} checked={dependent} onChange={(event) => setDependent(event.target.checked)} />
+        )}
         <Banner
           tone="info"
           title={dependent ? t.add.dependentNoteTitle : t.add.adultNoteTitle}
