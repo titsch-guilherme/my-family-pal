@@ -3,6 +3,7 @@ package com.myfamilypal.feature.foods.adapters.inbound
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
@@ -103,12 +104,13 @@ private fun ListBody(
     MfpField(label = placeholder, value = s.text, onValueChange = onText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
     if (!s.emptyFamily) {
         val label = stringResource(R.string.foods_category)
-        Row(
-            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).semantics { contentDescription = label }.selectableGroup(),
+        FlowRow(
+            Modifier.fillMaxWidth().semantics { contentDescription = label }.selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            MfpChip(stringResource(R.string.foods_all), selected = s.category.isEmpty(), onClick = { onCategory("") }, radio = true)
-            CATEGORY_CHIPS.forEach { id -> MfpChip(FoodsFormat.categoryName(id), selected = s.category == id, onClick = { onCategory(id) }, radio = true) }
+            MfpChip(stringResource(R.string.foods_all), selected = s.category.isEmpty(), onClick = { onCategory("") }, radio = true, check = false)
+            CATEGORY_CHIPS.forEach { id -> MfpChip(FoodsFormat.categoryName(id), selected = s.category == id, onClick = { onCategory(id) }, radio = true, check = false) }
         }
     }
     when (val r = s.results) {

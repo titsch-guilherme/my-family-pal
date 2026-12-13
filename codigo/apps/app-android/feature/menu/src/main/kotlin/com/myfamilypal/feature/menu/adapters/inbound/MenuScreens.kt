@@ -3,6 +3,7 @@ package com.myfamilypal.feature.menu.adapters.inbound
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -224,11 +225,12 @@ private fun WeekBody(s: MenuWeekViewModel.State, menu: WeeklyMenu, vm: MenuWeekV
     val res = LocalContext.current.resources
     val dayLabel = if (s.day == s.today) stringResource(R.string.menu_day_is_today, MenuFormat.dayLong(res, s.day)) else MenuFormat.dayLong(res, s.day)
     val day = stringResource(R.string.menu_day)
-    Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).semantics { contentDescription = day; selectableGroup() },
+    FlowRow(
+        Modifier.fillMaxWidth().semantics { contentDescription = day; selectableGroup() },
         horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        MenuRules.weekDays(s.weekStart).forEach { d -> MfpChip(MenuFormat.dayChip(d), selected = d == s.day, onClick = { vm.selectDay(d) }, radio = true) }
+        MenuRules.weekDays(s.weekStart).forEach { d -> MfpChip(MenuFormat.dayChip(d), selected = d == s.day, onClick = { vm.selectDay(d) }, radio = true, check = false) }
     }
     CoveragePanel(s.context, menu.coverage, s.day, if (s.day == s.today) stringResource(R.string.menu_coverage_today) else dayLabel)
     val relative = MenuFormat.relativeDay(res, s.day, s.today)

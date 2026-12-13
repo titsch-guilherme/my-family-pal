@@ -3,6 +3,7 @@ package com.myfamilypal.feature.recipes.adapters.inbound
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
@@ -115,16 +116,17 @@ private fun ListBody(
     val placeholder = stringResource(R.string.recipes_search_placeholder)
     MfpField(label = placeholder, value = s.text, onValueChange = onText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = RecipeIcons.Search, hideLabel = true)
     val label = stringResource(R.string.recipes_meal_group)
-    Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).semantics { contentDescription = label }.selectableGroup(),
+    FlowRow(
+        Modifier.fillMaxWidth().semantics { contentDescription = label }.selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        MfpChip(stringResource(R.string.recipes_all), selected = s.filter == null, onClick = { onFilter(null) }, radio = true)
+        MfpChip(stringResource(R.string.recipes_all), selected = s.filter == null, onClick = { onFilter(null) }, radio = true, check = false)
         CHIPS.forEach { g ->
             val f = RecipesListViewModel.Filter.Group(g)
-            MfpChip(RecipesFormat.groupName(res, g), selected = s.filter == f, onClick = { onFilter(f) }, radio = true)
+            MfpChip(RecipesFormat.groupName(res, g), selected = s.filter == f, onClick = { onFilter(f) }, radio = true, check = false)
         }
-        MfpChip(stringResource(R.string.recipes_favorites), selected = s.filter == RecipesListViewModel.Filter.Favorites, onClick = { onFilter(RecipesListViewModel.Filter.Favorites) }, radio = true)
+        MfpChip(stringResource(R.string.recipes_favorites), selected = s.filter == RecipesListViewModel.Filter.Favorites, onClick = { onFilter(RecipesListViewModel.Filter.Favorites) }, radio = true, check = false)
     }
     when (s.results) {
         Load.Loading -> RecipesLoading()
