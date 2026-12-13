@@ -2,7 +2,7 @@
 // rest (RF-SAU-TREINO-011, -015), the swap (RF-SAU-TREINO-014), the superset partner (RF-SAU-TREINO-013), the copy to
 // another member (RF-SAU-TREINO-016) and the muscles of the day.
 
-import { Badge, Avatar, Checkbox, Dialog, Field, ListItemContent, MuscleLegend, MuscleMap, Sheet, SetTable, iconButtonClass, listItemClass } from '@mfp/ui';
+import { Badge, Checkbox, Dialog, Field, ListItemContent, ListItemIcon, MuscleLegend, MuscleMap, Sheet, SetTable, iconButtonClass, listItemClass } from '@mfp/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
@@ -10,7 +10,7 @@ import { useLibraryUseCases } from '../../../di/workouts-dependencies.tsx';
 import { copyTargets } from '../../../domain/members.ts';
 import { DEFAULT_REST_SECONDS, applyLoadToNext, editedMinutes, withLoad } from '../../../domain/plan.ts';
 import type { ExerciseSummary, Household, Member, Muscle, SetTarget, Workout, WorkoutExercise } from '../../../domain/workouts.ts';
-import { CloseIcon, DownIcon, EditIcon, ExerciseArt, LinkIcon, SearchIcon, SwapIcon, TrashIcon, UpIcon, keys, toneOf } from './library-common.tsx';
+import { CloseIcon, DownIcon, EditIcon, ExerciseArt, LinkIcon, SearchIcon, SwapIcon, TrashIcon, UpIcon, keys } from './library-common.tsx';
 import { clock, dot, duration, equipment, exerciseMeta, list, lowerFirst, muscle, num, parseClock, parseNumber, setValue, target } from './library-format.ts';
 import { t } from './texts.ts';
 
@@ -34,36 +34,36 @@ export function ExerciseActionsSheet(props: {
         <ul className="mfp-list tp-sheet-list">
           <li>
             <button type="button" className={item()} onClick={props.onSets}>
-              <ListItemContent leading={<EditIcon className="mfp-list-item__icon" />} title={t.workouts.actionEditSets} meta={dot(target(e), clock(e.restSeconds))} />
+              <ListItemContent leading={<ListItemIcon><EditIcon /></ListItemIcon>} title={t.workouts.actionEditSets} meta={dot(target(e), clock(e.restSeconds))} />
             </button>
           </li>
           <li>
             <button type="button" className={item()} onClick={props.onSwap}>
-              <ListItemContent leading={<SwapIcon className="mfp-list-item__icon" />} title={t.workouts.actionSwap} meta={t.workouts.actionSwapHelp} />
+              <ListItemContent leading={<ListItemIcon><SwapIcon /></ListItemIcon>} title={t.workouts.actionSwap} meta={t.workouts.actionSwapHelp} />
             </button>
           </li>
           <li>
             <button type="button" className={item()} onClick={props.onSuperset}>
-              <ListItemContent leading={<LinkIcon className="mfp-list-item__icon" />} title={t.workouts.actionSuperset} meta={t.workouts.actionSupersetHelp} />
+              <ListItemContent leading={<ListItemIcon><LinkIcon /></ListItemIcon>} title={t.workouts.actionSuperset} meta={t.workouts.actionSupersetHelp} />
             </button>
           </li>
           {props.canUp ? (
             <li>
               <button type="button" className={item()} onClick={() => props.onMove(-1)}>
-                <ListItemContent leading={<UpIcon className="mfp-list-item__icon" />} title={t.workouts.moveUp} />
+                <ListItemContent leading={<ListItemIcon><UpIcon /></ListItemIcon>} title={t.workouts.moveUp} />
               </button>
             </li>
           ) : null}
           {props.canDown ? (
             <li>
               <button type="button" className={item()} onClick={() => props.onMove(1)}>
-                <ListItemContent leading={<DownIcon className="mfp-list-item__icon" />} title={t.workouts.moveDown} />
+                <ListItemContent leading={<ListItemIcon><DownIcon /></ListItemIcon>} title={t.workouts.moveDown} />
               </button>
             </li>
           ) : null}
           <li>
             <button type="button" className={item('tp-danger')} onClick={props.onRemove}>
-              <ListItemContent leading={<TrashIcon className="mfp-list-item__icon" />} title={t.workouts.removeFromDay} />
+              <ListItemContent leading={<ListItemIcon tone="danger"><TrashIcon /></ListItemIcon>} title={t.workouts.removeFromDay} />
             </button>
           </li>
         </ul>
@@ -103,7 +103,7 @@ export function SetsSheet(props: { readonly workout: Workout | null; readonly in
           onAdd={() => setSets((s) => [...s, { ...(s[s.length - 1] ?? {}) }])}
         >
           {sets.map((s, i) => (
-            <div key={i} className={i === 0 ? 'mfp-set-row mfp-set-row--current' : 'mfp-set-row'} role="row">
+            <div key={i} className="mfp-set-row" role="row">
               <span className="mfp-set-row__index" role="cell">
                 {i + 1}
               </span>
@@ -220,24 +220,20 @@ export function CopyDialog(props: { readonly open: boolean; readonly name: strin
         </>
       }
     >
-      <ul className="mfp-list" role="radiogroup" aria-label={t.workouts.copyTo}>
+      <div className="mfp-plan-copy-dest" role="radiogroup" aria-label={t.workouts.copyTo}>
         {targets.map((m) => (
-          <li key={m.memberId}>
-            <label className="mfp-list-item">
-              <span className="mfp-list-item__leading">
-                <Avatar name={m.displayName} tone={toneOf(props.household, m)} />
-              </span>
-              <span className="mfp-list-item__content">
-                <span className="mfp-list-item__title">{m.memberId === props.household.viewerMemberId ? t.health.memberYou : m.displayName}</span>
-                <span className="mfp-list-item__meta">{m.kind === 'dependent' ? dot(t.workouts.copyRoleDependent, t.workouts.copyBlankWeights) : dot(t.workouts.copyRoleAdult, t.workouts.copyReplacesPlan)}</span>
-              </span>
-              <span className="mfp-list-item__trailing">
-                <input type="radio" name="copy-target" aria-label={m.displayName} checked={chosen === m.memberId} onChange={() => setChosen(m.memberId)} />
-              </span>
-            </label>
-          </li>
+          <Checkbox
+            key={m.memberId}
+            card
+            type="radio"
+            name="copy-target"
+            label={m.memberId === props.household.viewerMemberId ? t.health.memberYou : m.displayName}
+            description={m.kind === 'dependent' ? dot(t.workouts.copyRoleDependent, t.workouts.copyBlankWeights) : dot(t.workouts.copyRoleAdult, t.workouts.copyReplacesPlan)}
+            checked={chosen === m.memberId}
+            onChange={() => setChosen(m.memberId)}
+          />
         ))}
-      </ul>
+      </div>
     </Dialog>
   );
 }

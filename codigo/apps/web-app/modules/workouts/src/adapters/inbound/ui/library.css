@@ -115,3 +115,4 @@
 /* TreinosPlano: a snackbar sits above the dock and the TabBar (prototype tp-snack--dock). */
 body:has(.tp-screen .mfp-action-dock) .mfp-snackbar-host { bottom: 164px; }
 @media (min-width: 840px) { body:has(.tp-screen .mfp-action-dock) .mfp-snackbar-host { bottom: 104px; } }
+.mfp-plan-copy-dest { display: flex; flex-direction: column; gap: var(--mfp-space-2); }
