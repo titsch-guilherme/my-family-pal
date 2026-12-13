@@ -52,6 +52,9 @@ sealed interface FoodsNotice {
     data class PlannedLogged(val meal: com.myfamilypal.feature.foods.domain.Meal, val recipeName: String, val portion: Double) : FoodsNotice
     data class Copied(val count: Int, val meal: com.myfamilypal.feature.foods.domain.Meal) : FoodsNotice
 
+    /** A food registered from "Cadastrar com este código" (RF-ALI-ALIMENTO-008); "Adicionar alimento" takes it. */
+    data class CreatedWithCode(val barcode: String) : FoodsNotice
+
     /** "Pão italiano registrado no café da manhã." or "2 itens registrados no café da manhã." */
     data object TargetsSaved : FoodsNotice
     data object TargetsRemoved : FoodsNotice
@@ -335,17 +338,23 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
     private val _state = MutableStateFlow<Load<Content>>(Load.Loading)
     val state: StateFlow<Load<Content>> = _state.asStateFlow()
     private var loaded = false
+    private var barcode: String? = null
 
-    fun load(foodId: String?) {
+    /** [barcode]: "Cadastrar com este código" fills the code in (RF-ALI-ALIMENTO-008 C01). */
+    fun load(foodId: String?, barcode: String? = null) {
         if (loaded) return
         loaded = true
+        this.barcode = barcode
         viewModelScope.launch {
             val context = when (val r = useCases.context()) {
                 is MfpResult.Failure -> return@launch run { _state.value = Load.Failed(r.error) }
                 is MfpResult.Success -> r.value
             }
             if (!context.canEdit) return@launch run { _state.value = Load.Failed(MfpError.Forbidden("adult-required")) }
-            if (foodId == null) return@launch run { _state.value = Load.Ready(Content(context, null, FoodForm(), FoodForm())) }
+            if (foodId == null) {
+                val form = FoodForm(barcode = barcode.orEmpty())
+                return@launch run { _state.value = Load.Ready(Content(context, null, form, form)) }
+            }
             when (val r = useCases.food(context, foodId)) {
                 is MfpResult.Failure -> _state.value = Load.Failed(r.error)
                 is MfpResult.Success -> {
@@ -370,7 +379,8 @@ class FoodFormViewModel @Inject constructor(useCases: FoodsUseCases, changes: Fo
         val validation = c.form.validate()
         if (validation.input == null) return validation.errors.keys.firstOrNull()
         run({ useCases.save(c.context, c.form, c.foodId) }) {
-            changes.changed(FoodsNotice.Saved)
+            val code = barcode
+            changes.changed(if (code != null && c.foodId == null && c.form.barcode.trim() == code) FoodsNotice.CreatedWithCode(code) else FoodsNotice.Saved)
             emit(FoodsEffect.Back)
         }
         return null

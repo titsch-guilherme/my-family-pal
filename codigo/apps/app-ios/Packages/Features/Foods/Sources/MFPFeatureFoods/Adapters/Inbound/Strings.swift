@@ -93,6 +93,15 @@ enum T {
     static var addFoodSearchByName: String { pick("Buscar pelo nome", "Search by name") }
     static var addFoodProductFound: String { pick("Produto encontrado", "Product found") }
     static func addFoodCodeLabel(_ code: String) -> String { pick("código \(code)", "code \(code)") }
+    static var addFoodCameraTitle: String { pick("Ler com a câmera", "Scan with the camera") }
+    static var addFoodCameraBody: String { pick("O app usa a câmera só para ler o número do código. Nenhuma imagem é guardada nem enviada.", "The app uses the camera only to read the code's number. No image is stored or sent.") }
+    static var addFoodCameraAllow: String { pick("Usar a câmera", "Use the camera") }
+    static var addFoodCameraDenied: String { pick("Sem acesso à câmera", "No access to the camera") }
+    static var addFoodCameraDeniedBody: String { pick("Para ler pela câmera, permita o acesso nas configurações do aparelho. Você também pode digitar o código ou buscar pelo nome.", "To scan with the camera, allow access in the device settings. You can also type the code or search by name.") }
+    static var addFoodLowLight: String { pick("Está escuro. Ligue a lanterna para ler o código.", "It's dark. Turn on the flashlight to read the code.") }
+    static var addFoodFlashlightOff: String { pick("Desligar lanterna", "Turn off flashlight") }
+    static var addFoodOnlyAdultsCreate: String { pick("Só um adulto da família cadastra alimentos. Peça a um adulto para cadastrar este produto, ou busque pelo nome.", "Only an adult in the family adds foods. Ask an adult to add this product, or search by name.") }
+    static func addFoodProductFoundAt(_ name: String) -> String { pick("\(name) encontrado", "\(name) found") }
     static var addFoodQuickHint: String { pick("Para quando não dá para achar o alimento: só as calorias, e os macros se souber.", "For when you can't find the food: just the calories, and the macros if you know them.") }
     static var addFoodDescription: String { pick("Descrição", "Description") }
     static var addFoodDescriptionHint: String { pick("Até 60 caracteres. Sem descrição, fica “Calorias rápidas”.", "Up to 60 characters. With no description, it shows as “Quick calories”.") }

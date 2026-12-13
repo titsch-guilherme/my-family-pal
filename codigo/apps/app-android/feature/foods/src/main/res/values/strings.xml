@@ -102,6 +102,15 @@
     <string name="add_food_search_by_name">Search by name</string>
     <string name="add_food_product_found">Product found</string>
     <string name="add_food_code_label">code %1$s</string>
+    <string name="add_food_camera_title">Scan with the camera</string>
+    <string name="add_food_camera_body">The app uses the camera only to read the code\'s number. No image is stored or sent.</string>
+    <string name="add_food_camera_allow">Use the camera</string>
+    <string name="add_food_camera_denied">No access to the camera</string>
+    <string name="add_food_camera_denied_body">To scan with the camera, allow access in the device settings. You can also type the code or search by name.</string>
+    <string name="add_food_low_light">It\'s dark. Turn on the flashlight to read the code.</string>
+    <string name="add_food_flashlight_off">Turn off flashlight</string>
+    <string name="add_food_only_adults_create">Only an adult in the family adds foods. Ask an adult to add this product, or search by name.</string>
+    <string name="add_food_product_found_at">%1$s found</string>
     <string name="add_food_quick_hint">For when you can\'t find the food: just the calories, and the macros if you know them.</string>
     <string name="add_food_description">Description</string>
     <string name="add_food_description_hint">Up to 60 characters. With no description, it shows as “Quick calories”.</string>

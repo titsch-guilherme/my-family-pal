@@ -17,7 +17,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -47,6 +50,7 @@ import com.myfamilypal.core.designsystem.components.MfpIconButtonStyle
 import com.myfamilypal.core.designsystem.components.MfpGlyphs
 import com.myfamilypal.core.designsystem.components.MfpListItem
 import com.myfamilypal.core.designsystem.components.MfpMacro
+import com.myfamilypal.core.designsystem.components.MfpScannerFrame
 import com.myfamilypal.core.designsystem.components.MfpSegmentedControl
 import com.myfamilypal.core.designsystem.components.MfpSheet
 import com.myfamilypal.core.designsystem.components.MfpTone
@@ -96,21 +100,34 @@ internal fun AddFoodScreen(
     var quickOpen by remember { mutableStateOf(false) }
     var discardOpen by remember { mutableStateOf(false) }
     val chosenCount = s?.chosen?.size ?: 0
-    val back = { if (chosenCount > 0) discardOpen = true else navigator.back() }
-    BackHandler(enabled = chosenCount > 0) { discardOpen = true }
+    val scan = s?.scan
+    // The reader's states go back to the camera, and the camera back to the search (prototype `leitor`, `digitarCodigo`).
+    val scanBack = { if (scan is Scan.Camera) vm.closeScanner() else vm.openScanner() }
+    val back = { if (scan != null) scanBack() else if (chosenCount > 0) discardOpen = true else navigator.back() }
+    BackHandler(enabled = chosenCount > 0 || scan != null) { back() }
 
     FoodsFrame(
-        title = stringResource(R.string.add_food_title),
+        title = when (scan) {
+            null -> stringResource(R.string.add_food_title)
+            is Scan.Typing -> stringResource(R.string.add_food_type_code)
+            else -> stringResource(R.string.add_food_scan_title)
+        },
         snackbar = snackbar,
         onBack = back,
-        dock = if (chosenCount > 0) ({
-            MfpActionDock { MfpButton(stringResource(R.string.add_food_log_count, chosenCount.toString()), { vm.log(s!!.chosen) }, Modifier.fillMaxWidth(), busy = busy) }
-        }) else null,
+        dock = when {
+            scan is Scan.Typing -> ({ MfpActionDock { MfpButton(stringResource(R.string.add_food_search), vm::searchTyped, Modifier.fillMaxWidth(), busy = busy) } })
+            scan == null && chosenCount > 0 -> ({
+                MfpActionDock { MfpButton(stringResource(R.string.add_food_log_count, chosenCount.toString()), { vm.log(s!!.chosen) }, Modifier.fillMaxWidth(), busy = busy) }
+            })
+            else -> null
+        },
     ) {
         when (state) {
             Load.Loading -> FoodsLoading()
             is Load.Failed -> FoodsLoadError(vm::retry)
-            is Load.Ready -> AddFoodContent(state.value, busy, error.takeIf { detail == null && !quickOpen }, vm, onDetail = {
+            is Load.Ready -> if (scan != null) {
+                ScanContent(scan, busy, error.takeIf { detail == null }, vm, onCreateWithCode = { navigator.navigate(MfpRoute.FoodCreateWithCode(it)) })
+            } else AddFoodContent(state.value, busy, error.takeIf { detail == null && !quickOpen }, vm, onDetail = {
                 vm.openDetail(it)
                 detail = it
             }, onQuick = { quickOpen = true }, onCreate = { createOpen = true })
@@ -123,6 +140,7 @@ internal fun AddFoodScreen(
             item = s.current(item),
             food = detailFood?.takeIf { item.kind == ItemKind.Food && it.foodId == item.id },
             memberName = s.memberName,
+            foundCode = s.found?.takeIf { it.first == item.id && item.kind == ItemKind.Food }?.second,
             excluded = s.excluded,
             favorite = s.isFavorite(item.key),
             busy = busy,
@@ -193,7 +211,9 @@ private fun AddFoodContent(
     )
     val placeholder = stringResource(R.string.add_food_search_placeholder)
     MfpField(label = placeholder, value = s.text, onValueChange = vm::setText, placeholder = placeholder, kind = MfpFieldKind.Search, leadingIcon = FoodIcons.Search, hideLabel = true)
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // RF-ALI-DIARIO-004: the reader is the app's (the web only types the code, ADR-0048).
+        MfpChip(stringResource(R.string.add_food_barcode), selected = false, onClick = vm::openScanner, icon = FoodIcons.Barcode)
         MfpChip(stringResource(R.string.add_food_quick_calories), selected = false, onClick = onQuick)
         if (s.context.canEdit) MfpChip(stringResource(R.string.add_food_create), selected = false, onClick = onCreate)
     }
@@ -345,6 +365,7 @@ private fun HowMuchSheet(
     food: FoodDetail?,
     memberName: String,
     excluded: List<String>,
+    foundCode: String? = null,
     favorite: Boolean,
     busy: Boolean,
     error: ActionError?,
@@ -384,6 +405,19 @@ private fun HowMuchSheet(
                 stringResource(if (favorite) R.string.nutrition_unmark_favorite else R.string.nutrition_mark_favorite),
                 { onFavorite(!favorite) },
                 checked = favorite,
+            )
+        }
+        // RF-ALI-ALIMENTO-002 C01: "Produto encontrado · código …", announced when it opens (ScannerFrame README).
+        if (foundCode != null) {
+            val found = stringResource(R.string.add_food_product_found_at, item.name)
+            Text(
+                "${stringResource(R.string.add_food_product_found)} · ${stringResource(R.string.add_food_code_label, foundCode)}",
+                Modifier.semantics {
+                    liveRegion = LiveRegionMode.Polite
+                    contentDescription = found
+                },
+                color = MfpTheme.colors.textSecondary,
+                fontSize = 13.sp,
             )
         }
         if (conflicts.isNotEmpty()) MfpBanner(stringResource(R.string.diary_allergy_warning, conflictNames, memberName), tone = MfpTone.Warning)
@@ -472,5 +506,82 @@ private fun QuickCaloriesSheet(busy: Boolean, error: ActionError?, onLog: (LogIt
                 onLog(LogItem.Quick(Macros(k!!, number(protein) ?: 0.0, number(carbs) ?: 0.0, number(fat) ?: 0.0), name.trim().ifEmpty { null }))
             }
         }, Modifier.fillMaxWidth(), busy = busy)
+    }
+}
+
+/** The barcode reader (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002, -008): camera, typed code and code not found. */
+@Composable
+private fun ScanContent(scan: Scan, busy: Boolean, error: ActionError?, vm: AddFoodViewModel, onCreateWithCode: (String) -> Unit) {
+    when (scan) {
+        Scan.Camera -> CameraReader(vm)
+        is Scan.Typing -> MfpField(
+            label = stringResource(R.string.add_food_barcode),
+            value = scan.text,
+            onValueChange = vm::setCode,
+            kind = MfpFieldKind.Integer,
+            help = stringResource(R.string.add_food_code_hint),
+            error = if (scan.tried && scan.code == null) stringResource(R.string.foods_error_barcode) else null,
+            maxLength = 20,
+        )
+        is Scan.NotFound -> MfpEmptyState(
+            title = stringResource(R.string.add_food_code_not_found, scan.code),
+            body = stringResource(if (scan.canCreate) R.string.add_food_code_not_found_body else R.string.add_food_only_adults_create),
+            icon = FoodIcons.Barcode,
+            module = com.myfamilypal.core.designsystem.components.MfpModule.Alimentacao,
+            actions = {
+                if (scan.canCreate) MfpButton(stringResource(R.string.add_food_create_with_code), { onCreateWithCode(scan.code) }, Modifier.fillMaxWidth())
+                MfpButton(stringResource(R.string.add_food_search_by_name), vm::closeScanner, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
+            },
+        )
+    }
+    if (busy && scan !is Scan.Typing) FoodsLoading()
+    if (error != null) MfpBanner(commandErrorText(error), tone = MfpTone.Danger)
+}
+
+/** The camera with the frame, or why it is not there: the explanation before the system asks, or access denied. */
+@Composable
+private fun CameraReader(vm: AddFoodViewModel) {
+    val reader = LocalBarcodeReader.current
+    val permission = reader.permission()
+    val typeCode = @Composable { style: MfpButtonStyle ->
+        MfpButton(stringResource(R.string.add_food_type_code), vm::typeCode, Modifier.fillMaxWidth(), style = style, icon = FoodIcons.Keypad)
+    }
+    when (permission.access) {
+        CameraAccess.Granted -> {
+            var torch by remember { mutableStateOf(false) }
+            var dark by remember { mutableStateOf(false) }
+            MfpScannerFrame(
+                label = stringResource(R.string.add_food_scanner_label),
+                hint = stringResource(if (dark && !torch) R.string.add_food_low_light else R.string.add_food_scan_hint),
+                camera = { reader.Viewfinder(torch, vm::scanned, { dark = it }, Modifier) },
+            ) {
+                // The flashlight is offered when it is dark, never turned on by itself (RF-ALI-DIARIO-004 C02, ADR-0048 item 5).
+                if (dark || torch) {
+                    MfpButton(stringResource(if (torch) R.string.add_food_flashlight_off else R.string.add_food_flashlight), { torch = !torch }, style = MfpButtonStyle.Outline, icon = FoodIcons.Flash)
+                }
+                MfpButton(stringResource(R.string.add_food_type_code), vm::typeCode, style = MfpButtonStyle.Outline, icon = FoodIcons.Keypad)
+            }
+        }
+        CameraAccess.NotAsked -> MfpEmptyState(
+            title = stringResource(R.string.add_food_camera_title),
+            body = stringResource(R.string.add_food_camera_body),
+            icon = FoodIcons.Barcode,
+            module = com.myfamilypal.core.designsystem.components.MfpModule.Alimentacao,
+            actions = {
+                MfpButton(stringResource(R.string.add_food_camera_allow), permission.request, Modifier.fillMaxWidth())
+                typeCode(MfpButtonStyle.Outline)
+            },
+        )
+        // RF-ALI-ALIMENTO-002 C03: why, and the two ways without the camera.
+        CameraAccess.Denied -> MfpEmptyState(
+            title = stringResource(R.string.add_food_camera_denied),
+            body = stringResource(R.string.add_food_camera_denied_body),
+            icon = FoodIcons.Barcode,
+            module = com.myfamilypal.core.designsystem.components.MfpModule.Alimentacao,
+            actions = {
+                typeCode(MfpButtonStyle.Primary)
+                MfpButton(stringResource(R.string.add_food_search_by_name), vm::closeScanner, Modifier.fillMaxWidth(), style = MfpButtonStyle.Outline)
+            },
+        )
     }
 }

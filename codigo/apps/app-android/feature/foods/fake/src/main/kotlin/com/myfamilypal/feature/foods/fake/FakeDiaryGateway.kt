@@ -374,6 +374,7 @@ internal class FakeDiaryGateway(private val state: FakeFoodsState) : FoodsGatewa
     private val catalog: Nothing get() = throw UnsupportedOperationException("catalog method of FakeFoodsGateway")
     override suspend fun searchFoods(familyId: String, text: String?, category: String?, cursor: String?): MfpResult<FoodPage> = catalog
     override suspend fun getFood(familyId: String, foodId: String): MfpResult<FoodDetail> = catalog
+    override suspend fun lookupFoodByBarcode(familyId: String, barcode: String): MfpResult<com.myfamilypal.feature.foods.domain.BarcodeLookup> = catalog
     override suspend fun createFood(familyId: String, input: FoodInput): MfpResult<String> = catalog
     override suspend fun addFoodToFamilyCatalog(familyId: String, baseFoodId: String, defaultMeasure: NewMeasure?): MfpResult<String> = catalog
     override suspend fun updateFood(familyId: String, foodId: String, changes: FoodChanges): MfpResult<Unit> = catalog

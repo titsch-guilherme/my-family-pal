@@ -53,6 +53,13 @@ import com.myfamilypal.feature.foods.fake.FAKE_DIARY_NOW
 import com.myfamilypal.feature.foods.fake.FakeFoodsGateway
 import com.myfamilypal.feature.foods.fake.FakeFoodsState
 import com.myfamilypal.feature.foods.fake.FakePersona
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.Modifier
+import com.myfamilypal.feature.foods.adapters.inbound.BarcodeReader
+import com.myfamilypal.feature.foods.adapters.inbound.CameraAccess
+import com.myfamilypal.feature.foods.adapters.inbound.CameraPermission
+import com.myfamilypal.feature.foods.adapters.inbound.LocalBarcodeReader
+import com.myfamilypal.feature.foods.domain.BarcodeFormat
 import org.robolectric.Shadows.shadowOf
 import java.time.Duration
 import kotlin.test.assertEquals
@@ -70,6 +77,33 @@ class RecordingNavigator : MfpNavigator {
     }
 }
 
+/** The barcode reader without a camera: the test grants or denies access and "reads" codes. */
+class FakeBarcodeReader : BarcodeReader {
+    var access by mutableStateOf(CameraAccess.Granted)
+    var grantOnRequest = true
+    var torch = false
+        private set
+    private var onRead: ((String, BarcodeFormat) -> Unit)? = null
+    private var onLowLight: ((Boolean) -> Unit)? = null
+
+    @Composable
+    override fun permission() = CameraPermission(access) { access = if (grantOnRequest) CameraAccess.Granted else CameraAccess.Denied }
+
+    @Composable
+    override fun Viewfinder(torch: Boolean, onRead: (String, BarcodeFormat) -> Unit, onLowLight: (Boolean) -> Unit, modifier: Modifier) {
+        SideEffect {
+            this.torch = torch
+            this.onRead = onRead
+            this.onLowLight = onLowLight
+        }
+    }
+
+    val open get() = onRead != null
+
+    fun read(code: String, format: BarcodeFormat = BarcodeFormat.Ean13) = checkNotNull(onRead) { "the camera is not open" }(code, format)
+    fun lowLight(dark: Boolean) = checkNotNull(onLowLight)(dark)
+}
+
 /** The example family of the prototypes (Guilherme, Marina and Lia) over the in-memory gateway. */
 class FoodsWorld(persona: FakePersona = FakePersona.Adult) {
     val state = FakeFoodsState(persona)
@@ -79,6 +113,7 @@ class FoodsWorld(persona: FakePersona = FakePersona.Adult) {
     val diary = DiaryUseCases(gateway) { now }
     val changes = FoodsChanges()
     val navigator = RecordingNavigator()
+    val reader = FakeBarcodeReader()
 
     fun food(id: String) = state.family.firstOrNull { it.foodId == id }
 }
@@ -93,14 +128,14 @@ class FoodsScreens(private val compose: ComposeContentTestRule, val world: Foods
         current = screen
         if (!started) {
             started = true
-            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator) { MfpTheme { key(current) { current?.invoke() } } } }
+            compose.setContent { CompositionLocalProvider(LocalMfpNavigator provides world.navigator, LocalBarcodeReader provides world.reader) { MfpTheme { key(current) { current?.invoke() } } } }
         }
         idle()
     }
 
     fun list() = FoodsListViewModel(world.useCases, world.changes).also { vm -> show { FoodsRoute(vm) } }
     fun detail(id: String) = FoodDetailViewModel(world.useCases, world.changes).also { vm -> show { FoodDetailRoute(id, vm) } }
-    fun form(id: String? = null) = FoodFormViewModel(world.useCases, world.changes).also { vm -> show { FoodFormRoute(id, vm) } }
+    fun form(id: String? = null, barcode: String? = null) = FoodFormViewModel(world.useCases, world.changes).also { vm -> show { FoodFormRoute(id, vm, barcode) } }
     fun measures(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodMeasuresRoute(id, vm) } }
     fun allergens(id: String) = FamilyFoodViewModel(world.useCases, world.changes).also { vm -> show { FoodAllergensRoute(id, vm) } }
     fun diary(member: String? = null, date: String? = null) = DiaryViewModel(world.diary, world.useCases, world.changes).also { vm -> show { DiaryRoute(member, date, vm) } }

@@ -1,8 +1,8 @@
 ---
 id: ESP-RF-ALI-ALIMENTO-008-app-android
-status: a fazer   # a fazer | em implementação | implementada | a atualizar | obsoleta
+status: em implementação   # a fazer | em implementação | implementada | a atualizar | obsoleta
 prontidao: pronta   # gerado
-responsavel: 
+responsavel: Thread Implementar módulo de alimentação
 rf: RF-ALI-ALIMENTO-008
 componente: app-android
 deriva_de: [01-requisitos-funcionais/02-alimentacao/capacidades/catalogo-de-alimentos/historias-de-usuario, 10-revisoes-de-requisitos/02-alimentacao]
@@ -222,3 +222,4 @@ Escreva aqui decisões locais, desvios, links de PR e o que o próximo implement
 | 2026-12-12 | criada | gerada a partir do RF aprovado |
 | 2026-12-12 | base alterada | Cenário `Código desconhecido` (7a8f78ee→ddc08641); Tela `alimentacao/AdicionarAlimento` (67ff5eca→c690642d) |
 | 2026-12-13 | base alterada | Contrato `codigo/contratos/nutrition/commands/CreateFood.v1.json` (afa92dcb→12c4c7e3) |
+| 2026-12-13 | status a fazer → em implementação | Thread Implementar módulo de alimentação |

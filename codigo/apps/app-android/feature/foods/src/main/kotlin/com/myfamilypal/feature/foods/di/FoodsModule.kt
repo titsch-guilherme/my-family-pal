@@ -48,6 +48,7 @@ object FoodsModule {
         scope.entry<MfpRoute.Foods> { FoodsRoute() }
         scope.entry<MfpRoute.FoodDetail> { FoodDetailRoute(it.foodId) }
         scope.entry<MfpRoute.FoodCreate> { FoodFormRoute(null) }
+        scope.entry<MfpRoute.FoodCreateWithCode> { FoodFormRoute(null, barcode = it.barcode) }
         scope.entry<MfpRoute.FoodEdit> { FoodFormRoute(it.foodId) }
         scope.entry<MfpRoute.FoodMeasures> { FoodMeasuresRoute(it.foodId) }
         scope.entry<MfpRoute.FoodAllergens> { FoodAllergensRoute(it.foodId) }

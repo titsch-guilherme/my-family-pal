@@ -73,6 +73,9 @@ internal object FoodIcons {
     val Edit: ImageVector by lazy { mfpStrokeIcon("FoodEdit", "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4") }
     val Measure: ImageVector by lazy { mfpStrokeIcon("FoodMeasure", "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2") }
     val Leaf: ImageVector by lazy { mfpStrokeIcon("FoodLeaf", "M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7") }
+    val Barcode: ImageVector by lazy { mfpStrokeIcon("FoodBarcode", "M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8") }
+    val Flash: ImageVector by lazy { mfpStrokeIcon("FoodFlash", "M13 3L5 14h6l-1 7 8-11h-6z") }
+    val Keypad: ImageVector by lazy { mfpStrokeIcon("FoodKeypad", "M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7 14h10") }
     val Trash: ImageVector by lazy { mfpStrokeIcon("FoodTrash", "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3") }
     private const val HEART = "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
     val Heart: ImageVector by lazy { mfpStrokeIcon("FoodHeart", HEART) }
@@ -207,7 +210,7 @@ internal fun ShowNotice(take: () -> FoodsNotice?, snackbar: SnackbarHostState) {
 
 internal fun noticeText(context: android.content.Context, notice: FoodsNotice): String = when (notice) {
     is FoodsNotice.AddedToFamily -> context.getString(R.string.foods_added_to_family, notice.name)
-    FoodsNotice.Saved -> context.getString(R.string.foods_saved)
+    FoodsNotice.Saved, is FoodsNotice.CreatedWithCode -> context.getString(R.string.foods_saved)
     FoodsNotice.Deleted -> context.getString(R.string.foods_deleted)
     FoodsNotice.MeasureAdded -> context.getString(R.string.foods_measure_added)
     FoodsNotice.AllergensSaved -> context.getString(R.string.foods_allergens_saved)

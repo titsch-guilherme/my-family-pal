@@ -102,6 +102,15 @@
     <string name="add_food_search_by_name">Buscar pelo nome</string>
     <string name="add_food_product_found">Produto encontrado</string>
     <string name="add_food_code_label">código %1$s</string>
+    <string name="add_food_camera_title">Ler com a câmera</string>
+    <string name="add_food_camera_body">O app usa a câmera só para ler o número do código. Nenhuma imagem é guardada nem enviada.</string>
+    <string name="add_food_camera_allow">Usar a câmera</string>
+    <string name="add_food_camera_denied">Sem acesso à câmera</string>
+    <string name="add_food_camera_denied_body">Para ler pela câmera, permita o acesso nas configurações do aparelho. Você também pode digitar o código ou buscar pelo nome.</string>
+    <string name="add_food_low_light">Está escuro. Ligue a lanterna para ler o código.</string>
+    <string name="add_food_flashlight_off">Desligar lanterna</string>
+    <string name="add_food_only_adults_create">Só um adulto da família cadastra alimentos. Peça a um adulto para cadastrar este produto, ou busque pelo nome.</string>
+    <string name="add_food_product_found_at">%1$s encontrado</string>
     <string name="add_food_quick_hint">Para quando não dá para achar o alimento: só as calorias, e os macros se souber.</string>
     <string name="add_food_description">Descrição</string>
     <string name="add_food_description_hint">Até 60 caracteres. Sem descrição, fica “Calorias rápidas”.</string>

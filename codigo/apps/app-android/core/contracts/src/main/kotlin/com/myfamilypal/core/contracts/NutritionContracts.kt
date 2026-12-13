@@ -261,12 +261,16 @@ data class WeeklyMenuDto(
 @Serializable data class DuplicateMealBody(val familyId: String, val menuId: String, val from: MenuSlotDto, val to: List<MenuSlotDto>)
 @Serializable data class DuplicateWeeklyMenuBody(val familyId: String, val sourceWeekStart: String, val targetWeekStart: String, val replaceExisting: Boolean)
 
+/** QRY-LookupFoodByBarcode (RF-ALI-ALIMENTO-002, -008; RF-ALI-DIARIO-004). */
+@Serializable data class BarcodeLookupDto(val foodId: String? = null, val canCreate: Boolean)
+
 object NutritionContracts {
     private fun q(name: String) = ApiPaths.query(ServiceSlug.Nutrition, 1, name)
     private fun c(name: String) = ApiPaths.command(ServiceSlug.Nutrition, 1, name)
 
     val searchFoods = q("SearchFoods")
     val getFood = q("GetFood")
+    val lookupFoodByBarcode = q("LookupFoodByBarcode")
     val createFood = c("CreateFood")
     val addFoodToFamilyCatalog = c("AddFoodToFamilyCatalog")
     val updateFood = c("UpdateFood")

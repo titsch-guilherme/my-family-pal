@@ -4,6 +4,8 @@ import androidx.lifecycle.viewModelScope
 import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.feature.foods.application.DiaryUseCases
 import com.myfamilypal.feature.foods.application.FoodsUseCases
+import com.myfamilypal.feature.foods.domain.BarcodeFormat
+import com.myfamilypal.feature.foods.domain.Barcodes
 import com.myfamilypal.feature.foods.domain.FoodDetail
 import com.myfamilypal.feature.foods.domain.FoodDiary
 import com.myfamilypal.feature.foods.domain.FoodSummary
@@ -59,6 +61,12 @@ data class Chosen(
         /** A recipe is chosen with 1 serving (RF-ALI-DIARIO-005 C02). */
         fun of(item: RecipeHit) = Chosen(ItemKind.Recipe, item.recipeId, item.name, item.perServing, 1.0, measureName = "serving", allergens = item.allergens)
 
+        /** A product found by its code: per 100 g (or mL), the values of the label (RF-ALI-ALIMENTO-002 C01). */
+        fun per100(food: FoodDetail): Chosen {
+            val universal = if (food.liquid) "milliliter" else "gram"
+            return Chosen(ItemKind.Food, food.foodId, food.name, scale(food.per100, 0.01), 100.0, universal, universal, food.allergens)
+        }
+
         fun of(item: FoodSummary): Chosen {
             if (item.defaultMeasure != null) {
                 val q = item.defaultQuantity ?: 1.0
@@ -71,7 +79,22 @@ data class Chosen(
     }
 }
 
-/** RF-ALI-DIARIO-003, -005, -007, -009, -011 C01, -014 C05, -017. */
+/** The barcode reader inside "Adicionar alimento" (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002, -008; prototype states
+ * `leitor`, `digitarCodigo` and `naoEncontrado`). */
+sealed interface Scan {
+    /** The camera (or, without access, the explanation and the alternatives). */
+    data object Camera : Scan
+
+    /** "Digitar o código": [tried] shows the format error after "Buscar" (RF-ALI-ALIMENTO-002 C04). */
+    data class Typing(val text: String = "", val tried: Boolean = false) : Scan {
+        val code get() = Barcodes.typed(text)
+    }
+
+    /** No food with the code: adults register it with the code filled in, dependents are told why not (C04, C05). */
+    data class NotFound(val code: String, val canCreate: Boolean) : Scan
+}
+
+/** RF-ALI-DIARIO-003, -004, -005, -007, -009, -011 C01, -014 C05, -017. */
 @HiltViewModel
 class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, useCases: FoodsUseCases, changes: FoodsChanges) : FoodsBaseViewModel(useCases, changes) {
     enum class Tab { Recent, Favorites, Chosen }
@@ -90,6 +113,9 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
         val search: Load<Search>? = null,
         val tab: Tab = Tab.Recent,
         val chosen: List<Chosen> = emptyList(),
+        val scan: Scan? = null,
+        /** The food found by a code and the code, for "Produto encontrado · código …" in "Quanto?". */
+        val found: Pair<String, String>? = null,
     ) {
         val searching get() = FoodsUseCases.searchText(text).isNotEmpty()
         val memberName get() = context.members.firstOrNull { it.memberId == memberId }?.displayName ?: context.memberNames[memberId].orEmpty()
@@ -121,6 +147,74 @@ class AddFoodViewModel @Inject constructor(private val diary: DiaryUseCases, use
     }
 
     fun takeOpening(): Chosen? = _opening.value.also { _opening.value = null }
+
+    init {
+        // Back from "Cadastrar com este código": the new food opens in "Quanto?" for the meal (RF-ALI-DIARIO-004 C04).
+        viewModelScope.launch {
+            changes.notice.collect { n ->
+                val pending = (current()?.scan as? Scan.NotFound)?.code
+                if (n is FoodsNotice.CreatedWithCode && n.barcode == pending) {
+                    changes.take()
+                    lookup(n.barcode, retries = 3)
+                }
+            }
+        }
+    }
+
+    fun openScanner() {
+        clearError()
+        update { it.copy(scan = Scan.Camera) }
+    }
+
+    fun typeCode() {
+        clearError()
+        update { it.copy(scan = Scan.Typing()) }
+    }
+
+    fun setCode(text: String) = update { it.copy(scan = Scan.Typing(text, (it.scan as? Scan.Typing)?.tried == true)) }
+
+    fun closeScanner() {
+        clearError()
+        update { it.copy(scan = null) }
+    }
+
+    /** "Buscar" of "Digitar o código": the same search as the camera's (RF-ALI-DIARIO-004 C03). */
+    fun searchTyped() {
+        val typing = current()?.scan as? Scan.Typing ?: return
+        val code = typing.code ?: return update { it.copy(scan = typing.copy(tried = true)) }
+        lookup(code)
+    }
+
+    /** A code read by the camera; misreads (check digit) are ignored and the camera keeps reading. */
+    fun scanned(raw: String, format: BarcodeFormat) {
+        if (current()?.scan != Scan.Camera || busy.value) return
+        Barcodes.scanned(raw, format)?.let { lookup(it) }
+    }
+
+    private fun lookup(code: String, retries: Int = 0) {
+        val s = current() ?: return
+        run({ diary.gateway.lookupFoodByBarcode(s.context.familyId, code) }) { r ->
+            val foodId = r.foodId
+            when {
+                foodId != null -> viewModelScope.launch {
+                    when (val f = useCases.food(s.context, foodId)) {
+                        is MfpResult.Failure -> fail(f.error.toAction())
+                        is MfpResult.Success -> {
+                            _detailFood.value = f.value
+                            update { it.copy(scan = null, found = foodId to code) }
+                            _opening.value = Chosen.per100(f.value)
+                        }
+                    }
+                }
+                // The new food may take a moment to reach the query side (eventual consistency).
+                retries > 0 -> viewModelScope.launch {
+                    delay(700)
+                    lookup(code, retries - 1)
+                }
+                else -> update { it.copy(scan = Scan.NotFound(code, r.canCreate)) }
+            }
+        }
+    }
     private var searchJob: Job? = null
 
     fun load(memberId: String, date: String, meal: String) {

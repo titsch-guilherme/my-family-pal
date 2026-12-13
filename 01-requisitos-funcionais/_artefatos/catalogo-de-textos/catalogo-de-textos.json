@@ -5295,6 +5295,90 @@
         "web:foods"
       ]
     },
+    "addFood.cameraTitle": {
+      "en-US": "Scan with the camera",
+      "pt-BR": "Ler com a câmera",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.cameraBody": {
+      "en-US": "The app uses the camera only to read the code's number. No image is stored or sent.",
+      "pt-BR": "O app usa a câmera só para ler o número do código. Nenhuma imagem é guardada nem enviada.",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.cameraAllow": {
+      "en-US": "Use the camera",
+      "pt-BR": "Usar a câmera",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.cameraDenied": {
+      "en-US": "No access to the camera",
+      "pt-BR": "Sem acesso à câmera",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.cameraDeniedBody": {
+      "en-US": "To scan with the camera, allow access in the device settings. You can also type the code or search by name.",
+      "pt-BR": "Para ler pela câmera, permita o acesso nas configurações do aparelho. Você também pode digitar o código ou buscar pelo nome.",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.lowLight": {
+      "en-US": "It's dark. Turn on the flashlight to read the code.",
+      "pt-BR": "Está escuro. Ligue a lanterna para ler o código.",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.flashlightOff": {
+      "en-US": "Turn off flashlight",
+      "pt-BR": "Desligar lanterna",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.onlyAdultsCreate": {
+      "en-US": "Only an adult in the family adds foods. Ask an adult to add this product, or search by name.",
+      "pt-BR": "Só um adulto da família cadastra alimentos. Peça a um adulto para cadastrar este produto, ou busque pelo nome.",
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
+    "addFood.productFoundAt": {
+      "en-US": "{name} found",
+      "pt-BR": "{name} encontrado",
+      "parametros": [
+        "name"
+      ],
+      "destinos": [
+        "android:foods",
+        "ios:foods"
+      ],
+      "nota": "Leitor de código de barras no app (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002 C03, ADR-0048 item 4 e 5; DEC-110)."
+    },
     "addFood.quickHint": {
       "en-US": "For when you can't find the food: just the calories, and the macros if you know them.",
       "pt-BR": "Para quando não dá para achar o alimento: só as calorias, e os macros se souber.",

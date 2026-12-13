@@ -23,6 +23,9 @@ turbine = "1.2.1"
 # Testes de captura nativos (ADR-0044): Compose na JVM com Robolectric, imagens com Roborazzi
 robolectric = "4.18.1"
 roborazzi = "1.81.0"
+# Barcode reader (ADR-0048): CameraX and ML Kit with the bundled model.
+camerax = "1.6.1"
+mlkitBarcode = "17.3.0"
 # Firebase (ADR-0012, ADR-0057): SDK só nas variantes dev e prod; mock não fala com o Firebase
 firebaseBom = "35.3.0"
 googleServices = "4.6.0"
@@ -89,6 +92,11 @@ roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = 
 roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
 androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
 androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+
+androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
+androidx-camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax" }
+androidx-camera-view = { module = "androidx.camera:camera-view", version.ref = "camerax" }
+mlkit-barcode-scanning = { module = "com.google.mlkit:barcode-scanning", version.ref = "mlkitBarcode" }
 
 [plugins]
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }

@@ -2,6 +2,7 @@ package com.myfamilypal.feature.foods.fake
 
 import com.myfamilypal.core.common.MfpError
 import com.myfamilypal.core.common.MfpResult
+import com.myfamilypal.feature.foods.domain.BarcodeLookup
 import com.myfamilypal.feature.foods.domain.FamilyMember
 import com.myfamilypal.feature.foods.domain.FoodChanges
 import com.myfamilypal.feature.foods.domain.FoodDetail
@@ -158,6 +159,13 @@ class FakeFoodsGateway(val state: FakeFoodsState = FakeFoodsState()) : FoodsGate
         familyFood(foodId)?.let { return MfpResult.Success(it.detail(FoodSource.Family)) }
         val b = (state.base + state.extra).firstOrNull { it.foodId == foodId } ?: return fail("food-not-found")
         return MfpResult.Success(b.detail(FoodSource.Base))
+    }
+
+    override suspend fun lookupFoodByBarcode(familyId: String, barcode: String): MfpResult<BarcodeLookup> {
+        state.family.firstOrNull { it.barcode == barcode }?.let { return MfpResult.Success(BarcodeLookup(it.foodId, false)) }
+        state.base.firstOrNull { it.active && it.barcode == barcode }?.let { return MfpResult.Success(BarcodeLookup(it.foodId, false)) }
+        // RF-ALI-ALIMENTO-008: an unknown code leads adults to the form; dependents cannot create (as the service).
+        return MfpResult.Success(BarcodeLookup(null, state.context?.canEdit == true))
     }
 
     override suspend fun createFood(familyId: String, input: FoodInput): MfpResult<String> {

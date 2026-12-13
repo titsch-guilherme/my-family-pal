@@ -45,7 +45,7 @@ Legenda: `AF` a fazer, `EI` em implementação, `OK` implementada, `AT` a atuali
 | ProgressBar | [EI](ProgressBar/app-android.md) | [EI](ProgressBar/app-ios.md) | [EI](ProgressBar/web-app.md) |
 | ProposalCard | [AF](ProposalCard/app-android.md) | [AF](ProposalCard/app-ios.md) | [AF](ProposalCard/web-app.md) |
 | RestTimer | [AF](RestTimer/app-android.md) | [AF](RestTimer/app-ios.md) | [AF](RestTimer/web-app.md) |
-| ScannerFrame | [AF](ScannerFrame/app-android.md) | [AF](ScannerFrame/app-ios.md) | [AF](ScannerFrame/web-app.md) |
+| ScannerFrame | [EI](ScannerFrame/app-android.md) | [AF](ScannerFrame/app-ios.md) | [AF](ScannerFrame/web-app.md) |
 | SegmentedControl | [AF](SegmentedControl/app-android.md) | [AF](SegmentedControl/app-ios.md) | [AF](SegmentedControl/web-app.md) |
 | Sheet | [EI](Sheet/app-android.md) | [EI](Sheet/app-ios.md) | [EI](Sheet/web-app.md) |
 | SiteFooter | [OB](SiteFooter/app-android.md) | [OB](SiteFooter/app-ios.md) | [EI](SiteFooter/web-app.md) |

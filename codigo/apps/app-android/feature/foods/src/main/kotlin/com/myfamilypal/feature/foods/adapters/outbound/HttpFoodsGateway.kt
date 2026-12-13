@@ -5,6 +5,7 @@ import com.myfamilypal.core.common.MfpResult
 import com.myfamilypal.core.common.map
 import com.myfamilypal.core.contracts.AddFoodMeasureBody
 import com.myfamilypal.core.contracts.AddFoodToFamilyCatalogBody
+import com.myfamilypal.core.contracts.BarcodeLookupDto
 import com.myfamilypal.core.contracts.CommandAck
 import com.myfamilypal.core.contracts.CopyDiaryMealBody
 import com.myfamilypal.core.contracts.CreateFoodBody
@@ -43,6 +44,7 @@ import com.myfamilypal.core.contracts.TargetsDto
 import com.myfamilypal.core.contracts.UpdateDiaryEntryBody
 import com.myfamilypal.core.contracts.UpdateFoodBody
 import com.myfamilypal.core.networking.ApiClient
+import com.myfamilypal.feature.foods.domain.BarcodeLookup
 import com.myfamilypal.feature.foods.domain.DiaryEntry
 import com.myfamilypal.feature.foods.domain.DietaryRestrictions
 import com.myfamilypal.feature.foods.domain.EntryKind
@@ -120,6 +122,9 @@ class HttpFoodsGateway @Inject constructor(private val api: ApiClient) : FoodsGa
     }
 
     override suspend fun getFood(familyId: String, foodId: String) = api.query<FoodDetailDto>(N.getFood, mapOf("familyId" to familyId, "foodId" to foodId)).map { it.toDomain() }
+
+    override suspend fun lookupFoodByBarcode(familyId: String, barcode: String) =
+        api.query<BarcodeLookupDto>(N.lookupFoodByBarcode, mapOf("familyId" to familyId, "barcode" to barcode)).map { BarcodeLookup(it.foodId, it.canCreate) }
 
     override suspend fun createFood(familyId: String, input: FoodInput): MfpResult<String> {
         val body = CreateFoodBody(

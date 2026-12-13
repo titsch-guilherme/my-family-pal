@@ -13,6 +13,8 @@ interface FoodsGateway {
     /** QRY-SearchFoods; without text it lists the catalog (DEC-071). */
     suspend fun searchFoods(familyId: String, text: String? = null, category: String? = null, cursor: String? = null): MfpResult<FoodPage>
     suspend fun getFood(familyId: String, foodId: String): MfpResult<FoodDetail>
+    /** QRY-LookupFoodByBarcode: family catalog first, then the base (RF-ALI-DIARIO-004, RF-ALI-ALIMENTO-002, -008). */
+    suspend fun lookupFoodByBarcode(familyId: String, barcode: String): MfpResult<BarcodeLookup>
     suspend fun createFood(familyId: String, input: FoodInput): MfpResult<String>
 
     /** `defaultMeasure`: the portion picked on the detail (RF-ALI-ALIMENTO-004 C01); null keeps the base item's. */
