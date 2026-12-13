@@ -1,6 +1,6 @@
 {
   "modulo": "01-identidade-e-familia",
-  "atualizado": "2026-12-13T16:04:56",
+  "atualizado": "2026-12-13T16:47:42",
   "itens": {
     "MOD:01-identidade-e-familia": {
       "tipo": "MOD",
@@ -46,14 +46,22 @@
           "decisao": "aprovado",
           "feedback": "",
           "hash": "c44aa51a9878fb00"
+        },
+        {
+          "rodada": "2026-12-13-r17",
+          "data": "2026-12-13",
+          "revisor": "",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "66c94ee415b0ba9e"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r15",
+      "rodada": "2026-12-13-r17",
       "data": "2026-12-13",
-      "revisor": "Guilherme",
+      "revisor": "",
       "feedback": "",
-      "hash": "c44aa51a9878fb00"
+      "hash": "66c94ee415b0ba9e"
     },
     "CAP:autenticacao-google": {
       "tipo": "CAP",
@@ -4187,14 +4195,22 @@
           "hash": "d06f43a6bbef42fc",
           "hash_anterior": "8327a82152b377cd",
           "feedback": "correção mecânica (DEC-151: o merge junta duas versões aprovadas sem sobreposição); DIV-150"
+        },
+        {
+          "rodada": "2026-12-13-r17",
+          "data": "2026-12-13",
+          "revisor": "",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "b06f0b4da5aaa12d"
         }
       ],
       "decisao": "aprovado",
-      "rodada": "2026-12-13-r13",
+      "rodada": "2026-12-13-r17",
       "data": "2026-12-13",
-      "revisor": "Guilherme",
+      "revisor": "",
       "feedback": "",
-      "hash": "d06f43a6bbef42fc"
+      "hash": "b06f0b4da5aaa12d"
     },
     "ADR:ADR-0043": {
       "tipo": "ADR",
@@ -4541,6 +4557,132 @@
       "revisor": "Guilherme",
       "feedback": "",
       "hash": "ceea928c8d42482f"
+    },
+    "CAP:login-de-teste": {
+      "tipo": "CAP",
+      "id": "CAP-IDF-TESTE",
+      "titulo": "login-de-teste",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r17",
+          "data": "2026-12-13",
+          "revisor": "",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "81a686e60938e227"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r17",
+      "data": "2026-12-13",
+      "revisor": "",
+      "feedback": "",
+      "hash": "81a686e60938e227"
+    },
+    "RF:RF-IDF-TESTE-001": {
+      "tipo": "RF",
+      "id": "RF-IDF-TESTE-001",
+      "titulo": "Criar conta de teste por API",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r17",
+          "data": "2026-12-13",
+          "revisor": "",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "cbd229a92a18fcc6"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r17",
+      "data": "2026-12-13",
+      "revisor": "",
+      "feedback": "",
+      "hash": "cbd229a92a18fcc6"
+    },
+    "RF:RF-IDF-TESTE-002": {
+      "tipo": "RF",
+      "id": "RF-IDF-TESTE-002",
+      "titulo": "Entrar com e-mail e senha na build de dev",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r17",
+          "data": "2026-12-13",
+          "revisor": "",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "45dddffb1fcfb605"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r17",
+      "data": "2026-12-13",
+      "revisor": "",
+      "feedback": "",
+      "hash": "45dddffb1fcfb605"
+    },
+    "RF:RF-IDF-TESTE-003": {
+      "tipo": "RF",
+      "id": "RF-IDF-TESTE-003",
+      "titulo": "Recusa no servidor fora de dev ou com o toggle desligado",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r17",
+          "data": "2026-12-13",
+          "revisor": "",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "c9b276d47fd7b459"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r17",
+      "data": "2026-12-13",
+      "revisor": "",
+      "feedback": "",
+      "hash": "c9b276d47fd7b459"
+    },
+    "RF:RF-IDF-TESTE-004": {
+      "tipo": "RF",
+      "id": "RF-IDF-TESTE-004",
+      "titulo": "Apagar contas de teste",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r17",
+          "data": "2026-12-13",
+          "revisor": "",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5e379d3a4852e6e0"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r17",
+      "data": "2026-12-13",
+      "revisor": "",
+      "feedback": "",
+      "hash": "5e379d3a4852e6e0"
+    },
+    "ADR:ADR-0066": {
+      "tipo": "ADR",
+      "id": "ADR-0066",
+      "titulo": "E2E caixa preta contra o ambiente real e login de teste por e-mail e senha",
+      "historico": [
+        {
+          "rodada": "2026-12-13-r17",
+          "data": "2026-12-13",
+          "revisor": "",
+          "decisao": "aprovado",
+          "feedback": "",
+          "hash": "5f56e99113fd306d"
+        }
+      ],
+      "decisao": "aprovado",
+      "rodada": "2026-12-13-r17",
+      "data": "2026-12-13",
+      "revisor": "",
+      "feedback": "",
+      "hash": "5f56e99113fd306d"
     }
   },
   "rodadas": [
@@ -4712,7 +4854,11 @@
       "rodada": "2026-12-13-r17",
       "gerada_em": "2026-12-13T16:04:50",
       "itens": 138,
-      "registrada_em": null
+      "registrada_em": "2026-12-13T16:47:42",
+      "revisor": "",
+      "aprovados": 8,
+      "rejeitados": 0,
+      "pendentes": 0
     }
   ],
   "auditorias": [
