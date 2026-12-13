@@ -48,4 +48,4 @@ Padrões que apareceram em mais de um PR:
 8. **Preexistente:** `codigo/apps/app-ios/scripts/verify.sh` termina o `swift test` com `|| true` e nunca falha quando um teste quebra. Trocar por `set -o pipefail` sem o `|| true`.
 9. **Tradução** (66): `check-text-only.py` na CI para PRs rotulados `text-only`, e checagem de que os pares (RF, Cnn) dos nomes de teste não somem.
 
-Relatórios completos de cada PR nesta pasta: [PR 62](pr62.md), [PR 64](pr64.md), [PR 65](pr65.md), [PR 66](pr66.md), [PR 67](pr67.md), [PR 68](pr68.md).
+Relatórios completos de cada PR nesta pasta: [PR 62](pr62.md), [PR 64](pr64.md), [PR 65](pr65.md), [PR 66](pr66.md), [PR 67](pr67.md), [PR 68](pr68.md) e, depois, [PR 76](pr76.md).
