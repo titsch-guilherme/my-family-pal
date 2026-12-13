@@ -4,8 +4,8 @@ import { DomainError, ERROR_TYPE_BASE, type ErrorFieldDetail } from '../errors.t
 
 export const PROBLEM_CONTENT_TYPE = 'application/problem+json; charset=utf-8';
 
-/** `ProblemDetails` do contrato + `traceId` (todo erro devolvido ao cliente carrega o trace id; padroes-obrigatorios §2). */
-export type ServiceProblem = ProblemDetails & { readonly traceId?: string };
+/** `ProblemDetails` do contrato (todo erro devolvido ao cliente carrega o trace id; padroes-obrigatorios §2). */
+export type ServiceProblem = ProblemDetails;
 
 const TITLES: Readonly<Record<number, string>> = {
   400: 'Requisição inválida',
